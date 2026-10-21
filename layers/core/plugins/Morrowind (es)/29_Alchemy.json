@@ -423,7 +423,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_cure_common_s",
-    "name": "Poción curar enfermedad común",
+    "name": "Poción de curar enfermedad común",
     "script": "",
     "mesh": "m\\Misc_Potion_Fresh_01.nif",
     "icon": "m\\Tx_potion_fresh_01.tga",
@@ -553,7 +553,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_detect_enchantment_s",
-    "name": "Poción detectar encantamiento",
+    "name": "Poción de detectar encantamiento",
     "script": "",
     "mesh": "m\\Misc_Potion_Fresh_01.nif",
     "icon": "m\\Tx_potion_fresh_01.tga",
@@ -605,7 +605,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_disease_resistance_b",
-    "name": "Resistencia a enfermedad aseq.",
+    "name": "Resistencia a enfermedad asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -625,8 +625,7 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Asequibl\" is a truncated \"Asequible\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
@@ -658,7 +657,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_disease_resistance_e",
-    "name": "Resistencia a enfermedad excl.",
+    "name": "Resistencia a enfermedad exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -678,14 +677,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Exclusiv\" is a truncated \"Exclusiva\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_disease_resistance_q",
-    "name": "Resistencia a enfermedad calid.",
+    "name": "Resistencia a enfermedad de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -763,7 +761,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_drain willpower_q",
-    "name": "Poción podrida curar enfermedad",
+    "name": "Poción podrida de curar enfermedad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -907,7 +905,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_drain_luck_q",
-    "name": "Poción podrida curar enfermedad",
+    "name": "Poción podrida de curar enfermedad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -1051,7 +1049,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_drain_strength_q",
-    "name": "Poción podrida curar enfermedad",
+    "name": "Poción podrida de curar enfermedad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -1321,7 +1319,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fire_shield_b",
-    "name": "Escudo de fuego asequible",
+    "name": "Poción de escudo de fuego asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -1341,14 +1339,13 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Asequ\" is a truncated \"Asequible\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_fire_shield_c",
-    "name": "Escudo de fuego barato",
+    "name": "Poción de escudo de fuego barata",
     "script": "",
     "mesh": "m\\Misc_Potion_Cheap_01.nif",
     "icon": "m\\Tx_potion_cheap_01.tga",
@@ -1374,7 +1371,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fire_shield_e",
-    "name": "Escudo de fuego exclusivo",
+    "name": "Poción de escudo de fuego exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -1400,7 +1397,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fire_shield_q",
-    "name": "Escudo de fuego de calidad",
+    "name": "Poción de escudo de fuego de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -1426,7 +1423,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fire_shield_s",
-    "name": "Escudo de fuego normal",
+    "name": "Poción de escudo de fuego normal",
     "script": "",
     "mesh": "m\\Misc_Potion_Standard_01.nif",
     "icon": "m\\Tx_potion_standard_01.tga",
@@ -1609,7 +1606,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_endurance_b",
-    "name": "Fortalecer resistencia aseq.",
+    "name": "Fortalecer resistencia asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -1661,7 +1658,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_endurance_e",
-    "name": "Fortalecer resistencia excl.",
+    "name": "Fortalecer resistencia exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -1687,7 +1684,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_endurance_q",
-    "name": "Fortalecer resistencia calidad",
+    "name": "Fortalecer resistencia de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -1999,7 +1996,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_intelligence_b",
-    "name": "Fortalecer inteligencia aseq.",
+    "name": "Fortalecer inteligencia asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -2019,8 +2016,7 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Asequib\" is a truncated \"Asequible\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
@@ -2052,7 +2048,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_intelligence_e",
-    "name": "Fortalecer inteligencia excl.",
+    "name": "Fortalecer inteligencia exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -2072,14 +2068,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Exclusi\" is a truncated \"Exclusiva\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_intelligence_q",
-    "name": "Fortalecer inteligencia calidad",
+    "name": "Fortalecer inteligencia de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -2391,7 +2386,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_personality_b",
-    "name": "Fortalecer personalidad aseq.",
+    "name": "Fortalecer personalidad asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -2411,8 +2406,7 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Asequib\" is a truncated \"Asequible\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
@@ -2444,7 +2438,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_personality_e",
-    "name": "Fortalecer personalidad excl.",
+    "name": "Fortalecer personalidad exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -2464,14 +2458,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Exclusi\" is a truncated \"Exclusiva\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_fortify_personality_q",
-    "name": "Fortalecer personalidad calidad",
+    "name": "Fortalecer personalidad de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -3043,7 +3036,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_frost_shield_b",
-    "name": "Escudo de hielo asequible",
+    "name": "Poción de escudo de hielo asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -3063,14 +3056,13 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Aseq.\" = Asequible). Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_frost_shield_c",
-    "name": "Escudo de hielo barato",
+    "name": "Poción de escudo de hielo barata",
     "script": "",
     "mesh": "m\\Misc_Potion_Cheap_01.nif",
     "icon": "m\\Tx_potion_cheap_01.tga",
@@ -3096,7 +3088,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_frost_shield_e",
-    "name": "Escudo de hielo exclusivo",
+    "name": "Poción de escudo de hielo exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -3116,14 +3108,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Excl.\" = Exclusiva). Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_frost_shield_q",
-    "name": "Escudo de hielo de calidad",
+    "name": "Poción de escudo de hielo de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -3149,7 +3140,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_frost_shield_s",
-    "name": "Escudo de hielo normal",
+    "name": "Poción de escudo de hielo normal",
     "script": "",
     "mesh": "m\\Misc_Potion_Standard_01.nif",
     "icon": "m\\Tx_potion_standard_01.tga",
@@ -3251,7 +3242,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_invisibility_b",
-    "name": "Invisibilidad asequible",
+    "name": "Poción de invisibilidad asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -3271,14 +3262,13 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Asequ.\" = Asequible). Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_invisibility_c",
-    "name": "Invisibilidad barata",
+    "name": "Poción de invisibilidad barata",
     "script": "",
     "mesh": "m\\Misc_Potion_Cheap_01.nif",
     "icon": "m\\Tx_potion_cheap_01.tga",
@@ -3304,7 +3294,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_invisibility_e",
-    "name": "Invisibilidad exclusiva",
+    "name": "Poción de invisibilidad exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -3330,7 +3320,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_invisibility_q",
-    "name": "Invisibilidad de calidad",
+    "name": "Poción de invisibilidad de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -3356,7 +3346,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_invisibility_s",
-    "name": "Invisibilidad normal",
+    "name": "Poción de invisibilidad normal",
     "script": "",
     "mesh": "m\\Misc_Potion_Standard_01.nif",
     "icon": "m\\Tx_potion_standard_01.tga",
@@ -4068,7 +4058,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_night-eye_b",
-    "name": "Visión nocturna asequible",
+    "name": "Poción de visión nocturna asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -4094,7 +4084,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_night-eye_c",
-    "name": "Visión nocturna barata",
+    "name": "Poción de visión nocturna barata",
     "script": "",
     "mesh": "m\\Misc_Potion_Cheap_01.nif",
     "icon": "m\\Tx_potion_cheap_01.tga",
@@ -4120,7 +4110,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_night-eye_e",
-    "name": "Visión nocturna exclusiva",
+    "name": "Poción de visión nocturna exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -4146,7 +4136,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_night-eye_q",
-    "name": "Visión nocturna de calidad",
+    "name": "Poción de visión nocturna de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -4172,7 +4162,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_night-eye_s",
-    "name": "Visión nocturna normal",
+    "name": "Poción de visión nocturna normal",
     "script": "",
     "mesh": "m\\Misc_Potion_Standard_01.nif",
     "icon": "m\\Tx_potion_standard_01.tga",
@@ -4406,7 +4396,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_poison_resistance_q",
-    "name": "Resistencia al veneno calidad",
+    "name": "Resistencia al veneno de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -4868,7 +4858,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_endurance_q",
-    "name": "Restaurar resistencia calidad",
+    "name": "Restaurar resistencia de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -5180,7 +5170,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_intelligence_b",
-    "name": "Restaurar inteligencia aseq.",
+    "name": "Restaurar inteligencia asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -5200,8 +5190,7 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Asequibl\" is a truncated \"Asequible\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
@@ -5233,7 +5222,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_intelligence_e",
-    "name": "Restaurar inteligencia excl.",
+    "name": "Restaurar inteligencia exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -5253,14 +5242,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Exclusiv\" is a truncated \"Exclusiva\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_intelligence_q",
-    "name": "Restaurar inteligencia calidad",
+    "name": "Restaurar inteligencia de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -5572,7 +5560,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_personality_b",
-    "name": "Restaurar personalidad aseq.",
+    "name": "Restaurar personalidad asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -5592,8 +5580,7 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Asequibl\" is a truncated \"Asequible\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
@@ -5625,7 +5612,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_personality_e",
-    "name": "Restaurar personalidad excl.",
+    "name": "Restaurar personalidad exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -5645,14 +5632,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name cut to the 31-character record limit; \"Exclusiv\" is a truncated \"Exclusiva\". Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_restore_personality_q",
-    "name": "Restaurar personalidad calidad",
+    "name": "Restaurar personalidad de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",
@@ -6094,7 +6080,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_shock_resistance_b",
-    "name": "Resistencia electricidad aseq.",
+    "name": "Resistencia electricidad asequible",
     "script": "",
     "mesh": "m\\Misc_Potion_Bargain_01.nif",
     "icon": "m\\Tx_potion_bargain_01.tga",
@@ -6114,8 +6100,7 @@
       "weight": 1.5,
       "value": 5,
       "flags": ""
-    },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Aseq.\" = Asequible). Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
@@ -6147,7 +6132,7 @@
     "type": "Alchemy",
     "flags": "",
     "id": "p_shock_resistance_e",
-    "name": "Resistencia electricidad excl.",
+    "name": "Resistencia electricidad exclusiva",
     "script": "",
     "mesh": "m\\Misc_Potion_Exclusive_01.nif",
     "icon": "m\\Tx_potion_exclusive_01.tga",
@@ -6167,14 +6152,13 @@
       "weight": 0.25,
       "value": 175,
       "flags": ""
-    },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Excl.\" = Exclusiva). Do not expand it."
+    }
   },
   {
     "type": "Alchemy",
     "flags": "",
     "id": "p_shock_resistance_q",
-    "name": "Resistencia electricidad calid.",
+    "name": "Resistencia electricidad de calidad",
     "script": "",
     "mesh": "m\\Misc_Potion_Quality_01.nif",
     "icon": "m\\Tx_potion_quality_01.tga",

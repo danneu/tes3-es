@@ -1392,7 +1392,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb endurance [ranged]",
-    "name": "Absorber resistencia [distanc.]",
+    "name": "Absorber resistencia [distancia]",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -1530,7 +1530,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb intelligence [ranged]",
-    "name": "Absorber inteligencia [dist.]",
+    "name": "Absorber inteligencia [distancia]",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -1622,7 +1622,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb personality [ranged]",
-    "name": "Absorber personalidad [dist.]",
+    "name": "Absorber personalidad [distancia]",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -1714,7 +1714,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb spell points [ranged]",
-    "name": "Absorber puntos hechizo [dist.]",
+    "name": "Absorber puntos de hechizo [distancia]",
     "effects": [
       {
         "magic_effect": "AbsorbMagicka",
@@ -1806,7 +1806,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb willpower [ranged]",
-    "name": "Absorber F. voluntad [dist.]",
+    "name": "Absorber voluntad [distancia]",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -4839,7 +4839,7 @@
     "type": "Spell",
     "flags": "",
     "id": "cure common disease victim",
-    "name": "Curar víctima enfermedad común",
+    "name": "Curar víctima de enfermedad común",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -5966,7 +5966,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to shock",
-    "name": "Debilidad horrenda electricidad",
+    "name": "Debilidad horrenda a la electricidad",
     "effects": [
       {
         "magic_effect": "WeaknessToShock",
@@ -6423,7 +6423,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain blunt weapon",
-    "name": "Drenar hab. arma contundente",
+    "name": "Drenar habilidad arma contundente",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -6515,7 +6515,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain hand-to-hand",
-    "name": "Drenar hab. cuerpo a cuerpo",
+    "name": "Drenar habilidad cuerpo a cuerpo",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -6571,7 +6571,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain heavy armor",
-    "name": "Drenar hab. armadura pesada",
+    "name": "Drenar habilidad armadura pesada",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -6617,7 +6617,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain light armor",
-    "name": "Drenar hab. armadura ligera",
+    "name": "Drenar habilidad armadura ligera",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -6939,7 +6939,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dread curse: endurance",
-    "name": "Maldición espant.: resistencia",
+    "name": "Maldición espantosa: resistencia",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -7008,7 +7008,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dread curse: intelligence",
-    "name": "Maldición espant.: inteligencia",
+    "name": "Maldición espantosa: inteligencia",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -7026,7 +7026,7 @@
       "cost": 3,
       "flags": "AUTO_CALCULATE"
     },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Espant.\" = Espantosa). Do not expand it."
+    "_note": "The full name fits the 38-character name cap (DECISIONS 377), so the old abbreviation is undone."
   },
   {
     "type": "Spell",
@@ -7055,7 +7055,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dread curse: personality",
-    "name": "Maldición espant.: personalidad",
+    "name": "Maldición espantosa: personalidad",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -7073,7 +7073,7 @@
       "cost": 3,
       "flags": "AUTO_CALCULATE"
     },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Espant.\" = Espantosa). Do not expand it."
+    "_note": "The full name fits the 38-character name cap (DECISIONS 377), so the old abbreviation is undone."
   },
   {
     "type": "Spell",
@@ -7119,8 +7119,7 @@
       "spell_type": "Spell",
       "cost": 3,
       "flags": "AUTO_CALCULATE"
-    },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Esp.\" = Espantosa). Do not expand it."
+    }
   },
   {
     "type": "Spell",
@@ -9046,7 +9045,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify blunt weapons skill",
-    "name": "Fortalecer H. arma contundente",
+    "name": "Fortalecer habilidad arma contundente",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9069,7 +9068,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify conjuration skill",
-    "name": "Fortalecer hab. conjuración",
+    "name": "Fortalecer habilidad conjuración",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9092,7 +9091,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify destruction skill",
-    "name": "Fortalecer hab. destrucción",
+    "name": "Fortalecer habilidad destrucción",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9115,7 +9114,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify enchant skill",
-    "name": "Fortalecer hab. encantamiento",
+    "name": "Fortalecer habilidad encantamiento",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9138,7 +9137,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify hand to hand skill",
-    "name": "Fortalecer hab. cuerpo a cuerpo",
+    "name": "Fortalecer habilidad cuerpo a cuerpo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9161,7 +9160,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify heavy armor skill",
-    "name": "Fortalecer hab. armadura pesada",
+    "name": "Fortalecer habilidad armadura pesada",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9207,7 +9206,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify light armor skill",
-    "name": "Fortalecer hab. armadura ligera",
+    "name": "Fortalecer habilidad armadura ligera",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9230,7 +9229,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify long blade skill",
-    "name": "Fortalecer hab. espada larga",
+    "name": "Fortalecer habilidad espada larga",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9276,7 +9275,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify medium armor skill",
-    "name": "Fortalecer hab. armadura media",
+    "name": "Fortalecer habilidad armadura media",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9345,7 +9344,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify restoration skill",
-    "name": "Fortalecer hab. restauración",
+    "name": "Fortalecer habilidad restauración",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9391,7 +9390,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify short blade skill",
-    "name": "Fortalecer hab. espada corta",
+    "name": "Fortalecer habilidad espada corta",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9483,7 +9482,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify unarmored skill",
-    "name": "Fortalecer hab. desprotegido",
+    "name": "Fortalecer habilidad desprotegido",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -11984,7 +11983,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial blunt weapon skill",
-    "name": "Hab. imperial: arma contundente",
+    "name": "Habilidad imperial: arma contundente",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12053,7 +12052,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial enchant skill",
-    "name": "Hab. imperial: encantamiento",
+    "name": "Habilidad imperial: encantamiento",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12076,7 +12075,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial hand to hand skill",
-    "name": "Hab. imperial: cuerpo a cuerpo",
+    "name": "Habilidad imperial: cuerpo a cuerpo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12099,7 +12098,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial heavy armor skill",
-    "name": "Hab. imperial: armadura pesada",
+    "name": "Habilidad imperial: armadura pesada",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12145,7 +12144,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial light armor skill",
-    "name": "Hab. imperial: armadura ligera",
+    "name": "Habilidad imperial: armadura ligera",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12168,7 +12167,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial long blade skill",
-    "name": "Hab. imperial: espada larga",
+    "name": "Habilidad imperial: espada larga",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12214,7 +12213,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial medium armor skill",
-    "name": "Hab. imperial: armadura media",
+    "name": "Habilidad imperial: armadura media",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12283,7 +12282,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial restoration skill",
-    "name": "Hab. imperial: restauración",
+    "name": "Habilidad imperial: restauración",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12329,7 +12328,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial short blade skill",
-    "name": "Hab. imperial: espada corta",
+    "name": "Habilidad imperial: espada corta",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -12421,7 +12420,7 @@
     "type": "Spell",
     "flags": "",
     "id": "imperial unarmored skill",
-    "name": "Hab. imperial: desprotegido",
+    "name": "Habilidad imperial: desprotegido",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -16607,7 +16606,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shockguard",
-    "name": "Protección contra electricidad",
+    "name": "Protección contra la electricidad",
     "effects": [
       {
         "magic_effect": "ResistShock",
@@ -16814,7 +16813,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine blunt weapon skill",
-    "name": "Hab. sagrada: arma contundente",
+    "name": "Habilidad sagrada: arma contundente",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -16883,7 +16882,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine enchant skill",
-    "name": "Hab. sagrada: encantamiento",
+    "name": "Habilidad sagrada: encantamiento",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -16906,7 +16905,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine hand to hand skill",
-    "name": "Hab. sagrada: cuerpo a cuerpo",
+    "name": "Habilidad sagrada: cuerpo a cuerpo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -16929,7 +16928,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine heavy armor skill",
-    "name": "Hab. sagrada: armadura pesada",
+    "name": "Habilidad sagrada: armadura pesada",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -16975,7 +16974,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine light armor skill",
-    "name": "Hab. sagrada: armadura ligera",
+    "name": "Habilidad sagrada: armadura ligera",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -17044,7 +17043,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine medium armor skill",
-    "name": "Hab. sagrada: armadura media",
+    "name": "Habilidad sagrada: armadura media",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -17479,7 +17478,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine_ghostgate_sp",
-    "name": "Bend. sant. Puerta Espiritual",
+    "name": "Bendición santuario Puerta Espiritual",
     "effects": [
       {
         "magic_effect": "FortifyMagicka",
@@ -17512,7 +17511,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine_gnisis_sp",
-    "name": "Bendición santuario de Gnisis",
+    "name": "Bendición del santuario de Gnisis",
     "effects": [
       {
         "magic_effect": "CureBlightDisease",
@@ -17608,7 +17607,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shrine_kummu_sp",
-    "name": "Bendición Campos de Kummu",
+    "name": "Bendición de los campos Kummu",
     "effects": [
       {
         "magic_effect": "Feather",
@@ -20101,7 +20100,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing transfiguring wisdom",
-    "name": "Saber transfigurante insuperab.",
+    "name": "Saber transfigurante insuperable",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -20882,7 +20881,7 @@
     "type": "Spell",
     "flags": "",
     "id": "touchdrain blunt weapon",
-    "name": "Toque drenante: arma contund.",
+    "name": "Toque drenante: arma contundente",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -22193,7 +22192,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist common disease",
-    "name": "Resistir enfermedad común var.",
+    "name": "Resistir enfermedad común variable",
     "effects": [
       {
         "magic_effect": "ResistCommonDisease",
@@ -23189,7 +23188,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to corprus disease",
-    "name": "Debilidad enfermedad de corprus",
+    "name": "Debilidad a enfermedad de corprus",
     "effects": [
       {
         "magic_effect": "WeaknessToCorprus",
@@ -23212,7 +23211,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to corpus disease",
-    "name": "Debilidad enfermedad del cuerpo",
+    "name": "Debilidad a enfermedad del cuerpo",
     "effects": [
       {
         "magic_effect": "WeaknessToCorprus",
@@ -23580,7 +23579,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify acrobatics skill",
-    "name": "Hab. desatada: acrobacias",
+    "name": "Habilidad desatada: acrobacias",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23603,7 +23602,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify alchemy skill",
-    "name": "Hab. desatada: alquimia",
+    "name": "Habilidad desatada: alquimia",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23626,7 +23625,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify alteration skill",
-    "name": "Hab. desatada: alteración",
+    "name": "Habilidad desatada: alteración",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23649,7 +23648,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify armorer skill",
-    "name": "Hab. desatada: armero",
+    "name": "Habilidad desatada: armero",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23672,7 +23671,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify athletics skill",
-    "name": "Hab. desatada: atletismo",
+    "name": "Habilidad desatada: atletismo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23695,7 +23694,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify axe skill",
-    "name": "Hab. desatada: hacha",
+    "name": "Habilidad desatada: hacha",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23718,7 +23717,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify block skill",
-    "name": "Hab. desatada: bloqueo",
+    "name": "Habilidad desatada: bloqueo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23741,7 +23740,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify blunt weapon skill",
-    "name": "Hab. desatada: arma contundente",
+    "name": "Habilidad desatada: arma contundente",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23764,7 +23763,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify conjuration skill",
-    "name": "Hab. desatada: conjuración",
+    "name": "Habilidad desatada: conjuración",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23787,7 +23786,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify destruction skill",
-    "name": "Hab. desatada: destrucción",
+    "name": "Habilidad desatada: destrucción",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23810,7 +23809,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify enchant skill",
-    "name": "Hab. desatada: encantamiento",
+    "name": "Habilidad desatada: encantamiento",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23833,7 +23832,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify hand to hand skill",
-    "name": "Hab. desatada: cuerpo a cuerpo",
+    "name": "Habilidad desatada: cuerpo a cuerpo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23856,7 +23855,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify heavy armor skill",
-    "name": "Hab. desatada: armadura pesada",
+    "name": "Habilidad desatada: armadura pesada",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23879,7 +23878,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify light armor skill",
-    "name": "Hab. desatada: armadura ligera",
+    "name": "Habilidad desatada: armadura ligera",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23902,7 +23901,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify long blade skill",
-    "name": "Hab. desatada: espada larga",
+    "name": "Habilidad desatada: espada larga",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23925,7 +23924,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify marksman skill",
-    "name": "Hab. desatada: tirador",
+    "name": "Habilidad desatada: tirador",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23948,7 +23947,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify medium armor skill",
-    "name": "Hab. desatada: armadura media",
+    "name": "Habilidad desatada: armadura media",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23971,7 +23970,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify mercantile skill",
-    "name": "Hab. desatada: mercantil",
+    "name": "Habilidad desatada: mercantil",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -23994,7 +23993,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify mysticism skill",
-    "name": "Hab. desatada: misticismo",
+    "name": "Habilidad desatada: misticismo",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24017,7 +24016,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify restoration skill",
-    "name": "Hab. desatada: restauración",
+    "name": "Habilidad desatada: restauración",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24040,7 +24039,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify security skill",
-    "name": "Hab. desatada: seguridad",
+    "name": "Habilidad desatada: seguridad",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24063,7 +24062,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify short blade skill",
-    "name": "Hab. desatada: espada corta",
+    "name": "Habilidad desatada: espada corta",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24086,7 +24085,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify sneak skill",
-    "name": "Hab. desatada: ocultación",
+    "name": "Habilidad desatada: ocultación",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24109,7 +24108,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify spear skill",
-    "name": "Hab. desatada: lanza",
+    "name": "Habilidad desatada: lanza",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24132,7 +24131,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify speechcraft skill",
-    "name": "Hab. desatada: dialogar",
+    "name": "Habilidad desatada: dialogar",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -24155,7 +24154,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild fortify unarmored skill",
-    "name": "Hab. desatada: desprotegido",
+    "name": "Habilidad desatada: desprotegido",
     "effects": [
       {
         "magic_effect": "FortifySkill",

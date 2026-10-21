@@ -51,6 +51,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A281 | Names to the 38-character cap (DECISIONS 377): 363 name fields in the three plugins undo an abbreviation or a dropped word the old 31 cap forced ("Hab."/"hab." -> "Habilidad"/"habilidad" in the skill spells, "Perg." and "Pergamino:" -> "Pergamino de", "Guant."/"Hombr." -> "Guantelete"/"Hombrera", the potion grades "aseq."/"excl."/"calid.", "Poción de" back on the fire/frost shield, invisibility and night-eye families, the "vol." series regain their comma, keys and amulets regain "de"); the snow bear/wolf side labels take "izq."/"der." with "de"; defects fixed: "Hacha. batalla", "secrt", "H.", "F.", "Bend. sant.", "tachón", "imp.de", the Smiting warhammer, trailing spaces, Griss "el Amarillo", "Dravasa Andrethi's", the two " -- " book names ("...", their typography-keep rows go), the compound cell keys in one shape. 130 term rows follow (old forms rejected, 377 cited, 6 stale names-only rules removed), the `_note` lines that said "do not expand" are rewritten, the Biography of Barenziah title lines take the comma. Keep-list records (Real Barenziah, "Un baile en el fuego", the 36 sermons, Aevar, Dawn and Dusk, Homilies) are held, whole family, for a hand edit. | 363 | 363 | 0 | 0 | this commit |
 | A280 | Bloodmoon topic "Imperial @ley#" (an upstream id with link marks inside: OpenMW's hypertext parser splits on "@...#", so the topic could never be reached and the Skaal guards' line 139249720292006243 was lost) is renamed through `rename_topic.py` to "ley imperial", Morrowind's id for "Imperial law", so the line joins that topic as the English Bloodmoon line does; the topics.tsv row follows the "últimos rumores" precedent and prose-plan.tsv names the new id. | 1 | 1 | 0 | 0 | this commit |
 | A279 | Typography hand edits of keep-list records (orchestrator, by Edit): bookskill_unarmored3's curly quotes become straight; bookskill_spear3 loses a double space; bk_RealBarenziah1 and bk_realbarenziah4 lose a soft hyphen ("Symmachus", "Dunroamin"); the drunk mudcrab's song 157416476747921090 closes its "¡" with "...!'". Their five pending `typography-keep.tsv` rows go. | 5 | 5 | 0 | 0 | this commit |
 | A278 | The `typography` gate (`tools/checks/typography.py`, `just typography`, in the check set): inverted-mark pairing per sentence, double spaces the English lacks, invisible characters, curly and angle quotes, "--", mid-sentence "Magicka", capitalized muthsera/serjo/kena where DECISIONS 299 and 303 lower them; exceptions in `layers/core/keep/typography-keep.tsv` (17 rows: deliberate cases, plus keep-list and name records pending a hand edit). Needs a TOOLING entry and DIGEST line. | 0 | 0 | 0 | 0 | this commit |
@@ -167,6 +168,19 @@ destructive steps, rows of the two protected lists and reversals of an
 earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
+
+- **Keep-list names under DECISIONS 377** (owner, by hand; STATUS A281).
+  Book names in `spell-nofix.txt` or `variety-keep.txt` that the 38 cap
+  would restore, held whole family so no series is split: the five Real
+  Barenziah volumes "La auténtica Barenziah vol. N" -> "La auténtica
+  Barenziah, vol. N" (1 and 4 are listed; 2, 3 and 5 wait with them); the
+  seven "Un baile en el fuego, cap. N" -> "..., capítulo N" (Acrobatics2 and
+  Athletics2 listed); the 37 "36 lecciones de Vivec sermón N" -> "36
+  lecciones de Vivec, sermón N"; bk_BM_Aevar "Historia de Aevar
+  Piedracantor" -> "La historia de Aevar Piedracantor"; bk_BookDawnAndDusk
+  "Libro del amanecer y anochecer" -> "El libro del amanecer y el
+  anochecer"; bk_HomiliesOfBlessedAlmalexia "Homilías de Bendita Almalexia"
+  -> "Homilías de la Bendita Almalexia". Their term rows change with them.
 
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
   lines that gender the player: a female DialogueInfo with the PcSex filter

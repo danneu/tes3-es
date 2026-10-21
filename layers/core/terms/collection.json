@@ -692,7 +692,7 @@
         "canonical": "Belt",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Cinturón is canonical; Cinto only where the 31-character name limit bites (the ten Sanguine belts, Linus Iulus's)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Cinturón is canonical; Cinto is the length variant, kept only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón (DECISIONS 377)."
       },
       "spanish": {
         "preferred": "Cinturón",
@@ -700,7 +700,7 @@
         "alternatives": [
           {
             "form": "Cinto",
-            "reason": "DECISIONS 20: only for the 31-character name limit and the uniform Sanguine set; not a default prose synonym."
+            "reason": "DECISIONS 20 and 377: only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón; not a default prose synonym."
           },
           {
             "form": "Cintos",
@@ -723,11 +723,12 @@
           "Cintos"
         ]
       },
-      "rationale": "Cinturón is canonical; Cinto only where the 31-character name limit bites (the ten Sanguine belts, Linus Iulus's).",
+      "rationale": "Cinturón is canonical; Cinto is the length variant, kept only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón (DECISIONS 377).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        20
+        20,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -5844,7 +5845,7 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Follows Gateway Inn; exactly 31 characters."
       },
       "spanish": {
-        "preferred": "Llave esclavo posada del portal",
+        "preferred": "Llave esclavo de la Posada del Portal",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -5855,14 +5856,20 @@
           "Gateway Inn Slave Key"
         ],
         "forward_spanish_forms": [
-          "Llave esclavo posada del portal"
+          "Llave esclavo de la Posada del Portal"
         ]
       },
       "rationale": "Follows Gateway Inn; exactly 31 characters.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Llave esclavo posada del portal",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
+        }
+      ],
       "decision_refs": [
-        29
+        29,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -17014,7 +17021,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Maldición espant.: resistencia",
+        "preferred": "Maldición espantosa: resistencia",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -17025,7 +17032,7 @@
           "Dread Curse: Endurance"
         ],
         "forward_spanish_forms": [
-          "Maldición espant.: resistencia"
+          "Maldición espantosa: resistencia"
         ]
       },
       "rationale": "The colon of the family pattern was dropped for length; abbreviating the grade word instead (as Dread Curse: Intelligence/Personality already do, DECISIONS 25) restores it at 30 chars.",
@@ -17034,10 +17041,15 @@
         {
           "form": "Maldición espantosa resistencia",
           "reason": "The colon of the family pattern was dropped for length; abbreviating the grade word instead (as Dread Curse: Intelligence/Personality already do, DECISIONS 25) restores it at 30 chars."
+        },
+        {
+          "form": "Maldición espant.: resistencia",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -17523,7 +17535,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Bendición Campos de Kummu",
+        "preferred": "Bendición de los campos Kummu",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -17534,7 +17546,7 @@
           "Fields of Kummu Blessing"
         ],
         "forward_spanish_forms": [
-          "Bendición Campos de Kummu"
+          "Bendición de los campos Kummu"
         ]
       },
       "rationale": "The current name carries a broken word ('Bendición d los campos'), cut to fit 31; dropping the preposition instead is the sanctioned trim (DECISIONS 25), and the place is 'Campos de Kummu' with capitals in the dialogue that names it.",
@@ -17543,10 +17555,15 @@
         {
           "form": "Bendición d los campos de Kummu",
           "reason": "The current name carries a broken word ('Bendición d los campos'), cut to fit 31; dropping the preposition instead is the sanctioned trim (DECISIONS 25), and the place is 'Campos de Kummu' with capitals in the dialogue that names it."
+        },
+        {
+          "form": "Bendición Campos de Kummu",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -17901,7 +17918,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Teletransporte bruja Glenmoril",
+        "preferred": "Teletransporte de bruja de Glenmoril",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -17912,7 +17929,7 @@
           "Glenmoril Witch Teleport"
         ],
         "forward_spanish_forms": [
-          "Teletransporte bruja Glenmoril"
+          "Teletransporte de bruja de Glenmoril"
         ]
       },
       "rationale": "'Teletr.' is an abbreviation nobody reads; dropping the two prepositions is the sanctioned trim (DECISIONS 25) and keeps every word at 30 chars.",
@@ -17921,10 +17938,15 @@
         {
           "form": "Teletr. de bruja de Glenmoril",
           "reason": "'Teletr.' is an abbreviation nobody reads; dropping the two prepositions is the sanctioned trim (DECISIONS 25) and keeps every word at 30 chars."
+        },
+        {
+          "form": "Teletransporte bruja Glenmoril",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -18616,7 +18638,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. imperial: cuerpo a cuerpo",
+        "preferred": "Habilidad imperial: cuerpo a cuerpo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -18627,7 +18649,7 @@
           "Imperial Hand to Hand Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. imperial: cuerpo a cuerpo"
+          "Habilidad imperial: cuerpo a cuerpo"
         ]
       },
       "rationale": "Trailing space only (30 chars without it). The sibling 'shrine hand to hand skill' carries the same stray space and should be swept with it.",
@@ -18636,10 +18658,15 @@
         {
           "form": "Hab. imperial: cuerpo a cuerpo ",
           "reason": "Trailing space only (30 chars without it). The sibling 'shrine hand to hand skill' carries the same stray space and should be swept with it."
+        },
+        {
+          "form": "Hab. imperial: cuerpo a cuerpo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -18658,7 +18685,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. imperial: armadura ligera",
+        "preferred": "Habilidad imperial: armadura ligera",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -18669,7 +18696,7 @@
           "Imperial Light Armor Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. imperial: armadura ligera"
+          "Habilidad imperial: armadura ligera"
         ]
       },
       "rationale": "Trailing space only (30 chars without it). 'shrine light armor skill' has the same stray space.",
@@ -18678,10 +18705,15 @@
         {
           "form": "Hab. imperial: armadura ligera ",
           "reason": "Trailing space only (30 chars without it). 'shrine light armor skill' has the same stray space."
+        },
+        {
+          "form": "Hab. imperial: armadura ligera",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -19876,7 +19908,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. sagrada: cuerpo a cuerpo",
+        "preferred": "Habilidad sagrada: cuerpo a cuerpo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -19887,7 +19919,7 @@
           "Shrine Hand to Hand Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. sagrada: cuerpo a cuerpo"
+          "Habilidad sagrada: cuerpo a cuerpo"
         ]
       },
       "rationale": "Mechanical: trailing space in the name field; nothing else changes.",
@@ -19896,10 +19928,15 @@
         {
           "form": "Hab. sagrada: cuerpo a cuerpo ",
           "reason": "Mechanical: trailing space in the name field; nothing else changes."
+        },
+        {
+          "form": "Hab. sagrada: cuerpo a cuerpo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -19918,7 +19955,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. sagrada: armadura ligera",
+        "preferred": "Habilidad sagrada: armadura ligera",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -19929,7 +19966,7 @@
           "Shrine Light Armor Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. sagrada: armadura ligera"
+          "Habilidad sagrada: armadura ligera"
         ]
       },
       "rationale": "Mechanical: trailing space in the name field; nothing else changes.",
@@ -19938,10 +19975,15 @@
         {
           "form": "Hab. sagrada: armadura ligera ",
           "reason": "Mechanical: trailing space in the name field; nothing else changes."
+        },
+        {
+          "form": "Hab. sagrada: armadura ligera",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21483,7 +21525,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: acrobacias",
+        "preferred": "Habilidad desatada: acrobacias",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21494,7 +21536,7 @@
           "Wild Fortify Acrobatics Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: acrobacias"
+          "Habilidad desatada: acrobacias"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21503,10 +21545,15 @@
         {
           "form": "Aumento audaz: acrobacias",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: acrobacias",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21525,7 +21572,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: alquimia",
+        "preferred": "Habilidad desatada: alquimia",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21536,7 +21583,7 @@
           "Wild Fortify Alchemy Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: alquimia"
+          "Habilidad desatada: alquimia"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21545,10 +21592,15 @@
         {
           "form": "Aumento audaz: alquimia",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: alquimia",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21567,7 +21619,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: alteración",
+        "preferred": "Habilidad desatada: alteración",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21578,7 +21630,7 @@
           "Wild Fortify Alteration Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: alteración"
+          "Habilidad desatada: alteración"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21587,10 +21639,15 @@
         {
           "form": "Aumento audaz: alteración",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: alteración",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21609,7 +21666,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: armero",
+        "preferred": "Habilidad desatada: armero",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21620,7 +21677,7 @@
           "Wild Fortify Armorer Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: armero"
+          "Habilidad desatada: armero"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21629,10 +21686,15 @@
         {
           "form": "Aumento audaz: armero",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: armero",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21651,7 +21713,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: atletismo",
+        "preferred": "Habilidad desatada: atletismo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21662,7 +21724,7 @@
           "Wild Fortify Athletics Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: atletismo"
+          "Habilidad desatada: atletismo"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21671,10 +21733,15 @@
         {
           "form": "Aumento audaz: atletismo",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: atletismo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21693,7 +21760,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: hacha",
+        "preferred": "Habilidad desatada: hacha",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21704,7 +21771,7 @@
           "Wild Fortify Axe Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: hacha"
+          "Habilidad desatada: hacha"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21713,10 +21780,15 @@
         {
           "form": "Aumento audaz: hacha",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: hacha",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21735,7 +21807,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: bloqueo",
+        "preferred": "Habilidad desatada: bloqueo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21746,7 +21818,7 @@
           "Wild Fortify Block Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: bloqueo"
+          "Habilidad desatada: bloqueo"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21755,10 +21827,15 @@
         {
           "form": "Aumento audaz: bloqueo",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: bloqueo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21777,7 +21854,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: arma contundente",
+        "preferred": "Habilidad desatada: arma contundente",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21788,7 +21865,7 @@
           "Wild Fortify Blunt Weapon Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: arma contundente"
+          "Habilidad desatada: arma contundente"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21797,10 +21874,15 @@
         {
           "form": "Aumento audaz: arma contundente",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: arma contundente",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21819,7 +21901,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: conjuración",
+        "preferred": "Habilidad desatada: conjuración",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21830,7 +21912,7 @@
           "Wild Fortify Conjuration Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: conjuración"
+          "Habilidad desatada: conjuración"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21839,10 +21921,15 @@
         {
           "form": "Aumento audaz: conjuración",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: conjuración",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21861,7 +21948,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: destrucción",
+        "preferred": "Habilidad desatada: destrucción",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21872,7 +21959,7 @@
           "Wild Fortify Destruction Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: destrucción"
+          "Habilidad desatada: destrucción"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21881,10 +21968,15 @@
         {
           "form": "Aumento audaz: destrucción",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: destrucción",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21903,7 +21995,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: encantamiento",
+        "preferred": "Habilidad desatada: encantamiento",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21914,7 +22006,7 @@
           "Wild Fortify Enchant Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: encantamiento"
+          "Habilidad desatada: encantamiento"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21923,10 +22015,15 @@
         {
           "form": "Aumento audaz: encantamiento",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: encantamiento",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21945,7 +22042,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: cuerpo a cuerpo",
+        "preferred": "Habilidad desatada: cuerpo a cuerpo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21956,7 +22053,7 @@
           "Wild Fortify Hand to Hand Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: cuerpo a cuerpo"
+          "Habilidad desatada: cuerpo a cuerpo"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -21965,10 +22062,15 @@
         {
           "form": "Aumento audaz: cuerpo a cuerpo",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: cuerpo a cuerpo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -21987,7 +22089,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: armadura pesada",
+        "preferred": "Habilidad desatada: armadura pesada",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21998,7 +22100,7 @@
           "Wild Fortify Heavy Armor Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: armadura pesada"
+          "Habilidad desatada: armadura pesada"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22007,10 +22109,15 @@
         {
           "form": "Aumento audaz: armadura pesada",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: armadura pesada",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22029,7 +22136,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: armadura ligera",
+        "preferred": "Habilidad desatada: armadura ligera",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22040,7 +22147,7 @@
           "Wild Fortify Light Armor Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: armadura ligera"
+          "Habilidad desatada: armadura ligera"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22049,10 +22156,15 @@
         {
           "form": "Aumento audaz: armadura ligera",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: armadura ligera",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22071,7 +22183,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: espada larga",
+        "preferred": "Habilidad desatada: espada larga",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22082,7 +22194,7 @@
           "Wild Fortify Long Blade Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: espada larga"
+          "Habilidad desatada: espada larga"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22091,10 +22203,15 @@
         {
           "form": "Aumento audaz: espada larga",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: espada larga",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22113,7 +22230,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: tirador",
+        "preferred": "Habilidad desatada: tirador",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22124,7 +22241,7 @@
           "Wild Fortify Marksman Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: tirador"
+          "Habilidad desatada: tirador"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22133,10 +22250,15 @@
         {
           "form": "Aumento audaz: tirador",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: tirador",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22155,7 +22277,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: armadura media",
+        "preferred": "Habilidad desatada: armadura media",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22166,7 +22288,7 @@
           "Wild Fortify Medium Armor Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: armadura media"
+          "Habilidad desatada: armadura media"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22175,10 +22297,15 @@
         {
           "form": "Aumento audaz: armadura media",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: armadura media",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22197,7 +22324,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: mercantil",
+        "preferred": "Habilidad desatada: mercantil",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22208,7 +22335,7 @@
           "Wild Fortify Mercantile Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: mercantil"
+          "Habilidad desatada: mercantil"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22217,10 +22344,15 @@
         {
           "form": "Aumento audaz: hab. mercantil",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: mercantil",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22239,7 +22371,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: misticismo",
+        "preferred": "Habilidad desatada: misticismo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22250,7 +22382,7 @@
           "Wild Fortify Mysticism Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: misticismo"
+          "Habilidad desatada: misticismo"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22259,10 +22391,15 @@
         {
           "form": "Aumento audaz: misticismo",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: misticismo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22281,7 +22418,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: restauración",
+        "preferred": "Habilidad desatada: restauración",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22292,7 +22429,7 @@
           "Wild Fortify Restoration Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: restauración"
+          "Habilidad desatada: restauración"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22301,10 +22438,15 @@
         {
           "form": "Aumento audaz: restauración",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: restauración",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22323,7 +22465,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: seguridad",
+        "preferred": "Habilidad desatada: seguridad",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22334,7 +22476,7 @@
           "Wild Fortify Security Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: seguridad"
+          "Habilidad desatada: seguridad"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22343,10 +22485,15 @@
         {
           "form": "Aumento audaz: seguridad",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: seguridad",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22365,7 +22512,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: espada corta",
+        "preferred": "Habilidad desatada: espada corta",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22376,7 +22523,7 @@
           "Wild Fortify Short Blade Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: espada corta"
+          "Habilidad desatada: espada corta"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22385,10 +22532,15 @@
         {
           "form": "Aumento audaz: espada corta",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: espada corta",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22407,7 +22559,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: ocultación",
+        "preferred": "Habilidad desatada: ocultación",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22418,7 +22570,7 @@
           "Wild Fortify Sneak Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: ocultación"
+          "Habilidad desatada: ocultación"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22427,10 +22579,15 @@
         {
           "form": "Aumento audaz: ocultación",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: ocultación",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22449,7 +22606,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: lanza",
+        "preferred": "Habilidad desatada: lanza",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22460,7 +22617,7 @@
           "Wild Fortify Spear Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: lanza"
+          "Habilidad desatada: lanza"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22469,10 +22626,15 @@
         {
           "form": "Aumento audaz: lanza",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: lanza",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22491,7 +22653,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: dialogar",
+        "preferred": "Habilidad desatada: dialogar",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22502,7 +22664,7 @@
           "Wild Fortify Speechcraft Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: dialogar"
+          "Habilidad desatada: dialogar"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22511,10 +22673,15 @@
         {
           "form": "Aumento audaz: dialogar",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: dialogar",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -22533,7 +22700,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hab. desatada: desprotegido",
+        "preferred": "Habilidad desatada: desprotegido",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -22544,7 +22711,7 @@
           "Wild Fortify Unarmored Skill"
         ],
         "forward_spanish_forms": [
-          "Hab. desatada: desprotegido"
+          "Habilidad desatada: desprotegido"
         ]
       },
       "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does.",
@@ -22553,10 +22720,15 @@
         {
           "form": "Aumento audaz: desprotegido",
           "reason": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does."
+        },
+        {
+          "form": "Hab. desatada: desprotegido",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        152
+        152,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -24894,7 +25066,7 @@
         "sense": "Npc name."
       },
       "spanish": {
-        "preferred": "Castigador de Hermandad Oscura",
+        "preferred": "Castigador de la Hermandad Oscura",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -24905,7 +25077,7 @@
           "Dark Brotherhood Punisher"
         ],
         "forward_spanish_forms": [
-          "Castigador de Hermandad Oscura"
+          "Castigador de la Hermandad Oscura"
         ]
       },
       "rationale": "family shape of the other four ranks; the article drops to fit 31 characters, no abbreviation",
@@ -24914,10 +25086,15 @@
         {
           "form": "Castigador: Hermandad Oscura",
           "reason": "family shape of the other four ranks; the article drops to fit 31 characters, no abbreviation"
+        },
+        {
+          "form": "Castigador de Hermandad Oscura",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        155
+        155,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -28391,7 +28568,7 @@
         "sense": "Weapon name."
       },
       "spanish": {
-        "preferred": "Hacha. batalla plata berserker",
+        "preferred": "Hacha de batalla de plata berserker",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -28402,7 +28579,7 @@
           "Berserker Silver Battleaxe"
         ],
         "forward_spanish_forms": [
-          "Hacha. batalla plata berserker"
+          "Hacha de batalla de plata berserker"
         ]
       },
       "rationale": "Collided with 'Berserker Silver Axe', which has the same Spanish name (rule 8). 'Hacha. batalla' is the corpus abbreviation for a long battle-axe name ('Hacha. batalla nordica de plata'); the preposition drops under DECISIONS 25 (30 chars).",
@@ -28411,10 +28588,15 @@
         {
           "form": "Hacha de plata berserker",
           "reason": "Collided with 'Berserker Silver Axe', which has the same Spanish name (rule 8). 'Hacha. batalla' is the corpus abbreviation for a long battle-axe name ('Hacha. batalla nordica de plata'); the preposition drops under DECISIONS 25 (30 chars)."
+        },
+        {
+          "form": "Hacha. batalla plata berserker",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -29444,7 +29626,7 @@
         "sense": "Weapon name."
       },
       "spanish": {
-        "preferred": "Lanza del Prínc. de las Nieves",
+        "preferred": "Lanza del Príncipe de las Nieves",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -29455,7 +29637,7 @@
           "Spear of the Snow Prince"
         ],
         "forward_spanish_forms": [
-          "Lanza del Prínc. de las Nieves"
+          "Lanza del Príncipe de las Nieves"
         ],
         "names_only": {
           "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
@@ -29467,10 +29649,15 @@
         {
           "form": "Lanza del príncipe de la nieve",
           "reason": "The book bk_snowprince and every dialogue line say 'Príncipe de las Nieves' (capitalized epithet); the unabbreviated form is 32 characters, so it takes the abbreviation the book title itself uses ('Caída del Prínc. de las Nieves')."
+        },
+        {
+          "form": "Lanza del Prínc. de las Nieves",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -29725,7 +29912,7 @@
         "sense": "Weapon name."
       },
       "spanish": {
-        "preferred": "Cuchillo arrojadizo tiro firme",
+        "preferred": "Cuchillo arrojadizo de tiro firme",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -29736,7 +29923,7 @@
           "Throwing Knife of Sureflight"
         ],
         "forward_spanish_forms": [
-          "Cuchillo arrojadizo tiro firme"
+          "Cuchillo arrojadizo de tiro firme"
         ]
       },
       "rationale": "'mejorado' drops the enchantment name entirely. Sureflight is 'Tiro firme' (DECISIONS 152), and the sibling row 'Shortbow of Sanguine Sureflight' already reads 'Arco corto tiro firme sanguíneo'.",
@@ -29745,10 +29932,15 @@
         {
           "form": "Cuchillo arrojadizo mejorado",
           "reason": "'mejorado' drops the enchantment name entirely. Sureflight is 'Tiro firme' (DECISIONS 152), and the sibling row 'Shortbow of Sanguine Sureflight' already reads 'Arco corto tiro firme sanguíneo'."
+        },
+        {
+          "form": "Cuchillo arrojadizo tiro firme",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -30565,7 +30757,7 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Amuleto desesperación de sangre",
+        "preferred": "Amuleto de desesperación de sangre",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -30576,7 +30768,7 @@
           "Blood Despair Amulet"
         ],
         "forward_spanish_forms": [
-          "Amuleto desesperación de sangre"
+          "Amuleto de desesperación de sangre"
         ]
       },
       "rationale": "The mangled 'd' is a truncation artifact. Follows the spell 'Blood Despair' = 'Desesperacion de sangre'; the first preposition drops under DECISIONS 25 to fit 31. The Red Despair amulet should take the same shape.",
@@ -30585,10 +30777,15 @@
         {
           "form": "Amuleto desesperación d sangre",
           "reason": "The mangled 'd' is a truncation artifact. Follows the spell 'Blood Despair' = 'Desesperacion de sangre'; the first preposition drops under DECISIONS 25 to fit 31. The Red Despair amulet should take the same shape."
+        },
+        {
+          "form": "Amuleto desesperación de sangre",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -30649,7 +30846,7 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Amuleto desesperación carmesí",
+        "preferred": "Amuleto de desesperación carmesí",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -30660,7 +30857,7 @@
           "Crimson Despair Amulet"
         ],
         "forward_spanish_forms": [
-          "Amuleto desesperación carmesí"
+          "Amuleto de desesperación carmesí"
         ]
       },
       "rationale": "Mangled 'd'. Follows the spell 'Crimson Despair' = 'Desesperacion carmesi', with the same dropped preposition as the Blood Despair amulet.",
@@ -30669,10 +30866,15 @@
         {
           "form": "Amuleto d desesperación carmesí",
           "reason": "Mangled 'd'. Follows the spell 'Crimson Despair' = 'Desesperacion carmesi', with the same dropped preposition as the Blood Despair amulet."
+        },
+        {
+          "form": "Amuleto desesperación carmesí",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -32497,7 +32699,7 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Cinto de arm. media sanguínea",
+        "preferred": "Cinto de armadura media sanguínea",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -32508,11 +32710,8 @@
           "Belt of Sanguine Balanced Armor"
         ],
         "forward_spanish_forms": [
-          "Cinto de arm. media sanguínea"
-        ],
-        "names_only": {
-          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
-        }
+          "Cinto de armadura media sanguínea"
+        ]
       },
       "rationale": "The spell Sanguine Balanced Armor is 'Armadura media sanguínea'; 'equilibr.' is an invented abbreviation that disagrees with it.",
       "provenance": "documented",
@@ -32520,10 +32719,15 @@
         {
           "form": "Cinto arm. equilibr. sanguínea",
           "reason": "The spell Sanguine Balanced Armor is 'Armadura media sanguínea'; 'equilibr.' is an invented abbreviation that disagrees with it."
+        },
+        {
+          "form": "Cinto de arm. media sanguínea",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -32710,7 +32914,7 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Cinto de artes marc. sanguíneas",
+        "preferred": "Cinto de artes marciales sanguíneas",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -32721,11 +32925,8 @@
           "Belt of Sanguine Martial Craft"
         ],
         "forward_spanish_forms": [
-          "Cinto de artes marc. sanguíneas"
-        ],
-        "names_only": {
-          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
-        }
+          "Cinto de artes marciales sanguíneas"
+        ]
       },
       "rationale": "The preposition fits in 31; the spell is 'Artes marciales sanguíneas'.",
       "provenance": "documented",
@@ -32733,10 +32934,15 @@
         {
           "form": "Cinto artes marc. sanguíneas",
           "reason": "The preposition fits in 31; the spell is 'Artes marciales sanguíneas'."
+        },
+        {
+          "form": "Cinto de artes marc. sanguíneas",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33472,7 +33678,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Brazal izq. de tela puño córneo",
+        "preferred": "Brazal izq. de tela del puño córneo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33483,7 +33689,7 @@
           "Left Cloth Horny Fist Bracer"
         ],
         "forward_spanish_forms": [
-          "Brazal izq. de tela puño córneo"
+          "Brazal izq. de tela del puño córneo"
         ]
       },
       "rationale": "Horny is of horn, not of bone; the spell family already says 'Puno corneo' (assured/masterful/surpassing/sanguine horny fist, DECISIONS 152) and three dialogue lines quote 'puno corneo sanguineo'. The other ten 'puno oseo' armor rows need the same sweep.",
@@ -33492,10 +33698,15 @@
         {
           "form": "Brazal izq. de tela puño óseo",
           "reason": "Horny is of horn, not of bone; the spell family already says 'Puno corneo' (assured/masterful/surpassing/sanguine horny fist, DECISIONS 152) and three dialogue lines quote 'puno corneo sanguineo'. The other ten 'puno oseo' armor rows need the same sweep."
+        },
+        {
+          "form": "Brazal izq. de tela puño córneo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33514,7 +33725,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Brazal der. de tela puño córneo",
+        "preferred": "Brazal der. de tela del puño córneo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33525,7 +33736,7 @@
           "Right Cloth Horny Fist Bracer"
         ],
         "forward_spanish_forms": [
-          "Brazal der. de tela puño córneo"
+          "Brazal der. de tela del puño córneo"
         ]
       },
       "rationale": "Same family fix as the left bracer.",
@@ -33534,10 +33745,15 @@
         {
           "form": "Brazal der. de tela puño óseo",
           "reason": "Same family fix as the left bracer."
+        },
+        {
+          "form": "Brazal der. de tela puño córneo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33598,7 +33814,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Guant. izq. de Hermandad Oscura",
+        "preferred": "Guantelete izq. de la Hermandad Oscura",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33609,7 +33825,7 @@
           "Dark Brotherhood Left Gauntlet"
         ],
         "forward_spanish_forms": [
-          "Guant. izq. de Hermandad Oscura"
+          "Guantelete izq. de la Hermandad Oscura"
         ]
       },
       "rationale": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DECISIONS 25 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DECISIONS 155(4)). 31 chars.",
@@ -33618,10 +33834,15 @@
         {
           "form": "Guantelete izq Hermandad Oscura",
           "reason": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DECISIONS 25 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DECISIONS 155(4)). 31 chars."
+        },
+        {
+          "form": "Guant. izq. de Hermandad Oscura",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33640,7 +33861,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Hombrera izq. Hermandad Oscura",
+        "preferred": "Hombrera izq. de la Hermandad Oscura",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33651,7 +33872,7 @@
           "Dark Brotherhood Left Pauldron"
         ],
         "forward_spanish_forms": [
-          "Hombrera izq. Hermandad Oscura"
+          "Hombrera izq. de la Hermandad Oscura"
         ]
       },
       "rationale": "The invented colon is the spell-label calque the brief names (cf. DECISIONS 154(2)); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars).",
@@ -33660,10 +33881,15 @@
         {
           "form": "Hombrera izq: Hermandad Oscura",
           "reason": "The invented colon is the spell-label calque the brief names (cf. DECISIONS 154(2)); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars)."
+        },
+        {
+          "form": "Hombrera izq. Hermandad Oscura",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33682,7 +33908,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Guant. der. de Hermandad Oscura",
+        "preferred": "Guantelete der. de la Hermandad Oscura",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33693,7 +33919,7 @@
           "Dark Brotherhood Right Gauntlet"
         ],
         "forward_spanish_forms": [
-          "Guant. der. de Hermandad Oscura"
+          "Guantelete der. de la Hermandad Oscura"
         ]
       },
       "rationale": "Same fix as the left gauntlet.",
@@ -33702,10 +33928,15 @@
         {
           "form": "Guantelete der Hermandad Oscura",
           "reason": "Same fix as the left gauntlet."
+        },
+        {
+          "form": "Guant. der. de Hermandad Oscura",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33724,7 +33955,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Hombrera der. Hermandad Oscura",
+        "preferred": "Hombrera der. de la Hermandad Oscura",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33735,7 +33966,7 @@
           "Dark Brotherhood Right Pauldron"
         ],
         "forward_spanish_forms": [
-          "Hombrera der. Hermandad Oscura"
+          "Hombrera der. de la Hermandad Oscura"
         ]
       },
       "rationale": "Same fix as the left pauldron.",
@@ -33744,10 +33975,15 @@
         {
           "form": "Hombrera der: Hermandad Oscura",
           "reason": "Same fix as the left pauldron."
+        },
+        {
+          "form": "Hombrera der. Hermandad Oscura",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -33892,7 +34128,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Casco cangrejo topo diabólico",
+        "preferred": "Casco de cangrejo topo diabólico",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -33903,7 +34139,7 @@
           "Devil Mole Crab Helm"
         ],
         "forward_spanish_forms": [
-          "Casco cangrejo topo diabólico"
+          "Casco de cangrejo topo diabólico"
         ]
       },
       "rationale": "Mole crab is 'cangrejo topo'; the dropped preposition is kept as it was, to stay within 31 (29 chars).",
@@ -33912,10 +34148,15 @@
         {
           "form": "Casco cangrejo lunar diabólico",
           "reason": "Mole crab is 'cangrejo topo'; the dropped preposition is kept as it was, to stay within 31 (29 chars)."
+        },
+        {
+          "form": "Casco cangrejo topo diabólico",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -34442,7 +34683,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Casco adepto del polvo Telvanni",
+        "preferred": "Casco de adepto del polvo Telvanni",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -34453,7 +34694,7 @@
           "Telvanni Dust Adept Helm"
         ],
         "forward_spanish_forms": [
-          "Casco adepto del polvo Telvanni"
+          "Casco de adepto del polvo Telvanni"
         ]
       },
       "rationale": "Dust is polvo, not lodo (mud). 31 characters with the leading preposition dropped rather than abbreviated (DECISIONS 25), as its sibling 'Casco cangrejo lunar diabólico' already does.",
@@ -34462,10 +34703,15 @@
         {
           "form": "Casco d adepto d lodo Telvanni",
           "reason": "Dust is polvo, not lodo (mud). 31 characters with the leading preposition dropped rather than abbreviated (DECISIONS 25), as its sibling 'Casco cangrejo lunar diabólico' already does."
+        },
+        {
+          "form": "Casco adepto del polvo Telvanni",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -34946,7 +35192,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. intervención de Almsivi",
+        "preferred": "Pergamino de intervención de Almsivi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -34957,11 +35203,8 @@
           "Scroll of Almsivi Intervention"
         ],
         "forward_spanish_forms": [
-          "Perg. intervención de Almsivi"
-        ],
-        "names_only": {
-          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
-        }
+          "Pergamino de intervención de Almsivi"
+        ]
       },
       "rationale": "Spell 'Almsivi Intervention' = 'Intervención de Almsivi' (DECISIONS 152); both prepositions restored, 'Perg.' rung so the two Interventions share one shape.",
       "provenance": "documented",
@@ -34969,10 +35212,15 @@
         {
           "form": "Pergamino intervención Almsivi",
           "reason": "Spell 'Almsivi Intervention' = 'Intervención de Almsivi' (DECISIONS 152); both prepositions restored, 'Perg.' rung so the two Interventions share one shape."
+        },
+        {
+          "form": "Perg. intervención de Almsivi",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -34991,7 +35239,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. distorsión de Alvusia",
+        "preferred": "Pergamino de distorsión de Alvusia",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35002,7 +35250,7 @@
           "Scroll of Alvusia's Warping"
         ],
         "forward_spanish_forms": [
-          "Perg. distorsión de Alvusia"
+          "Pergamino de distorsión de Alvusia"
         ]
       },
       "rationale": "Effect is Dispel 100-200 on touch: a warping of magic, not a collapse; 'colapso' was the wrong word for warp.",
@@ -35011,10 +35259,15 @@
         {
           "form": "Pergamino de colapso de Alvusia",
           "reason": "Effect is Dispel 100-200 on touch: a warping of magic, not a collapse; 'colapso' was the wrong word for warp."
+        },
+        {
+          "form": "Perg. distorsión de Alvusia",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35033,7 +35286,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: muerte negra",
+        "preferred": "Pergamino de muerte negra",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35044,19 +35297,20 @@
           "Scroll of Black Death"
         ],
         "forward_spanish_forms": [
-          "Pergamino: muerte negra"
+          "Pergamino de muerte negra"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de muerte negra",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: muerte negra",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35075,7 +35329,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: desesperación negra",
+        "preferred": "Pergamino de desesperación negra",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35086,7 +35340,7 @@
           "Scroll of Black Despair"
         ],
         "forward_spanish_forms": [
-          "Pergamino: desesperación negra"
+          "Pergamino de desesperación negra"
         ]
       },
       "rationale": "'d' for 'de' is not an abbreviation (DECISIONS 25/156); the colon shape is what the longest member of the 21-row colour rung needs.",
@@ -35095,10 +35349,15 @@
         {
           "form": "Pergamino d desesperación negra",
           "reason": "'d' for 'de' is not an abbreviation (DECISIONS 25/156); the colon shape is what the longest member of the 21-row colour rung needs."
+        },
+        {
+          "form": "Pergamino: desesperación negra",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35117,7 +35376,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: destino negro",
+        "preferred": "Pergamino de destino negro",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35128,7 +35387,7 @@
           "Scroll of Black Fate"
         ],
         "forward_spanish_forms": [
-          "Pergamino: destino negro"
+          "Pergamino de destino negro"
         ]
       },
       "rationale": "Noun first, colour after, as the spell 'Red Despair' = 'Desesperación roja'.",
@@ -35137,10 +35396,15 @@
         {
           "form": "Pergamino del negro destino",
           "reason": "Noun first, colour after, as the spell 'Red Despair' = 'Desesperación roja'."
+        },
+        {
+          "form": "Pergamino: destino negro",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35159,7 +35423,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: mente negra",
+        "preferred": "Pergamino de mente negra",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35170,19 +35434,20 @@
           "Scroll of Black Mind"
         ],
         "forward_spanish_forms": [
-          "Pergamino: mente negra"
+          "Pergamino de mente negra"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de mente negra",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: mente negra",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35201,7 +35466,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: desdén negro",
+        "preferred": "Pergamino de desdén negro",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35212,7 +35477,7 @@
           "Scroll of Black Scorn"
         ],
         "forward_spanish_forms": [
-          "Pergamino: desdén negro"
+          "Pergamino de desdén negro"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
@@ -35221,10 +35486,15 @@
         {
           "form": "Pergamino del negro desdén",
           "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+        },
+        {
+          "form": "Pergamino: desdén negro",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35243,7 +35513,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: pereza negra",
+        "preferred": "Pergamino de pereza negra",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35254,19 +35524,20 @@
           "Scroll of Black Sloth"
         ],
         "forward_spanish_forms": [
-          "Pergamino: pereza negra"
+          "Pergamino de pereza negra"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de pereza negra",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: pereza negra",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35285,7 +35556,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: debilidad negra",
+        "preferred": "Pergamino de debilidad negra",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35296,19 +35567,20 @@
           "Scroll of Black Weakness"
         ],
         "forward_spanish_forms": [
-          "Pergamino: debilidad negra"
+          "Pergamino de debilidad negra"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de debilidad negra",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: debilidad negra",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35327,7 +35599,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. restauración corporal",
+        "preferred": "Pergamino de restauración corporal",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35338,7 +35610,7 @@
           "Scroll of Bodily Restoration"
         ],
         "forward_spanish_forms": [
-          "Perg. restauración corporal"
+          "Pergamino de restauración corporal"
         ]
       },
       "rationale": "'Perg.:' doubled the punctuation; restores all eight attributes.",
@@ -35347,10 +35619,15 @@
         {
           "form": "Perg.: restauración corporal",
           "reason": "'Perg.:' doubled the punctuation; restores all eight attributes."
+        },
+        {
+          "form": "Perg. restauración corporal",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35369,7 +35646,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. ojos esquivos de Breva",
+        "preferred": "Pergamino de ojos esquivos de Breva",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35380,7 +35657,7 @@
           "Scroll of Breva's Averted Eyes"
         ],
         "forward_spanish_forms": [
-          "Perg. ojos esquivos de Breva"
+          "Pergamino de ojos esquivos de Breva"
         ]
       },
       "rationale": "Twin of the spell 'Brevusa's Averted Eyes' = 'Ojos esquivos de Brevusa' (DECISIONS 152); effect Invisibility.",
@@ -35389,10 +35666,15 @@
         {
           "form": "Pergamino ojos turbios de Breva",
           "reason": "Twin of the spell 'Brevusa's Averted Eyes' = 'Ojos esquivos de Brevusa' (DECISIONS 152); effect Invisibility."
+        },
+        {
+          "form": "Perg. ojos esquivos de Breva",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35411,7 +35693,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. burbuja etérea de Daynar",
+        "preferred": "Pergamino de burbuja etérea de Daynar",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35422,7 +35704,7 @@
           "Scroll of Daynar's Airy Bubble"
         ],
         "forward_spanish_forms": [
-          "Perg. burbuja etérea de Daynar"
+          "Pergamino de burbuja etérea de Daynar"
         ]
       },
       "rationale": "Spanish order noun+adjective (rule 3); effect Water Breathing 240s.",
@@ -35431,10 +35713,15 @@
         {
           "form": "Perg. etérea burbuja de Daynar",
           "reason": "Spanish order noun+adjective (rule 3); effect Water Breathing 240s."
+        },
+        {
+          "form": "Perg. burbuja etérea de Daynar",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35453,7 +35740,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. ojo magistral de Dedres",
+        "preferred": "Pergamino de ojo magistral de Dedres",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35464,7 +35751,7 @@
           "Scroll of Dedres' Masterful Eye"
         ],
         "forward_spanish_forms": [
-          "Perg. ojo magistral de Dedres"
+          "Pergamino de ojo magistral de Dedres"
         ]
       },
       "rationale": "Masterful is 'magistral' (DECISIONS 152(2)); the 'd' for 'de' is not an abbreviation.",
@@ -35473,10 +35760,15 @@
         {
           "form": "Pergamino: ojo experto d Dedres",
           "reason": "Masterful is 'magistral' (DECISIONS 152(2)); the 'd' for 'de' is not an abbreviation."
+        },
+        {
+          "form": "Perg. ojo magistral de Dedres",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35495,7 +35787,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. intervención divina",
+        "preferred": "Pergamino de intervención divina",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35506,11 +35798,8 @@
           "Scroll of Divine Intervention"
         ],
         "forward_spanish_forms": [
-          "Perg. intervención divina"
-        ],
-        "names_only": {
-          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
-        }
+          "Pergamino de intervención divina"
+        ]
       },
       "rationale": "Spell 'Divine Intervention' = 'Intervención divina'; shares the Almsivi scroll's shape.",
       "provenance": "documented",
@@ -35518,10 +35807,15 @@
         {
           "form": "Pergamino: intervención divina",
           "reason": "Spell 'Divine Intervention' = 'Intervención divina'; shares the Almsivi scroll's shape."
+        },
+        {
+          "form": "Perg. intervención divina",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35540,7 +35834,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. pudrealmas de Drathis",
+        "preferred": "Pergamino de pudrealmas de Drathis",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35551,7 +35845,7 @@
           "Scroll of Drathis' Soulrot"
         ],
         "forward_spanish_forms": [
-          "Perg. pudrealmas de Drathis"
+          "Pergamino de pudrealmas de Drathis"
         ]
       },
       "rationale": "Coinage on the DECISIONS 152 model 'Pudrehuesos' (Bonerot); effects paralyze+poison+damage Endurance/Willpower. 'Pergam.' was not a sanctioned rung.",
@@ -35560,10 +35854,15 @@
         {
           "form": "Pergam. alma podrida de Drathis",
           "reason": "Coinage on the DECISIONS 152 model 'Pudrehuesos' (Bonerot); effects paralyze+poison+damage Endurance/Willpower. 'Pergam.' was not a sanctioned rung."
+        },
+        {
+          "form": "Perg. pudrealmas de Drathis",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35582,7 +35881,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. huésped invernal Drathis",
+        "preferred": "Pergamino: huésped invernal de Drathis",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35593,7 +35892,7 @@
           "Scroll of Drathis' Winter Guest"
         ],
         "forward_spanish_forms": [
-          "Perg. huésped invernal Drathis"
+          "Pergamino: huésped invernal de Drathis"
         ]
       },
       "rationale": "FLAG: full form 'Pergamino del huésped invernal de Drathis' is 41 and even 'Perg. huésped invernal de Drathis' is 34, so the possessive 'de' is dropped under DECISIONS 25; owner may prefer losing 'invernal' instead.",
@@ -35602,10 +35901,15 @@
         {
           "form": "Per. huésped invernal d Drathis",
           "reason": "FLAG: full form 'Pergamino del huésped invernal de Drathis' is 41 and even 'Perg. huésped invernal de Drathis' is 34, so the possessive 'de' is dropped under DECISIONS 25; owner may prefer losing 'invernal' instead."
+        },
+        {
+          "form": "Perg. huésped invernal Drathis",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35624,7 +35928,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. rompecerrojos de Ekash",
+        "preferred": "Pergamino de rompecerrojos de Ekash",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35635,7 +35939,7 @@
           "Scroll of Ekash's Lock Splitter"
         ],
         "forward_spanish_forms": [
-          "Perg. rompecerrojos de Ekash"
+          "Pergamino de rompecerrojos de Ekash"
         ]
       },
       "rationale": "Verb+noun coinage like 'Trabapuertas' / 'Rompehechizos' (DECISIONS 152); effect Open 100. Full title: Pergamino del rompecerrojos de Ekash.",
@@ -35644,10 +35948,15 @@
         {
           "form": "Pergam. Parte-Cerrojos de Ekash",
           "reason": "Verb+noun coinage like 'Trabapuertas' / 'Rompehechizos' (DECISIONS 152); effect Open 100. Full title: Pergamino del rompecerrojos de Ekash."
+        },
+        {
+          "form": "Perg. rompecerrojos de Ekash",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35666,7 +35975,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. explosión: fuego",
+        "preferred": "Pergamino de explosión: fuego",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35677,19 +35986,20 @@
           "Scroll of Elemental Burst:Fire"
         ],
         "forward_spanish_forms": [
-          "Perg. explosión: fuego"
+          "Pergamino de explosión: fuego"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-burst: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de explosión: fuego",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Perg. explosión: fuego",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35708,7 +36018,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. explosión: hielo",
+        "preferred": "Pergamino de explosión: hielo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35719,19 +36029,20 @@
           "Scroll of Elemental Burst:Frost"
         ],
         "forward_spanish_forms": [
-          "Perg. explosión: hielo"
+          "Pergamino de explosión: hielo"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-burst: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de explosión: hielo",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Perg. explosión: hielo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35750,7 +36061,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. explosión: electricidad",
+        "preferred": "Pergamino de explosión: electricidad",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35761,7 +36072,7 @@
           "Scroll of Elemental Burst:Shock"
         ],
         "forward_spanish_forms": [
-          "Perg. explosión: electricidad"
+          "Pergamino de explosión: electricidad"
         ]
       },
       "rationale": "Shock is 'electricidad' in the effect vocabulary (DECISIONS 152(3), 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31.",
@@ -35770,10 +36081,15 @@
         {
           "form": "Pergamino de explosión: rayos",
           "reason": "Shock is 'electricidad' in the effect vocabulary (DECISIONS 152(3), 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31."
+        },
+        {
+          "form": "Perg. explosión: electricidad",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35834,7 +36150,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. carne plomiza de Fader",
+        "preferred": "Pergamino de carne plomiza de Fader",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35845,7 +36161,7 @@
           "Scroll of Fader's Leaden Flesh"
         ],
         "forward_spanish_forms": [
-          "Perg. carne plomiza de Fader"
+          "Pergamino de carne plomiza de Fader"
         ]
       },
       "rationale": "Leaden = plomiza (effect Burden 0-50); 'd' for 'de' removed.",
@@ -35854,10 +36170,15 @@
         {
           "form": "Pergamino: carne pesada d Fader",
           "reason": "Leaden = plomiza (effect Burden 0-50); 'd' for 'de' removed."
+        },
+        {
+          "form": "Perg. carne plomiza de Fader",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35918,7 +36239,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: perdición ígnea",
+        "preferred": "Pergamino de perdición ígnea",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35929,7 +36250,7 @@
           "Scroll of Flamebane"
         ],
         "forward_spanish_forms": [
-          "Pergamino: perdición ígnea"
+          "Pergamino de perdición ígnea"
         ]
       },
       "rationale": "Effect is Weakness to Fire on touch, a curse, not a ward: bane = 'perdición' as in the spell 'Trespasser's Bane' = 'Perdición del intruso'.",
@@ -35938,10 +36259,15 @@
         {
           "form": "Pergamino del castigo abrasador",
           "reason": "Effect is Weakness to Fire on touch, a curse, not a ward: bane = 'perdición' as in the spell 'Trespasser's Bane' = 'Perdición del intruso'."
+        },
+        {
+          "form": "Pergamino: perdición ígnea",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -35960,7 +36286,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. protección: fuego",
+        "preferred": "Pergamino de protección: fuego",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -35971,7 +36297,7 @@
           "Scroll of Flameguard"
         ],
         "forward_spanish_forms": [
-          "Perg. protección: fuego"
+          "Pergamino de protección: fuego"
         ]
       },
       "rationale": "FLAG: spell 'Flameguard' = 'Protección contra el fuego' (DECISIONS 152), but 'Pergamino de protección contra el fuego' is 39 and Shockguard's spell name alone is 30, so the family compresses 'contra el X' to a colon.",
@@ -35980,10 +36306,15 @@
         {
           "form": "Pergamino: defensa de fuego ",
           "reason": "FLAG: spell 'Flameguard' = 'Protección contra el fuego' (DECISIONS 152), but 'Pergamino de protección contra el fuego' is 39 and Shockguard's spell name alone is 30, so the family compresses 'contra el X' to a colon."
+        },
+        {
+          "form": "Perg. protección: fuego",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36002,7 +36333,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: cebagemas de Fphyggi",
+        "preferred": "Pergamino de cebagemas de Fphyggi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36013,7 +36344,7 @@
           "Scroll of Fphyggi's Gem-Feeder"
         ],
         "forward_spanish_forms": [
-          "Pergamino: cebagemas de Fphyggi"
+          "Pergamino de cebagemas de Fphyggi"
         ]
       },
       "rationale": "Effect Soul Trap: the scroll feeds the soul gem (unlike The Mind Feeder, which feeds on minds); verb+noun coinage per DECISIONS 33.",
@@ -36022,10 +36353,15 @@
         {
           "form": "Perg. Alimenta-Gemas de Fphyggi",
           "reason": "Effect Soul Trap: the scroll feeds the soul gem (unlike The Mind Feeder, which feeds on minds); verb+noun coinage per DECISIONS 33."
+        },
+        {
+          "form": "Pergamino: cebagemas de Fphyggi",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36044,7 +36380,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: perdición gélida",
+        "preferred": "Pergamino de perdición gélida",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36055,7 +36391,7 @@
           "Scroll of Frostbane"
         ],
         "forward_spanish_forms": [
-          "Pergamino: perdición gélida"
+          "Pergamino de perdición gélida"
         ]
       },
       "rationale": "Effect Weakness to Frost on touch.",
@@ -36064,10 +36400,15 @@
         {
           "form": "Pergamino de castigo de hielo",
           "reason": "Effect Weakness to Frost on touch."
+        },
+        {
+          "form": "Pergamino: perdición gélida",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36086,7 +36427,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. protección: hielo",
+        "preferred": "Pergamino de protección: hielo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36097,7 +36438,7 @@
           "Scroll of Frostguard"
         ],
         "forward_spanish_forms": [
-          "Perg. protección: hielo"
+          "Pergamino de protección: hielo"
         ]
       },
       "rationale": "Spell 'Frostguard' = 'Protección contra el hielo'; family shape, see the Flameguard row.",
@@ -36106,10 +36447,15 @@
         {
           "form": "Pergamino: defensa de hielo",
           "reason": "Spell 'Frostguard' = 'Protección contra el hielo'; family shape, see the Flameguard row."
+        },
+        {
+          "form": "Perg. protección: hielo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36128,7 +36474,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. laberinto ocular Golnara",
+        "preferred": "Pergamino: laberinto ocular de Golnara",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36139,7 +36485,7 @@
           "Scroll of Golnara's Eye-Maze"
         ],
         "forward_spanish_forms": [
-          "Perg. laberinto ocular Golnara"
+          "Pergamino: laberinto ocular de Golnara"
         ]
       },
       "rationale": "FLAG: follows the spell 'Golanar's Eye-Maze' = 'Laberinto ocular de Golanar' (DECISIONS 152), but the full form is 33, so the possessive 'de' is dropped under DECISIONS 25; effect Chameleon 25-75.",
@@ -36148,10 +36494,15 @@
         {
           "form": "Per. ojo enmarañado de Golnara",
           "reason": "FLAG: follows the spell 'Golanar's Eye-Maze' = 'Laberinto ocular de Golanar' (DECISIONS 152), but the full form is 33, so the possessive 'de' is dropped under DECISIONS 25; effect Chameleon 25-75."
+        },
+        {
+          "form": "Perg. laberinto ocular Golnara",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36212,7 +36563,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: muerte gris",
+        "preferred": "Pergamino de muerte gris",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36223,19 +36574,20 @@
           "Scroll of Grey Death"
         ],
         "forward_spanish_forms": [
-          "Pergamino: muerte gris"
+          "Pergamino de muerte gris"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de muerte gris",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: muerte gris",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36254,7 +36606,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: destino gris",
+        "preferred": "Pergamino de destino gris",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36265,7 +36617,7 @@
           "Scroll of Grey Fate"
         ],
         "forward_spanish_forms": [
-          "Pergamino: destino gris"
+          "Pergamino de destino gris"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
@@ -36274,10 +36626,15 @@
         {
           "form": "Pergamino del destino gris",
           "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+        },
+        {
+          "form": "Pergamino: destino gris",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36296,7 +36653,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: mente gris",
+        "preferred": "Pergamino de mente gris",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36307,19 +36664,20 @@
           "Scroll of Grey Mind"
         ],
         "forward_spanish_forms": [
-          "Pergamino: mente gris"
+          "Pergamino de mente gris"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de mente gris",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: mente gris",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36338,7 +36696,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: desdén gris",
+        "preferred": "Pergamino de desdén gris",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36349,7 +36707,7 @@
           "Scroll of Grey Scorn"
         ],
         "forward_spanish_forms": [
-          "Pergamino: desdén gris"
+          "Pergamino de desdén gris"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
@@ -36358,10 +36716,15 @@
         {
           "form": "Pergamino del desdén gris",
           "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+        },
+        {
+          "form": "Pergamino: desdén gris",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36380,7 +36743,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: pereza gris",
+        "preferred": "Pergamino de pereza gris",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36391,19 +36754,20 @@
           "Scroll of Grey Sloth"
         ],
         "forward_spanish_forms": [
-          "Pergamino: pereza gris"
+          "Pergamino de pereza gris"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de pereza gris",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: pereza gris",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36422,7 +36786,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: escarmiento de Inas",
+        "preferred": "Pergamino de escarmiento de Inas",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36433,7 +36797,7 @@
           "Scroll of Inas' Chastening"
         ],
         "forward_spanish_forms": [
-          "Pergamino: escarmiento de Inas"
+          "Pergamino de escarmiento de Inas"
         ]
       },
       "rationale": "Effect is Shock Damage 35-60: a chastening is an escarmiento, not a verbal 'reprimenda'.",
@@ -36442,10 +36806,15 @@
         {
           "form": "Pergamino: reprimenda de Inas",
           "reason": "Effect is Shock Damage 35-60: a chastening is an escarmiento, not a verbal 'reprimenda'."
+        },
+        {
+          "form": "Pergamino: escarmiento de Inas",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36506,7 +36875,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. venganza de Lord Mhas",
+        "preferred": "Pergamino de venganza de Lord Mhas",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36517,7 +36886,7 @@
           "Scroll of Lord Mhas' Vengeance"
         ],
         "forward_spanish_forms": [
-          "Perg. venganza de Lord Mhas"
+          "Pergamino de venganza de Lord Mhas"
         ]
       },
       "rationale": "'Pergam.' is not a sanctioned rung; Lord keeps its capital before a name (DECISIONS 343). Full title: Pergamino de la venganza de Lord Mhas.",
@@ -36526,11 +36895,16 @@
         {
           "form": "Pergam. venganza de lord Mhas",
           "reason": "'Pergam.' is not a sanctioned rung; lord stays lower case before a name (DECISIONS 30). Full title: Pergamino de la venganza de lord Mhas."
+        },
+        {
+          "form": "Perg. venganza de Lord Mhas",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         157,
-        343
+        343,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36633,7 +37007,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. trabamandíbulas de Nerusi",
+        "preferred": "Pergamino de trabamandíbulas de Nerusi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36644,7 +37018,7 @@
           "Scroll of Nerusi's Lockjaw"
         ],
         "forward_spanish_forms": [
-          "Perg. trabamandíbulas de Nerusi"
+          "Pergamino de trabamandíbulas de Nerusi"
         ]
       },
       "rationale": "Effect is Silence 30s: the jaw is locked. Verb+noun coinage on the 'Trabapuertas' model (DECISIONS 152); 'tétano' is a real-world diagnosis, which 152(1) forbids.",
@@ -36653,10 +37027,15 @@
         {
           "form": "Pergamino: tétano de Nerusi",
           "reason": "Effect is Silence 30s: the jaw is locked. Verb+noun coinage on the 'Trabapuertas' model (DECISIONS 152); 'tétano' is a real-world diagnosis, which 152(1) forbids."
+        },
+        {
+          "form": "Perg. trabamandíbulas de Nerusi",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36675,7 +37054,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. desquiciamiento de Ondusi",
+        "preferred": "Pergamino de desquiciamiento de Ondusi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36686,7 +37065,7 @@
           "Scroll of Ondusi's Unhinging"
         ],
         "forward_spanish_forms": [
-          "Perg. desquiciamiento de Ondusi"
+          "Pergamino de desquiciamiento de Ondusi"
         ]
       },
       "rationale": "Effect Open 40-60; 'desquiciar' keeps both halves of the pun (taking a door off its hinges and unhinging a mind) that 'apertura' loses. Sits beside the spell 'Puerta abierta de Ondusi'.",
@@ -36695,10 +37074,15 @@
         {
           "form": "Pergamino: apertura de Ondusi",
           "reason": "Effect Open 40-60; 'desquiciar' keeps both halves of the pun (taking a door off its hinges and unhinging a mind) that 'apertura' loses. Sits beside the spell 'Puerta abierta de Ondusi'."
+        },
+        {
+          "form": "Perg. desquiciamiento de Ondusi",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36759,7 +37143,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. rompehechizos de Radrene",
+        "preferred": "Pergamino de rompehechizos de Radrene",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36770,7 +37154,7 @@
           "Scroll of Radrene'sSpellBreaker"
         ],
         "forward_spanish_forms": [
-          "Perg. rompehechizos de Radrene"
+          "Pergamino de rompehechizos de Radrene"
         ]
       },
       "rationale": "Effect Dispel on self; 'Rompehechizos' is the settled coinage (DECISIONS 152). 'Per.' and the capitalized hyphen compound are both out of rule.",
@@ -36779,10 +37163,15 @@
         {
           "form": "Per.Tritura-Hechizos de Radrene",
           "reason": "Effect Dispel on self; 'Rompehechizos' is the settled coinage (DECISIONS 152). 'Per.' and the capitalized hyphen compound are both out of rule."
+        },
+        {
+          "form": "Perg. rompehechizos de Radrene",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36801,7 +37190,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: muerte roja",
+        "preferred": "Pergamino de muerte roja",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36812,19 +37201,20 @@
           "Scroll of Red Death"
         ],
         "forward_spanish_forms": [
-          "Pergamino: muerte roja"
+          "Pergamino de muerte roja"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de muerte roja",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: muerte roja",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36843,7 +37233,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: destino rojo",
+        "preferred": "Pergamino de destino rojo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36854,19 +37244,20 @@
           "Scroll of Red Fate"
         ],
         "forward_spanish_forms": [
-          "Pergamino: destino rojo"
+          "Pergamino de destino rojo"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de destino rojo",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: destino rojo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36885,7 +37276,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: mente roja",
+        "preferred": "Pergamino de mente roja",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36896,19 +37287,20 @@
           "Scroll of Red Mind"
         ],
         "forward_spanish_forms": [
-          "Pergamino: mente roja"
+          "Pergamino de mente roja"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de mente roja",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: mente roja",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36927,7 +37319,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: desdén rojo",
+        "preferred": "Pergamino de desdén rojo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36938,19 +37330,20 @@
           "Scroll of Red Scorn"
         ],
         "forward_spanish_forms": [
-          "Pergamino: desdén rojo"
+          "Pergamino de desdén rojo"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de desdén rojo",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: desdén rojo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -36969,7 +37362,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: pereza roja",
+        "preferred": "Pergamino de pereza roja",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -36980,19 +37373,20 @@
           "Scroll of Red Sloth"
         ],
         "forward_spanish_forms": [
-          "Pergamino: pereza roja"
+          "Pergamino de pereza roja"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family scroll-black-grey-red: follows the kind or series shape ruled there.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Pergamino de pereza roja",
-          "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+          "form": "Pergamino: pereza roja",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37053,7 +37447,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. vivificación de Salen",
+        "preferred": "Pergamino de vivificación de Salen",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37064,7 +37458,7 @@
           "Scroll of Salen's Vivication"
         ],
         "forward_spanish_forms": [
-          "Perg. vivificación de Salen"
+          "Pergamino de vivificación de Salen"
         ]
       },
       "rationale": "Casing fix: the name 'salen' was lower case. Cures paralysis, poison and common disease.",
@@ -37073,10 +37467,15 @@
         {
           "form": "Pergamino vivificación de salen",
           "reason": "Casing fix: the name 'salen' was lower case. Cures paralysis, poison and common disease."
+        },
+        {
+          "form": "Perg. vivificación de Salen",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37137,7 +37536,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. amparo ígneo de Selis",
+        "preferred": "Pergamino de amparo ígneo de Selis",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37148,7 +37547,7 @@
           "Scroll of Selis' Fiery Ward"
         ],
         "forward_spanish_forms": [
-          "Perg. amparo ígneo de Selis"
+          "Pergamino de amparo ígneo de Selis"
         ]
       },
       "rationale": "Sense fix: 'fiery' is not 'fiera'. Ward = 'amparo' as in the spell 'Her Guard Against Terror' = 'Su amparo contra el terror'; effect Fire Shield.",
@@ -37157,10 +37556,15 @@
         {
           "form": "Perg. fiera defensa de Selis",
           "reason": "Sense fix: 'fiery' is not 'fiera'. Ward = 'amparo' as in the spell 'Her Guard Against Terror' = 'Su amparo contra el terror'; effect Fire Shield."
+        },
+        {
+          "form": "Perg. amparo ígneo de Selis",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37179,7 +37583,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: perdición eléctrica",
+        "preferred": "Pergamino de perdición eléctrica",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37190,7 +37594,7 @@
           "Scroll of Shockbane"
         ],
         "forward_spanish_forms": [
-          "Pergamino: perdición eléctrica"
+          "Pergamino de perdición eléctrica"
         ]
       },
       "rationale": "Effect Weakness to Shock on touch, a curse; the old name was the plain effect 'Descarga eléctrica', which is a different spell.",
@@ -37199,10 +37603,15 @@
         {
           "form": "Pergamino: descarga eléctrica",
           "reason": "Effect Weakness to Shock on touch, a curse; the old name was the plain effect 'Descarga eléctrica', which is a different spell."
+        },
+        {
+          "form": "Pergamino: perdición eléctrica",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37221,7 +37630,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. protección: electricidad",
+        "preferred": "Pergamino de protección: electricidad",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37232,7 +37641,7 @@
           "Scroll of Shockguard"
         ],
         "forward_spanish_forms": [
-          "Perg. protección: electricidad"
+          "Pergamino de protección: electricidad"
         ]
       },
       "rationale": "Spell 'Shockguard' = 'Protección contra electricidad' (30 characters by itself); a semicolon typo removed. See the Flameguard row.",
@@ -37241,10 +37650,15 @@
         {
           "form": "Pergamino; defensa eléctrica",
           "reason": "Spell 'Shockguard' = 'Protección contra electricidad' (30 characters by itself); a semicolon typo removed. See the Flameguard row."
+        },
+        {
+          "form": "Perg. protección: electricidad",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37305,7 +37719,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. invocar atronach de fuego",
+        "preferred": "Pergamino de invocar atronach de fuego",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37316,7 +37730,7 @@
           "Scroll of Summon Flame Atronach"
         ],
         "forward_spanish_forms": [
-          "Perg. invocar atronach de fuego"
+          "Pergamino de invocar atronach de fuego"
         ]
       },
       "rationale": "Spell = 'Invocar atronach de fuego' (DECISIONS 152); the verb is restored.",
@@ -37325,10 +37739,15 @@
         {
           "form": "Pergamino de atronach de fuego",
           "reason": "Spell = 'Invocar atronach de fuego' (DECISIONS 152); the verb is restored."
+        },
+        {
+          "form": "Perg. invocar atronach de fuego",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37347,7 +37766,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. invocar atronach de hielo",
+        "preferred": "Pergamino de invocar atronach de hielo",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37358,7 +37777,7 @@
           "Scroll of Summon Frost Atronach"
         ],
         "forward_spanish_forms": [
-          "Perg. invocar atronach de hielo"
+          "Pergamino de invocar atronach de hielo"
         ]
       },
       "rationale": "Spell = 'Invocar atronach de hielo'.",
@@ -37367,10 +37786,15 @@
         {
           "form": "Pergamino de atronach de hielo",
           "reason": "Spell = 'Invocar atronach de hielo'."
+        },
+        {
+          "form": "Perg. invocar atronach de hielo",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37389,7 +37813,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. invocar santo dorado",
+        "preferred": "Pergamino de invocar santo dorado",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37400,7 +37824,7 @@
           "Scroll of Summon Golden Saint"
         ],
         "forward_spanish_forms": [
-          "Perg. invocar santo dorado"
+          "Pergamino de invocar santo dorado"
         ]
       },
       "rationale": "Spell = 'Invocar santo dorado'.",
@@ -37409,10 +37833,15 @@
         {
           "form": "Pergamino de santo dorado",
           "reason": "Spell = 'Invocar santo dorado'."
+        },
+        {
+          "form": "Perg. invocar santo dorado",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37431,7 +37860,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. invocar esqueleto",
+        "preferred": "Pergamino de invocar esqueleto",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37442,7 +37871,7 @@
           "Scroll of Summon Skeleton"
         ],
         "forward_spanish_forms": [
-          "Perg. invocar esqueleto"
+          "Pergamino de invocar esqueleto"
         ]
       },
       "rationale": "'Invocar' is the effect vocabulary's verb (Invocar muerto viviente, Invocar atronach), not 'convocar'.",
@@ -37451,10 +37880,15 @@
         {
           "form": "Pergamino de convocar esqueleto",
           "reason": "'Invocar' is the effect vocabulary's verb (Invocar muerto viviente, Invocar atronach), not 'convocar'."
+        },
+        {
+          "form": "Perg. invocar esqueleto",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37473,7 +37907,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. del abrasador de Taldam",
+        "preferred": "Pergamino del abrasador de Taldam",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37484,7 +37918,7 @@
           "Scroll of Taldam's Scorcher"
         ],
         "forward_spanish_forms": [
-          "Perg. del abrasador de Taldam"
+          "Pergamino del abrasador de Taldam"
         ]
       },
       "rationale": "Sense fix: effect is Fire Damage 35-60 on touch, so a scorcher is the thing that scorches, not a hot day ('día abrasador').",
@@ -37493,10 +37927,15 @@
         {
           "form": "Perg. día abrasador de Taldam",
           "reason": "Sense fix: effect is Fire Damage 35-60 on touch, so a scorcher is the thing that scorches, not a hot day ('día abrasador')."
+        },
+        {
+          "form": "Perg. del abrasador de Taldam",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37725,7 +38164,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. tragahechizos de Tranasa",
+        "preferred": "Pergamino de tragahechizos de Tranasa",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37736,7 +38175,7 @@
           "Scroll of Tranasa's Spellmire"
         ],
         "forward_spanish_forms": [
-          "Perg. tragahechizos de Tranasa"
+          "Pergamino de tragahechizos de Tranasa"
         ]
       },
       "rationale": "Effect Spell Absorption 20-60; verb+noun coinage beside 'Cazahechizos' and 'Bebehechizos' (DECISIONS 152). 'el fango de Tranasa' dropped the spell half of the compound.",
@@ -37745,10 +38184,15 @@
         {
           "form": "Pergamino del fango de Tranasa",
           "reason": "Effect Spell Absorption 20-60; verb+noun coinage beside 'Cazahechizos' and 'Bebehechizos' (DECISIONS 152). 'el fango de Tranasa' dropped the spell half of the compound."
+        },
+        {
+          "form": "Perg. tragahechizos de Tranasa",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37767,7 +38211,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. cazahechizos de Tranasa",
+        "preferred": "Pergamino de cazahechizos de Tranasa",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37778,7 +38222,7 @@
           "Scroll of Tranasa's Spelltrap"
         ],
         "forward_spanish_forms": [
-          "Perg. cazahechizos de Tranasa"
+          "Pergamino de cazahechizos de Tranasa"
         ]
       },
       "rationale": "Spell 'Tranasa's Spelltrap' = 'Cazahechizos de Tranasa' (DECISIONS 152); the preposition is restored.",
@@ -37787,10 +38231,15 @@
         {
           "form": "Pergamino cazahechizos Tranasa",
           "reason": "Spell 'Tranasa's Spelltrap' = 'Cazahechizos de Tranasa' (DECISIONS 152); the preposition is restored."
+        },
+        {
+          "form": "Perg. cazahechizos de Tranasa",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37809,7 +38258,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. torcehechizos de Tranasa",
+        "preferred": "Pergamino de torcehechizos de Tranasa",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37820,7 +38269,7 @@
           "Scroll of Tranasa's Spelltwist"
         ],
         "forward_spanish_forms": [
-          "Perg. torcehechizos de Tranasa"
+          "Pergamino de torcehechizos de Tranasa"
         ]
       },
       "rationale": "Same Reflect effect as the Spelltrap but a different coinage, so it needs a different Spanish coinage, not the plain effect word 'reflejo'.",
@@ -37829,10 +38278,15 @@
         {
           "form": "Pergamino de reflejo de Tranasa",
           "reason": "Same Reflect effect as the Spelltrap but a different coinage, so it needs a different Spanish coinage, not the plain effect word 'reflejo'."
+        },
+        {
+          "form": "Perg. torcehechizos de Tranasa",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37851,7 +38305,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pergamino: pluma de Ulm Juiceda",
+        "preferred": "Pergamino de pluma de Ulm Juiceda",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37862,7 +38316,7 @@
           "Scroll of Ulm Juiceda's Feather"
         ],
         "forward_spanish_forms": [
-          "Pergamino: pluma de Ulm Juiceda"
+          "Pergamino de pluma de Ulm Juiceda"
         ]
       },
       "rationale": "'Pluma' as in the spell 'Ulms's Juicedaw's Feather' = 'Pluma de Juicedaw de Ulms' and the Juicedaw ring (DECISIONS 156(1)); 'Per.' is not a sanctioned rung.",
@@ -37871,10 +38325,15 @@
         {
           "form": "Per. de emplumar de Ulm Juiceda",
           "reason": "'Pluma' as in the spell 'Ulms's Juicedaw's Feather' = 'Pluma de Juicedaw de Ulms' and the Juicedaw ring (DECISIONS 156(1)); 'Per.' is not a sanctioned rung."
+        },
+        {
+          "form": "Pergamino: pluma de Ulm Juiceda",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37893,7 +38352,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. mano del cielo de Uth",
+        "preferred": "Pergamino de mano del cielo de Uth",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37904,7 +38363,7 @@
           "Scroll of Uth's Hand of Heaven"
         ],
         "forward_spanish_forms": [
-          "Perg. mano del cielo de Uth"
+          "Pergamino de mano del cielo de Uth"
         ]
       },
       "rationale": "Effect Levitate 50; the stray 'de' before 'mano' removed.",
@@ -37913,10 +38372,15 @@
         {
           "form": "Perg. de mano del cielo de Uth",
           "reason": "Effect Levitate 50; the stray 'de' before 'mano' removed."
+        },
+        {
+          "form": "Perg. mano del cielo de Uth",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -37935,7 +38399,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. bendición del guerrero",
+        "preferred": "Pergamino de bendición del guerrero",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -37946,7 +38410,7 @@
           "Scroll of Warrior's Blessing"
         ],
         "forward_spanish_forms": [
-          "Perg. bendición del guerrero"
+          "Pergamino de bendición del guerrero"
         ]
       },
       "rationale": "Doubled space removed; Blessing = 'Bendición' (DECISIONS 152(2)).",
@@ -37955,10 +38419,15 @@
         {
           "form": "Perg.  bendición del guerrero",
           "reason": "Doubled space removed; Blessing = 'Bendición' (DECISIONS 152(2))."
+        },
+        {
+          "form": "Perg. bendición del guerrero",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40077,7 +40546,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Biografía de Barenziah vol. I",
+        "preferred": "Biografía de Barenziah, vol. I",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40088,7 +40557,7 @@
           "Biography of Barenziah v I"
         ],
         "forward_spanish_forms": [
-          "Biografía de Barenziah vol. I"
+          "Biografía de Barenziah, vol. I"
         ]
       },
       "rationale": "Series shape \", vol. N\"; \"Biografía de Barenziah, vol. III\" is 32, so the family takes the abbreviated shape its longest member needs (rule 4). Full title \"Biografía de Barenziah, volumen I\".",
@@ -40097,10 +40566,15 @@
         {
           "form": "Biografía de Barenziah: v. I",
           "reason": "Series shape \", vol. N\"; \"Biografía de Barenziah, vol. III\" is 32, so the family takes the abbreviated shape its longest member needs (rule 4). Full title \"Biografía de Barenziah, volumen I\"."
+        },
+        {
+          "form": "Biografía de Barenziah vol. I",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40119,7 +40593,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Biografía de Barenziah vol. II",
+        "preferred": "Biografía de Barenziah, vol. II",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40130,7 +40604,7 @@
           "Biography of Barenziah v II"
         ],
         "forward_spanish_forms": [
-          "Biografía de Barenziah vol. II"
+          "Biografía de Barenziah, vol. II"
         ]
       },
       "rationale": "Full title \"Biografía de Barenziah, volumen II\".",
@@ -40139,10 +40613,15 @@
         {
           "form": "Biografía de Barenziah: v. II",
           "reason": "Full title \"Biografía de Barenziah, volumen II\"."
+        },
+        {
+          "form": "Biografía de Barenziah vol. II",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40161,7 +40640,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Biografía de Barenziah vol. III",
+        "preferred": "Biografía de Barenziah, vol. III",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40172,7 +40651,7 @@
           "Biography of Barenziah v III"
         ],
         "forward_spanish_forms": [
-          "Biografía de Barenziah vol. III"
+          "Biografía de Barenziah, vol. III"
         ]
       },
       "rationale": "Full title \"Biografía de Barenziah, volumen III\"; this member is the one that forces the abbreviation.",
@@ -40181,10 +40660,15 @@
         {
           "form": "Biografía de Barenziah: v. III",
           "reason": "Full title \"Biografía de Barenziah, volumen III\"; this member is the one that forces the abbreviation."
+        },
+        {
+          "form": "Biografía de Barenziah vol. III",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40245,7 +40729,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Breve hist. del Imperio, vol. 1",
+        "preferred": "Breve historia del Imperio, vol. 1",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40256,7 +40740,7 @@
           "Brief History of the Empire v 1"
         ],
         "forward_spanish_forms": [
-          "Breve hist. del Imperio, vol. 1"
+          "Breve historia del Imperio, vol. 1"
         ]
       },
       "rationale": "Series shape \", vol. N\"; the full form is 34, and \"hist.\" is the abbreviation rule 4 names. Full title \"Breve historia del Imperio, volumen 1\".",
@@ -40265,10 +40749,15 @@
         {
           "form": "Breve historia del Imperio: v 1",
           "reason": "Series shape \", vol. N\"; the full form is 34, and \"hist.\" is the abbreviation rule 4 names. Full title \"Breve historia del Imperio, volumen 1\"."
+        },
+        {
+          "form": "Breve hist. del Imperio, vol. 1",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40287,7 +40776,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Breve hist. del Imperio, vol. 2",
+        "preferred": "Breve historia del Imperio, vol. 2",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40298,7 +40787,7 @@
           "Brief History of the Empire v 2"
         ],
         "forward_spanish_forms": [
-          "Breve hist. del Imperio, vol. 2"
+          "Breve historia del Imperio, vol. 2"
         ]
       },
       "rationale": "Full title \"Breve historia del Imperio, volumen 2\".",
@@ -40307,10 +40796,15 @@
         {
           "form": "Breve historia del Imperio: v 2",
           "reason": "Full title \"Breve historia del Imperio, volumen 2\"."
+        },
+        {
+          "form": "Breve hist. del Imperio, vol. 2",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40329,7 +40823,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Breve hist. del Imperio, vol. 3",
+        "preferred": "Breve historia del Imperio, vol. 3",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40340,7 +40834,7 @@
           "Brief History of the Empire v 3"
         ],
         "forward_spanish_forms": [
-          "Breve hist. del Imperio, vol. 3"
+          "Breve historia del Imperio, vol. 3"
         ]
       },
       "rationale": "Full title \"Breve historia del Imperio, volumen 3\".",
@@ -40349,10 +40843,15 @@
         {
           "form": "Breve historia del Imperio: v 3",
           "reason": "Full title \"Breve historia del Imperio, volumen 3\"."
+        },
+        {
+          "form": "Breve hist. del Imperio, vol. 3",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40371,7 +40870,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Breve hist. del Imperio, vol. 4",
+        "preferred": "Breve historia del Imperio, vol. 4",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40382,7 +40881,7 @@
           "Brief History of the Empire v 4"
         ],
         "forward_spanish_forms": [
-          "Breve hist. del Imperio, vol. 4"
+          "Breve historia del Imperio, vol. 4"
         ]
       },
       "rationale": "Full title \"Breve historia del Imperio, volumen 4\".",
@@ -40391,10 +40890,15 @@
         {
           "form": "Breve historia del Imperio: v 4",
           "reason": "Full title \"Breve historia del Imperio, volumen 4\"."
+        },
+        {
+          "form": "Breve hist. del Imperio, vol. 4",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40455,7 +40959,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Guía del palito de pescado",
+        "preferred": "Guía del palito de pescado del capitán",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40466,7 +40970,7 @@
           "Capn's Guide to the Fishy Stick"
         ],
         "forward_spanish_forms": [
-          "Guía del palito de pescado"
+          "Guía del palito de pescado del capitán"
         ]
       },
       "rationale": "FLAG: the current name is 34 characters, over the limit. No rendering keeps both \"Capn's\" and \"palito de pescado\" inside 31 (\"Guía del capitán al palito de pescado\" is 37, \"Guía del cap.: palito de pescado\" 32), so the captain is dropped; the owner may prefer to sacrifice \"de pescado\" instead.",
@@ -40475,10 +40979,15 @@
         {
           "form": "Guía palito de pescado del capitán",
           "reason": "FLAG: the current name is 34 characters, over the limit. No rendering keeps both \"Capn's\" and \"palito de pescado\" inside 31 (\"Guía del capitán al palito de pescado\" is 37, \"Guía del cap.: palito de pescado\" 32), so the captain is dropped; the owner may prefer to sacrifice \"de pescado\" instead."
+        },
+        {
+          "form": "Guía del palito de pescado",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40581,7 +41090,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Confesiones: adicta al skooma",
+        "preferred": "Confesiones de una adicta al skooma",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40592,7 +41101,7 @@
           "Confessions of a Skooma-Eater"
         ],
         "forward_spanish_forms": [
-          "Confesiones: adicta al skooma"
+          "Confesiones de una adicta al skooma"
         ]
       },
       "rationale": "Full title \"Confesiones de una adicta al skooma\" (35), which is what the book's own heading already says (\"CONFESIONES DE UNA DUNMER ADICTA AL SKOOMA\"), so the name abbreviates one word (rule 4, DECISIONS 148(4)). The narrator Tilse Sendas is a woman. Replaces \"Mi adicción al skooma\", which re-worded the title away.",
@@ -40601,10 +41110,15 @@
         {
           "form": "Mi adicción al skooma",
           "reason": "Full title \"Confesiones de una adicta al skooma\" (35), which is what the book's own heading already says (\"CONFESIONES DE UNA DUNMER ADICTA AL SKOOMA\"), so the name abbreviates one word (rule 4, DECISIONS 148(4)). The narrator Tilse Sendas is a woman. Replaces \"Mi adicción al skooma\", which re-worded the title away."
+        },
+        {
+          "form": "Confesiones: adicta al skooma",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40623,7 +41137,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Preparación de cadáver vol. I",
+        "preferred": "Preparación de cadáver, vol. I",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40634,7 +41148,7 @@
           "Corpse Preparation v I"
         ],
         "forward_spanish_forms": [
-          "Preparación de cadáver vol. I"
+          "Preparación de cadáver, vol. I"
         ]
       },
       "rationale": "Series shape \", vol. N\". FLAG: \"Preparación de cadáver, vol. III\" is 32, so the family needs either the infinitive shape used here or \"Prep. del cadáver, vol. N\"; inner heading is \"On the Preparation of the Corpse, Volume One\". Twin of bk_corpsepreperation1_o.",
@@ -40643,10 +41157,15 @@
         {
           "form": "Preparación de cadáver: tomo I",
           "reason": "Series shape \", vol. N\". FLAG: \"Preparación de cadáver, vol. III\" is 32, so the family needs either the infinitive shape used here or \"Prep. del cadáver, vol. N\"; inner heading is \"On the Preparation of the Corpse, Volume One\". Twin of bk_corpsepreperation1_o."
+        },
+        {
+          "form": "Preparación de cadáver vol. I",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40665,7 +41184,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Preparación de cadáver vol. II",
+        "preferred": "Preparación de cadáver, vol. II",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40676,7 +41195,7 @@
           "Corpse Preparation v II"
         ],
         "forward_spanish_forms": [
-          "Preparación de cadáver vol. II"
+          "Preparación de cadáver, vol. II"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family corpse-prep: follows the kind or series shape ruled there.",
@@ -40685,10 +41204,15 @@
         {
           "form": "Preparación de cadáver: tomo II",
           "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+        },
+        {
+          "form": "Preparación de cadáver vol. II",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -40707,7 +41231,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Preparación de cadáver vol. III",
+        "preferred": "Preparación de cadáver, vol. III",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -40718,7 +41242,7 @@
           "Corpse Preparation v III"
         ],
         "forward_spanish_forms": [
-          "Preparación de cadáver vol. III"
+          "Preparación de cadáver, vol. III"
         ]
       },
       "rationale": "The member that forces the family shape (32 chars with \"Preparación de cadáver\").",
@@ -40727,10 +41251,15 @@
         {
           "form": "Preparación de cadáver tomo III",
           "reason": "The member that forces the family shape (32 chars with \"Preparación de cadáver\")."
+        },
+        {
+          "form": "Preparación de cadáver vol. III",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -41043,7 +41572,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Estatutos: Gremio de Luchadores",
+        "preferred": "Estatutos del Gremio de Luchadores",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -41054,11 +41583,8 @@
           "Fighters Guild Charter"
         ],
         "forward_spanish_forms": [
-          "Estatutos: Gremio de Luchadores"
-        ],
-        "names_only": {
-          "reason": "the name uses the \"Estatutos: X\" list form; prose says \"los Estatutos del Gremio de Luchadores\", so only name fields must use the name form (DECISIONS 214)."
-        }
+          "Estatutos del Gremio de Luchadores"
+        ]
       },
       "rationale": "Inner title \"Imperial Charter of the Guild of Fighters\": a charter is estatutos/carta constitutiva, not a convenio (agreement). 31 chars forces the colon. bk_chartermg (\"Convenio: Gremio de Magos\", other slice) should follow.",
       "provenance": "documented",
@@ -41066,10 +41592,15 @@
         {
           "form": "Convenio: Gremio de Luchadores",
           "reason": "Inner title \"Imperial Charter of the Guild of Fighters\": a charter is estatutos/carta constitutiva, not a convenio (agreement). 31 chars forces the colon. bk_chartermg (\"Convenio: Gremio de Magos\", other slice) should follow."
+        },
+        {
+          "form": "Estatutos: Gremio de Luchadores",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -41214,7 +41745,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Pase: mina de huevos de Gnisis",
+        "preferred": "Pase de la mina de huevos de Gnisis",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -41225,7 +41756,7 @@
           "Gnisis Eggmine Pass"
         ],
         "forward_spanish_forms": [
-          "Pase: mina de huevos de Gnisis"
+          "Pase de la mina de huevos de Gnisis"
         ]
       },
       "rationale": "Full 'Pase de la mina de huevos de Gnisis' is 35; articles dropped then the colon rung (entry 25). The mine is 'la Mina de Huevos de Gnisis' in the book's own text. Old form dropped the 'de' inside the mine name.",
@@ -41234,10 +41765,15 @@
         {
           "form": "Pase para mina huevos de Gnisis",
           "reason": "Full 'Pase de la mina de huevos de Gnisis' is 35; articles dropped then the colon rung (entry 25). The mine is 'la Mina de Huevos de Gnisis' in the book's own text. Old form dropped the 'de' inside the mine name."
+        },
+        {
+          "form": "Pase: mina de huevos de Gnisis",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -42378,7 +42914,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Notas privadas -- NO LEER",
+        "preferred": "Notas privadas... NO LEER",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -42389,7 +42925,7 @@
           "Private Notes -- DO NOT READ"
         ],
         "forward_spanish_forms": [
-          "Notas privadas -- NO LEER"
+          "Notas privadas... NO LEER"
         ]
       },
       "rationale": "Sentence case on 'privadas' (GUIDELINES Names); the shout keeps its caps and the English '--' its spacing (rule 5).",
@@ -42398,10 +42934,15 @@
         {
           "form": "Notas Privadas-NO LEER",
           "reason": "Sentence case on 'privadas' (GUIDELINES Names); the shout keeps its caps and the English '--' its spacing (rule 5)."
+        },
+        {
+          "form": "Notas privadas -- NO LEER",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -43386,7 +43927,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Cuatro pretendientes de Benitah",
+        "preferred": "Los cuatro pretendientes de Benitah",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -43397,7 +43938,7 @@
           "The Four Suitors of Benitah"
         ],
         "forward_spanish_forms": [
-          "Cuatro pretendientes de Benitah"
+          "Los cuatro pretendientes de Benitah"
         ]
       },
       "rationale": "The digit '4' in a title is a typographic patch; dropping the article buys the full word at 31.",
@@ -43406,10 +43947,15 @@
         {
           "form": "Los 4 pretendientes de Benitah",
           "reason": "The digit '4' in a title is a typographic patch; dropping the article buys the full word at 31."
+        },
+        {
+          "form": "Cuatro pretendientes de Benitah",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -43890,7 +44436,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Canción del Abuelo Escarcha",
+        "preferred": "La canción del Abuelo Escarcha",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -43901,19 +44447,20 @@
           "The Song of Grandfather Frost"
         ],
         "forward_spanish_forms": [
-          "Canción del Abuelo Escarcha"
+          "La canción del Abuelo Escarcha"
         ]
       },
-      "rationale": "Family with 'The Song of Uncle Sweetshare': that one is 32 characters with its article, so both drop it.",
+      "rationale": "The two Bloodmoon songs keep their article: 'La canción del Tío Repartedulces' is 32 characters and fits the 38-character cap (DECISIONS 377); the pair looks alike.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "La canción del Abuelo Escarcha",
-          "reason": "Family with 'The Song of Uncle Sweetshare': that one is 32 characters with its article, so both drop it."
+          "form": "Canción del Abuelo Escarcha",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -43932,7 +44479,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Canción del Tío Repartedulces",
+        "preferred": "La canción del Tío Repartedulces",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -43943,19 +44490,20 @@
           "The Song of Uncle Sweetshare"
         ],
         "forward_spanish_forms": [
-          "Canción del Tío Repartedulces"
+          "La canción del Tío Repartedulces"
         ]
       },
-      "rationale": "'La canción del Tío Repartedulces' is 32 characters; the article goes, and the Grandfather Frost song follows so the pair looks alike.",
+      "rationale": "The two Bloodmoon songs keep their article: 'La canción del Tío Repartedulces' is 32 characters and fits the 38-character cap (DECISIONS 377); the pair looks alike.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "La canción del Tío Repartedulces",
-          "reason": "'La canción del Tío Repartedulces' is 32 characters; the article goes, and the Grandfather Frost song follows so the pair looks alike."
+          "form": "Canción del Tío Repartedulces",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -44187,7 +44735,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Vampiros de Vvardenfell vol. I",
+        "preferred": "Vampiros de Vvardenfell, vol. I",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -44198,7 +44746,7 @@
           "Vampires of Vvardenfell, v I"
         ],
         "forward_spanish_forms": [
-          "Vampiros de Vvardenfell vol. I"
+          "Vampiros de Vvardenfell, vol. I"
         ]
       },
       "rationale": "Series convention: comma, not colon. 'vol.' overflows on book II ('Vampiros de Vvardenfell, vol. II' is 32), so 'v.' as in the English.",
@@ -44207,10 +44755,15 @@
         {
           "form": "Vampiros de Vvardenfell: v. I",
           "reason": "Series convention: comma, not colon. 'vol.' overflows on book II ('Vampiros de Vvardenfell, vol. II' is 32), so 'v.' as in the English."
+        },
+        {
+          "form": "Vampiros de Vvardenfell vol. I",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -44229,7 +44782,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Vampiros de Vvardenfell vol. II",
+        "preferred": "Vampiros de Vvardenfell, vol. II",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -44240,7 +44793,7 @@
           "Vampires of Vvardenfell, v II"
         ],
         "forward_spanish_forms": [
-          "Vampiros de Vvardenfell vol. II"
+          "Vampiros de Vvardenfell, vol. II"
         ]
       },
       "rationale": "Pass 7 book titles (decision 157), family vampires-vvardenfell: follows the kind or series shape ruled there.",
@@ -44249,10 +44802,15 @@
         {
           "form": "Vampiros de Vvardenfell: v. II",
           "reason": "Replaced by decision 157: the inherited name did not follow the kind or series shape."
+        },
+        {
+          "form": "Vampiros de Vvardenfell vol. II",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -44481,7 +45039,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Palabras de la madre Ahnissi",
+        "preferred": "Palabras de la madre del clan Ahnissi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -44492,7 +45050,7 @@
           "Words of Clan Mother Ahnissi"
         ],
         "forward_spanish_forms": [
-          "Palabras de la madre Ahnissi"
+          "Palabras de la madre del clan Ahnissi"
         ],
         "names_only": {
           "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form; the book's own title line keeps \"madre del clan\" (DECISIONS 157 and 214)."
@@ -44504,10 +45062,15 @@
         {
           "form": "Palabras madre clan Ahnissi",
           "reason": "FLAG for owner. 'Palabras madre clan Ahnissi' dropped both prepositions. The full title is 'Palabras de la madre del clan Ahnissi' (37 characters; the corpus prose writes 'madre del clan Ahnissi'), and no rung of DECISIONS 25 reaches 31 without losing either the clan or the name -- 'Palabras de madre del clan Ahnissi' is still 34. This drops 'del clan'; the title line inside the book keeps the full form."
+        },
+        {
+          "form": "Palabras de la madre Ahnissi",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        157
+        157,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -44744,7 +45307,7 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Anillo detectar encantamiento",
+        "preferred": "Anillo de detectar encantamiento",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -44755,11 +45318,8 @@
           "Detect Enchantment Ring"
         ],
         "forward_spanish_forms": [
-          "Anillo detectar encantamiento"
-        ],
-        "names_only": {
-          "reason": "the name drops the preposition for the 31-character inventory width; prose keeps it, \"un anillo de Detectar encantamiento\", so only name fields must use the name form (DECISIONS 159)."
-        }
+          "Anillo de detectar encantamiento"
+        ]
       },
       "rationale": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DECISIONS 156).",
       "provenance": "documented",
@@ -44767,10 +45327,15 @@
         {
           "form": "Anillo d detectar encantamiento",
           "reason": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DECISIONS 156)."
+        },
+        {
+          "form": "Anillo detectar encantamiento",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        156
+        156,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -45349,7 +45914,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Perg. buscabestias de Reynos",
+        "preferred": "Pergamino de buscabestias de Reynos",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -45360,7 +45925,7 @@
           "Scroll of Reynos' Beast Finder"
         ],
         "forward_spanish_forms": [
-          "Perg. buscabestias de Reynos"
+          "Pergamino de buscabestias de Reynos"
         ]
       },
       "rationale": "Effect Detect Animal 40-80; verb+noun coinage (DECISIONS 33), replacing the capitalized hyphen compound. Held: finder.legacy pins Rastreador.",
@@ -45369,10 +45934,15 @@
         {
           "form": "Perg. Busca-Bestias de Reynos",
           "reason": "Effect Detect Animal 40-80; verb+noun coinage (DECISIONS 33), replacing the capitalized hyphen compound. Held: finder.legacy pins Rastreador."
+        },
+        {
+          "form": "Perg. buscabestias de Reynos",
+          "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
         }
       ],
       "decision_refs": [
-        161
+        161,
+        377
       ],
       "historical_decision_refs": [],
       "reservations": [],

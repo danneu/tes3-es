@@ -471,7 +471,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "BM nordic silver battleaxe",
-    "name": "Hacha. batalla nórdica de plata",
+    "name": "Hacha de batalla nórdica de plata",
     "script": "",
     "mesh": "w\\W_Nord_battleaxe.NIF",
     "icon": "w\\Nord_battleaxe.dds",
@@ -497,7 +497,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "BM nordic silver battleaxe_ber",
-    "name": "Hacha. batalla plata berserker",
+    "name": "Hacha de batalla de plata berserker",
     "script": "",
     "mesh": "w\\W_Nord_battleaxe.NIF",
     "icon": "w\\Nord_battleaxe.dds",
@@ -570,7 +570,7 @@
       "thrust_max": 24,
       "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE | SILVER"
     },
-    "_note": "31 characters exactly, so the upstream \"Claym.\" abbreviation is not needed."
+    "_note": "The full name fits the 38-character name cap (DECISIONS 377), so the old abbreviation is undone."
   },
   {
     "type": "Weapon",
@@ -649,7 +649,7 @@
       "thrust_max": 15,
       "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE | SILVER"
     },
-    "_note": "Name abbreviated to fit the 31-character record limit (\"Esp.\" = Espada). Do not expand it."
+    "_note": "The full name fits the 38-character name cap (DECISIONS 377), so the old abbreviation is undone."
   },
   {
     "type": "Weapon",
@@ -916,7 +916,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "BM_axe_Heartfang_Unique",
-    "name": "Hacha. batalla nórdica de plata",
+    "name": "Hacha de batalla nórdica de plata",
     "script": "",
     "mesh": "w\\W_Nord_battleaxe.NIF",
     "icon": "w\\Nord_battleaxe.dds",
@@ -968,7 +968,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "BM_hunter_battleaxe_unique",
-    "name": "Hacha. batalla nórdica de plata",
+    "name": "Hacha de batalla nórdica de plata",
     "script": "",
     "mesh": "w\\W_Nord_battleaxe.NIF",
     "icon": "w\\Nord_waraxe.dds",
@@ -1229,7 +1229,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "imperial shortsword severio",
-    "name": "Espada corta imperial Severia",
+    "name": "Espada corta imperial de Severia",
     "script": "",
     "mesh": "w\\W_Shortsword_Imperial.nif",
     "icon": "w\\Tx_Shortsword_Imperial.tga",
@@ -1723,7 +1723,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "steel spear snow prince",
-    "name": "Lanza del Prínc. de las Nieves",
+    "name": "Lanza del Príncipe de las Nieves",
     "script": "",
     "mesh": "w\\W_spear.nif",
     "icon": "w\\Tx_Spear01.tga",

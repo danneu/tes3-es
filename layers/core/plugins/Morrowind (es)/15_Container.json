@@ -6609,7 +6609,7 @@
     "type": "Container",
     "flags": "",
     "id": "com_chest_02_fg_supply",
-    "name": "Cofre equipo Gremio luchadores",
+    "name": "Cofre de equipo Gremio de Luchadores",
     "script": "",
     "mesh": "o\\Contain_Com_Chest_02.NIF",
     "encumbrance": 300.0,
@@ -7006,7 +7006,7 @@
     "type": "Container",
     "flags": "",
     "id": "com_chest_02_mg_supply",
-    "name": "Cofre abastos Gremio de Magos",
+    "name": "Cofre de abastos Gremio de Magos",
     "script": "",
     "mesh": "o\\Contain_Com_Chest_02.NIF",
     "encumbrance": 300.0,
@@ -7041,7 +7041,7 @@
         "Misc_SoulGem_Lesser"
       ]
     ],
-    "_note": "\"Cofre de Abastos Gremio de Magos\" is 32 characters, one over what the engine shows; clipped the same way as com_chest_02_fg_supply."
+    "_note": "\"Cofre de equipo del Gremio de Luchadores\" is 40 characters, over the 38-character cap (DECISIONS 377), so the Guild supply chests drop the \"del\" before the Guild name; this one follows com_chest_02_fg_supply."
   },
   {
     "type": "Container",
