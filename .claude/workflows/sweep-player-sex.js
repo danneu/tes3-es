@@ -20,9 +20,11 @@ const LAYER = args.layer || 'core'
 const IMPORT = args.import !== false
 const DIR = `tmp/sweeps/${NAME}`
 if (!NAME) throw new Error('args.name is required')
+// The one rule set for judging a line; translate-batches.js cites it too.
+const VERDICT_RULES = 'docs/briefs/player-sex-verdict.md'
 
 const RULES = `Repo: ${ROOT} (Morrowind EN->ES). Read only: never edit tracked files and never commit; write only under ${DIR}/. One command per Bash call; use rg.
-The player-sex split gives a female twin to every dialogue line whose Spanish genders the player. Read docs/briefs/20261021-player-sex-brief.md (what to split, Voice lines) and the player-sex lines of docs/DIGEST.md. In short: anything said TO or ABOUT the player that takes a gender in Spanish must agree with a female player: adjectives and participles about her, address nouns ("forastero", "orco", "ciudadano"), titles ("el Nerevarine", "el Encarnado"), third-person mentions of her ("ese forastero que dice ser..."), relatives ("eres el que"), comparisons or groups that count her, "juntos" from a female speaker, Choice labels she picks ("Soy el Nerevarine"). NOT counted: words about the speaker or a third party, generic statements, groups that do not include her, a male speaker's "juntos", faction rank names (DECISIONS 390(6)), words with one form for both sexes, a task noun after "de" (DECISIONS 408), set cries ("¡Al ladrón!").`
+The player-sex split gives a female twin to every dialogue line whose Spanish genders the player. Read ${ROOT}/${VERDICT_RULES} in full first: what genders the player and what does not, and the verdict's words, shape and why. The batch workflow's verifiers judge by the same file.`
 
 phase('Slice')
 const sliced = await agent(`${RULES}

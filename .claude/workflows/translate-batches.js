@@ -8,15 +8,19 @@ export const meta = {
   ],
 }
 
-// Loop: `just variety` -> `just batch-extract` (or hand chunking) -> this
-// workflow -> owner decides the disputes -> `just batch-apply` per verified
-// chunk -> `just spell`, `just build` -> commit. Nothing here writes a layer's plugins.
+// Loop: `just run prepare` (or `just batch-extract`) -> this workflow -> owner
+// decides the disputes -> `just run finish --apply` (batch-apply per verified
+// chunk, then the verifiers' player-sex verdicts into the verdict table) ->
+// `just check` -> commit. Nothing here writes a layer's plugins or tables.
+// The verdicts follow the rules file the sweep workflow reads too.
 const ROOT = '/Users/dan/Code/tes3-es'
 const CHUNKS = args.chunks
 const BRIEF = args.brief
 const WHAT = args.what || 'lines'
 const WRITER = args.writer || 'sonnet'   // 'opus' for books and long text
 const LAYER = args.layer || ''           // empty: the root layer
+// The one rule set for judging player sex; sweep-player-sex.js cites it too.
+const VERDICT_RULES = 'docs/briefs/player-sex-verdict.md'
 
 const WRITE_SCHEMA = {
   type: 'object',
@@ -30,6 +34,7 @@ const VERIFY_SCHEMA = {
     accepted: { type: 'integer' },
     corrected: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'reason'] } },
     disputed: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, es_writer: { type: 'string' }, es_verifier: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'es_writer', 'es_verifier', 'reason'] } },
+    player_sex_twin: { type: 'integer' },
     dryrun_ok: { type: 'boolean' },
     dryrun_tail: { type: 'string' },
   },
@@ -60,18 +65,20 @@ Return: out (the file path), count (items written), notes (each non-empty note a
    A note or reason that starts with "tooling:" names an error a check could have caught but did not (a wrong id, a bad link, a gate that passed a broken line); keep the writer's, and write one whenever you meet such an error.
    On any item where the English is missing, a referent is ambiguous, or the writer's reading of the situation looks wrong, read the item's context and its journals: the speaker, filters, the journal of the quest the filters name and the neighbours settle most of those calls, and the twins are in the item. Run "just ctx DialogueInfo <id>" from ${ROOT} only for what the bundle leaves out: a neighbour's full text, a record outside this batch, or the twins' layer and scope. An item with no context (a batch extracted before TOOLING 327, or with --no-context): run "just ctx" for it as before.
 Before accepting, correcting or disputing a title or context-dependent reading, independently check the evidence required by GUIDELINES "Context before interpretation", including the full relevant quest dialogue/journal or book. Verify the writer's sources, not just the plausibility of the proposed Spanish. A dispute reason must identify the decisive English evidence, record IDs/fields and why both readings remain defensible after that check. When evidence is unavailable, explicitly label the reason "unresolved context" and identify what is missing instead of presenting a taste-based recommendation.
-4. Write ${ROOT}/${chunk.replace('.json', '.verified.json')}: same shape as the writer's file (keeping each entry's "links_new", "unprotect" and "meta"), one entry per input item, with your corrections applied.
-5. Run from ${ROOT}: just batch-apply-dry "${LAYER}" ${chunk.replace('.json', '.verified.json')}   and make it pass (exit 0). Fix your file and rerun if it reports failures, up to 3 times. Never run apply without --dry-run. Never edit the plugins.
+4. Player sex. Read ${ROOT}/${VERDICT_RULES} in full: the rules the player-sex sweep judges by. Once your corrections are final, judge every DialogueInfo item whose meta.dialogue_type is Topic, Greeting, Persuasion or Voice, except a female twin (an item with "pair", or an id ending in "F" whose context filters test PcSex) and a line already split by player sex (a PcSex filter in its context). Judge the whole line as your file leaves it: its es_new, and the Choice labels of its result script (es_new of its script_text item when the batch holds one, else the script in its context). Judge every such item, changed or not, a disputed one on the version your file keeps. Give the entry a "player_sex" object: {"verdict": "none"} when nothing in the line genders the player, or {"verdict": "twin", "words": "...", "shape": "...", "why": "..."} as the rules file describes. When the batch holds two items of one line (its text and its script_text), give both the same verdict. A twin verdict changes nothing in es_new: never write a female form into a line no PcSex filter splits; the verdict makes the line a candidate of a later player-sex run. "just run finish" writes these verdicts into the verdict table after apply.
+5. Write ${ROOT}/${chunk.replace('.json', '.verified.json')}: same shape as the writer's file (keeping each entry's "links_new", "unprotect" and "meta"), one entry per input item, with your corrections applied and the "player_sex" objects of step 4.
+6. Run from ${ROOT}: just batch-apply-dry "${LAYER}" ${chunk.replace('.json', '.verified.json')}   and make it pass (exit 0). Fix your file and rerun if it reports failures, up to 3 times. Never run apply without --dry-run. Never edit the plugins.
 
-Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, es_writer, es_verifier, reason}), dryrun_ok, dryrun_tail (last 3 lines of the dry-run output).`, { label: `verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
+Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, es_writer, es_verifier, reason}; es_writer is the full text your file keeps), player_sex_twin (how many twin verdicts you gave), dryrun_ok, dryrun_tail (last 3 lines of the dry-run output).`, { label: `verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
 )
 
 const out = results.filter(Boolean)
 const failed = results.map((r, i) => (r ? null : CHUNKS[i])).filter(Boolean)
-const totals = { chunks: out.length, failed_chunks: failed, accepted: 0, corrected: 0, disputed: 0, dryrun_failed: [] }
+const totals = { chunks: out.length, failed_chunks: failed, accepted: 0, corrected: 0, disputed: 0, player_sex_twin: 0, dryrun_failed: [] }
 for (const r of out) {
   totals.accepted += r.accepted; totals.corrected += r.corrected.length; totals.disputed += r.disputed.length
+  totals.player_sex_twin += r.player_sex_twin || 0
   if (!r.dryrun_ok) totals.dryrun_failed.push(r.verified)
 }
-log(`${totals.accepted} accepted, ${totals.corrected} corrected, ${totals.disputed} disputed across ${totals.chunks} chunks; ${failed.length} chunks failed`)
+log(`${totals.accepted} accepted, ${totals.corrected} corrected, ${totals.disputed} disputed, ${totals.player_sex_twin} player-sex twin verdicts across ${totals.chunks} chunks; ${failed.length} chunks failed`)
 return { totals, corrected: out.flatMap(r => r.corrected), disputed: out.flatMap(r => r.disputed) }

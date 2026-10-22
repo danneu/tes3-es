@@ -401,6 +401,128 @@ class NoneMainTest(unittest.TestCase):
             review.main(['none', '--id', '1', '--source', 'x', '--note', 'y'])
 
 
+class RunMainTest(unittest.TestCase):
+    """`run`: a batch run's verdicts on the lines it edited (STATUS A390)."""
+
+    OTHER = 'Q (es)'
+    TWIN = {'verdict': 'twin', 'words': 'forastero', 'shape': 'Address noun',
+            'why': 'Said to her.'}
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        tree = build(self.root, Declared('core', masters=['P.esm', 'Q.esm'],
+                                         plugins=[(PLUGIN, 'P.esm'), (self.OTHER, 'Q.esm')]))
+        context = layout.override(tree)
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+        first, second = (d / '31_Dialogue' for d in tree.plugin_dirs('core'))
+        write(first / '0001_Greeting_1.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 1', 'dialogue_type': 'Greeting'},
+            info('1', 'Hola, forastero.'),            # twin verdict, two plugin copies
+            info('2', 'Buenas.'),                     # unchanged: its none row stays
+            info('3', 'Adiós.'),                      # no verdict: still unreviewed
+            info('4', 'Hola.', [PC_SEX_FILTER]),      # split: needs no row
+            info('5', 'Hola, amigo.', [same_sex(1)], 'Male'),   # male only: needs none
+        ], ensure_ascii=False))
+        write(second / '0001_Greeting_1.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 1', 'dialogue_type': 'Greeting'},
+            info('1', 'Hola, forastero.'),
+        ], ensure_ascii=False))
+        for master in ('P.esm', 'Q.esm'):
+            write(tree.english(master), '[]')
+        write(tree.aligned('core'), 'type\tid\tfield\ttopic\ten\tmatch\n')
+        write(tree.place('core', 'links'), '')
+        self.table = tree.place('core', 'player-sex-reviewed')
+        review.write(str(self.table), [
+            row('2', 'Greeting 1', review.NONE, 'Buenas.'),
+            row('3', 'Greeting 1', review.TWIN, 'Adiós, amigo.')])
+        self.entries: list[Record] = [
+            {'id': '1', 'topic': 'Greeting 1', 'edits': {'text': 'Hola, forastero.'},
+             'player_sex': self.TWIN},
+            {'id': '2', 'topic': 'Greeting 1', 'edits': {'text': 'Buenas.'},
+             'player_sex': self.TWIN},
+            {'id': '3', 'topic': 'Greeting 1', 'edits': {'text': 'Adiós.'}, 'player_sex': None},
+            {'id': '4', 'topic': 'Greeting 1', 'edits': {'text': 'Hola.'}, 'player_sex': None},
+            {'id': '5', 'topic': 'Greeting 1', 'edits': {'text': 'Hola, amigo.'},
+             'player_sex': None, 'dropped': 'disputed'}]
+
+    def run_main(self, *extra: str) -> tuple[int, str, str]:
+        listed = self.root / 'run.player-sex.json'
+        listed.write_text(json.dumps(self.entries, ensure_ascii=False), encoding='utf-8')
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = review.main(['run', '--file', str(listed), '--source', 'mw-mq-4-5',
+                                '--layer', 'core', *extra])
+        return code, out.getvalue(), err.getvalue()
+
+    def rows(self) -> dict[tuple[str, str], tuple[str, str, str, str]]:
+        return {(r.plugin, r.id): (r.verdict, r.hash, r.source, r.shape)
+                for r in review.read(str(self.table)).rows}
+
+    def test_a_run_writes_its_verdicts_on_every_copy_and_names_what_lacks_one(self) -> None:
+        code, out, err = self.run_main()
+        self.assertEqual(code, 0, err)
+        twin = ('twin', review.review_hash('Hola, forastero.', []), 'mw-mq-4-5', 'address')
+        self.assertEqual(self.rows(), {
+            (PLUGIN, '1'): twin, (self.OTHER, '1'): twin,
+            (PLUGIN, '2'): ('none', review.review_hash('Buenas.', []), 'audit', ''),
+            (PLUGIN, '3'): ('twin', review.review_hash('Adiós, amigo.', []), 'audit',
+                            'address')})
+        self.assertIn('2 twin verdicts; the scan lists their lines as candidates', out)
+        self.assertIn(f'{PLUGIN}|2|Greeting 1: keeps its none row (source audit); the '
+                      'verifier said twin', out)
+        # Line 5 is the male player's only (SameSex): the scan wants no verdict.
+        self.assertIn('player-sex-review: 1 edited lines lack a verdict:\n'
+                      f'  {PLUGIN}|3|Greeting 1: no verdict\n', out)
+        self.assertIn('judge each:', out)
+        self.assertIn('player-sex-review: 1 lines still unreviewed', out)
+
+    def test_a_dry_run_lays_the_edits_over_and_writes_nothing(self) -> None:
+        before = self.table.read_text(encoding='utf-8')
+        self.entries[0]['edits'] = {'text': 'Hola, forastero.',
+                                    'script_text': 'Choice "Soy el elegido" 1'}
+        code, out, err = self.run_main('--dry-run')
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+        self.assertIn('2 twin, 0 none; 0 replace a row, 2 are new', out)
+        self.assertIn('(dry run, nothing written)', out)
+        self.assertIn('2 twin verdicts; once applied, the scan lists their lines', out)
+        self.assertIn('2 edited lines lack a verdict (a SameSex line or vanilla-pair half '
+                      'among them needs none):', out)
+        self.assertIn(f'{PLUGIN}|5|Greeting 1: disputed', out)
+        self.assertNotIn('still unreviewed', out)
+
+    def test_a_line_that_is_not_the_run_s_text_is_not_judged(self) -> None:
+        self.entries[0]['edits'] = {'text': 'Hola, forastera.'}
+        code, out, _ = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertNotIn((PLUGIN, '1'), self.rows())
+        self.assertIn(f"{PLUGIN}|1|Greeting 1: its text is not the run's text; was the "
+                      "batch applied?", out)
+
+    def test_a_bad_entry_is_refused_and_nothing_written(self) -> None:
+        before = self.table.read_text(encoding='utf-8')
+        for entry, message in (({'id': '99', 'topic': 'Greeting 1', 'edits': {}},
+                                'names no line'),
+                               ({'id': '1', 'edits': {'name': 'x'}}, 'a field other than')):
+            with self.subTest(message=message):
+                self.entries = [entry]
+                code, _, err = self.run_main()
+                self.assertEqual(code, 1)
+                self.assertIn(message, err)
+                self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+
+    def test_a_twin_verdict_without_its_words_is_not_written(self) -> None:
+        self.entries = [{'id': '1', 'topic': 'Greeting 1', 'edits': {'text': 'Hola, forastero.'},
+                         'player_sex': {'verdict': 'twin', 'shape': 'address', 'why': 'x'}}]
+        code, out, _ = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertNotIn((PLUGIN, '1'), self.rows())
+        self.assertIn(f'{PLUGIN}|1|Greeting 1: a twin verdict without words', out)
+
+
 class PiecesTest(unittest.TestCase):
     def test_pieces_split_at_commas_and_drop_asides(self) -> None:
         self.assertEqual(review.pieces('el orco (x2); Bienvenido, amigo (address)'),

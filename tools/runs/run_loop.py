@@ -22,10 +22,17 @@ the workflow input as it is, plus a `run` block that only `finish` reads.
 - the ids of the items whose note starts "unsplit:", written to
   tmp/runs/<name>.unsplit.txt (the player-sex pass), empty when there are
   none, so a list an earlier finish wrote never outlives its notes
+- the DialogueInfo lines the verified files edit, with each one's
+  player-sex verdict from the verifier (STATUS A390), written to
+  tmp/runs/<name>.player-sex.json; `player_sex_review run --dry-run` then
+  says which rows apply would write and which edited lines lack a verdict
 - one summary line: the dry-runs that passed and failed, the unknown
-  words, and the unsplit count, zeros included
+  words, the unsplit count and the lines with a verdict, zeros included
 - a draft STATUS run-log row
-With `--apply` it also applies each verified file and runs the check set.
+With `--apply` it also applies each verified file, writes the verdicts into
+player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
+applied; a twin verdict makes its line a candidate of the next player-sex
+run) and runs the check set.
 It writes no state; running it twice gives the same report.
 """
 import argparse
@@ -308,6 +315,60 @@ def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
     return ids
 
 
+PLAYER_SEX_FIELDS: tuple[str, ...] = ('text', 'script_text')
+
+
+def verdict_lines(root: Path, chunks: Sequence[Chunk],
+                  disputes: Sequence[JsonObject]) -> list[JsonObject]:
+    """The DialogueInfo lines the run's verified files edit, one entry per
+    line (its text and its Choice labels' script may be two items), with
+    the verifier's player-sex verdict: the `player_sex` key of an entry
+    (.claude/workflows/translate-batches.js). The verdict judged the text
+    the verifier's file kept, the writer's on a disputed item; when the
+    decided es_new is another text, the verdict is set aside and `dropped`
+    says why. `player_sex_review run` reads the list."""
+    writer_text: dict[str, set[str]] = {}
+    for d in disputes:
+        writer_text.setdefault(str(d.get('id') or '').lower(), set()).add(
+            str(d.get('es_writer') or ''))
+    lines: dict[tuple[str, str], JsonObject] = {}
+    for c in chunks:
+        path = root / c.verified
+        if not path.is_file():
+            continue
+        for i in with_meta(root / c.chunk, path):
+            field = str(i.get('field') or '')
+            if i.get('type') != 'DialogueInfo' or field not in PLAYER_SEX_FIELDS:
+                continue
+            iid = str(i.get('id') or '')
+            topic = str((i.get('meta') or {}).get('topic') or '')
+            entry = lines.setdefault((iid.lower(), topic.lower()), dict(
+                id=iid, topic=topic, edits={}, player_sex=None))
+            entry['edits'][field] = str(i.get('es_new') or '')
+            verdict = i.get('player_sex')
+            if not isinstance(verdict, dict):
+                continue
+            if iid.lower() in writer_text and str(i.get('es_new') or '') \
+                    not in writer_text[iid.lower()]:
+                entry['dropped'] = ('disputed, and the decided es_new is not the text '
+                                    'the verifier judged')
+            elif entry['player_sex'] not in (None, verdict):
+                entry['dropped'] = 'its items carry two different verdicts'
+            else:
+                entry['player_sex'] = verdict
+    out = list(lines.values())
+    for entry in out:
+        if entry.get('dropped'):
+            entry['player_sex'] = None
+    return out
+
+
+def review_cmd(listed: str, name: str, layer: str, dry: bool) -> list[str]:
+    """`player_sex_review run` over the list `verdict_lines` made."""
+    return (['python3', '-m', 'tools.checks.player_sex_review', 'run', '--file', listed,
+             '--source', name, '--layer', layer] + (['--dry-run'] if dry else []))
+
+
 def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
               unsplit: int = 0) -> str:
     """A STATUS.md run-log row; the scope cell is a start, not the record."""
@@ -328,16 +389,22 @@ def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
             f'| {disputed} | this commit |')
 
 
-def summary(chunks: Sequence[Chunk], unknown: int | None, unsplit: int) -> str:
+def summary(chunks: Sequence[Chunk], unknown: int | None, unsplit: int,
+            verdicts: Sequence[JsonObject] = ()) -> str:
     """What `finish` found, in one line with every count, zeros included:
     the dry-runs (passed, and blocked for any reason), the unknown words
-    (None when spell-batch could not run) and the unsplit items."""
+    (None when spell-batch could not run), the unsplit items and the
+    edited spoken lines with a player-sex verdict (`verdict_lines`)."""
     ready = [c for c in chunks if not c.problems]
     spell = 'spelling unchecked' if unknown is None else f'{unknown} unknown words'
+    judged = [v['player_sex'] for v in verdicts if v.get('player_sex')]
+    twins = sum(1 for v in judged if v.get('verdict') == 'twin')
     return (f'finish: {len(ready)} of {len(chunks)} dry-runs passed '
             f'({sum(c.changed for c in ready)} would change, '
             f'{sum(c.noops for c in ready)} already matching), '
-            f'{len(chunks) - len(ready)} blocked; {spell}; {unsplit} unsplit')
+            f'{len(chunks) - len(ready)} blocked; {spell}; {unsplit} unsplit; '
+            f'{len(judged)} of {len(verdicts)} edited lines with a player-sex verdict '
+            f'({twins} twin)')
 
 
 # --- finish ---------------------------------------------------------------
@@ -401,12 +468,29 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
     listed.write_text(''.join(i + '\n' for i in unsplit), encoding='utf-8')
     print(f'unsplit: {len(unsplit)} pairs to undo -> {listed.relative_to(root)}')
-    print(summary(chunks, None if spell_failed else len(unknown), len(unsplit)))
+    verdicts = verdict_lines(root, ready, disputes)
+    judged = root / 'tmp/runs' / f'{name}.player-sex.json'
+    judged.write_text(json.dumps(verdicts, ensure_ascii=False, indent=1) + '\n',
+                      encoding='utf-8')
+    print(f'player-sex: {len(verdicts)} edited lines -> {judged.relative_to(root)}')
+    verdicts_failed = False
+    if verdicts:
+        proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, True))
+        print((proc.out + proc.err).rstrip())
+        if proc.code != 0:
+            verdicts_failed = True
+            print('run-loop: player_sex_review run --dry-run failed; the verdicts cannot '
+                  'be written', file=sys.stderr)
+    print(summary(chunks, None if spell_failed else len(unknown), len(unsplit), verdicts))
     print('draft run-log row:')
     print(draft_row(args.run or name, workflow, chunks, len(unsplit)))
 
     if not args.apply:
-        return 1 if blocked or spell_failed else 0
+        return 1 if blocked or spell_failed or verdicts_failed else 0
+    if verdicts_failed:
+        print('run-loop: nothing applied; the player-sex verdicts must be writable',
+              file=sys.stderr)
+        return 1
     if spell_failed:
         print('run-loop: nothing applied; spell-batch must run on the verified files',
               file=sys.stderr)
@@ -429,6 +513,14 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
             return 1
         applied.append(c.verified)
         print(f'{c.verified}: ' + (proc.out.strip().splitlines() or [''])[-1])
+    if verdicts:
+        proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, False))
+        print((proc.out + proc.err).rstrip())
+        if proc.code != 0:
+            print('run-loop: the batches are applied but the player-sex verdicts are not '
+                  f'written; rerun: {" ".join(review_cmd(str(judged.relative_to(root)), name, layer, False))}',
+                  file=sys.stderr)
+            return 1
     if args.no_checks:
         return 0
     receipt = (layout.tmp(layer) / 'checks' / name).relative_to(layout.root)

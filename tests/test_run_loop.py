@@ -28,6 +28,7 @@ class FakeRunner:
         self.apply_code: dict[str, int] = {}
         self.spell = rl.Proc(0, json.dumps(dict(unknown=[])), '')
         self.units = rl.Proc(0, '', '')
+        self.review: dict[bool, rl.Proc] = {}
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
@@ -37,10 +38,16 @@ class FakeRunner:
             return self.units
         if cmd[0] == 'nix':
             return self.spell
+        if cmd[:4] == ['python3', '-m', 'tools.checks.player_sex_review', 'run']:
+            dry = '--dry-run' in cmd
+            return self.review.get(dry, rl.Proc(0, f'player-sex-review: dry={dry}\n', ''))
         verified = cmd[4]
         if '--dry-run' in cmd:
             return self.dry.get(verified, rl.Proc(0, DRY.format(1, 0), ''))
         return rl.Proc(self.apply_code.get(verified, 0), 'batch apply: 1 records in 1 files\n', 'boom\n')
+
+    def reviews(self) -> list[list[str]]:
+        return [c for c in self.calls if c[:3] == ['python3', '-m', 'tools.checks.player_sex_review']]
 
     def applied(self) -> list[str]:
         return [c[4] for c in self.calls if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']
@@ -298,7 +305,8 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(stale.read_text(encoding='utf-8'), '')
         self.assertIn('unsplit: 0 pairs to undo', out)
         self.assertIn('finish: 2 of 2 dry-runs passed (2 would change, 0 already matching), '
-                      '0 blocked; 0 unknown words; 0 unsplit', out)
+                      '0 blocked; 0 unknown words; 0 unsplit; 0 of 1 edited lines with a '
+                      'player-sex verdict (0 twin)', out)
 
     def test_the_summary_counts_a_failed_dry_run_and_unchecked_spelling(self) -> None:
         self.ready()
@@ -306,7 +314,8 @@ class RunLoopTests(unittest.TestCase):
         self.runner.spell = rl.Proc(2, '', 'spell-batch: cannot run\n')
         _, out, _ = self.finish()
         self.assertIn('finish: 1 of 2 dry-runs passed (1 would change, 0 already matching), '
-                      '1 blocked; spelling unchecked; 0 unsplit', out)
+                      '1 blocked; spelling unchecked; 0 unsplit; 0 of 1 edited lines with a '
+                      'player-sex verdict (0 twin)', out)
 
     def test_spell_gets_meta_from_the_chunk(self) -> None:
         self.ready()
@@ -335,6 +344,104 @@ class RunLoopTests(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn('nothing applied; spell-batch must run', err)
                 self.assertEqual(self.runner.applied(), [])
+
+    # --- finish: player-sex verdicts (STATUS A390) --------------------------
+
+    TWIN = dict(verdict='twin', words='forastero', shape='address', why='Said to her.')
+
+    def judged(self) -> None:
+        """Chunk 0 edits line 7 of Tema (text and Choice script, with a twin
+        verdict) and a Book; chunk 1 edits line 8 with a none verdict and
+        line 9 with none."""
+        self.ready()
+        self.write(self.chunks[0].replace('.json', '.verified.json'), [
+            dict(type='DialogueInfo', id='7', field='text', es_new='Hola, forastero.',
+                 note='', player_sex=self.TWIN),
+            dict(type='DialogueInfo', id='7', field='script_text',
+                 es_new='Choice "Sí" 1', note='', meta=dict(topic='Tema'),
+                 player_sex=self.TWIN),
+            dict(type='Book', id='bk_a', field='text', es_new='Libro', note='')])
+        self.write(self.chunks[1].replace('.json', '.verified.json'), [
+            dict(type='DialogueInfo', id='8', field='text', es_new='Hola.', note='',
+                 meta=dict(topic='Otro'), player_sex=dict(verdict='none')),
+            dict(type='DialogueInfo', id='9', field='text', es_new='Adiós.', note='',
+                 meta=dict(topic='Otro'))])
+
+    def listed(self) -> list[dict[str, Any]]:
+        data: list[dict[str, Any]] = json.loads(
+            (self.root / 'tmp/runs/mw-mq-4-5.player-sex.json').read_text(encoding='utf-8'))
+        return data
+
+    def test_finish_lists_each_edited_line_once_with_its_verdict(self) -> None:
+        self.judged()
+        code, out, _ = self.finish()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.listed(), [
+            dict(id='7', topic='Tema', player_sex=self.TWIN,
+                 edits={'text': 'Hola, forastero.', 'script_text': 'Choice "Sí" 1'}),
+            dict(id='8', topic='Otro', player_sex=dict(verdict='none'), edits={'text': 'Hola.'}),
+            dict(id='9', topic='Otro', player_sex=None, edits={'text': 'Adiós.'})])
+        self.assertIn('0 unsplit; 2 of 3 edited lines with a player-sex verdict (1 twin)', out)
+        # Before apply it only asks what would be written.
+        self.assertEqual(self.runner.reviews(), [[
+            'python3', '-m', 'tools.checks.player_sex_review', 'run', '--file',
+            'tmp/runs/mw-mq-4-5.player-sex.json', '--source', 'mw-mq-4-5', '--layer',
+            ROOT_LAYER, '--dry-run']])
+        self.assertIn('player-sex-review: dry=True', out)
+
+    def test_apply_writes_the_verdicts_after_the_batches_and_before_the_checks(self) -> None:
+        self.judged()
+        code, out, _ = self.finish('--apply')
+        self.assertEqual(code, 0, out)
+        kinds = [('review' if c[:3] == ['python3', '-m', 'tools.checks.player_sex_review']
+                  else 'check' if c[:2] == ['just', 'check']
+                  else 'apply' if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']
+                  and '--dry-run' not in c else None) for c in self.runner.calls]
+        self.assertEqual([k for k in kinds if k], ['review', 'apply', 'apply', 'review', 'check'])
+        self.assertNotIn('--dry-run', self.runner.reviews()[-1])
+        self.assertIn('player-sex-review: dry=False', out)
+
+    def test_a_verdict_on_a_decided_dispute_with_another_text_is_set_aside(self) -> None:
+        self.judged()
+        self.journal('s2', [dict(self.result(self.chunks[1]), disputed=[
+            dict(id='8', es_writer='Hola, amigo.', es_verifier='Hola.', reason='taste')])], 200)
+        self.finish()
+        line = next(e for e in self.listed() if e['id'] == '8')
+        self.assertIsNone(line['player_sex'])
+        self.assertIn('not the text the verifier judged', line['dropped'])
+        # The writer's text kept: the verdict stands.
+        self.journal('s3', [dict(self.result(self.chunks[1]), disputed=[
+            dict(id='8', es_writer='Hola.', es_verifier='Hola, amigo.', reason='taste')])], 300)
+        self.finish()
+        line = next(e for e in self.listed() if e['id'] == '8')
+        self.assertEqual(line['player_sex'], dict(verdict='none'))
+
+    def test_two_verdicts_on_one_line_are_set_aside(self) -> None:
+        self.judged()
+        items = json.loads((self.root / self.chunks[0].replace('.json', '.verified.json'))
+                           .read_text(encoding='utf-8'))
+        items[1]['player_sex'] = dict(verdict='none')
+        self.write(self.chunks[0].replace('.json', '.verified.json'), items)
+        self.finish()
+        line = next(e for e in self.listed() if e['id'] == '7')
+        self.assertIsNone(line['player_sex'])
+        self.assertEqual(line['dropped'], 'its items carry two different verdicts')
+
+    def test_a_failed_verdict_dry_run_blocks_apply_and_a_failed_write_skips_checks(self) -> None:
+        self.judged()
+        self.runner.review[True] = rl.Proc(1, '', 'player-sex-review: 7 (Tema): names no line\n')
+        code, out, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn('names no line', out)
+        self.assertIn('nothing applied; the player-sex verdicts must be writable', err)
+        self.assertEqual(self.runner.applied(), [])
+        self.runner.review[True] = rl.Proc(0, '', '')
+        self.runner.review[False] = rl.Proc(1, '', 'boom\n')
+        code, _, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn('the player-sex verdicts are not written; rerun: python3 -m '
+                      'tools.checks.player_sex_review run', err)
+        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
 
 
 if __name__ == '__main__':

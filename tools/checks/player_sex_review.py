@@ -62,6 +62,20 @@ serves as is after `player_sex unsplit`. `twin` buckets its shape as
 words, shape and note. Every command replaces a line's old row, and only
 that line's (`merge`), then prints the lines the scan still finds
 unreviewed, which the check set requires to be none.
+
+`run` records the verdicts a batch run's verifiers gave on the spoken
+lines the run edits (`.claude/workflows/translate-batches.js`), from the
+list `just run finish` writes (`read_run`). `finish` runs it with
+`--dry-run` before apply and for real after it:
+
+    python3 -m tools.checks.player_sex_review run \
+        --file tmp/runs/<run>.player-sex.json --source <run> [--dry-run] [--layer <id>]
+
+It writes a row for every plugin copy of each line, hashed on the line as
+the run leaves it, except where the line's row is still current
+(`run_plan`); then it names the twin verdicts, now scan candidates, and
+the run's lines the scan still finds unreviewed, with how to judge them
+(`report_run`).
 """
 
 from __future__ import annotations
@@ -422,30 +436,47 @@ def locate(index: player_sex.Index, spec: str) -> player_sex.Located:
     plugins with no topic or plugin to choose, a line of a kind no sweep
     reads, and a line split by player sex, which the pair table guards."""
     plugin, iid, topic = parse_spec(spec)
-
-    def matches(want: str) -> list[player_sex.Located]:
-        return [place for name in index.plugins
-                if not plugin or name.lower() == plugin.lower()
-                for place in index.infos.get((name, want.lower()), [])
-                if topic is None or place.topic.lower() == topic.lower()]
-    found = matches(iid)
+    found = matches(index, plugin, iid, topic)
     suffix = align.TWIN_SUFFIX
     if not found and iid.lower().endswith(suffix.lower()):
-        found = matches(iid[:-len(suffix)])
+        found = matches(index, plugin, iid[:-len(suffix)], topic)
     if not found:
         raise ValueError(f"{spec}: names no line")
     if len(found) > 1:
-        where = '; '.join(sorted(f"{f.plugin}|{f.rec.get('id')}|{f.topic}" for f in found))
+        where = '; '.join(sorted(line_spec(f) for f in found))
         raise ValueError(f"{spec}: names {len(found)} lines ({where}); give the topic as "
                          "<id>@<topic>, or plugin|id|topic")
     place = found[0]
+    why = needs_no_row(place)
+    if why:
+        raise ValueError(f"{spec}: {why}")
+    return place
+
+
+def matches(index: player_sex.Index, plugin: str, iid: str,
+            topic: str | None) -> list[player_sex.Located]:
+    """The live lines of an id, in every plugin unless `plugin` names one,
+    in every topic unless `topic` names one."""
+    return [place for name in index.plugins
+            if not plugin or name.lower() == plugin.lower()
+            for place in index.infos.get((name, iid.lower()), [])
+            if topic is None or place.topic.lower() == topic.lower()]
+
+
+def line_spec(place: player_sex.Located) -> str:
+    """A line as `plugin|id|topic`, the spec that names only it."""
+    return f"{place.plugin}|{place.rec.get('id')}|{place.topic}"
+
+
+def needs_no_row(place: player_sex.Located) -> str:
+    """Why a line takes no verdict row, or "": a line of a kind no sweep
+    reads, or a line split by player sex, which the pair table guards."""
     kind = str((place.rec.get('data') or {}).get('dialogue_type') or '')
     if kind not in player_sex.SPLIT_KINDS:
-        raise ValueError(f"{spec}: a {kind or 'kindless'} line, which no sweep reads")
+        return f"a {kind or 'kindless'} line, which no sweep reads"
     if any(f.get('function') == align.PC_SEX for f in place.rec.get('filters') or []):
-        raise ValueError(f"{spec}: split by player sex; the pair table guards it, so it "
-                         "needs no row")
-    return place
+        return "split by player sex; the pair table guards it, so it needs no row"
+    return ''
 
 
 def line_items(index: player_sex.Index, specs: list[str]) -> list[dict[str, Any]]:
@@ -468,6 +499,167 @@ def line_items(index: player_sex.Index, specs: list[str]) -> list[dict[str, Any]
                       'type': str((rec.get('data') or {}).get('dialogue_type') or ''),
                       'hash': review_hash(text, labels)})
     return items
+
+
+# --- a batch run's verdicts -----------------------------------------------------
+
+# The DialogueInfo fields a batch item may edit that `review_hash` reads.
+HASHED_FIELDS: tuple[str, ...] = ('text', 'script_text')
+RUN_NOTE = "a run's verifier judged the line as the run left it"
+JUDGE_HINT = ("  judge each: `python3 -m tools.checks.player_sex_review none --ids '<line>' "
+              "--source <name> --note <why>`, or `... twin --ids '<line>' --words <words> "
+              "--shape <shape> --source <name> --note <why>` for a line that genders the "
+              "player; many at once with the saved workflow "
+              ".claude/workflows/sweep-player-sex.js")
+
+
+@dataclass
+class RunPlan:
+    """What a run's verdicts write: the lines and twins entries `merge`
+    takes, the lines whose row is still current, the current rows a verdict
+    disagrees with, and the lines that lack a verdict, each with why."""
+    lines: list[dict[str, Any]]
+    twins: list[dict[str, Any]]
+    current: int
+    disagree: list[str]
+    unjudged: list[tuple[str, str]]
+
+
+def read_run(path: str) -> list[dict[str, Any]]:
+    """The edited lines `just run finish` lists (tools/runs/run_loop.py#verdict_lines):
+    {id, topic, edits: {field: text}, player_sex: {verdict, words?, shape?,
+    why?} or null, dropped?: why a verdict was set aside}."""
+    with open(path, encoding='utf-8') as stream:
+        data = json.load(stream)
+    if not isinstance(data, list):
+        raise ValueError(f"{path}: not a JSON list")
+    for number, entry in enumerate(data, 1):
+        edits = entry.get('edits') if isinstance(entry, dict) else None
+        if not isinstance(edits, dict) or not str(entry.get('id') or ''):
+            raise ValueError(f"{path}: entry {number} needs an id and its edits")
+        if set(edits) - set(HASHED_FIELDS):
+            raise ValueError(f"{path}: entry {number} edits a field other than "
+                             + ' or '.join(HASHED_FIELDS))
+    return data
+
+
+def verdict_problem(verdict: Any) -> str:
+    """Why a verdict cannot become a row, or ""."""
+    if not isinstance(verdict, dict):
+        return 'no verdict'
+    if verdict.get('verdict') not in VERDICTS:
+        return f"verdict {verdict.get('verdict')!r} is neither twin nor none"
+    if verdict['verdict'] == TWIN:
+        lacking = [n for n in ('words', 'shape', 'why') if not one_line(str(verdict.get(n) or ''))]
+        if lacking:
+            return 'a twin verdict without ' + ', '.join(lacking)
+    return ''
+
+
+def run_plan(index: player_sex.Index, reviewed: Reviewed, entries: list[dict[str, Any]],
+             applied: bool) -> RunPlan:
+    """The rows a run's verdicts make. Each entry's line is found in every
+    plugin that holds it, as `batch apply` writes every copy; a line of a
+    kind no sweep reads or split by player sex takes no row (`needs_no_row`).
+    The hash is the line's `review_hash` with the run's edits: as it stands
+    when `applied` (a field that differs from the run's text is reported,
+    not judged), with the edits laid over it otherwise. A line whose row
+    already matches that hash keeps it, so an unchanged line keeps a
+    sweep's verdict."""
+    from tools.checks.player_sex_scan import choices
+    reused = reused_ids(index)
+    plan = RunPlan([], [], 0, [], [])
+    seen: set[tuple[str, str, str]] = set()
+    for entry in entries:
+        iid, topic = str(entry['id']), str(entry.get('topic') or '') or None
+        edits: dict[str, str] = {k: str(v) for k, v in entry['edits'].items()}
+        places = matches(index, '', iid, topic)
+        if not places:
+            raise ValueError(f"{iid} ({topic or 'no topic'}): names no line")
+        if topic is None and len({(p.plugin, p.topic.lower()) for p in places}) > len(
+                {p.plugin for p in places}):
+            raise ValueError(f"{iid}: the id is in two topics; the entry needs its topic")
+        verdict = entry.get('player_sex')
+        problem = verdict_problem(verdict)
+        if problem == 'no verdict' and entry.get('dropped'):
+            problem = str(entry['dropped'])
+        for place in places:
+            if needs_no_row(place):
+                continue
+            rec, spec = place.rec, line_spec(place)
+            key = (place.plugin.lower(), iid.lower(), place.topic.lower())
+            if key in seen:
+                raise ValueError(f"{spec}: listed twice")
+            seen.add(key)
+            if applied:
+                differ = [f for f, text in edits.items() if str(rec.get(f) or '') != text]
+                if differ:
+                    plan.unjudged.append((spec, f"its {', '.join(differ)} is not the run's "
+                                                "text; was the batch applied?"))
+                    continue
+            text = edits.get('text', str(rec.get('text') or ''))
+            labels = choices(edits.get('script_text', str(rec.get('script_text') or '')))
+            new_hash = review_hash(text, labels)
+            row = reviewed.find(place.plugin, iid, place.topic,
+                                (place.plugin.lower(), iid.lower()) in reused)
+            if row is not None and row.hash == new_hash:
+                plan.current += 1
+                if not problem and verdict['verdict'] != row.verdict:
+                    plan.disagree.append(f"{spec}: keeps its {row.verdict} row "
+                                         f"(source {row.source}); the verifier said "
+                                         f"{verdict['verdict']}")
+                continue
+            if problem:
+                plan.unjudged.append((spec, problem))
+                continue
+            plan.lines.append({'plugin': place.plugin, 'id': str(rec.get('id') or ''),
+                               'topic': place.topic, 'hash': new_hash,
+                               'type': str((rec.get('data') or {}).get('dialogue_type') or '')})
+            if verdict['verdict'] == TWIN:
+                plan.twins.append({'plugin': place.plugin, 'id': str(rec.get('id') or ''),
+                                   'topic': place.topic, 'words': verdict['words'],
+                                   'shape': verdict['shape'], 'why': verdict['why']})
+    return plan
+
+
+def report_run(plan: RunPlan, layer: str, applied: bool) -> None:
+    """What a run's verdicts leave: the twin verdicts, now scan candidates;
+    the current rows a verdict disagrees with; and the run's lines that
+    lack a verdict, with how to judge them. After the write the scan
+    decides which lines still want one (a `SameSex` or vanilla-pair line
+    needs none) and names any other unreviewed line of the layer."""
+    from tools.checks import player_sex_scan as scan
+    if plan.twins:
+        print(f"player-sex-review: {len(plan.twins)} twin verdicts; "
+              + ('' if applied else 'once applied, ')
+              + "the scan lists their lines as candidates for a later player-sex run "
+              "(`python3 -m tools.checks.player_sex_scan`)")
+    for line in plan.disagree:
+        print(f"player-sex-review: {line}")
+    unjudged = plan.unjudged
+    found: scan.Scan | None = None
+    if applied:
+        try:
+            found = scan.scan(layer, set())
+        except OSError as error:
+            print(f"player-sex-review: cannot list the unreviewed lines ({error}); run "
+                  "`just align`, then `python3 -m tools.checks.player_sex_scan`")
+        if found is not None:
+            left = {f"{u.plugin}|{u.rec.get('id')}|{u.topic}".lower() for u in found.unreviewed}
+            unjudged = [(spec, why) for spec, why in unjudged if spec.lower() in left]
+    if unjudged:
+        print(f"player-sex-review: {len(unjudged)} edited lines lack a verdict"
+              + ('' if applied else ' (a SameSex line or vanilla-pair half among them '
+                 'needs none)') + ':')
+        for spec, why in unjudged:
+            print(f"  {spec}: {why}")
+        print(JUDGE_HINT)
+    if found is not None:
+        print(f"player-sex-review: {len(found.unreviewed)} lines still unreviewed")
+        for line in scan.unreviewed_lines(found.unreviewed):
+            print(line)
+        for stale in found.stale_reviewed:
+            print(stale.stale_line('player-sex-review'))
 
 
 def report_unreviewed(layer: str) -> None:
@@ -523,6 +715,15 @@ def main(argv: list[str] | None = None) -> int:
     imp.add_argument('--source', required=True, help="the rows' source, the sweep's name")
     imp.add_argument('--note', default='', help="the none rows' note")
     imp.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    run = commands.add_parser('run', allow_abbrev=False,
+                              help="record a batch run's verdicts on the lines it edited")
+    run.add_argument('--file', required=True,
+                     help='tmp/runs/<run>.player-sex.json, which `just run finish` writes')
+    run.add_argument('--source', required=True, help="the rows' source, the run's name")
+    run.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    run.add_argument('--dry-run', action='store_true',
+                     help="lay the run's edits over the lines, write nothing and say what "
+                          "would be written")
     args = parser.parse_args(argv)
     from tools.layout import tree
     layout = tree()
@@ -530,7 +731,13 @@ def main(argv: list[str] | None = None) -> int:
     path = str(layout.place(layer, 'player-sex-reviewed'))
     try:
         index = player_sex.layer_index(layer)
-        if args.command in ('none', 'twin'):
+        if args.command == 'run':
+            reviewed = read(path)
+            plan = run_plan(index, reviewed, read_run(args.file), not args.dry_run)
+            rows, counts = merge(reviewed.rows, plan.lines, plan.twins, args.source,
+                                 RUN_NOTE, reused_ids(index))
+            what = f"{len(plan.lines)} lines of the run ({plan.current} keep a current row)"
+        elif args.command in ('none', 'twin'):
             specs = list(args.ids) + (player_sex.read_ids(args.ids_file) if args.ids_file
                                       else [])
             if not specs:
@@ -562,11 +769,17 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as error:
         print(f"player-sex-review: {error}; nothing written", file=sys.stderr)
         return 1
-    write(path, rows)
+    dry = args.command == 'run' and args.dry_run
+    if not dry:
+        write(path, rows)
     print(f"player-sex-review: {what}: "
           f"{counts[TWIN]} twin, {counts[NONE]} none; {counts['replaced']} replace a row, "
-          f"{counts['added']} are new; {len(rows)} rows -> {path}")
-    report_unreviewed(layer)
+          f"{counts['added']} are new; {len(rows)} rows "
+          + ("(dry run, nothing written)" if dry else f"-> {path}"))
+    if args.command == 'run':
+        report_run(plan, layer, not dry)
+    else:
+        report_unreviewed(layer)
     return 0
 
 
