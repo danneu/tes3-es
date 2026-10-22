@@ -118,7 +118,6 @@ DOCS: dict[str, str] = {
     'digest': 'docs/DIGEST.md',
     'guidelines': 'docs/GUIDELINES.md',
     'briefs': 'docs/briefs',
-    'run-log-archive': 'docs/run-log-archive.md',
     'evidence': 'docs/evidence',
     'plans': 'docs/plans',
     'docs': 'docs',

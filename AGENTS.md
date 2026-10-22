@@ -94,9 +94,12 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   DIGEST cite (`just digest` checks the cites). Run `just term` before
   disputing a settled rendering. Check off the ROADMAP item in the same
   commit.
-- Update `STATUS.md` in the same commit as the work: run log row, queue,
-  deferred items. Subagents may edit it; they never edit ROADMAP.md,
-  DECISIONS.md or GUIDELINES.md, which hold the owner's decisions.
+- Update `STATUS.md` in the same commit as the work: queue, open and
+  deferred items; delete what the work closed. A run is found in git, not
+  STATUS: its commit subject ends in its `RUN-A###` token, which
+  `just run finish` drafts. Subagents may edit STATUS; they never edit
+  ROADMAP.md, DECISIONS.md or GUIDELINES.md, which hold the owner's
+  decisions.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
 - Before a commit, `just check` passes (the set is

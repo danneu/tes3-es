@@ -10,7 +10,7 @@
     python3 -m tools.runs.run_loop finish tmp/batches/x.000.json tmp/batches/x.001.json \
         [--name <run>] [--layer <id>] --apply
 
-`prepare` refuses a brief git does not track, so the STATUS row of a run
+`prepare` refuses a brief git does not track, so the commit of a run
 never cites a file that is gone (plan/261020-0900/I6). It runs
 make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
 workflow's args to tmp/runs/<name>.args.json. That file is
@@ -39,7 +39,10 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   says which rows apply would write and which edited lines lack a verdict
 - one summary line: the dry-runs that passed and failed, the unknown
   words, the unsplit count and the lines with a verdict, zeros included
-- a draft STATUS run-log row
+- a draft commit subject ending in the run's `RUN-A###` token and a draft
+  body line with the run's counts (`commit_draft`). The token is `--run`,
+  else the next number after every run id git log holds (`next_run_id`),
+  so `git log --grep RUN-A###` finds the run (plan/261022-1259/D9)
 With `--apply` it also applies each verified file, writes the verdicts into
 player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
 applied; a twin verdict makes its line a candidate of the next player-sex
@@ -383,13 +386,32 @@ def review_cmd(listed: str, name: str, layer: str, dry: bool) -> list[str]:
              '--source', name, '--layer', layer] + (['--dry-run'] if dry else []))
 
 
-def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
-              unsplit: int = 0) -> str:
-    """A STATUS.md run-log row; the scope cell is a start, not the record.
-    A label that is a bare run id is written as its `RUN-` token
-    (plan/261022-1259/D3)."""
-    if re.fullmatch(r'A\d+', label):
-        label = f'RUN-{label}'
+# A run id in a commit message: the token, or the bare id in parentheses
+# that ended the subjects of the commits before plan/261022-1259 named runs
+# by token.
+RUN_ID = re.compile(r'\bRUN-A(\d+)\b|\(A(\d+)\)')
+
+
+def next_run_id(root: Path) -> str:
+    """The `RUN-A###` token whose number is one past the largest run id any
+    commit message holds (1 when git log has none or cannot run)."""
+    done = subprocess.run(['git', 'log', '--format=%B'], cwd=root,
+                          capture_output=True, text=True)
+    numbers = [int(a or b) for a, b in RUN_ID.findall(done.stdout)] if done.returncode == 0 else []
+    return 'RUN-A###'.replace('###', str(max(numbers, default=0) + 1))
+
+
+def run_token(label: str) -> str:
+    """`--run` as a `RUN-` token: a bare `A<n>` gains the prefix
+    (plan/261022-1259/D3), and any other label is kept as given."""
+    return f'RUN-{label}' if re.fullmatch(r'A\d+', label) else label
+
+
+def commit_draft(token: str, workflow: JsonObject, chunks: Sequence[Chunk],
+                 unsplit: int = 0) -> tuple[str, str]:
+    """A draft commit subject ending in `(token)` and a body line with the
+    run's scope and counts. Both are a start: the session words the subject
+    and adds the why."""
     run: JsonObject = workflow.get('run', {})
     units: list[str] = run.get('units', [])
     results = [c.result for c in chunks if c.result]
@@ -398,14 +420,15 @@ def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
     disputed = sum(len(r.get('disputed', [])) for r in results)
     span = f'{units[0]} .. {units[-1]}' if units else run.get('name', '')
     brief = f' on {workflow["brief"]}' if workflow.get('brief') else ''
-    scope = (f'{span}{brief}; {len(units)} units, '
-             + (f'{len(run["extracted"])} extracted, ' if 'extracted' in run else '')
-             + f'{len(chunks)} chunks, '
-             f'{sum(c.changed for c in chunks)} changed, '
-             f'{sum(c.noops for c in chunks)} already matching'
-             + (f', {unsplit} unsplit' if unsplit else ''))
-    return (f'| {label} | {scope} | {len(units)} | {accepted} | {corrected} '
-            f'| {disputed} | this commit |')
+    subject = f'feat(run): apply run {run.get("name", "")} ({token})'
+    body = (f'{span}{brief}; {len(units)} units, '
+            + (f'{len(run["extracted"])} extracted, ' if 'extracted' in run else '')
+            + f'{len(chunks)} chunks, '
+            f'{sum(c.changed for c in chunks)} changed, '
+            f'{sum(c.noops for c in chunks)} already matching'
+            + (f', {unsplit} unsplit' if unsplit else '')
+            + f'; {accepted} accepted, {corrected} corrected, {disputed} disputed.')
+    return subject, body
 
 
 def summary(chunks: Sequence[Chunk], unknown: int | None, unsplit: int,
@@ -547,8 +570,10 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
             print('run-loop: player_sex_review run --dry-run failed; the verdicts cannot '
                   'be written', file=sys.stderr)
     print(summary(chunks, None if spell_failed else len(unknown), len(unsplit), verdicts))
-    print('draft run-log row:')
-    print(draft_row(args.run or name, workflow, chunks, len(unsplit)))
+    subject, body = commit_draft(run_token(args.run) if args.run else next_run_id(root),
+                                 workflow, chunks, len(unsplit))
+    print(f'draft commit subject: {subject}')
+    print(f'draft commit body: {body}')
 
     if not args.apply:
         return 1 if blocked or spell_failed or verdicts_failed else 0
@@ -611,7 +636,7 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--writer', default='opus', choices=('opus', 'sonnet'),
                    help='opus for every prose-pass batch (DEC-0051)')
     p.add_argument('--layer', help='the layer the run edits (default: the root layer)')
-    f = sub.add_parser('finish', help='disputes, dry-run, spelling, row; apply and check',
+    f = sub.add_parser('finish', help='disputes, dry-run, spelling, commit draft; apply and check',
                        allow_abbrev=False)
     f.add_argument('sources', nargs='+', metavar='ARGS_OR_CHUNK',
                    help='tmp/runs/<name>.args.json from prepare, or the chunk paths '
@@ -629,7 +654,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     f.add_argument('--force', action='append', default=[], metavar='VERIFIED',
                    help='apply this verified file with batch.py --force')
     f.add_argument('--no-checks', action='store_true', help='skip the check set after apply')
-    f.add_argument('--run', help='run label for the draft row (default: the run name)')
+    f.add_argument('--run', help='the run id of the draft commit subject, an A and a number '
+                   '(default: the next one after every run id in git log)')
     args = parser.parse_args(argv)
     if args.cmd == 'prepare':
         return prepare(args, root, runner)

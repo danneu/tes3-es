@@ -3,7 +3,7 @@
 A live doc is every tracked `*.md` except the frozen ones: the decision and
 tooling log entries up to and including CUTOVER (the entry that recorded
 the layer-first layout and its old -> new path table; later entries are
-live), the run-log archive, the evidence folder, each layer's plugins and
+live), the evidence folder, each layer's plugins and
 frozen term ledger, and a finished plan: a file in the plans folder whose
 "## Commit progress" section has no open `- [ ]` box. A plan is history
 once its last commit lands; an open box makes it live again. Where those
@@ -113,7 +113,7 @@ def finished(text: str) -> bool:
 def live_docs(layout: Tree, files: Iterable[str]) -> list[str]:
     """The tracked Markdown files the gate reads, frozen ones left out."""
     root = layout.root
-    frozen = [str(layout.doc(name).relative_to(root)) for name in ('run-log-archive', 'evidence')]
+    frozen = [str(layout.doc('evidence').relative_to(root))]
     for layer in layout.ordered():
         frozen.append(str(layout.place(layer.id, 'plugins').relative_to(root)))
         frozen.append(str(layout.place(layer.id, 'term-ledger').relative_to(root)))

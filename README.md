@@ -209,7 +209,10 @@ each spoken line it checks genders the player
 verified entry. The owner decides the disputes, then
 `just run finish <args> --apply` writes each verified chunk and the
 verifiers' player-sex verdicts into `player-sex-reviewed.tsv`, then runs the
-checks, and the batch is committed. A twin verdict makes its line a
+checks, and the batch is committed. `finish` drafts the commit subject,
+which ends in the run's `RUN-A###` token (the next number after every run
+id in git log, or `--run`), so `git log --grep RUN-A###` finds the run;
+STATUS keeps no run log. A twin verdict makes its line a
 candidate of a later player-sex run, and `finish` names any edited line left
 without a verdict, with the command that judges it. A batch set not made by
 `just run prepare` goes to `finish` by its chunk paths:

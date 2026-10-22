@@ -24,8 +24,8 @@ history in tokens.
 - E5. Cites use many spellings (<!-- history-note -->`## 417.`, `DECISIONS 417`, `D417`,
   `417(3)`, `STATUS A385`, bare `A385`<!-- /history-note -->). A git search for one misses the
   others and a bare number hits record ids and counts.
-- E6. Other dead weight under the same rule: `docs/run-log-archive.md`
-  (265 KB), the term-to-decision index that `just term-index` generated
+- E6. Other dead weight under the same rule: the run-log archive
+  (265 KB, deleted in C6), the term-to-decision index that `just term-index` generated
   beside the term store (330 KB, with heading-slug links that break on
   any heading edit), `docs/evidence/` (4.9 MB), `docs/briefs/` (280 KB)
   and finished plans.
@@ -114,7 +114,7 @@ history in tokens.
   Before any STATUS section is deleted, an audit moves each unfinished
   item to the queue and each binding ruling to its live owner (an ADR,
   term row, note or docstring). Then the run log, resolved calls and
-  `docs/run-log-archive.md` are deleted. `just run finish` prints a commit
+  the run-log archive are deleted. `just run finish` prints a commit
   subject ending in `(RUN-A###)` in place of a draft run-log row.
 - D10. The term-to-decision index is no longer committed; `just term-index`
   writes it under `tmp/`. `historical_decision_refs` is dropped. A term's
@@ -241,7 +241,7 @@ history in tokens.
   I3, PO3).
 - [x] C5. Term index untracked, `historical_decision_refs` dropped, term
   provenance by rationale (D10).
-- [ ] C6. STATUS audit and slimming, `run finish` subject, run-log
+- [x] C6. STATUS audit and slimming, `run finish` subject, run-log
   archive deleted (D9, PO1).
 - [ ] C7..Cn. DECISIONS compaction, one commit per DIGEST topic, through a
   workflow (Opus writer, Opus verifier, owner review per diff; D4, D5,

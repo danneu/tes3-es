@@ -5212,3 +5212,18 @@ can then leave DECISIONS without leaving its term invalid
 
 Rejected: deriving provenance from the rationale, which would relabel the
 partial terms whose limitations are still open.
+
+## TOOL-0452. A run lives in git, and `run finish` drafts its commit subject (2026-10-22, extends DEC-0447)
+
+Rule: STATUS keeps no run log and the run-log archive is gone. `just run
+finish` prints a draft commit subject ending in `(RUN-A###)` and a body
+line with the run's counts; the number is `--run`, else one past the
+largest run id in git log (`tools/runs/run_loop.py#next_run_id`). The run's
+commit carries that subject, so `git log --grep RUN-A###` finds it.
+
+Why: the run log was 200 KB of STATUS and retold each commit
+(plan/261022-1259/D9, E4). Counting from git log needs no second list to
+keep in step.
+
+Rejected: a commit-msg hook that demands the token (plan/261022-1259/RI6);
+a separate counter file, a second copy of what git log holds.

@@ -274,12 +274,29 @@ class RunLoopTests(unittest.TestCase):
         self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
         self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
 
-    def test_draft_row_from_journal_and_dry_runs(self) -> None:
+    def test_commit_draft_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)
         self.runner.dry[self.chunks[1].replace('.json', '.verified.json')] = rl.Proc(0, DRY.format(0, 1), '')
-        _, out, _ = self.finish('--run', '53')
-        self.assertIn('| 53 | mw-mq-04 .. mw-mq-05 on docs/briefs/b.md; 2 units, 2 extracted, '
-                      '2 chunks, 1 changed, 1 already matching | 2 | 6 | 2 | 2 | this commit |', out)
+        _, out, _ = self.finish('--run', 'A53')
+        self.assertIn('draft commit subject: feat(run): apply run mw-mq-4-5 (RUN-A53)\n', out)
+        self.assertIn('draft commit body: mw-mq-04 .. mw-mq-05 on docs/briefs/b.md; 2 units, '
+                      '2 extracted, 2 chunks, 1 changed, 1 already matching; 6 accepted, '
+                      '2 corrected, 2 disputed.\n', out)
+
+    def test_the_run_id_defaults_to_the_next_one_in_git_log(self) -> None:
+        self.ready()
+        # No repository: no run id is known, so the count starts at 1.
+        _, out, _ = self.finish()
+        self.assertIn('(RUN-A1)\n', out)
+        subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True)
+        for message in ('fix: an old run (A414)', 'feat: a run\n\nSee RUN-A420.',
+                        'docs: 9 rows (A9 is no run id)'):
+            subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit',
+                            '-q', '--allow-empty', '-m', message], cwd=self.root, check=True)
+        self.assertEqual(rl.next_run_id(self.root), 'RUN-A421')
+        _, out, _ = self.finish()
+        self.assertIn('draft commit subject: feat(run): apply run mw-mq-4-5 (RUN-A421)\n', out)
+        self.assertEqual(rl.run_token('RUN-A7'), 'RUN-A7')
 
     def test_unsplit_notes_are_counted_and_listed(self) -> None:
         self.ready()
@@ -289,7 +306,7 @@ class RunLoopTests(unittest.TestCase):
             dict(type='DialogueInfo', id='8F', field='text', es_new='nueva',
                  note='unsplit: not the player', meta=dict(topic='unirte a la Casa Hlaalu'))])
         _, out, _ = self.finish()
-        self.assertIn('2 chunks, 2 changed, 0 already matching, 2 unsplit |', out)
+        self.assertIn('2 chunks, 2 changed, 0 already matching, 2 unsplit;', out)
         # A reused INFO id names its topic, or `player_sex unsplit` refuses it.
         self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(),
                          '7F\n8F@unirte a la Casa Hlaalu\n')
@@ -460,16 +477,17 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(self.runner.reviews()[-1][self.runner.reviews()[-1].index('--source') + 1],
                          'pass-x')
         self.assertTrue((self.root / 'tmp/runs/pass-x.player-sex.json').is_file())
-        self.assertIn('| pass-x | pass-x; 0 units, 2 chunks, 2 changed, 0 already matching |', out)
-        # The --run label stays the row's label only.
+        self.assertIn('apply run pass-x (RUN-A1)\ndraft commit body: pass-x; 0 units, 2 chunks, '
+                      '2 changed, 0 already matching;', out)
+        # --run names the commit's run id only, not the run.
         _, out, _ = self.finish_chunks(*self.chunks, '--name', 'pass-x', '--run', 'A9')
-        self.assertIn('| RUN-A9 | pass-x; 0 units,', out)
+        self.assertIn('apply run pass-x (RUN-A9)\ndraft commit body: pass-x; 0 units,', out)
 
     def test_the_run_name_defaults_to_the_chunks_shared_stem(self) -> None:
         self.ready()
         code, out, _ = self.finish_chunks(self.chunks[0])
         self.assertEqual(code, 0, out)
-        self.assertIn('| mw-mq-04 | mw-mq-04; 0 units, 1 chunks,', out)
+        self.assertIn('draft commit body: mw-mq-04; 0 units, 1 chunks,', out)
         self.assertTrue((self.root / 'tmp/runs/mw-mq-04.disputes.json').is_file())
         code, _, err = self.finish_chunks(*self.chunks)
         self.assertEqual(code, 2)
