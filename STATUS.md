@@ -12,19 +12,18 @@ The working board: what is in flight, queued and deferred. docs/ROADMAP.md
 keeps the passes and their done tests; docs/DECISIONS.md and
 docs/TOOLING.md keep the why. Every agent reads this file first, and
 subagents edit it when they finish or defer something. Update it in the
-same commit as the work. Done work leaves this file: git keeps it, and a
-run's commit subject ends in its `RUN-A###` token, so
-`git log --grep RUN-A###` finds the run. Plain ASCII except Spanish text.
+same commit as the work. Done work leaves this file; git keeps it, and
+a run's commit subject ends in its `RUN-A###` token. Plain ASCII except Spanish text.
 
 ## Current position (2026-10-22)
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DEC-0145, DEC-0147, DEC-0148; TOOL-0146).
-Release 0.0.4 is built (`tes3-es-0.0.4.zip`), a private build for testers.
-The player-sex split stands at 3969 pairs; the scan lists 0 candidates and
-0 unreviewed, and the check set fails on any unreviewed line (judge one
-with `player_sex_review none` or the sweep workflow). Open: everything
-blocked or deferred is in "Open owner calls"; read it first.
+Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
+The player-sex split stands at 3969 pairs; the check set fails on any
+unreviewed line (judge one with `player_sex_review none` or
+the sweep workflow). Everything blocked or deferred is in "Open owner
+calls"; read it first.
 
 A run goes through `just run` (TOOL-0345). For books, use the combined
 brief `docs/briefs/20260924-books-brief-combined.md` (the books brief
@@ -75,8 +74,8 @@ earlier owner call go to the owner.
 ### Waiting on the owner (from 2026-10-15)
 
 - **In-game look at 0.0.4** (DEC-0377; owner, deferred 2026-10-20).
-  The owner checks the longest names (38 characters) where OpenMW clips
-  with no ellipsis: the repair and recharge dialogs, the quick-key magic
+  Check the longest names (38 characters) where OpenMW clips with no
+  ellipsis: the repair and recharge dialogs, the quick-key magic
   selection and the magic menu (e.g. `steel warhammer of smiting`,
   `shockbite battle axe`, `absorb spell points [ranged]`, `fortify blunt
   weapons skill`), plus the l10n labels "Compartir con el compañero"
@@ -88,21 +87,19 @@ earlier owner call go to the owner.
   `adamantium_shortsword_db` at exactly 277 px). Once the first split ships, also
   check that OpenMW loads `Morrowind (es).top` (TOOL-0389): a marked word
   such as "forastera" is a link that opens its topic.
-- **Licence and redistribution note** (no entry yet; owner). Write a
-  licence and redistribution note before any public release, covering the
+- **Licence and redistribution note** (no entry yet; owner). Before any
+  public release, write one covering the
   upstream Spanish plugins that `layers/core/plugins/` derives from (DEC-0348(2)), the upstream art
-  in `layers/core/assets/Bookart` and `layers/core/assets/Textures`, the
+  in `layers/core/assets/` (Bookart, Textures), the
   ElevenLabs clips in `layers/core/assets/Sound/Vo` (some with voices cloned
   from the English lines), and the Bethesda record data the plugins carry.
 - **No-op records** (DEC-0204; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
-  untranslated names. Owner, 2026-09-11; on 2026-10-16 the owner said keep
-  waiting. Revisit at the end of the project.
-- **Voice units** (DEC-0311; owner). Optional, not planned, outside
-  pass 6's done test; the owner declined them on 2026-10-16. Run them with
-  the same workflow and brief if a later pass reaches them; "Remaining
-  units" counts them.
+  untranslated names. Owner, 2026-09-11; still waiting on 2026-10-16. Revisit at the end of the project.
+- **Voice units** (DEC-0311; owner). Optional, outside pass 6's done
+  test; the owner declined them on 2026-10-16. A later pass runs them with
+  the same workflow and brief; "Remaining units" counts them.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted the 7
   clips that did not say their lines' text (the 8 lines of RUN-A345 and
   `just voice-stale`'s list): a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
@@ -115,8 +112,8 @@ earlier owner call go to the owner.
   there; the twins of n/f/bIdl_NF007 say "tonta" and "boba", so voice-ui
   refuses one clip for them until their texts agree.
 - **Hit "Fetcher!" clips to hear** (DEC-0388; owner, from RUN-A375).
-  Five Hit lines say "Fetcher!" in English, but their script comment
-  says the recording is not "Fetcher": 2302014900430613297
+  Five Hit lines say "Fetcher!", but their script comment says the
+  recording does not: 2302014900430613297
   (i/f/Hit_IF003), 1469926922318909927 (o/f/Hit_OF003),
   535423269352310731 (h/f/Hit_HF003), 976980263199715088
   (b/m/Hit_BM003) and 3129520123112069811 (a/f/Hit_AF003). RUN-A375 split
@@ -126,13 +123,12 @@ earlier owner call go to the owner.
   unsplit`.
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's recording until the owner makes it its own clip.
-- **Preferred locale** (no entry; owner, noted, not a call). Nothing in
-  the release sets `preferred locales`, so a player picks "español" once
-  from the Language dropdown (LEEME.txt says where). The release folder is
-  a data directory, not a config directory, so a `settings.cfg` in it would
-  not be read; presetting the locale would mean one more line for the
-  player to paste into their own settings.cfg. Raise it only if the
-  dropdown proves too obscure.
+- **Preferred locale** (no entry; owner, noted, not a call). No release
+  file sets `preferred locales`, so a player picks "español" once
+  from the Language dropdown (LEEME.txt says where). OpenMW reads no
+  `settings.cfg` in a data directory, so presetting the locale means a line
+  the player pastes into their own. Raise it only if the dropdown proves
+  too obscure.
 
 ### Open for the orchestrator
 
@@ -151,6 +147,11 @@ earlier owner call go to the owner.
   recordings and follow their male lines' different wording ("Que
   seas"/"Ojalá seas", "servirte"/"ser de utilidad"); both halves were left
   to a later pass (RUN-A367).
+- **Two book fixes** (editor; books run B15). Align "Tantán de la
+  Perdición", "Tantán Maldito" (BookSkill_Athletics5) and "Tambor de la
+  Perdición" (3093529840607520818) for Doom Drum. Rename
+  bookskill_conjuration5's "La carga del guerrero" and its title line:
+  the charge is the Warrior's wards, not a burden.
 - **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
   says "Los necesito a todos cerca de mí para ser poderoso", which makes
   the speaker powerful; the English asks that those close to him be

@@ -180,7 +180,7 @@ respect the batch's scope.
   Almalexia" is "nuestra señora Almalexia", and a bare "the Lord and Lady"
   with no name is "el señor y la señora". A hyphenated byname capitalizes
   each content word and takes no article: "Fanar Barba-Partida", "Dumac
-  Enano-Orco" (DEC-0155, DEC-0315). The seven graces are proper names: "la
+  Enano-Orco" (DEC-0155; term dumac-dwarf-orc.epithet). The seven graces are proper names: "la
   Gracia del Valor" (DEC-0318).
 - One English name gets one Spanish name within its terminology scope.
   `layers/core/terms/` is the authoritative store of decided concepts; `just term`

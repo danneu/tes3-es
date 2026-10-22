@@ -75,7 +75,7 @@ Status: applied.
 
 Context: the complete preflight found two additional overrides explicitly
 identified in the saved verifier notes but omitted from the initial dispute
-list. Entry DEC-0083(4)'s five records are therefore not the entire override set.
+list. The run 30 false-link overrides (a mistranslated link yields to the English, DEC-0078) are therefore not the entire override set.
 Decision: also accept 21811258015411882 dropping "diamante" for the fabric's
 "estampado de rombos", and 168302404413426767 replacing "juego de mesa ...
 enano" with "vajilla dwemer", consistent with Detritus's dialogue and entry
@@ -2748,7 +2748,7 @@ Context: the release sweep of 2026-10-20 found written rules that no check
 enforced, after 15 item names had used "d" for "de" against DEC-0025 and
 DEC-0225. Among them were inverted marks with no partner, double spaces, invisible
 characters, curly quotes, the English "--", and capitals that the term
-magicka.attribute, DEC-0299 and DEC-0303 lower. `lint` folds case and accents, so none of these could
+magicka.attribute, DEC-0299 and DEC-0378 lower. `lint` folds case and accents, so none of these could
 live there.
 
 Decision: `tools/checks/typography.py` (`just typography`) joins the check
@@ -2759,7 +2759,7 @@ soft hyphens, no-break and zero-width spaces; (4) quotes: curly or angle
 quotes (DEC-0144, DEC-0313(4)); (5) dashes: "--", except runs of three or more
 hyphens (DEC-0375); (6) magicka: "Magicka" capitalized mid-sentence
 (term magicka.attribute); (7) honorific: "muthsera", and "serjo" or "kena" with no
-name after, capitalized mid-sentence (DEC-0299, DEC-0303).
+name after, capitalized mid-sentence (DEC-0299, DEC-0378).
 `layers/core/keep/typography-keep.tsv` excuses a record from one rule with
 a reason; a row that excuses nothing is stale and fails, as in the other
 keep files. A second guard went into `lint` in the same sweep: a lone "d"

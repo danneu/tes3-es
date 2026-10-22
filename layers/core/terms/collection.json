@@ -2049,7 +2049,6 @@
         }
       ],
       "decision_refs": [
-        "DEC-0083",
         "DEC-0388"
       ],
       "reservations": [],
@@ -4440,7 +4439,7 @@
           "Soñadoras"
         ]
       },
-      "rationale": "Gendered by the NPC's sex. Lower case in prose (\"los durmientes y los soñadores\"), a member noun of the Sixth House like \"durmiente\" (DEC-0046, DEC-0373(1)); a label keeps its first-word capital, and \"Imsin la Soñadora\" is a byname.",
+      "rationale": "Gendered by the NPC's sex. Lower case in prose (\"los durmientes y los soñadores\"), a member noun of the Sixth House like \"durmiente\" (DEC-0046, DEC-0373); a label keeps its first-word capital, and \"Imsin la Soñadora\" is a byname.",
       "provenance": "partial",
       "rejected": [],
       "decision_refs": [
@@ -5699,11 +5698,10 @@
           "Aparición del Portal"
         ]
       },
-      "rationale": "Matches the topic \"aparición del Portal\" and the prose around it: \"Portal\" names the inn, \"Sadrith Mora, Posada del Portal\" (DEC-0029), so it keeps its capital in the creature name too.",
+      "rationale": "Matches the topic \"aparición del Portal\" and the prose around it: \"Portal\" names the inn, \"Sadrith Mora, Posada del Portal\", so it keeps its capital in the creature name too.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0029",
         "DEC-0333"
       ],
       "reservations": [],
@@ -5751,7 +5749,6 @@
         }
       ],
       "decision_refs": [
-        "DEC-0029",
         "DEC-0377",
         "DEC-0386"
       ],
@@ -5790,9 +5787,7 @@
       "rationale": "The Cell records and every prose mention say Posada del Portal.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0029"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -5808,7 +5803,7 @@
         "canonical": "Gateway",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Sadrith Mora inn, its haunt and its topics; a pasarela is a catwalk (DEC-0029)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Sadrith Mora inn, its haunt and its topics; a pasarela is a catwalk."
       },
       "spanish": {
         "preferred": "Portal",
@@ -5825,12 +5820,15 @@
           "Portal"
         ]
       },
-      "rationale": "The Sadrith Mora inn, its haunt and its topics; a pasarela is a catwalk (DEC-0029).",
+      "rationale": "The Sadrith Mora inn, its haunt and its topics. Prose \"portal\" elsewhere (a Bloodmoon maze gate, the gates to Sovngarde and Mournhold, a Skull Crusher legend) links the inn's topic once the player knows it; accepted, since the old id was no common word either.",
       "provenance": "documented",
-      "rejected": [],
-      "decision_refs": [
-        "DEC-0029"
+      "rejected": [
+        {
+          "form": "Pasarela",
+          "reason": "a catwalk or footbridge, not a gateway."
+        }
       ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -8789,12 +8787,16 @@
           }
         ]
       },
-      "rationale": "Telvanni and guild title: Maestro Neloth, Maestra Therana; the common-noun senses are variants (\"master burial\" is the sepulcro of a tomb).",
+      "rationale": "Telvanni and guild title: Maestro Neloth, Maestra Therana; the common-noun senses are variants (\"master burial\" is the sepulcro of a tomb). \"master of security\" (Hecerinde, Thieves Guild) is \"maestro de la seguridad\", as its quest title: the expert in a craft and the skill's name. This term checks those lines; no sense rule excludes them.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "jefe de seguridad",
+          "reason": "names a head-of-security office Hecerinde does not hold."
+        }
+      ],
       "decision_refs": [
-        "DEC-0013",
-        "DEC-0329"
+        "DEC-0013"
       ],
       "reservations": [],
       "replacements": [],
@@ -13631,7 +13633,7 @@
         "canonical": "Tradehouse",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Morrowind tradehouses are inns with a counter (beds, drink, a publican and some goods), so tienda misled (DEC-0057); cell names, signs and prose all say Taberna de X."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Morrowind tradehouses are inns with a counter (beds, drink, a publican and some goods), so tienda misled; cell names, signs and prose all say Taberna de X."
       },
       "spanish": {
         "preferred": "Taberna",
@@ -13655,25 +13657,23 @@
           "tabernera"
         ]
       },
-      "rationale": "Morrowind tradehouses are inns with a counter (beds, drink, a publican and some goods), so tienda misled (DEC-0057); cell names, signs and prose all say Taberna de X.",
+      "rationale": "Morrowind tradehouses are inns with a counter (beds, drink, a publican and some goods), so tienda misled; cell names, signs and prose all say Taberna de X. \"tienda\" stays for shop and store (\"Casas, tiendas y tabernas\"). Owner's call.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "casa de comercio",
-          "reason": "DEC-0057: a calque nobody says."
+          "reason": "a calque nobody says."
         },
         {
           "form": "posada",
-          "reason": "DEC-0057: loses the trade counter."
+          "reason": "loses the trade counter."
         },
         {
           "form": "tienda",
-          "reason": "DEC-0057: loses beds, drink and the publican."
+          "reason": "loses beds, drink and the publican."
         }
       ],
-      "decision_refs": [
-        "DEC-0057"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -13882,9 +13882,7 @@
           "reason": "Owner approved Llama Verdadera, already the name of both weapon records. Trueflame dialogue and history support the true/genuine sense; Llama Real introduces an avoidable royal ambiguity and split the topic/prose from the item names."
         }
       ],
-      "decision_refs": [
-        "DEC-0083"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -15000,7 +14998,7 @@
         "inflections": [
           "Chieftain of Thirsk"
         ],
-        "sense": "The head of the Thirsk mead hall, keyed on the full phrase because bare \"chieftain\" also names Nord war-chiefs in the books. \"cabecilla\" is a bandit ringleader. DEC-0128."
+        "sense": "The head of the Thirsk mead hall, keyed on the full phrase because bare \"chieftain\" also names Nord war-chiefs in the books. \"cabecilla\" is a bandit ringleader."
       },
       "spanish": {
         "preferred": "líder de Thirsk",
@@ -15018,12 +15016,16 @@
           "líder de Thirsk"
         ]
       },
-      "rationale": "The head of the Thirsk mead hall, keyed on the full phrase because bare \"chieftain\" also names Nord war-chiefs in the books. \"cabecilla\" is a bandit ringleader. DEC-0128.",
+      "rationale": "The head of the Thirsk mead hall, keyed on the full phrase because bare \"chieftain\" also names Nord war-chiefs in the books.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "cabecilla",
-          "reason": "DEC-0128: bandit ringleader, not a clan head."
+          "reason": "bandit ringleader, not a clan head."
+        },
+        {
+          "form": "jefe",
+          "reason": "fails in the vocatives (\"mi líder\", \"gran líder\")."
         }
       ],
       "decision_refs": [
@@ -25284,11 +25286,17 @@
         {
           "form": "enano-Orco",
           "reason": "Half lower case; breaks the byname rule of DEC-0155."
+        },
+        {
+          "form": "Orco-Enano",
+          "reason": "reverses the English order."
+        },
+        {
+          "form": "Rey-Enano",
+          "reason": "a byname for the one glued \"Dumac Dwarfking\", which the other records treat as the office \"rey enano\"."
         }
       ],
-      "decision_refs": [
-        "DEC-0315"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -28644,7 +28652,7 @@
           "Tenedor de la horripilación"
         ]
       },
-      "rationale": "Sheogorath's quest item is a table fork (script da_forkScript; the shrine quest against the bull netch), so 'horca' (a pitchfork or a gallows) is a rewrite. Quoted in prose (5 DA_Sheogorath lines) and it is a topic id ('Horca de la Horripilacion', 1 line), so rename_topic.py is needed.",
+      "rationale": "Sheogorath's quest item is a table fork (script da_forkScript; the shrine quest against the bull netch), so 'horca' (a pitchfork or a gallows) is a rewrite. Quoted in prose (5 DA_Sheogorath lines) and it is a topic id ('Horca de la Horripilacion', 1 line), so rename_topic.py is needed. \"the Fork\" alone is \"el Tenedor\", masculine (\"Usa el Tenedor sabiamente\"), never \"la Horca\" or \"la Tenedor\".",
       "provenance": "documented",
       "rejected": [
         {
@@ -29057,7 +29065,7 @@
           "Navaja de Mehrunes"
         ]
       },
-      "rationale": "A razor is a navaja; 'Filo' is an edge and drops the word. bk_artifacts_tamriel calls it 'esta daga de ébano'. Quoted in prose (6).",
+      "rationale": "A razor is a navaja; 'Filo' is an edge and drops the word. bk_artifacts_tamriel calls it 'esta daga de ébano'. Quoted in prose (6). \"the Razor\" alone is \"la Navaja\", feminine (\"la Navaja yace escondida\", \"está oxidada\"), never the old \"el Filo\".",
       "provenance": "documented",
       "rejected": [
         {
@@ -42995,6 +43003,10 @@
         {
           "form": "Ciencia tamriélica",
           "reason": "'Ciencia' reads as science. The corpus already renders 'Tamrielic lore' as 'la sabiduría tamriélica' in the twin book bk_artifacts_tamriel, whose text this book repeats (its heading is 'Tamrielic Artifacts')."
+        },
+        {
+          "form": "tradición tamriélica",
+          "reason": "breaks the echo between bk_artifacts_tamriel's \"la sabiduría tamriélica\" and this title."
         }
       ],
       "decision_refs": [
@@ -45684,17 +45696,15 @@
           "lobos de las nieves"
         ]
       },
-      "rationale": "DEC-0372: one form, matching the creature, the armor items and \"oso de las nieves\"; the topic is \"lobos de las nieves\".",
+      "rationale": "One form, matching the creature, the armor items and \"oso de las nieves\"; the topic is \"lobos de las nieves\".",
       "provenance": "documented",
       "rejected": [
         {
           "form": "lobo de la nieve",
-          "reason": "DEC-0372: the creature, the armor and the bear already say \"de las nieves\"."
+          "reason": "the creature, the armor and the bear already say \"de las nieves\"."
         }
       ],
-      "decision_refs": [
-        "DEC-0372"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46381,21 +46391,19 @@
           "Hist"
         ]
       },
-      "rationale": "DEC-0286: the English treats Hist as a proper name for beings, not a place; kept untranslated with plural agreement.",
+      "rationale": "Owner, 2026-09-24: the English treats Hist as a proper name for the beings, not a place; kept untranslated with plural agreement, \"el Hist\" for one tree. \"the Hist tree\" is \"el árbol Hist\", Hist sap \"savia de los Hist\", and bk_manyfacesmissinggod's lower-case \"hist\" is the same beings. Every other \"arboleda\" (Brodir Grove, the Raven Rock grove) is a real grove and stays.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "la Arboleda",
-          "reason": "DEC-0286: a translated name that turns the beings into a place."
+          "reason": "a translated name that turns the beings into a place."
         },
         {
           "form": "los Arboleda",
-          "reason": "DEC-0286: the same, with a plural article on a singular noun."
+          "reason": "the same, with a plural article on a singular noun."
         }
       ],
-      "decision_refs": [
-        "DEC-0286"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46430,21 +46438,23 @@
           "Tierras Centrales"
         ]
       },
-      "rationale": "DEC-0285: a region name with capitals, in books and dialogue alike.",
+      "rationale": "Owner, 2026-09-24: a region name with capitals, in books and dialogue alike. Its compounds: \"las Tierras Centrales del Este\" (the Eastern Heartland), \"las Tierras Centrales del Valle\" (the Valley Heartland), \"este bosque de las Tierras Centrales\"; Heartlanders are \"los nativos de las Tierras Centrales\". A lower-case heartland of Cyrodiil (\"in the heartland, the fertile Nibenay Valley\", the book and its five dialogue copies) is the same region. Another land's heartland (Morrowind, Veloth, Colovia) is a plain noun: the accepted exceptions.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "el Área Central",
-          "reason": "DEC-0285: reads as an administrative zone."
+          "reason": "reads as an administrative zone."
         },
         {
           "form": "el Corazón de Cyrodiil",
-          "reason": "DEC-0285: longer, names the province each time."
+          "reason": "longer, names the province each time."
+        },
+        {
+          "form": "el corazón del país",
+          "reason": "for the Nibenay line, which names the owner's region; the term would need five more exceptions to hide it."
         }
       ],
-      "decision_refs": [
-        "DEC-0285"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46457,7 +46467,7 @@
           "id": "bk_great_houses",
           "field": "text",
           "topic": "",
-          "reason": "lower-case \"the heartland of Morrowind\", the Indoril District as Morrowind's core, not the Cyrodiil region: \"la zona central de Morrowind\" is right (DEC-0285).",
+          "reason": "lower-case \"the heartland of Morrowind\", the Indoril District as Morrowind's core, not the Cyrodiil region: \"la zona central de Morrowind\" is right (see the rationale).",
           "status": "accepted"
         },
         {
@@ -46468,7 +46478,7 @@
           "id": "bookskill_enchant5",
           "field": "text",
           "topic": "",
-          "reason": "lower-case \"the Colovian heartland\", the depths of the western forests, not the central region: a plain noun (DEC-0285); the book's own unit may reword it.",
+          "reason": "lower-case \"the Colovian heartland\", the depths of the western forests, not the central region: a plain noun (see the rationale); the book's own unit may reword it.",
           "status": "accepted"
         },
         {
@@ -46479,7 +46489,7 @@
           "id": "bookskill_mysticism4",
           "field": "text",
           "topic": "",
-          "reason": "lower-case \"the heartland of Veloth\", the Chimer homeland the Inner Sea drowned, not the Cyrodiil region (DEC-0285).",
+          "reason": "lower-case \"the heartland of Veloth\", the Chimer homeland the Inner Sea drowned, not the Cyrodiil region (see the rationale).",
           "status": "accepted"
         }
       ],
@@ -46658,12 +46668,12 @@
           "Casa de los Problemas"
         ]
       },
-      "rationale": "DEC-0293(2): a proper name (tables/proper-nouns.tsv) kept capitalized inside the sentence-case book title, as the body, the journals and the dialogue already write it.",
+      "rationale": "A proper name (tables/proper-nouns.tsv) kept capitalized inside the sentence-case book title, as the body, the journals and the dialogue already write it.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "La Casa de los problemas",
-          "reason": "DEC-0293(2): lower-cases a protected proper name."
+          "reason": "lower-cases a protected proper name."
         }
       ],
       "decision_refs": [
@@ -46745,7 +46755,7 @@
           "Melena"
         ]
       },
-      "rationale": "Owner ruling of 2026-09-28 (books run B15, DEC-0305): the feminine noun with its article, whatever the holder's sex, agreeing in the feminine (\"la mismísima Melena\"); capital as a title standing for the holder.",
+      "rationale": "Owner ruling of 2026-09-28: the feminine noun with its article, whatever the holder's sex, agreeing in the feminine (\"la mismísima Melena\"); the capital stays, a title standing for the holder, as \"el Rey Sombrío\".",
       "provenance": "documented",
       "rejected": [
         {
@@ -46755,11 +46765,13 @@
         {
           "form": "Mane",
           "reason": "Owner ruling 2026-09-28: the English word left in the Spanish."
+        },
+        {
+          "form": "el mismo Melena",
+          "reason": "masculine agreement with a feminine noun."
         }
       ],
-      "decision_refs": [
-        "DEC-0305"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

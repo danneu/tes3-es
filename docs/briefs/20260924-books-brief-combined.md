@@ -328,7 +328,7 @@ unit is where the old wording survives.
   (archimagísteres) stay. Lower case in prose, no "señor". "supremo" only
   for an English supreme/chief/High. "Buoyant Armigers" is "Boyantes
   Armiger" (DEC-0233).
-- **The Lord birthsign** is "el Señor" (DEC-0216); a rank "Lord" is
+- **The Lord birthsign** is "el Señor" (note on Birthsign Trollkin); a rank "Lord" is
   untouched.
 - **Places in prose** keep natural word order and are not cell ids
   (DEC-0236(4), DEC-0239(4), DEC-0242(4), DEC-0246(2)): "la Tesorería Hlaalu", "las
@@ -367,7 +367,7 @@ unit is where the old wording survives.
 - **Gold sums** (DEC-0060): a bare English "N gold" is
   "N de oro"; "N gold pieces" keeps "N piezas de oro"; "monedas" only where
   the English says coins.
-- **Tradehouse** is "taberna" (DEC-0057); **la Morag Tong** is feminine
+- **Tradehouse** is "taberna" (term tradehouse.legacy); **la Morag Tong** is feminine
   (DEC-0144(6), 219); **Argonian** in prose is "argoniano/a" lower case (237).
 
 ### Variety rows added since the brief (the batch apply refuses a hit)
@@ -433,7 +433,7 @@ English changes.
   spell "Plaga carmesí" and its dialogue.
 - **"Old Barbyn's Farm"** is "la granja del viejo Barbyn".
 
-### Series/terms set after B03 (DEC-0285, DEC-0286)
+### Series/terms set after B03 (terms heartland.place, hist.lore)
 
 - **"the Hist"** is "los Hist" (plural agreement: "los Hist son",
   "de los Hist"; "el Hist" for one tree, "el árbol Hist" for "the
@@ -782,7 +782,7 @@ English changes.
   Bloodmoon's "belladona"; "la Falla de Vvardenfell" (Vvardenfell
   Rift); "Diez Peniques" (Tuen Panai's nickname).
 
-### Series set by run B15 (draft DEC-0305, DEC-0306)
+### Series set by run B15 (term mane.title; layers/core/tables/proper-nouns.tsv)
 
 - **"the Mane"** (the Khajiit spiritual leader) is **"la Melena"**
   (owner, 2026-09-28): the feminine noun with its article whatever the
@@ -834,7 +834,7 @@ English changes.
   order to call them off, "deshaz cualquier otra conspiración que hayas
   urdido"; not "urde" (a dare, the sense reversed).
 
-### Series set by run B17 (draft DEC-0308)
+### Series set by run B17 (proper-noun rows Comisión de la Construcción, Voz del Pueblo; DEC-0307 for the letters)
 
 - **"the Building Commission"** of A Dance in Fire is a named company:
   "la Comisión de la Construcción de Atrius", "la Comisión de la
@@ -1085,7 +1085,7 @@ flag; the classes are in Part 1. The English settles every item below.
   frame. bk_custom_armor: materials lower case, armor names verbatim.
   bk_commontongue and bk_commontongue_irano: one text, "exenciones a la
   importación". "Ebonheart", never "Ciudad de Ébano". bk_artifacts_tamriel
-  "la sabiduría tamriélica" (draft DEC-0309).
+  "la sabiduría tamriélica" (DEC-0297; term tamrielic-lore.book).
 
 ### Later runs
 
@@ -1104,8 +1104,8 @@ flag; the classes are in Part 1. The English settles every item below.
   tmp/batches-b17-20260928/ and were not applied.
 
 - **Found in run B15** (series above): **bookskill_hand to hand5** (366,
-  done in B16): "El mismo Mane" -> "la mismísima Melena" (owner, DEC-0305
-  draft), and "Two-Moons Dance" -> "Danza de las Dos Lunas" in every use
+  done in B16): "El mismo Mane" -> "la mismísima Melena" (owner;
+  term mane.title), and "Two-Moons Dance" -> "Danza de las Dos Lunas" in every use
   (the temple in Torval, its masters, "the Two-Moons"); remove the
   layers/core/terms `mane.title` exception for this record in the same commit
   (lint reports it stale once fixed). **BookSkill_Athletics2**
@@ -1252,7 +1252,7 @@ edited by a script; DEC-0047/158 keep their register):
   bk_varietiesoffaithintheempire's reviewed text where the English is the
   same (the Lorkhan paragraph, "Tantán de la Perdición", "Espíritus
   Primigenios", "Lejanas Costas") and writes "Papá Alto" for every "Alto
-  Papa" (draft DEC-0306). **bookskill_sneak3**: epithets (RUN-A95), calq
+  Papa" (proper-noun row Papá Alto). **bookskill_sneak3**: epithets (RUN-A95), calq
   passive. **bookskill_blunt weapon4**: "y parece que consume demasiado
   tiempo" for "and looks that linger too long" (miradas). **bookskill_speechcraft5**:
   "Por la palabra sugiero la muerte" for "By the word I mean the dead".

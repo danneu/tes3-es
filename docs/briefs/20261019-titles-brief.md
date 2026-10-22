@@ -57,7 +57,7 @@ Morrowind 08_Script must follow), Huevo del Tiempo (no "El" added),
 Secretos de Cocina Redoran, Thirsk, una Historia, Antecedentes de la Ley
 dwemer, Jardines Colgantes, La Profecía Perdida, Las Siete Maldiciones,
 el Extraño, Durmientes, ataques de Durmientes. Durmientes is a member
-noun (DEC-0046, DEC-0373(1)): lower case unless the English id starts
+noun (DEC-0046, DEC-0373): lower case unless the English id starts
 with a capital and DEC-0185 says otherwise; report what you chose.
 
 ## Rules
