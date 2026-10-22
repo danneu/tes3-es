@@ -261,8 +261,8 @@ if __name__ == "__main__":
 
 
 class ReviewFindingTests(CacheFixture):
-    """Stale passes the review of the reuse cache found (TOOLING draft
-    "speed2-4"): each change here must make the next run execute."""
+    """Stale passes the review of the reuse cache found (TOOLING
+    440): each change here must make the next run execute."""
 
     def run_forked(self) -> JsonObject:
         self.runs += 1
@@ -416,7 +416,7 @@ class ReviewFindingTests(CacheFixture):
 
 
 class SecondReviewTests(CacheFixture):
-    """Stale passes a second review found (TOOLING draft "speed2-4"). The
+    """Stale passes a second review found (TOOLING 440). The
     commit gate never accepts a reused row, so these only keep
     `just check-quick` from misleading."""
 

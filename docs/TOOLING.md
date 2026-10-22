@@ -4748,3 +4748,323 @@ shares a slot, and the pair gate already reads the split lines.
 Consequences: 435's note that nothing flags a shared slot no longer
 holds. A pair's PcSex slot need not equal its list position, so a tool
 reads it as the last filter, not by slot number.
+
+## 437. The check runner can reuse a check whose inputs are unchanged (2026-10-21)
+
+Context: with the checks side by side (TOOLING 400) and the cheaper
+checks of TOOLING 401, 405, 406, 410 and 411, a full run of
+`just check core` still took about 26 s and 100-113 CPU-s, and nearly
+all of that work repeated the last run's: a doc edit, a STATUS row or
+one tool fix re-ran 25 checks whose inputs had not moved. An earlier
+`open()` trace (TOOLING 400) had shown that each check reads a small,
+knowable set of files.
+
+Decision: (1) `tools/checks/trace.py#Recorder` records, in every Python
+process of a check job, what the process read and wrote. It uses the
+audit hooks for opens, listings, renames, removals and started programs.
+It wraps `os.stat` and `os.lstat`, because no audit event covers a probe.
+It records `os.environ` reads by name, and at exit the repository
+modules in `sys.modules`. The runner sets `TES3ES_TRACE` for each check
+job (`tools/checks/runner.py#Pool.run`); `tools/__init__.py` installs the
+recorder. Every check and every `python3 -m tools.layout` a recipe runs
+imports `tools`. Python's own imports are left out.
+(2) At the end of a run whose tree, basis and fingerprint did not move,
+`runner.py#remember` saves an entry for each check that executed and
+passed (`tools/checks/cache.py#store`, under the layer's tmp
+`checks-cache`). The entry keys on: the check's command; the runner's
+fingerprint; the environment (`cache.py#environment`: a fixed list, the
+`LC_`, `PYTHON` and `TES3ES_` prefixes, and every name a trace saw read);
+the content of every file read and module imported, with the justfile;
+the names in every directory listed; the kind of every path only probed;
+the declared inputs of the programs no trace sees (`cache.py#declared`:
+`git ls-files` and HEAD, whose history
+`tools/checks/doc_paths.py#once_tracked` reads, for doc-paths; for
+spell, hunspell's path and the dictionaries outside the nix store); and the content of every file the
+check wrote, with `align`'s tes3conv dumps (`runner.py#declared_outputs`).
+(3) A trace that cannot vouch saves nothing (`cache.py#manifest`): a
+process that left no record, a trace problem (a listing by descriptor,
+`os.system`, a fork, a socket), a program outside `cache.py#SPAWNS`, an
+untraced Python child, a file read and then rewritten, a file outside
+the basis or a listed directory that changed after the job started, or
+a file another check of the run writes that the reader does not wait
+for. `build` and the unit tests are never reused (`cache.py#NEVER`).
+(4) With reuse on (since TOOLING 440 only in `just check-quick`, never
+in the run that verifies a commit), each check's entry is looked up when its turn comes, so a
+dependent check sees what `align` just wrote or kept. On a hit the
+runner copies the saved logs into the receipt, recomputes the metrics
+from them with the current `runner.py#metrics`, and marks the row
+`reused_from` with the receipt of the run that executed it. An entry is
+never written from a reused row, so `reused_from` always names a run
+where the check executed, and every reuse re-checks the whole key: reuse
+may chain without a limit. (5) tests/test_check_cache.py changes one
+input of each kind (a record file, a new file in a listed directory, a
+module, a keep file, a probed keep file, an environment variable, the
+fingerprint) and shows the next run executes the check. It pins the
+traces that must save nothing, and the programs the check recipes start
+from their shell.
+
+The invariant: a reused row means every file the check read, every
+directory it listed, every path it probed, the environment it read or
+the runner names, the declared inputs of the programs it starts, the
+justfile and the runner's fingerprint are byte-identical to an earlier
+run in which the check executed and passed, and every file that run
+wrote still holds what it wrote. TOOLING 440 keeps a receipt with a
+reused row from verifying a commit.
+
+Rejected: (1) A hand-kept list of each check's inputs: it goes stale
+silently, and a stale list serves a wrong pass. (2) Keying on the whole
+tree, or on the whole environment: any doc edit, or a terminal variable,
+would miss everything. (3) Tracing in a separate study run: the inputs
+could differ from the run that is reused. (4) Caching `build`: its
+tes3conv, rsync and archive tool work out of sight, and its out/ files
+and the OPENMW_DATA copy are products, not reports. (5) Caching the unit
+tests: they run git in throwaway repositories and child processes no
+trace sees; parallel tests (TOOLING 439) make them cheap instead. (6)
+Trusting stored metrics: a parser change in the runner would keep stale
+numbers; recomputing from the logs costs nothing. (7) An age limit on
+reuse: the key re-checks everything each time, and a limit would only
+hide a missing input instead of finding it.
+
+Consequences: all reused, a run takes 10.5 s and 15.6 CPU-s
+(load 28 from other jobs): the unit tests and `build`. A doc-only change
+reruns doc-paths (10.7 s, 13.2 CPU-s, load 12). A tool change reruns
+the checks that import the module (typography.py: typography and twins;
+17.1 s, 24.0 CPU-s, load 11). A one-record change reruns 19 checks; the
+five that read only the aligned table and docs are reused when the table
+did not change (29.8 s, 111.5 CPU-s, load 7). Reusing nothing, a run
+takes 26.5 s and 100.9 CPU-s (load 36); the recorder costs about 2% per
+check (cell-refs 2.12 -> 2.16 CPU-s, median of five). Every metric,
+ratchet row, log and tmp/core report of a cold and of a warm run was
+byte-identical to the run before the change (STATUS A397). A check that
+starts a new program, or a recipe that runs one, must declare that
+program's inputs in `cache.py#declared` and `SPAWNS`, or it stops being
+reused; tests/test_check_cache.py fails for a recipe. A Python process
+that does not import `tools` is not traced, so a check must not run one.
+
+## 438. The checks share one parse of the plugin tree (2026-10-21)
+
+Context: after TOOLING 437, a run that reuses nothing still took about
+100 CPU-s. About fifteen checks each parsed the same plugin files of the
+layer (1 to 1.5 CPU-s apiece), and several parsed the English dumps
+again. On a one-record change 19 checks run, so the repeated parse is
+paid on the common edit too.
+
+Decision: (1) The runner starts one loader process per run
+(`tools/checks/runner.py#Forks`, `tools/checks/zygote.py#Loader`). It
+parses every plugin file of the layer into `tools/tree/shared.py`, and
+the English dumps when the first check that waits for `align` asks for
+them. It then forks one child per check (`zygote.py#serve`). The child
+shares the parsed values copy-on-write; the collector stays off
+(`TES3ES_NO_GC`) so it does not touch the shared pages. The child takes
+its own session and logs and the job's environment, and runs the
+check's module as `python3 -m` would (`zygote.py#run_module`).
+(2) Every reader of a plugin file asks `shared.py#parsed`, and every
+reader of a dump asks `tools/tree/english.py#load`, which asks
+`shared.py#english`. A child gets the stored value only on its first ask
+and only while the file's size, inode and times are the ones the loader
+saw; any other ask reads the file. Outside a forked check the stores are
+empty, so each check's command line works as before. A stored value a
+child takes counts as a read in its trace (TOOLING 437), and the loader's
+own record is saved into each child's trace folder, so the cache key
+still covers what the child used.
+(3) A check forks only when `zygote.py#plan` can say how: a `python3 -m
+tools.*` command, or a `just` recipe that is plain: no dependency,
+shebang, quiet mark, `@` or `-` line prefix, attribute other than
+`positional-arguments` (`zygote.py#ATTRIBUTES`), or setting that changes
+how a line runs (`zygote.py#settled`); each line a `mkdir -p` or, last,
+the Python call. The child answers the line's `$(python3 -m tools.layout
+...)` in-process and writes the lines `just` would echo, so its logs are
+`just`'s. Anything else runs as a subprocess.
+(4) A forked check that exits non-zero runs again as a subprocess, so a
+failure's logs are the command's own. One ended by a signal fails its
+row and does not run again. When the loader dies, every check waiting on
+it fails its row; an interrupted run kills the forked children with the
+rest (`runner.py#Pool.stop`, `zygote.py#end`, which also signals a child
+too new to have its own process group).
+(5) `runner.py#PEAK_BYTES` and `LOADER_BYTES` come from the physical
+footprint (macOS `proc_pid_rusage`, which charges a forked child only
+the pages it copies), not RSS: `align` 1546 MB, the loader 1303 MB, the
+heaviest forked check 914 MB (cell-parity). On 10 cores and 32 GB the
+runner now starts 8 checks at once instead of 6.
+
+Rejected: (1) A shared cache file of parsed records (pickle or a
+database): each check would still pay to deserialize, which costs most
+of what parsing does. (2) Threads in one process: the checks are
+CPU-bound Python and keep module state; the GIL and their globals rule
+it out. (3) Forking every check, recipes included, by running bash in
+the child: the child would exec and lose the shared pages. (4) Keeping a
+forked failure's logs: a fork can differ from the command in what it
+prints at exit (buffers, the collector), and a failure's log is what the
+owner reads, so it comes from the command itself. (5) Measuring memory by
+RSS: it counts the shared pages in every child and would cap the
+workers at the old count.
+
+Consequences: reusing nothing, three alternating pairs at 8 workers took
+79.3 to 83.4 CPU-s forked against 99.4 to 119.2 not forked; the wall
+times (19.3 to 64.0 s forked, 20.9 to 63.7 s not) follow the load from
+other jobs (13 to 52). Every metric, ratchet row, log and tmp/core report
+was byte-identical to the cold receipt of TOOLING 437 (STATUS A398). A
+new reader of plugin files must use `shared.py#parsed` to gain from the
+loader; one that does not stays correct and just parses again. A recipe
+that gains a shell feature stops forking and runs as a subprocess;
+tests/test_zygote.py pins which commands fork.
+
+## 439. The unit tests run in several processes (2026-10-21)
+
+Context: once checks could be reused (TOOLING 437), a run where nothing
+changed was the unit tests and `build`, and the unit tests were the
+longer: `python3 -m unittest discover -s tests` ran every module in one
+process, 12 to 14 s of the 14 to 16 s such a run took. The unit tests
+are never reused (TOOLING 437, Rejected 5), so they set the floor of
+every run.
+
+Decision: (1) `tools/checks/unit_tests.py` runs the test modules in
+worker processes, half the cores by default. Each worker takes one whole
+module at a time and loads it as `discover` would
+(`unit_tests.py#run_module`), so a module's tests run together, in their
+usual order, in one process. (2) The modules go out longest first, by
+the time each took in the last run (kept in tmp/unit-test-times.json, a
+cache that orders the work and never touches the result); a module
+never timed goes first, then by file size. (3) The output is unittest's
+report for each module as it ends, then one summary. The exit code is 0
+only when every test module in the start directory was loaded and
+passed; a failure, an error, an import error or a dead worker fails it.
+(4) `tools/checks/runner.py#UNIT_TESTS` runs it, so the receipt keeps
+one unit-test row and the commit gate reads it as before.
+
+Rejected: (1) One process per module: about sixty interpreter starts,
+seconds of CPU. (2) Fixed groups of modules per process: one slow
+module would hold its group's others back; a shared queue lets the
+short modules fill in. (3) Splitting below the module, by class or
+test: modules keep their own fixtures and order today, and the longest
+module (tests/test_checks.py, about 6 s) is no longer the run's longest
+job. (4) A third-party runner (pytest-xdist): a new dependency for what
+the standard library does.
+
+Consequences: inside a full run, the unit-test job takes 7.2 to 7.6 s
+against 19.6 to 23.5 s (load 76 to 101 from other jobs); a run that
+reuses every check takes 5.9 to 7.4 s against 13.6 to 16.2 s (load 33
+to 55), at about 3.5 more CPU-s for the workers' starts and imports
+(STATUS A399). The longest module now sets the floor; split it if it
+grows. A test that ends its process (os._exit) fails the run with
+"modules not run" instead of ending it silently. Tests that write a
+shared path outside their temporary folder would race with each other
+now; a search of tests/ found none.
+
+## 440. Reuse never verifies a commit (2026-10-21, supersedes 437 in part, extends 438)
+
+Context: two independent reviews of the reuse cache (TOOLING 437) and the
+loader (TOOLING 438) found ways a run could reuse a pass that a fresh run
+would not give. The first found six. (1) A forked check's own module was
+in no key: `runpy.run_module(alter_sys=True)` puts the old `__main__` back
+before the recorder reads `sys.modules`, and the recorder dropped the
+opens of Python's imports. (2) A listing and a probe followed symbolic
+links, while `Path.rglob` does not descend through one. (3) The declared
+`git ls-files` input of doc-paths was sampled at the end of the run, so
+staging a document after the check ran bound the old result to the new
+index. (4) The recorder dropped the import system's listings, so a new
+package that shadows an imported module went unseen. (5) `BASH_ENV` was
+in no key. (6) A program was keyed on its path. Those were fixed (STATUS
+A400), each with a test in tests/test_check_cache.py#ReviewFindingTests
+that failed first. The second review then found eight more, some opened
+by those fixes. (1) A module loaded from its byte code was keyed by
+neither file. (2) A missing import search path that appears later could
+shadow a module. (3) Keys and the startup-file block use the runner's
+environment, not the one a recipe exports. (4) An input deleted after the
+check read it was saved as a valid "missing" input. (5) The listing
+encoding `name@target` let a file named `x@y.json` pass for a link
+`x -> y.json`. (6) A declared input changed and restored between the
+start and end samples passed. (7) The output check compared modified
+times, so a deletion or a replacement with the old time passed. (8)
+`/usr/bin/env`, which the shebang recipes start, was in no key.
+
+The pattern is the finding: each fix closes one hole, and a trace sees
+only what Python's hooks see, so the cache can never prove it saw every
+input. A wrong cache is worse than a slow check, and the commit gate is
+where a wrong one costs most.
+
+Decision: reuse never verifies a commit. `just check` executes every
+check. Reuse moves to `just check-quick` (`--reuse`,
+`tools/checks/runner.py#main`): fast feedback while editing. The commit
+gate reads a receipt's rows and refuses one in which any row has
+`reused_from` set, or whose rows cannot say (`runner.py#reused`,
+`runner.py#gate`); its message names `just check`. The check sits in the
+gate itself, so no receipt-level flag can vouch. `--ratchet` refuses the
+same receipts (`runner.py#rewrite`). `--fresh` and `TES3ES_NO_REUSE` are
+gone: with reuse off by default they would only mislead.
+
+The cheap leaks of the second review are closed anyway, so quick runs
+mislead less; each has a test in
+tests/test_check_cache.py#SecondReviewTests that failed first. (1) A read
+of a repository `.pyc` keys the byte code and its source
+(`tools/checks/trace.py#Recorder.tables`). (2) A search path the import
+system found no directory at is probed as missing
+(`trace.py#Recorder.searched`). (5) A listing is JSON triples of name,
+kind and link target (`tools/checks/cache.py#Hashes`). (7) Each output is
+hashed as its check ends (`cache.py#completed`, `runner.py#Pool.run`),
+and one missing or changed by the end of the run saves nothing. (4) An
+input gone since the check read it saves nothing, unless its nearest
+directory shows it was absent all along (`cache.py#gone`). (8) Every
+interpreter a shebang recipe names is keyed, and for `env` the program it
+finds (`cache.py#interpreters`). The entry format is now 3
+(`cache.py#VERSION`).
+
+Known limits, left open because the gate never accepts reuse: (3) a
+recipe that exports `BASH_ENV` or a PATH is keyed by the runner's
+environment, and (6) a declared input changed and restored during a
+check passes. Both need a change to today's justfile or a concurrent
+edit.
+
+The invariant a reused row claims is unchanged: every file the check read
+(byte code with its source), every directory it or the import system
+listed, every path it probed (as it saw it, links told apart), every
+environment variable it or the runner names, the declared inputs and the
+programs (both as they were while the check ran), the justfile and the
+runner's fingerprint are byte-identical to an earlier run in which the
+check executed and passed, and every file that run wrote still holds what
+it held when the check ended. It is a best effort for quick feedback, not
+a proof, and nothing that verifies a commit relies on it.
+
+Rejected: (1) Keep reuse in the gate and close holes as reviews find
+them: two reviews found fourteen, and nothing bounds the next. (2) Keep
+`--fresh` as a no-op: nothing outside old log rows cites it. (3) Close
+finding 3 by sampling the environment a recipe exports: the forked and
+the `just` paths export differently, and the gate no longer depends on
+it. (4) Compare output times more strictly: a replacement can keep its
+time, and only content tells.
+
+Consequences: a commit costs a full run (17.2 to 18.3 s wall on this
+tree, STATUS A403); a warm `just check-quick core` takes 5.8 to 6.0 s,
+running only build and the unit tests. Fresh runs and warm quick runs
+gave byte-identical metrics, ratchet rows, logs and tmp/core reports, and
+a commit attempted on a quick receipt of the staged tree was refused.
+
+## 441. The checks start longest first (2026-10-21, extends 400)
+
+Context: the checks that wait for `align` (TOOLING 400) started in
+command order, so a long one could start last and end the run. In a cold
+run, esm-reverts (about 6 s) started 1.6 s after `align` ended and
+finished last. The runner kept no times to order by.
+
+Decision: each executed row of a receipt records its wall time
+(`seconds`; the unit-test row too, a reused row none).
+`tools/checks/runner.py#past_times` takes each job's time from the
+newest of the last `PAST_RECEIPTS` receipts where it executed, and
+`runner.py#jobs_for` starts the jobs after `align` longest first. A job
+never timed goes before the timed ones, since it may be long; without
+times the order is the command order. `align` stays first, because every
+other check waits for it. The receipt still lists its rows in command
+order.
+
+Rejected: (1) A hand-kept order: it goes stale as checks change. (2)
+Ordering by the critical path through the `after` graph: the only
+dependency is `align`, so longest first gives the same order. (3) The
+times of the last receipt alone: a warm run reuses most rows and times
+none of them.
+
+Consequences: cold forked runs, three alternating pairs, took 26.3,
+22.3 and 18.5 s ordered against 23.3, 32.8 and 20.9 s in command order
+(load 11 to 21 from other jobs). At equal load the last check after
+`align` ended at 16.2 s instead of 18.5 s (STATUS A401). `variety`,
+about 16 s and running beside `align`, now bounds a cold run; making it
+faster is the next gain there.
