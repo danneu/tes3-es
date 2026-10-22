@@ -309,6 +309,22 @@ cites:
 _cites:
     python3 -m tools.checks.cites
 
+# The size budgets of STATUS.md, DIGEST.md and the log entries
+# (tools/checks/sizes.py, plan/261022-1259/D12); ratcheted until the caps land
+sizes:
+    just _sizes
+
+_sizes:
+    python3 -m tools.checks.sizes
+
+# Every tracked evidence file, brief and plan is cited or belongs to an open
+# plan (tools/checks/orphans.py, plan/261022-1259/I5); must report 0
+orphans:
+    just _orphans
+
+_orphans:
+    python3 -m tools.checks.orphans
+
 # Rewrite the layer's default font, its licence and its coverage table from
 # the pinned MysticCards in references/openmw (tools/build/font.py, TOOL-0374)
 font layer="":

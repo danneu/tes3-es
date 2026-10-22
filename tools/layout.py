@@ -113,6 +113,7 @@ CORRECTIONS_PLUGIN = 'Correcciones (es)'
 # The docs a tool reads or writes, relative to the repository root, and the
 # folder of the briefs a batch pass runs against (plan/261020-0900/D3).
 DOCS: dict[str, str] = {
+    'status': 'STATUS.md',
     'decisions': 'docs/DECISIONS.md',
     'tooling': 'docs/TOOLING.md',
     'digest': 'docs/DIGEST.md',

@@ -443,8 +443,10 @@ None open.
 
 - **Project slimming** (DEC-0447, plan/261022-1259). C1, the policy, and
   C2, the `DEC-`/`TOOL-`/`RUN-` rename with its parsers, the cite gate
-  (`just cites`, TOOL-0448) and the header notes, are done. Next is C3: the
-  size ratchet and the orphan check for evidence, briefs and plans. The
+  (`just cites`, TOOL-0448) and the header notes, are done, and so is C3,
+  the size ratchet and the orphan gate (`just sizes`, `just orphans`,
+  TOOL-0449: a commit that drops a file's last cite deletes the file).
+  Next is C4: the note audit, pins and gate. The
   compaction brief is `docs/briefs/20261022-compaction-brief.md`.
 - **Player-sex split** (DEC-0388; orchestrator). Tooling done
   (TOOL-0389; RUN-A324, RUN-A325, RUN-A326, RUN-A327). Brief done (RUN-A328). The workflow pilot `ps-p1`

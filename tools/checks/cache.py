@@ -62,6 +62,7 @@ SPAWNS: dict[str, frozenset[str]] = {
     'spell': frozenset({'just', 'hunspell'}),
     'doc-paths': frozenset({'git'}),
     'cites': frozenset({'git'}),
+    'orphans': frozenset({'git'}),
 }
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.
@@ -254,9 +255,10 @@ def declared(name: str, root: Path, env: dict[str, str]) -> dict[str, Any]:
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
         return {'git ls-files': hashlib.sha256(out).hexdigest(),
                 'git HEAD': head.decode().strip()}
-    if name == 'cites':
-        # tools/checks/cites.py#check lists the live files through
-        # `git ls-files` (tools/checks/doc_paths.py#tracked).
+    if name in ('cites', 'orphans'):
+        # tools/checks/cites.py#check and tools/checks/orphans.py#main list
+        # the tracked files through `git ls-files`
+        # (tools/checks/doc_paths.py#tracked).
         out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root,
                              env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                              check=True).stdout

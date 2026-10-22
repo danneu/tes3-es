@@ -5158,3 +5158,21 @@ the rename, and a cite left in the old spelling hides from
 Rejected: exempting the header note by line numbers (they move); checking
 the tests (fixtures name old spellings on purpose); a regex sweep without a
 dry run (it could not report the cites it left).
+
+## TOOL-0449. Size budgets ratcheted, orphans gated (2026-10-22, extends DEC-0447)
+
+Rule: `just sizes` measures the bytes of STATUS.md and DIGEST.md, the
+DIGEST lines over 400 characters and the log entries over 150 words (body
+only, to the next `##` heading). Ratchet rows hold them; the final caps
+wait in `tools/checks/sizes.py` for plan/261022-1259's last commit.
+`just orphans` fails on any evidence file, brief or plan that no live file
+cites and no open plan holds, a folder cite keeping what is under it, so a
+commit that orphans a file deletes it in the same commit.
+
+Why: fixed caps would fail until the compaction ends. Orphans were 0, and
+deleting with the last cite needs no sweep (plan/261022-1259/D1, D14).
+
+Rejected: a plan with no Commit progress counted as open (nothing in it
+shows pending work); counting the heading in an entry's words (it is the
+entry's name and supersedes list); folder roots such as `docs/evidence/`
+as cites of everything under them.

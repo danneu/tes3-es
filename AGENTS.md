@@ -37,6 +37,8 @@ Cite its commit and source paths when you use it as evidence.
     just digest                     # DIGEST.md cites every log entry; 0 missing, 0 unknown
     just doc-paths                  # live docs cite only tracked paths; 0 problems
     just cites                      # every DEC-/TOOL-/RUN- cite is one live token; 0 problems
+    just sizes                      # STATUS, DIGEST and log entry sizes; ratcheted
+    just orphans                    # evidence, briefs and plans nothing cites; 0 of each
     just en <type> <id>             # the English of a record
     just ctx <type> <id>            # all the context for one record
     just batch-extract / batch-apply    # reviewed-batch round trip

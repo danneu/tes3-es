@@ -232,7 +232,7 @@ history in tokens.
 - [x] C2. ID rename over the tree, the parsers of E11 on the new
   spellings, the cite gate, and the D2 header notes, which name the new
   tokens and so wait for them (D2, D3, D14, I1, I4, PO2).
-- [ ] C3. Size ratchet (D12) and the orphan check for evidence, briefs and
+- [x] C3. Size ratchet (D12) and the orphan check for evidence, briefs and
   plans (I5). `doc_paths`' log exemption stays (AR5).
 - [ ] C4. Audit of the existing notes (D15), then note pins and gate, the
   batch `rationale` field, and term rationale and notes in `just ctx`,
@@ -246,7 +246,8 @@ history in tokens.
   workflow (Opus writer, Opus verifier, owner review per diff; D4, D5,
   D14, PO1).
 - [ ] Cn+1. TOOLING to principles (D8, D14).
-- [ ] Cn+2. Orphan evidence, briefs and finished plans deleted, and
-  `doc_paths`' log exemption removed with any path it still hid fixed
-  (I5, AR5).
+- [ ] Cn+2. `doc_paths`' log exemption removed with any path it still hid
+  fixed (AR5). Orphans need no sweep: `just orphans` is a gate from C3 on,
+  so each commit that orphans a file deletes it in the same commit (I5,
+  D1, D14).
 - [ ] Cn+3. Fixed caps replace the size ratchet (D12).

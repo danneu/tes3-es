@@ -35,7 +35,6 @@ import argparse
 from collections.abc import Callable, Iterable
 import fnmatch
 import os
-from pathlib import PurePosixPath
 import posixpath
 import re
 import subprocess
@@ -86,9 +85,15 @@ class Index:
 
     def __init__(self, files: list[str]) -> None:
         self.files: set[str] = set(files)
-        self.folders: set[str] = {str(parent) for f in files
-                                  for parent in PurePosixPath(f).parents if str(parent) != '.'}
-        self.tops: set[str] = {PurePosixPath(f).parts[0] for f in files}
+        # String slicing, not PurePosixPath: the tree tracks thousands of
+        # files, and a folder seen once has had all its parents added.
+        self.folders: set[str] = set()
+        for f in files:
+            cut = f.rfind('/')
+            while cut > 0 and f[:cut] not in self.folders:
+                self.folders.add(f[:cut])
+                cut = f.rfind('/', 0, cut)
+        self.tops: set[str] = {f.split('/', 1)[0] for f in files}
         self.everything: list[str] = sorted(self.files | self.folders)
 
     def has(self, path: str) -> bool:

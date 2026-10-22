@@ -142,6 +142,13 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # naming a live entry, and no retired spelling is left
         # (tools/checks/cites.py, plan/261022-1259/I1).
         'cites': ['just', '_cites'],
+        # The size budgets of the docs a session reads; the ratchet holds
+        # them until the caps of tools/checks/sizes.py become the gate
+        # (plan/261022-1259/D12).
+        'sizes': ['just', '_sizes'],
+        # Every tracked evidence file, brief and plan is cited or belongs to
+        # an open plan; a gate (tools/checks/orphans.py, plan/261022-1259/I5).
+        'orphans': ['just', '_orphans'],
     }
 
 
@@ -152,7 +159,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 # checks"); tests/test_checks.py pins the set against the modules' sources.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
-    'phrase-forms', 'digest', 'doc-paths', 'cites'})
+    'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -572,6 +579,24 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == 'cites':
         count = one_count(r'^cites: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
+    if name == 'sizes':
+        found = re.search(r'^sizes: status (\d+) bytes, digest (\d+) bytes, (\d+) long digest '
+                          r'lines, (\d+) long decisions, (\d+) long tooling entries$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('sizes summary line not found')
+        keys = ('status_bytes', 'digest_bytes', 'digest_long_lines', 'long_decisions',
+                'long_tooling')
+        # Ratcheted, not gated, until the compaction ends (plan/261022-1259/D12).
+        return {key: int(found.group(n)) for n, key in enumerate(keys, 1)}, True
+    if name == 'orphans':
+        found = re.search(r'^orphans: (\d+) evidence, (\d+) briefs, (\d+) plans$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('orphans summary line not found')
+        counts = {key: int(found.group(n))
+                  for n, key in enumerate(('evidence', 'briefs', 'plans'), 1)}
+        return counts, not any(counts.values())
     if name == 'player-sex':
         found = re.search(r'^player-sex: (\d+) problems, (\d+) pairs$',
                           stdout + '\n' + stderr, re.MULTILINE)

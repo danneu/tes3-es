@@ -305,6 +305,9 @@ class ChecksTests(unittest.TestCase):
         modules = {'variety': ['tools.checks.variety'], 'digest': ['tools.checks.digest_check'],
                    'doc-paths': ['tools.checks.doc_paths'],
                    'cites': ['tools.checks.cites', 'tools.checks.doc_paths'],
+                   'sizes': ['tools.checks.sizes', 'tools.checks.cites'],
+                   'orphans': ['tools.checks.orphans', 'tools.checks.cites',
+                               'tools.checks.doc_paths'],
                    'build': ['tools.links.phrase_forms', 'tools.build.ini_text',
                              'tools.build.corrections'],
                    'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
