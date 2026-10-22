@@ -9060,7 +9060,9 @@
     "value": {
       "type": "String",
       "data": "Has subido al nivel"
-    }
+    },
+    "_note": "No trailing space: apps/openmw/mwgui/levelupdialog.cpp appends a space and the level.",
+    "_note_pin": "7dd49431b3b1"
   },
   {
     "type": "GameSetting",
@@ -9591,7 +9593,9 @@
     "value": {
       "type": "String",
       "data": "Fabricant_summon"
-    }
+    },
+    "_note": "apps/openmw/mwmechanics/summoning.cpp looks this value up as a creature id. The upstream \"Fabricant\" named no creature, so Summon Fabricant (Barilzar's Mazed Band) spawned nothing. (The rule that it holds a creature id is DEC-0200's.)",
+    "_note_pin": "858fcf8c5b7d"
   },
   {
     "type": "GameSetting",

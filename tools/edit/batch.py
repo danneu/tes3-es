@@ -1220,7 +1220,7 @@ def apply(args: argparse.Namespace) -> int:
     identity_failed = False
     # No script edits a record the layer's record lists name, a twin
     # included through its male line's row (align.listed_key), unless the
-    # owner approved that item's id (TOOL-0412, DEC-0413).
+    # owner approved that item's id (TOOL-0412, DEC-0003).
     listed_rows = variety.read_skip(args.skip if args.skip
                                     else variety.protected_lists(args.layer))
     allowed = {str(i).lower() for i in args.allow_protected}

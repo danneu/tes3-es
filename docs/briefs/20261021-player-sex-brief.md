@@ -403,7 +403,7 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    `variety-keep.txt` or `spell-nofix.txt` names (TOOL-0412; the scan's
    `protected` column shows it); hold it out
    and ask the owner. A twin shares its male line's rows there, so only
-   the owner can approve such a split, one id at a time (DEC-0413).
+   the owner can approve such a split, one id at a time (DEC-0003).
    Split an approved line in its own call, with its final twin text in a
    one-row TSV and `--allow-protected <id>`, and `sync` it in the prep:
    `batch-extract` skips a listed line, so no writer sees it, and

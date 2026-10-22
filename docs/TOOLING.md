@@ -1311,7 +1311,7 @@ Consequences: a new prose divergence fails the check set outright; test in tests
 
 ## TOOL-0229. Same-speaker twin drift is ratcheted (2026-09-23)
 
-Context: the cleanup audit found about 115 groups where one NPC says one English line two ways in Spanish, the regression DEC-0056(4) and DEC-0132(2) kept meeting.
+Context: the cleanup audit found about 115 groups where one NPC says one English line two ways in Spanish, the regression DEC-0056 and DEC-0132(2) kept meeting.
 
 Decision: `scripts/twin_drift.py` counts groups of (speaker_id, English DialogueInfo text) whose Spanish twins differ; the speaker comes from the Spanish plugins, last one wins, and lines with no speaker id are not counted. Barks (at most 16 characters and 2 words, no `%`, DEC-0194(1)) and variants that differ only in gender endings or articles are excluded. A `twins` check in `checks.py` records `groups`, and `ratchet.tsv` pins it so it can only fall; it becomes a gate at 0 after the sweep.
 
@@ -3820,7 +3820,7 @@ hold the line; the summary prints those lines.
 
 Rejected: (1) A blanket `--allow-protected` for a batch, or letting
 `--force` pass a listed item: the owner approves one record at a time
-(DEC-0413). (2) Putting the script in the sixth column: `draft`
+(DEC-0003). (2) Putting the script in the sixth column: `draft`
 already writes the male text there. (3) Keeping the false hits in the
 brief's screening step: they came back in every scan, and a hand screen
 has no stale rule. A `--skip` file passed per run: it is not tracked and

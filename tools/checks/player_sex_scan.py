@@ -62,7 +62,7 @@ reads them:
               which a split turns into a chain of four (DEC-0390(3))
   protected   the record lists that name the line (spell-nofix,
               variety-keep): `split` refuses it unless the owner approves
-              it with `--allow-protected <id>` (DEC-0413)
+              it with `--allow-protected <id>` (DEC-0003)
   words, shape, why, source
               the twin verdict: what changes for a female player, the
               kind of reference, the reader's reason and who judged it

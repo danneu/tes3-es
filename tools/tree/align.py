@@ -239,6 +239,11 @@ def texts(rec):
 
 
 def key(rec):
+    """The (type, id) key a record aligns on, or None for an unaligned type.
+
+    The id is lower-cased, so a lookup into aligned.tsv lower-cases its id
+    first; an exact-case lookup misses every record with a capital in its id.
+    """
     spec = FIELDS.get(rec.get("type"))
     if not spec:
         return None

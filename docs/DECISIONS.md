@@ -27,11 +27,16 @@ Template:
     Why: the reason, in one to three sentences.
     Rejected: each option turned down, one line each.
 
-## DEC-0003. Deliberate misspellings are protected by a list, not by judgment per run (2026-09-03)
-Context: illiterate letters, drunk slurring, hissing daedra and seseo dialect would be "corrected" by any scripted pass.
-Decision: `spell-nofix.txt` names the records; every scripted pass skips them; they are edited by hand only, and each carries a `_note`.
-Consequences: 27 records; hand review done against the English (ee14d04).
-Status: applied (d9fcd0e).
+## DEC-0003. Protected records are listed, skipped by every script and reviewed by hand (2026-09-03)
+
+Rule: `spell-nofix.txt` lists deliberate misspellings, each with a `_note`, and `variety-keep.txt` the archaic-register records, each with a reason; no script edits a listed record, and only the owner removes a row. They are reviewed by hand: reviewers draft exact span edits, a read-only script checks each occurs once, the editor applies them, and added words are spell-checked apart, since `just spell` skips those records. A female twin shares its male line's rows, and a script splits a listed line only after the owner approves that id.
+
+Why: a scripted pass would "correct" illiterate letters, slurring, hissing daedra, seseo or archaic vosotros. A twin is one line in two forms.
+
+Rejected:
+- Lifting the rows to run the batch workflow: they are what stops bulk tools.
+- A hand row per twin: it only repeats the male line's.
+- Leaving listed text unreviewed: the lists protect a register, not a review.
 
 ## DEC-0004. Topic ids are renamed only through a tool (2026-09-03)
 Context: the engine links a topic when its id appears verbatim, accent-sensitive, in dialogue text. Fixing a misspelled word in text silently breaks the link unless the topic id changes with it.
@@ -45,11 +50,15 @@ Decision: this project targets OpenMW; editing MessageBox/Choice literals and ce
 Consequences: GUIDELINES "What never changes".
 Status: applied (3f6155a).
 
-## DEC-0006. Translator notes live in the JSON as "_note" (2026-09-03)
-Context: rationale was scattered in scratch files and commit messages; front matter was considered.
-Decision: any key starting with "_" on a record is editor-only; `just build` strips it. Free text for people, not read by scripts.
-Consequences: `split.py` strips in dump and join; `just unpack` drops notes, so never re-unpack over an edited src/.
-Status: applied (bae2d43).
+## DEC-0006. A record's own reason lives in its "_note" (2026-09-03)
+
+Rule: A record key starting with "_" is editor-only text that `just build` strips. A choice local to one record goes in its `_note`, at most 300 characters, on the original line of its copy chain (tools/tree/notes.py), pinned by `_note_pin` to the text of every line that shows it. A note says only what the English and the rules do not show: a departure from the literal, a choice between senses, an owner call or an accepted weakness.
+
+Why: the reason sits beside the text it explains and travels with the record; the pin flags the note for a re-read when any line that shows it changes.
+
+Rejected:
+- Scratch files, commit messages or front matter: scattered, and nothing shows them with the record.
+- A sidecar notes table: a second record identity, broken by INFO ids reused across topics.
 
 ## DEC-0007. yurt -> yurta (2026-09-03)
 Context: hunspell flagged 128 uses; RAE spelling is yurta; 54 Spanish cell names carry the word.
@@ -70,10 +79,13 @@ Consequences: topic "Lords Daedra" -> "Señores Daedra"; 46 replacements; 6 lint
 Status: applied (e81a271).
 
 ## DEC-0011. Plugin copies of one record carry the same Spanish (2026-09-03)
-Context: several journal entries and GameSettings existed with English or divergent Spanish in the Bloodmoon plugin, which loads last and therefore overrode the translated text.
-Decision: when the same record id exists in more than one plugin, all copies get the best text; a fix is not done until every copy agrees.
-Consequences: `just en <id>` without a type shows every copy; sWerewolf* settings, six journal titles and two entries unified.
-Status: applied (3fb0648, 4aaf332, dfa4f18).
+
+Rule: When one record id exists in more than one plugin, every copy carries the same best Spanish, and a fix is done only when all copies agree. `just en <id>` without a type shows every copy.
+
+Why: the Bloodmoon plugin loads last, so a stale or English copy there overrides the translated one in game.
+
+Rejected:
+- Fixing only the copy a search found: the last-loaded copy is the one the player sees.
 
 ## DEC-0012. Deliberately English strings are allowlisted with a reason, never translated (2026-09-03)
 
@@ -234,11 +246,15 @@ Consequences: GUIDELINES "Names" bullet; Riscazor and Zarzarrú stand over the o
 Status: applied.
 
 ## DEC-0039. Target variety is neutral Latin American Spanish, Mexican tie-break (2026-09-04)
-Context: the upstream's castellano had been kept (vosotros 421, coger 343, "vale" 70) because no pass had reached prose yet. The owner's readers are Latin American, Mexican first. Naturalness (the prose pass) is dialect-relative: "coge el dinero, vale" is natural castellano and unnatural for a Mexican, so every prose rewrite done under the old target would be touched twice.
-Decision: the target is "español latino neutro", the dubbing and game-localization standard: Latin American Spanish that avoids regionalisms, with Mexican usage as the tie-breaker when varieties disagree. Not Mexican slang. Concretely: ustedes replaces vosotros (with the verb moving to third person plural), the peninsular lexicon is replaced (coger -> tomar/agarrar, vale -> "está bien"/"de acuerdo", and the rest of `variety-lexicon.tsv`), tú stays as the informal address (usted for particular formal speakers is a flavor choice for the whimsy pass, not a migration item). The present perfect for recent past and leísmo are NOT migrated globally: both are understood everywhere and a blanket rewrite would do more harm; the prose pass handles a line only when it sounds off.
-Vosotros and the reverential vos ("vos sois", "vuestra merced") keep one deliberate use: as the archaic or sacred register that Latin American readers know from the Bible and dubbed period drama. They are allowed where the English itself marks register (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric speech, prophecies, ancient books. They are not used to mark foreigners or Imperials: that would split shared guard and greeting lines by race, be impossible to keep consistent, and carry overtones the project does not want. The migration must otherwise be complete, since a stray vosotros in a guard's line reads as a bug, not flavor.
-Consequences: new ROADMAP pass 5 "Variety", before prose; the old passes 5 and 6 become 6 and 7 (earlier entries that say "pass 5" mean prose and "pass 6" mean whimsy). `scripts/variety.py` and `just variety` report peninsular usages; `variety-lexicon.tsv` holds the word list; `variety-keep.txt` lists the records that keep the archaic register, in the format of `spell-nofix.txt`, each with a reason, and every scripted pass skips them. GUIDELINES "Variety" rewritten. Names get the same lexicon sweep (few hits expected); the whimsy pass already follows the Mexican tie-break (entry DEC-0033).
-Status: applied (pass 5 closed 2026-09-04: 665 dialogue lines, 67 script records, 147 mixed items, 135 books and the follow-up batches through the reviewed-batch workflow; entries DEC-0040 to 42 record what the pass taught).
+
+Rule: The target is "español latino neutro", without regionalisms, Mexican usage breaking ties: "ustedes" with third-person verbs replaces vosotros, the peninsular words of `variety-lexicon.tsv` are replaced, and tú is the informal address. Vosotros and reverential vos appear only where the English marks the archaic or sacred register (thee and thou, sermons, Tribunal and Daedric speech, prophecies, ancient books), in `variety-keep.txt` records. Recent-past present perfect and leísmo change only where a line sounds off.
+
+Why: the readers are Latin American, Mexican first, and naturalness depends on the dialect. They know the archaic vosotros from the Bible and dubbed period drama; one in a guard's line reads as a bug.
+
+Rejected:
+- Mexican slang: the standard is the neutral dubbing one.
+- Vosotros or vos for foreigners or Imperials: it splits shared lines by race.
+- A blanket rewrite of the present perfect or leísmo: both are understood everywhere.
 
 ## DEC-0040. Calques are errors; a fix may restructure its clause (2026-09-04)
 Context: the variety pilot (30 dialogue lines, Sonnet writes, Opus verifies) produced a dispute over "Fuimos tomados totalmente por sorpresa" (minimal edit, English passive kept) against "Nos tomaron totalmente por sorpresa"; the brief said to change only what the flag forced, which protected the calque. The owner: avoiding calques is a top-level rule for all translation work, not a prose-pass nicety.
@@ -246,11 +262,14 @@ Decision: a calque (English word order, passive, possessive, article, literal id
 Consequences: GUIDELINES gets a "No calques" section above everything else; the variety brief says a flagged fix may de-passivize or reorder its clause; pilot disputes 2 and 3 resolved for the restructured reading. Pilot outcome: 25 accepted, 2 corrected, 3 disputed, so Sonnet-first with Opus verification is the workflow for pass 5.
 Status: applied.
 
-## DEC-0041. Disputes are decided by a full-line review, and the rules learn from them (2026-09-04)
-Context: the dialogue variety pass (665 lines) left 38 disputes between writer and reviewer. A Fable subagent re-read every disputed line with its English and full context, free of the brief's default tables. Result: writer 0, reviewer 12, third rendering 26. Twenty-four lines carried a second defect both models had seen and left alone because the brief said "change the flag and nothing else": mistranslations ("te lo recordaré" for "I'll remember you", "reponer" for "spare", "te olvidará" for "forgive"), gender slips, dropped words.
-Decision: the 38 decisions applied as written, except three where the chosen wording dropped a live topic link ("beneficio", "mi amigo", "enfermedad"), where the link phrase was kept and the rest of the decision stands; "arena" was an incidental match and was forced. Rules changed: (1) GUIDELINES "No calques": a meaning error is never out of scope; an agent rewriting a clause fixes every error in that clause and notes errors elsewhere in the line. (2) Brief coger table by sense: bare "Toma"/"Ten" for something handed over, quitarle for taking off a person, sacar for taking ore or goods out, llevarse or quedarse con for carrying off or keeping; tomar only for routes and payment. (3) Brief vale table by discourse function: "está bien" concession, "bueno" recap or opening, "bien"/"listo" completion, "¿verdad?"/"¿no?" for the tag "right?". (4) Lexicon: coste, camarero, cuneta, "ir a por", "hasta que no", "una vez" without "que". (5) GUIDELINES "Variety": a rank vocative does not switch to usted. About 30 of the 38 disputes would not recur under these rules; the rest are line-level taste, and the reviewer reporting them is the intended outcome.
-Consequences: 40 records (twins included); `scratch/20260904-dialogue-disputes.md` holds every decision with its justification; `just ctx` built so reviewers get English, speaker, filters, journal, neighbours, twins and protected phrases in one call.
-Status: applied.
+## DEC-0041. A meaning error is never out of scope; coger and vale by sense (2026-09-04)
+
+Rule: Whoever rewrites a clause fixes every meaning error in it and notes errors elsewhere in the line. Coger goes by sense ("Toma"/"Ten" handed over, "quitarle" off a person, "sacar" ore or goods out, "llevarse"/"quedarse con" carried off or kept, "tomar" only routes and payment), and vale by function ("está bien" concession, "bueno" recap or opening, "bien"/"listo" completion, "¿verdad?"/"¿no?" the tag). `variety-lexicon.tsv` lists coste, camarero, cuneta, "ir a por", "hasta que no" and "una vez" without "que"; a rank vocative does not switch to usted.
+
+Why: a full-line review of 38 disputes found 24 lines with a second error that both models saw and left, because the brief said to change only the flag.
+
+Rejected:
+- "Change the flag and nothing else": it leaves known errors in place.
 
 ## DEC-0042. Address inside books follows the characters; usted upward (2026-09-04)
 Context: the book pass (135 books) left 13 disputes; seven turned on how characters address each other. Entry DEC-0039 said "do not introduce usted", a rule written for NPCs speaking to the player, and the writers applied it inside novels, producing "su majestad, ¿estás en lo cierto?", a contradiction to a Mexican ear. Two Barenziah volumes had already gone to usted, so the corpus was split.
@@ -373,10 +392,14 @@ Consequences: glossary.tsv rows updated; `scripts/glossary.py check` now reads `
 Status: applied.
 
 ## DEC-0051. Opus writes the prose batches; Sonnet does not (2026-09-04)
-Context: entry DEC-0040 chose Sonnet as writer and Opus as verifier on a 30-line variety pilot (25 accepted, 2 corrected, 3 disputed). Pass 6 gives the writer every sentence of the item, not a flagged word. Run 1 of the Morrowind main quest (Sonnet): 201 accepted, 175 corrected, 10 disputed; most corrections were items returned unchanged, a defect of the workflow prompt, which still carried the pass 5 scope. Run 2 (Sonnet, prompt fixed): 228 accepted, 122 corrected, 14 disputed; the corrections were false friends, peninsular idioms and meaning drift. Run 3 (Opus): 342 accepted, 37 corrected, 11 disputed, for fewer total tokens than either Sonnet run, since the verifier rewrote less.
-Decision: Opus writes every prose batch, dialogue and books alike; Opus verifies. A verifier's correction is text nobody checks, so a third of the corpus rewritten by the verifier is the outcome to avoid, not the token bill. Sonnet stays the writer only for flag-driven passes (entry DEC-0040 stands for those).
-Consequences: `translate-batches.js` is run with `writer: "opus"` for pass 6; its `whenToUse` note says so. Chunks are extracted immediately before their run, never earlier, so twins rewritten by the previous run are current. Disputes are decided per run in `scratch/20260904-prose-disputes.md`.
-Status: applied from run 4 onward (run 3 was the comparison).
+
+Rule: Opus writes and verifies every prose batch, dialogue and books alike; Sonnet writes only flag-driven passes. Chunks are extracted right before their run, so twins the previous run rewrote are current, and no two units of a run carry one record (tools/runs/dedupe_units.py).
+
+Why: a verifier's correction is text nobody checks. Sonnet writers left a third or more of their items for the verifier to rewrite, Opus about a tenth, for fewer tokens in all.
+
+Rejected:
+- Sonnet as the prose writer to save tokens: the verifier's rewrites cost more, and nobody checks them.
+- Extracting chunks early: twins rewritten by the run before would be stale.
 
 ## DEC-0052. Terms the main-quest batches settled: maestro supremo, Felicidades, Imperio, yurta (2026-09-04)
 Context: the first five pass 6 runs (Morrowind main quest, units 1 to 70) raised disputes that were corpus splits rather than line-level taste, listed in `scratch/20260904-prose-disputes.md`.
@@ -396,17 +419,23 @@ Decision: (1) The topics are renamed "Órdenes" and "órdenes selladas" with `re
 Consequences: three topic files renamed; 259 occurrences swept for the accent, 16 for the verb; the brief's protect rule is read as protecting the ids the English line actually links, not every id the old Spanish happened to contain.
 Status: applied.
 
-## DEC-0055. Correction to 53: Curio never says "honey" (2026-09-05)
-Context: entry DEC-0053 took the run 8 review's claim that Curio calls the player "honey" in 11 lines and rendered it "cariño". The 11 English hits for "honey" are literal honey: the Bloodmoon mead lines ("honey wine", "fermented honey") and the "honey jar" idle lines. The sweep matched them by the English word and changed "vino de miel" to "vino de cariño".
-Decision: those 11 lines are back to "miel". Curio's pet names are only dumpling -> "bomboncito" and pudding -> "pastelito". A sweep keyed on an English word must check the speaker, not just the word; the owner's question caught this one.
-Consequences: 11 records restored; the Curio sweep touched 39 records, not 50.
-Status: applied.
+## DEC-0055. Read the context before deciding a sense (2026-09-05)
 
-## DEC-0056. Run 11 twin sweeps: me hablas, Aquí te espero, Fondo de Viudas y Huérfanos (2026-09-05)
-Context: pass 6 run 11 (Imperial Cult and Fighters Guild side quests) improved lines whose identical-English twins sit outside the batch, and one twin pair was rewritten differently by two units of the same run.
-Decision: (1) "I don't know what you're talking about" is "No sé de qué me hablas" (11 lines), the fixed formula, not estar+gerundio. (2) "I'll be waiting" as a farewell is "Aquí te espero" (5 lines). (3) The Widows and Orphans Fund is "Fondo de Viudas y Huérfanos", the majority form (5 minority lines swept). (4) When a twin set outside the batch already reads well, the writer matches it even where the brief maps the English phrase differently ("Very well. Continue." stays "Muy bien. Continúa."). (5) Unit extraction now drops a record that an earlier unit of the same run already carries, so two units cannot rewrite one record two ways.
-Consequences: replace.py sweeps in the run 11 commit; `tmp/dedupe_units.py` runs inside `tmp/make_units.sh`.
-Status: applied.
+Rule: A title or sense decision needs the whole relevant quest dialogue and journal, or the whole book, read first, with mechanics checked where they decide it, for keeping a rendering as well as changing it; routine spelling, punctuation and grammar fixes stay local. Notes and disputes cite the decisive evidence and record ids, which a verifier checks independently; missing context is unresolved research, not taste. A sweep keyed on an English word checks the speaker and sense of every hit: Crassius Curio's pet names are only dumpling "bomboncito" and pudding "pastelito", and the mead and honey-jar lines keep "miel".
+
+Why: a sweep that matched "honey" by the word made "vino de cariño"; a quest title chosen from five journal entries missed the luck motif the full dialogue shows.
+
+Rejected:
+- Deciding a sense from `just ctx` or the journal alone: it is a start, not the full context.
+
+## DEC-0056. Fixed formulas, and a writer matches twins outside its batch (2026-09-05)
+
+Rule: "I don't know what you're talking about" is "No sé de qué me hablas", the farewell "I'll be waiting" is "Aquí te espero", and the Widows and Orphans Fund is "Fondo de Viudas y Huérfanos". When an identical-English twin set outside the batch already reads well, the writer matches it, even where the brief maps the phrase another way ("Very well. Continue." stays "Muy bien. Continúa.").
+
+Why: one English line must not read two ways, and matching a twin set that reads well is cheaper than sweeping it.
+
+Rejected:
+- Estar plus gerund ("de qué estás hablando"): the fixed formula is the idiom.
 
 ## DEC-0057. Tradehouse is "taberna" (2026-09-05)
 Context: "tradehouse" was "tienda" in 94 dialogue lines, 8 books, 5 signs, a key and 9 cell names ("Seyda Neen, Tienda de Arrille"). A Morrowind tradehouse rents beds, serves drink and trades a few goods over the counter; its keeper is a publican. Lines such as "recorre las tiendas y clubes y pregunta a los cantineros" made no sense with "tienda", and run 11 raised it.
@@ -539,34 +568,6 @@ Decision: (1) A topic whose Dialogue record is DELETED ("saber", "Nords") carrie
 Consequences: 24 chunks, 757 items (687 accepted, 47 corrected, 23 disputed: 3 writer, 17 verifier, 3 third); four forced applies (tr-topic-26, -30, -37, -45) for eleven dead or mistranslation-born links; three sweeps (7 records) plus the variety sweep (16 records); one glossary row, one variety-lexicon row, three prose-ok rows ("diamond pattern" is "estampado de rombos" twice; "an old man" about the dead king), eight spell-allow rows. Open owner call in STATUS.md: whether scripts/protect.py should skip DELETED topics (recommended yes).
 Status: applied.
 
-## DEC-0082. Gather full context before title and sense decisions (2026-09-08)
-
-Context: run 30's Gaenor quest title, "The Natural", was recommended as
-"El prodigio" after reading the five journal entries but not the complete
-character dialogue. The owner asked for the full quest context. Reading all
-31 associated dialogue/journal records, scripts, NPCs and abilities showed a
-consistent luck motif: Gaenor calls his bad luck unusual (1225621782201019766),
-claims excellent luck when promising repayment (2076874752574127188), and
-credits his riches and undefeated streak to fortune (13514253082346028041).
-The gaenor_abilities Spell record also grants Fortify Luck 500.
-
-Decision: the owner approved "El afortunado", retaining the writer's title
-for DialogueInfo 2639234031414822333 in MS_Natural. "El prodigio" emphasizes
-innate talent without the same support from the quest. No external allusion
-is asserted. More generally, title and context-dependent sense decisions
-require the full relevant English quest dialogue/journal or book, with
-mechanics checked when they distinguish the readings. Notes and dispute
-reasons cite decisive evidence and record IDs; reviewers independently check
-those sources. Missing context is unresolved research, not a taste call.
-Routine spelling, punctuation and unambiguous grammar fixes remain local.
-
-Consequences: GUIDELINES defines the research rule, AGENTS points to it
-(CLAUDE imports AGENTS), and the prose brief and both workflow prompts
-reinforce it. The rule applies to retaining a rendering as well as changing
-one. Existing saved Claude workflow scripts and journals are not rewritten.
-Status: instructions applied; Gaenor title approved in the verified batch,
-pending run 30 application to src/.
-
 ## DEC-0083. Run 30: Tribunal greetings and journals, Trueflame (2026-09-08)
 
 Context: the final Tribunal run covers tr-greeting-01..07 and
@@ -586,7 +587,7 @@ and reconcile all nine prose references, including three in this run.
 The complete collection quest concerns household objects, fabric and
 silverware, not scrap metal. Keep the journal family and reconcile the eight
 "chatarra" dialogue variants. Both recurring names enter the term store.
-(3) The owner-approved Gaenor title is "El afortunado" (entry DEC-0082).
+(3) The owner-approved Gaenor title is "El afortunado" (its record's note).
 (4) False links introduced by mistranslation yield to the English under
 entry DEC-0078(2): "report to" the plaza is "presentarse", date outcomes do not
 invent "trabajo", and "reported as a crime" does not invent a written
@@ -614,41 +615,15 @@ No gameplay filters, quest stages or result scripts change. Detailed review,
 application and validation records are linked from STATUS.md and
 scratch/20260908-run30-adjudication.md.
 
-## DEC-0086. Run 31: Louis Beauchamp context and narrow application exceptions (2026-09-08)
+## DEC-0086. Restore a dropped placeholder by a checked edit; Louis Beauchamp's voice (2026-09-08)
 
-Context: the owner authorized a small Bloodmoon batch through the shared
-run state in Codex. Frozen unit bm-quest-01 contains 25 targets, including
-six without aligned English. Original Bloodmoon records were recovered by
-matching speaker, corresponding topic, quest filters and result script.
-The complete airship journals, all Louis dialogue, captain's journal, door
-script and amulet effects establish the context; exact IDs are recorded in
-scratch/20260908-run31-review.md.
+Rule: A dropped placeholder such as %PCName is restored by a separately checked direct edit, never by forcing the placeholder guard. Louis Beauchamp's lines keep his hesitations and false starts and say "barco volador", like his topic "mi barco volador"; that is not a global term for airship.
 
-Decision: preserve Louis's explicit hesitations and repeated false starts
-across the batch, while correcting omissions, calques and broken grammar.
-The full English supports his offer to hire the player, salvaged Dwemer
-parts, self-praise and the final seduction/fever payoff. Use barco volador
-consistently within these lines, retaining the existing mi barco volador
-topic; this is not a global airship terminology change or a quest-title
-decision. Correct Horthmund to Hrothmund in the recovered line, as identified
-by the quest, tomb and related dialogue.
+Why: forcing the guard would let any other dropped token through unseen. Louis stammers throughout the English; the stammer is his character.
 
-Two application exceptions follow directly from source evidence and require
-no owner taste choice. (1) Restore the omitted introduction and single
-%PCName in 2535126652162589477 by a separately checked direct edit; never
-force the placeholder guard. (2) Caius 7182300462392120168 matches reviewed
-twin 13405161733617114, including future copying, the cover-story clause
-and Book bk_progressoftruth's current name, El progreso de la verdad.
-Only its accidental Avance topic link may be forced away. No other link
-or token override is authorized by this entry.
-
-Consequences: independent Codex verification accepts all 25 writer results,
-with zero corrections or disputes; 21 fields change and four greetings stay
-unchanged. Writer, verifier and exception decisions retain separate hashed
-events. A pre-apply report establishes review completion; source readback
-establishes application. Version 1 reports the intentionally changed source
-basis as stale afterward, so that report alone cannot represent completion.
-Validation and the remaining infrastructure work are recorded in STATUS.md.
+Rejected:
+- Smoothing Louis's false starts into fluent Spanish: it loses the character the English draws.
+- Taking his "barco volador" as the corpus term for airship: the corpus uses three words, and no quest title was decided here.
 
 ## DEC-0103. Aesliip's account and strength-test completion (2026-09-08)
 
@@ -3258,43 +3233,6 @@ Rejected: Reviewing the voice lines first: about eight runs for rarely seen text
 Dropping the voice rows from the plan: subtitles show them, and the plan hash and progress baseline count them.
 A full reread: about 880,000 English words to find about 66 errors.
 
-## DEC-0312. Pass 6 reopens for the protected books the plan left out (2026-10-15)
-
-Context: entry DEC-0311 closed pass 6 on the plan's count. The plan has no
-unit for a Book record listed in `variety-keep.txt` or `spell-nofix.txt`,
-because the workflow applies through `batch-apply` and no script may
-edit those records. The 36 Lessons volumes had their full review in
-pass 7 (entry DEC-0158). The other 30 had at most spot fixes: the scripture
-and liturgy (bk_ArcanaRestored, bk_BookDawnAndDusk, the Saryoni sermons,
-bk_vivec_murders and the rest), the two Barenziah novels that are
-keep-listed for one quoted passage each, and the six deliberately
-misspelt letters, journals and playscript. The two N'Gasta Kvata Kvakis
-copies are an invented language and need no prose review. Separately,
-sc_fur_armor (entry DEC-0310) turned out to be a verified batch from
-2026-09-09 that was never applied. A check of every verified batch
-against src/ found no other such book. The 39 dialogue rows it lists
-were overridden later on purpose, by the twins harmonization or by later
-rules (lower-case "mujer sabia", entry DEC-0152(4)'s gold sums).
-
-Decision: pass 6 is not done until those 30 books are reviewed once.
-They are reviewed by hand: Opus reviewers read each book whole against
-its English and the books brief. They keep what the record's keep reason
-protects (the vosotros/vos register, the named misspellings and
-elisions), and in the two Barenziah novels they protect only the quoted
-blessing and incantation. They draft exact span edits. A read-only
-script turns each span into its raw JSON form and checks that it occurs
-exactly once, and the edits are made with the editor, never by a script
-that writes src/. Words added to the spell-nofix books are spell-checked
-on their own, since `just spell` skips those records.
-
-Rejected: leaving the books as they are behind entry DEC-0311 (they are
-required text a player reads, and the keep lists protect a register,
-not a review); lifting the keep rows to run the workflow (the rows are
-the registry that stops bulk tools rewriting those records).
-
-Consequences: ROADMAP pass 6 "Done" is unchecked and gains a
-protected-books item. STATUS's position names the run.
-
 ## DEC-0313. The protected books: keep-row scope, house lords, puns, signatures (2026-10-15)
 
 Rule: (1) A keep row protects what its comment names and nothing more (the vosotros/vos of scripture, liturgy and the Daedra, a quoted blessing or incantation, a letter's misspellings); the rest follows the normal rules. (2) The Lord and Lady of a Dunmer house, with no name, are "el señor y la señora". (3) A pun name that cannot carry over stays in English with no invented gloss; a riddle that would lose its pun keeps the literal answer ("plomo") rather than becoming a new riddle. (4) A signature "-- Name" is "—Name". Quoted thoughts and whispers in narration take straight double quotes, period outside; speech followed by narration in one paragraph keeps straight quotes.
@@ -4089,7 +4027,7 @@ Context: entry DEC-0336's screens found errors in four sermons, and sermon 17
 then showed errors no length or negation screen can see ("intentó
 atacarles" for "attempted to attach them", "el libro comodín" for "the
 pillow book", "el borde del plano" for "the edge of the map"). Run P01
-(entries DEC-0312, DEC-0313) had reviewed the sermons for register and the riddles,
+(entries DEC-0003, DEC-0313) had reviewed the sermons for register and the riddles,
 not sentence by sentence for sense. Three Opus reviewers each read twelve
 sermons against the English, sentence by sentence, under one brief: flag
 meaning only, and leave the deliberate obscurity of the series alone
@@ -4150,7 +4088,7 @@ Status: applied.
 
 Context: entry DEC-0337 read the 36 Lessons sentence by sentence. The other
 keep-listed and spell-nofix records had been reviewed in run P01
-(entries DEC-0312, DEC-0313) for register, riddles and the books brief, and the
+(entries DEC-0003, DEC-0313) for register, riddles and the books brief, and the
 dialogue lines among them had never had a meaning review. Two Opus
 reviewers read them whole, English beside Spanish, for meaning only.
 Review A (scratch/20261016-protected-review-a.md) read 15 books and
@@ -4514,81 +4452,6 @@ script literal holds these names.
 
 Status: applied.
 
-## DEC-0346. The pre-release evaluation and its fixes (2026-10-19)
-
-Context: before the first release (0.0.1) the owner asked for one more
-read of the translation. Entry DEC-0311 had estimated the regular text's
-meaning-error rate from a sample and ruled out a full reread. This pass
-read in full what every player sees, plus a fresh sample comparable to
-DEC-0311's, and counted four kinds of issue: meaning, naturalness, consistency,
-and typos and grammar (scratch/20261019-eval/brief.md).
-
-Method: (1) Set A, the player path, read in full: the opening, the Ini
-strings, GameSettings, the OMWEngine l10n context, the race, class,
-birthsign, skill, attribute and magic effect descriptions, the common
-item and spell names, the greetings and the topics every NPC answers
-where Seyda Neen or Balmora can reach them, all Persuasion lines, the
-main quest of act A1, and the main-quest journals of all three games:
-4,681 items, 99,025 English words. The full player path is about 214,000
-words; the owner chose this trim (scratch/20261019-eval/manifest.md).
-(2) Set B, a sample by DEC-0311's method with seed 20261019: 400 dialogue
-lines and 40 books, 50,184 words, excluding set A. (3) Nineteen Opus
-readers, one of them an independent second reader of a sample chunk.
-(4) One verifier checked all 171 findings against the English, the
-decisions, terms/ and the engine source (references/openmw f4bec41):
-115 clear, 7 needing a topic or link change, 12 calls for the owner, 37
-rejected (scratch/20261019-eval/verified.md).
-
-Result: (1) Set B dialogue: 0 meaning errors in 400 lines (Wilson 95%
-upper bound 0.95 per 100 lines); pooled with DEC-0311's sample, 1 in 800 lines. All
-upheld findings: 1.5 per 100 lines. (2) Set B books: 0 meaning errors in
-38,918 words; pooled with DEC-0311's sample, 0 in 72,271 words. (3) Set A: 105 upheld
-findings, 1.06 per 1000 words, 5 of them meaning errors, densest in the
-GameSettings and the descriptions. (4) The two readers of one chunk
-shared about half their findings, so every count is a lower bound.
-
-Decision: (1) The clear findings are applied, expanded to every twin
-and plugin copy: 265 entries on 270 records (707c00c9, 8079b44b). (2)
-Four topics are renamed through scripts/rename_topic.py: "altos cargos"
--> "lugares altos" (Ajira sells levitation, "a way to get to those high
-places"), "Informar a Caius Cosades" -> "Presentarse ante Caius Cosades"
-(the quest title), "amistad del Lord" -> "amistad del señor", and "esta
-materia" -> "este asunto" (61b7d182, 0b5abc2c, 019779b4, 5a664dcc). (3)
-Two build bugs are fixed (1c672742). sMagicFabricantID was "Fabricant"
-since the upstream import; the expansions set "Fabricant_summon", and
-apps/openmw/mwmechanics/summoning.cpp looks the value up as a creature
-id, so Summon Fabricant (Barilzar's Mazed Band) spawned nothing. It is
-"Fabricant_summon" again, kept in the Morrowind plugin by DEC-0204(1).
-sLevelUpMenu1 is "Has subido al nivel": apps/openmw/mwgui/levelupdialog.cpp
-appends a space and the level. (4) The owner's calls (scratch/20261019-eval/owner-calls.md)
-are applied in a later commit and recorded in the next entry. (5)
-The book population of DEC-0311's sample was wrong: it looked books up by exact-case
-id while tmp/aligned.tsv stores Book ids in lower case, so every book
-with a capital in its id fell out. The population is 564 books with
-text (429 of 10 or more words, 261,604 words), not 396 (268, 138,177).
-That audit's "290 of the 396 books read whole" is 290 of 564. Its bound of 0
-meaning errors in the sampled books stands on the larger frame
-(scratch/20261019-eval/bookpop.py reproduces both counts).
-
-Rejected: (1) A full reread of the player path (about 32 readers): the
-journals carry the main quest at a fraction of the words. (2) Applying
-the verifier's six SummonWolf and SummonBear visual entries: their
-direction was reversed. Bloodmoon.esm leaves those visuals blank and the
-Bloodmoon plugin sets them; the plugin's other non-text changes are the
-next entry's subject. (3) Changing "Hacha. batalla" in four weapon names
-and "sabiduría tamriélica" in bk_Artifacts_Tamriel: entry DEC-0156 and the
-term tamrielic-lore.book settle both.
-
-Consequences: no touched record is voiced or keep-listed. linkmap check
-reports 0 problems and learnable 2032 ok, unchanged. The four "amigos
-en altos cargos" rumor lines keep their text; their rows are now
-en-accident "high places". Six Helseth lines that the "este asunto"
-rename would have linked by accident say "al respecto". RUN-A209.
-The brief, manifest, verified report and owner answers are tracked
-beside this entry.
-
-Status: applied.
-
 ## DEC-0347. "señor" for Dagoth Ur; "la facción %Faction" (2026-10-19)
 
 Rule: (1) A bare or possessive "Lord" for Dagoth Ur is "señor" in lower case ("Sirve a tu señor, Dagoth Ur"), the way the Temple says "nuestra señora Almalexia"; "Lord Dagoth" before a name keeps its capital. (2) A %Faction line with no faction filter reads "la facción %Faction"; faction-filtered copies keep "del/de la %Faction".
@@ -4855,73 +4718,15 @@ reports 0 problems, and learnable is 2032 ok.
 Left open:
 - Periodicals other than the Red Book, and scripture, have no case yet.
 
-## DEC-0359. The targeted review of the never-reviewed text: three sets applied (2026-10-20)
+## DEC-0359. Out-of-batch twin fixes, Voice filters and description families (2026-10-20)
 
-Context: the owner asked for a review of the text that no earlier
-pass had read and that was still byte-identical to the upstream
-translation. Three sets were built (scratch/20261019-review/plan.md),
-written by Opus and verified by Opus through
-`.claude/workflows/translate-batches.js` under
-scratch/20261019-review/brief.md. Lines with a Spanish clip were held out
-(341). The brief told the writer that a line returned unchanged with a
-"keeps" note counts as done, so correct barks were not rewritten for
-show.
+Rule: (1) A fix routed to a twin outside its batch goes in the batch's commit, by a script with an expected-before check that refuses any line with a Spanish clip. (2) A Voice line whose filter fixes the player's sex follows the filter, not the English: "Yes, sir?" under PcSex 1 is "¿Sí, señora?", and "Please, madame" under SameSex 1 from a man says "señor". (3) A description family has one wording: Drain, Damage and Fortify share "Se recalculan los atributos derivados", Restore the active "Si un ataque mágico ha reducido ...", Trollkin the birthsign pattern "Constelación del X, cuya faceta principal es Y".
 
-Decision: (1) The three sets are applied:
+Why: identical English must not split; the twins gate sees only same-speaker drift. The filter decides who hears a line.
 
-| set | items | changed | corrected | disputed | change rate |
-|---|--:|--:|--:|--:|--:|
-| outside (Topic and Greeting lines) | 78 | 33 | 1 | 0 | 42% |
-| gmst (GameSettings and descriptions) | 524 | 137 | 7 | 4 | 26% |
-| voice (Voice lines) | 2,857 | 783 | 34 | 6 | 27% |
-
-The verifiers corrected about 1.2% of items. Their corrections were
-calques the writer had kept in a sentence it rewrote ("Has sido
-expulsado", "Cualquier atributo derivado es recalculado"), "pulsa" for
-the input verb (DEC-0135(4)), a lost subject ("Ella se ve como si..."),
-missing opening marks, a filter-gender slip and twin alignment.
-
-(2) The owner settled the disputes:
-- sMouse keeps "Ratón" (361; term mouse.ui).
-- The Restore descriptions take the active "Si un ataque mágico ha
-  reducido ..."; the family is swept, RestoreAttribute and
-  RestoreMagicka included.
-- 31363293692332619486 "¡Tu sufrimiento será grande!" and
-  9782187182290312729 "Oigámoslo." keep the writer's text.
-- A Voice line whose filter fixes the player's sex follows the filter,
-  as in DEC-0195(1): 11541843770315869 keeps "señor" (SameSex == 1 with a
-  male speaker), and 480311581823216025 is "¿Sí, señora?" (PcSex == 1).
-- 80861185667517266 and its twin 1561987462632625156 take "Si tienes
-  fuerzas para caminar, deberías ir a que te curen."
-- The "Gemido." dispute went to the stage-direction rule (360).
-
-(3) A fix that a verifier or writer routed to a twin or sibling outside
-its batch is applied in the same commit as its set, so twins stay
-identical. A script did this with an expected-before check and refuses
-any line with a Spanish clip. 31 Voice lines and 11 gmst records
-changed this way. None had a clip.
-
-(4) A description family reads as one wording. "Se recalculan los
-atributos derivados" is now the sentence in all twelve Drain, Damage and
-Fortify descriptions. DetectAnimal takes DetectEnchantment's range
-sentence. Trollkin takes the birthsign pattern "Constelación del X,
-cuya faceta principal es Y".
-
-Rejected: holding the Restore family on the passive for consistency. The
-passive with an agent is a calque ("No calques"), and the sweep costs
-two records. Also rejected: changing only the batch items and leaving
-their out-of-batch twins. The twins gate would catch the same-speaker
-cases, and the rest would split identical English.
-
-Consequences: commits d6aec44 (outside), 7677c3f2 (gmst) and 1d88f2af
-(voice). STATUS rows RUN-A232, RUN-A233, RUN-A234. The YAML copies of sLocal, sTopics and
-sControlsMenu3 follow their GameSettings (DEC-0147(1)). Left open for the
-owner: the Witchhunter class name, sEffectLock "Cerradura",
-sTypeAbility "Habilidades" beside the skill "Habilidad", sEffectFeather
-"Emplumar", the shield descriptions' "puntos de armadura" beside
-sArmorRating "Clase de armadura", the twelve "Ha!" Attack twins split
-between "¡Ha!" and "¡Ja!", the "Oh"/"Ah" twin 282526135538415897, and
-817021084126393453, whose wav says "Tidings, citizen.".
+Rejected:
+- The passive for Restore: with an agent it is a calque.
+- Changing only the batch items: their twins would split.
 
 ## DEC-0360. Stage directions stay directions, as in vanilla (2026-10-20; amends DEC-0194(1))
 
@@ -5502,43 +5307,16 @@ Why: "una %PCRace" would print "una Argoniano", and "another" makes her one of t
 
 Rejected: the minimal twin "eres un %PCRace de recursos": it says "un Argoniano" to her. "otro mercader": it reads the trader as a stranger.
 
-## DEC-0399. A clip that does not say its line's text is deleted; voiced twins get their own clip (2026-10-21, extends DEC-0341 and DEC-0388(3))
+## DEC-0399. A clip that does not say its line's text is deleted; voiced twins get their own clip (2026-10-21)
 
-Context: the `voice-text` gate (TOOL-0397) found 8 voiced lines whose
-text differs from the text their Spanish clip was made from (7 clips; two
-Hello lines share n/m/Hlo_NM022). Six clips say the same thing in other
-words ("Cúbrete" for "Tápate"); two stray from the English ("Deberían
-colgarte" for "They should hang the lot of you", and an invented line for
-"On or off the boat. Oh, for the marshes of home"). The gate holds them
-in `voice-text-keep.tsv` for now. A female twin also plays its male line's
-clip, so a voiced twin cannot say other words than its male line.
+Rule: (1) The owner makes every clip; agents never generate audio, and change the text of a line with a Spanish clip only with the owner: they list it. (2) When a voiced line and the clip it owns disagree, the text wins: delete the clip and its provenance entry, not a keep row; the line plays the English recording, listed by `just voice-ui`. (3) A voiced female twin plays its male line's path (DEC-0415 says which clip) until the owner makes its own on the male path plus `F`; `voice-ui` lists it beside its male line.
 
-Decision (the owner, 2026-10-21): (1) The owner makes and picks every
-clip; agents never generate audio. (2) When a voiced line and its clip
-disagree, the text wins: delete the clip and its provenance entry, keep
-the text, and update any record that needs it. The line plays the
-original English recording until the owner voices it again, and `just
-voice-ui` lists it as a line to voice. This is the fix the gate names; a
-keep row is not. The 8 lines are the first. Agents still do not edit the
-text of a line that has a clip (341) without the owner. (3) A voiced
-female twin keeps its male line's sound path, and so its words, until the
-owner makes its own clip. A tool then moves it to its own path, the male
-path with an `F` suffix (vo/n/m/Hlo_NM022F.mp3), and the gate holds it to
-that clip. In `voice-ui` the twin sits in its speaker's voice group, next
-to its male line: the speaker is the same NPC, only the words change.
+Why: the reviewed text is the source, and the owner remakes audio anyway. A twin is the same NPC.
 
-Rejected: (1) Changing the 6 lines' text to their clips' wording: the
-reviewed text is the source, and the owner remakes audio anyway. (2)
-Keeping stale clips listed for regeneration: the player would hear words
-the subtitle does not say. (3) Giving a twin its own path before its clip
-exists: no vanilla file stands behind the new path, so a woman would hear
-nothing.
-
-Consequences: a tooling job deletes the 7 clips with their provenance
-entries, empties `voice-text-keep.tsv`, makes the gate name the deletion,
-checks that `voice-ui` lists every voiced line without a clip, and builds
-the twin path switch and grouping. The split's Voice and Hello lines wait
-for (3).
+Rejected:
+- Rewording a line to match its clip.
+- Keeping stale clips: the player hears other words.
+- A twin path before its clip: a woman hears nothing.
 
 ## DEC-0408. Rulings from the player-sex run ps-p4 (2026-10-21, extends DEC-0393 and DEC-0398)
 
@@ -5547,37 +5325,6 @@ Rule: (1) An "another" that names someone still to come is a third person and st
 Why: only what describes her takes her sex.
 
 Rejected: "Otra vendrá": it makes the rescuer a woman. "misión de sanadora seglar": it reads the task type as her description. "No pareces una más de estos cultistas": a feminine partitive on a masculine group.
-
-## DEC-0413. A female twin shares its male line's keep rows; the sermon and Trebonius split (2026-10-21, extends DEC-0312, DEC-0388)
-
-Context: Dagoth Gares's sermon (14148643117627102, topic "Dagoth Ur")
-says "si eres digno" to the player, so 388 gives it a female twin. It is
-in `variety-keep.txt`, which keeps its "compartisteis", and no script
-edits such a record; its twin, a record of its own, failed `variety` on
-the same word (RUN-A344). Trebonius's "Eres el nuevo archimago"
-(2047130459593218715) could not split while our file held the line that
-follows it in the game before it (TOOL-0409). The owner ruled on both
-on 2026-10-21.
-
-Decision: (1) A female twin shares its male line's rows in
-`variety-keep.txt` and `spell-nofix.txt`: the two halves are one line in
-two forms, so the register or misspelling a row keeps is kept in both.
-No row for a twin is added by hand. (2) The owner approves, one id at a
-time, a script split of a listed line; the first is the sermon. Its twin
-changes only "digno" to "digna": "un amigo fiel" is Dagoth Ur and stays.
-(3) 145448221388318435 moves after its prev_id in our Trebonius file, the
-order the engine already gives it, so 2047130459593218715 can split; its
-twin follows DEC-0393(4) for the rank name "archimago".
-
-Rejected: (1) A hand row per twin in the keep lists: every split of a
-listed line would wait on the owner for a row that only repeats the male
-line's. (2) Leaving the sermon masculine: a female player would read
-"si eres digno" in one of the few lines that judge her worth. (3)
-Leaving Trebonius held: the move changes no merged order.
-
-Consequences: run ps-p5 splits both lines; the sermon's twin text is
-final in the split TSV, since `batch-extract` gives no writer a listed
-line.
 
 ## DEC-0415. A voiced twin falls back to its male line's clip (2026-10-21, amends DEC-0399(3))
 
@@ -5635,25 +5382,13 @@ Why: the feminines read fine in a world where women hold these offices.
 
 Rejected: dropping the address for the doubtful ranks: it loses the English form of address. "sacerdotisa" for Curate, "dama" for knight: other words, not the rank's own. Sex-neutral rank records: one record serves both sexes, and renaming every rank costs more than the mismatch.
 
-## DEC-0447. Git is the archive; the logs hold only live rules (2026-10-22, amends DEC-0006, supersedes this file's append-only rule and plan/261020-0900/D8)
+## DEC-0447. Git is the archive; the logs hold only live rules (2026-10-22)
 
-Rule: (1) The tree holds only what is in force. A superseded or dead
-entry, a resolved board item, an old run row, an orphan evidence file, a
-finished brief or a finished plan is deleted; git keeps it. Numbers stay,
-gaps allowed. (2) Each entry and run has one token, `DEC-0447`,
-`TOOL-0325`, `RUN-A392` (sub-item `DEC-0399(3)`), spelled the same in
-headings, cites, comments, term rows and commits. (3) A reason is written
-once, at the widest scope it is true for: a rule over many records here,
-one term in its term row, one record in its `_note`, which is pinned to
-the text it justifies (amends DEC-0006). (4) An entry is Rule, Why and Rejected
-only. The plan is plan/261022-1259.
+Rule: (1) The tree holds only what is in force: a superseded entry, resolved board item, old run row, orphan evidence file, finished brief or finished plan is deleted, and numbers stay, gaps allowed. (2) Each entry and run has one token, `DEC-0447`, `TOOL-0325`, `RUN-A392` (sub-item `DEC-0399(3)`), the same everywhere. (3) A reason is written once, at its widest true scope: a rule over many records here, one term in its term row, one record in its `_note` (DEC-0006); an entry is Rule, Why and Rejected only.
 
-Why: the append-only logs passed 1 MB and cost each session about 70k
-tokens before any work. Git already keeps every version, and one token per
-entry makes it searchable. A reason stored once cannot drift between
-copies.
+Why: the append-only logs passed 1 MB and cost each session about 70k tokens. Git keeps every version, a token makes an entry searchable, and a reason stored once cannot drift.
 
-Rejected: freezing the logs as read-never archives (grep keeps hitting
-them); renumbering (breaks every cite in old commits); bare or one-letter
-ids (collide with record ids and plain text); a sidecar notes table (a
-second record identity, broken by INFO ids reused across topics).
+Rejected:
+- Freezing the logs as archives: grep keeps hitting them.
+- Renumbering: it breaks every cite in old commits.
+- Bare or one-letter ids: they collide with record ids and prose.
