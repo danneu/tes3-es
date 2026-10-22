@@ -6758,3 +6758,30 @@ Consequences: A395, 101 rows (136 rows, 171 lines with the twins); 66
 dead Hello lines now play and none becomes unreachable. Left for the
 owner in STATUS: the Redguard female Attack `== 25` / `== 15` lines and
 a few runs without evidence of the value meant.
+
+## 442. Rulings from the player-sex run ps-p11 (2026-10-22, extends 390)
+
+Context: two rereads of the lines judged `none` found 22 that gender
+the player (STATUS A404). Two of them needed a call the rules did not
+make.
+
+Decision: (1) "lagarto", said to an Argonian player as an insult, is
+"lagarta" for a female player (834231106227620177,
+22110306541847621216). The feminine's other sense, a sly woman, only
+sharpens the insult; this settles it as 390(5) asks. (2) A line with
+all six filters used whose gendered word is a topic link is reworded
+neutrally under 390(4) and loses the link, but only when the topic
+stays learnable on the same path. Falura Llervu's 605882651780015993
+became "Vamos a viajar tú y yo..." because her next greeting
+(16538300371313719685 and its twin), which this line's journal stage
+opens, links "viajar juntos" in both halves; the `en-drop` row in
+`layers/core/links.tsv` names it.
+
+Rejected: (1) A neutral reword of the "lagarto" barks ("reptil"): it
+loses the race slur the English has. (2) Keeping "juntos" on the
+six-filter line: a woman would hear it from a woman. (3) Freeing a
+filter slot on that line: its filters are the quest's own and a
+corrections row may only bound a test the line already makes (435).
+
+Consequences: none for the tools; `linkmap-learnable` already checks
+that a dropped link leaves the topic reachable.
