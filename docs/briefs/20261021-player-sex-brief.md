@@ -371,7 +371,8 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    herself ("Soy plebeya"). Give a
    false hit a row in `layers/core/keep/player-sex-keep.tsv` (id, note
    with the reason and the STATUS row), so the next scan leaves it out;
-   do the same for each pair step 9 undoes as "unsplit:". A row whose line
+   do the same for each pair step 9 undoes as "unsplit:" whose line the
+   scan's rules flag (step 9 gives the others a none row). A row whose line
    the scan no longer flags fails the scan as stale. The scan's summary
    lists the lines a `SameSex` filter already gives to a female player
    only; those are fixed in place, not split.
@@ -435,7 +436,10 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    `tmp/runs/ps-<run>.unsplit.txt`, an empty file when there are none.
    Its "finish:" line counts the dry-runs passed and blocked, the unknown
    words and the unsplit items. Decide the disputes and patch the
-   verified files.
+   verified files. An editor ruling that overrules a writer's "unsplit:"
+   note (the twin stays) means removing its id from
+   `tmp/runs/ps-<run>.unsplit.txt` by hand, and a ruling that undoes a pair
+   no writer marked means adding it there; step 9 reads that file.
 8. Apply each verified file with `just batch-apply <verified> --layer core`.
    Do not use `finish --apply`: its check set runs before the sync, so the
    `player-sex` gate reports every edited twin as changed.
@@ -444,6 +448,14 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    (it takes a male id or its twin's, and `<id>@<topic>` for an INFO id
    two rows name). It deletes each twin, the male line's PcSex slot and
    the table row, and mends the prev/next chain.
+   Then record a verdict for each undone line, or the check set fails it
+   as unreviewed: `python3 -m tools.checks.player_sex_review none
+   --ids-file tmp/runs/ps-<run>.unsplit.txt --source editor --note "<why>"`
+   writes a none row per line from the line as it stands (a twin id names
+   its restored male line; never type a row by hand). It warns about a
+   line the scan's rules still flag: a none row leaves that one a
+   candidate, so give it a `player-sex-keep` row as well (step 2). The command ends by printing the lines still
+   unreviewed; there must be none.
    Then accept the rest: `python3 -m tools.checks.player_sex sync
    --ids-file <the run's male ids, minus the undone ones>`; an id that
    names no row is refused, and so is a bare id two rows name, so the

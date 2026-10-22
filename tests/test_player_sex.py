@@ -589,8 +589,48 @@ class RaceAgreementTests(unittest.TestCase):
         self.assertNotIn("race", gate.kinds())
 
 
+class ArticleAgreementTests(unittest.TestCase):
+    """A twin that made a noun feminine but kept its masculine determiner
+    (STATUS A384: "a un asesina tan vil")."""
+
+    def test_a_masculine_determiner_before_a_feminine_word_is_found(self) -> None:
+        cases = {("a un asesino tan vil", "a un asesina tan vil"): ["un asesina"],
+                 ("Eres el campeón.", "Eres el campeona."): ["el campeona"],
+                 ("Hola, @mi amigo#.", "Hola, @mi amiga#."): [],
+                 ("Saludos a nuestro señor.", "Saludos a nuestro señora."): ["nuestro señora"],
+                 ("Eres un @forastero#.", "Eres un @forastera#."): ["un forastera"],
+                 ("Los jefes y yo.", "Los jefas y yo."): ["Los jefas"]}
+        for (male, twin), want in cases.items():
+            with self.subTest(twin=twin):
+                self.assertEqual(player_sex.article_agreement(male, twin), want)
+
+    def test_an_agreeing_or_unrelated_word_passes(self) -> None:
+        for male, twin in (
+                ("a un asesino tan vil", "a una asesina tan vil"),
+                # A stressed a- noun keeps "el": "el ama", the feminine of "el amo".
+                ("Saluda al amo.", "Saluda al ama."),
+                # Punctuation between: no article.
+                ("un día de estos, amigo.", "un día de estos, amiga."),
+                ("Es nuestro, forastero.", "Es nuestro, @forastera#."),
+                # The determiner changed with the noun, or the noun did not change.
+                ("Es el mismo libro.", "Es el mismo libro."),
+                ("estés del todo curado", "estés del todo curada")):
+            with self.subTest(twin=twin):
+                self.assertEqual(player_sex.article_agreement(male, twin), [])
+
+    def test_the_gate_reports_it(self) -> None:
+        gate = PairGateTests("test_split_makes_the_p2_shape_and_passes")
+        gate.setUp()
+        self.addCleanup(gate.doCleanups)
+        gate.edit("10", text="Bienvenido, un forastero.")
+        gate.edit("10F", text="Bienvenida, un @forastera#.")
+        self.assertIn("article", gate.kinds())
+        gate.edit("10F", text="Bienvenida, una @forastera#.")
+        self.assertNotIn("article", gate.kinds())
+
+
 class DraftTests(unittest.TestCase):
-    SWAPS = [("bienvenido", "bienvenida"), ("forastero", "@forastera#"),
+    SWAPS =[("bienvenido", "bienvenida"), ("forastero", "@forastera#"),
              ("señor", "señora"), ("mi amigo", "@mi amiga#"), ("amigo", "amiga")]
 
     def swaps(self) -> list[player_sex.Swap]:

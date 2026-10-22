@@ -1,7 +1,7 @@
 export const meta = {
   name: 'sweep-player-sex',
   description: 'Read every spoken line with no current player-sex verdict, verify each finding, and import the verdicts into player-sex-reviewed.tsv',
-  whenToUse: 'After edits leave lines unreviewed (`just check` shows the player-sex-scan unreviewed count) or to sweep for misses. args = {name: sweep name, e.g. "sweep-2" (output in tmp/sweeps/<name>/), layer: "core" (default), import: true (default) to write the verdicts into the table; nothing is committed}',
+  whenToUse: 'After edits leave lines unreviewed (`just check` fails player-sex-scan and its log names them) or to sweep for misses. args = {name: sweep name, e.g. "sweep-2" (output in tmp/sweeps/<name>/), layer: "core" (default), import: true (default) to write the verdicts into the table; nothing is committed}',
   phases: [
     { title: 'Slice', detail: 'write the unreviewed lines into slices' },
     { title: 'Find', detail: 'one reader per slice lists the lines that gender the player' },

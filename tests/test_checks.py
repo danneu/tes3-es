@@ -406,13 +406,18 @@ class ChecksTests(unittest.TestCase):
                          ({'problems': 0, 'stale': 0}, True))
         self.assertFalse(checks.metrics('voice-text', 'voice-text: 1 problems, 0 stale (8 kept)', '')[1])
 
-    def test_the_scan_count_is_recorded_for_the_ratchet_not_gated(self) -> None:
+    def test_the_candidates_are_ratcheted_and_an_unreviewed_line_fails(self) -> None:
+        # STATUS A385: a ratchet let the unreviewed count rise to 4 and hid a
+        # hand-typed row with the wrong topic.
         self.assertIn('player-sex-scan', checks.commands_for('core'))
         out = ('player-sex-scan: 1017 candidates in 163 topics -> tmp/core/c.tsv\n'
                '  by kind: Voice 492\n'
-               'player-sex-scan: 6111 unreviewed lines (Topic 3512, Voice 2599)\n')
+               'player-sex-scan: 0 unreviewed lines ()\n')
         self.assertEqual(checks.metrics('player-sex-scan', out, ''),
-                         ({'candidates': 1017, 'unreviewed': 6111}, True))
+                         ({'candidates': 1017, 'unreviewed': 0}, True))
+        out = out.replace('0 unreviewed lines ()', '6111 unreviewed lines (Topic 3512, Voice 2599)')
+        self.assertEqual(checks.metrics('player-sex-scan', out, ''),
+                         ({'candidates': 1017, 'unreviewed': 6111}, False))
         with self.assertRaises(ValueError):
             checks.metrics('player-sex-scan', 'player-sex-scan: done', '')
 

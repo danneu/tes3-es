@@ -43,7 +43,10 @@ review them, and many drafts still say what the male line says.
               %PCRace", "%PCRace lista"): a race name prints in its one
               masculine form, so nothing agrees across it (DECISIONS
               398(1), `race_agreement`);
-  order       the chain is broken: F.prev_id is not M, M.next_id is not F,
+  article     the twin made a word feminine but kept the masculine
+              determiner the male line has before it ("a un asesina" for
+              "a un asesino"; `article_agreement`);
+  order      the chain is broken: F.prev_id is not M, M.next_id is not F,
               another line of M's topic names M as its prev_id, a line
               whose prev_id is F sits before F in the file (placed_before),
               or a later plugin would reorder the pair (later_conflicts);
@@ -135,12 +138,14 @@ from __future__ import annotations
 
 import argparse
 import copy
+import difflib
 import functools
 import hashlib
 import json
 import os
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from collections.abc import Collection, Container, Iterable, Iterator
 from dataclasses import dataclass, field
@@ -563,6 +568,85 @@ def race_agreement(text: str) -> list[str]:
     return out
 
 
+# The masculine determiners a female twin must change with the noun right
+# after them: "a un asesino" -> "a una asesina" (STATUS A384, where seven twins
+# read "a un asesina").
+MASCULINE_DETERMINERS: frozenset[str] = frozenset({
+    "un", "el", "del", "al", "este", "ese", "aquel", "nuestro", "vuestro", "mismo",
+    "ningún", "algún", "otro", "buen",
+    "los", "unos", "estos", "esos", "aquellos", "nuestros", "vuestros", "mismos", "otros",
+    "algunos"})
+# The singular forms a feminine noun with a stressed "a" takes: "el ama",
+# "un hacha" (the feminine of "el amo" keeps "el").
+STRESSED_A_DETERMINERS: frozenset[str] = frozenset({"un", "el", "del", "al", "algún", "ningún"})
+STRESSED_A: frozenset[str] = frozenset({
+    "ama", "alma", "agua", "águila", "hacha", "arma", "hada", "área", "ave", "ala", "hambre"})
+# A masculine ending and the feminine one that replaces it, accents folded:
+# "asesino" -> "asesina", "señor" -> "señora", "campeón" -> "campeona",
+# "jefe" -> "jefa".
+FEMININE_ENDINGS: tuple[tuple[str, str], ...] = (
+    ("os", "as"), ("o", "a"), ("ores", "oras"), ("or", "ora"), ("ones", "onas"),
+    ("on", "ona"), ("es", "as"), ("e", "a"))
+
+
+def fold(word: str) -> str:
+    """`word` lowercased with its accents dropped ("campeón" -> "campeon")."""
+    plain = unicodedata.normalize("NFD", word.lower())
+    return "".join(c for c in plain if not unicodedata.combining(c))
+
+
+def feminine_of(male: str, female: str) -> bool:
+    """Whether `female` is `male` with a feminine ending in place of its
+    masculine one (FEMININE_ENDINGS)."""
+    m, f = fold(male), fold(female)
+    return any(m.endswith(a) and f.endswith(b) and len(m) > len(a)
+               and m[:-len(a)] == f[:-len(b)] for a, b in FEMININE_ENDINGS)
+
+
+def article_agreement(male: str, twin: str) -> list[str]:
+    """The places where a female twin changed a noun to its feminine but
+    kept the masculine determiner right before it: "un asesina" where the
+    male line says "un asesino". The two texts are compared word by word
+    (difflib on their shown words); a determiner the male line has at the
+    same place, unchanged and with only spaces after it ("de estos, amiga"
+    is no article), before a word that differs from the male one only by a
+    feminine ending (`feminine_of`), is reported, but for a stressed-a noun
+    ("el ama", STRESSED_A)."""
+    if male == twin:
+        return []
+    shown = markers.shown(twin)
+    spans = list(WORDS.finditer(shown))
+    twin_words = [m.group(0) for m in spans]
+    if not MASCULINE_DETERMINERS.intersection(w.lower() for w in twin_words):
+        return []
+    low_male = [w.lower() for w in WORDS.findall(markers.shown(male))]
+    low_twin = [w.lower() for w in twin_words]
+    at: dict[int, int] = {}  # twin word -> male word at the same place
+    matcher = difflib.SequenceMatcher(None, low_male, low_twin, autojunk=False)
+    for op, i1, i2, j1, j2 in matcher.get_opcodes():
+        if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
+            at.update((j1 + k, i1 + k) for k in range(j2 - j1))
+    out: list[str] = []
+    for j in range(1, len(low_twin)):
+        i = at.get(j)
+        det = low_twin[j - 1]
+        if (i is None or at.get(j - 1) != i - 1 or det not in MASCULINE_DETERMINERS
+                or shown[spans[j - 1].end():spans[j].start()].strip()
+                or low_male[i - 1] != det or low_male[i] == low_twin[j]
+                or not feminine_of(low_male[i], low_twin[j])):
+            continue
+        if low_twin[j] in STRESSED_A and det in STRESSED_A_DETERMINERS:
+            continue
+        out.append(f"{twin_words[j - 1]} {twin_words[j]}")
+    return out
+
+
+def twin_articles(male: Record, twin: Record) -> list[str]:
+    """`article_agreement` over a pair's text and its result script."""
+    return [found for name in ("text", "script_text")
+            for found in article_agreement(str(male.get(name) or ""), str(twin.get(name) or ""))]
+
+
 def check(table: Table, index: Index) -> list[Problem]:
     problems: list[Problem] = []
     listed: set[tuple[str, str]] = set()
@@ -586,6 +670,10 @@ def check(table: Table, index: Index) -> list[Problem]:
                 problems.append(Problem("race", f"{row.where()} {row.shown()}",
                                         f"\"{found}\" agrees with %PCRace, which prints one "
                                         "masculine name; reword it (DECISIONS 398(1))"))
+            for found in twin_articles(male.rec, twin or {}):
+                problems.append(Problem("article", f"{row.where()} {row.shown()}",
+                                        f"\"{found}\": the word follows her sex but the "
+                                        "determiner before it does not; make it agree"))
             moved = changed(row, male)
             if moved:
                 problems.append(Problem("changed", f"{row.where()} {row.shown()}", moved))

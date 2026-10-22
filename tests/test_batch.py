@@ -291,6 +291,22 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertEqual(result, 0, output)
         self.assertEqual(json.loads(path.read_text())[1]["text"], "Hola, amiga.")
 
+    def test_a_twin_that_keeps_a_masculine_article_is_refused(self) -> None:
+        # STATUS A384: seven twins read "a un asesina tan vil" and no check
+        # caught it before the verifiers.
+        self.write_records("topics.json", [
+            {"type": "Dialogue", "id": "First", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "10", "text": "No ayudo a un asesino tan vil."},
+            {"type": "DialogueInfo", "id": "10F", "text": "No ayudo a un asesino tan vil."}])
+        item = {"type": "DialogueInfo", "id": "10F", "field": "text",
+                "es_new": "No ayudo a un asesina tan vil.", "meta": {"topic": "First"}}
+        result, output = self.apply([item], "--dry-run")
+        self.assertEqual(result, 1, output)
+        self.assertIn('"un asesina"', output)
+        result, output = self.apply([{**item, "es_new": "No ayudo a una asesina tan vil."}],
+                                    "--dry-run")
+        self.assertEqual(result, 0, output)
+
     def test_an_allowed_id_no_item_edits_as_protected_is_refused(self) -> None:
         path = self.write_records("topics.json", self.dialogue("First", "Primero."))
         before = path.read_bytes()

@@ -107,7 +107,8 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # accepted (tools/checks/player_sex.py, DECISIONS 388).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         # The lines still to split by player sex (tools/checks/player_sex_scan.py,
-        # TOOLING 392); the count is ratcheted, so it may only fall.
+        # TOOLING 392); the count is ratcheted, so it may only fall. It fails
+        # on any spoken line no current verdict covers (`metrics`).
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
         # Every voiced line says the text of the Spanish clip it owns; a
         # female twin on its male line's path owns none (DECISIONS 415), and
@@ -531,15 +532,17 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         problems, pairs = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'pairs': pairs}, problems == 0
     if name == 'player-sex-scan':
-        # Not a gate: the candidates are work to do. The ratchet holds the
+        # The candidates are work to do, not a gate: the ratchet holds the
         # count, so a change that adds one fails and a split run lowers it.
-        # It holds the unreviewed lines too (tools/checks/player_sex_review.py):
-        # a sweep lowers them, and an edit that changes a judged line raises
-        # them, which the ratchet makes a visible diff.
+        # An unreviewed line (tools/checks/player_sex_review.py) is a gate:
+        # every spoken line needs a current verdict, so an edit that changes
+        # a judged line fails until a sweep or a `none` ruling judges it
+        # again; the scan's log names the lines and the commands. A ratchet
+        # let the count rise and hid a wrong row (STATUS A385).
         text = stdout + '\n' + stderr
         count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$', text)
         unreviewed = one_count(r'^player-sex-scan: (\d+) unreviewed lines \(.*$', text)
-        return {'candidates': count, 'unreviewed': unreviewed}, True
+        return {'candidates': count, 'unreviewed': unreviewed}, unreviewed == 0
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

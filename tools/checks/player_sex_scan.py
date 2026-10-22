@@ -123,9 +123,12 @@ amigo", which no rule takes), so the writer sees the twin's text too.
 A spoken line no rule flags whose table row is missing, or whose row's
 hash is for another text, is unreviewed, unless it is split, fixed to a
 male player by `SameSex`, the English half of a vanilla pair or kept; the
-scan prints their count ("N unreviewed lines", ratcheted like the
-candidates), and `--unreviewed-out` writes them as JSON Lines, the next
-sweep's input. A table row that names no line fails the scan, as a stale
+scan prints their count ("N unreviewed lines"), names them as
+plugin|id|topic (the first few, `unreviewed_lines`) and how to judge them,
+and `--unreviewed-out` writes them as JSON Lines, the next sweep's input.
+The scan still exits 0 for them, since a sweep runs it to list them, but
+the check set fails on any (tools/checks/runner.py#metrics; STATUS A385:
+a ratchet let the count rise to 4 and hid a wrong hand-typed row). A table row that names no line fails the scan, as a stale
 keep row does; a row whose line is split stays.
 
 Needs `just align` (the English dumps and the aligned table). Prints the
@@ -1038,9 +1041,41 @@ def main(argv: list[str] | None = None) -> int:
           + ', '.join(f'{k} {n}' for k, n in
                       Counter(u.kind for u in found.unreviewed).most_common())
           + ')' + (f' -> {args.unreviewed_out}' if args.unreviewed_out else ''))
+    for line in unreviewed_lines(found.unreviewed):
+        print(line)
     for stale in found.stale_reviewed:
         print(stale.stale_line('player-sex-scan'))
     return 1 if found.stale or found.twin_choices or found.stale_reviewed else 0
+
+
+# How many unreviewed lines `unreviewed_lines` names one by one.
+SHOWN_UNREVIEWED = 20
+SWEEP_HINT = ("  judge them: many with the saved workflow .claude/workflows/sweep-player-sex.js; "
+              "a one-off with `python3 -m tools.checks.player_sex_review none --ids "
+              "'<id>@<topic>' --source <name> --note <why>` (a line that genders the player "
+              "wants a twin row: run the sweep)")
+
+
+def in_order(lines: list[Unreviewed]) -> list[Unreviewed]:
+    """The unreviewed lines by kind, topic and file order."""
+    order = {'Topic': 0, 'Greeting': 1, 'Persuasion': 2, 'Voice': 3}
+    return [u for _, u in sorted(enumerate(lines), key=lambda p: (
+        order.get(p[1].kind, 9), p[1].topic.lower(), p[0]))]
+
+
+def unreviewed_lines(lines: list[Unreviewed]) -> list[str]:
+    """What to print about the unreviewed lines: each line's plugin, id and
+    topic, the first SHOWN_UNREVIEWED of them, and how to judge them. The
+    check set fails on any (tools/checks/runner.py#metrics, STATUS A385)."""
+    if not lines:
+        return []
+    ordered = in_order(lines)
+    out = [f"player-sex-scan: unreviewed {u.plugin}|{u.rec.get('id')}|{u.topic} ({u.kind})"
+           for u in ordered[:SHOWN_UNREVIEWED]]
+    if len(ordered) > SHOWN_UNREVIEWED:
+        out.append(f"  ... and {len(ordered) - SHOWN_UNREVIEWED} more (--unreviewed-out "
+                   "writes them all)")
+    return out + [SWEEP_HINT]
 
 
 def write_unreviewed(path: Path, lines: list[Unreviewed], layer: str) -> None:
@@ -1049,12 +1084,9 @@ def write_unreviewed(path: Path, lines: list[Unreviewed], layer: str) -> None:
     layout = tree()
     ancestry = [d for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
     npc_info = review.read_npc_info(ancestry)
-    order = {'Topic': 0, 'Greeting': 1, 'Persuasion': 2, 'Voice': 3}
-    items = sorted(enumerate(lines), key=lambda p: (order.get(p[1].kind, 9),
-                                                    p[1].topic.lower(), p[0]))
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', encoding='utf-8') as out:
-        for _, u in items:
+        for u in in_order(lines):
             item = review.sweep_item(u.plugin, u.rec, u.topic, u.kind, u.english, u.labels,
                                      npc_info, u.notes)
             out.write(json.dumps(item, ensure_ascii=False) + '\n')

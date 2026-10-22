@@ -209,6 +209,15 @@ class MergeTest(unittest.TestCase):
                                ('7', 'Greeting 2', 'sweep2', 'A note.')])
         self.assertEqual(counts['replaced'], 3)
 
+    def test_a_reused_id_s_row_in_its_other_topic_stays(self) -> None:
+        # STATUS A385: the one row of an id the plugin uses in two topics is
+        # its other topic's line, not a renamed topic.
+        old = [row('7', 'Greeting 2', review.NONE, 'Hola.')]
+        rows, counts = review.merge(old, [item('7', 'Greeting 1', 'Hola.')], [], 'editor',
+                                    reused={(PLUGIN.lower(), '7')})
+        self.assertEqual(sorted(r.topic for r in rows), ['Greeting 1', 'Greeting 2'])
+        self.assertEqual(counts['added'], 1)
+
     def test_a_bad_twins_entry_is_refused(self) -> None:
         slices = [item('1', 'Greeting 1', 'Hola.'), item('1', 'Greeting 1', 'Hola.', 'Q (es)')]
         cases = {'is not in the slices': [twin('9')],
@@ -242,6 +251,7 @@ class ImportMainTest(unittest.TestCase):
         context = layout.override(tree)
         context.__enter__()
         self.addCleanup(context.__exit__, None, None, None)
+        (tree.plugin_dirs('core')[0] / '31_Dialogue').mkdir(parents=True)
         self.table = tree.place('core', 'player-sex-reviewed')
         review.write(str(self.table), [row('5', 'Greeting 1', review.NONE, 'Buenas.')])
         write(self.root / 'sweep' / 'slice-001.jsonl',
@@ -271,6 +281,77 @@ class ImportMainTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('twin 9 (Greeting 1) is not in the slices', err)
         self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+
+
+class NoneMainTest(unittest.TestCase):
+    """`none`: one-off rulings written from the lines as they stand."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        tree = build(root, Declared('core', masters=['P.esm'], plugins=[(PLUGIN, 'P.esm')]))
+        context = layout.override(tree)
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+        folder = tree.plugin_dirs('core')[0] / '31_Dialogue'
+        write(folder / '0001_Greeting_1.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 1', 'dialogue_type': 'Greeting'},
+            info('1', 'Hola.'),
+            info('7', 'Buenas.'),                     # reused id, row on Greeting 2
+            info('8', 'Hola.', [PC_SEX_FILTER]),      # split: needs no row
+            info('9', 'Bienvenido, amigo.'),          # the scan's rules flag it
+        ], ensure_ascii=False))
+        write(folder / '0002_Greeting_2.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 2', 'dialogue_type': 'Greeting'},
+            info('7', 'Hola.'),
+        ], ensure_ascii=False))
+        write(tree.english('P.esm'), '[]')
+        write(tree.aligned('core'), 'type\tid\tfield\ttopic\ten\tmatch\n')
+        write(tree.place('core', 'links'), '')
+        self.table = tree.place('core', 'player-sex-reviewed')
+        review.write(str(self.table), [row('7', 'Greeting 2', review.NONE, 'Hola.')])
+
+    def run_main(self, *ids: str) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = review.main(['none', '--ids', *ids, '--source', 'editor',
+                                '--note', 'neutral', '--layer', 'core'])
+        return code, out.getvalue(), err.getvalue()
+
+    def rows(self) -> list[tuple[str, str, str, str]]:
+        return sorted((r.id, r.topic, r.hash, r.source)
+                      for r in review.read(str(self.table)).rows)
+
+    def test_none_rows_take_the_line_as_it_stands_and_the_rest_stay(self) -> None:
+        code, out, err = self.run_main('1F', 'P (es)|7|greeting 1')
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.rows(), [
+            ('1', 'Greeting 1', review.review_hash('Hola.', []), 'editor'),
+            ('7', 'Greeting 1', review.review_hash('Buenas.', []), 'editor'),
+            ('7', 'Greeting 2', review.review_hash('Hola.', []), 'audit')])
+        self.assertIn('player-sex-review: 0 lines still unreviewed', out)
+
+    def test_what_is_still_unreviewed_is_named(self) -> None:
+        code, out, _ = self.run_main('1')
+        self.assertEqual(code, 0)
+        self.assertIn('player-sex-review: 1 lines still unreviewed', out)
+        self.assertIn(f'player-sex-scan: unreviewed {PLUGIN}|7|Greeting 1 (Greeting)', out)
+
+    def test_a_bad_line_is_refused_and_nothing_written(self) -> None:
+        before = self.table.read_text(encoding='utf-8')
+        for spec, message in (('7', 'names 2 lines'), ('99', 'names no line'),
+                              ('8', 'split by player sex'), ('7@Greeting 3', 'names no line')):
+            with self.subTest(spec=spec):
+                code, _, err = self.run_main('1', spec)
+                self.assertEqual(code, 1)
+                self.assertIn(message, err)
+                self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+
+    def test_a_line_the_rules_flag_is_warned_about(self) -> None:
+        code, out, _ = self.run_main('9')
+        self.assertEqual(code, 0)
+        self.assertIn('warning: 9: the scan\'s rules flag it', out)
 
 
 class AuditDraftTest(unittest.TestCase):

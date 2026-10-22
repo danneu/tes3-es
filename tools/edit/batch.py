@@ -1016,6 +1016,33 @@ def copies_of(index, rtype, rid, topic):
     return index[keys[0]], ""
 
 
+def twin_article_fails(item: Mapping[str, Any], index: Mapping[Any, Any],
+                       batch_texts: Mapping[tuple[str, str, str], Any]) -> list[str]:
+    """A female twin item's masculine determiners left before a word made
+    feminine, against its male line's same field
+    (tools/checks/player_sex.py#article_agreement), which the `player-sex`
+    gate would fail. The male line is read as the batch leaves it, or from
+    src; a male line not found is left to the gate."""
+    rtype, rid = str(item.get("type", "")), str(item.get("id", ""))
+    field = str(item.get("field", ""))
+    if (rtype != "DialogueInfo" or not rid.endswith(align.TWIN_SUFFIX)
+            or base_field(field) not in ("text", "script_text")):
+        return []
+    topic = str((item.get("meta") or {}).get("topic") or "")
+    male_id = rid[:-len(align.TWIN_SUFFIX)]
+    male = batch_texts.get((male_id.lower(), topic.lower(), field))
+    if not isinstance(male, str):
+        copies, why = copies_of(index, rtype, male_id, topic)
+        if why:
+            return []
+        male = get_field(copies[0][1], field)
+    if not isinstance(male, str):
+        return []
+    return [f"\"{found}\": the word follows her sex but the masculine determiner before "
+            "it does not; make it agree (the player-sex gate's `article` rule)"
+            for found in player_sex.article_agreement(male, str(item.get("es_new") or ""))]
+
+
 def apply(args: argparse.Namespace) -> int:
     with open(args.batch, encoding="utf-8") as f:
         items = json.load(f)
@@ -1029,6 +1056,13 @@ def apply(args: argparse.Namespace) -> int:
     # inside its topic; `copies_of` falls back to the id when it is.
     wanted = {(str(i.get("type", "")), str(i.get("id", "")).lower())
               for i in items}
+    # A female twin's male line, which its articles are checked against.
+    wanted |= {(rtype, rid[:-len(align.TWIN_SUFFIX)]) for rtype, rid in wanted
+               if rtype == "DialogueInfo" and rid.endswith(align.TWIN_SUFFIX.lower())}
+    # A male line the batch edits as well is compared as the batch leaves it.
+    batch_texts = {(str(i.get("id", "")).lower(),
+                    str((i.get("meta") or {}).get("topic") or "").lower(),
+                    str(i.get("field", ""))): i.get("es_new") for i in items}
     vocab, index = protect.Vocabulary(), collections.defaultdict(list)
     topic_as_written: dict[tuple[str, str, str], str] = {}
     for path, topic, rec in load_src(args.src_dirs):
@@ -1096,6 +1130,8 @@ def apply(args: argparse.Namespace) -> int:
         rec = next((r for r, t in held if t == es), held[0][0])
         item_fails, item_warns, noop = check_item(item, es, vocab, lexicon,
                                                   rec)
+        if not noop:
+            item_fails.extend(twin_article_fails(item, index, batch_texts))
         line = is_line(rtype, field, rec)
         if not noop:
             rewrite, why = rewrite_of(item, rec, line, topic_as_written[

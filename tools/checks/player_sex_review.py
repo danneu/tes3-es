@@ -39,6 +39,21 @@ already had:
 
     python3 -m tools.checks.player_sex_review import --slices '<glob>' \
         --twins <twins.json> --source <name> [--note <text>] [--layer <id>]
+
+`none` records a one-off ruling, a none row per line named, with plugin,
+id, topic, type and hash taken from the line as it stands (`locate`,
+`none_items`), so nobody types a row by hand (STATUS A385: four hand-typed
+rows of A382 named the wrong topic of a reused id):
+
+    python3 -m tools.checks.player_sex_review none --ids <line>... \
+        [--ids-file <path>] --source <name> --note <text> [--layer <id>]
+
+A line is `<id>`, `<id>@<topic>` or `plugin|id|topic`; an id the plugin
+uses in two topics needs its topic. A twin id that names no line names
+its male line, so the unsplit list of a run (`tmp/runs/<run>.unsplit.txt`)
+serves as is after `player_sex unsplit`. Both commands replace a line's
+old row, and only that line's (`merge`), then print the lines the scan
+still finds unreviewed, which the check set requires to be none.
 """
 
 from __future__ import annotations
@@ -50,6 +65,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -293,13 +309,17 @@ def read_slices(paths: list[str]) -> list[dict[str, Any]]:
 
 
 def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, Any]],
-          source: str, note: str = '') -> tuple[list[Row], Counter[str]]:
+          source: str, note: str = '',
+          reused: Collection[tuple[str, str]] = frozenset()) -> tuple[list[Row], Counter[str]]:
     """The table with a row per slice line: `twin` with the twins entry's
     words, shape and why where one names the line, `none` (with `note`)
     otherwise. A line's old row goes, matched as `Reviewed.find` matches:
     by plugin and id, and by topic only where the table or the slices hold
-    the id twice. A twins entry that names no slice line, or two, or that
-    lacks words, shape or why, is an error and nothing is merged."""
+    the id twice or the plugin uses it in two topics (`reused`, lowercased
+    (plugin, id) pairs, `reused_ids`): one row of such an id belongs to its
+    other topic's line, not to a renamed topic (STATUS A385). A twins entry
+    that names no slice line, or two, or that lacks words, shape or why, is
+    an error and nothing is merged."""
     by_line: dict[tuple[str, str, str], dict[str, Any]] = {}
     for item in slices:
         by_line[(item['plugin'].lower(), item['id'].lower(), item['topic'].lower())] = item
@@ -331,7 +351,7 @@ def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, A
     for key in by_line:
         pid = (key[0], key[1])
         olds = table.get(pid, [])
-        if len(olds) > 1 or slice_ids[pid] > 1:
+        if len(olds) > 1 or slice_ids[pid] > 1 or pid in reused:
             olds = [r for r in olds if r.topic.lower() == key[2]]
         replaced.update(id(r) for r in olds)
         counts['replaced' if olds else 'added'] += 1
@@ -350,9 +370,121 @@ def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, A
     return sorted(kept + new, key=order_key), counts
 
 
+# --- one-off rulings ------------------------------------------------------------
+
+def reused_ids(index: player_sex.Index) -> set[tuple[str, str]]:
+    """The lowercased (plugin, id) of each INFO id a plugin uses in two
+    topics, as the scan counts them."""
+    return {(plugin.lower(), iid) for (plugin, iid), places in index.infos.items()
+            if len({p.topic.lower() for p in places}) > 1}
+
+
+def parse_spec(spec: str) -> tuple[str, str, str | None]:
+    """(plugin or "", id, topic or None) of a line as `none` takes it:
+    `plugin|id|topic`, `id@topic` or a bare id."""
+    if '|' in spec:
+        parts = [p.strip() for p in spec.split('|')]
+        if len(parts) != 3 or not parts[1]:
+            raise ValueError(f"{spec}: write plugin|id|topic")
+        return parts[0], parts[1], parts[2] or None
+    iid, at, topic = spec.partition('@')
+    if not iid.strip():
+        raise ValueError(f"{spec}: no id")
+    return '', iid.strip(), topic.strip() if at else None
+
+
+def locate(index: player_sex.Index, spec: str) -> player_sex.Located:
+    """The one spoken line `spec` names (`parse_spec`). A twin id that names
+    no line names its male line, so the ids `unsplit` read name the lines
+    it restored. Refused: an id that names no line, an id in two topics or
+    plugins with no topic or plugin to choose, a line of a kind no sweep
+    reads, and a line split by player sex, which the pair table guards."""
+    plugin, iid, topic = parse_spec(spec)
+
+    def matches(want: str) -> list[player_sex.Located]:
+        return [place for name in index.plugins
+                if not plugin or name.lower() == plugin.lower()
+                for place in index.infos.get((name, want.lower()), [])
+                if topic is None or place.topic.lower() == topic.lower()]
+    found = matches(iid)
+    suffix = align.TWIN_SUFFIX
+    if not found and iid.lower().endswith(suffix.lower()):
+        found = matches(iid[:-len(suffix)])
+    if not found:
+        raise ValueError(f"{spec}: names no line")
+    if len(found) > 1:
+        where = '; '.join(sorted(f"{f.plugin}|{f.rec.get('id')}|{f.topic}" for f in found))
+        raise ValueError(f"{spec}: names {len(found)} lines ({where}); give the topic as "
+                         "<id>@<topic>, or plugin|id|topic")
+    place = found[0]
+    kind = str((place.rec.get('data') or {}).get('dialogue_type') or '')
+    if kind not in player_sex.SPLIT_KINDS:
+        raise ValueError(f"{spec}: a {kind or 'kindless'} line, which no sweep reads")
+    if any(f.get('function') == align.PC_SEX for f in place.rec.get('filters') or []):
+        raise ValueError(f"{spec}: split by player sex; the pair table guards it, so it "
+                         "needs no row")
+    return place
+
+
+def none_items(index: player_sex.Index, specs: list[str]) -> tuple[list[dict[str, Any]],
+                                                                   list[str]]:
+    """(the lines `specs` name, as `merge` reads slice lines; warnings). A
+    line the scan's rules flag is a candidate whatever its row says, so it
+    is warned about: it wants a player-sex-keep row instead."""
+    from tools.checks.player_sex_scan import choices, hits_1p, hits_2p
+    items: list[dict[str, Any]] = []
+    warnings: list[str] = []
+    seen: dict[tuple[str, str, str], str] = {}
+    for spec in specs:
+        place = locate(index, spec)
+        rec = place.rec
+        key = (place.plugin.lower(), str(rec.get('id') or '').lower(), place.topic.lower())
+        if key in seen:
+            raise ValueError(f"{spec}: names the line {seen[key]} names too")
+        seen[key] = spec
+        text = str(rec.get('text') or '')
+        labels = choices(str(rec.get('script_text') or ''))
+        hits = hits_2p(text) + hits_1p(' | '.join(labels))
+        if hits:
+            warnings.append(f"{spec}: the scan's rules flag it ({'; '.join(hits)}), so a none "
+                            "row leaves it a candidate; a false hit wants a player-sex-keep row")
+        items.append({'plugin': place.plugin, 'id': str(rec.get('id') or ''),
+                      'topic': place.topic,
+                      'type': str((rec.get('data') or {}).get('dialogue_type') or ''),
+                      'hash': review_hash(text, labels)})
+    return items, warnings
+
+
+def report_unreviewed(layer: str) -> None:
+    """Print what the scan still finds unreviewed after a write, so a line
+    the write missed shows at once (STATUS A385), and the rows that name no
+    line."""
+    from tools.checks import player_sex_scan as scan
+    try:
+        found = scan.scan(layer, set())
+    except OSError as error:
+        print(f"player-sex-review: cannot list the unreviewed lines ({error}); run "
+              "`just align`, then `python3 -m tools.checks.player_sex_scan`")
+        return
+    print(f"player-sex-review: {len(found.unreviewed)} lines still unreviewed")
+    for line in scan.unreviewed_lines(found.unreviewed):
+        print(line)
+    for stale in found.stale_reviewed:
+        print(stale.stale_line('player-sex-review'))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     commands = parser.add_subparsers(dest='command', required=True)
+    one = commands.add_parser('none', help='record a one-off ruling: these lines do not '
+                                           'gender the player')
+    one.add_argument('--ids', nargs='+', default=[],
+                     help='the lines: <id>, <id>@<topic> or plugin|id|topic')
+    one.add_argument('--ids-file', help='also the lines of this file, one per line ("#" '
+                                        'comments skipped), as `unsplit` reads them')
+    one.add_argument('--source', required=True, help="the rows' source (editor, a sweep)")
+    one.add_argument('--note', required=True, help='why the lines need no twin')
+    one.add_argument('--layer', default='', help='the layer (default: the root layer)')
     imp = commands.add_parser('import', help="record a sweep's verdicts in the table")
     imp.add_argument('--slices', required=True,
                      help="a glob of the sweep's JSONL slices (`player_sex_scan "
@@ -367,24 +499,42 @@ def main(argv: list[str] | None = None) -> int:
     from tools.layout import tree
     layout = tree()
     layer = layout.layer(args.layer).id
-    paths = sorted(glob.glob(args.slices))
+    path = str(layout.place(layer, 'player-sex-reviewed'))
     try:
-        if not paths:
-            raise ValueError(f"no slice matches {args.slices}")
-        slices = read_slices(paths)
-        with open(args.twins, encoding='utf-8') as stream:
-            twins = json.load(stream)
-        if not isinstance(twins, list):
-            raise ValueError(f"{args.twins}: not a JSON list")
-        path = str(layout.place(layer, 'player-sex-reviewed'))
-        rows, counts = merge(read(path).rows, slices, twins, args.source, args.note)
-    except ValueError as error:
-        print(f"player-sex-review: {error}", file=sys.stderr)
+        index = player_sex.layer_index(layer)
+        if args.command == 'none':
+            specs = list(args.ids) + (player_sex.read_ids(args.ids_file) if args.ids_file
+                                      else [])
+            if not specs:
+                raise ValueError("no line given (--ids or --ids-file)")
+            if not one_line(args.note):
+                raise ValueError("no note")
+            lines, warnings = none_items(index, specs)
+            rows, counts = merge(read(path).rows, lines, [], args.source, args.note,
+                                 reused_ids(index))
+            what = f"{len(lines)} lines"
+        else:
+            paths = sorted(glob.glob(args.slices))
+            if not paths:
+                raise ValueError(f"no slice matches {args.slices}")
+            lines, warnings = read_slices(paths), []
+            with open(args.twins, encoding='utf-8') as stream:
+                twins = json.load(stream)
+            if not isinstance(twins, list):
+                raise ValueError(f"{args.twins}: not a JSON list")
+            rows, counts = merge(read(path).rows, lines, twins, args.source, args.note,
+                                 reused_ids(index))
+            what = f"{len(lines)} lines from {len(paths)} slices"
+    except (OSError, ValueError) as error:
+        print(f"player-sex-review: {error}; nothing written", file=sys.stderr)
         return 1
     write(path, rows)
-    print(f"player-sex-review: {len(slices)} lines from {len(paths)} slices: "
+    for warning in warnings:
+        print(f"player-sex-review: warning: {warning}")
+    print(f"player-sex-review: {what}: "
           f"{counts[TWIN]} twin, {counts[NONE]} none; {counts['replaced']} replace a row, "
           f"{counts['added']} are new; {len(rows)} rows -> {path}")
+    report_unreviewed(layer)
     return 0
 
 
