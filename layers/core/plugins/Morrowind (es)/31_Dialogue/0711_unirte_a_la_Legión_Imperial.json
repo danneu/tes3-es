@@ -331,6 +331,53 @@
     "flags": "",
     "id": "575629792114811523",
     "prev_id": "16481230832111917664",
+    "next_id": "575629792114811523F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName, eres un %PCRank de la Legión Imperial. ¡No lo olvides!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "575629792114811523F",
+    "prev_id": "575629792114811523",
     "next_id": "472211891932115424",
     "data": {
       "dialogue_type": "Topic",
@@ -358,6 +405,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -366,7 +424,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "472211891932115424",
-    "prev_id": "575629792114811523",
+    "prev_id": "575629792114811523F",
     "next_id": "200463541159597361",
     "data": {
       "dialogue_type": "Topic",

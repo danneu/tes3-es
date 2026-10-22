@@ -17952,6 +17952,53 @@
     "flags": "",
     "id": "290429964282319605",
     "prev_id": "8993130123272927893F",
+    "next_id": "290429964282319605F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 5
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF059.mp3",
+    "text": "Doy la bienvenida a un hechicero del gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Magician"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290429964282319605F",
+    "prev_id": "290429964282319605",
     "next_id": "1860113317476327488",
     "data": {
       "dialogue_type": "Voice",
@@ -17979,6 +18026,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Magician"
@@ -17987,7 +18045,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1860113317476327488",
-    "prev_id": "290429964282319605",
+    "prev_id": "290429964282319605F",
+    "next_id": "1860113317476327488F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF060.mp3",
+    "text": "Un conjurador del Gremio de Magos. Te doy la bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Conjurer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1860113317476327488F",
+    "prev_id": "1860113317476327488",
     "next_id": "144852811838010099",
     "data": {
       "dialogue_type": "Voice",
@@ -18015,6 +18120,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Conjurer"
@@ -18023,7 +18139,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "144852811838010099",
-    "prev_id": "1860113317476327488",
+    "prev_id": "1860113317476327488F",
+    "next_id": "144852811838010099F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF061.mp3",
+    "text": "Un evocador del Gremio de Magos. Te doy la bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing an Evoker"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "144852811838010099F",
+    "prev_id": "144852811838010099",
     "next_id": "36602184336263277",
     "data": {
       "dialogue_type": "Voice",
@@ -18051,6 +18214,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing an Evoker"
@@ -18059,7 +18233,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "36602184336263277",
-    "prev_id": "144852811838010099",
+    "prev_id": "144852811838010099F",
+    "next_id": "36602184336263277F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 2
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF062.mp3",
+    "text": "Un oficial del Gremio de Magos. Te doy la bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Journeyman"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36602184336263277F",
+    "prev_id": "36602184336263277",
     "next_id": "132732248813330432",
     "data": {
       "dialogue_type": "Voice",
@@ -18087,6 +18308,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Journeyman"
@@ -18095,7 +18327,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "132732248813330432",
-    "prev_id": "36602184336263277",
+    "prev_id": "36602184336263277F",
+    "next_id": "132732248813330432F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF063.mp3",
+    "text": "Un aprendiz del Gremio de Magos. Te doy la bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing an Apprentice"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "132732248813330432F",
+    "prev_id": "132732248813330432",
     "next_id": "30246100381916612533",
     "data": {
       "dialogue_type": "Voice",
@@ -18123,6 +18402,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing an Apprentice"
@@ -18131,7 +18421,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30246100381916612533",
-    "prev_id": "132732248813330432",
+    "prev_id": "132732248813330432F",
+    "next_id": "30246100381916612533F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF064.mp3",
+    "text": "Un asociado del Gremio de Magos. Te doy la bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing an Associate"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30246100381916612533F",
+    "prev_id": "30246100381916612533",
     "next_id": "3204289456973751",
     "data": {
       "dialogue_type": "Voice",
@@ -18159,6 +18496,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing an Associate"
@@ -18167,7 +18515,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3204289456973751",
-    "prev_id": "30246100381916612533",
+    "prev_id": "30246100381916612533F",
     "next_id": "59732632148368003",
     "data": {
       "dialogue_type": "Voice",
@@ -18240,6 +18588,53 @@
     "flags": "",
     "id": "4411139742345920021",
     "prev_id": "59732632148368003",
+    "next_id": "4411139742345920021F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 7
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Thieves Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF067.mp3",
+    "text": "El Gremio reconoce a un cabecilla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Ringleader"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4411139742345920021F",
+    "prev_id": "4411139742345920021",
     "next_id": "2419116568897129270",
     "data": {
       "dialogue_type": "Voice",
@@ -18267,6 +18662,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Ringleader"
@@ -18275,7 +18681,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2419116568897129270",
-    "prev_id": "4411139742345920021",
+    "prev_id": "4411139742345920021F",
+    "next_id": "2419116568897129270F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 6
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Thieves Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF068.mp3",
+    "text": "El Gremio reconoce a un capitán.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Captain"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2419116568897129270F",
+    "prev_id": "2419116568897129270",
     "next_id": "257318882556016957",
     "data": {
       "dialogue_type": "Voice",
@@ -18303,6 +18756,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Captain"
@@ -18311,7 +18775,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "257318882556016957",
-    "prev_id": "2419116568897129270",
+    "prev_id": "2419116568897129270F",
+    "next_id": "257318882556016957F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 5
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Thieves Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF069.mp3",
+    "text": "El Gremio reconoce a un bandido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Bandit"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "257318882556016957F",
+    "prev_id": "257318882556016957",
     "next_id": "6473291612909821380",
     "data": {
       "dialogue_type": "Voice",
@@ -18339,6 +18850,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Bandit"
@@ -18347,7 +18869,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6473291612909821380",
-    "prev_id": "257318882556016957",
+    "prev_id": "257318882556016957F",
     "next_id": "13108112122646721253",
     "data": {
       "dialogue_type": "Voice",

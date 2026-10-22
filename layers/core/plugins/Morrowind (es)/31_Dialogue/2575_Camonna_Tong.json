@@ -532,6 +532,64 @@
     "flags": "",
     "id": "834312189174612450",
     "prev_id": "2909926877150216860",
+    "next_id": "834312189174612450F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Iba a pedirte que hablaras con mi hermano, Orvas Dren, pero ahora me traes noticias de su muerte. Si de verdad ha muerto, nada me impide nombrarte próximo gran maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Orvas Dren Druglord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 110\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "834312189174612450F",
+    "prev_id": "834312189174612450",
     "next_id": "7188160771830629224",
     "data": {
       "dialogue_type": "Topic",
@@ -570,6 +628,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_WinCamonna 110\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
@@ -578,7 +647,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7188160771830629224",
-    "prev_id": "834312189174612450",
+    "prev_id": "834312189174612450F",
     "next_id": "7188160771830629224F",
     "data": {
       "dialogue_type": "Topic",
@@ -673,6 +742,53 @@
     "flags": "",
     "id": "14807917288444646",
     "prev_id": "7188160771830629224F",
+    "next_id": "14807917288444646F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te has ganado el respaldo de mi hermano. No quiero saber cómo lo conseguiste. Solo espero que uses la Casa Hlaalu y tus nuevos contactos en la Camonna Tong con sabiduría y algo de compasión. Te nombraré nuevo gran maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 100\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14807917288444646F",
+    "prev_id": "14807917288444646",
     "next_id": "22583368082715200",
     "data": {
       "dialogue_type": "Topic",
@@ -700,6 +816,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_WinCamonna 100\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
@@ -708,7 +835,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22583368082715200",
-    "prev_id": "14807917288444646",
+    "prev_id": "14807917288444646F",
+    "next_id": "22583368082715200F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como ya te dije, si quieres ser gran maestro de la Casa Hlaalu y no solo de nombre, tendrás que llegar a un acuerdo con mi hermano, Orvas Dren.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22583368082715200F",
+    "prev_id": "22583368082715200",
     "next_id": "2452743022597673",
     "data": {
       "dialogue_type": "Topic",
@@ -736,6 +910,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -744,7 +929,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2452743022597673",
-    "prev_id": "22583368082715200",
+    "prev_id": "22583368082715200F",
+    "next_id": "2452743022597673F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Camonna Tong es el Gremio de Ladrones tradicional de Morrowind. Es anterior al Gremio de Ladrones del Imperio, pero es más brutal y no pierde ocasión de estorbar al Imperio. Si vas a ser el gran maestro de la Casa Hlaalu y no solo de nombre, debes llegar a un acuerdo con mi hermano, Orvas Dren, que dirige la Camonna Tong. Perdónale la vida si puedes.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinSaryoni",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2452743022597673F",
+    "prev_id": "2452743022597673",
     "next_id": "22726317182703524416",
     "data": {
       "dialogue_type": "Topic",
@@ -772,6 +1004,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_WinCamonna 10"
@@ -780,7 +1023,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22726317182703524416",
-    "prev_id": "2452743022597673",
+    "prev_id": "2452743022597673F",
     "next_id": "1257229501185421585",
     "data": {
       "dialogue_type": "Topic",

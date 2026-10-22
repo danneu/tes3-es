@@ -6815,3 +6815,36 @@ the "tipas como tú" twin and read wrong to a female player.
 
 Consequences: `docs/briefs/player-sex-verdict.md` lists the group cases.
 Run ps-p12 splits the 24 lines.
+
+## 444. A rank written out about the player follows her sex (2026-10-22, extends 390 and 393)
+
+Context: a fourth random reread found 4 misses in 600 lines, three of them
+words about the player's rank. A targeted read on the pattern found 61
+lines, plus some about her rank that the tables had judged both ways. Some
+use the %PCRank tag ("eres %PCName el %NextPCRank"); others write the rank
+out in the line ("Un conjurador del Gremio de Magos, veo", "eres gran
+maestro", "te nombraré maestro del Gremio"). 390(6) and 393(4) settled the
+tag but not a rank written out.
+
+Decision: (1) A rank name written out in a line and said of the player
+takes her sex, with its article and adjectives: "Una conjuradora del
+Gremio de Magos", "eres gran maestra", "maestra del Gremio" (owner
+2026-10-22). A rank with one form for both sexes ("aprendiz",
+"archimagíster") changes only its article. Where Spanish has no settled
+feminine ("factor"), the clause is reworded so nothing agrees with the
+rank. (2) The %PCRank and %NextPCRank tags keep 390(6) and 393(4): the
+tag prints the record's one name, so the words around it are reworded
+("%PCName, %NextPCRank"). (3) A remark about "un %PCRank" that means her
+counts, even when it sounds general ("No tengo tareas para un %PCRank"),
+under the brief's third-person rule; a remark about other holders of the
+rank does not ("A diferencia de un %PCRank de verdad").
+
+Rejected: (1) Rewording around every written-out rank, to match the
+stats screen: some lines turn stiff, and three twins already say
+"maestra del Gremio". (2) Treating a written-out rank like the tag: the
+tag cannot change, but text can.
+
+Consequences: `docs/briefs/player-sex-verdict.md` lists the cases. Run
+ps-p13 splits the lines, rereads the bare ranks that earlier none rows
+kept under 390(6), and fixes the Ranis Athrys twin that still says "para
+un %PCRank".

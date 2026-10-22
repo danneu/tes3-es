@@ -34,6 +34,53 @@
     "flags": "",
     "id": "1895417279972315126",
     "prev_id": "14623326412690123935",
+    "next_id": "1895417279972315126F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Hlaalu es una de las tres Grandes Casas dunmer de Vvardenfell. Son leales defensores del Imperio, de mente abierta en cuestiones religiosas y culturales, y avaros y ambiciosos en la mejor tradición imperial. Es difícil ascender en sus rangos siendo forastero, pero las Grandes Casas mantienen el poder en Morrowind. Habla con los consejeros Hlaalu si quieres convertirte en servidor Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1895417279972315126F",
+    "prev_id": "1895417279972315126",
     "next_id": "1249730581815419782",
     "data": {
       "dialogue_type": "Topic",
@@ -61,6 +108,17 @@
           "type": "Integer",
           "data": 14
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -69,7 +127,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1249730581815419782",
-    "prev_id": "1895417279972315126",
+    "prev_id": "1895417279972315126F",
     "next_id": "1249730581815419782F",
     "data": {
       "dialogue_type": "Topic",

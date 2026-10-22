@@ -190,6 +190,64 @@
     "flags": "",
     "id": "58218803273127145",
     "prev_id": "93082034538356392",
+    "next_id": "58218803273127145F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Mejor te doy una poción que le sirva más a un %PCRank sobre el terreno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_detect_creatures_s",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_Potion 100\r\nPlayer->RemoveItem P_Detect_Creatures_S 1\r\nAdditem P_Detect_Creatures_S 1\r\nPlayer->AddItem P_Chameleon_E 1\r\nModPCFacRep 5 \"Mages Guild\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58218803273127145F",
+    "prev_id": "58218803273127145",
     "next_id": "83841808170373980",
     "data": {
       "dialogue_type": "Topic",
@@ -228,6 +286,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_Potion 100\r\nPlayer->RemoveItem P_Detect_Creatures_S 1\r\nAdditem P_Detect_Creatures_S 1\r\nPlayer->AddItem P_Chameleon_E 1\r\nModPCFacRep 5 \"Mages Guild\"\r\nModDisposition 10"
@@ -236,7 +305,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "83841808170373980",
-    "prev_id": "58218803273127145",
+    "prev_id": "58218803273127145F",
     "next_id": "872612872408318005",
     "data": {
       "dialogue_type": "Topic",

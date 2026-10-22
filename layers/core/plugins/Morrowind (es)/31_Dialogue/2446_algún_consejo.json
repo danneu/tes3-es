@@ -10,6 +10,42 @@
     "flags": "",
     "id": "206235087521619388",
     "prev_id": "",
+    "next_id": "206235087521619388F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ahora que eres maestro del Gremio, gobiérnalo con acierto. Usa tu sabiduría, tu experiencia y tu juicio en beneficio del Gremio. Acuérdate de quienes te ayudaron a llegar a tu rango. Si tuve aunque sea una pequeña parte en tu éxito, me siento honrado. Lo harás bien.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "206235087521619388F",
+    "prev_id": "206235087521619388",
     "next_id": "1970531301361320172",
     "data": {
       "dialogue_type": "Topic",
@@ -26,14 +62,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "Ahora que eres maestro del Gremio, gobiérnalo con acierto. Usa tu sabiduría, tu experiencia y tu juicio en beneficio del Gremio. Acuérdate de quienes te ayudaron a llegar a tu rango. Si tuve aunque sea una pequeña parte en tu éxito, me siento honrado. Lo harás bien.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1970531301361320172",
-    "prev_id": "206235087521619388",
+    "prev_id": "206235087521619388F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

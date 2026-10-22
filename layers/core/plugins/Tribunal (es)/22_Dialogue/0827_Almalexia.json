@@ -2713,6 +2713,53 @@
     "flags": "",
     "id": "7221100682663725929",
     "prev_id": "854273532984418724F",
+    "next_id": "7221100682663725929F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con firmeza, en tono amenazante.] Te equivocas. Solo un necio diría esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7221100682663725929F",
+    "prev_id": "7221100682663725929",
     "next_id": "2404318862651819657",
     "data": {
       "dialogue_type": "Topic",
@@ -2740,6 +2787,17 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2748,7 +2806,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2404318862651819657",
-    "prev_id": "7221100682663725929",
+    "prev_id": "7221100682663725929F",
+    "next_id": "2404318862651819657F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con firmeza, en tono amenazante.] Te equivocas. Solo un necio diría esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2404318862651819657F",
+    "prev_id": "2404318862651819657",
     "next_id": "318711678474713472",
     "data": {
       "dialogue_type": "Topic",
@@ -2776,6 +2881,17 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2784,7 +2900,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "318711678474713472",
-    "prev_id": "2404318862651819657",
+    "prev_id": "2404318862651819657F",
+    "next_id": "318711678474713472F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con firmeza, en tono amenazante.] Te equivocas. Solo un necio diría esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "318711678474713472F",
+    "prev_id": "318711678474713472",
     "next_id": "1939543631877012189",
     "data": {
       "dialogue_type": "Topic",
@@ -2812,6 +2975,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2820,7 +2994,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1939543631877012189",
-    "prev_id": "318711678474713472",
+    "prev_id": "318711678474713472F",
+    "next_id": "1939543631877012189F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con firmeza, en tono amenazante.] Te equivocas. Solo un necio diría esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1939543631877012189F",
+    "prev_id": "1939543631877012189",
     "next_id": "1755810815117657402",
     "data": {
       "dialogue_type": "Topic",
@@ -2848,6 +3069,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2856,7 +3088,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1755810815117657402",
-    "prev_id": "1939543631877012189",
+    "prev_id": "1939543631877012189F",
+    "next_id": "1755810815117657402F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con firmeza, en tono amenazante.] Te equivocas. Solo un necio diría esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1755810815117657402F",
+    "prev_id": "1755810815117657402",
     "next_id": "13828214294314048",
     "data": {
       "dialogue_type": "Topic",
@@ -2884,6 +3163,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2892,7 +3182,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13828214294314048",
-    "prev_id": "1755810815117657402",
+    "prev_id": "1755810815117657402F",
+    "next_id": "13828214294314048F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con firmeza, en tono amenazante.] Te equivocas. Solo un necio diría esas cosas. Vete.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13828214294314048F",
+    "prev_id": "13828214294314048",
     "next_id": "26632134651278031867",
     "data": {
       "dialogue_type": "Topic",
@@ -2920,6 +3257,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2928,7 +3276,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26632134651278031867",
-    "prev_id": "13828214294314048",
+    "prev_id": "13828214294314048F",
     "next_id": "22598285643165623885",
     "data": {
       "dialogue_type": "Topic",

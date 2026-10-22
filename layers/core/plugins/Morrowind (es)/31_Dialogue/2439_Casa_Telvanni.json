@@ -10,6 +10,53 @@
     "flags": "",
     "id": "22177255061131127667",
     "prev_id": "",
+    "next_id": "22177255061131127667F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Casa Telvanni es una de las tres Grandes Casas dunmer de Vvardenfell. Sus nobles son magos milenarios. Se supone que los Telvanni odian la política, a los extranjeros y a casi todo lo demás, pero, al parecer, los Telvanni de Vvardenfell son más ambiciosos y aventureros que la mayoría. No sé mucho sobre ellos, pero contratan mercenarios occidentales y algunos incluso llegan a altos rangos. Habla con los consejeros Telvanni si quieres convertirte en servidor Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22177255061131127667F",
+    "prev_id": "22177255061131127667",
     "next_id": "20296190472462631138",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 14
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20296190472462631138",
-    "prev_id": "22177255061131127667",
+    "prev_id": "22177255061131127667F",
     "next_id": "208473319161721731",
     "data": {
       "dialogue_type": "Topic",
@@ -209,6 +267,53 @@
     "flags": "",
     "id": "25623103982660214250",
     "prev_id": "149583057249028990",
+    "next_id": "25623103982660214250F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "No es una tarea difícil para un %PCRank. Solo tienes que encontrar a todos los consejeros Telvanni: el maestro Aryon, la maestra Dratha, el maestro Gothren, el maestro Neloth y la maestra Therana. Luego mátalos a todos. Sencillo, la verdad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_KillTelvanni",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25623103982660214250F",
+    "prev_id": "25623103982660214250",
     "next_id": "260122322925243696",
     "data": {
       "dialogue_type": "Topic",
@@ -236,6 +341,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -244,7 +360,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "260122322925243696",
-    "prev_id": "25623103982660214250",
+    "prev_id": "25623103982660214250F",
     "next_id": "1372630516203504528",
     "data": {
       "dialogue_type": "Topic",

@@ -975,6 +975,53 @@
     "flags": "",
     "id": "3104294602319818203",
     "prev_id": "22733183511497630614",
+    "next_id": "3104294602319818203F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pues claro, %PCName. Valoramos tu membresía tanto como la de cualquier %PCRank. Reflexiona sobre tus errores. El tiempo todo lo cura. En una semana o dos serás un %PCRank de pleno derecho. Estoy seguro de ello.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3104294602319818203F",
+    "prev_id": "3104294602319818203",
     "next_id": "27343371632434578",
     "data": {
       "dialogue_type": "Topic",
@@ -1002,6 +1049,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1010,7 +1068,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27343371632434578",
-    "prev_id": "3104294602319818203",
+    "prev_id": "3104294602319818203F",
     "next_id": "295059502199987659",
     "data": {
       "dialogue_type": "Topic",

@@ -23,7 +23,7 @@ if (!NAME) throw new Error('args.name is required')
 // The one rule set for judging a line; translate-batches.js cites it too.
 const VERDICT_RULES = 'docs/briefs/player-sex-verdict.md'
 
-const RULES = `Repo: ${ROOT} (Morrowind EN->ES). Read only: never edit tracked files and never commit; write only under ${DIR}/. One command per Bash call; use rg.
+const RULES = `Repo: ${ROOT} (Morrowind EN->ES). Read only: never edit tracked files and never commit; write only under ${DIR}/. One command per Bash call; use rg. Never call the advisor tool; only the orchestrator may.
 The player-sex split gives a female twin to every dialogue line whose Spanish genders the player. Read ${ROOT}/${VERDICT_RULES} in full first: what genders the player and what does not, and the verdict's words, shape and why. The batch workflow's verifiers judge by the same file.`
 
 phase('Slice')
@@ -86,7 +86,7 @@ if (failed.length) log(`slices with no result, left unreviewed: ${failed.join(',
 let imported = null
 if (IMPORT) {
   phase('Import')
-  imported = await agent(`Repo: ${ROOT}. Write this JSON list to ${DIR}/twins.json exactly as given, then import the sweep: \`python3 -m tools.checks.player_sex_review import --slices '<the slice paths below, as one glob or listed>' --twins ${DIR}/twins.json --source ${NAME}\` (check --help for the exact flags). Import ONLY these slices, which have a result: ${done.map(r => r.path).join(' ')}. Do not commit. Return the command's printed counts.
+  imported = await agent(`Repo: ${ROOT}. Never call the advisor tool. Write this JSON list to ${DIR}/twins.json exactly as given, then import the sweep: \`python3 -m tools.checks.player_sex_review import --slices '<the slice paths below, as one glob or listed>' --twins ${DIR}/twins.json --source ${NAME}\` (check --help for the exact flags). Import ONLY these slices, which have a result: ${done.map(r => r.path).join(' ')}. Do not commit. Return the command's printed counts.
 
 ${JSON.stringify(confirmed, null, 1)}`, {
     phase: 'Import', label: 'import',

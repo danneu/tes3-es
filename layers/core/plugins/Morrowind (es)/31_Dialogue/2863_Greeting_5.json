@@ -25754,6 +25754,53 @@
     "flags": "",
     "id": "2300421021519828569",
     "prev_id": "15740996644818361",
+    "next_id": "2300421021519828569F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Puede que algún día ocupes mi lugar como gran maestro de la Morag Tong.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_AldSotha",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2300421021519828569F",
+    "prev_id": "2300421021519828569",
     "next_id": "19336928729057603",
     "data": {
       "dialogue_type": "Greeting",
@@ -25781,6 +25828,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -25789,7 +25847,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19336928729057603",
-    "prev_id": "2300421021519828569",
+    "prev_id": "2300421021519828569F",
     "next_id": "2664332391951626719",
     "data": {
       "dialogue_type": "Greeting",
@@ -29954,6 +30012,75 @@
     "flags": "",
     "id": "24588284502891012638",
     "prev_id": "32680576050924277",
+    "next_id": "24588284502891012638F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Sí, veo que nos vamos a llevar de maravilla, pastel de caramelo. Llegarás lejos con mi respaldo. Ahora eres un %NextPCRank de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Crassius",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HH_Crassius",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_Crassius 100\r\nPCRaiseRank \"Hlaalu\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24588284502891012638F",
+    "prev_id": "24588284502891012638",
     "next_id": "72620017303078868",
     "data": {
       "dialogue_type": "Greeting",
@@ -30003,6 +30130,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_Crassius 100\r\nPCRaiseRank \"Hlaalu\""
@@ -30011,7 +30149,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "72620017303078868",
-    "prev_id": "24588284502891012638",
+    "prev_id": "24588284502891012638F",
     "next_id": "72620017303078868F",
     "data": {
       "dialogue_type": "Greeting",
@@ -32355,6 +32493,64 @@
     "flags": "",
     "id": "25123148251518918745",
     "prev_id": "300313196125686661",
+    "next_id": "25123148251518918745F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Me alegra que Vvardenfell por fin tenga un archimago que se preocupe por la erudición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MG_Bethamez",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25123148251518918745F",
+    "prev_id": "25123148251518918745",
     "next_id": "22124205801540511867",
     "data": {
       "dialogue_type": "Greeting",
@@ -32393,6 +32589,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -32401,7 +32608,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22124205801540511867",
-    "prev_id": "25123148251518918745",
+    "prev_id": "25123148251518918745F",
     "next_id": "20174136967916537",
     "data": {
       "dialogue_type": "Greeting",
@@ -34333,6 +34540,64 @@
     "flags": "",
     "id": "8645196023238827264",
     "prev_id": "90963509245572820",
+    "next_id": "8645196023238827264F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Qué le pide el %PCRank a Ajira?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WarlocksRing",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8645196023238827264F",
+    "prev_id": "8645196023238827264",
     "next_id": "89093619611517592",
     "data": {
       "dialogue_type": "Greeting",
@@ -34371,6 +34636,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -34379,7 +34655,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "89093619611517592",
-    "prev_id": "8645196023238827264",
+    "prev_id": "8645196023238827264F",
     "next_id": "1943533581293431101",
     "data": {
       "dialogue_type": "Greeting",
@@ -40304,6 +40580,42 @@
     "flags": "",
     "id": "25470175241169431036",
     "prev_id": "1788322470792725548",
+    "next_id": "25470175241169431036F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "¿Qué trae por aquí al archimagíster?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25470175241169431036F",
+    "prev_id": "25470175241169431036",
     "next_id": "34033454578423036",
     "data": {
       "dialogue_type": "Greeting",
@@ -40320,14 +40632,26 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "¿Qué trae por aquí al archimagíster?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "34033454578423036",
-    "prev_id": "25470175241169431036",
+    "prev_id": "25470175241169431036F",
     "next_id": "1710321086145237912",
     "data": {
       "dialogue_type": "Greeting",
@@ -41928,6 +42252,64 @@
     "flags": "",
     "id": "275525138168019349",
     "prev_id": "25363156902843026446F",
+    "next_id": "275525138168019349F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miner arobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has rescatado a mi hija, %PCName. Debo disculparme por la manera en que te traté. Con gusto te ofrezco mi respaldo para hacerte consejero. Por favor, toma este amuleto como señal de mi apoyo. Llévate también este casco de maestro Redoran: todos los consejeros Redoran tienen uno para los rituales y las apariciones públicas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_ArobarKidnap",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_ArobarKidnap",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HR_ArobarKidnap 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 50\r\nPlayer->AddItem Exquisite_Amulet_Arobar1 1\r\nPlayer->AddItem \"redoran_master_helm\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "275525138168019349F",
+    "prev_id": "275525138168019349",
     "next_id": "1904116869237371852",
     "data": {
       "dialogue_type": "Greeting",
@@ -41966,6 +42348,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HR_ArobarKidnap 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 50\r\nPlayer->AddItem Exquisite_Amulet_Arobar1 1\r\nPlayer->AddItem \"redoran_master_helm\" 1"
@@ -41974,7 +42367,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1904116869237371852",
-    "prev_id": "275525138168019349",
+    "prev_id": "275525138168019349F",
     "next_id": "2802627347868023400",
     "data": {
       "dialogue_type": "Greeting",
@@ -43494,6 +43887,75 @@
     "flags": "",
     "id": "1147354543189521445",
     "prev_id": "19111631817628353",
+    "next_id": "1147354543189521445F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Si quieres mi apoyo para hacerte consejero, tendrás que prestar un gran servicio para la Casa Redoran. Creo que las minas de ébano de Caldera deberían cerrarse.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MadMilk",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Shurinbaal",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1147354543189521445F",
+    "prev_id": "1147354543189521445",
     "next_id": "13421101141896820610",
     "data": {
       "dialogue_type": "Greeting",
@@ -43543,6 +44005,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -43551,7 +44024,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13421101141896820610",
-    "prev_id": "1147354543189521445",
+    "prev_id": "1147354543189521445F",
     "next_id": "82512034256356453",
     "data": {
       "dialogue_type": "Greeting",
@@ -49343,6 +49816,53 @@
     "flags": "",
     "id": "195031247679408781",
     "prev_id": "1372322998119003955",
+    "next_id": "195031247679408781F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Interesante. Esta carta dice que debo nombrarte archimago y retirarme. No sé por qué Ocato perdería la fe en mí, pero haré lo que me pide. Eso sí, te vigilaré, %PCName, y me aseguraré de que no traiciones los altos principios del Gremio de Magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPlayer->ModReputation 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "195031247679408781F",
+    "prev_id": "195031247679408781",
     "next_id": "1031932072858612196",
     "data": {
       "dialogue_type": "Greeting",
@@ -49370,6 +49890,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPlayer->ModReputation 2"
@@ -49378,7 +49909,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1031932072858612196",
-    "prev_id": "195031247679408781",
+    "prev_id": "195031247679408781F",
     "next_id": "22210161132494120808",
     "data": {
       "dialogue_type": "Greeting",
@@ -49451,6 +49982,53 @@
     "flags": "",
     "id": "11397209781241726043",
     "prev_id": "22210161132494120808",
+    "next_id": "11397209781241726043F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Vienes a disputarme el puesto en el Gremio? ¿Crees que tienes lo que hace falta para ser archimago?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Bethamez",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11397209781241726043F",
+    "prev_id": "11397209781241726043",
     "next_id": "22951339818121385",
     "data": {
       "dialogue_type": "Greeting",
@@ -49478,6 +50056,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -49486,7 +50075,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22951339818121385",
-    "prev_id": "11397209781241726043",
+    "prev_id": "11397209781241726043F",
     "next_id": "31963224991260227016",
     "data": {
       "dialogue_type": "Greeting",

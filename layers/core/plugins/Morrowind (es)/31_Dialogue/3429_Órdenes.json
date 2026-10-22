@@ -6142,6 +6142,53 @@
     "flags": "",
     "id": "10238289422125820051",
     "prev_id": "11400304301303320456",
+    "next_id": "10238289422125820051F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Hay una cosa más que debes hacer, %PCName. Cuando lo hagas, te nombraré maestro del Gremio. Debes matar a Sjoring Corazón-de-Piedra.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillCronies",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10238289422125820051F",
+    "prev_id": "10238289422125820051",
     "next_id": "1684411597677626113",
     "data": {
       "dialogue_type": "Topic",
@@ -6169,6 +6216,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6177,7 +6235,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1684411597677626113",
-    "prev_id": "10238289422125820051",
+    "prev_id": "10238289422125820051F",
     "next_id": "28588310542639430523",
     "data": {
       "dialogue_type": "Topic",
@@ -6319,6 +6377,53 @@
     "flags": "",
     "id": "1875411721122089040",
     "prev_id": "28588310542639430523F",
+    "next_id": "1875411721122089040F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Vuelve a hablar conmigo cuando seas guardián en el Gremio de Luchadores. Tu trabajo hasta ahora me ha impresionado, %PCName. Te contaré más cuando pueda. Quizá quieras ver a Hrundi en Sadrith Mora. Es un buen hombre y puedes confiar en él.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_ElithPalSupply",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1875411721122089040F",
+    "prev_id": "1875411721122089040",
     "next_id": "31736303682969428548",
     "data": {
       "dialogue_type": "Topic",
@@ -6346,6 +6451,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6354,7 +6470,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31736303682969428548",
-    "prev_id": "1875411721122089040",
+    "prev_id": "1875411721122089040F",
     "next_id": "31736303682969428548F",
     "data": {
       "dialogue_type": "Topic",
@@ -7012,6 +7128,42 @@
     "flags": "",
     "id": "1668115217884521023",
     "prev_id": "3242166992746921040",
+    "next_id": "1668115217884521023F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "¿Qué puedo hacer por un %PCRank? Estoy a tu servicio.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1668115217884521023F",
+    "prev_id": "1668115217884521023",
     "next_id": "121111175044661847",
     "data": {
       "dialogue_type": "Topic",
@@ -7028,14 +7180,26 @@
     "player_faction": "Imperial Legion",
     "sound_path": "",
     "text": "¿Qué puedo hacer por un %PCRank? Estoy a tu servicio.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "121111175044661847",
-    "prev_id": "1668115217884521023",
+    "prev_id": "1668115217884521023F",
     "next_id": "19651266562534313346",
     "data": {
       "dialogue_type": "Topic",
@@ -7357,6 +7521,64 @@
     "flags": "",
     "id": "26152322701389323290",
     "prev_id": "1557214595312296170",
+    "next_id": "26152322701389323290F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, necesito que un %PCRank encuentre a Madura Seran: ha desaparecido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_GnisisBlight",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MaduraRescued",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26152322701389323290F",
+    "prev_id": "26152322701389323290",
     "next_id": "2389017779176722125",
     "data": {
       "dialogue_type": "Topic",
@@ -7395,6 +7617,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7403,7 +7636,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2389017779176722125",
-    "prev_id": "26152322701389323290",
+    "prev_id": "26152322701389323290F",
     "next_id": "305665175172718838",
     "data": {
       "dialogue_type": "Topic",
@@ -7572,6 +7805,53 @@
     "flags": "",
     "id": "1987232117493827067",
     "prev_id": "22702227993256012156",
+    "next_id": "1987232117493827067F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "Varus Vatinius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "No tengo más órdenes para ti. Si aún quieres otro ascenso, tendrás que derrotarme en un duelo de honor para convertirte en caballero del Dragón Imperial.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_KnightShield",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1987232117493827067F",
+    "prev_id": "1987232117493827067",
     "next_id": "27821265832707210124",
     "data": {
       "dialogue_type": "Topic",
@@ -7599,6 +7879,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7607,7 +7898,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27821265832707210124",
-    "prev_id": "1987232117493827067",
+    "prev_id": "1987232117493827067F",
     "next_id": "46195571632512808",
     "data": {
       "dialogue_type": "Topic",
@@ -7680,6 +7971,42 @@
     "flags": "",
     "id": "5931126441779123649",
     "prev_id": "46195571632512808",
+    "next_id": "5931126441779123649F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "Varus Vatinius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Si deseas convertirte en un caballero de la Guirnalda de la Orden de Ebonheart, necesitaré que recuperes dos de las posesiones de la Orden que han sido robadas. La primera es la cota de malla del señor. Encuéntrala y devuélvemela.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5931126441779123649F",
+    "prev_id": "5931126441779123649",
     "next_id": "2270732140518419427",
     "data": {
       "dialogue_type": "Topic",
@@ -7696,14 +8023,26 @@
     "player_faction": "Imperial Legion",
     "sound_path": "",
     "text": "Si deseas convertirte en un caballero de la Guirnalda de la Orden de Ebonheart, necesitaré que recuperes dos de las posesiones de la Orden que han sido robadas. La primera es la cota de malla del señor. Encuéntrala y devuélvemela.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2270732140518419427",
-    "prev_id": "5931126441779123649",
+    "prev_id": "5931126441779123649F",
     "next_id": "2584955311486720318",
     "data": {
       "dialogue_type": "Topic",
@@ -7728,6 +8067,53 @@
     "flags": "",
     "id": "2584955311486720318",
     "prev_id": "2270732140518419427",
+    "next_id": "2584955311486720318F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "¿Y qué trae por aquí a un %PCRank?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_ProtectEntius",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2584955311486720318F",
+    "prev_id": "2584955311486720318",
     "next_id": "31167212471997124948",
     "data": {
       "dialogue_type": "Topic",
@@ -7755,6 +8141,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7763,7 +8160,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31167212471997124948",
-    "prev_id": "2584955311486720318",
+    "prev_id": "2584955311486720318F",
     "next_id": "660142602132520457",
     "data": {
       "dialogue_type": "Topic",
@@ -8206,6 +8603,53 @@
     "flags": "",
     "id": "233647502054425429",
     "prev_id": "24509276992956511023",
+    "next_id": "233647502054425429F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "radd hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesito que un %PCRank rescate al ermitaño Jocien Ancois.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_ScrapMetal",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "233647502054425429F",
+    "prev_id": "233647502054425429",
     "next_id": "2620213349353829635",
     "data": {
       "dialogue_type": "Topic",
@@ -8233,6 +8677,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8241,7 +8696,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2620213349353829635",
-    "prev_id": "233647502054425429",
+    "prev_id": "233647502054425429F",
     "next_id": "2980832791150510933",
     "data": {
       "dialogue_type": "Topic",
@@ -8266,6 +8721,53 @@
     "flags": "",
     "id": "2980832791150510933",
     "prev_id": "2620213349353829635",
+    "next_id": "2980832791150510933F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "imsin the dreamer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "¿Qué puedo hacer por un %PCRank?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_MaidenToken",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2980832791150510933F",
+    "prev_id": "2980832791150510933",
     "next_id": "117191885045914425",
     "data": {
       "dialogue_type": "Topic",
@@ -8293,6 +8795,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8301,7 +8814,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "117191885045914425",
-    "prev_id": "2980832791150510933",
+    "prev_id": "2980832791150510933F",
     "next_id": "1785517126180158140",
     "data": {
       "dialogue_type": "Topic",

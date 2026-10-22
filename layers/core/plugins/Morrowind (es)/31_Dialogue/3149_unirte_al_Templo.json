@@ -187,6 +187,53 @@
     "flags": "",
     "id": "259773258536220260",
     "prev_id": "16828257892525722321F",
+    "next_id": "259773258536220260F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo comprende las flaquezas de todos nosotros. Pero tu voluntad de arrepentirte es admirable. Ahora eres %PCName, el %PCRank. No vuelvas a olvidar tus cuatro obligaciones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCClearExpelled"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259773258536220260F",
+    "prev_id": "259773258536220260",
     "next_id": "4756214621579618501",
     "data": {
       "dialogue_type": "Topic",
@@ -214,6 +261,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCClearExpelled"
@@ -222,7 +280,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4756214621579618501",
-    "prev_id": "259773258536220260",
+    "prev_id": "259773258536220260F",
     "next_id": "27979233641117932546",
     "data": {
       "dialogue_type": "Topic",

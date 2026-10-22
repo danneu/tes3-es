@@ -1679,6 +1679,53 @@
     "flags": "",
     "id": "593723559356618458",
     "prev_id": "25934160331574116547",
+    "next_id": "593723559356618458F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La segunda etapa de tu fortaleza está terminada. Supongo que todo está en orden, ¿no? Vuelve a hablar conmigo cuando seas maestro de la Casa Telvanni y te construiré una fortaleza digna de los magos Telvanni más poderosos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "593723559356618458F",
+    "prev_id": "593723559356618458",
     "next_id": "31375718763786812",
     "data": {
       "dialogue_type": "Topic",
@@ -1706,6 +1753,17 @@
           "type": "Integer",
           "data": 200
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1714,7 +1772,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31375718763786812",
-    "prev_id": "593723559356618458",
+    "prev_id": "593723559356618458F",
     "next_id": "15832852944213578",
     "data": {
       "dialogue_type": "Topic",

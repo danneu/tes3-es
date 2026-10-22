@@ -28175,6 +28175,64 @@
     "flags": "",
     "id": "3188930835136513167",
     "prev_id": "27045154312185730008",
+    "next_id": "3188930835136513167F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "¿Conque Carnius está muerto? Eso te convierte en el nuevo factor, supongo. No diría que te hayas ganado el puesto, pero me imagino que no lo harás peor que él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_13a",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3188930835136513167F",
+    "prev_id": "3188930835136513167",
     "next_id": "10914232193242315016",
     "data": {
       "dialogue_type": "Greeting",
@@ -28213,6 +28271,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -28221,7 +28290,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10914232193242315016",
-    "prev_id": "3188930835136513167",
+    "prev_id": "3188930835136513167F",
     "next_id": "30416620203256618",
     "data": {
       "dialogue_type": "Greeting",
@@ -28316,6 +28385,64 @@
     "flags": "",
     "id": "8185135575641753",
     "prev_id": "30416620203256618",
+    "next_id": "8185135575641753F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Carnius está muerto? Lo siento, %PCName. No creí que llegara a esto. Pero saliste con vida, y Roca del Cuervo estará mejor gracias a eso. Ahora hace falta que alguien quede al mando... Y yo no quiero ese trabajo, te lo aseguro. Tú eres quien sigue en la línea de mando, así que me encargaré de que salga el papeleo. Desde hoy eres el factor de la división de Roca del Cuervo de la Compañía del Imperio del Este. ¡Felicidades!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_13",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nJournal CO_13 70\r\nSet ColonyState to 23"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8185135575641753F",
+    "prev_id": "8185135575641753",
     "next_id": "237975006319752247",
     "data": {
       "dialogue_type": "Greeting",
@@ -28354,6 +28481,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nPCRaiseRank \"East Empire Company\"\r\nJournal CO_13 70\r\nSet ColonyState to 23"
@@ -28362,7 +28500,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "237975006319752247",
-    "prev_id": "8185135575641753",
+    "prev_id": "8185135575641753F",
     "next_id": "4870214732269414021",
     "data": {
       "dialogue_type": "Greeting",

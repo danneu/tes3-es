@@ -106,6 +106,53 @@
     "flags": "",
     "id": "2739422849229063414",
     "prev_id": "3206536571481817120",
+    "next_id": "2739422849229063414F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lorbumol gro-aglakh",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Sigue cumpliendo las órdenes y pronto serás %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_SilenceTaxgirl",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2739422849229063414F",
+    "prev_id": "2739422849229063414",
     "next_id": "257141186027216693",
     "data": {
       "dialogue_type": "Topic",
@@ -133,6 +180,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -141,7 +199,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "257141186027216693",
-    "prev_id": "2739422849229063414",
+    "prev_id": "2739422849229063414F",
     "next_id": "604202253078327746",
     "data": {
       "dialogue_type": "Topic",

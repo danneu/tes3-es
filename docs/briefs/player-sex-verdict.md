@@ -32,7 +32,12 @@ Spanish must agree with a female player. That covers:
   just her and the player ("pronto estaremos juntos", "entre nosotros");
 - an adjective or article about her before %PCRank or %PCClass ("un buen
   %PCRank", "el primer %PCRank", "un futuro %PCRank"): the rank keeps its
-  form, but the words around it describe her (DECISIONS 393(4));
+  form, but the words around it describe her (DECISIONS 393(4)), and so
+  does "un %PCRank" in a remark that means her ("No tengo tareas para un
+  %PCRank");
+- a rank name written out in the line about her, with its article: "Una
+  conjuradora del Gremio", "eres gran maestra", "maestra del Gremio"; a
+  rank with no settled feminine ("factor") is reworded (DECISIONS 444);
 - Choice labels she picks ("Soy el Nerevarine").
 
 NOT counted:
@@ -42,7 +47,8 @@ NOT counted:
 - groups that do not include her, and the speaker's mixed following she
   joins ("te cuento entre los míos");
 - a male speaker's "juntos";
-- faction rank names themselves (DECISIONS 390(6));
+- the rank the %PCRank tag prints (DECISIONS 390(6)), and remarks about
+  other holders of a rank ("A diferencia de un %PCRank de verdad");
 - words with one form for both sexes;
 - a task noun after "de" (DECISIONS 408);
 - set cries ("¡Al ladrón!").

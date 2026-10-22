@@ -10,6 +10,42 @@
     "flags": "",
     "id": "3187325367112827359",
     "prev_id": "",
+    "next_id": "3187325367112827359F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Sí, me retiraré pronto. El gran maestro eres tú.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3187325367112827359F",
+    "prev_id": "3187325367112827359",
     "next_id": "20465231451806230869",
     "data": {
       "dialogue_type": "Topic",
@@ -26,14 +62,26 @@
     "player_faction": "Morag Tong",
     "sound_path": "",
     "text": "Sí, me retiraré pronto. El gran maestro eres tú.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20465231451806230869",
-    "prev_id": "3187325367112827359",
+    "prev_id": "3187325367112827359F",
     "next_id": "8128213271705412308",
     "data": {
       "dialogue_type": "Topic",
@@ -106,6 +154,42 @@
     "flags": "",
     "id": "888737321202418321",
     "prev_id": "8128213271705412308",
+    "next_id": "888737321202418321F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Por tradición, al gran maestro de la Morag Tong lo ejecuta con honor el nuevo gran maestro. Claro que puedes pelear conmigo, si crees que puedes ganar... Pero estoy cansado. Si me dejas retirarme en paz, te nombraré nuevo gran maestro. Nadie pondrá en duda nuestra palabra.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MT_Grandmaster 20\r\nChoice \"Le permites retirarse.\" 1 \"Lo matas.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "888737321202418321F",
+    "prev_id": "888737321202418321",
     "next_id": "24679268162514315733",
     "data": {
       "dialogue_type": "Topic",
@@ -122,14 +206,62 @@
     "player_faction": "Morag Tong",
     "sound_path": "",
     "text": "Por tradición, al gran maestro de la Morag Tong lo ejecuta con honor el nuevo gran maestro. Claro que puedes pelear conmigo, si crees que puedes ganar... Pero estoy cansado. Si me dejas retirarme en paz, te nombraré nuevo gran maestro. Nadie pondrá en duda nuestra palabra.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal MT_Grandmaster 20\r\nChoice \"Le permites retirarse.\" 1 \"Lo matas.\" 2"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24679268162514315733",
-    "prev_id": "888737321202418321",
+    "prev_id": "888737321202418321F",
+    "next_id": "24679268162514315733F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Sí, eres el gran maestro. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24679268162514315733F",
+    "prev_id": "24679268162514315733",
     "next_id": "1651986161721322751",
     "data": {
       "dialogue_type": "Topic",
@@ -146,14 +278,62 @@
     "player_faction": "Morag Tong",
     "sound_path": "",
     "text": "Sí, eres el gran maestro. ¿En qué puedo servirte?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1651986161721322751",
-    "prev_id": "24679268162514315733",
+    "prev_id": "24679268162514315733F",
+    "next_id": "1651986161721322751F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Para convertirte en gran maestro de la Morag Tong, tienes que dar muerte al gran maestro actual, Eno Hlaalu.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1651986161721322751F",
+    "prev_id": "1651986161721322751",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -170,7 +350,19 @@
     "player_faction": "Morag Tong",
     "sound_path": "",
     "text": "Para convertirte en gran maestro de la Morag Tong, tienes que dar muerte al gran maestro actual, Eno Hlaalu.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

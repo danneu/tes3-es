@@ -954,6 +954,75 @@
     "flags": "",
     "id": "42726710987518585",
     "prev_id": "3264025540281619986F",
+    "next_id": "42726710987518585F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Tendré más tareas para ti cuando seas consejero de la Casa Redoran. ¿Ya consultaste qué necesitas para tu ascenso? Tal vez deberías hablar con Faral Retheran en Vivec. Oí que buscaba a alguien que le hiciera unos encargos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_ArobarKidnap",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42726710987518585F",
+    "prev_id": "42726710987518585",
     "next_id": "1975635751737631429",
     "data": {
       "dialogue_type": "Topic",
@@ -1003,6 +1072,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1011,7 +1091,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1975635751737631429",
-    "prev_id": "42726710987518585",
+    "prev_id": "42726710987518585F",
+    "next_id": "1975635751737631429F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Para llegar a consejero, tienes que ganarte el respaldo de los consejeros que faltan: Miner Arobar y Garisa Llethri. También tienes que contratar una guarnición para tu fortaleza.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_OldFlame",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1975635751737631429F",
+    "prev_id": "1975635751737631429",
     "next_id": "12006133752972016106",
     "data": {
       "dialogue_type": "Topic",
@@ -1061,6 +1210,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1069,7 +1229,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12006133752972016106",
-    "prev_id": "1975635751737631429",
+    "prev_id": "1975635751737631429F",
+    "next_id": "12006133752972016106F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Tendré más tareas para ti cuando seas padre de la Casa. Deberías consultar qué necesitas para tu ascenso. ¿Ya hablaste con Tuveso Beleth? Es herrera en la Sala del Consejo Redoran. Creo que tiene algunas tareas para ti.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_OldFlame",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12006133752972016106F",
+    "prev_id": "12006133752972016106",
     "next_id": "27759162131210123700",
     "data": {
       "dialogue_type": "Topic",
@@ -1119,6 +1348,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1127,7 +1367,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27759162131210123700",
-    "prev_id": "12006133752972016106",
+    "prev_id": "12006133752972016106F",
     "next_id": "327319471486016137",
     "data": {
       "dialogue_type": "Topic",
@@ -1993,6 +2233,53 @@
     "flags": "",
     "id": "2024180991865824980",
     "prev_id": "1282332470702522696",
+    "next_id": "2024180991865824980F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Ahora eres el %PCRank, y no debería asignarte tareas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_AttackRethan",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2024180991865824980F",
+    "prev_id": "2024180991865824980",
     "next_id": "1983636712435112284",
     "data": {
       "dialogue_type": "Topic",
@@ -2020,6 +2307,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2028,7 +2326,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1983636712435112284",
-    "prev_id": "2024180991865824980",
+    "prev_id": "2024180991865824980F",
     "next_id": "1542414802601017586",
     "data": {
       "dialogue_type": "Topic",
@@ -2220,6 +2518,53 @@
     "flags": "",
     "id": "285766392810625159",
     "prev_id": "2864222003214338764",
+    "next_id": "285766392810625159F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "No tengo tareas para ti, %PCRank. Vuelve a hablar conmigo cuando seas hermano de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CowardDisgrace",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "285766392810625159F",
+    "prev_id": "285766392810625159",
     "next_id": "2369014829158617836",
     "data": {
       "dialogue_type": "Topic",
@@ -2247,6 +2592,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2255,7 +2611,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2369014829158617836",
-    "prev_id": "285766392810625159",
+    "prev_id": "285766392810625159F",
     "next_id": "564053211407626175",
     "data": {
       "dialogue_type": "Topic",
@@ -4721,6 +5077,42 @@
     "flags": "",
     "id": "8815193872095518737",
     "prev_id": "108410125782612181F",
+    "next_id": "8815193872095518737F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "No tengo tareas para un %PCRank. Vuelve a hablar conmigo cuando hayas probado tu valía. Mientras tanto, habla con Ajira. Creo que tiene algunos encargos pequeños para ti.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8815193872095518737F",
+    "prev_id": "8815193872095518737",
     "next_id": "61526702184014481",
     "data": {
       "dialogue_type": "Topic",
@@ -4737,14 +5129,26 @@
     "player_faction": "Mages Guild",
     "sound_path": "",
     "text": "No tengo tareas para un %PCRank. Vuelve a hablar conmigo cuando hayas probado tu valía. Mientras tanto, habla con Ajira. Creo que tiene algunos encargos pequeños para ti.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "61526702184014481",
-    "prev_id": "8815193872095518737",
+    "prev_id": "8815193872095518737F",
     "next_id": "16904325532021818427",
     "data": {
       "dialogue_type": "Topic",
@@ -6625,6 +7029,53 @@
     "flags": "",
     "id": "1204330962313544360",
     "prev_id": "182988728210013082",
+    "next_id": "1204330962313544360F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve a hablar conmigo cuando seas clérigo del Templo. Hasta entonces, puedes preguntarle a Tharer Rotheloth en Molag Mar o a Tuls Valen en el Templo de Ald'ruhn.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SanctusShrine",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1204330962313544360F",
+    "prev_id": "1204330962313544360",
     "next_id": "1899412737145098819",
     "data": {
       "dialogue_type": "Topic",
@@ -6652,6 +7103,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6660,7 +7122,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1899412737145098819",
-    "prev_id": "1204330962313544360",
+    "prev_id": "1204330962313544360F",
     "next_id": "11116221791966312945",
     "data": {
       "dialogue_type": "Topic",

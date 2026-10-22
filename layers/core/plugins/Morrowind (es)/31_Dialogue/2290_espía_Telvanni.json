@@ -34,6 +34,42 @@
     "flags": "",
     "id": "24899101441471519574",
     "prev_id": "179287683539217233",
+    "next_id": "24899101441471519574F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Bueno, ahora el archimago eres tú. Si quieres saber quién es el espía, habla con uno de mis mejores asesores, Tiram Gadar. Él te ayudará a desenmascararlo, estoy seguro.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24899101441471519574F",
+    "prev_id": "24899101441471519574",
     "next_id": "11442133941023827714",
     "data": {
       "dialogue_type": "Topic",
@@ -50,14 +86,26 @@
     "player_faction": "Mages Guild",
     "sound_path": "",
     "text": "Bueno, ahora el archimago eres tú. Si quieres saber quién es el espía, habla con uno de mis mejores asesores, Tiram Gadar. Él te ayudará a desenmascararlo, estoy seguro.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "11442133941023827714",
-    "prev_id": "24899101441471519574",
+    "prev_id": "24899101441471519574F",
     "next_id": "5756250402517129741",
     "data": {
       "dialogue_type": "Topic",

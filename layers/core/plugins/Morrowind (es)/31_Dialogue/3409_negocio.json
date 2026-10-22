@@ -2499,6 +2499,53 @@
     "flags": "",
     "id": "12572144892470120733",
     "prev_id": "3650187842756516767",
+    "next_id": "12572144892470120733F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Sabes lo que siento por ti, pero no tengo ningún negocio que discutir con un %PCRank. Quizás Edryno Arethi, aquí en Vivec, o Nileno Dorvayn, en Balmora, puedan ayudarte.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_NordSmugglers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12572144892470120733F",
+    "prev_id": "12572144892470120733",
     "next_id": "17258200042046829022",
     "data": {
       "dialogue_type": "Topic",
@@ -2526,6 +2573,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2534,7 +2592,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17258200042046829022",
-    "prev_id": "12572144892470120733",
+    "prev_id": "12572144892470120733F",
     "next_id": "1860766962834532205",
     "data": {
       "dialogue_type": "Topic",

@@ -176,6 +176,42 @@
     "flags": "",
     "id": "1108822922702429812",
     "prev_id": "2088116236291913216F",
+    "next_id": "1108822922702429812F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "¿Qué? ¿Tú eres el ladrón maestro? Bueno, ¿y por qué no lo dijiste desde el principio? Te propongo algo, %PCName: entre tú, yo y la Camonna Tong tenemos aquí un buen arreglo. Empecemos por que me cuentes todo lo que sabes de las operaciones del Gremio de Ladrones en Vvardenfell.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Lo cuento todo.\" 1 \"Me niego.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1108822922702429812F",
+    "prev_id": "1108822922702429812",
     "next_id": "272228573618720353",
     "data": {
       "dialogue_type": "Topic",
@@ -192,14 +228,26 @@
     "player_faction": "Thieves Guild",
     "sound_path": "",
     "text": "¿Qué? ¿Tú eres el ladrón maestro? Bueno, ¿y por qué no lo dijiste desde el principio? Te propongo algo, %PCName: entre tú, yo y la Camonna Tong tenemos aquí un buen arreglo. Empecemos por que me cuentes todo lo que sabes de las operaciones del Gremio de Ladrones en Vvardenfell.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Lo cuento todo.\" 1 \"Me niego.\" 2"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "272228573618720353",
-    "prev_id": "1108822922702429812",
+    "prev_id": "1108822922702429812F",
     "next_id": "272228573618720353F",
     "data": {
       "dialogue_type": "Topic",

@@ -224,6 +224,42 @@
     "flags": "",
     "id": "27082252162155919761",
     "prev_id": "3026219951219216473F",
+    "next_id": "27082252162155919761F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "No puedo ascenderte más, bomboncito. Tendrás que hablar con el mismísimo duque Vedam Dren para llegar a consejero o incluso a gran maestro. Este año el duque se queda en Ebonheart. Fue el gran maestro de la Casa Hlaalu, ¿sabes?, antes de heredar su título.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27082252162155919761F",
+    "prev_id": "27082252162155919761",
     "next_id": "3004932586283503729",
     "data": {
       "dialogue_type": "Topic",
@@ -240,14 +276,26 @@
     "player_faction": "Hlaalu",
     "sound_path": "",
     "text": "No puedo ascenderte más, bomboncito. Tendrás que hablar con el mismísimo duque Vedam Dren para llegar a consejero o incluso a gran maestro. Este año el duque se queda en Ebonheart. Fue el gran maestro de la Casa Hlaalu, ¿sabes?, antes de heredar su título.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3004932586283503729",
-    "prev_id": "27082252162155919761",
+    "prev_id": "27082252162155919761F",
     "next_id": "10104138211035623256",
     "data": {
       "dialogue_type": "Topic",
@@ -792,6 +840,42 @@
     "flags": "",
     "id": "653425998161715931",
     "prev_id": "1549320051688330402",
+    "next_id": "653425998161715931F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Ahora eres el gran maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "653425998161715931F",
+    "prev_id": "653425998161715931",
     "next_id": "2256115657796124577",
     "data": {
       "dialogue_type": "Topic",
@@ -808,14 +892,26 @@
     "player_faction": "Hlaalu",
     "sound_path": "",
     "text": "Ahora eres el gran maestro de la Casa Hlaalu.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2256115657796124577",
-    "prev_id": "653425998161715931",
+    "prev_id": "653425998161715931F",
     "next_id": "8466135031099923993",
     "data": {
       "dialogue_type": "Topic",
@@ -1080,6 +1176,42 @@
     "flags": "",
     "id": "647816445164239167",
     "prev_id": "388728927271969498",
+    "next_id": "647816445164239167F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Eres el %PCRank de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "647816445164239167F",
+    "prev_id": "647816445164239167",
     "next_id": "16689258602436323803",
     "data": {
       "dialogue_type": "Topic",
@@ -1096,14 +1228,26 @@
     "player_faction": "Redoran",
     "sound_path": "",
     "text": "Eres el %PCRank de la Casa Redoran.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "16689258602436323803",
-    "prev_id": "647816445164239167",
+    "prev_id": "647816445164239167F",
     "next_id": "16689258602436323803F",
     "data": {
       "dialogue_type": "Topic",
@@ -1198,6 +1342,42 @@
     "flags": "",
     "id": "9386255432717911047",
     "prev_id": "16689258602436323803F",
+    "next_id": "9386255432717911047F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Eres un %PCRank de la Casa Redoran. No puedo ascenderte más. Si quieres llegar a ser %NextPCRank, debes derrotar a Bolvyn Venim.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9386255432717911047F",
+    "prev_id": "9386255432717911047",
     "next_id": "1207914543323010649",
     "data": {
       "dialogue_type": "Topic",
@@ -1214,14 +1394,26 @@
     "player_faction": "Redoran",
     "sound_path": "",
     "text": "Eres un %PCRank de la Casa Redoran. No puedo ascenderte más. Si quieres llegar a ser %NextPCRank, debes derrotar a Bolvyn Venim.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1207914543323010649",
-    "prev_id": "9386255432717911047",
+    "prev_id": "9386255432717911047F",
     "next_id": "111573134646620960",
     "data": {
       "dialogue_type": "Topic",
@@ -2981,6 +3173,53 @@
     "flags": "",
     "id": "4019180222525518104",
     "prev_id": "107193086989225800",
+    "next_id": "4019180222525518104F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cumples nuestros requisitos, %PCName, pero todavía no has terminado las tareas que se esperan de un %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4019180222525518104F",
+    "prev_id": "4019180222525518104",
     "next_id": "19832237922992719418",
     "data": {
       "dialogue_type": "Topic",
@@ -3008,6 +3247,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3016,7 +3266,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19832237922992719418",
-    "prev_id": "4019180222525518104",
+    "prev_id": "4019180222525518104F",
     "next_id": "21876270302919121426",
     "data": {
       "dialogue_type": "Topic",
@@ -3147,6 +3397,64 @@
     "flags": "",
     "id": "1524214181505124325",
     "prev_id": "1530715305218225887",
+    "next_id": "1524214181505124325F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Felicidades. Desde ahora eres %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Advancement",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Mages Guild\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1524214181505124325F",
+    "prev_id": "1524214181505124325",
     "next_id": "23762164811207612254",
     "data": {
       "dialogue_type": "Topic",
@@ -3185,6 +3493,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Mages Guild\""
@@ -3193,7 +3512,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23762164811207612254",
-    "prev_id": "1524214181505124325",
+    "prev_id": "1524214181505124325F",
     "next_id": "471231169661325663",
     "data": {
       "dialogue_type": "Topic",
@@ -3241,6 +3560,64 @@
     "flags": "",
     "id": "471231169661325663",
     "prev_id": "23762164811207612254",
+    "next_id": "471231169661325663F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Felicidades. Desde ahora eres %PCName el %NextPCRank. Sigue siempre adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Advancement",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Mages Guild\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "471231169661325663F",
+    "prev_id": "471231169661325663",
     "next_id": "2796421667402826914",
     "data": {
       "dialogue_type": "Topic",
@@ -3279,6 +3656,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Mages Guild\""
@@ -3287,7 +3675,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2796421667402826914",
-    "prev_id": "471231169661325663",
+    "prev_id": "471231169661325663F",
     "next_id": "467916904699519114",
     "data": {
       "dialogue_type": "Topic",
@@ -3443,6 +3831,53 @@
     "flags": "",
     "id": "13223869023728562",
     "prev_id": "2746832535745532019",
+    "next_id": "13223869023728562F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Felicidades! Ya eres oficialmente %PCName, el %NextPCRank. Estudia con empeño y cumple con tus tareas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Mages Guild\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13223869023728562F",
+    "prev_id": "13223869023728562",
     "next_id": "1403130214698924047",
     "data": {
       "dialogue_type": "Topic",
@@ -3470,6 +3905,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Mages Guild\""
@@ -3478,7 +3924,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1403130214698924047",
-    "prev_id": "13223869023728562",
+    "prev_id": "13223869023728562F",
     "next_id": "21808289471808413086",
     "data": {
       "dialogue_type": "Topic",
@@ -3515,6 +3961,42 @@
     "flags": "",
     "id": "21808289471808413086",
     "prev_id": "1403130214698924047",
+    "next_id": "21808289471808413086F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Eres el %PCRank, %PCName.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21808289471808413086F",
+    "prev_id": "21808289471808413086",
     "next_id": "902419710316431866",
     "data": {
       "dialogue_type": "Topic",
@@ -3531,14 +4013,26 @@
     "player_faction": "Thieves Guild",
     "sound_path": "",
     "text": "Eres el %PCRank, %PCName.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "902419710316431866",
-    "prev_id": "21808289471808413086",
+    "prev_id": "21808289471808413086F",
     "next_id": "17305274913023624645",
     "data": {
       "dialogue_type": "Topic",
@@ -3563,6 +4057,42 @@
     "flags": "",
     "id": "17305274913023624645",
     "prev_id": "902419710316431866",
+    "next_id": "17305274913023624645F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Ahora también eres un %PCRank. Para seguir ascendiendo, habla con el gentilhombre Jim Stacey en Vivec.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17305274913023624645F",
+    "prev_id": "17305274913023624645",
     "next_id": "94121548391225757",
     "data": {
       "dialogue_type": "Topic",
@@ -3579,14 +4109,26 @@
     "player_faction": "Thieves Guild",
     "sound_path": "",
     "text": "Ahora también eres un %PCRank. Para seguir ascendiendo, habla con el gentilhombre Jim Stacey en Vivec.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "94121548391225757",
-    "prev_id": "17305274913023624645",
+    "prev_id": "17305274913023624645F",
     "next_id": "15847243611060214429",
     "data": {
       "dialogue_type": "Topic",
@@ -3753,6 +4295,53 @@
     "flags": "",
     "id": "256993512447710148",
     "prev_id": "1529322178139754522F",
+    "next_id": "256993512447710148F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nadie duda de tu lealtad, pero tienes que practicar tus habilidades para llegar a ser %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "256993512447710148F",
+    "prev_id": "256993512447710148",
     "next_id": "26171111263194021999",
     "data": {
       "dialogue_type": "Topic",
@@ -3780,6 +4369,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3788,7 +4388,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26171111263194021999",
-    "prev_id": "256993512447710148",
+    "prev_id": "256993512447710148F",
+    "next_id": "26171111263194021999F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Felicidades, %PCName. Ya eres %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26171111263194021999F",
+    "prev_id": "26171111263194021999",
     "next_id": "48820251194114713",
     "data": {
       "dialogue_type": "Topic",
@@ -3816,6 +4463,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank"
@@ -3824,7 +4482,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "48820251194114713",
-    "prev_id": "26171111263194021999",
+    "prev_id": "26171111263194021999F",
     "next_id": "67066886216451661",
     "data": {
       "dialogue_type": "Topic",
@@ -4087,6 +4745,53 @@
     "flags": "",
     "id": "14133143502354820053",
     "prev_id": "65412813424900431",
+    "next_id": "14133143502354820053F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Tu honor y tu devoción a la Morag Tong no tienen igual en el gremio, pero te falta técnica. Redobla tu entrenamiento y ponte a practicar tus habilidades para convertirte en %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14133143502354820053F",
+    "prev_id": "14133143502354820053",
     "next_id": "709316077159261875",
     "data": {
       "dialogue_type": "Topic",
@@ -4114,6 +4819,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4122,7 +4838,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "709316077159261875",
-    "prev_id": "14133143502354820053",
+    "prev_id": "14133143502354820053F",
+    "next_id": "709316077159261875F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Excelente, %PCName. Ya eres %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "709316077159261875F",
+    "prev_id": "709316077159261875",
     "next_id": "2826269525412612",
     "data": {
       "dialogue_type": "Topic",
@@ -4150,6 +4913,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank\r\nPlayer->ModReputation 1"
@@ -4158,7 +4932,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2826269525412612",
-    "prev_id": "709316077159261875",
+    "prev_id": "709316077159261875F",
     "next_id": "13263322542730711572",
     "data": {
       "dialogue_type": "Topic",
@@ -4433,6 +5207,53 @@
     "flags": "",
     "id": "10814449268322009",
     "prev_id": "2962924587392114456",
+    "next_id": "10814449268322009F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nadie pone en duda tu devoción al Templo, pero todavía te falta un poco de experiencia. Redobla tu entrenamiento y ponte a practicar tus habilidades para convertirte en %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10814449268322009F",
+    "prev_id": "10814449268322009",
     "next_id": "819843582566224524",
     "data": {
       "dialogue_type": "Topic",
@@ -4460,6 +5281,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4468,7 +5300,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "819843582566224524",
-    "prev_id": "10814449268322009",
+    "prev_id": "10814449268322009F",
+    "next_id": "819843582566224524F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo reconoce tu valía, %PCName. Ya eres %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "819843582566224524F",
+    "prev_id": "819843582566224524",
     "next_id": "324073501633624428",
     "data": {
       "dialogue_type": "Topic",
@@ -4496,6 +5375,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank"
@@ -4504,7 +5394,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "324073501633624428",
-    "prev_id": "819843582566224524",
+    "prev_id": "819843582566224524F",
     "next_id": "23482160911376113137",
     "data": {
       "dialogue_type": "Topic",
@@ -4827,6 +5717,53 @@
     "flags": "",
     "id": "2083432752205215749",
     "prev_id": "3175629439143964105",
+    "next_id": "2083432752205215749F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nadie pone en duda tu devoción al Gremio de Luchadores, pero todavía te falta experiencia. Redobla tu entrenamiento y ponte a practicar tus habilidades para convertirte en %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2083432752205215749F",
+    "prev_id": "2083432752205215749",
     "next_id": "1378729702645021565",
     "data": {
       "dialogue_type": "Topic",
@@ -4854,6 +5791,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4862,7 +5810,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1378729702645021565",
-    "prev_id": "2083432752205215749",
+    "prev_id": "2083432752205215749F",
+    "next_id": "1378729702645021565F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Gremio de Luchadores reconoce tu valía, %PCName. Ya eres %PCName el %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1378729702645021565F",
+    "prev_id": "1378729702645021565",
     "next_id": "3043219949258313670",
     "data": {
       "dialogue_type": "Topic",
@@ -4890,6 +5885,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank"
@@ -4898,7 +5904,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3043219949258313670",
-    "prev_id": "1378729702645021565",
+    "prev_id": "1378729702645021565F",
     "next_id": "9434310111342024195",
     "data": {
       "dialogue_type": "Topic",
