@@ -4265,3 +4265,89 @@ ni comerciante honrado" quotes the speaker's father, for a ruling.
 Timing, best of 5 in process over 34938 texts: the hit rules take
 1.70-1.76 s against 1.66-1.72 s before. The `player-sex-scan` ratchet
 row rises from 96 to 124.
+
+## 424. The player-sex scan reads a verdict table: one row per spoken line a sweep judged (2026-10-22, extends 389 and 423)
+
+Context: the scan's rules (TOOLING 389, 420-423) grew one shape at a
+time, each found by hand after a run, and every hand measure found more.
+An audit workflow then had readers sweep every unsplit Topic, Greeting,
+Persuasion and Voice line the scan did not flag and whose English or
+Spanish could concern the player (18684 lines in 44 slices), and a second
+agent verified each finding: 826 lines that gender the player and that
+no rule took, 49 findings refuted. A critic sampled the 6254 lines the audit's
+filter dropped and found 16 more families ("¿Qué necesita el nórdico?",
+"¡Un ladrón!", a female speaker's "viajar juntos"). The workflow cost
+about 8.1M tokens over 90 agents. A positives-only list would make the
+next sweep reread the 17858 lines judged clean, and the owner wants the
+regex rules retired once a table holds every verdict.
+
+Decision: (1) `layers/core/tables/player-sex-reviewed.tsv`, read by
+`tools/checks/player_sex_review.py`: one row per judged line (plugin, id,
+topic, type, hash, verdict, source, words, shape, note). The verdict is
+`twin` (the line genders the player and wants a female twin) or `none`;
+a twin row names the words that change, a shape and why. The topic
+decides only for an INFO id the plugin uses in two topics, as the pair
+table's `dialogue` column, so a topic rename leaves most rows valid. (2)
+The hash is `player_sex_review.py#review_hash`: the Spanish text and the
+result script's Choice labels, through `player_sex.py#digest`. (3)
+`tools/checks/player_sex_scan.py`: a twin row whose line no rule flags and
+that is not split is a candidate with the rule `audit`
+("audit:<words> [<shape>]"; a Choice label's in the choices), whatever its
+hash: the writer reads the whole line when it splits it. The usual skips
+still apply (split, `SameSex`, a vanilla pair half, the keep list). A row
+whose line is split stays and is harmless, so a run need not edit the
+table; a row that names no line fails the scan, as a stale keep row does.
+(4) A line no rule flags whose row is missing, or whose row's hash is for
+another text, is unreviewed unless it is split, given to a male player by
+`SameSex`, the English half of a vanilla pair or kept. The scan prints
+"N unreviewed lines", and `--unreviewed-out <path>` writes those lines as
+JSON Lines in the audit slices' format (`sweep_item`, plus the hash the
+next verdict records): the next sweep's input. A none row whose text
+changed is unreviewed again, not an error. (5) `tools/checks/runner.py`
+records `unreviewed` beside `candidates`, and both have ratchet rows. (6)
+`tools/checks/player_sex.py#audit_draft`: after the words table, `draft`
+makes each piece of a twin row's words feminine where the draft still
+holds it as often as the row says ("(xN)", once by default): a
+determiner by its map, a word of three letters or more by its ending
+(-o, -os, -ón, -dor), adverbs and fixed nouns kept, a capitalized word
+after the first kept unless a determiner other than "del" leads it ("el
+Necio" -> "la Necia", "maestro del Gremio" -> "maestra del Gremio"). It
+writes "audit:<piece>><feminine>", or "left:audit:<piece>" for a piece it
+cannot place or change ("héroe", "jefe de guerra"). (7) The seed: every
+slice line (twin if confirmed, none otherwise, a refuted line's note
+saying why), the critic and family-check misses verified by hand, the
+scan's 124 candidates as twins (source `scan`) and the 38
+`player-sex-keep` rulings as nones (source `keep`), so no verdict lives
+only in the regex rules or the keep file. Lines only the filter dropped
+get no row.
+
+Rejected: (1) A positives-only list of the confirmed ids: a later sweep
+could not tell a clean line from an unread one. (2) The pair table's male
+hash: it covers prev_id and the filters, and a split moves the prev_id
+of the line after it, which would void that line's verdict. (3) Keying
+by topic always: `tools/edit/rename_topic.py` does not know the table,
+and a rename would fail every row of the topic. (4) Dropping a twin row
+from the candidates when its hash no longer matches: a typography fix
+would hide a known miss. (5) Leaving the unreviewed count unratcheted:
+nothing would then show that an edit voided a verdict; a rise is a
+visible diff in the ratchet file, or the commit adds the verdict. (6)
+Deriving a whole twin text from the readers' words: the words are free
+prose ("mi buen amigo, el", "DETÉNGANLO (lo)"), so the draft swaps only
+what it can place and names the rest.
+
+Consequences: of the 826 confirmed lines, 23 became nones: 17 English
+halves of a vanilla PcSex pair and 4 lines a `SameSex` filter gives to a
+male player only (the scan never lists either), and two bare rank names
+under DECISIONS 390(6) ("eres maestro del Gremio", "quieres ser mago").
+The scan lists 1016 lines (Topic 540, Voice 256, Greeting 216, Persuasion
+4), 892 through the table: third person 189, address 172, predicate noun
+167, predicate adjective 122, participle 67, title 58. 5 have a Spanish
+clip, 5 six filters, 3 a `spell-nofix` row, none a speaker-sex pair, and
+109 lose a link. 6111 lines are unreviewed (Topic 3512, Voice 2147,
+Greeting 377, Persuasion 75). `draft` over the 1016 makes an audit swap
+in 671 and leaves a `left:audit` in 59. Timing, best of 7 alternating in
+process on the real tree: the scan takes 3.551 s against 3.516 s before.
+The `player-sex-scan` candidates row rises from 124 to 1016, and the new
+`unreviewed` row starts at 6111. No regex rule is removed; the keep file
+stays, though its rulings now also have none rows and it becomes
+redundant once the rules retire.
