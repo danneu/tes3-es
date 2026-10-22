@@ -528,6 +528,10 @@ None open.
   d90, the Dark Elf caravaners); the Wood Elf female 5716288182357430080
   on the speaker's Reputation. Left: an in-game test that the logged lines
   fire as their rows intend.
+- **Patch for Purists layer** (owner, parked until the player-sex work is
+  finished and checked): the first mod layer and the test of the layer
+  system; research and owner decisions in
+  `docs/plans/20261022-pfp-layer-research.md`.
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`).

@@ -4714,3 +4714,37 @@ until the row is renumbered, loudly. Nothing yet flags two filters of
 one line sharing a slot index (core's split of 14229176771973728820 gave
 PcSex the slot its clothing filter uses); OpenMW reads the index from
 the rule, so it is harmless there.
+
+## 436. A split's PcSex takes a free filter slot (2026-10-22)
+
+Extends 389 and 435.
+
+Context: `split` gave PcSex the slot index `len(filters)`. A line whose
+filters do not sit in slots matching their list order could already use
+that slot: 102 of core's 3669 pairs had two filters in one slot
+(14229176771973728820 put PcSex in its clothing filter's slot 1). The
+engine reads each filter's slot from its rule (references/openmw
+f4bec414, components/esm3/dialoguecondition.cpp#DialogueCondition::load),
+so play was unaffected. But the Construction Set expects one filter per
+slot, and 435's empty-slot rows must know which slots are free.
+
+Decision: (1) `split` puts PcSex last in both halves' lists, in the
+highest slot no other filter uses (tools/tree/align.py#free_slot). This
+leaves the low slots to 435's bounds. (2) `align.pc_sex` reads PcSex
+last in the list in any slot. (3) The player-sex gate fails a line two
+of whose filters share a slot (`slot`) and halves whose PcSex slots
+differ (`filters`) (tools/checks/player_sex.py#structure). (4)
+`player_sex reslot` moves a colliding PcSex to that slot on both halves;
+a row whose male hash was current gets the new hash and keeps its state,
+and a protected line needs `--allow-protected`. It repaired the 102
+pairs (A396).
+
+Rejected: (1) The lowest free slot, which would take slot 0 on
+14229176771973728820, the slot its corrections row bounds. (2)
+Renumbering every pair for uniformity, which churns 3567 sound pairs for
+no gain. (3) A slot check over every line of the layer: no unsplit line
+shares a slot, and the pair gate already reads the split lines.
+
+Consequences: 435's note that nothing flags a shared slot no longer
+holds. A pair's PcSex slot need not equal its list position, so a tool
+reads it as the last filter, not by slot number.
