@@ -4163,7 +4163,7 @@
     "flags": "",
     "id": "15382100702495829733",
     "prev_id": "5574170054641643391",
-    "next_id": "4177538260429124847",
+    "next_id": "15382100702495829733F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4190,6 +4190,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Commoner; Morrowind lore, local lore"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15382100702495829733F",
+    "prev_id": "15382100702495829733",
+    "next_id": "4177538260429124847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy plebeyo. Hago lo que haga falta: cocinar, limpiar, construir, hornear, hacer y deshacer. Y, por el acento, se nota que TÚ eres @forastera#. Como acabas de llegar a estas tierras, quizá quieras que te cuente algo del saber local.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Commoner; Morrowind lore, local lore"
@@ -4198,8 +4256,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4177538260429124847",
-    "prev_id": "15382100702495829733",
-    "next_id": "5022877933912689",
+    "prev_id": "15382100702495829733F",
+    "next_id": "4177538260429124847F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4226,6 +4284,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Commoner; Morrowind lore, local lore"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4177538260429124847F",
+    "prev_id": "4177538260429124847",
+    "next_id": "5022877933912689",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy plebeya. Hago lo que haga falta: cocinar, limpiar, construir, hornear, hacer y deshacer. Y, por el acento, se nota que TÚ eres @forastera#. Como acabas de llegar a estas tierras, quizá quieras que te cuente algo del saber local.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Commoner; Morrowind lore, local lore"
@@ -4234,7 +4350,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5022877933912689",
-    "prev_id": "4177538260429124847",
+    "prev_id": "4177538260429124847F",
     "next_id": "6957637960208054451",
     "data": {
       "dialogue_type": "Topic",

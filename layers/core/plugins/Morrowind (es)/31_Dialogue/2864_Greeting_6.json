@@ -2149,7 +2149,7 @@
     "flags": "",
     "id": "5856306951826118985",
     "prev_id": "46104006318083458F",
-    "next_id": "269475248127377938",
+    "next_id": "5856306951826118985F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2187,6 +2187,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5856306951826118985F",
+    "prev_id": "5856306951826118985",
+    "next_id": "269475248127377938",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vienes a nosotras, @forastera#? ¿A NOSOTRAS nos quieres preguntar por las mercancías comerciales queridas por los Zainab? Solo somos las mujeres. Nadie nos escucha. Pero ya que quieres saberlo, te diremos lo que pensamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2195,7 +2264,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "269475248127377938",
-    "prev_id": "5856306951826118985",
+    "prev_id": "5856306951826118985F",
     "next_id": "3920186732213331935",
     "data": {
       "dialogue_type": "Greeting",
@@ -2395,7 +2464,7 @@
     "flags": "",
     "id": "774318286171811680",
     "prev_id": "13461100581785211428",
-    "next_id": "10508252262594319629",
+    "next_id": "774318286171811680F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2433,6 +2502,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "774318286171811680F",
+    "prev_id": "774318286171811680",
+    "next_id": "10508252262594319629",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Vaya, mira! Una @forastera#. ¿Andas perdida, pobrecita? ¿Te mordieron las bestias grandes y malas y necesitas un sanador? ¿O necesitas a nuestro mercader, para que se quede con tu oro y te dé cosas que nosotros tiraríamos o le daríamos a nuestro guar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2441,8 +2579,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10508252262594319629",
-    "prev_id": "774318286171811680",
-    "next_id": "991866061490724150",
+    "prev_id": "774318286171811680F",
+    "next_id": "10508252262594319629F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2480,6 +2618,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10508252262594319629F",
+    "prev_id": "10508252262594319629",
+    "next_id": "991866061490724150",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Acércate. Déjame verte. Sí. Creo que eres tú. Esa de la que hablan. La @forastera# que dice cumplir las profecías Nerevarine. Deberías hablar con el ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2488,7 +2695,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "991866061490724150",
-    "prev_id": "10508252262594319629",
+    "prev_id": "10508252262594319629F",
     "next_id": "5395205471775528352",
     "data": {
       "dialogue_type": "Greeting",

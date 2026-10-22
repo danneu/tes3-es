@@ -348,6 +348,30 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual({r["en"] for r in rows.values()}, {"I am a priest."})
         self.assertEqual(self.coverage_ids(), set())
 
+    def test_a_twin_takes_its_male_lines_english_not_a_look_alike_neighbours(self) -> None:
+        # Regression (STATUS A377): Zainab's 10508252262594319629 follows
+        # 774318286171811680, a line of the other speaker sex with the same
+        # filters and its own English. Once both were split, the walk went
+        # from the twin past its male line to the neighbour's English.
+        topic = {"type": "Dialogue", "id": "Greeting 6", "dialogue_type": "Greeting"}
+        english = [topic, self.info("ho", "Ho, an outlander.", "Male", nxt="come"),
+                   self.info("come", "Come closer, outlander.", "Female", prev="ho")]
+        spanish = [topic,
+                   self.pc(self.info("ho", "Vaya, un forastero.", "Male", nxt="hoF"), 0),
+                   self.pc(self.info("hoF", "Vaya, una forastera.", "Male",
+                                     prev="ho", nxt="come"), 1),
+                   self.pc(self.info("come", "Acércate, forastero.", "Female",
+                                     prev="hoF", nxt="comeF"), 0),
+                   self.pc(self.info("comeF", "Acércate, forastera.", "Female",
+                                     prev="come"), 1)]
+        self.layer("core", None, spanish, english)
+        rows = {r["id"]: r for r in self.rows()}
+        self.assertEqual({i: (r["match"], r["en"]) for i, r in rows.items()},
+                         {"ho": ("id", "Ho, an outlander."),
+                          "hof": ("player-sex-copy", "Ho, an outlander."),
+                          "come": ("id", "Come closer, outlander."),
+                          "comef": ("player-sex-copy", "Come closer, outlander.")})
+
     def test_a_twin_out_of_shape_has_no_english(self) -> None:
         topic = {"type": "Dialogue", "id": "Greeting 1", "dialogue_type": "Greeting"}
         male = self.pc(self.info("orig", "Bienvenido.", "Any", nxt="origF"), 0)

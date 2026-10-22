@@ -394,7 +394,7 @@
     "flags": "",
     "id": "76282863150919762",
     "prev_id": "5192583458296353",
-    "next_id": "2310332545350926413",
+    "next_id": "76282863150919762F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -410,14 +410,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Este ébano es nuestro, forastero. No lo toques, o morirás.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "76282863150919762F",
+    "prev_id": "76282863150919762",
+    "next_id": "2310332545350926413",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Yanemus",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este ébano es nuestro, @forastera#. No lo toques, o morirás.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2310332545350926413",
-    "prev_id": "76282863150919762",
+    "prev_id": "76282863150919762F",
     "next_id": "23154180333006731391",
     "data": {
       "dialogue_type": "Greeting",

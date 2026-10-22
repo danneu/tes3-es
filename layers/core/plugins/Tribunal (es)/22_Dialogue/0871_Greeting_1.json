@@ -1041,7 +1041,7 @@
     "flags": "",
     "id": "2509716915230410303",
     "prev_id": "166752136261372630",
-    "next_id": "167453146549749161",
+    "next_id": "2509716915230410303F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1068,6 +1068,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2509716915230410303F",
+    "prev_id": "2509716915230410303",
+    "next_id": "167453146549749161",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Atacan Mournhold! ¡Unos monstruos irrumpieron en la Plaza Brindisi Dorom! ¡Y tú vas armada! ¡Ve a ayudarlos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MournholdAttack",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "goodbye"
@@ -1076,7 +1134,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "167453146549749161",
-    "prev_id": "2509716915230410303",
+    "prev_id": "2509716915230410303F",
     "next_id": "9828084267117937",
     "data": {
       "dialogue_type": "Greeting",

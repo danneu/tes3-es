@@ -1131,14 +1131,20 @@ def script_coverage(coverage: Coverage, en_files: list[SourceFile],
 
 
 def copy_source(rec: dict[str, Any], ti: int,
-                es_infos: dict[tuple[int, str], dict[str, Any]]
+                es_infos: dict[tuple[int, str], dict[str, Any]],
+                has_english: Callable[[str], bool] | None = None
                 ) -> tuple[str | None, str]:
     """(the id whose English a Spanish-only copy translates, its match).
 
     Follows the copies back to the first line that is no copy, so the female
     twin of a speaker-sex copy (FmF of the chain Mm, MmF, Fm, FmF) reaches
-    Mm. The match is `MATCH_PLAYER_SEX_COPY` when `rec` itself is a female
-    twin, `MATCH_SEX_COPY` otherwise.
+    Mm. The walk also stops at a line `has_english` names: one with English
+    of its own is the source, though place and filters make it look like a
+    speaker-sex copy of the line before it (Regression, STATUS A377: Zainab's
+    10508252262594319629F took the English of 774318286171811680, a vanilla
+    line of the other speaker sex right before its male line). The match is
+    `MATCH_PLAYER_SEX_COPY` when `rec` itself is a female twin,
+    `MATCH_SEX_COPY` otherwise.
     """
     def prev_of(info: dict[str, Any]) -> dict[str, Any] | None:
         return es_infos.get((ti, str(info.get("prev_id") or "").lower()))
@@ -1153,6 +1159,8 @@ def copy_source(rec: dict[str, Any], ti: int,
         if step == 0 and player_sex_copy_of(current, prev) is not None:
             how = MATCH_PLAYER_SEX_COPY
         sibling = found
+        if has_english is not None and has_english(found):
+            break
         current = es_infos.get((ti, found.lower()))
         if current is None:
             break
@@ -1221,7 +1229,10 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_fields = en_in.get((j, en_id))
                 how = MATCH_FALLBACK
             if en_fields is None:
-                sibling, how_copy = copy_source(rec, ti, es_infos)
+                def has_english(iid: str, ti: int = ti, j: int | None = j) -> bool:
+                    key = iid.lower()
+                    return (ti, key) in fallback or en_in.get((j, key)) is not None
+                sibling, how_copy = copy_source(rec, ti, es_infos, has_english)
                 if sibling is not None:
                     en_id = sibling
                     en_fields = en_in.get((j, sibling))
