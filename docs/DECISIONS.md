@@ -6648,3 +6648,47 @@ de las nieves" for him: the pair would mock two different things.
 
 Consequences: any other line that calls the player "snowman" follows
 this; the scan must take "muñeco de nieve" as an address to the player.
+
+## 431. Base-game corrections ship as a separate generated plugin (2026-10-22, amends 348)
+
+Context: A391 found three vanilla dialogue lines whose PCRace filter is
+wrong in the English masters. The male Khajiit Attack line
+20362222589916173 ("I will feast well on you, Argonian.") tests 2 for an
+Argonian; the male Redguard Hello 47553651203113930 ("Greetings,
+Argonian.") tests 0, a value `RaceCheck` never leaves; the female
+Redguard Hello 1291961513532371 ("Breton") tests `>= 2` and so greets
+every race from Breton to Orc as a Breton. Each record's own script
+comment names the intended value (";PCRace=1;[argonian]",
+";PCRace=2;[breton]"). Entry 348(3) keeps every non-text value equal to
+the masters and rejected third-party fixes as unauditable. The owner
+wants the base game's mistakes fixed, so players get a correct game, and
+a log of each correction, so none is forgotten.
+
+Decision: (1) The project corrects clear base-game mistakes: a value the
+game's own data shows is wrong (a script comment, a sibling record, a
+pattern every other line follows). Balance, taste and design changes are
+out. (2) Core stays a translation: 348(3) still holds for every core
+plugin. (3) The only source of a correction is a row of a corrections
+log beside core, naming the record, the field, the master's value, the
+corrected value, what was wrong and the evidence. A row on a split male
+line applies to its female twin too. (4) `just build` generates a
+separate plugin from core's current records plus the log, and the
+release ships it loaded last, after the Spanish plugins, so a player can
+drop it. No copied record is kept in git, so a correction never holds
+stale text. (5) A check proves each row's old value equals the English
+master, that every row is used, and that the generated plugin differs
+from core only in logged fields. (6) A correction changes no text; a
+wrong English line is a translation matter (347(8)).
+
+Rejected: (1) Fixing records inside core with a log as the exception
+list, since core would mix translation and gameplay changes. (2) A full
+child layer with committed plugin JSON: child layers do not build,
+release or check today, and copied records go stale when core changes.
+(3) Leaving the slips, so the subtitle matches the English clip: the
+owner wants a correct game.
+
+Consequences: the tooling gets its own entry. The three PCRace slips
+are the first rows. Open: the plugin's name and its masters, settled by
+the tooling entry.
+
+Status: to do.

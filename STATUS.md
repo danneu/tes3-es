@@ -334,18 +334,6 @@ earlier owner call go to the owner.
   owner listens to the five English clips. If they are grunts, the male
   text becomes the grunt and their twins are undone with `player_sex
   unsplit`.
-- **Vanilla PCRace filter slips** (owner, from A391). Three lines carry a
-  vanilla filter that disagrees with their own script comment:
-  20362222589916173 (male Khajiit Attack "Argonian" on PCRace == 2: a
-  Breton hears "Argonian", an Argonian hears no race line),
-  47553651203113930 (male Redguard Hello "Argonian" on PCRace == 0,
-  which `RaceCheck` never leaves set: the line never plays) and
-  1291961513532371 (female Redguard Hello "Breton" on PCRace >= 2: it
-  catches every race from 2 to 9, hides the per-race lines after it and
-  greets Redguard players as Breton). Recommendation: leave them, since
-  the text matches the English clip and fixing filters changes game
-  logic; the other options are to fix the filters or to aim the text at
-  whoever hears it.
 - **Editor calls open to veto** (owner). Made while the owner was away (to
   2026-10-16); each is reversible with a new entry:
   - DECISIONS 337, the largest edit to protected text: the 36 Lessons were
@@ -517,7 +505,10 @@ None open.
   words table, `draft`, the keep list and the "only a rank name" skip:
   the verdict table is the only source of candidates, and a run's twins
   start from the male line.
-- **The PfP pilot layer plan** (no entry yet).
+- **Base-game corrections** (DECISIONS 431): the corrections log, the
+  generated plugin, its check and the release line; first rows the three
+  vanilla PCRace slips of A391 (20362222589916173, 47553651203113930,
+  1291961513532371, each with its twin). In progress.
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`).
