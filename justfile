@@ -466,6 +466,10 @@ replace fixes *args:
 # Morrowind.ini text as fallback= lines, and last the default font). It is not chained with config=:
 # OpenMW makes the last config directory the user one, so settings,
 # keybindings and logs would land in it.
+# The asset copy names its folders; a new asset folder is left out
+# until it is added there. l10n ships loose, not in the BSA: OpenMW
+# finds `l10n/<Context>/<locale>.yaml` in any data directory and builds
+# the Options language list from those file stems.
 # Assemble the player folder and zip it
 release layer="": (check layer) (build layer)
     #!/usr/bin/env bash

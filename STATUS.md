@@ -13,8 +13,8 @@ commit subject ends in its `RUN-A###` token.
 
 ## Current position (2026-10-22)
 
-Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
-(`layers/core/assets/l10n`, DEC-0145, DEC-0147; TOOL-0146).
+Every ROADMAP.md pass is closed, and so is the engine UI track (DEC-0145,
+DEC-0147).
 Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
 Read "Open owner calls" first.
 
@@ -95,10 +95,10 @@ earlier owner call go to the owner.
   unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's recording until the owner makes it its own clip.
-- **Preferred locale** (owner; not a call). No release
-  file sets `preferred locales` (OpenMW reads no `settings.cfg` in a data
-  directory), so a player picks "español" once from the Language
-  dropdown, as LEEME.txt says. Raise it if that proves obscure.
+- **Preferred locale** (owner; not a call). No release file sets
+  `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
+  a player picks "español" under Language (LEEME.txt). Raise it if
+  obscure.
 
 ### Open for the orchestrator
 
@@ -106,6 +106,8 @@ earlier owner call go to the owner.
   `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
   notes hold one term-wide reason a term row should own (D4). DEC-0282
   goes once DEC-0274 covers all self-descriptions.
+- **l10n spelling** (DEC-0145). Run spell and glossary on l10n
+  values; keep menu forms.
 - **Inverted marks** (DEC-0150): 2 `just links` lines.
 - **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
   bookskill_unarmored3: the Hortator gets tú, not vosotros, and each

@@ -813,12 +813,6 @@ Decision: `protect.Vocabulary.topics_in` now matches topic ids the way OpenMW's 
 Consequences: replaying every applied batch item, reported drops go from 369 to 320 (74 false positives gone, 25 genuine drops newly seen). Seventeen new tests; 161 pass. One of the genuine drops is an engine fact worth an audit: an inverted mark directly before a topic ("¿Drulene Falen") is not a separator, so the topic does not link; STATUS lists the audit.
 Status: applied.
 
-## TOOL-0146. Engine UI strings ship as l10n YAML in data/, checked by nothing (2026-09-09)
-
-Decision: OpenMW's own UI strings are translated by adding `data/l10n/<Context>/es.yaml` files, one per context, alongside the eight upstream ships (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646). They are found through the VFS, not by an install path: `components/l10n/manager.cpp` `readLangData` builds `l10n/<name>/<locale>.yaml` and asks the VFS for it, so any data directory supplies them, and the project's `data/` is already one. The same drop makes "español" selectable in Options -> Language, because `apps/openmw/mwgui/settingswindow.cpp` builds that dropdown by walking the VFS for `l10n/**/*.yaml` and taking the stems, skipping the fake `gmst` locale. The player then has `preferred locales = es,en`; `gmst overrides l10n` stays at its default `true`, so a GameSetting still beats a YAML string wherever both exist. `just release` must carry the new directory: the rsync in the justfile lists `Bookart Sound Textures` explicitly and silently omits anything else.
-Consequences: nothing in the project checks these files. `spell.py`, `lint` and `variety.py` all scan `src/` and take their fields from `align.py`, which maps record types, not YAML keys, so the 456 keys have no spelling, glossary or variety gate and are reviewed by hand. The failure mode that matters is not a typo in the Spanish but a broken ICU placeholder or `\n`: `Manager::readLangData` catches the parse failure, logs "Cannot load message bundles" and moves on, so one malformed file drops its whole context back to English at load with nothing on screen to say why. `scripts/l10n_check.py` (`just l10n`, 18 tests) covers what can be checked mechanically: key parity, order and duplicates against the pinned `en.yaml`, YAML parse, and ICU placeholder and plural-skeleton identity, which is the class of mistake that causes the silent drop. It warns without failing on a renamed argument, on a value that disagrees with the GameSetting the engine's `gmst.yaml` maps its key to, and on a value still identical to the English. It reads keys with `yaml.BaseLoader`, because `On`, `Off`, `Yes` and `No` are real keys in the Interface context and YAML would otherwise read them as booleans. Spelling and glossary remain uncovered and are reviewed by eye. The strings are also pinned to an OpenMW version: an upgrade that adds or renames keys leaves the new ones falling through to the secondary language.
-Status: proposed; applied with the l10n pass.
-
 ## TOOL-0165. `just lint` indexes English forms by first word (2026-09-10)
 
 Context: `just lint` took 2m33s, of which `scripts/glossary.py check` took 145s. `analyze` ran every term's English `word_re` against every aligned row: about 1,040 forms times 45,000 rows, 47 million regex searches, then walked all 1,018 terms per row again for the reservation check.
@@ -2240,23 +2234,6 @@ banning double spaces.
 Consequences: l10n files sit in `tools/layout.py#UNCHECKED`, so a commit
 that stages only l10n skips this gate and `glyphs` in the hook; `just
 check` still runs both.
-
-## TOOL-0381. The l10n files are checked at commit (2026-10-20, amends TOOL-0146 and TOOL-0376)
-
-Context: `tools/layout.py#UNCHECKED` listed the l10n folder, so a commit
-that staged only `layers/core/assets/l10n` ran no check: not `typography`
-or `glyphs`, which read those strings (TOOL-0376 named the gap), and not
-`just l10n` (TOOL-0146), which was not in the check set at all. The
-receipt basis hashed only JSON, so an l10n edit did not stale a stored
-receipt either.
-
-Decision: the l10n folder leaves UNCHECKED; `Tree.inputs` hashes `.yaml`
-as well as `.json`; `l10n` joins `tools/checks/runner.py#commands_for`,
-failing on errors and recording warnings; a layer without l10n passes.
-It reads the pinned references (`just fetch-references`).
-
-Rejected: a special case in the hook's path classifier for l10n. It would
-run the checks but leave the receipt basis blind to the YAML.
 
 ## TOOL-0382. `coverage` pairs the Scripts that show text (2026-10-21)
 

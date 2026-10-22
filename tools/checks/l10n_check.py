@@ -8,12 +8,19 @@ Usage:
 With no files, checks every `<context>/es.yaml` of the layer's l10n assets;
 the GameSettings come from its ancestry's plugin directories (tools/layout.py).
 
-These files are outside the plugins, so `spell.py`, `glossary.py` and `variety.py`
-never see them (DEC-0145, TOOL-0146). Nothing else checks them either,
-and the failure that matters is silent: OpenMW's `Manager::readLangData`
-catches a parse or format error, logs "Cannot load message bundles" and moves
-on, so one bad file drops its whole context back to English with nothing on
-screen to say why.
+These files are outside the plugins, so `spell.py`, `glossary.py` and
+`variety.py` never see them (DEC-0145): their spelling and glossary
+terms are reviewed by eye. `typography` and `glyphs` read them; this
+check covers what breaks them. The failure that matters is silent:
+OpenMW's `Manager::readLangData` catches a parse or format error, logs
+"Cannot load message bundles" and moves on, so one bad file drops its
+whole context back to English with nothing on screen to say why.
+
+The English comes from the pinned OpenMW checkout (`just
+fetch-references`). An OpenMW upgrade that adds or renames keys leaves
+the new ones in English until the Spanish follows; refreshing the
+references makes this check report a new key as missing and a
+renamed one as missing and extra.
 
 Errors (exit 1), each reported as `<file>: <key>: <what>`:
 
@@ -179,6 +186,9 @@ def placeholders(text: str) -> list[tuple[str, str]]:
 def load_yaml(path: str) -> tuple[Optional[dict[str, object]], Optional[str]]:
     try:
         with open(path, encoding="utf-8") as handle:
+            # BaseLoader keeps every value a string: `On`, `Off`, `Yes` and `No`
+            # are real keys in the Interface context, and the default loader
+            # would read them as booleans.
             data = yaml.load(handle, Loader=yaml.BaseLoader)
     except (OSError, yaml.YAMLError) as exc:
         return None, str(exc).replace("\n", " ")

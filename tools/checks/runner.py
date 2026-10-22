@@ -88,7 +88,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
         # The engine UI strings against OpenMW's pinned English l10n: key
         # parity and order, YAML, ICU placeholders (tools/checks/
-        # l10n_check.py, TOOL-0146). Errors gate; warnings are recorded.
+        # l10n_check.py). Errors gate; warnings are recorded.
         'l10n': ['python3', '-m', 'tools.checks.l10n_check', '--layer', layer],
         # The declared hyperlink manifest (docs: docs/links.md, TOOL-0301):
         # every link of every spoken line declared, and every topic the
@@ -639,7 +639,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('missing or ambiguous l10n summary')
         errors, warnings = (int(n) for n in found[0])
         # Warnings (a value equal to the English, a GameSetting mismatch) are
-        # often deliberate (TOOL-0146): recorded, not required.
+        # often deliberate (see tools/checks/l10n_check.py): recorded, not
+        # required.
         return {'errors': errors, 'warnings': warnings}, errors == 0
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
