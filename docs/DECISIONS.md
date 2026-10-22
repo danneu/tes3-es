@@ -1348,25 +1348,12 @@ Rejected:
 
 ## DEC-0371. The upstream art stays until a far-future replacement (2026-10-20)
 
-Context: the scope entry kept the upstream art (`Bookart/` maps, `Textures/` menu
-and journal buttons, now in `layers/core/assets/`) in the private 0.0.1,
-credited, and replaced it "after" that build. The plugin rename (TOOL-0370)
-made the next build 0.0.2 before 0.0.1 reached any tester, so the
-version named there no longer marks anything. The owner was asked
-what the rule should say.
+Rule: the upstream art in `layers/core/assets/` (`Bookart/` maps, `Textures/` menu and journal buttons) ships in every build, credited. Replacing it with the project's own art is a far-future goal, tied to no version; it stays on STATUS.md as a long-term item. Whether the art may ship in a public release is decided by the licence item, not here.
 
-Decision: the upstream art stays in the builds, credited. Replacing it is
-a far-future goal, tied to no version. The open item stays on the STATUS
-list as long-term.
+Why: the owner wants the art replaced eventually, but not on a release schedule. The old rule tied the swap to "after 0.0.1", and the plugin rename (TOOL-0370) skipped that build, so a version number marks nothing.
 
-Rejected: keeping it through the 0.0.x test builds and replacing it
-before the first public release (the owner: a far-future goal, not tied
-to a release); replacing it now.
-
-Consequences: whether the art may ship in a public
-release is part of the licence item on the STATUS list.
-
-Status: in force.
+Rejected: keeping the art through the 0.0.x test builds and replacing it before the first public release (the owner: a far-future goal, not tied to a release).
+Rejected: replacing it now.
 
 ## DEC-0373. Case by uniqueness: "el señor despertado", "un soñador" (2026-10-20)
 
