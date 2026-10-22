@@ -11893,6 +11893,42 @@
     "flags": "",
     "id": "635040511713128978",
     "prev_id": "6831156281039119705",
+    "next_id": "635040511713128978F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Hlo_RF117.mp3",
+    "text": "Esta es una agradable sorpresa. Saludos, amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "635040511713128978F",
+    "prev_id": "635040511713128978",
     "next_id": "2802781611516210570",
     "data": {
       "dialogue_type": "Voice",
@@ -11909,14 +11945,26 @@
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF117.mp3",
     "text": "Esta es una agradable sorpresa. Saludos, amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2802781611516210570",
-    "prev_id": "635040511713128978",
+    "prev_id": "635040511713128978F",
     "next_id": "2802781611516210570F",
     "data": {
       "dialogue_type": "Voice",
@@ -12235,6 +12283,42 @@
     "flags": "",
     "id": "31557301832879478",
     "prev_id": "12708102506575823F",
+    "next_id": "31557301832879478F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Hlo_RF112.mp3",
+    "text": "Saludos, amigo. Estoy dispuesta a conversar si lo deseas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31557301832879478F",
+    "prev_id": "31557301832879478",
     "next_id": "96962060256671564",
     "data": {
       "dialogue_type": "Voice",
@@ -12251,14 +12335,26 @@
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF112.mp3",
     "text": "Saludos, amigo. Estoy dispuesta a conversar si lo deseas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "96962060256671564",
-    "prev_id": "31557301832879478",
+    "prev_id": "31557301832879478F",
     "next_id": "223299331962518356",
     "data": {
       "dialogue_type": "Voice",
@@ -45649,6 +45745,42 @@
     "flags": "",
     "id": "27665140262271931412",
     "prev_id": "1458115252082030261",
+    "next_id": "27665140262271931412F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Hlo_RM117.mp3",
+    "text": "Es una grata sorpresa. Saludos, amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27665140262271931412F",
+    "prev_id": "27665140262271931412",
     "next_id": "1729325158165226093",
     "data": {
       "dialogue_type": "Voice",
@@ -45665,14 +45797,26 @@
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM117.mp3",
     "text": "Es una grata sorpresa. Saludos, amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1729325158165226093",
-    "prev_id": "27665140262271931412",
+    "prev_id": "27665140262271931412F",
     "next_id": "1729325158165226093F",
     "data": {
       "dialogue_type": "Voice",
@@ -45933,6 +46077,42 @@
     "flags": "",
     "id": "882119366392417571",
     "prev_id": "359031023128976119F",
+    "next_id": "882119366392417571F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Hlo_RM112.mp3",
+    "text": "Saludos, amigo. Estoy dispuesto a conversar si lo deseas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "882119366392417571F",
+    "prev_id": "882119366392417571",
     "next_id": "9287263371457716713",
     "data": {
       "dialogue_type": "Voice",
@@ -45949,14 +46129,26 @@
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM112.mp3",
     "text": "Saludos, amigo. Estoy dispuesto a conversar si lo deseas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "9287263371457716713",
-    "prev_id": "882119366392417571",
+    "prev_id": "882119366392417571F",
     "next_id": "633624325103239611",
     "data": {
       "dialogue_type": "Voice",
@@ -47425,6 +47617,42 @@
     "flags": "",
     "id": "2149673812659020275",
     "prev_id": "27226109121222929606",
+    "next_id": "2149673812659020275F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Hlo_RM086.mp3",
+    "text": "¿Qué te trae por aquí, amigo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2149673812659020275F",
+    "prev_id": "2149673812659020275",
     "next_id": "1524940712868818299",
     "data": {
       "dialogue_type": "Voice",
@@ -47441,14 +47669,26 @@
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM086.mp3",
     "text": "¿Qué te trae por aquí, amigo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1524940712868818299",
-    "prev_id": "2149673812659020275",
+    "prev_id": "2149673812659020275F",
     "next_id": "324268252142623579",
     "data": {
       "dialogue_type": "Voice",
@@ -54518,6 +54758,42 @@
     "flags": "",
     "id": "1485582111297219299",
     "prev_id": "212226904298698671",
+    "next_id": "1485582111297219299F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Hlo_OM091.mp3",
+    "text": "Amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1485582111297219299F",
+    "prev_id": "1485582111297219299",
     "next_id": "20733791225482603",
     "data": {
       "dialogue_type": "Voice",
@@ -54534,14 +54810,26 @@
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM091.mp3",
     "text": "Amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20733791225482603",
-    "prev_id": "1485582111297219299",
+    "prev_id": "1485582111297219299F",
     "next_id": "134252341658254440",
     "data": {
       "dialogue_type": "Voice",
@@ -62080,6 +62368,42 @@
     "flags": "",
     "id": "2631114875203049929",
     "prev_id": "175951671928412827",
+    "next_id": "2631114875203049929F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Hlo_OF091.mp3",
+    "text": "Amigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2631114875203049929F",
+    "prev_id": "2631114875203049929",
     "next_id": "1345627143217678493",
     "data": {
       "dialogue_type": "Voice",
@@ -62096,14 +62420,26 @@
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF091.mp3",
     "text": "Amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1345627143217678493",
-    "prev_id": "2631114875203049929",
+    "prev_id": "2631114875203049929F",
     "next_id": "1813319282455716676",
     "data": {
       "dialogue_type": "Voice",
@@ -71385,6 +71721,42 @@
     "flags": "",
     "id": "1991192641622917082",
     "prev_id": "15492148292375216606",
+    "next_id": "1991192641622917082F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Hlo_NF062.mp3",
+    "text": "¿Eres nuevo aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1991192641622917082F",
+    "prev_id": "1991192641622917082",
     "next_id": "20849308671045913431",
     "data": {
       "dialogue_type": "Voice",
@@ -71401,14 +71773,26 @@
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF062.mp3",
     "text": "¿Eres nuevo aquí?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20849308671045913431",
-    "prev_id": "1991192641622917082",
+    "prev_id": "1991192641622917082F",
     "next_id": "223524532473022593",
     "data": {
       "dialogue_type": "Voice",
@@ -77177,6 +77561,42 @@
     "flags": "",
     "id": "2814817381737017174",
     "prev_id": "259299692487726995",
+    "next_id": "2814817381737017174F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Hlo_NM091.mp3",
+    "text": "¡Eh, forastero! ¿Qué se te ofrece?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2814817381737017174F",
+    "prev_id": "2814817381737017174",
     "next_id": "39411199102423971",
     "data": {
       "dialogue_type": "Voice",
@@ -77193,14 +77613,26 @@
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM091.mp3",
     "text": "¡Eh, forastero! ¿Qué se te ofrece?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "39411199102423971",
-    "prev_id": "2814817381737017174",
+    "prev_id": "2814817381737017174F",
     "next_id": "3139918840974626258",
     "data": {
       "dialogue_type": "Voice",
@@ -109651,6 +110083,42 @@
     "flags": "",
     "id": "86308661567025469",
     "prev_id": "2470116042706917879F",
+    "next_id": "86308661567025469F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hlo_DF182.mp3",
+    "text": "Camina en la virtud, forastero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "86308661567025469F",
+    "prev_id": "86308661567025469",
     "next_id": "1940913822979811863",
     "data": {
       "dialogue_type": "Voice",
@@ -109667,14 +110135,26 @@
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF182.mp3",
     "text": "Camina en la virtud, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1940913822979811863",
-    "prev_id": "86308661567025469",
+    "prev_id": "86308661567025469F",
     "next_id": "582327105224577491",
     "data": {
       "dialogue_type": "Voice",
@@ -116206,6 +116686,42 @@
     "flags": "",
     "id": "259315078120479894",
     "prev_id": "621226933340724157",
+    "next_id": "259315078120479894F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hlo_DF082.mp3",
+    "text": "Habla, viajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259315078120479894F",
+    "prev_id": "259315078120479894",
     "next_id": "3317236842957528307",
     "data": {
       "dialogue_type": "Voice",
@@ -116222,14 +116738,26 @@
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF082.mp3",
     "text": "Habla, viajero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3317236842957528307",
-    "prev_id": "259315078120479894",
+    "prev_id": "259315078120479894F",
     "next_id": "26551161851683112349",
     "data": {
       "dialogue_type": "Voice",
@@ -126141,6 +126669,42 @@
     "flags": "",
     "id": "305411654181884341",
     "prev_id": "1476831833626717527",
+    "next_id": "305411654181884341F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hlo_DM182.mp3",
+    "text": "Camina en la virtud, forastero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305411654181884341F",
+    "prev_id": "305411654181884341",
     "next_id": "30759782623813357",
     "data": {
       "dialogue_type": "Voice",
@@ -126157,14 +126721,26 @@
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM182.mp3",
     "text": "Camina en la virtud, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "30759782623813357",
-    "prev_id": "305411654181884341",
+    "prev_id": "305411654181884341F",
     "next_id": "22218150032384113782",
     "data": {
       "dialogue_type": "Voice",
@@ -133248,6 +133824,42 @@
     "flags": "",
     "id": "2051042042193614495",
     "prev_id": "129361129595524164",
+    "next_id": "2051042042193614495F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hlo_DM082.mp3",
+    "text": "Habla, viajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2051042042193614495F",
+    "prev_id": "2051042042193614495",
     "next_id": "123823576127553555",
     "data": {
       "dialogue_type": "Voice",
@@ -133264,14 +133876,26 @@
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM082.mp3",
     "text": "Habla, viajero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "123823576127553555",
-    "prev_id": "2051042042193614495",
+    "prev_id": "2051042042193614495F",
     "next_id": "123823576127553555F",
     "data": {
       "dialogue_type": "Voice",
@@ -139808,6 +140432,42 @@
     "flags": "",
     "id": "21697930993708325",
     "prev_id": "9764136112322331102",
+    "next_id": "21697930993708325F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Hlo_BF112.mp3",
+    "text": "Bienvenido. Por favor, no seas tímido. Te escucho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21697930993708325F",
+    "prev_id": "21697930993708325",
     "next_id": "920232102411926413",
     "data": {
       "dialogue_type": "Voice",
@@ -139824,14 +140484,26 @@
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF112.mp3",
     "text": "Bienvenido. Por favor, no seas tímido. Te escucho.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "920232102411926413",
-    "prev_id": "21697930993708325",
+    "prev_id": "21697930993708325F",
     "next_id": "920232102411926413F",
     "data": {
       "dialogue_type": "Voice",
@@ -147539,6 +148211,42 @@
     "flags": "",
     "id": "19896171002183417604",
     "prev_id": "1166260971727024717",
+    "next_id": "19896171002183417604F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Hlo_BM112.mp3",
+    "text": "Bienvenido. Por favor, no seas tímido. Te escucho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19896171002183417604F",
+    "prev_id": "19896171002183417604",
     "next_id": "27622454968614636",
     "data": {
       "dialogue_type": "Voice",
@@ -147555,14 +148263,26 @@
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM112.mp3",
     "text": "Bienvenido. Por favor, no seas tímido. Te escucho.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "27622454968614636",
-    "prev_id": "19896171002183417604",
+    "prev_id": "19896171002183417604F",
     "next_id": "27622454968614636F",
     "data": {
       "dialogue_type": "Voice",

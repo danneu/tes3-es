@@ -26297,7 +26297,7 @@
     "flags": "",
     "id": "1851055891887415956",
     "prev_id": "227566641690323024",
-    "next_id": "715320561391425549",
+    "next_id": "2902315991963727127",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -26342,9 +26342,81 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "715320561391425549",
+    "id": "2902315991963727127",
+    "prev_id": "1851055891887415956",
+    "next_id": "2902315991963727127F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "madura seran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Puedes liberarme? Podemos viajar juntos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2902315991963727127F",
     "prev_id": "2902315991963727127",
-    "next_id": "2902315991963727127",
+    "next_id": "715320561391425549",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "madura seran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Puedes liberarme? Podemos viajar juntos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "715320561391425549",
+    "prev_id": "2902315991963727127F",
+    "next_id": "32300177042318030767",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -26396,30 +26468,6 @@
       }
     ],
     "script_text": "; ashlanders; erabenimsun camp; Journal \"KillWarLovers\" >= 50;"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2902315991963727127",
-    "prev_id": "1851055891887415956",
-    "next_id": "32300177042318030767",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "madura seran",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "¿Puedes liberarme? Podemos viajar juntos.",
-    "filters": [],
-    "script_text": ""
   },
   {
     "type": "DialogueInfo",

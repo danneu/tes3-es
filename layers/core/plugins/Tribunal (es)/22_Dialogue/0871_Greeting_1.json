@@ -8,8 +8,102 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1009424795316348028",
+    "id": "19137490125553988",
+    "prev_id": "1588813549227325295",
+    "next_id": "19137490125553988F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, %PCName. Amigo del Templo y sanador de Mournhold. ¿Qué puedo hacer por ti?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 170
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19137490125553988F",
     "prev_id": "19137490125553988",
+    "next_id": "1009424795316348028",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nerile Andaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, %PCName. Amigo del Templo y sanador de Mournhold. ¿Qué puedo hacer por ti?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_CrimsonPlague",
+        "value": {
+          "type": "Integer",
+          "data": 170
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1009424795316348028",
+    "prev_id": "19137490125553988F",
     "next_id": "68043514740020060",
     "data": {
       "dialogue_type": "Greeting",
@@ -13754,6 +13848,53 @@
     "flags": "",
     "id": "3239715066205517572",
     "prev_id": "653427771965712762",
+    "next_id": "3239715066205517572F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Encantado, amigo! No me suena tu cara... Mournhold es nuevo para ti, ¿verdad? ¿No habrás llegado con alguna amiga, eh? Me llevo bastante bien con las mujeres, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MatchMakeFons",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "set MatchMakeFons to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3239715066205517572F",
+    "prev_id": "3239715066205517572",
     "next_id": "2251420131194729149",
     "data": {
       "dialogue_type": "Greeting",
@@ -13781,6 +13922,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "set MatchMakeFons to 1"
@@ -13789,7 +13941,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2251420131194729149",
-    "prev_id": "3239715066205517572",
+    "prev_id": "3239715066205517572F",
     "next_id": "85401699629445394",
     "data": {
       "dialogue_type": "Greeting",
@@ -20417,42 +20569,6 @@
         "value": {
           "type": "Integer",
           "data": 7
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "19137490125553988",
-    "prev_id": "1588813549227325295",
-    "next_id": "14849203321598615886",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "Nerile Andaren",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Ah, %PCName. Amigo del Templo y sanador de Mournhold. ¿Qué puedo hacer por ti?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Equal",
-        "id": "MS_CrimsonPlague",
-        "value": {
-          "type": "Integer",
-          "data": 170
         }
       }
     ],

@@ -7862,6 +7862,53 @@
     "flags": "",
     "id": "2315068242752329783",
     "prev_id": "14924285751118420971F",
+    "next_id": "2315068242752329783F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
+    "text": "En tus sueños, muchachito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2315068242752329783F",
+    "prev_id": "2315068242752329783",
     "next_id": "26689130932217523201",
     "data": {
       "dialogue_type": "Voice",
@@ -7877,7 +7924,7 @@
     "speaker_cell": "Thirsk",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
-    "text": "En tus sueños, amiguito.",
+    "text": "En tus sueños, muchachita.",
     "filters": [
       {
         "index": 0,
@@ -7889,6 +7936,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7897,7 +7955,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26689130932217523201",
-    "prev_id": "2315068242752329783",
+    "prev_id": "2315068242752329783F",
     "next_id": "20258109932909013584",
     "data": {
       "dialogue_type": "Voice",
@@ -11276,6 +11334,53 @@
     "flags": "",
     "id": "2994216798252631785",
     "prev_id": "1029810192297995015F",
+    "next_id": "2994216798252631785F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
+    "text": "En tus sueños, muchachito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2994216798252631785F",
+    "prev_id": "2994216798252631785",
     "next_id": "10957391599420385",
     "data": {
       "dialogue_type": "Voice",
@@ -11291,7 +11396,7 @@
     "speaker_cell": "Solstheim",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
-    "text": "En tus sueños, amiguito.",
+    "text": "En tus sueños, muchachita.",
     "filters": [
       {
         "index": 0,
@@ -11303,6 +11408,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -11311,7 +11427,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10957391599420385",
-    "prev_id": "2994216798252631785",
+    "prev_id": "2994216798252631785F",
     "next_id": "804753241344731568",
     "data": {
       "dialogue_type": "Voice",
