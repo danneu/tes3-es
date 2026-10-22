@@ -135,7 +135,7 @@ sentence case leaves capitalized for free. No Npc name has to change.
   "Mujer(es) Sabia(s)" as a phrase** and lowercasing bare Sabia/Sabio
   elsewhere ("el sabio Erur-Dan").
 - **Lord / Lady** (875 hits, 468 records). English loans the project keeps:
-  DEC-0022 fixes "Señor Daedra" / "Príncipe Daedra", glossary line 138
+  the term daedra-lord.legacy fixes "Señor Daedra" / "Príncipe Daedra", glossary line 138
   keeps "Lord" in Telvanni usage ("Lord Mago"). An English word in Spanish
   prose has no Spanish lowercase form. **Recommend keep**, before a name
   ("Lord Vanech") and in "Malla del Lord"; likewise the kept English

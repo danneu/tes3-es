@@ -131,12 +131,6 @@ Decision: the adjective agrees with the effect noun, so the item name contains t
 Consequences: five renames; one of them, "Cinto Artes Marciales Sanguíneas", is 32 characters and was abbreviated by hand (see entry DEC-0025). The rule is not expressible in glossary.tsv, so it lives here.
 Status: applied.
 
-## DEC-0022. Daedra Lord and Daedric Prince are rendered 1:1 (2026-09-04)
-Context: the English itself uses both, about 70 Lord to 30 Prince. The Spanish had "Lord(s) Daedra" 49 (English word left in), Señor(es) Daedra 12, Príncipe(s) Daedra 26. Entry DEC-0009 settled the plural common noun but left the singular title open.
-Decision: Daedra Lord -> Señor Daedra, Daedric/Daedra Prince -> Príncipe Daedra, feminine where the prince is ("la Señora Daedra Azura"). No unification onto one word: the English distinction is carried, not erased.
-Consequences: glossary lines added now; the 49 "Lord Daedra" rows are prose and are rewritten in pass 5, not here.
-Status: proposed; applied in pass 5.
-
 ## DEC-0025. A name that passes 31 characters is abbreviated, never re-worded (2026-09-04)
 Context: the engine shows 31 characters of an item name, and entry DEC-0016 lengthened four head nouns (Cofre, Guantelete, Mandoble) while shortening two (Grebas, Brazal). Eight names came out over the limit, and eight abbreviated ones now fit unabbreviated.
 Decision: keep the decided word and shorten the rest of the name the way upstream already does -- the "Guant." abbreviation for Guantelete, dropping a preposition ("Cofre Abastos Gremio de Magos"), never by picking a different head noun. Where the decided word is shorter, the abbreviation is undone.
@@ -179,12 +173,6 @@ Why: the English gets one-word coinages, and a gloss or a wrong real word made t
 Rejected: "X de Y" glosses ("Perdición de lobos").
 Rejected: a wrong real word ("Malvavisco", the candy; "Malaria" for Swamp Fever).
 Rejected: a regional word ("Marismera").
-
-## DEC-0034. Four faction ranks corrected against their sense (2026-09-04)
-Context: the majority sweep flagged rank names never scoped by pass 3: Primate rendered Cardenal while dialogue said Primado; Gallant as Galán (a ladies' man); Ringleader and Mastermind swapped on the Thieves Guild ladder.
-Decision: Primate -> Primado, Gallant -> Gallardo, Ringleader -> Cabecilla, Mastermind -> Cerebro.
-Consequences: 4 rank_names in 04_Faction.json; 4 Imperial Cult ladder lines and 1 Thieves Guild line in dialogue; glossary lines.
-Status: applied.
 
 ## DEC-0036. Cliff Racer -> Riscazor, Berserker kept as a loanword (2026-09-04)
 Context: upstream invented "Guñazú" (59 uses) with no link to the English, and rendered Berserker as "Luchador Salvaje", losing the rage sense. Bethesda's Spanish for Online and Legends uses "Asolador de acantilados", which overflows 31 characters on the blighted variant; the owner prefers a good short coinage over copying other games.
@@ -282,49 +270,13 @@ from `just en` may have judged against the wrong English, which the audit
 also catches.
 Status: applied; audit in progress.
 
-## DEC-0046. Ranks, offices and member nouns are common nouns in prose (2026-09-04)
-Context: pass 4 sentence-cased every name and rank_names entry, so the
-inventory read "Botas del apóstol" while the line that hands them over said
-"las Botas del Apóstol", and prose kept the upstream's English habit:
-"el Maestro Aryon", "los Ordenanzas", "el Emperador", 6274 occurrences in
-3124 records, split against itself (asesino 168 lower / 7 upper, mago
-353 / 220). Standard Spanish writes ranks and titles lower case, also before
-a name and in the vocative; Bethesda's own Spanish localizations do the
-same. Brief: `scratch/20260904-rank-words.md`.
-Decision: every faction rank, class name, civil, military and religious
-title and member noun goes lower case in prose ("el adalid", "los
-ordenanzas del Templo", "el maestro Aryon", "el capitán Carius", "el
-emperador", "Sí, capitán"). The capital survives at the start of a
-sentence; in the English loans Lord, Lady and Armiger; in the fossilized
-treatment formulas (Su Majestad, Su Alteza, Su Excelencia, Su Señoría,
-bare Majestad/Alteza); in San/Santa before a name; in the epithets
-Nerevarine and Encarnado ("el encarnado" would read as "the red one"); and
-in every phrase the proper-noun table protects: organizations (Gremio de
-Magos, Guardia Real, Boyantes Armiger, Sacerdotes Disidentes, Orden de los
-Vigías), god names and epithets (Señora de la Misericordia, Príncipe
-Daedra, Rey de los Gusanos, Reina Loba), personal epithets (Celarus el
-Sabio), and "los Tribunos" for the three god-kings. An NPC name that begins
-with its title keeps that capital as the first word of a label, so label
-and prose diverge on purpose ("Duque Vedam Dren" over his head, "el duque
-Vedam Dren" in speech). Rejected: keeping capitals as a game-flavor
-convention; it loses because names already went lower case and the corpus
-would stay split forever. Adalid lowercases like any office; "el Emperador"
-lowercases because the tolerated absolute-use capital cannot be mechanized
-without dragging Rey and Duque along.
-Consequences: `scripts/ranks.py` (modelled on demonyms.py, table-driven,
-`--apply`); 5912 occurrences in 3031 records by script plus 128 by hand in
-skip-list books (three archaic-register deity lines kept); 48 topic ids
-renamed; four prose-only glossary rows lowercased (señor daedra, príncipe
-daedra); GUIDELINES paragraph under the sentence-case bullets; an
-adversarial review of the diff by a second reviewer (about 2300
-occurrences read in context plus full mechanical sweeps) found 169 wrong
-occurrences in two systematic classes, both fixed: rank words inside
-quoted cell names and deity or personal epithets (Pabellón del Gobernador,
-Sotha Sil el Mago, Reyes Cercenados; 23 phrase rows added) and rank words
-after a hyphen, which the sentence-start test had treated as a sentence
-boundary (Lord-mago, maestra-maga). Viuda, Gentilhombre, Jefe and
-Prestamista joined the word list on the way (d889f77 and after).
-Status: applied.
+## DEC-0046. Ranks, offices and member nouns are lower case in prose (2026-09-04)
+
+Rule: Every faction rank, class name, civil, military or religious title and member noun is lower case in prose, before a name and in the vocative ("el maestro Aryon", "el emperador", "Sí, capitán"). Capitals stay at a sentence start; in the loans Lord, Lady and Armiger; in treatment formulas (Su Majestad, Su Alteza, Su Excelencia, Su Señoría, bare Majestad or Alteza); in San/Santa before a name; in Nerevarine and Encarnado; and in every proper-noun row (organizations, god names and epithets such as Príncipe Daedra, "los Tribunos"). A compound title is lower case mid-sentence, Lord included ("lord-mago", "lord-hechicero"). A label keeps its first-word title capital ("Duque Vedam Dren").
+
+Why: standard Spanish and Bethesda's Spanish localizations write titles lower case; the corpus was split against itself.
+
+Rejected: capitals as game flavor. A capital for "el Emperador" used absolutely: it cannot be mechanized without dragging Rey and Duque along.
 
 ## DEC-0047. Leísmo is normalized: lo/la for direct objects, le for the indirect (2026-09-04)
 Context: entry DEC-0039 left leísmo alone as "understood everywhere". A count over the whole corpus (`scratch/20260904-leismo.md`) found 5389 le/les occurrences: 2944 genuine datives, 677 le for a masculine person object, 502 le/les for a feminine or plural object, 929 with a verb that takes both objects. For the very verbs concerned the corpus already writes lo/la/los/las 2315 times against le/les 1223, so the leísta lines are a minority inside a corpus that is otherwise etymological, and a Mexican reader hears "matarle" as bookish or peninsular.
@@ -402,11 +354,13 @@ Decision: (1) "Ya + present perfect" is the peninsular pattern the variety pass 
 Consequences: two replace.py sweeps in the run 13 commit.
 Status: applied.
 
-## DEC-0060. Journal sweeps: N de oro, noreste, consejero, Santa dorada (2026-09-05)
-Context: pass 6 run 17 rewrote the 41 side-quest journal units of Morrowind (1242 accepted, 119 corrected, 34 disputed; the review is in `scratch/20260904-prose-disputes.md`). Four of its disputes were corpus splits.
-Decision: (1) English "gold" as a sum is "N de oro" (corpus 289 to 111 against "N monedas de oro"); "draques" stays reserved for English "drake"; "septims" stays "septims". (2) "northeast" is "noreste", the Mexican tie-break (84 prose lines and the cell "Tel Vos, Torre del Noreste" swept; "nordeste" is gone). (3) Councilman of a Great House is "consejero" in prose and in the Faction rank label alike: prose already said "consejero" 38 times, only the two rank labels and 21 prose lines said "concejal"; glossary row added. (4) Golden Saint takes the feminine "Santa dorada" for named Aureals such as Staada; glossary variants added. (5) The cornerclub is "Las Flores de Oro", after its cell name.
-Consequences: sweeps ride in the run 17 commit; `04_Faction.json` rank labels renamed; glossary rows Councilman and Golden Saint.
-Status: applied.
+## DEC-0060. Gold sums are "N de oro"; northeast is "noreste" (2026-09-05)
+
+Rule: A numeric gold sum is "N de oro" in dialogue, journals, Choice text and books, never "N monedas de oro" or "N piezas de oro". A book whose English says "gold pieces" keeps "piezas de oro" ("3645 piezas de oro"), and the novels' narrative "cincuenta monedas de oro" may stay. "draques" renders only "drake"; septims stay "septims". "northeast" is "noreste".
+
+Why: the corpus favored "N de oro" 289 to 111 but stayed split until swept twice; "noreste" is the Mexican tie-break.
+
+Rejected: "N monedas de oro" for a bare "N gold". "nordeste".
 
 ## DEC-0062. Greeting sweeps: "se ha alzado", "sentencia", the caravaners' "O si" (2026-09-05)
 Context: pass 6 run 18 rewrote the 54 greeting units of Morrowind (1357 accepted, 98 corrected, 49 disputed; the review is in `scratch/20260904-prose-disputes.md`). Three of its decisions reach identical twins outside the batch.
@@ -426,17 +380,21 @@ Decision: (1) `just topic-collisions` (scripts/topic_collisions.py) reports thes
 Consequences: `scripts/rename_topic.py` for the id, one prose script for the eight lines; `topic-collisions` drops from 56 Vas rows to 0.
 Status: applied for Vas; the triage of the remaining topics is pending.
 
-## DEC-0065. Forastero is the Outlander; stranger takes a palette; steward is administrador (2026-09-05)
-Context: the run 18 review raised "stranger" and "steward"; the owner then reopened "Outlander", which the corpus rendered with the flat "extranjero" (a passport word) and which also lost the distinction the English keeps between outlander and stranger. Other Spanish translations were not consulted (there was no official Spanish Morrowind).
-Decision: (1) "Outlander" is "forastero/forastera": a local's word for someone not from these parts, with the hint of suspicion the Dunmer put in it, and neutral across regions. The topic id is now "forastero" (file 3021_forastero.json). The word is RESERVED for Outlander: `reserved.tsv` lists it and `just lint` reports any Spanish field that uses a forastero form while its English does not say outlander. (2) "extranjero" is therefore free and is the word for "foreigner/foreign"; the topics "foreigners" and "Ashlanders hate foreigners" are now "extranjeros" and "Ashlanders odian a los extranjeros" (they had been built on forastero and would have swallowed the Outlander prose as accidental links). "outsider(s)" takes "de fuera" or "ajeno". (3) The vocative "stranger" is never "extraño" (a dubbing calque: the adjective sense dominates and nobody addresses a person that way) and never "forastero" (reserved). The writer chooses from a palette by speaker and setting: "viajero/a" as the default, "caminante" on roads and in the wilderness, "peregrino/a" around temples and shrines, "desconocido/a" for a wary speaker, "amigo/a" for a warm one, or no vocative when the sentence reads better without it; twins with identical English and filters get identical Spanish. The third-person noun ("a stranger came asking") keeps "un extraño" or "un desconocido". (4) "steward" as a guild or House office is "administrador/administradora", gender from the person named (several upstream lines had the wrong gender for Eydis Fire-Eye, Ranis Athrys, Edwinna Elbert and others); the East Empire Company rank "Steward" is "Administrador"; the household steward of a castle in the skill books stays "mayordomo" (prose-ok rows). "sobrecargo" is gone: to a Mexican reader it is a flight attendant or a ship's purser.
-Consequences: 731 Outlander records, 138 stranger vocatives (viajero 79, desconocido 24, caminante 19, amigo 9, peregrino 6), 70 steward records, about 100 foreigner/outsider records, three topic renames; glossary rows Outlander and Steward; `reserved.tsv` and the reverse check in `scripts/glossary.py`; the brief for later runs cites this entry for stranger.
-Status: applied.
+## DEC-0065. Outlander is reserved; the stranger palette (2026-09-05)
 
-## DEC-0066. Run 20 sweeps: Bretón, espectros del Corazón, "Modérate", the expulsion twins (2026-09-05)
-Context: pass 6 run 20 rewrote generic-topic units 051-100 of Morrowind (1519 accepted, 137 corrected, 50 disputed; the review is in `scratch/20260904-prose-disputes.md`). Four decisions reach beyond the batch.
-Decision: (1) The race topic "Breton" kept the English spelling, so prose had to misspell the demonym to link it. The id is now "Bretón", capitalized like its siblings "Nórdico" and "Orco", and the 13 prose mentions read "bretón" (links are case-insensitive). (2) "Heartwight", Dagoth Ur's brothers bound to the Heart, is "espectro del Corazón" (glossary row); "criatura sobrenatural" lost the undead sense. Three dialogue lines carry it; the two books that paraphrase it are prose-ok until the book pass. (3) "Tone down your act, settle your debts" is "Modérate un poco, salda tus deudas" (7 twins; "Cálmate" is calm down). (4) The "First make amends" twins of the Fighters Guild expulsion line read "Primero ve a expiar tus culpas", matching entry DEC-0063(2); "Habasi ha oído que rompiste nuestro acuerdo. Habasi no quiere hablar contigo ahora." for Habasi's line; "¿Sí? ¿Qué pasa?" for a curt "Yes? What is it?". (5) Housekeeping from the lint: "outland" joins "outlander" as a source of "forastero" in `reserved.tsv`; "brave and gallant" is "valiente y gallardo" (the glossary word; "galante" is courtly); "el Profetizado" joins the proper-nouns table beside "el Encarnado".
-Consequences: `scripts/rename_topic.py` for Bretón, one sweep script, glossary row Heartwight, prose-ok rows for river basins, manor houses, the verb recall and the two heartwight books.
-Status: applied.
+Rule: "Outlander" and "outland" are "forastero/a", reserved for them: `reserved.tsv` lists it and lint reports any other use. "foreigner/foreign" is "extranjero"; "outsider" is "de fuera" or "ajeno". The vocative "stranger" is never "extraño" or "forastero": "viajero/a" by default, "caminante" on roads and in the wild, "peregrino/a" near temples and shrines, "desconocido/a" for a wary speaker, "amigo/a" for a warm one, or none; twins with identical English and filters get identical Spanish. The third-person noun stays "un extraño" or "un desconocido".
+
+Why: "extranjero" is a passport word that loses the Dunmer's suspicion; the vocative "extraño" is a dubbing calque whose adjective sense dominates, and no one addresses a person that way.
+
+Rejected: "extranjero" for Outlander. "extraño" as a vocative.
+
+## DEC-0066. Dialogue formulas, creature names in prose, "el Gremio" (2026-09-05)
+
+Rule: Wherever the English recurs: "Start small" is "Empieza con poco"; the Thieves Guild's "Talk around" "Habla por ahí"; "Tone down your act" "Modérate un poco"; "Mephala's skill" "la destreza de Mephala"; "head of House X" "líder de la Casa X"; "well-spoken" "bien hablado"; "join a guild" "unirte a un gremio". Prose names a creature as its record does ("rata de los yermos", "rata de herrumbre"). "el Gremio" standing for one named guild keeps its capital ("los miembros del Gremio"); a guild in general is lower case.
+
+Why: each phrase was split across twins and topics; a creature's record name and a named guild are proper nouns.
+
+Rejected: "Empieza por poco" ("por poco" means almost). "Cálmate" for tone down (calm down). "habilidad" for Mephala's skill (the corpus said destreza 17 to 1). "de buen hablar" (not current). "entrar en un gremio" (peninsular).
 
 ## DEC-0067. The speaker test; English slips are repaired by intent (2026-09-05)
 
@@ -454,22 +412,13 @@ Why: Codex's output needed correcting three times as often as the Opus writer's 
 
 Rejected: Codex as the writer to save Claude tokens, for the reason above.
 
-## DEC-0069. Run 23a (mw-topic-176..200): "Start small", "Talk around", the rats, "el Gremio" (2026-09-05)
+## DEC-0071. The Great House rank ladder (2026-09-06)
 
-Decision: (1) "Start small" is "Empieza con poco" (7 twins): "empieza por poco" collides with the fixed phrase "por poco" (almost). (2) "Talk around" in the Thieves Guild advice is "Habla por ahí;" (7 twins): the collective "la gente" cannot take plural clitics, and the topic word "Habla" keeps its link. (3) "retrace the holy steps of the saints" follows the pilgrim book's "volver sobre los pasos de los Santos" (4 twins); "recorrer" does not collocate with "gestas". (4) The Hlaalu rumor "would much rather have the Caldera charter" is "preferiríamos tener la cédula de Caldera" (batch item plus the two "últimos rumores" twins in Morrowind and Tribunal); "tendría que tener" is "should have". (5) Creature names in prose follow the creature records: glossary rows Waste Rat "rata de los yermos", Rust Rat "rata de herrumbre", Nix-Hound "sabueso de la nada", with their plurals as variants. The predator line's vanilla slip ("the cave rat and the rust rat" as relatives of the cave rat) is repaired in the waste-rat twin under entry DEC-0067, and left as the English has it in the twin that says "the rat". (6) "el Gremio" standing for the named guild keeps its capital, "los miembros del Gremio" included; lower case is for a guild in general. (7) "well-spoken" is "bien hablado" ("de buen hablar" is not current); "join a guild" is "unirte a un gremio" ("entrar en" is peninsular). (8) Boderi Farano's line drops the accidental link to "quería saber" (a topic she alone answers, under a journal filter the apothecary lines never share: speaker test of entry DEC-0067). (9) Open: the Great House rank "Retainer" is "Simpatizante" upstream, which means sympathizer. The reviewer recommends "Servidor" for the faction record and the ~24 prose mentions in one commit; the two prose lines of this run keep "simpatizante" so rank and prose do not split mid-pass. Owner call, listed in STATUS.md.
-Consequences: 27 chunks, 832 items (750 accepted, 60 corrected, 22 disputed); one forced apply (mw-topic-179.000); one sweep (2 records); three glossary rows; two prose-ok rows (Associate as colleague, Hide as verb); nine spell-allow rows.
+Rule: Hlaalu, Redoran and Telvanni share the ladder Secuaz (Hireling), Servidor (Retainer), Juramentado (Oathman), Letrado (Lawman), Vocal (Mouth); prose and rank greetings use the same words, and a Telvanni or Redoran retainer in a book is "servidor". Where the English says kin the Spanish says "parientes"; "simpatizante" renders only sympathizer.
 
-## DEC-0070. Run 23b (mw-topic-201..225): the sanguine items, "dioses-reyes", Mephala's blessing (2026-09-05)
+Why: Letrado is the Castilian word for a lord's law-learned counselor, and the rank is a member versed in House law; Vocal is a voting member of a board. The `retainer.legacy`, `oathman.legacy` and `lawman.legacy` rows hold their own rejections.
 
-Decision: (1) The Tribunal are "dioses-reyes" (glossary row God-King, variants for case and number): the English puts god first, so "reyes-dioses" inverts the compound; 13 out-of-batch records in the Vivec, Templo, Almalexia and Sotha Sil topics swept. (2) "Mephala's skill" is "la destreza de Mephala", and the Threads reward line reads "Mephala te bendecirá con su destreza" (corpus 17 to 1 for destreza over habilidad; the sanguine-topic twins swept). (3) The Threads of the Webspinner lines keep "vuelven a nosotros uno por uno" and "¿Devolverás este Hilo?", the reading shared by all copies; the writer's "¿Vas a devolver...?" also injected "Vas", a topic id (entry DEC-0064). "Shall it be returned to Mephala's dark hands?" keeps the deontic without "haber de" (a pass 5 usage): "¿Hay que devolverlo a las manos negras de Mephala?" (4) Sanguine item lines name the item the English names, in sentence case, with the protected topic phrase intact; five records where the writer pasted a sibling item's name were restored by the verifier. (5) "head of House X" is "líder de la Casa X" everywhere (3 twins aligned with Venim, Gothren and Dagoth Ur); "led the Dunmer out of the Summerset Isles" keeps the place-to-place movement: "sacó a los dunmer de la Isla Summerset, su decadente tierra natal, y los llevó a la tierra prometida de Morrowind" (4 twins). (6) Golden Saints are "hembras" where the English says "females" (creature records, clinical noun; 2 twins); "guar fetcher" stays "pastor de guars" (fetcher is an expletive, not a term; "entrometido de guars" is not Spanish). (7) "wise women" follows the English's lower case (entry DEC-0063); "Fuera de mi vista" for "Get out of my sight"; "alguien nuevo en escena" for "a new face". (8) Two Pauper lines drop the accidental link to "necesidad" under the speaker test of entry DEC-0067(1) (Sul-Matuul alone answers it).
-Consequences: 32 chunks, 884 items (806 accepted, 62 corrected, 16 disputed); one forced apply (mw-topic-208.000); one sweep (dioses-reyes, 13 records; every copy of the Mephala line was in the batch); one glossary row; the Thieves Guild line aligned to "gremio de oficios" (entry DEC-0067); prose-ok rows for three books that say "reyes-dioses" until the book pass and for "puzzle out" as a verb; eight spell-allow rows.
-
-## DEC-0071. The Great House rank ladder: Servidor, Juramentado, Letrado, Archimagíster (2026-09-06)
-
-Context: the open call from entry DEC-0069 ("Retainer" was "Simpatizante", sympathizer) widened into a look at the whole ladder shared by Hlaalu, Redoran and Telvanni. The owner weighed each rank against the flavor of the English.
-Decision: (1) Hireling stays "Secuaz" (rejected: Jornalero, a field hand; Asalariado, flat). (2) Retainer is "Servidor" (rejected: Paniaguado, the exact historical word but a crony in modern ears; Allegado; Protegido). (3) Oathman is "Juramentado", one word for the sworn member (rejected: the calque "Hombre de juramento", gendered and six syllables on a badge). (4) Lawman is "Letrado": the rank is a member versed in House law, not an enforcer, and letrado is the Castilian term for a lord's law-learned counselors (rejected: "Hombre de ley", which means an honest man; "Hombre de leyes", a lawyer's shingle; Alguacil, an enforcer; Legista). (5) Mouth stays "Vocal", a voting member of a board (rejected: Portavoz). (6) The Telvanni Archmagister is "Archimagíster", formed like archimago; it had collided with Redoran's Archmaster "Maestro supremo", which stays, as does the Mages Guild Archmagister "maestro supremo" of the histories (entry DEC-0052). Topic ids "maestro supremo" and "maestro supremo Gothren" renamed through scripts/rename_topic.py; the HT_Archmagister journal name reads "Archimagíster Gothren" in all four plugin trees. (7) The rank greetings and mentions that rendered these ranks with other words are aligned: "Empleado de la Casa X" and "un empleado Hlaalu" to Servidor, "Hombre de Palabra de la Casa X" to Juramentado, "Ley de la Casa X" to Letrado. (8) Where the English says kin, not retainer, the guidebooks say "parientes"; "simpatizante" survives only where the English says sympathizer (Dagoth Ur's plans, Barenziah's cronies); the Direnni retainer in Talmarog's researches and Nerevar's rephrased aside are prose-ok, not ranks.
-Consequences: the three faction records; 119 prose occurrences across 32 files plus 37 rank greetings (logs in tmp/rank-applied.tsv and tmp/rank-greetings.tsv, untracked); one script Choice literal; glossary rows Retainer, Oathman, Lawman and a rewritten Archmagister row; two prose-ok rows; spell-allow Archimagíster.
-Status: applied.
+Rejected: Jornalero (a field hand) and Asalariado (flat) for Hireling. Portavoz for Mouth. Simpatizante for Retainer (it means sympathizer). "vasallos" for retainers.
 
 ## DEC-0072. Rank ladders: one Spanish rank per English rank, "X maestro" (2026-09-06)
 
@@ -887,12 +836,13 @@ Why: both are current Spanish, so a sweep would change text for no gain.
 
 Rejected: unifying the corpus on one of them.
 
-## DEC-0143. Books run 01: the books brief, the Tamrielic months, Caída de la Escarcha (2026-09-09)
+## DEC-0143. The months, Frostfall and the first book rules (2026-09-09)
 
-Context: pass 6 reaches the 579 book units. A books brief (`scratch/20260909-books-brief.md`, supplementing the prose brief) settles the calls the earlier book pass left open, and the first run rewrote the 24 Bloodmoon books at the head of the plan (14 accepted, 9 corrected, 2 disputed; the review is in `scratch/20260904-prose-disputes.md`).
-Decision: (1) The twelve month names are proper names of the Tamrielic calendar and take the capitals the game's own date display uses (the `sMonth*` GameSettings): Lucero del Alba, Aurora del Sol, Primera Semilla, Mano de la Lluvia, Segunda Semilla, Año Medio, Apogeo del Sol, Última Semilla, Fuego del Hogar, Caída de la Escarcha, Ocaso del Sol, Estrella Vespertina. They join proper-nouns.tsv, so the twelve 2920 book names ("2920, Lucero del Alba") and every dateline inside a book follow; pass 4's sentence case had split the corpus about half and half. (2) "Frostfall" is "Caída de la Escarcha": the inherited "Deshielo" is a thaw, the opposite season. The GameSetting, the book name "2920, Caída de la Escarcha" and the nine prose mentions change together. (3) A book addressed to the player never genders the player, as dialogue and the ini strings already do not (entries DEC-0074, DEC-0075(6), DEC-0077(7), DEC-0135(3), DEC-0139(2)): the fur-armor flyer reads "Dices que sabes cazar; ahora demuéstralo" and "¿Serás tú quien lo consiga?"; the sibling flyers follow when they reach a batch. (4) A book name abbreviated to fit the 31-character NAME field ("Caída del Prínc. de las Nieves") is expanded in the title line inside the text, as the dialogue cites it. (5) Twins with identical English get identical Spanish apart from what the English changes: the two revised Thirsk histories, rewritten independently, were unified from one text and the female version derived by gender alone; the restored closing section adds the placeholders and tags the truncated Spanish had lost. (6) Verifier rulings carried into the brief: "magicka" is "magia"; "penoso" for tedious reads as embarrassing, "pesado"; "al uso", "ni de lejos" and "las más de las veces" are peninsular; "Salón del Aguamiel" capitalized for the definite reference to Thirsk's hall; "welcome back" is "bien recibidos", not "bienvenidos de vuelta"; "la Isla Summerset" keeps its article; the incantation "I AM THAT IS AND ALWAYS WAS" is "SOY LO QUE ES Y SIEMPRE FUE" (matching sc_restoration); the stock certificate's legal terms are rendered by sense ("acciones ordinarias", "liberadas", "escritura de constitución", "En fe de lo cual") and its lost witness paragraph restored.
-Consequences: 24 chunks, 22 applied by the script, the two Thirsk histories forced; `tmp/books01-sweep.py` (12 book names, 15 book texts, 1 GameSetting); 12 proper-noun rows; the books brief amended on truncated names and player gender.
-Status: applied.
+Rule: The twelve months are proper names capitalized as the sMonth GameSettings show them (Lucero del Alba ... Estrella Vespertina), in book names and datelines too; Frostfall is "Caída de la Escarcha". A book addressed to the player does not gender the player. A book name cut to fit its name field is written in full in the title line. Books with identical English get identical Spanish, and a gendered variant differs by gender alone. "tedious" is "pesado"; "al uso", "ni de lejos" and "las más de las veces" are peninsular; "welcome back" is "bien recibidos"; "la Isla Summerset" keeps its article.
+
+Why: the game's date display capitalizes the months, and pass 4's sentence case had split the corpus.
+
+Rejected: "Deshielo" for Frostfall (a thaw, the opposite season). "penoso" for tedious (reads as embarrassing). "bienvenidos de vuelta".
 
 ## DEC-0144. Books run 02: Torre Adamantina, Dualidad Hendida, gormanzanas (2026-09-09)
 
@@ -929,13 +879,6 @@ Decision: (1) The fix is wording, never punctuation: no space after the mark, no
 Consequences: 147 records rewritten in 60 files (145 by the script, the two Kogoruhn twins by hand), 10 keep rows in `link-keep.tsv`, `just links` 0; the STATUS deferred item is closed. Open for a later rename pass: the homonym topic ids ("preparado", "lanza", "Habla", "tanto", "matarme", "preguntas") will keep tripping the check and the collision check alike; "listo para partir" for "preparado" is the agents' suggestion.
 Status: applied.
 
-## DEC-0151. The deferred dialogue items: closed, with two topic renames and the N de oro sweep finished (2026-09-09)
-
-Context: with the books deferred in favour of what the player sees most, the STATUS deferred list was worked through. Three Opus agents reviewed the items that needed judgment; the rest were mechanical.
-Decision: (1) CharGenWoman1 reads "Entre más pronto te vayas, más pronto podremos seguir" (DEC-0135), and the one other correlative "Cuanto antes ..., antes ..." (Maar Gan, 5047145472968829961) follows; `variety-lexicon.tsv` gains that correlative only, because bare "cuanto antes" and "cuanto más ..., más ..." are universal Spanish and stay. (2) The cursed captain topics are renamed through `rename_topic.py`: "eterno despertar" -> "desvelo eterno" (English "eternal wakefulness": Thormoor cannot sleep, 31268104452642012994, 3077212374232484619, journal 12062275342203125141; "vigilia eterna" rejected as a wake, "insomnio eterno" as clinical) and "mi único amigo" -> "mi única amiga" (Oddfrid White-Lip, a female skull, 20888149043190219153); 10 records reworded so the new ids link, and the rename also removes two accidental links English never had (Baro Egnatius 304917567221853653, Teris Raledran 3113587232413124358, left as they are). (3) The cell-pairing review's three Bloodmoon prose flags (Mortrag collapse, the Morale refusal, "spirits") and the two journal flags (BM_Missionary title, BM_Falmer100 attribution) were all already fixed by runs 48 and 50; the review ran against ce3a0aef, which predates those commits. Its remaining alcohol notes are stale for the same reason and are not queued. (4) DEC-0060's "N de oro" had not held: 130 numeric "N monedas de oro" / "N piezas de oro" remained in dialogue, journal and Choice strings; swept to "N de oro" (skipping the never-edit lists). Books keep their ~40 for the books pass, where the register may want "monedas".
-Consequences: 1 script line, 1 lexicon row, 2 topic renames with 10 reworded records, 130 gold sums in 58 files; five deferred items closed. Checks all pass.
-Status: applied.
-
 ## DEC-0152. Spell names: faithful first, one word per family (2026-09-10)
 
 Rule: A spell name renders the English sense, with flavor in the wording (coinages per DEC-0031). One English family word takes one Spanish word on every member: Wild "desatado/a", the Assured rung the bare family name, Masterful "magistral", Surpassing "insuperable", Dire "horrendo", Great and Greater "mayor" after the head, Grace "Gracia de X" against Blessing "Bendición", -bloom "Brote de X", Burden "Sobrecarga". Resist names drop the article, as the effect does ("Resistir fuego"); "Resist Corpus Disease" keeps the vanilla "corpus". Race words are adjectives ("Fuerza orca"); a birthsign power follows its birthsign's name. Two vanilla data bugs stay apart from their twins: "hand of azura" keeps "Mano de Azura", and the sureflight "Surpassing Sunlight" is "Tiro firme insuperable". Leading articles ("El beso de Vivec") are house style.
@@ -943,13 +886,6 @@ Rule: A spell name renders the English sense, with flavor in the wording (coinag
 Why: the upstream split each family into several shapes.
 
 Rejected: a real-world diagnosis for a game disease ("Malaria", "Fiebres").
-
-## DEC-0153. The remaining deferred items close in pass 7: wolfgiver pair, homonym topics, Blue Fin casing, book gold sums (2026-09-10)
-
-Context: STATUS carried five deferred items from entries DEC-0060, DEC-0133, DEC-0150 and DEC-0151, all naming work.
-Decision: (1) The Bloodmoon pair follows entry DEC-0133(2): the dagger is "Daga de plata dador del lobo" (the preposition dropped under entry DEC-0025, 32 characters otherwise) and the scroll "Pergamino del fin del lobo", with the witch's note and the cure journal reworded to match; "quitalobos" was rejected as too close to Matalobos. (2) Homonym topic ids, researched by resolving each topic's responders to the actual NPCs: "preparado" becomes "listo para partir" (Gidar Verothan's escort, two greetings reworded), "tanto" becomes "tanto akaviriano" (the seven "espadas cortas" twins name it; the weapon lists keep the bare word and reach the topic through Garothmuk's chain), "Habla" becomes "habla conmigo" (three Urshilaku greetings; the old id hijacked "habla con Sul-Matuul" in the prophecy lines). Multi-word ids are lower case like their siblings. "preguntas", "lanza" and "matarme" are kept under entry DEC-0064(3): they link their own concept, and the handful of verb hits went to `topic-collisions-ok.tsv`; four link-keep rows retired. (3) "Viejo aleta azul" everywhere, topic id included (entry DEC-0133(7)). (4) Book gold sums follow entry DEC-0060 where the English says bare "gold" (the two Bloodmoon armor price lists and the pilgrim's path, 41 sums); "3645 gold pieces" in the Valvius note keeps "piezas de oro". (5) Bloodmoon cell 0098 "Solstheim, Cave of Hidden Music" is an empty interior (no references, grid 0,0) that the English master does not have, left behind when the upstream renamed the cell; nothing references it, so its file is to be deleted.
-Consequences: 2 item names, 3 prose lines, 3 topic renames with 12 grant lines, 4 casing lines and one topic rename, 41 book sums, 4 topic-collisions-ok rows, link-keep down to 6 rows.
-Status: applied except the cell file, which the owner removes.
 
 ## DEC-0154. Creature names: sense from the corpus, ladders from the spells (2026-09-10)
 
@@ -960,12 +896,13 @@ Why: the upstream read words in the wrong sense, made the guardian the ancestor'
 Rejected: "Gran fantasma del ancestro" (breaks the family and the ladder).
 Rejected: "plagado" (not an adjective in this corpus).
 
-## DEC-0155. Pass 7 NPC epithets, bynames and labels: 392 records reviewed, 120 renamed by family (2026-09-10)
-Context: the 392 Npc records whose Spanish name differs from the English (the other 2649 carry their proper name unchanged) were read in three Opus slices against `scratch/20260910-npcs-brief.md`, the creature brief (entry DEC-0154) adapted to four kinds of row: personal name plus epithet or title, Nord and Skaal bynames, Argonian descriptive names, and generic labels. The sentence-case pass (entries DEC-0026 and DEC-0030) had skipped Npc records on the premise that they were all proper names, so every generic label still carried the upstream's Title Case ("Aventurero Muerto", "Guardia de Élite", "Profeta Soñadora"); several bynames were split into the wrong words ("Crin-Bien Vendido" for Sold Fine-Hair, where Sold is the given name), several epithets had the wrong sense ("el Sello" for the Seal, "el Grajo" for the Crow, "el Candil" for the Candle, "Aliento-Veloz" for Fly-Breath), and the Black Dart gang was calqued in English order ("Dardo Negro Adren").
-Decision, by rule: (1) Generic labels take sentence case like every other name: the Dead X set (Aventurero muerto, Héroe muerto, Ordenanza de élite muerto, Contrabandista muerto, Brujo muerto, Soñador muerto, Caballero recién muerto), the Dreamer set (Guardia soñador, Profeta soñadora, Trabajador soñador), the Guard set (Guardia de élite, Guardia del duque, Guardia ordenanza, Guardia de honor skaal, Capitán de la guardia for Guard Captain, which read as a guard named Captain), Cazador skaal, Rastreador skaal, Arquero imperial, Inocente imperial / nórdica (head noun first), Aprendiz de nigromante, Bruja del hielo / del viento, Contrabandista sospechoso, Capitán de barco, Gran inquisidor, and "El tipo súper probador de Todd". Skaal lowercases with the peoples (entry DEC-0030; the prose says "los skaal" 141 times). (2) Sense: Ranmir la Foca, Hrargal el Cuervo, Hakar la Vela, Raflod el Fanfarrón (braggart), Hrondar el Montañés, Itar el Amable, Gudling el Bribón, Hreirek la Enjuta, Forstaag el Sofocado (to swelter is to suffer heat), Hylf el Hostigador (a Fighters Guild barbarian, the harassing sense), Nelix Aliento-de-Mosca (his script is Sound_Flies), Fanar Barba-Partida, Godrod Calzas-Peludas (breeks are breeches, as in Ragnar Calzas Peludas), Hisin Consejo-Profundo (raed is counsel), Horstar Rompe-Hogares, Onmi Boca-Dura, Grerid Mujer-del-Hacha, Skjoldr Corre-con-Lobos, Sold Cabello-Hermoso, Bathmar Laúd-Osado (a lute; "toca su laúd" in his dialogue), Hlormar Borracho-de-Vino (both halves of the byname), Tern-Feather -> Pluma-de-Charrán (a tern is a seabird), Cola-de-Caracol, Peakstar -> Estrella de la Cumbre (topic renamed), Used Clutter Salesman -> Vendedor de trastos usados ("Vendedor Confuso" said confused), Rogue Necromancer -> Nigromante renegado, Wandering Idiot -> Idiota vagabundo (the head noun stays the head, as in its siblings), Gibbering Lunatic -> Lunático farfullante (an adjective, like its siblings), Big Head -> Cabezón (the Argonian madman of the Sheogorath quest). (3) Word order: a gang byname or nickname follows the name (Adren Dardo Negro, Arantamo Piernas-Locas, Granius el Nevado); a personal epithet keeps its capitals and takes the article ("Bronrod el Rugiente", not "El Rugiente"). (4) Families: Sharpshooter is one word, francotirador, for the three houses (Guardia francotirador Hlaalu / Redoran, Francotirador Telvanni); "Tirador de 1ª" was a marksmanship grade with a trailing space. Egg Miner is Minero de huevos (the prose already says so, and bare Minero collided with the four "Miner X" personal names), and the dead ones follow. Fryse Hag is Arpía glacial, the word the prose already uses (Bloodmoon Greeting 1); bruja stays Witch's word. Ulfgar the Unending is Ulfgar el Eterno so that "Fantasma de Ulfgar el Eterno" keeps its preposition within 31 characters. The Dark Brotherhood Punisher rank drops the article to fit ("Castigador de Hermandad Oscura") rather than abbreviate. (5) Proper names restored: Broder Garil (Broder is a Dunmer given name, not Brother), Mebestian Ence (the English record says Mebestian and its 13 dialogue and sign lines say Mebestien; the record name wins and the Spanish says Mebestian throughout, including the Activator sign and the Spanish cell name), Herd (the bandit named in three dialogue lines, which upstream rendered as "Grey"), Star (a placed Nord spellsword, not a dev record), and the -Lei Argonians lose the accent that turned them into the verb leí (entry DEC-0012). "Solo-Él-Permanece-Allí" drops the accent the journals already dropped. (6) Gender follows the record flag: Kili la Larga, Olfeigr la Bella, Vagabunda loca (both Insane Wanderers), Jefa de contrabandistas, Trabajadora de Thirsk (one of three); Fjori is male in the data and keeps "el Recio". (7) The viciously clawed dead smuggler keeps "Contrabandista muerto": a distinct label ("Contrabandista desgarrado") was tried, but name fields cannot carry term exceptions and the Dead Smuggler forms are frozen behind the legacy ledger. (8) The Good Beast (creature BM_bear_be_UNIQUE) takes the epithet capitals the journal already uses, "La Buena Bestia", closing the deferred casing item. (9) Kept with flags: 'Diez-Lenguas' Weerhat (alias before the surname is Spanish too), Helende la Grande, Se-Asolea, Lagarto-en-la-Sombra-del-Árbol (eslizón is the precise skink but the name has 25 prose quotes), Viento-en-su-Pelo, Lengua-de-Sapo, Gacha-Simple (Mush-Mere is unresolvable), Bolsillo-Grande, Gran-Corazón, Oculta Sus Ojos / Oculta-Su-Pie (whether "su" is a linker is open), "marcador de diálogo" (an unplaced developer record; entry DEC-0012 would say English).
-Rejected: "Herm. Oscura" (abbreviation), "tirador certero" and "tirador de élite" (a grade, and the second shadows Guardia de élite), "Rebaño" for Herd (he is a person), "Cabeza Grande", "Toma-el-Sol", "el Imperecedero" (pushes the ghost twin to 32 characters).
-Consequences: 120 Npc names, 1 Creature name, 65 prose and name sweeps, 1 topic rename (Estrella Cúspide -> Estrella de la Cumbre), 85 `.npc` terms (the gendered Dead sets stay on their legacy terms, which already carry both forms; Star and Duke's Guard get no term, being common words elsewhere); `docs/evidence/A256/20260911-pass7/apply_names.py` learned to skip name sweeps on twins and on records it already renamed, to skip lines that already carry the new form, and to honour a per-row "sweep": false (Star, whose old name Astro is also Sheogorath's Mad Star).
-Status: applied.
+## DEC-0155. NPC labels, bynames and epithets (2026-09-10)
+
+Rule: A generic NPC label is sentence case with the head noun first, and its gender follows the record's female flag ("Profeta soñadora", "Jefa de contrabandistas", "Inocente nórdica"). A Nord, Skaal or Argonian byname is translated by sense, hyphenated where the English hyphenates, each content word capitalized ("Nelix Aliento-de-Mosca", "Sold Cabello-Hermoso"). A gang byname or nickname follows the personal name ("Adren Dardo Negro"); a personal epithet keeps its capitals and takes a lower-case article ("Bronrod el Rugiente"). A given name that upstream misread or misspelt goes back to the English record's ("Broder Garil", "Mebestian Ence"). Each label is a `.npc` term, which holds its reason.
+
+Why: the sentence-case pass had skipped Npc records, and upstream split bynames into the wrong words, read epithets in the wrong sense and kept English word order.
+
+Rejected: English word order ("Dardo Negro Adren"). A capital article ("Bronrod El Rugiente"). Abbreviating to fit ("Herm. Oscura").
 
 ## DEC-0156. Item names: sense from the record, families from the spells (2026-09-10)
 
@@ -1010,11 +947,11 @@ Rejected: name exceptions for common words (the store forbids them).
 
 ## DEC-0162. Cells 0098 and 0917 are deletion records, not orphans; nothing to remove (2026-09-10)
 
-Context: entry DEC-0153(5) called `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json` an empty interior the English master lacks, and STATUS carried `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` as an English-named duplicate of the Pelagiad trader cell; both waited for the owner's `git rm`. Before deleting, the two were read against `tmp/en/*.json` and the rest of `src/*/*_Cell/`.
+Context: a deferred pass 7 item called `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json` an empty interior the English master lacks, and STATUS carried `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` as an English-named duplicate of the Pelagiad trader cell; both waited for the owner's `git rm`. Before deleting, the two were read against `tmp/en/*.json` and the rest of `src/*/*_Cell/`.
 
 Finding: both records carry the record-level `DELETED` flag with the English master's cell name. That is how the plugin retires a master interior so its Spanish-named twin replaces it: 1196 of the English-named cell files under `src/` are such deletion records (1147 also list the master's references as deleted, 49 list none), against 92 English-named cells that still carry content and 17 empty ones without the flag. The English master has both cells: "Solstheim, Cave of Hidden Music" with 239 references, twin `0191_Solstheim_Cueva_de_la_Música_Escondida.json`; "Pelagiad, Mebestien Ence: Trader" with 215 references, twin `1788_Pelagiad_Mebestian_Ence_Mercader.json`, whose 215 references 0917 lists as deleted. Removing either file would bring the English cell back into the game beside the Spanish one.
 
-Decision: both files stay; entry DEC-0153(5) and the STATUS item are withdrawn. A cell file named after an English master cell is presumed to be a deletion record until its flags say otherwise; the 92 English-named cells with content and the 17 empty ones without the flag are the ones worth a look, in the cell-name pass if one comes.
+Decision: both files stay; the deferred item and the STATUS item are withdrawn. A cell file named after an English master cell is presumed to be a deletion record until its flags say otherwise; the 92 English-named cells with content and the 17 empty ones without the flag are the ones worth a look, in the cell-name pass if one comes.
 
 Consequences: no file change; two deferred items removed from STATUS.
 
@@ -1085,15 +1022,13 @@ Rejected: rewording while recasing ("Fuerza de voluntad", "Editar nota" for the 
 
 Consequences: 318 strings (314 Morrowind, 4 Bloodmoon); 13 prose quotations that pass 4 had left in Title Case fixed (6 skill descriptions, 6 book lines, 1 class description); the exception table's policy row flipped to convert; `tests/test_gmst_case.py` (17 tests, 406 in all); a second dry run reports 0; lint name rows 0, checks green.
 
-## DEC-0185. Topic-id cleanup: casing, accents, the spear, Reavers "Asoladores", Skaalara kept (2026-09-11)
+## DEC-0185. Topic ids take sentence case (2026-09-11)
 
-Context: entries DEC-0173 and DEC-0184 left a cluster of topic-id items in STATUS: five ids that quote a label in Title Case, two ids without accents, the spear topic that did not match its weapon, the Bloodmoon `Reavers` topic on its English id, and the Spanish-only `Tumbas de Skaalara`.
+Rule: A topic id takes sentence case and follows the English id's own first capital ("pociones de restaurar salud", "Intervención divina", "Último enano vivo"); an id that names an item takes the item's name ("Lanza de la amarga piedad"). Every rename, case-only included, goes through `tools/edit/rename_topic.py`.
 
-Decision: (1) Topic ids take sentence case and follow the English id's own first capital: `pociones de restaurar salud`, `poción de curar enfermedad común`, `pergaminos de intervención divina`, `Intervención divina`, `Armadura ligera sanguínea`, `luchar contra mí`, `Último enano vivo`; `Lanza de la Piedad Amarga` becomes `Lanza de la amarga piedad`, the weapon's name. (2) Reavers, the Bloodmoon out-islander faction, is "Asoladores" (owner's word: less literal than the corpus's "asaltantes", and it keeps the menace); the six `bm_reaver_*` NPCs are "Asolador"; the gloss line says the word means 'saqueadores'. The vampire clan rank Reaver stays "Segador", a different sense, recorded as a qualified alternative on `reaver.npc`; the generic "old sea reaver" lines keep their pirate wording. The English `Reavers` topic is erased by a one-record DELETED Dialogue file (entry DEC-0180). (3) `Tumbas de Skaalara` stays as a Spanish-only topic with a registry note. (4) The `Hands` item was already closed by run C03 (`las Manos`).
+Why: ids that quoted a label in Title Case, or lacked accents, split from the prose that links them.
 
-Rejected: "Asaltantes" for Reavers (literal, already the raider word, and the gloss became its own topic id); recasing the topic ids by hand (every rename goes through `rename_topic.py`).
-
-Consequences: 9 renames through `scripts/rename_topic.py`, 9 registry rows, 3 AddTopic call sites, 21 dialogue lines recased or reworded plus the gloss line; `topic-graph-keep.tsv` loses the `Last Living Dwarf` row and `topic-collisions-ok.tsv` the two `lanza` rows, the Reavers row re-keyed; new term `reaver.npc`; topic-graph 0/0, topics 0 problems, dupes 0/0/0, coverage 0/0/0, 406 tests.
+Rejected: recasing topic ids by hand.
 
 ## DEC-0186. Small wording cleanup: willpower, major and minor skills, wise women, the cilicio, two mistranslations, Sermon 13 (2026-09-11)
 
@@ -1215,60 +1150,21 @@ row); `scratch/20260904-book-disputes.md` and
 
 Status: applied (brief and STATUS); the record fixes land with their runs.
 
-## DEC-0189. "killing" is not "asesinato": matar and dar muerte for the neutral verbs, asesinato for murder (2026-09-11)
+## DEC-0189. "kill" is matar; asesinato is for murder (2026-09-11)
 
-Context: Run 21 deferred a note that the Redoran, Hlaalu and Temple lines
-about law and honor rendered plain English "killing" as `asesinato`. A sweep
-of `tmp/aligned.tsv` found the conflation was general: 224 rows said
-`asesin*` where the English said no "murder", and 34 said `matar` where the
-English said "murder". The English is careful about the difference, and the
-game's law turns on it: the player kills Bolvyn Venim in a legal duel, the
-Morag Tong kills under a writ for honorable execution, the Redoran rules
-forbid murdering a kinsman but not fighting one, and a Redoran councilor says
-"I do not care if it was a fair fight or foul" in the same breath as
-"You have killed".
+Rule: "murder" and "assassin*" are asesinato, asesinar, asesino. A plain "kill", "slay" or "slain" is "matar" in the plain register, "dar muerte" in the formal one (councilors, priests, writ journals), and "murió" or "muerto a manos de" where the English is passive. A Morag Tong writ killing is an execution, never asesinato. Where the deed is plainly a criminal murder (the Vivec seven victims, the Black Dart Gang, Nerevar, Sotha Sil, Llethan) asesinato stays, and "asesino" renders "killer" when the speaker condemns the killing.
 
-Decision: "Murder" and "assassin*" are `asesinato` / `asesinar` /
-`asesino`. Plain "kill", "killed", "slay", "slain" is `matar` in the plain
-register, `dar muerte` in the formal one (councilors, priests, the writ
-journals), and `murió` / `muerto a manos de` where the English is passive and
-the agent is incidental. A Morag Tong writ killing is an execution, never an
-`asesinato`. Where the English word is "kill" but the narrated deed is plainly
-a criminal murder -- the Vivec seven-victims quest, the Black Dart Gang, the
-murder of Nerevar, Almalexia's killing of Sotha Sil, Llethan's death --
-`asesinato` stays: the register, not the dictionary, decides. Agent nouns are
-an exception in the other direction: Spanish has no neutral counterpart to
-"killer", so `asesino` renders it wherever the speaker is condemning the
-killing. 92 strings rewritten, 153 fields across 68 files.
+Why: the English keeps kill and murder apart, and the game's law turns on it: a legal duel, an honorable writ, the Redoran rule against murdering kin.
 
-Rejected: (1) Rendering every "kill" as `matar` mechanically: it would
-have flattened the Vivec murder mystery and the Nerevar betrayal in the other
-direction, and Spanish `matar` in "vengar su muerte" is weaker than what those
-lines carry. (2) Renaming the topic ids that encode the old reading
-(`Drerel fue asesinado`, `asesinado por los de tu clase`, `alguien
-asesinado`): a topic rename rewrites every line that links it and is a
-separate piece of work; the ids stay verbatim and the lines that carry them
-stay in class (a). (3) Renaming the 12 `-slayer` weapon names in this run
-(a naming-pass item, now in STATUS deferred).
+Rejected: "matar" for every "kill" (flattens the murder plots). Renaming the topic ids "Drerel fue asesinado", "asesinado por los de tu clase" and "alguien asesinado": they stay, and the lines that link them keep the word.
 
-Consequences: `matar` / `dar muerte` / `morir` is the default for the
-English's neutral verbs; a reviewer who sees `asesinato` for a plain "kill"
-should read the surrounding English before accepting it. The Morag Tong writ
-journals now read "Le di muerte a X conforme al mandato de ejecución
-honorable", first person like the rest of the entry. The three topic ids above
-remain the one place the tree still says `asesinado` for `killed`.
+## DEC-0192. Dunmeris words stay verbatim; in-world words take no markers (2026-09-11)
 
-Status: applied.
+Rule: Dunmeris vocabulary such as "n'wah" and "s'wit" stays verbatim, lower case mid-sentence. In-world vocabulary carries no italics, asterisks or quotes. The slur "fetcher" is `fetcher.slur`, "recadero".
 
-## DEC-0192. "fetcher" is "recadero", "s'wit" stays "s'wit": the Dunmer slurs settled (2026-09-11)
+Why: an untranslated in-world word reads as exotic, not as a gap. Nothing in the pipeline renders italics; asterisks show in the UI, and the voice synthesis speaks them.
 
-Context: "fetcher" is the Morrowind slur for a lackey, someone who fetches for their betters. The Spanish rendered it "entrometido" (a meddler, the wrong insult) in 29 records and as five other words elsewhere ("desgraciados", "bastardos", "bastardo barato", "idiota", "estúpido"). "s'wit" (Dunmeris for fool) was rendered five ways across 8 records ("S'wit", "villano", "inútil", "botarate", and dropped from both Dunmer "This is the end of you, s'wit" attack lines). "n'wah" was already verbatim in all 86 records. The owner raised the fetcher sense while reviewing the Argonian hit barks.
-
-Decision: (1) "fetcher" is "recadero" (recadera, recaderos, recaderas) wherever it is a noun or a bark: an ordinary job word hurled as an insult, the way the English works, keeping the fetch-and-carry sense. 36 records swept, sentences re-read so the new word sits naturally ("ese recadero tacaño", "¡Estúpido recadero!"); where the current line had dropped the insult it is restored. "guar fetcher" stays "pastor de guars" (entry 508 point 6; term exception). (2) "s'wit" is kept verbatim, lower-case mid-sentence: it is Dunmeris vocabulary, not English, so like n'wah it reads as exotic, not untranslated. 7 records; the attack twins get their vocative back ("Este es tu fin, s'wit."). (3) In-world vocabulary carries no marker: no italics (nothing in the pipeline renders them), no asterisks (they would show in the UI and be spoken by the voice synthesis), no quotes. Terms `fetcher.slur` and `swit.slur`.
-
-Rejected: "lacayo" (correct but a stock insult with no charm); "mandadero" (Mexican regionalism); "recadero" was kept although a Mexican reader may not know it, since the alternatives are regional too and the word is transparent in context; keeping "fetcher" untranslated (an English word would read as a translation gap, unlike n'wah); "entrometido" (meddler is a different insult).
-
-Consequences: 43 records changed in 21 files (dialogue, one book, one Tribunal idle); 18 voiced clips need regenerating (Atk_DM005, DF005, DM003, DF003, RF004, WM002, WF002; Hlo_DM027, DF027; Hit_KF003, KM003, IF003, OM009, OF003, HF003, BM003, AF003; tIdl_DF013), tracked by `just voice-stale`.
+Rejected: translating "s'wit" (it scattered into five Spanish insults). Marking in-world words with italics, asterisks or quotes.
 
 ## DEC-0194. Voice lines, mechanical pass: barks are sounds, onomatopoeia is Spanish, punctuation and accents settled (2026-09-11)
 
@@ -1330,15 +1226,13 @@ Rejected: teaching `coverage.py` that a record identical to its last master need
 
 Consequences: 5 files, 43 records removed, no shadowed copy with differing text remains in the three plugins, `check_esm_reverts.py` 0, all gates 0, 421 tests. STATUS run E04. This closes the seven-step format review: 1 (entry DEC-0200), 2 (202), 3 (203), 4 (180), 6 (this entry), 7 (TOOL-0201) done; 5 deferred here.
 
-## DEC-0205. The last master is the source on the text side too: DetectAnimal, the Dwemer sound props, LorkhanHeart (2026-09-11)
+## DEC-0205. The last master is the source on the text side too (2026-09-11)
 
-Context: entry DEC-0200 rebased the data fields of 112 records onto their last expansion shape and left three text-side divergences to judge. `DetectAnimal`'s description translated Morrowind.esm's wrong list (humanoids, plants, vampires) that Bloodmoon.esm cut to "all classes of monsters". Six Dwemer machinery activators (`furn_dwrv_*`, `a_light_dw_neon`) kept "Extraño aparato de vapor" and the like although Tribunal.esm blanks their names: they are script props that only carry `Sound_Machinery`, `Sound_Steam` or `TelVosTeleport1`, and an unnamed activator shows no tooltip or crosshair highlight, which is what Bethesda wanted once the same props filled Bamz-Amschend. `LorkhanHeart` had lost the three `if ( CellChanged == 0 )` guards every master wraps around `PlayLoopSound3D`, since the initial import; without them the heart's loop can restart on the frame the player enters the chamber. The two loading messages Bloodmoon collapses to "Loading Area" are not read by OpenMW at all and stay "Cargando interior/exterior".
+Rule: When a later master rewrites a text we translated, the rewrite is the source; when it blanks a name, our name is blank too. Exception: the two loading messages Bloodmoon collapses to "Loading Area" keep "Cargando interior" and "Cargando exterior", since OpenMW never reads them.
 
-Decision: the description translates the Bloodmoon sentence; the six names are blank; the script is the Bloodmoon text with the five Say lines and "Cámara de Akulakhan" ported into it, bytecode untouched. Rule for the future: when a master rewrites a text we translated, the rewrite is the source; when a master blanks a name, ours is blank.
+Why: a player with the expansions sees only the last master's text, so an older text translates something no player sees. An unnamed activator shows no tooltip, as Bethesda wanted for its script props.
 
-Rejected: keeping the fuller DetectAnimal text (it describes the effect wrongly); keeping the six tooltips as a courtesy (vanilla with the expansions has none, and no player with Tribunal can see ours).
-
-Consequences: 3 files, 8 fields; `check_esm_reverts.py` 0, all gates 0, 421 tests. STATUS run E05.
+Rejected: keeping a fuller older text that describes an effect wrongly (DetectAnimal). Keeping a blanked name as a courtesy tooltip.
 
 ## DEC-0206. Prefix links: five topic ids renamed, two verbs reworded, five content words accepted (2026-09-11)
 
@@ -1360,15 +1254,13 @@ Rejected: reverting all 69 to vanilla (most are real fixes); keeping the twin fo
 
 Consequences: 4 files, 5 records; 14 -> 9 differences, all listed as kept in the review; gates 0, 426 tests. STATUS run E07.
 
-## DEC-0209. "-slayer" is a weapon shape, "honors" is honrar, the Heartwight rows close (2026-09-11)
+## DEC-0209. "honor" is honrar; glorificar only for glorify (2026-09-11)
 
-Context: the 12 `iron|silver|steel flameslayer|shardslayer|sparkslayer|viperslayer` weapons were "Asesina de ...", the kill/murder conflation of entry DEC-0188 carried into names. In the enchanted iron/silver/steel family the suffix names the weapon shape (Flamesword, Flameblade, Flamecleaver, Flameskewer, Flamemauler, Flameslayer), and every other member already reads "<weapon noun> de <material> <element>". The slayers are two-handed long blades and claymore is "Mandoble" (entry DEC-0016). Separately, 13 Book and Dialogue lines rendered English "honor(s)" with `glorificar`, which is to render glory to a god and inverts the sixth trial ("He honors blood of the tribe unmourned": the Incarnate pays a debt, the tribe is not glorified). And two `prose-ok.tsv` rows held Heartwight open "until the book pass" on records the pass never reaches.
+Rule: Where the English says honor, honors or honored, the Spanish says honrar. "glorificar" renders only glorify, exalt or glory. "unmourned" is "no llorada".
 
-Decision: (1) The slayers are "Mandoble de <material> abrasador / de esquirlas / de rayos" and "Mandoble de víbora de <material>"; term `slayer-weapon-suffix.weapon`. In the same family the silver viper weapons take the "de víbora" word order the iron and steel ones already had, `iron shardcleaver` becomes Partidora like every other cleaver, and `iron flamemauler` Almaina like every other mauler. `silver shardskewer` keeps its vanilla-typo English name. (2) Where the English says honor/honors/honored the Spanish says honrar; `glorificar` stays only for glorify/exalt/glory. "Unmourned" is "no llorada". `bk_fellowshiptemple`'s "bring luster to the Temple" is "dar lustre al Templo". (3) `bk_vivecs_plan` takes "cualquier espectro del Corazón que sobreviva" by hand, its `variety-keep.txt` row untouched; `bk_dagoth_urs_plans` names heartwights twice as a noun, so "seres del corazón" becomes "espectros del Corazón". Both prose-ok rows go.
+Why: glorificar is to give glory to a god. In "He honors blood of the tribe unmourned" it inverts the sixth trial: the Incarnate pays a debt; the tribe is not glorified.
 
-Rejected: a Matalobos-style coinage (Mataserpientes, Matachispas); Viperslayer is a poison-enchanted blade, not a snake killer. Keeping `glorifica` for consistency with the one dialogue line that was itself deferred to this decision. Pulling `bk_vivecs_plan` off the keep list so a books run reaches it, which would hand Vivec's voice to a full rewrite for one phrase.
-
-Consequences: 18 Weapon names, 9 Book records, 1 DialogueInfo (13 honors changed, 8 glorify kept), 1 term, 2 prose-ok rows; no prose quoted the old names; gates 0. STATUS run W01.
+Rejected: keeping "glorificar" for honor in a line to match its neighbours.
 
 ## DEC-0214. A prose divergence from a term closes one way (2026-09-11)
 
@@ -1462,15 +1354,13 @@ Rejected: "Enardecer" (too close to Frenzy's "Enfurecer"); keeping "Tranquilizar
 
 Consequences: 2 GMSTs, 3 spells, 7 lines. STATUS run RUN-A37.
 
-## DEC-0224. Rogue Telvanni are "Telvanni renegados"; the Archcanon is "el canónigo supremo" (2026-09-23)
+## DEC-0224. Rogue Telvanni are "Telvanni renegados"; a topic takes its prose's settled form (2026-09-23)
 
-Context: review R3 found "pícaros Telvanni" in about 25 lines and a topic; every English use means the chartless settlements, and "pícaro" reads as a trickster or the Rogue class (the precedent is `rogue-necromancer.npc`, "Nigromante renegado"). Review R4 found Tribunal's "señor Archcanon" untranslated in 17 lines and a cell, while Morrowind says "canónigo supremo" more than 60 times.
+Rule: "Rogue Telvanni", the chartless settlements, is "Telvanni renegados" in topic and prose; a real rogue ("the most subtle rogue") stays "pícaro". A topic that reached its prose only under a different name takes the prose's settled form, renamed through `tools/edit/rename_topic.py`.
 
-Decision: (1) "Rogue Telvanni" is "Telvanni renegados", topic and prose; the real rogue sense ("the most subtle rogue") keeps "pícaro". (2) The Archcanon is "el canónigo supremo", lower case in prose, with no "señor"; his office cell is "Templo de Mournhold: Oficina del canónigo supremo" (entry DEC-0072: no English word survives in a title). (3) Topics that reached their prose only through a different name take the prose's settled form: "bit of misinformation" is "información errónea" (it meant a lack of information), the disease topics are "Articulación pétrea" and "Sorbeseso" (entry DEC-0158), "San Llothis" (a typo), "El fuego y la fe" (entry DEC-0157), "Mina de Dissapla" and "Mina de Elith-Pal" (their cells, entry DEC-0014), "Tribu no llorada" (entry DEC-0209).
+Why: "pícaro" reads as a trickster or the Rogue class; "renegado" is the project's word for that sense of rogue ("Nigromante renegado").
 
-Rejected: "pícaros Telvanni"; "señor canónigo supremo" (Saryoni is never "señor").
-
-Consequences: 8 topic renames, 1 cell, about 90 lines; 17 topic-graph-keep rows retired as the links returned. STATUS runs RUN-A43, RUN-A44, RUN-A45, RUN-A46, RUN-A47, RUN-A48, RUN-A49, RUN-A50.
+Rejected: "pícaros Telvanni".
 
 ## DEC-0225. Potion names within 31 characters (2026-09-23)
 
@@ -1492,15 +1382,13 @@ Rejected: "Cuarteles Generales", a false friend.
 
 Consequences: Tel Naga 1 cell, 3 filters, 2 lines (STATUS run RUN-A54); Fort Frostmoth in a later run.
 
-## DEC-0233. Every arch- title takes "archi-": archicanónigo, archimaestro, arcipreste, archiordenanza (2026-09-23)
+## DEC-0233. Every arch- title takes "archi-" (2026-09-23)
 
-Context: entry DEC-0072 used "archi-" where Spanish has the word (Archimago, Archimagíster) and "supremo" where it does not, so the Redoran Archmaster stayed "Maestro supremo"; entry DEC-0224 settled the Archcanon as "el canónigo supremo". One English family, arch-, had two Spanish shapes: the Archcanon "canónigo supremo" (about 110 places, a cell and a topic), the Archmaster "maestro supremo" (23), the Archordinator "ordenanza supremo", the archpriest "sumo sacerdote" or "sacerdote supremo". Owner, Q8 of 2026-09-23.
+Rule: An English "arch-" title takes "archi-", keeping Spanish's historical fused forms: archicanónigo, archimaestro (the Redoran rank "Archimaestro"), archiordenanza, arcipreste, arzobispo, archimago, Archimagíster (plural "archimagísteres"). They are lower case in running prose ("el archicanónigo Saryoni") and take no "señor". "supremo" renders only an English supreme, chief or High ("dios supremo", "gran consejero supremo" for Lord High Councilor). "Buoyant Armiger" keeps the corpus form "Boyantes Armiger".
 
-Decision: (1) Every English "arch-" title takes "archi-"; Spanish's historical fused forms stay where they exist. Archcanon is "archicanónigo" (plural "archicanónigos"); Archmaster is "archimaestro", with "Archimaestro" as the Redoran rank name; Archordinator is "archiordenanza"; archpriest is "arcipreste"; Archbishop "arzobispo", Archmage "archimago" and Archmagister "Archimagíster" (plural "archimagísteres") stay. (2) Titles are lower case in running prose ("el archicanónigo Saryoni", "del archimaestro"), capitalized only at a sentence or line start or on a faction badge that follows its file's convention; no "señor" (entry DEC-0224). (3) "supremo" renders only an English "supreme", "chief" or "High" (dios supremo, consejo supremo, "gran consejero supremo" for Lord High Councilor), never an arch- title. (4) The office cell is "Templo de Mournhold: Oficina del archicanónigo" and the topic "meet the archcanon" is "reunirte con el archicanónigo", both through their rename scripts. This refines entry DEC-0072 and replaces entry DEC-0224(2)'s "canónigo supremo". (5) "Buoyant Armiger" keeps the corpus form "Boyantes Armiger" (66 uses against 2).
+Why: one English family had two Spanish shapes; keeping the family together counts for more than the upstream's familiar wording.
 
-Rejected: "supremo" for arch-: an adjective of degree that reads "most exalted"; the upstream text's familiarity counts for less than keeping the English family together. The hybrid keeping "maestro supremo" for the Redoran Archmaster alone. "arzo-" coinages ("arzocanónigo"): a fossil form that survives only in arzobispo and is not productive.
-
-Consequences: Archcanon 93 fields / 110 occurrences (4 variety-keep books by hand), 1 cell (1 path grid, 3 doors), 1 topic rename; Archmaster 21 records / 23 occurrences, including the Redoran rank name and the terms exception on 313688206680526677; archpriest 10 occurrences in 5 books; Archordinator 1; the Mages Guild "seis maestros supremos" missed by entry DEC-0072 is "archimagísteres". Spell-allow gains archicanónigo(s), archimaestro, archiordenanza, archimagísteres. 13 split files whose names outlived their cell or topic renames are renamed with git mv (built plugins byte-identical). STATUS runs RUN-A66, RUN-A67, RUN-A68, RUN-A69, RUN-A70.
+Rejected: "supremo" for arch-: an adjective of degree that reads "most exalted". "maestro supremo" for the Redoran Archmaster alone. "arzo-" coinages ("arzocanónigo"): a fossil that survives only in arzobispo.
 
 ## DEC-0235. Stray Mara and guar links: reword only where the line paints (2026-09-23)
 
@@ -1536,9 +1424,9 @@ Consequences: 1 topic, 8 lines reworded (two twin groups), 3 stale keep rows del
 
 Context: a dialogue cell filter matches any cell whose name starts with it, case-insensitively (`apps/openmw/mwdialogue/filter.cpp:196-203`, `ciStartsWith`, openmw f4bec414), and GetPCCell does the same (`apps/openmw/mwscript/cellextensions.cpp:175`, `ciCompareLen` over the literal's length). Entry DEC-0236 gave the Vivec canton interiors the shape "Vivec, <Cantón>, <Lugar>" and left the same bug outside Vivec open: the English "Mournhold" (551 infos) covers the seven "Mournhold Temple..." cells, "Caldera" covers "Caldera Mine", "Ebonheart, Grand Council Chambers" covers its Tower, "Mournhold, Royal Palace" covers its Throne Room, and the English script devalFollow's `GetPCCell "Koal Cave"` covers "Koal Cave Entrance"; the Spanish names put the qualifier first ("Templo de Mournhold", "Mina de Caldera", "Entrada Cueva Koal"...), so the Spanish filters and literals missed them. Separately, the cell "Ebonheart, Guarnición de la Legión Hawkmoth" painted the topic guar for Briring in three lines (entry DEC-0235, Consequences). Owner, Q11 and Q12 of 2026-09-23.
 
-Decision: (1) Entry DEC-0236's rule holds for every cell id: when an English filter or GetPCCell literal covers a cell by prefix, the Spanish id starts with the Spanish of that prefix, followed by ", <Parte>": "Mournhold, Templo" and "Mournhold, Templo, <Sala>" (Sótano, Salón de los Ministros, Capilla Magna, Enfermería, Oficina del archicanónigo, Recepción), "Caldera, Mina", "Ebonheart, Cámaras del Gran Consejo, Torre", "Mournhold, Palacio Real, Salón del Trono", "Cueva Koal, Entrada". This refines entry DEC-0236 and replaces entry DEC-0233(4)'s office cell name "Templo de Mournhold: Oficina del archicanónigo". (2) A Spanish filter or literal covers exactly the cells its English covers: a script whose English literal names a wider prefix keeps it wide ("Vivec, Arena" is "Vivec, Coliseo", not "Vivec, Coliseo, Foso"). Parity is checked by scratch/20260923-t52-parity.py (dialogue filters and every GetPCCell literal in Script text and result scripts). (3) The Hawkmoth Legion Garrison is "Ebonheart, Cuartel de la Legión Hawkmoth"; prose that names the place says "el cuartel de la Legión Hawkmoth", lower case. The verb phrase "tiene guarnición" (English "is garrisoned") is not the place and stays. (4) Prose, books and signs that name a place keep natural word order (entry DEC-0236(4)); only cell ids change shape, and prose that quotes the Temple office keeps natural Spanish.
+Decision: (1) Entry DEC-0236's rule holds for every cell id: when an English filter or GetPCCell literal covers a cell by prefix, the Spanish id starts with the Spanish of that prefix, followed by ", <Parte>": "Mournhold, Templo" and "Mournhold, Templo, <Sala>" (Sótano, Salón de los Ministros, Capilla Magna, Enfermería, Oficina del archicanónigo, Recepción), "Caldera, Mina", "Ebonheart, Cámaras del Gran Consejo, Torre", "Mournhold, Palacio Real, Salón del Trono", "Cueva Koal, Entrada". This refines entry DEC-0236 and replaces entry DEC-0233's office cell name "Templo de Mournhold: Oficina del archicanónigo". (2) A Spanish filter or literal covers exactly the cells its English covers: a script whose English literal names a wider prefix keeps it wide ("Vivec, Arena" is "Vivec, Coliseo", not "Vivec, Coliseo, Foso"). Parity is checked by scratch/20260923-t52-parity.py (dialogue filters and every GetPCCell literal in Script text and result scripts). (3) The Hawkmoth Legion Garrison is "Ebonheart, Cuartel de la Legión Hawkmoth"; prose that names the place says "el cuartel de la Legión Hawkmoth", lower case. The verb phrase "tiene guarnición" (English "is garrisoned") is not the place and stays. (4) Prose, books and signs that name a place keep natural word order (entry DEC-0236(4)); only cell ids change shape, and prose that quotes the Temple office keeps natural Spanish.
 
-Rejected: keeping "Templo de Mournhold: <Sala>" (entry DEC-0233(4)) and widening the filters instead: a filter names one prefix, and "Mournhold" answers 551 infos. Prefix-shaped Spanish such as "Mournhold Templo": not Spanish word order. "Guarnición" with a reworded line around it: the cell name itself is what paints, in lines Briring speaks.
+Rejected: keeping "Templo de Mournhold: <Sala>" (entry DEC-0233) and widening the filters instead: a filter names one prefix, and "Mournhold" answers 551 infos. Prefix-shaped Spanish such as "Mournhold Templo": not Spanish word order. "Guarnición" with a reworded line around it: the cell name itself is what paints, in lines Briring speaks.
 
 Consequences: 11 cells for (1) through `rename_cell.py --map scratch/20260923-t52-renames.tsv` (57 info cell filters, 20 Cell/NotCell ids, 10 Script and 4 result-script literals, 27 doors, 9 path grids); 1 cell for (3) (6 doors, 7 filters, 2 script literals) and 14 prose records; 3 Script literals for (2); split files renamed with `git mv`. The parity check reports no filter loss or gain and no loss in an overridden script. Open: scripts the Spanish plugins do not override run their English cell literals against the Spanish names, which `cell_refs.py` does not check (DrothPost, IngmarTeleport; scratch/20260923-t52-unoverridden.py lists them). STATUS runs RUN-A79, RUN-A80, RUN-A81.
 
@@ -1572,16 +1460,6 @@ Rejected: reverting Nchuleft to "Ruinas de Nchuleft" for uniformity (it would lo
 
 Consequences: rename_cell.py --map scratch/20260923-writer13-t3-renames.tsv: 2 exterior cells, 2 result-script `ShowMap` literals (lugares dwemer, anteproyectos); 2 split files `git mv`'d. cell-parity 0, cell-refs 0. STATUS run RUN-A99.
 
-## DEC-0247. The class Enforcer is "Matón" (2026-09-23)
-
-Context: the NPC class Enforcer was "Forzador" (Class name and description, RUN-A90), and the Nightblade description ("thieves, enforcers, assassins") and two lines followed it: Ienith 360515014277765678 ("their best enforcers") and mi oficio 63852583145327472 ("I am an enforcer. There are rules. The boss makes the rules. I enforce them."). "Forzador" is built on forzar, which in Spanish also means to rape, and a player reads that sense first. The other lines about the same people (TG_KillIenith 1212811031122027163 and 1448579441840710326, últimos rumores 2755722079225508269, trabajos 499230085676914328, English "the Camonna Tong's best enforcers") already said "los mejores matones de la Camonna Tong". Owner, 2026-09-23.
-
-Decision: (1) The class is "Matón" (description "NPC Matón"); "enforcer" in prose is "matón"/"matones": "Soy matón.", "sus mejores matones", "ladrones, matones, asesinos a sueldo". (2) Term `enforcer.class` in terms/core. The word is shared, knowingly, with the Camonna Tong rank Tough ("Matón", entry DEC-0072) and the prose word for a thug (term thug.legacy): all three name a gang's hired muscle, and the Enforcers the player meets are Camonna Tong.
-
-Rejected: "Forzador" (reads as "rapist"). "Ejecutor" (reads as "executioner", one who carries out death sentences).
-
-Consequences: 4 records (Class Enforcer name and description, Class Nightblade description, 2 dialogue lines); 3 spell-allow rows for forzador(es) removed; "matón" is not a topic id and prefixes none. STATUS run RUN-A100.
-
 ## DEC-0248. Topic ids that were broken verb phrases or English-shaped passives become noun phrases where one serves (2026-09-23)
 
 Context: a topic id is linked where a line contains it at the start of a word (apps/openmw/mwdialogue/keywordsearch.cpp:36-63), so a Spanish id that copies an English fragment forces every line that teaches it into the same shape. Five ids did: "malversado fondos" (English "embezzled funds"), a participle with no auxiliary, ungrammatical on its own, which forced "encontrar a quien ha malversado fondos" into Canctunian Ponius's thanks (RUN-A92); and four passives that RUN-A91 had to keep, "esposo fue asesinado" ("husband was murdered", Widow Vabdas), "sido infectado" ("been infected", Korst Wind-Eye), "secuestrada por cultistas" ("taken by cultists", Sason) and "fui expulsado" ("was cast out", Aesliip). Each quest was read in full (IC14 Ponius/Mossanon journals and both pledge topics; IL_WidowLand; Korst's greetings, "proteger a esta gente" and BM_WolfGiver; MV_CultistVictim; Aesliip's "mi historia").
@@ -1591,16 +1469,6 @@ Decision: (1) An id that no Spanish sentence can carry naturally is renamed to t
 Rejected: "destierro"/"mi destierro" for "was cast out" (the lines would need "me condenó al destierro", heavier than the English). "cultistas" or "unos cultistas" for "taken by cultists" (Sason's own answers say "esos cultistas" and would link where the English does not, and "unos cultistas" is no label). "infección" for "been infected" (Korst's answers say "la infección" where the English does not link). "secuestro de mi esposa" (the greeting cannot carry it without an added sentence).
 
 Consequences: 3 topics renamed with rename_topic.py (no AddTopic, no stubs: none of the old ids was an English id); 14 lines and journals for "fondos malversados" (RUN-A101); 8 for the other two (RUN-A102). topic-graph 0/0/0.
-
-## DEC-0249. Correction to 247: no Enforcer-class NPC is Camonna Tong; "Matón" confirmed (2026-09-23)
-
-Context: entry DEC-0247 says "the Enforcers the player meets are Camonna Tong", and the term `enforcer.class` named Navil and Ranes Ienith. Review R17 found that no NPC of class Enforcer belongs to the Camonna Tong; the Ienith brothers are Agent and Assassin. The 23 Enforcer NPCs in the Morrowind master are Telvanni (aredhel, emelin, endring, estinan, gaelion, katie, nina) and Hlaalu (balen sedrethi, melvona marvayn, omesu hlarys, urven davor) retainers, Clan Berne vampires (raxle berne, the clan's head, and Ildogesto), quarra vampire 4, and unaffiliated NPCs (Bodsa Nothryon, boler bandas, merta and others). The "matones de la Camonna Tong" lines describe the Ienith brothers in prose, not the class. The class name reaches the player only through dialogue text: the Background topic's "%class" lines and the class's own "mi oficio" line, all gated by NotLocal NoLore (openmw f4bec414, apps/openmw/mwdialogue/filter.cpp:230-244, 317-319; the NPC tooltip shows the name only, apps/openmw/mwclass/npc.cpp:1034-1055). Vampire_Berne declares `nolore`, so the Clan Berne vampires never say it. Owner, 2026-09-23, with the corrected facts.
-
-Decision: (1) The class stays "Matón"; the owner confirmed it knowing the Enforcers are house retainers and vampire-clan muscle. It fits the class's one line ("El jefe pone las reglas. Yo hago que se cumplan."). (2) Entry DEC-0247's reason for sharing the word with the Camonna Tong rank Tough is replaced by this one: both name hired muscle, and no Enforcer is in the Camonna Tong, so the two never meet on one NPC. (3) The term's sense is corrected to match.
-
-Rejected: "Ejecutor" and "Esbirro" (henchman, more servile than the English), reconsidered and rejected again.
-
-Consequences: no record changes; `enforcer.class` sense corrected and its decision_refs add 249.
 
 ## DEC-0250. A magic school named in prose is a branch of knowledge and takes lower case (2026-09-23)
 
@@ -1943,7 +1811,7 @@ its dialogue say it. (5) "Old Barbyn's Farm" (Conjuration3 and 4) is "la
 granja del viejo Barbyn": Old modifies Barbyn in the English pattern, and
 the farm is no cell or door (DEC-0236(4)). (6) BookSkill_Destruction5
 and BookSkill_Destruction5_open (identical English) carry one text
-(DEC-0143(5)), the Destruction5 verified text with five clauses of the
+(DEC-0143), the Destruction5 verified text with five clauses of the
 _open one.
 
 Rejected: keeping "gran vidente" for series consistency (the four books are
@@ -2046,7 +1914,7 @@ Gorklith; Gorkith is the form the narrator introduces). Short Blade3's
 datelines are Estrella Vespertina, the book's own month, although the
 English says Sun's Dusk. (4) bk_AedraAndDaedra and bk_Aedra_Tarer_Unique
 (identical English) carry one text, the bk_AedraAndDaedra one with the
-English's final break (DEC-0143(5)).
+English's final break (DEC-0143).
 
 Rejected: "Príncipe de las Intrigas" (one record against four); capitals
 for the epithet in a list of descriptive appositions (DEC-0244(1));
@@ -2235,8 +2103,8 @@ had dropped (DEC-0291(2)).
 Decision: (1) The two House of Troubles copies carry one text, the _c
 verifier's (it restored the impersonal "se le / se les" of DEC-0047,
 which the writer had changed to "se lo / se los"). The _o writer's
-"dios-rey" for "god-king" is taken into that text, because DEC-0070
-and the God-King term put god first. That closes the two deferred
+"dios-rey" for "god-king" is taken into that text, because the
+God-King term (`god-king.legacy`) puts god first. That closes the two deferred
 god-king.legacy exceptions, which are removed from terms/core. (2) The
 name field of both copies and their title lines become "La Casa de los
 Problemas". The House of Troubles is a proper name (the proper-nouns row),
@@ -2270,61 +2138,13 @@ terms/core: 2 stale god-king.legacy exceptions removed. The same
 exception for bk_varietiesoffaithintheempire stays until its unit (338,
 B15), which should say "dioses-reyes".
 
-## DEC-0294. Books run 08: the Real Barenziah title lines, the Ring of the Ancestors, the Hunt books, and title lines that are a different English heading (2026-09-24)
+## DEC-0294. A title line that is another heading; named artifacts; the Hunt (2026-09-24)
 
-Context: run B08 (plan units 169-192) reviewed bk_RealBarenziah5, the
-last volume of a series whose other four are queued for run B13, the two
-Nerevar books beside the Nerevar dialogue, and two books on Hircine's Hunt.
-Vol. V's writer made its title line repeat the name ("La auténtica
-Barenziah vol. V"), but vols. 1-4 still said "La auténtica Barenziah,
-parte N". bk_SaintNerevar's first paragraph has the same English as two
-Nerevar topic lines (166029005404325427, 13394287323155030344), which
-wrote "anillo de los antepasados" lower case where the books capitalize
-it. A third line, 1346229569436726904, has the English of the legend that
-bk_NerevarMoonandStar and bk_A1_7_HuleeyaInformant quote, and still said
-"Pueblo de la Casa" for "House People" (a B04 note). bk_Yagrum's_Book and
-bk_a1_1_elone_to_Balmora kept title lines that differ from their names.
+Rule: When a book's English title line is a different heading from its English name, the Spanish title line follows that heading ("Artefactos tamriélicos" in bk_Yagrum's_Book); "the title line repeats the name" is for a line that drifted in translation. A named artifact with no record keeps the English capitals ("Anillo de los Antepasados", "Amuleto de los Reyes"). Hircine's Hunt is "la Caza", "la Caza Salvaje" ("Cazas Salvajes"), "la Piel del salvador"; the ritual roles keep capitals (Cazador, Liebre, Presa Inocente), and "el maestro de la Caza" is an office.
 
-Decision: (1) All five Real Barenziah title lines repeat their names, "La
-auténtica Barenziah vol. I" .. "vol. V". The English line "The Real
-Barenziah, Part N" is the same title as the name "The Real Barenziah v N",
-so the brief's title rule applies as it did to the Biography volumes
-(DEC-0289(3)). Vols. 1-4 were changed by hand in this run (only the
-title line; vol. 1 and 4 are in variety-keep). (2) "Ring of the
-Ancestors" is "Anillo de los Antepasados", capitalized as the English
-capitalizes it, in books and dialogue. The two topic lines take the
-capitals, and 1346229569436726904 takes the books' wording word for word
-("la gente de las Casas", DEC-0293(5)). (3) The Hunt books agree:
-"la Caza", "la Caza Salvaje" (plural "Cazas Salvajes"), "Lanza de la
-amarga piedad", "la Piel del salvador"; the ritual roles keep their
-capitals (Cazador, Liebre, Presa Inocente) and "el maestro de la Caza" is
-an office. (4) When the English title line is a different heading from the
-English name, not the same title in another shape, the Spanish title line
-follows the English heading: bk_Yagrum's_Book "Artefactos tamriélicos"
-("Tamrielic Artifacts", name "Tamrielic Lore", "Sabiduría tamriélica"),
-which bk_Artifacts_Tamriel shares, and bk_a1_1_elone_to_Balmora "De Seyda
-Neen a Balmora por el camino" ("From Seyda Neen to Balmora by Road", name
-"Indicaciones de Elone a Balmora"). The brief's "the name wins" is for a
-title line that drifted from the name in translation. (5) Forms the
-verifiers confirmed for later books: "servidor" for a Telvanni retainer
-(DEC-0071; bk_RealNerevar's retainer.legacy exception removed);
-"Final de la Cosecha" for Harvest's End (IC11_shirt); "la Congerie" for
-the Congeries (bk_VagariesOfMagica); "Su Soberanísima Majestad",
-"caballero andante", "Orden Imperial de los Espadas" and the rank
-"novato" in Caius's package; "Banco Redoran", "Banco Telvanni" for the
-vaults; "resistir magicka" without the article (resist-magicka.spell).
+Why: the English capitalizes a named ring, and three books already did.
 
-Rejected: "La auténtica Barenziah, parte N" kept in vols. 1-4 until their
-run (the series would show two title shapes until B13); vol. V back to
-"parte 5" (against the brief and DEC-0289(3)); "anillo de los
-antepasados" lower case (the English capitalizes a named ring, and three
-books already do); "Sabiduría tamriélica" as Yagrum's title line (a title
-the book's own heading does not say).
-
-Consequences: STATUS B08; the addendum's "Series set by run B08";
-terms/core: house-of-troubles.lore (DEC-0293), the bk_realnerevar
-retainer.legacy exception removed. bk_Artifacts_Tamriel (558, B24) copies
-bk_Yagrum's_Book's B08 text from "Cota de malla del señor" on.
+Rejected: "anillo de los antepasados" in lower case. The name "Sabiduría tamriélica" as Yagrum's title line, a title its heading does not say.
 
 ## DEC-0295. "las artes de la necromancia", "nuestro arte": the necromancer's Art is lower case (2026-09-24)
 
@@ -2368,7 +2188,7 @@ piedras encima" for "with only a small cairn"); vol. III "Tomo tres" as
 vols. I-II write the number ("Volume 3" in the English); "nigromantes"
 lower case in all three volumes (a member noun); the title lines keep
 "Sobre la preparación del cadáver" / "Tomo N: ..." against the short
-names "Preparación de cadáver vol. N" (DEC-0294(4): the English title
+names "Preparación de cadáver vol. N" (DEC-0294: the English title
 line is a different heading). (2) The Bartender's Guide copies carry one
 text; each item line takes the item's record name verbatim ("1 parte de
 Corazón de daedra", "Pétalos de verdeamarga", "Sales vacuas", "Liquen
@@ -2444,62 +2264,13 @@ what the English says is one thing).
 Consequences: STATUS B10; the addendum's "Series set by run B10";
 bk_poisonsong6 (299, B13) keeps "cenagal" when its unit comes up.
 
-## DEC-0298. Books run 10: the guides as one series, retainers, "lord-hechicero", the Gwylim press and Galur Rithari's title line (2026-09-24)
+## DEC-0298. The city guides are one series (2026-09-24)
 
-Context: run B10 reviewed the five guides (Ald'ruhn, Balmora, Sadrith
-Mora, Vivec, Vvardenfell) in parallel chunks, and their Spanish drifted
-in the headings and shared terms; the Vvardenfell guide repeats in its
-English sentences of the Vivec, Sadrith Mora and Balmora guides, and its
-writer had followed the dialogue twins of those paragraphs instead. The
-Vivec guide's verifier restored "servidores" for retainers and flagged
-the Redoran topic line that still said "vasallos". The Gwylim press
-appeared as "Editorial de la Universidad de Gwylim" in the run and as
-"la Universidad de Gwylim Press" in BookSkill_Athletics1.
-bk_galur_rithari's_papers' writer and verifier disagreed on its title
-line.
+Rule: The five guides share headings and terms: "Servicios", "Figuras notables", "Transporte" ("Viajes y transporte" for "Travel and Transportation"), "sede de distrito", "puerto de zancador de ciénagas", "por un módico precio", "Puerta Sur", "Puerta Oeste". Where the Vvardenfell guide repeats a city guide's English it repeats its Spanish. A book says "Cuartel Extranjero"; the dialogue twins keep "Cantón Extranjero", bound by their links. The University of Gwylim Press is "la Editorial de la Universidad de Gwylim". Hetman Abelmawia is "Cacique Abelmawia", as the NPC and topic.
 
-Decision: (1) The guides share their headings and terms: "Servicios",
-"Figuras notables", "Transporte" ("Viajes y transporte" where the English
-says "Travel and Transportation"), "sede de distrito" for "district seat",
-"puerto de zancador de ciénagas", "por un módico precio" for "for a
-modest fee", "Puerta Sur", "Puerta Oeste". (2) Where the Vvardenfell
-guide repeats a city guide's English, it repeats its Spanish: "la
-población más grande", "todo un pueblo", "el Palacio de Vivec", "Los
-forasteros suelen limitarse al Cuartel Extranjero" (the English "Foreign
-Canton" is a slip for the Foreign Quarter the next paragraphs name),
-"alberga el Consejo Telvanni, aunque en realidad solo uno de los
-consejeros Telvanni vive en la ciudad", "una población isleña", "los
-servidores Telvanni". The dialogue twins keep "Cantón Extranjero" and
-"el palacio de Vivec": their wording is bound by the hyperlinks the
-English offers (DEC-0163), and a book has none. (3) Retainers are
-"servidores" (retainer.legacy, DEC-0071): the Vivec guide twice, and
-dialogue 16878356283055619 "parientes y servidores Redoran". (4)
-"lord-hechicero" is lower case mid-sentence (DEC-0046, rank words
-after a hyphen): the Vvardenfell guide and its 10 dialogue twins in
-topics Tel Fyr and Tel Aruhn. (5) The University of Gwylim Press is "la
-Editorial de la Universidad de Gwylim" (bk_frontierconquestaccommodat;
-BookSkill_Athletics1 by hand, a variety-keep record). (6)
-bk_galur_rithari's_papers keeps the title line "Escritos privados de
-Galur Rithari, Boyante Armiger", the English text's own heading, against
-the name "Escritos de Galur Rithari" (DEC-0294(4)). (7) Hetman
-Abelmawia is "Cacique Abelmawia" in bk_gnisiseggminepass, as the NPC and
-the topic. (8) bk_guide_to_balmora names the strider's real fourth stop
-("Ald'ruhn, Suran, Vivec y Seyda Neen"; the English repeats Ald'ruhn),
-as the caravaner's destinations and dialogue give it.
+Why: the guides drifted across parallel chunks, and a book carries no links to bind it.
 
-Rejected: "Personajes destacados" beside "Figuras notables"; "sede del
-distrito de la Casa X" (reads as the district belonging to the House);
-"vasallos" for retainers; "Cantón Extranjero" in a book (a place that
-does not exist); the dialogue's "hogar del Consejo Telvanni" in the book
-(the calque the Sadrith verifier removed); "Universidad de Gwylim Press"
-(half-translated); cutting Galur Rithari's title line to the name (drops
-"privados" and "Boyante Armiger", which the English heading carries).
-
-Consequences: STATUS B10; the addendum's "Series set by run B10";
-terms/core: 5 stale exceptions removed (hide.legacy bk_firmament,
-magister.legacy bk_galerionthemystic, manor.legacy bk_graspingfortune,
-bk_great_houses, bk_guide_to_balmora). bk_widowdeed (342, B15) still
-signs "Hetman Abelmawia".
+Rejected: "Personajes destacados". "sede del distrito de la Casa X" (reads as the House's district). "Cantón Extranjero" in a book (no such place). "hogar del Consejo Telvanni" (a calque). "Universidad de Gwylim Press" (half-translated).
 
 ## DEC-0299. Books run 11: the deed formula, "muthsera", the licence sentences and the Kagrenac and Llaalam copies (2026-09-24)
 
@@ -2662,7 +2433,7 @@ hiding place ("junto al árbol cerca de una roca y otra roca") echoes it.
 (4) Forms the verifiers confirmed: the ingredient names verbatim in
 bk_notefrombildren and bk_notefromferele ("Liquen verde", "Cieno";
 DEC-0296); "un pícaro como yo" in bk_notefromnelos, as Nelos's
-dialogue (DEC-0224(1)); bk_oldways quotes Taheritae as the Monomyth
+dialogue (DEC-0224); bk_oldways quotes Taheritae as the Monomyth
 does ("la fuerza sin centro ni origen") and names the Psijic sages as
 bk_fragmentonartaeum ("el sabio Taheritae", "Celarus el Sabio").
 
@@ -2681,8 +2452,8 @@ through parallel chunks. The English heading of each is "The Poison
 Song<BR>Book N" and its name "Poison Song N"; the Spanish names are
 "Canción venenosa I" .. "VII", but every title line said "La canción
 venenosa / Libro N". The vol. I verifier dropped the article; the vol. III
-and V verifiers disputed the writers' "La" (DEC-0294(4) against
-DEC-0294(1) and DEC-0289(3)). The parallel texts also rendered Edebah's
+and V verifiers disputed the writers' "La" (DEC-0294 against
+DEC-0294 and DEC-0289(3)). The parallel texts also rendered Edebah's
 "inheritance" (the Dagoth ring) as "legado" in vols. III-IV and "herencia"
 in vol. V, and "senior initiate" two ways. bk_ordolegionis opens with the
 English of a reviewed Legión Imperial topic line, and bk_redbook426
@@ -2695,8 +2466,8 @@ bk_RealBarenziah1 rendered "Churri".
 Decision: (1) The orchestrator ruled that the Poison Song heading is the
 same title as the name in another shape (the article and the volume
 word), so the name's words win, split over the heading's two lines:
-"Canción venenosa<BR>Libro N" in all seven volumes (DEC-0294(1),
-DEC-0289(3); DEC-0294(4) is for a heading that is a different title). (2) The
+"Canción venenosa<BR>Libro N" in all seven volumes (DEC-0294,
+DEC-0289(3); DEC-0294 is for a heading that is a different title). (2) The
 volumes share their series forms: kinship words lower case ("la tía
 Ulliah", "el tío Triffith"); "la Canción" with the capital as the motif,
 "la Canción Venenosa de Morrowind" as its full name; "Serjo" before a
@@ -2740,74 +2511,13 @@ current Malacath wording. The Hammerfell topic lines keep "los guardia
 rojo" (the topic link "guardia rojo"); the book says "los guardias
 rojos".
 
-## DEC-0304. Books run 14: "la Sociedad Imperial", a quoted book keeps its capitals, the stronghold deeds, misspelt NPC names (2026-09-28)
+## DEC-0304. The Imperial Society, quoted books, the stronghold deeds (2026-09-28)
 
-Context: run B14 (plan units 313-336). bk_tamrielicreligions (Rolard
-Nordssen's "The Ruins of Kemel-Ze") names "the Fellows of the Imperial
-Society" and twice "the Society"; the writer wrote "Sociedad imperial",
-since without a table row the demonym rule lowercases "imperial", and the
-verifier disputed it. The dialogue says "sociedad imperial" twice
-(1805_cultura_imperial, 3167_mi_oficio) for Imperial society at large.
-bk_truenatureoforcs quotes Malacath's line from bk_BookOfDaedra, whose
-reviewed Spanish capitalizes "el Juramento Solemne" and "la Maldición
-Sangrienta"; this book's English drops "the keeper of" and writes "the
-sworn oath, and the bloody curse" in lower case, and both agents
-lowercased them. The same writer replaced the book's title line with its
-31-character name, which lint reported as a stale DEC-0214
-exception. The two stronghold deeds reached the DEC-0299 formula
-with a player as buyer and a player as vassal. Two book Englishes
-misspell an NPC.
+Rule: "the Imperial Society", a named learned body, is "la Sociedad Imperial"; "sociedad imperial", society at large, stays lower case. A book quoting another reviewed book takes its wording and capitals and changes only what its own English drops. The stronghold deeds say "Su Excelencia, el duque de Vvardenfell", "En fe de lo cual firmo al pie", "Sello de la parte compradora" for the player as buyer and "Sello del vasallo" for the player as vassal. A book's misspelt NPC takes the record's name. "Old Knocker" is "el Viejo Noqueador"; "his Reverend Honor" "Su Reverendísima".
 
-Decision: (1) The orchestrator ruled that "the Imperial Society" is a
-named learned body: "la Sociedad Imperial", "la Sociedad", with a
-`tables/proper-nouns.tsv` phrase row (faction). The dialogue's
-"sociedad imperial" is the common noun and stays lower case. (2) The
-orchestrator ruled that a book quoting another reviewed book takes its
-wording and its capitals and changes only what its own English drops:
-bk_truenatureoforcs "cuyo dominio es el amparo de los despreciados y los
-marginados, el Juramento Solemne y la Maldición Sangrienta" (no
-"guardián de"). "Old Knocker" is "el Viejo Noqueador", as
-bk_fivesongsofkingwulfharth and bk_varietiesoffaithintheempire. The
-title line stays "La verdadera naturaleza de los orcos" against the name
-"La verdadera naturaleza orca" (DEC-0214). (3) The stronghold deeds
-extend DEC-0299: "Su Excelencia, el duque de Vvardenfell" for "His
-Grace"; "En fe de lo cual firmo al pie" for "Witness my hand below";
-"Sello de la parte compradora" where the buyer is the player (unmarked,
-DEC-0265(1)); "Sello del vasallo" for the player as vassal
-(masculine generic, 243, since no unmarked form reads naturally); "nulo
-y sin efecto"; "hombres de armas y servidores" (retainer.legacy). (4) A
-book whose English misspells an NPC takes the NPC record's name, as
-Velanda (DEC-0299): "Muvrulea" in bk_shalitjournal_deal
-("Mulvrulea"), "Teruise Girvayne" in bk_seydaneentaxrecord ("Terurise
-Grivayne"). (5) bk_sharnslegionsofthedead is bk_legionsofthedead's B11
-text plus its bracket line; bk_thelostprophecy's verse is its dialogue
-quote 1900326399200225427 word for word; bk_uleni's_papers takes
-bk_hospitality_papers's legal frame, which it parodies. (6) Coinages:
-"Pasamuros" for the lost spell Passwall (bk_seniliasreport; no record
-names it), by the verb-plus-noun pattern of GUIDELINES Names; "Su
-Reverendísima" for "his Reverend Honor" (bk_saryoni_note); "la Falla de
-Vvardenfell" for the Vvardenfell Rift. Senilius's heading reads
-"Informe 11 de la excavación de Nchuleftingth" (the spell tokenizer
-splits "n.º").
+Why: one quoted line keeps one spelling; the deeds leave the player's sex unmarked where Spanish allows.
 
-Rejected: "Sociedad imperial" (a named body read as a demonym phrase);
-lowercasing the dialogue's "sociedad imperial" to match, or capitalizing
-it (a different sense); the lower-case "el juramento solemne y la
-maldición sangrienta" after this English's case (two spellings of one
-quoted line); "el Viejo Golpeador" (upstream, beside the corpus's
-"Noqueador"); the name as the orcs book's title line (DEC-0214
-rejected it); "Sello del comprador" for the player (marks the player's
-gender where an unmarked form reads well); "Sello de la parte vasalla"
-(not natural Spanish); the English misspellings; "Traspasar Muros"
-(title-cased, a phrase rather than a name).
-
-Consequences: STATUS B14; the addendum's "Series set by run B14" and its
-"Later runs": bk_vampiresofvvardenfell2 (337, B15) takes vol. I's forms
-("Tomo II", "Clan Berne", "vampiros Aundae", "linaje Quarra",
-"no-muertos"); bk_widowdeed (342, B15) takes the stronghold deeds' forms
-where its English matches. The topic "Las Siete Maldiciones" and the
-dialogue citing it keep their capitals (the topic id); the book's name is
-"Las siete maldiciones".
+Rejected: "Sociedad imperial" (a named body read as a demonym). Lower case for the quoted oath and curse. "el Viejo Golpeador". "Sello del comprador" (marks the player's sex). "Sello de la parte vasalla" (not natural Spanish).
 
 ## DEC-0305. "the Mane" is "la Melena" (2026-09-28)
 
@@ -2868,7 +2578,7 @@ Perdido"), "Madre Morrowind", "Devorador del Mundo", "Matadioses",
 "Alto Papa": unaccented "papa" reads as pope or potato. (2) "the Amulet
 of Kings" is "Amuleto de los Reyes" in both books: a named artifact with
 no record keeps the English capitals, as "Anillo de los Antepasados"
-(DEC-0294(2)). (3) "Two-Moons Dance" is "Danza de las Dos Lunas"
+(DEC-0294). (3) "Two-Moons Dance" is "Danza de las Dos Lunas"
 (orchestrator): "Riddle'Thar (Danza de las Dos Lunas)". (4) "Tales and
 Tallows" is "Cuentos y Velas" (orchestrator): tallow is candle fat, and
 the holiday's pair is tales and candles; Palla II here, Palla I in its
@@ -3088,59 +2798,13 @@ corpus abbreviates "izq./der."; DEC-0025 sets the rule and
 bk_custom_armor's item lines change with them. Gold amounts are written
 both "N de oro" and "N monedas de oro" across the armor flyers.
 
-## DEC-0310. Armor side labels are "izq."/"der." in every family; sc_fur_armor takes bk_fur_armor's text (2026-10-15)
+## DEC-0310. Armor side labels are "izq."/"der." in every family (2026-10-15)
 
-Context: entry DEC-0309 deferred three Tribunal pauldrons that spell out the
-side. A count of every Armor name with a side found 124 abbreviated
-("Hombrera izq. de hierro", "Brazal de ébano der.", "Guant. izq. de
-cuero de netch") and 14 spelled out: glass_pauldron_right and
-dwemer_pauldron_right (whose left halves say "izq."), the two adamantium
-pauldrons, the eight "de Su mano" pieces and the Gauntlet of Glory pair,
-which entry DEC-0156 had un-abbreviated under entry DEC-0025 because it fits in 31
-characters. Two pairs also drifted in punctuation: the Gah-Julan
-pauldrons wrote a bare "izq"/"der", and the Royal Guard pauldrons and
-gauntlets wrote "izq:" with no "de la", unlike the rest of their set
-("Coraza de la Guardia Real"). The fur-armor scroll sc_fur_armor kept an
-old upstream text ("6000 oro", "osos de la nieve", "pieles ligeras de
-cuero blanco") although its English is the flyer bk_fur_armor's, word
-for word, but for "bring down enough of the beasts".
+Rule: An armor side label is "izq." or "der." in every family, pauldrons, bracers and gauntlets alike, even where the spelled-out word would fit. Gloves (Clothing), an artifact's own name ("Mano izquierda de Zenithar"), Choice menus and price lines are not armor side labels and spell the side out.
 
-Decision: (1) An armor side label is "izq."/"der." in every family,
-pauldrons, bracers and gauntlets alike, whether or not the spelled-out
-word would fit. Entry DEC-0025's "the abbreviation is undone where the name
-fits" covers the rest of a name, not the side label: applied to sides it
-would rename about a hundred records and still leave every family mixed,
-because the long members ("Hombrera izq. de cuero de netch",
-"Hombrera templar imperial izq.") cannot spell it out. The 14 records
-take "izq."/"der."; Gah-Julan takes the period ("Hombr. izq. de hueso
-Gah-Julan", the head noun abbreviated as the snow-wolf pauldrons already
-do, 30 characters); the Royal Guard pieces take their set's "de la"
-under the same abbreviation ("Hombr. izq. de la Guardia Real",
-"Guant. izq. de la Guardia Real", 30 each). The snow bear and snow wolf
-pieces keep their colon ("Hombrera izq: oso de las nieves"): "de" would
-take them past 31. Gloves (Clothing) spell the side out and fit, so their
-family stays as it is, and "Mano izquierda de Zenithar" is an artifact's
-name, not a side label. bk_custom_armor quotes the renamed records
-verbatim. Dialogue Choice menus and the fur flyers' price lines are
-prose, not item names, and keep the spelled-out side. (2) sc_fur_armor
-carries bk_fur_armor's Spanish, with "para abatir bastantes de esas
-bestias" for its own "enough of the beasts", as entry DEC-0309(3) did for the
-two Common Tongue copies. That also brings its sums to "N de oro"
-(entries DEC-0060 and DEC-0153). Entry DEC-0309's note on gold sums is closed: no book
-writes a numeric "N monedas de oro" now. The narrative "cincuenta
-monedas de oro" of the novels stays, as entry DEC-0151(4) allowed, and
-"3645 piezas de oro" stays under entry DEC-0153(4).
+Why: DEC-0025's "undo the abbreviation where the name fits" covers the rest of a name, not the side. Applied to sides it would rename about a hundred records and still leave every family mixed, because the long members cannot spell it out.
 
-Rejected: spelling the side out wherever it fits (entry DEC-0025 read
-literally; the families would stay mixed); keeping the Glory pair
-spelled out as an artifact (its name is a side label on a gauntlet like
-any other); "Hombrera izq. Guardia Real" without "de la" (it drops the
-set's own preposition when the head noun can be abbreviated instead).
-
-Consequences: 20 Armor names; three item lines of bk_custom_armor; the
-terms left-gauntlet-of-glory.armor and right-gauntlet-of-glory.armor
-move to the new form (entry DEC-0156 historical); sc_fur_armor rewritten.
-STATUS's Armor sides item is closed.
+Rejected: spelling the side out wherever it fits. Keeping the Gauntlet of Glory pair spelled out as an artifact: its name is a side label like any other.
 
 ## DEC-0311. Pass 6 is done without the voice units; no full meaning reread (2026-10-15)
 
@@ -3170,8 +2834,8 @@ occur, and the English never says "Orc-Dwarf". Every "Dwarfking",
 "Dwarf King" and "Dwarven King" already reads "rey enano".
 
 Decision: (1) "Dwarf-Orc" is "Enano-Orco": a hyphenated byname
-capitalizes each content word and takes no article (entry DEC-0155(2));
-"the Dwarf-Orc" after a name is "el Enano-Orco" (DEC-0155(3)). "Enano" stays
+capitalizes each content word and takes no article (entry DEC-0155);
+"the Dwarf-Orc" after a name is "el Enano-Orco" (DEC-0155). "Enano" stays
 first, in the English order. (2) The king forms stay "rey enano", lower
 case: they name his office, beside "el rey chimer". The four spans are
 edited by hand, since all three books are in variety-keep.txt; the
@@ -3281,37 +2945,6 @@ Blessed" with "Santísimo" ("the Most Blessed Sacrament" is "el
 Santísimo Sacramento"), and entry DEC-0253's "Bendita" stays for the plain
 "Blessed".
 
-## DEC-0319. The last "el señor X" for "Lord X" in prose; Azura stays feminine (2026-10-15)
-
-Context: after entry DEC-0317 a survey of every "señor/señora" before a
-capitalized name in src/ (40 hits) checked each against its English.
-Most are other forms of address and stay: "Mistress Morvayn", the
-devotional "nuestra señora Almalexia", the Dunmer "Ser", "Master
-Decumus", "Mr. Beauchamp", "My lord Molag Bal". Thirteen were a "Lord X"
-or "Lady X" title rendered as "el señor X" / "la señora X", and one line
-called Azura "el sutil señor daedra", against entry DEC-0022's "la Señora
-Daedra Azura".
-
-Decision: (1) Under entries DEC-0046 and DEC-0317(1), prose writes the
-title: "Lord Ihlendam" (nine spans of bk_ChroniclesNchuleft, heading
-included), "Lady Inga" (bk_RealBarenziah1 by hand, bk_realbarenziah2),
-and "Lord Hircine" in sc_witchnote for "the Lord Hircine". (2) Vivec's
-"the subtle Daedra Lord Azura" is "la sutil señora daedra Azura".
-(3) Names are left alone: entry DEC-0156 rejected "Cenizas de Lord Brinne"
-because names lowercase "lord" before a name, so "Cenizas de lord
-Brinne", "Perg. venganza de lord Mhas" and "Último baile de lord
-Jornibret" stay, though the Jornibret poem's body writes "Lord
-Jornibret". That split between names and prose is an owner question in
-STATUS.md. (4) Out of scope and fixed on the way: the Bloodmoon Choice
-"sé qué le pasó a su aeronave" takes its accent.
-
-Rejected: rewriting compound titles (archicanónigo, "Lord Master",
-"lord-hechicero", entries DEC-0233 and DEC-0298) or a house rank used as a title
-("la lord Hlaalu Raynasa Rethan"): each has its own ruling.
-
-Consequences: 13 book spans in three books, one Bloodmoon book span,
-one Morrowind dialogue line, one Bloodmoon Choice label.
-
 ## DEC-0329. "master of security" is "maestro de la seguridad" (2026-10-16)
 
 Context: in the Thieves Guild South Wall quest, Sugar-Lips Habasi sends
@@ -3419,7 +3052,7 @@ Spanish name. Each fix and its English:
 - "la Sede de la Morag Tong" (920337182508630738).
 - "una daga de herida invernal de alguna arpía glacial" (two pequeño
   consejo lines, "a frysehag's winterwound dagger"; the creature of entry
-  DEC-0155(4)).
+  DEC-0155).
 - "Jon Buhonero" in the two Choice buttons of 186405935283923376, as the
   Npc and his journals have it.
 - "Le enseñas el libro de cuentas secretas de Caldera." on both buttons
@@ -3559,10 +3192,10 @@ Decision: (1) Npc bynames and epithets are translated as entry DEC-0155 did:
 "Alfhedil Taja-Elfos" (Alfhedil Elf-Hewer, a Nord byname of verb and
 object, like "Horstar Rompe-Hogares"); "Livia la Roja" (Red Livia, a
 female Imperial smuggler; a personal epithet follows the name and takes
-the article, DEC-0155(3)); "Arroyo-Turbio" (Stream-Murk, an Argonian
+the article, DEC-0155); "Arroyo-Turbio" (Stream-Murk, an Argonian
 descriptive name; entry DEC-0155 translates those, "Pluma-de-Charrán", and
 entry DEC-0012 keeps only syllabic ones like On-Wan). Breech-Star stays as it
-is, by the editor's ruling: unresolvable, as DEC-0155(9) kept "Gacha-Simple"
+is, by the editor's ruling: unresolvable, as DEC-0155 kept "Gacha-Simple"
 for Mush-Mere (the audit's "Estrella-Trasera" was its weakest proposal). No prose, script, journal or
 topic quotes any of the four; the book "La tercera puerta" names a
 different Alfhedil with no byname and stays.
@@ -4183,10 +3816,10 @@ Status: applied.
 ## DEC-0343. "Lord" keeps its capital before a name in names too (2026-10-16)
 
 Context: entry DEC-0156 rejected "Cenizas de Lord Brinne" because the corpus
-lowercased "lord" before a name in item and book names. Entries DEC-0046, DEC-0317
-and DEC-0319 since settled that prose writes the title "Lord X", and the
+lowercased "lord" before a name in item and book names. Entries DEC-0046 and DEC-0317
+since settled that prose writes the title "Lord X", and the
 Jornibret poem's own body says "Lord Jornibret" under the book name
-"Último baile de lord Jornibret". Entry DEC-0319(3) left the split between
+"Último baile de lord Jornibret". That left the split between
 names and prose to the owner. Owner, 2026-10-16: capitalize.
 
 Decision: (1) A "Lord X" title before a name is "Lord X" in record names
@@ -4194,9 +3827,8 @@ as in prose, so one person's title reads one way: "Cenizas de Lord
 Brinne", "Llave del cofre de Lord Brinne", the urn 'Urna grabada "Lord Brinne"',
 "Perg. venganza de Lord Mhas", and "Último baile de Lord Jornibret" (name
 and the heading in the book's body). (2) This reverses entry DEC-0156's
-rejection of the capital and settles DEC-0319(3). (3) Untouched: "lord" as a
-common noun or a house rank ("el lord Telvanni de mayor rango", entry
-DEC-0319's Rejected) and the address "mi lord Molag Bal".
+rejection of the capital and settles that split. (3) Untouched: "lord" as a
+common noun or a house rank ("el lord Telvanni de mayor rango") and the address "mi lord Molag Bal".
 
 Rejected: leaving the split. A player reads "lord Brinne" on the urn and
 "Lord Brinne" in the same quest's prose and sees two spellings of one
@@ -4307,9 +3939,9 @@ Why: this is DEC-0348(3) applied to clones, info order and the two expansions, n
 
 Rejected: resetting prev_id and next_id from the masters wholesale: it detaches the female copies and points re-created infos at ids their topic lacks.
 
-## DEC-0352. 'Tumbas de Skaalara' is removed; DEC-0185(3) is amended (2026-10-19)
+## DEC-0352. 'Tumbas de Skaalara' is removed; DEC-0185 is amended (2026-10-19)
 
-Context: DEC-0185(3) kept `Tumbas de Skaalara`. It is a topic the upstream
+Context: DEC-0185 kept `Tumbas de Skaalara`. It is a topic the upstream
 import added, with one Korst Wind-Eye info (1287921638283156835, "Están
 ubicadas al este y un poco al sur del poblado skaal.") and no English
 counterpart. DEC-0348(3) says the plugins carry only the translation. The
@@ -4319,7 +3951,7 @@ not a speaker-sex split and not a journal flag.
 Decision: the topic and its info are removed, for parity with vanilla.
 The directions stay where vanilla gives them, in journal BM_Ceremony1
 index 20 ("al este y un poco al sur del poblado skaal"). Other text that
-mentions the place is unchanged. This amends DEC-0185(3); 185's other points
+mentions the place is unchanged. This amends DEC-0185; 185's other points
 stand.
 
 Rejected: keeping it with a keep row in `esm-drift-keep.tsv` (DEC-0348(3)).
@@ -4422,7 +4054,7 @@ Book's own name field, a quest name or a title line inside a book.
   1910120722584628677 and 244499154941416119 in double quotes was wrong.
   2b6b30a1 applied it, and RUN-A230 reverted it. 333 stands.
 (7) Topic ids that are titles take sentence case through
-`rename_topic.py`, per DEC-0185(1): each word takes the case of its English
+`rename_topic.py`, per DEC-0185: each word takes the case of its English
 counterpart, and a capital inside the English id is lowered, as
 "Divine Intervention scrolls" became "pergaminos de intervención
 divina". "Durmientes" (English "Sleepers") keeps its capital: it is one
@@ -4558,37 +4190,6 @@ gain in meaning.
 
 Consequences: no text changed. terms/core/collection.json gains
 mouse.ui. Its decision_refs cite this entry.
-
-## DEC-0363. "Cazador de brujas" for the Witchhunter class (2026-10-20)
-
-Context: the targeted review (DEC-0359) left the class name open. The
-gmst verifier noted that "Cazador de brujos" (Class Witchhunter,
-sWitchhunter) clashes with the settled words: witch is "bruja"
-(witch.legacy, DEC-0155(4)) and warlock is "brujo" (warlock.legacy, 13). So
-"Cazador de brujos" reads as a hunter of warlocks only. The English names
-the trade one way everywhere ("Witchhunter", "witchhunter's trade", "I am a
-witchhunter", "Fodder for the witchhunters"). The class description lists
-the prey separately: "vampires, witches, warlocks, and necromancers".
-The book bk_ArkayTheEnemy already said "Pasto de los cazadores de brujas". No term
-or entry settled the class name.
-
-Decision: the class is "Cazador de brujas" (owner). This is the set Spanish
-phrase for the trade. A woman of the class says "Soy cazadora de brujas"
-(274). The class description keeps "brujas, brujos y nigromantes" for the
-English list, because there "brujos" is the warlocks. The term
-witchhunter.class records the form.
-
-Rejected: "Cazador de brujos". It names only the warlocks, it is not the
-set phrase, and it disagreed with the book that already named the trade.
-
-Consequences: 5 records changed by script with an expected-before check:
-Class Witchhunter (name and the description's opening "Los cazadores de
-brujas"), sWitchhunter, and the dialogue lines 27418283354703857 and
-2856837943004247143 ("mi oficio", Male and Female) and 260773163107962111
-("pequeño consejo"; Tribunal's copy of the English has no Spanish copy of
-its own). sWitchhunter has no data/l10n copy. None of the lines is voiced.
-terms/core/collection.json gains witchhunter.class. Its decision_refs cite this entry. Commit c55ca5c8,
-RUN-A238.
 
 ## DEC-0364. Follow-ups to the targeted review: buscar un sanador, clase de armadura, DetectAnimal, one twin (2026-10-20)
 

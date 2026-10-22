@@ -37,7 +37,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              (DEC-0217: up to four digits bare, five or more in groups
              of three with a plain space).
   gold       a digit sum of "monedas de oro" or "piezas de oro": a sum of
-             gold is "N de oro" (DEC-0060, DEC-0151); a sum written in words
+             gold is "N de oro" (DEC-0060); a sum written in words
              is narrative and passes.
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
@@ -46,8 +46,8 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
   lord       a "Lord" or "Lady" the logs lower: after an article ("el Lord
              Brinne", DIGEST "Names": titles take no article), before a
              bare Great House name (the house rank "un lord Redoran"), or
-             in a compound ("lord-mago", DEC-0298(4)) where no sentence
-             starts (DEC-0046, DEC-0319, DEC-0343). The bynames of the
+             in a compound ("lord-mago", DEC-0046) where no sentence
+             starts (DEC-0046, DEC-0343). The bynames of the
              proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
              a possessive keeps the title ("mi Lord Dagoth").
   placeholders  the placeholder tokens ("%PCName", "%s", "%.0f") differ

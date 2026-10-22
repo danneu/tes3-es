@@ -3642,7 +3642,6 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0022",
         "DEC-0214"
       ],
       "reservations": [],
@@ -3685,9 +3684,7 @@
       "rationale": "Daedra Lord and Daedric Prince are rendered 1:1, so the plural of the first is señores daedra. Prose only; applied in pass 4, lower-cased with the ranks in pass 6.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0022"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -3731,9 +3728,7 @@
       "rationale": "See Daedra Lord; \"Daedric Prince\" is the same term.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0022"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -5655,11 +5650,15 @@
       "rejected": [
         {
           "form": "Galán",
-          "reason": "DEC-0034: a ladies' man."
+          "reason": "a ladies' man."
         },
         {
           "form": "Gallardo",
           "reason": "DEC-0072 replaces the rank label with the unknighted noble Doncel; the adjective remains a legacy accepted form, not globally forbidden."
+        },
+        {
+          "form": "galante",
+          "reason": "courtly; the adjective \"gallant\" is \"gallardo\" (\"valiente y gallardo\")."
         }
       ],
       "decision_refs": [
@@ -6064,7 +6063,7 @@
         "canonical": "God-King",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Tribunal as god-kings: \"dioses-reyes\" in prose, never \"reyes-dioses\" (the English puts god first). DEC-0070."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Tribunal as god-kings: \"dioses-reyes\" in prose, never \"reyes-dioses\" (the English puts god first)."
       },
       "spanish": {
         "preferred": "Dios-rey",
@@ -6084,12 +6083,10 @@
           "Dioses-reyes"
         ]
       },
-      "rationale": "The Tribunal as god-kings: \"dioses-reyes\" in prose, never \"reyes-dioses\" (the English puts god first). DEC-0070.",
+      "rationale": "The Tribunal as god-kings: \"dioses-reyes\" in prose, never \"reyes-dioses\" (the English puts god first).",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0070"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -6178,7 +6175,7 @@
           "Santas doradas"
         ]
       },
-      "rationale": "Majority; \"Santo de Oro\" dropped.",
+      "rationale": "Majority; \"Santo de Oro\" dropped. A named Aureal such as Staada takes the feminine 'Santa dorada'.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
@@ -6606,7 +6603,12 @@
       },
       "rationale": "Dagoth Ur and his brothers bound to the Heart; undead sense kept (DEC-0066)",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "criatura sobrenatural",
+          "reason": "loses the undead sense."
+        }
+      ],
       "decision_refs": [
         "DEC-0066"
       ],
@@ -8192,7 +8194,7 @@
         },
         {
           "form": "Legista",
-          "reason": "DEC-0071 explicitly rejects this alternative without a separate reason."
+          "reason": "rejected by the owner with the rank ladder (DEC-0071), with no separate reason."
         }
       ],
       "decision_refs": [
@@ -8400,7 +8402,7 @@
           "Magísteres"
         ]
       },
-      "rationale": "Telvanni rank 9, below Archmagister; the Faction rank name said \"Maestro supremo\" twice until 2026-09-04. The same word is the title of a Mages Guild magister (the Palla books) and of the Psijic Magister of the Isle, lower case in prose (DEC-0233(2)).",
+      "rationale": "Telvanni rank 9, below Archmagister; the Faction rank name said \"Maestro supremo\" twice until 2026-09-04. The same word is the title of a Mages Guild magister (the Palla books) and of the Psijic Magister of the Isle, lower case in prose (DEC-0233).",
       "provenance": "partial",
       "rejected": [
         {
@@ -9014,9 +9016,7 @@
       "rationale": "Thieves Guild rank nine; \"el cerebro de la operación\".",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0034"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -9319,7 +9319,7 @@
         "canonical": "Nix-Hound",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus); \"nix\" is not a Spanish word, the coinage stays. DEC-0069."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus); \"nix\" is not a Spanish word, the coinage stays. DEC-0066."
       },
       "spanish": {
         "preferred": "Sabueso nix",
@@ -9343,7 +9343,7 @@
           "sabuesos nix salvajes"
         ]
       },
-      "rationale": "The creature name (corpus); \"nix\" is not a Spanish word, the coinage stays. DEC-0069.",
+      "rationale": "The creature name (corpus); \"nix\" is not a Spanish word, the coinage stays. DEC-0066.",
       "provenance": "documented",
       "rejected": [
         {
@@ -9356,7 +9356,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0069",
+        "DEC-0066",
         "DEC-0159"
       ],
       "reservations": [],
@@ -10573,7 +10573,6 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0034",
         "DEC-0445"
       ],
       "reservations": [],
@@ -11323,11 +11322,11 @@
         },
         {
           "form": "Allegado",
-          "reason": "DEC-0071 explicitly rejects this alternative without a separate reason."
+          "reason": "rejected by the owner with the rank ladder (DEC-0071), with no separate reason."
         },
         {
           "form": "Protegido",
-          "reason": "DEC-0071 explicitly rejects this alternative without a separate reason."
+          "reason": "rejected by the owner with the rank ladder (DEC-0071), with no separate reason."
         }
       ],
       "decision_refs": [
@@ -11345,7 +11344,7 @@
           "id": "bk_talmarogkersresearches",
           "field": "text",
           "topic": "",
-          "reason": "a retainer of the Direnni clan, not a Great House rank (DEC-0071(8)): \"vasallo de los Direnni\".",
+          "reason": "a retainer of the Direnni clan, not a Great House rank (DEC-0071): \"vasallo de los Direnni\".",
           "status": "accepted"
         },
         {
@@ -11393,9 +11392,7 @@
       "rationale": "Thieves Guild rank eight; upstream had Líder here and Cabecilla one rank up.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0034"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -11592,7 +11589,7 @@
         "canonical": "Rust Rat",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus). DEC-0069."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus). DEC-0066."
       },
       "spanish": {
         "preferred": "Rata de herrumbre",
@@ -11612,11 +11609,11 @@
           "Ratas de herrumbre"
         ]
       },
-      "rationale": "The creature name (corpus). DEC-0069.",
+      "rationale": "The creature name (corpus). DEC-0066.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0069"
+        "DEC-0066"
       ],
       "reservations": [],
       "replacements": [],
@@ -14352,7 +14349,7 @@
         "canonical": "Waste Rat",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus); prose says \"rata de los yermos\", not a calque of waste. DEC-0069."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus); prose says \"rata de los yermos\", not a calque of waste. DEC-0066."
       },
       "spanish": {
         "preferred": "Rata de los yermos",
@@ -14372,11 +14369,11 @@
           "Ratas de los yermos"
         ]
       },
-      "rationale": "The creature name (corpus); prose says \"rata de los yermos\", not a calque of waste. DEC-0069.",
+      "rationale": "The creature name (corpus); prose says \"rata de los yermos\", not a calque of waste. DEC-0066.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0069"
+        "DEC-0066"
       ],
       "reservations": [],
       "replacements": [],
@@ -24372,6 +24369,10 @@
         {
           "form": "Cabeza Buque",
           "reason": "'Cabeza Buque' is not Spanish (buque is a ship). Real nickname NPC, not a dev record: the Argonian madman on the island north of Ald Redaynia who holds the Fork of Horripilation (DA_Sheogorath). 'Cabezon' is the native nickname for a big head and keeps the playful register. Quoted in prose (4)."
+        },
+        {
+          "form": "Cabeza Grande",
+          "reason": "a literal description; 'Cabezón' is the Spanish nickname."
         }
       ],
       "decision_refs": [
@@ -24745,6 +24746,10 @@
         {
           "form": "Castigador de Hermandad Oscura",
           "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+        },
+        {
+          "form": "Castigador de Herm. Oscura",
+          "reason": "an abbreviation; the full form fits the 38-character cap (DEC-0377)."
         }
       ],
       "decision_refs": [
@@ -25273,12 +25278,12 @@
           "Enano-Orco"
         ]
       },
-      "rationale": "A hyphenated byname capitalizes each content word (DEC-0155(2)); 'enano' stays first, as in the English and because Dumac is Dwemer. The office 'Dwarfking' stays 'rey enano', lower case, like 'el rey chimer'.",
+      "rationale": "A hyphenated byname capitalizes each content word (DEC-0155); 'enano' stays first, as in the English and because Dumac is Dwemer. The office 'Dwarfking' stays 'rey enano', lower case, like 'el rey chimer'.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "enano-Orco",
-          "reason": "Half lower case; breaks the byname rule of DEC-0155(2)."
+          "reason": "Half lower case; breaks the byname rule of DEC-0155."
         }
       ],
       "decision_refs": [
@@ -26015,6 +26020,14 @@
         {
           "form": "Guardia Hlaalu Tirador de 1ª ",
           "reason": "one word for Sharpshooter across the three houses; 'Tirador de 1ª' is a grade, and 'tirador' alone is any shooter"
+        },
+        {
+          "form": "tirador certero",
+          "reason": "a marksmanship grade, not the rank."
+        },
+        {
+          "form": "tirador de élite",
+          "reason": "a grade, and it shadows 'Guardia de élite'."
         }
       ],
       "decision_refs": [
@@ -27081,6 +27094,14 @@
         {
           "form": "Guardia Redoran Tirador de 1ª",
           "reason": "one word for Sharpshooter across the three houses"
+        },
+        {
+          "form": "tirador certero",
+          "reason": "a marksmanship grade, not the rank."
+        },
+        {
+          "form": "tirador de élite",
+          "reason": "a grade, and it shadows 'Guardia de élite'."
         }
       ],
       "decision_refs": [
@@ -27544,6 +27565,14 @@
         {
           "form": "Tirador de Primera Telvanni",
           "reason": "one word for Sharpshooter across the three houses"
+        },
+        {
+          "form": "tirador certero",
+          "reason": "a marksmanship grade, not the rank."
+        },
+        {
+          "form": "tirador de élite",
+          "reason": "a grade, and it shadows 'Guardia de élite'."
         }
       ],
       "decision_refs": [
@@ -27706,6 +27735,10 @@
         {
           "form": "Ulfgar el Inacabable",
           "reason": "Register: 'inacabable' describes tasks, not people. He is the ghost who cannot reach Sovngarde and asks to be killed in mortal combat (journal BM_BrodirGrove). 'el Eterno' also keeps the twin 'Fantasma de Ulfgar el Eterno' (28) inside 31, which 'el Inacabable' (32) already breaks. Quoted in prose (15)."
+        },
+        {
+          "form": "Ulfgar el Imperecedero",
+          "reason": "weighed beside 'el Eterno' in pass 7 and dropped for the old 31-character cap, which DEC-0377 lifted; 'el Eterno' stays as the settled form prose quotes."
         }
       ],
       "decision_refs": [
@@ -30721,12 +30754,12 @@
           "Anillo de Erna la Silenciosa"
         ]
       },
-      "rationale": "The Npc record 'erna the quiet' is 'Erna la Silenciosa'; DEC-0155(3) keeps a personal epithet's capitals, and the owner name follows the Npc record exactly.",
+      "rationale": "The Npc record 'erna the quiet' is 'Erna la Silenciosa'; DEC-0155 keeps a personal epithet's capitals, and the owner name follows the Npc record exactly.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Anillo de Erna la silenciosa",
-          "reason": "The Npc record 'erna the quiet' is 'Erna la Silenciosa'; DEC-0155(3) keeps a personal epithet's capitals, and the owner name follows the Npc record exactly."
+          "reason": "The Npc record 'erna the quiet' is 'Erna la Silenciosa'; DEC-0155 keeps a personal epithet's capitals, and the owner name follows the Npc record exactly."
         }
       ],
       "decision_refs": [
@@ -30762,12 +30795,12 @@
           "Túnica de Erur-Dan el Sabio"
         ]
       },
-      "rationale": "Five journal and dialogue lines already say 'Erur-Dan el Sabio' (DialogueInfo 21779765993828352, 1279427268303017224); DEC-0155(3) keeps epithet capitals.",
+      "rationale": "Five journal and dialogue lines already say 'Erur-Dan el Sabio' (DialogueInfo 21779765993828352, 1279427268303017224); DEC-0155 keeps epithet capitals.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Túnica de Erur-Dan el sabio",
-          "reason": "Five journal and dialogue lines already say 'Erur-Dan el Sabio' (DialogueInfo 21779765993828352, 1279427268303017224); DEC-0155(3) keeps epithet capitals."
+          "reason": "Five journal and dialogue lines already say 'Erur-Dan el Sabio' (DialogueInfo 21779765993828352, 1279427268303017224); DEC-0155 keeps epithet capitals."
         }
       ],
       "decision_refs": [
@@ -33311,12 +33344,12 @@
           "Guantelete izq. de la Hermandad Oscura"
         ]
       },
-      "rationale": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DEC-0025 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DEC-0155(4)). 31 chars. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DEC-0025 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DEC-0155). 31 chars. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Guantelete izq Hermandad Oscura",
-          "reason": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DEC-0025 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DEC-0155(4)). 31 chars."
+          "reason": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DEC-0025 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DEC-0155). 31 chars."
         },
         {
           "form": "Guant. izq. de Hermandad Oscura",
@@ -33809,12 +33842,12 @@
           "Casco de Graff el Blanco"
         ]
       },
-      "rationale": "DEC-0155(3): a personal epithet keeps its capitals and takes the article (Erna la Silenciosa, Bronrod el Rugiente). No Npc record exists for Graff, so the item carries the rule.",
+      "rationale": "DEC-0155: a personal epithet keeps its capitals and takes the article (Erna la Silenciosa, Bronrod el Rugiente). No Npc record exists for Graff, so the item carries the rule.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Casco de Graff el blanco",
-          "reason": "DEC-0155(3): a personal epithet keeps its capitals and takes the article (Erna la Silenciosa, Bronrod el Rugiente). No Npc record exists for Graff, so the item carries the rule."
+          "reason": "DEC-0155: a personal epithet keeps its capitals and takes the article (Erna la Silenciosa, Bronrod el Rugiente). No Npc record exists for Graff, so the item carries the rule."
         }
       ],
       "decision_refs": [
@@ -33891,12 +33924,12 @@
           "Escudo de guardia Hlaalu"
         ]
       },
-      "rationale": "The shield of the Hlaalu Guard, not a 'defender shield'; guardia is the settled word for Guard in the Npc labels (DEC-0155(1)). Siblings 'Redoran Guard Shield' and 'Telvanni Guard Shield' sit in another slice and must follow.",
+      "rationale": "The shield of the Hlaalu Guard, not a 'defender shield'; guardia is the settled word for Guard in the Npc labels (DEC-0155). Siblings 'Redoran Guard Shield' and 'Telvanni Guard Shield' sit in another slice and must follow.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Escudo defensor Hlaalu",
-          "reason": "The shield of the Hlaalu Guard, not a 'defender shield'; guardia is the settled word for Guard in the Npc labels (DEC-0155(1)). Siblings 'Redoran Guard Shield' and 'Telvanni Guard Shield' sit in another slice and must follow."
+          "reason": "The shield of the Hlaalu Guard, not a 'defender shield'; guardia is the settled word for Guard in the Npc labels (DEC-0155). Siblings 'Redoran Guard Shield' and 'Telvanni Guard Shield' sit in another slice and must follow."
         }
       ],
       "decision_refs": [
@@ -34638,12 +34671,12 @@
           "Calavera de Griss el Amarillo"
         ]
       },
-      "rationale": "DEC-0155(3): a personal epithet keeps its capitals. The four prose lines already say 'Griss el Amarillo'; only the two skulls (and Activator bm_griss_skull, outside this set) lower-case it.",
+      "rationale": "DEC-0155: a personal epithet keeps its capitals. The four prose lines already say 'Griss el Amarillo'; only the two skulls (and Activator bm_griss_skull, outside this set) lower-case it.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Calavera de Griss el amarillo",
-          "reason": "DEC-0155(3): a personal epithet keeps its capitals. The four prose lines already say 'Griss el Amarillo'; only the two skulls (and Activator bm_griss_skull, outside this set) lower-case it."
+          "reason": "DEC-0155: a personal epithet keeps its capitals. The four prose lines already say 'Griss el Amarillo'; only the two skulls (and Activator bm_griss_skull, outside this set) lower-case it."
         }
       ],
       "decision_refs": [
@@ -44682,6 +44715,10 @@
         {
           "form": "Contrabandista Muerto",
           "reason": "Developer label on Smuggler_Dead_03, a dead smuggler like the other two; the legacy Dead Smuggler term keeps the label in the same shape (DEC-0155)."
+        },
+        {
+          "form": "Contrabandista desgarrado",
+          "reason": "tried in pass 7; this label belongs to the dead-smuggler family, and a name field cannot carry a term exception against dead-smuggler.legacy."
         }
       ],
       "decision_refs": [
@@ -44944,9 +44981,7 @@
           "reason": "Follows the rite 'el dador del lobo' (DEC-0133); the preposition dropped under DEC-0025, 32 characters otherwise. 'quitalobos' rejected as too close to Matalobos."
         }
       ],
-      "decision_refs": [
-        "DEC-0153"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -44977,12 +45012,10 @@
           "Pergamino del fin del lobo"
         ]
       },
-      "rationale": "The Wolfender pair: the scroll ends the curse, the witch's note and the cure journal say the same (DEC-0153).",
+      "rationale": "The Wolfender pair: the scroll ends the curse, the witch's note and the cure journal say the same.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0153"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -45013,17 +45046,15 @@
           "Viejo aleta azul"
         ]
       },
-      "rationale": "A slaughterfish with a nickname: sentence case everywhere, topic id 'Viejo aleta azul' included (DEC-0133(7), DEC-0153).",
+      "rationale": "A slaughterfish with a nickname: sentence case everywhere, topic id 'Viejo aleta azul' included (DEC-0133(7)).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Viejo Aleta Azul",
-          "reason": "A slaughterfish with a nickname: sentence case everywhere, topic id 'Viejo aleta azul' included (DEC-0133(7), DEC-0153)."
+          "reason": "A slaughterfish with a nickname: sentence case everywhere, topic id 'Viejo aleta azul' included (DEC-0133(7))."
         }
       ],
-      "decision_refs": [
-        "DEC-0153"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -45790,7 +45821,7 @@
           "recaderas"
         ]
       },
-      "rationale": "The slur calls someone an errand boy, so \"recadero\" carries both the sense and the contempt; the inherited \"entrometido\" is a meddler and translates the wrong insult. Gender and number follow the person insulted. \"guar fetcher\" stays \"pastor de guars\" (DEC-0192(1)).",
+      "rationale": "The slur calls someone an errand boy, so \"recadero\" carries both the sense and the contempt; the inherited \"entrometido\" is a meddler and translates the wrong insult. Gender and number follow the person insulted. \"guar fetcher\" stays \"pastor de guars\" (DEC-0192). 'recadero' is kept although a Mexican reader may not know it, an accepted weakness: the alternatives are regional too, and the word is transparent in context.",
       "provenance": "documented",
       "rejected": [
         {
@@ -45804,6 +45835,10 @@
         {
           "form": "mandadero",
           "reason": "Mexican-only, the project is dialect-neutral"
+        },
+        {
+          "form": "fetcher",
+          "reason": "left in English: an English word reads as a translation gap, unlike the Dunmeris \"n'wah\"."
         }
       ],
       "decision_refs": [
@@ -45821,7 +45856,7 @@
           "id": "221546470299811993",
           "field": "text",
           "topic": "Shurinbaal",
-          "reason": "\"guar fetcher\" is a herder, not the slur, and stays \"pastor de guars\" (DEC-0192(1)).",
+          "reason": "\"guar fetcher\" is a herder, not the slur, and stays \"pastor de guars\" (DEC-0192).",
           "status": "accepted"
         },
         {
@@ -45832,7 +45867,7 @@
           "id": "221546470299811993F",
           "field": "text",
           "topic": "Shurinbaal",
-          "reason": "\"guar fetcher\" is a herder, not the slur, and stays \"pastor de guars\" (DEC-0192(1)); the female twin of 221546470299811993 (DEC-0388, RUN-A383).",
+          "reason": "\"guar fetcher\" is a herder, not the slur, and stays \"pastor de guars\" (DEC-0192); the female twin of 221546470299811993 (DEC-0388, RUN-A383).",
           "status": "accepted"
         }
       ],
@@ -46029,12 +46064,20 @@
           "Mandoble"
         ]
       },
-      "rationale": "In this family the suffix names the weapon shape (sword, blade, cleaver, skewer, mauler, slayer), so '-slayer' is a claymore and takes the settled 'Mandoble' (claymore.legacy); 'Asesina' read it as an agent noun and broke the family shape '<weapon noun> de <material> <element>'.",
+      "rationale": "In this family the suffix names the weapon shape (sword, blade, cleaver, skewer, mauler, slayer), so '-slayer' is a claymore and takes the settled 'Mandoble' (claymore.legacy); 'Asesina' read it as an agent noun and broke the family shape '<weapon noun> de <material> <element>'. The other members keep the same shape: every -cleaver is 'Partidora', every -mauler 'Almaina', and the viper weapons read 'Mandoble de víbora de <material>' ('de víbora' before the material in all three metals).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Asesina",
           "reason": "Reads slayer as an agent noun; the suffix names the weapon shape, not its wielder."
+        },
+        {
+          "form": "Mataserpientes",
+          "reason": "a Matalobos-style coinage: Viperslayer is a poison-enchanted blade, not a snake killer; the suffix names the weapon shape."
+        },
+        {
+          "form": "Matachispas",
+          "reason": "a Matalobos-style coinage: the suffix names the weapon shape, not what it kills."
         }
       ],
       "decision_refs": [
@@ -46285,7 +46328,7 @@
           "matonas"
         ]
       },
-      "rationale": "Owner decision 2026-09-23: the class is \"Matón\", the word Spanish uses for a gang's hired muscle, and the rendering the Ienith quest lines already used (\"los mejores matones de la Camonna Tong\"). Also the Camonna Tong rank Tough and the prose word for a thug (thug.legacy); the senses agree. No Enforcer-class NPC is Camonna Tong (DEC-0249). A woman of the class says \"Soy matona\" (DEC-0274, the Female copy of the class line).",
+      "rationale": "Owner decision 2026-09-23: the class is \"Matón\", the word Spanish uses for a gang's hired muscle, and the rendering the Ienith quest lines already used (\"los mejores matones de la Camonna Tong\"). Also the Camonna Tong rank Tough and the prose word for a thug (thug.legacy); the senses agree. No Enforcer-class NPC is Camonna Tong: they are House retainers, Clan Berne and Quarra vampires and loners, so the class and the Tough rank never meet on one NPC; the owner confirmed Matón knowing this. A woman of the class says \"Soy matona\" (DEC-0274, the Female copy of the class line).",
       "provenance": "documented",
       "rejected": [
         {
@@ -46295,11 +46338,13 @@
         {
           "form": "Ejecutor",
           "reason": "reads as \"executioner\"."
+        },
+        {
+          "form": "Esbirro",
+          "reason": "a henchman, more servile than the English."
         }
       ],
       "decision_refs": [
-        "DEC-0247",
-        "DEC-0249",
         "DEC-0274"
       ],
       "reservations": [],
@@ -46806,9 +46851,7 @@
           "reason": "reads as a hunter of warlocks only (brujo is Warlock), not the set phrase for the trade"
         }
       ],
-      "decision_refs": [
-        "DEC-0363"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -49154,7 +49197,7 @@
           "Intervención divina"
         ]
       },
-      "rationale": "Sentence case like the topic (DEC-0185(1)). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "rationale": "Sentence case like the topic (DEC-0185). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [

@@ -2150,7 +2150,7 @@ Consequences: `tests/test_check_esm_reverts.py`; the receipt line gains
 
 ## TOOL-0357. `rename_topic.py` renames a topic id by case alone (2026-10-19)
 
-Context: DEC-0185(1) puts topic ids in sentence case. 347, 353 and 356
+Context: DEC-0185 puts topic ids in sentence case. 347, 353 and 356
 left twelve ids with stray capitals ("Metafísica Divina", "La Profecía
 Perdida", "ataques de Durmientes", ...) because a case-only rename was not safe through
 `scripts/rename_topic.py`. Two gaps made it unsafe. First, the file
@@ -2795,7 +2795,7 @@ than the sMonth GameSettings, only where the field's English names a month
 or there is no English, since "lucero del alba" is also a weapon
 (DEC-0143). (4) lord: a capital "Lord"/"Lady" mid-sentence after an
 article, before a bare Great House name, or in a "Lord-" compound
-(DEC-0046, DEC-0298, DEC-0319, DEC-0343); a possessive ("mi Lord Dagoth") and the
+(DEC-0046, DEC-0298, DEC-0343); a possessive ("mi Lord Dagoth") and the
 bynames of `LORD_BYNAMES` pass. (5) placeholders: each field's "%" tokens
 match its English in kind and count, ignoring case, as OpenMW matches them
 (`components/interpreter/defines.cpp`, references/openmw f4bec41); l10n is

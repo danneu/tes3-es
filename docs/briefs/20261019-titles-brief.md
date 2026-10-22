@@ -50,7 +50,7 @@ see it, what does Tribunal.esm have).
 
 Add case-only support to tools/edit/rename_topic.py: macOS has a
 case-insensitive disk, so the file rename goes through a temporary name
-(and git sees the rename). Add tests. Then rename, following DEC-0185(1)
+(and git sees the rename). Add tests. Then rename, following DEC-0185
 (sentence case, the English id's own first capital):
 La Lengua Común, El Progreso de la Verdad, Metafísica Divina (AddTopic in
 Morrowind 08_Script must follow), Huevo del Tiempo (no "El" added),
@@ -58,7 +58,7 @@ Secretos de Cocina Redoran, Thirsk, una Historia, Antecedentes de la Ley
 dwemer, Jardines Colgantes, La Profecía Perdida, Las Siete Maldiciones,
 el Extraño, Durmientes, ataques de Durmientes. Durmientes is a member
 noun (DEC-0046, DEC-0373(1)): lower case unless the English id starts
-with a capital and DEC-0185(1) says otherwise; report what you chose.
+with a capital and DEC-0185 says otherwise; report what you chose.
 
 ## Rules
 

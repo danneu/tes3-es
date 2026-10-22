@@ -275,7 +275,7 @@ unit is where the old wording survives.
   digits no separator ("1000 septims", "2000 años"); five or more grouped
   in threes with a plain space ("10 000", "24 500"). Never a point, never
   U+00A0. Years and era dates ("3E 427"), ids and codes are untouched.
-- **Magicka** (term magicka.attribute, replaces DEC-0143(6)'s "magicka is magia"): the
+- **Magicka** (term magicka.attribute, replaces DEC-0143's "magicka is magia"): the
   pool/attribute is "magicka" (feminine, "la magicka", no plural) wherever
   the English says Magicka; "magia" only where the English says magic.
 - **Proper-noun table** is `layers/core/tables/proper-nouns.tsv` (the brief's
@@ -287,7 +287,7 @@ unit is where the old wording survives.
 
 ### Player and speaker gender
 
-- **The player** (DEC-0143(3), DEC-0388, DEC-0265(1)): a book that addresses or
+- **The player** (DEC-0143, DEC-0388, DEC-0265(1)): a book that addresses or
   describes the player prefers wording that leaves the player's gender
   unmarked ("Dices que sabes cazar", "¿Serás tú quien lo consiga?"). Only
   where no unmarked wording reads naturally does the masculine generic of
@@ -327,7 +327,7 @@ unit is where the old wording survives.
   archiordenanza, arcipreste; arzobispo, archimago, archimagíster
   (archimagísteres) stay. Lower case in prose, no "señor". "supremo" only
   for an English supreme/chief/High. "Buoyant Armigers" is "Boyantes
-  Armiger" (DEC-0233(5)).
+  Armiger" (DEC-0233).
 - **The Lord birthsign** is "el Señor" (DEC-0216); a rank "Lord" is
   untouched.
 - **Places in prose** keep natural word order and are not cell ids
@@ -353,18 +353,18 @@ unit is where the old wording survives.
   in-world words.
 - **Devil** "diabólico", **Fiend** "maligno" (DEC-0220). **Enchant**
   skill "Encantamiento" (221). **Rally** "Envalentonar" (222). **Rogue
-  Telvanni** "Telvanni renegados"; a real rogue is "pícaro" (DEC-0224(1)).
+  Telvanni** "Telvanni renegados"; a real rogue is "pícaro" (DEC-0224).
   **Reavers** (Bloodmoon faction) "Asoladores" (185). **Enforcer**
   "matón/matones" (247, 249). **Writ** "mandato" (163). **close combat**
   "combate cercano" (173). **Willpower** "fuerza de voluntad", **major/minor
   skills** "habilidades mayores/menores", **el cilicio** masculine (186).
-- **Pass 7 names** (DEC-0152, DEC-0153, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159, TOOL-0160): a book that names a spell, disease,
+- **Pass 7 names** (DEC-0152, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159, TOOL-0160): a book that names a spell, disease,
   creature, NPC, artifact or another book uses the record's current name
   (Sorbeseso, Articulación pétrea, Fantasma ancestral, Centurión araña,
   Andahuesos, Señor de los huesos, Sabueso nix, Tizona Dorada, Quebrantador,
   "El fuego y la fe de Nchunak", "La proclamación de la Caza"...). `just
   lint` reports a divergence; DEC-0214 lists the right exceptions.
-- **Gold sums** (DEC-0060, DEC-0151(4), DEC-0153(4)): a bare English "N gold" is
+- **Gold sums** (DEC-0060): a bare English "N gold" is
   "N de oro"; "N gold pieces" keeps "N piezas de oro"; "monedas" only where
   the English says coins.
 - **Tradehouse** is "taberna" (DEC-0057); **la Morag Tong** is feminine
@@ -380,11 +380,11 @@ unit is where the old wording survives.
   todo esto?".
 - **Exclamative "menudo/a"** before a noun (RUN-A133): "¡Qué banquete!". "a
   menudo" is fine.
-- **"cuanto antes..., antes..."** correlative (DEC-0151(1)): "entre más
+- **"cuanto antes..., antes..."** correlative (its `variety-lexicon.tsv` row): "entre más
   pronto..., más pronto...".
 - **"tío/tía"** for guy/gal (RUN-A38): "tipo", "sujeto"; kinship stays.
   **cotilleo** -> chisme. **"Gamberros"** -> "Vándalos" (RUN-A141). "al uso",
-  "ni de lejos", "las más de las veces" (DEC-0143(6)) are peninsular.
+  "ni de lejos", "las más de las veces" (DEC-0143) are peninsular.
 
 ### Calques the 2026-09-23 audit counted in books (class 4)
 
@@ -411,7 +411,7 @@ themselves are in `variety-keep.txt` and yield no batch.
 
 ### Twins and copies
 
-Books with identical English get identical Spanish (DEC-0143(5),
+Books with identical English get identical Spanish (DEC-0143,
 brief). `twins` is empty for books, so the pair must be matched by hand:
 when both copies are in one run they are in different chunks written in
 parallel, and the dispute review unifies them after the workflow (the
@@ -584,7 +584,7 @@ English changes.
 - **Corpse Preparation**: vol. I's _c and _o copies carry one text; the
   title lines are "Sobre la preparación del cadáver" / "Tomo uno", "Tomo
   dos", "Tomo tres" (words, not digits), against the short names
-  "Preparación de cadáver vol. N" (a different English heading, DEC-0294(4)).
+  "Preparación de cadáver vol. N" (a different English heading, DEC-0294).
 - **Item lines take the record name verbatim**, capital included, even
   mid-line ("1 parte de Corazón de daedra", "Pétalos de verdeamarga",
   "Sales vacuas", "Azúcar lunar", "Flin"); the running prose around them
@@ -636,7 +636,7 @@ English changes.
   Gwylim Press (bk_frontierconquestaccommodat, BookSkill_Athletics1).
 - **A title line fuller than the name keeps its words**:
   bk_galur_rithari's_papers "Escritos privados de Galur Rithari, Boyante
-  Armiger" against the name "Escritos de Galur Rithari" (DEC-0294(4)).
+  Armiger" against the name "Escritos de Galur Rithari" (DEC-0294).
 - **Hetman Abelmawia** is "Cacique Abelmawia" (the NPC name; topic
   "cacique Abelmawia"), a signature capital included.
 - **Prefixes join in lower case**: "protocyrodílicos", "protonórdicos";
@@ -709,7 +709,7 @@ English changes.
 - **Poison Song** (bk_poisonsong1-7): the title line of every volume is
   "Canción venenosa" / "Libro N", the name's words (the English heading
   "The Poison Song / Book N" is the same title as the name "Poison Song
-  N"; DEC-0294(1), DEC-0289(3)). Series forms: kinship words lower case
+  N"; DEC-0294, DEC-0289(3)). Series forms: kinship words lower case
   ("la tía Ulliah", "el tío Triffith"); "la Canción" with the capital
   (the motif), "la Canción Venenosa de Morrowind" as its full name
   (vol. VII); "Serjo" before a name, "serjo" and "kena" as
@@ -776,7 +776,7 @@ English changes.
   "linaje Quarra" (the faction names), "no-muertos".
 - **Confirmed forms**: "Pasamuros" (the lost spell Passwall, no
   record); "Su Reverendísima" for "his Reverend Honor"; "gran
-  archiordenanza supremo" for "Lord High Archordinator" (DEC-0233(3));
+  archiordenanza supremo" for "Lord High Archordinator" (DEC-0233);
   "la Orden de los Espadas"; "piedad" in the Redoran triad
   "deber, seriedad y piedad"; "dulcamara" for Nightshade beside
   Bloodmoon's "belladona"; "la Falla de Vvardenfell" (Vvardenfell
@@ -799,7 +799,7 @@ English changes.
   "la anticipación de X" lower case, as bk_anticipations. "el Conflicto
   akaviriano" (the Akaviri Trouble).
 - **"Amuleto de los Reyes"** (the Amulet of Kings) with capitals, a named
-  artifact with no record (DEC-0294(2)).
+  artifact with no record (DEC-0294).
 - **"Danza de las Dos Lunas"** for "Two-Moons Dance" (the Riddle'Thar,
   and the hand-to-hand school of bookskill_hand to hand5).
 - **"Cuentos y Velas"** for the holiday "Tales and Tallows" (Palla I and
@@ -857,7 +857,7 @@ flag; the classes are in Part 1. The English settles every item below.
 
 - **BookSkill_Armorer2** (49): calq passive.
 - **BookSkill_Block1** (56): calq "tomar lugar". Keep "ordenanzas y
-  Boyantes Armiger" (RUN-A66, DEC-0233(5)) and the verse lines RUN-A58 fixed.
+  Boyantes Armiger" (RUN-A66, DEC-0233) and the verse lines RUN-A58 fixed.
 - **BookSkill_Conjuration1** (60): magic schools lower case (DEC-0250);
   calq "asumir que". "arcipreste" is already in (RUN-A70).
 - **BookSkill_Conjuration3** (62): calq passive.
@@ -1153,7 +1153,7 @@ flag; the classes are in Part 1. The English settles every item below.
   "nigromantes" rule (bk_ArkayTheEnemy, variety-keep, has "los
   Nigromantes" too, by hand).
 - **Found in run B07** (series above): **bk_varietiesoffaithintheempire**
-  (338, done in B15): "reyes-dioses" -> "dioses-reyes" (DEC-0070; its
+  (338, done in B15): "reyes-dioses" -> "dioses-reyes" (god-king.legacy; its
   god-king.legacy exception in layers/core/terms goes when it is fixed).
 - **Found in run B06** (series above): **bk_varietiesoffaithintheempire**
   (338, done in B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
