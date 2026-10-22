@@ -8,7 +8,7 @@ what translating requires: renamed topics and cells with their DELETED
 stubs, speaker-sex and player-sex splits, and journal flags. Those three are structural
 excuses below; anything else needs a row in the layer's `esm-drift-keep` file citing its
 DECISIONS entry. A finding that equals an earlier master's value is also
-counted as a "revert", the class DEC-0200 first gated (TOOL-0212).
+counted as a "revert", the class DEC-0200 first gated.
 
 What is compared:
   records    every record a master defines, ids case-folded; text paths

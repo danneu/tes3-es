@@ -33,6 +33,17 @@ Not covered, because ids differ between the languages: Cell names (the Spanish
 plugins delete the English cell and add a renamed one) and Dialogue topics
 (the topic name is the id).
 
+Publication
+-----------
+The table and its candidates sidecar are each written to a temporary
+sibling and replaced atomically (tools/tree/atomic.py): the sidecar
+first, the table last, and each candidate row carries the table's
+SHA-256. This is atomic per file, not a two-file transaction, so after an
+interruption the sidecar can be newer than the table. ctx hashes the
+snapshot it parsed, drops a sidecar bound to another one and says to
+rerun alignment. Nothing coordinates two aligners, or an aligner and a
+writer of the plugins, running at once.
+
 The DialogueInfo fallback
 -------------------------
 The Spanish plugins regenerated the id of ~4000 dialogue entries, so matching
@@ -438,7 +449,11 @@ def _shared_with_twin(rec: dict[str, Any]) -> str:
 def twin_sound_path(male_path: str) -> str:
     """The sound path a voiced female twin moves to once the owner makes its
     own clip (DEC-0399(3)): the male path with `TWIN_SUFFIX` before
-    the extension: vo/n/m/Hlo_NM022.mp3 -> vo/n/m/Hlo_NM022F.mp3."""
+    the extension: vo/n/m/Hlo_NM022.mp3 -> vo/n/m/Hlo_NM022F.mp3.
+
+    One twin path per male file, not per twin id: the engine plays one file
+    per sound path, and twins of lines that share a recording say, or must
+    say, the same thing."""
     cut = max(male_path.rfind("/"), male_path.rfind("\\"))
     dot = male_path.rfind(".")
     if dot <= cut:
@@ -517,6 +532,11 @@ def speaker_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str
     sibling directly in the prev_id chain of the same topic, the two carry
     opposite speaker_sex filters (Male and Female), and every other filter,
     the result script and the sound file are identical.
+
+    A copy out of place, with another filter or with no sex filter, keeps
+    no English and stays a coverage finding. Rejected: a side table naming
+    each copy's English id (a second source of truth beside the chain and
+    the filters), and a keep row per split line.
     """
     if prev is None or rec.get("prev_id") != prev.get("id"):
         return None
@@ -955,6 +975,12 @@ def pair_by_shape(en_topics: list[Topic], es_topics: list[Topic],
     and `recover the amulet` are told apart by the word "Hrothmund", and two
     topics sharing no proper noun are left to the owner. Assignment then
     runs to a fixpoint, because an English topic can be claimed once.
+
+    Rejected: dropping `speaker_cell` from `SIG_FIELDS` (it changes every
+    signature of stage 3); pairing by AddTopic (none of the topics this
+    stage pairs is granted by one) or by record order (consecutive pairs
+    ascend too rarely); pairing on a subsequence of the entries (that
+    starts guessing).
     """
     en_masters = {en_meta[j][0] for j in range(len(en_topics))}
     pool: dict[int, list[int]] = {}

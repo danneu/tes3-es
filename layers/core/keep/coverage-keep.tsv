@@ -14,7 +14,7 @@
 # run, not a note. A row that excuses nothing is stale and fails the check,
 # so it is removed in the commit that makes it stale.
 # side	type	id	field	note
-en	DialogueInfo	389879302635925829	*	Bethesda ships this one entry under both `pilgrimage` and its typo `pligrimage`; the Spanish translates it once, as `peregrinaje`, which pairs with the typo. topics.tsv carries the matching row for the English `pilgrimage` topic (TOOL-0167).
+en	DialogueInfo	389879302635925829	*	Bethesda ships this one entry under both `pilgrimage` and its typo `pligrimage`; the Spanish translates it once, as `peregrinaje`, which pairs with the typo. topics.tsv carries the matching row for the English `pilgrimage` topic.
 en	Script	dbattackScriptOLD	*	Tribunal's superseded copy of the Dark Brotherhood attack script: no record attaches it and no script or dialogue starts it; the live dbattackScript is translated.
 en	Script	drowned	*	Tribunal debug leftover ("test"): attached only to Activator in_m_sewer_drain_UNI, which no master places in any cell or spawns from a script.
 en	Script	explosion_pushout	*	Tribunal debug readouts ("hit PC", "ptdiff"): no record attaches it and no script or dialogue starts it.

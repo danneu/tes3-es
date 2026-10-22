@@ -8,6 +8,16 @@ The female twin of a line split by player sex plays its male line's clip
 (DEC-0388(3)), so its feminine text is no sign of a stale clip: only
 the male line is compared (align.player_sex_copy_of). A twin on its own
 path (align.twin_sound, DEC-0399(3)) has its own clip and is compared.
+
+A record is compared with the clip's `source_text` when the entry has
+one, else its synthesis `text` (`recorded_texts`), both after
+`normalize_voice_text` (tools/voice/ui/catalog.py): case, punctuation,
+pauses, doubled letters and `*emphasis*` do not count, only a change of
+words does. A respelling for the synthesis ("doon-mer") is seen through
+only by `source_text`. This is a report, not a gate: the `voice-text`
+gate (tools/checks/voice_text.py) holds a line to its clip, and this list
+says which clips to regenerate. Run it after any pass that edits voiced
+lines.
 """
 from __future__ import annotations
 

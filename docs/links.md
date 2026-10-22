@@ -318,7 +318,7 @@ same journal state. The reverse also holds: speaker compatibility is an
 over-approximation, so a line reported `unreachable` for "no response on
 this topic" really cannot link. The cell is ignored because both languages
 are tested with the Spanish line's filters and cell names are translated.
-TOOL-0231 keeps the cell-aware version in `topic_collisions.py`. The
+`tools/links/topic_collisions.py#compatible` keeps the cell-aware version. The
 `Barracones` rows are cases where only a cell filter blocks a link that
 the model calls possible.
 
@@ -385,7 +385,7 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 ## Integration plan
 
 Every step is done: 1 (TOOL-0301), 2 (TOOL-0321), 3 (TOOL-0323),
-4 (TOOL-0322, TOOL-0301) and 5 (TOOL-0320) of "the keep files retire" below,
+4 (`tools/links/topic_collisions.py`, TOOL-0301) and 5 (`tools/edit/rename_topic.py`) of "the keep files retire" below,
 and the batch-extract and batch-apply work (TOOL-0325).
 
 **batch-extract** (done, TOOL-0325). The text of a spoken line (Topic,
@@ -423,7 +423,7 @@ when:
 On success, `apply` rewrites the rows in the same run (`write_map`): it
 adds the declared rows, drops accident rows no line uses any more, and
 drops an en-* row of the line whose English topic a new `link` row now
-carries (paired through `topics.tsv`). `unprotect` (TOOL-0168) now means
+carries (paired through `topics.tsv`). `unprotect` (TOOL-0325) now means
 "the item removes its own `link` row for this topic"; a row that belongs
 to the speaker-sex sibling is refused. A stray-removal batch is an
 ordinary item: an accident needs nothing, an intentional link needs
@@ -458,7 +458,7 @@ pair, is reported by `check` at commit.
    are deleted, with `keep-freeze`, its script `keep_freeze.py`, their
    `tools/tree/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
    keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
-   now reports raw differences from the English. Done before it (TOOL-0322):
+   now reports raw differences from the English. Done before it:
    `topic_collisions.py` skips every match `links.tsv` declares (a `link`
    row for the topic, or an `accident` row through the same word, on the
    line or its speaker-sex sibling). With the manifest the ok file skipped
@@ -467,7 +467,7 @@ pair, is reported by `check` at commit.
    declares. On the 2026-10-16 tree the report after the deletion is
    byte-identical to the one before (241 hits on 113 topics). `link-keep.tsv` (inverted marks) stays: it
    serves the optional `links` diagnostic, not the graph.
-5. Done (TOOL-0320): `rename_topic.py` rewrites the `topic` column of
+5. Done: `rename_topic.py` rewrites the `topic` column of
    `links.tsv` for the renamed id (Spanish rows) and leaves the `topic`
    of `en-*` rows alone. The `dialogue` column names a Spanish topic on
    every kind, so it follows the rename on every row.
@@ -475,7 +475,7 @@ pair, is reported by `check` at commit.
 ## Open questions for the owner
 
 1. Settled: the three lost topics and the dead AddTopic (DEC-0300).
-2. Settled by step 5 (TOOL-0320): `rename_topic.py` rewrites
+2. Settled by step 5: `rename_topic.py` rewrites
    `links.tsv`. It renames the `topic` of `link` and `accident` rows and
    the `dialogue` of every row, and leaves the English `topic` of `en-*`
    rows and every `word` alone. A rename that would give two rows one key

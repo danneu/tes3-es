@@ -13,13 +13,13 @@ commit subject ends in its `RUN-A###` token.
 
 ## Current position (2026-10-22)
 
-Every ROADMAP.md pass is closed, and so is the engine UI track (DEC-0145,
+Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147).
-Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
+Release 0.0.4 (`tes3-es-0.0.4.zip`) is private, for testers.
 Read "Open owner calls" first.
 
-A run goes through `just run` (TOOL-0345). For books, use the combined
-brief `docs/briefs/20260924-books-brief-combined.md` (`docs/briefs/20260909-books-brief.md` and
+A run goes through `just run` (TOOL-0345). Books take the combined brief
+(`docs/briefs/20260909-books-brief.md` plus
 `docs/briefs/20260924-books-brief-addendum.md`):
 
     just run prepare book <from> <to> --brief docs/briefs/20260924-books-brief-combined.md --what "books (...)"
@@ -50,8 +50,8 @@ Optional: 189.
 
 ## Open owner calls
 
-The one list of blocked or deferred work. Each item names its owning entry and who can
-unblock it. Close an item by doing the work and deleting it here
+The one list of blocked or deferred work. Each item names its entry and who can unblock
+it. Close an item by doing the work and deleting it here
 (AGENTS.md says where a lasting ruling goes).
 
 Wording and register calls are the editor's;
@@ -78,7 +78,7 @@ earlier owner call go to the owner.
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the project's end.
-- **Voice units** (DEC-0311; owner). Optional; declined on 2026-10-16. A later pass runs them with the same workflow and brief.
+- **Voice units** (DEC-0311; owner). Optional, declined 2026-10-16; a later pass uses the same workflow and brief.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted 7 clips
   that did not say their text: a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
   bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
@@ -94,7 +94,7 @@ earlier owner call go to the owner.
   male text becomes the grunt and the twins are undone (`player_sex
   unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
-  plays its male line's recording until the owner makes it its own clip.
+  plays its male line's clip until the owner makes it its own.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
@@ -109,6 +109,8 @@ earlier owner call go to the owner.
 - **l10n spelling** (DEC-0145). Run spell and glossary on l10n
   values; keep menu forms.
 - **Inverted marks** (DEC-0150): 2 `just links` lines.
+- **Spell canaries**. `just spell` skips `strict` (`spell.py#hunspell`),
+  so an empty reply passes.
 - **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
   bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
   lesson paragraph opens with ' (now one ', ten ").
@@ -166,8 +168,8 @@ earlier owner call go to the owner.
   d90, the Dark Elf caravaners); the Wood Elf female 5716288182357430080
   on the speaker's Reputation. Left: test the logged lines in game.
 - **Patch for Purists layer** (owner; parked until the player-sex work is
-  checked): the first mod layer, testing the layer system; research
-  and decisions in `docs/plans/20261022-pfp-layer-research.md`.
+  checked): the first mod layer, to test layers; research and
+  decisions in `docs/plans/20261022-pfp-layer-research.md`.
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

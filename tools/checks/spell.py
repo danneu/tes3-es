@@ -176,7 +176,15 @@ MAX_ACCENTABLE = 8
 
 def ask(words: list[str], dictionary: str = "es_ES", *,
         strict: bool = False) -> set[str]:
-    """Return the subset of `words` that `dictionary` rejects, via `hunspell -l`."""
+    """Return the subset of `words` that `dictionary` rejects, via `hunspell -l`.
+
+    Never `-a`: it builds correction suggestions for every rejected word, an
+    n-gram search over the dictionary whose cost grows with the number of
+    unknown words. So `hunspell` asks for a word's accented forms directly
+    (`accent_variants`) instead of reading them from suggestions. Every call
+    sends the canaries; with `strict`, the pair must come back right, or the
+    call raises.
+    """
     if not words:
         return set()
     good = CANARY_GOOD[dictionary]

@@ -43,7 +43,7 @@ LINK_SEPARATORS = "\n\r \t'\"(["
 # Record types whose text the engine draws without parsing hypertext.
 # Ini: the class-quiz and level-up strings are drawn by InfoBoxDialog and
 # the level-up window as plain MyGUI captions; no parseHyperText
-# (apps/openmw/mwgui/charactercreation.cpp, levelupdialog.cpp; TOOL-0138).
+# (apps/openmw/mwgui/charactercreation.cpp, levelupdialog.cpp; tools/build/ini_text.py).
 UNLINKED_TYPES = {"Book", "Ini"}
 
 

@@ -54,6 +54,9 @@ have nothing to say are left out.
 `--full` prints long text fields whole instead of the first 600 characters
 (dialogue lines are never truncated). `--no-twins` skips the twins section.
 `--map` names the hyperlink manifest (default: the layer's links.tsv).
+ctx tells a spoken line by `linkmap.is_spoken` and builds its `links:`
+rows with `linkmap.links_object`, as `batch.py extract` does. It never
+imports batch.py: that would load the whole batch tool for one test.
 The English-text index the twins need is cached in ctx-twins.json beside
 aligned.tsv and rebuilt whenever aligned.tsv changes.
 

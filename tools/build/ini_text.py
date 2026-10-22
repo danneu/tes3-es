@@ -14,6 +14,13 @@ the edited source; `just build` packs it back into the layer's built ini
 text (its `ini-built` part, in the assets), which
 stays the file the release and openmw-iniimporter read.
 
+`pack` replaces only these values and keeps every other byte of the ini:
+its encoding, line ends, comments and gameplay numbers. `batch` takes the
+English from the game's English ini, since align.py has no English record
+to pair an Ini record with. Rejected: an Ini record type inside a plugin
+directory (the join would hand it to tes3conv), and translating the ini
+by hand outside the batch loop (no spell, variety or verifier).
+
 Usage:
     ini_text.py unpack <Morrowind.ini> <out.json>
     ini_text.py pack   <in.json> <Morrowind.ini>     rewrite the values in place

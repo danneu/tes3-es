@@ -17,24 +17,6 @@ the why of a change in its commit body. An entry's heading reads
 `## TOOL-NNNN. Title (YYYY-MM-DD)` and it is cited by that token; `just
 cites` fails any other spelling.
 
-## TOOL-0079. Terminology scope follows each translated field (2026-09-08)
-
-Context: preparation for the structured term store requires distinguishing a
-plugin's ownership from the terminology of text it inherits. The old alignment
-discarded source paths and collapsed plugin copies before consumers saw them.
-Decision: all four existing Spanish plugins belong to core. Additional layers
-declare one parent and their source inputs explicitly. An unchanged Spanish
-field retains its uniquely resolved parent's terminology scope; a changed or
-new field takes child scope. DialogueInfo identity includes its topic.
-Conflicting copies remain inspectable, and an ambiguous parent is an error.
-English masters keep their declared load order. No translation is changed by
-this infrastructure step.
-Consequences: alignment carries layer, field scope, and exact source files.
-Core readers and batch application preserve topic and copy identity. Legacy
-terminology consumers reject non-core input until the JSON store cutover;
-the four terminology TSV files remain authoritative for that next commit.
-Status: applied.
-
 ## TOOL-0080. One validated term store serves every term tool (2026-09-08)
 
 Rule: Each layer's `terms/collection.json` is the one source for lookup, lint, name fixes and casing; concept ids survive a rendering change, and `just term-index` writes an untracked index under `tmp/`. A documented term has a nonempty `rationale` and any other lists `limitations`; each decision ref names a live entry; a child layer's new term needs a rationale, and an inherited one changes only by an override with a reason and a ref. A sense rule excuses a class of lines and an exception one line; neither excuses a name, and either fails as stale when it excuses nothing.
@@ -173,32 +155,6 @@ the existing writer/verifier/application path. The live run 33 replay prepares
 29 targets in two chunks with one frozen unit and no source writes; new review
 state correctly requires both chunks to be written and verified.
 
-## TOOL-0094. Preserve Spanish letters in source filenames (2026-09-08)
-
-Context: the ASCII-only filename filter rendered búsqueda as b_squeda.
-The owner requested Spanish characters specifically, after proving round-trip
-correctness.
-
-Decision: split.safe_name preserves áéíóúüñ and their uppercase forms in
-addition to its existing ASCII set. Normalize labels to NFC before filtering
-so composed and decomposed accents produce the same label. Other character
-runs still become underscores; the 60-character cap and order prefixes stay.
-rename_topic already shares this helper. Rename the 640 existing source
-files with Spanish letters in their labels without changing any file bytes,
-record IDs, translations or editor notes.
-
-Before migration, all four plugins were tested in disposable trees: joined
-JSON and built ESP bytes were identical before/after filename changes.
-ESP decode, split using the proposed rule, join and rebuild also reproduced
-identical ESP bytes. Evidence: tmp/spanish-filenames/, including moves.json
-with before/after paths and content hashes. Behavioral tests cover the
-Spanish whitelist, Unicode normalization, unsafe characters and split/join.
-All 14 allowed lowercase/uppercase Spanish letters also survived a dedicated
-JSON-to-ESP-to-JSON probe unchanged. All 156 tests and the required project
-checks pass; the live build matches the pre-migration ESP bytes for each plugin.
-Historical path-bound run evidence remains historical; fresh preparation and
-alignment use the renamed paths. No terminology decision changes.
-
 ## TOOL-0096. Ordinary direct-result registration without handwritten specs (2026-09-08)
 
 Context: runs 31-35 used per-run Python to assemble run identities, input/output
@@ -265,47 +221,6 @@ new independent translation review. Nothing is applied and no unit is credited.
 
 Explicit register remains for changed text, disputes, superseding attempts and
 advanced operations. Launch and automatic bookkeeping remain unfinished.
-
-## TOOL-0100. Atomic alignment publication and context snapshots (2026-09-08)
-
-Context: run 37's expanded preparation overlapped an existing context reader.
-align.py truncated the live table and rewrote it in place; ctx encountered an
-incomplete row. The owner authorized atomic publication. Investigation also
-found that candidate sidecars were unbound and the twin cache used current path
-metadata even when its rows came from an earlier read.
-
-Decision: stage both UTF-8 outputs as temporary siblings, flush complete data
-and replace paths atomically, sidecar first and main table last. Preserve the
-mode of existing files and remove temporary files on handled failure. Parsing
-or staged-write failure preserves prior outputs. Main replacement failure
-preserves the prior table; the sidecar can already be newer. This is atomic
-per-file publication, not a two-file transaction or a power-loss durability
-guarantee. Concurrent source writes and alignment producers still need coordination.
-
-Each candidate row records its main table's SHA-256. ctx hashes and parses the
-same open-file snapshot, passes that identity to candidate lookup and omits the
-whole sidecar with a diagnostic if any binding differs. Empty sidecars contain
-no suggestions. Legacy unbound sidecars remain readable with an explicit warning.
-After interruption or competing publication, rerun alignment to restore matching
-candidates. No stale candidate is silently offered as belonging to a new table.
-
-Twin-cache identity includes the actual supplied context rows, including text,
-topics and provenance, rather than the current file path's timestamp/size.
-Cache publication is atomic too; a late old reader can replace the cache but
-cannot make its contents appear valid for different rows. Existing public row
-parsing behavior is retained through a shared stream parser. Remove the unused
-legacy candidate writer rather than leaving another direct-write path.
-
-Tests exercise visible complete snapshots, failure preservation, mismatched
-candidate omission, held old snapshots, legacy input and cache correctness.
-The live full-corpus publication trial is under tmp/atomic-publication/.
-All 201 tests pass, including 13 new behavioral tests. The live trial observes
-five complete snapshots across publication, with identical main-table bytes,
-45,352 fields, 461 candidate topics and 8,850 unchanged source files. Distinct
-old/new generations and injected failures are covered by the isolated fixtures.
-Required checks pass in tmp/checks/atomic-alignment1/: lint name/prose,
-typecheck, spell and variety report zero; all four plugins build. No source
-translation or frozen-unit credit changes.
 
 ## TOOL-0101. Read-only next-work recommendations (2026-09-08)
 
@@ -800,97 +715,28 @@ Decision: `just release` assembles `release/tes3-es/` (the built plugins, the tr
 Consequences: `just release`, `scripts/fallback.py`, five tests in tests/test_fallback.py (139 pass), README "OpenMW setup" split into Players and Development, `release/` ignored. Not yet verified on a real OpenMW install; the first player report or a local run closes that.
 Status: applied.
 
-## TOOL-0138. The Morrowind.ini text is edited as `Ini` records in ini/Morrowind.json (2026-09-09)
+## TOOL-0142. Every link tool uses one model of the engine's keyword match (2026-09-09)
 
-Context: the 60 ini strings (10 class-quiz questions with three answers each, 20 level-up messages) had never been through a pass: spell, variety and the batch tooling walk JSON record directories, and the ini is a Windows-1252 file nobody scanned. Entry TOOL-0137 made them part of the release, so they needed the same review path as a dialogue line.
-Decision: `scripts/ini_text.py unpack` mirrors the text keys as `{"type": "Ini", "id": <fallback key>, "section", "key", "text"}` records in `ini/Morrowind.json`, the edited source; `just build` runs `pack`, which rewrites only those values inside `data/Morrowind.ini` and leaves every other byte (encoding, CRLF, comments, gameplay numbers) alone, so the ini stays what the release and `openmw-iniimporter` read. `align.FIELDS` gains `"Ini": ("id", ["text"])`, which is all spell.py, variety.py and batch.py need; the `spell`, `variety`, `batch-extract` and `batch-apply` recipes pass `ini` after `src/*/`. `ini_text.py batch` writes a batch.py-shaped batch with the English from the game's own English ini, since align.py has no English plugin field to pair these with. Rejected: a fake record type inside `src/Espanol - Morrowind/` (the join would ship it to tes3conv), and translating the ini by hand outside the loop (no spell or variety coverage, no verifier).
-Consequences: `ini/Morrowind.json` (60 records), `scripts/ini_text.py`, four tests in tests/test_ini_text.py, the recipe changes above; the first unit through it is DEC-0139.
-Status: applied.
+Rule: A tool that asks whether a text hyperlinks a topic uses
+`tools/tree/protect.py#trie_matches` and `#resolve_overlaps`. They mirror
+OpenMW's KeywordSearch (references/openmw f4bec414,
+`apps/openmw/mwdialogue/keywordsearch.cpp`): a match starts at the text
+start or after a separator, needs nothing after it, and overlaps go to the
+longest match. One project policy sits on top, `protect.whole_word_only`.
+The reference text is read whole-word, so an accidental prefix link
+("entrega" in "entregado") is never a demand. A rewrite is credited with
+every link the engine makes.
 
-## TOOL-0142. The batch link check mirrors the engine's keyword matching (2026-09-09)
+Why: a whole-word regex reported false drops ("sanador" in "sanadora")
+and missed real prefix links (`guar` in "guardia"). `topic_collisions.py`
+kept its own model longest and missed thousands.
 
-Decision: `protect.Vocabulary.topics_in` now matches topic ids the way OpenMW's KeywordSearch does (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646, `apps/openmw/mwdialogue/keywordsearch.cpp` lines 39-99): a match may start at the text start or after one of the seven separators `\n \r space tab ' " ( [`, nothing is required after it (so "sanador" links inside "sanadora"), and overlapping candidates are resolved by the globally longest match, not the leftmost. The old leftmost-longest regex reported "gremio de luchadores" as dropped inside "maestro del Gremio de Luchadores" and "sanador" as dropped when the text said "sanadora". On top of the mirror sits one project policy, `whole_word_only`: the OLD text is protected only for whole-word links (a topic inside a longer word, "entrega" in "entregado", is an accidental prefix link and is never a constraint), while the NEW text is credited with every engine-true link. `batch.py check_item` also reads dialogue_type and quest_state from the src record in hand instead of `meta`, because the workflow's writer and verifier emit items without meta, so the quest-name exemption of `protect.py#links_text` never fired on workflow batches.
-Consequences: replaying every applied batch item, reported drops go from 369 to 320 (74 false positives gone, 25 genuine drops newly seen). Seventeen new tests; 161 pass. One of the genuine drops is an engine fact worth an audit: an inverted mark directly before a topic ("¿Drulene Falen") is not a separator, so the topic does not link; STATUS lists the audit.
-Status: applied.
-
-## TOOL-0165. `just lint` indexes English forms by first word (2026-09-10)
-
-Context: `just lint` took 2m33s, of which `scripts/glossary.py check` took 145s. `analyze` ran every term's English `word_re` against every aligned row: about 1,040 forms times 45,000 rows, 47 million regex searches, then walked all 1,018 terms per row again for the reservation check.
-Decision: `compile_scope` keeps the compiled terms and adds an index of English forms keyed by the form's first run of word characters. `word_re` anchors a form at word boundaries, so a form can only match a text that contains that first word as a whole word; a row's word set therefore selects the forms worth searching, and the original pattern still decides. The per-row loop visits only the terms that matched or that carry reservations, in term order, so the findings come out in the same order. The matching semantics, `fold` and `word_re` are unchanged.
-Consequences: 880 thousand searches instead of 47 million; the check takes 10s and `just lint` 21s. The `--json` report before and after is byte-identical (2.17 MB) and the 188 tests pass. What is left is regex work on long book rows and the character-level `fold`; the next saving is skipping `align` when `src/` has not changed.
-Status: applied.
-
-## TOOL-0166. Spellchecking asks `hunspell -l`, never `-a` (2026-09-10)
-
-Context: `-a` returns correction suggestions, and generating them is an ngram search over the whole dictionary run once per rejected word. Three call sites asked for them. `spell.py` printed them in its report; `pass6/spell_batch.py` passes them to a translator; `spell_seed.py` discarded them outright and kept only whether the word was rejected. The cost scales with how much is unknown, which is exactly the mid-pass and re-seeding case: `spell_seed.py` over the three English masters took 8m18s, and `spell.py` over `src/` with the allowlist emptied (7789 unknown words) took 116.5s.
-Decision: one `spell.ask(words, dictionary)` asks `hunspell -l`, which lists the words it rejects and nothing else. The `near` kind is dropped -- the report is read by someone who can already spell -- so `kind` reports only "accent", and the accented forms are no longer inferred from a suggestion list but asked for directly: variants are generated from the accent-stripped word and the dictionary says which it accepts. Three words ride along with every batch. A known-bad and a known-good one prove the dictionary loaded, because with `-l` a run that dies after printing nothing is indistinguishable from "everything is spelled correctly" and would report 0 unknown words and pass the gate. A nonsense apostrophe word reveals whether the dictionary counts an apostrophe as a word character -- en_US does and judges "Aren't" whole, es_ES does not and only ever judges the fragments -- so a contraction is read back the way that dictionary actually tokenized it.
-Consequences: `spell_seed.py` takes 6.3s instead of 8m18s and its output is byte-identical; `spell.py`'s worst case takes 3.7s instead of 116.5s over the same 7789 unknown words and 79465 occurrences; `just spell` takes 4.3s instead of 6.5s. Accent classification gains six cases the suggester never ranked into its list ("Anora" against "añora", "Tanar" against "tañar") and loses none. The report keeps its columns and its summary line, so `pass6/checks.py` is unchanged, but the `near` kind never appears again and the suggestions column now holds only accented forms. The hand-rolled `-a` response parser and its `strict` protocol validation are gone, replaced by the canary check. 171 tests pass.
-Status: applied.
-
-
-## TOOL-0167. The topic graph is checked in both directions, and topic pairing gets a fourth stage plus an override file (2026-09-10)
-
-Context: `just links` (`tools/links/link_marks.py`) catches one cause of a missing hyperlink, the inverted mark, and `just topic-collisions` (DEC-0064) reports stray links only for single-word ids hunspell knows, under nix. Neither says whether the Spanish dialogue offers the player the same topics the English does. While building the check, the alignment turned out to skip 70 live topics (201 dialogue lines with no English beside them in any pass): `align.pair_topics` signatures include `speaker_cell`, and cell names are translated, so Bloodmoon's per-settlement lines never matched; and Bethesda ships the same entries under `pilgrimage` and its typo `pligrimage`, which one-to-one pairing could not hold.
-
-Decision: (1) `scripts/topic_graph.py` runs the engine's keyword walk (`protect.trie_matches`, `resolve_overlaps`, `whole_word_only`, per TOOL-0142) over both texts of every aligned dialogue line with the live topic ids of each language, keeps a link only when the line's speaker filters are compatible with a response of that topic, ignores a response echoing its own topic, maps Spanish ids to English through `topic_collisions.english_ids`, and reports `missing` (English links, Spanish does not) and `stray` (the reverse) to `tmp/topic-graph.tsv`, summary on stderr, exit 0. Exceptions: `topic-collisions-ok.tsv` for stray rows, `topic-graph-keep.tsv` for missing rows; both accept `*` as the id for a whole topic (note required), and stale rows are counted. `just topic-graph` runs it; it joins `just lint` and the check set once the DEC-0064 rewrites land, with both counts required at 0. (2) `topic_collisions.english_ids` excludes the DELETED rename stubs from pairing, treats an unclaimed English topic all of whose entries sit in one live Spanish topic as a second name for it, and votes through aligned lines for whatever is still unpaired. (3) `align.pair_topics` gains stage 4, `pair_by_shape`: same master, same entry count, identical cell-insensitive filter sequence, ties broken by a strictly unique maximum of shared hard tokens, iterated to a fixpoint, never overriding an earlier pair; refusals go through the existing `failures` diagnostic. `dialogue_fallback` places the entries such a topic leaves without English by the same cell-insensitive shape, only where there was nothing. (4) `topic-pairs.tsv` at the root (topic_es, topic_en, note) is read before every stage for the coin flips no rule can settle; a row naming a missing topic is stale on stderr. `SIG_FIELDS` is unchanged.
-
-Rejected: dropping `speaker_cell` from `SIG_FIELDS` (changes every signature; a rebuild and a full diff first); pairing by AddTopic (none of the 70 is granted by one) or by record order (35% to 59% of consecutive pairs ascend); pairing on an entry subsequence (starts guessing).
-
-Consequences: `tmp/aligned.tsv` grows by rows only, none changed; 13 rows in `topic-pairs.tsv` settled by reading both topics; `Tumbas de Skaalara` has no English topic at all (a Spanish-only addition, deferred). Tests in `tests/test_topic_graph.py` and `tests/test_topic_pairs.py`. Counts in the STATUS run log.
-
-## TOOL-0168. A batch item may unprotect the stray links it is meant to lose (2026-09-10)
-
-Context: `batch.py apply` refuses an item whose rewrite drops a topic id the old Spanish linked as a whole word, which is right for every pass but the one that removes stray links (DEC-0064): there the drop is the point, and `--force` waives every other check with it.
-
-Decision: an extract report category of the form `stray:<topic_es>` makes `extract` add `"unprotect": [topic_es, ...]` to the item, and `apply` leaves exactly those ids out of the link protection for that item; `protect` is still computed and listed as before, `unprotect` overrides it for the named ids. An item whose `es_new` equals `es` is a counted no-op. `tmp/triage/graph_to_batches.py` turns `tmp/topic-graph.tsv` into such a report and chunks the extract by topic.
-
-Rejected: `--force` for the stray chunks (waives the placeholder and register checks too); dropping link protection for the whole pass.
-
-Consequences: 5 tests in `tests/test_batch.py`; 227 tests.
-
-## TOOL-0169. `just voice-ui`: Spanish voice files are generated and promoted through a local ElevenLabs tool (2026-09-10)
-
-Context: the chargen audio under `data/Sound/Vo/Misc/` was produced by hand in the ElevenLabs web app and documented in a README beside the files. The remaining voice corpus is about 6,400 files across three plugins, organized by voice bank (race and sex, plus Ordinators and the scripted Misc lines), and every file's transcription and translation already sit in the dialogue records (`sound_path`) and script `Say` lines.
-
-Decision: (1) `scripts/voice_ui/` (stdlib only) joins the English file tree under `$MW_DATA/Sound/Vo` to the records in `tmp/en/*.json` and `src/` on the normalized sound path (backslashes, leading `vo/`, case, `.wav` vs `.mp3`), groups files by bank or by Misc stem prefix, and serves a single-page UI at `just voice-ui`: one ElevenLabs voice per group, candidates generated per file or for a whole group, playback of English, Spanish and candidates, promotion into `data/Sound/Vo/<same path>`. (2) Candidates are normalized with ffmpeg to the English file's integrated loudness and re-encoded to the game format (mono, 44.1 kHz, 64 kbps MP3); raw API output is kept beside them under `tmp/voice-candidates/`. (3) `voice/voices.json` holds the voice, model and settings per group key, an opaque string so later passes can add finer keys (per class, per speaker) without a format change; `voice/provenance.json` records how every promoted file was made, including the 32 hand-made chargen files as `manual`. The Misc README is gone. (4) Promotion reruns `scripts/voice_progress.py`. (5) The API key comes from `ELEVENLABS_API_KEY` or, failing that, `.envrc`, now ignored by git.
-
-Rejected: ElevenLabs dubbing (translates on its own, no control over the text); speech-to-speech (keeps the source language); a per-NPC voice now (the game itself shares one voice per race and sex; deferred as polish).
-
-Consequences: `tests/test_voice_catalog.py` (29 tests, 256 total); the spec is `scratch/20260910-voice-ui-spec.md`. The `b/m` group carries a placeholder premade voice from the live test; no generated file has been promoted yet.
-
-## TOOL-0170. Voice files with no spoken words are marked "no speech" and count as done (2026-09-10)
-
-Context: several hundred English voice files are not speech at all -- vampire hit grunts, werewolf noises, screams and laughs. They need no Spanish override: the game falls back to the English file, which is already the right sound. Before this they sat in the voice UI forever as "missing Spanish", inflated the generate-missing estimates and held the progress bar below 100 percent.
-
-Decision: (1) `POST /api/skip` records the mark in `voice/provenance.json` as `{"tool": "none", "reason": "no speech", "marked": "<stamp>"}` under the original-case path, beside the `elevenlabs` and `manual` entries; `DELETE /api/skip` removes it. A file cannot be both marked and promoted: marking one that has Spanish audio is a 409, and promoting a marked file replaces the mark. (2) `POST /api/skip-group` marks every file of a group with no English and no Spanish text and no Spanish audio, for the vampire and werewolf banks. (3) `scripts/voice_progress.py --provenance voice/provenance.json` counts marked files as ported, so the README bar and the group counts read `(with_spanish + skipped) / files`; the flag is optional and the script still works without it. (4) The UI greys marked rows with a "no speech" tag, offers "No speech" (prominent on textless rows) and a two-click "Unmark", a "skipped only" filter and `n` on the row cursor; generate-missing and its character estimate ignore marked files.
-
-Rejected: a separate `voice/no-speech.json` (a second file to keep in sync for the same per-file fact); deleting such files from the catalog (they must stay visible and reversible, and the English is the shipped audio).
-
-Consequences: `tests/test_voice_catalog.py` grew store and progress-counting tests (263 tests). Nothing is marked yet; the vampire and werewolf banks are the first candidates.
-
-## TOOL-0171. Candidate ids are UUIDv7 strings, and a fresh candidate plays itself (2026-09-10)
-
-Context: candidate numbers were "highest existing plus one", scanned from the candidate directory. Deleting the last candidate removed the directory, so the next candidate for that file was number 1 again and reused the `/audio/cand/<path>/1` URL; Chrome then replayed the stale audio it had buffered under that URL, and the new take could not be heard at all.
-
-Decision: (1) a candidate id is a UUIDv7 string (`store.uuid7()`, RFC 9562: 48-bit unix milliseconds, version 7, variant 10, the rest from `secrets`, monotonic within a process; `uuid.uuid7` is used when the interpreter has it). Files are `<id>.raw.mp3`, `<id>.mp3`, `<id>.json`; `Store.candidate_ids` returns them sorted, which is creation order; `candidate_files` refuses anything that is not a lowercase hyphenated v7 id, since the id becomes a filesystem path, and the server turns that refusal into a 400. `next_candidate` is gone. (2) The `candidate` field in candidate metadata, in provenance entries, in `/api/promote` and `DELETE /api/candidates` bodies and in the `/audio/cand/<path>/<id>` route is the id string. (3) `Store.migrate_candidates()` runs on server start: every `<int>.*` triple is renamed to a fresh id in ascending number order, its metadata is rewritten, and a provenance entry whose `candidate` is an int is pointed at the new id when the number matches a renamed triple (otherwise the int stays as a record of a candidate that no longer exists). (4) Candidate audio URLs carry `?v=<created>` as a cache-buster, which the server ignores, so a reused URL could not serve stale audio even in principle. (5) The UI plays a per-row Generate's new candidate immediately by clicking that candidate's own chip button, so the chip shows the playing state, another play stops it and `p` promotes it; generate-missing jobs never autoplay. Chips keep a short ordinal label (#1, #2 ... by creation order) that the 1-9 keys address, and carry the full id in the tooltip.
-
-Rejected: a counter file per directory (one more thing to keep in sync, and still reusable after a manual delete); keeping integers and appending a random query string only (the file names would still collide across a delete-and-regenerate cycle).
-
-Consequences: the three numbered candidates on disk were migrated (`b/m/Atk_BM003` 3 and 4, `b/m/Hlo_BM001` 1) and the `b/m/Atk_BM003.mp3` provenance entry now names the id of its take. `tests/test_voice_catalog.py` grew uuid7, id-validation and migration tests (269 tests). The spec is `scratch/20260910-voice-ui-spec.md`.
-
-## TOOL-0172. A group's voice is cloned from its own English lines, and every file records which voice made it (2026-09-10)
-
-Context: the premade and library voices sound nothing like the game's own actors, and the hand-made chargen files proved that a clone of the original English audio is what works. Cloning meant leaving the tool for the ElevenLabs web app: pick files, join them by hand, upload, copy the id back into `voice/voices.json`. Nothing recorded which voice a promoted file was actually made with either, so re-cloning a bank silently left older files in the old voice with no way to see it.
-
-Decision: (1) file rows carry a checkbox and the file list gets a "Voice sample" bar (`n selected, total m:ss`, "Select shown", "Clear", "Build sample", `x` on the row cursor). The selection is per group, in memory, and survives filter changes and lazy rendering. (2) `POST /api/samples` concatenates the selected English files in catalog order with 250 ms of silence between them -- the gap is generated once with `anullsrc`, the files are joined with the concat demuxer and the result is re-encoded with libmp3lame to mono 44.1 kHz 64k, so the frames are clean -- into `tmp/voice-samples/<group key with / as _>/<uuid7>.mp3` beside a `<uuid7>.json`; `GET /api/samples/<key>`, `DELETE /api/samples` and `GET /audio/sample/<key>/<id>` complete the set, and a selection over 25 files or 10 minutes (the instant-cloning limits) is a 400 before any ffmpeg runs. (3) `POST /api/voices` uploads the sample to `POST /v1/voices/add` as `multipart/form-data` built by hand from the stdlib (`eleven.multipart_body`, boundary from `secrets.token_hex`, fields `name`, `description`, `labels` = `{"project": "tes3-es", "group": "<key>"}`, `remove_background_noise`, one `files` part), then assigns the new voice to the group and records `cloned_from` (sample, paths, stamp) in its config. The UI asks for the name in an in-page modal, never a browser dialog. (4) A file entry carries `voice_id`, `voice_name` and `voice_mismatch` -- true when the file has Spanish audio and the voice that made it is not the group's current voice, a missing id on either side included. Mismatched rows show an amber "made with <voice>" line, mismatched candidate chips an amber outline, and there is a "voice mismatch only" filter (`mismatch=1` in the hash) and a `k mismatched` count in the group header. (5) `scripts/voice_ui/backfill_voices.py` resolved the 32 hand-made `manual` provenance entries against the account's voice list (exact name, then a unique case- and accent-insensitive prefix, with an alias table for the two Ergalla clones the old notes could not tell apart, one of them spelled "Sococius").
-
-Rejected: professional voice cloning (needs 30 minutes of audio and a verification step); building the sample with the concat demuxer alone without re-encoding (mixed frame headers, and the durations ffprobe reports drift); a `window.prompt` for the voice name (a browser dialog, which this UI does not use anywhere else); guessing the two Ergalla clones apart by a prefix rule (both names are prefixes of each other's account name).
-
-Consequences: `tests/test_voice_catalog.py` grew multipart, sample-limit, mismatch, name-resolution and sample-id tests (293 tests). The backfill resolved 29 of the 32 manual entries; the three `chargenwalk` files keep a name-less entry because the old notes never recorded their voice. No voice was cloned against the account yet: the request builder is unit-tested and the HTTP layer was verified against a local stub. The spec is `scratch/20260910-voice-ui-spec.md`.
+Rejected:
+- A whole-word or leftmost-longest regex in any tool.
 
 ## TOOL-0174. The topic graph is a gate: `just lint` and the check set require 0 missing and 0 stray (2026-09-10)
 
-Context: TOOL-0167 said the check would join the gate once the topic-collision triage rewrites landed; DEC-0173 landed them.
+Context: the topic graph's first entry said the check would join the gate once the topic-collision triage rewrites landed; DEC-0173 landed them.
 
 Decision: `just lint` depends on `topic-graph` beside `links`; `scripts/pass6/checks.py` runs `just topic-graph` and requires both counts at 0, reading the summary line on stderr. Exceptions stay per line in `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` with a note each; a stale row is reported and should be removed in the commit that made it stale. `topic-collisions` (hunspell, nix) is kept as the wider single-word probe but is no longer the measure.
 
@@ -900,7 +746,7 @@ Consequences: the check set has seven checks; `just lint` takes about twenty sec
 
 ## TOOL-0175. The topic pairing is a committed registry, checked by `just topics` (2026-09-10)
 
-Context: `align.pair_topics` guessed the English-Spanish topic pairing on every run -- four heuristic stages behind a 15-row `topic-pairs.tsv` (TOOL-0167) -- so a rename, a lost entry or a changed filter could silently re-pair a topic and nothing failed.
+Context: `align.pair_topics` guessed the English-Spanish topic pairing on every run -- four heuristic stages behind a 15-row `topic-pairs.tsv` -- so a rename, a lost entry or a changed filter could silently re-pair a topic and nothing failed.
 
 Decision: (1) `topics.tsv` at the root is the registry: `master, kind, topic_en, topic_es, note`, one row per Topic record of either language, sorted by master in load order, kind, then `topic_en` case-folded; an empty side (no Spanish record of its own, or no English original) needs a note. Only `Topic` rows are required: Greeting, Voice, Persuasion and Journal ids are identical in both languages, so a row of another kind records a divergence that should not exist (the three `HH_...TreaClaro` journals). (2) `scripts/topics.py seed` writes the registry from the current pairing, keeping the notes already written; `check` reports a live record with no row on either side, a stale row (including one naming another kind or master), an over-claimed id and a Spanish id of another kind that no English master carries, exits 1 on any, and warns when the stages would pair a topic differently. (3) `pair_topics` takes the registry as stage 0: a row's pair is forced, an empty-sided row takes its topic out of the running, and the four stages only run for what the registry does not name; an id naming two records in one master (`Imperio`) stays with the stages, and `topic_collisions.english_ids`, which has no master, keeps them too. (4) `topic-pairs.tsv` is retired into it, `rename_topic.py` rewrites the row of every master it renames in, and `just topics` joins `just lint` and the check set at 0 problems.
 
@@ -968,16 +814,6 @@ Rejected: deleting the uncited files (29 of the 77; git keeps them, but which ci
 
 Consequences: 77 renames, 4 path edits in STATUS.md, `scratch/README.md` added; tests and the check set unchanged.
 
-## TOOL-0193. `just voice-stale`: the clips whose record text moved after they were voiced (2026-09-11)
-
-Context: `voice/provenance.json` records, per generated clip, the text it was synthesized from. A translation fix to a voiced record silently invalidates its clip, and nothing listed those. The voiced text is also not the record text: the voice UI carries respellings for pronunciation ("duunmer", "doon-mer"), doubled letters ("Mueree"), pause dots and `*emphasis*`, so a plain comparison reports intentional differences.
-
-Decision: `scripts/voice_stale.py` walks every `DialogueInfo` with a `sound_path`, looks up its clip in the provenance (entries without a `text`, i.e. `tool: none`, are skipped), and reports the record when the two texts differ after normalising to lowercase letters and apostrophes with runs collapsed, so only a change of words counts. `just voice-stale` prints a TSV (clip, id, generated text, current text) with the count on stderr; `--out` writes it to a file. It is a report, not a gate: the voice work is the owner's queue.
-
-Rejected: storing the record text in the provenance beside the voiced text (the right fix, but a voice UI change; can follow); an exact comparison (25 false positives on the first run against 7 real drifts); adding it to the check set (a stale clip is not a defect of the tree).
-
-Consequences: first run 7 clips, 5 of them real drifts where a record was fixed after voicing (bIdl_AM001, Atk_OF004, Hlo_AM056, Hlo_AM022, Hlo_BM000e) and 2 respellings the normaliser cannot see through ("doon-mer", "Arrhgh"). Run it after every pass that touches voiced records.
-
 ## TOOL-0196. The check runner aligns once and invokes every gate once (2026-09-11)
 
 Context: `scripts/pass6/checks.py` invoked the public `just lint`, which already
@@ -1025,108 +861,6 @@ Consequences: the report is byte-equivalent apart from its output pathname;
 remaining costs explicit: 5.6 s lexicon, 4.8 s vosotros, 1.5 s JSON loading;
 415 tests pass.
 
-## TOOL-0199. Reuse the authoritative topic graph inputs (2026-09-11)
-
-Context: `topic-graph` is essential and recently caught 26 real link
-regressions, but its warm 8.7 s runtime repeated work its inputs had already
-settled. It walked each English and Spanish line twice to obtain the
-whole-word and engine-prefix views, opened every source JSON including about
-124 MB of unrelated Cell files, parsed the 209 MB English masters once for
-links and again for topic pairing, and scanned `aligned.tsv` again because it
-called the pre-registry heuristic path. That path called the Spanish-only
-`tumbas de skaalara` unpaired even though `topics.tsv` explicitly settles it.
-
-Decision: retain the complete bidirectional graph and its speaker,
-self-echo, prefix and exception behavior. Compute both link views from one
-trie walk, cache compatibility by topic and speaker-filter signature, and
-skip unescaping the 99.8% of English dialogue rows with no escape character.
-Read only the split `*_Dialogue` source directories. The one English parse
-now builds both the link side and the topic snapshot. When the committed
-registry is present, `topic_collisions.english_ids` unions its rows directly
-instead of re-running heuristic pairing and the aligned-row vote; its existing
-entry-owner rule still discovers an unregistered duplicated English alias.
-Callers without a registry retain the old fallbacks. A registry-declared
-Spanish-only topic is settled, so remove its obsolete `unpaired` ratchet.
-
-Rejected: removing or narrowing the check; caching results across runs, which
-would add invalidation state; replacing speaker compatibility with a looser
-test; hard-coding the one duplicated `pilgrimage` alias instead of retaining
-the general entry-owner rule.
-
-Consequences: the live report is byte-identical at 0 missing, 0 stray and 0
-stale with 2421 reviewed findings kept. Warm runtime is 4.0 s, down from 8.7 s
-(54%), and the pairing summary now truthfully reports 0 unpaired topics.
-
-## Removed
-
-The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
-`collect-run`), the completion ledger, the generated progress table and the
-missing-topic-links diagnostic were removed on 2026-09-09. The numbered entries
-above still describe them, and the code is in git history before this commit.
-What survives is the term store, `just run-checks` (scripts/pass6/checks.py),
-`just spell-batch` (scripts/pass6/spell_batch.py) and the alignment
-improvements in scripts/align.py.
-
-
-## Tooling run log
-
-| run | scope | units | accepted | corrected | disputed | commit |
-|---|---|---|---|---|---|---|
-| infra-1 | structured term store: field provenance and scoped identity | | | | | e1093d1b |
-| infra-2 | structured term store: scoped JSON authority, lookup, exact exceptions, audited migration and safe name fixes; no translation edits | | | | | 04dcc4ee |
-| infra-3 | isolated pass 6 preparation and saved verifier-result collection; launch/apply automation remains pending | | | | | adbeba63 |
-| infra-4 | shared run review evidence across Claude and direct agent work; mixed run 30 replay; 102 tests pass | | | | | 51665316 |
-| infra-5 | sequential checks runner with logs, thresholds, source binding and read-only status; 114 tests pass; live checks pass (`tmp/checks/run31-runner1/`) | | | | | 137d64d1 |
-| infra-6 | reviewed dialogue/book application, exact link decisions, atomic files and resumable receipts; isolated run31 fixture passed; 129 tests and live checks pass (`tmp/checks/application-runner1/`) | | | | | 137d64d1 |
-| infra-7 | completion evidence join and read-only STATUS draft; 138 tests and live checks pass (`tmp/checks/completion-runner1/`) | | | | | adeeea0f |
-| infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
-| infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
-| infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |
-| infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | d1177b43 |
-| infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (TOOL-0100) | | | | | adccec31 |
-| infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (TOOL-0101) | | | | | dda1226b |
-| infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (TOOL-0102) | | | | | 2b7f4667 |
-| infra-15 | proposed batch spelling diagnostic before application; explicit allowances and final checks retained (TOOL-0106) | | | | | dc554e0d |
-| infra-16 | bound frozen-unit extraction coverage through completion; TOOL-0110 | | | | | ff36c186 |
-| infra-17 | durable completion history and unique frozen-unit credit; TOOL-0111 | | | | | 479cfbd0 |
-| infra-18 | generated queue and ledger run log with exact Git commit lookup; TOOL-0112 | | | | | 3698636f |
-| infra-19 | advisory missing topic candidates; run39 replay and false-positive review; TOOL-0113 | | | | | e4edcf63 |
-| infra-20 | conservative named NPC attributes in advisory missing links; TOOL-0114 | | | | | 92bfeef2 |
-| infra-21 | reviewed 123-target missing-link sample; creature and runtime boundaries; TOOL-0115 | | | | | 39123af2 |
-| infra-22 | added `just fetch-references`: ignored shallow OpenMW stable checkout; initial fetch, repeat refresh and local-change guard verified; translation queue unchanged | | | | | cad3b40b |
-| infra-23 | conservative Creature recognition and explicit speaker IDs in missing links; TOOL-0116 | | | | | 9cdaec4f |
-| infra-24 | complete unique cell-based advisory recovery; five names, preserved copy evidence and ambiguity; TOOL-0123 | | | | | f2c45665 |
-| infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; TOOL-0124 | | | | | 9267c48f |
-| filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (TOOL-0094) | | | | | be2261fb |
-| infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOL-0137; 139 tests pass | | | | | 1f28c48d |
-| infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOL-0138; 144 tests pass | | | | | 1283cfcc |
-| infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check | | | | | c5f85e2b |
-| infra-30 | `just voice-ui`: ElevenLabs voice tool (scripts/voice_ui/, voice/voices.json, voice/provenance.json); catalog 94 groups, one live candidate generated and promoted then removed, 256 tests pass; TOOL-0169 | | | | | |
-| infra-31 | "no speech" marks for wordless voice files (`POST/DELETE /api/skip`, `/api/skip-group`, `voice_progress.py --provenance`); UI tag, filter and `n` key; skip/unskip round trip verified live on `ww/scrm.mp3` and in the browser, 263 tests pass; TOOL-0170 | | | | | |
-| infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOL-0165 | | | | | |
-| infra-32 | UUIDv7 candidate ids in the voice UI (`store.uuid7`, `migrate_candidates`, `?v=<created>` cache-buster, 400 on a malformed id); a per-row Generate autoplays its candidate through the chip's play path; 3 numbered candidates and one provenance entry migrated, live API and Chrome checks pass, 269 tests pass; TOOL-0171 | | | | | |
-| infra-33 | voice cloning from selected English lines in the voice UI (`POST /api/samples`, `/api/voices`, `/audio/sample/...`, row checkboxes, sample bar, clone modal) and voice provenance on every file (`voice_id`, `voice_name`, `voice_mismatch`, amber row and chip marks, "voice mismatch only" filter); `scripts/voice_ui/backfill_voices.py` resolved 29 of 32 manual entries; live sample build probed mono/44100/64k at the expected duration, the clone request verified against a local stub, 293 tests pass; TOOL-0172 | | | | | |
-| infra-34 | Topic graph checked both ways (`just topic-graph`, scripts/topic_graph.py); topic pairing: stubs excluded, duplicated English topics as second names, stage 4 by master + count + cell-insensitive filter shape, `topic-pairs.tsv` overrides (13 rows); aligned.tsv +257 rows, 0 changed, unpaired live topics 70 -> 1; graph 2046 missing / 1995 stray before the rewrites; 222 tests; TOOL-0167 | | | | | 2a54aa46 |
-| infra-35 | batch items may unprotect the stray links they lose; 227 tests; TOOL-0168 | | | | | 7f526b20 |
-| infra-36 | topic graph in `just lint` and the check set at 0 missing / 0 stray; TOOL-0174 | | | | | 16606b77 |
-| infra-37 | `topics.tsv` topic registry, `scripts/topics.py seed`/`check`, stage 0 of `align.pair_topics`, `topic-pairs.tsv` retired, `just topics` in `just lint` and the check set; aligned.tsv byte-identical, 320 tests; TOOL-0175 | | | | | c1078e01 |
-| infra-38 | alignment coverage sidecar (`tmp/aligned.coverage.tsv`), `scripts/coverage.py check`, `coverage-keep.tsv`, `align.rename_stubs` (+160 rows); first reading 122 en-only / 46 es-only; 337 tests; TOOL-0177 | | | | | 3180d8f6 |
-| infra-39 | duplicate-dialogue gate: `scripts/dupes.py check`/`report` replaying the load order as OpenMW does, `dupes-keep.tsv`; first reading 7 line / 335 topic; 359 tests; TOOL-0179 | | | | | (next commit fills) |
-| infra-40 | one reader and one policy for the exception files (`scripts/keeps.py`): stale fails links, topic-graph, lint, coverage, dupes; 1 link-keep row and 44 term exceptions cleared; variety reports stale (10) without gating; 381 tests; TOOL-0181 | | | | | (next commit fills) |
-| infra-41 | `ratchet.tsv` baseline for the four ungated counts (lint prose 50, variety stale 10, topics warnings 18, unpaired topics 1), compared and recorded by checks.py, `just ratchet`; TOOL-0182 | | | | | d36db478 |
-| infra-42 | `.githooks/pre-commit` runs the check set (and the tests when scripts/tests are staged) on commits that touch what the checks read; `just hooks`; 389 tests; TOOL-0182 | | | | | d36db478 |
-| infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOL-0196 | | | | | 45a5006a |
-| infra-44 | variety lexicon candidate prefilter skips 47 exact regexes on impossible fields; changed lexicons fail safe to the exact matcher; failed combined-regex and vosotros prototypes rejected; 14.5 s -> 11.2 s, 415 tests pass; TOOL-0197 | | | | | 3e328cd4 |
-| infra-45 | redundant links gate culled; staged JSON comparison skips topics/dupes only for irrelevant prose, full runner retained | | | | | (next commit fills) |
-
-## TOOL-0201. `topic_collisions.py` models the engine's prefix match, not a whole word (2026-09-11)
-
-Context: the script's docstring said a topic id links "whole-word, on non-alphanumeric edges", and its regex enforced that on both edges. The engine requires a separator from `"\n\r \t'\"(["` before a keyword and checks nothing after it (`apps/openmw/mwdialogue/keywordsearch.cpp:36-64`, f4bec414), so `guardia` links wherever "guardia" starts a word, and `¡` or `-` is not a boundary. `protect.py`, `topic_graph.py` and `link_marks.py` already had this right; `topic_collisions.py` was the one model left over from before TOOL-0142.
-
-Decision: `check()` finds matches with `protect.trie_matches` and `protect.resolve_overlaps`, and applies `protect.whole_word_only` only as the reporting filter over the English side (whether the English line already spells a deliberate whole-word link). Two tests in `tests/test_consumers.py` pin the prefix hit and the leading-separator rule. The report is still a diagnostic (`just topic-collisions`), not a gate.
-
-Consequences: 429 hits on 56 topics became 2478 on 100; 8 rows were false positives on `¡` and `-` boundaries, 2054 are prefix links the old model could not see (`deber` 308, `servir` 232, `fe` 227, `guardia` 187, `salud` 164, `lanza` 128, `forastero` 112...). Whether the engine actually paints those in game depends on the speaker filters `topic_graph` applies and that check reads 0 stray; the reconciliation between the two reports is a deferred item in STATUS.md.
-
 ## TOOL-0210. Build tracked asset overrides as a TES3 BSA (2026-09-11)
 
 Context: the custom engine consumes Morrowind-style layered archives, while
@@ -1144,32 +878,6 @@ is set.
 Consequences: `out/` now contains one deterministic-scope asset archive for a
 custom engine to load after the upstream archives. The loose-file OpenMW
 release remains unchanged.
-
-## TOOL-0211. Nix owns the Rust CLI tools; direnv activates the shell (2026-09-11)
-
-Context: `just setup` installed mutable copies of `tes3conv` and
-`dream_archivetool` under the ignored `tools/` directory. A fresh checkout
-therefore depended on an imperative setup step and whatever dependency graph
-Cargo resolved at that time, despite the repository already having a Nix
-development shell.
-
-Decision: package both Rust CLIs in `flake.nix`, pinning their source revisions,
-source hashes and Cargo dependency hashes, and expose them on `PATH` from the
-development shell. The justfile calls those names directly and no longer has a
-setup recipe. `.envrc.example` contains `use flake`; the real `.envrc` remains
-ignored because local copies may contain secrets.
-
-Consequences: `nix develop` is the single explicit setup path, and direnv users
-enter the same shell automatically. Tool versions and transitive Rust
-dependencies are reproducible across supported systems.
-
-## TOOL-0212. `check_esm_reverts.py` is a gate of the check set (2026-09-11)
-
-Context: DEC-0200 fixed 125 fields where a plugin re-declared a base-game record in its pre-expansion shape and so undid a Tribunal or Bloodmoon patch. The script that found them was left as a one-off, so nothing stopped the class from coming back with the next record edit.
-
-Decision: `just esm-reverts` (leaf `_esm-reverts`, which forwards its arguments) runs `scripts/check_esm_reverts.py` against `tmp/en`; `--json` prints `{"reverts": N}` for the receipt. `checks.py` runs it after `coverage` and passes only at 0; it is a gate, so no `ratchet.tsv` row. In `--staged` mode it runs whenever a non-Dialogue `src/*/NN_Type.json` is staged and is skipped for dialogue-only or docs-only commits, beside `topics` and `dupes`; the dialogue fail-safe that forces those two never forces it, since the script skips Dialogue records. Three tests in `tests/test_checks.py`.
-
-Consequences: 19 tests in that file; the receipt gains one line, `esm-reverts: passed {'reverts': 0}`.
 
 ## TOOL-0223. The cell-refs gate and `rename_cell.py --repair` (2026-09-23)
 
@@ -1209,17 +917,9 @@ Consequences: `twins groups 121` (393 records); tests/test_twin_drift.py. STATUS
 
 ## TOOL-0230. Three one-shot scripts retired (2026-09-23)
 
-Decision: `scripts/gmst_case.py` (DEC-0184 is applied), `scripts/spell_seed.py` (spell-allow was seeded) and `scripts/voice_ui/backfill_voices.py` (entry TOOL-0172(5); the manual ids are resolved) are deleted with their tests. No recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps.
+Decision: `scripts/gmst_case.py` (DEC-0184 is applied), `scripts/spell_seed.py` (spell-allow was seeded) and `scripts/voice_ui/backfill_voices.py` (the manual ids are resolved) are deleted with their tests. No recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps.
 
 Consequences: STATUS run RUN-A62.
-
-## TOOL-0231. topic_collisions.py covers every topic id and the cell filter (2026-09-23)
-
-Context: candidates were only single-word ids hunspell knew, which hid non-word ids that prefix real words (`guar` in "guarnición", `Mara` in "maravilloso"), and the cell filter was ignored.
-
-Decision: (1) Every live topic id is a candidate; hunspell is no longer needed. (2) `compatible()` compares speaker_cell by case-insensitive prefix, as the engine does (`apps/openmw/mwdialogue/filter.cpp:196-203`, openmw f4bec414); a topic paints only for NPCs who answer it (DEC-0064). (3) `topic_graph.py` stays cell-blind (`cells=False`): it tests both languages with the Spanish line's filters, and cell names are translated. Where only a cell filter makes a stray unreachable, the stray gets a reviewed row in topic-collisions-ok.tsv. (4) The review list no longer counts stale ok rows: the file belongs to the topic-graph gate, which reports stale itself, so the audit's "445 stale rows" were an artefact and none was deleted.
-
-Consequences: 1949 hits on 226 topics (was 1551 on 95); tests in tests/test_consumers.py; justfile comment updated. STATUS run RUN-A63; the recount for Mara, guar, nada más and hacer por ti is scratch/20260923-topic-recount.md.
 
 ## TOOL-0232. Stale tooling rows pruned (2026-09-23)
 
@@ -1297,16 +997,6 @@ Rejected: letting `refit_keys` use the full fallback, signature groups first (th
 
 Consequences: all 344 re-created infos pair; the record pass compares 4608 records with cell values (was 4265) and the value pass sees 1 English and 3 Spanish records (were 344 and 346): the English 389879302635925829 under "pilgrimage", the two shadowed Morrowind-plugin East Empire Company copies, and the Tribunal-plugin "Botas del apóstol" info 9517257952310121711, whose English key the Bloodmoon plugin's re-created copy 484428438144599013 takes. On the scratch copy the Bloodmoon swap is now two record findings (DialogueInfo 8782431546528411 "english 'Skaal Village' is spanish 'Fuerte Frostmoth'", and 3150831046233128013 the other way); on the real tree cell-parity stays 0. 53 paired records are compared in line order, 48 of them with two or more different English values; no paired record has unequal counts in an ordered role. Not changed: `rename_topic.master_of_dir` still goes through `align.master_of`, so a rename_topic.py run on a plugin directory outside src/ names the master "_" and updates no registry row (it warns "no registry row named that topic"). Tests in tests/test_cell_parity.py: a re-created info is compared with the English its shape pairs; two swapped re-created infos whose cells keep their English names are found (and pass unswapped; the same test passes, wrongly, with the signature groups on); two GetPCCell and two ShowMap calls that trade values are found, a call more on one side stays a multiset; the master from the plugin directory name outside src/, and an unknown master stops; the same English topic "my trade" as "mi oficio" in Morrowind and "mi ocupación" in Tribunal, a sibling filter in either copy found. The value-pass tests now use an English topic whose shape group is ambiguous. Count script scratch/20260923-writer17-parity-count.py. STATUS runs RUN-A112, RUN-A113, RUN-A114.
 
-## TOOL-0255. rename_topic.py takes a plugin directory's master from the directory's own name and stops on an unregistered one; the float-slot wording of 252 completed; corrections to 254 (2026-09-23)
-
-Context: TOOL-0254 left `rename_topic.master_of_dir` going through `align.master_of`, which finds a master only through a `src` path component and takes the first one anywhere in the path. A rename_topic.py run on a plugin directory outside src/ named the master "_", and one under /x/src/copy/ named it "copy"; either way `update_registry` matched no topics.tsv row and the run ended with only a warning ("no registry row named that topic"), leaving the row stale. Separately, TOOL-0252(1) says the words after a bare cell argument are "read as a number by a float slot (exprparser.cpp:331-347)". That leaves out the lookups the engine tries first (openmw f4bec414, components/compiler/exprparser.cpp:302-347): a local variable of that name (:309-316), a global (:318-326), an object id, kept as the explicit reference of the next operand (:328-332), and only then the number fallback with a warning (:334-347). And a multi-word GetPCCell stops the whole script from compiling, so the script's other cell literals are dead too, yet `cell_refs.refs` still reports them. Writer 18's tasks 4-5 and review R21 F, 2026-09-23.
-
-Decision: (1) `rename_topic.master_of_dir` calls `align.master_of_dir` (the directory's own name, "Espanol - X" -> X). (2) New `rename_topic.check_masters(dirs, path)` exits before any file is written when a directory's master is in no row of the registry, the rule `cell_parity.check_masters` applies (TOOL-0254(3)); a missing or empty registry checks nothing, as there. The registry path is the module's `REGISTRY` (topics.tsv), which `update_registry` is now also given, so a test can point both at a throwaway file. (3) The `cell_refs.first_word_compiles` docstring names the float slot's lookup order. Whichever the second word is taken as, the cell argument is still the first word, so the rule does not change. (4) The other literals of a script whose English GetPCCell is multi-word are not skipped. The masters hold no such GetPCCell (252: the four English bare multi-word arguments are all `ShowMap Dren Plantation`), so a skip would guard nothing today. A finding on a dead line is noise a reviewer can keep, never a missed break. The docstring says so. (5) Correction to 254: "the same test passes, wrongly, with the signature groups on" is wrong. With the signature groups on, the gate passes the swap, and tests/test_cell_parity.py `test_swapped_reided_infos_are_found_where_the_cell_names_agree` fails (its `assertEqual(code, 1)`). This was checked by forcing `shape_only=False` into `align.dialogue_fallback`.
-
-Rejected: keeping the warning and adding a row by hand (the run writes the Dialogue files first and leaves the registry wrong). Skipping every literal of a script with a multi-word English GetPCCell (it adds code for a case the masters do not have).
-
-Consequences: no finding moves. A dry run on the three real plugin directories reads Morrowind, Tribunal and Bloodmoon as before. Tests in tests/test_rename_topic.py (`RegistryMasterTests`): a plugin directory under src/copy/ updates its master's row, and an unregistered master ("Espanol - Copia") stops before any file or row changes. Both fail on the old rule, which gives "copy" and "_". The existing tests point `REGISTRY` at a missing file. STATUS run RUN-A120, commit c8fe00e1.
-
 ## TOOL-0256. The pre-commit hook lists staged paths unquoted, so an accented file under src/ runs the check set (2026-09-23)
 
 Context: commit ae7abea6 changed the Choice labels in two Tribunal dialogue files, `0680_asesino_podía_atacar.json` and `0700_extraños_mecanismos.json`, plus STATUS.md. Its hook printed "nothing the checks read is staged; skipping the check set". The hook (.githooks/pre-commit) listed staged paths with `git diff --cached --name-only` under the default `core.quotePath=true`. That prints a path with a non-ASCII byte in double quotes with octal escapes (`"src/Espanol - Tribunal/22_Dialogue/0700_extra\303\261os_mecanismos.json"`), so the filter `^(src/|scripts/|terms/|ini/|tests/|justfile$|[^/]+\.(tsv|txt)$)` never matched it. The Spanish topic files carry accents in their names, so any commit that touched only such files and docs skipped every check. `scripts/pass6/checks.py` itself reads `git diff --cached --name-only -z` and was not affected. Review R21 counts ae7abea6 as the only commit of 175 wrongly skipped. Writer 18's task 6 and review R21 A, 2026-09-23.
@@ -1357,47 +1047,6 @@ Rejected: grouping by the English topic (tmp/aligned.tsv carries the Spanish top
 
 Consequences: on the tree before the sweep, 25 spoken groups (102 records) and 442 Voice groups (1194 records); the speaker count stays 0 (2 kept). Writer 19's 23 and 452 used an older tree and no %Faction rule. Tests in tests/test_twin_drift.py `SpeakerlessTests` (a spoken-topic group counts and a Voice one is apart; other topics and speaker lines do not join; the %Faction article is agreement and a dropped preposition is not) and `KeepTests` (a kind "topic" row excuses a speakerless group); tests/test_checks.py reads both lines, and the speakerless line is required. STATUS run RUN-A131; the sweep is RUN-A132.
 
-## TOOL-0275. align.py pairs a speaker-sex copy with its sibling's English; twin_drift.py lets the two halves differ (2026-09-24)
-
-Context: DEC-0274 splits a "mi oficio" class line that describes the
-speaker into the original info, filtered to Male, and a new Spanish-only
-info filtered to Female, placed right after it. The English has no info
-with the new id, so align.py would leave the copy with no English (a
-`coverage` es_only row, and no row in aligned.tsv for the checks that read
-the English), and twin_drift.py would count "Soy sacerdote" / "Soy
-sacerdotisa" as drift in the speakerless group of the English line
-("sacerdote" / "sacerdotisa" is not an o/a ending). Writer 24 (continuing
-writer 24a's uncommitted work), 2026-09-24.
-
-Decision: (1) align.py gives a Spanish-only DialogueInfo the English of the
-info right before it, with match "sex-copy", when all of these hold: its
-prev_id is that info's id in the same topic; the two carry opposite
-speaker_sex filters, Male and Female; and every other field that decides
-when and how the entry fires is identical (speaker, race, class, faction,
-cell, player faction, the rest of `data`, the filter list, the result
-script and the sound file). The sibling's English is found by id or by the
-topic+filters fallback, as for any info. Nothing else is recognised: a copy
-out of place, with another filter, or with no sex filter keeps no English
-and stays a coverage finding. (2) twin_drift.py does not compare two
-variants of a group when every copy of one is a "sex-copy" row and the two
-are filtered to opposite speaker sexes. Copies the English itself filters
-by sex (most Voice topics) are still compared, and so are two copies of one
-sex or a copy with no sex filter. (3) Tests: tests/test_alignment.py (the
-copy takes its sibling's English with match sex-copy and leaves no coverage
-row; six near misses keep no English), tests/test_twin_drift.py (the two
-halves may differ beyond an ending; copies of one sex must agree; a copy
-with no sex filter is compared with both; English sex-filtered lines are
-still compared; the sex filter is read from `data.speaker_sex`).
-
-Rejected: exempting every pair of opposite-sex variants in twin_drift.py
-(writer 24a's first cut): it also hid 330 Voice groups whose sex filters
-come from the English (voice 440 -> 110). A keep row per split line (about
-70 rows for one mechanism). Aligning the copy through the English id in a
-side table (a second source of truth beside the chain and the filters).
-
-Consequences: the splits of RUN-A144 onward align with no coverage row;
-twins voice stays at 440. STATUS run RUN-A143.
-
 ## TOOL-0276. A copy uses the link rows of the line it copies (2026-09-24)
 
 Rule: A line aligned as a speaker-sex copy uses the links.tsv rows of
@@ -1447,7 +1096,7 @@ Consequences: variety 0 hits on the tree. STATUS run RUN-A149.
 
 ## TOOL-0281. twin_drift.py compares the halves of a sex-split line through twins-sex-words.tsv (2026-09-24)
 
-Context: TOOL-0275(2) let twin_drift.py skip any pair of variants that
+Context: `tools/checks/twin_drift.py#split_by_sex` let twin_drift.py skip any pair of variants that
 are the Male and Female halves of a line split by speaker sex (DEC-0274),
 since "sacerdote" / "sacerdotisa" is not an o/a ending. The skip is
 blanket: an edit to one half that the other does not follow is never
@@ -1490,7 +1139,7 @@ of a split).
 
 Consequences: twins 0 / 0 stale, speakerless 0, voice 440; an edit to one
 half is reported (a changed Male warrior line in a copy of aligned.tsv gives
-1 spoken group). Corrects TOOL-0275's "about 70 rows". RUN-A152.
+1 spoken group). Corrects an earlier "about 70 rows". RUN-A152.
 
 ## TOOL-0284. make_book_units.sh survives a keep-listed last unit (2026-09-24)
 
@@ -1532,28 +1181,6 @@ Rejected:
 - A keep file per tool.
 - A second engine model: linkmap imports `topic_graph.py`'s walk.
 
-## TOOL-0320. `rename_topic.py` rewrites `linkmap/links.tsv` (2026-10-15)
-
-Context: TOOL-0301 left the hyperlink manifest out of the rename. After `scripts/rename_topic.py`, `linkmap check` reported every row of the old id as stale and every link of the new id as undeclared, and an agent rewrote the rows by hand (linkmap/README.md open question 2). That is a mechanical edit the script already has every input for.
-
-Decision: (1) `scripts/rename_topic.py#renamed_manifest` reads the manifest with `linkmap.read_map` and renames the old id case-insensitively in two columns:
-- the `topic` of `link` and `accident` rows, which is a Spanish topic id;
-- the `dialogue` of every row, `en-*` rows included. That column names the line's own Spanish topic (filled only for a reused INFO id), so a row left on the old name would stop applying to its line.
-
-The `topic` of `en-accident` and `en-drop` rows is an English id and stays. So does every accident row's `word`: the rename changes no dialogue text, so an accident the new id no longer makes is reported stale by `check`, and the agent deletes it.
-
-(2) The rewrite is planned before any file is touched. A rename that would give two rows one key (a line declaring both the old and the new id) stops there, the way `check_masters` stops an unregistered master. The file is written only when a Dialogue record was renamed, and never under `--dry-run`. The script prints `links.tsv rows updated: N`.
-
-(3) The file is written whole through `linkmap.write_map`, so it keeps its sort order (kind, topic, word, id, dialogue). Three `link Ebonheart` rows sat in the en-accident block of the committed file; they moved into place in the same commit, with no row changed. `tests/test_rename_topic.py#LinkmapTests.test_the_committed_manifest_is_in_write_map_order` holds the committed file in that order, so a rename never reorders unrelated rows. The path is `rename_topic.LINKMAP`, which every test patches.
-
-Rejected:
-- Rewriting only the changed lines in place: the file has one defined order, `write_map` already produces it, and a moved topic belongs elsewhere in that order anyway.
-- Rewriting `en-*` rows: their `topic` is the English id, which a Spanish rename does not change.
-- Rewriting `word`: it is the text the engine matched, not an id. A wrong guess would hide a real change.
-- Letting a key collision through to `check`: `read_map` would then refuse the whole file on every later run.
-
-Status: applied.
-
 ## TOOL-0321. The topic-graph keep files are frozen, mechanically (2026-10-15)
 
 Context: step 2 of the linkmap integration plan (linkmap/README.md) freezes `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`: `linkmap/links.tsv` carries every one of their rows, and a new exception goes only there. A rule in prose would hold only while agents remember it. Nothing stopped a row being added, and an added row would excuse a `topic-graph` finding that `linkmap check` also reports, so the two gates could drift apart before the keep files retire.
@@ -1569,27 +1196,6 @@ Rejected:
 - A committed copy of the frozen keys: about 2100 rows duplicated beside the files they freeze, where git already holds the baseline.
 - Folding the check into `linkmap check`: `--staged` skips the linkmap checks when only a root TSV is staged.
 - A unit test only: the hook runs the unit tests only when `scripts/`, `tests/` or `linkmap/*.py` is staged.
-
-Status: applied.
-
-## TOOL-0322. `topic_collisions.py` skips what `links.tsv` declares (2026-10-15)
-
-Context: `just topic-collisions` (TOOL-0231) is the ungated review list of accidental Spanish links. It skipped only the lines `topic-collisions-ok.tsv` accepts, so deleting that file (step 4 of the linkmap integration plan) would have brought back every line it excused. It would also go on reporting the roughly 520 prefix accidents `links.tsv` already declares. On the 2026-10-15 tree it reported 1728 hits on 226 topics.
-
-Decision: (1) `scripts/topic_collisions.py#check` takes `map_path` (`--map`, default `linkmap/links.tsv`). A match is skipped when the manifest declares it, looked up the way `linkmap check` looks rows up (`linkmap.Manifest.for_line`: the line's own rows, a `dialogue` row only for its own topic, and the rows of its speaker-sex sibling when `aligned.tsv` pairs the line as `sex-copy`). Two kinds of row count:
-- a `link` row for the topic: the link is intentional, which covers the 640 "same concept" rows carried over from the ok file;
-- an `accident` row for the topic whose `word` is the word the match sits in. An accident through another word is still a hit.
-
-`scan_src` now carries each line's `align.sex_copy_of` sibling, and `read_english` can collect the ids aligned as copies. The manifest is imported when the check runs, because `linkmap` imports this module.
-
-(2) The ok file is still read, in addition, so the report does not depend on the order of the remaining steps. Measured: 241 hits on 113 topics with both lists, and exactly the same report (byte-identical) with the manifest alone, so deleting the ok file changes nothing. Every one of the 241 was already a hit before. All 241 are self-echo lines (a Topic response naming its own topic), which the manifest never declares because they teach nothing.
-
-(3) `word_at` has one definition, `topic_collisions.word_at`; `linkmap.word_at` is that function.
-
-Rejected:
-- Skipping only `accident` rows, as the plan's first wording said: the 640 "same concept" ok rows are `link` rows in the manifest, so their lines would have come back as hits.
-- Keying the skip by (topic, id) without the word: one accident could silently replace another, which is the weakness of the keep files that TOOL-0301 fixed.
-- Also dropping self-echo hits: that changes what the review list reports, which is outside this step.
 
 Status: applied.
 
@@ -1637,110 +1243,47 @@ Rejected:
 
 Status: applied.
 
-## TOOL-0325. The batch round trip reads and writes `linkmap/links.tsv` (2026-10-16)
+## TOOL-0325. links.tsv governs a spoken line's links in every tool (2026-10-16)
 
-Context: `batch.py apply` protected a spoken line's hyperlinks with its own rule: every topic id the old text spelled as a whole word had to be linked by the new text, except the ids an item's `unprotect` named (TOOL-0168). That rule disagreed with the link gate (TOOL-0323) both ways. It protected whole-word accidents that the manifest lets vanish ("preguntas", the verb, in 1421427949619953). And it never noticed a link the rewrite added: a new "guarda" (topic "guar") or "lanzado" (topic "lanza") passed apply and failed `linkmap check` at commit, after the batch was written, with the rows then fixed by hand. A rewrite that dropped an accident's word also left a stale `accident` row behind for the same commit-time cleanup. Writers saw topic ids in `protect` with no way to tell an intended link from an accident. This is the batch-extract and batch-apply part of the integration plan in linkmap/README.md.
+Rule: The text of a spoken line (`tools/links/linkmap.py#is_spoken`) is
+judged against `links.tsv` alone. `batch extract` and `just ctx` show its
+rows, its speaker-sex sibling's included, through the same functions
+(`linkmap.links_object`). `batch apply` judges a whole batch with
+`linkmap.check_rewrites`, which runs `linkmap check`'s rules, and writes
+the rows in the same run. A new link goes in `links_new`; `unprotect`
+removes a `link` row. Every other hyperlinked text keeps the whole-word
+`protect` check (`protect.py#Vocabulary.guarded`). One rule per kind of
+text.
 
-Decision: (1) The manifest governs the text of a spoken line, a Topic, Greeting or Persuasion DialogueInfo (`linkmap/linkmap.py#is_spoken`, keyed by the record's own `dialogue_type`, as `batch.py#link_kind` is). Every other hyperlinked text keeps the whole-word `protect` check and `unprotect`, unchanged. That is a journal entry body above all, which the manifest never walks. One rule per kind of text, never both.
-
-(2) `extract` gives such an item a `links` object: `{"link": [topic], "accident": [[topic, word]], "en": [[topic_en, kind, note]]}`. It holds the line's rows plus its speaker-sex sibling's, through `linkmap.Spoken#rows`, which is `Manifest.for_line` with the sibling `load_tree` would use (`linkmap.sibling_of`). The item's `protect` keeps only the cell names, including a name that is both a cell and a topic, so `links.link` is the one list of topics that must still link. `--map` names the manifest.
-
-(3) `apply` collects every spoken item that changes its text as a `linkmap.Rewrite`, with the item's `links_new` (`{"link": [topic | [topic, note]], "accident": [[topic, word] | [topic, word, note]]}`, strictly validated) and its `unprotect`. It then calls `linkmap.check_rewrites` once for the whole batch. That function builds the Spanish side once (`topic_graph.scan_spanish`, the sex copies of aligned.tsv) and walks every line that shares a row with a rewritten one: the plugin copies, the sibling or copy, and the other topic of a reused id. It walks them with the batch's text in place, against the rows their ids hold after the batch, through `check_views` itself, so rules 1 to 4 and their messages are `check`'s. The whole batch is refused when:
-- a `link` topic no longer links (`unreachable`, with the engine reason);
-- a link goes through a word no row names (`undeclared`, `new-accident`);
-- a `links_new` row is not one the new text makes, or names no live topic;
-- an `unprotect` names a `link` row that belongs to the sibling.
-
-(4) On success the rows change in the same run as the text, through `linkmap.write_map`, so the sort order is kept:
-- the declared rows are added, on the item's own id, with `dialogue` filled for a reused id;
-- the `link` rows `unprotect` names are removed (TOOL-0168, in the new reading);
-- every `accident` row no walked line uses any more is dropped;
-- an en-* row of the same line and dialogue is dropped when its English topic is carried by a new `link` row, paired through `topics.tsv` (`--topics`).
-
-`--dry-run` prints each change as `links.tsv: - <row>` or `+ <row>` and writes nothing. The summary line ends `links.tsv -N +M rows`. A missing links.tsv or aligned.tsv refuses a batch that has a spoken line, instead of declaring nothing.
-
-A dropped row can be the last carrier of a frozen keep row, which `keep-freeze` then fails as `uncarried` (TOOL-0324). Apply warns about each such keep row (`batch.py#orphaned_keeps`): `keep row topic-collisions-ok.tsv:<line> <key> loses its links.tsv row; delete it in the same commit`. It never edits the keep files, which wait on the owner.
-
-(5) `unprotect` keeps its name and its extract rule (a `stray:<topic_es>` report category), so old batches still apply. On a spoken line it removes a `link` row. An accident needs no `unprotect`, since it may vanish anyway. If the topic still links after the row goes, that is `undeclared`, as the 2026-09-10 graph brief said ("keeps an unprotected stray id fails it").
-
-(6) Writers learn the rules from `scratch/20261016-links-brief-paragraph.md` and from `.claude/workflows/translate-batches.js`. Both prompts now describe `links`, tell the writer to declare a new link in `links_new` or reword it away, and carry `links_new` and `unprotect` into the out and verified files. Until now the output shape dropped `unprotect`, so it never reached apply through the workflow.
+Why: a second rule disagreed with the link gate both ways.
 
 Rejected:
-- Trusting the item's `links` at apply: the workflow's output files never carried it, and links.tsv is the one source of truth.
-- Keeping topic ids in `protect` beside `links` during a transition: two lists that disagree about accidents, and the old one was the weaker.
-- Re-deriving rules 1 to 3 in batch.py: `check_views` on a minimal `Tree` (`english` an empty `Side`, no English text) gives the same verdicts and the same messages. Rule 5 is skipped because the views carry no English.
-- Loading the English masters at apply to check rule 5 (`not-carried`, `unnoted`): it doubles apply's time for a case the commit-time `check` already reports. Removing a link the English makes, and carrying an English link through a topic `topics.tsv` does not pair, are left to it.
-- A new key for link removal (`links_drop`): `unprotect` already means that for the only batches that used it, and renaming it would break them for no gain.
-- Writing the en-* rows a removed link needs: the item cannot know the English topic without the masters. `check` reports `not-carried` and the row is written by hand.
+- Trusting an item's `links` at apply.
+- Topic ids in `protect` beside `links`.
+- Re-deriving the rules in batch.py.
+- Loading the English masters at apply: twice the time.
+- A `links_drop` key.
+- `--force` to drop a stray link: it waives every check.
 
-Consequences:
-- On the 2026-10-16 tree, every spoken line rewritten with its own text (21681 lines) gives 0 failures and 0 row changes in 0.9 s. `read_map` then `write_map` reproduces links.tsv byte for byte.
-- A real five-line batch from `just batch-extract` shows the `links` objects, a Female copy's sibling `en-drop` included. In dry mode apply accepts it, and refuses planted copies: a lost "Arboleda Brodir" (`unreachable`) and an added "guarda" (`new-accident`, accepted words "guarida"). With `links_new` it accepts the "guarda" copy and prints `links.tsv: + accident 30881046752024907 guar "guarda"`. A reworded "guarida" prints the dropped row. Rewording "preguntas" in 1421427949619953 drops its accident row and warns that `topic-collisions-ok.tsv:8` loses its carrier.
-- 19 fixture tests in `linkmap/tests/test_batch_links.py` cover extract (the `links` object, sibling rows, cells-only `protect`, journal entries unchanged) and apply (lost link, undeclared and new-accident, `links_new` accepted and written, unmade `links_new` refused, dropped accidents, `unprotect`, a sibling's link, an accident the sibling still uses, en-* retirement, the keep-row warning, dry run, missing manifest). The repo run has 547 tests.
-- `linkmap.load_tree` now builds each view through `spanish_view`, `sibling_of` and `reused_ids`, which the batch path shares.
-- RUN-A170.
+## TOOL-0327. A batch item carries ctx's context; apply reads none of it (2026-10-16)
 
-Status: applied.
+Rule: `tools/edit/ctx.py#dialogue_context` is the one definition of a
+dialogue line's context. `batch extract` writes it into each DialogueInfo
+item's `context`, and writes each journal it names once, to
+`<out stem>.journals.json` beside the batch or chunk. Writers and
+verifiers run `just ctx` only for what the bundle leaves out. A Book gets
+no `context`. `apply` never reads it, and a batch stays a JSON list.
 
-## TOOL-0326. `just ctx` shows a spoken line its links.tsv rows (2026-10-16)
-
-Context: TOOL-0325 took topic ids out of a spoken line's `protect` in `batch-extract` and gave the item a `links` object. `scripts/ctx.py`, which writers and verifiers run on any unclear item, still printed every topic id in the Spanish under `protect`. A writer reading both saw an accident listed as a phrase to keep in one and as free to vanish in the other.
-
-Decision: (1) For a spoken line (`linkmap.is_spoken`, keyed by the record's own `dialogue_type`, as `batch.py#is_line` is), ctx prints a `links:` section: the `link` topics, the `accident` rows with their word, and the en-* rows with their note. It builds them through `linkmap.Spoken#rows` and `linkmap.links_object`, the functions `batch.py extract` calls, so the line's sibling rows are included the same way. "links: none declared" and "links: <path> is missing" say when there is nothing to show. `--map` names the manifest. The manifest and the Spanish lines are read only when the record is a spoken line (about 1 s on the 2026-10-16 tree).
-
-(2) `protect.py#Vocabulary.guarded` is the one rule for what `protect` lists: `found`, cut to the cell names for a spoken line (a name that is both a cell and a topic included). `batch.py extract` and ctx both call it. A journal entry and every other text keep their topic ids, unchanged.
-
-(3) `linkmap/tests/test_batch_links.py#CtxTest` runs ctx and extract on the same fixtures: a Greeting with a cell, a link, an accident and an en-drop row; a speaker-sex copy; a line with no rows; a missing manifest; a journal entry.
+Why: a ctx call per item cost seconds and repeated a quest's journals.
 
 Rejected:
-- Printing the `links` object as JSON: ctx prints readable labelled lines everywhere else.
-- Importing `batch.py` into ctx for `is_line` and the `protect` rule: it pulls in the whole batch tool for one predicate that `linkmap.is_spoken` already is.
-- Also hiding `protect` for Book, Voice and quest-name text the way extract does (`protect.links_text`): outside this change; ctx has always shown those phrases.
-
-Status: applied.
-
-## TOOL-0327. `batch-extract` bundles ctx's context into each dialogue item (2026-10-16)
-
-Context: writers and verifiers in `.claude/workflows/translate-batches.js` were told to run `just ctx DialogueInfo <id>` whenever the English was missing, a referent unclear or a reading doubtful. Each call reparses src/ and aligned.tsv (4.5 s on a spoken quest line of the 2026-10-16 tree) and prints the whole of every journal the line's filters name, 1 to 8 KB a record. Lines of one quest name the same journals, so each such call repeats what the last one printed. The batch already held the English, the Spanish, `meta`, `protect`, `twins` and `links`; it lacked the speaker conditions, filters, script, journals, neighbours and candidates. This is the TODO.md item "Bundle `just ctx` output into each batch file".
-
-Decision: (1) One definition. `scripts/ctx.py#dialogue_context` computes ctx's dialogue sections as data (`DialogueContext`: speaker, topic, filters, script, journals, neighbours, candidates), and `report` prints from it through `show_dialogue`, `show_journal` and `show_candidates`. `journal_of`, `candidates_of`, `speaker_line` and `entry_index` hold the logic the old printers held. On eight real records (a quest line with four journals, a Greeting with links, a journal entry, a reused id, a Voice line with no English, two more quest lines and a Book, each with and without `--full --no-twins`) ctx's output is byte for byte what it was. `ctx.Src` now takes records one at a time (`Src.add`), so `batch.py extract` feeds it from its own pass over src/ and uses its protect vocabulary; there is no second pass. ctx builds its English index once per run instead of once per section.
-
-(2) `extract` gives every DialogueInfo item a `context` object: `dialogue_context` for the shown copy, with the item's own `en`, minus ctx's `topic` line, which `meta.topic` and `meta.dialogue_type` already carry. Twins are not bundled again; the item keeps its own `twins`. Links and protect stay where TOOL-0325 put them. `--no-context` leaves the key out.
-
-(3) Journals are hoisted. An item's `context.journals` holds only the journal names; each journal, every entry with index, English and Spanish, is written once to `<out stem>.journals.json` beside the batch file and beside each chunk (`batch.py#write_batch`), keyed by name. The sidecar is written only when an item names a journal, and a stale one at the same path is removed. Its name never matches the `*.[0-9][0-9][0-9].json` chunk globs in `scripts/pass6/make_units.sh` and `make_book_units.sh`, and their `rm -f <unit>.*.json` clears it on re-extract.
-
-(4) Books and every record other than a DialogueInfo get no `context`. ctx shows such a record its text, its plugin copies and `protect`, all of which the item already has; a book's English and Spanish are the whole text.
-
-(5) `apply` reads none of it. It reads `type`, `id`, `field`, `es_new`, `note`, `meta`, `links_new` and `unprotect` as before, so a verified file applies the same with or without `context`. The batch file stays a JSON list, which `apply` and `scripts/pass6/spell_batch.py` require.
-
-(6) The workflow prompts describe `context` and the journals file, tell writers and verifiers to read them before anything else and not to run ctx for what they hold, and keep ctx for what the bundle leaves out: a neighbour's full text, a record outside the batch, the twins' layer and scope. An item with no `context` (a batch extracted before this change, or with `--no-context`) still gets ctx as before. The "Context before interpretation" paragraphs are unchanged in substance.
-
-Size, on units extracted to the scratchpad from the 2026-10-16 tree (bytes of the chunk plus its journals file; tokens as characters / 4):
-
-| unit | items | before | after | ratio | tokens before | tokens after |
-|---|---|---|---|---|---|---|
-| mw-mq-04 (A1_1_FindSpymaster) | 38 | 45928 | 77598 + 14541 | 2.01 | 11432 | 22930 |
-| mw-quest-134 (Temple quests) | 33 | 24624 | 55547 + 23227 | 3.20 | 6129 | 19607 |
-| mw-greeting-18 | 30 | 20377 | 42638 | 2.09 | 5072 | 10608 |
-| three book units | 1 each | 502 to 12904 | same | 1.00 | | |
-
-With the journals inline in each item, mw-mq-04 was 313287 bytes (6.8 times, about 78000 tokens) and mw-quest-134 172608 (7.0 times); journals were 220 KB of mw-mq-04's 245 KB of context. Of the rest, neighbours are the bulk (about 500 bytes an item), then filters and scripts. Extract takes about 0.5 s more on a dialogue unit (4.1-4.3 s to 4.6-4.8 s) and nothing more on a book.
-
-Rejected:
-- Journals inline in every item: 7 times the batch on a quest unit, the same journal repeated on every line that names it.
-- A top-level object (`{"journals": ..., "items": [...]}`) in place of the list: `apply` and `spell_batch.py` refuse anything but a list, and every hand-written reader would need the change.
-- One journals file per unit shared by its chunks: a chunk would no longer be self-contained, and the workflow passes chunks, not units.
-- Printing a journal in full on its first item and referring to it after: `scripts/pass6/dedupe_units.py` can drop that first item.
-- Bundling ctx's twins: the item already has extract's `twins`, and two lists for one fact would disagree in shape (ctx adds layer, scope, sources and the SAME mark).
-- Bundling for books: no section ctx prints adds to a book item.
-- Referring to a neighbour by id when it is another item of the batch: it saves about half the neighbour bytes on contiguous units, but dedupe can drop the item referred to.
-- Cutting a journal to the entries up to the filter's index: GUIDELINES.md "Context before interpretation" asks for the whole quest.
-
-Consequences:
-- `tests/test_batch.py#ContextBundleTests`: the bundle and its journals file on a chunked extract; the bundle equal to `ctx.dialogue_context`; no context and no journals file for a book; `--no-context` and the stale-sidecar removal; apply giving the same result for the same item with and without `context`. The repo run has 557 tests.
-- A real extract of mw-mq-04, mw-quest-134, mw-greeting-18 and three book units leaves every other item field identical to the extract before the change.
-
-Status: applied.
+- Journals inline in each item: seven times the size.
+- A top-level object in place of the list: `apply` and `spell_batch.py`
+  read a list.
+- One journals file per unit: a chunk must stand alone.
+- Pointing at an item dedupe may drop.
+- Bundling ctx's twins.
+- Cutting a journal at the filter's index: the whole quest is needed.
 
 ## TOOL-0332. `just spell` splits words at a bare escaped `\n` (2026-10-16)
 
@@ -1783,40 +1326,26 @@ Consequences:
 
 Status: applied.
 
-## TOOL-0345. `run_loop.py` runs a pass 6 run in two halves around the workflow (2026-10-16)
+## TOOL-0345. A run is a thin, stateless loop around the workflow (2026-10-16)
 
-Context: a reviewed-batch run had five manual steps between its pieces. They were `make_units.sh` (or `make_book_units.sh`), the `translate-batches` workflow, the dispute review, `apply_run.sh` and `checks.sh`. Between them the session copied the chunk list into the workflow's args by hand. It pulled the disputes and totals out of the workflow's return value or journal with an ad hoc Python snippet. It built the verified-file list for `apply_run.sh`, ran `spell-batch` on its own, and wrote the STATUS run-log row from all of that. Rows went in as "(next commit fills)" when the numbers were not yet to hand. This is the TODO.md item "One-command run loop", which the owner approved on 2026-10-16 as a thin loop over these pieces, not the run-state layer removed in 64144871 (TOOLING "Removed").
+Rule: `just run prepare` ends where the translate-batches workflow starts,
+and `just run finish` starts where it ends (`tools/runs/run_loop.py`).
+`finish` takes an args file or chunk paths, recomputes everything from
+disk on every call and trusts no journal's dry-run. It writes no phase,
+receipt or ledger. It is the one way to apply a file that carries the
+verifiers' `player_sex` verdicts: `batch apply` refuses such a file
+without `--from-finish`.
 
-Decision: (1) Two subcommands, not one process. The Claude session launches the workflow through its Workflow tool, and a shell script cannot start it. A dispute review sits between the workflow and the apply step. So `scripts/pass6/run_loop.py prepare` ends where the workflow starts, and `finish` starts where it ends.
-
-(2) `prepare <prefix> <from> <to> --brief --what [--writer] [--width]` runs `make_units.sh`, or `make_book_units.sh` when the prefix is `book`. It parses the chunk list the script prints on its last line and writes `tmp/runs/<prefix>-<from>-<to>.args.json`. That file is the workflow's `args` as they are (`chunks`, `brief`, `what`, `writer`), plus a `run` block that holds the run's name, the plan's units and the units that extracted. The workflow reads only its own keys. `writer` is always written, opus by default (DEC-0051), because the workflow falls back to sonnet when it is absent.
-
-(3) `finish <args file>` reads the args file and nothing else that a run wrote. It recomputes everything from disk on every call:
-- The verify results come from the workflow journals (`~/.claude/projects/<project>/*/subagents/workflows/*/journal.jsonl`) whose results name the run's chunks, or from `--journal` paths. A later journal's result for a chunk replaces an earlier one, so a relaunch of failed chunks just works. It prints which journals it used.
-- A chunk with no verified file or no verify result is BLOCKED. The args file is the authority on which chunks exist: a failed agent leaves only a `started` event.
-- The disputes are written to `tmp/runs/<name>.disputes.json`, the input to the dispute review, and listed.
-- Every verified file is dry-run again (`batch.py apply --dry-run`, with `src/*/` and `ini` as `just batch-apply` passes them). The journal's `dryrun_ok` is never trusted, because the review edits the files afterwards. A summary line that does not parse is a failure, not a zero.
-- `spell_batch.py` runs under nix on copies of the verified files with each item's `meta` joined from its chunk. The workflow's output shape drops `meta`, and `spell_batch.target` needs a dialogue line's topic from it. Unknown words are printed as spell-allow candidates. They do not block.
-- It prints a draft STATUS run-log row: units from the plan, accepted, corrected and disputed from the journals, items changed and already matching from the dry-runs, and "this commit" in the commit column.
-
-(4) `finish --apply` applies the verified files one at a time, then runs `sh scripts/pass6/checks.sh --out tmp/checks/<name>`. It refuses while a chunk is blocked. It also refuses while there are disputes, unless `--decided` says they were decided and the files patched. It stops at the first failed apply and names the files already written. `--force <verified file>` passes `--force` to that one file's apply and must name a file of this run. `--no-checks` skips the check set.
-
-(5) No state. Besides the pieces' own files, the loop writes the args file (the workflow input), the disputes file and the spelling copies. `finish` rewrites the last two on every call, and nothing reads them back to decide anything. There is no phase, receipt, ledger or progress record. Coverage of the plan stays the owner's to track, as before.
+Why: hand steps lost numbers and verdicts; stored state would need repair.
 
 Rejected:
-- One process that also launches the workflow: the Workflow tool belongs to the session, not to a shell.
-- A third subcommand for the dispute extraction: `finish` without `--apply` already does it and changes nothing, so running it twice is the same as running it once.
-- Taking the chunk list from the journal alone: it cannot see a chunk whose writer or verifier failed.
-- Calling `apply_run.sh`: it discards the dry-run output the row needs and cannot force one file. `finish` calls `batch.py apply`, the piece `apply_run.sh` wraps.
-- Owning the sweeps (the hand fixes a run's rulings reach outside its units): they differ every run and are judgment, not plumbing.
-- Rebuilding any of the removed layer's records (run state, task packets, completion ledger): the owner's yes was for a thin loop.
-
-Consequences:
-- 11 tests in `tests/test_run_loop.py` with an injected command runner: chunk-list parsing (the trailing comma, the books' "no chunks" message), the args file and its `run` block, the book script, a failed extract, later journals winning and relative paths matching, a missing verified file or result blocking, a failed or unparsed dry-run blocking, `--force` per file, the dispute gate, a stop at the first failed apply, the draft row, and `meta` joined for spelling. The repo run has 564 tests (with the concurrent keep-freeze removal in the tree).
-- On the 2026-10-16 tree, `prepare mw-mq 4 4` extracted one 38-item chunk. A no-op verified copy and a synthetic journal then gave 38 already matching, the dispute listed, a planted word caught by spell-batch under nix, and `--apply` refused for the dispute. src/ was not written.
-- `apply_run.sh` stays for hand runs. Nothing calls it any more.
-
-Status: applied.
+- One process that also launches the workflow: the Workflow tool belongs
+  to the session.
+- The chunk list from the journals: a failed chunk leaves none.
+- Owning the sweeps: judgment, not plumbing.
+- The run-state layer removed in 64144871.
+- `batch apply` writing the verdicts: it sees one file, not the writer's
+  text in the journals.
 
 ## TOOL-0354. `check_cell_stubs.py` is a gate of the check set (2026-10-19)
 
@@ -1838,8 +1367,7 @@ M}`. In `checks.py` it runs after `esm-reverts`, passes only at 0, and
 has no ratchet row. It is a structural check: in `--staged` mode it runs
 when a `src/*/NN_Cell/*.json` or `00_Header.json` is staged (and, like
 every check, for scripts/, tests/ or the justfile), and is skipped
-otherwise. This amends TOOL-0212's list of structural checks; 212 itself is
-unchanged.
+otherwise. This adds to the list of structural checks.
 
 Rejected: folding the gate into `check_esm_reverts.py`. A stub's
 deletions are the one world-side exception to "equal the masters", and
@@ -1851,7 +1379,7 @@ Consequences: `tests/test_check_cell_stubs.py` and three tests in
 
 ## TOOL-0355. `check_esm_reverts.py` checks every non-text value against the masters (2026-10-19)
 
-Context: TOOL-0212 gated only "reverts": a field of a record that two
+Context: the gate first checked only "reverts": a field of a record that two
 or more masters define, where ours equals an earlier master. The check
 skipped Cell, PathGrid, Landscape and Dialogue. So the upstream import's
 changes to records one master alone defines, to cells and path grids,
@@ -1889,7 +1417,7 @@ field<TAB>note`, `*` allowed in `field`), read through
 `scripts/keeps.py`. A stale row fails. In `--staged` mode the check now
 also runs for `NN_Cell/` paths, for `esm-drift-keep.tsv`, and for
 `NN_Dialogue/` paths whose shape outside the text changed (the same
-shape `topics` uses), so a prose-only commit still skips it. This amends TOOL-0212.
+shape `topics` uses), so a prose-only commit still skips it.
 
 Rejected: a separate script per kind (one receipt line, one keep file);
 excusing ids by a wider heuristic than the `ID` suffix ("Acrobat" is a
@@ -1898,62 +1426,25 @@ class id and an English label).
 Consequences: `tests/test_check_esm_reverts.py`; the receipt line gains
 `drift` and `stale`.
 
-## TOOL-0358. `original/`, `just unpack` and `just check` are retired (2026-10-19)
+## TOOL-0358. The plugins are the only source (2026-10-19)
 
-Context: `original/` and `just unpack` are retired; `src/` is
-the only source. `original/` held the three upstream plugins (`Espanol -
-Morrowind.esp`, `Espanol - Tribunal.esp`, `Espanol - Bloodmoon.esp`).
-Two justfile recipes read them. `just unpack` rebuilt `src/` from them and
-would have wiped every edit. `just check` diffed `out/` against them with
-tes3cmd. After thousands of edits that diff is all noise, and nothing
-calls it. No script or test reads `original/`. The `unpack` subcommand of
-`scripts/ini_text.py` and the "unpacked plugin directories" help strings
-are a different thing: they turn an INI into JSON, or name `src/`.
+Rule: `layers/core/plugins/` is the only source of the Spanish plugins.
+Nothing regenerates it, and no copy of the upstream plugins is tracked.
+Git history is the way back to them
+(`git show fc08b69d:"original/Espanol - Morrowind.esp"`). Parity is
+checked against the GOG masters (`tools/checks/check_esm_reverts.py`,
+`tools/checks/check_cell_stubs.py`), never against upstream. tes3cmd is
+optional, for ad hoc inspection.
 
-Decision: `git rm -r original/`; the justfile loses `unpack`, `check` and
-the `tes3cmd` variable only `check` used. README drops them from the
-layout, workflow and dependency notes and says git history keeps the
-upstream plugins (last in fc08b69d). TODO's licence item names the
-upstream plugins without a path. The `scripts/rename_topic.py` docstring
-says `split.py split` instead of "a fresh unpack".
+Why: upstream has no authority (DEC-0348(2)), and after thousands of
+edits a diff against it is noise. A tracked copy invites a tool to read
+it again, and an unpack from it would wipe every edit.
 
-Rejected: (1) Keeping `original/` read-only as a reference. DEC-0348(2)
-keeps nothing of upstream alive, and a tracked copy invites a tool
-to read it again. (2) Moving the plugins to another tracked path, for the
-same reason. (3) Keeping `just check` against the plugins in git history.
-Parity is now checked against the GOG masters
-(`scripts/check_esm_reverts.py`, `scripts/check_cell_stubs.py`), not
-against upstream.
-
-Consequences: `src/` cannot be regenerated from anything; git history is
-the only way back to the upstream plugins (`git show
-fc08b69d:"original/Espanol - Morrowind.esp"`). tes3cmd is an optional
-tool for ad hoc inspection only.
-
-## TOOL-0362. `just ctx` glosses FactionRankDifference in the engine's order (2026-10-20)
-
-Context: `scripts/ctx.py#GLOSS` printed FactionRankDifference as
-"speaker rank minus player rank". In the voice review (DEC-0359) the
-verifier checked Hello 3375291193212815445 ("Your bidding, sir?",
-FactionRankDifference > 1) against OpenMW. There
-(references/openmw f4bec414,
-apps/openmw/mwdialogue/filter.cpp#Function_FactionRankDifference) the
-function returns the player's rank in the speaker's faction minus the
-speaker's rank. The gloss had it backwards, so "> 1" read as a speaker
-who outranks the player, when the player outranks the speaker. A writer
-choosing between an order and a request ("¿Qué ordenas?") would be
-misled.
-
-Decision: the gloss reads "player rank minus speaker rank". A comment
-points at the engine function and does not restate it.
-
-Rejected: printing the raw function name with no gloss. The name hides
-the order, which is the whole question.
-
-Consequences: commit 20bfd80f, RUN-A237. tests/test_ctx_filters.py
-pins the printed line; 607 tests. Batch items built before the fix carry
-the old gloss in `context.filters`. This matters only to batches
-extracted before 2026-10-20.
+Rejected:
+- Keeping `original/` read-only as a reference, or under another tracked
+  path.
+- A `just check` that diffs the build against the upstream plugins.
+- A `just unpack` that rebuilds the source from them.
 
 ## TOOL-0366. Players paste the release's cfg lines; the folder is a data directory (2026-10-20)
 
@@ -2392,35 +1883,6 @@ follower on the male line (the chain disagrees); moving a follower in a
 split (`unsplit` could not restore the file); rehashing every moved line
 (hides an unsynced edit).
 
-## TOOL-0397. The `voice-text` gate holds a voiced line to its clip (2026-10-21)
-
-Context: DEC-0388(3) keeps a voiced line's text until its
-Spanish clip is regenerated, but only `just voice-stale` compared them, by
-hand, and it skips female twins. A twin plays its male line's clip, so a
-feminized twin of a voiced line says other words than the player hears.
-On 2026-10-21, 8 lines already differ from their clips.
-
-Decision: `tools/checks/voice_text.py` joins the check set. A
-DialogueInfo whose sound path has a clip with a stored text in the
-layer's voice provenance must say that text. The lookup folds case and
-turns `\` into `/` (`tools/voice/voice_stale.py#clip_key`); the text is
-`source_text` when the entry has one, else `text`
-(`tools/voice/voice_stale.py#recorded_texts`, shared with `voice-stale`),
-compared through `tools/voice/ui/catalog.py#normalize_voice_text`. A twin
-is checked like any line. Exceptions go in the layer's
-`voice-text-keep.tsv` (id, clip, note); the 8 lines are its first rows,
-"pre-existing, owner to review". The voice provenance is now a check
-input, so a receipt hashes it.
-
-Rejected: (1) Making `voice-stale` the gate: it lists clips to
-regenerate, one row per clip, and skips twins by design. (2) Comparing
-with `text` alone: 73 entries respell a word for the synthesis
-("doon-mer"), and would all read as mismatches.
-
-Consequences: a text edit to a voiced line fails until the clip is
-regenerated or a keep row says why. The 8 rows wait for the owner:
-regenerate each clip or restore its text.
-
 ## TOOL-0400. `just check` runs independent checks side by side (2026-10-21)
 
 Context: `just check core` ran the unit tests and 25 checks one after
@@ -2512,95 +1974,6 @@ of wall time, down from 51 (machine load 17 to 37 from other jobs).
 `tools/checks/spell.py` keep their own copies of the old fold; they are
 not on the critical path.
 
-## TOOL-0402. Deleting a clip is the voice-text fix; a voiced twin gets its own path (2026-10-21)
-
-Context: DEC-0399 rules that when a voiced line and its Spanish clip
-disagree, the text wins: the clip and its provenance entry go, and the line
-plays the English until the owner voices it again. It also gives a voiced
-female twin its own clip once the owner makes one. The voice-text gate
-(TOOL-0397) named a keep row as the way out, and deleting a clip by hand
-meant finding the file under the English tree's spelling, its provenance
-key, its candidate and its cached duration. Nothing let a twin carry a
-sound path other than its male line's: the split's shape check
-(`tools/tree/align.py#player_sex_copy_of`) and the pair gate
-(`tools/checks/player_sex.py#structure`) both required the same path.
-
-Decision: `python3 -m tools.voice.clips drop <id | clip>...`
-(`tools/voice/clips.py#drop`) deletes a clip with everything that would
-bring it back: the file (found with its case folded), the provenance entry,
-the candidate it was promoted from and the `es:` duration in the voice UI's
-cache. It prints every other line that played the clip, since they lose it
-too. The voice-text gate prints that command as the fix for each mismatch
-(`tools/checks/voice_text.py#Mismatch.line`), and the keep file's header
-says a row is for a mismatch the owner chooses to hear. The voice UI's
-"remove Spanish" uses the same function. A female twin that plays its male
-line's clip is the exception: deleting that clip would take a right clip
-from the male line, so the gate tells the owner to voice the twin, and
-`drop` refuses the twin's id (`tools/voice/clips.py#resolve`).
-
-A twin's own path is the male path with `F` before the extension
-(`tools/tree/align.py#twin_sound_path`). `align.twin_sound` says whether a
-twin is on its male line's path, its own, or another; a twin on its own
-path is still the twin for every tool that finds twins by place and shape,
-and the pair gate accepts it. The voice catalog
-(`tools/voice/ui/catalog.py#twin_entry`) lists the twins of each voiced
-male file as one entry right after it, in the same group, with
-`english_path` naming the male file for playback, loudness and cloning; a
-cache version makes an older cache rebuild. Promoting a clip for that entry
-records provenance under the twin path and moves the twins onto it
-(`tools/voice/clips.py#move_twins`); deleting it moves them back. The voice
-UI refuses one clip for twins of the same file that say different things
-(`tools/voice/ui/server.py#refuse_split_twins`). The gate holds a twin on
-its own path to its own clip and fails one with no recorded clip there;
-`voice-stale` compares such a twin too, and `voice-progress` does not count
-a twin clip as a file without an English counterpart
-(`tools/voice/voice_progress.py#unmatched_paths`).
-
-Rejected: (1) A justfile recipe as the only entry point: the gate's output
-must name a command that works today; a recipe can wrap the module later.
-(2) One twin path per twin id: the engine plays a file per sound path, and
-twins of lines that share a vanilla file say the same thing or should, so
-one clip per male file serves them, as one male clip serves every line on
-it. (3) Checking the twin clip's file on disk in the gate: a receipt hashes
-the provenance, not the audio; promotion writes both and `drop` deletes
-both.
-
-Consequences: the 7 clips of DEC-0399 are gone and their keep rows
-empty. A voiced twin waits in the voice UI next to its male line until the
-owner voices it; twins whose texts differ on one male file must agree
-before they can share a clip.
-
-## TOOL-0404. A batch script item is not link-checked and carries its English script (2026-10-21)
-
-Context: in the run ps-p3 (RUN-A348) the writers of feminine Choice
-labels had to `unprotect` a topic the label lost ("amigo" -> "amiga"),
-because `tools/edit/batch.py#check_item` ran its whole-word topic check on
-a DialogueInfo's result script as on a journal entry body. OpenMW never
-hyperlinks a Choice: commit f4bec414, apps/openmw/mwgui/dialogue.cpp,
-`DialogueWindow::updateHistory` runs the keyword search over the history
-texts only, and writes each Choice with its own hot style, one link that
-selects the answer. A MessageBox is a message box. The verifiers of those
-items also got an empty "en", since the aligned table holds no scripts,
-and a `pair.other_es` that held the male line's text, not its script.
-
-Decision: `check_item` skips the topic check for a script field
-(`batch.py#is_script`), and `extract` gives a script item an empty
-`protect`. `tools/edit/ctx.py#Src.pair_of` takes the item's field and
-returns the other half's result script for a script item. For a
-DialogueInfo script item with no English, `extract` reads the English
-result script from the English master dumps (`batch.py#english_scripts`,
-`--english`, default the layer's masters), by the male line's id for a
-twin; an id Bethesda reused with two different scripts gets none. The dumps
-are read only when a batch holds such an item.
-
-Rejected: (1) Adding scripts to the aligned table: every reader of that
-table would grow for a field only this pass needs. (2) Keeping the check
-and listing Choice topics in `unprotect` at extract: it still tells the
-writer a label links, which it does not.
-
-Consequences: a writer feminizes a Choice label without `unprotect`, and
-the verifier sees the English labels and the male labels to compare.
-
 ## TOOL-0405. The checks run without the cyclic collector (2026-10-21)
 
 Context: after `align`, the check set (TOOL-0400) is bound by the total
@@ -2654,55 +2027,6 @@ Consequences: the dump readers took 53.0 CPU-s against 62.4 (RUN-A356),
 with every metric, ratchet row, log and report byte-identical. A
 new check that reads an English dump calls `english.load`, not
 `json.load`.
-
-## TOOL-0407. The voice-progress rewrite keeps README's spacing; `unsplit` drops a twin's own clip (2026-10-21)
-
-Context: two voice tools left things behind. First, `just voice-ui` runs
-`tools/voice/voice_progress.py` after every promote, and the tool rebuilt
-the whole marked block of README.md as the start marker, the image line and
-the end marker with no blank line between them. README.md has a blank line
-after the start marker, so every promote changed README.md, even when the
-numbers had not moved. Second, `python3 -m tools.checks.player_sex unsplit`
-deletes a female twin, but a voiced twin may have its own clip at the male
-clip path plus `F` (TOOL-0402). That clip and its provenance entry stayed
-behind with no line to play them.
-
-Decision: (1) `tools/voice/voice_progress.py#splice` replaces only the
-content between the markers and keeps the whitespace around it, blank lines
-included; empty markers get the line on a line of its own.
-`progress_line` renders just the image line, and `update_readme` writes
-nothing when the splice gives the same text. A test round-trips the current
-README.md byte for byte with the image path `main` computes.
-(2) `unsplit` records each removed pair's twin clip key
-(`tools/checks/player_sex.py#twin_clip`, from `align.twin_sound_path` of the
-male line's sound). After the files are written,
-`tools/checks/player_sex.py#drop_twin_clips` deletes each such clip with
-`tools/voice/clips.py#drop` (the file, its provenance entry, its promoted
-candidate and its cached duration), and the command prints "dropped twin
-clip <key>". A clip that a live line still plays stays, and the output
-names the line ("kept twin clip <key>, still played by <id>"): twins of
-male lines that share one recording share one twin clip, as the five twins
-of n/f/bIdl_NF007 would. `--dry-run` reports "would drop" and changes
-nothing. The voice modules are imported only on this path, so the
-`player-sex` gate does not load them.
-
-Rejected: (1) Removing the blank line from README.md: a Markdown formatter
-or a hand edit can bring it back, and the tool would fight it again; the
-tool should not own the spacing. (2) A second delete routine in
-`player_sex`: `clips drop` already knows the file's case-folded spelling,
-the provenance key, the candidate and the cache, and two copies would
-drift. (3) Dropping the clip only when the twin sat on its own path: a clip
-can stand there while the twin still plays the male clip (a promote that
-failed halfway, a hand edit), and nothing plays it once the twin is gone.
-(4) Calling `clips drop` with the voiced lines of the layer: `drop` moves
-twins that sit on the clip back to the male path, which is wrong for a
-twin that is not being undone; the clip is kept for it instead.
-
-Consequences: a promote that leaves the numbers alone no longer touches
-README.md, and a promote that moves them changes only the image line and
-the SVG. An "unsplit:" pair of a run leaves no orphan clip or provenance
-entry, so `voice-progress` and the voice UI do not count a clip no line
-uses.
 
 ## TOOL-0410. `cell-parity` finds a value's cells in a sorted run (2026-10-21)
 
@@ -2803,53 +2127,6 @@ Rejected: (1) A `twin` or `none` call per line: each ends in a full scan.
 (2) Verdicts in the journal's verify result: disputes key by id alone, and
 an INFO id can sit in two topics. (3) Blocking apply on a missing verdict:
 the check set fails it.
-
-## TOOL-0430. No apply drops the batch verifiers' player-sex verdicts (2026-10-22)
-
-Extends TOOL-0345 and TOOL-0429.
-
-Context: TOOL-0429 left two gaps. A pass applied with bare
-`batch-apply` dropped the verifiers' player-sex verdicts and said
-nothing. And `just run finish`, the one path that writes them, needed a
-hand-written args file for a batch set `just run prepare` did not make.
-
-Decision:
-
-1. `just run finish` takes the chunk paths in place of the args file:
-   `just run finish tmp/batches/x.000.json ... [--name <run>]
-   [--layer <id>] --apply` (`tools/runs/run_loop.py#read_sources`). One
-   JSON object with "chunks" is an args file; otherwise every source must
-   be a chunk, a JSON list. The run's name defaults to the stem the
-   chunks share (without `.NNN.json`, or `.json` for an unchunked batch)
-   and is required when they share none. The layer defaults to the root
-   layer. `--name` and `--layer` are refused with an args file, which
-   names both. A `.verified.json` is refused, since `finish` finds it
-   from its chunk. `--run` stays the draft row's label. The `just run`
-   recipe forwards its arguments, so the justfile is unchanged.
-2. `batch apply` refuses a real apply of a file in which any item
-   carries a `player_sex` verdict, even with `--force`, and names the
-   `just run finish` command (`tools/edit/batch.py#verdict_count`). A
-   dry run is never refused, so the verifiers' `batch-apply-dry` works.
-   `finish` passes `--from-finish` on its real applies.
-
-Rejected: `batch apply` writing the verdicts itself. The set-aside for a
-decided dispute compares es_new with the `es_writer` that only the
-workflow journals hold (`tools/runs/run_loop.py#verdict_lines`), and
-`batch apply` sees one verified file. It would hash a verdict on the
-writer's text onto the owner's decided text. It would also lose the
-check for two verdicts on one line across chunks, and run the scan once
-per chunk. This is not 429's rejected "blocking apply on a missing
-verdict": that blocked on verdicts that are absent; this blocks an apply
-that would throw away verdicts that are present.
-
-Consequences: a batch set made by hand or by `just batch-extract` goes
-through `finish` with its chunk paths; no args file is written by hand.
-Hand batches, female-twin chunks and book chunks carry no verdicts and
-apply with bare `batch-apply` as before. When a chunk's journal is lost,
-`finish --journal <path>` points at it; failing that, a hand
-`batch apply --from-finish` followed by one-off `player_sex_review`
-rulings is the escape. `tools/runs/apply_run.sh` prints the refusal for
-a verdict file but, through its `| tail -1`, still exits 0.
 
 ## TOOL-0437. The check runner can reuse a check whose inputs are unchanged (2026-10-21)
 

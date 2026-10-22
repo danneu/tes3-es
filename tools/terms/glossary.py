@@ -384,6 +384,12 @@ def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
 
 
 def compile_scope(store: Store, scope: str) -> CompiledScope:
+    """The scope's compiled terms, with their English forms indexed by first
+    word (`first_word`). `word_re` anchors a form at word edges, so a form
+    can match only a text that holds its first word as a whole word: a
+    text's word set picks the forms worth searching, and the pattern still
+    decides. A change to form matching must keep that anchor true, or the
+    index hides matches."""
     terms = compile_terms(store, scope)
     index: EnglishIndex = collections.defaultdict(list)
     for position, term in enumerate(terms):

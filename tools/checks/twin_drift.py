@@ -225,7 +225,10 @@ def split_by_sex(a: list[str], b: list[str], sex: dict[str, str],
                  copies: set[str]) -> bool:
     """Whether variants `a` and `b` (their ids) are the two halves of a line
     split by speaker sex (DEC-0274): opposite sexes, and one of them
-    made only of Spanish-only sex copies."""
+    made only of Spanish-only sex copies.
+
+    Exempting every opposite-sex pair would be wrong: the English itself
+    filters most Voice lines by sex, and those copies must still agree."""
     def all_copies(ids: list[str]) -> bool:
         return all(i.lower() in copies for i in ids)
     return (opposite_sexes({sex.get(i.lower(), "any") for i in a},

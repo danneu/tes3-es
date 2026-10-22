@@ -253,7 +253,7 @@ class Tree:
 
 # The lowercased word a match sits in: the match, run on to the end of the
 # word it ends in ("vas", "guardias", "gremio de luchadores"). One
-# definition, shared with topic_collisions' skip list (TOOL-0322).
+# definition, shared with topic_collisions' skip list.
 word_at = topic_collisions.word_at
 
 

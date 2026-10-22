@@ -28,7 +28,12 @@ this gate and the promote refusal
 The fix for a mismatch is deleting the clip, not a keep row (DEC-0399(2)):
 the text wins and the line plays the English recording until the
 owner voices it again. Each problem prints the command that does it
-(tools/voice/clips.py).
+(tools/voice/clips.py). The command it prints is the module, which works
+with or without a recipe (`just voice-drop` wraps it).
+
+Rejected: making `voice-stale` the gate (it lists clips to regenerate,
+one row per clip), and comparing with the synthesis `text` alone (a
+respelled word would read as a mismatch).
 
 Usage: python3 -m tools.checks.voice_text [--layer ID]
 Reads the layer's own plugin directories, its voice provenance and its
@@ -134,7 +139,8 @@ def problems(dirs: list[Path],
     and the groups of twins on one recording that say different things. The
     provenance stands for the file: promoting writes both and
     `tools/voice/clips.py#drop` deletes both, and a receipt hashes only the
-    provenance."""
+    provenance. Rejected: checking the clip file on disk, which no receipt
+    would see."""
     out: list[Mismatch] = []
     seen: set[tuple[str, str]] = set()
     twins: dict[str, TwinGroup] = {}

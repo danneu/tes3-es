@@ -142,7 +142,11 @@ one (DEC-0006). Re-read a stale note, then `just note pin` or `drop` it.
 `nix develop` gives a shell with every tool. It needs flakes:
 `experimental-features = nix-command flakes` in `nix.conf`, or
 `--extra-experimental-features 'nix-command flakes'`. With direnv, copy
-`.envrc.example` to `.envrc` and run `direnv allow`.
+`.envrc.example` to `.envrc` and run `direnv allow`. `flake.nix` pins
+`tes3conv` and `dream_archivetool` by source revision and hash, their
+Cargo dependencies included. There is no install recipe: a fresh checkout
+needs only the shell. The real `.envrc` stays untracked, since it may hold
+secrets.
 
 Set `MW_DATA` to the English game's `Data Files` directory (the masters and
 `Sound/Vo`). It has no default: `just align`, every check built on it and the

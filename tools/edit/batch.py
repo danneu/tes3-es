@@ -45,7 +45,7 @@ Usage:
         A "link" topic must still link after the rewrite, in any wording;
         an accident may disappear. "unprotect" appears only when the report
         row's category is "stray:<topic_es>" (tools/links/topic_graph.py): the
-        rewrite is there to take that link away (TOOL-0168, TOOL-0325). "twins" lists
+        rewrite is there to take that link away (TOOL-0325). "twins" lists
         the other DialogueInfo entries whose English is the very same, with
         their current Spanish, so the same line does not drift apart in two
         places; both are empty lists when there is nothing to say. A half of
@@ -190,7 +190,10 @@ Usage:
         dropped, and so is an en-* row of the line whose English topic a
         new `link` row carries (paired through topics.tsv). Each change is
         printed as "links.tsv: - <row>" or "+ <row>". A missing links.tsv
-        or aligned.tsv refuses a batch with a spoken line.
+        or aligned.tsv refuses a batch with a spoken line. `apply` never
+        writes the en-* row a removed English link needs: it cannot know
+        the English topic without the masters, so `linkmap check` reports it
+        as `not-carried` and the row is written by hand.
 
         --dry-run runs the checks and prints the row changes and a unified
         diff per item without writing. Files are rewritten in split.py's
@@ -544,7 +547,13 @@ def read_manifest(path: str) -> list[linkmap.Row]:
 def english_scripts(dumps: Sequence[str]) -> dict[str, str]:
     """Lowercased DialogueInfo id -> its English result script, from the
     English master dumps in load order (a later master's copy wins). An id
-    Bethesda reused with two different scripts maps to "": no guess."""
+    Bethesda reused with two different scripts maps to "": no guess.
+
+    The aligned table holds no scripts and does not grow a field that only
+    script items need; `extract` reads the dumps only when a batch holds
+    such an item. A script is never link-checked (`check_item`), so a
+    writer needs no `unprotect` for a Choice label: listing its topics there
+    would still tell the writer the label links, which it does not."""
     by_topic: dict[str, dict[str, str]] = {}
     for path in dumps:
         if not os.path.exists(path):
@@ -994,7 +1003,7 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     links.tsv does not yet hold, in the shape of the `links` object extract
     writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
     [topic, word, note]]}. `unprotect` names `link` rows the item removes
-    (TOOL-0168). Both apply only to a spoken line; elsewhere `unprotect`
+    (TOOL-0325). Both apply only to a spoken line; elsewhere `unprotect`
     keeps its old meaning in `check_item`.
     """
     declared = item.get("links_new")

@@ -47,7 +47,10 @@ With `--apply` it also applies each verified file, writes the verdicts into
 player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
 applied; a twin verdict makes its line a candidate of the next player-sex
 run) and runs the check set.
-It writes no state; running it twice gives the same report.
+It writes no state; running it twice gives the same report, so the
+dispute list needs no subcommand of its own. When a chunk's journal is
+lost, `--journal <path>` names it; failing that, a hand `batch apply
+--from-finish` and one-off `player_sex_review` rulings are the escape.
 """
 import argparse
 from dataclasses import dataclass, field

@@ -30,7 +30,7 @@ The check is data-driven, so it also covers Tamriel Rebuilt:
   * every live Topic id is a candidate. Until 2026-09-23 only single-word
     ids hunspell es_ES knew were, which hid ids that are not words but
     prefix ones: `guar` paints "guardia" and "guarida", `Mara` paints
-    "maravilloso" (TOOL-0231);
+    "maravilloso";
   * a line is reported when its Spanish contains the topic id the way the
     engine would link it (leading separator, no trailing check, overlaps
     resolved longest-first), its English does NOT already spell the English
@@ -57,7 +57,7 @@ Output (TSV, --out, default topic-collisions.tsv in the layer's tmp folder):
 `snippet` 120 characters of the Spanish around the match. `type` and `id`
 address the record, so `just ctx DialogueInfo <id>` opens it.
 
-Declared links (default the layer's links.tsv, TOOL-0322): a match the
+Declared links (default the layer's links.tsv): a match the
 hyperlink manifest already declares is not reported. That is a `link` row
 for the topic, or an `accident` row for the topic whose `word` is the word
 the match sits in (`linkmap.word_at`), on the line itself or, for a

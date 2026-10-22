@@ -173,7 +173,7 @@ these additions:
 - Several lines can share one recording (one sound path), and their twins
   then share one future clip. The voice UI refuses one clip for twins of
   the same file that say different things
-  (`tools/voice/ui/server.py#refuse_split_twins`; TOOL-0402), and the
+  (`tools/voice/ui/server.py#refuse_split_twins`), and the
   `voice-text` gate fails such a group at commit (`tools/checks/voice_text.py`). So in a
   Voice batch, twins whose male lines say the same thing read exactly the
   same, with no exception for context; the orchestrator keeps them in one

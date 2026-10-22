@@ -48,7 +48,13 @@ _UNSAFE = re.compile(r"[^A-Za-z0-9áéíóúüñÁÉÍÓÚÜÑ._-]+")
 
 
 def safe_name(s: str) -> str:
-    # Compose Spanish accents before filtering, including decomposed input.
+    """The file label for a record. The text is NFC-composed first, so
+    composed and decomposed accents give one label. Then every run `_UNSAFE`
+    matches becomes `_`, edge underscores go, and the label is cut to the
+    slice below (`_` when nothing is left). The allowed set keeps the
+    Spanish letters, so a label reads "búsqueda", not "b_squeda".
+    rename_topic.py names a renamed topic's file with this helper, so a
+    later `split` gives the same name."""
     s = unicodedata.normalize("NFC", s)
     s = _UNSAFE.sub("_", s).strip("_")
     return s[:60] or "_"

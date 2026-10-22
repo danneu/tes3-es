@@ -117,7 +117,7 @@ voice-stale layer="" *args:
     python3 -m tools.voice.voice_stale --layer "{{layer}}" {{args}}
 
 # Delete Spanish clips with their provenance entries, by line id or clip
-# path: the fix for a voice-text mismatch (DEC-0399, TOOL-0402).
+# path: the fix for a voice-text mismatch (DEC-0399).
 # `just voice-drop [layer] [--dry-run] <info-id|clip>...`
 voice-drop layer="" *targets:
     python3 -m tools.voice.clips drop --layer "{{layer}}" {{targets}}
@@ -215,7 +215,7 @@ lint-fix layer="" *args: (align layer)
 
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
 # (every topic id; speaker and cell filters), skipping what the layer's
-# links.tsv declares (TOOL-0322)
+# links.tsv declares
 topic-collisions layer="": (align layer)
     python3 -m tools.links.topic_collisions --layer "{{layer}}"
 

@@ -1116,7 +1116,16 @@ def drop_twin_clips(undone: list[Undone], index: Index, audio_root: Path,
                     dry_run: bool = False) -> list[ClipLeft]:
     """Delete the own clips of the twins `undone` removed, by
     tools/voice/clips.py#drop, unless a line of `index` (as `unsplit` left
-    it) still plays one."""
+    it) still plays one.
+
+    A removed pair's twin clip goes wherever the twin sat: a clip can stand
+    on the twin path while the twin still plays the male clip (a promote
+    that failed halfway, a hand edit). `drop` is called with no voiced
+    lines, since it would move a twin that is not being undone back to the
+    male path; a clip another line still plays is kept for it. Rejected: a
+    second delete routine here (`clips.drop` already knows the file's
+    spelling, the provenance key, the candidate and the cache; two copies
+    would drift)."""
     from tools.voice import clips
     out: list[ClipLeft] = []
     for key in dict.fromkeys(pair.clip for pair in undone if pair.clip):

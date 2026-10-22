@@ -74,6 +74,13 @@ Only the dialogue kinds the engine draws in the dialogue window are walked
 is only ever a subtitle message box, protect.links_text), and only lines that have
 both an English and a Spanish text.
 
+Both link views come from one keyword walk (`Side.link_sets`), only the
+`*_Dialogue` directories are read (`spanish_dialogue_files`), and one
+parse of the English masters feeds both the walk and the topic snapshot
+(`scan_english_files`). Rejected: caching results across runs (it needs
+invalidation state); a looser speaker test; hard-coding the `pilgrimage`
+alias in place of the general entry-owner rule.
+
 Output (TSV, --out, default topic-graph.tsv in the layer's tmp folder):
     kind, topic_en, topic_es, type, id, dialogue_type, speaker, en, es
 `kind` is "missing" or "stray"; for a missing row `topic_es` names the

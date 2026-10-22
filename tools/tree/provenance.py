@@ -69,8 +69,11 @@ def resolve_fields(copies: Iterable[RecordCopy], layer: str,
                    parent_fields: FieldView) -> tuple[FieldView, FieldView]:
     """Return current fields and the effective view for descendant comparison.
 
-    Values are exact unescaped strings. Conflicting parent values or scopes
-    cannot be selected by input order, even when one matches the child.
+    A field keeps its parent's term scope only when its value equals the
+    parent's; a changed or new field takes this layer's scope, so a layer's
+    terms judge only the text it wrote. Values are exact unescaped strings.
+    Conflicting parent values or scopes are an error, never chosen by input
+    order, even when one matches the child.
     """
     current: FieldView = {}
     present: set[RecordIdentity] = set()
