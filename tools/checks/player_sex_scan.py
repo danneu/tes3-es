@@ -21,7 +21,10 @@ layer layout; the hit rules are the same:
           resultando muy encantador", "Se te ve indispuesto"; RESULT);
   usted   the same with "usted";
   voc     a masculine vocative set off by punctuation (", amigo.",
-          "¡Bienvenido", "Sí, señor");
+          "¡Bienvenido", "Sí, señor"), race and status nouns with a
+          feminine among them ("¿Qué pasa, orco?", "Saludos, ciudadano";
+          ADDRESS_NOUNS); a race word followed by a comma and another race
+          word is a list item, not an address;
   mismo   "tú mismo", "ti mismo", "tú solo";
   solo    "solo" for "alone" closing a clause after a verb the player
           does: an enclitic "te" ("sabes cuidarte solo.") or a
@@ -204,6 +207,34 @@ VOC_WORDS = (r"amigo(?:\s+mío)?|mi\s+(?:buen\s+|querido\s+|joven\s+)?amigo|extr
              # A taunt for a Nord, which no agreeing word flags: "Eres torpe,
              # muñeco de nieve." (DECISIONS 418).
              r"muñeco\s+de\s+nieve")
+# Race words with a feminine, said to the player ("¿Qué pasa, orco?"). The
+# invariable ones ("imperial", "dunmer", "khajiita") are not hits, but they
+# end a list: a race word followed by a comma and another race word is an
+# item of a list ("guardia rojo, bretón, nórdico, altmer"), not an address.
+RACE_ADDRESS: tuple[str, ...] = (
+    "bretón", "guardia rojo", "nórdico", "orco", "argoniano", "cyrodílico", "alto elfo")
+RACE_INVARIABLE: tuple[str, ...] = (
+    "altmer", "dunmer", "bosmer", "khajiita", "khajiit", "imperial")
+# Status nouns with a feminine, said to the player ("Saludos, ciudadano").
+# Left out: words with one form ("idiota"), the adjective "extraño"
+# ("Extraño."), and faction ranks ("iniciado"), which keep the rank record's
+# form (DECISIONS 390(6)).
+STATUS_ADDRESS: tuple[str, ...] = (
+    "ciudadano", "vampiro", "desconocido", "recadero", "peregrino", "amo",
+    "campesino", "novato", "plebeyo")
+# The address nouns, which gender the player only as an address: `draft`
+# swaps them only there (tools/checks/player_sex.py#address_only).
+ADDRESS_NOUNS: tuple[str, ...] = RACE_ADDRESS + STATUS_ADDRESS
+
+
+def phrase(word: str) -> str:
+    """A table word as a pattern: its spaces match any run of spaces."""
+    return r"\s+".join(re.escape(part) for part in word.split())
+
+
+LIST_NEXT = rf"(?!\s*,\s*(?:{'|'.join(phrase(w) for w in RACE_ADDRESS + RACE_INVARIABLE)})(?!{W}))"
+VOC_WORDS += ("|(?:" + "|".join(phrase(w) for w in RACE_ADDRESS) + ")" + LIST_NEXT
+              + "|" + "|".join(phrase(w) for w in STATUS_ADDRESS))
 VOC_RE = re.compile(
     rf"(?:^|[,;:¡¿.!?…—-]\s*|\bOh\s+|\bAh\s+|\bHola\s+|\bSaludos\s+|\bAdiós\s+)"
     rf"(?P<w>{VOC_WORDS})(?=\s*(?:[,.!?…;:]|%PCName|%PCRace|$))",

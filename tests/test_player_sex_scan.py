@@ -81,6 +81,31 @@ class HitsTest(unittest.TestCase):
         self.assertEqual(scan.hits_2p("Hice un muñeco de nieve en el patio."), [])
         self.assertEqual(scan.hits_2p("Mira ese muñeco de nieve."), [])
 
+    def test_a_race_or_status_noun_said_to_the_player_hits(self) -> None:
+        # STATUS A373: about 600 Hello, Greeting and Topic lines called the
+        # player by these, unflagged.
+        for text, hit in (("¿Qué pasa, orco?", "voc:orco"),
+                          ("Tienes nuestra atención, guardia rojo.", "voc:guardia rojo"),
+                          ("Ahora no, bretón, estoy ocupada.", "voc:bretón"),
+                          ("No es como la isla Summerset, ¿eh, alto elfo?", "voc:alto elfo"),
+                          ("Saludos, ciudadano %PCName. Soy %Name.", "voc:ciudadano"),
+                          ("Hablaré contigo, vampiro, pero no te serviré.", "voc:vampiro"),
+                          ("¡Le contaste mi secreto a ese idiota! ¡Recadero!", "voc:Recadero"),
+                          ("¿Amo?", "voc:Amo"),
+                          ("¿Quieres un consejo, novato?", "voc:novato")):
+            self.assertEqual(scan.hits_2p(text), [hit], text)
+
+    def test_a_race_or_status_noun_in_running_text_does_not_hit(self) -> None:
+        for text in ("Un orco me atacó en el camino.", "Los nórdicos son fuertes.",
+                     "Somos leales ciudadanos del Imperio.", "Es un vampiro de verdad.",
+                     "Te amo.", "Salve, imperial.",
+                     # One form for both sexes, an adjective, a rank (390(6)).
+                     "¡Idiota!", "Extraño.", "Tres bendiciones, iniciado.",
+                     # A list of races: an item followed by another race word.
+                     "Las diez razas comunes de Morrowind son: guardia rojo, bretón, "
+                     "nórdico, altmer, dunmer, bosmer, imperial, khajiita, argoniano y orco."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
 
 def same_sex(value: int, **rec: object) -> dict[str, object]:
     return {"filters": [{"function": "SameSex", "comparison": "Equal",

@@ -707,6 +707,28 @@ class DraftTests(unittest.TestCase):
                  "Estás @lista para partir#. Estás @infectada#.")):
             self.assertEqual(player_sex.draft(male, swaps, linked=True)[0], female, male)
 
+    def test_the_layer_table_drafts_race_and_status_addresses_only(self) -> None:
+        # STATUS A373: a race or status noun genders the player only as an
+        # address; before another word it is someone else ("un orco me atacó").
+        from tools.layout import tree
+        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
+        for male, female in (
+                ("¿Qué pasa, orco?", "¿Qué pasa, orca?"),
+                ("¡Sangra, guardia rojo!", "¡Sangra, guardia roja!"),
+                ("Saludos, ciudadano %PCName.", "Saludos, ciudadana %PCName."),
+                ("¿Amo? Vete, vampiro.", "¿Ama? Vete, vampira."),
+                ("Un orco me atacó, bretón.", "Un orco me atacó, bretona."),
+                ("Mi amo te espera, peregrino.", "Mi amo te espera, peregrina.")):
+            self.assertEqual(player_sex.draft(male, swaps, linked=False)[0], female, male)
+
+    def test_the_speakers_state_and_no_after_an_address_are_not_flagged(self) -> None:
+        # Regression (STATUS A373): "unchanged:ocupado", "unchanged:no".
+        for male, female, rule in (
+                ("Ahora no, orco, estoy ocupado.", "Ahora no, orca, estoy ocupado.", "orco>orca"),
+                ("Hablaré contigo, vampiro, pero no te serviré.",
+                 "Hablaré contigo, vampira, pero no te serviré.", "vampiro>vampira")):
+            self.assertEqual(player_sex.unchanged_words(male, female, [rule], []), [], male)
+
     def test_a_draft_names_a_flagged_word_it_let_through(self) -> None:
         swaps = self.swaps()
         # A word in apposition to a swapped address, which no scan rule takes.

@@ -688,9 +688,17 @@ OTHERS_BEFORE = re.compile(r"(?<![\w@])(?:su|sus|tu|tus)\s+$", re.IGNORECASE)
 NAME_AFTER = re.compile(r"\s+[A-ZÁÉÍÓÚÜÑ]")
 # Words that gender the player only as an address, closed by punctuation or
 # a placeholder: before a word, "señor" is a title or a subject ("un señor
-# daedra", "mi señor te ve"; STATUS A363).
-ADDRESS_ONLY: frozenset[str] = frozenset({"señor"})
+# daedra", "mi señor te ve"; STATUS A363), and so is a race or status noun
+# ("un orco me atacó"; STATUS A373).
 WORD_AFTER = re.compile(r"\s+[^\W\d_]")
+
+
+@functools.cache
+def address_only() -> frozenset[str]:
+    """The words a swap leaves before another word: "señor" and the scan's
+    address nouns (tools/checks/player_sex_scan.py#ADDRESS_NOUNS)."""
+    from tools.checks.player_sex_scan import ADDRESS_NOUNS
+    return frozenset({"señor", *ADDRESS_NOUNS})
 
 
 @functools.cache
@@ -711,7 +719,7 @@ def about_player(before: str, after: str, swap: Swap) -> bool:
         return False
     if NAME_AFTER.match(after) and not after.lstrip().startswith("%"):
         return False
-    return not (swap.masculine.lower() in ADDRESS_ONLY and WORD_AFTER.match(after))
+    return not (swap.masculine.lower() in address_only() and WORD_AFTER.match(after))
 
 
 def cased(word: str, like: str) -> str:
@@ -896,8 +904,11 @@ def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) 
         feminine = markers.shown(rule.split(">", 1)[1])
         for m in re.finditer(r"(?<![\w@])(?i:" + re.escape(feminine) + ")" + APPOSED, shown):
             word = m.group(1)
-            if (whole_word(word).search(plain) and word.lower() not in named
-                    and word.lower() not in not_agreeing()):
+            # Not "no" ("vampira, pero no") nor the speaker's own state
+            # ("Ahora no, orca, estoy ocupado"; STATUS A373).
+            if (len(word) > 2 and whole_word(word).search(plain)
+                    and word.lower() not in named and word.lower() not in not_agreeing()
+                    and not speaker_before().search(shown[:m.start(1)])):
                 found.append(word)
     return ["unchanged:" + word for word in dict.fromkeys(found)]
 
