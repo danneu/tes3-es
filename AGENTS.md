@@ -17,9 +17,10 @@ anything, read in this order: `STATUS.md` (the working board),
 (standing rules; "No calques" and "Variety" first), `docs/DIGEST.md` (the
 live rules of both logs by topic, each line citing its entries) and
 `README.md` (layout and tools). Open `docs/DECISIONS.md` and
-`docs/TOOLING.md` only for the why behind a rule. They are append-only logs
-(never edit an old entry) sharing one numbering sequence: DECISIONS for the
-translation, TOOLING for the scripts.
+`docs/TOOLING.md` only for the why behind a rule. They share one numbering
+sequence: DECISIONS for the translation, TOOLING for the scripts. They hold
+only live entries (DECISIONS 447): git is the archive, so look there for a
+deleted entry, an old run or older wording.
 
 `references/openmw/` is a Git-ignored checkout of OpenMW's `stable` tag for
 researching engine behavior; `just fetch-references` fills or refreshes it.
@@ -80,12 +81,15 @@ with `tools/edit/rename_cell.py`. No script edits a record in
 - Judgment calls go to the owner one at a time, with a recommendation and
   the option rejected. When the English settles a question, fix it; do not
   defer to the upstream majority or to a later pass.
-- Every decision that affects more than one record gets a DECISIONS.md
-  entry. A new DECISIONS or TOOLING entry adds or updates its DIGEST.md line
-  in the same commit, and an entry that supersedes another moves the old one
-  to DIGEST.md's "History only" (`just digest` checks the cites). Terms go in
-  `layers/core/terms/`; run `just term` before disputing a settled
-  rendering. Check off the ROADMAP item in the same commit.
+- Write a reason once, at the widest scope it is true for (DECISIONS 447): a
+  decision that covers more than one record gets a DECISIONS.md entry (Rule,
+  Why, Rejected); a reason for one term goes in its term row in
+  `layers/core/terms/`; a reason for one record goes in its `"_note"`. A new
+  DECISIONS or TOOLING entry adds or updates its DIGEST.md line in the same
+  commit, and an entry that supersedes another deletes the old one and its
+  DIGEST cite (`just digest` checks the cites). Run `just term` before
+  disputing a settled rendering. Check off the ROADMAP item in the same
+  commit.
 - Update `STATUS.md` in the same commit as the work: run log row, queue,
   deferred items. Subagents may edit it; they never edit ROADMAP.md,
   DECISIONS.md, GUIDELINES.md, README.md or justfile.

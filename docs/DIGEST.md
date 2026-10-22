@@ -4,8 +4,10 @@ The live rules of DECISIONS.md and TOOLING.md, by topic, as they stand now.
 Each line ends with the entries it comes from: D is DECISIONS.md, T is
 TOOLING.md, one number per cite, no ranges. The logs hold the why; open them
 only for that. Upkeep: a new entry adds or updates its line here in the same
-commit, and an entry that supersedes another moves the old one to "History
-only". `just digest` fails when an entry has no cite here.
+commit. An entry that supersedes another deletes it from its log and its
+cite from here (D447); "History only" lists dead entries still in the logs,
+which the compaction of plan/261022-1259 deletes. `just digest` fails when
+an entry has no cite here.
 
 ## Scope
 
@@ -27,6 +29,7 @@ only". `just digest` fails when an entry has no cite here.
 
 ## Process
 
+- Git is the archive: the tree holds only what is in force, and a superseded entry, resolved board item, old run row, orphan evidence file, finished brief or finished plan is deleted. Entries and runs are cited by one token each (`DEC-0447`, `TOOL-0325`, `RUN-A392`, sub-item `DEC-0399(3)`). A reason is written once at its widest true scope: a rule over many records in DECISIONS, one term in its term row, one record in its pinned `_note`. An entry is Rule, Why and Rejected. (D447)
 - A record key starting with "_" (usually `"_note"`) is editor-only text that the build strips. A choice local to one record goes there. (D6)
 - One record id in several plugins carries the same best Spanish in every copy; a fix is done when all agree. `just en <id>` without a type shows them all. (D11)
 - No script edits a record in `spell-nofix.txt` (deliberate misspellings, each with a `_note`) or `variety-keep.txt` (the archaic register, each with a reason). A keep row protects only what its comment names; the rest of the record follows the normal rules. Such records are reviewed by hand: reviewers draft exact span edits, a read-only script checks each occurs once, the editor applies them, and new words are spell-checked separately. A `variety-keep.txt` row is removed only by an owner call. A female twin shares its male line's rows, and a script splits a listed line only with the owner's approval of that id. (D3, D39, D312, D313, D314, D413)

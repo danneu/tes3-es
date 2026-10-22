@@ -113,7 +113,7 @@ history in tokens.
   term row, note or docstring). Then the run log, resolved calls and
   `docs/run-log-archive.md` are deleted. `just run finish` prints a commit
   subject ending in `(RUN-A###)` in place of a draft run-log row.
-- D10. `terms/decisions.md` is no longer committed; `just term-index`
+- D10. `layers/core/terms/decisions.md` is no longer committed; `just term-index`
   writes it under `tmp/`. `historical_decision_refs` is dropped. A term's
   provenance counts as documented when its `rationale` is non-empty, with
   or without a decision ref, so a term-only decision can leave DECISIONS
@@ -224,11 +224,12 @@ history in tokens.
 
 ## Commit progress
 
-- [ ] C1. Policy: the DECISIONS entry (supersedes plan/261020-0900/D8 and
-  the append-only rule), its DIGEST line, AGENTS.md rules, the D2 header
-  notes, the compaction brief in `docs/briefs/`.
+- [x] C1. Policy: the DECISIONS entry (DECISIONS 447; supersedes
+  plan/261020-0900/D8 and the append-only rule), its DIGEST line, AGENTS.md
+  rules, the compaction brief in `docs/briefs/`.
 - [ ] C2. ID rename over the tree, the parsers of E11 on the new
-  spellings, and the cite gate (D3, D14, I1, I4, PO2).
+  spellings, the cite gate, and the D2 header notes, which name the new
+  tokens and so wait for them (D2, D3, D14, I1, I4, PO2).
 - [ ] C3. Size ratchet (D12) and the orphan check for evidence, briefs and
   plans (I5). `doc_paths`' log exemption stays (AR5).
 - [ ] C4. Audit of the existing notes (D15), then note pins and gate, the

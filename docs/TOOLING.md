@@ -1,8 +1,11 @@
 # Tooling decisions
 
 Tooling decisions: the why behind the scripts, the term store and the run
-bookkeeping. Append-only, same numbering as DECISIONS.md (the two files share
-one sequence; a number missing from one is in the other).
+bookkeeping. Same numbering as DECISIONS.md (the two files share one
+sequence; a number missing from one is in the other or was deleted). Only
+live entries stay (DECISIONS 447): plan/261022-1259 shrinks this file to the
+principles that span tools, with each tool's behavior in its docstring and
+the why of a change in its commit body.
 
 ## 79. Terminology scope follows each translated field (2026-09-08)
 

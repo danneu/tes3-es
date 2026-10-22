@@ -1,22 +1,21 @@
 # Decisions
 
-Append-only log of choices that shape the translation, one entry per
-decision, newest last. Record a decision here when it affects more than one
-record or will come up again; a choice local to one record goes in that
-record's `"_note"`. Terms themselves live in `glossary.tsv` (this log says
-why and when they were settled); standing rules live in `GUIDELINES.md`
-(this log is their history). Never edit an old entry: add a new one and set
-the old entry's Status to "superseded by N".
+The choices that shape the translation and are still in force, one entry
+per decision, newest last (DECISIONS 447). Record a decision here when it
+covers more than one record; a reason for one term goes in its term row
+under `layers/core/terms/`, and a reason for one record in that record's
+`"_note"`. A new decision that replaces an entry deletes it in the same
+commit; git keeps the old text. Entries older than 447 keep their old
+shape until the compaction of plan/261022-1259 rewrites them.
 Tooling decisions live in TOOLING.md; the two files share one numbering
-sequence, so a number missing here is there.
+sequence, so a number missing here is there or was deleted.
 
 Template:
 
     ## N. Title (YYYY-MM-DD)
-    Context: what came up, with numbers if they mattered.
-    Decision: what we chose.
-    Consequences: tooling, files, follow-ups the choice created.
-    Status: proposed | applied (commit) | superseded by N.
+    Rule: what holds, in one to three sentences.
+    Why: the reason, in one to three sentences.
+    Rejected: each option turned down, one line each.
 
 ## 1. Keep Spain Spanish and tú (2026-09-03)
 Context: upstream uses vosotros (421), coger (343), "vale" (70); tú 766 vs usted 6.
@@ -6882,3 +6881,26 @@ the mismatch costs.
 
 Consequences: GUIDELINES.md "Names" says whimsy must land. The
 player-sex verdict brief and the run addenda use the forms in (1).
+
+## 447. Git is the archive; the logs hold only live rules (2026-10-22, amends 6, supersedes this file's append-only rule and plan/261020-0900/D8)
+
+Rule: (1) The tree holds only what is in force. A superseded or dead
+entry, a resolved board item, an old run row, an orphan evidence file, a
+finished brief or a finished plan is deleted; git keeps it. Numbers stay,
+gaps allowed. (2) Each entry and run has one token, `DEC-0447`,
+`TOOL-0325`, `RUN-A392` (sub-item `DEC-0399(3)`), spelled the same in
+headings, cites, comments, term rows and commits. (3) A reason is written
+once, at the widest scope it is true for: a rule over many records here,
+one term in its term row, one record in its `_note`, which is pinned to
+the text it justifies (amends 6). (4) An entry is Rule, Why and Rejected
+only. The plan is plan/261022-1259.
+
+Why: the append-only logs passed 1 MB and cost each session about 70k
+tokens before any work. Git already keeps every version, and one token per
+entry makes it searchable. A reason stored once cannot drift between
+copies.
+
+Rejected: freezing the logs as read-never archives (grep keeps hitting
+them); renumbering (breaks every cite in old commits); bare or one-letter
+ids (collide with record ids and plain text); a sidecar notes table (a
+second record identity, broken by INFO ids reused across topics).

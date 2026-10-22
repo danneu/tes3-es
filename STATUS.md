@@ -433,6 +433,10 @@ None open.
 
 ### Open for the orchestrator
 
+- **Project slimming** (DECISIONS 447, plan/261022-1259). C1, the policy,
+  is done. Next is C2: the `DEC-`/`TOOL-`/`RUN-` rename with its parsers,
+  the cite gate and the header notes. The compaction brief is
+  `docs/briefs/20261022-compaction-brief.md`.
 - **Player-sex split** (DECISIONS 388; orchestrator). Tooling done
   (TOOLING 389; A324-A327). Brief done (A328). The workflow pilot `ps-p1`
   is applied (A338, A339: 189 pairs), and the tools learned from it
