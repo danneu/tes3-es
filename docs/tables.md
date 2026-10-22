@@ -12,7 +12,7 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
 - `prose-plan.tsv` -- the pass-6 unit partition; read by
   `tools/runs/make_units.sh` and `tools/runs/make_book_units.sh`.
 - `book-sections.tsv` -- the section-heading ruling table of the pass-6 book
-  heading sweep (its script was retired, TOOL-0213).
+  heading sweep (its script was retired 2026-09-11).
 - `font-coverage.txt` -- the code points the default font's cmap maps, with
   the .ttf's sha256; written by `tools/build/font.py` (`just font`), read by
   `tools/checks/glyphs.py`. Do not edit it by hand.

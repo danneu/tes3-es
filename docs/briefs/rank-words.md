@@ -210,7 +210,7 @@ already there), plus Encarnado and Nerevarine as words. Any `%` token, and
 fields, 4345 DialogueInfo text/script_text fields, 25 Script records with
 quoted literals). About 1319 are the before-a-name shape, 3942 follow an
 article or preposition, ~1000 are appositions and vocatives; 246 first-word
-and 589 protected-phrase occurrences are excluded. A `demonyms.py` (retired, TOOL-0213)
+and 589 protected-phrase occurrences are excluded. A `demonyms.py` (retired 2026-09-11)
 -shaped script on the same table does it all; no judgment past the
 first-word and phrase tests.
 

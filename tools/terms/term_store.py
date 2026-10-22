@@ -39,7 +39,7 @@ class Spanish(TypedDict):
 
 
 class EnglishExclusion(TypedDict):
-    """An English sense that is not this term (TOOL-0328).
+    """An English sense that is not this term.
 
     `pattern` is a Python regex matched against the unescaped, unfolded
     English, so it is case-sensitive unless it says `(?i)`. Every span it

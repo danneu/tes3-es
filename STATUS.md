@@ -16,8 +16,7 @@ commit subject ends in its `RUN-A###` token.
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DEC-0145, DEC-0147; TOOL-0146).
 Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
-Everything blocked or deferred is in "Open owner
-calls"; read it first.
+Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). For books, use the combined
 brief `docs/briefs/20260924-books-brief-combined.md` (the books brief
@@ -53,9 +52,8 @@ Optional: 189.
 ## Open owner calls
 
 The one list of blocked or deferred work. Each item names its owning entry and who can
-unblock it. Close an item by doing the work and deleting it here; a
-ruling that outlives the item goes to its live owner (an entry, term
-row, note or docstring; DEC-0447).
+unblock it. Close an item by doing the work and deleting it here
+(AGENTS.md says where a lasting ruling goes).
 
 Wording and register calls are the editor's;
 destructive steps, rows of the two protected lists and reversals of an
@@ -125,6 +123,8 @@ earlier owner call go to the owner.
 - **Player-sex `finish --apply`** (TOOL-0389). Sync a run's draft pairs
   before the checks, so step 8 of
   `docs/briefs/20261021-player-sex-brief.md` stops applying by hand.
+- **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
+  or close its `limitations`.
 - **Term English guard**. Check that a term row's English occurs in the
   English; `tools/edit/rename_cites.py` broke five.
 - **Player-sex leftovers** (DEC-0388; editor). The twin

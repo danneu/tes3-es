@@ -35,41 +35,15 @@ terminology consumers reject non-core input until the JSON store cutover;
 the four terminology TSV files remain authoritative for that next commit.
 Status: applied.
 
-## TOOL-0080. Current terminology lives in scoped JSON collections (2026-09-08)
+## TOOL-0080. One validated term store serves every term tool (2026-09-08)
 
-Context: current forms, rationale, prose allowances, reverse reservations and
-name-fix instructions were spread across four TSVs and this history. The
-TSVs also mixed inflections with sense alternatives and retained superseded
-instructions. A verifier needs one inspectable answer before disputing a term.
-Decision: `terms/<layer>/collection.json` is authoritative. Stable concept IDs
-survive rendering changes; identical-policy spelling aliases share a concept.
-Collections declare their source inputs and one parent. A child addition needs
-a rationale, and an override replaces the complete definition with a reason
-and decision reference. Lookup, lint, the generated decision index, name fixes
-and glossary casing use the same validated definitions. This log remains
-append-only history; its old TSV paths describe the workflow of their time.
+Rule: Each layer's `terms/collection.json` is the one source for lookup, lint, name fixes and casing; concept ids survive a rendering change, and `just term-index` writes an untracked index under `tmp/`. A documented term has a nonempty `rationale` and any other lists `limitations`; each decision ref names a live entry; a child layer's new term needs a rationale, and an inherited one changes only by an override with a reason and a ref. A sense rule excuses a class of lines and an exception one line; neither excuses a name, and either fails as stale when it excuses nothing.
 
-The initial migration preserves explicit legacy matching lists: whole words,
-case/accent folding and escaped-whitespace normalization. Inflections and
-human qualifications do not silently add matching behavior. Overlapping senses
-report non-enforcement until a supported selection rule exists. Unclassified
-legacy variants, missing provenance and deferred work remain visible. Exact
-term/direction/scope/type/ID/field/topic exceptions cannot exempt names.
+Why: a verifier needs one answer before disputing a term; an exception per record misses the next line in that sense.
 
-Consequences: 310 glossary rows become 306 concepts, with 288 exact exceptions
-and the separate Outlander reservation. The archived TSV bytes and the
-line-by-line migration report preserve every row and note. Tower Shield's old
-hyphen instruction stays inactive under the tower-shield.legacy term; Resist Fire's instruction
-stays inactive because its old form is already accepted by the current choice.
-Two reused-ID Belt allowances are narrowed to the ring/boots topics identified
-by their existing reasons, not expanded to every copy. The frozen comparison
-preserves all nine existing prose findings, zero name/reverse findings, 255
-used allowances and 33 stale allowances. No translation changes in this step.
-`just term` is the writers' and verifiers' first stop for a settled rendering;
-`just term-index` refreshes its decision links. TODO 1 closes; TODO 2 remains
-open for sense selection and broader explicit matching, not the disproved
-claim that Construct currently matches inside constructed.
-Status: applied.
+Rejected: one TSV per concern (they drifted).
+Rejected: a tracked term index (generated; its links broke on heading edits).
+Rejected: deriving provenance from the rationale (relabels partial terms still open).
 
 ## TOOL-0084. Run 30 preflight and validation follow-ups (2026-09-08)
 
@@ -817,7 +791,6 @@ blocking translation requirement.
 Carried over from STATUS.md's old current-position narrative; each has an
 owning entry above.
 
-- Term store TODO 2: sense selection and broader explicit matching (entry TOOL-0080).
 - Bundling `just ctx` output into each batch file (TODO 5) is not started.
 
 ## TOOL-0130. Deleted topics are not protected phrases (2026-09-09)
@@ -862,13 +835,6 @@ Status: proposed; applied with the l10n pass.
 
 Decision: `scripts/link_marks.py` (`just links`, run first by `just lint`, a row of `scripts/pass6/checks.py` with threshold 0) reports every DialogueInfo line where a topic id would link if "¿" or "¡" were separators and does not link as written. It reuses `protect.trie_matches` and `resolve_overlaps`, the engine mirror of entry TOOL-0142, on two versions of the text (the marks replaced by spaces, and the original) and reports the difference, so overlaps are resolved the way `KeywordSearch::highlightKeywords` resolves them (references/openmw f4bec414, `apps/openmw/mwdialogue/keywordsearch.cpp:45`: the separators are `\n \r space tab ' " ( [`, compared byte-wise, so the multi-byte marks never match). Three classes are not reported: a topic that also links elsewhere in the line; a prefix match ("guardia" inside "¡GUARDIAS!", "salud" inside "¡Saludos"), which `whole_word_only` already declares an accidental link the project never counts; and a Topic response that echoes its own topic ("¿Contrabando? No sé nada de eso"), because the player clicked that topic to hear the line. Voice lines are skipped. Accepted lines go in `link-keep.tsv` (id, topic, note), stale rows are counted on stderr, and the summary line goes to stderr so `just lint --json` keeps a JSON stdout. Five tests in `tests/test_link_marks.py`, one row added to `tests/test_checks.py`.
 Consequences: the first run reported 356 lines, 162 after the three filters; the audit (DEC-0150) took it to 0 with 10 keeps. What it cannot tell is a homonym: a Spanish topic id that is also an ordinary word ("preparado", "lanza", "Habla", "tanto", "matarme", "preguntas") is reported whenever the word opens a question, and the English line never linked anything; those are the keep rows. `topic_collisions.py` answers that with the English topic id, and folding its English-side test into this check is the next refinement if the keep file grows.
-Status: applied.
-
-## TOOL-0160. The legacy migration ledger is provenance, not a freeze (2026-09-10)
-
-Context: entry TOOL-0080 migrated the old glossary TSVs into `terms/core/collection.json` and proved the migration lossless with `tests/test_term_migration.py`, which compared every migrated `.legacy` term's Spanish forms, exceptions, reservations and replacements against the line-by-line ledger in `terms/migration-report.json`. The proof was never retired, so it became a translation constraint: a legacy rendering could not change without failing the test. Pass 7 held 39 reviewed renames behind it (DEC-0154, DEC-0156, DEC-0157) and could not record five more (DEC-0159).
-Decision: the archive stays and the freeze goes. The test keeps checking that the archived TSV bytes hash to the ledger, that every old row is listed with a disposition, that every term id the ledger names still exists, and that each migrated term keeps the row's English form and its original note in `legacy_notes`; it no longer compares a migrated term's Spanish forms, exceptions, reservations or replacements against the ledger, and the historical totals stay as recorded. Migrated terms keep their `.legacy` ids (294 exceptions and the index reference them) and change under the same rule as every other term: a decision reference per change, the retired form in `rejected`. The 138 legacy terms with provenance `partial` remain unenforced until a pass documents them.
-Consequences: `tests/test_term_migration.py` rewritten (the frozen-comparison test becomes the archive check, docstring updated); no data change in this step. The held pass 7 rows are applied next with their own DECISIONS entry.
 Status: applied.
 
 ## TOOL-0165. `just lint` indexes English forms by first word (2026-09-10)
@@ -1196,7 +1162,7 @@ improvements in scripts/align.py.
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (TOOL-0094) | | | | | be2261fb |
 | infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOL-0137; 139 tests pass | | | | | 1f28c48d |
 | infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOL-0138; 144 tests pass | | | | | 1283cfcc |
-| infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check; TOOL-0160 | | | | | c5f85e2b |
+| infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check | | | | | c5f85e2b |
 | infra-30 | `just voice-ui`: ElevenLabs voice tool (scripts/voice_ui/, voice/voices.json, voice/provenance.json); catalog 94 groups, one live candidate generated and promoted then removed, 256 tests pass; TOOL-0169 | | | | | |
 | infra-31 | "no speech" marks for wordless voice files (`POST/DELETE /api/skip`, `/api/skip-group`, `voice_progress.py --provenance`); UI tag, filter and `n` key; skip/unskip round trip verified live on `ww/scrm.mp3` and in the browser, 263 tests pass; TOOL-0170 | | | | | |
 | infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOL-0165 | | | | | |
@@ -1275,14 +1241,6 @@ Decision: `just esm-reverts` (leaf `_esm-reverts`, which forwards its arguments)
 
 Consequences: 19 tests in that file; the receipt gains one line, `esm-reverts: passed {'reverts': 0}`.
 
-## TOOL-0213. Nine one-pass scripts retired (2026-09-11)
-
-Context: `ranks.py`, `leismo.py`, `dialogue_case.py`, `book_headings.py`, `book_incantation.py`, `book_solo.py`, `demonyms.py` and `migrate_terms.py` were tools of passes 3 to 5, which are closed. No recipe, check or live module imported any of them; `book_sections.py` imported two of them and had no caller either. A recipe and a test per script would be permanent maintenance for tools nobody runs.
-
-Decision: the nine scripts are deleted, not promoted to `just audit-*` recipes; git history at this commit's parent keeps them. `tests/test_term_migration.py` goes with `migrate_terms.py` except its ledger guard, which only reads `terms/migration-report.json` and the store and now lives standalone in `tests/test_legacy_ledger.py` (TOOL-0160 still holds: the legacy files are provenance). `tests/test_consumers.py` loses its leismo case. `docs/dialogue-case.md` and `docs/leismo.md`, output reports of two of the scripts, are deleted; `docs/rank-words.md` stays because GUIDELINES.md cites it as rationale. `tables/book-sections.tsv` stays as the record of the heading rulings.
-
-Consequences: 420 tests; checks green; README, GUIDELINES and tables/README no longer name the scripts.
-
 ## TOOL-0223. The cell-refs gate and `rename_cell.py --repair` (2026-09-23)
 
 Context: the Spanish plugins rename an interior by deleting the English Cell and adding a Spanish one, and an exterior by overriding its grid's name. OpenMW matches dialogue Cell/NotCell filters and GetPCCell against the current cell's display name as a case-insensitive prefix (openmw f4bec41: `apps/openmw/mwdialogue/filter.cpp:197-201, 596-599`; `apps/openmw/mwscript/cellextensions.cpp:164-175`). A deleted interior stays in the store as an empty shell (`mwworld/esmstore.cpp:449-454`; `Store<ESM::Cell>` does not override `eraseStatic`), so a filter left on the English name never fires, a NotCell fires everywhere, and a PositionCell lands in the shell. 108 such references survived from upstream (review R3).
@@ -1321,7 +1279,7 @@ Consequences: `twins groups 121` (393 records); tests/test_twin_drift.py. STATUS
 
 ## TOOL-0230. Three one-shot scripts retired (2026-09-23)
 
-Decision: as in entry TOOL-0213, `scripts/gmst_case.py` (DEC-0184 is applied), `scripts/spell_seed.py` (spell-allow was seeded) and `scripts/voice_ui/backfill_voices.py` (entry TOOL-0172(5); the manual ids are resolved) are deleted with their tests. No recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps.
+Decision: `scripts/gmst_case.py` (DEC-0184 is applied), `scripts/spell_seed.py` (spell-allow was seeded) and `scripts/voice_ui/backfill_voices.py` (entry TOOL-0172(5); the manual ids are resolved) are deleted with their tests. No recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps.
 
 Consequences: STATUS run RUN-A62.
 
@@ -1335,7 +1293,7 @@ Consequences: 1949 hits on 226 topics (was 1551 on 95); tests in tests/test_cons
 
 ## TOOL-0232. Stale tooling rows pruned (2026-09-23)
 
-Decision: with the method of scratch/20260923-audit-parts/8_allow.py, spell-allow.txt drops 64 lines: 50 words no unskipped record contains, and 6 hunspell es_ES now accepts (al, le, hambre, corpus, bipolar, serpiginosa, in every case form). Citations of the scripts retired in entry TOOL-0213 are corrected in tables/proper-nouns.tsv (demonyms.py), tables/case-exceptions.tsv (ranks.py) and STATUS.
+Decision: with the method of scratch/20260923-audit-parts/8_allow.py, spell-allow.txt drops 64 lines: 50 words no unskipped record contains, and 6 hunspell es_ES now accepts (al, le, hambre, corpus, bipolar, serpiginosa, in every case form). Citations of the scripts retired on 2026-09-11 are corrected in tables/proper-nouns.tsv (demonyms.py), tables/case-exceptions.tsv (ranks.py) and STATUS.
 
 Kept on purpose: the 10 variety-keep rows (owner call 2026-09-11, entry TOOL-0181(3)) and the 5 `record` rows of case-exceptions.tsv, protection notes with no reader.
 
@@ -1931,37 +1889,6 @@ Rejected:
 Consequences:
 - `tests/test_batch.py#ContextBundleTests`: the bundle and its journals file on a chunked extract; the bundle equal to `ctx.dialogue_context`; no context and no journals file for a book; `--no-context` and the stale-sidecar removal; apply giving the same result for the same item with and without `context`. The repo run has 557 tests.
 - A real extract of mw-mq-04, mw-quest-134, mw-greeting-18 and three book units leaves every other item field identical to the extract before the change.
-
-Status: applied.
-
-## TOOL-0328. A term can name the English senses it does not cover (2026-10-16)
-
-Context: entry TOOL-0080 left TODO 2 open: sense selection and explicit matching. The checker enforced a term wherever its English form appeared, so every other sense needed one exact exception per record. The store held 285 exceptions on 71 terms. Grouped by reason, most restate one sense many times: hide the verb (70 rows), lower-case associate (15), "drake for drake" on eight copies of one line, the inventory names that prose spells out in full (20 rows on 10 terms). A record exception names a record, not a sense, so a new line in that sense fails lint until someone adds another row. This is the TODO.md item "Explicit matching rules in the glossary checker".
-
-Decision: (1) Two optional keys of a term's `matching`, both carrying a reason. `excluded_english` is a list of `{pattern, reason}`. Each pattern is a Python regex matched against the unescaped, unfolded English, so it is case-sensitive unless it says `(?i)`. Every span it matches is blanked before the term's forms are matched. The decision is per occurrence: a row keeps its enforcement while one occurrence outside the excluded spans remains. `names_only: {reason}` enforces the term only in name fields. The store validates both at load: a pattern must compile, a list must not be empty or repeat a pattern, and a reason must not be empty.
-
-(2) Rules never apply to a name field, as exceptions never do (entry TOOL-0080). They act in both directions: an excluded sense does not authorize a reserved Spanish form either. A row a rule excuses is a finding with status `allowed`, its `rule` set and its `exception` empty, so `--explain` and `--json` show it like any exception.
-
-(3) Same stale policy as exceptions (`scripts/glossary.py#analyze`). A rule is used only when it excuses a finding: it removed every occurrence of the term in a row that would otherwise diverge. A rule that excuses nothing prints `lint: stale <collection> {...}` and fails the check. Its count joins the `N stale` of the summary line, which now also reads `M allowed by sense rules`. `scripts/pass6/checks.py` reads the new line. When a rule and an exception both cover a row, the rule wins and the exception goes stale, so a migration shows up in lint.
-
-(4) Migration took a group only when the rule excused exactly the group's exceptions: same (term, record) pairs, no more, no fewer. On the 2026-10-16 tree, `check --json` before and after gives the same 285 (term, record, status) findings. 170 of them move from exceptions to rules; the dropped exceptions equal the rule-allowed rows; no exception was added. 115 exceptions remain. The groups that moved:
-- Case: associate 15, operative 5, ornate 10, "on Morrowind" 4.
-- Sense phrase: hide the verb 69 of 70, "drake for drake" 8, "melting pot" 7, "river basins/valleys" 8, master files 4, "our Lady Almalexia" 4, "sea reaver" 3, "diamond pattern" 3, "Deputy Marshal" 2, "bowl of the mine" 2, "witch kings" 2, "glass of wine" 2, "run/through the gauntlet" 2.
-- Names only: the two Sanguine belts, the Detect Enchantment ring, the Fighters Guild charter, Maryon's staff, the two intervention scrolls, the Spear of the Snow Prince, The True Nature of Orcs and Words of Clan Mother Ahnissi, 20 rows in all.
-
-(5) A rule also stops checking rows that already comply. On this tree that happens to 13 rows, and in each one the blanked occurrence is the excluded sense. Six are book lines with the verb hide ("nothing to hide", "no place to hide"). Five are "river valleys". One is "these ornate, heavy weapons". One is "the Blight ended on Morrowind".
-
-Rejected:
-- A term-wide case flag: lower-case hide, master, bolt and river are also the term's own sense ("guar hide", "the Odai river"). A case-sensitive pattern names exactly which spelling is excluded.
-- Topic or speaker scope: the evidence held no group that a topic named better than its English. The repeated lines are copies of one English line, which a phrase pattern covers whatever INFO ids they carry.
-- Record-type scope (bolt and steward exceptions are all in books): the type is not the sense, and it would stop checking every future book line.
-- Rules that would also stop checking an in-sense row that complies today. "manor house" fails because "a vacant manor house" is rendered "mansión", a Manor form. "master of security" fails because three rows render it "maestro de la seguridad". Lower-case heartland fails because the Cyrodiil lines use "Tierras Centrales". Lower-case pot fails because "redware pot" is the Vasija item. `(?i)the gauntlet` fails because it catches "the Gauntlet", a day name. Names-only for Great Houses of Morrowind fails because the book's own title line is in sense.
-- Widening a pattern for a single record: "skulk, hide, and become invisible" (bk_specialfloraoftamriel) stays an exception, not a seventeenth alternative in the hide pattern.
-
-Consequences:
-- 7 tests in tests/test_terms_checker.py: an excluded span is blanked per occurrence and case-sensitively; names-only; rules never exempt a name; a stale rule fails the check; a rule makes an overlapping exception stale; an excluded sense cannot authorize a reserved form; invalid rules are refused at load. The repo run has 564 tests.
-- `terms/decisions.md` does not change: the index renders no matching keys.
-- TODO 2 of entry TOOL-0080 closes. The remaining 115 exceptions are single records or groups that no exact rule covers.
 
 Status: applied.
 
@@ -3496,23 +3423,6 @@ would pass on nothing.
 Rejected:
 - One cleanup sweep at the plan's end: it meets the broken cites after
   their context is gone.
-
-## TOOL-0451. The term index is untracked and a rationale documents a term (2026-10-22, extends DEC-0447)
-
-Rule: `just term-index` writes the term-to-decision index to
-`tmp/<layer>/term-index.md`; nothing tracks or checks it. A term row has
-no `historical_decision_refs`. A term with provenance "documented" needs a
-nonempty `rationale`; its `decision_refs` may be empty, and each one it
-lists must name a live DECISIONS entry. An override still needs a reason
-and a decision ref.
-
-Why: the tracked index was 330 KB of generated text whose heading links
-broke on any heading edit, and git keeps the old refs. A term-only reason
-can then leave DECISIONS without leaving its term invalid
-(plan/261022-1259/D10).
-
-Rejected: deriving provenance from the rationale, which would relabel the
-partial terms whose limitations are still open.
 
 ## TOOL-0452. A run lives in git, and `run finish` drafts its commit subject (2026-10-22, extends DEC-0447)
 

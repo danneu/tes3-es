@@ -358,7 +358,7 @@ unit is where the old wording survives.
   "matón/matones" (247, 249). **Writ** "mandato" (163). **close combat**
   "combate cercano" (173). **Willpower** "fuerza de voluntad", **major/minor
   skills** "habilidades mayores/menores", **el cilicio** masculine (186).
-- **Pass 7 names** (DEC-0152, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159, TOOL-0160): a book that names a spell, disease,
+- **Pass 7 names** (DEC-0152, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159): a book that names a spell, disease,
   creature, NPC, artifact or another book uses the record's current name
   (Sorbeseso, Articulación pétrea, Fantasma ancestral, Centurión araña,
   Andahuesos, Señor de los huesos, Sabueso nix, Tizona Dorada, Quebrantador,

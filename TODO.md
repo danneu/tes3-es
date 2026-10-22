@@ -6,7 +6,7 @@ names the pain point it removes.
 - [x] **Structured term store with scopes.** Done: `layers/core/terms/`,
       `just term` (TOOL-0080).
 - [x] **Explicit matching rules in the glossary checker.** Done: a term's
-      `matching.excluded_english` and `matching.names_only` (TOOL-0328).
+      `matching.excluded_english` and `matching.names_only` (TOOL-0080).
 - [x] **One-command run loop.** Done as a thin loop over the existing
       pieces: `just run` (TOOL-0345). It does not own the workflow launch
       (the session's Workflow tool) or the sweeps (judgment, different every

@@ -1,8 +1,14 @@
-"""Guards the root layer's frozen term ledger against edits (TOOLING 160).
+"""Checks the root layer's legacy term ledger as provenance, not a freeze.
 
-Standalone from the migration script: this only reads the checked-in
-archive, the migration report and the current term Store, so it survives
-scripts/migrate_terms.py being retired once its one-time migration is done.
+It reads only the checked-in archive, the migration report and the current
+term Store. The archive bytes match the report's hashes and lines, every
+old row has a disposition, every term the ledger names still exists, a
+glossary row's term keeps the row's English form, a glossary, reserved or
+fix row's term keeps the row's original note, and the report's historical
+totals do not change. A migrated `.legacy` term changes like any other
+term (DEC-0159), so the test never compares its Spanish forms, exceptions,
+reservations or replacements with the ledger. Rejected: comparing them,
+which froze every legacy rendering and held back reviewed renames.
 """
 
 from __future__ import annotations
@@ -23,13 +29,13 @@ FILES = {"glossary.tsv": 4, "prose-ok.tsv": 5,
 
 class LegacyLedgerTests(unittest.TestCase):
     def test_checked_in_archive_and_current_store_account_for_all_legacy_rows(self) -> None:
-        """The archive is provenance, not a freeze (TOOLING 160).
+        """The archive is provenance, not a freeze.
 
         Every old row must still be hashed, listed with a disposition and
         represented by a live term that keeps the row's English and its
         original note. The Spanish forms, exceptions, reservations and
         replacements of a migrated term are current terminology and change
-        under the normal rule, a decision reference per change.
+        like any other term's (DEC-0159).
         """
         layout = tree()
         report: dict[str, Any] = json.loads(

@@ -175,7 +175,7 @@ _typecheck layer="":
 term *args:
     @python3 -m tools.terms.term "$@"
 
-# Write the untracked term-to-decision index under tmp/ (TOOL-0451)
+# Write the untracked term-to-decision index under tmp/ (TOOL-0080)
 term-index:
     @python3 -m tools.terms.term --write-index
 

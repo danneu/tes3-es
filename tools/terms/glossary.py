@@ -14,10 +14,26 @@ every other exception file of the tree keeps (see `tools/tree/keeps.py`): a row
 names what it excuses, and a row that excuses nothing is stale. `check`
 prints one line per stale row and exits 1.
 
-A term's sense rules (`matching.excluded_english`, `matching.names_only`,
-TOOL-0328) narrow where its English demands the Spanish, for a whole class
-of records at once. They never touch a name field, and they follow the same
-stale policy: a rule that excuses no finding is printed and fails the check.
+A term's sense rules (`matching.excluded_english`, `matching.names_only`)
+excuse a whole class of lines where an exception names one record (the
+principle is TOOL-0080). An excluded pattern blanks its spans one
+occurrence at a time, so a row stays enforced while one occurrence outside
+them remains. Rules never touch a name field. They act in both directions:
+an excluded sense cannot authorize a reserved Spanish form either. They
+follow the exception stale policy: a rule that excuses no finding is
+printed and fails the check. When a rule and an exception cover one row,
+the rule takes the credit and the exception goes stale.
+
+Rejected designs:
+- A term-wide case flag. Lower case is often still the term's own sense
+  ("guar hide", "the Odai river"); a case-sensitive pattern names exactly
+  the spelling it excludes.
+- Topic, speaker or record-type scope. None names a sense better than the
+  English does, and a type scope would stop checking every future line of
+  that type.
+- A rule that also skips a line in the term's own sense that complies
+  today: it hides the next divergence.
+- Widening a pattern for one record. That record keeps an exception.
 """
 
 import argparse
