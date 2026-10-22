@@ -72,10 +72,10 @@ unit is where the old wording survives.
 - **The Lord birthsign** is "el Señor" (note on Birthsign Trollkin); a rank "Lord" is
   untouched.
 - **Places in prose** keep natural word order and are not cell ids
-  (DEC-0236(4), DEC-0239(4), DEC-0242(4), DEC-0246(2)): "la Tesorería Hlaalu", "las
+  (DEC-0014): "la Tesorería Hlaalu", "las
   ruinas de Mzuleft", "el cuartel de la Legión Hawkmoth" (lower case).
   "General Quarters" is where people sleep: "barracones", "aposentos
-  comunes" (DEC-0227).
+  comunes" (DEC-0129).
 
 ### Vocabulary settled since 2026-09-10 (check with `just term`)
 

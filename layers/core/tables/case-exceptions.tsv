@@ -34,7 +34,7 @@ policy	Creature names	convert	Mostly descriptive ("Rata gigante"); the named one
 policy	Door and container names	convert	Purely descriptive ("Puerta de celda", "Cofre de madera").
 policy	GameSetting values	convert	DECIDED 2026-09-11 (DEC-0184): the interface labels are ordinary Spanish and take sentence case like every other name; the retired scripts/gmst_case.py ran them once, protecting the first word of each sentence, the two tables, and the `gmst` keeps below.
 policy	Cell names	keep	Ids the engine matches on; renamed only through tools/edit/rename_cell.py (GUIDELINES, "What never changes").
-policy	Shop and tavern signs	keep	An Activator whose name names a live cell is a sign and carries the cell's name verbatim, capitals included (DEC-0215, DEC-0333); tools/edit/sentence_case.py#sign_names derives the names from the cells, so no row per sign.
+policy	Shop and tavern signs	keep	An Activator whose name names a live cell is a sign and carries the cell's name verbatim, capitals included (DEC-0014, DEC-0333); tools/edit/sentence_case.py#sign_names derives the names from the cells, so no row per sign.
 policy	Dialogue topic ids	keepIds the engine matches on, accent- and case-sensitively; renamed only through tools/edit/rename_topic.py.
 policy	Npc names	keep	Proper names of people; nothing in them is a common noun to lowercase.
 policy	Named artifacts	keep	A handful of unique objects whose English name is one coined word (Goldbrand, Trueflame, Wraithguard). The Spanish renders them as a multiword proper name, so the whole string is a name, not a description -- listed below.

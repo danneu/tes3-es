@@ -104,7 +104,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'coverage': ['just', '_coverage', layer],
         'esm-reverts': ['just', '_esm-reverts', layer, '--json'],
         # Every DELETED interior deletes each vanilla reference of its cell, by
-        # RefNum (DEC-0203); a gate, no ratchet row.
+        # RefNum (DEC-0162); a gate, no ratchet row.
         'cell-stubs': ['just', '_cell-stubs', layer, '--json'],
         'dupes': ['just', '_dupes', layer],
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);

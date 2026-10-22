@@ -100,11 +100,16 @@ Rejected: "gul" (not usage) and "necrófago" (another creature) for ghoul.
 Rejected: a respelled khan (it splits the rank family).
 Rejected: "mi señora" for every Milady (it loses the courtly register).
 
-## DEC-0014. Manor follows the cell name, not one word (2026-09-03)
-Context: entry DEC-0013 said Manor -> Mansión. The live cells say "Ald-ruhn, Feudo Sarethi" (every Ald-ruhn manor is Feudo) and "Mournhold, Mansión Velas".
-Decision: prose naming a manor uses the word its cell uses; the glossary line lists both. Corrects entry DEC-0013 for this term only.
-Consequences: "Feudo Sarethi", "Mansión Velas" in dialogue; glossary variants.
-Status: applied (03b2502).
+## DEC-0014. A place is named by its cell label (2026-09-03)
+
+Rule: Prose, topic ids and signs naming a place use its cell label's words, the part after the town ("Feudo Sarethi", "Ocho Platos"); a sign also takes its capitals. One place, one name: when the label is wrong, rename the cell with `rename_cell.py` and the rest follows. Prose and signs put a prefix-shaped id (DEC-0236) in natural order ("la Tesorería Hlaalu"), and prose naming the place as a common noun, as its English does, stays lower case ("el cuartel de la Legión Hawkmoth").
+
+Why: The player reads the label on the door, the map and the sign, so any other wording reads as another place.
+
+Rejected:
+- One word per English noun whatever the cell says (Manor is "Feudo" in Ald-ruhn, "Mansión" in Mournhold).
+- Sign wording that differs from its cell ("Barrio extranjero", "Sala de justicia").
+- The cell id's prefix order in prose: not Spanish word order.
 
 ## DEC-0015. Potion and Sanguine names: the effect, and adjectives that agree (2026-09-04)
 
@@ -595,48 +600,6 @@ five files. Lint name/prose, typecheck, spell and variety report zero, and all
 four plugins build. No implementation changed; the previously passing 244-test
 suite was not rerun. Next: bm-quest-12 (run42).
 
-## DEC-0108. Castle Karstaag siege and dead horkers (2026-09-08)
-
-Run 42 reviews the ten bm-quest-12 targets against the complete English
-Castle Karstaag, prophecy and cure quests, unfiltered relevant NPC dialogue,
-filters and scripts. Five already sound passages remain unchanged, including
-the prophecy, three signs, cure reward and ritual gate that match their
-previously reviewed twins. No companion or terminology change is needed.
-
-- Dulk's ES272823837225008341 / muerte de los Horkers maps to English
-  215385512496216291: Krish must be stopped. The natural active expression
-  of necessity is "Hay que detener a Krish". The dropped debe ser detenido
-  match belongs to the Tribunal topic whose four responses are restricted
-  to Almalexia: 10595234251110012617, 1990240971700628651,
-  2522624425119794794 and 94831432515119503. Their Choice/TR_SothaSil
-  filters and Sotha Sil dialogue cannot answer Dulk. Record one exact
-  source-settled link exception; retain preguntas. No topic is renamed.
-- Dulk's success greeting ES/EN11397230202253620097 runs at
-  BM_FrostGiant2 == 70. English journal70/11705287801755628000 explicitly
-  says all grahl and Krish were killed; karstaagtrollScript and krishScript
-  count those deaths. Gone therefore becomes muertos/muerto, not se han ido.
-  Preserve Dulk's repetition, contempt, self-reference and distinction
-  between his master Karstaag and the player's master Hircine.
-- ES/EN2747519102473220701 sends the player through the Banquet Hall to
-  the caverns below. Restore the downward direction and match the current
-  Cell suffix Salón del Banquete, without renaming the cell. Journal50/
-  375711667127031229 confirms the objective includes both grahl and Krish.
-- In the horkers topic, ES/EN30362299842846721458's dead ones are dead
-  horkers seen across the island, not unspecified dead people or undead.
-  Name the animals explicitly and preserve hearsay and the uncertain cause.
-  Korst's ES/EN1565326552349613025 welcomes the player now that the curse
-  is lifted: "Me alegra volver a hablar contigo" replaces an abstract calque.
-  Its PCWerewolf == -1 filter and the complete cure journal settle the timing.
-
-Both roles independently researched these readings before final verification.
-Research and diagnostic artifacts: tmp/runs/run42/; tracked audit:
-scratch/20260908-run42-review.md. No spelling allowance is needed.
-
-Validation: all ten accepted, five fields changed across three files.
-Application1/checks1 pass complete-run; lint name/prose, typecheck, spell and
-variety report zero, and all four plugins build. No implementation changed;
-the previously passing 244-test suite was not rerun. Next: bm-quest-13 (run43).
-
 ## DEC-0109. A line keeps what its English promises, not what its script does (2026-09-08)
 
 Rule: A line says what its English states even where the script implements it differently: Brynjolfr's "twenty-four hours" stays, though BrynjolfrScript counts day changes. Add no claim the English does not make.
@@ -655,11 +618,16 @@ Rejected:
 - "anillo de contrabando".
 - "pero igual te hablo": Rioplatense "igual", and Mexican "te hablo" is a phone call.
 
-## DEC-0129. The Fort Frostmoth shrine is "Santuario del Culto Imperial" (2026-09-09)
+## DEC-0129. A cell word names what the room is and paints no wrong topic (2026-09-09)
 
-Decision: The cell "Fort Frostmoth, Imperial Cult Shrine" is "Fuerte Frostmoth, Santuario del Culto Imperial", replacing the upstream "Templo del Culto Imperial". "Shrine" is not "Temple", and "Templo" is the live topic id of the Tribunal Temple, so every line naming the room linked the wrong topic. "Santuario" is already the corpus word for Imperial Cult shrines ("los servicios del santuario del culto imperial"). The owner chose the rename over the reviewer's earlier keep-it position. Prose naming the room follows the cell label, entry DEC-0108's rule.
-Consequences: one cell renamed with scripts/rename_cell.py (1 cell record, 3 door destinations, 1 path grid, 2 info cell filters, 3 Script literals); 32 prose mentions in Bloodmoon dialogue and journals swept to "Santuario del Culto Imperial"; the earlier "Templo del Culto Imperial" keep and its sweep of nine records are superseded by this wording.
-Status: applied.
+Rule: A cell's head noun renders what the room is, and must not hold a topic id that would link a wrong topic in every line naming it. "Fort Frostmoth, Imperial Cult Shrine" is "Fuerte Frostmoth, Santuario del Culto Imperial"; "General Quarters" is where people sleep ("Sadrith Mora, Aposentos Comunes Tel Naga", "Fuerte Frostmoth, Barracones"); the Hawkmoth Legion Garrison is "Ebonheart, Cuartel de la Legión Hawkmoth", while the verb phrase "tiene guarnición" is not the place and stays.
+
+Why: Lines that name a cell take its words (DEC-0014), so a wrong word spreads to them and links its topic; "santuario" is the corpus word for Imperial Cult shrines.
+
+Rejected:
+- "Templo del Culto Imperial": a shrine is no temple, and "Templo" links the Tribunal Temple topic.
+- "Cuarteles Generales": a false friend (headquarters).
+- "Guarnición": it paints the topic "guar" in Briring's lines.
 
 ## DEC-0133. Quest titles, journal tense, sanctioned link drops (2026-09-09)
 
@@ -810,17 +778,18 @@ Rejected: a second term beside a `.legacy` one (ambiguous matches).
 Rejected: retiring the `.legacy` ids (exceptions reference them).
 Rejected: name exceptions for common words (the store forbids them).
 
-## DEC-0162. Cells 0098 and 0917 are deletion records, not orphans; nothing to remove (2026-09-10)
+## DEC-0162. A renamed interior is retired by deleting every vanilla reference (2026-09-10)
 
-Context: a deferred pass 7 item called `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json` an empty interior the English master lacks, and STATUS carried `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` as an English-named duplicate of the Pelagiad trader cell; both waited for the owner's `git rm`. Before deleting, the two were read against `tmp/en/*.json` and the rest of `src/*/*_Cell/`.
+Rule: A renamed interior is a DELETED record of its English name beside its Spanish clone; all plugins' DELETED records delete every live vanilla reference of the cell by RefNum (owner file, refr_index). An expansion's reference needs a stub in the plugin that masters it, which re-declares the clone with that master's cell data and references. Keep these files, their lists and the unflagged English-named cells (door retargets). `just cell-stubs` gates it.
 
-Finding: both records carry the record-level `DELETED` flag with the English master's cell name. That is how the plugin retires a master interior so its Spanish-named twin replaces it: 1196 of the English-named cell files under `src/` are such deletion records (1147 also list the master's references as deleted, 49 list none), against 92 English-named cells that still carry content and 17 empty ones without the flag. The English master has both cells: "Solstheim, Cave of Hidden Music" with 239 references, twin `0191_Solstheim_Cueva_de_la_Música_Escondida.json`; "Pelagiad, Mebestien Ence: Trader" with 215 references, twin `1788_Pelagiad_Mebestian_Ence_Mercader.json`, whose 215 references 0917 lists as deleted. Removing either file would bring the English cell back into the game beside the Spanish one.
+Why: OpenMW merges every file's record of an interior and reads the deleted flag after its references (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load), so a bare DELETED cell leaves a ghost that `coc` and scripts reach.
 
-Decision: both files stay; the deferred item and the STATUS item are withdrawn. A cell file named after an English master cell is presumed to be a deletion record until its flags say otherwise; the 92 English-named cells with content and the 17 empty ones without the flag are the ones worth a look, in the cell-name pass if one comes.
-
-Consequences: no file change; two deferred items removed from STATUS.
-
-Status: applied.
+Rejected:
+- Deleting these files as orphans, or stripping lists for size.
+- Deleting empty header overrides: unverifiable, no gain.
+- Leaving ghosts no door reaches: scripts do.
+- Matching refr_index alone: collides across masters.
+- Deleting expansion references from Morrowind's plugin: it lacks their master.
 
 ## DEC-0173. Spanish dialogue links exactly the topics its English links (2026-09-10)
 
@@ -873,75 +842,15 @@ Why: the effect descriptions already had the preposition; mayores and menores ar
 
 Rejected: "primarias/secundarias" (upstream's wording, not a decision); a one-word attribute for Willpower (nothing natural exists); "Fuerza voluntad".
 
-## DEC-0187. The English-named cells that are not deletion records are all correct: 92 door overrides and 17 no-op headers (2026-09-11)
+## DEC-0187. A cell keeps a bare proper noun and takes title case (2026-09-11)
 
-Context: DEC-0162 established that 1196 English-named cell files under
-`src/*/*_Cell/` are DELETED deletion records -- the mechanism that retires an
-English master interior so a Spanish-named twin replaces it -- and left the
-other two groups for a cell-name pass: 92 English-named cells that still carry
-references and 17 empty ones without the flag. Both were recomputed against
-`tmp/en/*.json` (1423 named master cells, 2813 Spanish Cell records) and the
-counts reproduce exactly.
+Rule: A cell whose English name is a bare proper noun (a Nordic barrow, a Dunmer ruin, a settlement) keeps it in Spanish; a name with a generic head noun is translated ("Solstheim, Túmulo Bloodskal"). Cell names are title case, and "de(l) + title-holder" keeps its capital ("Vivec, Oficinas del Canónigo").
 
-Finding: (1) Every one of the 92 is a cell whose name is a proper place name
-identical in Spanish -- 67 named exterior squares (Balmora, Vivec, Sadrith
-Mora, Seyda Neen, Ald-ruhn...) and 25 ruin interiors (Ainab, Tukushapal,
-Corprusarium, Norenen-dur...). They carry content because they are partial
-overrides that retarget doors: 84 hold nothing but references whose only
-difference from the master's is `destination.cell`, now naming the
-Spanish-renamed interior behind the door ("Ainab, Shrine" ->
-"Ainab, Santuario"), and the remaining 8 add a position nudge on a stronghold
-door (Marandus, Hlormaren) or doors the master keeps in a neighbouring square
-of the same named exterior (Ebonheart, Ald-ruhn, Seyda Neen, Khuul). Deleting
-or renaming any of them would unhook the Spanish interiors from their doors.
-(2) The 17 empty files are header-only overrides of cells the tree never
-renamed, so no twin exists for them to retire: 12 Bloodmoon interiors with
-bare Nordic names (Benkongerike, Bjorn, Fjell, Frossel, Frykte, Gronn, Legge,
-Rimhull, Sjobal, Skygge, Solvjord, Thirsk -- the Solstheim cells whose English
-name has a generic head noun did get translated, "Solstheim, Túmulo
-Bloodskal"), the two developer cells `Draugr Test` and `Mark's Script Testing
-Cell`, and the three vanilla dummies `Solstheim`, `Mournhold` and
-`Sotha Sil,`. 15 restate the master's header byte for byte; the two Tribunal
-dummies differ only in the unused interior grid field. They change nothing in
-game: `Store<ESM::Cell>::load` overwrites only `mName` and `mData` on an
-existing cell and `Cell::postLoad` appends the plugin's reference context to
-`mContextList`, so an override with no references adds none and hides none
-(`apps/openmw/mwworld/store.cpp:643-693`,
-`components/esm3/loadcell.cpp:187-192`, openmw-0.51.0 f4bec414). (3) There is
-no stray live duplicate: no exterior grid carries two live cell names, and no
-live English-named interior shares references with a Spanish-named one. (4) A
-sweep of all 1326 live cell names for English words returns only Spanish false
-positives (Interior, Exterior, Plaza, Canal), so no cell name in the tree is
-left untranslated.
+Why: A cell name is a title the player reads on the door and the map, and the tree's cell names already follow this.
 
-Decision: no cell is renamed and no deletion record is added; the 92 and the
-17 stay exactly as they are, and DEC-0162's two open groups are closed.
-A cell whose English name is a bare proper noun (a Nordic barrow, a Dunmer
-ruin, a settlement) keeps that name in Spanish; only a name with a generic
-head noun is translated. Separately, the casing item recorded in run 21 is
-settled by the tree's own convention: cell names are title case and the
-`de(l) + title-holder` shape keeps its capital (`del Ashkhan`, `del
-Gobernador`, `del Rey`, `del Canónigo`), so the cell stays "Vivec, Oficinas
-del Canónigo" and the seven prose lines that named it in lower case now carry
-it verbatim.
-
-Rejected: deleting the 17 empty overrides as no-ops (the same tidying
-DEC-0162 withdrew for the deletion records, and an unverifiable change to
-the plugin's record set for no player-visible gain); lowercasing the cell to
-"Vivec, Oficinas del canónigo" to match the prose (it would put cell names on
-the prose register and break with every other title-holder cell name);
-recasing "las oficinas del Censo e Impuestos" in two Seyda Neen lines to match
-its cell (the English prose is plural and lower case there too, so the Spanish
-is following its original).
-
-Consequences: 7 dialogue fields edited in 2 files
-(`31_Dialogue/2882_Mehra_Milo.json` x6, `31_Dialogue/2063_pequeño_consejo.json`
-x1); no cell record touched, `rename_cell.py` not needed. Two STATUS deferred
-items removed ("English-named cell files", "Cell casing"). Evidence in
-`tmp/cells/` and `scratch/20260911-cells-report.md`.
-`sh scripts/pass6/checks.sh` all passed.
-
-Status: applied.
+Rejected:
+- "Vivec, Oficinas del canónigo" to match the prose: it puts a cell name on the prose register and breaks with every other title-holder cell.
+- Recasing prose to the cell's capitals where the English prose is itself plural and lower case ("las oficinas del Censo e Impuestos"): the Spanish follows its original.
 
 ## DEC-0188. A list line in an invoice, contract or recipe is not a heading (2026-09-11)
 
@@ -995,16 +904,6 @@ Rejected: keeping the titles in Bloodmoon.esp only (a Tribunal-only install woul
 
 Consequences: proof by replay, `scratch/archive/20260911-cq-fold-replay.py`: the per-topic live title text and every live non-title entry (id, state, index, filters, text) are identical before and after, diff empty. aligned.tsv 45533 -> 44971 (559 CQ-only keys gone, 33 rows changed text: the 32 titles and `VA_VampCountess`), topics.tsv unchanged, all gates 0, 421 tests. Three plugins ship. STATUS run E02.
 
-## DEC-0203. A renamed cell is emptied by its deleted references, and the Bloodmoon plugin now does that (2026-09-11)
-
-Context: the ESM format keys a cell by name, so a Spanish name means a DELETED English cell record next to a Spanish clone. The Morrowind plugin deletes each of its 1021 renamed interiors with one DELETED reference per vanilla object (147194 of them). The Bloodmoon plugin deleted its 49 renamed interiors bare, with no reference list. Under OpenMW that empties nothing: `Store<ESM::Cell>` never overrides `eraseStatic` (`apps/openmw/mwworld/store.hpp:74`, class at `store.hpp:357`) and `Store<ESM::Cell>::load` (`store.cpp:652-726`) has inserted the cell and merged its references before the deleted flag is read (f4bec414). So 47 English-named interiors (Castle Karstaag's Banquet Hall, Hrothmund's Barrow, the Caves of Fjalding, Fort Frostmoth's Supply Room...) were live with 5281 vanilla objects in them, reachable by `coc`, Mark and Recall and any positioning script, and one Captain Carius line was filtered on the English "Fort Frostmoth, Supply Room" and could never fire.
-
-Decision: (1) Every DELETED cell record carries the vanilla reference list in the Morrowind plugin's shape: the vanilla reference object, `deleted: true`, position and rotation zeroed, `mast_index` remapped to the plugin's own master list. The two Vor Lair cells are empty in vanilla and stay bare. (2) The Carius line filters on "Fuerte Frostmoth, Almacén". (3) The deleted reference lists are load-bearing and are never stripped for size; the research pass of 2026-09-09 that proposed stripping Morrowind's was wrong on this point and is recorded as such in its note.
-
-Rejected: leaving the ghost cells because no door reaches them (scripts and console do); extending `rename_cell.py` for this one-off (it renames, it does not depopulate; a future rename of an expansion cell should be checked against this entry).
-
-Consequences: 47 Cell files in `src/Espanol - Bloodmoon/23_Cell/` and one DialogueInfo; the built plugin's deleted-reference count equals the vanilla count for all 49 cells; a scan of speaker cells, `Cell`/`NotCell` filters, scripts, door destinations and pathgrids in all three plugins finds no other live use of the 49 English names. STATUS run E03. Not done, deferred with its reason in STATUS.md: dropping the 4574 records byte-identical to their last English master (1M of 43M) breaks `just coverage`, whose field pairing reads a missing Spanish record as 2727 untranslated fields, and making the gate accept absence would also hide real gaps.
-
 ## DEC-0204. A base-game record lives in the Morrowind plugin only; the no-op copies stay until coverage is closed (2026-09-11)
 
 Context: the Tribunal plugin carried 42 records that vanilla defines only in Morrowind.esm (25 MiscItem, 7 Light, 6 Container, 4 Activator: bottles, goblets, candles, a pantry key) and the Bloodmoon plugin carried `sDefaultCellname`. Every one duplicated a byte-identical record in the Morrowind plugin, so they translated nothing and were one more copy that could drift (entry DEC-0202's 32 title divergences were that pattern). Separately, the research of 2026-09-09 counted 4574 records in the three plugins byte-identical to their last English master.
@@ -1051,16 +950,6 @@ Rejected: cutting prose to a width-shortened name (width is not translation).
 Rejected: contracting a phrase to a name that drops a topic link ("el cohesor de los dwemer").
 Rejected: widening an exception to give one title a second name ("gran maestro").
 Rejected: a wrong word with a corrected reason (one Spanish word for two English).
-
-## DEC-0215. The Vivec district signs carry their cells' names (2026-09-23)
-
-Context: the cleanup audit (`scratch/2026-09-23-cleanup-audit.md`, class 1) found three Vivec sign activators whose names differed from the cells they mark, so the player read one name on the sign and another on entering.
-
-Decision: a sign names its cell verbatim (entry DEC-0014): `Ex_V_sign_fq_01` "Cuartel Extranjero", `Ex_V_sign_hallj_01` "Sala de la Justicia", `Ex_V_sign_hallw_01` "Sala de la Sabiduría". Owner's call, 2026-09-23.
-
-Rejected: "Barrio extranjero", "Sala de justicia", "Sala de sabiduría" (they break the sign-to-cell match); the audit's "Cantón Extranjero", a misreading of the cell name.
-
-Consequences: 3 Activator names. STATUS run RUN-A11.
 
 ## DEC-0217. Thousands follow the RAE rule, with a plain space (2026-09-23)
 
@@ -1116,16 +1005,6 @@ Why: "pícaro" reads as a trickster or the Rogue class; "renegado" is the projec
 
 Rejected: "pícaros Telvanni".
 
-## DEC-0227. "General Quarters" is where people sleep, not a headquarters (2026-09-23)
-
-Context: "Cuarteles Generales" (headquarters) rendered English "General Quarters" in two places: Tel Naga's shared rooms in Sadrith Mora and Fort Frostmoth's soldiers' quarters.
-
-Decision: the rendering follows what the room is. Tel Naga's is "Aposentos Comunes", like the project's other living-quarters cells; Fort Frostmoth's, the garrison's sleeping hall, is "Barracones", like "Vivec, Barracones de Ordenanzas". Cells change through `rename_cell.py`; prose that names them follows.
-
-Rejected: "Cuarteles Generales", a false friend.
-
-Consequences: Tel Naga 1 cell, 3 filters, 2 lines (STATUS run RUN-A54); Fort Frostmoth in a later run.
-
 ## DEC-0233. Every arch- title takes "archi-" (2026-09-23)
 
 Rule: An English "arch-" title takes "archi-", keeping Spanish's historical fused forms: archicanónigo, archimaestro (the Redoran rank "Archimaestro"), archiordenanza, arcipreste, arzobispo, archimago, Archimagíster (plural "archimagísteres"). They are lower case in running prose ("el archicanónigo Saryoni") and take no "señor". "supremo" renders only an English supreme, chief or High ("dios supremo", "gran consejero supremo" for Lord High Councilor). "Buoyant Armiger" keeps the corpus form "Boyantes Armiger".
@@ -1145,35 +1024,16 @@ Rejected:
 - Renaming "Mara" or "guar" (they are the English names).
 - Keep rows for prefix strays (`topic-graph` does not see them, so the rows would be stale).
 
-## DEC-0236. Vivec canton interiors are "Vivec, <Cantón>, <Lugar>" (2026-09-23)
+## DEC-0236. A cell id keeps the English prefix coverage (2026-09-23)
 
-Context: a dialogue cell filter matches any cell whose name starts with it (`apps/openmw/mwdialogue/filter.cpp:196-203`, `ciStartsWith`, openmw f4bec414), and so does GetPCCell. In English "Vivec, Hlaalu" covers "Vivec, Hlaalu Treasury" and every other Hlaalu interior; the Spanish names put the canton last ("Vivec, Tesorería Hlaalu"), so the Spanish filter "Vivec, Hlaalu" fired only on the exterior canton. The same held for Redoran, Telvanni, San Delyn, San Olms and three Coliseo cells, and the Spanish "Vivec, Templo" wrongly covered "Vivec, Templo Hlaalu", "Templo Telvanni" and "Templo de San Olms". Found in audit T42 (RUN-A41). Owner, Q6 of 2026-09-23.
+Rule: When an English dialogue cell filter, GetPCCell or ShowMap literal covers a cell by prefix, the Spanish id starts with the Spanish of that prefix, then ", <Parte>" ("Vivec, Hlaalu, Tesorería", "Caldera, Mina", "Cueva Koal, Entrada"). A sub-room follows its parent, and a colon in the English stays a colon, siblings alike ("Mournhold, Templo: Sótano", "Mournhold, Palacio Real: Salón del Trono"). A Spanish filter covers exactly what its English covers (`just cell-parity`); a Vivec interior whose English starts with no canton keeps its name; Dwemer ruin exteriors read "<Nombre>, Ruinas".
 
-Decision: (1) A Vivec interior whose English name starts with a canton ("Hlaalu", "Redoran", "Telvanni", "St. Delyn", "St. Olms", "Arena", "Foreign Quarter") is named "Vivec, <Cantón>, <Lugar>", with the canton dropped from the place: "Vivec, Hlaalu, Tesorería", "Vivec, San Olms, Planta Central", "Vivec, Coliseo, Foso". This is the shape "Vivec, Coliseo, ..." and "Vivec, Cuartel Extranjero, ..." already had. (2) A sub-room follows its parent under the parent's filter: "Vivec, San Olms, Feudo Yngling, Sótano". (3) Interiors whose English name does not start with a canton keep their names ("Vivec, Albergue Temporal Telvanni", "Vivec, La Abadía de San Delyn el Sabio"). (4) Prose and signs that name a place ("la Tesorería Hlaalu") are not cell ids and keep the natural order.
+Why: Filters, GetPCCell and ShowMap match a case-insensitive prefix (openmw f4bec414, apps/openmw/mwdialogue/filter.cpp, apps/openmw/mwscript/cellextensions.cpp, guiextensions.cpp); qualifier-first Spanish fell outside them. Ruins share one map label.
 
-Rejected: prefix-shaped Spanish names such as "Vivec, Hlaalu Tesorería": not Spanish word order. Widening the filters one by one: a filter cannot list several cells, and doing so would need one info per cell.
-
-Consequences: 90 cells through `rename_cell.py --map` (scratch/20260923-t48-renames.tsv): 25 info cell filters, 4 Cell/NotCell ids, 21 Script literals, 2 AI packages, 286 door destinations, 90 path grids; 89 split files renamed with `git mv`. scratch/20260923-t48-parity.py reports no Vivec losses or gains. Open, the same bug outside Vivec (owner call): "Mournhold" (551 infos) misses the seven "Templo de Mournhold..." cells, "Caldera" misses "Mina de Caldera", "Ebonheart, Cámaras del Gran Consejo" misses its Torre, "Mournhold, Palacio Real" misses "Salón del Trono del Palacio Real". STATUS run RUN-A76.
-
-## DEC-0239. Cell ids keep the English prefix coverage outside Vivec; the Hawkmoth garrison is a "Cuartel" (2026-09-23)
-
-Context: a dialogue cell filter matches any cell whose name starts with it, case-insensitively (`apps/openmw/mwdialogue/filter.cpp:196-203`, `ciStartsWith`, openmw f4bec414), and GetPCCell does the same (`apps/openmw/mwscript/cellextensions.cpp:175`, `ciCompareLen` over the literal's length). Entry DEC-0236 gave the Vivec canton interiors the shape "Vivec, <Cantón>, <Lugar>" and left the same bug outside Vivec open: the English "Mournhold" (551 infos) covers the seven "Mournhold Temple..." cells, "Caldera" covers "Caldera Mine", "Ebonheart, Grand Council Chambers" covers its Tower, "Mournhold, Royal Palace" covers its Throne Room, and the English script devalFollow's `GetPCCell "Koal Cave"` covers "Koal Cave Entrance"; the Spanish names put the qualifier first ("Templo de Mournhold", "Mina de Caldera", "Entrada Cueva Koal"...), so the Spanish filters and literals missed them. Separately, the cell "Ebonheart, Guarnición de la Legión Hawkmoth" painted the topic guar for Briring in three lines (entry DEC-0235, Consequences). Owner, Q11 and Q12 of 2026-09-23.
-
-Decision: (1) Entry DEC-0236's rule holds for every cell id: when an English filter or GetPCCell literal covers a cell by prefix, the Spanish id starts with the Spanish of that prefix, followed by ", <Parte>": "Mournhold, Templo" and "Mournhold, Templo, <Sala>" (Sótano, Salón de los Ministros, Capilla Magna, Enfermería, Oficina del archicanónigo, Recepción), "Caldera, Mina", "Ebonheart, Cámaras del Gran Consejo, Torre", "Mournhold, Palacio Real, Salón del Trono", "Cueva Koal, Entrada". This refines entry DEC-0236 and replaces entry DEC-0233's office cell name "Templo de Mournhold: Oficina del archicanónigo". (2) A Spanish filter or literal covers exactly the cells its English covers: a script whose English literal names a wider prefix keeps it wide ("Vivec, Arena" is "Vivec, Coliseo", not "Vivec, Coliseo, Foso"). Parity is checked by scratch/20260923-t52-parity.py (dialogue filters and every GetPCCell literal in Script text and result scripts). (3) The Hawkmoth Legion Garrison is "Ebonheart, Cuartel de la Legión Hawkmoth"; prose that names the place says "el cuartel de la Legión Hawkmoth", lower case. The verb phrase "tiene guarnición" (English "is garrisoned") is not the place and stays. (4) Prose, books and signs that name a place keep natural word order (entry DEC-0236(4)); only cell ids change shape, and prose that quotes the Temple office keeps natural Spanish.
-
-Rejected: keeping "Templo de Mournhold: <Sala>" (entry DEC-0233) and widening the filters instead: a filter names one prefix, and "Mournhold" answers 551 infos. Prefix-shaped Spanish such as "Mournhold Templo": not Spanish word order. "Guarnición" with a reworded line around it: the cell name itself is what paints, in lines Briring speaks.
-
-Consequences: 11 cells for (1) through `rename_cell.py --map scratch/20260923-t52-renames.tsv` (57 info cell filters, 20 Cell/NotCell ids, 10 Script and 4 result-script literals, 27 doors, 9 path grids); 1 cell for (3) (6 doors, 7 filters, 2 script literals) and 14 prose records; 3 Script literals for (2); split files renamed with `git mv`. The parity check reports no filter loss or gain and no loss in an overridden script. Open: scripts the Spanish plugins do not override run their English cell literals against the Spanish names, which `cell_refs.py` does not check (DrothPost, IngmarTeleport; scratch/20260923-t52-unoverridden.py lists them). STATUS runs RUN-A79, RUN-A80, RUN-A81.
-
-## DEC-0242. A cell id's separator follows the English; Raven Rock's mine and Nchuleft's ruin keep the English prefix (2026-09-23)
-
-Context: entry DEC-0239(1) gave cells covered by an English prefix the shape "<Prefijo>, <Parte>", and wrote the Mournhold Temple rooms "Mournhold, Templo, <Sala>" and the throne room "Mournhold, Palacio Real, Salón del Trono". The English Temple rooms are "Mournhold Temple: <Room>" and the Palace rooms "Mournhold, Royal Palace: <Room>", and the Spanish Palace siblings were already "Mournhold, Palacio Real: Recepción", so one building's rooms were written two ways. Entry DEC-0239's parity check paired records by id and missed the infos rename_topic.py re-ids (TOOL-0241): the English speaker_cell "Raven Rock, Mine" (topic raíces, 10415180002764717303, 2839827963054421235) covers "Raven Rock, Mine" and "Raven Rock, Mine Entrance", while the Spanish "Roca del Cuervo, Mina" missed "Roca del Cuervo, Entrada a la Mina" and covered "Roca del Cuervo, Mina abandonada" (English "Raven Rock, Abandoned Mine Shaft"). The value-level check then found `ShowMap Nchuleft` (pequeño secreto 118536899228082123), which in English marks the exterior "Nchuleft Ruin" and in Spanish missed "Ruinas de Nchuleft". Orchestrator call on the separator, 2026-09-23.
-
-Decision: (1) Where the English id separates a part with a colon, the Spanish does too: "Mournhold, Templo: <Sala>" (Sótano, Salón de los Ministros, Capilla Magna, Enfermería, Oficina del archicanónigo, Recepción); "Mournhold, Templo" itself stays. The English "Mournhold, Royal Palace Throne Room" has no separator, and Spanish cannot follow it (entry DEC-0239, Rejected); its colon follows its siblings: "Mournhold, Palacio Real: Salón del Trono". Coverage does not change: "Mournhold, Templo" and "Mournhold, Palacio Real" still cover their rooms. (2) Entry DEC-0239(1) holds for the Raven Rock mine: "Roca del Cuervo, Mina, Entrada" and, so that "Roca del Cuervo, Mina" no longer covers it, "Roca del Cuervo, Pozo abandonado" for the shaft. (3) It holds for ShowMap too, which matches named exteriors by prefix (apps/openmw/mwscript/guiextensions.cpp:130-134): "Nchuleft, Ruinas", as the exterior "Cueva Koal, Entrada" before it. (4) Prose, books and signs keep natural word order (entries DEC-0236(4), DEC-0239(4)). This refines entry DEC-0239.
-
-Rejected: keeping the comma in the Temple rooms (the English and the Palace siblings use a colon, and a player sees both buildings' names). "Roca del Cuervo, Mina abandonada" kept with a narrower Spanish filter: a filter names one prefix, and the English covers the entrance. A second `ShowMap "Ruinas de Nchuleft"` line in the Nchuleft result script: it would work in game, but a Spanish map label would still read differently from every other place covered by an English prefix, and the value check would need keep rows.
-
-Consequences: rename_cell.py: 2 cells for (2) (2 path grids, 3 doors, 2 PositionCell literals in ColonyAssassin and ColonyTimer), 7 for (1) (7 path grids, 24 doors, 4 info cell filters, 6 Cell/NotCell ids, 8 Script literals), 1 exterior for (3); 3 split files `git mv`'d. cell-parity 0. STATUS runs RUN-A84, RUN-A85, RUN-A88.
+Rejected:
+- "Vivec, Hlaalu Tesorería": not Spanish word order.
+- Widening the filters: a filter names one prefix.
+- A second ShowMap line for "Ruinas de Nchuleft": its map label would differ from its siblings.
 
 ## DEC-0244. A god's epithet in apposition is lower case; a byname keeps its capitals (2026-09-23)
 
@@ -1184,16 +1044,6 @@ Why: The Ortografía (RAE, 2010, 4.2.4) capitalizes an epithet only when it stan
 Rejected:
 - The English title case in every epithet: a calque of English capitalization.
 - Lower case for bynames too: the RAE keeps their capitals.
-
-## DEC-0246. Dwemer ruin exteriors read "<Nombre>, Ruinas" on the map (2026-09-23)
-
-Context: entry DEC-0242(3) renamed the exterior "Ruinas de Nchuleft" (English "Nchuleft Ruin") to "Nchuleft, Ruinas" so that `ShowMap Nchuleft` marks it. Two sibling Dwemer ruin exteriors kept the other shape, "Ruinas de Mzahnch" (English "Mzahnch Ruin") and "Ruinas de Mzuleft" (English "Mzuleft Ruin"), so the world map labelled three ruins of the same kind two ways. No English prefix literal was broken for them (the Mzuleft result scripts name the whole cell, `ShowMap "Mzuleft Ruin"`), so this is about a uniform map label, not coverage. Orchestrator call, 2026-09-23.
-
-Decision: (1) The two exteriors are "Mzahnch, Ruinas" and "Mzuleft, Ruinas", the shape of "Nchuleft, Ruinas" and of the other "<Lugar>, <Parte>" cell ids (entry DEC-0239(1)). (2) Prose, books and signs keep natural word order: "las ruinas de Mzuleft" stays (entries DEC-0236(4), DEC-0239(4), DEC-0242(4)).
-
-Rejected: reverting Nchuleft to "Ruinas de Nchuleft" for uniformity (it would lose `ShowMap Nchuleft`, entry DEC-0242(3)). Leaving the two as they were (three Dwemer ruins labelled two ways on one map).
-
-Consequences: rename_cell.py --map scratch/20260923-writer13-t3-renames.tsv: 2 exterior cells, 2 result-script `ShowMap` literals (lugares dwemer, anteproyectos); 2 split files `git mv`'d. cell-parity 0, cell-refs 0. STATUS run RUN-A99.
 
 ## DEC-0250. A magic school in prose is lower case (2026-09-23)
 
@@ -1509,7 +1359,7 @@ Rejected: keeping unused allow rows (they hide the next typo that matches).
 
 ## DEC-0333. Signs name their cells; spell buttons name their spells (2026-10-16)
 
-Rule: A shop or tavern banner is a sign (DEC-0215): it names its cell's part after the town verbatim, with the cell's words and capitals ("Ocho Platos", "Meldor: Armero"); a Vivec canton sign takes natural order ("Mercancías Generales Hlaalu"), an enchanter's banner says "Encantador", a woman's banner and cell take the feminine ("Ropera"), and a banner whose English names its place another way keeps its form. A Choice button that grants a spell carries the spell's name in sentence case, except the shrine cures, which keep their short words ("Curar veneno"). A title inside a Choice literal takes single quotes.
+Rule: A shop or tavern banner is a sign (DEC-0014): it names its cell's part after the town verbatim, with the cell's words and capitals ("Ocho Platos", "Meldor: Armero"); a Vivec canton sign takes natural order ("Mercancías Generales Hlaalu"), an enchanter's banner says "Encantador", a woman's banner and cell take the feminine ("Ropera"), and a banner whose English names its place another way keeps its form. A Choice button that grants a spell carries the spell's name in sentence case, except the shrine cures, which keep their short words ("Curar veneno"). A title inside a Choice literal takes single quotes.
 
 Why: The player reads the sign, then the cell name on entering. A double quote would end the Choice literal.
 
@@ -1577,46 +1427,6 @@ Rule: (1) The target is vanilla Morrowind GOTY (Morrowind, Tribunal, Bloodmoon) 
 Why: a translation differing from the masters only in text is auditable.
 
 Rejected: (1) Third-party fixes with keep rows: core would become a partial Patch for Purists nobody can audit. (2) A full reread of upstream: only 4.5% was unchanged.
-
-## DEC-0349. Every DELETED stub deletes every vanilla reference, matched by RefNum (2026-10-19)
-
-Context: entry DEC-0203 made each DELETED interior carry the vanilla reference
-list. The drift review of DEC-0351 recounted by RefNum and found 43 stubs
-still short by 5674 references. The verifier had matched on refr_index
-alone, and indices from different masters collide. 127 of the missing
-references were persistent (NPCs such as `hecerinde`, `nine_toes` and
-`Golena Sadri_a`, Imperial guards, doors, `key_nuncius2`,
-`bk_BMtrial_unique`, `active_BM_karstaag`). OpenMW resolves a script's
-`"id"->` by walking every interior, ghosts included
-(apps/openmw/mwworld/worldmodel.cpp#getPtrByRefId), so a ghost copy
-could answer a script instead of the clone's. Four references were owned
-by an expansion master that the stub's plugin does not master
-(`asciene rane`, the two `teleport_enabler`, ToddTest's three crates).
-
-Decision: (1) A reference is identified by its RefNum, (owner file,
-refr_index). A master's own references have `mast_index` 0; a plugin's
-`mast_index` is 1-based into its own `masters` list. (2) For each
-renamed interior, the union of every plugin's deleted RefNums covers
-every live vanilla RefNum of the English cell. (3) A reference owned by
-a master the stub's plugin lacks is deleted by a new DELETED stub of the
-English name in the plugin that masters it: Tribunal "Ebonheart, Grand
-Council Chambers" and "Dagoth Ur, Facility Cavern", Bloodmoon "Dagoth
-Ur, Facility Cavern" and "ToddTest". OpenMW merges every file's record
-of an interior name (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load),
-so the deletions add up. (4) The same plugin re-declares the Spanish
-clone with the reference vanilla adds there, as a new reference of its
-own, and the clone takes that master's cell data: `teleport_enabler` in
-"Dagoth Ur, Complejo Caverna" (Tribunal and Bloodmoon), the three test
-crates in "Prueba de Todd" (Bloodmoon). The Morrowind plugin puts
-`exquisite_amulet_hlervu1` back in the Venim Manor clone. (5)
-`just cell-stubs` is the gate (TOOL-0354).
-
-Rejected: matching on refr_index alone (collides across masters);
-deleting expansion references from the Morrowind plugin (it cannot name
-a master it does not list).
-
-Consequences: 5674 deleted references appended to 43 stubs, 4 new
-stubs, 3 clone re-declarations; 0 stubs short of vanilla. Extends DEC-0203.
 
 ## DEC-0350. Two Bethesda journal slips stay fixed: 'compasión' and 'falso encarnado' (2026-10-19)
 

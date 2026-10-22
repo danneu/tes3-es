@@ -5,7 +5,7 @@ A renamed interior is a DELETED record of the English name next to a
 Spanish clone. OpenMW merges every file's record of an interior name and
 reads the deleted flag only after the references are in
 (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load), so the English cell
-stays empty only if its references are deleted one by one (DEC-0203).
+stays empty only if its references are deleted one by one (DEC-0162).
 
 A reference is identified by its RefNum, (owner file, refr_index). In a
 master every reference with `mast_index` 0 is its own; otherwise, and in a

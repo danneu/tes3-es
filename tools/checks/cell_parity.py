@@ -10,7 +10,7 @@ guiextensions.cpp:130-134). The Spanish plugins rename cells, so a Spanish
 value can name a live cell (what cell_refs.py checks) and still cover other
 cells than the English it replaces: "Roca del Cuervo, Mina" covered the
 abandoned shaft and missed the entrance that the English "Raven Rock, Mine"
-covers (DEC-0239, DEC-0242).
+covers (DEC-0236).
 
 Records are compared one to one where the pairing is unambiguous, and by
 value where it is not. rename_topic.py rewrites a topic's Dialogue id and

@@ -393,7 +393,7 @@ deletes a reference that is not vanilla.
   script that addresses `hecerinde`, `nine_toes` or `Golena Sadri_a` from
   outside their cell can reach the ghost copy instead of the clone's.
 
-**The repair (DEC-0203(1)'s method).** No script for 203 survives in
+**The repair (DEC-0162's method).** No script for 203 survives in
 `scripts/` or `scratch/archive/` (d2076588 changed only data). The rule is:
 - For each missing RefNum, append to the stub's `references` the vanilla
   reference object as it is.
