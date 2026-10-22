@@ -793,6 +793,14 @@ class Pool:
         self.forks = forks
         # Each executed job's start (time.time_ns), for its trace.
         self.started: dict[str, int] = {}
+        # `sample(job)` gives the key parts no trace records
+        # (tools/checks/cache.py#sampled); `samples` holds each executed
+        # job's, taken as it started, or None when it moved while the job
+        # ran or could not be taken.
+        self.sample: Callable[[Job], JsonObject] | None = None
+        self.samples: dict[str, JsonObject | None] = {}
+        # Each executed job's end (time.time_ns), for its outputs.
+        self.ended: dict[str, int] = {}
 
     def trace(self, job: Job, env: dict[str, str] | None) -> dict[str, str] | None:
         """The job's environment with a fresh trace folder, when traced."""
@@ -838,6 +846,26 @@ class Pool:
         if self.reuse is not None and self.reuse(job):
             print(f'Reused {job.name}', flush=True)
             return 0
+        if self.sample is None or not job.traced:
+            return self.execute(job)
+        before = self.sampled(job)
+        code = self.execute(job)
+        with self.lock:
+            self.ended[job.name] = time.time_ns()
+        after = self.sampled(job)
+        with self.lock:
+            self.samples[job.name] = before if before is not None and before == after else None
+        return code
+
+    def sampled(self, job: Job) -> JsonObject | None:
+        assert self.sample is not None
+        try:
+            return self.sample(job)
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            return None
+
+    def execute(self, job: Job) -> int:
+        """Start one job, forked when it can be, and wait for its end."""
         planned = self.forks.plan(job) if self.forks is not None else None
         if planned is not None:
             steps, exported = planned
@@ -1064,6 +1092,7 @@ def execute(layout: Tree, layer: str, out: Path,
         checks_env = next((job.env for job in jobs if job.name != UNIT and job.env), None)
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
+        pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name])
         try:
             pool.all(jobs, workers(), done)
         finally:
@@ -1121,7 +1150,8 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
                 return  # an entry gone since its lookup: save nothing this run
         elif name in pool.started and name not in cache.NEVER:
             found[name] = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
-                                         set(basis_now), declared_outputs(layout, layer, name))
+                                         set(basis_now), declared_outputs(layout, layer, name),
+                                         pool.ended.get(name))
             if isinstance(found[name], cache.Manifest):
                 written[name] = found[name].outputs
     after = {job.name: set(job.after) for job in jobs}
@@ -1141,9 +1171,15 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
         if isinstance(manifest, str):
             row['stored'] = manifest
             continue
+        inputs = pool.samples.get(name)
+        why = cache.blocked(envs[name])
+        if why is not None or inputs is None:
+            row['stored'] = why or ('the declared inputs or programs moved while the check '
+                                    'ran, or could not be read')
+            continue
         try:
             cache.store(store, name, row['command'], manifest, receipt['fingerprint'],
-                        envs[name], root, hashes, out.name, *logs(out, name))
+                        envs[name], root, hashes, out.name, *logs(out, name), inputs=inputs)
             row['stored'] = True
         except (OSError, subprocess.CalledProcessError) as error:
             cache.drop(store, name)

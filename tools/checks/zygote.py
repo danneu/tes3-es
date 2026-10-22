@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 from dataclasses import dataclass
+import importlib.util
 import io
 import json
 import os
@@ -198,9 +199,18 @@ def exit_code(value: Any) -> int:
 
 
 def run_module(module: str, argv: list[str]) -> int:
-    """Run a module as `python3 -m module argv...` would, in this process."""
+    """Run a module as `python3 -m module argv...` would, in this process.
+    The module's source counts as read: `runpy` puts the old `__main__`
+    back when it ends, so `sys.modules` no longer shows it."""
     sys.argv = [module, *argv]
     try:
+        spec = importlib.util.find_spec(module)
+        if trace.RECORDER is not None:
+            origin = spec.origin if spec is not None else None
+            if origin is None or not os.path.isfile(origin):
+                trace.RECORDER.problems.append(f'no source for {module}')
+            else:
+                trace.RECORDER.mark('reads', origin)
         runpy.run_module(module, run_name='__main__', alter_sys=True)
         return 0
     except SystemExit as stop:

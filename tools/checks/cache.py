@@ -1,12 +1,17 @@
 """Reuse a check's last passing result while everything it read is unchanged.
 
 The invariant: a receipt row marked `reused_from` means that every file the
-check read, every directory it listed, every path it probed, every
-environment variable it or the runner names, the inputs declared below for
-the programs a trace cannot see, and the runner's outside fingerprint are
-byte-identical to an earlier run in which the check executed and passed.
-That run's logs are copied into the new receipt and its metrics recomputed
-from them, and the files it wrote must still hold what it wrote.
+check read (the source of every module it imported, its own entry module
+included), every directory it listed (the import system's included), every
+path it probed, every environment variable it or the runner names, the
+inputs declared below for the programs a trace cannot see (sampled while
+the check ran), the programs its commands may start (`programs`), and the
+runner's outside fingerprint are byte-identical to an earlier run in which
+the check executed and passed. A listing or probe tells a symbolic link
+from what it points to. That run's logs are copied into the new receipt
+and its metrics recomputed from them, and the files it wrote must still
+hold what it wrote. With a shell startup file set (`STARTUP`), nothing is
+reused.
 
 What a check read comes from `tools/checks/trace.py`, recorded while the
 check really runs, never from a hand-kept list. A trace that cannot vouch
@@ -30,10 +35,12 @@ import subprocess
 import threading
 from typing import Any, Callable, TypeAlias
 
+from tools.checks import trace
+
 JsonObject: TypeAlias = dict[str, Any]
 
 # The entry format; a new one misses every old entry.
-VERSION = 1
+VERSION = 2
 # Set to 1, the runner reuses nothing (`--fresh` does the same).
 NO_REUSE = 'TES3ES_NO_REUSE'
 TRACE = 'TES3ES_TRACE'
@@ -55,11 +62,58 @@ SPAWNS: dict[str, frozenset[str]] = {
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.
 ENV_NAMES: tuple[str, ...] = ('MW_DATA', 'OPENMW_DATA', 'DICPATH', 'DICTIONARY', 'WORDLIST',
-                              'PATH', 'HOME', 'LANG', 'LANGUAGE', 'TZ')
-ENV_PREFIXES: tuple[str, ...] = ('LC_', 'PYTHON', 'TES3ES_')
+                              'PATH', 'HOME', 'LANG', 'LANGUAGE', 'TZ', 'SHELLOPTS', 'IFS',
+                              'CDPATH', 'GLOBIGNORE', 'POSIXLY_CORRECT')
+ENV_PREFIXES: tuple[str, ...] = ('LC_', 'PYTHON', 'TES3ES_', 'BASH', 'JUST')
+# Variables that make a shell run a file before any command: a recipe's
+# bash would read it out of every trace's sight, so nothing is reused.
+STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
+# The programs a check's commands may start out of every trace's sight: the
+# recipes' shell and the programs the recipes and SPAWNS name
+# (tests/test_check_cache.py pins the recipes' against this). A program in
+# the nix store is its path; any other is keyed on its content.
+PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
+                             'mkdir', 'dirname', 'paste')
+STORE = '/nix/store/'
 ENV_SKIP: frozenset[str] = frozenset({TRACE, NO_REUSE})
 # Repository files every key holds: `just` and bash read the justfile.
 ALWAYS: tuple[str, ...] = ('justfile',)
+
+
+def blocked(env: dict[str, str]) -> str | None:
+    """Why nothing may be reused under this environment, or None."""
+    for name in STARTUP:
+        if env.get(name):
+            return f'{name} is set: a shell startup file is out of sight'
+    return None
+
+
+def programs(env: dict[str, str]) -> dict[str, str | None]:
+    """Each program in `PROGRAMS` as the job's PATH finds it: a store path,
+    or the content digest of a file outside the store."""
+    found: dict[str, str | None] = {}
+    for name in PROGRAMS:
+        where = shutil.which(name, path=env.get('PATH'))
+        if where is None:
+            found[name] = None
+            continue
+        real = os.path.realpath(where)
+        if real.startswith(STORE):
+            found[name] = real
+            continue
+        try:
+            with open(real, 'rb') as handle:
+                found[name] = f'{real} sha256:' + hashlib.file_digest(handle, 'sha256').hexdigest()
+        except OSError:
+            found[name] = f'{real} unreadable'
+    return found
+
+
+def sampled(name: str, root: Path, env: dict[str, str]) -> JsonObject:
+    """The parts of a key no trace records, sampled when the check starts
+    and again when it ends (`runner.py#Pool.run`): the declared inputs of
+    its programs and the programs themselves."""
+    return {'declared': declared(name, root, env), 'programs': programs(env)}
 
 
 def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
@@ -127,24 +181,36 @@ class Hashes:
         return self.remembered('listing', path, self._listing)
 
     def _listing(self, path: str) -> str | None:
+        """Each entry's name and kind, a symbolic link with its target
+        (`rglob` and `os.walk` do not follow one; a reader of a path does)."""
+        def entry(found: os.DirEntry[str]) -> str:
+            if found.is_symlink():
+                return f'{found.name}@{os.readlink(found.path)}'
+            return found.name + ('/' if found.is_dir(follow_symlinks=False) else '')
         try:
             with os.scandir(self.full(path)) as entries:
-                names = sorted(f"{e.name}{'/' if e.is_dir() else ''}" for e in entries)
+                names = sorted(entry(e) for e in entries)
         except OSError:
             return None
         return hashlib.sha256('\0'.join(names).encode('utf-8', 'surrogateescape')).hexdigest()
 
     def kind(self, path: str) -> str | None:
-        """'dir', 'file', 'other' or None for a path that is not there."""
+        """'dir', 'file', 'other' or None for a path that is not there; a
+        symbolic link is 'link:<target>:' and the kind it leads to."""
         return self.remembered('kind', path, self._kind)
 
     def _kind(self, path: str) -> str | None:
         full = self.full(path)
         try:
+            link = f'link:{os.readlink(full)}:' if os.path.islink(full) else ''
+        except OSError:
+            link = 'link:?:'
+        try:
             mode = os.stat(full).st_mode
         except OSError:
-            return 'other' if os.path.lexists(full) else None
-        return 'dir' if stat.S_ISDIR(mode) else 'file' if stat.S_ISREG(mode) else 'other'
+            return link + 'missing' if link else None
+        return link + ('dir' if stat.S_ISDIR(mode) else 'file' if stat.S_ISREG(mode)
+                       else 'other')
 
 
 def declared(name: str, root: Path, env: dict[str, str]) -> dict[str, Any]:
@@ -199,14 +265,17 @@ def relative(root: Path, path: str) -> str:
 
 
 def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: set[str],
-             written: set[str]) -> Manifest | str:
+             written: set[str], ended_ns: int | None = None) -> Manifest | str:
     """The job's manifest from its trace folder, or why it cannot vouch.
 
     `started_ns` is when the job started (time.time_ns). `repository` holds
     the files the runner's basis compares before and after the run (a
     change to one fails the run); any other input changed since the job
     started cannot vouch. `written` are files the job writes out of its
-    traces' sight (absolute paths): outputs, never inputs."""
+    traces' sight (absolute paths): outputs, never inputs. A probed path
+    must still look as the check first saw it (`trace.py#probe_now`): the
+    key measures its kind at the end of the run. Likewise an output must not
+    have changed after the job ended (`ended_ns`, time.time_ns)."""
     starts = {p.stem for p in folder.glob('*.start')}
     records: list[JsonObject] = []
     for path in folder.glob('*.json'):
@@ -221,6 +290,7 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         children[record['ppid']] = children.get(record['ppid'], 0) + 1
     reads: dict[str, int] = {}
     writes: dict[str, int] = {}
+    observed: dict[str, str] = {}
     result = Manifest()
     traces = str(folder.parent) + os.sep  # the run's own trace files are no output
     for record in records:
@@ -241,6 +311,8 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
                     merged[path] = min(stamp, merged.get(path, stamp))
         result.dirs.update(record['listed'])
         result.probes.update(record['probed'])
+        for path, how in record['probed'].items():
+            observed.setdefault(path, how)
         result.env.update(record['env'])
         result.files.update(record['modules'])
     for path, stamp in reads.items():
@@ -250,6 +322,12 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
             continue  # it read what it wrote itself
         result.files.add(path)
     result.outputs = {p for p in set(writes) | written if os.path.isfile(p)}
+    for path in sorted(result.outputs):
+        try:
+            if ended_ns is not None and os.stat(path).st_mtime_ns > ended_ns:
+                return f'{relative(root, path)} changed after the check ended'
+        except OSError:
+            pass
     result.files -= result.outputs | written
     for path in result.files:
         if relative(root, path) in repository:
@@ -266,15 +344,18 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         except OSError:
             pass
     result.probes -= result.files | result.outputs | result.dirs | set(writes)
+    for probe in sorted(result.probes):
+        if trace.probe_now(probe, observed[probe]) != observed[probe]:
+            return f'{relative(root, probe)} changed after the check probed it'
     return result
 
 
 def key_parts(name: str, command: list[str], fingerprint: JsonObject, env: dict[str, str],
-              names: set[str], root: Path) -> JsonObject:
-    """The parts of a key that come from the run, not from the trace."""
+              names: set[str], inputs: JsonObject) -> JsonObject:
+    """The parts of a key that come from the run, not from the trace;
+    `inputs` is what `sampled` gave while the check ran."""
     return {'version': VERSION, 'check': name, 'command': command,
-            'fingerprint': fingerprint, 'env': environment(env, names),
-            'declared': declared(name, root, env)}
+            'fingerprint': fingerprint, 'env': environment(env, names), **inputs}
 
 
 def entry_path(cache: Path, name: str) -> Path:
@@ -287,9 +368,10 @@ def logs(cache: Path, name: str) -> tuple[Path, Path]:
 
 def store(cache: Path, name: str, command: list[str], found: Manifest, fingerprint: JsonObject,
           env: dict[str, str], root: Path, hashes: Hashes, receipt: str,
-          stdout: Path, stderr: Path) -> None:
-    """Save one executed, passing check's entry and its logs."""
-    entry = key_parts(name, command, fingerprint, env, found.env, root)
+          stdout: Path, stderr: Path, inputs: JsonObject) -> None:
+    """Save one executed, passing check's entry and its logs; `inputs` is
+    what `sampled` gave while it ran."""
+    entry = key_parts(name, command, fingerprint, env, found.env, inputs)
     rel = sorted({relative(root, p) for p in found.files} | set(ALWAYS))
     entry['files'] = {p: hashes.file(p) for p in rel}
     entry['dirs'] = {p: hashes.listing(p) for p in sorted(relative(root, d) for d in found.dirs)}
@@ -316,6 +398,9 @@ def lookup(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
     entry, or a declared input that cannot be read, is a miss."""
     if name in NEVER:
         return None, 'never reused'
+    why = blocked(env)
+    if why is not None:
+        return None, why
     try:
         entry = json.loads(entry_path(cache, name).read_text())
     except (OSError, ValueError):
@@ -346,8 +431,12 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
         for path, value in entry.get(part, {}).items():
             if measure(path) != value:
                 return None, f'{part[:-1]} changed: {path}'
-    if entry.get('declared') != declared(name, root, env):
+    now = sampled(name, root, env)
+    if entry.get('declared') != now['declared']:
         return None, 'declared inputs changed'
+    for program, value in now['programs'].items():
+        if entry.get('programs', {}).get(program) != value:
+            return None, f'program changed: {program}'
     out, err = logs(cache, name)
     if (hashes.file(str(out)) != entry['logs']['stdout']
             or hashes.file(str(err)) != entry['logs']['stderr']):

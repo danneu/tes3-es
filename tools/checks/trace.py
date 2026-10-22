@@ -14,10 +14,14 @@ and `glob.glob`), every rename and removal, and every program started.
 There is no audit event for `stat`, so `install` wraps `os.stat` and
 `os.lstat`, which pathlib and `os.path` call: a path a check only probed
 ("is there a keep file?") is recorded with whether it existed. Python's
-own imports are left out (their opens and listings come from frozen
-importlib); the modules a process imported from the repository are
-recorded at exit instead, from `sys.modules`. Environment reads through
-`os.environ` are recorded by name.
+own imports count like any other read: the source each import opens and
+each directory the import system lists, so a module a check imported is
+in its key even when it left `sys.modules` (as `runpy` restores
+`__main__`), and a new module or package that would shadow one changes a
+listing. The modules in `sys.modules` at exit are recorded too.
+The directories the import system searched before the hook went in
+are taken from `sys.path_importer_cache` at exit (`Recorder.searched`).
+Environment reads through `os.environ` are recorded by name.
 
 Anything it cannot place is a problem, and a trace with a problem gives no
 cache entry: a listing by file descriptor, `os.system`, a fork, a network
@@ -29,6 +33,7 @@ from __future__ import annotations
 import atexit
 import json
 import os
+import stat
 import sys
 import time
 from typing import Any
@@ -51,6 +56,32 @@ READ_MODES = frozenset({'r', 'rb', 'rt', 'br', 'tr'})
 # Events that stop a trace from vouching for a run.
 UNPLACEABLE = frozenset({'os.system', 'os.fork', 'os.forkpty', 'socket.connect',
                          'socket.getaddrinfo', 'socket.bind', 'os.spawn'})
+
+
+def seen(mode: int | None, follows: bool) -> str:
+    """What a probe saw: `stat:` or `lstat:` (whether it followed a
+    symbolic link), then 'dir', 'file', 'link', 'other' or 'missing'."""
+    if mode is None:
+        kind = 'missing'
+    elif stat.S_ISDIR(mode):
+        kind = 'dir'
+    elif stat.S_ISREG(mode):
+        kind = 'file'
+    elif stat.S_ISLNK(mode):
+        kind = 'link'
+    else:
+        kind = 'other'
+    return ('stat:' if follows else 'lstat:') + kind
+
+
+def probe_now(path: str, how: str) -> str:
+    """What the probe `how` (a `seen` value) would see at `path` now."""
+    follows = how.startswith('stat:')
+    try:
+        mode = (os.stat if follows else os.lstat)(path).st_mode
+    except OSError:
+        return seen(None, follows)
+    return seen(mode, follows)
 
 
 def ignored(path: str) -> bool:
@@ -78,9 +109,10 @@ class Recorder:
     def mark(self, kind: str, path: Any) -> None:
         self.events.append((kind, path, time.monotonic_ns()))
 
-    def tables(self) -> dict[str, dict[str, int]]:
-        """Each kind's absolute paths, with the time each was first seen."""
-        found: dict[str, dict[str, int]] = {k: {} for k in KINDS}
+    def tables(self) -> dict[str, dict[str, Any]]:
+        """Each kind's absolute paths, with the time each was first seen
+        (for a probe, what it first saw)."""
+        found: dict[str, dict[str, Any]] = {k: {} for k in KINDS}
         cwd = self.cwd
         for kind, path, stamp in self.events:
             try:
@@ -95,16 +127,6 @@ class Recorder:
                 found[kind].setdefault(full, stamp)
         return found
 
-    def from_importlib(self) -> bool:
-        frame = sys._getframe(2)
-        for _ in range(6):
-            if frame is None:
-                return False
-            if frame.f_code.co_filename.startswith('<frozen importlib'):
-                return True
-            frame = frame.f_back
-        return False
-
     def hook(self, event: str, args: tuple[Any, ...]) -> None:
         if self.busy:
             return
@@ -113,10 +135,6 @@ class Recorder:
             # An int is a descriptor already opened (and recorded) by path.
             if path is None or isinstance(path, int):
                 return
-            # Python's imports open sources and byte code; the modules a
-            # process imported are recorded at exit instead.
-            if isinstance(path, str) and path.endswith(('.py', '.pyc')) and self.from_importlib():
-                return
             if mode.__class__ is str:
                 writing = mode not in READ_MODES and any(c in mode for c in 'wax+')
             else:
@@ -124,8 +142,6 @@ class Recorder:
             self.events.append(('writes' if writing else 'reads', path, time.monotonic_ns()))
         elif event in ('os.scandir', 'os.listdir'):
             path = args[0] if args else '.'
-            if self.from_importlib():
-                return
             if isinstance(path, int):
                 self.problems.append(f'{event} of a descriptor')
             else:
@@ -149,17 +165,28 @@ class Recorder:
             self.problems.append(f'event {event}')
 
     def wrap_stat(self) -> None:
+        """Record each path a process probes with what it saw (`seen`), so
+        the cache can tell whether it changed before the end of the run."""
         recorder = self
         for name in ('stat', 'lstat'):
             original = getattr(os, name)
+            follows = name == 'stat'
 
-            def probe(path: Any, *args: Any, _original: Any = original,
+            def probe(path: Any, *args: Any, _original: Any = original, _follows: bool = follows,
                       **kwargs: Any) -> os.stat_result:
-                if path.__class__ is not int and not recorder.busy:
-                    if kwargs.get('dir_fd') is not None:
-                        recorder.problems.append('stat relative to a descriptor')
-                    recorder.events.append(('probed', path, 0))
-                return _original(path, *args, **kwargs)
+                if path.__class__ is int or recorder.busy:
+                    return _original(path, *args, **kwargs)
+                if kwargs.get('dir_fd') is not None:
+                    recorder.problems.append('stat relative to a descriptor')
+                if not kwargs.get('follow_symlinks', True):
+                    _follows = False
+                try:
+                    found = _original(path, *args, **kwargs)
+                except OSError:
+                    recorder.events.append(('probed', path, seen(None, _follows)))
+                    raise
+                recorder.events.append(('probed', path, seen(found.st_mode, _follows)))
+                return found
             setattr(os, name, probe)
 
     def wrap_environ(self) -> None:
@@ -180,7 +207,16 @@ class Recorder:
                 found.append(os.path.normpath(os.path.join(os.getcwd(), name)))
         return sorted(set(found))
 
+    def searched(self) -> None:
+        """Mark every directory the import system searched as listed, those
+        it listed before `install` included: a new module or package in
+        one could shadow a module the process imported."""
+        for path, finder in list(sys.path_importer_cache.items()):
+            if finder is not None and isinstance(path, str) and os.path.isdir(path):
+                self.mark('listed', path)
+
     def record(self) -> dict[str, Any]:
+        self.searched()
         return {'pid': self.pid, 'ppid': os.getppid(), 'argv': sys.argv,
                 'cwd': self.cwd, **self.tables(),
                 'spawned': self.spawned, 'env': sorted(self.env),
