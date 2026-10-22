@@ -4035,3 +4035,69 @@ that come from words of older rows, not the new nouns. Timing, best of 5 in
 process on the real tree: the hit rules over 34331 texts 1.683 s against
 1.647 s without the nouns. The `player-sex-scan` ratchet row rises to the
 new count.
+
+## 421. A copy of a copy shares the rows at the end of its chain; the scan's speaker-sex pair is an aligned copy; `finish` always reports its unsplit list (2026-10-21, extends 276, 345 and 389)
+
+Context: the last holds of the player-sex split are six lines the scan
+marked as halves of a speaker-sex pair (DECISIONS 274), held for a ruling
+the brief said they needed. DECISIONS 390(3) already splits such pairs
+into a chain of four (Mm, MmF, Fm, FmF). A trial split of the six in a
+throwaway copy showed three tool gaps. (1) `linkmap check` failed on
+4177538260429124847F, the female speaker's female twin in "mi oficio"
+("undeclared forastero 'forastera'", "not-carried outlander"):
+`tools/links/linkmap.py#sibling_of` followed the copy chain one step, to
+4177538260429124847, which is itself a copy and holds no rows; the rows
+sit on 15382100702495829733. `tools/links/topic_collisions.py` did the
+same, and so did the views `linkmap.py#check_rewrites` judges for a
+batch, which left FmF out when a batch rewrote Mm. (2) The scan's
+`speaker_sex` column tested place and filters only
+(`align.speaker_sex_copy_of`). Four of the six lines
+(5856306951826118985, 774318286171811680, 76282863150919762,
+2509716915230410303) only sit next to a line that differs by speaker sex
+and has its own English; they are no copy, and aligned.tsv matches them
+by `id`. Only the "mi oficio" pair is a real copy. (3) `just run finish`
+wrote `tmp/runs/<name>.unsplit.txt` only when an item said "unsplit:",
+and printed nothing otherwise, so a list an earlier finish wrote stood,
+and a clean run looked the same as a run that never checked.
+
+Decision: (1) `topic_collisions.py#copy_owners` maps each line aligned as
+a copy to the id whose rows it shares: it follows `align.sex_copy_of`
+while every line on the way is aligned as a copy, and stops at the first
+that is not. linkmap (`owners_of`, `sibling_of`, `Spoken`,
+`check_rewrites`) and topic-collisions read that map. (2)
+`player_sex_scan.py#speaker_sex_pair` counts a line as a pair only when
+it, or the line after it, is aligned as `sex-copy` and copies its
+neighbour by place and filters. (3) `finish` always writes the unsplit
+list, empty when no item says "unsplit:", and prints
+"unsplit: N pairs to undo" and one "finish:" line: the dry-runs passed
+and blocked, the unknown words (or "spelling unchecked") and the unsplit
+count, zeros included. (4) The brief's step 2 splits a speaker-sex pair
+under DECISIONS 390(3) instead of holding it, and says a six-filter line
+is reworded under 390(4). (5) `tools/tree/align.py#copy_source`, which
+finds the English a Spanish-only copy translates, has the same gap as
+(2) and lands with the records (STATUS A377): splitting Zainab's
+10508252262594319629, which follows 774318286171811680 with the same
+filters and the other speaker sex, aligned its twin to the neighbour's
+English ("Ho, look! An outlander."), and linkmap failed it (four
+not-carried, two unnoted). The walk now stops at a line with English of
+its own; on the whole tree only that twin's row changes.
+
+Rejected: (1) Making `Line.copy_of` the end of the chain at scan time:
+the walk must check at each step that aligned.tsv agrees the line is a
+copy, which the scanner does not know. (2) Matching the scan's pair on
+`align.COPY_MATCHES`: it holds `player-sex-copy` too, so a female twin
+would count as a speaker-sex pair. (3) Printing "0 unsplit" in the draft
+run-log row: every run uses that row, and only the player-sex pass has
+unsplit items.
+
+Consequences: with the "mi oficio" pair and Zainab's line split,
+linkmap is clean, and topic-collisions lists no hit on the "mi oficio"
+chain. The scan reports
+"speaker-sex pair 2" instead of 6 on the same 14 lines. Timing, best of
+5 in process on the real tree: `copy_owners` over 23186 lines and 2638
+copies takes 2.5 ms; the scan's `read_aligned`, which now also keeps
+the `sex-copy` keys, takes 0.22 to 0.34 s against 0.30 s before, within
+the noise; `just align core`, old and fixed `copy_source` run in turn,
+best of 3: 15.9 s and 15.2 s, the same 47616 fields. Whole-command times on the loaded machine moved with the
+load (scan 3.5 s before, 4.9 s after; linkmap 3.5 s and 3.9 s;
+topic-collisions 4.6 s and 4.4 s), not with the change.
