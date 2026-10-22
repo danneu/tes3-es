@@ -162,6 +162,117 @@ class MainTest(unittest.TestCase):
         self.assertIn('player-sex-scan: stale player-sex-reviewed:7', out)
 
 
+def item(iid: str, topic: str, text: str, plugin: str = PLUGIN) -> Record:
+    """A slice line as `--unreviewed-out` writes it (the fields import reads)."""
+    return {'plugin': plugin, 'id': iid, 'type': 'Greeting', 'topic': topic,
+            'spanish': text, 'choices': [], 'hash': review.review_hash(text, [])}
+
+
+def twin(iid: str, topic: str = 'Greeting 1', **over: str) -> Record:
+    entry = {'id': iid, 'topic': topic, 'words': 'amigo', 'shape': 'Address noun',
+             'why': 'Said\tto the\nplayer.'}
+    entry.update(over)
+    return entry
+
+
+class MergeTest(unittest.TestCase):
+    """`import`: a sweep's slices and twins merged into the table."""
+
+    def test_every_slice_line_becomes_a_row_twin_if_listed(self) -> None:
+        rows, counts = review.merge([], [item('1', 'Greeting 1', 'Hola, amigo.'),
+                                         item('2', 'Greeting 1', 'Hola.')],
+                                    [twin('1', shape='choice label, vocative')], 'sweep2')
+        got = {r.id: (r.verdict, r.source, r.words, r.shape, r.note) for r in rows}
+        self.assertEqual(got, {'1': ('twin', 'sweep2', 'amigo', review.CHOICE_SHAPE,
+                                     'Said to the player.'),
+                               '2': ('none', 'sweep2', '', '', '')})
+        self.assertEqual(rows[0].hash, review.review_hash('Hola, amigo.', []))
+        self.assertEqual((counts['twin'], counts['none'], counts['added']), (1, 1, 2))
+
+    def test_a_line_s_old_row_is_replaced_and_the_others_stay(self) -> None:
+        old = [row('1', 'Greeting 1', review.NONE, 'Hola.'),
+               row('3', 'Greeting 1', review.TWIN, 'Hola, amigo.'),
+               # Topic renamed since: one row for the id, so it is the line's.
+               row('4', 'Old Topic', review.NONE, 'Buenas.'),
+               # The id in two topics: the topic decides.
+               row('7', 'Greeting 1', review.NONE, 'Hola.'),
+               row('7', 'Greeting 2', review.NONE, 'Hola.')]
+        rows, counts = review.merge(old, [item('1', 'Greeting 1', 'Hola, amiga.'),
+                                          item('4', 'Greeting 1', 'Buenas.'),
+                                          item('7', 'Greeting 2', 'Hola, tonto.')],
+                                    [], 'sweep2', note='A note.')
+        got = sorted((r.id, r.topic, r.source, r.note) for r in rows)
+        self.assertEqual(got, [('1', 'Greeting 1', 'sweep2', 'A note.'),
+                               ('3', 'Greeting 1', 'audit', 'Said to the player.'),
+                               ('4', 'Greeting 1', 'sweep2', 'A note.'),
+                               ('7', 'Greeting 1', 'audit', ''),
+                               ('7', 'Greeting 2', 'sweep2', 'A note.')])
+        self.assertEqual(counts['replaced'], 3)
+
+    def test_a_bad_twins_entry_is_refused(self) -> None:
+        slices = [item('1', 'Greeting 1', 'Hola.'), item('1', 'Greeting 1', 'Hola.', 'Q (es)')]
+        cases = {'is not in the slices': [twin('9')],
+                 'two plugins': [twin('1')],
+                 'listed twice': [twin('1', plugin=PLUGIN), twin('1', plugin=PLUGIN)],
+                 'no words': [twin('1', plugin=PLUGIN, words=' ')]}
+        for message, twins in cases.items():
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                review.merge([], slices, twins, 'sweep2')
+
+    def test_a_line_in_two_slices_with_two_hashes_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            paths = []
+            for n, text in enumerate(('Hola.', 'Hola, amigo.')):
+                path = Path(folder) / f's{n}.jsonl'
+                path.write_text(json.dumps(item('1', 'Greeting 1', text)) + '\n',
+                                encoding='utf-8')
+                paths.append(str(path))
+            self.assertEqual(len(review.read_slices([paths[0], paths[0]])), 1)
+            with self.assertRaisesRegex(ValueError, 'another hash'):
+                review.read_slices(paths)
+
+
+class ImportMainTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        tree = build(self.root, Declared('core', masters=['P.esm'],
+                                         plugins=[(PLUGIN, 'P.esm')]))
+        context = layout.override(tree)
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+        self.table = tree.place('core', 'player-sex-reviewed')
+        review.write(str(self.table), [row('5', 'Greeting 1', review.NONE, 'Buenas.')])
+        write(self.root / 'sweep' / 'slice-001.jsonl',
+              ''.join(json.dumps(i) + '\n' for i in (item('1', 'Greeting 1', 'Hola, amigo.'),
+                                                       item('2', 'Greeting 1', 'Hola.'))))
+
+    def run_main(self, twins: list[Record]) -> tuple[int, str, str]:
+        write(self.root / 'twins.json', json.dumps(twins))
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = review.main(['import', '--slices', str(self.root / 'sweep' / '*.jsonl'),
+                                '--twins', str(self.root / 'twins.json'),
+                                '--source', 'sweep2', '--layer', 'core'])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_the_import_writes_a_table_read_accepts(self) -> None:
+        code, out, _ = self.run_main([twin('1')])
+        self.assertEqual(code, 0)
+        self.assertIn('2 lines from 1 slices: 1 twin, 1 none; 0 replace a row, 2 are new; '
+                      '3 rows', out)
+        got = [(r.id, r.verdict) for r in review.read(str(self.table)).rows]
+        self.assertEqual(got, [('1', 'twin'), ('2', 'none'), ('5', 'none')])
+
+    def test_a_refused_import_writes_nothing(self) -> None:
+        before = self.table.read_text(encoding='utf-8')
+        code, _, err = self.run_main([twin('9')])
+        self.assertEqual(code, 1)
+        self.assertIn('twin 9 (Greeting 1) is not in the slices', err)
+        self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+
+
 class AuditDraftTest(unittest.TestCase):
     def test_a_piece_is_made_feminine_word_by_word(self) -> None:
         cases = {'el adalid del que habla': 'la adalid de la que habla',

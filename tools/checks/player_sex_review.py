@@ -15,7 +15,8 @@ whether it genders the player and so needs a female twin:
     verdict  twin (it genders the player; split it) or none (it does not)
     source   who judged it: audit, critic, grep (the A380 sweep and its
              checks), scan (a line the scan's rules flagged, read by a run),
-             keep (a player-sex-keep ruling)
+             keep (a player-sex-keep ruling), editor (a ruling), or the
+             name a later sweep gives `import`
     words    twin rows: the words that change for a female player
     shape    twin rows: what kind of reference it is ("address noun",
              "third person", "copula+adj")
@@ -30,13 +31,25 @@ writes those lines in the sweep's input format (`sweep_item`). A row that
 names no live line of the layer is stale and fails the scan; a row whose
 line has been split stays, harmless. A line already split needs no row:
 the pair table's male hash already guards it.
+
+`import` records a sweep's verdicts: every line of its slices (the
+`--unreviewed-out` format, hash included) becomes a row, `twin` if the
+twins file lists it and `none` otherwise, replacing the row the line
+already had:
+
+    python3 -m tools.checks.player_sex_review import --slices '<glob>' \
+        --twins <twins.json> --source <name> [--note <text>] [--layer <id>]
 """
 
 from __future__ import annotations
 
+import argparse
+import glob
+import json
 import os
 import re
-from collections import defaultdict
+import sys
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -224,3 +237,156 @@ def sweep_item(plugin: str, rec: Record, topic: str, kind: str, english: str,
         'notes': notes,
         'hash': review_hash(text, labels),
     }
+
+
+# --- importing a sweep's verdicts -----------------------------------------------
+
+def one_line(text: str) -> str:
+    """A field the table can hold: no tab, no line break."""
+    return re.sub(r'\s+', ' ', text or '').strip()
+
+
+def shape_bucket(shape: str) -> str:
+    """A reader's free shape as one of the table's shapes; a Choice label
+    becomes CHOICE_SHAPE, which the scan routes to the labels (the A380
+    seed, docs/evidence/A380/20261022-reviewed-seed/seed.py, bucketed so)."""
+    s = shape.lower()
+    for key, name in (('choice', CHOICE_SHAPE), ('plural', 'plural incl. player'),
+                      ('pair', 'plural incl. player'), ('tú y yo', 'plural incl. player'),
+                      ('relative', 'relative'), ('bless', 'blessing'),
+                      ('%pcrace', 'pcrace'), ('third person', 'third person'),
+                      ('title', 'title'), ('address', 'address'),
+                      ('comparison', 'comparison or group'), ('como', 'comparison or group'),
+                      ('uno de', 'comparison or group'), ('partitive', 'comparison or group'),
+                      ('membership', 'comparison or group'), ('solo', 'solo'),
+                      ('participle', 'participle'), ('adj', 'predicate adj'),
+                      ('noun', 'predicate noun'), ('predicat', 'predicate noun')):
+        if key in s:
+            return name
+    return 'other'
+
+
+def order_key(row: Row) -> tuple[str, str, str, int, str]:
+    """The table's order: plugin, type, topic, then the id as a number."""
+    return (row.plugin, row.type, row.topic.lower(), int(row.id) if row.id.isdigit() else 0,
+            row.id)
+
+
+def read_slices(paths: list[str]) -> list[dict[str, Any]]:
+    """The slice lines, each once; a line in two slices must carry one hash."""
+    out: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for path in paths:
+        with open(path, encoding='utf-8') as stream:
+            for number, raw in enumerate(stream, 1):
+                if not raw.strip():
+                    continue
+                item = json.loads(raw)
+                for name in ('plugin', 'id', 'topic', 'type', 'hash'):
+                    if not str(item.get(name) or ''):
+                        raise ValueError(f"{path}:{number}: no {name}")
+                key = (item['plugin'].lower(), item['id'].lower(), item['topic'].lower())
+                if key in out and out[key]['hash'] != item['hash']:
+                    raise ValueError(f"{path}:{number}: {item['id']} ({item['topic']}) is in "
+                                     "another slice with another hash")
+                out[key] = item
+    return list(out.values())
+
+
+def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, Any]],
+          source: str, note: str = '') -> tuple[list[Row], Counter[str]]:
+    """The table with a row per slice line: `twin` with the twins entry's
+    words, shape and why where one names the line, `none` (with `note`)
+    otherwise. A line's old row goes, matched as `Reviewed.find` matches:
+    by plugin and id, and by topic only where the table or the slices hold
+    the id twice. A twins entry that names no slice line, or two, or that
+    lacks words, shape or why, is an error and nothing is merged."""
+    by_line: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for item in slices:
+        by_line[(item['plugin'].lower(), item['id'].lower(), item['topic'].lower())] = item
+    chosen: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for entry in twins:
+        iid, topic = str(entry.get('id') or ''), str(entry.get('topic') or '')
+        plugin = str(entry.get('plugin') or '')
+        for name in ('words', 'shape', 'why'):
+            if not one_line(str(entry.get(name) or '')):
+                raise ValueError(f"twin {iid} ({topic}): no {name}")
+        found = [k for k in by_line if k[1] == iid.lower() and k[2] == topic.lower()
+                 and (not plugin or k[0] == plugin.lower())]
+        if not found:
+            raise ValueError(f"twin {iid} ({topic}) is not in the slices")
+        if len(found) > 1:
+            raise ValueError(f"twin {iid} ({topic}) names a line in two plugins; give its plugin")
+        if found[0] in chosen:
+            raise ValueError(f"twin {iid} ({topic}) is listed twice")
+        chosen[found[0]] = entry
+    if not source:
+        raise ValueError("no source")
+
+    table: dict[tuple[str, str], list[Row]] = defaultdict(list)
+    for old in rows:
+        table[(old.plugin.lower(), old.id.lower())].append(old)
+    slice_ids = Counter((k[0], k[1]) for k in by_line)
+    replaced: set[int] = set()
+    counts: Counter[str] = Counter()
+    for key in by_line:
+        pid = (key[0], key[1])
+        olds = table.get(pid, [])
+        if len(olds) > 1 or slice_ids[pid] > 1:
+            olds = [r for r in olds if r.topic.lower() == key[2]]
+        replaced.update(id(r) for r in olds)
+        counts['replaced' if olds else 'added'] += 1
+    kept = [r for r in rows if id(r) not in replaced]
+    new: list[Row] = []
+    for key, item in by_line.items():
+        entry = chosen.get(key)
+        if entry is not None:
+            new.append(Row(item['plugin'], item['id'], item['topic'], item['type'], item['hash'],
+                           TWIN, source, one_line(str(entry['words'])),
+                           shape_bucket(str(entry['shape'])), one_line(str(entry['why']))))
+        else:
+            new.append(Row(item['plugin'], item['id'], item['topic'], item['type'], item['hash'],
+                           NONE, source, '', '', one_line(note)))
+        counts[new[-1].verdict] += 1
+    return sorted(kept + new, key=order_key), counts
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    commands = parser.add_subparsers(dest='command', required=True)
+    imp = commands.add_parser('import', help="record a sweep's verdicts in the table")
+    imp.add_argument('--slices', required=True,
+                     help="a glob of the sweep's JSONL slices (`player_sex_scan "
+                          "--unreviewed-out` format)")
+    imp.add_argument('--twins', required=True,
+                     help='a JSON list of {id, plugin?, topic, words, shape, why}, the '
+                          'lines confirmed to need a twin')
+    imp.add_argument('--source', required=True, help="the rows' source, the sweep's name")
+    imp.add_argument('--note', default='', help="the none rows' note")
+    imp.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    args = parser.parse_args(argv)
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    paths = sorted(glob.glob(args.slices))
+    try:
+        if not paths:
+            raise ValueError(f"no slice matches {args.slices}")
+        slices = read_slices(paths)
+        with open(args.twins, encoding='utf-8') as stream:
+            twins = json.load(stream)
+        if not isinstance(twins, list):
+            raise ValueError(f"{args.twins}: not a JSON list")
+        path = str(layout.place(layer, 'player-sex-reviewed'))
+        rows, counts = merge(read(path).rows, slices, twins, args.source, args.note)
+    except ValueError as error:
+        print(f"player-sex-review: {error}", file=sys.stderr)
+        return 1
+    write(path, rows)
+    print(f"player-sex-review: {len(slices)} lines from {len(paths)} slices: "
+          f"{counts[TWIN]} twin, {counts[NONE]} none; {counts['replaced']} replace a row, "
+          f"{counts['added']} are new; {len(rows)} rows -> {path}")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
