@@ -443,6 +443,59 @@ class RunLoopTests(unittest.TestCase):
                       'tools.checks.player_sex_review run', err)
         self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
 
+    # --- finish from chunk paths (no args file) -----------------------------
+
+    def finish_chunks(self, *extra: str) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = rl.main(['finish', *extra, '--journals-root', str(self.root / 'journals')],
+                           self.runner, self.root)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_chunk_paths_stand_in_for_an_args_file(self) -> None:
+        self.judged()
+        code, out, err = self.finish_chunks(*self.chunks, '--name', 'pass-x', '--apply')
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(len(self.runner.applied()), 2)
+        self.assertEqual(self.runner.reviews()[-1][self.runner.reviews()[-1].index('--source') + 1],
+                         'pass-x')
+        self.assertTrue((self.root / 'tmp/runs/pass-x.player-sex.json').is_file())
+        self.assertIn('| pass-x | pass-x; 0 units, 2 chunks, 2 changed, 0 already matching |', out)
+        # The --run label stays the row's label only.
+        _, out, _ = self.finish_chunks(*self.chunks, '--name', 'pass-x', '--run', 'A9')
+        self.assertIn('| A9 | pass-x; 0 units,', out)
+
+    def test_the_run_name_defaults_to_the_chunks_shared_stem(self) -> None:
+        self.ready()
+        code, out, _ = self.finish_chunks(self.chunks[0])
+        self.assertEqual(code, 0, out)
+        self.assertIn('| mw-mq-04 | mw-mq-04; 0 units, 1 chunks,', out)
+        self.assertTrue((self.root / 'tmp/runs/mw-mq-04.disputes.json').is_file())
+        code, _, err = self.finish_chunks(*self.chunks)
+        self.assertEqual(code, 2)
+        self.assertIn('share no stem (mw-mq-04, mw-mq-05); name the run with --name', err)
+
+    def test_finish_refuses_mixed_or_wrong_sources(self) -> None:
+        self.ready()
+        verified = self.chunks[0].replace('.json', '.verified.json')
+        for sources, says in (([verified], 'name the chunk, not its verified file'),
+                              ([self.args, self.chunks[0]], 'neither the one args file nor a chunk'),
+                              ([self.args, '--name', 'x'], '--name and --layer go with chunk paths'),
+                              (['tmp/batches/none.000.json'], 'tmp/batches/none.000.json:')):
+            with self.subTest(sources=sources):
+                code, _, err = self.finish_chunks(*sources)
+                self.assertEqual(code, 2)
+                self.assertIn(says, err)
+        self.assertEqual(self.runner.calls, [])
+
+    def test_a_real_apply_tells_batch_apply_that_finish_writes_the_verdicts(self) -> None:
+        self.ready()
+        self.finish('--apply', '--no-checks')
+        applies = [c for c in self.runner.calls if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']]
+        self.assertTrue(applies)
+        for cmd in applies:
+            self.assertEqual('--from-finish' in cmd, '--dry-run' not in cmd, cmd)
+
 
 if __name__ == '__main__':
     unittest.main()

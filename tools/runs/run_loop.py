@@ -6,6 +6,9 @@
     python3 -m tools.runs.run_loop finish tmp/runs/mw-mq-29-42.args.json
     # the disputes are decided and the verified files patched
     python3 -m tools.runs.run_loop finish tmp/runs/mw-mq-29-42.args.json --apply --decided
+    # a batch set made without prepare: name its chunks instead of an args file
+    python3 -m tools.runs.run_loop finish tmp/batches/x.000.json tmp/batches/x.001.json \
+        [--name <run>] [--layer <id>] --apply
 
 `prepare` refuses a brief git does not track, so the STATUS row of a run
 never cites a file that is gone (plan/261020-0900/I6). It runs
@@ -13,7 +16,15 @@ make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
 workflow's args to tmp/runs/<name>.args.json. That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 
-`finish` reads that file and recomputes everything from disk each time:
+`finish` reads that file, or the chunk paths it is given in its place, and
+recomputes everything from disk each time. With chunk paths the run's name
+is `--name`, by default the stem the chunks share (`unit_of`:
+tmp/batches/x.000.json -> x), and its layer `--layer`, by default the root
+layer; an args file names both, so `finish` refuses the two options with one.
+The chunks are the batch files the writers read, never their .verified.json.
+`batch apply` refuses a real apply of a file whose items carry the
+verifiers' `player_sex` verdicts unless `finish` calls it (`--from-finish`),
+so no apply drops them: `finish` is the one way to apply such a file. It finds:
 - the verify results, from the workflow journals that name the run's chunks
 - the disputes, written to tmp/runs/<name>.disputes.json for the review
 - a fresh dry-run of every verified file
@@ -224,9 +235,12 @@ class Chunk:
 
 
 def apply_cmd(verified: str, layer: str, dry: bool, force: bool) -> list[str]:
-    """`batch apply` of one verified file over the layer's own plugins and ini."""
+    """`batch apply` of one verified file over the layer's own plugins and ini.
+    A real apply passes `--from-finish`: `finish` writes the file's player-sex
+    verdicts itself, and `batch apply` refuses to drop them otherwise."""
     return (['python3', '-m', 'tools.edit.batch', 'apply', verified, '--layer', layer]
-            + (['--dry-run'] if dry else []) + (['--force'] if force else []))
+            + (['--dry-run'] if dry else ['--from-finish'])
+            + (['--force'] if force else []))
 
 
 def dry_run(c: Chunk, layer: str, force: bool, runner: Runner) -> None:
@@ -379,7 +393,8 @@ def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
     corrected = sum(len(r.get('corrected', [])) for r in results)
     disputed = sum(len(r.get('disputed', [])) for r in results)
     span = f'{units[0]} .. {units[-1]}' if units else run.get('name', '')
-    scope = (f'{span} on {workflow.get("brief")}; {len(units)} units, '
+    brief = f' on {workflow["brief"]}' if workflow.get('brief') else ''
+    scope = (f'{span}{brief}; {len(units)} units, '
              + (f'{len(run["extracted"])} extracted, ' if 'extracted' in run else '')
              + f'{len(chunks)} chunks, '
              f'{sum(c.changed for c in chunks)} changed, '
@@ -409,10 +424,56 @@ def summary(chunks: Sequence[Chunk], unknown: int | None, unsplit: int,
 
 # --- finish ---------------------------------------------------------------
 
+class SourceError(Exception):
+    """`finish` was given neither one args file nor chunk paths."""
+
+
+def read_sources(sources: Sequence[str], name: str | None, layer: str | None,
+                 root: Path) -> JsonObject:
+    """The run `finish` works on, as an args file holds it (`prepare`).
+
+    One args file (a JSON object with "chunks") is read as it is. Otherwise
+    every source must be a chunk, a JSON list the writers read, and the run
+    is made from them: its name `name`, else the stem the chunks share
+    (`unit_of`), and its layer `layer`. A .verified.json is refused, since
+    `finish` finds it from its chunk."""
+    loaded: list[Any] = []
+    for source in sources:
+        try:
+            loaded.append(json.loads((root / source).read_text(encoding='utf-8')))
+        except (OSError, ValueError) as exc:
+            raise SourceError(f'{source}: {exc}') from exc
+    if len(loaded) == 1 and isinstance(loaded[0], dict):
+        if name or layer:
+            raise SourceError('an args file names its run and layer; '
+                              '--name and --layer go with chunk paths')
+        workflow: JsonObject = loaded[0]
+        if not isinstance(workflow.get('chunks'), list):
+            raise SourceError(f'{sources[0]}: an args file needs a "chunks" list')
+        run: JsonObject = workflow.setdefault('run', {})
+        run['name'] = run.get('name') or Path(sources[0]).name.split('.')[0]
+        return workflow
+    for source, data in zip(sources, loaded):
+        if not isinstance(data, list):
+            raise SourceError(f'{source}: neither the one args file nor a chunk '
+                              '(a JSON list of batch items)')
+        if source.endswith('.verified.json'):
+            raise SourceError(f'{source}: name the chunk, not its verified file')
+    stems = {unit_of(s) for s in sources}
+    if not name and len(stems) != 1:
+        raise SourceError('the chunks share no stem (' + ', '.join(sorted(stems))
+                          + '); name the run with --name')
+    return dict(chunks=list(sources), layer=layer,
+                run=dict(name=name or stems.pop()))
+
+
 def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
-    args_path = Path(args.args)
-    workflow: JsonObject = json.loads((root / args_path).read_text(encoding='utf-8'))
-    name: str = workflow.get('run', {}).get('name') or args_path.name.split('.')[0]
+    try:
+        workflow = read_sources(args.sources, args.name, args.layer, root)
+    except SourceError as exc:
+        print(f'run-loop: {exc}', file=sys.stderr)
+        return 2
+    name: str = workflow['run']['name']
     layout = tree()
     layer = layout.layer(workflow.get('layer')).id
     chunk_paths: list[str] = workflow['chunks']
@@ -548,7 +609,13 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--layer', help='the layer the run edits (default: the root layer)')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, row; apply and check',
                        allow_abbrev=False)
-    f.add_argument('args', help='tmp/runs/<name>.args.json from prepare')
+    f.add_argument('sources', nargs='+', metavar='ARGS_OR_CHUNK',
+                   help='tmp/runs/<name>.args.json from prepare, or the chunk paths '
+                        'of a batch set made without it')
+    f.add_argument('--name', help="with chunk paths: the run's name (default: the "
+                   "chunks' shared stem)")
+    f.add_argument('--layer', help='with chunk paths: the layer they edit '
+                   '(default: the root layer)')
     f.add_argument('--journal', action='append', default=[],
                    help='a workflow journal.jsonl, in launch order (default: found)')
     f.add_argument('--journals-root', help=argparse.SUPPRESS)

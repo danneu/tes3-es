@@ -109,10 +109,18 @@ Usage:
 
     python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
              [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]
-             [--skip <ids.txt>]... [--allow-protected <id>]...
+             [--skip <ids.txt>]... [--allow-protected <id>]... [--from-finish]
 
         <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
-        "links_new"?, "unprotect"?}.
+        "links_new"?, "unprotect"?, "player_sex"?}.
+
+        "player_sex" is a batch verifier's verdict on a spoken line
+        (.claude/workflows/translate-batches.js). Only `just run finish`
+        writes it to the verdict table, since only it knows the run's
+        disputes (tools/runs/run_loop.py#verdict_lines). So a real apply of a
+        file in which any item carries one is refused, even with --force,
+        and the message names the `just run finish` command; `finish` passes
+        --from-finish. A dry run is never refused for it.
         Every plugin copy of the record has the field set to "es_new", so the
         copies keep agreeing (DECISIONS 11).
 
@@ -1043,11 +1051,23 @@ def twin_article_fails(item: Mapping[str, Any], index: Mapping[Any, Any],
             for found in player_sex.article_agreement(male, str(item.get("es_new") or ""))]
 
 
+def verdict_count(items: Sequence[Any]) -> int:
+    """How many items carry a verifier's "player_sex" verdict."""
+    return sum(1 for i in items if isinstance(i, dict) and "player_sex" in i)
+
+
 def apply(args: argparse.Namespace) -> int:
     with open(args.batch, encoding="utf-8") as f:
         items = json.load(f)
     if not isinstance(items, list):
         sys.exit("batch: apply expects a JSON list of items")
+    judged = verdict_count(items)
+    if judged and not args.dry_run and not args.from_finish:
+        print(f"batch: {args.batch}: {judged} items carry a player-sex verdict, which "
+              f"apply would drop; apply it with `just run finish "
+              f"{args.batch.replace('.verified.json', '.json')} --apply` (or its run's "
+              f"args file), which writes the verdicts", file=sys.stderr)
+        return 1
     lexicon = variety.read_lexicon(args.lexicon)
 
     # One pass over the plugins: the topic ids for the link check, and the records
@@ -1294,6 +1314,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     a.add_argument("--topics",
                    help="the topic registry, to retire an en-* row a new link "
                         "carries (default: the root layer's)")
+    a.add_argument("--from-finish", action="store_true",
+                   help="`just run finish` applies the file and writes its "
+                        "player-sex verdicts itself")
 
     args = p.parse_args(argv)
     try:

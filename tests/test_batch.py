@@ -251,6 +251,26 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertEqual(json.loads(second.read_text())[1]["text"], "Nuevo.")
         self.assertEqual(json.loads(first.read_text())[1]["_note"], "Keep this note")
 
+    def test_a_file_with_player_sex_verdicts_applies_only_through_finish(self) -> None:
+        """TOOLING 429 left a gap: a bare apply wrote a verified file and
+        dropped its verifiers' verdicts. Only `just run finish` writes them."""
+        path = self.write_records("topics.json", self.dialogue("First", "Primero."))
+        item = {"type": "DialogueInfo", "id": "reused", "field": "text", "es_new": "Nuevo.",
+                "meta": {"topic": "First"}, "player_sex": {"verdict": "none"}}
+        before = path.read_bytes()
+        for options in ((), ("--force",)):
+            with self.subTest(options=options):
+                result, output = self.apply([item], *options)
+                self.assertEqual(result, 1, output)
+                self.assertIn("1 items carry a player-sex verdict", output)
+                self.assertIn("just run finish", output)
+                self.assertEqual(path.read_bytes(), before)
+        result, output = self.apply([item], "--dry-run")
+        self.assertEqual(result, 0, output)
+        result, output = self.apply([item], "--from-finish")
+        self.assertEqual(result, 0, output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"], "Nuevo.")
+
     def test_ambiguous_target_refuses_entire_batch_even_with_force(self) -> None:
         path = self.write_records("topics.json", self.dialogue("First", "Primero.")
                                   + self.dialogue("Second", "Segundo."))
