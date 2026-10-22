@@ -44,13 +44,6 @@ the count falls.
 Rejected: a ratchet that fails only upward.
 Rejected: gating a count at 0 before the work that clears it is done.
 
-## TOOL-0137. One-line install: a release config directory OpenMW chains (2026-09-09)
-
-Context: installing the translation meant editing openmw.cfg by hand (two `data=` lines, four `content=` lines) and running `openmw-iniimporter` over `data/Morrowind.ini` to carry the character-creation questions and level-up messages, which live in the ini and in no plugin (`apps/openmw/mwgui/charactercreation.cpp:45` reads them from `Fallback::Map`). The importer is not in the dev shell and not something a player should need.
-Decision: `just release` assembles `release/tes3-es/` (the built plugins, the tracked `data/` assets, and an `openmw.cfg` with `data="."`, the four `content=` lines and the ini text as `fallback=` lines) and zips it. A player adds one line, `config="/ruta/a/tes3-es"`, at the end of their openmw.cfg. OpenMW's `config` and `fallback` options are both composing (`components/files/configurationmanager.cpp:182`, `apps/openmw/options.cpp:84`), and a relative `data=` in a chained config resolves against that config's own directory (`processPaths(variables, path)`, configurationmanager.cpp:385), checked at references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646 (openmw-0.51.0). `scripts/fallback.py` replicates the importer's key rule (Section:Key -> Section_Key, verbatim value after the comma; `apps/mwiniimporter/importer.cpp` mergeFallback) for the 60 text keys only: the Question sounds and gameplay numbers are not a translation's to change, and a missing key fails the build rather than shipping an English question. Rejected: distributing a full Morrowind.ini for players to copy over their own (clobbers their settings, and OpenMW never rereads it).
-Consequences: `just release`, `scripts/fallback.py`, five tests in tests/test_fallback.py (139 pass), README "OpenMW setup" split into Players and Development, `release/` ignored. Not yet verified on a real OpenMW install; the first player report or a local run closes that.
-Status: applied.
-
 ## TOOL-0142. Every link tool uses one model of the engine's keyword match (2026-09-09)
 
 Rule: A tool that asks whether a text hyperlinks a topic uses
@@ -86,24 +79,6 @@ describes the tree.
 
 Rejected: one reader for the two protection lists (a registry, not a checker's exceptions).
 Rejected: renaming the files' columns (the notes are the value).
-
-## TOOL-0210. Build tracked asset overrides as a TES3 BSA (2026-09-11)
-
-Context: the custom engine consumes Morrowind-style layered archives, while
-the project kept its Bookart, Sound and Textures overrides only as loose files.
-Packing `data/` directly would also capture local junk such as `.DS_Store` and
-would mix the OpenMW-only `l10n` tree and generated `Morrowind.ini` into the
-engine asset archive.
-
-Decision: pin `dream_archivetool` Git tag 0.1.1 in `just setup`. `just bsa` stages only
-Git-tracked files below `data/Bookart`, `data/Sound` and `data/Textures`, creates
-`out/tes3-es.bsa` in TES3 format, then verifies every payload. `just build`
-depends on that recipe and installs the BSA beside the ESPs when `OPENMW_DATA`
-is set.
-
-Consequences: `out/` now contains one deterministic-scope asset archive for a
-custom engine to load after the upstream archives. The loose-file OpenMW
-release remains unchanged.
 
 ## TOOL-0276. A copy uses the link rows of the line it copies (2026-09-24)
 
@@ -226,93 +201,6 @@ Rejected:
   path.
 - A `just check` that diffs the build against the upstream plugins.
 - A `just unpack` that rebuilds the source from them.
-
-## TOOL-0366. Players paste the release's cfg lines; the folder is a data directory (2026-10-20)
-
-Amends TOOL-0137.
-
-Context: entry TOOL-0137 shipped `release/tes3-es/openmw.cfg` and had players
-chain it with one line, `config="/ruta/a/tes3-es"`. The 0.0.1 release
-check found the cost. OpenMW makes the last config directory in the chain
-the user config directory
-(`components/files/configurationmanager.cpp#ConfigurationManager::getUserConfigPath`
-returns `mActiveConfigPaths.back()`; references/openmw commit
-f4bec41444214a7903bebd178389ca22ca13f646). So settings.cfg, input_v3.xml
-(keybindings), the launcher's saved state, Lua storage and the logs would
-all be written into our folder. Replacing the folder on upgrade would
-delete them.
-
-Decision (owner 2026-10-20): `just release` ships no file named
-`openmw.cfg`. It ships `pegar-en-openmw.cfg`, a block between the marker
-comments `# --- tes3-es: inicio ---` and `# --- tes3-es: fin ---`: `data=`
-with a placeholder path, the three `content=` lines in load order, and the
-`fallback=` lines from `scripts/fallback.py`. It also ships `LEEME.txt`,
-kept in `dist/LEEME.txt`: what the release is, the steps (unzip, open
-openmw.cfg, paste at the end, set the full path in `data=`, keep the
-`content=` order after the masters), the language option for the l10n
-strings, upgrade and uninstall. Pasting at the end puts the block after
-the game's `data=` and master `content=` lines. It also overrides any
-English `fallback=` line already in the file: `Fallback::validate`
-(`components/fallback/validate.cpp`) writes each token into the map in
-order, so a repeated key keeps the last value. The release folder is now a
-plain data directory, so `data="."` became an absolute placeholder; a
-relative path would resolve against the player's own config directory.
-
-Rejected: (1) Keeping `config=` and telling players to move their settings.
-It loses their data on every upgrade unless they remember. (2) `replace=`
-or a `user-data=` line in the shipped cfg. Both change where OpenMW keeps
-the player's files, which is not a translation's business. (3) Shipping a
-complete openmw.cfg to copy over the player's own. It clobbers their other
-data dirs and mods.
-
-Consequences: installing takes a paste and a path edit instead of one
-line, and the `fallback=` text now lives in the player's own openmw.cfg.
-Replacing the folder therefore updates the plugins and assets but not that
-text; when `pegar-en-openmw.cfg` changes, the player must replace the
-pasted block (LEEME says so). Nothing in the folder is written by OpenMW,
-so an upgrade is safe. README "OpenMW setup" Players rewritten; the
-development setup already used plain `data=` lines and is unchanged. The
-STATUS locale note no longer assumes a chained folder. LEEME names OpenMW 0.51, the version
-references/openmw holds, as the minimum. Still not verified on a real
-OpenMW install.
-
-## TOOL-0367. A root VERSION file; the release ships loose files, not the BSA (2026-10-20)
-
-Context: the 0.0.1 release check found two open points. The version lived
-nowhere: `just release` always wrote `release/tes3-es.zip`, and nothing in
-the folder said which build a tester had. And `just build` makes
-`out/tes3-es.bsa` (entry TOOL-0210) while the release copies loose files, with
-nothing recording which one players get or why.
-
-Decision: (1) The owner chose the VERSION file on 2026-10-20. The version is the root file `VERSION`
-(`0.0.1`). The justfile reads it as
-`version := trim(read(justfile_directory() / "VERSION"))`. `just release`
-removes `release/tes3-es` and every `release/tes3-es*.zip`, stamps the
-version into `LEEME.txt` (the `@VERSION@` placeholder in `dist/LEEME.txt`)
-and the comment of `pegar-en-openmw.cfg`, copies `VERSION` into the
-folder, and writes `release/tes3-es-<version>.zip`. The folder inside the
-zip stays `tes3-es`, so the `data=` path a tester set survives an upgrade.
-README Workflow says where the version lives. (2) Settled by the engine's load order, not a taste call: The OpenMW release
-ships loose files. OpenMW registers every BSA first and every data
-directory after it, and the last one registered wins
-(`components/vfs/registerarchives.cpp#VFS::registerArchives`, references/openmw
-commit f4bec41444214a7903bebd178389ca22ca13f646). So any loose file in a
-data directory overrides the same path in any BSA, and a loose folder
-needs no `fallback-archive=` line for the player to add. The BSA stays
-for the custom engine of entry TOOL-0210 and is not shipped.
-
-Rejected: (1) The version only in a git tag. A tester's folder would
-still not say what it is, and a build from a dirty tree would carry the
-last tag. (2) The version in the folder name (`tes3-es-0.0.1/`). Every
-upgrade would change the `data=` path the tester pasted. (3) Shipping the
-BSA to OpenMW players. It needs one more cfg line (`fallback-archive=`),
-and since loose files already override every BSA, the archive buys
-nothing in OpenMW.
-
-Consequences: a release starts with a `VERSION` bump. `release/` holds one
-zip at a time. `nix develop` now provides git, rsync and zip, which
-`just bsa` and `just release` call; `nix develop --ignore-environment -c
-just release` succeeds.
 
 ## TOOL-0369. One owner of every path; each layer under `layers/<id>/` (2026-10-20)
 

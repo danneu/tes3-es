@@ -8,6 +8,10 @@ them from Morrowind.ini by turning "Section:Key" into "Section_Key"
 script does the same for the text-bearing keys only, so a release can ship
 them as lines a player pastes into openmw.cfg, without the importer.
 
+A release never ships a Morrowind.ini for players to copy over their
+own: that would clobber their settings, and OpenMW never reads the ini
+after the import.
+
 With `--font <omwfont>`, a last line sets Fonts_Font_0, the default font,
 to that file's stem: OpenMW loads fonts/<stem>.fnt or, failing that,
 fonts/<stem>.omwfont (components/fontloader/fontloader.cpp#FontLoader::loadFont).

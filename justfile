@@ -31,9 +31,11 @@ default:
 fetch-references:
     bash tools/build/fetch_references.sh
 
-# Pack a layer's tracked game assets into a TES3 BSA in its out folder. Staging
-# prevents untracked files (such as .DS_Store) and OpenMW-only l10n files from
-# entering the archive.
+# The archive is for the custom engine, which loads Morrowind-style
+# layered archives; the OpenMW release ships loose files instead
+# (README.md#players). Staging prevents untracked files (such as
+# .DS_Store) and OpenMW-only l10n files from entering the archive.
+# Pack a layer's tracked game assets into a TES3 BSA for the custom engine
 bsa layer="":
     #!/usr/bin/env bash
     set -euo pipefail

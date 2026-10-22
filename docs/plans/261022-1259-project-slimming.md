@@ -243,10 +243,10 @@ history in tokens.
   provenance by rationale (D10).
 - [x] C6. STATUS audit and slimming, `run finish` subject, run-log
   archive deleted (D9, PO1).
-- [ ] C7..Cn. DECISIONS compaction, one commit per DIGEST topic, through a
+- [x] C7..Cn. DECISIONS compaction, one commit per DIGEST topic, through a
   workflow (Opus writer, Opus verifier, owner review per diff; D4, D5,
   D14, PO1).
-- [ ] Cn+1. TOOLING to principles (D8, D14).
+- [x] Cn+1. TOOLING to principles (D8, D14).
 - [ ] Cn+2. `doc_paths`' log exemption removed with any path it still hid
   fixed (AR5). Orphans need no sweep: `just orphans` is a gate from C3 on,
   so each commit that orphans a file deletes it in the same commit (I5,

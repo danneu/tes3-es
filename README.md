@@ -60,13 +60,20 @@ config directory the user one
 (`components/files/configurationmanager.cpp#ConfigurationManager::getUserConfigPath`,
 references/openmw f4bec414), so the player's settings.cfg, keybindings,
 launcher state, Lua storage and logs would land in the release folder and be
-lost on upgrade.
+lost on upgrade. Nor does the block carry a `user-data=` line, which moves the
+player's saves and screenshots, or a `replace=` line, which discards what the
+player's earlier config sources set
+(`components/files/configurationmanager.cpp#ConfigurationManager::addCommonOptions`).
+It is not a whole openmw.cfg to copy over theirs either, which would drop
+their other data directories and mods. The `data=` path must be absolute: in
+the player's own openmw.cfg, a relative path would resolve against their
+config directory, not the release folder.
 
 The release ships loose files, not the BSA. OpenMW registers every BSA before
 every data directory, so a loose file overrides the same path in any BSA
 (`components/vfs/registerarchives.cpp#VFS::registerArchives`), and a loose
-folder needs no `fallback-archive=` line. `just bsa` still builds the archive
-for the custom engine of TOOL-0210.
+folder needs no `fallback-archive=` line. `just bsa` still builds the archive,
+for the custom engine only, which loads Morrowind-style layered archives.
 
 ## Credits
 
@@ -193,7 +200,10 @@ argument, or `--layer <id>` where it passes arguments on; the default is
 
 The release version is the `version` in the layer's `layer.toml`. Bump it
 before `just release`, which stamps it into the folder, `LEEME.txt`,
-`pegar-en-openmw.cfg` and the zip name.
+`pegar-en-openmw.cfg` and the zip name. The folder's name carries no
+version, so the `data=` path a tester pasted survives an upgrade. A version
+kept only in a git tag was rejected: the folder would not say which build it
+is, and a build from a dirty tree would carry the last tag.
 
 Each tool's docstring is its manual: usage, inputs, outputs and the engine
 behaviour it models. A parser whose options share a prefix sets

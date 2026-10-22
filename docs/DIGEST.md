@@ -276,10 +276,10 @@ here.
 
 ## Release
 
-- `just release` ships loose files, no BSA and no `openmw.cfg`: `pegar-en-openmw.cfg` (a marked block with `data=`, the `content=` lines and the `fallback=` lines) and `LEEME.txt`, which names OpenMW 0.51 as the minimum. Players paste the block at the end of their openmw.cfg; no `config=` chaining. (TOOL-0137, TOOL-0366, TOOL-0367)
-- `tools/build/fallback.py` writes `fallback=` lines for the ini text keys only; a missing key fails the build. (TOOL-0137)
+- `just release` ships loose files, no BSA, no `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked block of a `data=` placeholder for the folder's full path, the `content=` lines and the `fallback=` lines. Players paste it at the end of their openmw.cfg; no `config=` chaining (README.md#players).
+- `tools/build/fallback.py#TEXT_KEYS`: `fallback=` lines for the ini text keys only; a missing key fails the build.
 - The release makes the project's own TrueType font the default: `layers/core/assets/Fonts/TES3ES_Cards.*`, OpenMW's MysticCards renamed (OFL reserved names) with "ª" and "º" added, its licence beside it, and `fallback=Fonts_Font_0,TES3ES_Cards` last in the paste block; `Fonts_Font_2` stays. `just font` rebuilds it from the pinned references byte for byte; `just glyphs` (in the check set, 0 problems) requires every character of the text, Daedric-face spans aside, in its cmap and Codes. Never drop "¿" or "¡". (TOOL-0374)
-- The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`. (TOOL-0367, TOOL-0369)
-- `out/core/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (TOOL-0210, TOOL-0367)
+- The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, whose folder carries no version. (TOOL-0369)
+- `just bsa` packs the tracked asset overrides for the custom engine only (`justfile#bsa`).
 - A Spanish plugin is named after the English plugin it translates plus " (es)" (`Morrowind (es).esp`), its directory under `layers/<id>/plugins/` likewise, and a `.cel`, `.top` or `.mrk` companion takes the same stem. `content=` lines are written unquoted; OpenMW reads them verbatim. (TOOL-0370)
 - The release ships `layers/core/assets/l10n`. The upstream art in `layers/core/assets/` ships, credited; replacing it is a far-future goal tied to no version. (DEC-0147, DEC-0371)
