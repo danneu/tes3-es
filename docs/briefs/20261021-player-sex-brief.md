@@ -147,7 +147,7 @@ A voiced line whose sound file has a Spanish clip splits like any other.
 Its twin falls back to the male line's clip until the owner makes the
 twin's own, so a woman may hear "Bienvenido" under "Bienvenida"; that is
 the fallback, not a defect (DEC-0415). The `voice-text` gate holds
-only a twin on its own `F` path to its clip (TOOL-0416). To check a line by hand, look its `sound_path` up in the
+only a twin on its own `F` path to its clip (`tools/checks/voice_text.py`). To check a line by hand, look its `sound_path` up in the
 layer's voice provenance (`layers/core/voice/provenance.json`): the key is the path with the `vo\`
 prefix stripped and `/` for `\` (`tools/voice/voice_stale.py#clip_key`),
 compared lowercased, since the keys keep the files' case. The scan's
@@ -174,7 +174,7 @@ these additions:
   then share one future clip. The voice UI refuses one clip for twins of
   the same file that say different things
   (`tools/voice/ui/server.py#refuse_split_twins`; TOOL-0402), and the
-  `voice-text` gate fails such a group at commit (TOOL-0416). So in a
+  `voice-text` gate fails such a group at commit (`tools/checks/voice_text.py`). So in a
   Voice batch, twins whose male lines say the same thing read exactly the
   same, with no exception for context; the orchestrator keeps them in one
   chunk. The verifier checks it across the chunk.

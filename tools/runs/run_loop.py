@@ -173,7 +173,9 @@ VERIFIED_PATH = re.compile(r"[^\s`'\"]+\.verified\.json")
 
 
 def verified_path(value: str) -> str | None:
-    """The verified file a result's `verified` string names, or None."""
+    """The verified file a result's `verified` string names, or None: the
+    first token ending in `.verified.json`, past quotes, backticks and any
+    words a verifier wrote around it."""
     found = VERIFIED_PATH.search(value)
     return found.group(0) if found else None
 
@@ -343,7 +345,12 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
     (.claude/workflows/translate-batches.js). The verdict judged the text
     the verifier's file kept, the writer's on a disputed item; when the
     decided es_new is another text, the verdict is set aside and `dropped`
-    says why. `player_sex_review run` reads the list."""
+    says why. `player_sex_review run` reads the list.
+
+    Two items of one line with different verdicts set it aside too. The
+    match is exact, so a verdict is also set aside when the dispute quotes
+    the writer's text inexactly; that line then needs a one-off ruling
+    (`player_sex_review none` or `twin`)."""
     writer_text: dict[str, set[str]] = {}
     for d in disputes:
         writer_text.setdefault(str(d.get('id') or '').lower(), set()).add(

@@ -28,6 +28,9 @@ with, `male_hash`, `female_hash`), state, note. Its own reader: the dialogue
 column may be empty. The state is `draft` from `split` until `sync` accepts
 the pair, then `accepted`: a run commits its draft twins before the writers
 review them, and many drafts still say what the male line says.
+The state is a column of its own, not a note or a sentinel hash: the note
+carries the "identical:" excuse, and a draft needs its hashes, since an
+edit to one half during a run is still a half that moved (`changed`).
 
 `check` is the gate. It reports, one line each:
   missing     a row whose male line is not in its plugin, or is in two
@@ -38,7 +41,9 @@ review them, and many drafts still say what the male line says.
               more filters than the six slots (the Construction Set's
               limit), the male line tests PcSex elsewhere too, or the
               twin's other filters or its PcSex slot differ;
-  slot        two filters of the line share a slot index;
+  slot        two filters of the line share a slot index (split lines
+              only: no unsplit line shares one, so the layer needs no
+              slot check of its own);
   fields      the halves differ in speaker, data, sound, flags or result
               script beyond its shown literals; a voiced twin may sit on
               its own sound path instead (align.twin_sound, DEC-0399(3));
@@ -66,6 +71,10 @@ review them, and many drafts still say what the male line says.
 Summary:
     player-sex: N problems, P pairs
 Exit 1 on any problem.
+
+No word list holds a twin to its male line, as the `twins-sex-words` list
+holds speaker-sex halves (tools/checks/twin_drift.py): no list predicts a
+twin's free wording.
 
 `sync` accepts the pairs as they stand: it rewrites the hashes of every row
 (or of the rows the ids given name) whose pair has no problem but `changed`,
@@ -474,7 +483,10 @@ def index_dirs(dirs: Iterable[Path]) -> Index:
 def renamed_topics(registry: str | os.PathLike[str]) -> set[str]:
     """The lowercased Spanish topic ids of the rename registry (topics.tsv,
     tools/links/topics.py) that are no English topic's id: no master holds
-    them, so the engine reads every line of such a topic as new."""
+    them, so the engine reads every line of such a topic as new.
+
+    The registry decides, not the masters: it already pairs every Spanish
+    topic with its English one."""
     from tools.links import topics  # noqa: E402
     rows = topics.read_registry(registry).rows
     english = {row.topic_en.lower() for row in rows if row.topic_en}

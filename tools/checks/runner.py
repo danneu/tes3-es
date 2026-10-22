@@ -115,7 +115,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # accepted (tools/checks/player_sex.py, DEC-0388).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         # The lines still to split by player sex (tools/checks/player_sex_scan.py,
-        # TOOL-0392); the count is ratcheted, so it may only fall. It fails
+        # TOOL-0424); the count is ratcheted, so it may only fall. It fails
         # on any spoken line no current verdict covers (`metrics`).
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
         # Every voiced line says the text of the Spanish clip it owns; a

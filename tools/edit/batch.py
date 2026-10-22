@@ -108,6 +108,8 @@ Usage:
         (tools/checks/player_sex.py#REPORT_CATEGORY): a run takes only the
         drafts it split, never a twin an earlier run accepted in another
         topic of a reused id. The count is printed.
+        A row of any other pass still takes an accepted twin: a variety
+        or prose pass edits them too.
         --types keeps only those record types, --ids only the "Type:id" (or
         "DialogueInfo:<id>@<topic>") lines of a file, --limit caps the number
         of groups, and --chunk N also writes out.000.json, out.001.json ... of

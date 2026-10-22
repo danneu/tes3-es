@@ -192,7 +192,9 @@ before `just release`, which stamps it into the folder, `LEEME.txt`,
 `pegar-en-openmw.cfg` and the zip name.
 
 Each tool's docstring is its manual: usage, inputs, outputs and the engine
-behaviour it models. `align` writes `tmp/<layer>/aligned.tsv`, which `en`,
+behaviour it models. A parser whose options share a prefix sets
+`allow_abbrev=False`, so `--ids` is never read as `--ids-file`
+(tests/test_parser_abbrev.py). `align` writes `tmp/<layer>/aligned.tsv`, which `en`,
 `ctx` and most checks read. A DialogueInfo id is unique only inside its
 topic, so the table's `topic` column tells apart the few ids Bethesda reused
 (`tools/tree/align.py`).

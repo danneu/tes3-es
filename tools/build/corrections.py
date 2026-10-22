@@ -14,6 +14,8 @@ How the engine merges it (references/openmw f4bec414):
   record is the full record of the last core plugin that defines it, with
   only the logged fields changed. Its prev_id stays core's, so the engine
   leaves the line where core put it; next_id is ignored by ordering.
+  The English master's prev_id would not do: core re-chains the lines
+  it split, so the engine would move the line.
 - An INFO is read under the DIAL record before it
   (apps/openmw/mwworld/esmstore.cpp#ESMStore::load), so each topic's DIAL,
   copied from the same core plugin, comes first. Reloading a known DIAL
@@ -144,7 +146,15 @@ def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
     line has, so the filter is added at the end; now is a whole filter whose
     index is a slot (0 to SLOTS - 1) no filter of the line or its twin uses.
     That the new filter tests what another filter of the corrected line
-    tests is checked once every row applies (`ladder_problem`)."""
+    tests is checked once every row applies (`ladder_problem`).
+
+    N counts core's filters, so a later split or unsplit of a bounded line
+    makes the check fail until the row is renumbered.
+
+    Rejected: renumbering PcSex to put the bound before it (an unlogged
+    change to a field); letting a row name any list position or slot (it can
+    collide with PcSex on a split line); allowing any new filter (a row could
+    then add a design condition instead of fixing a slip, DEC-0433)."""
     if len(row.path) != 2 or row.path[0] != 'filters' or not isinstance(row.path[1], int):
         return 'a null was fills an empty filter slot; name it as filters[N]'
     now = row.now

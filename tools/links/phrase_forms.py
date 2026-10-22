@@ -22,7 +22,8 @@ as the in-game smoke test of 2026-10-20 proved
 `.top` into one map (`loadTranslationData` per content file, `emplace`, so
 the first file wins), so a per-plugin split of the rows would add nothing
 but a way to disagree; each plugin carries every row and works alone. With
-no row, `build` writes no file and removes the layer's old ones.
+no row, `build` writes no file and removes the layer's old ones. A player
+without the `.top` sees a marked word as plain text, with no link.
 
 `check` is the gate. It reports, one line each:
   misplaced   an `@...#` marker outside the text of a Topic, Greeting or

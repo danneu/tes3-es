@@ -16,8 +16,7 @@ commit subject ends in its `RUN-A###` token.
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DEC-0145, DEC-0147; TOOL-0146).
 Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
-The check set fails on any unreviewed player-sex line (judge one with `player_sex_review none` or
-the sweep workflow). Everything blocked or deferred is in "Open owner
+Everything blocked or deferred is in "Open owner
 calls"; read it first.
 
 A run goes through `just run` (TOOL-0345). For books, use the combined
@@ -71,9 +70,8 @@ earlier owner call go to the owner.
   (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique`,
   `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
   con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Shorten
-  a clipped name by the rungs of DEC-0025. Once the first split ships,
-  check that OpenMW loads `Morrowind (es).top` (TOOL-0389): a marked word
-  such as "forastera" links its topic.
+  a clipped name by the rungs of DEC-0025. Once a split ships, check
+  that `Morrowind (es).top` links "forastera" (TOOL-0389).
 - **Licence and redistribution note** (owner). Before any
   public release, write one covering the upstream Spanish plugins
   (DEC-0348(2)), the upstream art in `layers/core/assets/`, the
@@ -124,6 +122,9 @@ earlier owner call go to the owner.
 - **Majority-sweep leftovers** (DEC-0028; editor). Worn Key "Llave
   raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
   (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
+- **Player-sex `finish --apply`** (TOOL-0389). Sync a run's draft pairs
+  before the checks, so step 8 of
+  `docs/briefs/20261021-player-sex-brief.md` stops applying by hand.
 - **Term English guard** (TOOL-0448). Check that a term row's English
   occurs in the English (the token rename broke five).
 - **Player-sex leftovers** (DEC-0388; editor). The twin

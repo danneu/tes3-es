@@ -45,6 +45,8 @@ bsa layer="":
     archive="${out:?}/$({{layout}} release "$L").bsa"
     rm -rf "${tmp:?}/bsa-data"
     mkdir -p "$tmp/bsa-data" "$out"
+    # `git ls-files` still names a file deleted but not yet staged;
+    # --ignore-missing-args lets the copy pass without it.
     (cd "$art" && git ls-files -z Bookart Sound Textures) \
         | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$tmp/bsa-data/"
     rm -f "$archive"
@@ -481,6 +483,8 @@ release layer="": (check layer) (build layer)
         top="$out/${plugin%.esp}.top"
         if [ -f "$top" ]; then cp "$top" "$folder/"; fi
     done < <({{layout}} content "$L")
+    # `git ls-files` still names a file deleted but not yet staged;
+    # --ignore-missing-args lets the copy pass without it.
     (cd "$art" && git ls-files -z Bookart Fonts Sound Textures l10n) \
         | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$folder/"
     sed "s/@VERSION@/$version/" "$({{layout}} path "$L" leeme)" > "$folder/LEEME.txt"

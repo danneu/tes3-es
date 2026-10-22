@@ -69,6 +69,8 @@ reads them:
   choices     the Choice labels of the result script, " | "-separated
   english     the aligned English
   spanish     the current Spanish
+The list is written under tmp/, never tracked: it shrinks as pairs land,
+so a committed copy would go stale.
 `--topics` keeps only the lines of those topics (case-insensitive).
 `--report` also writes the twins' ids (`<male_id>F`, `<male_id>F@<topic>`
 for an INFO id reused in two topics, which batch-extract reads as that
@@ -194,7 +196,10 @@ def classify(rec: Record, fixed: int | None, paired: bool, row: review.Row | Non
 def twin_labels_unchanged(male: Record, twin: Record, row: review.Row | None) -> bool:
     """Whether a female twin's Choice labels still equal its male line's
     though the male line's twin verdict is about them: its shape is
-    CHOICE_SHAPE or a piece of its words occurs in a label."""
+    CHOICE_SHAPE or a piece of its words occurs in a label.
+
+    A twin split before the verdict table whose male line has no twin row
+    gets no Choice-label check."""
     if row is None or row.verdict != review.TWIN:
         return False
     labels = choices(str(male.get('script_text') or ''))
@@ -279,7 +284,11 @@ def sex_paired(recs: list[Record]) -> list[Record]:
     line and only a man reaches the later one. A female line at another
     disposition or for the other speaker sex covers nobody: "What is it,
     lass?" at 50 does not keep a woman from the Nord's "Get out of here,
-    before you get hurt!" at 0 (RUN-A386)."""
+    before you get hurt!" at 0 (RUN-A386).
+
+    A check keyed on shared recordings (an unsplit line on a split line's
+    clip) was rejected: it catches only lines whose clip happens to carry a
+    split line."""
     out: list[Record] = []
     female: set[str] = set()
     for r in recs:
@@ -316,7 +325,10 @@ def speaker_sex_pair(records: list[Record], pos: int, topic: str,
     (`align.speaker_sex_copy_of`). Place and filters alone are not enough:
     two vanilla lines that differ only by speaker sex, each with its own
     English, match them too, and are no copy (Regression, RUN-A376:
-    5856306951826118985 and four more were held as pairs)."""
+    5856306951826118985 and four more were held as pairs).
+
+    Not `align.COPY_MATCHES`: it holds `player-sex-copy` too, so a female
+    twin would count as a speaker-sex pair."""
     rec = records[pos]
     prev = records[pos - 1] if pos else None
     nxt = records[pos + 1] if pos + 1 < len(records) else None

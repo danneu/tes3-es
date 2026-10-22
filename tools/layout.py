@@ -106,7 +106,10 @@ PARTS: dict[str, Part] = {
 }
 
 # The stem of the generated plugin a layer's corrections log builds; it
-# loads after the layer's Spanish plugins (DEC-0431).
+# loads after the layer's Spanish plugins (DEC-0431), and `content` lists it
+# last. It is no `[[plugins]]` entry of layer.toml: every check would then
+# read it as the translation of a master. Its name is the one exception to
+# TOOL-0370(1).
 CORRECTIONS_PLUGIN = 'Correcciones (es)'
 
 # The docs a tool reads or writes, relative to the repository root, and the

@@ -43,6 +43,9 @@ already had:
     python3 -m tools.checks.player_sex_review import --slices '<glob>' \
         --twins <twins.json> --source <name> [--note <text>] [--layer <id>]
 
+A none row's note is `--note`, never a slice field: the slices are the
+scan's output, and a reader's note there would mix with the scan's own.
+
 `none` and `twin` record a one-off ruling, a row per line named, with
 plugin, id, topic, type and hash taken from the line as it stands
 (`locate`, `line_items`), so nobody types or slices a row by hand (RUN-A385:

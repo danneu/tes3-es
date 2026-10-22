@@ -20,7 +20,10 @@ The twins of male lines that share one recording will share one clip on
 the twin path (catalog.twin_entry), so they must read the same, compared
 as above (tools/voice/ui/catalog.py#differing_texts, which the voice
 UI's promote also uses). A group whose texts differ is a problem whether
-its twins sit on the male path or their own.
+its twins sit on the male path or their own. The rule lives here, not in
+the `player-sex` gate, which loads no voice module; one comparison serves
+this gate and the promote refusal
+(tools/voice/ui/server.py#refuse_split_twins), so they cannot drift.
 
 The fix for a mismatch is deleting the clip, not a keep row (DEC-0399(2)):
 the text wins and the line plays the English recording until the

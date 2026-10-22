@@ -350,7 +350,13 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
     """The Spanish variants of each group, the groups with a line outside a
     Voice topic, and the lower ids aligned as sex copies. A speaker group
     is (speaker, English) over the lines with a speaker id; a speakerless
-    one is (topic, English) over the lines without."""
+    one is (topic, English) over the lines without.
+
+    A line is grouped by the text the player sees (markers.shown), so twins
+    that differ only by a link marker (a Topic twin's "@forastera#", a Voice
+    twin's "forastera", since a Voice line takes no marker) do not drift. A
+    keep row per such group was rejected: it excuses a difference the
+    player never sees."""
     table: Table = defaultdict(lambda: defaultdict(list))
     spoken: set[tuple[str, str]] = set()
     copies: set[str] = set()

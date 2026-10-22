@@ -645,6 +645,10 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
     # `PcSex 0` slot excused, so the slot cannot tip the choice between two
     # topics that reuse its id; its female twin takes the same partner, and
     # with it the male line's excuses (a journal index the English writes).
+    # The partner is the fewest differences across topics, with no
+    # same-topic limit or tiebreak: Bethesda shipped some lines under two
+    # topics ("pilgrimage" and its typo "pligrimage"), and a topic limit
+    # moved such a line onto the typo's filters and made new drift.
     partner: dict[int, tuple[str, Record]] = {}
     twins: set[int] = set()
     for layer in plugins:
