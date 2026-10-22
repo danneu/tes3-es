@@ -35,7 +35,7 @@ Settle terms before prose passes so prose is written against them.
 
 - [x] Chest, Greaves, Helm, Bracer, Gauntlet, Belt, Sanguine and the other
       judgment calls (DEC-0016, DEC-0021); names fixed with `just lint-fix`
-      and by hand; Verminous Fabricant (DEC-0043)
+      and by hand; Verminous Fabricant (term verminous-fabricant.legacy)
 - [x] Done: `just lint` reports zero name-field divergences; the prose
       divergences carried into pass 6
 

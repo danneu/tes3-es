@@ -274,7 +274,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         `pligrimage`, and both `topic_collisions.py` and `topic_graph.py`
         then read the graph wrong on either side. Excluding them is not a
         change of pairing policy: `protect.Vocabulary.add` already refuses
-        the same records (DEC-0078(1), TOOL-0130).
+        the same records (DEC-0078, TOOL-0130).
       * `aligned` turns the remaining unpaired live topics over to
         `vote_pairs`, which reads the pairing align.py already committed to
         line by line instead of guessing from signature overlap. That is

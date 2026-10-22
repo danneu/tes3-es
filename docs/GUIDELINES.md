@@ -99,7 +99,7 @@ respect the batch's scope.
 - A word that addresses or describes the player is masculine, the Spanish
   generic default, where the line cannot be split (DEC-0388(7)). A line rewritten for another reason
   may take a wording with no gender ("criatura" for "my child", the item
-  as subject instead of an adjective; DEC-0077(7), DEC-0265), but there is
+  as subject instead of an adjective; DEC-0077, DEC-0265), but there is
   no neutral-rewording pass. Lines that gender the player are split by
   player sex (DEC-0388).
 - Forms of address inside books follow the characters, not the player

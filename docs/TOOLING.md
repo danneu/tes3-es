@@ -822,13 +822,13 @@ owning entry above.
 
 ## TOOL-0130. Deleted topics are not protected phrases (2026-09-09)
 
-Decision: `scripts/protect.py` skips any Dialogue record flagged DELETED when it builds the list of topic ids a rewrite must keep. The Spanish plugins delete 1330 English topics so that Spanish-id topics can replace them, and some of those English ids are also Spanish words ("saber", "Arena", "Nords"); a deleted topic never links in game, so a match against it was noise that forced units by hand (nine of run 29's eleven forced records, DEC-0078(1)). The speaker test for live topics is unchanged.
+Decision: `scripts/protect.py` skips any Dialogue record flagged DELETED when it builds the list of topic ids a rewrite must keep. The Spanish plugins delete 1330 English topics so that Spanish-id topics can replace them, and some of those English ids are also Spanish words ("saber", "Arena", "Nords"); a deleted topic never links in game, so a match against it was noise that forced units by hand (nine of run 29's eleven forced records, DEC-0078). The speaker test for live topics is unchanged.
 Consequences: one condition in protect.py, one test (tests/test_protect.py); the owner call of STATUS.md closed.
 Status: applied.
 
 ## TOOL-0134. Quest names are not link-bearing (2026-09-09)
 
-Decision: the batch link check (`protect.links_text`, used by `scripts/batch.py` extract and apply) treats journal quest-name records (quest_state Name) like Books: no topic links to protect. OpenMW renders quest names as plain strings (`apps/openmw/mwgui/journalviewmodel.cpp:155` visitQuestNames passes `quest.getName()` straight to the list; the only `parseHyperText` call is line 108 inside `BaseEntry::ensureLoaded`, over entry bodies), checked at references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646 (openmw-0.51.0). Before this, mistranslated titles that happened to contain a topic id forced whole journal units by hand (nine of run 50's twenty forced files, DEC-0133(1)).
+Decision: the batch link check (`protect.links_text`, used by `scripts/batch.py` extract and apply) treats journal quest-name records (quest_state Name) like Books: no topic links to protect. OpenMW renders quest names as plain strings (`apps/openmw/mwgui/journalviewmodel.cpp:155` visitQuestNames passes `quest.getName()` straight to the list; the only `parseHyperText` call is line 108 inside `BaseEntry::ensureLoaded`, over entry bodies), checked at references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646 (openmw-0.51.0). Before this, mistranslated titles that happened to contain a topic id forced whole journal units by hand (nine of run 50's twenty forced files, DEC-0133).
 Consequences: `links_text` in protect.py, `meta.quest_state` written by extract; five tests in tests/test_protect.py (134 tests pass).
 Status: applied.
 

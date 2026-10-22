@@ -104,7 +104,7 @@ list covers most of these; the additions are marked.
   usted mismo`); a bandit to a lady is usted; a garrison report closes on
   `sus órdenes`.
 - A book that addresses the player uses tú and never genders the player
-  (DEC-0074, DEC-0075(6), DEC-0077(7), DEC-0135(3), DEC-0139(2), DEC-0143): nouns, impersonals
+  (DEC-0074, DEC-0075, DEC-0077, DEC-0135, DEC-0139, DEC-0143): nouns, impersonals
   and common-gender words replace agreeing adjectives (`Dices que sabes
   cazar`, not `Te haces llamar cazador`; `¿Serás tú quien lo consiga?`, not
   `el primero`). The flyers `bk_fur_armor`, `sc_fur_armor` and
@@ -292,7 +292,7 @@ unit is where the old wording survives.
   unmarked ("Dices que sabes cazar", "¿Serás tú quien lo consiga?"). Only
   where no unmarked wording reads naturally does the masculine generic of
   243 apply; say so in `note`. The player is always tú.
-- **The narrator or letter writer** (DEC-0076(7), DEC-0274, by analogy): a
+- **The narrator or letter writer** (DEC-0076, DEC-0274, by analogy): a
   first-person text whose English establishes the writer's sex agrees with
   it ("estoy segura" for a woman). Where the book gives no sex (an
   anonymous note, a notice), self-descriptions take no gendered adjective:
@@ -368,7 +368,7 @@ unit is where the old wording survives.
   "N de oro"; "N gold pieces" keeps "N piezas de oro"; "monedas" only where
   the English says coins.
 - **Tradehouse** is "taberna" (term tradehouse.legacy); **la Morag Tong** is feminine
-  (DEC-0144(6), 219); **Argonian** in prose is "argoniano/a" lower case (237).
+  (DEC-0144, 219); **Argonian** in prose is "argoniano/a" lower case (237).
 
 ### Variety rows added since the brief (the batch apply refuses a hit)
 
@@ -713,7 +713,7 @@ English changes.
   ("la tía Ulliah", "el tío Triffith"); "la Canción" with the capital
   (the motif), "la Canción Venenosa de Morrowind" as its full name
   (vol. VII); "Serjo" before a name, "serjo" and "kena" as
-  vocatives ("Disculpe, kena", DEC-0299(2)); "legado" for
+  vocatives ("Disculpe, kena", DEC-0299); "legado" for
   the ring Edebah calls Tay's "inheritance" (vols. III-V; "me había
   robado mi legado"); "iniciado veterano" for "senior initiate";
   "vivienda" for tenement; "blasón" for crest; "esfera de vidrio" for

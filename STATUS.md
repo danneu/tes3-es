@@ -96,16 +96,14 @@ earlier owner call go to the owner.
 - **No-op records** (DEC-0204; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
-  untranslated names. Owner, 2026-09-11; still waiting on 2026-10-16. Revisit at the end of the project.
-- **Voice units** (DEC-0311; owner). Optional, outside pass 6's done
-  test; the owner declined them on 2026-10-16. A later pass runs them with
-  the same workflow and brief; "Remaining units" counts them.
+  untranslated names. Revisit at the end of the project.
+- **Voice units** (DEC-0311; owner). Optional; the owner declined them
+  on 2026-10-16. A later pass runs them with the same workflow and brief.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted the 7
   clips that did not say their lines' text (the 8 lines of RUN-A345 and
   `just voice-stale`'s list): a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
   bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022. They play the
-  English until the owner voices them in `just voice-ui`, which lists them
-  as files with no Spanish audio. Two lines that matched their shared clip
+  English; `just voice-ui` lists them for the owner to voice. Two lines that matched their shared clip
   lost it too: 138079613065014340 (a/m/Hlo_AM022) and 286181469480679397
   (n/m/Hlo_NM022). RUN-A371 deleted a/m/Atk_AM003 (24269295112880914218,
   "¡Estás acabado, muñeco de nieve!"). The voiced female twins sit next to their male lines
@@ -117,17 +115,15 @@ earlier owner call go to the owner.
   (i/f/Hit_IF003), 1469926922318909927 (o/f/Hit_OF003),
   535423269352310731 (h/f/Hit_HF003), 976980263199715088
   (b/m/Hit_BM003) and 3129520123112069811 (a/f/Hit_AF003). RUN-A375 split
-  them ("¡Recadero!" / "¡Recadera!"); none has a Spanish clip. The
-  owner listens to the five English clips. If they are grunts, the male
-  text becomes the grunt and their twins are undone with `player_sex
-  unsplit`.
+  them ("¡Recadero!" / "¡Recadera!"); none has a Spanish clip. If the
+  owner hears grunts, the male text becomes the grunt and the twins are
+  undone (`player_sex unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's recording until the owner makes it its own clip.
 - **Preferred locale** (no entry; owner, noted, not a call). No release
   file sets `preferred locales`, so a player picks "español" once
-  from the Language dropdown (LEEME.txt says where). OpenMW reads no
-  `settings.cfg` in a data directory, so presetting the locale means a line
-  the player pastes into their own. Raise it only if the dropdown proves
+  from the Language dropdown (LEEME.txt says where); OpenMW reads no
+  `settings.cfg` in a data directory. Raise it only if the dropdown proves
   too obscure.
 
 ### Open for the orchestrator
@@ -152,10 +148,14 @@ earlier owner call go to the owner.
   Perdición" (3093529840607520818) for Doom Drum. Rename
   bookskill_conjuration5's "La carga del guerrero" and its title line:
   the charge is the Warrior's wards, not a burden.
+- **"Nigromantes"** (DEC-0296; editor). Two Morrowind lines capitalize
+  it mid-sentence ("un cubil de", "sacar a los"): lowercase them by the
+  English and add a lint row.
+- **Airship word** (DEC-0336; editor). Louis Beauchamp's Greeting_1 lines
+  say "aeronave", the BM_Airship journal "dirigible": pick one.
 - **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
-  says "Los necesito a todos cerca de mí para ser poderoso", which makes
-  the speaker powerful; the English asks that those close to him be
-  powerful.
+  says "Los necesito a todos cerca de mí para ser poderoso"; the English
+  wants them powerful, not him.
 - **Base-game corrections** (DEC-0431; owner). The log and the generated
   plugin `Correcciones (es).esp` ship. Open for the owner, not logged
   (RUN-A395): the Dark Elf "You've

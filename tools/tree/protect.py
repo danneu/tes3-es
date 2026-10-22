@@ -217,7 +217,7 @@ class Vocabulary:
             # A topic the plugin deletes (the English id replaced by a
             # Spanish one) never links in game, so its id is not a phrase
             # to protect even when it is also a Spanish word ("saber",
-            # "Arena"). DEC-0078(1), TOOL-0130.
+            # "Arena"). DEC-0078, TOOL-0130.
             if "DELETED" in str(rec.get("flags", "")):
                 return
             self._put(self.topics, rec.get("id"))

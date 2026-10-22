@@ -104,7 +104,7 @@ list covers most of these; the additions are marked.
   usted mismo`); a bandit to a lady is usted; a garrison report closes on
   `sus órdenes`.
 - A book that addresses the player uses tú and never genders the player
-  (DEC-0074, DEC-0075(6), DEC-0077(7), DEC-0135(3), DEC-0139(2), DEC-0143): nouns, impersonals
+  (DEC-0074, DEC-0075, DEC-0077, DEC-0135, DEC-0139, DEC-0143): nouns, impersonals
   and common-gender words replace agreeing adjectives (`Dices que sabes
   cazar`, not `Te haces llamar cazador`; `¿Serás tú quien lo consiga?`, not
   `el primero`). The flyers `bk_fur_armor`, `sc_fur_armor` and
