@@ -159,6 +159,10 @@ these additions:
 - A bark aimed at the player follows her sex, unless it names Nerevar
   (DECISIONS 393(3)): "Bienvenida, forastera", "Estás herida, amiga",
   "Que seas bendecida". "Bienvenido, Nerevar" stays and is not in a batch.
+  The same holds outside Voice: Peakstar's "tú ERES Nerevar Renacido, el
+  Encarnado profetizado" (1561421557898423058) keeps "Nerevar Renacido",
+  which names Nerevar, and makes the title agree: "la Encarnada
+  profetizada" (388(4)).
 - The twin's text is what the owner's own clip for the twin will say
   later (399(3)). Write plain speech: no marker, nothing a voice cannot
   read aloud.
@@ -174,8 +178,10 @@ these additions:
   "dunmer", "altmer", "bosmer", "khajiita" and "imperial" do not change.
   "Orca" is a word whose feminine has another meaning (390(5)); write
   "orca", which a female orc already says of herself in the game ("Soy una
-  orca", `layers/core/plugins/Morrowind (es)/31_Dialogue/1642_Chancro_de_ceniza.json`),
-  and say so in `note`, so the editor can rule.
+  orca", `layers/core/plugins/Morrowind (es)/31_Dialogue/1642_Chancro_de_ceniza.json`).
+  The editor has ruled for "orca" (ps-p6); no note is needed.
+- "Knight" said to her is "caballera" (DECISIONS 277(1)), never "dama
+  caballero": "¿Su petición, caballera?".
 - A Khajiit speaker's "este" for "this one" can mean the player ("This one
   is sickly, unclean", said to a sick player): it then agrees with her.
   Read the English and the filters (the `context` lists them).

@@ -6566,3 +6566,32 @@ Leaving Trebonius held: the move changes no merged order.
 Consequences: run ps-p5 splits both lines; the sermon's twin text is
 final in the split TSV, since `batch-extract` gives no writer a listed
 line.
+
+## 415. A voiced twin falls back to its male line's clip (2026-10-21, amends 399(3))
+
+Context: the run ps-p6 (STATUS A366) splits 443 Morrowind Hello lines,
+none with a Spanish clip yet. Under 399(3) a twin keeps its male line's
+sound path "and so its words", and the `voice-text` gate holds it to the
+male clip's text. A feminine twin ("Bienvenida, forastera") could then
+never sit on a Spanish male clip: the owner could not promote a male clip
+alone, and the 11 lines that already have one could not split.
+
+Decision (the owner, 2026-10-21): a line with no Spanish clip of its own
+falls back. A male or neutral line falls back to the English recording.
+A female twin falls back to its male line's clip: the Spanish one if it
+exists, else the English one. Only a twin's own `F` clip must say the
+twin's text. So the `voice-text` gate holds a line to the clip it owns,
+and a twin that still plays its male line's path is held to nothing; its
+text is held to its male line by the `player-sex` gate as before. The 11
+lines with a Spanish clip held out of ps-p6 may split.
+
+Rejected: (1) Making each recording's male and female clips together: it
+ties every promote to a second clip. (2) A twin on its own path that
+plays nothing until its clip exists: a woman would lose the bark (399
+Rejected (3)). (3) Holding Voice lines until they are voiced: a woman
+reads the masculine for no gain.
+
+Consequences: a female player may hear "Bienvenido" under the subtitle
+"Bienvenida" until the owner promotes the twin's clip; that is the
+fallback, not a defect. 399(2) still deletes a clip that disagrees with
+the line that owns it.
