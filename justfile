@@ -198,13 +198,14 @@ _links layer="":
         --aligned "$({{layout}} aligned "{{layer}}")"
 
 # Every dialogue cell filter and script cell literal must name a live cell
-# (TOOL-0223); exceptions in the layer's cell-refs-keep file
+# (tools/checks/cell_refs.py); exceptions in the layer's cell-refs-keep
+# file
 cell-refs layer="": (align layer)
     python3 -m tools.checks.cell_refs --layer "{{layer}}"
 
 # Every Spanish cell filter and GetPCCell/ShowMap literal must cover the
-# cells its English covers (TOOL-0241); exceptions in the layer's
-# cell-parity-keep file
+# cells its English covers (tools/checks/cell_parity.py); exceptions in
+# the layer's cell-parity-keep file
 cell-parity layer="": (align layer)
     python3 -m tools.checks.cell_parity --layer "{{layer}}"
 
@@ -248,7 +249,7 @@ _topics layer="":
 
 # Exceptions: the layer's coverage-keep file. English or Spanish fields with
 # no partner in the aligned table; must report 0 en-only, 0 es-only, 0 stale
-# (TOOL-0177, DEC-0178)
+# (tools/checks/coverage.py, DEC-0178)
 coverage layer="": (align layer)
     just _coverage "{{layer}}"
 
@@ -277,7 +278,7 @@ _cell-stubs layer="" *args:
 # Exceptions: the layer's dupes-keep file. A Spanish line the English still
 # says beside it, and a renamed topic whose English original is still live;
 # replays the load order as OpenMW does. Must report 0 line, 0 topic, 0 stale
-# (TOOL-0179)
+# (tools/checks/dupes.py)
 dupes layer="": (align layer)
     just _dupes "{{layer}}"
 

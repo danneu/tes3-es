@@ -36,6 +36,11 @@ What is compared:
              adds to its male line is excused); a Journal index a script writes
              that no journal defines.
 
+One script and one keep file serve every kind, so the check has one
+receipt row. A String GameSetting is text unless its id ends in `ID`;
+there is no wider guess, since "Acrobat" is both a class id and an
+English label.
+
 Usage: python3 -m tools.checks.check_esm_reverts [--json] [--layer ID] [--keep FILE] [plugin-dir ...]
 The layer (default: the root layer, tools/layout.py) names the English
 masters, their dumps, the plugin directories (its ancestry's, in load order),

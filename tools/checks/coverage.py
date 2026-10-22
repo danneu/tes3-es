@@ -13,7 +13,8 @@ in it: a live English field the Spanish never translates, and a live Spanish
 field with no English original. `tools/tree/align.py` collects both while the
 records are in memory and writes them to `<aligned>.coverage.tsv` (see
 `align.Coverage`); `just align` is the only producer, and this script is the
-gate. Nothing here parses the plugins again.
+gate. The table stays pairs only, since every reader of it reads its rows as
+pairs. Nothing here parses the plugins again.
 
 What "live" means is what the alignment means by it, and nothing more:
 

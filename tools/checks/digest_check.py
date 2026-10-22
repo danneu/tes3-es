@@ -6,6 +6,10 @@ DIGEST.md cites an entry by its token, one per cite, anywhere in the file;
 a sub-item suffix such as `DEC-0399(3)` cites the entry. A number that heads
 an entry in both logs needs both tokens.
 
+One token per cite, never a range: both logs share one numbering, so a
+range would span the other log's numbers and hide a missing entry. No
+check judges a line's wording against its entries.
+
 Three counts, all required to be 0:
 - empty: a log with no entry heading, so a heading pattern that matches
   nothing cannot pass;

@@ -17,7 +17,8 @@ plain (`plan`): no dependency, no shebang, and each line a `mkdir -p` or,
 last, a `python3 -m tools.<module>` call, whose `$(python3 -m tools.layout
 ...)` arguments the child evaluates in-process. The child writes the lines
 `just` would echo to its stderr first, so its logs are the ones `just`
-writes. Anything else runs as a plain subprocess, as before.
+writes. Anything else runs as a plain subprocess, as before: running a
+recipe through bash in the child would exec and lose the shared pages.
 
 The protocol is one JSON object per line: the runner sends `run` requests
 on the requests descriptor; the loader answers `ready` once, then for each

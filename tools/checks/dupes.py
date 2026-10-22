@@ -56,6 +56,10 @@ The signature is `align.entry_shape`: speaker, sex, ranks, disposition, the
 whole filter list, and whether a cell filter is present -- cell names are
 translated, so only their presence survives translation.
 
+Neither the aligned table nor the topic pairing can find a duplicate: in
+the table a duplicate is a pair, and the engine compares the firing
+signature, not the pairing.
+
 Exceptions are read by `tools/tree/keeps.py`, on the terms every exception file
 of the tree keeps (see its docstring):
 

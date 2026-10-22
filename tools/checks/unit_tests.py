@@ -10,6 +10,13 @@ the last run, `TIMES`, else by file size) and each loads its module as
 process, in their usual order. The output is unittest's: each module's
 report as it ends, then one summary. The exit code is 0 only when every
 module the start directory holds was loaded and passed.
+
+Not done: one process per module (an interpreter start each), fixed
+groups of modules (one slow module holds its group back), a split below
+the module (modules keep their own fixtures and order), or pytest-xdist
+(a dependency for what the standard library does). A test writes only
+under its own temporary folder: tests run beside each other and beside
+the checks, so a write to the real tmp/ races.
 """
 from __future__ import annotations
 

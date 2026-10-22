@@ -5,8 +5,7 @@ An exception file names what it excuses, one row per finding the owner
 reviewed and accepted, with the reason in the last column. A row that
 excuses nothing is a problem of its own: it is the record of a decision
 that no longer describes the tree. Every checker that reads one of these
-files reports its stale rows one line each and exits 1, exactly as
-`coverage` and `dupes` did first (TOOL-0177, TOOL-0179).
+files reports its stale rows one line each and exits 1 (TOOL-0181).
 
 The exception files of a layer (tools/layout.py names them by part), their
 columns and the column a `*` may stand in:

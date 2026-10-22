@@ -50,9 +50,9 @@ Optional: 189.
 
 ## Open owner calls
 
-The one list of blocked or deferred work. Each item names its entry and who can unblock
-it. Close an item by doing the work and deleting it here
-(AGENTS.md says where a lasting ruling goes).
+Blocked or deferred work. Each item names its entry and who can unblock
+it; do the work, then delete it (AGENTS.md says where a lasting ruling
+goes).
 
 Wording and register calls are the editor's;
 destructive steps, rows of the two protected lists and reversals of an
@@ -111,6 +111,8 @@ earlier owner call go to the owner.
 - **Inverted marks** (DEC-0150): 2 `just links` lines.
 - **Spell canaries**. `just spell` skips `strict` (`spell.py#hunspell`),
   so an empty reply passes.
+- **Variety speed**. Speed up `just variety`, the longest check of a
+  cold `just check`; same report.
 - **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
   bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
   lesson paragraph opens with ' (now one ', ten ").
@@ -192,8 +194,8 @@ earlier owner call go to the owner.
 ## Conventions worth remembering
 
 - A sweep keyed on an English word checks the speaker and the English of
-  every hit (DEC-0055, the honey lesson). Replacing "el X" inside "del
-  X" needs a word-boundary aware pattern (the "dla señora" slip of run 21).
+  every hit (DEC-0055). Replacing "el X" inside "del
+  X" needs a word-boundary aware pattern.
 - `--force` on a batch apply is only for links the reviewer listed as
   accidental (DEC-0054, DEC-0067(1)); a topical link is never forced away.
 - Twins: identical English and filters get identical Spanish; a single
@@ -203,5 +205,4 @@ earlier owner call go to the owner.
   the workflow.
 - Subagents never edit ROADMAP.md, DECISIONS.md, GUIDELINES.md, README.md
   or justfile, never `git add` or commit, and never run `just lint` or
-  `just align` while the orchestrator might. They may and should edit this
-  file.
+  `just align` while the orchestrator might. They may edit this file.

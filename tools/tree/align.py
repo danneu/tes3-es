@@ -1174,7 +1174,8 @@ def script_coverage(coverage: Coverage, en_files: list[SourceFile],
     text (a MessageBox, Choice or Say literal, tools/tree/literals.py) is a
     live field `text`, paired by any live Spanish Script of the same id.
 
-    A Script is not in FIELDS, so none of this reaches the aligned table: the
+    A Script is not in FIELDS, so none of this reaches the aligned table,
+    whose every reader would otherwise get whole script bodies; the
     literals are only what the gap row shows. The pairing is by record, not
     by literal; whether each literal reads as Spanish is the spell and
     typography checks' business."""

@@ -10,8 +10,11 @@ hashes the bytes it read, so an entry can only ever hold what those bytes
 parse to: a changed dump is a new name, never a stale hit. Every call
 returns a fresh object, so a caller may change what it gets.
 
-Only the English dumps go through here: the plugin files are small and
-many, and reading them costs more than parsing (TOOL-0406).
+Only the English dumps go through here, and only by name: a size
+threshold on every JSON read would be implicit and would write caches
+for any large JSON a test reads. The plugin files are small and many,
+and reading them costs more than parsing. The cache sits beside its
+dump, not in one place for every checkout, so it goes with the dump.
 """
 from __future__ import annotations
 

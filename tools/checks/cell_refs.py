@@ -40,6 +40,9 @@ as its first word, which is all the engine reads; a Spanish bare argument
 followed by another word is always a problem (quote it), never a keep row,
 and an English one is read by its first word except in GetPCCell, where it
 does not compile (`first_word_compiles`).
+A script that nothing starts is not skipped: telling one apart needs every
+object's script field and every StartScript of both languages, and such a
+record takes a keep row instead.
 Exceptions: the layer's `cell-refs-keep` file (record, value, note), one row per value
 that is knowingly left alone.
 
@@ -258,7 +261,7 @@ def first_word_compiles(func: str) -> bool:
 
     A script that does not compile runs none of its lines, so its other
     cell literals are dead too; `refs` still reports them. The masters hold
-    no English bare multi-word GetPCCell (TOOL-0252), so skipping them
+    no English bare multi-word GetPCCell, so skipping them
     would guard nothing today, and a finding on a dead line is noise a
     reviewer can keep, never a missed break.
     """

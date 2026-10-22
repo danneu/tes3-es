@@ -192,7 +192,9 @@ def key_for_exception(exception: ExceptionRule) -> ExceptionKey:
 
 def resolver() -> Callable[[str | Path], Path]:
     """`Path.resolve` remembered per path for one pass over the rows: the
-    rows cite a few hundred files and directories tens of thousands of times."""
+    rows cite a few hundred files and directories tens of thousands of times.
+    It lives for one pass, not for the process: a long-lived caller (the
+    voice UI, the tests' temporary trees) would get a stale answer."""
     seen: dict[str, Path] = {}
 
     def resolve(path: str | Path) -> Path:
@@ -400,7 +402,10 @@ def compile_scope(store: Store, scope: str) -> CompiledScope:
 
 
 def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
-    """The English forms matching a folded text, keyed by term position."""
+    """The English forms matching a folded text, keyed by term position.
+
+    Each form is its own whole-word pattern. One alternation per scope would
+    change which overlapping forms are reported."""
     matched: dict[int, set[str]] = collections.defaultdict(set)
     for word in set(WORD.findall(english)) | {""}:
         for position, form, pattern in scope.by_first_word.get(word, ()):

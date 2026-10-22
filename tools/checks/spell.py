@@ -110,7 +110,8 @@ def tokens(text):
     text = PLACEHOLDER_RE.sub(" ", text)
     # Escaped line breaks as tes3conv writes them: `\r\n` in book text, a bare
     # `\n` inside script MessageBox literals. Left in, the escape's letter
-    # glues onto the next word ("nAhora").
+    # glues onto the next word ("nAhora"). They are not unescaped in align:
+    # other tools read those fields, and spelling needs only a word boundary.
     text = text.replace("\\r\\n", " ").replace("\\n", " ")
     for tok in TOKEN_RE.findall(text):
         if not any(c.islower() for c in tok):

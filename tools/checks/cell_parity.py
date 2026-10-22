@@ -70,6 +70,32 @@ it). Exceptions: the layer's `cell-parity-keep` file (kind, value, note), with
 the kind and the value as the report prints them ("ShowMap <value>" for a
 ShowMap literal; "<Type> <id>" for a record finding).
 
+Not done, and why:
+  - one Spanish -> English topic map across masters: the same English
+    topic has different Spanish names in two masters ("my trade" is "mi
+    oficio" in Morrowind and "mi ocupación" in Tribunal), so a pair is
+    one to one within a master, and a merged or split topic, which has
+    no one-to-one partner, stays on the value pass;
+  - pairing infos by id alone, across topics: the engine orders and
+    replaces infos per dialogue;
+  - a committed English -> Spanish cell table: the doors and references
+    already say it, and a table would drift;
+  - ShowMap read like a filter over every cell: it never marks an
+    interior;
+  - a record's values compared as sets: a value written twice where the
+    English has two different ones would pass;
+  - re-created infos refit with `dialogue_fallback`'s signature groups:
+    the signature carries speaker_cell, so where a cell name is the same
+    in both languages a swapped info pairs with the English whose value
+    it took;
+  - line order for every role: a speaker_cell is one value per info, and
+    a filter list is a set of conditions;
+  - a report of an English call that covers nothing: a vanilla dead
+    literal is not the translation's fault;
+  - a Spanish ShowMap literal that names only an interior reported by
+    cell_refs.py: that check reads names, not what a function can
+    reach, and the covers are computed here.
+
 Usage:
     cell_parity.py --en <master.json>... --src <plugin_dir>... [--registry topics.tsv]
 Prints one block per problem, then

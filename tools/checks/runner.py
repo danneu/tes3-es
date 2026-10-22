@@ -72,7 +72,8 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # (English masters from `align`, then the Spanish plugins).
         'cell-refs': ['python3', '-m', 'tools.checks.cell_refs', '--layer', layer],
         # Every Spanish cell filter and GetPCCell/ShowMap literal covers the
-        # cells its English covers (value level, no record ids; TOOL-0241).
+        # cells its English covers (value level, no record ids;
+        # tools/checks/cell_parity.py).
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],
@@ -164,9 +165,13 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 
 # The checks that read neither what `align` writes (the English dumps, the
 # aligned table and its coverage rows) nor another check's output, so they
-# run beside `align`; every other check starts once `align` has finished.
-# A traced run of the set showed each one's reads (TOOLING draft "parallel
-# checks"); tests/test_checks.py pins the set against the modules' sources.
+# run beside `align`; every other check starts once `align` has finished,
+# which keeps a new check safe by default. A check that comes to read
+# align's output leaves this set. tests/test_checks.py pins the set against
+# the modules' sources but sees only a direct use of the layout helpers;
+# an audit hook on open() in each check process shows what it reads. One
+# list of exceptions is kept, not a declared read set per check, which
+# would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
     'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
@@ -186,7 +191,8 @@ LOADER_BYTES = 3 * 2**29  # 1.5 GiB
 
 
 def workers() -> int:
-    """How many checks run at once: one per core, capped by memory."""
+    """How many checks run at once: one per core, capped by memory, since
+    cores alone would let the heaviest checks outgrow it."""
     cores = os.cpu_count() or 1
     try:
         memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
@@ -516,7 +522,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('topics summary line not found')
         problems = int(found.group(1))
-        # Heuristic warnings are diagnostic, not problems (TOOL-0175);
+        # Heuristic warnings are diagnostic, not problems
+        # (tools/links/topics.py);
         # recorded so the ratchet can hold them down.
         warned = one_count(r'^topics: (\d+) heuristic warnings$',
                            stdout + '\n' + stderr)
@@ -1076,7 +1083,9 @@ PAST_RECEIPTS = 20
 def past_times(layout: Tree, layer: str) -> dict[str, float]:
     """Each job's wall time in the newest receipt where it executed (a
     reused row has none), from the layer's last `PAST_RECEIPTS`
-    receipts; a damaged receipt is skipped."""
+    receipts; a damaged receipt is skipped. Not the last receipt alone,
+    which times only what a warm run executed, and not a hand-kept order,
+    which goes stale."""
     base = receipts(layout, layer)
     found: dict[str, float] = {}
     try:

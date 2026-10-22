@@ -365,7 +365,9 @@ class Tree:
         """`Path(path).resolve()`, with each directory's resolution kept for
         the life of the Tree, as the plugin directories' are: the plugin
         files of one directory then cost one `lstat` each, not one per
-        component of their path."""
+        component of their path. It still resolves, rather than comparing
+        paths as given: a plugin folder reached through a symlink must still
+        fall inside its layer."""
         absolute = os.path.abspath(path)
         head, name = os.path.split(absolute)
         if (name in ('', '.', '..') or '..' in PurePosixPath(os.fspath(path)).parts

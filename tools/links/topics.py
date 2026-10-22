@@ -26,10 +26,10 @@ a note. Ids are stored as the records write them and compared case-folded.
 Which kinds need rows
 ---------------------
 Only `Topic`. Greeting, Voice and Persuasion ids are engine-fixed and
-identical in both languages (10, 8 and 10 ids, no divergence), and a Journal
-id is internal and also identical -- with three exceptions, the Spanish
-records whose id a replace pass mangled (`HH_SunkenTreaClaro`), which carry a
-row each so the divergence is recorded rather than tolerated. So the registry
+identical in both languages, and a Journal id is internal and also
+identical. A Spanish record of another kind whose id differs (a replace pass
+once mangled journal ids) takes a row, so the divergence is recorded rather
+than tolerated. So the registry
 holds every `Topic` record of both languages plus a row for any record of
 another kind whose id does not exist in English, and `check` requires, for
 the other kinds, that a Spanish id names an English record of the same kind.

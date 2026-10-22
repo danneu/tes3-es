@@ -64,6 +64,10 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              count of a kind. Line breaks are not counted: books and
              GameSettings rewrap lines on purpose.
 
+Not rules: a capital after a comma (nearly every hit is a list or a
+byname), and the sentence-case fixer as a gate (its proper-noun table
+would lower real names).
+
 The English pairing comes from the layer's aligned table (`just align`) and,
 for script literals, from the English masters' scripts by literal index.
 Deliberate cases (drunk speech, the Esperanto book, developer notes) are

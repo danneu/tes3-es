@@ -4,6 +4,13 @@ An item is a DialogueInfo or Book text, or a DialogueInfo result script
 (`script_text`, a Choice label of the player-sex pass), whose shown strings
 are checked as `spell` reads them (tools/checks/spell.py#record_texts,
 `script_literals`), so a command or an id in the script is not a word.
+
+`just run finish` runs it on a run's verified files before apply and
+prints the unknown words (tools/runs/run_loop.py#spell_report). An
+unknown word is a spelling to fix or a researched row of the layer's
+word list, never a reason to rewrite accurate Spanish. It writes
+nothing, approves nothing, and does not replace `just spell` over the
+tree.
 """
 import sys
 

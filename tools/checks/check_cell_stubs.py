@@ -16,6 +16,10 @@ and a deleted reference must name a live vanilla RefNum of the same object
 (orphan). Only a plugin that masters the owner can name a RefNum, so an
 expansion's reference needs a stub in that expansion's plugin.
 
+It is a check of its own, not part of check_esm_reverts.py: a stub's
+deletions are the one world-side exception to "equal the masters", and
+its own receipt row names it.
+
 Usage: python3 -m tools.checks.check_cell_stubs [--json] [--layer ID] [plugin-dir ...]
 The layer (default: the root layer, tools/layout.py) names the English
 masters, their dumps and the plugin directories (its ancestry's). Exit status 1 if anything is missing or orphaned.

@@ -32,6 +32,11 @@ The lists and their text widths at GUI scale 1.0 and the default font size
 The spell merchant list and the magic menu are wider at their defaults; the
 magic menu is resizable. A name that reaches no list here has no length
 limit (DEC-0025).
+
+The widths come from a table, not from the font at check time: that
+would need FreeType in every lint, and fontTools reads the unhinted
+advances, a few percent narrower than the autohinted ones MyGUI draws. A
+character cap per list cannot tell "iiii" from "MMMM".
 """
 from __future__ import annotations
 
