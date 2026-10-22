@@ -3977,3 +3977,61 @@ Timing, best of 5 in process on the real tree: `collect` 0.373 s against
 against 1.633 s without the new word. A Topic twin that drops a marker
 it needs is still caught: its `link` row no longer links, and `linkmap`
 fails it. The address-noun lines wait for the orchestrator. (4) The justfile's `bsa` and `release` recipes list assets with `git ls-files`, which still names a clip deleted but not yet staged, so the build failed (rsync exit 23) until the deletion was staged. Both now pass `--ignore-missing-args` to rsync.
+
+## 420. The scan flags a race or status noun said to the player (2026-10-21, extends 389 and 419)
+
+Context: TOOLING 419 measured that about 600 unsplit lines call the player
+by a masculine address noun the scan did not flag: a race word ("¿Qué
+pasa, orco?", nearly all Voice Hello and Attack lines filtered by the
+player's race) or a status noun ("Saludos, ciudadano", "¡Recadero!").
+The brief makes a race word said to her agree with her
+(`docs/briefs/20261021-player-sex-brief.md#voice-lines`), so these lines
+need twins, and a writer can only fix the lines a scan lists.
+
+Decision: (1) `tools/checks/player_sex_scan.py#VOC_WORDS`, the `voc`
+rule's words, takes the race and status nouns that have a feminine
+(`RACE_ADDRESS`, `STATUS_ADDRESS`). Only an address counts: the word must
+be set off by punctuation or a clause edge, as every `voc` word is, so
+"Un orco me atacó" and "los nórdicos" do not hit. A race word followed by
+a comma and another race word, invariable ones included
+(`RACE_INVARIABLE`), is a list item, not an address: "guardia rojo,
+bretón, nórdico, altmer" in the "razas" lines. (2)
+`layers/core/tables/player-sex-words.tsv` gains a row per noun, so `draft`
+writes the twin ("orca" per DECISIONS 390(5), "guardia roja", "vampira",
+which the tree already says to a woman). (3) `tools/checks/player_sex.py#address_only`
+holds "señor" and the scan's `ADDRESS_NOUNS`: `draft` leaves such a word
+when another word follows it ("Un orco me atacó, bretón." drafts only
+"bretona"). (4) `player_sex.py#unchanged_words` no longer flags a word
+of two letters ("no") or the speaker's own state ("estoy ocupado") after
+a swapped address.
+
+Rejected: (1) A parallel rule with its own regex: the `voc` rule already
+holds what an address is, and its hits feed `draft`'s `left:` and
+`unchanged:` warnings and the lost-links column. (2) "imperial",
+"idiota" and "imbécil": one form for both sexes. (3) "extraño": both
+lines it would add are the adjective ("Extraño."). (4) For now, the
+rank addresses "novicio", "iniciado", "acólito" and "discípulo" (12
+Voice lines, "Tres bendiciones, iniciado."). DECISIONS 390(6) keeps a
+rank name's form in a predicate, but the scan already flags a rank word
+as a vocative ("Hola, hermano."), so leaving these out is a scope
+choice, not a ruling; adding them is a word each in `STATUS_ADDRESS`.
+"Novato" is a rank name too, but its four lines say "rookie", not the
+rank, so it is in. (5) "soldado", "lagarto", "renacuajo"
+(epicene) and "aventurero", "pordiosero", "mocoso", "bruto", "amiguito"
+(16 lines in all), outside the measured scope; adding one is a word in
+the tuple and a row in the table. (6) Plurals: they address a group, not
+the player.
+
+Consequences: the scan lists 614 lines, 600 of them new (Voice 514,
+Greeting 61, Topic 23, Persuasion 2): race words 447, status nouns 153.
+Of the new lines 27 have a Spanish clip; none has six filters, a
+speaker-sex pair or a protected row. A hand check found every Topic,
+Greeting and Persuasion hit said to the player, and the race lines'
+filters aimed at the player's race (`PCRace`). `draft` over all 614
+writes no article before a swapped noun and no swap before another word.
+The lost-links column grows by four lines: one more "forastero", and
+three upper-bound hits ("convencido a mi hijo", "lagarto asqueroso")
+that come from words of older rows, not the new nouns. Timing, best of 5 in
+process on the real tree: the hit rules over 34331 texts 1.683 s against
+1.647 s without the nouns. The `player-sex-scan` ratchet row rises to the
+new count.
