@@ -477,7 +477,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertido. No hagas daño a los reclusos del Corprusarium. Si planeas saquear la mazmorra, debes resistir sus ataques, y los míos.",
+    "text": "Quedas advertida. No hagas daño a los reclusos del Corprusarium. Si planeas saquear la mazmorra, debes resistir sus ataques, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -716,7 +716,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Déjame ofrecerte un pequeño consejo, viajero.",
+    "text": "Déjame ofrecerte un pequeño consejo, viajera.",
     "filters": [
       {
         "index": 0,
@@ -2358,7 +2358,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Eres patético! ¿Dónde está tu poder, vampiro? No tienes nada que me interese. Déjame en paz. Todo lo que oí sobre los tuyos es mentira.",
+    "text": "¡Eres patética! ¿Dónde está tu poder, vampira? No tienes nada que me interese. Déjame en paz. Todo lo que oí sobre los tuyos es mentira.",
     "filters": [
       {
         "index": 0,
@@ -2510,7 +2510,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Ahhhhh! ¡El poder vuelve a correr por mis miembros! ¡Estoy entero otra vez! ¡Ahora volveré a alimentarme de los mortales de allá arriba y les haré pagar mis años de reclusión! Ya no me sirves de nada, joven necio. Serás el primero en morir a mis manos. Tómalo como un honor. ¡Mastrius camina de nuevo!",
+    "text": "¡Ahhhhh! ¡El poder vuelve a correr por mis miembros! ¡Estoy entero otra vez! ¡Ahora volveré a alimentarme de los mortales de allá arriba y les haré pagar mis años de reclusión! Ya no me sirves de nada, joven necia. Serás la primera en morir a mis manos. Tómalo como un honor. ¡Mastrius camina de nuevo!",
     "filters": [
       {
         "index": 0,
@@ -3976,7 +3976,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Muere, ladrón!",
+    "text": "¡Muere, ladrona!",
     "filters": [
       {
         "index": 3,
@@ -4611,7 +4611,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Recuerda. Cuando te pongas el Guardamano Espectral por primera vez, tendrás que soportar una terrible conmoción. Si no estás en perfecto estado de salud y no la has fortalecido todo lo posible, estarás muerto antes de tocar el suelo.",
+    "text": "Recuerda. Cuando te pongas el Guardamano Espectral por primera vez, tendrás que soportar una terrible conmoción. Si no estás en perfecto estado de salud y no la has fortalecido todo lo posible, estarás muerta antes de tocar el suelo.",
     "filters": [
       {
         "index": 0,
@@ -4738,7 +4738,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He aprendido todo lo que podía del \"Libro de planos de Kagrenac\" y los \"Diarios de Kagrenac\". Ahora, si sigues dispuesto, trataré de restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "text": "He aprendido todo lo que podía del \"Libro de planos de Kagrenac\" y los \"Diarios de Kagrenac\". Ahora, si sigues dispuesta, trataré de restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
     "filters": [
       {
         "index": 0,
@@ -4900,53 +4900,6 @@
     "flags": "",
     "id": "298158591472427873",
     "prev_id": "4037172072992822197",
-    "next_id": "298158591472427873F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "eydis fire-eye",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Fighters Guild",
-    "sound_path": "",
-    "text": "Veo que has ascendido a %PCRank, %PCName. Corre el rumor de que te volviste el perro faldero de Mercius y que te mandó a matarme. Me temo que no puedo permitir que eso pase. Siempre fuiste una decepción.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "FG_KillCronies",
-        "value": {
-          "type": "Integer",
-          "data": 10
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "StartCombat Player\r\nGoodbye"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "298158591472427873F",
-    "prev_id": "298158591472427873",
     "next_id": "20905124411528620205",
     "data": {
       "dialogue_type": "Greeting",
@@ -4974,17 +4927,6 @@
           "type": "Integer",
           "data": 10
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "StartCombat Player\r\nGoodbye"
@@ -4993,7 +4935,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20905124411528620205",
-    "prev_id": "298158591472427873F",
+    "prev_id": "298158591472427873",
     "next_id": "2357520923220930356",
     "data": {
       "dialogue_type": "Greeting",
@@ -5898,7 +5840,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Tienes idea de adónde vas? ¿Alguna vez has estado en la Puerta Espiritual? Llevo prisa, y eres más lento que un guar de tres patas.",
+    "text": "¿Tienes idea de adónde vas? ¿Alguna vez has estado en la Puerta Espiritual? Llevo prisa, y eres más lenta que un guar de tres patas.",
     "filters": [
       {
         "index": 0,
@@ -9221,7 +9163,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Y bien? ¿Estás listo para tomar la poción?",
+    "text": "¿Y bien? ¿Estás lista para tomar la poción?",
     "filters": [
       {
         "index": 0,
@@ -11094,7 +11036,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertido. No hagas daño a los reclusos del Corprusarium. Si planeas saquear la mazmorra, debes resistir sus ataques, y los míos.",
+    "text": "Quedas advertida. No hagas daño a los reclusos del Corprusarium. Si planeas saquear la mazmorra, debes resistir sus ataques, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -11177,7 +11119,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertido. No hagas daño a los reclusos del Corprusarium. Si planeas saquear la mazmorra, debes resistir sus ataques, y los míos.",
+    "text": "Quedas advertida. No hagas daño a los reclusos del Corprusarium. Si planeas saquear la mazmorra, debes resistir sus ataques, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -11440,7 +11382,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres nuevo por aquí, ¿verdad? Me llamo Uupse. Uupse Fyr. Cuido a las víctimas de corprus en el Corprusarium.",
+    "text": "Eres nueva por aquí, ¿verdad? Me llamo Uupse. Uupse Fyr. Cuido a las víctimas de corprus en el Corprusarium.",
     "filters": [
       {
         "index": 0,
@@ -12651,7 +12593,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, %PCName. ¿Ya estás preparado para viajar juntos al campamento Zainab?",
+    "text": "Sí, %PCName. ¿Ya estás preparada para @viajar juntas# al campamento Zainab?",
     "filters": [
       {
         "index": 0,
@@ -14309,7 +14251,7 @@
     "speaker_cell": "Ministerio de la Verdad, Sala de Procesamiento",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Guardias! ¡Intruso!",
+    "text": "¡Guardias! ¡Intrusa!",
     "filters": [
       {
         "index": 0,
@@ -14501,7 +14443,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Guardias! ¡Intruso!",
+    "text": "¡Guardias! ¡Intrusa!",
     "filters": [
       {
         "index": 0,
@@ -14809,7 +14751,7 @@
     "speaker_cell": "Ministerio de la Verdad, Prisión",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Guardias! ¡Intruso!",
+    "text": "¡Guardias! ¡Intrusa!",
     "filters": [
       {
         "index": 0,
@@ -14951,7 +14893,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnado. Soy Conoon Chodala. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
+    "text": "Bienvenida, Encarnada. Soy Conoon Chodala. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
     "filters": [
       {
         "index": 0,
@@ -15103,7 +15045,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnado. Soy Ane Teria. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
+    "text": "Bienvenida, Encarnada. Soy Ane Teria. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
     "filters": [
       {
         "index": 0,
@@ -15255,7 +15197,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnado. Soy Idrenie Nerothan. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
+    "text": "Bienvenida, Encarnada. Soy Idrenie Nerothan. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
     "filters": [
       {
         "index": 0,
@@ -15407,7 +15349,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnado. Soy Erur-Dan. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
+    "text": "Bienvenida, Encarnada. Soy Erur-Dan. No era yo. Pero aguardo y tengo esperanza. Pregunta y te contaré mi historia.",
     "filters": [
       {
         "index": 0,
@@ -15559,7 +15501,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnado. Soy Hort-Ledd. No era yo. Pero aguardo esperanzado. Pregunta y te contaré mi historia.",
+    "text": "Bienvenida, Encarnada. Soy Hort-Ledd. No era yo. Pero aguardo esperanzado. Pregunta y te contaré mi historia.",
     "filters": [
       {
         "index": 0,
@@ -15711,7 +15653,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnado, Luna-y-Estrella Renacido, adalid, Nerevarine, Doliente de la Tribu no llorada, redentor de los falsos dioses. Soy Estrella de la Cumbre. No era yo. Pero aguardo esperanzada. Pregunta y te responderé, si la sabiduría me guía.",
+    "text": "Bienvenida, Encarnada, Luna-y-Estrella Renacida, adalid, Nerevarine, Doliente de la Tribu no llorada, redentora de los falsos dioses. Soy Estrella de la Cumbre. No era yo. Pero aguardo esperanzada. Pregunta y te responderé, si la sabiduría me guía.",
     "filters": [
       {
         "index": 0,
@@ -20887,7 +20829,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Vamos! ¡Eres la Encarnada de la profecía! ¡Azura te ha prometido fama y gloria! No irás a tenerme miedo, ¿verdad? No seas tímido. Con un señor daedra de aliado y patrón, ¿cómo podrías perder? ¡Ay, POR FAVOR, no me hagas daño, héroe bendecido por las estrellas!",
+    "text": "¡Vamos! ¡Eres la Encarnada de la profecía! ¡Azura te ha prometido fama y gloria! No irás a tenerme miedo, ¿verdad? No seas tímida. Con un señor daedra de aliado y patrón, ¿cómo podrías perder? ¡Ay, POR FAVOR, no me hagas daño, heroína bendecida por las estrellas!",
     "filters": [
       {
         "index": 0,
@@ -21810,7 +21752,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te tengo vigilado. Te veo, %PCName, y mi señor te ve.",
+    "text": "Te tengo vigilada. Te veo, %PCName, y mi señor te ve.",
     "filters": [
       {
         "index": 0,

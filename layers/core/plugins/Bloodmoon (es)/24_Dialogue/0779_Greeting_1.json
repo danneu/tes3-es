@@ -563,7 +563,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Me honras con esta decisión! ¡Se escribirán canciones sobre nuestra gloriosa batalla! Es cierto que en el fondo deseo ser derrotado, para poder entrar en Sovngarde. Pero que te quede claro, %PCName: pelearé, y pelearé con valor, como lo he hecho toda mi vida. Es probable que mueras a mis manos. No daré cuartel ni piedad, y no espero menos de ti. Ve ahora. Prepárate para la batalla. Cuando estés preparado, ven a hablar conmigo de nuevo, ¡y entonces entablaremos combate armado!",
+    "text": "¡Me honras con esta decisión! ¡Se escribirán canciones sobre nuestra gloriosa batalla! Es cierto que en el fondo deseo ser derrotado, para poder entrar en Sovngarde. Pero que te quede claro, %PCName: pelearé, y pelearé con valor, como lo he hecho toda mi vida. Es probable que mueras a mis manos. No daré cuartel ni piedad, y no espero menos de ti. Ve ahora. Prepárate para la batalla. Cuando estés preparada, ven a hablar conmigo de nuevo, ¡y entonces entablaremos combate armado!",
     "filters": [
       {
         "index": 0,
@@ -2362,7 +2362,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Hola, viajero. No veo muchos excursionistas por aquí. El frío y los horkers ahuyentan a casi todo el mundo. Yo solo vengo a contemplar el mar. Antes era capitán de barco, ¿sabes? Pero eso fue antes... antes de esa noche en el mar.",
+    "text": "Hola, viajera. No veo muchos excursionistas por aquí. El frío y los horkers ahuyentan a casi todo el mundo. Yo solo vengo a contemplar el mar. Antes era capitán de barco, ¿sabes? Pero eso fue antes... antes de esa noche en el mar.",
     "filters": [
       {
         "index": 0,
@@ -3296,7 +3296,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Saludos, viajero. Podría hablarte de mi mercancía, pero a estas alturas ya conocerás bien mi trabajo. Mis armas no tienen rival, y de mis manos salen muchas de las buenas armaduras de oso y de lobo que tanto gustan a los nórdicos de Solstheim. Eso sí, debo admitir que cada vez me cansa más remendar siempre las mismas pieles de lobo y de oso. La verdad, me muero por poner a prueba mi destreza y hacer una armadura de pieles a medida con pieles de los animales más exóticos de Solstheim.",
+    "text": "Saludos, viajera. Podría hablarte de mi mercancía, pero a estas alturas ya conocerás bien mi trabajo. Mis armas no tienen rival, y de mis manos salen muchas de las buenas armaduras de oso y de lobo que tanto gustan a los nórdicos de Solstheim. Eso sí, debo admitir que cada vez me cansa más remendar siempre las mismas pieles de lobo y de oso. La verdad, me muero por poner a prueba mi destreza y hacer una armadura de pieles a medida con pieles de los animales más exóticos de Solstheim.",
     "filters": [
       {
         "index": 0,
@@ -6474,7 +6474,7 @@
     "flags": "",
     "id": "875715130223979614",
     "prev_id": "24831180701191731869",
-    "next_id": "1387564322687427266",
+    "next_id": "875715130223979614F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -6501,6 +6501,65 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "",
+    "_note": "Deliberate drunken slurring in the Thirsk mead hall greeting, as in the English (\"It'sh alwaysh great to shee a new Nord fashe\"). Do not spellcheck."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "875715130223979614F",
+    "prev_id": "875715130223979614",
+    "next_id": "1387564322687427266",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "olfeigr the fair",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "*¡Burp!* ¡Te doy la bienvenida a Thirshk, mi amiga! ¡Sssiempre esss gueno ver una nueva cara Nórdica! El aguamiel es una mezcla eshpecial, todo importado de... *¡Burp!* ¡Shkyrim! ¡Bebe!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "",
@@ -6510,7 +6569,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1387564322687427266",
-    "prev_id": "875715130223979614",
+    "prev_id": "875715130223979614F",
     "next_id": "30651148481191013316",
     "data": {
       "dialogue_type": "Greeting",
@@ -6535,7 +6594,7 @@
     "flags": "",
     "id": "30651148481191013316",
     "prev_id": "1387564322687427266",
-    "next_id": "29859244853096711707",
+    "next_id": "30651148481191013316F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -6562,6 +6621,65 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "",
+    "_note": "Deliberate drunken slurring by the Thirsk Nords, as in the English (\"It'sh alwaysh great to shee a new Nord fashe\"). Do not spellcheck."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30651148481191013316F",
+    "prev_id": "30651148481191013316",
+    "next_id": "29859244853096711707",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "andrelheim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "*¡Burp!* ¡Te doy la bienvenida a Thirshk, mi amiga! ¡Ssssiempre essssss bueno ver una carrra nueva Nórdica! El aguamiel esssss una messcla esspecial, toda importada de... *¡Burp!* ¡Shkyrim!  ¡Bebe!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "",
@@ -6571,7 +6689,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29859244853096711707",
-    "prev_id": "30651148481191013316",
+    "prev_id": "30651148481191013316F",
     "next_id": "30898312061131229691",
     "data": {
       "dialogue_type": "Greeting",
@@ -6692,7 +6810,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Por favor, viajero, ayúdame! ¡Me mantienen presa! Es ese nórdico asqueroso, Erich. Vine al Salón del Aguamiel a predicar el camino de los Nueve Divinos, ¡y así es como me lo pagan!",
+    "text": "¡Por favor, viajera, ayúdame! ¡Me mantienen presa! Es ese nórdico asqueroso, Erich. Vine al Salón del Aguamiel a predicar el camino de los Nueve Divinos, ¡y así es como me lo pagan!",
     "filters": [
       {
         "index": 0,
@@ -6866,7 +6984,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Viajero, ayúdame, por favor! Me dirigía al Santuario del Culto Imperial en el Fuerte Frostmoth cuando me perdí. Entré en esta mazmorra a refugiarme de la nieve, pero tengo que volver a casa. ¿Podemos viajar juntos y me sirves de escolta?",
+    "text": "¡Viajera, ayúdame, por favor! Me dirigía al Santuario del Culto Imperial en el Fuerte Frostmoth cuando me perdí. Entré en esta mazmorra a refugiarme de la nieve, pero tengo que volver a casa. ¿Podemos @viajar juntas# y me sirves de escolta?",
     "filters": [
       {
         "index": 1,
@@ -7004,7 +7122,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Por favor, viajero, tienes que ayudarme a volver a casa! ¿Podemos viajar juntos de vuelta al Santuario del Culto Imperial en el Fuerte Frostmoth?",
+    "text": "¡Por favor, viajera, tienes que ayudarme a volver a casa! ¿Podemos @viajar juntas# de vuelta al Santuario del Culto Imperial en el Fuerte Frostmoth?",
     "filters": [
       {
         "index": 0,
@@ -7131,7 +7249,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sé que Hrothmund te ha bendecido, pues lo sentí en el aire. El corazón de esa bestia, el Udyrfrykte, ya está en el pedestal, a la vista de todos. ¡Tú, %PCName, eres el nuevo líder de Thirsk! Dirigir el Salón del Aguamiel exige mucho trabajo y entiendo que tengas asuntos que atender en otros lugares. Me ofrezco a servirte como consejera y segunda al mando, y me encargaré de los asuntos del Salón del Aguamiel en tu ausencia. Ahora, ¿tenemos asuntos del Salón del Aguamiel que discutir? ¿O prefieres descansar en tu alojamiento?",
+    "text": "Sé que Hrothmund te ha bendecido, pues lo sentí en el aire. El corazón de esa bestia, el Udyrfrykte, ya está en el pedestal, a la vista de todos. ¡Tú, %PCName, eres la nueva líder de Thirsk! Dirigir el Salón del Aguamiel exige mucho trabajo y entiendo que tengas asuntos que atender en otros lugares. Me ofrezco a servirte como consejera y segunda al mando, y me encargaré de los asuntos del Salón del Aguamiel en tu ausencia. Ahora, ¿tenemos asuntos del Salón del Aguamiel que discutir? ¿O prefieres descansar en tu alojamiento?",
     "filters": [
       {
         "index": 0,
@@ -8426,7 +8544,7 @@
     "flags": "",
     "id": "2414351711554517395",
     "prev_id": "438109831262019262",
-    "next_id": "297691421819063538",
+    "next_id": "2414351711554517395F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -8475,6 +8593,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "Choice \"No soy un mensajero, señor Beauchamp, pero creo que sé qué le pasó a su aeronave. Encontré un lugar de un accidente en Solstheim y recuperé el diario del capitán. No relata una historia feliz.\" 8",
@@ -8483,8 +8612,78 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "297691421819063538",
+    "id": "2414351711554517395F",
     "prev_id": "2414351711554517395",
+    "next_id": "297691421819063538",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "louis beauchamp",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh... em... ho... hola... esto... encantado de... em... conocerte, %PCName. Por un segundo yo... yo pensé que eras la mensajera... con un... un mensaje... esto, con noticias de... em, mi barco volador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Airship",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_Airship_Captains_Journal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"No soy una mensajera, señor Beauchamp, pero creo que sé qué le pasó a su aeronave. Encontré un lugar de un accidente en Solstheim y recuperé el diario del capitán. No relata una historia feliz.\" 8",
+    "_note": "Deliberate stammer (\"ho... hola\"), matching the English (\"Oh...um...hello...hi...that is...\"). Do not spellcheck."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "297691421819063538",
+    "prev_id": "2414351711554517395F",
     "next_id": "19405232222540710188",
     "data": {
       "dialogue_type": "Greeting",
@@ -8652,7 +8851,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Oh... eh... hola... qué tal... es decir... un gusto saber... eh... conocerte, %PCName. Por un segundo yo... creí que eras el mensajero... con un... un mensaje... es decir, con noticias de... eh, mi barco volador. ¡Espera! ¿Es... es ese? Ahí... arriba, en el cielo... ¡ahí! Oh... no, solo es un... eh... un riscazor. Eh... ah... sí... ejem...",
+    "text": "Oh... eh... hola... qué tal... es decir... un gusto saber... eh... conocerte, %PCName. Por un segundo yo... creí que eras la mensajera... con un... un mensaje... es decir, con noticias de... eh, mi barco volador. ¡Espera! ¿Es... es ese? Ahí... arriba, en el cielo... ¡ahí! Oh... no, solo es un... eh... un riscazor. Eh... ah... sí... ejem...",
     "filters": [
       {
         "index": 0,
@@ -8826,7 +9025,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Viajero, te lo suplico. ¿Podemos viajar juntos y me sirves de escolta? ¡Tengo que volver al santuario del Culto en el Fuerte Frostmoth!",
+    "text": "Viajera, te lo suplico. ¿Podemos @viajar juntas# y me sirves de escolta? ¡Tengo que volver al santuario del Culto en el Fuerte Frostmoth!",
     "filters": [
       {
         "index": 0,
@@ -8975,7 +9174,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Por favor... por favor, solo déjame ir. Yo... tú... tú no eres Erich... ¡Por favor, viajero, ayúdame! ¡Me mantienen presa! ¡Suéltame! ¡Tienes que liberarme!",
+    "text": "Por favor... por favor, solo déjame ir. Yo... tú... tú no eres Erich... ¡Por favor, viajera, ayúdame! ¡Me mantienen presa! ¡Suéltame! ¡Tienes que liberarme!",
     "filters": [
       {
         "index": 0,
@@ -10481,7 +10680,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Confié en que no atacarías al draugr, %PCName, y me traicionaste. ¡Me has condenado a una vida sin esperanza! ¡Déjame, mentiroso!",
+    "text": "Confié en que no atacarías al draugr, %PCName, y me traicionaste. ¡Me has condenado a una vida sin esperanza! ¡Déjame, mentirosa!",
     "filters": [
       {
         "index": 0,
@@ -10597,7 +10796,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Saludos, %PCName. No sé qué asuntos te traen a estos parajes, pero me alegra que no seas uno de mis hermanos skaal. Seguro se preguntarían por qué no estoy dentro del túmulo matando al draugr de Valbrandr.",
+    "text": "Saludos, %PCName. No sé qué asuntos te traen a estos parajes, pero me alegra que no seas una de mis hermanas skaal. Seguro se preguntarían por qué no estoy dentro del túmulo matando al draugr de Valbrandr.",
     "filters": [
       {
         "index": 0,
@@ -10760,7 +10959,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Intruso! ¡¿Quién se atreve a adentrarse tanto en las salas de Rimhull?! El Manto de la tragedia es mío, ¿me oyes? ¡He reclamado la túnica y su poder!",
+    "text": "¡Intrusa! ¡¿Quién se atreve a adentrarse tanto en las salas de Rimhull?! El Manto de la tragedia es mío, ¿me oyes? ¡He reclamado la túnica y su poder!",
     "filters": [
       {
         "index": 0,
@@ -11136,7 +11335,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Se te ve bastante lejos de casa, viajero. ¿Qué quieres?",
+    "text": "Se te ve bastante lejos de casa, viajera. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -11230,7 +11429,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Hola, viajero. Me temo que nos conocemos en circunstancias trágicas: lloro la muerte de mi marido, Gustav Dos-Dientes. Un bárbaro llamado Sigvatr el Fuerte lo mató a sangre fría por una discusión estúpida.",
+    "text": "Hola, viajera. Me temo que nos conocemos en circunstancias trágicas: lloro la muerte de mi marido, Gustav Dos-Dientes. Un bárbaro llamado Sigvatr el Fuerte lo mató a sangre fría por una discusión estúpida.",
     "filters": [
       {
         "index": 0,
@@ -15332,7 +15531,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Saludos, viajero. ¿Por qué has venido a nuestro poblado?",
+    "text": "Saludos, viajera. ¿Por qué has venido a nuestro poblado?",
     "filters": [
       {
         "index": 0,
@@ -15437,7 +15636,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Saludos, viajero. Los skaal no recibimos muchas visitas. ¿Qué vientos te han traído a nuestras tierras? Supongo que vienes por el ataque al fuerte imperial, del que hemos oído rumores.",
+    "text": "Saludos, viajera. Los skaal no recibimos muchas visitas. ¿Qué vientos te han traído a nuestras tierras? Supongo que vienes por el ataque al fuerte imperial, del que hemos oído rumores.",
     "filters": [
       {
         "index": 0,
@@ -21328,7 +21527,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Conque tú eres el lacayo de Carnius, ¿no? Hazlo rápido. Reparte ese equipamiento; tenemos trabajo.",
+    "text": "Conque tú eres la lacaya de Carnius, ¿no? Hazlo rápido. Reparte ese equipamiento; tenemos trabajo.",
     "filters": [
       {
         "index": 0,
@@ -21516,7 +21715,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡%PCName! ¡Me dejaron atrapado aquí abajo y amenazaron con matarme! ¿Estás seguro de que acabaste con todos?",
+    "text": "¡%PCName! ¡Me dejaron atrapado aquí abajo y amenazaron con matarme! ¿Estás segura de que acabaste con todos?",
     "filters": [
       {
         "index": 0,
@@ -22265,7 +22464,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eeeh... oye. ¿Estás ocupado ahora? No quiero molestarte, pero tengo que entregar este informe...",
+    "text": "Eeeh... oye. ¿Estás ocupada ahora? No quiero molestarte, pero tengo que entregar este informe...",
     "filters": [
       {
         "index": 0,
@@ -24135,7 +24334,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias por el trago, %PCName. Eres un amiga de verdad.",
+    "text": "Gracias por el trago, %PCName. Eres una amiga de verdad.",
     "filters": [
       {
         "index": 0,
@@ -25634,7 +25833,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Tú! ¡Si eres parte de este maldito complot para saquear la tierra, sufrirás el mismo destino que todos los demás! Quedarás maldito... ¡maldito, te lo digo!",
+    "text": "¡Tú! ¡Si eres parte de este maldito complot para saquear la tierra, sufrirás el mismo destino que todos los demás! Quedarás maldita... ¡maldita, te lo digo!",
     "filters": [
       {
         "index": 0,

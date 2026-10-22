@@ -973,7 +973,7 @@
     "speaker_cell": "Mournhold, Plaza Brindisi Dorom",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Vas armado? ¡Bien! ¡Ayuda a la guardia! ¡Destruye estos artefactos!",
+    "text": "¿Vas armada? ¡Bien! ¡Ayuda a la guardia! ¡Destruye estos artefactos!",
     "filters": [
       {
         "index": 0,
@@ -1843,7 +1843,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Parece que estás destinado a grandes cosas en Morrowind, mi amiga. Me alegra que haya otro de quien la gente pueda hablar.",
+    "text": "Parece que estás destinada a grandes cosas en Morrowind, mi amiga. Me alegra que haya otra de quien la gente pueda hablar.",
     "filters": [
       {
         "index": 0,
@@ -2028,7 +2028,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Hola de nuevo, amiga %PCName. Parece que andas metido en muchas cosas. ¿Qué puedo hacer por ti?",
+    "text": "Hola de nuevo, amiga %PCName. Parece que andas metida en muchas cosas. ¿Qué puedo hacer por ti?",
     "filters": [
       {
         "index": 0,
@@ -2285,7 +2285,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Vaya, hola! ¡Regresó mi protector! ¿Qué puedo hacer por ti, mi amiga?",
+    "text": "¡Vaya, hola! ¡Regresó mi protectora! ¿Qué puedo hacer por ti, mi amiga?",
     "filters": [
       {
         "index": 0,
@@ -3230,7 +3230,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Vienes a luchar contra mi campeón? ¿Estás preparado para enfrentarte a Karrod?",
+    "text": "¿Vienes a luchar contra mi campeón? ¿Estás preparada para enfrentarte a Karrod?",
     "filters": [
       {
         "index": 0,
@@ -4832,53 +4832,6 @@
     "flags": "",
     "id": "58802741427947025",
     "prev_id": "1461824651463326415",
-    "next_id": "58802741427947025F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "fedris hler",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Sí... ¿Qué quieres? Oí que te hiciste cargo de los asuntos del sepulcro. Habla con Drin. Parece que le caes bien.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "TR_ShrineDead",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "58802741427947025F",
-    "prev_id": "58802741427947025",
     "next_id": "1201522481203689679",
     "data": {
       "dialogue_type": "Greeting",
@@ -4906,17 +4859,6 @@
           "type": "Integer",
           "data": 100
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -4925,7 +4867,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1201522481203689679",
-    "prev_id": "58802741427947025F",
+    "prev_id": "58802741427947025",
     "next_id": "20078199952732320244",
     "data": {
       "dialogue_type": "Greeting",
@@ -6154,7 +6096,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No seas pesado. No tengo tiempo que perder en cháchara con gente de tu clase.",
+    "text": "No seas pesada. No tengo tiempo que perder en cháchara con gente de tu clase.",
     "filters": [
       {
         "index": 0,
@@ -7131,64 +7073,6 @@
     "flags": "",
     "id": "2646028729211589912",
     "prev_id": "1277445542840811834",
-    "next_id": "2646028729211589912F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "holmar",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "*Hipo*... ¿Qué fue eso? ¿Quién...? *hipo* ¿Quién anda ahí? *hipo* Dame otro trago, maldito bastar... *hipo*. Ey... Ey, esto ha de ser por ese condenado elfo *hipo* del bosque que acabo de echar de aquí, ¿verdad? *hipo* Jejeje *hipo* Estúpidos elfitos del bosque. Vuelves, *hipo* vuelves por otra ronda, ¿eh?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Equal",
-        "id": "MS_HolyElf",
-        "value": {
-          "type": "Integer",
-          "data": 20
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Dead",
-        "function": "DeadType",
-        "comparison": "Less",
-        "id": "high_pockets",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2646028729211589912F",
-    "prev_id": "2646028729211589912",
     "next_id": "1429622655126785090",
     "data": {
       "dialogue_type": "Greeting",
@@ -7227,17 +7111,6 @@
           "type": "Integer",
           "data": 1
         }
-      },
-      {
-        "index": 2,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -7246,7 +7119,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1429622655126785090",
-    "prev_id": "2646028729211589912F",
+    "prev_id": "2646028729211589912",
     "next_id": "47451147260824883",
     "data": {
       "dialogue_type": "Greeting",
@@ -7782,7 +7655,7 @@
     "flags": "",
     "id": "1397925723839622925",
     "prev_id": "119987673925717231",
-    "next_id": "28144981133578695",
+    "next_id": "1397925723839622925F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -7820,6 +7693,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1397925723839622925F",
+    "prev_id": "1397925723839622925",
+    "next_id": "28144981133578695",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "denegor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oye, oye, cuidado. *hic* ¿Por qué me aco... aco... acosas? Yo no te he hecho nada *hic*. Maldita asquerosa, %PCRace. Siempre... *hic* siempre causando problemas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Bouncer",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_Bouncer",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7828,7 +7770,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28144981133578695",
-    "prev_id": "1397925723839622925",
+    "prev_id": "1397925723839622925F",
     "next_id": "2196779882384022806",
     "data": {
       "dialogue_type": "Greeting",
@@ -12075,7 +12017,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ah, %PCName. ¡Mi buen amiga!",
+    "text": "Ah, %PCName. ¡Mi buena amiga!",
     "filters": [
       {
         "index": 0,
@@ -13460,7 +13402,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te conozco... ¡Eres uno de ELLOS! ¡No me engañas! ¡Nunca le pondrás las manos encima! ¡Está a salvo de gente como tú! ¡De todos los ladrones! Aquí no hay nada para ti; lárgate. ¡LÁRGATE!",
+    "text": "Te conozco... ¡Eres una de ELLOS! ¡No me engañas! ¡Nunca le pondrás las manos encima! ¡Está a salvo de gente como tú! ¡De todos los ladrones! Aquí no hay nada para ti; lárgate. ¡LÁRGATE!",
     "filters": [
       {
         "index": 0,
@@ -15788,7 +15730,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Asesino! ¡Toma esto!",
+    "text": "¡Asesina! ¡Toma esto!",
     "filters": [
       {
         "index": 0,
@@ -16074,7 +16016,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Asesino! ¡Toma esto!",
+    "text": "¡Asesina! ¡Toma esto!",
     "filters": [
       {
         "index": 0,
@@ -16886,7 +16828,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Viajero! ¡Escucha! ¡Tengo un mensaje que debo darte!",
+    "text": "¡Viajera! ¡Escucha! ¡Tengo un mensaje que debo darte!",
     "filters": [
       {
         "index": 0,
@@ -19365,7 +19307,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Debilucho! ¿Te atreves a cruzar mi umbral? Entonces tú serás el primero en caer, antes de que el ejército de no-muertos arrase esta tierra como una plaga y la limpie de tu carne. ¡Muere, mortal!",
+    "text": "¡Debilucha! ¿Te atreves a cruzar mi umbral? Entonces tú serás la primera en caer, antes de que el ejército de no-muertos arrase esta tierra como una plaga y la limpie de tu carne. ¡Muere, mortal!",
     "filters": [
       {
         "index": 0,
