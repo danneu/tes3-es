@@ -23655,7 +23655,7 @@
     "flags": "",
     "id": "1733844432470019051",
     "prev_id": "528821354439017180",
-    "next_id": "190592792723126084",
+    "next_id": "1733844432470019051F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -23682,6 +23682,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";OWNED slaves should not react to disease, etc. If there are things slaves can do, add links to dialogue here"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1733844432470019051F",
+    "prev_id": "1733844432470019051",
+    "next_id": "190592792723126084",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿En qué puedo servirte, ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";OWNED slaves should not react to disease, etc. If there are things slaves can do, add links to dialogue here"
@@ -23690,7 +23748,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "190592792723126084",
-    "prev_id": "1733844432470019051",
+    "prev_id": "1733844432470019051F",
     "next_id": "",
     "data": {
       "dialogue_type": "Greeting",

@@ -6414,7 +6414,7 @@
     "flags": "",
     "id": "20408119922757031149",
     "prev_id": "300597418300110767",
-    "next_id": "24123320082605825851",
+    "next_id": "20408119922757031149F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 30,
@@ -6430,14 +6430,62 @@
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM041.mp3",
     "text": "¿Amo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20408119922757031149F",
+    "prev_id": "20408119922757031149",
+    "next_id": "24123320082605825851",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Hlo_AM041.mp3",
+    "text": "¿Ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24123320082605825851",
-    "prev_id": "20408119922757031149",
+    "prev_id": "20408119922757031149F",
     "next_id": "1622015824188318424",
     "data": {
       "dialogue_type": "Voice",
@@ -16662,7 +16710,7 @@
     "flags": "",
     "id": "679618200219324881",
     "prev_id": "29907191533005728351F",
-    "next_id": "2208618315285129832",
+    "next_id": "679618200219324881F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 90,
@@ -16678,14 +16726,62 @@
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF132.mp3",
     "text": "¿Qué pides, amo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "679618200219324881F",
+    "prev_id": "679618200219324881",
+    "next_id": "2208618315285129832",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Hlo_KF132.mp3",
+    "text": "¿Qué pides, ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2208618315285129832",
-    "prev_id": "679618200219324881",
+    "prev_id": "679618200219324881F",
     "next_id": "137236579887011850",
     "data": {
       "dialogue_type": "Voice",
@@ -22416,7 +22512,7 @@
     "flags": "",
     "id": "18776293021714530403",
     "prev_id": "984621064262388609F",
-    "next_id": "3099778601111628563",
+    "next_id": "18776293021714530403F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 90,
@@ -22432,14 +22528,62 @@
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM132.mp3",
     "text": "¿Qué pides, amo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18776293021714530403F",
+    "prev_id": "18776293021714530403",
+    "next_id": "3099778601111628563",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Hlo_KM132.mp3",
+    "text": "¿Qué pides, ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3099778601111628563",
-    "prev_id": "18776293021714530403",
+    "prev_id": "18776293021714530403F",
     "next_id": "3099778601111628563F",
     "data": {
       "dialogue_type": "Voice",
@@ -96790,7 +96934,7 @@
     "flags": "",
     "id": "2960815777285969102",
     "prev_id": "819529907315763419F",
-    "next_id": "2665629082878418521",
+    "next_id": "2960815777285969102F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 90,
@@ -96806,14 +96950,62 @@
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF209.mp3",
     "text": "Te serviría humildemente, amo. En lo que desees.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2960815777285969102F",
+    "prev_id": "2960815777285969102",
+    "next_id": "2665629082878418521",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hlo_DF209.mp3",
+    "text": "Te serviría humildemente, ama. En lo que desees.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2665629082878418521",
-    "prev_id": "2960815777285969102",
+    "prev_id": "2960815777285969102F",
     "next_id": "2092131197264355231",
     "data": {
       "dialogue_type": "Voice",
@@ -103153,7 +103345,7 @@
     "flags": "",
     "id": "113751949970858202",
     "prev_id": "2946493943036525244F",
-    "next_id": "23665198193121330844",
+    "next_id": "113751949970858202F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 50,
@@ -103169,14 +103361,62 @@
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF112.mp3",
     "text": "¿Necesitas una sirvienta, amo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113751949970858202F",
+    "prev_id": "113751949970858202",
+    "next_id": "23665198193121330844",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hlo_DF112.mp3",
+    "text": "¿Necesitas una sirvienta, ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "23665198193121330844",
-    "prev_id": "113751949970858202",
+    "prev_id": "113751949970858202F",
     "next_id": "23665198193121330844F",
     "data": {
       "dialogue_type": "Voice",
@@ -113293,7 +113533,7 @@
     "flags": "",
     "id": "2444322577329923222",
     "prev_id": "11628146583110031303",
-    "next_id": "2247327592781113470",
+    "next_id": "2444322577329923222F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 90,
@@ -113309,14 +113549,62 @@
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM209.mp3",
     "text": "Te serviré humildemente, amo. En todo lo que desees.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2444322577329923222F",
+    "prev_id": "2444322577329923222",
+    "next_id": "2247327592781113470",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hlo_DM209.mp3",
+    "text": "Te serviré humildemente, ama. En todo lo que desees.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2247327592781113470",
-    "prev_id": "2444322577329923222",
+    "prev_id": "2444322577329923222F",
     "next_id": "2247327592781113470F",
     "data": {
       "dialogue_type": "Voice",
@@ -120313,7 +120601,7 @@
     "flags": "",
     "id": "396322129239289569",
     "prev_id": "9377185762673319884F",
-    "next_id": "31758233913156832033",
+    "next_id": "396322129239289569F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 50,
@@ -120329,14 +120617,62 @@
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM112.mp3",
     "text": "¿Necesitas un sirviente, amo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "396322129239289569F",
+    "prev_id": "396322129239289569",
+    "next_id": "31758233913156832033",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hlo_DM112.mp3",
+    "text": "¿Necesitas un sirviente, ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "31758233913156832033",
-    "prev_id": "396322129239289569",
+    "prev_id": "396322129239289569F",
     "next_id": "31758233913156832033F",
     "data": {
       "dialogue_type": "Voice",
@@ -161534,7 +161870,7 @@
     "flags": "",
     "id": "32707271633253222495",
     "prev_id": "29453429100544227",
-    "next_id": "157776830685919164",
+    "next_id": "32707271633253222495F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 30,
@@ -161550,14 +161886,62 @@
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF041.mp3",
     "text": "¿Amo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Class=Slave"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32707271633253222495F",
+    "prev_id": "32707271633253222495",
+    "next_id": "157776830685919164",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\f\\Hlo_AF041.mp3",
+    "text": "¿Ama?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Class=Slave"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "157776830685919164",
-    "prev_id": "32707271633253222495",
+    "prev_id": "32707271633253222495F",
     "next_id": "50611041051728902",
     "data": {
       "dialogue_type": "Voice",
