@@ -8,3 +8,9 @@ import os
 # (tools/checks/runner.py#NO_GC); every other use keeps the collector.
 if os.environ.get('TES3ES_NO_GC') == '1':
     gc.disable()
+
+# The runner records what each check process reads, so it can reuse a
+# check's result while all of it is unchanged (tools/checks/trace.py).
+if os.environ.get('TES3ES_TRACE'):
+    from tools.checks import trace as _trace
+    _trace.install(os.environ['TES3ES_TRACE'])

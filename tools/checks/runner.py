@@ -1,11 +1,14 @@
 """Run the required checks of a layer and retain source-bound evidence.
 
 Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
-       --ratchet [RECEIPT]] [--staged]
+       --ratchet [RECEIPT]] [--staged] [--fresh]
 
 `just check [layer]` runs it: the unit tests and every check, side by side
 where one does not read another's output (`execute`), into a receipt that
 records the tree it verified and the outside inputs it read.
+A check whose inputs are all unchanged since a run where it executed and
+passed is not run again: its row names that run in `reused_from`
+(tools/checks/cache.py); `--fresh` or TES3ES_NO_REUSE=1 runs every check.
 `--staged` is the pre-commit hook's mode and runs nothing: it passes only
 when the working tree equals the index and a saved passing receipt verified
 exactly the index's tree under the same outside inputs (`commit_gate`).
@@ -39,9 +42,11 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any, TypeAlias
 
+from tools.checks import cache
 from tools.layout import LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOLING 181
 
@@ -723,6 +728,12 @@ class Job:
     env: dict[str, str] | None
     after: tuple[str, ...]
 
+    @property
+    def traced(self) -> bool:
+        """Whether the job's Python processes record what they read
+        (tools/checks/trace.py): every check the cache may reuse."""
+        return self.name != UNIT and self.name not in cache.NEVER
+
 
 # The job name of the unit tests; no check is named so.
 UNIT = 'unit-tests'
@@ -732,22 +743,40 @@ class Pool:
     """Runs jobs side by side, each in its own process group, and stops
     every live one when the run is interrupted (`stop`)."""
 
-    def __init__(self, root: Path, out: Path) -> None:
+    def __init__(self, root: Path, out: Path,
+                 reuse: Callable[[Job], bool] | None = None) -> None:
         self.root, self.out = root, out
         self.lock = threading.Lock()
         self.live: set[subprocess.Popen[bytes]] = set()
         self.stopping = False
+        # `reuse(job)` is true when it put a saved result in the job's logs.
+        self.reuse = reuse
+        # Each executed job's start (time.time_ns), for its trace.
+        self.started: dict[str, int] = {}
 
     def run(self, job: Job) -> int:
-        """Run one job to its end, its output in the job's two logs."""
+        """Run one job to its end, its output in the job's two logs; a
+        job `reuse` satisfies is not started and ends with 0."""
+        with self.lock:
+            if self.stopping:
+                raise KeyboardInterrupt
+        if self.reuse is not None and self.reuse(job):
+            print(f'Reused {job.name}', flush=True)
+            return 0
         stdout_path, stderr_path = logs(self.out, job.name)
+        env = job.env
+        if job.traced:
+            folder = self.out / 'trace' / job.name
+            folder.mkdir(parents=True)
+            env = dict(os.environ if env is None else env, **{cache.TRACE: str(folder)})
         with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
             with self.lock:
                 if self.stopping:
                     raise KeyboardInterrupt
                 print('Checking the unit tests...' if job.name == UNIT
                       else f'Checking {job.name}...', flush=True)
-                process = subprocess.Popen(job.command, cwd=self.root, env=job.env,
+                self.started[job.name] = time.time_ns()
+                process = subprocess.Popen(job.command, cwd=self.root, env=env,
                                            stdout=stdout, stderr=stderr,
                                            start_new_session=True)
                 self.live.add(process)
@@ -818,19 +847,34 @@ def jobs_for(active: dict[str, list[str]], tests: list[str] | None) -> list[Job]
     run without the cyclic garbage collector (`NO_GC`)."""
     first = [name for name in active if name == 'align']
     checks = dict(os.environ, **{NO_GC: '1'})
+    checks.pop(cache.TRACE, None)
     jobs = [Job(name, active[name], checks, ()) for name in first]
     if tests is not None:
         tested = without_git_env()
-        tested.pop(NO_GC, None)
+        for name in (NO_GC, cache.TRACE, cache.NO_REUSE):
+            tested.pop(name, None)
         jobs.append(Job(UNIT, tests, tested, ()))
     jobs += [Job(name, command, checks, () if name in BESIDE_ALIGN else tuple(first))
              for name, command in active.items() if name != 'align']
     return jobs
 
 
+def cache_dir(layout: Tree, layer: str) -> Path:
+    """Where the layer's reusable check results live (tools/checks/cache.py)."""
+    return layout.tmp(layer) / 'checks-cache'
+
+
+def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
+    """Files a check writes out of its traces' sight: `align`'s tes3conv
+    dumps, which its key then holds as outputs."""
+    if name != 'align':
+        return set()
+    return {str(layout.english(master)) for master in layout.masters(layer)}
+
+
 def execute(layout: Tree, layer: str, out: Path,
             commands: dict[str, list[str]] | None = None,
-            tests: list[str] | None = None) -> JsonObject:
+            tests: list[str] | None = None, reuse: bool = False) -> JsonObject:
     """New directory only. Failures retain logs; an interrupted receipt never passes.
 
     `tests` is the unit-test command a full run (`main`) passes; the receipt
@@ -838,7 +882,13 @@ def execute(layout: Tree, layer: str, out: Path,
     at most `workers()` at once), but the receipt lists them in `commands`
     order. The receipt records the tree it verified (`worktree_tree`, only
     when the working tree did not move during the run) and the outside
-    inputs (`fingerprint`), which the commit gate compares."""
+    inputs (`fingerprint`), which the commit gate compares.
+
+    With `reuse`, a check whose saved entry still holds is not run: its
+    logs come from the run that executed it, named in its row's
+    `reused_from` (tools/checks/cache.py states the invariant). Every
+    executed check that passed saves an entry at the end of a run whose
+    tree, inputs and fingerprint did not move."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
     out.mkdir(parents=True, exist_ok=False)
@@ -855,11 +905,31 @@ def execute(layout: Tree, layer: str, out: Path,
         rows: dict[str, JsonObject] = {}
         for name, command in active.items():
             rows[name] = {'name': name, 'command': command, 'status': 'pending',
-                          'exit_code': None, 'passed': False}
+                          'exit_code': None, 'passed': False, 'reused_from': None}
             receipt['checks'].append(rows[name])
         if tests is not None:
             receipt['unit_tests'] = {'command': tests, 'exit_code': None, 'passed': False}
         save(out / 'receipt.json', receipt)
+        jobs = jobs_for(active, tests)
+        envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
+        store = cache_dir(layout, layer)
+        hashes = cache.Hashes(root, receipt['basis'])
+
+        # Each looked-up job's (source receipt or None, why), written by the
+        # worker threads and copied into its row by `done` in this thread.
+        looked: dict[str, tuple[str | None, str]] = {}
+
+        def reused(job: Job) -> bool:
+            """Put a saved result in the job's logs when its entry holds."""
+            if not reuse or not job.traced or job.name not in rows:
+                return False
+            entry, why = cache.lookup(store, job.name, job.command, receipt['fingerprint'],
+                                      envs[job.name], root, hashes)
+            if entry is not None:
+                for source, target in zip(cache.logs(store, job.name), logs(out, job.name)):
+                    shutil.copyfile(source, target)
+            looked[job.name] = (None if entry is None else entry['receipt'], why)
+            return entry is not None
 
         def done(job: Job, code: int | None, error: str | None) -> None:
             stdout_path, stderr_path = logs(out, job.name)
@@ -875,6 +945,8 @@ def execute(layout: Tree, layer: str, out: Path,
                 return
             row = rows[job.name]
             row['exit_code'] = code
+            if job.name in looked:
+                row['reused_from'], row['cache'] = looked[job.name]
             try:
                 if error is not None:
                     row['error'] = error
@@ -900,7 +972,8 @@ def execute(layout: Tree, layer: str, out: Path,
                 for line in failure_lines(job.name, row, stdout_path, stderr_path, stdout):
                     print(line, flush=True)
 
-        Pool(root, out).all(jobs_for(active, tests), workers(), done)
+        pool = Pool(root, out, reused)
+        pool.all(jobs, workers(), done)
         try:
             receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt)
         except (OSError, ValueError) as error:
@@ -917,14 +990,69 @@ def execute(layout: Tree, layer: str, out: Path,
                              and not receipt['changed_inputs'])
         if tree_before is not None and worktree_tree(root) == tree_before:
             receipt['tree'] = tree_before
+        if (receipt['tree'] is not None and not receipt['changed_inputs']
+                and fingerprint(layout) == receipt['fingerprint']):
+            remember(layout, layer, out, receipt, rows, pool, jobs, envs, after)
         receipt['status'] = 'passed' if receipt['passed'] else 'failed'
     except BaseException:
         receipt['status'] = 'interrupted'
         save(out / 'receipt.json', receipt)
         raise
+    finally:
+        shutil.rmtree(out / 'trace', ignore_errors=True)
     receipt['finished'] = datetime.now(timezone.utc).isoformat()
     save(out / 'receipt.json', receipt)
     return receipt
+
+
+def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
+             rows: dict[str, JsonObject], pool: Pool, jobs: list[Job],
+             envs: dict[str, dict[str, str]], basis_now: dict[str, str]) -> None:
+    """Save an entry for every check that executed and passed, from its
+    trace; a row records why it saved none. A check that read a file
+    another check of the run writes, other than one it waits for, saves
+    none: what it read depended on timing."""
+    root = layout.root
+    store = cache_dir(layout, layer)
+    hashes = cache.Hashes(root, basis_now)
+    found: dict[str, cache.Manifest | str] = {}
+    written: dict[str, set[str]] = {}
+    for name, row in rows.items():
+        if row['reused_from'] is not None:
+            try:
+                entry = json.loads(cache.entry_path(store, name).read_text())
+                written[name] = {str(root / p) for p in entry['outputs']}
+            except (OSError, ValueError, KeyError):
+                return  # an entry gone since its lookup: save nothing this run
+        elif name in pool.started and name not in cache.NEVER:
+            found[name] = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
+                                         set(basis_now), declared_outputs(layout, layer, name))
+            if isinstance(found[name], cache.Manifest):
+                written[name] = found[name].outputs
+    after = {job.name: set(job.after) for job in jobs}
+    for name, row in rows.items():
+        if row['reused_from'] is not None or not row['passed'] or name not in pool.started:
+            continue
+        if name in cache.NEVER:
+            row['stored'] = False
+            continue
+        manifest = found[name]
+        if isinstance(manifest, cache.Manifest):
+            for other, paths in written.items():
+                shared = manifest.files & paths
+                if other != name and other not in after.get(name, set()) and shared:
+                    manifest = f'read {cache.relative(root, min(shared))}, which {other} writes'
+                    break
+        if isinstance(manifest, str):
+            row['stored'] = manifest
+            continue
+        try:
+            cache.store(store, name, row['command'], manifest, receipt['fingerprint'],
+                        envs[name], root, hashes, out.name, *logs(out, name))
+            row['stored'] = True
+        except (OSError, subprocess.CalledProcessError) as error:
+            cache.drop(store, name)
+            row['stored'] = f'not saved: {error}'
 
 
 def inspect(layout: Tree, out: Path,
@@ -973,6 +1101,9 @@ def main(argv: list[str] | None = None) -> int:
     options.add_argument('--ratchet', nargs='?', const='', metavar='RECEIPT',
                          help="write the values of a receipt (default: the layer's "
                          "last run) into the layer's ratchet file")
+    parser.add_argument('--fresh', action='store_true',
+                        help='run every check, reusing no saved result (also '
+                        f'{cache.NO_REUSE}=1); passing checks still save theirs')
     parser.add_argument('--staged', action='store_true',
                         help='run no check: pass only when a saved full receipt '
                         'verified exactly the staged tree (the pre-commit hook)')
@@ -1016,8 +1147,9 @@ def main(argv: list[str] | None = None) -> int:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise ValueError('another checks runner is active')
+                fresh = args.fresh or os.environ.get(cache.NO_REUSE) == '1'
                 result = execute(layout, layer, directory.resolve(), commands_for(layer),
-                                 UNIT_TESTS)
+                                 UNIT_TESTS, reuse=not fresh)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))
