@@ -5858,53 +5858,6 @@
     "flags": "",
     "id": "1058810547208135983",
     "prev_id": "29851225101441531345",
-    "next_id": "1058810547208135983F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "tholer saryoni",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Ahora el archicanónigo eres tú, %PCName. Me retiraré de la política del Templo y dedicaré el resto de mi vida a escribir.",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "TT_Assarnibibi",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "PCRaiseRank"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1058810547208135983F",
-    "prev_id": "1058810547208135983",
     "next_id": "2042718435325457034",
     "data": {
       "dialogue_type": "Topic",
@@ -5920,7 +5873,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ahora el archicanónigo eres tú, %PCName. Me retiraré de la política del Templo y dedicaré el resto de mi vida a escribir.",
+    "text": "Ahora el cargo de archicanónigo es tuyo, %PCName. Me retiraré de la política del Templo y dedicaré el resto de mi vida a escribir.",
     "filters": [
       {
         "index": 3,
@@ -5932,17 +5885,6 @@
           "type": "Integer",
           "data": 100
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "PCRaiseRank"
@@ -5951,7 +5893,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2042718435325457034",
-    "prev_id": "1058810547208135983F",
+    "prev_id": "1058810547208135983",
     "next_id": "1737211599267764273",
     "data": {
       "dialogue_type": "Topic",

@@ -1772,7 +1772,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM018.mp3",
-    "text": "Que la bendición de nuestra señora recaiga sobre ti, fiel sirviente.",
+    "text": "Que la bendición de nuestra señora recaiga sobre ti, fiel sirvienta.",
     "filters": [
       {
         "index": 0,
@@ -3171,7 +3171,7 @@
     "flags": "",
     "id": "103861626824214878",
     "prev_id": "1803024997134801549",
-    "next_id": "103861626824214878F",
+    "next_id": "7426306652286916149",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3198,64 +3198,6 @@
           "type": "Integer",
           "data": 1
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";elite temple guard, contemptuous"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "103861626824214878F",
-    "prev_id": "103861626824214878",
-    "next_id": "7426306652286916149",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "Salas Valor",
-    "speaker_race": "Dark Elf",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "Vo\\d\\m\\tHlo_DM053.mp3",
-    "text": "Conque tú eres su nueva perra.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "TR_MissingHand_02",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";elite temple guard, contemptuous"
@@ -3264,7 +3206,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7426306652286916149",
-    "prev_id": "103861626824214878F",
+    "prev_id": "103861626824214878",
     "next_id": "943722942952127376",
     "data": {
       "dialogue_type": "Voice",
@@ -20928,7 +20870,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\tHlo_IM082.mp3",
-    "text": "No es como el Bosque de Valen, ¿eh, elfo del bosque?",
+    "text": "No es como el Bosque de Valen, ¿eh, elfa del bosque?",
     "filters": [
       {
         "index": 0,
@@ -21881,7 +21823,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\tHlo_IF078.mp3",
-    "text": "Costumbres extrañas, formas extrañas, elfo del bosque",
+    "text": "Costumbres extrañas, formas extrañas, elfa del bosque",
     "filters": [
       {
         "index": 0,

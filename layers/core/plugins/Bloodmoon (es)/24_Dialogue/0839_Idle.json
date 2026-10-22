@@ -6586,7 +6586,7 @@
     "speaker_cell": "Thirsk",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
-    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "text": "Mi madre me advirtió sobre tipas como tú.",
     "filters": [
       {
         "index": 0,
@@ -10000,7 +10000,7 @@
     "speaker_cell": "Solstheim",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
-    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "text": "Mi madre me advirtió sobre tipas como tú.",
     "filters": [
       {
         "index": 0,
@@ -13451,7 +13451,7 @@
     "speaker_cell": "Poblado Skaal",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
-    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "text": "Mi madre me advirtió sobre tipas como tú.",
     "filters": [
       {
         "index": 0,
@@ -16924,7 +16924,7 @@
     "speaker_cell": "Roca del Cuervo",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
-    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "text": "Mi madre me advirtió sobre tipas como tú.",
     "filters": [
       {
         "index": 0,
@@ -20733,7 +20733,7 @@
     "speaker_cell": "Fuerte Frostmoth",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
-    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "text": "Mi madre me advirtió sobre tipas como tú.",
     "filters": [
       {
         "index": 0,
@@ -20945,53 +20945,6 @@
     "flags": "",
     "id": "299701925425058534",
     "prev_id": "26722309783243320937",
-    "next_id": "299701925425058534F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Imperial",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "Fuerte Frostmoth",
-    "player_faction": "",
-    "sound_path": "vo\\i\\f\\bIdl_IF009.mp3",
-    "text": "¿Quién ES ese tipo? Mejor me hago la ocupada...",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "LessEqual",
-        "id": "Random100",
-        "value": {
-          "type": "Integer",
-          "data": 60
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "299701925425058534F",
-    "prev_id": "299701925425058534",
     "next_id": "596113932061722045",
     "data": {
       "dialogue_type": "Voice",
@@ -21019,17 +20972,6 @@
           "type": "Integer",
           "data": 60
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -21038,7 +20980,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "596113932061722045",
-    "prev_id": "299701925425058534F",
+    "prev_id": "299701925425058534",
     "next_id": "20176181932863520744",
     "data": {
       "dialogue_type": "Voice",

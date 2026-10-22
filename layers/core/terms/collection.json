@@ -9013,6 +9013,17 @@
           "direction": "forward",
           "scope": "core",
           "type": "DialogueInfo",
+          "id": "27929757121945445F",
+          "field": "text",
+          "topic": "Hello",
+          "reason": "a slave addresses a female player: \"amable ama\", not the Maestro title; the female twin of 27929757121945445 (DECISIONS 388, STATUS A384).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
           "id": "18776293021714530403F",
           "field": "text",
           "topic": "Hello",
@@ -13601,7 +13612,9 @@
           "Malandros",
           "Malandra",
           "matón",
-          "matones"
+          "matones",
+          "matona",
+          "matonas"
         ]
       },
       "matching": {
@@ -13614,7 +13627,9 @@
           "Malandros",
           "Malandra",
           "matón",
-          "matones"
+          "matones",
+          "matona",
+          "matonas"
         ]
       },
       "rationale": "Camonna Tong rank 3, DECISIONS 72; \"gamberro\" is peninsular. The rank label only: a thug in prose is a matón, the word rank 2 (Tough) also carries.",
@@ -13626,7 +13641,8 @@
         }
       ],
       "decision_refs": [
-        72
+        72,
+        388
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -14645,7 +14661,9 @@
         "unclassified": [
           "Hombres lobo",
           "Licántropo",
-          "Licántropos"
+          "Licántropos",
+          "Mujer lobo",
+          "Mujeres lobo"
         ]
       },
       "matching": {
@@ -14657,13 +14675,17 @@
           "Hombre lobo",
           "Hombres lobo",
           "Licántropo",
-          "Licántropos"
+          "Licántropos",
+          "Mujer lobo",
+          "Mujeres lobo"
         ]
       },
       "rationale": "Castilian spelling, unhyphenated; Hombre-Lobo should be fixed.",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        388
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [
