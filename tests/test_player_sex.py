@@ -792,6 +792,33 @@ class DraftTests(unittest.TestCase):
             "Te acepten como el Nerevarine.", "Te acepten como la Nerevarine.",
             ["el Nerevarine>la Nerevarine"], []), [])
 
+    def test_the_layer_table_drafts_the_relative_and_the_blessing(self) -> None:
+        # STATUS A379: "eres la que", "Bendita seas", "Tú, bendecida".
+        from tools.layout import tree
+        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
+        for male, female in (
+                ("¿Eres el que bajó de ese barco?", "¿Eres la que bajó de ese barco?"),
+                ("Eres al que llaman el Nerevarine.", "Eres a la que llaman la Nerevarine."),
+                ("Bendito seas, y benditos todos tus empeños.",
+                 "Bendita seas, y benditos todos tus empeños."),
+                ("Tú, bendecido por Azura, debes ir. Airan, bendecido por Azura, no.",
+                 "Tú, bendecida por Azura, debes ir. Airan, bendecido por Azura, no."),
+                ("Quizá no seas lo bastante devoto para ser el %NextPCRank.",
+                 "Quizá no seas lo bastante devota para ser el %NextPCRank.")):
+            self.assertEqual(player_sex.draft(male, swaps, linked=False)[0], female, male)
+        self.assertEqual(player_sex.unchanged_words(
+            "¿Eres el que bajó?", "¿Eres la que bajó?", ["eres el que>eres la que"], []), [])
+
+    def test_a_race_hit_is_named_by_race_not_unchanged(self) -> None:
+        # STATUS A379: the twin rewords "un %PCRace" (DECISIONS 398(1)); the
+        # rules column says `race:` and `left:`, not "unchanged:PCRace".
+        male = "Creo que eres un %PCRace decente."
+        proposal, used = player_sex.draft(male, [], linked=False)
+        left = player_sex.left_hits(proposal)
+        self.assertEqual(left, ["left:pcrace:eres un %PCRace"])
+        self.assertEqual(player_sex.unchanged_words(male, proposal, used, left), [])
+        self.assertEqual(player_sex.race_agreement(proposal), ["un %PCRace"])
+
 
 if __name__ == "__main__":
     unittest.main()

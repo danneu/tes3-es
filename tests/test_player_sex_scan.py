@@ -203,10 +203,85 @@ class ProphecyAndThirdPersonTest(unittest.TestCase):
                      "Recuerda: el forastero es siempre sospechoso."):
             self.assertEqual(scan.hits_2p(text), [], text)
 
+    def test_the_player_as_the_one_who_did_it_hits(self) -> None:
+        # STATUS A379.
+        for text, hit in (
+                ("¿Eres el que bajó de ese barco?", "relative:Eres el que"),
+                ("Sí, tú eres el que me pidió forjar la espada.", "relative:eres el que"),
+                ("Eres al que llaman el Nerevarine.", "relative:Eres al que"),
+                ("¿Eres tú el que vino ayer?", "relative:Eres tú el que")):
+            self.assertIn(hit, scan.hits_2p(text), text)
+
+    def test_someone_else_as_the_one_or_a_place_does_not_hit(self) -> None:
+        for text in ("Él es el que manda aquí.", "Vas al que está más cerca.",
+                     "Fue un forastero el que dio con el asesino.",
+                     "Vienes al que fue mi hogar."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
+    def test_a_blessing_on_the_player_hits(self) -> None:
+        for text, hit in (
+                ("Bendito seas, y benditos todos tus empeños.", "blessed:Bendito seas"),
+                ("Alabado sea Almsivi, y bendito seas, Nerevarine.", "blessed:bendito seas"),
+                ("Tú, bendecido por Azura, debes levantar las maldiciones.",
+                 "blessed:Tú, bendecido"),
+                ("%PCName. ¿Héroe bendecido por las estrellas?", "blessed:Héroe bendecido")):
+            self.assertIn(hit, scan.hits_2p(text), text)
+        self.assertEqual(scan.hits_2p("Bendito seas, y benditos todos tus empeños."),
+                         ["blessed:Bendito seas"])
+
+    def test_a_blessing_on_someone_else_does_not_hit(self) -> None:
+        for text in ("Bendita sea tu alma noble.", "Benditos sean tu aliento y tu sangre.",
+                     "el vidente Airan, bendecido por Azura.",
+                     "Su mano, bendecida por Azura, empuña una espada.",
+                     "Sul-Matuul te ha bendecido.", "Bendito es oír con oídos pacientes."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
+    def test_lo_bastante_is_a_degree_word(self) -> None:
+        self.assertEqual(scan.hits_2p("Quizá no seas lo bastante devoto para ser el %NextPCRank."),
+                         ["cop2:seas lo bastante devoto"])
+
+    def test_an_article_on_the_race_said_of_the_player_hits(self) -> None:
+        # DECISIONS 398(1): the twin rewords it (STATUS A379).
+        for text, hit in (
+                ("Creo que en el fondo eres un %PCRace decente.", "pcrace:eres un %PCRace"),
+                ("Pareces un %PCRace listo.", "pcrace:Pareces un %PCRace"),
+                ("Es una injusticia que seas un %PCRace libre.", "pcrace:seas un %PCRace"),
+                ("¡Debes de ser el %PCRace más rico de la historia!",
+                 "pcrace:Debes de ser el %PCRace"),
+                ("Has demostrado ser un %PCRace honorable.",
+                 "pcrace:Has demostrado ser un %PCRace"),
+                ("No eras más que un %PCRace recién salido del cascarón.",
+                 "pcrace:eras más que un %PCRace"),
+                ("¡Tú, el de allá! Sí, tú, %PCRace feo.", "pcrace:%PCRace feo"),
+                ("Aléjate de mí, %PCRace bobo y pulgoso.", "pcrace:%PCRace bobo y pulgoso"),
+                ("Para ti no, amiguito %PCRace.", "pcrace:amiguito %PCRace")):
+            self.assertIn(hit, scan.hits_2p(text), text)
+
+    def test_a_generic_race_or_a_bare_address_does_not_hit(self) -> None:
+        for text in ("Ahora sé cómo piensa un %PCRace.",
+                     "Nunca conocí a un %PCRace que me cayera bien.",
+                     "Me los echo a los dos, a ti y a tu horrible *hipo* amigo %PCRace.",
+                     "Va a ser cada %PCRace por su cuenta, ¿no?",
+                     "Y menos aún de los que hablan y parecen un %PCRace.",
+                     "Hola, %PCRace.", "¿Me crees tonto, %PCRace?",
+                     "Para ser un %PCRace, hablas bien."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
     def test_the_players_own_claim_in_a_choice_hits(self) -> None:
         self.assertEqual(scan.hits_1p("Soy el Nerevarine y voy a enfrentarme a Dagoth Ur."),
                          ["pc1:Soy el Nerevarine"])
         self.assertEqual(scan.hits_1p("Busco al Nerevarine."), [])
+        # "contigo" is a pronoun (STATUS A379).
+        self.assertEqual(scan.hits_1p("Estoy contigo. | Creo a Sosia."), [])
+
+    def test_a_female_twin_is_told_by_its_filter(self) -> None:
+        def rec(comparison: str, data: int) -> dict[str, object]:
+            return {"filters": [{"function": "PcSex", "comparison": comparison,
+                                 "value": {"type": "Integer", "data": data}}]}
+        self.assertTrue(scan.for_female_player(rec("Equal", 1)))
+        self.assertFalse(scan.for_female_player(rec("Equal", 0)))
+        self.assertFalse(scan.for_female_player(rec("NotEqual", 1)))
+        self.assertFalse(scan.for_female_player({"filters": []}))
 
 
 class FixedPlayerSexTest(unittest.TestCase):
@@ -311,6 +386,15 @@ class KeepListTest(unittest.TestCase):
         self.assertIn("player-sex-scan: stale", out)
         self.assertIn("player-sex-scan: 0 candidates in 0 topics", out)
         self.assertEqual(self.run_main(scan.Scan([], Counter(), [], []))[0], 0)
+
+    def test_a_female_twins_gendered_choice_fails_the_scan(self) -> None:
+        # STATUS A379: three twins kept "Soy el Nerevarine" in their labels.
+        code, out = self.run_main(scan.Scan([], Counter(), [], [], [
+            "Morrowind (es) 548828339314879592F: pc1:Soy el Nerevarine [choice]"]))
+        self.assertEqual(code, 1)
+        self.assertIn("a female twin's Choice label genders the player: Morrowind (es) "
+                      "548828339314879592F", out)
+        self.assertIn("player-sex-scan: 0 candidates in 0 topics", out)
 
 
 class ProtectedTest(unittest.TestCase):

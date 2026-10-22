@@ -38,12 +38,19 @@ layer layout; the hit rules are the same:
           Encarnado", "te consideren el Nerevarine"; PROPHECY_RE);
   third   the player in the third person as an outlander ("este forastero
           que afirma ser el Nerevarine", "el Forastero"; THIRD_RE);
+  relative the player as the one who did something ("¿Eres el que bajó
+          de ese barco?", "Eres al que llaman"; RELATIVE_RE);
+  blessed a blessing on the player ("Bendito seas", "Tú, bendecido por
+          Azura"; BLESSED_RE);
+  pcrace  a determiner or adjective on %PCRace said of the player ("eres
+          un %PCRace decente", "Sí, tú, %PCRace feo."; PCRACE_RE), which
+          DECISIONS 398(1) rewords in her twin;
   pc1     the player's first person in a Choice label ("Sí, soy digno",
           "Soy el Nerevarine").
 The solo and title rules are this scan's, not T58's: the ps-p3 writers
 found their lines unflagged (STATUS A348); so are the prophecy and third
 rules, and a copula's demonstrative ("¿Eres tú ese forastero?"; STATUS
-A378).
+A378), and the relative, blessed and pcrace rules (STATUS A379).
 Two refinements over T58 drop hits that do not gender the player:
   - a bare predicate that is a whole faction rank name ("cuando seas
     consejero", "para ser hermano de la Casa"): the rank record serves
@@ -63,7 +70,11 @@ line the layer's `player-sex-keep` list (id, note; tools/tree/keeps.py)
 names is left out: a false hit or a twin a run undid as "unsplit:", which
 would otherwise come back in every scan. On a scan of every topic, a row
 that names no line the rules above still flag is stale: the scan prints it
-and exits 1. The
+and exits 1. A female twin (`PcSex Equal 1`) whose Choice label still
+hits `pc1` fails the scan too: `split` copies the male line's result
+script, so a label nobody reworded keeps "Soy el Nerevarine" (STATUS
+A379); fix the twin's script, or give a false hit a keep row under the
+twin's id. The
 heuristic is about 99% precise and misses about a
 tenth of the lines (third-person mentions, verbless "¿Listo?"), so a writer
 changes every word that genders the player, flagged or not.
@@ -115,7 +126,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -135,6 +146,8 @@ MAX_FILTERS = 6
 W = r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ']"
 DEGREE = (r"(?:(?:muy|tan|bastante|más|menos|demasiado|algo|un\s+poco|realmente|"
           r"verdaderamente|ya|aún|todavía|no|nada|lo\s+suficientemente|suficientemente|"
+          # "Quizá no seas lo bastante devoto" (313982951892930909).
+          r"lo\s+bastante|"
           r"tan\s+solo|sumamente|bien|mal|casi|siempre|nunca|también|tampoco|"
           r"completamente|totalmente|muy\s+bien)\s+){0,2}")
 # The "resultar" and "se te ve" forms of COP2; with these a word in -dor
@@ -179,6 +192,8 @@ STOP: frozenset[str] = frozenset({
     'después', 'atrás', 'tampoco', 'también', 'apenas', 'mejor', 'menos',
     'cómo', 'cuánto', 'cuántos', 'dónde', 'miembro', 'miembros', 'testigo',
     'ustedes',
+    # "Estoy contigo": a pronoun, not an agreeing word (STATUS A379).
+    'contigo', 'conmigo',
 })
 # Words the copula rule takes even though they are on STOP.
 KEEP_AFTER_COP: frozenset[str] = frozenset({'nuevo', 'solo', 'mismo', 'seguro', 'cuidado'})
@@ -232,6 +247,33 @@ THIRD_RE = re.compile(
     rf"(?:el|un)\s+(?:{PROPHECY_TITLES})\s+(?:es|era|fue)\s+un\s+forastero)(?!{W})",
     re.IGNORECASE)
 CAPITAL_OUTLANDER_RE = re.compile(rf"(?<!{W})(?P<w>(?:[Ee]l|del|al)\s+Forastero)(?!{W})")
+# The player as the one who did something: "¿Eres el que bajó de ese
+# barco?", "Eres al que llaman el Nerevarine" (STATUS A379). Only "ser":
+# "vas al que" and "vienes al que" name a place.
+RELATIVE_RE = re.compile(
+    rf"(?<!{W})(?P<w>(?:eres|eras|fuiste|fueras|seas|serás|serías|has\s+sido)(?:\s+tú)?"
+    rf"\s+(?:el|al|el\s+mismo)\s+(?:que|quien))(?!{W})", re.IGNORECASE)
+# A blessing on the player, which agrees with her: "Bendito seas", "Tú,
+# bendecido por Azura", "¿Héroe bendecido por las estrellas?" (STATUS
+# A379). A perfect ("te ha bendecido") never agrees, and a third party's
+# ("Airan, bendecido por Azura", "Bendita sea su alma") is not the player.
+BLESSED_RE = re.compile(
+    rf"(?<!{W})(?P<w>bendito\s+seas|tú,\s+bendecido|héroe\s+bendecido)(?!{W})", re.IGNORECASE)
+# A determiner or adjective on %PCRace said of the player, which DECISIONS
+# 398(1) rewords in her twin, since the race prints one masculine name:
+# after her copula or claim ("eres un %PCRace decente", "Debes de ser el
+# %PCRace más rico", "no eras más que un %PCRace"), or in an address set
+# off by punctuation ("Sí, tú, %PCRace feo.", "amiguito %PCRace.";
+# player_sex.race_agreement decides the agreeing word). A generic or third
+# party ("cómo piensa un %PCRace", "cada %PCRace por su cuenta", "tu amigo
+# %PCRace") does not hit.
+RACE_VERBS = rf"{COP2}|debes\s+de\s+ser|has\s+demostrado\s+ser|demostraste\s+ser"
+PCRACE_RE = re.compile(
+    rf"(?<!{W})(?P<verb>{RACE_VERBS})\s+{DEGREE}(?:que\s+)?"
+    rf"(?P<w>(?:un|el|uno\s+de\s+los)\s+%PCRace)(?!{W})", re.IGNORECASE)
+PCRACE_ADDRESS_RE = re.compile(
+    rf"(?:^|[,;:¡¿.!?…—-]\s*)(?:tú,?\s+)?"
+    rf"(?P<w>(?:{W}+\s+)?%PCRace(?:\s+{W}+(?:\s+y\s+{W}+)?)?)(?=\s*[,.!?;:…])", re.IGNORECASE)
 RESULT_RE = re.compile(
     rf"(?<!{W})(?P<verb>{RESULT})\s+{DEGREE}(?P<art>un\s+|el\s+)?"
     rf"(?P<w>{W}+?[dts]or(?:es)?)(?!{W})", re.IGNORECASE)
@@ -390,6 +432,22 @@ def hits_2p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
             if not overlaps(m.span(), spans):
                 out.append('third:' + SPACES.sub(' ', m.group(0)))
                 spans.append(m.span())
+    if 'l que' in low or 'l quien' in low or 'mismo que' in low or 'mismo quien' in low:
+        for m in RELATIVE_RE.finditer(text):
+            out.append('relative:' + SPACES.sub(' ', m.group('w')))
+    if 'bendecido' in low or 'bendito' in low:
+        for m in BLESSED_RE.finditer(text):
+            out.append('blessed:' + SPACES.sub(' ', m.group('w')))
+    if '%pcrace' in low:
+        for m in PCRACE_RE.finditer(text):
+            verb = SPACES.sub(' ', m.group('verb').lower())
+            if not verb.startswith(NOT_PROPHECY_VERBS):
+                out.append('pcrace:' + SPACES.sub(' ', m.group(0)))
+                spans.append(m.span())
+        for m in PCRACE_ADDRESS_RE.finditer(text):
+            if (player_sex.race_agreement(m.group('w'))
+                    and not overlaps(m.span('w'), spans)):
+                out.append('pcrace:' + SPACES.sub(' ', m.group('w')))
     # A substring test first, as below: few lines hold either.
     if 'result' in low or 'se te ' in low:
         for m in RESULT_RE.finditer(text):
@@ -439,6 +497,13 @@ def choices(script: str) -> list[str]:
 
 def tests_pc_sex(rec: Record) -> bool:
     return any(f.get('function') == align.PC_SEX for f in rec.get('filters') or [])
+
+
+def for_female_player(rec: Record) -> bool:
+    """Whether a line fires for a female player only: `PcSex Equal 1`, as a
+    female twin tests it (align.PC_SEX)."""
+    return any(f.get('function') == align.PC_SEX and f.get('comparison') == 'Equal'
+               and (f.get('value') or {}).get('data') == 1 for f in rec.get('filters') or [])
 
 
 SAME_SEX = 'SameSex'
@@ -722,12 +787,15 @@ def keep_out(kept: keeps.Keeps, used: set[keeps.Key], iid: str) -> bool:
 @dataclass
 class Scan:
     """What one scan found: the candidates, the counts of lines left out,
-    the ids of the lines that fire for a female player only, and the
-    player-sex-keep rows no line used (only on a scan of every topic)."""
+    the ids of the lines that fire for a female player only, the
+    player-sex-keep rows no line used (only on a scan of every topic), and
+    the female twins whose Choice label still genders the player.
+    """
     candidates: list[Candidate]
     skipped: Counter[str]
     female_only: list[str]
     stale: list[keeps.Row]
+    twin_choices: list[str] = field(default_factory=list)
 
 
 def scan(layer: str, topics: set[str]) -> Scan:
@@ -745,6 +813,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
     ranks = read_ranks(ancestry)
     npcs, female_npcs = read_npcs(ancestry)
     female_only: list[str] = []
+    twin_choices: list[str] = []
     english = read_english([layout.english(m) for m in layout.layer(layer).masters])
     aligned, sex_copies = read_aligned(layout.aligned(layer))
     links = read_links(layout.place(layer, 'links'))
@@ -782,6 +851,11 @@ def scan(layer: str, topics: set[str]) -> Scan:
             iid = str(rec.get('id') or '')
             if tests_pc_sex(rec):
                 skipped['already tests PcSex'] += 1
+                # A female twin copies its male line's result script, so a
+                # Choice label `split` did not reword still genders her
+                # ("Soy el Nerevarine", STATUS A379).
+                if choice_hits and for_female_player(rec) and not keep_out(kept, used, iid):
+                    twin_choices.append(f'{plugin} {iid}: ' + '; '.join(choice_hits))
                 continue
             fixed = fixed_player_sex(rec, female_npcs, npcs)
             if fixed == 0:
@@ -813,7 +887,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
                 lost_links(line_links, hits, drafted) if kind != 'Voice' else [],
                 hits, labels if choice_hits else [], choice_hits, en, text,
                 protected_by(iid, lists)))
-    return Scan(out, skipped, female_only, [] if topics else kept.stale(used))
+    return Scan(out, skipped, female_only, [] if topics else kept.stale(used), twin_choices)
 
 
 def report_rows(cands: list[Candidate], swaps: list[player_sex.Swap]) -> list[list[str]]:
@@ -886,7 +960,9 @@ def main(argv: list[str] | None = None) -> int:
               + ', '.join(f'{c.male_id} ({c.protected})' for c in protected))
     for row in found.stale:
         print(row.stale_line('player-sex-scan'))
-    return 1 if found.stale else 0
+    for line in found.twin_choices:
+        print(f"player-sex-scan: a female twin's Choice label genders the player: {line}")
+    return 1 if found.stale or found.twin_choices else 0
 
 
 if __name__ == '__main__':
