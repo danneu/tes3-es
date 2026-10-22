@@ -4188,3 +4188,80 @@ devoto" (1), the %PCRace article shape (about 15) and
 hit rules over 34938 texts take 1.735 s against 1.700 s before; the
 whole scan 3.435 s against 3.644 s, within the noise. The
 `player-sex-scan` ratchet row rises from 0 to 96.
+
+## 423. The scan flags "eres el que", a blessing, "lo bastante" and an article on %PCRace said of the player, and a twin's gendered Choice label (2026-10-21, extends 422)
+
+Context: TOOLING 422 left measured shapes said of the player that no
+rule took: "eres el que" and "Eres al que" (7 lines), "Bendito seas"
+(5), "Tú, bendecido por Azura" (1), "no seas lo bastante devoto" (1,
+since the degree words lacked "lo bastante") and an article on %PCRace
+after her copula ("eres un %PCRace decente", "Pareces un %PCRace
+listo"), which DECISIONS 398(1) rewords in her twin. A run of the new
+rules over every female line also found three twins in "quién eres tú"
+(548828339314879592F, 835328303897027160F, 21975313771929414701F) whose
+Choice label still said "Soy el Nerevarine en una búsqueda...": `split`
+copies the male line's result script, and the scan skips every line
+that tests PcSex, so nothing would catch such a label again.
+
+Decision: (1) `tools/checks/player_sex_scan.py#RELATIVE_RE`, the
+`relative` rule: a form of "ser" (eres, eras, fuiste, fueras, seas,
+serás, serías, has sido), an optional "tú", then "el que", "al que",
+"el mismo que" or "quien". Only "ser": "vas al que" and "vienes al
+que" name a place. (2) `BLESSED_RE`, the `blessed` rule: "bendito
+seas", "tú, bendecido" and "héroe bendecido". A perfect ("te ha
+bendecido") never agrees, and a third party ("Airan, bendecido por
+Azura", "Bendita sea tu alma", "Benditos sean tu aliento") is not the
+player. (3) `PCRACE_RE` and `PCRACE_ADDRESS_RE`, the `pcrace` rule: a
+COP2 verb or a claim ("debes de ser", "has demostrado ser"), the degree
+words and an optional "que" ("no eras más que"), then "un", "el" or
+"uno de los" and %PCRace; and an address set off by punctuation whose
+word agrees with %PCRace by `player_sex.race_agreement` ("Sí, tú,
+%PCRace feo.", "amiguito %PCRace."). "para" and "sé" do not count, as
+in the prophecy rule. (4) DEGREE gains "lo bastante". STOP gains
+"contigo" and "conmigo": "Estoy contigo" in two twins' labels was a
+`pc1` hit on a pronoun. (5) The scan fails, with one line per id, when
+a female twin (`PcSex Equal 1`, `for_female_player`) keeps a `pc1` hit
+in its Choice label; a false hit takes a `player-sex-keep` row under
+the twin's id. (6) `layers/core/tables/player-sex-words.tsv` gains
+"bendito seas", "tú, bendecido", "lo bastante devoto", "eres el que"
+and "eres al que". (7) `tools/checks/player_sex.py#unchanged_words`
+skips a `pcrace` hit, which `race:` and `left:` already name, and
+judges a `relative` hit by its article and pronoun ("el que"), as a
+prophecy title.
+
+Rejected: (1) COP2 for the relative rule: "vas al que" and "vienes al
+que" take a place. (2) Bare rows "bendecido", "devoto" and "el que":
+a third party's "Airan, bendecido", "los devotos del Templo" and "fue
+un forastero el que" share the drafted lines. (3) A pcrace rule for
+any determiner on %PCRace: "cómo piensa un %PCRace", "Nunca conocí a
+un %PCRace que", "cada %PCRace por su cuenta" and Holmar's "tu amigo
+%PCRace" are generic or someone else. The third-person mentions of her
+("el %PCRace que rescató a mi hija", "ningún %PCRace como tú", "el buen
+%PCRace") have no shared anchor; about 10 stay unflagged. (4) Running
+every text rule over the female twins: it adds about 12 old false hits
+("Durante eras hemos", "a todas luces herético") that the runs already
+judged, for one real miss (below). (5) "eres de los que" in the
+relative rule: a sibling shape of 3 lines, left for its own measure.
+(6) A substring gate of " que" for the relative rule: it let the
+pattern run on most lines, and the hit rules took 8% longer; the gate
+is "l que", "l quien" and "mismo que".
+
+Consequences: the scan lists 124 lines (Topic 89, Greeting 34, Voice
+1), 28 more: pcrace 12, relative 7, blessed 7, and cop2 2 through "lo
+bastante" (313982951892930909 and 2235920545589115316, "si eres lo
+bastante persuasivo"); 2279283641614131562 and 2376414997533914631
+gain a pcrace hit. None of the 28 has a Spanish clip, six filters, a
+speaker-sex pair or a protected row; 2300511018106117836 loses the
+topic "forastero". A hand check found every new hit said of the
+player, including Dagoth Uvil's "¿Héroe bendecido por las estrellas?"
+(5562177692283826616), which the words table already drafted, so no
+keep row is added. The three "quién eres tú" twins now offer "Soy la
+Nerevarine..."; the label is defined only in the six records' own
+scripts. `draft` over the 28 swaps every relative and blessed hit and
+"lo bastante devoto", and leaves `left:` and `race:` on each pcrace
+line and on "lo bastante persuasivo". Still unflagged:
+2743228013242411209F, a twin whose "Querida amiga, no seas prestatario
+ni comerciante honrado" quotes the speaker's father, for a ruling.
+Timing, best of 5 in process over 34938 texts: the hit rules take
+1.70-1.76 s against 1.66-1.72 s before. The `player-sex-scan` ratchet
+row rises from 96 to 124.
