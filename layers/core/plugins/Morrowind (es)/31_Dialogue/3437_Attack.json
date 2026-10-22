@@ -5060,7 +5060,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Atk_AM007.mp3",
-    "text": "¡Estás acabado, dunmer!",
+    "text": "¡Estás acabada, dunmer!",
     "filters": [
       {
         "index": 0,
@@ -5262,7 +5262,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Atk_AM003.mp3",
-    "text": "¡Estás acabado, hombre de las nieves!",
+    "text": "¡Estás acabada, mujer de las nieves!",
     "filters": [
       {
         "index": 0,
@@ -6464,7 +6464,7 @@
     "flags": "",
     "id": "3088193112997815896",
     "prev_id": "341230242241630941",
-    "next_id": "3056327713374422659",
+    "next_id": "3088193112997815896F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -6491,6 +6491,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3088193112997815896F",
+    "prev_id": "3088193112997815896",
+    "next_id": "3056327713374422659",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Atk_KF004.mp3",
+    "text": "Eres torpe, mujer de las nieves.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -6499,7 +6557,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3056327713374422659",
-    "prev_id": "3088193112997815896",
+    "prev_id": "3088193112997815896F",
     "next_id": "173002513078813616",
     "data": {
       "dialogue_type": "Voice",
@@ -6956,7 +7014,7 @@
     "flags": "",
     "id": "28220200571916315946",
     "prev_id": "28618125743060023980",
-    "next_id": "2886618811800323141",
+    "next_id": "28220200571916315946F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -6983,6 +7041,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28220200571916315946F",
+    "prev_id": "28220200571916315946",
+    "next_id": "2886618811800323141",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Atk_KM004.mp3",
+    "text": "Eres torpe, mujer de las nieves.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -6991,7 +7107,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2886618811800323141",
-    "prev_id": "28220200571916315946",
+    "prev_id": "28220200571916315946F",
     "next_id": "105952022463032649",
     "data": {
       "dialogue_type": "Voice",
@@ -8775,7 +8891,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Atk_OF014.mp3",
-    "text": "Eres un insensato al luchar conmigo.",
+    "text": "Eres una insensata al luchar conmigo.",
     "filters": [
       {
         "index": 0,
@@ -9875,7 +9991,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Atk_NM012.mp3",
-    "text": "¡Corre mientras aún puedas, niño!",
+    "text": "¡Corre mientras aún puedas, niña!",
     "filters": [
       {
         "index": 0,
@@ -10041,7 +10157,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Atk_NM009.mp3",
-    "text": "¡Estás vencido!",
+    "text": "¡Estás vencida!",
     "filters": [
       {
         "index": 0,
@@ -10243,7 +10359,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Atk_NM005.mp3",
-    "text": "¡Ríndete! ¡Ya estás muerto!",
+    "text": "¡Ríndete! ¡Ya estás muerta!",
     "filters": [
       {
         "index": 0,
@@ -11433,7 +11549,7 @@
     "flags": "",
     "id": "2903927988192572256",
     "prev_id": "1995313101841029324",
-    "next_id": "2038627057131522924",
+    "next_id": "2903927988192572256F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -11460,6 +11576,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2903927988192572256F",
+    "prev_id": "2903927988192572256",
+    "next_id": "2038627057131522924",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Atk_HM004.mp3",
+    "text": "¡Suplica piedad, mujer de las nieves!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -11468,7 +11642,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2038627057131522924",
-    "prev_id": "2903927988192572256",
+    "prev_id": "2903927988192572256F",
     "next_id": "11561732700316950",
     "data": {
       "dialogue_type": "Voice",
@@ -14502,7 +14676,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Atk_BM004.mp3",
-    "text": "¡Pronto estarás muerto!",
+    "text": "¡Pronto estarás muerta!",
     "filters": [
       {
         "index": 0,
