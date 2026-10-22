@@ -11944,7 +11944,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF117.mp3",
-    "text": "Esta es una agradable sorpresa. Saludos, amigo.",
+    "text": "Esta es una agradable sorpresa. Saludos, amiga.",
     "filters": [
       {
         "index": 0,
@@ -12334,7 +12334,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF112.mp3",
-    "text": "Saludos, amigo. Estoy dispuesta a conversar si lo deseas.",
+    "text": "Saludos, amiga. Estoy dispuesta a conversar si lo deseas.",
     "filters": [
       {
         "index": 0,
@@ -45796,7 +45796,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM117.mp3",
-    "text": "Es una grata sorpresa. Saludos, amigo.",
+    "text": "Es una grata sorpresa. Saludos, amiga.",
     "filters": [
       {
         "index": 0,
@@ -46128,7 +46128,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM112.mp3",
-    "text": "Saludos, amigo. Estoy dispuesto a conversar si lo deseas.",
+    "text": "Saludos, amiga. Estoy dispuesto a conversar si lo deseas.",
     "filters": [
       {
         "index": 0,
@@ -47668,7 +47668,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM086.mp3",
-    "text": "¿Qué te trae por aquí, amigo?",
+    "text": "¿Qué te trae por aquí, amiga?",
     "filters": [
       {
         "index": 0,
@@ -54809,7 +54809,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM091.mp3",
-    "text": "Amigo.",
+    "text": "Amiga.",
     "filters": [
       {
         "index": 0,
@@ -62419,7 +62419,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF091.mp3",
-    "text": "Amigo.",
+    "text": "Amiga.",
     "filters": [
       {
         "index": 0,
@@ -71772,7 +71772,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF062.mp3",
-    "text": "¿Eres nuevo aquí?",
+    "text": "¿Eres nueva aquí?",
     "filters": [
       {
         "index": 0,
@@ -77612,7 +77612,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM091.mp3",
-    "text": "¡Eh, forastero! ¿Qué se te ofrece?",
+    "text": "¡Eh, forastera! ¿Qué se te ofrece?",
     "filters": [
       {
         "index": 0,
@@ -80796,7 +80796,7 @@
     "flags": "",
     "id": "2727711784283417741",
     "prev_id": "6812185072958224435",
-    "next_id": "24002853366023985",
+    "next_id": "2727711784283417741F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 10,
@@ -80823,6 +80823,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2727711784283417741F",
+    "prev_id": "2727711784283417741",
+    "next_id": "24002853366023985",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Hlo_NM022.mp3",
+    "text": "Sal de aquí antes de que resultes herida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=40"
@@ -80831,7 +80889,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24002853366023985",
-    "prev_id": "2727711784283417741",
+    "prev_id": "2727711784283417741F",
     "next_id": "217752374077229101",
     "data": {
       "dialogue_type": "Voice",
@@ -81576,6 +81634,42 @@
     "flags": "",
     "id": "33485689244183659",
     "prev_id": "20755223632701523986",
+    "next_id": "33485689244183659F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\Hlo_NM022.mp3",
+    "text": "¡Sal de aquí antes de que resultes herido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "33485689244183659F",
+    "prev_id": "33485689244183659",
     "next_id": "2642276521407631585",
     "data": {
       "dialogue_type": "Voice",
@@ -81591,15 +81685,27 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\n\\m\\Hlo_NM022.mp3",
-    "text": "¡Vete de aquí, antes de que resultes herido!",
-    "filters": [],
+    "text": "¡Sal de aquí antes de que resultes herida!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2642276521407631585",
-    "prev_id": "33485689244183659",
+    "prev_id": "33485689244183659F",
     "next_id": "238831468049073636",
     "data": {
       "dialogue_type": "Voice",
@@ -110134,7 +110240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF182.mp3",
-    "text": "Camina en la virtud, forastero.",
+    "text": "Camina en la virtud, forastera.",
     "filters": [
       {
         "index": 0,
@@ -116737,7 +116843,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF082.mp3",
-    "text": "Habla, viajero.",
+    "text": "Habla, viajera.",
     "filters": [
       {
         "index": 0,
@@ -126720,7 +126826,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM182.mp3",
-    "text": "Camina en la virtud, forastero.",
+    "text": "Camina en la virtud, forastera.",
     "filters": [
       {
         "index": 0,
@@ -133875,7 +133981,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM082.mp3",
-    "text": "Habla, viajero.",
+    "text": "Habla, viajera.",
     "filters": [
       {
         "index": 0,
@@ -140483,7 +140589,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF112.mp3",
-    "text": "Bienvenido. Por favor, no seas tímido. Te escucho.",
+    "text": "Bienvenida. Por favor, no seas tímida. Te escucho.",
     "filters": [
       {
         "index": 0,
@@ -148262,7 +148368,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM112.mp3",
-    "text": "Bienvenido. Por favor, no seas tímido. Te escucho.",
+    "text": "Bienvenida. Por favor, no seas tímida. Te escucho.",
     "filters": [
       {
         "index": 0,

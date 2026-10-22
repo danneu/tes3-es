@@ -382,6 +382,42 @@
     "flags": "",
     "id": "286181469480679397",
     "prev_id": "5330267972544819185",
+    "next_id": "286181469480679397F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\Hlo_NM022.mp3",
+    "text": "¡Sal de aquí antes de que resultes herido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "286181469480679397F",
+    "prev_id": "286181469480679397",
     "next_id": "1469922806310646057",
     "data": {
       "dialogue_type": "Voice",
@@ -397,15 +433,27 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\n\\m\\Hlo_NM022.mp3",
-    "text": "¡Largo de aquí antes de que salgas herido!",
-    "filters": [],
+    "text": "¡Sal de aquí antes de que resultes herida!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1469922806310646057",
-    "prev_id": "286181469480679397",
+    "prev_id": "286181469480679397F",
     "next_id": "128861125785612268",
     "data": {
       "dialogue_type": "Voice",
