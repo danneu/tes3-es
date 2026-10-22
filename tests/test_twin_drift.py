@@ -207,6 +207,35 @@ class PlayerSexTwinTests(unittest.TestCase):
         self.assertEqual([(g[0], sorted(g[2])) for g in found],
                          [("x [PcSex 1]", ["Bienvenida, señora.", "Te doy la bienvenida, señora."])])
 
+    def test_twins_compare_the_shown_text_not_the_markers(self) -> None:
+        # A Topic twin links "forastero" through "@forastera#"; the Voice twin
+        # of the same speaker and English may carry no marker (TOOLING 238),
+        # and the player reads both as "forastera" (Tharsten Heart-Fang's
+        # 1929830229122142844F and 12109247951228018206F).
+        en = "I was trying to explain, outlander, that you have much to make up for."
+        twin = lambda iid, es, topic: row(iid, en, es, topic).replace(  # noqa: E731
+            "\tid\t", "\tplayer-sex-copy\t")
+        who = {"1": "x", "1f": "x", "2": "x", "2f": "x"}
+        rows = [row("1", en, "Intentaba explicarte, forastero, que tienes mucho.", "Greeting 1"),
+                twin("1F", "Intentaba explicarte, @forastera#, que tienes mucho.", "Greeting 1"),
+                row("2", en, "Intentaba explicarte, forastero, que tienes mucho.", "Hello")]
+        found = twin_drift.groups(self.aligned(rows + [twin(
+            "2F", "Intentaba explicarte, forastera, que tienes mucho.", "Hello")]), who, {"hello"})
+        self.assertEqual(found, [])
+        # A shown text that differs still drifts, marker or not.
+        found = twin_drift.groups(self.aligned(rows + [twin(
+            "2F", "Intentaba explicarte, extranjera, que tienes mucho.", "Hello")]), who, {"hello"})
+        self.assertEqual([(g[0], sorted(g[2])) for g in found],
+                         [("x [PcSex 1]", ["Intentaba explicarte, extranjera, que tienes mucho.",
+                                           "Intentaba explicarte, forastera, que tienes mucho."])])
+
+    def aligned(self, rows: list[str]) -> str:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + "".join(rows))
+        self.addCleanup(os.unlink, f.name)
+        return f.name
+
 
 class SexCopyTests(unittest.TestCase):
     """The Male and Female halves of a line split by speaker sex (DECISIONS

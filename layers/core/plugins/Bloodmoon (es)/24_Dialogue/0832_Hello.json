@@ -3573,7 +3573,7 @@
     "flags": "",
     "id": "12109247951228018206",
     "prev_id": "13338237781868830296",
-    "next_id": "27338101851888414694",
+    "next_id": "12109247951228018206F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3600,6 +3600,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12109247951228018206F",
+    "prev_id": "12109247951228018206",
+    "next_id": "27338101851888414694",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM046.mp3",
+    "text": "Intentaba explicarte, forastera, que tienes mucho que compensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3608,7 +3666,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27338101851888414694",
-    "prev_id": "12109247951228018206",
+    "prev_id": "12109247951228018206F",
     "next_id": "395533641107511079",
     "data": {
       "dialogue_type": "Voice",

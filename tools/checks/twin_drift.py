@@ -12,7 +12,9 @@ ancestry's `twins-sex-words` list.
 
 A group is one speaker id and one English text (DialogueInfo `text`, after
 stripping surrounding whitespace) whose Spanish twins do not all read the
-same. A player who repeats the choice or reloads hears both, and the
+same. The Spanish compared is the shown text (tools/tree/markers.py#shown):
+an explicit link `@forastera#` reads as "forastera", so a Topic twin that
+carries one matches a Voice twin, which may carry none. A player who repeats the choice or reloads hears both, and the
 conventions rule is that identical English and filters get identical
 Spanish. The count is a ratchet metric of the layer's ratchet, held at 0 since
 the sweep (DECISIONS 258); the check is TOOLING 229.
@@ -115,6 +117,7 @@ from typing import Any
 from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
+from tools.tree import markers  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
 from tools.tree.literals import script_literals  # noqa: E402
 
@@ -355,6 +358,8 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
         en, es = row["en"].strip(), row["es"].strip()
+        if "@" in es:  # a substring test first: few lines hold a marker
+            es = markers.shown(es)
         speaker = who.get(row["id"].lower(), "")
         if not en or not es or bool(speaker) == speakerless:
             continue

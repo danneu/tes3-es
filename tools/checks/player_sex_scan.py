@@ -200,7 +200,10 @@ VOC_WORDS = (r"amigo(?:\s+mío)?|mi\s+(?:buen\s+|querido\s+|joven\s+)?amigo|extr
              r"ladrón|asesino|traidor|villano|bribón|forajido|intruso|"
              r"sirviente|esclavo|mortal\s+estúpido|infiel|impuro|hereje|"
              rf"cabrón|canalla\s+maldito|perro|gusano|maldito\s+{W}+|"
-             r"querido\s+amigo|héroe|campeón|señoría|guapo|valiente")
+             r"querido\s+amigo|héroe|campeón|señoría|guapo|valiente|"
+             # A taunt for a Nord, which no agreeing word flags: "Eres torpe,
+             # muñeco de nieve." (DECISIONS 418).
+             r"muñeco\s+de\s+nieve")
 VOC_RE = re.compile(
     rf"(?:^|[,;:¡¿.!?…—-]\s*|\bOh\s+|\bAh\s+|\bHola\s+|\bSaludos\s+|\bAdiós\s+)"
     rf"(?P<w>{VOC_WORDS})(?=\s*(?:[,.!?…;:]|%PCName|%PCRace|$))",

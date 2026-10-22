@@ -729,6 +729,18 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(player_sex.unchanged_words(
             "Eres muy listo.", "Eres muy simpática y listo.", [], []), ["unchanged:listo"])
 
+    def test_a_phrase_address_is_judged_by_its_gendered_word(self) -> None:
+        # "nieve" never changes; "muñeco" is the word that agrees (DECISIONS 418).
+        self.assertEqual(player_sex.unchanged_words(
+            "Eres torpe, muñeco de nieve.", "Eres torpe, muñeca de nieve.",
+            ["muñeco de nieve>muñeca de nieve"], []), [])
+        self.assertEqual(player_sex.unchanged_words(
+            "Eres torpe, muñeco de nieve.", "Eres torpe, muñeco de nieve.", [], []),
+            ["unchanged:muñeco"])
+        self.assertEqual(player_sex.head_word("maldito orco"), "orco")
+        self.assertEqual(player_sex.head_word("buen hombre"), "hombre")
+        self.assertEqual(player_sex.head_word("mi señor"), "señor")
+
 
 if __name__ == "__main__":
     unittest.main()

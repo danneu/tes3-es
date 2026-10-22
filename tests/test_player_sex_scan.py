@@ -70,6 +70,17 @@ class HitsTest(unittest.TestCase):
                      "Se te ve muy cansada."):
             self.assertEqual(scan.hits_2p(text), [], text)
 
+    def test_snowman_said_to_the_player_hits(self) -> None:
+        # DECISIONS 418: an address noun with no word agreeing with it.
+        for text in ("¡Estás acabado, muñeco de nieve!", "Eres torpe, muñeco de nieve.",
+                     "¡Suplica piedad, muñeco de nieve!",
+                     "Te derretirías en nuestros desiertos, muñeco de nieve."):
+            self.assertIn("voc:muñeco de nieve", scan.hits_2p(text), text)
+
+    def test_a_snowman_in_running_text_does_not_hit(self) -> None:
+        self.assertEqual(scan.hits_2p("Hice un muñeco de nieve en el patio."), [])
+        self.assertEqual(scan.hits_2p("Mira ese muñeco de nieve."), [])
+
 
 def same_sex(value: int, **rec: object) -> dict[str, object]:
     return {"filters": [{"function": "SameSex", "comparison": "Equal",

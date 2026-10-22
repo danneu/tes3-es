@@ -860,6 +860,18 @@ def whole_word(word: str) -> re.Pattern[str]:
     return re.compile(r"(?<![\w@])" + re.escape(word) + r"(?![\w#])", re.IGNORECASE)
 
 
+# The ending of a word that names its gender, as APPOSED reads it.
+GENDERED = re.compile(r"(?:os|o|ón|[dts]or)$", re.IGNORECASE)
+
+
+def head_word(body: str) -> str:
+    """The word of a hit that agrees with the player: the last one with a
+    gendered ending ("muñeco" in "muñeco de nieve", "orco" in "maldito
+    orco"), else the last word ("hombre" in "buen hombre")."""
+    words = WORDS.findall(body)
+    return next((w for w in reversed(words) if GENDERED.search(w)), words[-1])
+
+
 def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) -> list[str]:
     """The words the draft let through unchanged that a writer must look at,
     as "unchanged:<word>", each once and none a `left:` hit already names:
@@ -875,7 +887,7 @@ def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) 
     found: list[str] = []
     for hit in hits_2p(plain):
         kind, body = hit.split(":", 1)
-        word = body if kind == "title" else WORDS.findall(body)[-1]
+        word = body if kind == "title" else head_word(body)
         pattern = whole_word(word)
         if (len(pattern.findall(shown)) >= len(pattern.findall(plain)) > 0
                 and not {w.lower() for w in WORDS.findall(word)} <= named):
