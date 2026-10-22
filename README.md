@@ -154,6 +154,7 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     just build [layer]              # plugins and assets -> out/<layer>/
     just release [layer]            # the player folder and zip
     just check [layer]              # the whole check set, with a receipt
+    just check-quick [layer]        # reuses unchanged checks; never verifies a commit
     just hooks                      # install the pre-commit hook
     just run prepare|finish ...     # a pass-6 run (tools/runs/run_loop.py)
     just batch-extract / batch-apply   # the reviewed-batch round trip
@@ -190,10 +191,13 @@ names that command, so no apply drops them. Nothing in the workflow writes `laye
 
 ### Checks and exception files
 
-`just check` runs the check set (`tools/checks/runner.py#commands_for`).
-The pre-commit hook runs no check: it accepts a commit only when a passing
-`just check` receipt verified exactly the staged tree under the same MW_DATA
-masters and tools (stage everything, run `just check`, then commit);
+`just check` runs every check of the set (`tools/checks/runner.py#commands_for`).
+`just check-quick` reuses a check's stored result when its inputs are
+unchanged (`tools/checks/cache.py`, TOOLING 437 and 440): fast feedback while
+editing. The pre-commit hook runs no check: it accepts a commit only when a
+passing `just check` receipt verified exactly the staged tree under the same
+MW_DATA masters and tools (stage everything, run `just check`, then commit).
+A receipt with any reused row never satisfies the hook or `--ratchet`;
 `SKIP_CHECKS=1 git commit` bypasses it and says so. Without `nix` on PATH the
 spell check fails.
 
