@@ -1,0 +1,162 @@
+"""Run the unit tests in several processes, one test module at a time.
+
+Usage: python3 -m tools.checks.unit_tests [--jobs N] [--start DIR] [--times FILE]
+
+`python3 -m unittest discover -s tests` ran every module in one process,
+and the longest single job of the check set was this one. Here worker
+processes take the test modules longest first (by the time each took in
+the last run, `TIMES`, else by file size) and each loads its module as
+`discover` would (`run_module`), so a module's tests run together in one
+process, in their usual order. The output is unittest's: each module's
+report as it ends, then one summary. The exit code is 0 only when every
+module the start directory holds was loaded and passed.
+"""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import FIRST_COMPLETED, Future, ProcessPoolExecutor, wait
+from concurrent.futures.process import BrokenProcessPool
+from dataclasses import dataclass
+import io
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import sys
+import time
+import unittest
+
+from tools.repo import ROOT
+
+# Each module's last run time, for the order: a cache, never an input to
+# the result.
+TIMES = ROOT / 'tmp' / 'unit-test-times.json'
+PATTERN = 'test*.py'
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """One module's run, as its worker reports it."""
+    module: str
+    run: int
+    failures: int
+    errors: int
+    skipped: int
+    seconds: float
+    report: str
+
+
+def run_module(start: str, name: str) -> Outcome:
+    """Load and run one test module as `discover -s start` would."""
+    began = time.perf_counter()
+    stream = io.StringIO()
+    suite = unittest.TestLoader().discover(start, pattern=name)
+    # `python3 -m unittest` shows warnings unless told otherwise.
+    warnings = None if sys.warnoptions else 'default'
+    result = unittest.TextTestRunner(stream=stream, verbosity=1,
+                                     warnings=warnings).run(suite)
+    return Outcome(name, result.testsRun, len(result.failures) + len(result.unexpectedSuccesses),
+                   len(result.errors), len(result.skipped), time.perf_counter() - began,
+                   stream.getvalue())
+
+
+def modules(start: Path) -> list[str]:
+    """The test files `discover` would load from the start directory."""
+    return sorted(path.name for path in start.glob(PATTERN) if path.is_file())
+
+
+def ordered(names: list[str], start: Path, times: dict[str, float]) -> list[str]:
+    """Longest first: by the last run's time, a module never timed first
+    of all, then by file size."""
+    def weight(name: str) -> tuple[float, int]:
+        return (times.get(name, float('inf')), (start / name).stat().st_size)
+    return sorted(names, key=weight, reverse=True)
+
+
+def read_times(path: Path) -> dict[str, float]:
+    try:
+        found = json.loads(path.read_text())
+        return {str(k): float(v) for k, v in found.items()}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def write_times(path: Path, times: dict[str, float]) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part = path.with_name(f'{path.name}.{os.getpid()}')
+        part.write_text(json.dumps(times, indent=0, sort_keys=True) + '\n')
+        os.replace(part, path)
+    except OSError:
+        pass  # only the next run's order suffers
+
+
+def jobs_default() -> int:
+    """Half the cores: the tests run beside the checks."""
+    return max(1, (os.cpu_count() or 2) // 2)
+
+
+def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
+    began = time.perf_counter()
+    names = modules(start)
+    if not names:
+        print(f'no test modules in {start}', file=sys.stderr)
+        return 1
+    times = read_times(times_path)
+    pending = ordered(names, start, times)
+    outcomes: dict[str, Outcome] = {}
+    broken: list[str] = []
+    context = multiprocessing.get_context('spawn')
+    with ProcessPoolExecutor(max_workers=min(jobs, len(names)), mp_context=context) as pool:
+        running: dict[Future[Outcome], str] = {
+            pool.submit(run_module, str(start), name): name for name in pending}
+        while running:
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in done:
+                name = running.pop(future)
+                try:
+                    outcome = future.result()
+                except BrokenProcessPool as error:
+                    broken.append(f'{name}: a worker process died ({error})')
+                    continue
+                except Exception as error:  # the module's run raised past unittest
+                    broken.append(f'{name}: {type(error).__name__}: {error}')
+                    continue
+                outcomes[name] = outcome
+                sys.stderr.write(f'{name}\n{outcome.report}')
+                sys.stderr.flush()
+    measured = {**times, **{name: o.seconds for name, o in outcomes.items()}}
+    write_times(times_path, {name: seconds for name, seconds in measured.items()
+                             if name in names})
+    total = sum(o.run for o in outcomes.values())
+    failures = sum(o.failures for o in outcomes.values())
+    errors = sum(o.errors for o in outcomes.values())
+    skipped = sum(o.skipped for o in outcomes.values())
+    for line in broken:
+        print(line, file=sys.stderr)
+    print('-' * 70, file=sys.stderr)
+    print(f'Ran {total} tests in {len(outcomes)} modules in '
+          f'{time.perf_counter() - began:.3f}s ({min(jobs, len(names))} processes)',
+          file=sys.stderr)
+    passed = not broken and not failures and not errors and len(outcomes) == len(names)
+    details = [f'{label}={count}' for label, count in
+               (('failures', failures), ('errors', errors), ('skipped', skipped)) if count]
+    if broken:
+        details.append(f'modules not run={len(names) - len(outcomes)}')
+    print(('OK' if passed else 'FAILED') + (f" ({', '.join(details)})" if details else ''),
+          file=sys.stderr)
+    return 0 if passed else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--jobs', type=int, default=jobs_default())
+    parser.add_argument('--start', type=Path, default=Path('tests'))
+    parser.add_argument('--times', type=Path, default=TIMES)
+    args = parser.parse_args(argv)
+    return run(args.start, max(1, args.jobs), args.times)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

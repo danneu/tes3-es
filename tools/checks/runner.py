@@ -722,7 +722,8 @@ def newest(layout: Tree, layer: str) -> Path:
     return max(directories, key=lambda p: (p / 'receipt.json').stat().st_mtime)
 
 
-UNIT_TESTS: list[str] = [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests']
+# The unit tests, one module at a time in several processes.
+UNIT_TESTS: list[str] = [sys.executable, '-m', 'tools.checks.unit_tests']
 
 
 @dataclass(frozen=True)
