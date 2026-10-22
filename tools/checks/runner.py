@@ -1,17 +1,20 @@
 """Run the required checks of a layer and retain source-bound evidence.
 
 Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
-       --ratchet [RECEIPT]] [--staged] [--fresh]
+       --ratchet [RECEIPT]] [--staged] [--reuse]
 
 `just check [layer]` runs it: the unit tests and every check, side by side
 where one does not read another's output (`execute`), into a receipt that
-records the tree it verified and the outside inputs it read.
-A check whose inputs are all unchanged since a run where it executed and
-passed is not run again: its row names that run in `reused_from`
-(tools/checks/cache.py); `--fresh` or TES3ES_NO_REUSE=1 runs every check.
+records the tree it verified and the outside inputs it read. Every check
+executes. With `--reuse` (`just check-quick`), a check whose inputs are all
+unchanged since a run where it executed and passed is not run again: its
+row names that run in `reused_from` (tools/checks/cache.py). That is fast
+feedback while editing, never verification: a receipt with a reused row
+satisfies neither the commit gate (`gate`) nor `--ratchet`.
 `--staged` is the pre-commit hook's mode and runs nothing: it passes only
-when the working tree equals the index and a saved passing receipt verified
-exactly the index's tree under the same outside inputs (`commit_gate`).
+when the working tree equals the index and a saved passing receipt, every
+check of it executed, verified exactly the index's tree under the same
+outside inputs (`commit_gate`).
 Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 
@@ -287,8 +290,9 @@ def gate(receipts: Iterable[tuple[Path, JsonObject]], tree_now: str, outside: Js
     A commit passes only when every condition holds: the working tree
     equals the index (`changed`, tracked paths that differ) with no
     untracked check input (`untracked`), and a passing full run, unit
-    tests included, verified exactly `tree_now` under the outside inputs
-    `outside`. `receipts` come newest first; the first that matches wins.
+    tests included and every check executed in it (`reused`), verified
+    exactly `tree_now` under the outside inputs `outside`. `receipts` come
+    newest first; the first that matches wins.
     """
     reasons: list[str] = []
     if changed:
@@ -296,14 +300,22 @@ def gate(receipts: Iterable[tuple[Path, JsonObject]], tree_now: str, outside: Js
     if untracked:
         reasons.append('untracked files sit under the check inputs: ' + ', '.join(untracked))
     newest: JsonObject | None = None
+    quick = 0
     for directory, receipt in receipts:
         if not (receipt.get('selection', {}).get('mode') == 'full'
                 and receipt.get('status') == 'passed' and receipt.get('passed') is True
                 and receipt.get('unit_tests', {}).get('passed') is True):
             continue
+        if reused(receipt):
+            if receipt.get('tree') == tree_now:
+                quick = quick or reused(receipt)
+            continue
         newest = newest or receipt
         if receipt.get('tree') == tree_now and receipt.get('fingerprint') == outside:
             return (None if reasons else directory), reasons
+    if quick:
+        reasons.append(f'the passing receipt of this tree reused {quick} stored results '
+                       '(`just check-quick`); only a fresh `just check` verifies a commit')
     if newest is None:
         reasons.append('no passing full `just check` receipt')
     else:
@@ -316,6 +328,17 @@ def gate(receipts: Iterable[tuple[Path, JsonObject]], tree_now: str, outside: Js
             reasons.append('outside inputs changed since the newest passing receipt: '
                            + ', '.join(moved))
     return None, reasons
+
+
+def reused(receipt: JsonObject) -> int:
+    """How many check rows of a receipt did not execute in its run: a
+    row that names another run (`reused_from`), or one that cannot say.
+    Read from the rows themselves, so no receipt-level flag can vouch."""
+    rows = receipt.get('checks')
+    if not isinstance(rows, list) or not rows:
+        return 1
+    return sum(1 for row in rows
+               if not isinstance(row, dict) or row.get('reused_from') is not None)
 
 
 def full_receipts(layout: Tree, layer: str) -> Iterator[tuple[Path, JsonObject]]:
@@ -688,6 +711,9 @@ def rewrite(path: Path, receipt: JsonObject) -> list[str]:
     """Write the run's values into the ratchet file, keeping comments and notes."""
     if receipt.get('selection', {}).get('mode') == 'staged':
         raise ValueError('cannot ratchet from a staged subset; run the full check set')
+    if reused(receipt):
+        raise ValueError(f'cannot ratchet from a receipt that reused {reused(receipt)} stored '
+                         'results; run `just check`')
     read_ratchet(path)  # the format is validated before the file is touched
     now = produced(receipt)
     changed: list[str] = []
@@ -799,9 +825,13 @@ class Pool:
         # ran or could not be taken.
         self.sample: Callable[[Job], JsonObject] | None = None
         self.samples: dict[str, JsonObject | None] = {}
-        # Each executed job's end (time.time_ns), for its outputs and its
-        # row's `seconds`.
+        # Each executed job's end (time.time_ns), for its row's `seconds`.
         self.ended: dict[str, int] = {}
+        # `complete(job)` gives the files a traced job wrote, with their
+        # digests as it ended (tools/checks/cache.py#completed); `outputs`
+        # holds each executed job's.
+        self.complete: Callable[[Job], dict[str, str | None]] | None = None
+        self.outputs: dict[str, dict[str, str | None]] = {}
 
     def seconds(self, name: str) -> float | None:
         """An executed job's wall time, for the next run's order."""
@@ -863,6 +893,10 @@ class Pool:
         code = self.execute(job)
         with self.lock:
             self.ended[job.name] = time.time_ns()
+        if self.complete is not None and code == 0:
+            outputs = self.complete(job)
+            with self.lock:
+                self.outputs[job.name] = outputs
         after = self.sampled(job)
         with self.lock:
             self.samples[job.name] = before if before is not None and before == after else None
@@ -977,7 +1011,7 @@ def jobs_for(active: dict[str, list[str]], tests: list[str] | None,
     jobs = [Job(name, active[name], checks, ()) for name in first]
     if tests is not None:
         tested = without_git_env()
-        for name in (NO_GC, cache.TRACE, cache.NO_REUSE):
+        for name in (NO_GC, cache.TRACE):
             tested.pop(name, None)
         jobs.append(Job(UNIT, tests, tested, ()))
     jobs += [Job(name, command, checks, () if name in BESIDE_ALIGN else tuple(first))
@@ -1140,6 +1174,8 @@ def execute(layout: Tree, layer: str, out: Path,
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
         pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name])
+        pool.complete = lambda job: cache.completed(
+            out / 'trace' / job.name, declared_outputs(layout, layer, job.name), hashes.file)
         try:
             pool.all(jobs, workers(), done)
         finally:
@@ -1198,7 +1234,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
         elif name in pool.started and name not in cache.NEVER:
             found[name] = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
                                          set(basis_now), declared_outputs(layout, layer, name),
-                                         pool.ended.get(name))
+                                         pool.outputs.get(name), hashes.file)
             if isinstance(found[name], cache.Manifest):
                 written[name] = found[name].outputs
     after = {job.name: set(job.after) for job in jobs}
@@ -1279,9 +1315,9 @@ def main(argv: list[str] | None = None) -> int:
     options.add_argument('--ratchet', nargs='?', const='', metavar='RECEIPT',
                          help="write the values of a receipt (default: the layer's "
                          "last run) into the layer's ratchet file")
-    parser.add_argument('--fresh', action='store_true',
-                        help='run every check, reusing no saved result (also '
-                        f'{cache.NO_REUSE}=1); passing checks still save theirs')
+    parser.add_argument('--reuse', action='store_true',
+                        help='reuse a stored result whose inputs are unchanged (`just '
+                        'check-quick`); such a receipt never verifies a commit')
     parser.add_argument('--staged', action='store_true',
                         help='run no check: pass only when a saved full receipt '
                         'verified exactly the staged tree (the pre-commit hook)')
@@ -1325,9 +1361,8 @@ def main(argv: list[str] | None = None) -> int:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise ValueError('another checks runner is active')
-                fresh = args.fresh or os.environ.get(cache.NO_REUSE) == '1'
                 result = execute(layout, layer, directory.resolve(), commands_for(layer),
-                                 UNIT_TESTS, reuse=not fresh, fork=True)
+                                 UNIT_TESTS, reuse=args.reuse, fork=True)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))

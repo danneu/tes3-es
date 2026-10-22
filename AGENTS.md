@@ -41,6 +41,7 @@ Cite its commit and source paths when you use it as evidence.
     sh tools/runs/make_units.sh <prefix> <from> <to> [width] [layer]   # pass 6: extract a run's units
     just run prepare|finish ...         # a run around the workflow (TOOLING 345)
     just check [layer]                  # the pre-commit check set in one go
+    just check-quick [layer]            # reuses unchanged checks; never verifies a commit
 
 Rename topic ids only with `tools/edit/rename_topic.py` and cell names only
 with `tools/edit/rename_cell.py`. No script edits a record in

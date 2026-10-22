@@ -86,6 +86,14 @@ class RatchetTests(unittest.TestCase):
                            'variety\tstale\t10\towner call, see TOOLING 181\n')
         self.assertTrue(checks.ratchet(self.path, self.receipt(prose=48))['passed'])
 
+    def test_rewrite_refuses_a_receipt_that_reused_results(self) -> None:
+        before = self.path.read_text()
+        run = self.receipt(prose=48, extra={'name': 'topics', 'metrics': {},
+                                            'reused_from': '20260101T000000Z'})
+        with self.assertRaisesRegex(ValueError, 'reused 1 stored results; run `just check`'):
+            checks.rewrite(self.path, run)
+        self.assertEqual(before, self.path.read_text())
+
     def test_rewrite_refuses_a_stale_row_and_a_malformed_file(self) -> None:
         self.write(['lint\tprose_issues\t50\tprose findings',
                     'topics\twarnings\t18\tregistry against the stages'])

@@ -1,10 +1,12 @@
 """Reusing a check's result: every kind of input it read misses when it
 changes (tools/checks/cache.py, tools/checks/trace.py)."""
 import contextlib
+import importlib.util
 import io
 import json
 import os
 from pathlib import Path
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -222,10 +224,22 @@ class CacheTests(CacheFixture):
         jobs = runner.jobs_for({}, ['python3', '-m', 'unittest'])
         self.assertEqual([job.name for job in jobs], [runner.UNIT])
         self.assertFalse(jobs[0].traced)
-        with patch.dict(os.environ, {cache.TRACE: '/x', cache.NO_REUSE: '1'}):
+        with patch.dict(os.environ, {cache.TRACE: '/x'}):
             env = runner.jobs_for({}, ['python3'])[0].env or {}
         self.assertNotIn(cache.TRACE, env)
-        self.assertNotIn(cache.NO_REUSE, env)
+
+    def test_the_runner_reuses_only_when_asked(self) -> None:
+        calls: list[bool] = []
+
+        def execute(*_args: Any, reuse: bool = False, **_kwargs: Any) -> JsonObject:
+            calls.append(reuse)
+            return {'status': 'passed', 'passed': True}
+        with patch.object(runner, 'execute', execute), patch.object(runner, 'tree',
+                                                                    lambda: self.tree), \
+                contextlib.redirect_stdout(io.StringIO()):
+            runner.main(['--out', str(self.root / 'receipts' / 'a')])
+            runner.main(['--reuse', '--out', str(self.root / 'receipts' / 'b')])
+        self.assertEqual(calls, [False, True])
 
 
 # A check module run as `python3 -m fixcheck`: forked by the loader in
@@ -398,6 +412,99 @@ class ReviewFindingTests(CacheFixture):
         second = run('two')
         self.assertIsNone(second['reused_from'])
         self.assertEqual(second['cache'], 'declared inputs changed')
+
+
+
+class SecondReviewTests(CacheFixture):
+    """Stale passes a second review found (TOOLING draft "speed2-4"). The
+    commit gate never accepts a reused row, so these only keep
+    `just check-quick` from misleading."""
+
+    def test_a_module_imported_from_its_bytecode_is_keyed_by_its_source(self) -> None:
+        source = self.root / 'fixturemod.py'
+        # A timestamp pyc, as Python writes them (py_compile would check the
+        # source's hash under the nix shell's SOURCE_DATE_EPOCH).
+        py_compile.compile(str(source), cfile=importlib.util.cache_from_source(str(source)),
+                           invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+        script = CHECK.replace('fixturemod.COUNT', 'count').replace(
+            'import fixturemod\n',
+            'import fixturemod\ncount = fixturemod.COUNT\ndel sys.modules["fixturemod"]\n')
+        self.run_checks(script=script)
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        write(source, 'COUNT = 0  # changed\n')
+        self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
+
+    def test_a_missing_search_directory_that_appears_misses(self) -> None:
+        # The missing directory sits in one no check lists.
+        write(self.root / 'lib' / 'libmod.py', 'COUNT = 0\n')
+        (self.root / 'ext').mkdir()
+        override = self.root / 'ext' / 'override'
+        path = os.pathsep.join([str(override), str(self.root / 'lib'), str(ROOT)])
+        script = CHECK.replace('import fixturemod\n', 'import fixturemod, libmod\n')
+        with patch.dict(os.environ, {'PYTHONPATH': path}):
+            self.run_checks(script=script)
+            self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+            write(override / 'libmod.py', 'COUNT = 1\n')
+            self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
+
+    def test_a_listing_tells_a_link_from_a_name_with_an_at_sign(self) -> None:
+        script = CHECK + ('for path in sorted(pathlib.Path("scan").glob("*.json")):\n'
+                          '    path.read_text()\n')
+        (self.root / 'scan').mkdir()
+        (self.root / 'scan' / 'x').symlink_to('y.json')
+        self.run_checks(script=script)
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        (self.root / 'scan' / 'x').unlink()
+        write(self.root / 'scan' / 'x@y.json', '[]')
+        self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
+
+    def remembering(self, change: Any, script: str = CHECK) -> JsonObject:
+        real = runner.remember
+
+        def remember(*args: Any, **kwargs: Any) -> None:
+            change()
+            real(*args, **kwargs)
+        with patch.object(runner, 'remember', remember):
+            return self.row(self.run_checks(script=script))
+
+    def test_an_output_deleted_after_the_check_ended_saves_nothing(self) -> None:
+        row = self.remembering(lambda: (self.root / 'tmp' / 'report.tsv').unlink())
+        self.assertEqual(row['stored'], 'tmp/report.tsv changed after the check ended')
+
+    def test_an_output_replaced_with_its_old_time_saves_nothing(self) -> None:
+        report = self.root / 'tmp' / 'report.tsv'
+
+        def replace() -> None:
+            st = report.stat()
+            report.write_text('someone else\n')
+            os.utime(report, ns=(st.st_atime_ns, st.st_mtime_ns))
+        row = self.remembering(replace)
+        self.assertEqual(row['stored'], 'tmp/report.tsv changed after the check ended')
+
+    def test_an_input_deleted_after_the_check_read_it_saves_nothing(self) -> None:
+        write(self.root / 'extra' / 'data.txt', 'x\n')
+        script = CHECK + 'pathlib.Path("extra/data.txt").read_text()\n'
+        row = self.remembering(lambda: (self.root / 'extra' / 'data.txt').unlink(), script)
+        self.assertEqual(row['stored'], 'extra/data.txt went missing after the check read it')
+
+    def test_an_input_missing_all_along_still_saves(self) -> None:
+        script = CHECK + ('try:\n    open("extra-missing.txt").read()\n'
+                          'except OSError:\n    pass\n')
+        self.run_checks(script=script)
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        write(self.root / 'extra-missing.txt', 'x\n')
+        self.assertIsNone(self.row(self.run_checks(script=script))['reused_from'])
+
+    def test_a_shebang_interpreter_is_keyed(self) -> None:
+        write(self.root / 'justfile', 'a:\n    #!/usr/bin/env bash\n    true\n')
+        found = cache.programs(dict(os.environ), self.root)
+        self.assertIn('/usr/bin/env', found)
+        self.assertIn('env bash', found)
+        # The repository's own recipes: every interpreter they name is keyed.
+        keyed = cache.programs(dict(os.environ), ROOT)
+        for line in (ROOT / 'justfile').read_text().splitlines():
+            if line.strip().startswith('#!'):
+                self.assertIn(line.strip()[2:].split()[0], keyed, line)
 
 
 class DeclaredInputTests(unittest.TestCase):

@@ -366,6 +366,12 @@ spell-batch +args:
 check layer="" out="":
     python3 -m tools.checks.runner --layer "{{layer}}" {{ if out == "" { "" } else { "--out " + quote(out) } }}
 
+# The check set reusing stored results whose inputs are unchanged
+# (tools/checks/cache.py): fast feedback while editing. Its receipt never
+# satisfies the commit gate; run `just check` before committing.
+check-quick layer="":
+    python3 -m tools.checks.runner --layer "{{layer}}" --reuse
+
 # Alias of the check runner, kept for one release (plan/261020-0900/D5, FU1).
 [positional-arguments]
 run-checks *args:
@@ -418,7 +424,7 @@ replace fixes *args:
 # OpenMW makes the last config directory the user one, so settings,
 # keybindings and logs would land in it.
 # Assemble the player folder and zip it
-release layer="": (build layer)
+release layer="": (check layer) (build layer)
     #!/usr/bin/env bash
     set -euo pipefail
     L=$({{layout}} layer "{{layer}}")

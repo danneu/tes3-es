@@ -18,9 +18,11 @@ own imports count like any other read: the source each import opens and
 each directory the import system lists, so a module a check imported is
 in its key even when it left `sys.modules` (as `runpy` restores
 `__main__`), and a new module or package that would shadow one changes a
-listing. The modules in `sys.modules` at exit are recorded too.
-The directories the import system searched before the hook went in
-are taken from `sys.path_importer_cache` at exit (`Recorder.searched`).
+listing. A module loaded from its byte code is read as the byte code
+and its source. The modules in `sys.modules` at exit are recorded too.
+The directories the import system searched before the hook went in, and
+the search paths it found missing, are taken from
+`sys.path_importer_cache` at exit (`Recorder.searched`).
 Environment reads through `os.environ` are recorded by name.
 
 Anything it cannot place is a problem, and a trace with a problem gives no
@@ -31,6 +33,7 @@ connection. Each process writes `<pid>.start` when the hook goes in and
 from __future__ import annotations
 
 import atexit
+import importlib.util
 import json
 import os
 import stat
@@ -43,12 +46,14 @@ ENV = 'TES3ES_TRACE'
 
 # Open flags that make an `os.open` a write.
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
-# Paths that never enter a trace: Python's byte code and the read-only,
-# content-addressed nix store (a store path changes when its content does,
-# and the paths a check depends on reach the key through the environment
-# and the runner's fingerprint).
+# Paths that never enter a trace: Python's byte code (a read of it is
+# placed by `Recorder.tables`) and the read-only, content-addressed nix
+# store (a store path changes when its content does, and the paths a
+# check depends on reach the key through the environment and the
+# runner's fingerprint).
 IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
 IGNORED_PREFIXES = ('/dev/', '/nix/store/')
+STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
 KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed')
 # Open modes that only read, tested before the slower character scan.
@@ -123,6 +128,14 @@ class Recorder:
             full = os.path.normpath(os.path.join(cwd, name))
             if kind == 'cd':
                 cwd = full
+            elif kind == 'reads' and full.endswith('.pyc') and STORE_PART not in full:
+                # A module loaded from its byte code: Python checks the
+                # source only by its time and size, so both are inputs.
+                found[kind].setdefault(full, stamp)
+                try:
+                    found[kind].setdefault(importlib.util.source_from_cache(full), stamp)
+                except ValueError:
+                    pass
             elif not ignored(full):
                 found[kind].setdefault(full, stamp)
         return found
@@ -210,9 +223,15 @@ class Recorder:
     def searched(self) -> None:
         """Mark every directory the import system searched as listed, those
         it listed before `install` included: a new module or package in
-        one could shadow a module the process imported."""
+        one could shadow a module the process imported. A search path it
+        found no directory at (no finder) is probed as missing: one that
+        appears could shadow a module too."""
         for path, finder in list(sys.path_importer_cache.items()):
-            if finder is not None and isinstance(path, str) and os.path.isdir(path):
+            if not isinstance(path, str):
+                continue
+            if finder is None:
+                self.events.append(('probed', path, seen(None, True)))
+            elif os.path.isdir(path):
                 self.mark('listed', path)
 
     def record(self) -> dict[str, Any]:

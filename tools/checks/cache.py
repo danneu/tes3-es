@@ -10,8 +10,13 @@ runner's outside fingerprint are byte-identical to an earlier run in which
 the check executed and passed. A listing or probe tells a symbolic link
 from what it points to. That run's logs are copied into the new receipt
 and its metrics recomputed from them, and the files it wrote must still
-hold what it wrote. With a shell startup file set (`STARTUP`), nothing is
-reused.
+hold what it wrote when it ended. With a shell startup file set
+(`STARTUP`), nothing is reused.
+
+Reuse is fast feedback while editing (`just check-quick`), never
+verification: the commit gate and the ratchet refuse a receipt with a
+reused row (tools/checks/runner.py#reused), so a gap in this invariant can
+mislead a quick run but never verify a commit.
 
 What a check read comes from `tools/checks/trace.py`, recorded while the
 check really runs, never from a hand-kept list. A trace that cannot vouch
@@ -40,9 +45,7 @@ from tools.checks import trace
 JsonObject: TypeAlias = dict[str, Any]
 
 # The entry format; a new one misses every old entry.
-VERSION = 2
-# Set to 1, the runner reuses nothing (`--fresh` does the same).
-NO_REUSE = 'TES3ES_NO_REUSE'
+VERSION = 3
 TRACE = 'TES3ES_TRACE'
 
 # Checks never reused, and why.
@@ -75,7 +78,7 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
                              'mkdir', 'dirname', 'paste')
 STORE = '/nix/store/'
-ENV_SKIP: frozenset[str] = frozenset({TRACE, NO_REUSE})
+ENV_SKIP: frozenset[str] = frozenset({TRACE})
 # Repository files every key holds: `just` and bash read the justfile.
 ALWAYS: tuple[str, ...] = ('justfile',)
 
@@ -88,24 +91,48 @@ def blocked(env: dict[str, str]) -> str | None:
     return None
 
 
-def programs(env: dict[str, str]) -> dict[str, str | None]:
-    """Each program in `PROGRAMS` as the job's PATH finds it: a store path,
-    or the content digest of a file outside the store."""
-    found: dict[str, str | None] = {}
-    for name in PROGRAMS:
-        where = shutil.which(name, path=env.get('PATH'))
-        if where is None:
-            found[name] = None
-            continue
-        real = os.path.realpath(where)
-        if real.startswith(STORE):
-            found[name] = real
-            continue
-        try:
-            with open(real, 'rb') as handle:
-                found[name] = f'{real} sha256:' + hashlib.file_digest(handle, 'sha256').hexdigest()
-        except OSError:
-            found[name] = f'{real} unreadable'
+def program(where: str | None) -> str | None:
+    """A program file as a key holds it: its store path, or the content
+    digest of a file outside the store; None when there is none."""
+    if where is None:
+        return None
+    real = os.path.realpath(where)
+    if real.startswith(STORE):
+        return real
+    try:
+        with open(real, 'rb') as handle:
+            return f'{real} sha256:' + hashlib.file_digest(handle, 'sha256').hexdigest()
+    except OSError:
+        return f'{real} unreadable'
+
+
+def interpreters(root: Path) -> list[list[str]]:
+    """The interpreter of each shebang recipe in the root's justfile: its
+    path and the program `env` looks up, if it names one."""
+    found: list[list[str]] = []
+    try:
+        lines = (root / 'justfile').read_text().splitlines()
+    except OSError:
+        return found
+    for line in lines:
+        words = line.strip()[2:].split() if line.strip().startswith('#!') else []
+        if words and words not in found:
+            found.append(words)
+    return found
+
+
+def programs(env: dict[str, str], root: Path) -> dict[str, str | None]:
+    """Each program in `PROGRAMS` as the job's PATH finds it, and each
+    interpreter a shebang recipe names (`interpreters`): `/usr/bin/env`
+    by its path, and `env bash` as the PATH finds bash."""
+    path = env.get('PATH')
+    found: dict[str, str | None] = {name: program(shutil.which(name, path=path))
+                                    for name in PROGRAMS}
+    for words in interpreters(root):
+        found[words[0]] = program(words[0] if os.path.isabs(words[0])
+                                  else shutil.which(words[0], path=path))
+        if os.path.basename(words[0]) == 'env' and len(words) > 1:
+            found[f'env {words[1]}'] = program(shutil.which(words[1], path=path))
     return found
 
 
@@ -113,7 +140,7 @@ def sampled(name: str, root: Path, env: dict[str, str]) -> JsonObject:
     """The parts of a key no trace records, sampled when the check starts
     and again when it ends (`runner.py#Pool.run`): the declared inputs of
     its programs and the programs themselves."""
-    return {'declared': declared(name, root, env), 'programs': programs(env)}
+    return {'declared': declared(name, root, env), 'programs': programs(env, root)}
 
 
 def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
@@ -182,17 +209,18 @@ class Hashes:
 
     def _listing(self, path: str) -> str | None:
         """Each entry's name and kind, a symbolic link with its target
-        (`rglob` and `os.walk` do not follow one; a reader of a path does)."""
-        def entry(found: os.DirEntry[str]) -> str:
+        (`rglob` and `os.walk` do not follow one; a reader of a path does),
+        as JSON, so no name can pass for another entry."""
+        def entry(found: os.DirEntry[str]) -> list[str]:
             if found.is_symlink():
-                return f'{found.name}@{os.readlink(found.path)}'
-            return found.name + ('/' if found.is_dir(follow_symlinks=False) else '')
+                return [found.name, 'link', os.readlink(found.path)]
+            return [found.name, 'dir' if found.is_dir(follow_symlinks=False) else 'file', '']
         try:
             with os.scandir(self.full(path)) as entries:
                 names = sorted(entry(e) for e in entries)
         except OSError:
             return None
-        return hashlib.sha256('\0'.join(names).encode('utf-8', 'surrogateescape')).hexdigest()
+        return hashlib.sha256(json.dumps(names).encode('utf-8', 'surrogateescape')).hexdigest()
 
     def kind(self, path: str) -> str | None:
         """'dir', 'file', 'other' or None for a path that is not there; a
@@ -264,18 +292,57 @@ def relative(root: Path, path: str) -> str:
     return path[len(prefix):] if path.startswith(prefix) else path
 
 
+def digest(path: str) -> str | None:
+    """The sha256 of a file, or None when it is not a readable file."""
+    try:
+        with open(path, 'rb') as handle:
+            return hashlib.file_digest(handle, 'sha256').hexdigest()
+    except OSError:
+        return None
+
+
+def completed(folder: Path, written: set[str],
+              measure: Callable[[str], str | None] = digest) -> dict[str, str | None]:
+    """Each file a job wrote, by its traces in `folder` and `written` (the
+    files it writes out of their sight), with its digest when the job
+    ended (None for one gone by then). `manifest` compares them."""
+    traces = str(folder.parent) + os.sep
+    paths = set(written)
+    for path in folder.glob('*.json'):
+        try:
+            record = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue  # `manifest` finds the missing record
+        paths.update(p for p in record.get('writes', {}) if not p.startswith(traces))
+    return {p: measure(p) for p in sorted(paths)}
+
+
+def gone(path: str, started_ns: int) -> bool:
+    """Whether a file read by a check and missing now may have existed when
+    it was read: its nearest existing directory changed since the start."""
+    parent = os.path.dirname(path)
+    while parent and parent != os.path.dirname(parent):
+        try:
+            return os.stat(parent).st_mtime_ns >= started_ns
+        except OSError:
+            parent = os.path.dirname(parent)
+    return True
+
+
 def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: set[str],
-             written: set[str], ended_ns: int | None = None) -> Manifest | str:
+             written: set[str], at_end: dict[str, str | None] | None = None,
+             measure: Callable[[str], str | None] = digest) -> Manifest | str:
     """The job's manifest from its trace folder, or why it cannot vouch.
 
     `started_ns` is when the job started (time.time_ns). `repository` holds
     the files the runner's basis compares before and after the run (a
     change to one fails the run); any other input changed since the job
-    started cannot vouch. `written` are files the job writes out of its
-    traces' sight (absolute paths): outputs, never inputs. A probed path
-    must still look as the check first saw it (`trace.py#probe_now`): the
-    key measures its kind at the end of the run. Likewise an output must not
-    have changed after the job ended (`ended_ns`, time.time_ns)."""
+    started, or gone since the check read it, cannot vouch. `written` are
+    files the job writes out of its traces' sight (absolute paths):
+    outputs, never inputs. A probed path must still look as the check
+    first saw it (`trace.py#probe_now`): the key measures its kind at the
+    end of the run. Likewise each output must still hold what `completed`
+    found when the job ended (`at_end`); without that, nothing vouches."""
     starts = {p.stem for p in folder.glob('*.start')}
     records: list[JsonObject] = []
     for path in folder.glob('*.json'):
@@ -321,22 +388,28 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
                 return f'read and then rewrote {relative(root, path)}'
             continue  # it read what it wrote itself
         result.files.add(path)
-    result.outputs = {p for p in set(writes) | written if os.path.isfile(p)}
-    for path in sorted(result.outputs):
-        try:
-            if ended_ns is not None and os.stat(path).st_mtime_ns > ended_ns:
-                return f'{relative(root, path)} changed after the check ended'
-        except OSError:
-            pass
+    if at_end is None:
+        return 'its outputs were not hashed when it ended'
+    for path in sorted(set(writes) | written):
+        if path not in at_end:
+            return f'{relative(root, path)} was written after the check ended'
+        if measure(path) != at_end[path]:
+            return f'{relative(root, path)} changed after the check ended'
+    result.outputs = {p for p in set(writes) | written if at_end[p] is not None}
     result.files -= result.outputs | written
     for path in result.files:
         if relative(root, path) in repository:
             continue
         try:
-            if os.stat(path).st_ctime_ns >= started_ns:
-                return f'{relative(root, path)} changed while the check ran'
+            changed = os.stat(path).st_ctime_ns >= started_ns
         except OSError:
-            pass
+            if gone(path, started_ns):
+                return f'{relative(root, path)} went missing after the check read it'
+            continue  # absent all along: the key holds it as missing
+        # Python may rewrite the byte code of a module it found stale; the
+        # key holds the byte code and its source as they are at the end.
+        if changed and not path.endswith('.pyc'):
+            return f'{relative(root, path)} changed while the check ran'
     for directory in result.dirs:
         try:
             if os.stat(directory).st_mtime_ns >= started_ns:

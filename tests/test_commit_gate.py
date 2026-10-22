@@ -2,6 +2,7 @@
 receipt verified exactly its tree (tools/checks/runner.py#gate)."""
 import contextlib
 import io
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -24,10 +25,29 @@ class CommitGateTests(unittest.TestCase):
     inputs, and the working tree is the index."""
 
     def receipt(self, tree: str = 'T1', outside: JsonObject | None = None,
-                tests: bool = True) -> JsonObject:
+                tests: bool = True, reused_from: str | None = None) -> JsonObject:
         return {'selection': {'mode': 'full'}, 'status': 'passed', 'passed': True,
                 'unit_tests': {'passed': tests}, 'tree': tree,
+                'checks': [{'name': 'lint', 'reused_from': None},
+                           {'name': 'typecheck', 'reused_from': reused_from}],
                 'fingerprint': outside if outside is not None else {'masters': {'M': 'a'}}}
+
+    def test_a_receipt_with_a_reused_row_never_vouches(self) -> None:
+        found, reasons = self.decide([self.receipt(reused_from='20260101T000000Z')])
+        self.assertIsNone(found)
+        self.assertEqual(reasons, [
+            'the passing receipt of this tree reused 1 stored results (`just check-quick`); '
+            'only a fresh `just check` verifies a commit',
+            'no passing full `just check` receipt'])
+        # A fresh receipt of the same tree still vouches, newer quick runs or not.
+        self.assertEqual(self.decide([self.receipt(reused_from='r'), self.receipt()])[0],
+                         Path('r1'))
+
+    def test_a_receipt_whose_rows_cannot_say_never_vouches(self) -> None:
+        for rows in ([], None, ['not a row']):
+            with self.subTest(rows=rows):
+                receipt = dict(self.receipt(), checks=rows)
+                self.assertIsNone(self.decide([receipt])[0])
 
     def decide(self, receipts: list[JsonObject], tree: str = 'T1',
                outside: JsonObject | None = None, changed: list[str] | None = None,
@@ -129,6 +149,20 @@ class CommitGateRepositoryTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
             code = checks.main(['--staged'])
         return code, err.getvalue()
+
+    def test_a_quick_receipt_of_the_staged_tree_is_refused(self) -> None:
+        receipt = self.check()
+        self.git('add', '-A')
+        self.assertEqual(self.hook(), (0, ''))
+        # The same receipt, its row marked as reused, as `just check-quick`
+        # writes it: same tree, same outside inputs, refused.
+        path = checks.receipts(self.tree, 'core') / '20260101' / 'receipt.json'
+        receipt['checks'][0]['reused_from'] = '20251231'
+        path.write_text(json.dumps(receipt))
+        code, err = self.hook()
+        self.assertEqual(code, 1)
+        self.assertIn('reused 1 stored results (`just check-quick`); only a fresh '
+                      '`just check` verifies a commit', err)
 
     def test_a_checked_tree_commits_once_staged(self) -> None:
         write(self.plugin / '01_Book.json', '[1]')
