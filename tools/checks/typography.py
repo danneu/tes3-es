@@ -47,7 +47,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              Brinne", DIGEST "Names": titles take no article), before a
              bare Great House name (the house rank "un lord Redoran"), or
              in a compound ("lord-mago", DEC-0046) where no sentence
-             starts (DEC-0046, DEC-0343). The bynames of the
+             starts (DEC-0046, DEC-0317). The bynames of the
              proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
              a possessive keeps the title ("mi Lord Dagoth").
   placeholders  the placeholder tokens ("%PCName", "%s", "%.0f") differ

@@ -676,7 +676,7 @@
         "canonical": "Belt",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Cinturón is canonical; Cinto is the length variant, kept only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón (DEC-0377)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Cinturón is canonical; Cinto is the length variant, kept only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón (DEC-0025)."
       },
       "spanish": {
         "preferred": "Cinturón",
@@ -684,7 +684,7 @@
         "alternatives": [
           {
             "form": "Cinto",
-            "reason": "DEC-0016: the Sanguine belt quest lines and journals still say \"cinto\"; the item names say Cinturón since DEC-0386 lifted the length limit for names no list clips. Not a default prose synonym."
+            "reason": "DEC-0016: the Sanguine belt quest lines and journals still say \"cinto\"; the item names say Cinturón since DEC-0025 lifted the length limit for names no list clips. Not a default prose synonym."
           },
           {
             "form": "Cintos",
@@ -712,7 +712,7 @@
       "rejected": [],
       "decision_refs": [
         "DEC-0016",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -3372,7 +3372,7 @@
           "congregaciones"
         ]
       },
-      "rationale": "The Glenmoril Wyrd witches; \"asamblea de brujas\" is the prose variant. \"a dark coven of necromancers\" is a congregación.",
+      "rationale": "The Glenmoril Wyrd witches; \"asamblea de brujas\" is the prose variant. \"a dark coven of necromancers\" is a congregación. Capitalized, \"el Aquelarre\", when it names the Glenmoril Wyrd as an organization, like other faction names; the common noun stays lower case.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
@@ -5722,21 +5722,20 @@
           "Llave de esclavo de la Posada del Portal"
         ]
       },
-      "rationale": "Follows Gateway Inn; exactly 31 characters. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Follows Gateway Inn; exactly 31 characters. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Llave esclavo posada del portal",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Llave esclavo de la Posada del Portal",
-          "reason": "a short form made only for the 38-character cap; a name no clipping list shows has no length limit (DEC-0386)"
+          "reason": "a short form made only for the 38-character cap; a name no clipping list shows has no length limit (DEC-0025)"
         }
       ],
       "decision_refs": [
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -9032,9 +9031,7 @@
       "rationale": "Proper name: Miner is the councilor's given name, not a mining title. Kept as in English.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [
-        "DEC-0008"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -16825,7 +16822,7 @@
           "Maldición espantosa: resistencia"
         ]
       },
-      "rationale": "The colon of the family pattern was dropped for length; abbreviating the grade word instead (as Dread Curse: Intelligence/Personality already do, DEC-0025) restores it at 30 chars. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The colon of the family pattern was dropped for length; abbreviating the grade word instead (as Dread Curse: Intelligence/Personality already do, DEC-0025) restores it at 30 chars. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -16834,12 +16831,12 @@
         },
         {
           "form": "Maldición espant.: resistencia",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -17326,7 +17323,7 @@
           "Bendición de los campos Kummu"
         ]
       },
-      "rationale": "The current name carries a broken word ('Bendición d los campos'), cut to fit 31; dropping the preposition instead is the sanctioned trim (DEC-0025), and the place is 'Campos de Kummu' with capitals in the dialogue that names it. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The current name carries a broken word ('Bendición d los campos'), cut to fit 31; dropping the preposition instead is the sanctioned trim (DEC-0025), and the place is 'Campos de Kummu' with capitals in the dialogue that names it. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -17335,12 +17332,12 @@
         },
         {
           "form": "Bendición Campos de Kummu",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -17700,7 +17697,7 @@
           "Teletransporte de bruja de Glenmoril"
         ]
       },
-      "rationale": "'Teletr.' is an abbreviation nobody reads; dropping the two prepositions is the sanctioned trim (DEC-0025) and keeps every word at 30 chars. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "'Teletr.' is an abbreviation nobody reads; dropping the two prepositions is the sanctioned trim (DEC-0025) and keeps every word at 30 chars. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -17709,12 +17706,12 @@
         },
         {
           "form": "Teletransporte bruja Glenmoril",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -18412,12 +18409,12 @@
         },
         {
           "form": "Hab. imperial: cuerpo a cuerpo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -18458,12 +18455,12 @@
         },
         {
           "form": "Hab. imperial: armadura ligera",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -19438,12 +19435,12 @@
           "Tiro firme sanguíneo"
         ]
       },
-      "rationale": "Sureflight is 'Tiro firme' in the Assured/Masterful ladder; only the Sanguine member dropped 'firme'. Reach (DEC-0021, flagged not avoided): the item names must quote the spell verbatim, so 'Cinto de vuelo seguro sanguíneo' -> 'Cinto de tiro firme sanguíneo' and 'Arco corto d puntería sanguínea' -> 'Arco corto tiro firme sanguíneo' (31 with the 'de' dropped), and the dialogue topic 'Vuelo Seguro sanguíneo' renames with them.",
+      "rationale": "Sureflight is 'Tiro firme' in the Assured/Masterful ladder; only the Sanguine member dropped 'firme'. Reach (DEC-0015, flagged not avoided): the item names must quote the spell verbatim, so 'Cinto de vuelo seguro sanguíneo' -> 'Cinto de tiro firme sanguíneo' and 'Arco corto d puntería sanguínea' -> 'Arco corto tiro firme sanguíneo' (31 with the 'de' dropped), and the dialogue topic 'Vuelo Seguro sanguíneo' renames with them.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Tiro sanguíneo",
-          "reason": "Sureflight is 'Tiro firme' in the Assured/Masterful ladder; only the Sanguine member dropped 'firme'. Reach (DEC-0021, flagged not avoided): the item names must quote the spell verbatim, so 'Cinto de vuelo seguro sanguíneo' -> 'Cinto de tiro firme sanguíneo' and 'Arco corto d puntería sanguínea' -> 'Arco corto tiro firme sanguíneo' (31 with the 'de' dropped), and the dialogue topic 'Vuelo Seguro sanguíneo' renames with them."
+          "reason": "Sureflight is 'Tiro firme' in the Assured/Masterful ladder; only the Sanguine member dropped 'firme'. Reach (DEC-0015, flagged not avoided): the item names must quote the spell verbatim, so 'Cinto de vuelo seguro sanguíneo' -> 'Cinto de tiro firme sanguíneo' and 'Arco corto d puntería sanguínea' -> 'Arco corto tiro firme sanguíneo' (31 with the 'de' dropped), and the dialogue topic 'Vuelo Seguro sanguíneo' renames with them."
         }
       ],
       "decision_refs": [
@@ -19652,12 +19649,12 @@
         },
         {
           "form": "Hab. sagrada: cuerpo a cuerpo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -19698,12 +19695,12 @@
         },
         {
           "form": "Hab. sagrada: armadura ligera",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21221,7 +21218,7 @@
           "Habilidad desatada: acrobacias"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21230,12 +21227,12 @@
         },
         {
           "form": "Hab. desatada: acrobacias",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21267,7 +21264,7 @@
           "Habilidad desatada: alquimia"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21276,12 +21273,12 @@
         },
         {
           "form": "Hab. desatada: alquimia",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21313,7 +21310,7 @@
           "Habilidad desatada: alteración"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21322,12 +21319,12 @@
         },
         {
           "form": "Hab. desatada: alteración",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21359,7 +21356,7 @@
           "Habilidad desatada: armero"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21368,12 +21365,12 @@
         },
         {
           "form": "Hab. desatada: armero",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21405,7 +21402,7 @@
           "Habilidad desatada: atletismo"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21414,12 +21411,12 @@
         },
         {
           "form": "Hab. desatada: atletismo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21451,7 +21448,7 @@
           "Habilidad desatada: hacha"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21460,12 +21457,12 @@
         },
         {
           "form": "Hab. desatada: hacha",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21497,7 +21494,7 @@
           "Habilidad desatada: bloqueo"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21506,12 +21503,12 @@
         },
         {
           "form": "Hab. desatada: bloqueo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21534,7 +21531,7 @@
         "alternatives": [
           {
             "form": "Habilidad desatada: arma contundente",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -21549,7 +21546,7 @@
           "Habilidad desatada: arma contundente"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21559,8 +21556,7 @@
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21592,7 +21588,7 @@
           "Habilidad desatada: conjuración"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21601,12 +21597,12 @@
         },
         {
           "form": "Hab. desatada: conjuración",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21638,7 +21634,7 @@
           "Habilidad desatada: destrucción"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21647,12 +21643,12 @@
         },
         {
           "form": "Hab. desatada: destrucción",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21684,7 +21680,7 @@
           "Habilidad desatada: encantamiento"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21693,12 +21689,12 @@
         },
         {
           "form": "Hab. desatada: encantamiento",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21730,7 +21726,7 @@
           "Habilidad desatada: cuerpo a cuerpo"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21739,12 +21735,12 @@
         },
         {
           "form": "Hab. desatada: cuerpo a cuerpo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21776,7 +21772,7 @@
           "Habilidad desatada: armadura pesada"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21785,12 +21781,12 @@
         },
         {
           "form": "Hab. desatada: armadura pesada",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21822,7 +21818,7 @@
           "Habilidad desatada: armadura ligera"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21831,12 +21827,12 @@
         },
         {
           "form": "Hab. desatada: armadura ligera",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21868,7 +21864,7 @@
           "Habilidad desatada: espada larga"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21877,12 +21873,12 @@
         },
         {
           "form": "Hab. desatada: espada larga",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21914,7 +21910,7 @@
           "Habilidad desatada: tirador"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21923,12 +21919,12 @@
         },
         {
           "form": "Hab. desatada: tirador",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -21960,7 +21956,7 @@
           "Habilidad desatada: armadura media"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -21969,12 +21965,12 @@
         },
         {
           "form": "Hab. desatada: armadura media",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22006,7 +22002,7 @@
           "Habilidad desatada: mercantil"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22015,12 +22011,12 @@
         },
         {
           "form": "Hab. desatada: mercantil",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22052,7 +22048,7 @@
           "Habilidad desatada: misticismo"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22061,12 +22057,12 @@
         },
         {
           "form": "Hab. desatada: misticismo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22098,7 +22094,7 @@
           "Habilidad desatada: restauración"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22107,12 +22103,12 @@
         },
         {
           "form": "Hab. desatada: restauración",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22144,7 +22140,7 @@
           "Habilidad desatada: seguridad"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22153,12 +22149,12 @@
         },
         {
           "form": "Hab. desatada: seguridad",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22190,7 +22186,7 @@
           "Habilidad desatada: espada corta"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22199,12 +22195,12 @@
         },
         {
           "form": "Hab. desatada: espada corta",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22236,7 +22232,7 @@
           "Habilidad desatada: ocultación"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22245,12 +22241,12 @@
         },
         {
           "form": "Hab. desatada: ocultación",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22282,7 +22278,7 @@
           "Habilidad desatada: lanza"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22291,12 +22287,12 @@
         },
         {
           "form": "Hab. desatada: lanza",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22328,7 +22324,7 @@
           "Habilidad desatada: dialogar"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22337,12 +22333,12 @@
         },
         {
           "form": "Hab. desatada: dialogar",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -22374,7 +22370,7 @@
           "Habilidad desatada: desprotegido"
         ]
       },
-      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Family: 'audaz' means bold, not wild, and split this sub-family from the other Wild spells. Head noun abbreviated the way the Shrine Fortify-Skill family already does ('Hab. sagrada: X'), which keeps every skill name unabbreviated inside 31 chars; mercantile takes the bare skill word, as TouchDrain does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -22383,12 +22379,12 @@
         },
         {
           "form": "Hab. desatada: desprotegido",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -24688,7 +24684,7 @@
           "Castigador de la Hermandad Oscura"
         ]
       },
-      "rationale": "family shape of the other four ranks; the article drops to fit 31 characters, no abbreviation DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "family shape of the other four ranks; the article drops to fit 31 characters, no abbreviation DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -24697,16 +24693,16 @@
         },
         {
           "form": "Castigador de Hermandad Oscura",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Castigador de Herm. Oscura",
-          "reason": "an abbreviation; the full form fits the 38-character cap (DEC-0377)."
+          "reason": "an abbreviation; the full form fits the 38-character cap (DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0155",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -25279,7 +25275,7 @@
         "excluded_english": [
           {
             "pattern": "(?i)\\bour lady almalexia\\b",
-            "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DEC-0317(2))."
+            "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DEC-0317)."
           }
         ]
       },
@@ -25306,7 +25302,7 @@
           "id": "27775206891496915092",
           "field": "text",
           "topic": "Almalexia",
-          "reason": "\"The Most Blessed Lady Almalexia\" is \"La Santísima Almalexia\" (DEC-0317(3)).",
+          "reason": "\"The Most Blessed Lady Almalexia\" is \"La Santísima Almalexia\" (DEC-0317).",
           "status": "accepted"
         }
       ],
@@ -27696,7 +27692,7 @@
         },
         {
           "form": "Ulfgar el Imperecedero",
-          "reason": "weighed beside 'el Eterno' in pass 7 and dropped for the old 31-character cap, which DEC-0377 lifted; 'el Eterno' stays as the settled form prose quotes."
+          "reason": "weighed beside 'el Eterno' in pass 7 and dropped for the old 31-character cap, which DEC-0025 lifted; 'el Eterno' stays as the settled form prose quotes."
         }
       ],
       "decision_refs": [
@@ -28142,7 +28138,7 @@
           "Hacha de batalla de plata berserker"
         ]
       },
-      "rationale": "Collided with 'Berserker Silver Axe', which has the same Spanish name (rule 8). 'Hacha. batalla' is the corpus abbreviation for a long battle-axe name ('Hacha. batalla nordica de plata'); the preposition drops under DEC-0025 (30 chars). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Collided with 'Berserker Silver Axe', which has the same Spanish name (rule 8). 'Hacha. batalla' is the corpus abbreviation for a long battle-axe name ('Hacha. batalla nordica de plata'); the preposition drops under DEC-0025 (30 chars). DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -28151,12 +28147,12 @@
         },
         {
           "form": "Hacha. batalla plata berserker",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -29182,7 +29178,7 @@
           "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DEC-0214)."
         }
       },
-      "rationale": "The book bk_snowprince and every dialogue line say 'Príncipe de las Nieves' (capitalized epithet); the unabbreviated form is 32 characters, so it takes the abbreviation the book title itself uses ('Caída del Prínc. de las Nieves'). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The book bk_snowprince and every dialogue line say 'Príncipe de las Nieves' (capitalized epithet); the unabbreviated form is 32 characters, so it takes the abbreviation the book title itself uses ('Caída del Prínc. de las Nieves'). DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -29191,12 +29187,12 @@
         },
         {
           "form": "Lanza del Prínc. de las Nieves",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -29459,7 +29455,7 @@
           "Cuchillo arrojadizo de tiro firme"
         ]
       },
-      "rationale": "'mejorado' drops the enchantment name entirely. Sureflight is 'Tiro firme' (DEC-0152), and the sibling row 'Shortbow of Sanguine Sureflight' already reads 'Arco corto tiro firme sanguíneo'. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "'mejorado' drops the enchantment name entirely. Sureflight is 'Tiro firme' (DEC-0152), and the sibling row 'Shortbow of Sanguine Sureflight' already reads 'Arco corto tiro firme sanguíneo'. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -29468,12 +29464,12 @@
         },
         {
           "form": "Cuchillo arrojadizo tiro firme",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -30288,7 +30284,7 @@
           "Amuleto de desesperación de sangre"
         ]
       },
-      "rationale": "The mangled 'd' is a truncation artifact. Follows the spell 'Blood Despair' = 'Desesperacion de sangre'; the first preposition drops under DEC-0025 to fit 31. The Red Despair amulet should take the same shape. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The mangled 'd' is a truncation artifact. Follows the spell 'Blood Despair' = 'Desesperacion de sangre'; the first preposition drops under DEC-0025 to fit 31. The Red Despair amulet should take the same shape. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -30297,12 +30293,12 @@
         },
         {
           "form": "Amuleto desesperación de sangre",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -30384,12 +30380,12 @@
         },
         {
           "form": "Amuleto desesperación carmesí",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -32188,7 +32184,7 @@
           "Cinturón de armadura media sanguínea"
         ]
       },
-      "rationale": "The spell Sanguine Balanced Armor is 'Armadura media sanguínea'; 'equilibr.' is an invented abbreviation that disagrees with it. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The spell Sanguine Balanced Armor is 'Armadura media sanguínea'; 'equilibr.' is an invented abbreviation that disagrees with it. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -32197,17 +32193,16 @@
         },
         {
           "form": "Cinto de arm. media sanguínea",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Cinto de armadura media sanguínea",
-          "reason": "the retired name: the item says Cinturón since DEC-0386, and prose that quotes it follows."
+          "reason": "the retired name: the item says Cinturón since DEC-0025, and prose that quotes it follows."
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -32371,12 +32366,12 @@
         },
         {
           "form": "Cinto de empalamiento sanguíneo",
-          "reason": "the retired name: the item says Cinturón since DEC-0386, and prose that quotes it follows."
+          "reason": "the retired name: the item says Cinturón since DEC-0025, and prose that quotes it follows."
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -32408,7 +32403,7 @@
           "Cinturón de artes marciales sanguíneas"
         ]
       },
-      "rationale": "The preposition fits in 31; the spell is 'Artes marciales sanguíneas'. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The preposition fits in 31; the spell is 'Artes marciales sanguíneas'. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -32417,17 +32412,16 @@
         },
         {
           "form": "Cinto de artes marc. sanguíneas",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Cinto de artes marciales sanguíneas",
-          "reason": "the retired name: the item says Cinturón since DEC-0386, and prose that quotes it follows."
+          "reason": "the retired name: the item says Cinturón since DEC-0025, and prose that quotes it follows."
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33172,12 +33166,12 @@
         },
         {
           "form": "Brazal izq. de tela puño córneo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33218,12 +33212,12 @@
         },
         {
           "form": "Brazal der. de tela puño córneo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33287,7 +33281,7 @@
         "alternatives": [
           {
             "form": "Guantelete izq. de la Hermandad Oscura",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -33302,7 +33296,7 @@
           "Guantelete izq. de la Hermandad Oscura"
         ]
       },
-      "rationale": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DEC-0025 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DEC-0155). 31 chars. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Missing periods on the abbreviation and no preposition. 'Guant.' is the DEC-0025 abbreviation (Guant. izq. antiguo de acero); only the article drops, as in 'Castigador de Hermandad Oscura' (DEC-0155). 31 chars. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -33311,13 +33305,12 @@
         },
         {
           "form": "Guant. izq. de Hermandad Oscura",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33340,7 +33333,7 @@
         "alternatives": [
           {
             "form": "Hombrera izq. de la Hermandad Oscura",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -33355,7 +33348,7 @@
           "Hombrera izq. de la Hermandad Oscura"
         ]
       },
-      "rationale": "The invented colon is the spell-label calque the brief names (cf. DEC-0154); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The invented colon is the spell-label calque the brief names (cf. DEC-0154); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars). DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -33364,13 +33357,12 @@
         },
         {
           "form": "Hombrera izq. Hermandad Oscura",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33393,7 +33385,7 @@
         "alternatives": [
           {
             "form": "Guantelete der. de la Hermandad Oscura",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -33417,13 +33409,12 @@
         },
         {
           "form": "Guant. der. de Hermandad Oscura",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33446,7 +33437,7 @@
         "alternatives": [
           {
             "form": "Hombrera der. de la Hermandad Oscura",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -33470,13 +33461,12 @@
         },
         {
           "form": "Hombrera der. Hermandad Oscura",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -33631,7 +33621,7 @@
           "Casco de cangrejo topo diabólico"
         ]
       },
-      "rationale": "Mole crab is 'cangrejo topo'; the dropped preposition is kept as it was, to stay within 31 (29 chars). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Mole crab is 'cangrejo topo'; the dropped preposition is kept as it was, to stay within 31 (29 chars). DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -33640,12 +33630,12 @@
         },
         {
           "form": "Casco cangrejo topo diabólico",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34169,7 +34159,7 @@
           "Casco de adepto del polvo Telvanni"
         ]
       },
-      "rationale": "Dust is polvo, not lodo (mud). 31 characters with the leading preposition dropped rather than abbreviated (DEC-0025), as its sibling 'Casco cangrejo lunar diabólico' already does. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Dust is polvo, not lodo (mud). 31 characters with the leading preposition dropped rather than abbreviated (DEC-0025), as its sibling 'Casco cangrejo lunar diabólico' already does. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -34178,12 +34168,12 @@
         },
         {
           "form": "Casco adepto del polvo Telvanni",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34661,7 +34651,7 @@
         "alternatives": [
           {
             "form": "Pergamino de intervención de Almsivi",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -34685,13 +34675,12 @@
         },
         {
           "form": "Perg. intervención de Almsivi",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34732,12 +34721,12 @@
         },
         {
           "form": "Perg. distorsión de Alvusia",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34774,12 +34763,12 @@
       "rejected": [
         {
           "form": "Pergamino: muerte negra",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34811,7 +34800,7 @@
           "Pergamino de desesperación negra"
         ]
       },
-      "rationale": "'d' for 'de' is not an abbreviation (DEC-0025/156); the colon shape is what the longest member of the 21-row colour rung needs. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "'d' for 'de' is not an abbreviation (DEC-0025/156); the colon shape is what the longest member of the 21-row colour rung needs. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -34820,12 +34809,12 @@
         },
         {
           "form": "Pergamino: desesperación negra",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34866,12 +34855,12 @@
         },
         {
           "form": "Pergamino: destino negro",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34908,12 +34897,12 @@
       "rejected": [
         {
           "form": "Pergamino: mente negra",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34954,12 +34943,12 @@
         },
         {
           "form": "Pergamino: desdén negro",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -34996,12 +34985,12 @@
       "rejected": [
         {
           "form": "Pergamino: pereza negra",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35038,12 +35027,12 @@
       "rejected": [
         {
           "form": "Pergamino: debilidad negra",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35084,12 +35073,12 @@
         },
         {
           "form": "Perg. restauración corporal",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35130,12 +35119,12 @@
         },
         {
           "form": "Perg. ojos esquivos de Breva",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35158,7 +35147,7 @@
         "alternatives": [
           {
             "form": "Pergamino de burbuja etérea de Daynar",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -35182,13 +35171,12 @@
         },
         {
           "form": "Perg. burbuja etérea de Daynar",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35211,7 +35199,7 @@
         "alternatives": [
           {
             "form": "Pergamino de ojo magistral de Dedres",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -35226,7 +35214,7 @@
           "Pergamino de ojo magistral de Dedres"
         ]
       },
-      "rationale": "Masterful is 'magistral' (DEC-0152); the 'd' for 'de' is not an abbreviation. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Masterful is 'magistral' (DEC-0152); the 'd' for 'de' is not an abbreviation. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -35235,13 +35223,12 @@
         },
         {
           "form": "Perg. ojo magistral de Dedres",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35282,12 +35269,12 @@
         },
         {
           "form": "Perg. intervención divina",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35328,12 +35315,12 @@
         },
         {
           "form": "Perg. pudrealmas de Drathis",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35356,7 +35343,7 @@
         "alternatives": [
           {
             "form": "Pergamino de huésped invernal de Drathis",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -35380,17 +35367,16 @@
         },
         {
           "form": "Perg. huésped invernal Drathis",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Pergamino: huésped invernal de Drathis",
-          "reason": "the \"Pergamino:\" rung is still wider than the 273 px quick-key list in the shipped font (DEC-0386)"
+          "reason": "the \"Pergamino:\" rung is still wider than the 273 px quick-key list in the shipped font (DEC-0025)"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35413,7 +35399,7 @@
         "alternatives": [
           {
             "form": "Pergamino de rompecerrojos de Ekash",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -35437,13 +35423,12 @@
         },
         {
           "form": "Perg. rompecerrojos de Ekash",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35480,12 +35465,12 @@
       "rejected": [
         {
           "form": "Perg. explosión: fuego",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35522,12 +35507,12 @@
       "rejected": [
         {
           "form": "Perg. explosión: hielo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35559,7 +35544,7 @@
           "Pergamino de explosión: electricidad"
         ]
       },
-      "rationale": "Shock is 'electricidad' in the effect vocabulary (DEC-0152, 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Shock is 'electricidad' in the effect vocabulary (DEC-0152, 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -35568,12 +35553,12 @@
         },
         {
           "form": "Perg. explosión: electricidad",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35637,7 +35622,7 @@
         "alternatives": [
           {
             "form": "Pergamino de carne plomiza de Fader",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -35661,13 +35646,12 @@
         },
         {
           "form": "Perg. carne plomiza de Fader",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35749,12 +35733,12 @@
         },
         {
           "form": "Pergamino: perdición ígnea",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35795,12 +35779,12 @@
         },
         {
           "form": "Perg. protección: fuego",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35841,12 +35825,12 @@
         },
         {
           "form": "Pergamino: cebagemas de Fphyggi",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35887,12 +35871,12 @@
         },
         {
           "form": "Pergamino: perdición gélida",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35933,12 +35917,12 @@
         },
         {
           "form": "Perg. protección: hielo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -35961,7 +35945,7 @@
         "alternatives": [
           {
             "form": "Pergamino de laberinto ocular de Golnara",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -35985,17 +35969,16 @@
         },
         {
           "form": "Perg. laberinto ocular Golnara",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Pergamino: laberinto ocular de Golnara",
-          "reason": "the \"Pergamino:\" rung is still wider than the 273 px quick-key list in the shipped font (DEC-0386)"
+          "reason": "the \"Pergamino:\" rung is still wider than the 273 px quick-key list in the shipped font (DEC-0025)"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36073,12 +36056,12 @@
       "rejected": [
         {
           "form": "Pergamino: muerte gris",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36119,12 +36102,12 @@
         },
         {
           "form": "Pergamino: destino gris",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36161,12 +36144,12 @@
       "rejected": [
         {
           "form": "Pergamino: mente gris",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36207,12 +36190,12 @@
         },
         {
           "form": "Pergamino: desdén gris",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36249,12 +36232,12 @@
       "rejected": [
         {
           "form": "Pergamino: pereza gris",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36295,12 +36278,12 @@
         },
         {
           "form": "Pergamino: escarmiento de Inas",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36364,7 +36347,7 @@
         "alternatives": [
           {
             "form": "Pergamino de venganza de Lord Mhas",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -36379,7 +36362,7 @@
           "Pergamino de venganza de Lord Mhas"
         ]
       },
-      "rationale": "'Pergam.' is not a sanctioned rung; Lord keeps its capital before a name (DEC-0343). Full title: Pergamino de la venganza de Lord Mhas.",
+      "rationale": "'Pergam.' is not a sanctioned rung; Lord keeps its capital before a name (DEC-0317). Full title: Pergamino de la venganza de Lord Mhas.",
       "provenance": "documented",
       "rejected": [
         {
@@ -36388,14 +36371,13 @@
         },
         {
           "form": "Perg. venganza de Lord Mhas",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0343",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0317",
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36500,7 +36482,7 @@
         "alternatives": [
           {
             "form": "Pergamino de trabamandíbulas de Nerusi",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -36525,8 +36507,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36549,7 +36530,7 @@
         "alternatives": [
           {
             "form": "Pergamino de desquiciamiento de Ondusi",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -36574,8 +36555,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36639,7 +36619,7 @@
         "alternatives": [
           {
             "form": "Pergamino de rompehechizos de Radrene",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -36664,8 +36644,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36702,12 +36681,12 @@
       "rejected": [
         {
           "form": "Pergamino: muerte roja",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36744,12 +36723,12 @@
       "rejected": [
         {
           "form": "Pergamino: destino rojo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36786,12 +36765,12 @@
       "rejected": [
         {
           "form": "Pergamino: mente roja",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36828,12 +36807,12 @@
       "rejected": [
         {
           "form": "Pergamino: desdén rojo",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36870,12 +36849,12 @@
       "rejected": [
         {
           "form": "Pergamino: pereza roja",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -36957,12 +36936,12 @@
         },
         {
           "form": "Perg. vivificación de Salen",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37044,12 +37023,12 @@
         },
         {
           "form": "Perg. amparo ígneo de Selis",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37090,12 +37069,12 @@
         },
         {
           "form": "Pergamino: perdición eléctrica",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37118,7 +37097,7 @@
         "alternatives": [
           {
             "form": "Pergamino de protección: electricidad",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -37143,8 +37122,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37208,7 +37186,7 @@
         "alternatives": [
           {
             "form": "Pergamino de invocar atronach de fuego",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -37233,8 +37211,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37257,7 +37234,7 @@
         "alternatives": [
           {
             "form": "Pergamino de invocar atronach de hielo",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -37282,8 +37259,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37324,12 +37300,12 @@
         },
         {
           "form": "Perg. invocar santo dorado",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37370,12 +37346,12 @@
         },
         {
           "form": "Perg. invocar esqueleto",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37416,12 +37392,12 @@
         },
         {
           "form": "Perg. del abrasador de Taldam",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37649,7 +37625,7 @@
         "alternatives": [
           {
             "form": "Pergamino de tragahechizos de Tranasa",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -37674,8 +37650,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37698,7 +37673,7 @@
         "alternatives": [
           {
             "form": "Pergamino de cazahechizos de Tranasa",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -37722,13 +37697,12 @@
         },
         {
           "form": "Perg. cazahechizos de Tranasa",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37751,7 +37725,7 @@
         "alternatives": [
           {
             "form": "Pergamino de torcehechizos de Tranasa",
-            "reason": "DEC-0386: the full form, for prose; the record's name is shortened to fit its list."
+            "reason": "DEC-0025: the full form, for prose; the record's name is shortened to fit its list."
           }
         ],
         "unclassified": []
@@ -37776,8 +37750,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377",
-        "DEC-0386"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37818,12 +37791,12 @@
         },
         {
           "form": "Pergamino: pluma de Ulm Juiceda",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37864,12 +37837,12 @@
         },
         {
           "form": "Perg. mano del cielo de Uth",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37910,12 +37883,12 @@
         },
         {
           "form": "Perg. bendición del guerrero",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -37988,7 +37961,7 @@
           "36 lecciones de Vivec, sermón 1"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 1\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 1\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -37998,7 +37971,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38030,17 +38003,17 @@
           "36 lecciones de Vivec, sermón 10"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 10\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 10\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 10",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38072,17 +38045,17 @@
           "36 lecciones de Vivec, sermón 11"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 11\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 11\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 11",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38114,17 +38087,17 @@
           "36 lecciones de Vivec, sermón 12"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 12\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 12\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 12",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38156,17 +38129,17 @@
           "36 lecciones de Vivec, sermón 13"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 13\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 13\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 13",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38198,17 +38171,17 @@
           "36 lecciones de Vivec, sermón 14"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 14\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 14\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 14",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38240,17 +38213,17 @@
           "36 lecciones de Vivec, sermón 15"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 15\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 15\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 15",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38282,17 +38255,17 @@
           "36 lecciones de Vivec, sermón 16"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 16\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 16\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 16",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38324,17 +38297,17 @@
           "36 lecciones de Vivec, sermón 17"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 17\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 17\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 17",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38366,17 +38339,17 @@
           "36 lecciones de Vivec, sermón 18"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 18\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 18\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 18",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38408,17 +38381,17 @@
           "36 lecciones de Vivec, sermón 19"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 19\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 19\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 19",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38450,7 +38423,7 @@
           "36 lecciones de Vivec, sermón 2"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 2\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 2\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -38460,7 +38433,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38492,17 +38465,17 @@
           "36 lecciones de Vivec, sermón 20"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 20\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 20\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 20",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38534,17 +38507,17 @@
           "36 lecciones de Vivec, sermón 21"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 21\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 21\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 21",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38576,17 +38549,17 @@
           "36 lecciones de Vivec, sermón 22"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 22\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 22\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 22",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38618,17 +38591,17 @@
           "36 lecciones de Vivec, sermón 23"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 23\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 23\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 23",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38660,17 +38633,17 @@
           "36 lecciones de Vivec, sermón 24"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 24\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 24\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 24",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38702,17 +38675,17 @@
           "36 lecciones de Vivec, sermón 25"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 25\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 25\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 25",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38744,17 +38717,17 @@
           "36 lecciones de Vivec, sermón 26"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 26\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 26\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 26",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38786,17 +38759,17 @@
           "36 lecciones de Vivec, sermón 27"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 27\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 27\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 27",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38828,17 +38801,17 @@
           "36 lecciones de Vivec, sermón 28"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 28\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 28\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 28",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38870,17 +38843,17 @@
           "36 lecciones de Vivec, sermón 29"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 29\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 29\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 29",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38912,7 +38885,7 @@
           "36 lecciones de Vivec, sermón 3"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 3\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 3\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -38922,7 +38895,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38954,17 +38927,17 @@
           "36 lecciones de Vivec, sermón 30"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 30\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 30\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 30",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -38996,17 +38969,17 @@
           "36 lecciones de Vivec, sermón 31"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 31\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 31\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 31",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39038,17 +39011,17 @@
           "36 lecciones de Vivec, sermón 32"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 32\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 32\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 32",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39080,17 +39053,17 @@
           "36 lecciones de Vivec, sermón 33"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 33\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 33\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 33",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39122,17 +39095,17 @@
           "36 lecciones de Vivec, sermón 34"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 34\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 34\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 34",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39164,17 +39137,17 @@
           "36 lecciones de Vivec, sermón 35"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 35\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 35\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 35",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39206,17 +39179,17 @@
           "36 lecciones de Vivec, sermón 36"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 36\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 36\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
           "form": "36 Lecciones de Vivec sermón 36",
-          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0377)."
+          "reason": "A capital \"Lecciones\" and no comma: the dialogue and the book heading write \"lecciones\" lower case, and the series shape takes the comma, which fits the 38-character cap (DEC-0157, DEC-0025)."
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39248,7 +39221,7 @@
           "36 lecciones de Vivec, sermón 4"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 4\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 4\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -39258,7 +39231,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39290,7 +39263,7 @@
           "36 lecciones de Vivec, sermón 5"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 5\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 5\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -39300,7 +39273,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39332,7 +39305,7 @@
           "36 lecciones de Vivec, sermón 6"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 6\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 6\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -39342,7 +39315,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39374,7 +39347,7 @@
           "36 lecciones de Vivec, sermón 7"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 7\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 7\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -39384,7 +39357,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39416,7 +39389,7 @@
           "36 lecciones de Vivec, sermón 8"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 8\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 8\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -39426,7 +39399,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -39458,7 +39431,7 @@
           "36 lecciones de Vivec, sermón 9"
         ]
       },
-      "rationale": "Full title \"36 lecciones de Vivec, sermón 9\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0377, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
+      "rationale": "Full title \"36 lecciones de Vivec, sermón 9\", in the series shape with its comma (DEC-0157). The longest, \"sermón 10\"..\"36\", run to 32 characters, inside the 38-character cap of DEC-0025, so no word is abbreviated. Lower-case \"lecciones\" follows the dialogue (6 lines say \"36 lecciones de Vivec\") and the book heading (\"Las treinta y seis lecciones de Vivec: sermon uno\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -39468,7 +39441,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40033,7 +40006,7 @@
           "Biografía de Barenziah, vol. I"
         ]
       },
-      "rationale": "Series shape \", vol. N\"; \"Biografía de Barenziah, vol. III\" is 32, so the family takes the abbreviated shape its longest member needs (rule 4). Full title \"Biografía de Barenziah, volumen I\". DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Series shape \", vol. N\"; \"Biografía de Barenziah, vol. III\" is 32, so the family takes the abbreviated shape its longest member needs (rule 4). Full title \"Biografía de Barenziah, volumen I\". DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -40042,12 +40015,12 @@
         },
         {
           "form": "Biografía de Barenziah vol. I",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40088,12 +40061,12 @@
         },
         {
           "form": "Biografía de Barenziah vol. II",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40125,7 +40098,7 @@
           "Biografía de Barenziah, vol. III"
         ]
       },
-      "rationale": "Full title \"Biografía de Barenziah, volumen III\"; this member is the one that forces the abbreviation. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Full title \"Biografía de Barenziah, volumen III\"; this member is the one that forces the abbreviation. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -40134,12 +40107,12 @@
         },
         {
           "form": "Biografía de Barenziah vol. III",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40212,7 +40185,7 @@
           "Breve historia del Imperio, vol. 1"
         ]
       },
-      "rationale": "Series shape \", vol. N\"; the full form is 34, and \"hist.\" is the abbreviation rule 4 names. Full title \"Breve historia del Imperio, volumen 1\". DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Series shape \", vol. N\"; the full form is 34, and \"hist.\" is the abbreviation rule 4 names. Full title \"Breve historia del Imperio, volumen 1\". DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -40221,12 +40194,12 @@
         },
         {
           "form": "Breve hist. del Imperio, vol. 1",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40267,12 +40240,12 @@
         },
         {
           "form": "Breve hist. del Imperio, vol. 2",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40313,12 +40286,12 @@
         },
         {
           "form": "Breve hist. del Imperio, vol. 3",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40359,12 +40332,12 @@
         },
         {
           "form": "Breve hist. del Imperio, vol. 4",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40437,7 +40410,7 @@
           "Guía del palito de pescado del capitán"
         ]
       },
-      "rationale": "FLAG: the current name is 34 characters, over the limit. No rendering keeps both \"Capn's\" and \"palito de pescado\" inside 31 (\"Guía del capitán al palito de pescado\" is 37, \"Guía del cap.: palito de pescado\" 32), so the captain is dropped; the owner may prefer to sacrifice \"de pescado\" instead. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "FLAG: the current name is 34 characters, over the limit. No rendering keeps both \"Capn's\" and \"palito de pescado\" inside 31 (\"Guía del capitán al palito de pescado\" is 37, \"Guía del cap.: palito de pescado\" 32), so the captain is dropped; the owner may prefer to sacrifice \"de pescado\" instead. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -40446,12 +40419,12 @@
         },
         {
           "form": "Guía del palito de pescado",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40565,7 +40538,7 @@
           "Confesiones de una adicta al skooma"
         ]
       },
-      "rationale": "Full title \"Confesiones de una adicta al skooma\" (35), which is what the book's own heading already says (\"CONFESIONES DE UNA DUNMER ADICTA AL SKOOMA\"), so the name abbreviates one word (rule 4, DEC-0148(4)). The narrator Tilse Sendas is a woman. Replaces \"Mi adicción al skooma\", which re-worded the title away. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Full title \"Confesiones de una adicta al skooma\" (35), which is what the book's own heading already says (\"CONFESIONES DE UNA DUNMER ADICTA AL SKOOMA\"), so the name abbreviates one word (rule 4, DEC-0148(4)). The narrator Tilse Sendas is a woman. Replaces \"Mi adicción al skooma\", which re-worded the title away. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -40574,12 +40547,12 @@
         },
         {
           "form": "Confesiones: adicta al skooma",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40620,7 +40593,7 @@
         },
         {
           "form": "Preparación de cadáver vol. I",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Preparar el cadáver",
@@ -40629,7 +40602,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40670,7 +40643,7 @@
         },
         {
           "form": "Preparación de cadáver vol. II",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Preparar el cadáver",
@@ -40679,7 +40652,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -40720,7 +40693,7 @@
         },
         {
           "form": "Preparación de cadáver vol. III",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         },
         {
           "form": "Preparar el cadáver",
@@ -40729,7 +40702,7 @@
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -41048,7 +41021,7 @@
           "Estatutos del Gremio de Luchadores"
         ]
       },
-      "rationale": "Inner title \"Imperial Charter of the Guild of Fighters\": a charter is estatutos/carta constitutiva, not a convenio (agreement). 31 chars forces the colon. bk_chartermg (\"Convenio: Gremio de Magos\", other slice) should follow. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Inner title \"Imperial Charter of the Guild of Fighters\": a charter is estatutos/carta constitutiva, not a convenio (agreement). 31 chars forces the colon. bk_chartermg (\"Convenio: Gremio de Magos\", other slice) should follow. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -41057,12 +41030,12 @@
         },
         {
           "form": "Estatutos: Gremio de Luchadores",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -41226,12 +41199,12 @@
         },
         {
           "form": "Pase: mina de huevos de Gnisis",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -41496,12 +41469,12 @@
           "Papeles de hospitalidad"
         ]
       },
-      "rationale": "The book is the Telvanni travel licence; ten dialogue lines already call it 'los papeles de Hospitalidad' (DialogueInfo 1220424521147327887, 2383926591909813679). Sentence case per entry DEC-0030. 'Documentos de acogida' matched no line. Prose sweep needed for the capital H and the book's '*Certificado de acogida*' heading.",
+      "rationale": "The book is the Telvanni travel licence. In prose the papers are a permit, not a work: \"papeles de hospitalidad\", lower case and with no quotes. 'Documentos de acogida' matched no line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Documentos de acogida",
-          "reason": "The book is the Telvanni travel licence; ten dialogue lines already call it 'los papeles de Hospitalidad' (DialogueInfo 1220424521147327887, 2383926591909813679). Sentence case per entry DEC-0030. 'Documentos de acogida' matched no line. Prose sweep needed for the capital H and the book's '*Certificado de acogida*' heading."
+          "reason": "matched no line; the dialogue calls the licence 'papeles de hospitalidad'."
         }
       ],
       "decision_refs": [
@@ -41578,12 +41551,16 @@
           "Libro de planos de Kagrenac"
         ]
       },
-      "rationale": "'a handwritten journal ... many complex diagrams heavily annotated with numbers and strange symbols'. A planbook of diagrams is a libro de planos; 'Agenda' is an appointment book. The title line inside the text says the same words and needs the same sweep.",
+      "rationale": "'a handwritten journal ... many complex diagrams heavily annotated with numbers and strange symbols'. A planbook of diagrams is a libro de planos; 'Agenda' is an appointment book. The title line inside the text says the same words and needs the same sweep. Prose quotes it as el \"Libro de planos de Kagrenac\", and the journals as los \"Diarios de Kagrenac\", plural kept for the topic link.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Agenda de Kagrenac",
           "reason": "'a handwritten journal ... many complex diagrams heavily annotated with numbers and strange symbols'. A planbook of diagrams is a libro de planos; 'Agenda' is an appointment book. The title line inside the text says the same words and needs the same sweep."
+        },
+        {
+          "form": "libro de planos de Kagrenac",
+          "reason": "lower case for Kagrenac's books as private notebooks: this row pins the name."
         }
       ],
       "decision_refs": [
@@ -42372,12 +42349,12 @@
         },
         {
           "form": "Notas privadas -- NO LEER",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -42450,7 +42427,7 @@
           "Libro rojo del año 426 3E"
         ]
       },
-      "rationale": "One shape with the Yellow Book of 3E 426; the article is dropped so the longer yellow member fits 31.",
+      "rationale": "One shape with the Yellow Book of 3E 426; the article is dropped so the longer yellow member fits 31. Prose cites it as \"Libro rojo de la Gran Casa Redoran\", short form \"Libro rojo\", quoted and in sentence case.",
       "provenance": "documented",
       "rejected": [
         {
@@ -43365,7 +43342,7 @@
           "Los cuatro pretendientes de Benitah"
         ]
       },
-      "rationale": "The digit '4' in a title is a typographic patch; dropping the article buys the full word at 31. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The digit '4' in a title is a typographic patch; dropping the article buys the full word at 31. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -43374,12 +43351,12 @@
         },
         {
           "form": "Cuatro pretendientes de Benitah",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -43862,17 +43839,17 @@
           "La canción del Abuelo Escarcha"
         ]
       },
-      "rationale": "The two Bloodmoon songs keep their article: 'La canción del Tío Repartedulces' is 32 characters and fits the 38-character cap (DEC-0377); the pair looks alike.",
+      "rationale": "The two Bloodmoon songs keep their article: 'La canción del Tío Repartedulces' is 32 characters and fits the 38-character cap (DEC-0025); the pair looks alike.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Canción del Abuelo Escarcha",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -43904,17 +43881,17 @@
           "La canción del Tío Repartedulces"
         ]
       },
-      "rationale": "The two Bloodmoon songs keep their article: 'La canción del Tío Repartedulces' is 32 characters and fits the 38-character cap (DEC-0377); the pair looks alike.",
+      "rationale": "The two Bloodmoon songs keep their article: 'La canción del Tío Repartedulces' is 32 characters and fits the 38-character cap (DEC-0025); the pair looks alike.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Canción del Tío Repartedulces",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -44163,12 +44140,12 @@
         },
         {
           "form": "Vampiros de Vvardenfell vol. I",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -44209,12 +44186,12 @@
         },
         {
           "form": "Vampiros de Vvardenfell vol. II",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -44454,7 +44431,7 @@
           "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form; the book's own title line keeps \"madre del clan\" (DEC-0157 and DEC-0214)."
         }
       },
-      "rationale": "FLAG for owner. 'Palabras madre clan Ahnissi' dropped both prepositions. The full title is 'Palabras de la madre del clan Ahnissi' (37 characters; the corpus prose writes 'madre del clan Ahnissi'), and no rung of DEC-0025 reaches 31 without losing either the clan or the name -- 'Palabras de madre del clan Ahnissi' is still 34. This drops 'del clan'; the title line inside the book keeps the full form. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "FLAG for owner. 'Palabras madre clan Ahnissi' dropped both prepositions. The full title is 'Palabras de la madre del clan Ahnissi' (37 characters; the corpus prose writes 'madre del clan Ahnissi'), and no rung of DEC-0025 reaches 31 without losing either the clan or the name -- 'Palabras de madre del clan Ahnissi' is still 34. This drops 'del clan'; the title line inside the book keeps the full form. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -44463,12 +44440,12 @@
         },
         {
           "form": "Palabras de la madre Ahnissi",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0157",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -44716,7 +44693,7 @@
           "Anillo de detectar encantamiento"
         ]
       },
-      "rationale": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DEC-0156). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DEC-0156). DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
@@ -44725,12 +44702,12 @@
         },
         {
           "form": "Anillo detectar encantamiento",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0156",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -45312,12 +45289,12 @@
         },
         {
           "form": "Perg. buscabestias de Reynos",
-          "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
         }
       ],
       "decision_refs": [
         "DEC-0159",
-        "DEC-0377"
+        "DEC-0025"
       ],
       "reservations": [],
       "replacements": [],
@@ -46471,25 +46448,23 @@
           "Corona de Tormenta"
         ]
       },
-      "rationale": "DEC-0289: the book glosses the name Talos, so the meaning has to come through; the same paragraph gives the image of a storm above his head.",
+      "rationale": "the book glosses the name Talos, so the meaning has to come through; the same paragraph gives the image of a storm above his head.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Trueno-de-Tormenta",
-          "reason": "DEC-0289: thunder is not a crown; a sense error."
+          "reason": "thunder is not a crown; a sense error."
         },
         {
           "form": "Cúspide de Tormenta",
-          "reason": "DEC-0289: loses the crown."
+          "reason": "loses the crown."
         },
         {
           "form": "Stormcrown",
-          "reason": "DEC-0289: drops the gloss the book is making."
+          "reason": "drops the gloss the book is making."
         }
       ],
-      "decision_refs": [
-        "DEC-0289"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46520,21 +46495,19 @@
           "Straw"
         ]
       },
-      "rationale": "DEC-0289: the upstream used both 'Popote' (6 uses) and 'Straw' (about 60); one English name, one Spanish name decides it for the English form the Real Barenziah books already use.",
+      "rationale": "the upstream used both 'Popote' (6 uses) and 'Straw' (about 60); one English name, one Spanish name decides it for the English form the Real Barenziah books already use.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Popote",
-          "reason": "DEC-0289: in Mexico a drinking straw, not hay."
+          "reason": "in Mexico a drinking straw, not hay."
         },
         {
           "form": "Paja",
-          "reason": "DEC-0289: a translated name against the majority, and a vulgar reading in several regions."
+          "reason": "a translated name against the majority, and a vulgar reading in several regions."
         }
       ],
-      "decision_refs": [
-        "DEC-0289"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46547,7 +46520,7 @@
           "id": "bookskill_acrobatics3",
           "field": "text",
           "topic": "",
-          "reason": "lower-case \"the soft, fragrant straw\" Scotti climbs into, the material (paja), not the stable boy (DEC-0289).",
+          "reason": "lower-case \"the soft, fragrant straw\" Scotti climbs into, the material (paja), not the stable boy.",
           "status": "accepted"
         }
       ],
@@ -46577,17 +46550,15 @@
           "Darkmoor"
         ]
       },
-      "rationale": "DEC-0289: Skyrim's places stay in English in the Barenziah books; the Real Barenziah books already wrote Darkmoor.",
+      "rationale": "Skyrim's places stay in English in the Barenziah books; the Real Barenziah books already wrote Darkmoor.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Páramo Oscuro",
-          "reason": "DEC-0289: a translated Skyrim place name the other Barenziah books do not use."
+          "reason": "a translated Skyrim place name the other Barenziah books do not use."
         }
       ],
-      "decision_refs": [
-        "DEC-0289"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -49175,6 +49146,242 @@
       "decision_refs": [
         "DEC-0185"
       ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "encyclopedia-tamrielica.book",
+      "english": {
+        "canonical": "Encyclopedia Tamrielica",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cited work."
+      },
+      "spanish": {
+        "preferred": "Enciclopedia tamriélica",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Encyclopedia Tamrielica"
+        ],
+        "forward_spanish_forms": [
+          "Enciclopedia tamriélica"
+        ]
+      },
+      "rationale": "A cited work: quoted every time, in sentence case with the demonym lower case.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Enciclopedia Tamrielica",
+          "reason": "a fixed Latin-style title the corpus never used."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0030",
+        "DEC-0356"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "great-sage.person",
+      "english": {
+        "canonical": "Great Sage",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Feyfolken teacher."
+      },
+      "spanish": {
+        "preferred": "gran sabio",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Great Sage"
+        ],
+        "forward_spanish_forms": [
+          "gran sabio"
+        ]
+      },
+      "rationale": "The Feyfolken teacher (BookSkill_Enchant1, BookSkill_Conjuration1 and 2, bookskill_enchant5): the English says Sage in all four, and he lectures his pupils and never prophesies.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "el gran vidente",
+          "reason": "a seer; a meaning error, not a variant."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "potentate.title",
+      "english": {
+        "canonical": "Potentate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Versidue-Shaie's office."
+      },
+      "spanish": {
+        "preferred": "potentado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Potentate"
+        ],
+        "forward_spanish_forms": [
+          "potentado"
+        ]
+      },
+      "rationale": "An office, lower case even before the name (\"el potentado Versidue-Shaie\"), like \"el emperador Reman III\" in the same books.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "el Potentado",
+          "reason": "not a byname: every volume says \"the Potentate Versidue-Shaie\", the office before the name."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0046"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "crimson-plague.spell",
+      "english": {
+        "canonical": "Crimson Plague",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Spell name (crimson_plague)."
+      },
+      "spanish": {
+        "preferred": "Plaga carmesí",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Crimson Plague"
+        ],
+        "forward_spanish_forms": [
+          "Plaga carmesí"
+        ]
+      },
+      "rationale": "Lower case in running prose (\"la plaga carmesí\"), in books and dialogue alike.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "prince-of-plots.epithet",
+      "english": {
+        "canonical": "Prince of Plots",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Boethiah's byname."
+      },
+      "spanish": {
+        "preferred": "Príncipe de las Conspiraciones",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Prince of Plots"
+        ],
+        "forward_spanish_forms": [
+          "Príncipe de las Conspiraciones"
+        ]
+      },
+      "rationale": "Boethiah's byname, as four records already said it; \"Father of Plots\" (bk_darkestdarkness) follows as \"Padre de las Conspiraciones\". Capitals where it stands for the name, lower case in a list of appositions (DEC-0244).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Príncipe de las Intrigas",
+          "reason": "one record against four."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0244"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tower-dungeon.place",
+      "english": {
+        "canonical": "Tower Dungeon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The dungeon cells of Tel Branora and Tel Uvirith."
+      },
+      "spanish": {
+        "preferred": "Mazmorras de la Torre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tower Dungeon"
+        ],
+        "forward_spanish_forms": [
+          "Mazmorras de la Torre"
+        ]
+      },
+      "rationale": "One word for both towers, Tel Branora and Tel Uvirith; the plural is the cells' established form. Tel Vos's plain \"Dungeon\" is singular, \"Tel Vos, Mazmorra\", as its English is.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Calabozos de la Torre",
+          "reason": "the ruling chose \"Mazmorras\"."
+        }
+      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

@@ -448,7 +448,7 @@ English changes.
 - Both were swept through every record on 2026-09-24 (writer 27), so a
   unit's current Spanish already carries them.
 
-### Series set by run B04 (draft DEC-0288)
+### Series set by run B04 (DEC-0058; term prince-of-plots.epithet)
 
 - **"Prince of Plots"** (Boethiah) is "Príncipe de las Conspiraciones",
   never "Intrigas" ("Father of Plots": "Padre de las Conspiraciones").
@@ -477,7 +477,7 @@ English changes.
 - **"Earth Bones"** is "Huesos de la Tierra"; bk_AedraAndDaedra and
   bk_Aedra_Tarer_Unique carry one text.
 
-### Series set by run B05 (draft DEC-0289)
+### Series set by run B05 (terms stormcrown.epithet, straw.npc, darkmoor.place)
 
 - **Stormcrown** (the Nords' name for Hjalti, glossing "Talos") is
   "Corona de Tormenta": bk_ArcturianHeresy "Talos, o Corona de Tormenta",
@@ -549,7 +549,7 @@ English changes.
 
 - **The Real Barenziah**: each volume's title line repeats its name, "La
   auténtica Barenziah vol. I" .. "vol. V" (the English "Part N" line is
-  the same title; DEC-0289(3) did the Biography so). "Milady" and
+  the same title, as the Biography does). "Milady" and
   "Milord" stay as vocatives with the capital; "Milady Queen" / "Milord
   King" are "Majestad"; Straw and Darkmoor in English; "Isla Summerset".
 - **"Ring of the Ancestors"** is "Anillo de los Antepasados", capitalized
@@ -609,7 +609,7 @@ English changes.
   line and how every citation names it, as "Breve historia del Imperio"
   (layers/core/terms short-history-of-morrowind.book).
 - **"Padre de las Conspiraciones"** for "Father of Plots"
-  (bk_darkestdarkness, DEC-0288).
+  (bk_darkestdarkness; term prince-of-plots.epithet).
 
 ### Series set by run B10 (draft DEC-0297, DEC-0298)
 
@@ -709,7 +709,7 @@ English changes.
 - **Poison Song** (bk_poisonsong1-7): the title line of every volume is
   "Canción venenosa" / "Libro N", the name's words (the English heading
   "The Poison Song / Book N" is the same title as the name "Poison Song
-  N"; DEC-0294, DEC-0289(3)). Series forms: kinship words lower case
+  N"; DEC-0294). Series forms: kinship words lower case
   ("la tía Ulliah", "el tío Triffith"); "la Canción" with the capital
   (the motif), "la Canción Venenosa de Morrowind" as its full name
   (vol. VII); "Serjo" before a name, "serjo" and "kena" as

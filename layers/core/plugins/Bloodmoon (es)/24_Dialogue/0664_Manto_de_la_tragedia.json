@@ -133,7 +133,9 @@
         }
       }
     ],
-    "script_text": "\"tymvaul\"->removeitem \"mantle of woe\" 1 \r\nPlayer->AddItem \"mantle of woe\" 1\r\njournal bm_tymvaul 50\r\ngoodbye"
+    "script_text": "\"tymvaul\"->removeitem \"mantle of woe\" 1 \r\nPlayer->AddItem \"mantle of woe\" 1\r\njournal bm_tymvaul 50\r\ngoodbye",
+    "_note": "\"the laws of the Skaal\" is the collective singular \"la ley de los skaal\": OpenMW checks only the boundary before a topic match, so \"leyes\" would underline half a word (topic \"ley\").",
+    "_note_pin": "ff4701689d2d"
   },
   {
     "type": "DialogueInfo",

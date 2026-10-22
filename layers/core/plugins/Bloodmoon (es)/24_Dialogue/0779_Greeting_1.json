@@ -10574,7 +10574,9 @@
         }
       }
     ],
-    "script_text": "player->removeitem \"bk_snowprince\" 1\r\nadditem \"bk_snowprince\" 1\r\nplayer->additem \"gold_001\" 800\r\nJournal \"BM_Falmer\" 100\r\nModDisposition 50"
+    "script_text": "player->removeitem \"bk_snowprince\" 1\r\nadditem \"bk_snowprince\" 1\r\nplayer->additem \"gold_001\" 800\r\nJournal \"BM_Falmer\" 100\r\nModDisposition 50",
+    "_note": "\"Rieklings indeed!\" sneers at the riekling theory after real praise of the tome: \"¡Bah, rieklings, por favor!\"; \"nada menos\" would read as admiration.",
+    "_note_pin": "fb669cdd360c"
   },
   {
     "type": "DialogueInfo",
@@ -23758,7 +23760,9 @@
     "sound_path": "",
     "text": "Anda, mira quién es. Carnius me dijo que ibas a ayudarme. Tardé un momento en darme cuenta de que no era broma. No te apures, no te guardo rencor por aquel pleito a puño limpio. Cumplías órdenes, nada más. Será mejor que nos vayamos si queremos atrapar a ese muchacho. Ya habrá tiempo de discutir los detalles cuando lleguemos. Vamos.",
     "filters": [],
-    "script_text": "Journal CO_9a 20\r\nGoodbye"
+    "script_text": "Journal CO_9a 20\r\nGoodbye",
+    "_note": "The \"little scuffle\" was a bare-fisted fight (journal CO_2 40-50), so \"pleito a puño limpio\"; the old \"ese hierro\" was a mistranslation.",
+    "_note_pin": "ebcd5eff651d"
   },
   {
     "type": "DialogueInfo",

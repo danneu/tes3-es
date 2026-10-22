@@ -31,7 +31,7 @@ The lists and their text widths at GUI scale 1.0 and the default font size
 
 The spell merchant list and the magic menu are wider at their defaults; the
 magic menu is resizable. A name that reaches no list here has no length
-limit (DEC-0386).
+limit (DEC-0025).
 """
 from __future__ import annotations
 

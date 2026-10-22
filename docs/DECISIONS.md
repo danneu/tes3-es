@@ -60,12 +60,6 @@ Rejected:
 - Scratch files, commit messages or front matter: scattered, and nothing shows them with the record.
 - A sidecar notes table: a second record identity, broken by INFO ids reused across topics.
 
-## DEC-0008. Miner Arobar is a given name (2026-09-03)
-Context: the inventory read "Miner" as a Redoran rank and proposed "Minero Arobar".
-Decision: Miner is the councilor's first name (NPC id "miner arobar"); kept as in English, like other proper names.
-Consequences: Miner in the permanent allowlist; glossary line; one journal title corrected back (266edc6).
-Status: applied (448d9fd).
-
 ## DEC-0009. "lords" as a common noun is "señores" (2026-09-03)
 
 Rule: Where "lords" is a plural common noun, the Spanish says "señores" ("los señores daedra"). "Lord" as a title before a name stays ("Lord Vivec").
@@ -107,11 +101,16 @@ Decision: prose naming a manor uses the word its cell uses; the glossary line li
 Consequences: "Feudo Sarethi", "Mansión Velas" in dialogue; glossary variants.
 Status: applied (03b2502).
 
-## DEC-0015. Quality adjectives on potion names agree with the implied "Poción" (2026-09-04)
-Context: "Fortalecer Agilidad Barato" and 16 siblings had a masculine adjective; "Restaurar Salud Barata", "Resistencia al Fuego Barata" and every "Poción de X <adj>" name were feminine. The quality-graded Fortify names drop "Poción" because the full name exceeds the 31-character limit.
-Decision: the quality adjective (Barata, Normal, Exclusiva, ...) is feminine in every potion name, agreeing with the implied Poción rather than the nearest noun.
-Consequences: 17 Alchemy renames; `_note` on p_fortify_agility_c; `scripts/typecheck.py` accepts the "Poción"-less names.
-Status: applied.
+## DEC-0015. Potion and Sanguine names: the effect, and adjectives that agree (2026-09-04)
+
+Rule: A potion is "Poción de" and its GMST effect ("Poción de escudo de fuego barata"; Lightning Shield is "escudo eléctrico"), and its grade adjective is feminine, agreeing with "Poción". A potion shows in no clipping list, so it keeps "Poción de" and its whole grade word (DEC-0025). A Sanguine item's adjective agrees with its effect, so the name holds the Spell name verbatim ("Zapatos de salto sanguíneo").
+
+Why: The player meets the effect under its GMST name, and the grade qualifies the potion. The English gives the Sanguine adjective to the effect ("Belt of Sanguine Denial").
+
+Rejected:
+- A grade agreeing with the nearest noun ("Fortalecer agilidad barato").
+- The Sanguine adjective agreeing with the item ("Zapatos de salto sanguíneos").
+- Dropping "Poción de" family-wide, or abbreviating the effect or grade, for width: a potion has no width budget.
 
 ## DEC-0016. Each English item head takes one Spanish word (2026-09-04)
 
@@ -121,17 +120,17 @@ Why: the English uses one word, so a split by mesh or by translator was invented
 
 Rejected: a word per mesh ("Baúl", "Arcón"); "Yelmo"; "Canilleras"; "Muñequera" (a sports wristband); "Herrumbrado"; "Saeta" (an arrow); "Cuero" for fur.
 
-## DEC-0021. "Sanguíneo" agrees with the effect, not the item (2026-09-04)
-Context: the 54 Sanguine items are named "Belt of Sanguine Denial" in English: the adjective belongs to the effect, which is itself a Spell name. Five Spanish names agreed with the item instead ("Zapatos de Salto Sanguíneos").
-Decision: the adjective agrees with the effect noun, so the item name contains the Spell name verbatim, as the English does.
-Consequences: five renames; one of them, "Cinto Artes Marciales Sanguíneas", is 32 characters and was abbreviated by hand (see entry DEC-0025). The rule is not expressible in glossary.tsv, so it lives here.
-Status: applied.
+## DEC-0025. A name fits the narrowest list that shows it (2026-09-04)
 
-## DEC-0025. A name that passes 31 characters is abbreviated, never re-worded (2026-09-04)
-Context: the engine shows 31 characters of an item name, and entry DEC-0016 lengthened four head nouns (Cofre, Guantelete, Mandoble) while shortening two (Grebas, Brazal). Eight names came out over the limit, and eight abbreviated ones now fit unabbreviated.
-Decision: keep the decided word and shorten the rest of the name the way upstream already does -- the "Guant." abbreviation for Guantelete, dropping a preposition ("Cofre Abastos Gremio de Magos"), never by picking a different head noun. Where the decided word is shorter, the abbreviation is undone.
-Consequences: `glossary.py fix` skips and lists any name it would push over 31 instead of writing it. Seven gauntlets took "Guant."; the Mages' Guild supply chest dropped its "de"; four bracers and three Sanguine rings were un-abbreviated. Each carries a `_note` where the choice is not obvious.
-Status: applied.
+Rule: A name a clipping list can show fits the narrowest one, in pixels in the shipped font: 273 px for spells, powers and cast-when-used or cast-once items, 277 px for armor, weapons with a condition and cast-on-strike items. Other names have no limit, and a faction rank stops at 31 characters, a fixed field. Only a name over budget is shortened, by upstream's rungs (a dropped preposition, "Guant.", "vol."/"cap.", "Perg."), never by another head noun, "d" for "de", a cut word or a one-letter abbreviation.
+
+Why: The quick-key magic, repair and recharge lists clip with no ellipsis; tooltips, the HUD and messages widen or wrap.
+
+Rejected:
+- A 31- or 38-character cap: it cut names no list clips.
+- Room for the stack count: the icon shows it.
+- One shape per family: one long scroll would abbreviate them all.
+- Budgeting the magic menu: the player resizes it.
 
 ## DEC-0026. Record names take sentence case (2026-09-04)
 
@@ -150,11 +149,15 @@ Why: a majority count kept wrong renderings whenever the wrong one was the only 
 Rejected: settling a term on the majority form.
 Rejected: taking an official form because a player may know it ("Asolador de acantilados" for Cliff Racer and "Rastrojo" for Roobrush stand below "Riscazor" and "Zarzarrú").
 
-## DEC-0030. Sentence case is applied, and demonyms are lower case everywhere (2026-09-04)
-Context: entry DEC-0026 settled sentence case for names but left four questions open: the demonyms and race adjectives (36 rows of the proper-noun table, worth 125 more names), "Sanguíneo/a" (33 names, the Daedric Prince's name used as a brand), the four Temple ranks the table protected as titles, and the 44 rows the groundwork marked AMBIGUOUS. The prose capitalizes the demonyms thousands of times, so deciding them for names alone would have split the corpus.
-Decision: names convert to sentence case, and demonyms and race adjectives are lower case in names AND in prose, as standard Spanish writes them ("espada dwemer", "casco nórdico"). Spanish lowercases nationality nouns too ("los daneses"), so a race name used for a people follows the rule ("los dunmer", "un nórdico"); a race word inside an organization's name keeps its capital through that phrase ("Legión Imperial", "Culto Imperial", "Ciudad Imperial"), not through the word. "Sanguíneo/a" lowercases with them. The Temple ranks used adjectivally (Apóstol, Templar, Templares, Inquisidor) leave the protected table: ranks and offices are common nouns. Of the AMBIGUOUS rows, Norte/Sur/Este/Oeste, Propylon, Santo, Ordenanza and Skaal lowercase (prose already writes all of them lower case, except Ordenanza, which follows the ranks); San/Santa, Casa, Imperio, Gremio, Templo, Legión, Consejo, Ministerio, Censo, Morag/Tong, Almsivi, Ysmir, Armiger, Wyrd, Nerevarine, Nirn, Anuad, Molagmer, Ícaro, Aegis, Stalhrim and the roman numerals keep their capital.
-Consequences: 4625 name and rank_name fields and 101 glossary.tsv rows converted, then 21 more names and 12 hand corrections after review; 8312 prose replacements in 4441 records through the new scripts/demonyms.py. GUIDELINES "Names" rewritten; the proper-noun and exception tables carry the decision, so both scripts are idempotent. No topic was renamed: the engine matches a topic id in text case-insensitively, so a casing pass breaks no link. 126 topic ids still spell a demonym with a capital ("cultura Imperial", "ruinas Dwemer"); making them match the prose is cosmetic and was left for the owner.
-Status: applied.
+## DEC-0030. Demonyms are lower case in names and prose (2026-09-04)
+
+Rule: Demonyms and race adjectives are lower case in names and in prose, also as nouns for a people ("espada dwemer", "los dunmer", "los tsaesci de Akavir"); a word that also names a land keeps its capital for the land, and "sanguíneo/a" goes lower case with them. A race word inside an organization's or place's name keeps its capital through that phrase ("Legión Imperial", "Ciudad Imperial"). Of the once ambiguous words, Norte/Sur/Este/Oeste, Propylon, Santo, Ordenanza and Skaal are lower case; San/Santa, Casa, Imperio, Gremio, Templo, Legión, Consejo, Almsivi, Armiger, Nerevarine, Nirn and the rest keep their capital as rows of `layers/core/tables/proper-nouns.tsv`.
+
+Why: Spanish lowercases nationality words ("los daneses"), and the prose already wrote most so; deciding names alone would split the corpus.
+
+Rejected:
+- Capitals for Temple ranks used as adjectives (Apóstol, Templar, Inquisidor): ranks are common nouns.
+- "Tsaesci" capitalized as a people: it copies the English capital.
 
 ## DEC-0031. Coined names use Spanish word formation and the English register (2026-09-04)
 
@@ -317,11 +320,15 @@ Why: one English line must not read two ways, and matching a twin set that reads
 Rejected:
 - Estar plus gerund ("de qué estás hablando"): the fixed formula is the idiom.
 
-## DEC-0058. "To the death!" is "¡A muerte!" (2026-09-05)
-Context: the combat bark "To the death!" was "¡A morir!" in three Attack lines; pass 6 run 12 rewrote one as "¡A muerte!", the idiom, and the verifier flagged the split.
-Decision: "¡A muerte!" everywhere; the two remaining barks swept. Also restated from runs 9 and 12: an English one-line misspelling of an NPC name ("Tuveso Beloth", "Aurius Rulician") follows the NPC record, because the player has to find that NPC.
-Consequences: two records swept in the run 12 commit.
-Status: applied.
+## DEC-0058. One person or thing, one name: the English's slips do not carry over (2026-09-05)
+
+Rule: A line or book whose English misspells an NPC uses the NPC record's name. A name the English misspells once in a series takes the series form ("Castillo Giovese", "Gorkith"). Where a topic and the prose agree on an item's name, the item record follows them ("Manto de la tragedia", "Anillo de mago").
+
+Why: The player has to find the NPC and the item by the name the rest of the game uses, and the English gives no reason for its one-off spellings.
+
+Rejected:
+- Keeping the English's one-off spellings: they break the series for nothing.
+- Rewording many prose lines and a topic to match one record's name.
 
 ## DEC-0059. "Ya te di"; Mephala is the Tejedora de Telarañas (2026-09-05)
 
@@ -346,11 +353,13 @@ Decision: (1) The Dagoth greeting "The Sixth House has risen" is "La Sexta Casa 
 Consequences: one sweep script in the run 18 commit; no glossary change.
 Status: applied.
 
-## DEC-0063. Topic sweeps: "Te expulsaron", "Ve a expiar tus culpas", "mujer sabia" casing (2026-09-05)
-Context: pass 6 run 19 rewrote the first 50 generic-topic units of Morrowind (1394 accepted, 119 corrected, 40 disputed; the review is in `scratch/20260904-prose-disputes.md`). Two decisions reach identical twins outside the batch, one settles a casing question.
-Decision: (1) The Imperial Legion expulsion line "You have been expelled, but you may be able to rejoin" is "Te expulsaron, pero quizá puedas volver a unirte a la Legión Imperial." (agentless passive stays impersonal, no gender mark; 16 twins). (2) The "make amends" instruction is "Ve a expiar tus culpas" wherever the English is the bare imperative "Make amends" (19 twins had "Consigue expiar tus culpas", which is not a Spanish collocation); the many variants that translate a different English shape ("until you make amends", "you must make amends") stay as they are. (3) "wise woman" follows the English's own case: lowercase where the English is lowercase ("the wise woman"), capitals where the English capitalizes the office; the proper-nouns table does not force capitals on the generic use. The corpus (91 lowercase, 41 capitalized) is swept in a later pass. (4) Two accidental links are dropped under entry DEC-0054: "contrato" (English "a contact", a mistranslation) and "anillo" ("the ring of truth" is "suena a verdad").
-Consequences: one sweep script in the run 19 commit; three prose-ok rows for "worshipper" as a verb, a generic "common amulet" and "manor houses".
-Status: applied; the wise-woman sweep is pending.
+## DEC-0063. Two formulas: "Te expulsaron" and "Ve a expiar tus culpas" (2026-09-05)
+
+Rule: The expulsion line "You have been expelled, but you may be able to rejoin" is "Te expulsaron, pero quizá puedas volver a unirte a..." in every twin. The bare imperative "Make amends" is "Ve a expiar tus culpas"; other English shapes ("until you make amends") keep their own wording.
+
+Why: An agentless passive stays impersonal in Spanish, with no gender mark on the player.
+
+Rejected: "Consigue expiar tus culpas": not a Spanish collocation.
 
 ## DEC-0064. Topic ids that are Spanish words: "Vas" becomes "ruinas de Vas" (2026-09-05)
 Context: the engine hyperlinks a topic id wherever it occurs whole-word, case-insensitively, in a line whose speaker has a response on that topic. Some translated ids are ordinary Spanish words. The Dwemer ruin "Vas" is answered by Percius Mercius and Ulyne Henim, so every generic "vas a" line either of them can speak linked to the ruin. English never has this problem, and a data-driven check is needed because Tamriel Rebuilt will add topics of its own.
@@ -760,13 +769,6 @@ Why: it is the first Spanish every player hears; subtitle and audio must end tog
 
 Rejected: "Aquí es donde te quieren" (reads as affection); "¿Sí, confundido?" (genders the player).
 
-## DEC-0136. Run 51 (bm-topic, bm-greeting, bm-persuasion): el Aquelarre, the Company Hall is "Salón" (2026-09-09)
-
-Context: pass 6 run 51 rewrote the last 29 Bloodmoon dialogue units, the generic topics, greetings and persuasion lines (761 accepted, 63 corrected, 7 disputed; the review is in `scratch/20260904-prose-disputes.md`). Bloodmoon dialogue is complete with this run.
-Decision: (1) "the Coven", the Glenmoril Wyrd as an organization, is capitalized "el Aquelarre" like the other faction names (GUIDELINES.md "Names"); the common noun stays lower case. The witch's note is aligned. (2) "East Empire Company Hall" in directions is "Salón de la Compañía del Imperio del Este", the cell label the player reads on the door (entry DEC-0108); the four prose records that said "Pabellón" are swept. (3) "I won't be holdin' that little scuffle against yeh" is "no te guardo rencor por aquel pleito a puño limpio": the fight was bare-fisted (journal CO_2 40-50), the inherited "ese hierro" was a mistranslation, and its link to the Iron merchandise topic, answered only by the smith Garothmuk gro-Muzgub, fails the speaker test (entry DEC-0067(1)). (4) "Rieklings indeed!" from the sneering Athellor is "¡Rieklings, por favor!"; "nada menos" reads as admiration after his genuine praise of the tome. (5) Bergljot's slur is kept wherever the English slurs ("Eshtá muerto, ¿verdad?"; spell-allow row rather than a spell-nofix row, so the record stays editable). (6) "free from the laws of the Skaal" is the collective singular "libre de la ley de los skaal": OpenMW's keyword search checks only the boundary before a match, so "leyes" would underline half a word. (7) "Fell creatures!" is "¡Criaturas feroces!"; the epithet "el Lobo Cruel" for Ondjage, the Fell Wolf, is unaffected.
-Consequences: 29 chunks; one forced apply (bm-greeting-04); one sweep script (`tmp/run51-sweep.py`: Salón x4, Aquelarre x1); twelve spell-allow rows.
-Status: applied.
-
 ## DEC-0139. The Morrowind.ini strings: class quiz and level-up messages (2026-09-09)
 
 Rule: Each quiz question is a present-tense scene in tú; each answer stands alone, a question where the English answer is one, a statement otherwise. The ini strings never gender the player: nouns, impersonals and common-gender words replace agreeing adjectives. Levels 5 and 9 share one text. "clawsnare" is "la trampa de un cazador"; "pitchfork" is "trinche", "Telepaths" "telépatas", "embarrassing" "vergonzoso", "but rather" "sino que", "bloody him" "lo harás sangrar", and "motivo de orgullo", not "timbre de honor".
@@ -867,7 +869,7 @@ Rejected: moving every Flame rung to "de fuego" (it erases the English's Flame/F
 
 ## DEC-0157. Book titles: sense from the book, one shape per kind; Oblivion is Oblivion (2026-09-10)
 
-Rule: A book title takes its sense from the book. A series takes a comma and a lower-case numbering word ("vol.", "cap.", "parte"). Each document kind has one shape ("Nota de X", "Carta de X", "Diario de X", "Escritura de X"). A scroll whose enchantment is a Spell carries that spell's name. Titles are sentence case with proper and decided names capitalized; a title the English leaves lower case stays so. Over its width budget (DEC-0386), a title shortens in order: "vol."/"cap.", no article, no comma, "Pergamino: X", "Perg." or one abbreviated word, no "de" before the owner. Oblivion the plane is "Oblivion"; the mental state stays "inconsciencia".
+Rule: A book title takes its sense from the book. A series takes a comma and a lower-case numbering word ("vol.", "cap.", "parte"). Each document kind has one shape ("Nota de X", "Carta de X", "Diario de X", "Escritura de X"). A scroll whose enchantment is a Spell carries that spell's name. Titles are sentence case with proper and decided names capitalized; a title the English leaves lower case stays so. Over its width budget (DEC-0025), a title shortens in order: "vol."/"cap.", no article, no comma, "Pergamino: X", "Perg." or one abbreviated word, no "de" before the owner. Oblivion the plane is "Oblivion"; the mental state stays "inconsciencia".
 
 Why: the inherited titles mixed senses, calques and numbering shapes.
 
@@ -921,17 +923,13 @@ Consequences (renames, this entry's commit): 23 topic ids renamed through `scrip
 
 Status: (1) applied; (2) to (4) follow.
 
-## DEC-0173. The topic graph is at zero: 1503 dialogue lines rewritten, 2451 English links accepted as accidents, the rest by hand (2026-09-10)
+## DEC-0173. Spanish dialogue links exactly the topics its English links (2026-09-10)
 
-Context: entry DEC-0163(2) and (3), with `just topic-graph` (TOOL-0167) as the measure: after the 24 renames and the magicka run it reported 2046 missing and 1995 stray rows on 3507 dialogue lines. The lines went through the reviewed-batch workflow in 92 chunks against `scratch/20260910-graph-brief.md`, an Opus writer and an Opus verifier per chunk; the spend limit cut the first run short and the resume re-ran finished chunks, so the last 11 verifications and one rewrite ran as direct agents on the same prompts (`tmp/triage/verify-prompt.md`, `write-prompt.md`). The verifiers corrected about a hundred lines and raised forty disputes, thirty-four of them in the workflow's own report.
+Rule: A dialogue line links in Spanish exactly the topics its English links. A missing or extra link is accepted one line at a time, with its reason, in `layers/core/links.tsv`: an English accident (a common word in another sense), an inflection no Spanish line can carry, or a link to the concept the line is about. A `*` row is only for a Spanish id narrowed on purpose (`docs/links.md`). "business" in the trade sense is "negocio" and does not link Tribunal's "asuntos".
 
-Decision: (1) 1503 lines rewritten so the Spanish links exactly what the English links; 2004 lines returned unchanged with a note. (2) The notes become the exception rows: 1728 missing links accepted as English accidents (a common word in another sense: Talk, need, business, Daedric, Mouth, bounty, guard...) or as inflections no Spanish line can carry (a feminine or plural race name against a singular masculine id) in `topic-graph-keep.tsv`; 723 stray links accepted as the same concept the line is about, or "guardia" inside the race name, in `topic-collisions-ok.tsv`; the two accepted "lanza" rows of entry DEC-0064 no longer match and are removed. (3) Disputes settled by the English: the five "business" lines in the trade sense say "negocio" and stop linking the Tribunal "asuntos" topic (the writer and verifier agreed, the batch's protection had blocked it); "Delinquir no paga" for "Crime doesn't pay" over "El delito no paga"; the rest keep the writer's version as the verifier left it. (4) Corrections the run exposed outside its rows: the Hands topic had been renamed to "Sus Manos" in entry DEC-0163, the id the Her Hands topic already owned, so two topics shared an id; it is "las Manos" now, and the seven lines where ordinary "las manos" then linked it are reworded closer to the English ("Cortamos la mano que roba", "si le depilaras las palmas"); Bulfim's "¡Las manos!" is a `link-keep.tsv` row, the English linking Hands by the same accident. The NPC "Gudling el Bribón" is "Gudling el Granuja" (Bribón is the Scamp), term updated. "el cilicio" is masculine in the Hair Shirt lines (five corrected). "close combat" is "combate cercano" (three lines; "cuerpo a cuerpo" stays the Hand-to-hand topic), recorded as a term. Twenty-four residue rows after the apply were settled by hand: twelve lines edited, twelve rows accepted with their reason. (5) The check joins `just lint` and the check set at 0 missing and 0 stray (TOOL-0174).
+Why: Painting a topic teaches it, so a stray link teaches the wrong topic and a missing one hides a topic the English offers.
 
-Rejected: per-topic `*` rules for the big accidents (Talk 662 rows): a row per line is exact, and a rewritten line drops out of the file as stale instead of hiding behind a wildcard; a second full run for the residue (24 rows, all decidable by reading).
-
-Consequences: `just topic-graph` 0 missing, 0 stray, 2451 kept; `topic-collisions` reports nothing new either. Open from the run's notes, for later passes: `Lanza de la Piedad Amarga` should be renamed to match the weapon record and term; the Spell "armor eater" as "Comearmaduras" beside "Devorador de armas"; the TT_HairShirt journal entries still say "la cilicio"; "the one-time pledge of 50 gold" rendered "la única fianza" (DialogueInfo 25257250481672719256); "taken their toll on you" as "la ha tomado contigo" (12088220111058631751); the `Hands` English topic pairs to nothing while both Spanish ids exist; the topics `luchar contra mi` and `Ultimo enano Vivo` carry missing accents in their ids; `espada corta` is both the weapon topic and the skill label.
-
-Status: applied.
+Rejected: A wildcard rule per topic for the big accidents: a row per line is exact, and a rewritten line drops out as stale instead of hiding behind the wildcard.
 
 ## DEC-0176. The topic registry's residue: nine pairings settled, three journal ids unmangled (2026-09-10)
 
@@ -1213,25 +1211,13 @@ Rejected:
 - The comma ("30,000", Mexico and Central America).
 - U+00A0, which the font does not draw.
 
-## DEC-0218. A record's name follows its cited name when topic and prose agree (2026-09-23)
-
-Context: a handful of item names differed from the name every quest line, journal entry and topic used for them, so the player carried "Manto de aflicción" while the quest asked for "Manto de la tragedia".
-
-Decision: where the topic and the prose agree, the record follows them (the inverse of entry DEC-0052, which covers prose that strays from a settled record). Mantle of Woe is "Manto de la tragedia"; Pyroil Tar "Alquitrán de Pyroil"; the Mage and Thief rings "Anillo de mago" / "Anillo de ladrón", matching "Anillo de luchador" ("del mago" read as one particular mage's ring). The Telvanni Sorcerer banner is "Hechicero Telvanni": Sorcerer is the class Hechicero, and brujo is the Mages Guild Warlock rank.
-
-Rejected: rewording six to twenty-seven prose lines and a topic to match one record.
-
-Consequences: 5 names. STATUS runs RUN-A25, RUN-A26, RUN-A27, RUN-A28.
-
 ## DEC-0219. Rank greetings use the Faction record's rank (2026-09-23)
 
-Context: about 50 rank greetings, mostly in Tribunal's Hello topic, named ranks the Faction records do not have ("Archimaestro", "Siervo", "Sapo") or swapped two ("mago"/"hechicero").
+Rule: A greeting names the speaker's rank as the Faction record has it, lower case after a comma and capitalized only at a sentence start. The Morag Tong is feminine ("la Morag Tong") and its thralls are "esclavo", "esclavo blanco" and "esclavo ciego"; Redoran's House Father, Brother and Cousin are "Padre/Hermano/Primo de la Casa de Redoran".
 
-Decision: a greeting names the Faction record's rank, lower case after a comma and capitalised only at the start of a sentence. The Morag Tong is feminine throughout ("la Morag Tong"). Redoran's House Father, Brother and Cousin are "Padre/Hermano/Primo de la Casa de Redoran", because "Casa Redoran" would link the House Redoran topic in greetings whose speakers do not answer it. The Morag Tong thralls are "esclavo", "esclavo blanco", "esclavo ciego" (entry DEC-0072); where that links Falura Llervu's "esclavo" topic, the three lines are listed in `topic-collisions-ok.tsv` (orchestrator-accepted: the rank word is the concept).
+Why: The rank in a greeting must match the rank the faction gives. "Casa Redoran" would link the House Redoran topic in greetings whose speakers do not answer it.
 
-Rejected: keeping "Siervo" to dodge the link, which would reopen the rank-name split this entry closes.
-
-Consequences: 53 DialogueInfo lines, 3 exception rows. STATUS runs RUN-A20, RUN-A21, RUN-A22, RUN-A23.
+Rejected: "Siervo" or another word for the thralls: the greeting would name a rank the faction does not have.
 
 ## DEC-0220. Devil is "diabólico", Fiend "maligno" (2026-09-23)
 
@@ -1269,16 +1255,6 @@ Rule: "Rogue Telvanni", the chartless settlements, is "Telvanni renegados" in to
 Why: "pícaro" reads as a trickster or the Rogue class; "renegado" is the project's word for that sense of rogue ("Nigromante renegado").
 
 Rejected: "pícaros Telvanni".
-
-## DEC-0225. Potion names within 31 characters (2026-09-23)
-
-Context: 40 potion names were cut mid-word ("asequibl", "exclu"), elided "de" to "d", or named the wrong effect ("Escudo de luz" for Lightning Shield).
-
-Decision: a potion names its GMST effect ("Escudo eléctrico", "Visión nocturna"). When a family overflows, it drops "Poción de" for the whole family (Fortify and Restore already did); the shield families then take masculine grade words agreeing with escudo ("Escudo de fuego barato"). If a family still overflows, only the grade word is abbreviated, with the forms the family already used ("aseq.", "excl.", "calid."). Never "d" for "de", never a word cut mid-way.
-
-Rejected: keeping "Poción de" and abbreviating the effect.
-
-Consequences: 40 Alchemy names. STATUS run RUN-A45.
 
 ## DEC-0227. "General Quarters" is where people sleep, not a headquarters (2026-09-23)
 
@@ -1348,15 +1324,15 @@ Rejected: keeping the comma in the Temple rooms (the English and the Palace sibl
 
 Consequences: rename_cell.py: 2 cells for (2) (2 path grids, 3 doors, 2 PositionCell literals in ColonyAssassin and ColonyTimer), 7 for (1) (7 path grids, 24 doors, 4 info cell filters, 6 Cell/NotCell ids, 8 Script literals), 1 exterior for (3); 3 split files `git mv`'d. cell-parity 0. STATUS runs RUN-A84, RUN-A85, RUN-A88.
 
-## DEC-0244. A god's epithet in descriptive apposition is lower case; a byname keeps its capitals (2026-09-23)
+## DEC-0244. A god's epithet in apposition is lower case; a byname keeps its capitals (2026-09-23)
 
-Context: the Nine Divines topic lines wrote "Julianos, Dios de la Sabiduría y la Lógica, es..." for English "Julianos, God of Wisdom and Logic, is...", copying the English title case. Spanish capitalizes an epithet only when it stands for the name (RAE, Ortografía 2010, 4.2.4: "el Libertador", "Alfonso X el Sabio"). Owner, decision 4 of 2026-09-23 (lower case in apposition).
+Rule: An epithet in descriptive apposition, saying what a god is, is lower case: "Julianos, dios de la sabiduría y la lógica", "diosa del amor", and a list of them ("Boethiah, príncipe de las conspiraciones; ... Mehrunes Dagon, príncipe del desastre"). A byname that stands for the name keeps its capitals: "la Señora de la Misericordia", "el Poeta-Guerrero", "el llamado Príncipe de las Conspiraciones", "Almalexia la Guardiana". `layers/core/tables/proper-nouns.tsv` lists bynames only.
 
-Decision: (1) An epithet in descriptive apposition, one that says what the god is, is lower case: "Julianos, dios de la sabiduría y la lógica", "el dios dragón del tiempo", "diosa del amor". (2) A byname or antonomasia that stands for the name keeps its capitals: "la Señora de la Misericordia", "el Dragón del Norte", "el Poeta-Guerrero", "el Dios de la Justicia" standing for Stendarr, "Almalexia la Guardiana". (3) `tables/proper-nouns.tsv` lists bynames only; a descriptive row there is removed. GUIDELINES "Names" says so.
+Why: The Ortografía (RAE, 2010, 4.2.4) capitalizes an epithet only when it stands for the name ("el Libertador", "Alfonso X el Sabio").
 
-Rejected: keeping the English title case in every epithet (a calque of English capitalization); lower case for bynames too (RAE keeps their capitals).
-
-Consequences: 40 topic lines in STATUS run RUN-A95; Zenithar's "Dios Mercader" and Almalexia's "la Guardiana" follow in R16's fixes. Books are left for the book queue.
+Rejected:
+- The English title case in every epithet: a calque of English capitalization.
+- Lower case for bynames too: the RAE keeps their capitals.
 
 ## DEC-0246. Dwemer ruin exteriors read "<Nombre>, Ruinas" on the map (2026-09-23)
 
@@ -1378,25 +1354,26 @@ Rejected: "destierro"/"mi destierro" for "was cast out" (the lines would need "m
 
 Consequences: 3 topics renamed with rename_topic.py (no AddTopic, no stubs: none of the old ids was an English id); 14 lines and journals for "fondos malversados" (RUN-A101); 8 for the other two (RUN-A102). topic-graph 0/0/0.
 
-## DEC-0250. A magic school named in prose is a branch of knowledge and takes lower case (2026-09-23)
+## DEC-0250. A magic school in prose is lower case (2026-09-23)
 
-Context: the English writes "College of Alteration" and "School of Destruction" in title case (about 78 of 90 uses; the rest lower case, "school of restoration"). The Spanish was split: 20 dialogue lines "Escuela de alteración" (only the first word capitalized), the 6 skill descriptions "Escuela de Alteración", and the books mixed ("escuela de Destrucción", "escuela de ilusión"). No rule covered it (writer 14, RUN-A105). In every use the school is a branch of magic, not an institution: "Los estudiantes de la Escuela de Alteración manipulan el mundo físico", "mi entrenamiento principal está en la Escuela de alteración, la de destrucción y la de conjuración", and the Bero books' argument that "la Escuela de Destrucción no es una verdadera escuela". The pan-Hispanic Ortografía (RAE and ASALE, 2010, which the Mexican academy signs) capitalizes institution names ("Escuela Nacional de Bellas Artes") and writes branches of knowledge and schools of thought in lower case ("la física", "la escuela impresionista"). The project's spell topics are already lower case ("hechizos de alteración", "hechizos de misticismo", RUN-A94). Owner, 2026-09-23.
+Rule: A magic school named in running text is lower case ("la escuela de alteración", "las escuelas de magia", "un maestro de la ilusión"). The capital stays where the word stands alone as a label (the skill list, menus, the MagicEffect school names, GMSTs) and at a sentence start.
 
-Decision: (1) A magic school named in running text is lower case: "la escuela de alteración", "las escuelas de magia", "un maestro de la ilusión". (2) The capital survives where the word stands alone as a label (the skill list, menus, the MagicEffect school names, GMSTs) and as the first word of a sentence. (3) GUIDELINES "Names" says so.
+Why: Every use names a discipline, not an institution, and the Ortografía (RAE and ASALE, 2010) writes branches of knowledge and schools of thought in lower case ("la física", "la escuela impresionista"). The spell topics are lower case too ("hechizos de alteración").
 
-Rejected: "Escuela de Alteración" as a proper name (the schools are disciplines, not institutions; it would clash with the lower-case spell topics). "escuela de Alteración" (lower escuela, capital skill as a game term: no backing in the Ortografía, and the same clash). Keeping "Escuela de alteración" (a half-capitalized shape Spanish does not use for names).
+Rejected:
+- "Escuela de Alteración" as a proper name: the schools are not institutions, and it clashes with the spell topics.
+- "escuela de Alteración", the skill as a game term: no backing in the Ortografía.
+- "Escuela de alteración": a half-capitalized shape Spanish does not use for names.
 
-Consequences: 20 dialogue lines and 6 skill descriptions to change; books follow in the book queue.
+## DEC-0253. "Bendita" is Almalexia's devotional title (2026-09-23)
 
-## DEC-0253. "Bendita Almalexia" is a devotional title: capital, with the article in prose (2026-09-23)
+Rule: "Bendita" before Almalexia is capitalized as her title. In running prose it takes the article ("La Bendita Almalexia la Guardiana es...", "la voz de la Bendita Almalexia"); a list item or a title drops it ("Bendita Almalexia la Guardiana, San Nerevar el Capitán...", "Homilías de Bendita Almalexia").
 
-Context: review R20 of writer 16 found three shapes for the English "Blessed Almalexia": "Bendita Almalexia la Guardiana" in the list of greater saints (santos mayores, 4 twins) and the book title "Homilías de Bendita Almalexia", "la voz de la Bendita Almalexia" (San Felms, 4 twins), and "La bendita Almalexia la Guardiana es uno de..." (Almalexia topic, 4 twins). The sibling lines read "Lord Sotha Sil el Mago" and "Lord Vivec el Poeta". Spanish devotional usage writes a title of this kind with a capital and the article ("la Santísima Virgen"). Owner, 2026-09-23.
+Why: Spanish devotional usage writes such a title with a capital and the article ("la Santísima Virgen"), and the sibling lines read "Lord Sotha Sil el Mago" and "Lord Vivec el Poeta".
 
-Decision: (1) "Bendita" before Almalexia is capitalized as her title. (2) In running prose it takes the article: "La Bendita Almalexia la Guardiana es uno de...", "la voz de la Bendita Almalexia". (3) A list item or a title drops the article: "Bendita Almalexia la Guardiana, San Nerevar el Capitán...", "Homilías de Bendita Almalexia". (4) GUIDELINES "Names" says so.
-
-Rejected: capital with no article everywhere, like "San" and "Lord" ("Bendita Almalexia la Guardiana es..." at a sentence start reads as "Blessed be Almalexia"). Lower case "la bendita Almalexia" as a plain adjective (loses the title reading beside "San" and "Lord", and leaves the book title an exception).
-
-Consequences: the Almalexia topic (4 lines) takes the capital; San Felms is already right; the terms rationale at terms/core/collection.json that says the book heading keeps "Las homilías de la bendita Almalexia" is corrected; book copies go to the book queue.
+Rejected:
+- A capital with no article everywhere, like "San" and "Lord": at a sentence start "Bendita Almalexia la Guardiana es..." reads as "Blessed be Almalexia".
+- Lower-case "la bendita Almalexia": a plain adjective, which loses the title beside "San" and "Lord".
 
 ## DEC-0258. Twin drift swept; two kept groups (2026-09-23)
 
@@ -1440,15 +1417,13 @@ as the floor. Two topic-graph-keep.tsv rows added for Bols Indalen's "come
 talk to me" twins (27729292201631324256, 9584147022979210220), the English
 accident already kept for 2266616290512232662 (RUN-A123).
 
-## DEC-0264. The Seven Visions trials are lower case: "la cuarta prueba de las Siete Visiones" (2026-09-23)
+## DEC-0264. The prophecy's trials are lower case (2026-09-23)
 
-Context: review R23 found the trials of the Incarnate split in Spanish, about 57 capitalized ("la Cuarta Prueba") and about 30 lower case. The English capitalizes most dialogue uses (Fifth Trial 31, Fourth Trial 39) but not the early Nibani lines, a journal, the topic ids ("Fifth trial") or bk_a2_1_sevenvisions. tables/proper-nouns.tsv listed "Primera Prueba" to "Séptima Prueba" and "Siete Pruebas" as names. Owner, 2026-09-23, asked for the ideal in Latin American and Mexican Spanish.
+Rule: An ordinal trial of the prophecy is a numbered step, not a name, and is lower case: "la primera prueba", "la cuarta prueba", "las siete pruebas". The prophecy's own name keeps its capitals ("las Siete Visiones"), and the topic ids stay as they are, since links ignore case.
 
-Decision: (1) An ordinal trial of the prophecy is a numbered step, not a name, and is lower case: "la primera prueba", "la cuarta prueba", "las siete pruebas", as Spanish writes "el séptimo sello", "la quinta plaga" and "los doce trabajos de Hércules". (2) The prophecy's own name keeps its capitals: "las Siete Visiones". (3) Topic ids are unchanged (links ignore case). (4) The "Primera Prueba" to "Séptima Prueba" and "Siete Pruebas" rows leave tables/proper-nouns.tsv. (5) GUIDELINES "Names" says so. Books follow in the book queue.
+Why: Spanish writes a numbered series in lower case ("el séptimo sello", "la quinta plaga", "los doce trabajos de Hércules"); capitals read as English-style capitalization to a Mexican reader.
 
-Rejected: capitals ("la Cuarta Prueba"), which follow the English majority and the old table but read as English-style capitalization to a Mexican reader.
-
-Consequences: about 57 dialogue and journal lines move to lower case; bk_a2_1_sevenvisions is already lower case. Not affected: 75832463172813917 ("third proof"), 17384185671932510007 (the Skaal test), 2799159172401615208 (the Morag Tong's first test).
+Rejected: "la Cuarta Prueba": it follows the English majority and the old proper-noun rows.
 
 ## DEC-0265. Unmarked wording for the player when a line is rewritten anyway (2026-09-23)
 
@@ -1683,164 +1658,23 @@ leaving the Caldera line masculine because its link is nearly unreachable
 Consequences: RUN-A153, RUN-A154 and RUN-A155. Info order 0 pairs out of
 English order in the three topics; topic-graph 0/0/0, links 0, twins 0.
 
-## DEC-0283. Books run 03: the Great Sage, the potentado, 2920 datelines (2026-09-24)
+## DEC-0283. 2920 datelines read as Spanish dates (2026-09-24)
 
-Context: run B03 (plan units 49-72, the first books run on the combined
-brief) put several volumes of three series through parallel
-chunks, and their verified texts disagreed on terms the series shares.
-Three disputes and the series pass after the workflow.
+Rule: A dateline in the 2920 series reads as a Spanish date, "10 de Caída de la Escarcha, 2920", and every volume keeps the series line "2920, El último año de la Primera Era".
 
-Decision: (1) "the Great Sage", the Feyfolken teacher (BookSkill_Enchant1,
-BookSkill_Conjuration1 and 2, bookskill_enchant5), is "el gran sabio". The
-English says Sage in all four books and he lectures his pupils Taksim and
-Vonguldak and never prophesies, so the inherited "el gran vidente" (a seer)
-was a meaning error, not a variant; bookskill_enchant5 changes when its unit
-comes up. (2) "the Potentate" Versidue-Shaie is an office and lower case,
-"el potentado Versidue-Shaie", under GUIDELINES Names (civil titles lower
-case even before a personal name, "el emperador Reman III" in the same
-book), not a byname standing for the name; BookSkill_Conjuration3 and
-BookSkill_Heavy Armor2 write it so, and the other books that capitalize it
-follow as their units come up. (3) The 2920 datelines read as Spanish
-dates, "10 de Caída de la Escarcha, 2920" (books brief, Calendar), not
-"Día 10 de"; the series line stays "2920, El último año de la Primera Era"
-as the eleven other volumes have it. (4) "Crimson Plague" in the books is
-"la plaga carmesí", lower case, as the Tribunal spell "Plaga carmesí" and
-its dialogue say it. (5) "Old Barbyn's Farm" (Conjuration3 and 4) is "la
-granja del viejo Barbyn": Old modifies Barbyn in the English pattern, and
-the farm is no cell or door (DEC-0236(4)). (6) BookSkill_Destruction5
-and BookSkill_Destruction5_open (identical English) carry one text
-(DEC-0143), the Destruction5 verified text with five clauses of the
-_open one.
+Why: A date in Spanish puts the day before the month with "de"; one series keeps one series line.
 
-Rejected: keeping "gran vidente" for series consistency (the four books are
-one series and the English settles it); "el Potentado" as a byname (every
-volume says "the Potentate Versidue-Shaie", the office before the name);
-"la Vieja Granja de Barbyn" (a coined place name the English does not need).
+Rejected: "Día 10 de Caída de la Escarcha": not how Spanish writes a date.
 
-Consequences: STATUS B03; the STATUS book notes and the addendum's "Series
-set by run B03" list the volumes still to follow. Two term calls go to the
-owner: "the Heartland" ("el Área Central" kept in Heavy Armor2) and "the
-Hist" ("la Arboleda" kept in Axe3).
+## DEC-0290. "dinastía" and "familia" before a dynastic name are lower case (2026-09-24)
 
-## DEC-0288. Books run 04: Prince of Plots, tsaesci, the 2920 names (2026-09-24)
+Rule: "dinastía" and "familia" are common nouns and lower case before a dynastic name, with an adjective or alone: "la dinastía Septim", "la familia Lariat", "la dinastía coloviana", "la familia real". A proper name keeps its capitals ("el Imperio Septim").
 
-Context: run B04 (plan units 73-96) put nine more 2920 volumes, both "Bone"
-volumes and the Aedra and Daedra pair through parallel chunks. The
-verifiers matched the reviewed siblings, but several names the English
-itself spells two ways, and one epithet the corpus renders two ways, need
-one form across books.
+Why: An English capital on a common noun is not copied, as Spanish writes "la dinastía Tudor"; the dialogue already wrote "dinastía Septim".
 
-Decision: (1) Boethiah's "Prince of Plots" is "Príncipe de las
-Conspiraciones" in every book (four records already say it; bk_ChangedOnes
-"Príncipe de las Intrigas" follows, and bk_darkestdarkness "Father of
-Plots" is "Padre de las Conspiraciones"). Its case follows DEC-0244:
-capitals where it stands for the name ("el llamado Príncipe de las
-Conspiraciones"), lower case in Restoration4's list of descriptive
-appositions ("Boethiah, príncipe de las conspiraciones; ... Mehrunes
-Dagon, príncipe del desastre"). (2) "Tsaesci" as a people is a race word
-and lower case ("los tsaesci de Akavir"; GUIDELINES Names), as Spear2 and
-Short Blade3 now write it; bk_AnnotatedAnuad, bk_ChildrensAnuad and
-bookskill_long blade3 follow as their units come up; the land Tsaesci
-keeps its capital. (3) A name the English misspells once in a series takes
-the series form: "Castillo Giovese" (Long Blade2 "Giovesse"), "Paso
-Dorsza" (Speechcraft3 "Dozsa"), "Welleg" (Restoration4 "Wellig"), "Rijja"
-(Mercantile3 "Raja"), "Gorkith" (Medium Armor2-3 alternate Gorkith and
-Gorklith; Gorkith is the form the narrator introduces). Short Blade3's
-datelines are Estrella Vespertina, the book's own month, although the
-English says Sun's Dusk. (4) bk_AedraAndDaedra and bk_Aedra_Tarer_Unique
-(identical English) carry one text, the bk_AedraAndDaedra one with the
-English's final break (DEC-0143).
-
-Rejected: "Príncipe de las Intrigas" (one record against four); capitals
-for the epithet in a list of descriptive appositions (DEC-0244(1));
-"Tsaesci" capitalized as a people (a calque of the English capital, as
-"guardias rojos" and "kothringi" are lower case); the English's one-off
-spellings (they break the series for no reason the English gives).
-
-Consequences: STATUS B04; the addendum's "Series set by run B04" and its
-"Later runs" list the records still to follow.
-
-## DEC-0289. Books run 05: Stormcrown, Straw and Darkmoor, the Barenziah and Ajira headings (2026-09-24)
-
-Context: run B05 (plan units 97-120) reviewed bk_ArcturianHeresy, the
-three Biography of Queen Barenziah volumes, both Ajira reports and the
-five Beram journals in parallel chunks. Two names had more than one
-rendering in the corpus. Stormcrown had three: bk_ArcturianHeresy
-"Cúspide de Tormenta" (the run's writer made it "Corona de Tormenta"),
-Morrowind dialogue 152371261350415987 "Talos Trueno-de-Tormenta" and
-Tribunal 28629211662400720427 and 9380184811501515249 "Talos Stormcrown"
-(both Botas del apóstol). Straw and Darkmoor had two: upstream wrote
-"Popote" and "Páramo Oscuro" in bk_BiographyBarenziah1-2 (6 uses), but
-"Straw" and "Darkmoor" in the five bk_RealBarenziah volumes (about 60
-uses; their notes keep Straw on purpose). No terms/ entry or proper-nouns
-row covered either name.
-
-Decision: (1) Stormcrown is "Corona de Tormenta" in all three records
-("Talos Corona de Tormenta" in the dialogue). The English decides it:
-"After their victory, the Nords called Hjalti Talos, or Stormcrown"
-glosses the name Talos, so the meaning has to come through, and the same
-paragraph gives the image ("a storm that followed just above his head").
-(2) Straw (the stable boy) and Darkmoor (Count Sven's county in Skyrim)
-stay in English in both Barenziah series. GUIDELINES Names keeps names of
-people and places as in English unless the upstream already translated
-them. Here the upstream did both, so one English name, one Spanish name
-decides it: the English form, which the Real Barenziah books already
-use. (3) Every Biography volume's title line repeats its name field
-("Biografía de Barenziah vol. I", "vol. II", "vol. III"), as the brief
-requires. The English title lines ("Biography of Queen Barenziah, Vol 2")
-differ from the English names, but vol. II and III already followed the
-names. (4) Both Ajira reports carry the heading "Informe de Ajira para
-ascender a oficial" ("Journeyman Report"), and the Beram journals say
-"retumbos" for "rumblings" (journals 2 and 4).
-
-Rejected: "Trueno-de-Tormenta" (thunder is not a crown; a sense error);
-"Stormcrown" left in English (it drops the gloss the book is making, and
-pass 7 translated transparent epithets, DEC-0155); "Popote" (in
-Mexico a drinking straw, not the hay a stable boy's name suggests);
-"Paja" (a translated name used by 6 records against 60, and a vulgar
-reading in several regions); "Páramo Oscuro" (Skyrim's places stay in
-English in these books: Whiterun, Rifton, Sunguard); "Biografía de la
-reina Barenziah" as vol. I's title line alone (breaks the series).
-
-Consequences: STATUS B05; the addendum's "Series set by run B05".
-terms/core gets `stormcrown.epithet` ("Corona de Tormenta"), and
-`straw.npc` and `darkmoor.place` (kept in English) once this entry is
-appended, because term_store refuses a decision ref it cannot find.
-
-## DEC-0290. "la dinastía Septim", "la familia Septim": lower case before a dynastic name (2026-09-24)
-
-Context: run B06's bk_BriefHistoryEmpire1 verifier disputed the writer's
-"la Familia Septim" and "la Dinastía Septim", which copy the capitals of
-the English "Septim Family" and "Septim Dynasty". The books wrote the
-capital form 14 times against 4 in lower case; the dialogue (topics
-Imperio and Uriel Septim) already wrote "dinastía Septim" 11 times.
-tables/proper-nouns.tsv protects only "Septim", and no DECISIONS or
-GUIDELINES entry settled the case of the common noun.
-
-Decision: (1) The orchestrator ruled that Spanish orthography settles it:
-"dinastía" and "familia" before a dynastic name are common nouns and take
-lower case ("la dinastía Septim", "la familia Septim", "la familia
-Lariat", like "la dinastía Tudor"). The reasoning is DEC-0288(2)'s:
-an English capital on a common noun is not copied. (2) The same holds for
-a common noun with an adjective or standing alone: "la dinastía
-coloviana" (bk_BrothersOfDarkness), "la dinastía cyrodílica de Reman"
-(bookskill_enchant5), "la dinastía Anaquinine" and "Su dinastía"
-(bk_varietiesoffaithintheempire), and "la familia real" for "the Royal
-Family" (bookskill_mystery5, 4 uses). (3) Swept on 2026-09-24 (run B06):
-the eight Brief History volumes in the run, plus bk_madnessofpelagius
-(2), bk_varietiesoffaithintheempire (3), bookskill_enchant5 (2),
-bookskill_mercantile2 (1), bookskill_speechcraft2 (1) and
-bookskill_mystery5 (4). No record in spell-nofix.txt or variety-keep.txt
-had one. Names that are proper names stay capitalized: "el Imperio
-Septim" (the Septim Empire), "la Guerra del Diamante Rojo".
-
-Rejected: the capitals of the English (a calque of English title case,
-and against the dialogue's 11 uses); leaving it to each book (the Brief
-History series had both forms in one volume).
-
-Consequences: STATUS B06; the addendum's "Series set by run B06". No
-terms/core entry: term_store refuses a decision ref it cannot find, and
-legacy-v1 matching cannot tell the common noun's case from the name's.
+Rejected:
+- The English capitals ("la Dinastía Septim"): a calque of English title case.
+- Leaving it to each book: one Brief History volume had both forms.
 
 ## DEC-0291. The Brief History series and the Tel Fyr beings (2026-09-24)
 
@@ -2142,64 +1976,26 @@ records in 08_Script.json. The book headings stay lower case ("La
 gracia del valor") while the scripts write "La Gracia del Valor"; that
 casing is left for a later pass, not a fault of meaning.
 
-## DEC-0317. "Lady Almalexia" and "Lady Barenziah" everywhere; "nuestra señora" stays devotional (2026-10-15)
+## DEC-0317. "Lord X" and "Lady X" are titles, in prose and in names (2026-10-15)
 
-Context: the books review had deferred the split between "Lady Almalexia" (the
-Morrowind lines and books) and "la señora Almalexia" (most Tribunal
-lines). The English itself differs: Morrowind writes "Lady Almalexia",
-Tribunal "the Lady Almalexia" 16 times and "our Lady Almalexia" 4 times.
-An earlier ruling made Barenziah "la señora Barenziah" after "la señora
-Almalexia", but six Tribunal lines still say "Lady Barenziah". Lord
-Vivec and Lord Sotha Sil are "Lord" in every plugin, also for Tribunal's
-"the Lord Sotha Sil". Entry DEC-0046 keeps Lord and Lady as capitalized
-English loans, and a title before a name stays a title.
+Rule: "Lord" or "Lady" before a name is a capitalized title with no article, with or without the English "the", in prose and record names alike: "Lady Almalexia", "Lord Vivec, Lord Sotha Sil y Lady Almalexia", "Cenizas de Lord Brinne". "our Lady Almalexia" is the devotional "nuestra señora Almalexia", a bare "the Lady" "la señora", and "The Most Blessed Lady Almalexia" "La Santísima Almalexia". "lord" as a common noun or house rank and the address "mi lord Molag Bal" stay lower case.
 
-Decision: (1) "Lady" or "the Lady" before Almalexia's or Barenziah's
-name is "Lady", with no article: "con Lady Almalexia", "Lady Barenziah
-regresó". One goddess or queen has one name in every plugin, and the
-triad reads "Lord Vivec, Lord Sotha Sil y Lady Almalexia". (2) "our Lady Almalexia" stays "nuestra señora
-Almalexia": it is devotional, and "servicio a nuestra señora" is a topic
-id the Greeting line must keep. A bare "the Lady" with no name stays "la
-señora" (entry DEC-0313(2)). (3) "The Most Blessed Lady Almalexia" is "La
-Santísima Almalexia", the Spanish devotional superlative, beside "la
-Bendita Almalexia" of entry DEC-0253.
+Why: One goddess, queen or lord has one name in every plugin and field. "Santísimo" is the Spanish devotional "Most Blessed" ("el Santísimo Sacramento"); "Bendita" stays for "Blessed".
 
-Rejected: "la señora Almalexia" everywhere (three edits, but it
-contradicts the Lords); keeping the split by the English
-article (one person would carry two names in the same quest).
+Rejected:
+- "la señora Almalexia" everywhere: it breaks the triad with the Lords.
+- Following the English article: one person would carry two names in one quest.
+- Lower-case "lord" in names: one quest would spell one title two ways.
 
-Consequences: 16 Almalexia lines and 6 Barenziah lines in the Tribunal
-dialogue; two Real Barenziah books (keep-listed, edited by hand). New
-terms with exceptions for the "our Lady" lines.
+## DEC-0318. The seven graces are proper names (2026-10-15)
 
-## DEC-0318. The seven graces are proper names: "la Gracia del Valor" (2026-10-15)
+Rule: Each of the seven graces capitalizes both content words ("la Gracia del Valor", "la Gracia de la Generosidad"), like "las Siete Gracias", and the grace quest names read "Templo: Gracia de X" with no article. A line that praises the quality in the player stays lower case ("Tienes la gracia de la cortesía").
 
-Context: entry DEC-0316 left the sermon books' headings lower case ("La
-gracia del valor") while the shrine scripts, the Morrowind journal
-entries and Ienas Sarandas write "la Gracia de la Generosidad", and the
-books themselves "las Siete Gracias". The seven TT_* quest names in the
-Tribunal and Bloodmoon plugins were lower case too, and two of them
-carried an article the English lacks ("Templo: La gracia del valor" for
-"Temple: Grace of Valor").
+Why: Each grace is the name of a sermon and a shrine prayer, and the shrine scripts, journals and books already wrote it so. The English quest names have no article.
 
-Decision: (1) Each grace's name capitalizes both content words: "la
-Gracia del Valor", "la Gracia de la Audacia", "la Gracia de la
-Justicia", "la Gracia de la Cortesía", "la Gracia del Orgullo", "la
-Gracia de la Generosidad", "la Gracia de la Humildad". It is the name
-of a sermon and a shrine prayer, like "las Siete Gracias". (2) The quest
-names read "Templo: Gracia de X", with no article, as five already did
-and as the English does. (3) A line that praises the quality in the
-player stays lower case: "Tienes la gracia de la cortesía" (English
-"You have the grace of courtesy", lower case too).
-
-Consequences: 14 headings in two keep-listed books, edited by hand; 14
-quest names (seven ids, each in the Tribunal and the Bloodmoon plugin).
-
-Note on entry DEC-0317(3): "La Santísima Almalexia" for "The Most Blessed
-Lady Almalexia" is deliberate. Spanish devotional usage renders "Most
-Blessed" with "Santísimo" ("the Most Blessed Sacrament" is "el
-Santísimo Sacramento"), and entry DEC-0253's "Bendita" stays for the plain
-"Blessed".
+Rejected:
+- Lower-case headings ("La gracia del valor"): they split the sermon books from the shrines and journals.
+- "Templo: La gracia del valor": the English has no article.
 
 ## DEC-0331. Prefixes, copied typos, interjections and the Hand titles (2026-10-16)
 
@@ -2211,196 +2007,15 @@ Rejected: keeping "Hand" (only Lord, Lady and Armiger stay English, DEC-0013).
 Rejected: Spanish interjections on voice lines.
 Rejected: keeping unused allow rows (they hide the next typo that matches).
 
-## DEC-0333. Prose, banners and cells that drifted from their record names (2026-10-16)
+## DEC-0333. Signs name their cells; spell buttons name their spells (2026-10-16)
 
-Context: the name drift audit (scratch/20261016-name-drift-audit.md) asked
-whether the Spanish of every line that quotes a named record carries that
-record's Spanish name. It found eighteen drifts (R1-R18): renamed items and
-creatures still quoted by an old name ("Divisor" for Quebrantador,
-"Espíritu Oso", "vieja bruja Fryse"), cells quoted another way ("Sala del
-Trono", "tumba de Hrothmund", "pueblo skaal", "Túmulo de Kolbjorn"),
-Temple shrine buttons that did not name the spells they grant, and record
-names that had drifted themselves (two banners called an Enchanter
-"hechicero", two female shopkeepers' banners in the masculine, "Llave de
-menta Na"). It also left thirteen questions (U1-U13), which the editor
-ruled on 2026-10-16. The main one: 62 shop and tavern banners differed
-from the cells they hang outside, most only in casing ("Ocho platos"
-against "Balmora, Ocho Platos"), some in their words ("La mazmorra
-afortunada" against "Mazmorra Afortunada", "Mercancías comunes Hlaalu"
-against "Mercancías Generales").
+Rule: A shop or tavern banner is a sign (DEC-0215): it names its cell's part after the town verbatim, with the cell's words and capitals ("Ocho Platos", "Meldor: Armero"); a Vivec canton sign takes natural order ("Mercancías Generales Hlaalu"), an enchanter's banner says "Encantador", a woman's banner and cell take the feminine ("Ropera"), and a banner whose English names its place another way keeps its form. A Choice button that grants a spell carries the spell's name in sentence case, except the shrine cures, which keep their short words ("Curar veneno"). A title inside a Choice literal takes single quotes.
 
-Decision: (1) A shop or tavern banner is a sign, so entry DEC-0215 governs it:
-it names its cell verbatim, with the cell's words and the cell's capitals,
-not the sentence case of entries DEC-0026 and DEC-0030. "Ocho Platos", "Club del Shalk
-Negro", "Meldor: Armero", "Mazmorra Afortunada", "Hoyo de Fara en el
-Muro", "Milie Hastien: Ropera Exquisita". The name is the cell's part
-after the town. A Vivec canton cell ("Vivec, Hlaalu, Alquimista") gives
-its sign the natural order of entry DEC-0236(4), "Alquimista Hlaalu"; only the
-words and capitals come from the cell: "Mercancías Generales Hlaalu",
-"Encantador Telvanni". The Enchanter banners take the class word
-"Encantador" ("Miun-Gei: Encantador", and "Vari: Encantador", which, like
-its English, shortens "Llether Vari"); the banners of Bivale Teneran and
-Dandera Selaro take their cells' feminine "Ropera" and "Herrera". The
-Tel Branora banner "Taberna de Sethans" names the cell "Taberna de
-Sethan", the same tavern (the banner hangs at Tel Branora; English
-"Sethans Tradehouse" against "Sethan's Tradehouse"), and takes its form.
-Banners whose English names their place another way ("Puchero y
-argamasa", "Las flores de oro", Nalcarya, Tiras Sadus, Ibarnadad, Desele,
-the St. Olms and St. Delyn halls) are not signs of a cell in this sense
-and stay as they are.
-
-(1a) `scripts/sentence_case.py` no longer lowers a sign: an Activator
-whose name is a sign form of a live cell, as defined in (1), is exempt
-(TOOL-0334). "Vari: Encantador", which no rule can derive, takes a
-`name` keep row in tables/case-exceptions.tsv.
-
-(2) Prose that quotes a place, an item or a creature uses the record's
-Spanish name. Each fix and its English:
-- "Quebrantador te ha hecho una herida mortal." (ouch_sunder, "Sunder").
-- "almohada requetecómoda" (pillowScript, "Extra-Comfy Pillow").
-- "la búsqueda del Oso espíritu." (weretracker2Script and
-  weretrackerStatScript, "the Spirit Bear").
-- "Los cielos de Mournhold vuelven a estar despejados." (TribEnd, the four
-  Say subtitles tr_azuraend3a-3d; "The skies of Mournhold are clear once
-  again"). The Spanish named Morrowind, and "están claros" was a calque.
-  The same subtitles also take the vocative comma ("Lo has hecho bien,
-  mortal."), "él" twice, and lose the comma copied from the English
-  "Vivec, is dead". No clip in voice/provenance.json was generated from
-  them, so no Spanish voice file goes stale. Note that `just voice-stale`
-  reads only dialogue records and would not report a Script Say clip.
-- "el Salón del Trono", the cell's word, in Book bk_irano_note and seven
-  Tribunal lines ("en el Salón del Trono", "fuera del Salón del Trono").
-- "el túmulo de Hrothmund el Rojo", "Dentro del túmulo", "Busca el Túmulo
-  de Hrothmund" (22907504756187992, "barrow"). Only Louis Beauchamp
-  answers the topic "Túmulo de Hrothmund", so Svenja's line links it in
-  neither language and links.tsv takes no row.
-- "El asedio del Poblado Skaal" (the BM_SkaalAttack quest name).
-- "el Túmulo Kolbjorn" (four mi única amiga lines), as the cell and the
-  quest's journal write it.
-- "la Sede de la Morag Tong" (920337182508630738).
-- "una daga de herida invernal de alguna arpía glacial" (two pequeño
-  consejo lines, "a frysehag's winterwound dagger"; the creature of entry
-  DEC-0155).
-- "Jon Buhonero" in the two Choice buttons of 186405935283923376, as the
-  Npc and his journals have it.
-- "Le enseñas el libro de cuentas secretas de Caldera." on both buttons
-  (2176253323006810316, 317397797188695026), the ledger shape of entry DEC-0157.
-- "en el Túmulo Jolgeirr. Además, allí había un libro, 'Caída del Príncipe
-  de las Nieves'." (26086230462119628166). The title stays in single
-  quotes because a double quote would end the Choice literal. The same
-  sentence restores the English "ancient" and drops the calque comma.
-- "'Diez-Lenguas' Weerhat" with the Npc's quotes in the five journals whose
-  English has them. Spoken lines keep "Diez-Lenguas Weerhat", the topic id
-  they link.
-- The greetings of Benunius Agrudilius and Fara (1425616576295610166,
-  527372282078813986) quoted the old banners: "de La mazmorra
-  afortunada", "de El hoyo de Fara en el muro". With (1) the banners no
-  longer carry the article, so the prose goes lower case like the other two
-  Lucky Lockup lines, per entry DEC-0236(4): "de la mazmorra afortunada", "del
-  hoyo de Fara en el muro".
-
-(3) A Choice button that grants a spell carries the spell's name in its
-sentence case (GUIDELINES "Names"; entry DEC-0152). In all 16 Temple and
-Imperial shrine scripts the cure buttons read "Curar enfermedad", "Curar
-plaga" and "Curar veneno". The spells these buttons cast have longer names
-("Toque de cura de veneno"), and the English buttons are short forms too,
-so the buttons keep their own words in sentence case. The named blessings
-take the spell exactly: "Gracia de la Doncella", "Gracia de Rilm", "La
-inhabitación de Veloth", "El misterio de Vivec", "La furia de Vivec", "La
-humildad de Vivec", "La roca de Llothis", "Restaurar atributos".
-shrineRilm's "Si" takes its accent.
-
-(4) Record names: "Llave de Menta Na" (key_menta_na), with "Menta Na" added
-to tables/proper-nouns.tsv so that no casing pass lowers it again. "Escudo
-eléctrico" (Activator active_akula_lightning), the name of the Spell
-lightning shield and of the alchemy prose; "relámpago" appeared nowhere
-else.
-
-(5) Cells: one place, one name, through rename_cell.py. "Balmora, Gremio
-de la Morag Tong", as Sadrith Mora's guild and the 22 prose uses write it.
-"Tel Branora, Mazmorras de la Torre", as at Tel Uvirith: both are the
-English "Tower Dungeon", and no entry or term fixes another word.
-"Ebonheart, Misión argoniana", by the demonym rule (entry DEC-0030), as the 25
-prose lines already write it. "Tel Vos, Mazmorra": the same English word,
-"Dungeon", in the singular as the English has it. "Balmora, Milie
-Hastien: Ropera Exquisita": the shopkeeper is female, as with the
-feminine cells and banners of Bivale Teneran and Dandera Selaro; her
-banner follows verbatim. No prose names these cells.
-
-(5a) shrineMaarGan's first MessageBox takes the final period its twin has.
-
-(6) Two side findings in the same strings: Helseth's subtitle in
-karrodMovement takes its opening mark ("¡Que comience el duelo!"), and
-"It's not a mistake you'll get to repeat." is "Es un error que no tendrás
-ocasión de repetir." in 241682758788163302 and its twin
-243683213951405453. Both said "No está de más repetírtelo", the opposite
-sense.
-
-(7) Kept:
-- U6, "las tumbas antiguas de Skaalara": the topic "Tumbas de Skaalara"
-  is Spanish-only (entry DEC-0185), and a second line linking it needs its own
-  ruling.
-- U7, "Recuperar la chatarra": the quest title's short form is
-  unambiguous.
-- U8, "las extrañas semillas": a prompt, not the item's label, and the
-  adjective may precede it.
-- U11, "hogar del Consejo Telvanni": the paraphrase avoids a second "Casa"
-  after "sede de la Casa Telvanni".
+Why: The player reads the sign, then the cell name on entering. A double quote would end the Choice literal.
 
 Rejected:
-- Sentence case for the banners. A sign then reads differently from the
-  cell name the player sees on entering, which entry DEC-0215 forbids.
-- The feminine "Milie Hastien: Ropera Exquisita" for the banner alone:
-  the banner follows its cell, so the cell is renamed with it.
-- "Tel Vos, Mazmorras": the English is singular.
-- A keep row per banner in tables/case-exceptions.tsv: the rule of (1)
-  already says which names qualify, and rows go stale with every rename.
-- Double quotes for the Snow Prince title inside the Choice: they would
-  end the literal.
-- "Calabozos" for both Tower Dungeons: "Mazmorras" was the ruling.
-- Declaring a "Túmulo de Hrothmund" link for Svenja: the gate would report
-  it unreachable.
-
-Consequences: Commit A (RUN-A180) changes 109 records.
-- 22 scripts: ouch_sunder, pillowScript, the 16 shrine scripts, the two
-  Bloodmoon weretracker scripts, TribEnd and karrodMovement. Only the
-  string literals change; the bytecode does not (precedent RUN-A118).
-- 1 Tribunal book and 29 dialogue records: 14 Tribunal, 9 Bloodmoon and
-  6 Morrowind.
-- 55 banner Activators, active_akula_lightning and key_menta_na. Of the
-  audit's 62 banners, 8 Vivec canton signs differed from their cells only
-  in word order and keep it (entry DEC-0236(4)); furn_banner_tavern_elven was
-  not on the audit's list but names the Elven Nations cell, so it changes
-  too.
-- No other plugin carries these records.
-- spell-allow.txt loses the stale Fryse, fryse and Hawker rows; the Jon
-  row's reason now names Jon Buhonero.
-
-Commit B (RUN-A181) renames 3 cells through `rename_cell.py --map`:
-3 cell records, 3 door destinations, 3 path grids, 6 info cell filters,
-5 result-script literals and 1 Script literal (rabinna_death). The tool
-compares names case-insensitively, as the engine does, and refuses a
-case-only rename, so "Misión Argoniana" ran as two map rows through a
-temporary name; the end state is a pure case change and no prefix test
-changes meaning. The split files are renamed with `git mv`, and cell-refs
-and cell-parity stay at 0.
-
-The follow-up commit (RUN-A182) does the rest:
-- It renames 2 cells through `rename_cell.py --map` (Tel Vos and Milie
-  Hastien): 2 cell records, 4 door destinations and 2 path grids.
-- It changes 3 banners (Vari, Sethan, Milie Hastien) and the
-  shrineMaarGan string.
-- It adds the `sentence_case.py#sign_names` exemption with
-  tests/test_sentence_case.py (TOOL-0334), plus a `policy` row and the
-  "Vari: Encantador" `name` row in tables/case-exceptions.tsv.
-
-- Five older signs that a rerun of sentence_case.py would still have
-  lowered (the two "Molag Mar" signs, "Gremio de Magos de Caldera",
-  "Compañía Minera de Caldera", "Suministros de Mebestian") are kept by
-  four rows added to tables/proper-nouns.tsv: "Molag Mar", "Caldera",
-  "Mebestian" and "Compañía Minera de Caldera". A dry run then changes no
-  sign. The 45 other names a rerun would still change are outside this
-  entry; nothing reruns the pass.
+- Sentence case for banners: the sign then differs from its cell.
+- A keep row per banner: `tools/edit/sentence_case.py#sign_names` derives them from the cells, and rows go stale.
 
 ## DEC-0335. Fair Helas, the Hlaalu banners, visible GameSettings (2026-10-16)
 
@@ -2437,106 +2052,15 @@ Rejected:
 - "crepúsculo" in the evening branch: true to the hour, not to the recording.
 - one blended wording ("En la hora del alba o del ocaso"): neither the English nor the recording says it.
 
-## DEC-0342. The audits' clear-cut minor items (2026-10-16)
+## DEC-0342. Small grammar calls from the audits (2026-10-16)
 
-Context: entries DEC-0311, DEC-0336, DEC-0158, DEC-0339, DEC-0341 applied the meaning errors of the 2026-10-16
-audits and left their MINOR items, notes and side findings for a later
-sweep. One table now collects them all
-(scratch/20261016-minor-sweep.md): the two meaning audits and their
-readers' notes, the sample, short-book and voice audits, the protected
-and 36 Lessons reviews, the name drift side findings and the 36 Lessons
-notes. 174 rows; 14 were already fixed by a later commit.
+Rule: A blessing takes the subjunctive ("Que los dioses te concedan justicia", "Que los Nueve te concedan sabiduría"). "dónde" with a verb of motion is accepted ("¿Dónde vas?"). "¡Lord, Madre y Mago!" is the ALMSIVI oath, a phrase row of `layers/core/tables/proper-nouns.tsv`.
 
-Decision: (1) Only the clear-cut items are applied: grammar slips
-(agreement, tense, mood, leísmo under entry DEC-0047), missing or wrong
-accents and inverted marks, typos, stray or missing punctuation, doubled
-spaces, casing against entries DEC-0030 and DEC-0156 and tables/proper-nouns.tsv, a
-word whose sense is plainly wrong for the English ("Ya puedo decir que"
-for "I can already tell", "Bien por mí" for "It's fine with me"), and a
-calque that does not read as Spanish ("Al sol y caliente", "ha crecido
-descuidado", "Incluso eso no cubre"). Where a twin already had the right
-wording, the fix copies it. 61 rows, 95 records. Each was checked again
-against the English first.
-(2) Some of the applied fixes:
-- The blessings take the subjunctive: "Que los dioses te concedan
-  justicia", "Que los Nueve te concedan sabiduría".
-- "Club de las Naciones Élficas" (a DECIDED phrase) in 9 records, "Copa
-  Amarga" (entry DEC-0156) in 6, and "Boyantes Armiger" in sermon 24.
-- "¡Lord, Madre y Mago!", the ALMSIVI triad that tables/proper-nouns.tsv
-  protects as deity epithets. The oath's spelling, which two books
-  already use, becomes a fourth row there.
-- "Palabras de la madre de clan Ahnissi": Ahnissi is the clan mother,
-  not the clan.
-- MV_SlaveMule says "no era la esclava" for Rabinna.
-- The High Elf female slave's "¿Necesitas una sirvienta?", by entry
-  DEC-0274's rule for a speaker describing herself.
-- In the Daedra speeches, "Mátalo", "Lo encontrarás", "Búscalo", "él
-  era" and "cuál".
-- Anara says "ofrecerte", as she says tú to the serjo everywhere else.
-- Mehrunes Dagon's shrine (DaedraMehrunes) says "un digno portador de la
-  Navaja de Mehrunes". Entry DEC-0339 kept "del Navaja" frozen on the belief
-  that the line had a clip, but voice/provenance.json has no key on its
-  sound path, Vo\Misc\DA_MehrunesChoice1.wav. Entry DEC-0399's rule therefore
-  applies, and the editor made the fix in a follow-up commit.
-(3) Dropped: style preferences and defensible nuance losses; anything a
-topic id holds ("lobos de la nieve", "mercancías comerciales queridas");
-lines with a generated clip ("Ahora muere", "Mi señoría", "valer la
-molestia"); sound effects; term questions ("magos de
-batalla", "Velothianos", "casa no llorada"); and the usted of the Legion
-greetings, a pass-7 flavour call.
+Why: A wish takes the subjunctive in Spanish; "¿dónde vas?" is accepted usage, so changing it is a style preference.
 
 Rejected:
-- "Club del Shalk Negro" in prose. No proper-nouns row covers it. Prose
-  may name a place in lower case (entry DEC-0236(4)), and the name drift
-  audit's U13 advised no prose edit.
-- "¿Adónde vas?" for "¿Dónde vas?". "dónde" with a verb of motion is
-  accepted usage.
-
-Consequences: 95 records. 81 dialogue records: 65 Morrowind, 8
-Tribunal, 8 Bloodmoon. 63 of them are voiced lines with no generated
-clip, and 1 is a Choice literal in a result script. 9 Script records
-changed only in Say and Choice literals: VampireMolag, DagothUrCreature2,
-DaedraMalacath, DaedraMehrunes, DaedraMolagBal, DaedraBoethiah,
-DaedraSheogorath, playScript and WolfDoorScript. 5 books:
-bk_guide_to_vivec and bk_wordsclanmother, and sermons 14, 24 and 31,
-which are keep-listed and were edited by hand. Each edit was anchored on
-its record id with an asserted count. Every record id exists in one
-plugin only. `just voice-stale` lists the same 6 clips. links.tsv needs
-no change, spell-allow.txt needs no row, and the variety stale baseline
-in ratchet.tsv stays at 14. tables/proper-nouns.tsv gains the row "Lord,
-Madre y Mago". playScript's Choice "¿Cómo te llamas" also gains its
-closing "?", which no audit listed.
-
-Status: applied.
-
-## DEC-0343. "Lord" keeps its capital before a name in names too (2026-10-16)
-
-Context: entry DEC-0156 rejected "Cenizas de Lord Brinne" because the corpus
-lowercased "lord" before a name in item and book names. Entries DEC-0046 and DEC-0317
-since settled that prose writes the title "Lord X", and the
-Jornibret poem's own body says "Lord Jornibret" under the book name
-"Último baile de lord Jornibret". That left the split between
-names and prose to the owner. Owner, 2026-10-16: capitalize.
-
-Decision: (1) A "Lord X" title before a name is "Lord X" in record names
-as in prose, so one person's title reads one way: "Cenizas de Lord
-Brinne", "Llave del cofre de Lord Brinne", the urn 'Urna grabada "Lord Brinne"',
-"Perg. venganza de Lord Mhas", and "Último baile de Lord Jornibret" (name
-and the heading in the book's body). (2) This reverses entry DEC-0156's
-rejection of the capital and settles that split. (3) Untouched: "lord" as a
-common noun or a house rank ("el lord Telvanni de mayor rango") and the address "mi lord Molag Bal".
-
-Rejected: leaving the split. A player reads "lord Brinne" on the urn and
-"Lord Brinne" in the same quest's prose and sees two spellings of one
-title.
-
-Consequences: 5 records: 2 MiscItem, 1 Container, 2 Book
-(bookskill_light armor3, sc_lordmhasvengeance), none keep-listed. The
-term scroll-of-lord-mhas-vengeance.book follows, and its rationale no
-longer cites entry DEC-0030 for the lower case. No topic id, cell name or
-script literal holds these names.
-
-Status: applied.
+- "¿Adónde vas?" as a correction.
+- A proper-nouns row to capitalize "Club del Shalk Negro" in prose: prose may name a place in lower case, and the name drift audit advised no edit.
 
 ## DEC-0347. "señor" for Dagoth Ur; "la facción %Faction" (2026-10-19)
 
@@ -2659,7 +2183,7 @@ with it. No AddTopic or test named the topic.
 ## DEC-0353. Prophecy verse titles: sentence case, in quotes (2026-10-19)
 
 Context: the owner had kept the capitals of the prophecy-verse titles in the
-journals ("El Extraño", "Las Siete Maldiciones"), per DEC-0264(2). The owner
+journals ("El Extraño", "Las Siete Maldiciones"), per DEC-0264. The owner
 revisited that call: a verse title is a title and follows the sentence
 case of book titles, like the Book names already did ("El extraño", "Las
 siete maldiciones", "La profecía perdida").
@@ -2669,7 +2193,7 @@ inside quotes, everywhere, journals included: "El extraño", "Las siete
 maldiciones", "La profecía perdida". "Las siete maldiciones del Sharmat"
 (EN "The Seven Curses of the Sharmat", the same prophecy as one speaker
 remembers it) follows them. (2) "las Siete Visiones" keeps its capitals
-as the prophecy's name (DEC-0264(2)). (3) A book heading that is the verse
+as the prophecy's name (DEC-0264). (3) A book heading that is the verse
 itself stays unquoted. (4) The descriptive "siete maldiciones" of the
 verses and lines ("las siete maldiciones de Dagoth Ur") stays lower case
 and unquoted.
@@ -2688,121 +2212,16 @@ Profecía Perdida", "Las Siete Maldiciones" and "el Extraño" keep their
 capitals. Changing them is a case-only rename, which `rename_topic.py`
 does not handle safely (347 Consequences, "Durmientes").
 
-## DEC-0356. Cited work titles: sentence case, straight double quotes; laws and labels excepted (2026-10-19)
+## DEC-0356. Cited work titles: sentence case in straight double quotes (2026-10-19)
 
-Context: DEC-0157 put Book names in sentence case. 353 put the three
-prophecy-verse titles in sentence case and in quotes. Dialogue and books
-still cited other works in three ways: bare ("un ejemplar de A
-contrapelo", "MI copia de Legiones de muertos"), quoted in title case
-("Metafísica Divina"), and quoted in sentence case. A bare
-sentence-case title reads as prose. The audit
-(scratch/20261019-titles/report.md, findings.tsv) reviewed every
-citation and found 95 lines to fix. It left eleven questions and the
-title-case topic ids for the owner. The owner answered on 2026-10-19.
+Rule: A cited book, poem, song, sermon, prophecy verse or foreign title is sentence case in straight double quotes, a needed article outside (`las "Crónicas de Nchuleft"`). A thing in the world keeps its capitals ("las Siete Visiones"); laws and charters keep theirs with no quotes ("Ley de Gremios"); a label (a Book's name, a quest name, a title line) takes no quotes, and a name's own quote marks stay where the English has them ("'Diez-Lenguas' Weerhat"; spoken lines write the topic id). A title topic id is sentence case like any topic id (DEC-0185).
 
-Decision: (1) A cited work title is sentence case inside straight
-double quotes. That covers a book, poem, song, sermon or prophecy
-verse. Proper names inside it keep their capitals ("Libro de alcoba de
-Boethiah", "Cuatro Esquinas de la Casa de los Problemas"). A Spanish
-article that the sentence needs stays outside the quotes (`las
-"Crónicas de Nchuleft"`). Only the straight `"` is used: curly quotes
-and « are not separators in keywordsearch.cpp and break topic links.
-(2) A name of a thing in the world keeps its capitals even when it
-names a text ("las Siete Visiones", DEC-0264(2)). (3) Exception (a):
-official documents, laws and charters keep the capitals of their
-significant words and take no quotes ("Ley de Gremios", "Estatutos del
-Gremio de Magos"). The charters' two quoted "Ley de Gremios" lose their
-quotes. (4) Exception (b): labels never take quotes. A label is a
-Book's own name field, a quest name or a title line inside a book.
-"Gremio de Magos: Robar el Chimarvamidium" stays as it is.
-(5) The owner's answers:
-- Kagrenac: `el "Libro de planos de Kagrenac" y los "Diarios de
-  Kagrenac"`. The plural stays for the topic link.
-- Hospitality Papers in prose are a permit, not a work: "papeles de
-  hospitalidad", lower case.
-- 'Casa Redoran: Informe de Shishi' is kept.
-- Trebonius (25870222012130220462): 'Este libro, "El huevo del tiempo",'.
-- The Red Book is "Libro rojo de la Gran Casa Redoran" (short form
-  "Libro rojo"), quoted, in sentence case.
-- "Enciclopedia tamriélica" is quoted every time.
-- Foreign-language titles are quoted ("Mnoriad Pley Bar", "Meh
-  Ayleidion", "Dansir Gol", "Dirith Yalmillhiad").
-- The Gnisis pass and ledger names keep their descriptive form as they
-  are: "Pase: mina de huevos de Gnisis", "Cuentas de la mina de Gnisis"
-  (owner, after the hold: the ledger cannot carry the cell name "Gnisis,
-  Mina de Huevos" inside 31 characters).
-(6) Names beside the rule:
-- "la batalla de la Montaña Roja": "batalla" is a generic noun, lower
-  case except at the start of a sentence or a name.
-- "las Herramientas de Kagrenac" are named artifacts, capitalized
-  everywhere.
-- Both get a phrase row in tables/proper-nouns.tsv.
-- "La Reina Loba" in the nine Wolf Queen Book names and title lines,
-  for Potema's byname.
-- J'Zhirr takes the Npc record's spelling everywhere it is text, per
-  DEC-0304(4): the Book "Nota de J'Zhirr", the key "Llave de J'Zhirr" and three
-  dialogue lines (19521152372291710481, 274292533383316844,
-  29246122175967962). Record ids, owners, speakers and filters keep the
-  id "J'zhirr". The proper-nouns row "J'zhirr" is removed.
-- 'Diez-Lenguas' Weerhat keeps its single quotes, as DEC-0333
-  has it. The quotes are part of the Npc's name, which is a label, not a
-  quotation, so GUIDELINES "Text" does not apply. The brief's item to put
-  1910120722584628677 and 244499154941416119 in double quotes was wrong.
-  2b6b30a1 applied it, and RUN-A230 reverted it. 333 stands.
-(7) Topic ids that are titles take sentence case through
-`rename_topic.py`, per DEC-0185: each word takes the case of its English
-counterpart, and a capital inside the English id is lowered, as
-"Divine Intervention scrolls" became "pergaminos de intervención
-divina". "Durmientes" (English "Sleepers") keeps its capital: it is one
-word, so it is the id's first word, and the English starts with a
-capital. "ataques de Durmientes" (English "Sleeper attacks") becomes
-"ataques de durmientes": the member noun is lower case inside the id,
-per DEC-0373. This entry amends
-DEC-0353 only by generalizing it from the verse titles to every cited title.
+Why: A bare sentence-case title reads as prose. Curly quotes and « are not separators in OpenMW's keyword search and break links.
 
 Rejected:
-- Capitals in quoted titles (title case), which follow the English.
-- Leaving titles bare. Once quoted, no title read better with capitals.
-- Quotes in quest names, which would put nested quotes in the journal
-  heading.
-- Lower case for Kagrenac's books as private notebooks: the term
-  kagrenac-s-planbook.book pins the name.
-- The Book form "Informe sobre Shishi" for the quest name, which would
-  split it from the topic.
-- "Tamrielica" as a fixed Latin-style title.
-- Bare foreign titles, read as names of classics.
-- Capitals for the battle, which is a generic noun.
-- Lower case for Kagrenac's Tools, which are named artifacts.
-
-Consequences: seven commits.
-- 2b6b30a1 (RUN-A224): quotes and case in 120 records. These are 84
-  audit fixes, 21 Kagrenac lines, 5 hospitality lines, the Trebonius
-  line, 6 books (Alteration2, Block3, Marksman2, both charters, Sharn's
-  notes), 2 'Diez-Lenguas' lines (reverted in RUN-A230) and
-  BookSkill_Acrobatics2 by hand (spell-nofix).
-- 7aff1c46 (RUN-A225): 39 records. The battle is lower case in 18, the
-  Tools are capitalized in 12, plus the 9 Wolf Queen Books and
-  J'Zhirr. bk_vivec_no_murder and bk_vivecs_plan were edited by hand
-  (variety-keep). Two proper-nouns rows were added.
-- 51405f38 (RUN-A226): case-only renames in `rename_topic.py` (TOOL-0357).
-- 8467255a (RUN-A227): 12 topic ids renamed: La lengua común, El progreso
-  de la verdad, Metafísica divina, Huevo del tiempo, Secretos de cocina
-  Redoran, Thirsk, una historia, Antecedentes de la ley dwemer,
-  Jardines colgantes, La profecía perdida, Las siete maldiciones, el
-  extraño, ataques de durmientes. 6 AddTopic calls followed, plus 12
-  topics.tsv rows and 76 links.tsv rows.
-- The follow-up (RUN-A228) clears GIT_* in the new git test, so that it
-  cannot write the outer index from inside the pre-commit hook.
-- 78478f19 (RUN-A229): J'Zhirr in the key and 3 dialogue lines; the
-  proper-nouns row "J'zhirr" is removed.
-- 1f7848f5 (RUN-A230): the two 'Diez-Lenguas' journals go back to 333's single-quoted
-  Npc name.
-
-None of the changed lines is voiced. The checks pass, linkmap check
-reports 0 problems, and learnable is 2032 ok.
-
-Left open:
-- Periodicals other than the Red Book, and scripture, have no case yet.
+- Title case inside the quotes: it copies the English.
+- Quotes in quest names: they nest in the journal heading.
+- Bare foreign titles: they read as names of classics.
 
 ## DEC-0359. Out-of-batch twin fixes, Voice filters and description families (2026-10-20)
 
@@ -2953,53 +2372,6 @@ Kept: the English stutter "E-e--e-excuse me" ("D-d--d-disculpa"), developer
 separator lines, and the rules list of bk_bm_aevar; `layers/core/keep/typography-keep.tsv`
 lists each. The `typography` gate fails on any other "--" (TOOL-0376).
 
-## DEC-0377. Names may run to 38 characters (2026-10-20, amends DEC-0025, DEC-0157 and DEC-0225)
-
-Context: DEC-0025 and DEC-0225 cap an item name at 31 characters, and
-DEC-0157 sets the 31-character rungs for book names. The cap came from
-the original engine and the Construction Set, which cut the English's own
-names ("Belt of Sanguine Impaling Thrus"). The release targets OpenMW only.
-OpenMW 0.51 reads every name field at the length its subrecord has
-(`components/esm3/esmreader.cpp#ESMReader::getHString`, used for FNAM by the
-record loaders; references/openmw commit
-f4bec41444214a7903bebd178389ca22ca13f646). tes3conv writes a name of any
-length, except a faction rank name, a fixed 32-byte field: over 31 it fails
-with "Invalid string length". About 300 names carry an abbreviation for the
-old cap ("Hab.", "Perg.", "Guant.", "H.", "F."), and more drop a preposition,
-"Poción de" or "Cinturón".
-
-In OpenMW a long name widens the tooltip and the HUD and wraps in messages.
-It is clipped, with no ellipsis, in the magic menu list (a window the player
-can resize), the quick-key magic selection and the repair and recharge
-dialogs (both a fixed 330 px wide), and the spell merchant list (425 px)
-(`apps/openmw/mwgui/spellview.cpp#SpellView::layoutWidgets`,
-`files/data/mygui/openmw_magicselection_dialog.layout`,
-`files/data/mygui/openmw_repair.layout`). Containers, barter and the
-inventory show icons, so a name appears there only in the tooltip.
-
-Decision (owner 2026-10-20): (1) A display name may run to 38 characters,
-the estimated width of the fixed 330 px dialogs. Every rule of DEC-0025,
-DEC-0157 and DEC-0225 that names 31 now reads 38: the full form is used where it
-fits, and only a longer name is shortened, by the same rungs and in the
-same order (a dropped preposition, "Guant.", "vol."/"cap.", "Perg.", the
-potion family steps). (2) An abbreviation or dropped word made only for the
-old cap is undone where the full name fits in 38. A family still takes its
-longest member's shape. (3) Faction rank names stay at 31: the file format
-fixes them at 32 bytes. (4) Armor side labels keep "izq."/"der." (DEC-0310);
-that is a style rule, not a width one. (5) Never "d" for "de", never a
-word cut mid-way, never a one-letter abbreviation ("H.", "F.").
-
-Rejected: (1) No cap. The fixed dialogs clip a long name with no ellipsis.
-(2) Keeping 31. The cap no longer serves an engine the release supports,
-and it leaves hundreds of names abbreviated. (3) An in-game test before the
-change, with a throwaway plugin. The owner chose to lift now and check in
-game after; a clipped name found then is shortened by the rungs.
-
-Consequences: the name lint's limit, the type check's fallbacks and the
-`_note` lines that say a name must not be expanded follow the new number.
-A book title line that repeats its name in full (DEC-0214) now often
-matches the name exactly.
-
 ## DEC-0378. Honorifics are lower case before a name (2026-10-20)
 
 Rule: "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence ("serjo Salyn Sarethi", "sedura Iachilla Xyr"). A sentence start or a signature line keeps the capital. The `typography` gate's honorific rule enforces it.
@@ -3017,53 +2389,6 @@ Why: The cells are the fixed reference for a place; casing and spelling follow t
 Rejected:
 - "cloacas" with the cells renamed.
 - Following a drifted majority over a ruling ("Caramillo dorado" to match one stray "Arroz salado").
-
-## DEC-0386. Names are held to the pixel width of the list that shows them (2026-10-21, amends DEC-0377)
-
-Context: DEC-0377 let a name run to 38 characters, an estimate of
-what the fixed 330 px dialogs hold, and planned an in-game check after.
-A measurement replaced the estimate (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646, MyGUI 3.4.3). OpenMW draws
-the shipped font (`layers/core/assets/Fonts/`) at 16 px with no kerning, and
-a line is the sum of the glyph advances. At GUI scale 1.0 the repair and
-recharge lists leave 277 px for a name and the quick-key magic selection
-273 px (`files/data/mygui/openmw_repair.layout`,
-`apps/openmw/mwgui/quickkeysmenu.cpp#MagicSelectionDialog::MagicSelectionDialog`);
-the spell merchant list is wider and every spell it sells is in the
-quick-key list too. That is about 34 average characters, not 38: release
-0.0.4 carries 33 names that clip, 20 of them scrolls. A name that appears in
-none of these lists (a constant-effect ring, a key, a potion, an ability)
-shows only in tooltips, the HUD and messages, which widen or wrap; 38 cut
-those for no reason, such as the Sanguine wisdom rings.
-
-Decision (owner 2026-10-21): (1) A name that can appear in a clipping list
-must fit the narrowest one it can appear in, measured in pixels in the
-shipped font: 273 px for spells, powers and items enchanted cast-when-used
-or cast-once, 277 px for weapons with a condition, armor and cast-on-strike
-items. Where 377 and the rules it amends name 38, they now read this
-budget. (2) A name no clipping list shows has no length limit; its full
-form is used. (3) The budget covers the name alone, not the " (N)" count
-the quick-key list adds to a stack. (4) A family no longer takes its
-longest member's shape for width: only a name over its budget is
-shortened, by the rungs of DEC-0377(1). (5) DEC-0377(3) to (5) stand: faction ranks
-stay at 31, "izq."/"der." stay, and never "d", a cut word or a
-one-letter abbreviation.
-
-Rejected: (1) Raising the cap to 40. It still cut keys
-of 41 to 43 characters that no list clips, and it let more clipped names
-through. (2) Reserving room for the stack count: about 46 scrolls would
-shorten instead of 19, for a count the inventory icon also shows. (3)
-Keeping the family rule: one 299 px scroll would put all 134 scrolls back
-to "Perg.", and about 250 names in all would be abbreviated though they fit.
-(4) Budgeting the magic menu: the player resizes it, and at the default
-36 % of a 1920 px view it holds about 570 px.
-
-Consequences: the lint measures names in pixels (TOOLING entry to follow).
-The 33 names over budget are shortened, and names shortened only for 38
-outside the lists regain their full form: the Sanguine wisdom rings and
-belts, the keys, and the potion families that dropped "Poción de". A family
-can now mix full and shortened members, such as "Pergamino" and "Perg.".
-The in-game look at 0.0.4 checks the clipped names and those within 8 px
-of their budget, the measurement's margin of error.
 
 ## DEC-0388. Lines that gender the player are split by player sex (2026-10-21)
 

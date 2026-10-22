@@ -42,17 +42,17 @@ ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 # A name that OpenMW shows in a list that clips it must fit that list's
 # width in the release font (`tools/checks/name_width.py`); any other display
 # name has no length limit. A faction rank name stays at 31 characters,
-# because the file format gives it a fixed 32-byte field (DEC-0386).
+# because the file format gives it a fixed 32-byte field (DEC-0025).
 RANK_LIMIT = 31
 # A lone "d" standing for "de" in a name: the length rule shortens a name by
-# dropping a preposition or article, never by eliding "de" (DEC-0025,
-# DEC-0225, DEC-0377). An apostrophe on either side is a proper name's "d'".
+# dropping a preposition or article, never by eliding "de" (DEC-0025).
+# An apostrophe on either side is a proper name's "d'".
 ELIDED_DE = re.compile(r"(?<![\w'’])d(?![\w'’])")
 ELIDED_DE_ID = "name-shape.elided-de"
 NAME_LENGTH_ID = "name-shape.length"
 NAME_WIDTH_ID = "name-shape.width"
 # A one-letter abbreviation ("H.", "F.") is never a way to shorten a name
-# (DEC-0377(5)); an initial the English name also writes ("G. Lyngas")
+# (DEC-0025); an initial the English name also writes ("G. Lyngas")
 # is a person's initial, not an abbreviation.
 ONE_LETTER = re.compile(r"(?<![\w.])(\w)\.")
 ONE_LETTER_ID = "name-shape.one-letter"
@@ -110,7 +110,7 @@ def name_overflow(row: AlignedRow, name: str,
 
     A name in a clipping list is measured in pixels (none without `widths`,
     a tree that ships no font); a faction rank in characters; any other
-    name has no limit (DEC-0386).
+    name has no limit (DEC-0025).
     """
     budget = (widths.budget(row["type"], row["id"])
               if widths is not None and row["field"] == "name" else None)
@@ -122,13 +122,13 @@ def name_overflow(row: AlignedRow, name: str,
             NAME_WIDTH_ID, f"{pixels} px", f"<= {budget.pixels} px",
             f"The {budget.label} list gives a name {budget.pixels} px in the "
             "release font and clips a wider one; it is shortened by the rungs "
-            "of DEC-0377 (DEC-0386).")
+            "of DEC-0025.")
     if not row["field"].startswith("rank_names") or len(name) <= RANK_LIMIT:
         return None
     return Overflow(
         NAME_LENGTH_ID, str(len(name)), f"<= {RANK_LIMIT}",
         f"A faction rank name runs to {RANK_LIMIT} characters, the file "
-        "format's fixed field (DEC-0386).")
+        "format's fixed field (DEC-0025).")
 
 
 def load_widths(layout: Tree, rows: list[AlignedRow]) -> NameWidths | None:
@@ -537,19 +537,19 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
             report.findings.append(Diagnostic(
                 "divergence", "shape", ELIDED_DE_ID, "d", "de", row, "",
                 'A name shortened to fit its length limit drops a preposition '
-                'or article; it never writes "d" for "de".', [25, 225, 377]))
+                'or article; it never writes "d" for "de".', [25]))
         if row["type"] in ID_NAMED:
-            # A cell name is an identifier too (DEC-0377 leaves it alone).
+            # A cell name is an identifier too (DEC-0025 leaves it alone).
             continue
         overflow = name_overflow(row, row["es"], widths)
         if overflow is not None:
             report.findings.append(Diagnostic(
                 "divergence", "shape", overflow.term_id, overflow.found,
-                overflow.expected, row, "", overflow.rationale, [377, 386]))
+                overflow.expected, row, "", overflow.rationale, [25]))
         for abbreviation in one_letter_abbreviations(unescape(row["en"]), spanish):
             report.findings.append(Diagnostic(
                 "divergence", "shape", ONE_LETTER_ID, abbreviation, "the full word",
-                row, "", "A name never shortens a word to one letter.", [377]))
+                row, "", "A name never shortens a word to one letter.", [25]))
     report.used_exceptions = len(used)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
     report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]

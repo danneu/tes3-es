@@ -70,58 +70,47 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **In-game look at 0.0.4** (DEC-0377; owner, deferred 2026-10-20).
-  Check the longest names (38 characters) where OpenMW clips with no
-  ellipsis: the repair and recharge dialogs, the quick-key magic
-  selection and the magic menu (e.g. `steel warhammer of smiting`,
-  `shockbite battle axe`, `absorb spell points [ranged]`, `fortify blunt
-  weapons skill`), plus the l10n labels "Compartir con el compañero"
-  (Share) and "Precio por tu cabeza" (sBounty). A clipped name is
-  shortened by the rungs of DEC-0377. Since DEC-0386, also check
-  the 33 names that clipped in 0.0.4 in their new forms (RUN-A320) and the
-  names within 8 px of their budget, the measurement's margin of error
-  (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique` and
-  `adamantium_shortsword_db` at exactly 277 px). Once the first split ships, also
+- **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
+  Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
+  magic menu), check the 33 names that clipped in 0.0.4 in their new
+  forms (RUN-A320) and those within 8 px of their budget
+  (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique`,
+  `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
+  con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Shorten
+  a clipped name by the rungs of DEC-0025. Once the first split ships,
   check that OpenMW loads `Morrowind (es).top` (TOOL-0389): a marked word
-  such as "forastera" is a link that opens its topic.
-- **Licence and redistribution note** (no entry yet; owner). Before any
-  public release, write one covering the
-  upstream Spanish plugins that `layers/core/plugins/` derives from (DEC-0348(2)), the upstream art
-  in `layers/core/assets/` (Bookart, Textures), the
-  ElevenLabs clips in `layers/core/assets/Sound/Vo` (some with voices cloned
-  from the English lines), and the Bethesda record data the plugins carry.
+  such as "forastera" links its topic.
+- **Licence and redistribution note** (owner). Before any
+  public release, write one covering the upstream Spanish plugins
+  (DEC-0348(2)), the upstream art in `layers/core/assets/`, the
+  ElevenLabs clips in `layers/core/assets/Sound/Vo` (some cloned from
+  the English voices) and the Bethesda record data.
 - **No-op records** (DEC-0204; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the end of the project.
 - **Voice units** (DEC-0311; owner). Optional; the owner declined them
   on 2026-10-16. A later pass runs them with the same workflow and brief.
-- **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted the 7
-  clips that did not say their lines' text (the 8 lines of RUN-A345 and
-  `just voice-stale`'s list): a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
-  bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022. They play the
-  English; `just voice-ui` lists them for the owner to voice. Two lines that matched their shared clip
-  lost it too: 138079613065014340 (a/m/Hlo_AM022) and 286181469480679397
-  (n/m/Hlo_NM022). RUN-A371 deleted a/m/Atk_AM003 (24269295112880914218,
-  "¡Estás acabado, muñeco de nieve!"). The voiced female twins sit next to their male lines
-  there; the twins of n/f/bIdl_NF007 say "tonta" and "boba", so voice-ui
-  refuses one clip for them until their texts agree.
+- **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted 7 clips
+  that did not say their text: a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
+  bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
+  a/m/Atk_AM003 (24269295112880914218). Their lines, and 138079613065014340
+  and 286181469480679397 that shared a deleted clip, play the English;
+  `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
+  and "boba", so voice-ui refuses one clip until their texts agree.
 - **Hit "Fetcher!" clips to hear** (DEC-0388; owner, from RUN-A375).
   Five Hit lines say "Fetcher!", but their script comment says the
-  recording does not: 2302014900430613297
-  (i/f/Hit_IF003), 1469926922318909927 (o/f/Hit_OF003),
-  535423269352310731 (h/f/Hit_HF003), 976980263199715088
-  (b/m/Hit_BM003) and 3129520123112069811 (a/f/Hit_AF003). RUN-A375 split
-  them ("¡Recadero!" / "¡Recadera!"); none has a Spanish clip. If the
-  owner hears grunts, the male text becomes the grunt and the twins are
-  undone (`player_sex unsplit`).
+  clip does not: i/f/Hit_IF003, o/f/Hit_OF003, h/f/Hit_HF003,
+  b/m/Hit_BM003, a/f/Hit_AF003. RUN-A375 split them ("¡Recadero!" /
+  "¡Recadera!"); none has a Spanish clip. If the owner hears grunts, the
+  male text becomes the grunt and the twins are undone (`player_sex
+  unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's recording until the owner makes it its own clip.
-- **Preferred locale** (no entry; owner, noted, not a call). No release
-  file sets `preferred locales`, so a player picks "español" once
-  from the Language dropdown (LEEME.txt says where); OpenMW reads no
-  `settings.cfg` in a data directory. Raise it only if the dropdown proves
-  too obscure.
+- **Preferred locale** (owner, noted, not a call). No release
+  file sets `preferred locales` (OpenMW reads no `settings.cfg` in a data
+  directory), so a player picks "español" once from the Language
+  dropdown, as LEEME.txt says. Raise it if that proves obscure.
 
 ### Open for the orchestrator
 
@@ -183,6 +172,18 @@ earlier owner call go to the owner.
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
+- **Names leftovers** (editor). Restore "Poción de" in
+  p_lightning shield_* and p_spell_absorption_* (DEC-0015) and fix the
+  `typecheck.py#GRADES` example; align "Devorador de armas" with
+  "Comearmaduras"; decide if the two "espada corta" (topic, skill) differ;
+  rename bk_wordsclanmother "Palabras de la madre de clan Ahnissi"
+  (DEC-0342) and bk_HomiliesOfBlessedAlmalexia "Homilías de Bendita
+  Almalexia" (DEC-0253), with their term rows; settle periodical and
+  scripture title case (DEC-0356); DEC-0342's term calls ("magos de
+  batalla", "Velothianos", "casa no llorada", Legion usted).
+- **Name-cap narration** (DEC-0025). Rewrite term reasons that narrate
+  the 31/38-character caps; drop the dead "Ministerio de la Verdad"
+  `name` rows (case-exceptions.tsv) and check that rows match a name.
 - **Own art** (DEC-0371; long-term, no version): replace the upstream
   `Bookart/` maps and `Textures/` buttons in `layers/core/assets/`.
 

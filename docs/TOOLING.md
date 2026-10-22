@@ -1988,7 +1988,7 @@ Status: applied.
 
 ## TOOL-0334. `sentence_case.py` keeps a sign that names a cell (2026-10-16)
 
-Context: DEC-0333(1) gave 55 shop and tavern banners their cells' names verbatim, with the cells' capitals ("Ocho Platos", "Meldor: Armero"). These are the names that `scripts/sentence_case.py` lowered in the pass of DEC-0026 and DEC-0030. Nothing in the script or its tables protected them, so a rerun would undo the ruling. A row per banner in `tables/case-exceptions.tsv` would work, but it goes stale when a cell or a banner is renamed and has to be added again for every new sign.
+Context: DEC-0333 gave 55 shop and tavern banners their cells' names verbatim, with the cells' capitals ("Ocho Platos", "Meldor: Armero"). These are the names that `scripts/sentence_case.py` lowered in the pass of DEC-0026 and DEC-0030. Nothing in the script or its tables protected them, so a rerun would undo the ruling. A row per banner in `tables/case-exceptions.tsv` would work, but it goes stale when a cell or a banner is renamed and has to be added again for every new sign.
 
 Decision: (1) `sentence_case.py#sign_names` derives the names a sign may carry from the live Spanish cells, following the ruling's own rule. That is the part after the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell "Vivec, <Cantón>, <Lugar>" also gives "<Lugar> <Cantón>", the natural order of DEC-0236(4) ("Mercancías Generales Hlaalu"). An Activator whose name is one of these is exempt. A DELETED cell names no sign. Other record types are never exempt, so an item that happens to share a cell's name still converts.
 
@@ -2745,8 +2745,8 @@ owner's in-game check that "637ª", "¿", "¡", "Ñ" and "Á" display (STATUS).
 ## TOOL-0376. The `typography` gate (2026-10-20)
 
 Context: the release sweep of 2026-10-20 found written rules that no check
-enforced, after 15 item names had used "d" for "de" against DEC-0025 and
-DEC-0225. Among them were inverted marks with no partner, double spaces, invisible
+enforced, after 15 item names had used "d" for "de" against DEC-0025.
+Among them were inverted marks with no partner, double spaces, invisible
 characters, curly quotes, the English "--", and capitals that the term
 magicka.attribute, DEC-0299 and DEC-0378 lower. `lint` folds case and accents, so none of these could
 live there.
@@ -2763,7 +2763,7 @@ name after, capitalized mid-sentence (DEC-0299, DEC-0378).
 `layers/core/keep/typography-keep.tsv` excuses a record from one rule with
 a reason; a row that excuses nothing is stale and fails, as in the other
 keep files. A second guard went into `lint` in the same sweep: a lone "d"
-in a name field is a name issue (DEC-0025, DEC-0225).
+in a name field is a name issue (DEC-0025).
 
 Rejected: (1) A capital after a comma: 138 hits, nearly all lists and
 bynames. (2) The sentence-case fixer as a gate: its proper-noun table is
@@ -2795,7 +2795,7 @@ than the sMonth GameSettings, only where the field's English names a month
 or there is no English, since "lucero del alba" is also a weapon
 (DEC-0143). (4) lord: a capital "Lord"/"Lady" mid-sentence after an
 article, before a bare Great House name, or in a "Lord-" compound
-(DEC-0046, DEC-0298, DEC-0343); a possessive ("mi Lord Dagoth") and the
+(DEC-0046, DEC-0298, DEC-0317); a possessive ("mi Lord Dagoth") and the
 bynames of `LORD_BYNAMES` pass. (5) placeholders: each field's "%" tokens
 match its English in kind and count, ignoring case, as OpenMW matches them
 (`components/interpreter/defines.cpp`, references/openmw f4bec41); l10n is
@@ -2883,7 +2883,7 @@ matched.
 
 ## TOOL-0387. The name lint measures pixels in the shipped font (2026-10-21)
 
-Context: DEC-0386 replaces the 38-character name cap with the pixel
+Context: DEC-0025 replaces the 38-character name cap with the pixel
 width of the narrowest clipping list a record can appear in. A character
 count cannot tell "iiii" from "MMMM", and the lint had no font data.
 

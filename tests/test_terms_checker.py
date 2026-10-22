@@ -127,7 +127,7 @@ class TermsCheckerTest(unittest.TestCase):
                 self.assertEqual(self.report([self.row(english, "incorrecto")]).findings, [])
 
     def test_a_name_never_writes_d_for_de(self) -> None:
-        # DECISIONS 25 and 225: a long name drops a preposition or article,
+        # DECISIONS 25: a long name drops a preposition or article,
         # never elides "de" to "d". Prose and a proper name's "d'" are free.
         self.collection("core", [])
         for spanish, field, issues in (
@@ -149,7 +149,7 @@ class TermsCheckerTest(unittest.TestCase):
                                  [glossary.ELIDED_DE_ID] * issues)
 
     def test_a_rank_fits_31_characters_and_another_name_is_free(self) -> None:
-        # DECISIONS 386: faction ranks keep 31, the file format's fixed
+        # DECISIONS 25: faction ranks keep 31, the file format's fixed
         # field; a name no clipping list shows has no limit.
         self.collection("core", [])
         for spanish, kind, field, issues in (
@@ -167,7 +167,7 @@ class TermsCheckerTest(unittest.TestCase):
 
     def test_a_name_in_a_clipping_list_fits_its_pixels(self) -> None:
         # A name a list clips is measured in the release font; any other
-        # name is free and a rank keeps 31 (DECISIONS 386).
+        # name is free and a rank keeps 31 (DECISIONS 25).
         self.collection("core", [])
         records: list[dict[str, Any]] = [
             {"type": "Spell", "id": "fire", "data": {"spell_type": "Spell"}},
@@ -195,7 +195,7 @@ class TermsCheckerTest(unittest.TestCase):
                                  [issue] if issue else [])
 
     def test_a_name_never_shortens_a_word_to_one_letter(self) -> None:
-        # DECISIONS 377(5): "H." and "F." are not abbreviations a name may
+        # DECISIONS 25: "H." and "F." are not abbreviations a name may
         # use; an initial the English writes too is a person's initial.
         self.collection("core", [])
         for english, spanish, field, issues in (
@@ -549,7 +549,7 @@ class TermsCheckerTest(unittest.TestCase):
         self.fix(protected=protected)
         names = {record["id"]: record["name"] for record in json.loads(path.read_text())}
         self.assertEqual(names["active"], "Anillo azul")
-        # A name no clipping list shows has no length limit (DECISIONS 386).
+        # A name no clipping list shows has no length limit (DECISIONS 25).
         self.assertEqual(names["long"], "Anillo " + "x" * 33)
         fixed = {"active", "long"}
         self.assertEqual({key: value for key, value in names.items() if key not in fixed},
