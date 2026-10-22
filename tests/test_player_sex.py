@@ -29,7 +29,9 @@ def info(iid: str, text: str, prev: str = "", nxt: str = "", kind: str = "Greeti
     return rec
 
 
-class PairGateTests(unittest.TestCase):
+class PairFixture(unittest.TestCase):
+    """A plugin with Greeting 1 lines 10 and 20, and 10 split."""
+
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -68,6 +70,8 @@ class PairGateTests(unittest.TestCase):
     def kinds(self) -> list[str]:
         return [kind for kind, _ in self.problems()]
 
+
+class PairGateTests(PairFixture):
     def test_split_makes_the_p2_shape_and_passes(self) -> None:
         records = self.records()
         male, twin, after = records[1:]
@@ -278,6 +282,109 @@ class PairGateTests(unittest.TestCase):
             with self.subTest(command=command), self.assertRaises(SystemExit), \
                     contextlib.redirect_stderr(io.StringIO()):
                 player_sex.main([command, "--allow-protected", "20"])
+
+
+class SlotTests(PairFixture):
+    """Each filter of a split line has its own slot (TOOLING 435's follow-up):
+    `split` puts PcSex in the highest free slot, the gate fails a shared
+    slot, and `reslot` repairs one. The male line 10 has one filter, in
+    slot 0."""
+
+    def plant(self, slot: int, sync: bool = True) -> None:
+        """Move both halves' PcSex to `slot`; with `sync`, record the male
+        hash as if the pair had been accepted so."""
+        records = self.records()
+        for rec in records[1:3]:
+            rec["filters"][-1]["index"] = slot
+        self.write(records)
+        if sync:
+            male = self.index().find(PLUGIN, "10")[0]
+            self.table.rows[0].male = player_sex.male_hash(male.rec, male.topic)
+
+    def reslot(self, *ids: str, protected: frozenset[str] = frozenset(),
+               allowed: tuple[str, ...] = ()) -> tuple[list[str], list[player_sex.PairRow]]:
+        index = self.index()
+        paths, moved = player_sex.reslot(self.table, index, list(ids), protected, allowed)
+        for path in paths:
+            player_sex.write_json(path, index.files[path])
+        return paths, moved
+
+    def slots(self) -> list[list[int]]:
+        return [[f["index"] for f in rec["filters"]] for rec in self.records()[1:3]]
+
+    def test_split_takes_the_highest_free_slot(self) -> None:
+        self.assertEqual(self.slots(), [[0, 5], [0, 5]])
+
+    def test_split_skips_a_slot_a_filter_uses_past_its_place(self) -> None:
+        # Regression: core's 14229176771973728820 kept its clothing filter in
+        # slot 1, and split gave PcSex slot len(filters) == 1 as well.
+        records = self.records()
+        records[3]["filters"] = [dict(records[3]["filters"][0], index=1)]
+        self.write(records)
+        index = self.index()
+        player_sex.split(self.table, index, [[PLUGIN, "20", ""]])
+        male, twin = index.files[str(self.file)][3:5]
+        self.assertEqual([[f["index"] for f in r["filters"]] for r in (male, twin)],
+                         [[1, 5], [1, 5]])
+
+    def test_free_slot_and_shared_slots(self) -> None:
+        def at(*slots: int) -> list[Record]:
+            return [{"index": s} for s in slots]
+        self.assertEqual(align.free_slot(at(0, 1, 5)), 4)
+        self.assertIsNone(align.free_slot(at(0, 1, 2, 3, 4, 5)))
+        self.assertEqual(align.shared_slots(at(1, 2, 1, 2, 3)), [1, 2])
+        self.assertEqual(align.shared_slots(at(0, 1)), [])
+
+    def test_a_shared_slot_fails_the_gate(self) -> None:
+        self.plant(0)
+        self.assertEqual(self.kinds(), ["slot"])
+
+    def test_halves_with_pc_sex_in_different_slots_fail(self) -> None:
+        records = self.records()
+        records[2]["filters"][-1]["index"] = 4
+        self.write(records)
+        self.assertEqual(self.problems(),
+                         [("filters", "the halves' PcSex filters sit in different slots")])
+
+    def test_reslot_moves_a_shared_slot_and_keeps_the_row_current(self) -> None:
+        self.plant(0)
+        state = self.table.rows[0].state
+        paths, moved = self.reslot()
+        self.assertEqual((paths, [r.male_id for r in moved]), ([str(self.file)], ["10"]))
+        self.assertEqual(self.slots(), [[0, 5], [0, 5]])
+        self.assertEqual(self.table.rows[0].state, state)
+        self.assertEqual(self.problems(), [])
+
+    def test_reslot_leaves_a_stale_row_stale(self) -> None:
+        self.plant(0)
+        self.edit("10", text="Bienvenido, forastero. Pasa.")
+        self.reslot("10")
+        self.assertEqual(self.kinds(), ["changed"])
+
+    def test_reslot_leaves_a_sound_pair_alone(self) -> None:
+        before = self.file.read_bytes()
+        self.assertEqual(self.reslot(), ([], []))
+        self.assertEqual(self.file.read_bytes(), before)
+
+    def test_reslot_refuses_what_moving_pc_sex_cannot_fix(self) -> None:
+        records = self.records()
+        for rec in records[1:3]:
+            rec["filters"] = [rec["filters"][0], dict(rec["filters"][0]),
+                              dict(rec["filters"][-1], index=0)]
+        self.write(records)
+        with self.assertRaisesRegex(ValueError, "other than PcSex share a slot"):
+            self.reslot()
+        with self.assertRaisesRegex(ValueError, "no row names"):
+            self.reslot("99")
+
+    def test_reslot_refuses_a_protected_line_unless_the_owner_allowed_its_id(self) -> None:
+        self.plant(0)
+        protected = frozenset({"dialogueinfo:10"})
+        with self.assertRaisesRegex(ValueError, "--allow-protected 10"):
+            self.reslot(protected=protected)
+        self.assertEqual(self.slots(), [[0, 0], [0, 0]])
+        self.reslot(protected=protected, allowed=("10",))
+        self.assertEqual(self.slots(), [[0, 5], [0, 5]])
 
 
 class UnsplitTests(unittest.TestCase):

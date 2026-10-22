@@ -320,6 +320,12 @@ def _without_sex(rec: dict[str, Any]) -> str:
 # and gains a last filter `PcSex Equal 0`; the female twin, id M + "F",
 # follows it directly with the same filter set to 1 and `prev_id` M.
 PC_SEX = "PcSex"
+# The slots a line's filters may use: SCVR index '0' to '5'. The engine reads
+# a filter's slot from its rule, not from its place in the list
+# (references/openmw f4bec414,
+# components/esm3/dialoguecondition.cpp#DialogueCondition::load), and the
+# Construction Set expects each filter of a line in its own slot.
+FILTER_SLOTS = 6
 TWIN_SUFFIX = "F"
 MATCH_PLAYER_SEX_COPY = "player-sex-copy"
 # The matches of a Spanish-only copy that shares its sibling's link rows
@@ -352,17 +358,39 @@ def listed_key(key: str, listed: Container[str]) -> str | None:
 
 
 def pc_sex(rec: dict[str, Any]) -> int | None:
-    """The value of a `PcSex Equal <n>` filter in the record's last slot."""
+    """The value of a `PcSex Equal <n>` filter last in the record's list.
+
+    Its slot may be any of FILTER_SLOTS: `free_slot` chooses it, and the
+    player-sex gate fails a slot another filter of the line uses
+    (tools/checks/player_sex.py#structure)."""
     filters = rec.get("filters") or []
     if not filters:
         return None
     last = filters[-1]
     value = last.get("value") or {}
+    slot = last.get("index")
     if (last.get("filter_type") == "Function" and last.get("function") == PC_SEX
             and last.get("comparison") == "Equal" and value.get("type") == "Integer"
-            and last.get("index") == len(filters) - 1):
+            and isinstance(slot, int) and 0 <= slot < FILTER_SLOTS):
         return value.get("data")
     return None
+
+
+def free_slot(filters: list[dict[str, Any]]) -> int | None:
+    """The highest slot no filter of `filters` uses, or None.
+
+    Highest, so the low slots stay free for a corrections row that bounds
+    the line in an empty slot (tools/build/corrections.py#empty_slot_problem)."""
+    used = {f.get("index") for f in filters}
+    return next((s for s in reversed(range(FILTER_SLOTS)) if s not in used), None)
+
+
+def shared_slots(filters: list[dict[str, Any]]) -> list[int]:
+    """The slots two or more filters of `filters` use, in order."""
+    seen: dict[Any, int] = {}
+    for f in filters:
+        seen[f.get("index")] = seen.get(f.get("index"), 0) + 1
+    return sorted(s for s, n in seen.items() if n > 1 and isinstance(s, int))
 
 
 def is_split_male(rec: dict[str, Any], following: dict[str, Any] | None) -> bool:

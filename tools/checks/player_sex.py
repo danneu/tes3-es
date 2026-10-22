@@ -7,10 +7,13 @@ Usage:
     python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
     python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
                                              [--allow-protected <id>]...
+    python3 -m tools.checks.player_sex reslot [--layer <id>] [<id>...] [--ids-file <path>]
+                                              [--dry-run] [--allow-protected <id>]...
 
 DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
 genders the player into two stored lines. The male line M keeps its id and
-gains a last filter `PcSex Equal 0`; its female twin F has the id M + "F"
+gains a last filter `PcSex Equal 0`, in the highest slot its other filters
+leave free (align.free_slot); its female twin F has the id M + "F"
 (align.twin_id), the same filter set to 1, and follows M directly, with
 `prev_id` M (placement P2 of docs/plans/20261015-player-sex-split-design.md
 section 5). Everything else that decides when and how the line fires is the
@@ -31,9 +34,11 @@ review them, and many drafts still say what the male line says.
               topics while the row names none;
   kind        a pair in a Journal topic (no filter is evaluated there);
   twin        a row whose male line is not followed by its twin;
-  filters     the halves' last slots are not PcSex 0 and 1, the slot is
-              past the sixth (the Construction Set's limit), the male line
-              tests PcSex elsewhere too, or the twin's other filters differ;
+  filters     the halves' last filters are not PcSex 0 and 1, the line has
+              more filters than the six slots (the Construction Set's
+              limit), the male line tests PcSex elsewhere too, or the
+              twin's other filters or its PcSex slot differ;
+  slot        two filters of the line share a slot index;
   fields      the halves differ in speaker, data, sound, flags or result
               script beyond its shown literals; a voiced twin may sit on
               its own sound path instead (align.twin_sound, DECISIONS
@@ -88,6 +93,10 @@ plays stays, and the output names that twin.
 
 Both take the ids as arguments or from `--ids-file` (one id per line; blank
 lines and "#" comments are skipped).
+
+`reslot` moves the PcSex filter of a pair whose slot another filter of the
+line uses to a free slot, on both halves (`reslot`); a row whose hash was
+current gets the new one. Every row, or the ids given.
 
 `split` reads plugin, male_id, dialogue, text (the twin's text, escaped as
 aligned.tsv escapes it; empty or absent, the twin starts as the male
@@ -154,7 +163,7 @@ IDENTICAL_NOTE = "identical:"
 # of its index, with no filter evaluated, so it cannot be split.
 SPLIT_KINDS: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion", "Voice"})
 # The Construction Set writes a filter slot as one digit and offers six.
-MAX_FILTERS = 6
+MAX_FILTERS = align.FILTER_SLOTS
 SHARED_FIELDS: tuple[str, ...] = align.SIG_FIELDS + ("data", "sound_path", "flags")
 HASH_LENGTH = 12
 
@@ -437,6 +446,13 @@ def structure(male: Located, index: Index) -> list[tuple[str, str]]:
         out.append(("filters", "the male line already tests PcSex"))
     elif filters[:-1] != twin_filters[:-1]:
         out.append(("filters", "the halves' other filters differ"))
+    elif filters[-1].get("index") != twin_filters[-1].get("index"):
+        out.append(("filters", "the halves' PcSex filters sit in different slots"))
+    elif align.shared_slots(filters):
+        shared = align.shared_slots(filters)
+        out.append(("slot", "two filters share slot " + ", ".join(map(str, shared))
+                    + ("; `reslot` moves PcSex to a free one"
+                       if filters[-1].get("index") in shared else "")))
     # A voiced twin plays its male line's clip until the owner makes its own,
     # then sits on its own path (align.twin_sound, DECISIONS 399(3)).
     differ = [f for f in SHARED_FIELDS if f != "sound_path" and rec.get(f) != twin.get(f)]
@@ -749,8 +765,8 @@ def make_pair(index: Index, male: Located, text: str, script: str | None = None)
         raise ValueError(f"{iid}: already tests PcSex")
     if male.after() is not None and str(male.after().get("id")) == align.twin_id(iid):
         raise ValueError(f"{iid}: already split")
-    slot = len(rec.get("filters") or [])
-    if slot >= MAX_FILTERS:
+    slot = align.free_slot(rec.get("filters") or [])
+    if slot is None or len(rec.get("filters") or []) >= MAX_FILTERS:
         raise ValueError(f"{iid}: no free filter slot")
     led = led_by(male.records, male.pos, iid)
     conflicts = later_conflicts(index, male, led)
@@ -887,6 +903,70 @@ def split(table: Table, index: Index, rows: list[list[str]],
         if male.path not in changed_files:
             changed_files.append(male.path)
     return changed_files
+
+
+# --- reslot -------------------------------------------------------------------
+
+def reslot(table: Table, index: Index, specs: Iterable[str],
+           protected: Container[str] = frozenset(),
+           allowed: Collection[str] = ()) -> tuple[list[str], list[PairRow]]:
+    """Move the `PcSex` filter of each pair (every row, or the rows `specs`
+    name, see `select`) that shares its slot with another filter of its
+    line to `align.free_slot` of the other filters, on both halves; the
+    paths of the files changed and the rows moved.
+
+    Only the slot moves, so a row whose recorded male hash was current gets
+    the new one and keeps its state; a stale row stays stale, and the gate
+    still reports it. Refuses the whole list (nothing changed) for an id
+    no row names, a pair that is not PcSex 0 and 1 in its last filters, a
+    line whose other filters share a slot, and a male line `protected`
+    names unless `allowed` names its id (as `split`)."""
+    wanted = {i.lower() for i in allowed}
+    named = sorted(set(specs))
+    chosen: set[int] = set()
+    for spec in named:
+        rows = select(table, spec)
+        if not rows:
+            raise ValueError(f"{spec}: no row names this id")
+        chosen.update(id(row) for row in rows)
+    planned: list[tuple[PairRow, Located, int]] = []
+    for row in table.rows:
+        if named and id(row) not in chosen:
+            continue
+        male, why = resolve(row, index)
+        if male is None:
+            raise ValueError(f"{row.shown()}: {why}")
+        twin = male.after()
+        if twin is None or align.pc_sex(male.rec) != 0 or align.pc_sex(twin) != 1:
+            raise ValueError(f"{row.shown()}: not followed by its twin with PcSex 0 and 1")
+        filters = male.rec.get("filters") or []
+        others = filters[:-1]
+        slot = filters[-1].get("index")
+        if slot not in {f.get("index") for f in others} \
+                and (twin.get("filters") or [])[-1].get("index") == slot:
+            continue
+        if align.shared_slots(others):
+            raise ValueError(f"{row.shown()}: filters other than PcSex share a slot")
+        free = align.free_slot(others)
+        if free is None:
+            raise ValueError(f"{row.shown()}: no free filter slot")
+        if f"dialogueinfo:{row.male_id}".lower() in protected and row.male_id.lower() not in wanted:
+            raise ValueError(f"{row.male_id}: a list of records no script rewrites "
+                             "(variety-keep, spell-nofix) names it; reslot it only with "
+                             f"the owner's approval, --allow-protected {row.male_id}")
+        planned.append((row, male, free))
+    changed_files: list[str] = []
+    for row, male, free in planned:
+        twin = male.after()
+        assert twin is not None
+        current = row.male == male_hash(male.rec, male.topic)
+        for rec in (male.rec, twin):
+            rec["filters"][-1]["index"] = free
+        if current:
+            row.male = male_hash(male.rec, male.topic)
+        if male.path not in changed_files:
+            changed_files.append(male.path)
+    return changed_files, [row for row, _male, _free in planned]
 
 
 # --- unsplit ------------------------------------------------------------------
@@ -1088,25 +1168,25 @@ def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
-    parser.add_argument("command", choices=("check", "sync", "split", "unsplit"))
+    parser.add_argument("command", choices=("check", "sync", "split", "unsplit", "reslot"))
     parser.add_argument("args", nargs="*")
     parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
     parser.add_argument("--dry-run", action="store_true",
-                        help="sync, split, unsplit: report, change nothing")
-    parser.add_argument("--ids-file", help="sync, unsplit: also the ids of this file")
+                        help="sync, split, unsplit, reslot: report, change nothing")
+    parser.add_argument("--ids-file", help="sync, unsplit, reslot: also the ids of this file")
     parser.add_argument("--allow-protected", action="append", default=[], metavar="ID",
-                        help="split: a male line a protected list names that the owner "
-                             "approved splitting; repeatable")
+                        help="split, reslot: a male line a protected list names that the "
+                             "owner approved editing; repeatable")
     args = parser.parse_args(argv)
     ids = list(args.args)
     if args.ids_file:
-        if args.command not in ("sync", "unsplit"):
-            parser.error("--ids-file is for sync and unsplit")
+        if args.command not in ("sync", "unsplit", "reslot"):
+            parser.error("--ids-file is for sync, unsplit and reslot")
         ids += read_ids(args.ids_file)
         if not ids:
             parser.error(f"{args.ids_file} names no id")
-    if args.allow_protected and args.command != "split":
-        parser.error("--allow-protected is for split")
+    if args.allow_protected and args.command not in ("split", "reslot"):
+        parser.error("--allow-protected is for split and reslot")
     layout = tree()
     layer = layout.layer(args.layer).id
     table = read_table(str(layout.place(layer, "player-sex-pairs")))
@@ -1138,10 +1218,25 @@ def main(argv: list[str] | None = None) -> int:
               + (" would change" if args.dry_run else " changed"))
         report_twin_clips(undone, index, layer, args.dry_run)
         return 0
-    if len(args.args) != 1:
-        parser.error("split needs <in.tsv>")
     from tools.checks import variety
     protected = variety.read_skip(variety.protected_lists(layer))
+    if args.command == "reslot":
+        try:
+            changed_files, moved = reslot(table, index, ids, protected, args.allow_protected)
+        except ValueError as error:
+            print(f"player-sex: {error}; nothing changed", file=sys.stderr)
+            return 1
+        for row in moved:
+            print(f"player-sex: reslot {row.shown()}")
+        if not args.dry_run:
+            for path in changed_files:
+                write_json(path, index.files[path])
+            write_table(table)
+        print(f"player-sex: {len(moved)} pairs reslotted, {len(changed_files)} files"
+              + (" would change" if args.dry_run else " changed"))
+        return 0
+    if len(args.args) != 1:
+        parser.error("split needs <in.tsv>")
     try:
         changed_files = split(table, index, read_tsv(args.args[0]), protected,
                               args.allow_protected)
