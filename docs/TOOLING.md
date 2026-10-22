@@ -3746,3 +3746,91 @@ the twin of a listed line, no writer sees the sermon's twin, so its final
 text goes in the split TSV ("si eres digna"; "un amigo fiel" is Dagoth Ur
 and stays). Each reader does one more set lookup per twin record.
 `unsplit` reads no list: it gives a split line back as it was.
+
+## 414. The player-sex tools close the gaps of the run ps-p5 (2026-10-21, extends 389, 392, 403, 409 and 412)
+
+Context: preparing and finishing the run ps-p5 (STATUS A363, A364) took
+hand steps a tool should have made or refused. (1) Beauchamp's Choice
+label "No soy una mensajera" went into a twin of a `spell-nofix.txt` line
+through a one-item `batch-apply`, which read no record list, though no
+script may edit a listed record. (2) It needed that batch because `player_sex
+split` copies the male line's result script and takes only text. (3)
+Every scan lists again the pairs a run undid as "unsplit:" (Holmar
+2646028729211589912, Eydis Fire-Eye 298158591472427873, Fedris Hler
+58802741427947025) and the 28 false hits A358 and A363 held out, so each
+run screens them by hand. (4) The scan missed Peakstar's
+1561421557898423058 ("Luna-y-Estrella"): "El Templo te considerará un
+enemigo ... Debes prepararte y estar listo". It is not the case, a title
+exception or the rank skip: no rule matched. The copula list had "te
+considero" but no third person who takes the player for something, and
+the modal rule needed the copula right after "debes". (5) `draft` swapped
+"hermano" but left "un" ("como a un hermana"); it swapped words that are
+not the player ("un señor daedra", "mi señor te ve", the speaker's
+"estoy demasiado cansado"); and it left "¡Asqueroso %PCRace!", which
+`split` wrote and the gate's `race` rule then failed, so that twin was
+split, undone and split again. (6) Nothing showed a listed line before
+`split` refused it.
+
+Decision: (1) `tools/edit/batch.py#apply` refuses an item whose record
+the layer's `spell-nofix` or `variety-keep` list names (or `--skip`
+lists), a twin through its male line's row (`tools/tree/align.py#listed_key`),
+unless `--allow-protected <id>` names the item's id as written (a twin's
+`<id>F`). It is an identity failure: `--force` does not override it. An
+allowed id no item edits as a protected record refuses the batch, as in
+`split`. (2) A `split` row takes an optional eighth column `script`
+(`tools/checks/player_sex.py#SPLIT_COLUMNS`), after `draft`'s male_text
+and rules, so older five- and seven-column files read as before: the
+twin's whole result script, escaped as the text is. `split` refuses a
+script that differs from the male line's beyond its shown literals, and
+checks every row before it splits any. (3) `layers/core/keep/player-sex-keep.tsv`
+(id, note; `tools/tree/keeps.py`) names the lines the scan leaves out
+last, after every other rule (`tools/checks/player_sex_scan.py#keep_out`).
+On a scan of every topic a row whose line no rule flags is stale: the scan
+prints it and exits 1, which fails `just check`. It holds the 3 undone
+pairs and the 28 false hits, each with its reason and STATUS row; lines
+held for structure (six filters, speaker-sex pairs, a Spanish clip) are
+work still to do and get no row. (4) The copula verbs gain "te considera"
+in its present, future, conditional and imperfect forms, and the modal
+rule takes one infinitive and "y" between the modal and the copula
+("Debes prepararte y estar listo"). (5) `draft` makes the determiners
+before a swapped word agree (`player_sex.py#agree_before`, over
+`FEMININE_DETERMINERS`: "un", "el", "del", "al", "buen" and others),
+walking back over each one and over an invariable "gran" ("un buen amigo"
+-> "una buena amiga", "del gran forastero" -> "de la gran forastera"),
+and leaves a match that is not the player
+(`player_sex.py#about_player`): after "tu", "tus", "su" or "sus", after a
+first-person copula and its degree words (the scan's PC1), before a
+capitalised name, and "señor" before another word. Its rules column names
+each agreement with %PCRace as "race:<words>", and `split` refuses such a
+twin with a message that cites 398(1) and that column. (6) The scan's
+TSV gains a `protected` column after `speaker_sex`, naming the lists that
+hold the line; the summary prints those lines.
+
+Rejected: (1) A blanket `--allow-protected` for a batch, or letting
+`--force` pass a listed item: the owner approves one record at a time
+(DECISIONS 413). (2) Putting the script in the sixth column: `draft`
+already writes the male text there. (3) Keeping the false hits in the
+brief's screening step: they came back in every scan, and a hand screen
+has no stale rule. A `--skip` file passed per run: it is not tracked and
+goes stale silently. (4) "el Encarnado" and "Nerevar Renacido" as player
+titles anywhere: Dagoth Ur's lines to Nerevar and the prophecy verses keep
+them masculine (the brief's "These stay masculine"), so they would flood
+the list. (5) Rewording a %PCRace agreement in `draft`: the right rewording
+depends on the sentence (398(1)); the draft flags it and the orchestrator
+writes it. A list of nouns that "señor" may not precede: any word after it
+makes it a title or a subject, and a vocative ends in punctuation or a
+placeholder.
+
+Consequences: the scan lists 507 lines (Voice 492, Topic 10, Greeting
+5), down from 537: 31 kept out, and Peakstar's line added, the only line
+of the 33,837 dialogue lines of the three plugins the new copula shapes
+take, split or not. The `player-sex-scan` ratchet row falls to 507. The
+scan costs what it did: 3.69 -> 3.74 CPU-s, medians of seven alternating
+runs of the old and new scan on a loaded machine; `hits_2p` over every
+dialogue line 1.74 -> 1.70 s, medians of three. A keep row is a bare id,
+so it cannot name one topic of an INFO id reused in two; none of the 31
+is. The draft
+still misses words with no row ("No seas tímido", "héroe bendecido", "Te
+tengo vigilado") and still swaps a generic or third-person noun that
+precedes no name ("ahora como amigo y socio", "un forastero" in a rule);
+the `left:` hits and the writers catch those.
