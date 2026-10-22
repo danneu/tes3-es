@@ -91,8 +91,9 @@ lines and "#" comments are skipped).
 dialogue, ...; extra columns are ignored) by the substitutions of the
 layer's `player-sex-words` table (masculine, feminine, note: whole words,
 case-insensitive, the first letter's case kept, longest first). A
-determiner right before a swapped word agrees with it ("un hermano" ->
-"una hermana"), and a match that is not the player stays (`about_player`:
+determiner before a swapped word agrees with it, through "buen" or
+"gran" ("un hermano" -> "una hermana", "un buen amigo" -> "una buena
+amiga"), and a match that is not the player stays (`about_player`:
 after "tu" or "su", after the speaker's own "estoy" or "soy", before a
 name, and "señor" before another word). It writes the TSV `split` reads,
 with the male text and the rules used beside the draft; the rules column
@@ -674,6 +675,8 @@ FEMININE_DETERMINERS: dict[str, str] = {
     "nuestro": "nuestra", "vuestro": "vuestra", "buen": "buena"}
 DETERMINER_BEFORE = re.compile(
     r"(?<![\w@])(" + "|".join(FEMININE_DETERMINERS) + r")(\s+)$", re.IGNORECASE)
+# An invariable adjective a determiner agrees across: "un gran amigo".
+INVARIABLE_BEFORE = re.compile(r"(?<![\w@])gran(\s+)$", re.IGNORECASE)
 # Someone else's: "tu hermano", "su amigo" name a third person.
 OTHERS_BEFORE = re.compile(r"(?<![\w@])(?:su|sus|tu|tus)\s+$", re.IGNORECASE)
 # A name right after the word: "mi buen amigo Caius" (STATUS A358).
@@ -714,11 +717,31 @@ def cased(word: str, like: str) -> str:
     return word[:at] + word[at:at + 1].upper() + word[at + 1:]
 
 
+def agree_before(head: str) -> str:
+    """`head`, the text right before a swapped word, with the determiners
+    that end it made feminine, walking back over each one and over an
+    invariable "gran": "un buen" -> "una buena", "del gran" -> "de la gran"."""
+    end = len(head)
+    tail = ""
+    while True:
+        part = head[:end]
+        same = INVARIABLE_BEFORE.search(part)
+        if same:
+            tail = part[same.start():] + tail
+            end = same.start()
+            continue
+        det = DETERMINER_BEFORE.search(part)
+        if det is None:
+            return part + tail
+        tail = cased(FEMININE_DETERMINERS[det.group(1).lower()], det.group(1)) + det.group(2) + tail
+        end = det.start()
+
+
 def swap_plain(plain: str, swap: Swap, linked: bool) -> tuple[str, bool]:
     """One row applied to text outside the markers; whether it changed any.
 
-    A match that `about_player` rules out stays; a determiner right before a
-    swapped word agrees with it (FEMININE_DETERMINERS).
+    A match that `about_player` rules out stays; the determiners right before
+    a swapped word agree with it (`agree_before`).
     """
     word = swap.feminine if linked else markers.shown(swap.feminine)
     pieces: list[str] = []
@@ -726,13 +749,7 @@ def swap_plain(plain: str, swap: Swap, linked: bool) -> tuple[str, bool]:
     for m in swap.pattern.finditer(plain):
         if not about_player(plain[:m.start()], plain[m.end():], swap):
             continue
-        head = plain[pos:m.start()]
-        det = DETERMINER_BEFORE.search(head)
-        if det:
-            head = (head[:det.start()]
-                    + cased(FEMININE_DETERMINERS[det.group(1).lower()], det.group(1))
-                    + det.group(2))
-        pieces.append(head + cased(word, m.group(0)))
+        pieces.append(agree_before(plain[pos:m.start()]) + cased(word, m.group(0)))
         pos = m.end()
     if not pieces:
         return plain, False

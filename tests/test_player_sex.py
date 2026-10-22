@@ -630,6 +630,11 @@ class DraftTests(unittest.TestCase):
                                    "del forastero, al señor.", swaps, linked=False)
         self.assertEqual(text, "Te recibiré como a una hermana. Una amiga, la amiga, "
                                "de la forastera, a la señora.")
+        # Through an adjective that agrees, or an invariable "gran".
+        text, _ = player_sex.draft("Eres un buen amigo, un gran amigo y el buen hermano "
+                                   "del gran forastero.", swaps, linked=False)
+        self.assertEqual(text, "Eres una buena amiga, una gran amiga y la buena hermana "
+                               "de la gran forastera.")
 
     def test_words_that_are_not_the_player_stay(self) -> None:
         # Regression (STATUS A358, A363): the reverted swaps of ps-p4 and ps-p5.
