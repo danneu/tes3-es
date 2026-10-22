@@ -139,11 +139,11 @@ with it:
   recursos, %PCRace."; DECISIONS 398(1)). The `player-sex` gate fails such a
   twin.
 
-Voiced lines whose sound file has a Spanish clip never reach a batch: the
-clip says the male text, so their twins wait for a new clip (DECISIONS
-388(3)). A twin plays its male line's clip until the owner makes its own
-(399(3)), and the `voice-text` gate holds it to that clip's text (TOOLING
-397), so a feminine twin of such a line fails the gate. To check a line by hand, look its `sound_path` up in the
+A voiced line whose sound file has a Spanish clip splits like any other.
+Its twin falls back to the male line's clip until the owner makes the
+twin's own, so a woman may hear "Bienvenido" under "Bienvenida"; that is
+the fallback, not a defect (DECISIONS 415). The `voice-text` gate holds
+only a twin on its own `F` path to its clip (TOOLING 416). To check a line by hand, look its `sound_path` up in the
 layer's voice provenance (`layers/core/voice/provenance.json`): the key is the path with the `vo\`
 prefix stripped and `/` for `\` (`tools/voice/voice_stale.py#clip_key`),
 compared lowercased, since the keys keep the files' case. The scan's
@@ -169,7 +169,8 @@ these additions:
 - Several lines can share one recording (one sound path), and their twins
   then share one future clip. The voice UI refuses one clip for twins of
   the same file that say different things
-  (`tools/voice/ui/server.py#refuse_split_twins`; TOOLING 402). So in a
+  (`tools/voice/ui/server.py#refuse_split_twins`; TOOLING 402), and the
+  `voice-text` gate fails such a group at commit (TOOLING 416). So in a
   Voice batch, twins whose male lines say the same thing read exactly the
   same, with no exception for context; the orchestrator keeps them in one
   chunk. The verifier checks it across the chunk.
@@ -360,7 +361,7 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    every column. Running it without `--topics` lists every line still to
    split, with the counts.
 2. Screen the list, and delete from both files the rows that stay out of
-   this run: `clip` "es" (the text waits for the clip), `filters` 6 (no
+   this run: `filters` 6 (no
    slot for PcSex), `speaker_sex` "pair" (a four-way chain, held for a
    ruling), a `protected` line (see step 3), and plain false hits. Give a
    false hit a row in `layers/core/keep/player-sex-keep.tsv` (id, note

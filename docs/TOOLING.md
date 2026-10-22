@@ -3834,3 +3834,98 @@ still misses words with no row ("No seas tímido", "héroe bendecido", "Te
 tengo vigilado") and still swaps a generic or third-person noun that
 precedes no name ("ahora como amigo y socio", "un forastero" in a rule);
 the `left:` hits and the writers catch those.
+
+## 416. The voice-text gate holds a line to the clip it owns; the player-sex tools close the gaps of the run ps-p6 (2026-10-21, amends 397 and 402, extends 414)
+
+Context: DECISIONS 415 lets a voiced female twin fall back to its male
+line's clip, Spanish or English, until the owner makes its own; only a
+twin's own `F` clip must say the twin's text. The `voice-text` gate
+(TOOLING 397, 402) still held a twin on its male line's path to the male
+clip, so the 11 voiced lines with a Spanish clip could not split (STATUS
+A366). Running ps-p6 (A366, A367) also showed four other gaps. (1) Twins
+whose male lines share one recording must read the same, because they
+will share one clip on the twin path. Only the voice UI refused a split
+group, and only at promote time, so A367 checked the groups by a one-off
+script. (2) `tools/runs/run_loop.py#verify_results` read a verify result's
+whole `verified` string as the path. A verifier that wrote a sentence
+after the path left its chunk with no result, and `finish` blocked it.
+(3) Most of the 111 twins the writers changed by hand held words the scan
+flags but `player-sex-words.tsv` had no row for (viajero, ladrón, listo,
+digno and others). `draft` also left the participle after a swapped noun
+masculine ("la Encarnada profetizado"), and a race word in apposition
+("Bienvenida, argoniano") came through with no warning. (4) The scan
+missed "No me estás resultando muy encantador" and "Se te ve
+indispuesto".
+
+Decision: (1) `tools/checks/voice_text.py#file_mismatches` skips a twin
+on its male line's path: it owns no clip. A twin on its own path is
+still held to its `F` clip, and fails when there is none there. Male
+lines are unchanged. The gate's per-file work takes a records list, so a
+split can be checked in memory before any file is written. (2) The same
+gate groups the twins by their male line's folded clip key. A group whose
+texts differ is a problem (`voice_text.py#TwinGroup`), whether its twins
+sit on the male path or their own. The comparison is
+`tools/voice/ui/catalog.py#differing_texts`, which
+`tools/voice/ui/server.py#refuse_split_twins` now also calls, so the
+commit gate and the promote refusal cannot drift. It lives in
+`voice-text`, not the `player-sex` gate, which loads no voice module
+(TOOLING 407). (3) `run_loop.py#verified_path` takes the first token
+ending in `.verified.json`, past quotes, backticks and any words around
+it. A field with no such token is printed on stderr with its journal, and
+its chunk is blocked as having no result. (4) `player-sex-words.tsv` gains
+rows for the words the writers changed, each checked against every
+accepted twin. A word gets a bare row where the twins swapped it in every
+case, or in all but one that the writer keeps. A word that a twin keeps
+for someone else gets phrase rows only: "sigues vivo", not "todo ser
+vivo"; "sé bendecido", not a perfect "te ha bendecido"; "pareces
+ridículo", not "Es ridículo". (5) `tools/checks/player_sex.py#agree_after`
+makes the word right after a swapped one agree with it, past spaces only,
+when it is lower case and in -o/-os, not a gerund, and not one of the
+scan's STOP words or FIXED_NOUNS ("mío" agrees). (6)
+`player_sex.py#unchanged_words` adds "unchanged:<word>" to `draft`'s rules
+column in two cases, each skipped when a `left:` hit already names the
+word. The first is the word of a scan hit on the male text that the draft
+keeps, though the hit itself no longer matches. The second is a lower-case
+word in -o/-os/-ón/-dor set off by a comma after a swapped word: a noun in
+apposition to the address, which no scan rule takes. (7) The scan's COP2
+gains `player_sex_scan.py#RESULT` as its first branch, so a plain
+"estás" does not take "resultando" and end the match: "resultar" in the second person
+("estás resultando", "resultarás", "has resultado") and an impersonal "se
+te ve", "se te nota". With these verbs a word in -dor, -tor or -sor counts
+too (`RESULT_RE`, behind a substring test). A bare "resulta" or "te ve"
+takes other subjects and is left out.
+
+Rejected: (1) Putting the same-recording rule in the `player-sex` gate:
+it would load the voice modules into a gate TOOLING 407 keeps free of
+them. A second copy of the comparison would drift from the voice UI's.
+(2) Keeping a twin on its male path held to the male clip, with a keep row
+per twin: DECISIONS 415 rules the fallback is not a defect. (3) Refusing
+a whole journal whose `verified` field is wordy: the path is plain to
+read, and the run's other chunks are good. (4) Bare rows for "vivo",
+"bendecido", "ridículo", "fastidioso", "inmundo" and "asqueroso": the
+accepted twins keep each of them for a third person, a place or an
+impersonal "es". (5) Making every adjective after a swapped word agree,
+STOP words included: "forastera como tú" and "amiga, todo" would break.
+A comma ends the reach, so "Amiga, todo" stays. (6) Letting every COP2
+verb take a word in -dor: it would widen the scan beyond the shape the
+writers found, and change the count by more than this entry measured.
+
+Consequences: the 11 voiced lines with a Spanish clip are free to split.
+An in-memory split of all 11 passes `voice-text` and `player-sex`; the
+old gate failed 10 of their twins. 7730429199679312 ("serás polvo") is a
+false hit. A woman hears the male clip under her twin's text until the
+owner promotes the twin's own (DECISIONS 415). The tree passes the
+same-recording rule: 6 recordings carry several twins, and each group
+reads the same. The scan lists 62 lines, up from 61. Over every dialogue
+line the new shapes take 3: the two ps-p6 male lines (already split) and
+27578249051902727234 in "pequeño secreto" ("No se te ve preparado"). The
+`player-sex-scan` ratchet row rises to 62. The draft now equals the
+accepted twin for 1169 of the 1914 pairs, up from 946, and for 398 of
+ps-p6's 442, up from 331, with no pair worse. 42 of the 44 still
+different carry a warning; the other 2 are a Khajiit "este" for the
+player, which no rule takes. Costs:
+`hits_2p` over the 34,279 dialogue lines 1.52 -> 1.55 CPU-s (medians of
+seven alternating runs); the whole scan 3.5 -> 3.3 CPU-s, within noise.
+`voice-text` 0.2 CPU-s, as before. A race word in apposition is only
+warned: the right form ("orca", "guardia roja") is the editor's call (the
+brief's "Voice lines").
