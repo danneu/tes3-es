@@ -45,6 +45,15 @@ Summary on stderr, so stdout carries only the report:
     links: N lines lose a topic to an inverted mark, K stale (J kept) -> <out>
 
 Exit code is 1 on a stale row; the line count is the report.
+
+This is an optional diagnostic, outside `just lint` and the check set:
+`linkmap check` sees the link result for every cause, and this names one
+cause, which helps when researching punctuation. It cannot tell a homonym:
+a Spanish topic id that is also an ordinary word ("preparado", "lanza") is
+reported whenever it opens a question, though the English line linked
+nothing; those lines are `link-keep` rows. `topic_collisions.py` tells them
+apart by the English topic id; fold that test in here if the keep file
+grows.
 """
 
 import argparse

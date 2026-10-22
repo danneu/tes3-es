@@ -8,7 +8,7 @@ runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
 must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
 file, `topics.tsv` or `links.tsv` is staged. `topic-graph` is no longer in
 the check set (TOOL-0323); `just topic-graph` still runs as a diagnostic.
-Its two keep files were deleted with the owner's yes (TOOL-0344; the
+Its two keep files were deleted with the owner's yes (TOOL-0301; the
 integration plan is at the end), so `links.tsv` is the one list of link
 exceptions, of any kind. `tools/edit/batch.py` shows each spoken line's rows
 in an extracted batch and holds `apply` to them (TOOL-0325).
@@ -36,7 +36,7 @@ Files:
 when the English links a topic and the Spanish does not, and a `stray` row
 for the reverse. The accepted exceptions lived in two keep files,
 `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`, keyed by (topic, id)
-(deleted, TOOL-0344). Three things slipped through that design:
+(deleted, TOOL-0301). Three things slipped through that design:
 
 - A keep row does not say which word makes the link. When a rewrite swaps
   one accident for another ("vas a" becomes "vasija"), the row still
@@ -132,7 +132,7 @@ accidents of one topic sit together (all `guar` rows, all `lanza` rows).
 - **Plugin copies**. The same record in several plugin files (Morrowind,
   Tribunal, Bloodmoon) is one key. Each copy is checked, and identical
   findings are printed once.
-- **Voice lines and books** are never walked (TOOL-0238, `protect.links_text`).
+- **Voice lines and books** are never walked (`protect.links_text`).
   Only Topic, Greeting and Persuasion lines are
   (`topic_collisions.LINE_TYPES`).
 
@@ -177,7 +177,7 @@ the existing `en-*` row, a `*` row included. Failing that it writes an
 The first seed also read the two keep files: a "same concept" note in
 `topic-collisions-ok.tsv` made a stray `link`, and a `topic-graph-keep.tsv`
 note became an `en-accident` or `en-drop` row. Every such row is now in
-`links.tsv`, so the files and those inputs were deleted (TOOL-0344);
+`links.tsv`, so the files and those inputs were deleted (TOOL-0301);
 reseeding the committed manifest without them is a byte-identical no-op.
 
 Notes already written are always kept, whatever else changes. Reseeding a
@@ -366,7 +366,7 @@ After the first `seed` on the current tree:
   Each lost topic is excused line by line in `topic-graph-keep.tsv`
   (inflection rows and the `faith` `*` rule), which is why `topic-graph`
   cannot see the loss. `fe verdadera` is spoken only in an Idle bark
-  (Voice, which never links, TOOL-0238) and in its own response
+  (Voice, which never links) and in its own response
   (self-echo), so the claim, when `fe` became `fe verdadera`, that the topic stays
   learnable no longer holds. The `locked door` topic is `puerta cerrada`
   in Spanish. It is still learnable through 8 lines, but the Trels Varis
@@ -385,7 +385,7 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 ## Integration plan
 
 Every step is done: 1 (TOOL-0301), 2 (TOOL-0321), 3 (TOOL-0323),
-4 (TOOL-0322, TOOL-0344) and 5 (TOOL-0320) of "the keep files retire" below,
+4 (TOOL-0322, TOOL-0301) and 5 (TOOL-0320) of "the keep files retire" below,
 and the batch-extract and batch-apply work (TOOL-0325).
 
 **batch-extract** (done, TOOL-0325). The text of a spoken line (Topic,
@@ -454,8 +454,8 @@ pair, is reported by `check` at commit.
    manifest row with the same topic and id; on 2026-10-15 there were no
    gaps (1390 and 693 rows). `topic-graph` stays as a diagnostic
    (`just topic-graph`).
-4. Done (TOOL-0344, the owner's yes of 2026-10-16): the two keep files
-   are deleted, with `keep-freeze`, its script `keep_freeze.py` (TOOL-0344), their
+4. Done (the owner's yes of 2026-10-16): the two keep files
+   are deleted, with `keep-freeze`, its script `keep_freeze.py`, their
    `tools/tree/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
    keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
    now reports raw differences from the English. Done before it (TOOL-0322):

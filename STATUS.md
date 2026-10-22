@@ -19,8 +19,7 @@ Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). For books, use the combined
-brief `docs/briefs/20260924-books-brief-combined.md` (the books brief
-`docs/briefs/20260909-books-brief.md` plus
+brief `docs/briefs/20260924-books-brief-combined.md` (`docs/briefs/20260909-books-brief.md` and
 `docs/briefs/20260924-books-brief-addendum.md`):
 
     just run prepare book <from> <to> --brief docs/briefs/20260924-books-brief-combined.md --what "books (...)"
@@ -78,9 +77,8 @@ earlier owner call go to the owner.
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
-  untranslated names. Revisit at the end of the project.
-- **Voice units** (DEC-0311; owner). Optional; the owner declined them
-  on 2026-10-16. A later pass runs them with the same workflow and brief.
+  untranslated names. Revisit at the project's end.
+- **Voice units** (DEC-0311; owner). Optional; declined on 2026-10-16. A later pass runs them with the same workflow and brief.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted 7 clips
   that did not say their text: a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
   bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
@@ -97,7 +95,7 @@ earlier owner call go to the owner.
   unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's recording until the owner makes it its own clip.
-- **Preferred locale** (owner, noted, not a call). No release
+- **Preferred locale** (owner; not a call). No release
   file sets `preferred locales` (OpenMW reads no `settings.cfg` in a data
   directory), so a player picks "español" once from the Language
   dropdown, as LEEME.txt says. Raise it if that proves obscure.
@@ -108,6 +106,7 @@ earlier owner call go to the owner.
   `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
   notes hold one term-wide reason a term row should own (D4). DEC-0282
   goes once DEC-0274 covers all self-descriptions.
+- **Inverted marks** (DEC-0150): 2 `just links` lines.
 - **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
   bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
   lesson paragraph opens with ' (now one ', ten ").
@@ -121,8 +120,8 @@ earlier owner call go to the owner.
   raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
   (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
 - **Player-sex `finish --apply`** (TOOL-0389). Sync a run's draft pairs
-  before the checks, so step 8 of
-  `docs/briefs/20261021-player-sex-brief.md` stops applying by hand.
+  before the checks, so step 8 of `docs/briefs/20261021-player-sex-brief.md`
+  stops applying by hand.
 - **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
   or close its `limitations`.
 - **Term English guard**. Check that a term row's English occurs in the
@@ -150,9 +149,8 @@ earlier owner call go to the owner.
 - **Karstaag is "amo"** (owner ruled). Rename topic "maestro se ha ido"
   (`rename_topic.py`); fix Dulk's horker line and Krish's "El
   Maestro... digooo"; add the sense to the `master` term row.
-- **Base-game corrections** (DEC-0431; owner). Open, not logged
-  (RUN-A395): the Dark Elf "You've
-  betrayed the clan" lines (27144723304283456 and its male clip lines on
+- **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
+  "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90
   2528422419209697394 (SameFaction under a reaction comment); the Redguard
   female Attack `== 25` / `== 15` rungs (13267238411534410563,
@@ -164,10 +162,9 @@ earlier owner call go to the owner.
   Imperial male and Dark Elf male `>= 1000` pairs); the Random100 ladders
   still out of order (Redguard male d10, High Elf male d90, Dark Elf male
   d90, the Dark Elf caravaners); the Wood Elf female 5716288182357430080
-  on the speaker's Reputation. Left: an in-game test of the logged
-  lines.
+  on the speaker's Reputation. Left: test the logged lines in game.
 - **Patch for Purists layer** (owner; parked until the player-sex work is
-  checked): the first mod layer, which tests the layer system; research
+  checked): the first mod layer, testing the layer system; research
   and decisions in `docs/plans/20261022-pfp-layer-research.md`.
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,

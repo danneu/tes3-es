@@ -793,18 +793,6 @@ owning entry above.
 
 - Bundling `just ctx` output into each batch file (TODO 5) is not started.
 
-## TOOL-0130. Deleted topics are not protected phrases (2026-09-09)
-
-Decision: `scripts/protect.py` skips any Dialogue record flagged DELETED when it builds the list of topic ids a rewrite must keep. The Spanish plugins delete 1330 English topics so that Spanish-id topics can replace them, and some of those English ids are also Spanish words ("saber", "Arena", "Nords"); a deleted topic never links in game, so a match against it was noise that forced units by hand (nine of run 29's eleven forced records, DEC-0078). The speaker test for live topics is unchanged.
-Consequences: one condition in protect.py, one test (tests/test_protect.py); the owner call of STATUS.md closed.
-Status: applied.
-
-## TOOL-0134. Quest names are not link-bearing (2026-09-09)
-
-Decision: the batch link check (`protect.links_text`, used by `scripts/batch.py` extract and apply) treats journal quest-name records (quest_state Name) like Books: no topic links to protect. OpenMW renders quest names as plain strings (`apps/openmw/mwgui/journalviewmodel.cpp:155` visitQuestNames passes `quest.getName()` straight to the list; the only `parseHyperText` call is line 108 inside `BaseEntry::ensureLoaded`, over entry bodies), checked at references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646 (openmw-0.51.0). Before this, mistranslated titles that happened to contain a topic id forced whole journal units by hand (nine of run 50's twenty forced files, DEC-0133).
-Consequences: `links_text` in protect.py, `meta.quest_state` written by extract; five tests in tests/test_protect.py (134 tests pass).
-Status: applied.
-
 ## TOOL-0137. One-line install: a release config directory OpenMW chains (2026-09-09)
 
 Context: installing the translation meant editing openmw.cfg by hand (two `data=` lines, four `content=` lines) and running `openmw-iniimporter` over `data/Morrowind.ini` to carry the character-creation questions and level-up messages, which live in the ini and in no plugin (`apps/openmw/mwgui/charactercreation.cpp:45` reads them from `Fallback::Map`). The importer is not in the dev shell and not something a player should need.
@@ -821,7 +809,7 @@ Status: applied.
 
 ## TOOL-0142. The batch link check mirrors the engine's keyword matching (2026-09-09)
 
-Decision: `protect.Vocabulary.topics_in` now matches topic ids the way OpenMW's KeywordSearch does (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646, `apps/openmw/mwdialogue/keywordsearch.cpp` lines 39-99): a match may start at the text start or after one of the seven separators `\n \r space tab ' " ( [`, nothing is required after it (so "sanador" links inside "sanadora"), and overlapping candidates are resolved by the globally longest match, not the leftmost. The old leftmost-longest regex reported "gremio de luchadores" as dropped inside "maestro del Gremio de Luchadores" and "sanador" as dropped when the text said "sanadora". On top of the mirror sits one project policy, `whole_word_only`: the OLD text is protected only for whole-word links (a topic inside a longer word, "entrega" in "entregado", is an accidental prefix link and is never a constraint), while the NEW text is credited with every engine-true link. `batch.py check_item` also reads dialogue_type and quest_state from the src record in hand instead of `meta`, because the workflow's writer and verifier emit items without meta, so entry TOOL-0134's quest-name exemption never fired on workflow batches.
+Decision: `protect.Vocabulary.topics_in` now matches topic ids the way OpenMW's KeywordSearch does (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646, `apps/openmw/mwdialogue/keywordsearch.cpp` lines 39-99): a match may start at the text start or after one of the seven separators `\n \r space tab ' " ( [`, nothing is required after it (so "sanador" links inside "sanadora"), and overlapping candidates are resolved by the globally longest match, not the leftmost. The old leftmost-longest regex reported "gremio de luchadores" as dropped inside "maestro del Gremio de Luchadores" and "sanador" as dropped when the text said "sanadora". On top of the mirror sits one project policy, `whole_word_only`: the OLD text is protected only for whole-word links (a topic inside a longer word, "entrega" in "entregado", is an accidental prefix link and is never a constraint), while the NEW text is credited with every engine-true link. `batch.py check_item` also reads dialogue_type and quest_state from the src record in hand instead of `meta`, because the workflow's writer and verifier emit items without meta, so the quest-name exemption of `protect.py#links_text` never fired on workflow batches.
 Consequences: replaying every applied batch item, reported drops go from 369 to 320 (74 false positives gone, 25 genuine drops newly seen). Seventeen new tests; 161 pass. One of the genuine drops is an engine fact worth an audit: an inverted mark directly before a topic ("¿Drulene Falen") is not a separator, so the topic does not link; STATUS lists the audit.
 Status: applied.
 
@@ -830,12 +818,6 @@ Status: applied.
 Decision: OpenMW's own UI strings are translated by adding `data/l10n/<Context>/es.yaml` files, one per context, alongside the eight upstream ships (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646). They are found through the VFS, not by an install path: `components/l10n/manager.cpp` `readLangData` builds `l10n/<name>/<locale>.yaml` and asks the VFS for it, so any data directory supplies them, and the project's `data/` is already one. The same drop makes "español" selectable in Options -> Language, because `apps/openmw/mwgui/settingswindow.cpp` builds that dropdown by walking the VFS for `l10n/**/*.yaml` and taking the stems, skipping the fake `gmst` locale. The player then has `preferred locales = es,en`; `gmst overrides l10n` stays at its default `true`, so a GameSetting still beats a YAML string wherever both exist. `just release` must carry the new directory: the rsync in the justfile lists `Bookart Sound Textures` explicitly and silently omits anything else.
 Consequences: nothing in the project checks these files. `spell.py`, `lint` and `variety.py` all scan `src/` and take their fields from `align.py`, which maps record types, not YAML keys, so the 456 keys have no spelling, glossary or variety gate and are reviewed by hand. The failure mode that matters is not a typo in the Spanish but a broken ICU placeholder or `\n`: `Manager::readLangData` catches the parse failure, logs "Cannot load message bundles" and moves on, so one malformed file drops its whole context back to English at load with nothing on screen to say why. `scripts/l10n_check.py` (`just l10n`, 18 tests) covers what can be checked mechanically: key parity, order and duplicates against the pinned `en.yaml`, YAML parse, and ICU placeholder and plural-skeleton identity, which is the class of mistake that causes the silent drop. It warns without failing on a renamed argument, on a value that disagrees with the GameSetting the engine's `gmst.yaml` maps its key to, and on a value still identical to the English. It reads keys with `yaml.BaseLoader`, because `On`, `Off`, `Yes` and `No` are real keys in the Interface context and YAML would otherwise read them as booleans. Spelling and glossary remain uncovered and are reviewed by eye. The strings are also pinned to an OpenMW version: an upgrade that adds or renames keys leaves the new ones falling through to the secondary language.
 Status: proposed; applied with the l10n pass.
-
-## TOOL-0149. `just links`: the inverted-mark link check (2026-09-09)
-
-Decision: `scripts/link_marks.py` (`just links`, run first by `just lint`, a row of `scripts/pass6/checks.py` with threshold 0) reports every DialogueInfo line where a topic id would link if "¿" or "¡" were separators and does not link as written. It reuses `protect.trie_matches` and `resolve_overlaps`, the engine mirror of entry TOOL-0142, on two versions of the text (the marks replaced by spaces, and the original) and reports the difference, so overlaps are resolved the way `KeywordSearch::highlightKeywords` resolves them (references/openmw f4bec414, `apps/openmw/mwdialogue/keywordsearch.cpp:45`: the separators are `\n \r space tab ' " ( [`, compared byte-wise, so the multi-byte marks never match). Three classes are not reported: a topic that also links elsewhere in the line; a prefix match ("guardia" inside "¡GUARDIAS!", "salud" inside "¡Saludos"), which `whole_word_only` already declares an accidental link the project never counts; and a Topic response that echoes its own topic ("¿Contrabando? No sé nada de eso"), because the player clicked that topic to hear the line. Voice lines are skipped. Accepted lines go in `link-keep.tsv` (id, topic, note), stale rows are counted on stderr, and the summary line goes to stderr so `just lint --json` keeps a JSON stdout. Five tests in `tests/test_link_marks.py`, one row added to `tests/test_checks.py`.
-Consequences: the first run reported 356 lines, 162 after the three filters; the audit (DEC-0150) took it to 0 with 10 keeps. What it cannot tell is a homonym: a Spanish topic id that is also an ordinary word ("preparado", "lanza", "Habla", "tanto", "matarme", "preguntas") is reported whenever the word opens a question, and the English line never linked anything; those are the keep rows. `topic_collisions.py` answers that with the English topic id, and folding its English-side test into this check is the next refinement if the keep file grows.
-Status: applied.
 
 ## TOOL-0165. `just lint` indexes English forms by first word (2026-09-10)
 
@@ -854,7 +836,7 @@ Status: applied.
 
 ## TOOL-0167. The topic graph is checked in both directions, and topic pairing gets a fourth stage plus an override file (2026-09-10)
 
-Context: `just links` (TOOL-0149) catches one cause of a missing hyperlink, the inverted mark, and `just topic-collisions` (DEC-0064) reports stray links only for single-word ids hunspell knows, under nix. Neither says whether the Spanish dialogue offers the player the same topics the English does. While building the check, the alignment turned out to skip 70 live topics (201 dialogue lines with no English beside them in any pass): `align.pair_topics` signatures include `speaker_cell`, and cell names are translated, so Bloodmoon's per-settlement lines never matched; and Bethesda ships the same entries under `pilgrimage` and its typo `pligrimage`, which one-to-one pairing could not hold.
+Context: `just links` (`tools/links/link_marks.py`) catches one cause of a missing hyperlink, the inverted mark, and `just topic-collisions` (DEC-0064) reports stray links only for single-word ids hunspell knows, under nix. Neither says whether the Spanish dialogue offers the player the same topics the English does. While building the check, the alignment turned out to skip 70 live topics (201 dialogue lines with no English beside them in any pass): `align.pair_topics` signatures include `speaker_cell`, and cell names are translated, so Bloodmoon's per-settlement lines never matched; and Bethesda ships the same entries under `pilgrimage` and its typo `pligrimage`, which one-to-one pairing could not hold.
 
 Decision: (1) `scripts/topic_graph.py` runs the engine's keyword walk (`protect.trie_matches`, `resolve_overlaps`, `whole_word_only`, per TOOL-0142) over both texts of every aligned dialogue line with the live topic ids of each language, keeps a link only when the line's speaker filters are compatible with a response of that topic, ignores a response echoing its own topic, maps Spanish ids to English through `topic_collisions.english_ids`, and reports `missing` (English links, Spanish does not) and `stray` (the reverse) to `tmp/topic-graph.tsv`, summary on stderr, exit 0. Exceptions: `topic-collisions-ok.tsv` for stray rows, `topic-graph-keep.tsv` for missing rows; both accept `*` as the id for a whole topic (note required), and stale rows are counted. `just topic-graph` runs it; it joins `just lint` and the check set once the DEC-0064 rewrites land, with both counts required at 0. (2) `topic_collisions.english_ids` excludes the DELETED rename stubs from pairing, treats an unclaimed English topic all of whose entries sit in one live Spanish topic as a second name for it, and votes through aligned lines for whatever is still unpaired. (3) `align.pair_topics` gains stage 4, `pair_by_shape`: same master, same entry count, identical cell-insensitive filter sequence, ties broken by a strictly unique maximum of shared hard tokens, iterated to a fixpoint, never overriding an earlier pair; refusals go through the existing `failures` diagnostic. `dialogue_fallback` places the entries such a topic leaves without English by the same cell-insensitive shape, only where there was nothing. (4) `topic-pairs.tsv` at the root (topic_es, topic_en, note) is read before every stage for the coin flips no rule can settle; a row naming a missing topic is stale on stderr. `SIG_FIELDS` is unchanged.
 
@@ -1049,44 +1031,6 @@ Consequences: the report is byte-equivalent apart from its output pathname;
 remaining costs explicit: 5.6 s lexicon, 4.8 s vosotros, 1.5 s JSON loading;
 415 tests pass.
 
-## TOOL-0198. Gate player-visible links once; structural checks follow staged structure (2026-09-11)
-
-Context: the post-optimization audit measured the topic cluster after one
-shared alignment: `links` 3.4 s, `topic-graph` 8.7 s, `topics` 7.0 s,
-`coverage` 0.07 s and `dupes` 6.3 s. `links` recognizes one cause of a missing
-link, an inverted mark touching a topic, while `topic-graph` checks the actual
-English-versus-Spanish link result for every cause. All six current `links`
-exceptions are deliberately not missing player-visible links. The registry
-and load-order checks remain distinct, but ordinary nonblank prose rewrites
-cannot change either invariant.
-
-Decision: (1) `links` leaves `just lint` and `scripts/pass6/checks.py`; `just
-links`, its tests, report and reviewed exceptions remain as an optional narrow
-diagnostic. `topic-graph` remains the link gate -- it caught 26 real misses in
-the J01 voice rewrite. (2) The hook invokes `checks.py --staged`. The selector
-compares each indexed Dialogue JSON file to its `HEAD` blob after erasing only
-the values irrelevant to the selected invariant: every `DialogueInfo.text`
-value for `topics`, and a text value for `dupes` only when the entry's
-text-or-sound speaking state is unchanged. Any malformed, added, deleted or
-otherwise changed record runs the checks. Changes to checker code, tests,
-`justfile`, `topics.tsv`, `dupes-keep.tsv`, the topics ratchet or a term
-collection's source-selection fields also run their affected structural
-checks. (3) A partial receipt records its selected and skipped checks and
-ratchets only metrics it produced; `just ratchet` refuses a partial receipt.
-The runner without `--staged` remains unconditional.
-
-Rejected: deleting the specialized diagnostic (it remains useful when
-researching punctuation); dropping `topic-graph` (recent evidence shows it
-catches prose regressions); dropping coverage (distinct and effectively
-free); trusting filenames or diff lines without comparing parsed staged JSON;
-merging three full-corpus parsers before removing work that does not need to
-run.
-
-Consequences: an ordinary dialogue prose commit omits 16.7 s of audited warm
-work (`links` 3.4 s, `topics` 7.0 s, `dupes` 6.3 s). Structural edits and the
-full manual check set retain the topic registry, coverage, link graph and
-load-order guarantees.
-
 ## TOOL-0199. Reuse the authoritative topic graph inputs (2026-09-11)
 
 Context: `topic-graph` is essential and recently caught 26 real link
@@ -1179,7 +1123,7 @@ improvements in scripts/align.py.
 | infra-42 | `.githooks/pre-commit` runs the check set (and the tests when scripts/tests are staged) on commits that touch what the checks read; `just hooks`; 389 tests; TOOL-0182 | | | | | d36db478 |
 | infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOL-0196 | | | | | 45a5006a |
 | infra-44 | variety lexicon candidate prefilter skips 47 exact regexes on impossible fields; changed lexicons fail safe to the exact matcher; failed combined-regex and vosotros prototypes rejected; 14.5 s -> 11.2 s, 415 tests pass; TOOL-0197 | | | | | 3e328cd4 |
-| infra-45 | redundant links gate culled; staged JSON comparison skips topics/dupes only for irrelevant prose, full runner retained; TOOL-0198 | | | | | (next commit fills) |
+| infra-45 | redundant links gate culled; staged JSON comparison skips topics/dupes only for irrelevant prose, full runner retained | | | | | (next commit fills) |
 
 ## TOOL-0201. `topic_collisions.py` models the engine's prefix match, not a whole word (2026-09-11)
 
@@ -1188,14 +1132,6 @@ Context: the script's docstring said a topic id links "whole-word, on non-alphan
 Decision: `check()` finds matches with `protect.trie_matches` and `protect.resolve_overlaps`, and applies `protect.whole_word_only` only as the reporting filter over the English side (whether the English line already spells a deliberate whole-word link). Two tests in `tests/test_consumers.py` pin the prefix hit and the leading-separator rule. The report is still a diagnostic (`just topic-collisions`), not a gate.
 
 Consequences: 429 hits on 56 topics became 2478 on 100; 8 rows were false positives on `¡` and `-` boundaries, 2054 are prefix links the old model could not see (`deber` 308, `servir` 232, `fe` 227, `guardia` 187, `salud` 164, `lanza` 128, `forastero` 112...). Whether the engine actually paints those in game depends on the speaker filters `topic_graph` applies and that check reads 0 stray; the reconciliation between the two reports is a deferred item in STATUS.md.
-
-## TOOL-0207. `rename_topic.py` deletes the English topic it uncovers and refuses a new id that is one (2026-09-11)
-
-Context: a prefix-link fix renamed `plan` to `mi plan`. The Spanish id had been identical to the English one, so no Spanish plugin carried a DELETED stub for the English `plan` topic, and after the rename that topic went live again with its untranslated line; `just dupes` caught it and the stub was written by hand.
-
-Decision: after a rename, if the old id still names a live English Topic in the master that owns it and no Spanish plugin deletes it, the script writes the DELETED Dialogue stub itself, one record in a new file numbered after the last file of that plugin's `NN_Dialogue` directory (DEC-0004's shape); a new id that equals a live English Topic id of any master is refused unless `--force`. Five tests in `tests/test_rename_topic.py`. The hand-made stub is renumbered to `3687_plan.json` to follow the rule.
-
-Consequences: 426 tests, checks green; a Spanish id that happens to equal its English id can now be renamed in one step.
 
 ## TOOL-0210. Build tracked asset overrides as a TES3 BSA (2026-09-11)
 
@@ -1306,16 +1242,6 @@ Context: R10 found two exemptions wider than DEC-0194 and the gender rule meant.
 Decision: (1) A group is a bark group only when every one of its lines sits in a Dialogue record of type Voice (`voice_topics`); one spoken-topic line makes the whole group count. (2) A gender stem strips only o, a, os and as. "señores" against "señoras" now counts too; that pair is rare and is accepted as drift to read rather than a hole for tú/usted. Tests in tests/test_twin_drift.py.
 
 Consequences: the ratchet rises from 121 to 122 groups. The one new group is Holmar's "Wha?" (26 lines, "¿Qué?" against "¿Eh?"), outside a Voice topic; it goes to the twin sweep (T8). STATUS run RUN-A74.
-
-## TOOL-0238. Voice lines never paint topic links (2026-09-23)
-
-Context: a Voice dialogue line (Hello, Idle, Attack, Hit, Flee, Thief...) reaches the player through `DialogueManager::say`, which puts the response in a subtitle message box and plays its sound; it never goes through the dialogue window's hypertext (openmw f4bec41444214a7903bebd178389ca22ca13f646, apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656, the message box at 655-656). `link_marks.py` already skipped Voice, but `topic_collisions.LINE_TYPES` listed it, so `topic_collisions.py` and `topic_graph.py` (which reuses the set) counted barks as painting links, and `protect.links_text` made batch checks protect topic ids inside them. The owner and reviewers kept excusing the resulting rows one by one (DEC-0235).
-
-Decision: (1) `LINE_TYPES` is Topic, Greeting and Persuasion; both reports stop walking Voice lines. (2) `protect.links_text` returns False for a Voice DialogueInfo, so a batch may reword a bark without "topic links dropped". (3) The 334 exception rows that excused only Voice lines are removed as stale: 307 from topic-graph-keep.tsv and 27 from topic-collisions-ok.tsv; each id was checked to belong only to Voice DialogueInfo records in src/. No `*` rule was stale. The list is scratch/20260923-t51-removed-rows.tsv; the section comment of topic-collisions-ok.tsv for the T20 Morag Tong Hello rows (all three removed) went with them.
-
-Rejected: keeping Voice and excusing its rows (they excuse a link the engine never draws, and would keep costing review time); a Voice-only exemption inside each script (one set, `LINE_TYPES`, already feeds both).
-
-Consequences: topic-graph stays 0 missing / 0 stray / 0 stale, with 2190 kept (was 2539). topic-collisions: 1713 hits on 223 topics (was 1937 on 226; the 224 dropped are Hello 205, Attack 11, Idle 6, Flee 1, Thief 1; Khajiita, matanza and ropa leave the list). No ratcheted count moves. Tests in tests/test_consumers.py, tests/test_topic_graph.py, tests/test_protect.py. STATUS run RUN-A78.
 
 ## TOOL-0240. cell_refs.py checks the English records the Spanish plugins leave running (2026-09-23)
 
@@ -1478,33 +1404,24 @@ side table (a second source of truth beside the chain and the filters).
 Consequences: the splits of RUN-A144 onward align with no coverage row;
 twins voice stays at 440. STATUS run RUN-A143.
 
-## TOOL-0276. topic_graph.py: a speaker-sex copy shares its sibling's exception rows (2026-09-24)
+## TOOL-0276. A copy uses the link rows of the line it copies (2026-09-24)
 
-Context: topic-graph-keep.tsv and topic-collisions-ok.tsv key their rows by
-info id. The first split group of DEC-0274 gave four Female copies
-whose Male originals carry such rows: "Counsel" for the noble and the
-champion (the English "counsel" is not the wise woman's topic "mi consejo"),
-"present" for the trader ("at present"), and "Grandes Casas" for the Dunmer
-pauper (a stray the owner accepted as the same concept). The copy
-translates the same English line and keeps the same wording around the
-link, so the accident or the accepted stray is the same. Writer 24,
-2026-09-24.
+Rule: A line aligned as a speaker-sex copy uses the links.tsv rows of
+the line it copies, besides any of its own, followed down a chain of
+copies to the first line that is not one. Every reader of the
+manifest finds that line through one map,
+`tools/links/topic_collisions.py#copy_owners`. An info aligned by its
+own id needs its own rows.
 
-Decision: (1) topic_graph.py finds each Spanish line's sibling with
-align.sex_copy_of (the live info right before it in the file, same topic)
-and, when aligned.tsv pairs the line as a "sex-copy" (TOOL-0275), a
-missing or stray row of the copy that no exception names by its own id is
-excused by the sibling's row. A used row counts once per line it excuses;
-it goes stale only if it excuses neither. (2) Tests in
-tests/test_topic_graph.py: the copy is excused by its sibling's keep row;
-an info aligned by id (not a sex copy) still needs its own row.
+Why: a copy translates the same English line with the same wording
+around the link, so its accident or accepted stray is the same, and
+one row keeps one note.
 
-Rejected: one keep row per copy (four now, more with each split, each a
-copy of its sibling's note); excusing by English text (a row would then
-cover every twin of a line, which the per-id rows deliberately do not).
-
-Consequences: topic-graph 0/0/0 with the splits of DEC-0274. STATUS
-run RUN-A144.
+Rejected:
+- One row per copy: a copy of the owner's note for every split, and
+  more with each split.
+- Excusing by English text: a row would then cover every twin of a
+  line, which per-id rows deliberately do not.
 
 ## TOOL-0278. The variety "pinta" row: accented "qué", "con" only before "pinta de", and the missing tenses (2026-09-24)
 
@@ -1601,57 +1518,25 @@ run's unit count and the keep-listed rows count toward it).
 
 Consequences: RUN-A156. Checked with rows 50-52 (Armorer3-5).
 
-## TOOL-0301. `linkmap/`: a declared hyperlink manifest, required beside the topic graph (2026-09-24)
+## TOOL-0301. One declared manifest holds every link exception (2026-09-24)
 
-Context: `topic_graph.py` (TOOL-0167, TOOL-0174) takes the English as the oracle and excuses its findings through `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`, keyed by (topic, id). Three consequences follow. A keep row does not say which word makes the link, so one accident can silently replace another. Spanish prefix links are never recorded (`whole_word_only`, TOOL-0142). And a topic whose every English link is excused line by line can stop being learnable without any report. Three topics had done so, and one AddTopic named a dead id (DEC-0300). The owner asked for a declared list of links per dialogue line, each marked intentional or accidental, with a lint over it, and made it a required check.
+Rule: `layers/core/links.tsv` declares every link of every spoken
+line, intended or accidental, and every English link the Spanish does
+not carry, with a note where `linkmap check` demands one. It is the
+one list of link exceptions: every tool that excuses a link difference
+reads it. Rows change by hand from `check`, through the batch round
+trip, or by `rename_topic.py`; a reseed never clears findings.
+`link-keep.tsv` serves only the inverted-mark diagnostic.
+docs/links.md holds the format and the checks.
 
-Decision: (1) `linkmap/links.tsv` is a TSV sidecar outside `src/` with the columns `kind, id, dialogue, topic, word, note`. The kinds are:
-- `link`: an intentional Spanish link, keyed by line and topic, so any wording satisfies it.
-- `accident`: keyed by line, topic and the lowercased word the match sits in.
-- `en-accident` and `en-drop`: an English link the Spanish does not carry. A note is required, and a `*` id is allowed.
-
-`dialogue` is filled only for a reused INFO id. A speaker-sex copy shares its sibling's rows (TOOL-0276).
-
-(2) `python3 linkmap/linkmap.py check` imports `topic_graph.py`'s scans, `Side.link_sets`, English text lookup and registry pairing, and reports one line per problem:
-- `unreachable`, naming the failing engine condition: not found in the text, overshadowed by a longer topic, no response for this speaker, self-echo, or not a live topic.
-- `undeclared`.
-- `new-accident`.
-- `not-carried`: an English whole-word link that no `link` row carries and no `en-*` row excuses.
-- `unnoted`: an `en-*` row without a note, or a `link` row the English line does not make, without a note.
-- `stale`.
-
-It writes `tmp/linkmap/check.tsv`, prints its summary on stderr and exits 1 on any problem.
-
-(3) `learnable` takes every English topic that an English spoken line or an `AddTopic` makes learnable, and asks whether the built Spanish game still teaches one of its Spanish partners. The Spanish side counts the Spanish scripts plus the English master records the plugin leaves live. It reports `lost`, `unpaired` and `dead-addtopic` (an AddTopic naming no live Spanish topic, which openmw f4bec414 `apps/openmw/mwscript/dialogueextensions.cpp:126-131` reports and skips). `accident-only` is a warning.
-
-(4) `seed` writes the file from the tree. Existing rows and notes win. Otherwise a link is intentional when the aligned English links a paired topic (as a whole word or a prefix), or when its `topic-collisions-ok.tsv` note says "same concept". An uncarried English link takes its `topic-graph-keep.tsv` note: `en-accident` when the note says "accident", `en-drop` otherwise. Reseeding a current file is a byte-identical no-op. After the first seed, agents edit the file by hand from `check`'s output, and a reseed is never used to clear findings.
-
-(5) Wiring:
-- `scripts/pass6/checks.py` runs `linkmap` (`check`) and `linkmap-learnable` right after `topic-graph`. Both must pass: all six check counts at 0, and 0 unpaired, lost and dead-addtopic.
-- Both are structural checks. `--staged` skips them only when no Dialogue file, Script file (`src/*/NN_Script.json`), `topics.tsv`, `linkmap/` path, `scripts/`, `tests/` or `justfile` is staged. A prose-only dialogue commit that skips `topics` and `dupes` still runs them, because any text can gain or lose a link.
-- `.githooks/pre-commit` counts `linkmap/*.py` and `linkmap/*.tsv` as checked paths, and runs the unit tests when `linkmap/*.py` is staged.
-- `tests/test_linkmap_suite.py` is a `load_tests` hook that adds `linkmap/tests/` to `python3 -m unittest discover -s tests`.
-
-`topic-graph` and its two keep files stay until the retirement steps in `linkmap/README.md`.
+Why: keep files per tool, keyed by topic and id, gave one exception
+two homes, let one accident silently replace another, recorded no
+Spanish prefix link, and let a topic become unlearnable line by line
+with no report.
 
 Rejected:
-- JSON for the sidecar: notes need escaping, diffs are not per link, and merges conflict more.
-- Keying intentional links by word: every rewrite would churn the file.
-- Re-implementing the keyword walk: `topic_graph.py` stays the one engine model.
-- Cell-aware compatibility in the check: both languages are tested with the Spanish line's filters, and cell names are translated (TOOL-0231 (3)).
-- Moving the tests into `tests/`: the manifest keeps its code, data and tests in one folder, and one hook file collects them.
-- Replacing `topic-graph` now: that is the owner's later step.
-
-Consequences:
-- The first seed declared 13431 linking lines in 32716 rows: 30740 `link`, 570 `accident` (517 of them prefix links no keep file recorded), 1322 `en-accident` and 84 `en-drop` (5 of them `*`). All 692 ok rows and 1404 keep rows mapped.
-- After the fixes of DEC-0300 there are 32719 rows. `check` reports 0 problems, and `learnable` reports 2032 ok with 0 in every problem class.
-- The books runs B10 and B11 caused no drift.
-- The check set gains about 15 s.
-- There are 33 tests in `linkmap/tests/` and 3 new ones in `tests/test_checks.py` and `tests/test_pre_commit_hook.py`. The repo run has 507 tests.
-- `rename_topic.py` does not rewrite `links.tsv` yet, so after a rename the agent fixes the rows by hand from `check`'s output.
-- STATUS L01.
-
-Status: applied.
+- A keep file per tool.
+- A second engine model: linkmap imports `topic_graph.py`'s walk.
 
 ## TOOL-0320. `rename_topic.py` rewrites `linkmap/links.tsv` (2026-10-15)
 
@@ -1904,33 +1789,6 @@ Consequences:
 
 Status: applied.
 
-## TOOL-0344. The topic-graph keep files are deleted (2026-10-16)
-
-Context: step 4 of the linkmap integration plan (linkmap/README.md) deletes `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`. Since TOOL-0321 they were frozen. Since TOOL-0323 no gate read them, and since TOOL-0324 `keep-freeze` held every row to a links.tsv row; it reported 0 added and 0 uncarried. They were kept only because deleting data needs the owner's yes (STATUS "Waiting on the owner"). The owner gave it on 2026-10-16. Until then every link exception had two homes, and an agent who dropped a links.tsv row had to delete a keep row in the same commit.
-
-Decision: (1) Both files are deleted. So is everything that existed only for them:
-- `scripts/keep_freeze.py`, its `tests/test_keep_freeze.py`, and the `keep-freeze` command and its `metrics` branch in `scripts/pass6/checks.py`;
-- `scripts/batch.py#orphaned_keeps`, the apply warning that named a keep row a dropped links.tsv row left uncarried, and its test in `linkmap/tests/test_batch_links.py`;
-- the two rows of the `scripts/keeps.py` table and its paragraph on the freeze.
-
-`checks.py#basis` keeps hashing `linkmap/*.tsv` and `linkmap/*.py` (TOOL-0324 (2)): that guards the link gate's manifest, not the keep files.
-
-(2) The readers lose their keep-file inputs:
-- `scripts/topic_graph.py` drops `--ok`, `--keep`, `read_exceptions` and the stale-row exit. `check` returns `(missing, stray)`. `just topic-graph` now reports the raw differences from the English, and it exits 0. On the 2026-10-16 tree that is `1496 missing, 701 stray`; with the keep files it was `0 missing, 1 stray (2200 kept)`.
-- `linkmap/linkmap.py#seed` drops its `ok` and `keep` inputs, with the "same concept" and "accident" note heuristics. A reseed keeps the existing rows and notes, `*` rows included, and otherwise writes an unnoted `en-drop`. Measured: seeding a copy of the committed links.tsv with both files absent gives a byte-identical file, so every note the keep files gave the first seed is in the manifest.
-- `scripts/topic_collisions.py` drops `--ok` and `read_ok`. `just topic-collisions` gives a byte-identical report before and after: 241 hits on 113 topics. This is the measurement TOOL-0322 (2) predicted.
-
-(3) Tests: the topic-graph exception tests go with the inputs. The seed tests that built keep fixtures now cover kept `en-*` rows, notes, a `*` row and the unnoted `en-drop` (`linkmap/tests/test_linkmap.py#SeedTest`). `TopicGraphSubsumedTest` runs `topic_graph.check` with no exception files, as it always did in effect. `tests/test_checks.py` asserts that `keep-freeze` is gone. `tests/test_pre_commit_hook.py` still proves that a commit staging only a root `*.tsv` runs the check set, now with `dupes-keep.tsv` and `ratchet.tsv`.
-
-Rejected:
-- Making `topic_graph.py` excuse its findings through links.tsv, as TOOL-0322 did for `topic_collisions.py`. It is a diagnostic outside the check set. Every finding it can make is also a `linkmap check` finding (TOOL-0323), and linkmap reads the manifest. A second reader of the manifest would be more code for a report nothing gates.
-- Deleting `scripts/topic_graph.py`. linkmap imports its scan, its engine model and `read_english_text`, so the module stays. Only its keep-file layer goes.
-- Keeping `seed --ok/--keep` for a future reseed from scratch: the files no longer exist, and the manifest now holds their notes.
-
-Consequences: `linkmap/links.tsv` is the one list of link exceptions. A dialogue commit that drops a links.tsv row needs no second edit. The paste-in prompt in linkmap/README.md and linkmap/ORCHESTRATOR-todo.md no longer asks for `keep_freeze.py`. The root README's keep-file table rows and its paragraphs on the files follow in their own commit, from `scratch/20261016-keepfiles-delete-pending.md`.
-
-Status: applied.
-
 ## TOOL-0345. `run_loop.py` runs a pass 6 run in two halves around the workflow (2026-10-16)
 
 Context: a reviewed-batch run had five manual steps between its pieces. They were `make_units.sh` (or `make_book_units.sh`), the `translate-batches` workflow, the dispute review, `apply_run.sh` and `checks.sh`. Between them the session copied the chunk list into the workflow's args by hand. It pulled the disputes and totals out of the workflow's return value or journal with an ad hoc Python snippet. It built the verified-file list for `apply_run.sh`, ran `spell-batch` on its own, and wrote the STATUS run-log row from all of that. Rows went in as "(next commit fills)" when the numbers were not yet to hand. This is the TODO.md item "One-command run loop", which the owner approved on 2026-10-16 as a thin loop over these pieces, not the run-state layer removed in 64144871 (TOOLING "Removed").
@@ -2045,47 +1903,6 @@ class id and an English label).
 
 Consequences: `tests/test_check_esm_reverts.py`; the receipt line gains
 `drift` and `stale`.
-
-## TOOL-0357. `rename_topic.py` renames a topic id by case alone (2026-10-19)
-
-Context: DEC-0185 puts topic ids in sentence case. 347, 353 and 356
-left twelve ids with stray capitals ("Metafísica Divina", "La Profecía
-Perdida", "ataques de Durmientes", ...) because a case-only rename was not safe through
-`scripts/rename_topic.py`. Two gaps made it unsafe. First, the file
-rename: the script already went through a temporary name on disk. But
-with `core.ignorecase`, the macOS default and this repository's
-setting, a plain rename leaves git's index on the old spelling. `git
-add` keeps it there, so the commit carried the old file name and a
-fresh checkout on a case-sensitive disk would not match a new unpack.
-Second, the engine compares topic ids without case. So when the old id
-was also a live English topic id, the rename wrote a DELETED stub for
-the old id, and that stub would delete the renamed topic itself. The
-same match made the reverse-trap check refuse the new id.
-
-Decision: a rename whose ids differ only by case keeps the same id in
-the engine's eyes. It never writes the DELETED stub and is never refused
-as the reverse trap. A topic file that git tracks moves with `git mv`,
-so the index follows: through the temporary name for a case-only rename,
-in one step otherwise. An untracked file, or one outside a repository,
-moves with `os.rename` as before. Everything else is unchanged: the
-record, AddTopic in result scripts and Script records, the topics.tsv
-row and the links.tsv rows all follow the rename, comparing without
-case.
-
-Rejected: a separate `--case-only` flag. The case is detectable from the
-two ids, and a flag the caller could forget would bring back the stub
-trap. Also rejected: telling the caller to run `git mv` by hand after
-the script. Every earlier rename went through the script so that no
-step is manual (185).
-
-Consequences: `scripts/rename_topic.py#move_file` and `#git_tracked`.
-Three tests in `tests/test_rename_topic.py`: a case-only rename moves the
-record, the file, AddTopic and the manifest without a stub; inside a
-git repository with `core.ignorecase` the index takes the new spelling
-(the test fails with a plain rename); the registry row follows. The git
-test clears every GIT_* variable, since inside the pre-commit hook git
-exports GIT_INDEX_FILE and the temporary repository would write the
-outer index.
 
 ## TOOL-0358. `original/`, `just unpack` and `just check` are retired (2026-10-19)
 

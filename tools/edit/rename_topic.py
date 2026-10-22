@@ -69,7 +69,10 @@ the engine sees, since topic ids compare without case: it never writes a
 stub (the stub would delete the renamed topic itself) and is never refused.
 Its file goes through a temporary name, and a file git tracks moves with
 `git mv`: with core.ignorecase, the macOS default, a plain rename leaves the
-index on the old spelling and the commit would keep it.
+index on the old spelling and the commit would keep it. The case-only test
+reads the two ids; there is no flag for it, since a flag the caller forgot
+would bring the stub trap back. The script runs `git mv` itself, so no step
+of a rename is left to the caller.
 
 Usage:
     rename_topic.py <old> <new> <src_dir>...

@@ -68,7 +68,8 @@ def links_text(record_type, dialogue_type=None, quest_state=None):
     A Voice line (Hello, Idle, Attack, Hit, Flee, Thief...) is not
     hyperlinked either: `DialogueManager::say` shows it only as a subtitle
     message box (openmw f4bec414, apps/openmw/mwdialogue/
-    dialoguemanagerimp.cpp:655-656; TOOL-0238).
+    dialoguemanagerimp.cpp:655-656). No exception row excuses a link in
+    a Voice line: it would excuse a link the engine never draws.
     """
     if record_type in UNLINKED_TYPES:
         return False
@@ -217,7 +218,7 @@ class Vocabulary:
             # A topic the plugin deletes (the English id replaced by a
             # Spanish one) never links in game, so its id is not a phrase
             # to protect even when it is also a Spanish word ("saber",
-            # "Arena"). DEC-0078, TOOL-0130.
+            # "Arena"). DEC-0078.
             if "DELETED" in str(rec.get("flags", "")):
                 return
             self._put(self.topics, rec.get("id"))

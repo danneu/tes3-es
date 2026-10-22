@@ -24,7 +24,9 @@ its form to, and the walk runs only on the text between such links
 This is a diagnostic, run by `just topic-graph`. Neither the check set nor
 `just lint` runs it: `linkmap check` (tools/links/linkmap.py) is the link gate,
 and every finding this check can make is a linkmap finding too (TOOL-0323).
-Its Spanish scan and engine model stay the ones linkmap imports.
+Its Spanish scan and engine model stay the ones linkmap imports. It does not
+read links.tsv to excuse its findings: a second reader of the manifest would
+be more code for a report nothing gates.
 
 The player learns topics from the words NPCs say, so the Spanish line has to
 offer the same topics the English line does -- no more and no fewer:
@@ -69,7 +71,7 @@ topic is already settled and is not counted as unpaired.
 
 Only the dialogue kinds the engine draws in the dialogue window are walked
 (Topic, Greeting, Persuasion -- `topic_collisions.LINE_TYPES`; a Voice line
-is only ever a subtitle message box, TOOL-0238), and only lines that have
+is only ever a subtitle message box, protect.links_text), and only lines that have
 both an English and a Spanish text.
 
 Output (TSV, --out, default topic-graph.tsv in the layer's tmp folder):
@@ -82,7 +84,7 @@ pairs with. `en` and `es` are escaped like aligned.tsv (\\n, \\r, \\t).
 The report is raw: nothing is excused. The accepted exceptions are rows of
 the layer's links.tsv (`en-accident`/`en-drop` for a missing link, `link` or
 `accident` for a stray one), and `linkmap check` reads them; the two keep
-files this script used to read were deleted (TOOL-0344).
+files this script used to read were deleted (TOOL-0301).
 
 Summary on stderr, so stdout stays free for a JSON caller:
     topic-graph: N missing, M stray -> <out>

@@ -64,7 +64,7 @@ the match sits in (`linkmap.word_at`), on the line itself or, for a
 speaker-sex copy aligned as one, on its sibling, exactly as `linkmap check`
 looks rows up (`linkmap.Manifest.for_line`). The manifest is the only
 exception list: the separate ok file this script also read was deleted
-(TOOL-0344), and the manifest carried every row of it. This review list
+(TOOL-0301), and the manifest carried every row of it. This review list
 reports no stale rows: `linkmap check` does that for the manifest.
 
 Exit code is always 0; the count is the report.
@@ -91,7 +91,9 @@ if TYPE_CHECKING:
 # Voice (Hello, Idle, Attack, Hit, Flee, Thief...): `DialogueManager::say`
 # shows those only as a subtitle message box, never through the dialogue
 # window's hypertext (openmw f4bec41444214a7903bebd178389ca22ca13f646,
-# apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656; TOOL-0238).
+# apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656). topic_graph
+# and linkmap read this one set rather than each keeping a Voice
+# exemption of its own.
 LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 
 # The speaker filters that are compared; rank and the script filters are
@@ -274,7 +276,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         `pligrimage`, and both `topic_collisions.py` and `topic_graph.py`
         then read the graph wrong on either side. Excluding them is not a
         change of pairing policy: `protect.Vocabulary.add` already refuses
-        the same records (DEC-0078, TOOL-0130).
+        the same records (DEC-0078).
       * `aligned` turns the remaining unpaired live topics over to
         `vote_pairs`, which reads the pairing align.py already committed to
         line by line instead of guessing from signature overlap. That is

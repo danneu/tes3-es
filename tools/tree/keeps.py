@@ -28,7 +28,7 @@ tools/checks/runner.py) use this reader too.
 
 A hyperlink exception is a row of the layer's links.tsv, which has its own
 reader (`linkmap.read_map`) and its own stale rule (`linkmap check`). The
-two topic-graph keep files it replaced were deleted (TOOL-0344).
+two topic-graph keep files it replaced were deleted (TOOL-0301).
 
 The format is the same in all of them:
 

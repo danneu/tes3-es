@@ -15,7 +15,7 @@ layer's tmp folder.
 The links document (docs/links.md) is the design document: the data format, the problem
 classes and their message formats, the engine model and its limits, and the
 integration plan (done: the batch round trip, TOOL-0325, and the keep
-files' deletion, TOOL-0344). In short:
+files' deletion, TOOL-0301). In short:
 
   * `links.tsv` declares, per dialogue line, each Spanish link as `link`
     (intentional, keyed by line and topic) or `accident` (keyed by line,

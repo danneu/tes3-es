@@ -189,7 +189,7 @@ _lint layer="" *args:
 
 # Exceptions: the layer's link-keep file (id, topic, note). Report dialogue
 # lines where "¿" or "¡" hides a topic link (the engine's separators do not
-# include them). Summary on stderr; must report 0 lines, 0 stale
+# include them). Summary on stderr; an optional diagnostic; exits 1 only on a stale row
 links layer="": (align layer)
     just _links "{{layer}}"
 
@@ -219,7 +219,7 @@ lint-fix layer="" *args: (align layer)
 topic-collisions layer="": (align layer)
     python3 -m tools.links.topic_collisions --layer "{{layer}}"
 
-# Diagnostic (TOOL-0323, TOOL-0344): report dialogue lines whose links differ from
+# Diagnostic (TOOL-0323, TOOL-0301): report dialogue lines whose links differ from
 # the English, raw (nothing excused; the accepted differences are rows of the
 # layer's links.tsv). Not in the check set; linkmap is the link gate.
 topic-graph layer="": (align layer)
