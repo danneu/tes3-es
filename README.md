@@ -29,7 +29,11 @@ between two marker comments: a `data=` line with a placeholder path, one
 character-creation questions and level-up messages, and last
 `fallback=Fonts_Font_0,TES3ES_Cards`. That line makes the layer's own
 TrueType font, in `Fonts/`, the default font: the game's bitmap fonts cannot
-draw "¿", "¡", "Ñ" or accented capitals (TOOLING 374).
+draw "¿", "¡", "Ñ" or accented capitals (TOOLING 374). The last `content=`
+line, `Correcciones (es).esp`, is the base-game corrections plugin
+(DECISIONS 431): fixes of vanilla mistakes that the game's own data shows,
+generated from `layers/core/tables/corrections.tsv`. It changes no text,
+and a player may delete its line.
 
 The player pastes the block at the end of their own openmw.cfg and puts the
 folder's full path in its `data=` line. At the end it comes after the game's
@@ -100,7 +104,8 @@ the rules for agents and commits.
       topics.tsv        the topic registry
       links.tsv         the declared link manifest (docs/links.md)
       keep/             the exception files and word lists
-      tables/           hand-kept tables the tools read (docs/tables.md)
+      tables/           hand-kept tables the tools read (docs/tables.md),
+                        `corrections.tsv` among them (the base-game fixes)
       voice/            voice assignments, provenance, progress bar
       dist/             LEEME.txt, shipped by `just release`
     out/<id>/, tmp/<id>/  a layer's build and its reports (ignored by git)

@@ -76,6 +76,9 @@ build layer="": (bsa layer)
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DECISIONS 388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
+    # The base-game corrections plugin from the layer's log and its plugins
+    # (tools/build/corrections.py, DECISIONS 431); none without a log.
+    python3 -m tools.build.corrections build --layer "$L"
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
         cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"

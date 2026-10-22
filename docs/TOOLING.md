@@ -4621,3 +4621,58 @@ apply with bare `batch-apply` as before. When a chunk's journal is lost,
 `batch apply --from-finish` followed by one-off `player_sex_review`
 rulings is the escape. `tools/runs/apply_run.sh` prints the refusal for
 a verdict file but, through its `| tail -1`, still exits 0.
+
+## 432. Base-game corrections: the log, the generated plugin and its check (2026-10-22)
+
+Implements DECISIONS 431.
+
+Context: 431 moves every fix of a vanilla mistake out of core into a log
+beside it, from which the build generates a separate plugin, and left
+the plugin's name and masters to this entry. An INFO in a later plugin
+replaces the whole record
+(components/esm3/infoorder.hpp#InfoOrder::insertInfo, references/openmw
+f4bec414); an INFO is read under the DIAL before it
+(apps/openmw/mwworld/esmstore.cpp#ESMStore::load); the engine matches
+masters by name only
+(components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices).
+Child layers do not build, release or check, and the commit gate hashes
+only core's inputs.
+
+Decision: (1) The log is the core part `corrections`
+(`layers/core/tables/corrections.tsv`, docs/tables.md). Each row is one
+field: type, id, topic (only for an id in two topics), a field path into
+the tes3conv JSON, was and now as JSON, what was wrong, and the
+evidence. (2) `tools/build/corrections.py` copies each row's line whole
+from the last core plugin that defines it and changes only the logged
+fields. It keeps core's prev_id and puts each topic's DIAL first. A row
+on a split male line covers its twin, written right after it. Text,
+identity, order and flags fields are refused (431(6)), and so is any row
+whose value in core is not was. It reads core only, since `build` runs
+beside `align`. `just build` calls it after the phrase-forms step. (3)
+The plugin is `Correcciones (es).esp`
+(`tools/layout.py#CORRECTIONS_PLUGIN`). Its masters are the English
+masters of the core plugins it copies from, then those plugins with
+their built size. `python3 -m tools.layout content` lists it last for a
+layer that has a log, so `just release` copies it and writes its
+content= line last. It is not a `[[plugins]]` entry. (4) The
+`corrections` check (`tools/checks/corrections.py`) runs after `align`.
+It requires was to equal the last English master's value, a filter
+row's slot to test the same thing in core and the English, every row to
+apply, and the plugin to differ from core only in logged fields, with
+each split line's twin present. The name is the one exception to
+370(1): stripping " (es)" gives no master. The suffix still marks the
+file as the project's.
+
+Rejected: (1) A `[[plugins]]` entry in layer.toml: every check would
+read the generated plugin as a translation of a master. (2) Committing
+the generated JSON: it would go stale when core changes (431 Rejected
+(2)). (3) Keeping the English masters' prev_id: core re-chains lines it
+split, so the engine would move the line. (4) A name such as
+`tes3-es correcciones.esp`, which avoids the 370(1) exception but drops
+the project's suffix.
+
+Consequences: the first rows are A391's three PCRace slips (six lines
+with their twins). Core's built files are byte-identical. Only
+DialogueInfo rows are supported; another type needs its own placement
+rules first. LEEME tells the player the last content= line may be
+deleted to play the game as it shipped.
