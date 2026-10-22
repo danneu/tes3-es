@@ -7835,7 +7835,9 @@
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Caballeros noveles"
+          "Caballeros noveles",
+          "Caballera novel",
+          "Caballeras noveles"
         ]
       },
       "matching": {
@@ -7845,7 +7847,9 @@
         ],
         "forward_spanish_forms": [
           "Caballero novel",
-          "Caballeros noveles"
+          "Caballeros noveles",
+          "Caballera novel",
+          "Caballeras noveles"
         ]
       },
       "rationale": "Imperial Legion rank 7, DECISIONS 72; \"licenciado\" reads as a university degree.",
@@ -7857,7 +7861,8 @@
         }
       ],
       "decision_refs": [
-        72
+        72,
+        445
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -7884,7 +7889,9 @@
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Caballeros andantes"
+          "Caballeros andantes",
+          "Caballera andante",
+          "Caballeras andantes"
         ]
       },
       "matching": {
@@ -7894,14 +7901,17 @@
         ],
         "forward_spanish_forms": [
           "Caballero andante",
-          "Caballeros andantes"
+          "Caballeros andantes",
+          "Caballera andante",
+          "Caballeras andantes"
         ]
       },
       "rationale": "Imperial Legion rank 6, DECISIONS 72; \"caballero andante\" is the Spanish set phrase.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        72
+        72,
+        445
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -9611,7 +9621,9 @@
           "Novicios",
           "Novatos",
           "Novata",
-          "Novatas"
+          "Novatas",
+          "Novicia",
+          "Novicias"
         ]
       },
       "matching": {
@@ -9625,7 +9637,9 @@
           "Novicios",
           "Novatos",
           "Novata",
-          "Novatas"
+          "Novatas",
+          "Novicia",
+          "Novicias"
         ]
       },
       "rationale": "Novicio for religious ranks, Novato for secular guild ranks.",
@@ -10757,7 +10771,10 @@
         "preferred": "Primado",
         "inflections": [],
         "alternatives": [],
-        "unclassified": []
+        "unclassified": [
+          "Primada",
+          "Primadas"
+        ]
       },
       "matching": {
         "policy": "legacy-v1",
@@ -10765,14 +10782,17 @@
           "Primate"
         ],
         "forward_spanish_forms": [
-          "Primado"
+          "Primado",
+          "Primada",
+          "Primadas"
         ]
       },
       "rationale": "Imperial Cult rank ten; the Church title, and the dialogue already said Primado. Upstream rank list had Cardenal.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        34
+        34,
+        445
       ],
       "historical_decision_refs": [],
       "reservations": [],
