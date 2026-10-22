@@ -6621,3 +6621,30 @@ as an error, not a joke.
 Consequences: the twin of 24269295112880914218 takes the writer's text.
 The three Khajiit lines need splits; the scan must take "hombre de las
 nieves" as an address to the player, since no agreeing word flags them.
+
+## 418. "Snowman" is "muñeco de nieve", and "muñeca de nieve" for her (2026-10-21, supersedes 417)
+
+Context: 417 kept "hombre de las nieves" for the Attack taunt "snowman"
+at a Nord player and gave her "mujer de las nieves". Run ps-p7 (STATUS
+A370) applied it to four lines: the Argonian 24269295112880914218 and
+three it named as Khajiit, though 2903927988192572256 is spoken by a male
+High Elf. The owner then asked for the best insult, not the nearest
+form. "Mujer de las nieves" reads as a folk spirit, not a taunt.
+
+Decision (the owner, 2026-10-21): "snowman" is "muñeco de nieve", and
+the female twin says "muñeca de nieve". It is the most natural thing to
+shout, calls a Nord soft, and says he will melt, which fits "¡Estás
+acabado!". For her, "muñeca" also carries a condescending "doll"; from an
+enemy mid-fight that sharpens the insult and stays well inside what the
+game's enemies say ("perro", "escoria"). The four male lines change, and
+the Spanish clip of 24269295112880914218 is deleted for the owner to
+record again.
+
+Rejected: (1) "hombre/mujer de las nieves" (417): the yeti works for him,
+but the feminine is weak. (2) "témpano" or "carámbano", one form for
+both sexes as the English has: sound odd shouted as a name. (3)
+"norteño": loses the snow image. (4) "muñeca" for her only, with "hombre
+de las nieves" for him: the pair would mock two different things.
+
+Consequences: any other line that calls the player "snowman" follows
+this; the scan must take "muñeco de nieve" as an address to the player.
