@@ -3819,7 +3819,7 @@
     "flags": "",
     "id": "27258312461302722029",
     "prev_id": "124908687156984366",
-    "next_id": "27258312461302722029F",
+    "next_id": "1722320983117396478",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3846,64 +3846,6 @@
           "type": "Integer",
           "data": 30
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Goodbye"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "27258312461302722029F",
-    "prev_id": "27258312461302722029",
-    "next_id": "1722320983117396478",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "viatrix petilia",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Ya me hiciste perder demasiado tiempo. Buscaré a otra plebeya que me ayude.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Equal",
-        "id": "MV_RichPilgrim",
-        "value": {
-          "type": "Integer",
-          "data": 30
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "Goodbye"
@@ -3912,7 +3854,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1722320983117396478",
-    "prev_id": "27258312461302722029F",
+    "prev_id": "27258312461302722029",
     "next_id": "10553263031520607",
     "data": {
       "dialogue_type": "Greeting",
@@ -17551,7 +17493,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnada, Luna-y-Estrella Renacida, adalid, Nerevarine, Doliente de la Tribu no llorada, redentora de los falsos dioses. Soy Estrella de la Cumbre. No era yo. Pero aguardo esperanzada. Pregunta y te responderé, si la sabiduría me guía.",
+    "text": "Bienvenida, Encarnada, Luna-y-Estrella Renacido, adalid, Nerevarine, Doliente de la Tribu no llorada, redentora de los falsos dioses. Soy Estrella de la Cumbre. No era yo. Pero aguardo esperanzada. Pregunta y te responderé, si la sabiduría me guía.",
     "filters": [
       {
         "index": 0,

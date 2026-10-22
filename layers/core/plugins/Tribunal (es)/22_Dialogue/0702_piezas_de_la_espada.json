@@ -582,64 +582,6 @@
     "flags": "",
     "id": "169123599148975451",
     "prev_id": "9500166333011420180",
-    "next_id": "169123599148975451F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "karrod",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Cuando era niño, mi padre me dio esta arma. Me dijo que, mientras la llevara conmigo, nadie me vencería en combate... hasta que el legítimo dueño viniera a reclamármela. Ahora sé que eres el Elegido del que hablaba. Te la entrego de buena gana. Que te sirva tan bien como me ha servido a mí.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "TR_Champion",
-        "value": {
-          "type": "Integer",
-          "data": 80
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "KGaveBlade",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": "Journal TR_Blade 35\r\nPlayer->AddItem \"BLADEPIECE_01\" 1\r\nKarrod->removeItem \"bladepiece_01\" 1\r\nKarrod->AddItem \"adamantium_claymore\" 1\r\nSet KGaveBlade to 1"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "169123599148975451F",
-    "prev_id": "169123599148975451",
     "next_id": "16379216651005232241",
     "data": {
       "dialogue_type": "Topic",
@@ -655,7 +597,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Cuando era niño, mi padre me dio esta arma. Me dijo que, mientras la llevara conmigo, nadie me vencería en combate... hasta que el legítimo dueño viniera a reclamármela. Ahora sé que eres la Elegida de la que hablaba. Te la entrego de buena gana. Que te sirva tan bien como me ha servido a mí.",
+    "text": "Cuando era niño, mi padre me dio esta arma. Me dijo que, mientras la llevara conmigo, nadie me vencería en combate... hasta que el legítimo dueño viniera a reclamármela. Ahora sé que mi padre hablaba de ti. Te la entrego de buena gana. Que te sirva tan bien como me ha servido a mí.",
     "filters": [
       {
         "index": 0,
@@ -678,17 +620,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 2,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": "Journal TR_Blade 35\r\nPlayer->AddItem \"BLADEPIECE_01\" 1\r\nKarrod->removeItem \"bladepiece_01\" 1\r\nKarrod->AddItem \"adamantium_claymore\" 1\r\nSet KGaveBlade to 1"
@@ -697,7 +628,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16379216651005232241",
-    "prev_id": "169123599148975451F",
+    "prev_id": "169123599148975451",
     "next_id": "22830889126625415",
     "data": {
       "dialogue_type": "Topic",

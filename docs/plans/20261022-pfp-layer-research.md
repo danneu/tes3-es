@@ -23,6 +23,66 @@ core's 1,662 renamed-topic stubs remove PfP's lines in those topics.
 The generator must translate PfP's English topic ids, cell names and
 RefNums into core's Spanish ones.
 
+The finding also undoes the premise of DECISIONS 348's rejected (1), "A
+player who wants the fixes installs the patch". The English PfP and core
+cannot be combined as they stand. Loaded before core, PfP loses its lines
+in renamed topics and its fixes to every object core carries. Loaded
+after core, PfP's English replaces core's Spanish.
+
+## Proposed design: a rebased build (2026-10-22)
+
+Proposed, not decided; it needs a DECISIONS entry. It replaces the
+override plugin that the sections below assume.
+
+Core is vanilla's English plus a translation. DECISIONS 348(3) requires
+every non-text field to equal the masters, except what translating needs
+(renames, player-sex splits, journal flags). `align` pairs each core
+record with its English source. Applied to a different English base
+(the GOG masters plus PfP), the same translation yields a complete
+second build of the three Spanish plugins with PfP's fixes inside. A
+player with PfP installs that build in place of core. Neither build
+loads on top of the other.
+
+The rebase takes each record of the merged English base and:
+
+- copies the translation from core where the English under a field is
+  unchanged;
+- flags a field whose English PfP changed (stale; to review);
+- flags a record PfP adds (new; to translate);
+- applies core's renames and player-sex splits to PfP's records, with
+  PfP's filters, result scripts and order;
+- rewrites script sources through core's English-to-Spanish literal
+  map and the rename maps, and flags a literal the map lacks;
+- drops a corrections row whose `was` PfP already changed (45 rows
+  today), and flags the one PfP fixes differently.
+
+Why it beats the override plugin:
+
+- No load-order rules: PfP's fixes are already in the Spanish records,
+  so the DELETED stubs remove only English lines.
+- One mechanism covers PfP's text fixes, its new records and every later
+  PfP release: rebuild, then review what is stale or new.
+- The three-way script merge shrinks to the scripts where core changes
+  more than literals and names.
+
+Costs and risks:
+
+- Two full builds to release and check; the layer's check set roughly
+  doubles the check time.
+- A player switches builds to add or drop PfP; no single config line.
+- It holds only as far as 348(3) holds. Any non-text difference between
+  core and vanilla needs its own rebase rule. That includes core's 99
+  script edits, its clone references in renamed cells, and journal flags.
+  P0 measures that difference first.
+
+Unchanged by the pivot: the layer-system gaps below, about 12k words to
+translate or review, the 717 split lines PfP touches, the 27 voiced
+lines, and written permission from the author before a release.
+
+Rejected: the override plugin, which loads after core and replaces
+whole records. Every merge rule must also defeat core's records and
+stubs, and each PfP release needs another hand merge.
+
 ## What PfP contains
 
 - 9,443 overrides of vanilla records and 758 new records. INFO 5,880 /
@@ -110,8 +170,11 @@ weather), 90 it misses. The log stays for players without PfP.
 
 ## Phases
 
-- P0 (small): owner decisions; the layer's layer.toml, a pinned PfP
-  version and hash, the layout parts.
+- P0 (small): measure every non-text difference between core and the
+  GOG masters, script edits and cell clones included, and classify each
+  as text, rename, split, flag or other; "other" decides whether the
+  rebased build holds. Then the owner decisions; the layer's layer.toml,
+  a pinned PfP version and hash, the layout parts.
 - P1 (medium): Weapon end to end (121 merges, about 13 names, 1 new
   weapon) through build, check, the commit gate and release.
 - P2 (medium): the other flat record types; triage of text-only changes.
@@ -122,6 +185,10 @@ weather), 90 it misses. The log stays for players without PfP.
   log unless the owner decides otherwise.
 
 ## Owner decisions to take before P0
+
+0. The rebased build or the override plugin (see "Proposed design").
+   Under the rebased build, 1 becomes the build's release name, and 2
+   and 3 are settled by the rebase rule for corrections rows.
 
 1. The plugin's name ("Patch for Purists (es)" fits TOOLING 370).
 2. Its order relative to `Correcciones (es)` and whether it folds in the
