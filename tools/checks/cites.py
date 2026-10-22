@@ -18,9 +18,10 @@ Live files: the docs tools/checks/doc_paths.py#live_docs reads, the tracked
 code and recipes (tools/, scripts/, .claude/, .githooks/, the justfile), each
 layer's term rows (but their `legacy_notes`, quotes of the frozen legacy
 ledger), keep and table files, and the `_`-keyed lines of its plugins
-(record notes). The tests are not live. Text between the markers
-`<!-- history-note -->` and `<!-- /history-note -->` is exempt: the header
-note of plan/261022-1259/D2 names the old spellings on purpose.
+(record notes). The tests are not live: their fixtures name old spellings
+on purpose. Text between the markers `<!-- history-note -->` and
+`<!-- /history-note -->` is exempt (markers, not line numbers, which move):
+the header note of plan/261022-1259/D2 names the old spellings on purpose.
 
 Prints `cites: <file>:<line> <kind> <token>` per problem, then
 `cites: N problems`; exits 1 when N > 0.

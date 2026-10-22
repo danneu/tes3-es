@@ -2379,245 +2379,26 @@ in that order; README names DIGEST.md and `just digest`.
 checked paths, so a commit that touches only the logs or the digest runs
 `digest` too; other `*.md` commits still skip the check set.
 
-## TOOL-0369. The layer-first layout: every layer under `layers/<id>/`, one owner of paths, no tracked scratch (2026-10-20)
+## TOOL-0369. One owner of every path; each layer under `layers/<id>/` (2026-10-20)
 
-Context: the translation was one tree of kind-first roots (`src/`, `data/`,
-`ini/`, `terms/<layer>/`, `linkmap/`, `tables/`, `voice/`, `dist/`, keep
-files at the root), and every script, recipe, check and doc spelled those
-paths itself. A second layer, such as a mod translated on top of core,
-would have had to be spread over a dozen roots. Each tool also needed its
-own rule for which file belonged to which layer. The layer declaration
-lived inside the term store (TOOL-0080). Paths were spelled in 129 live
-files. Separately, 242 files that log entries and run rows rely on sat in
-`scratch/`, the folder the project also treats as throwaway (TOOL-0190,
-TOOL-0191). The plan is docs/plans/impl/261020-0900-layer-first-layout.md; the
-owner answered its questions on 2026-10-20.
+Rule: A layer is `layers/<id>/layer.toml` and keeps every part it owns
+under `layers/<id>/`. `tools/layout.py` answers every path question and
+no other tool spells a layer path (`tests/test_layout_paths.py`); tools
+and recipes take a layer, the root one when left out. Git tracks nothing
+under `scratch/`: briefs live in `docs/briefs/`, committed before a run,
+plans in `docs/plans/`, and files an entry relies on in
+`docs/evidence/<entry>/`.
 
-Decision: (1) Layer first. `layers/<id>/layer.toml` is a layer's only
-declaration: id, parent (`""` for the root), version, release name, its
-English masters, and its plugins with the master each translates, in load
-order. Everything the layer owns lives under `layers/<id>/`: `plugins/`,
-`ini/`, `assets/`, `terms/`, `topics.tsv`, `links.tsv`, `keep/`, `tables/`,
-`voice/` and `dist/`. Its reports go to `tmp/<id>/` and its build to
-`out/<id>/`; the English dumps stay shared in `tmp/en/`. (2) One owner.
-`tools/layout.py` parses every declaration once, checks the ancestry, and
-answers every path question, the docs included. No other file spells a
-layer path (`tests/test_layout_paths.py`). A child layer reads its
-parent's inherited parts (the word lists) as a union and has its own
-own-parts (keep files, registry, manifest, tables keyed by record).
-(3) Tools are one package, `tools/`, with a subpackage per concern (tree,
-terms, links, checks, edit, build, runs, voice), run as
-`python3 -m tools.<concern>.<module>`. (4) Recipes take a layer, the root
-layer when left out: `just build`, `just check` (the check set, run by
-`tools/checks/runner.py`), `just release`, and the rest. The hook only
-relays the runner's decision on the staged paths. (5) `spell-allow.txt`
-holds words only. Its record skips moved to the layer's own
-`keep/spell-skip.txt`, and a record row in a word list is an error.
-(6) Docs. DECISIONS, TOOLING, DIGEST, GUIDELINES and ROADMAP are in
-`docs/`. Briefs a pass runs against are in `docs/briefs/` and are
-committed before a run (`just run prepare` refuses an untracked brief).
-Designs and plans are in `docs/plans/`. Files a log entry or run row
-relies on are in `docs/evidence/<entry>/`, filed under the oldest
-DECISIONS or TOOLING entry citing them, else the oldest run row. git
-tracks nothing under `scratch/`. (7) The doc-path gate
-(`tools/checks/doc_paths.py`, `just doc-paths`, `doc-paths` in the check
-set) fails when a live doc cites a repository path git does not track. A
-live doc is every tracked `*.md` except: the log entries up to and
-including this one, the run-log archive, `docs/evidence/`, each layer's
-plugins and frozen term ledger, and a finished plan (one whose
-"## Commit progress" has no open box). A cite of a retired path in a live
-doc is rewritten to the live path, or to words and the entry that retired
-it. (8) History stays as written: older entries keep their old paths, and
-the table below maps them. No tool resolves an old path.
+Why: a second layer, such as a mod on top of core, must sit in one
+place, and a path spelled in many files drifts. A throwaway folder cannot
+hold evidence.
 
-Rejected: (1) Kind-first with a layer level (`src/<layer>/`,
-`terms/<layer>/`, ...). A layer would stay spread across a dozen roots,
-and every tool would still need a per-kind rule. (2) A shared top-level
-language directory. Core's own inherited files cover it. (3) Keeping
-`linkmap/` as one folder of code, data and tests (TOOL-0301 had it so).
-The data is per layer and the code is shared. (4) Letting old log paths
-pass the gate through this table. Old entries also cite files that were
-never tracked or were deleted long ago, so the gate would need an
-allowlist that grows forever. (5) A pure `git mv` commit followed by a
-fix-up. It breaks "every commit green", and git follows exact renames in
-a mixed commit anyway. (6) A root `VERSION` beside the layer's version.
-Two owners of one number drift. (7) A resolver for old paths in the
-tools. It would keep two path vocabularies alive.
-
-Consequences: eight commits (C1-C8 of the plan), each with the full check
-set, the unit tests, linkmap 0 problems and learnable 2032 ok. Each
-built `.esp`, the BSA and every release file are byte-identical to the
-build before the move. The developer's openmw.cfg `data=` lines change
-to `layers/core/assets` and `out/core` (README). The old `tmp/` and `out/`
-caches are no longer read. Old -> new paths, in the order of the plan's
-inventory:
-
-| old | new |
-|---|---|
-| `src/<plugin>/` | `layers/core/plugins/<plugin>/` |
-| `data/` (Bookart, Textures, Sound, l10n, Morrowind.ini) | `layers/core/assets/` |
-| `ini/Morrowind.json` | `layers/core/ini/Morrowind.json` |
-| `terms/core/collection.json` (its id, parent, en and es keys to `layer.toml`) | `layers/core/terms/collection.json` |
-| `terms/legacy/*`, `terms/migration-report.{json,md}` | `layers/core/terms/legacy/` |
-| `terms/decisions.md` | `layers/core/terms/decisions.md` |
-| `topics.tsv` | `layers/core/topics.tsv` |
-| `linkmap/links.tsv` | `layers/core/links.tsv` |
-| `linkmap/linkmap.py` | `tools/links/linkmap.py` |
-| `linkmap/tests/*` | `tests/` |
-| `linkmap/README.md` | `docs/links.md` |
-| `linkmap/ORCHESTRATOR-todo.md` | `docs/evidence/324/ORCHESTRATOR-todo.md` |
-| root `*-keep.tsv`, `ratchet.tsv`, `spell-allow.txt`, `spell-nofix.txt`, `variety-keep.txt`, `variety-lexicon.tsv`, `twins-sex-words.tsv` | `layers/core/keep/` |
-| the `id:` rows of `spell-allow.txt` | `layers/core/keep/spell-skip.txt` |
-| `tables/*.tsv` | `layers/core/tables/` |
-| `tables/README.md` | `docs/tables.md` |
-| `voice/voices.json`, `voice/provenance.json` | `layers/core/voice/` |
-| `docs/voice-progress.svg` | `layers/core/voice/progress.svg` |
-| `dist/LEEME.txt` | `layers/core/dist/LEEME.txt` |
-| `VERSION` | `version` in `layers/core/layer.toml` |
-| `scripts/<module>.py`, `scripts/pass6/*`, `scripts/voice_ui/*` | `tools/<concern>/` (`scripts/pass6/checks.py` is `tools/checks/runner.py`; `scripts/pass6/checks.sh` stays one release as an alias) |
-| `out/` | `out/core/` |
-| `tmp/aligned*.tsv` and the reports | `tmp/core/` |
-| `DECISIONS.md`, `TOOLING.md`, `DIGEST.md`, `GUIDELINES.md`, `ROADMAP.md` | `docs/` |
-| `docs/rank-words.md` | `docs/briefs/rank-words.md` |
-| `scratch/20260904-variety-brief.md` | `docs/briefs/20260904-variety-brief.md` |
-| `scratch/20261016-links-brief-paragraph.md` | `docs/briefs/20261016-links-brief-paragraph.md` |
-| `scratch/20260904-prose-brief.md` | `docs/briefs/20260904-prose-brief.md` |
-| `scratch/20260909-books-brief.md` | `docs/briefs/20260909-books-brief.md` |
-| `scratch/20260924-books-brief-addendum.md` | `docs/briefs/20260924-books-brief-addendum.md` |
-| `scratch/20260924-books-brief-combined.md` | `docs/briefs/20260924-books-brief-combined.md` |
-| `scratch/20261019-titles/brief.md` | `docs/briefs/20261019-titles-brief.md` |
-| `scratch/20261015-player-sex-split-design.md` | `docs/plans/20261015-player-sex-split-design.md` |
-| `scratch/20261019-eval/drift/plan.md` | `docs/plans/20261019-eval-drift-plan.md` |
-| `scratch/20260911-pass7/` | `docs/evidence/A256/20260911-pass7/` |
-| `scratch/20260923-audit-parts/` | `docs/evidence/232/20260923-audit-parts/` |
-| `scratch/20260923-review-r22/` | `docs/evidence/259/20260923-review-r22/` |
-| `scratch/20260923-review-r26/` | `docs/evidence/274/20260923-review-r26/` |
-| `scratch/20260924-writer24/` | `docs/evidence/277/20260924-writer24/` |
-| `scratch/20260924-writer25/` | `docs/evidence/279/20260924-writer25/` |
-| `scratch/20260924-writer26/` | `docs/evidence/A153/20260924-writer26/` |
-| `scratch/20261016-meaning-audit-2/` | `docs/evidence/339/20261016-meaning-audit-2/` |
-| `scratch/20261016-smoke/` | `docs/evidence/243/20261016-smoke/` |
-| `scratch/20261019-eval/` | `docs/evidence/346/20261019-eval/` |
-| `scratch/20261019-retire-original/` | `docs/evidence/A231/20261019-retire-original/` |
-| `scratch/20261019-review/` | `docs/evidence/359/20261019-review/` |
-| `scratch/20261019-titles/` | `docs/evidence/356/20261019-titles/` |
-| `scratch/20261019-upstream/` | `docs/evidence/348/20261019-upstream/` |
-| `scratch/` archive/20260904-majority-sweep.md | `docs/evidence/28/` (same names) |
-| `scratch/` archive/20260904-dialogue-disputes.md | `docs/evidence/41/` (same names) |
-| `scratch/` archive/20260904-book-disputes.md | `docs/evidence/42/` (same names) |
-| `scratch/` archive/20260904-duplicate-ids.md | `docs/evidence/45/` (same names) |
-| `scratch/` archive/20260904-leismo-check.tsv, archive/20260904-leismo.md | `docs/evidence/47/` (same names) |
-| `scratch/` archive/20260904-batching.md | `docs/evidence/48/` (same names) |
-| `scratch/` archive/20260904-calques-books.md, archive/20260904-calques-dialogue.md, archive/20260904-dialogue-case.md | `docs/evidence/49/` (same names) |
-| `scratch/` archive/20260904-prose-disputes.md | `docs/evidence/51/` (same names) |
-| `scratch/` archive/20260908-run30-adjudication.md | `docs/evidence/83/` (same names) |
-| `scratch/` archive/20260908-run31-review.md | `docs/evidence/86/` (same names) |
-| `scratch/` archive/20260908-run32-review.md | `docs/evidence/90/` (same names) |
-| `scratch/` archive/20260908-run33-review.md | `docs/evidence/91/` (same names) |
-| `scratch/` archive/20260908-run36-review.md | `docs/evidence/97/` (same names) |
-| `scratch/` archive/20260908-run37-review.md | `docs/evidence/99/` (same names) |
-| `scratch/` archive/20260908-run38-review.md | `docs/evidence/103/` (same names) |
-| `scratch/` archive/20260908-run41-review.md | `docs/evidence/107/` (same names) |
-| `scratch/` archive/20260908-run42-review.md | `docs/evidence/108/` (same names) |
-| `scratch/` archive/20260908-run43-review.md | `docs/evidence/109/` (same names) |
-| `scratch/` archive/20260908-missing-topic-links-review.md | `docs/evidence/113/` (same names) |
-| `scratch/` archive/20260908-run44-review.md | `docs/evidence/117/` (same names) |
-| `scratch/` archive/20260908-topic-pairing-review.md | `docs/evidence/118/` (same names) |
-| `scratch/` archive/20260908-cell-pairing-review.md | `docs/evidence/120/` (same names) |
-| `scratch/` archive/20260908-cell-pairing-context-review.md | `docs/evidence/122/` (same names) |
-| `scratch/` archive/20260909-reviewed-pairing-replay.md | `docs/evidence/124/` (same names) |
-| `scratch/` archive/20260909-run45-review.md | `docs/evidence/125/` (same names) |
-| `scratch/` archive/20260909-run46-review.md | `docs/evidence/126/` (same names) |
-| `scratch/` archive/20260909-run47-review.md | `docs/evidence/127/` (same names) |
-| `scratch/` archive/20260909-opening-brief.md | `docs/evidence/135/` (same names) |
-| `scratch/` archive/20260909-ini-brief.md | `docs/evidence/139/` (same names) |
-| `scratch/` archive/20260909-l10n-term-table.md | `docs/evidence/145/` (same names) |
-| `scratch/` archive/20260909-links-brief.md | `docs/evidence/150/` (same names) |
-| `scratch/` archive/20260909-spells-brief.md | `docs/evidence/152/` (same names) |
-| `scratch/` archive/20260910-creatures-brief.md | `docs/evidence/154/` (same names) |
-| `scratch/` archive/20260910-npcs-brief.md | `docs/evidence/155/` (same names) |
-| `scratch/` archive/20260910-items-brief.md | `docs/evidence/156/` (same names) |
-| `scratch/` archive/20260910-books-brief.md | `docs/evidence/157/` (same names) |
-| `scratch/` archive/20260910-sermons-brief.md | `docs/evidence/158/` (same names) |
-| `scratch/` archive/20260910-held-rows-brief.md | `docs/evidence/161/` (same names) |
-| `scratch/` archive/20260910-topic-triage-brief.md | `docs/evidence/163/` (same names) |
-| `scratch/` archive/20260910-voice-ui-spec.md | `docs/evidence/169/` (same names) |
-| `scratch/` archive/20260910-graph-brief.md | `docs/evidence/173/` (same names) |
-| `scratch/` archive/20260911-cells-report.md | `docs/evidence/187/` (same names) |
-| `scratch/` 20260911-book-notes-triage.md, archive/20260904-book-oneoffs.md | `docs/evidence/188/` (same names) |
-| `scratch/` README.md, archive/20260903-case-inventory.md, archive/20260903-glossary-report.md, archive/20260903-project-status.md, archive/20260903-untranslated-inventory.md, archive/20260903-yurta-fixes.tsv, archive/20260904-case-dryrun.md, archive/20260904-register-draft.md, archive/20260904-term-decisions.md, archive/20260904-variety-inventory.md | `docs/evidence/191/` (same names) |
-| `scratch/` archive/20260911-cq-fold-replay.py | `docs/evidence/202/` (same names) |
-| `scratch/` archive/20260911-journal-flags-review.md | `docs/evidence/208/` (same names) |
-| `scratch/` 2026-09-23-cleanup-audit.md | `docs/evidence/215/` (same names) |
-| `scratch/` 20260923-topic-recount.md | `docs/evidence/231/` (same names) |
-| `scratch/` 20260923-t47-resolve.py | `docs/evidence/235/` (same names) |
-| `scratch/` 20260923-t48-parity.py, 20260923-t48-renames.tsv | `docs/evidence/236/` (same names) |
-| `scratch/` 20260923-t51-removed-rows.tsv | `docs/evidence/238/` (same names) |
-| `scratch/` 20260923-t52-parity.py, 20260923-t52-renames.tsv, 20260923-t52-unoverridden.py | `docs/evidence/239/` (same names) |
-| `scratch/` 20260923-t58-candidates.py, 20260923-t58-gender-research.md | `docs/evidence/243/` (same names) |
-| `scratch/` 20260923-writer13-t3-renames.tsv | `docs/evidence/246/` (same names) |
-| `scratch/` 20260923-writer15-parity-count.py | `docs/evidence/251/` (same names) |
-| `scratch/` 20260923-writer17-parity-count.py | `docs/evidence/254/` (same names) |
-| `scratch/` 20260923-writer18-parity-count.py | `docs/evidence/257/` (same names) |
-| `scratch/` 20260923-writer19-targets.py, 20260923-writer19-twins0.tsv | `docs/evidence/258/` (same names) |
-| `scratch/` 20260923-writer19-speakerless.py | `docs/evidence/261/` (same names) |
-| `scratch/` 20260923-writer20-apply.py, 20260923-writer20-speakerless-filters.txt | `docs/evidence/262/` (same names) |
-| `scratch/` 20260923-writer20-variety-fix.py | `docs/evidence/263/` (same names) |
-| `scratch/` 20260923-writer21-order.py, 20260923-writer21-split-business.txt, 20260923-writer21-split-hire.txt, 20260923-writer21-split-lore.txt, 20260923-writer21-split-trade.txt, 20260923-writer21-splits.py | `docs/evidence/266/` (same names) |
-| `scratch/` 20261016-exception-audit.md | `docs/evidence/330/` (same names) |
-| `scratch/` 20261016-d331-refs.patch, 20261016-spell-allow-audit.md | `docs/evidence/331/` (same names) |
-| `scratch/` 20261016-name-drift-audit.md | `docs/evidence/333/` (same names) |
-| `scratch/` 20261016-d335-refs.patch, 20261016-english-names-audit.md | `docs/evidence/335/` (same names) |
-| `scratch/` 20261016-meaning-audit.md | `docs/evidence/336/` (same names) |
-| `scratch/` 20261016-d337-notes.md, 20261016-lessons-review-01-12.md, 20261016-lessons-rulings.md | `docs/evidence/337/` (same names) |
-| `scratch/` 20261016-protected-review-a.md, 20261016-protected-review-b.md | `docs/evidence/338/` (same names) |
-| `scratch/` 20261016-meaning-audit-2.md | `docs/evidence/339/` (same names) |
-| `scratch/` 20261016-sample-audit.md, 20261016-short-books-audit.md | `docs/evidence/340/` (same names) |
-| `scratch/` 20261016-voice-full-read.md, 20261016-voice-sample-audit.md | `docs/evidence/341/` (same names) |
-| `scratch/` 20261016-minor-sweep.md | `docs/evidence/342/` (same names) |
-| `scratch/` 20261016-keepfiles-delete-pending.md | `docs/evidence/344/` (same names) |
-| `scratch/` 20260923-writer15-tooling.md | `docs/evidence/A106/` (same names) |
-| `scratch/` 20260923-writer16-tooling.md | `docs/evidence/A111/` (same names) |
-| `scratch/` 20260923-writer17-tooling.md | `docs/evidence/A112/` (same names) |
-| `scratch/` 20260923-writer18-tooling.md | `docs/evidence/A119/` (same names) |
-| `scratch/` 20260923-writer19-apply.py | `docs/evidence/A123/` (same names) |
-| `scratch/` 20260923-writer19-drafts.md | `docs/evidence/A126/` (same names) |
-| `scratch/` 20260923-writer20-drafts.md | `docs/evidence/A127/` (same names) |
-| `scratch/` 20260923-writer21-drafts.md, 20260923-writer21-order-after.txt | `docs/evidence/A134/` (same names) |
-| `scratch/` 20260923-writer21-order-lore.txt | `docs/evidence/A136/` (same names) |
-| `scratch/` 20260923-writer22-trials-applied.txt, 20260923-writer22-trials.py | `docs/evidence/A138/` (same names) |
-| `scratch/` 20260923-writer23-pinta.py | `docs/evidence/A140/` (same names) |
-| `scratch/` 20260923-writer23-drafts.md | `docs/evidence/A142/` (same names) |
-| `scratch/` 20260924-writer24-drafts.md | `docs/evidence/A143/` (same names) |
-| `scratch/` 20260924-writer25-drafts.md | `docs/evidence/A150/` (same names) |
-| `scratch/` 20260924-writer26-drafts.md | `docs/evidence/A153/` (same names) |
-| `scratch/` 20260924-writer27-drafts.md | `docs/evidence/A157/` (same names) |
-| `scratch/` 20261015-tooling-drafts.md | `docs/evidence/A164/` (same names) |
-| `scratch/` 20261016-tooling-drafts.md | `docs/evidence/A170/` (same names) |
-| `scratch/` 20261016-d330.md | `docs/evidence/A177/` (same names) |
-| `scratch/` 20261016-d331.md | `docs/evidence/A179/` (same names) |
-| `scratch/` 20261016-d333.md | `docs/evidence/A180/` (same names) |
-| `scratch/` 20261016-d335.md | `docs/evidence/A184/` (same names) |
-| `scratch/` 20261016-d336.md | `docs/evidence/A186/` (same names) |
-| `scratch/` 20261016-lessons-review-13-24.md | `docs/evidence/A189/` (same names) |
-| `scratch/` 20261016-lessons-review-25-36.md | `docs/evidence/A190/` (same names) |
-| `scratch/` 20261019-cleanup-audit.md | `docs/evidence/A207/` (same names) |
-| `scratch/` 20260923-t53-hawkmoth-prose.py | `docs/evidence/A80/` (same names) |
-| `scratch/` 20260923-writer10-overrides.py, 20260923-writer10-tooling.md | `docs/evidence/A82/` (same names) |
-| `scratch/` 20260923-t56a-renames.tsv | `docs/evidence/A84/` (same names) |
-| `scratch/` 20260923-t56b-renames.tsv | `docs/evidence/A85/` (same names) |
-| `scratch/` 20260923-writer11-tooling.md | `docs/evidence/A86/` (same names) |
-| `scratch/` 20260923-writer12-t26.tsv | `docs/evidence/A90/` (same names) |
-| `scratch/` 20260923-writer12-t9.tsv | `docs/evidence/A91/` (same names) |
-| `scratch/` 20260923-writer12-t10.tsv | `docs/evidence/A92/` (same names) |
-| `scratch/` 20260923-writer12-t35-fixes.tsv | `docs/evidence/A94/` (same names) |
-| `scratch/` 20260923-writer12-t3.tsv | `docs/evidence/A95/` (same names) |
-| `scratch/` 20260923-writer13-tooling.md | `docs/evidence/A97/` (same names) |
-| `scratch/` 20260923-writer13-decisions.md | `docs/evidence/A99/` (same names) |
-| `scratch/` 20260924-b03-drafts.md | `docs/evidence/B03/` (same names) |
-| `scratch/` archive/20260911-prefix-link-triage.md | `docs/evidence/E06/` (same names) |
-| `scratch/` archive/20260911-killing-report.md | `docs/evidence/K01/` (same names) |
-| `scratch/` archive/20260909-l10n-brief.md | `docs/evidence/ui-l10n-tools/` (same names) |
+Rejected:
+- Kind-first roots with a layer level (`terms/<layer>/`): a layer spread
+  over a dozen roots, a per-kind rule in every tool.
+- A second owner of a layer fact, such as a root `VERSION` beside
+  `layer.toml`: two owners drift.
+- A resolver for retired paths: two path vocabularies stay alive.
 
 ## TOOL-0370. The Spanish plugins are named "<master> (es)" (2026-10-20)
 
@@ -2744,46 +2525,6 @@ banning double spaces.
 Consequences: l10n files sit in `tools/layout.py#UNCHECKED`, so a commit
 that stages only l10n skips this gate and `glyphs` in the hook; `just
 check` still runs both.
-
-## TOOL-0380. `typography` gains numbers, gold, months, lord, placeholders and markup (2026-10-20)
-
-Context: the second release sweep of 2026-10-20 (RUN-A289, RUN-A290, RUN-A291, RUN-A292, RUN-A293, RUN-A294, RUN-A295, RUN-A296) took
-the written rules TOOL-0376 left unchecked. It found a dropped "3000 de
-oro" in a Tribunal choice, "draques" for septims in three lines, two house
-ranks written "Lord", and a Blades rank capitalized in prose. Placeholders
-and book tags were checked only when a batch was applied, so a direct edit
-could drop "%PCName" or a "<BR>" unseen (DEC-0086).
-
-Decision: `tools/checks/typography.py` gains six rules, with exceptions in
-the same `typography-keep.tsv`. (1) numbers: a thousands point or comma,
-five or more digits with no grouping, or four digits split by a space
-(DEC-0217); tags are blanked first, and a year has four digits or
-fewer. (2) gold: a digit sum written "monedas/piezas de oro" (DEC-0060);
-a sum in words passes. (3) months: a month name in other capitals
-than the sMonth GameSettings, only where the field's English names a month
-or there is no English, since "lucero del alba" is also a weapon
-(DEC-0143). (4) lord: a capital "Lord"/"Lady" mid-sentence after an
-article, before a bare Great House name, or in a "Lord-" compound
-(DEC-0046, DEC-0298, DEC-0317); a possessive ("mi Lord Dagoth") and the
-bynames of `LORD_BYNAMES` pass. (5) placeholders: each field's "%" tokens
-match its English in kind and count, ignoring case, as OpenMW matches them
-(`components/interpreter/defines.cpp`, references/openmw f4bec41); l10n is
-left to `just l10n`. (6) markup: <BR>, <P>, <DIV>, <FONT>, <IMG> and their
-closing tags match the English by kind and count. The English of a reused
-DialogueInfo id (DEC-0045) is now taken per topic from the aligned
-table, which also corrects the `spaces` rule. `tools/edit/batch.py`
-imports the placeholder and markup patterns, so a batch apply counts the
-same tags and reads placeholders without case.
-
-Rejected: (1) Gating the English-to-Spanish amount pairing; good Spanish
-drops units ("otras 5000 de recompensa"). (2) A lower-case "lord" before a
-name as an error; house ranks and "mi lord Molag Bal" are lower case by
-rule. (3) Gating line breaks; 25 books and GameSettings rewrap on purpose.
-(4) A gate for faction ranks in prose; about 30 keep rows for 3 findings.
-
-Consequences: `LORD_BYNAMES` copies two proper-noun rows by hand and must
-follow that table. The ten "%faction" Service Refusal lines are keep rows
-(DEC-0347(2)).
 
 ## TOOL-0381. The l10n files are checked at commit (2026-10-20, amends TOOL-0146 and TOOL-0376)
 
@@ -3738,59 +3479,23 @@ Consequences: cold forked runs, three alternating pairs, took 26.3,
 about 16 s and running beside `align`, now bounds a cold run; making it
 faster is the next gain there.
 
-## TOOL-0448. One token per cite, and a gate that holds it (2026-10-22, extends DEC-0447)
+## TOOL-0448. Gates hold the doc rules, in the commit that breaks them (2026-10-22, extends DEC-0447)
 
-Rule: a log heading reads `## DEC-NNNN.` or `## TOOL-NNNN.`; every cite in
-a live file is one such token or `RUN-A###`, and `just cites`
-(`tools/checks/cites.py`) fails a malformed or dead token and any retired
-spelling. `tools/edit/rename_cites.py` did the one-time rewrite. A
-history-note block is exempt, and `just digest` fails a log with no entry.
+Rule: Each doc rule of DEC-0447 is a check in the check set, not a later
+sweep: `just cites` fails a cite that is not one live token, `just digest`
+an entry the digest misses, `just orphans` an evidence file, brief or plan
+nothing live cites, and `just sizes` holds the docs to their size budgets.
+A commit that deletes or moves an entry, plan, brief or evidence file
+therefore rewrites every inbound cite and deletes what it orphans. A
+check that parses a format fails when it finds nothing.
 
-Why: a parser that matched the old headings would pass on nothing after
-the rename, and a cite left in the old spelling hides from
-`git log -S`. A gate makes the rule hold for every later deletion
-(plan/261022-1259/D14).
+Why: a rule no check holds erodes with each deletion, and a dead or
+old-spelled cite hides from `git log -S`. A parser of stale headings
+would pass on nothing.
 
-Rejected: exempting the header note by line numbers (they move); checking
-the tests (fixtures name old spellings on purpose); a regex sweep without a
-dry run (it could not report the cites it left).
-
-## TOOL-0449. Size budgets ratcheted, orphans gated (2026-10-22, extends DEC-0447)
-
-Rule: `just sizes` measures the bytes of STATUS.md and DIGEST.md, the
-DIGEST lines over 400 characters and the log entries over 150 words (body
-only, to the next `##` heading). Ratchet rows hold them; the final caps
-wait in `tools/checks/sizes.py` for plan/261022-1259's last commit.
-`just orphans` fails on any evidence file, brief or plan that no live file
-cites and no open plan holds, a folder cite keeping what is under it, so a
-commit that orphans a file deletes it in the same commit.
-
-Why: fixed caps would fail until the compaction ends. Orphans were 0, and
-deleting with the last cite needs no sweep (plan/261022-1259/D1, D14).
-
-Rejected: a plan with no Commit progress counted as open (nothing in it
-shows pending work); counting the heading in an entry's words (it is the
-entry's name and supersedes list); folder roots such as `docs/evidence/`
-as cites of everything under them.
-
-## TOOL-0450. Record notes are pinned and gated (2026-10-22, extends DEC-0447)
-
-Rule: a `_note` sits on its chain's original line, in the first plugin
-holding it (`tools/tree/notes.py`), beside a `_note_pin`: the hash of the
-English and Spanish text and script literals of every line that shows
-the note. `just notes` fails a stale, missing or orphan pin, a note on a
-copy, one over 300 characters, and one repeating a keep row's reason
-(equal once folded, or a difflib ratio of 0.85). `just ctx` and
-batch-extract show the note and the matched terms' reasons; a batch
-item's `rationale` writes the note, and apply refuses a changed noted
-line that returns none.
-
-Why: an unpinned note goes stale unseen, and a reason no tool shows
-reaches nobody (plan/261022-1259/D6, D7).
-
-Rejected: keying the pin on plugin, type and id (INFO ids repeat across
-topics); re-pinning on apply without a rationale (it certifies a stale
-note); a substring keep repeat (it flags added evidence).
+Rejected:
+- One cleanup sweep at the plan's end: it meets the broken cites after
+  their context is gone.
 
 ## TOOL-0451. The term index is untracked and a rationale documents a term (2026-10-22, extends DEC-0447)
 

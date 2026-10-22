@@ -34,6 +34,8 @@ LAYER_ID = re.compile(r'[a-z0-9][a-z0-9._-]*')
 # How a part is shared down the ancestry (plan/261020-0900/D4): an own part
 # is read for its layer alone; an inherited part is read as the union of
 # every layer of the ancestry that has it, parents first.
+# Words shared by several layers, such as one language's, are the
+# root layer's inherited parts, not a shared top-level folder.
 OWN = 'own'
 INHERITED = 'inherited'
 

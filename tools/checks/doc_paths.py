@@ -1,9 +1,8 @@
 """No live doc cites a repository path that git does not track (plan/261020-0900/I5).
 
 A live doc is every tracked `*.md` except the frozen ones: the decision and
-tooling log entries up to and including CUTOVER (the entry that recorded
-the layer-first layout and its old -> new path table; later entries are
-live), the evidence folder, each layer's plugins and
+tooling log entries up to and including CUTOVER (the entry of the
+layer-first layout; later entries are live), the evidence folder, each layer's plugins and
 frozen term ledger, and a finished plan: a file in the plans folder whose
 "## Commit progress" section has no open `- [ ]` box. A plan is history
 once its last commit lands; an open box makes it live again. Where those

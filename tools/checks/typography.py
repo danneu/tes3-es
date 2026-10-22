@@ -38,7 +38,9 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              of three with a plain space).
   gold       a digit sum of "monedas de oro" or "piezas de oro": a sum of
              gold is "N de oro" (DEC-0060); a sum written in words
-             is narrative and passes.
+             is narrative and passes. The Spanish sum is not paired with
+             the English one: good Spanish drops the unit ("otras 5000 de
+             recompensa").
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
              a month, or is unknown (DEC-0143). The English decides
@@ -49,7 +51,9 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              in a compound ("lord-mago", DEC-0046) where no sentence
              starts (DEC-0046, DEC-0317). The bynames of the
              proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
-             a possessive keeps the title ("mi Lord Dagoth").
+             a possessive keeps the title ("mi Lord Dagoth"). A lower-case
+             "lord" is never a problem: house ranks and "mi lord Molag
+             Bal" are lower case by rule.
   placeholders  the placeholder tokens ("%PCName", "%s", "%.0f") differ
              from the English of the field in kind or count, case aside
              (DEC-0086: a dropped placeholder is restored, never
@@ -65,6 +69,9 @@ for script literals, from the English masters' scripts by literal index.
 Deliberate cases (drunk speech, the Esperanto book, developer notes) are
 rows of the layer's `typography-keep` file (rule, record, note); a row that
 excuses nothing is stale and fails, as in every keep file (TOOL-0181).
+
+Faction ranks in prose have no gate: one would need far more keep rows
+than the errors it finds.
 
 Usage: python3 -m tools.checks.typography [--layer ID]
 """
@@ -219,7 +226,8 @@ MONTH = re.compile(r'\b(?:' + '|'.join(re.escape(m) for m in MONTHS) + r')\b', r
 ENGLISH_MONTH = re.compile(r"\b(?:Morning Star|Sun's Dawn|First Seed|Rain's Hand|Second Seed|"
                            r"Mid ?Year|Sun's Height|Last Seed|Hearth ?[Ff]ire|Frost ?[Ff]all|"
                            r"Sun's Dusk|Evening Star)\b")
-# Bynames of the proper-noun table that put an article before "Lord".
+# Bynames of the proper-nouns table that put an article before "Lord",
+# copied by hand: a new such row needs its pattern here.
 LORD_BYNAMES = re.compile(r'\b(?:[Ee]l|al|del) Lord(?: Loco\b|,? y el Mago\b)')
 LORD = re.compile(r'\b(?:el|la|los|las|al|del|un|una)\s+(?:nuev[oa]\s+)?(?:Lord|Lady)\b'
                   r'|\b(?:Lord|Lady)\s+(?:Hlaalu|Redoran|Telvanni|Indoril|Dres)\b(?!\s+[A-ZÁÉÍÓÚ])'

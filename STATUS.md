@@ -125,8 +125,8 @@ earlier owner call go to the owner.
 - **Player-sex `finish --apply`** (TOOL-0389). Sync a run's draft pairs
   before the checks, so step 8 of
   `docs/briefs/20261021-player-sex-brief.md` stops applying by hand.
-- **Term English guard** (TOOL-0448). Check that a term row's English
-  occurs in the English (the token rename broke five).
+- **Term English guard**. Check that a term row's English occurs in the
+  English; `tools/edit/rename_cites.py` broke five.
 - **Player-sex leftovers** (DEC-0388; editor). The twin
   2743228013242411209F says "Querida amiga, no seas prestatario ni
   comerciante honrado", a proverb said to her; it needs a ruling (from

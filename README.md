@@ -135,7 +135,7 @@ rename the files. A record key starting with `_` is editor-only and
 `just build` strips it. `"_note"` says why a record reads as it does where
 the English and the rules do not show it; `"_note_pin"` beside it pins the
 note to the text of the lines that show it, and `just notes` fails a stale
-one (TOOL-0450). Re-read a stale note, then `just note pin` or `drop` it.
+one (DEC-0006). Re-read a stale note, then `just note pin` or `drop` it.
 
 ### Setup
 
@@ -254,7 +254,7 @@ logs, and `DIGEST.md` their live rules by topic. `just digest`
 fails when the digest misses an entry. `just doc-paths` fails when a live doc
 cites a path git does not track. `just cites` fails a cite that is not one
 live token (`DEC-0447`, `TOOL-0325`, `RUN-A392`). `just sizes` holds
-STATUS, DIGEST and each log entry to their size budgets (TOOL-0449), and
+STATUS, DIGEST and each log entry to their size budgets (TOOL-0448), and
 `just orphans` fails a file in `docs/evidence/`, `docs/briefs/` or
 `docs/plans/` that no live file cites and no open plan owns. Git keeps
 everything these docs delete (DEC-0447).
