@@ -6692,3 +6692,37 @@ are the first rows. Open: the plugin's name and its masters, settled by
 the tooling entry.
 
 Status: to do.
+
+## 433. What counts as a base-game slip (2026-10-22, amends 431(1))
+
+Context: A394 swept the masters' dialogue for slips like A391's and
+found 32 more of several kinds: a filter on the wrong variable or
+function, a value no script sets, an operator that breaks its ladder, a
+missing speaker field. 431(1) asked for a value "the game's own data
+shows is wrong" without saying which data counts.
+
+Decision: (1) The evidence is the record's own script comment, its run
+of siblings (same topic, speaker fields and disposition), or the lines
+on the same clip number for other races, read against the values the
+setting scripts assign (RaceCheck: PCRace 1-10; Main: Random100 0-100)
+and the engine's first-match rule
+(apps/openmw/mwdialogue/dialoguemanagerimp.cpp#DialogueManager::say).
+(2) A row may change any field 431(6) and TOOLING 432 allow: a leaf
+value, a whole filter, or a speaker field such as `speaker_faction`. (3)
+No row may make another line unreachable; a fix that would needs the
+owner. (4) A pattern repeated across many lines, such as a whole ladder
+on the speaker's Reputation or every ReactionLow line, goes to the owner
+rather than into the log, since it reads as a design choice. (5)
+Threshold variety in Random100 ladders is tuning, not a slip. (6) A
+comment that disagrees with a filter is not evidence on its own when the
+line's text agrees with the filter; most such comments are stale
+templates.
+
+Rejected: logging every comment disagreement (about 890 remain after
+name tidying, mostly design notes); fixing a shadowed ladder by swapping
+its values, which mismatches the text's severity; a standing finder
+check, since the masters never change and the `corrections` check
+already proves every row.
+
+Consequences: A394's 32 rows (35 rows, 48 lines with the twins). Its
+open patterns are owner questions in STATUS.

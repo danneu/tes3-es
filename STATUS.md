@@ -519,17 +519,13 @@ None open.
   plays (about 35 lines; 7324245462460320100 joins them); the Imperial male
   disposition-10 Hello wounds ladder on the speaker's HealthPercent; the
   out-of-order Random100 rungs of 3268897903238210231 and the Redguard
-  female Attack `== 25` / `== 15` rungs. Left: the TOOLING entry, the README
-  text, a `just build` line that calls `tools/build/corrections.py`
-  directly (then drop the call in `tools/links/phrase_forms.py#main`), and
-  an in-game test that the three lines fire for the right race.
+  female Attack `== 25` / `== 15` rungs. Left: an in-game test that the
+  logged lines fire as their rows intend.
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`).
 - **FU2**: the build-failure test that passes vacuously (TOOLING 369; the
   same plan).
-- **Retire `tools/runs/apply_run.sh`** once a real `just run` has gone
-  through (TOOLING 345; A205).
 - **Replace the upstream art** in `layers/core/assets/` (`Bookart/` maps,
   `Textures/` menu and journal buttons) with the project's own. Long-term,
   tied to no version (DECISIONS 348(6), 371).
