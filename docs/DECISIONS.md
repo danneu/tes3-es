@@ -993,16 +993,6 @@ Rejected:
 - "¡Grrr!" for a Khajiit growl; the settled form is "Grrrr".
 - "Venga" for "Come on then", which is peninsular; "Vamos".
 
-## DEC-0195. Voice lines, judgment pass: 964 flagged records rewritten to the ideal line, twelve disputes settled (2026-09-11)
-
-Context: the review behind entry DEC-0194 left 624 findings that need translation judgment: wrong sense of an idiom ("On your way" as "Como quieras", "rough spell" as "duro ataque", "care for" as worry, "take a toll" as "tenerla tomada con"), dropped or replaced meaning ("You're trouble" as "Tienes problemas", "the lot of you" gone, the Sweetshare song with its candy turned into affection and its pronouns flipped), male/female twin pairs where one side was wrong, and peninsular forms ("¿De qué va esto?", "detened", "tener morro", "de esa guisa", leísmo). With twins, 964 records. The owner set the bar: the ideal line, not the least change that makes the upstream Spanish acceptable.
-
-Decision: (1) The pass ran through the saved `translate-batches` workflow with an Opus writer and Opus verifier under `scratch/voice-review/judgment-brief.md`; the reviewer's proposal rode in each item's flags as the starting point, to be accepted, improved or replaced, never abandoned for the old line. 908 accepted, 44 corrected by the verifier (proper nouns restored: "Salón del Aguamiel", "Día de Santa Abundancia"; "pudín" to the dictionary "pudin"; dropped pronouns restored where the joke needs the referent; three out-of-scope restyles reverted), 12 disputed and settled by the owner: "artilugios" over "chismes" (gossip to a Mexican ear); "desdichados" over "miserables" (false friend); "Congélate el trasero" with a spell-allow line; "Una historia enredada acaba mal."; "Último enano vivo" keeps its capital as a topic id; "Largo de aquí, señora." because the line's filter is a female player and the Spanish clip will be voiced from our text; "¡Snif!" as in entry DEC-0194; "Abuelo Cabra" as a coined name; "Andando." for the Legion's "On your way."; the bacon twins aligned to "Tengo este pedazo de tocino atorado justo aquí, entre los dientes."; "No admitas debilidad ni falta." for the Ordinator precept. (2) Bethesda's own "Thirshk" in eight Nord lines is carried over, not corrected.
-
-Rejected: keeping a current line because it was defensible (the owner's bar); the verifier's "Continúa tu camino" (longer than the bark, and "sigue tu camino" is a topic id); proposals that introduced peninsular forms ("a por", "cansino", "ojo avizor", "Venga"), replaced with neutral wording by the writer.
-
-Consequences: 883 records changed in 12 files (81 no-ops where the proposal matched the live text); every changed voiced record's clip is stale, 14 of them already generated (`just voice-stale`). The voice review is closed: 729 findings, three commits (192 slurs, 194 mechanical, 195 judgment). Working files in `scratch/voice-review/` move to `scratch/archive/` with the next tidy.
-
 ## DEC-0200. The Morrowind layer carries every base-game record in its last expansion shape (2026-09-11)
 
 Context: an ESP loads after every ESM. `Espanol - Morrowind.esp` re-declared 112 base-game records in their `Morrowind.esm` shape, and Tribunal.esm or Bloodmoon.esm had patched each of them since, so the plugin silently undid the patch: 39 silver weapons lost Bloodmoon's `SILVER` flag (they did not count as silver against werewolves), 17 summoned creatures lost their sound, six scripts lost expansion fixes (`CavernIncarnateDoor`'s journal gate, `CharGen_ring_keley`'s button wait, `VampireCheck`'s werewolf guards, `treboniusScript`'s rank, `Float`/`SignRotate`'s `SetAtStart`), 34 werewolf GameSettings, three female cuirass parts, NPC inventories, lights, containers, a door and a relic. The same mechanism wipes the journal titles and finished flags that Correccion Quests restores (research note of 2026-09-09, section 3).
@@ -1802,58 +1792,13 @@ Rejected:
 - The passive for Restore: with an agent it is a calque.
 - Changing only the batch items: their twins would split.
 
-## DEC-0360. Stage directions stay directions, as in vanilla (2026-10-20; amends DEC-0194(1))
+## DEC-0360. Stage directions stay directions, as in vanilla (2026-10-20)
 
-Context: DEC-0194(1) read Bethesda's subtitle directions for the actor
-("Groan.", "Grunt.", "Cough.", "Whistle.", "Sniff.", "Clears throat.") as
-sounds. The Spanish was to carry the sound the clip makes, varied across
-siblings. By the targeted review (DEC-0359) the corpus held both rules at
-once. "Groan." read "Gemido." in 41 lines and a sound in 12. "Grunt."
-read "Gruñido." in 42 lines and one of nine sounds in 13. The review
-writers split on which rule to follow, and the verifier disputed the
-35 "Gemido." items.
+Rule: Where the English subtitle is a direction for the actor, the Spanish is the same direction, one form per English form, with the English punctuation: Groan "Gemido.", Grunt and Growl "Gruñido.", Growls "Gruñe", Cough "Tos.", Whistle and Whistles "Silbido.", Whistling "Silbando.", Sniff "Olfateo.", Clears or Clearing throat "Se aclara la garganta.", Gasp "Jadeo.", Sigh "Suspiro.", Scream "Grito.", Humm, Humming and Humms "Canturreo.", Hiss "Siseo", Hisses "Sisea", Roar "Rugido", Wheeze "Resuello", Purr "Ronroneo.", Purrs "Ronronea.", Squeak "Chillido". Another direction of that kind follows the pattern. A subtitle that writes a sound keeps its sound (DEC-0194, DEC-0331), and a line with a Spanish clip is listed, not changed.
 
-Decision: (1) Follow vanilla. Where the English subtitle is a direction,
-the Spanish is the same direction, one form per English form:
+Why: vanilla's direction is what English players read; a subtitle can only guess at the sound the clip makes.
 
-| English | Spanish |
-|---|---|
-| Groan. / Groan! | Gemido. / ¡Gemido! |
-| Grunt. / Grunt! | Gruñido. / ¡Gruñido! |
-| Growl. / Growl! / Growls | Gruñido. / ¡Gruñido! / Gruñe |
-| Cough(.) | Tos(.) |
-| Whistle(.) / Whistles. / Whistling. | Silbido. / Silbido. / Silbando. |
-| Sniff. / Sniff, sniff. | Olfateo. / Olfateo, olfateo. |
-| Clears throat. / Clearing throat. | Se aclara la garganta. |
-| Gasp. | Jadeo. |
-| Sigh. | Suspiro. |
-| Scream. | Grito. |
-| Humm. / Humming. / Humms. | Canturreo. |
-| Hiss / Hiss. / Hiss! / Hisses | Siseo / Siseo. / ¡Siseo! / Sisea |
-| Roar! | ¡Rugido! |
-| Wheeze! | ¡Resuello! |
-| Purr. / Purrs. | Ronroneo. / Ronronea. |
-| Squeak! / Squeak? | ¡Chillido! / ¿Chillido? |
-
-(2) DEC-0194(2) stands. An English subtitle that writes a sound ("Ungh!",
-"Oof!", "Hissss!", "Rarrrgh!") keeps the sound, and a voiced subtitle
-keeps the actor's interjection (DEC-0331).
-
-(3) A line with a real Spanish clip is never changed for this rule. It
-is listed instead. In this sweep none needed a change.
-
-Rejected: keeping the sounds and varying them across siblings (DEC-0194(1)).
-A subtitle can only guess at the sound. Vanilla's direction is what
-English players read. The varied sounds also broke identical twins
-("Groan." as "Gemido." beside "¡Nnngh!" for one speaker).
-
-Consequences: commit bad31248, RUN-A235. 93 lines in every plugin
-changed by script with an expected-before check and the clip gate. The
-writers' sound rewrites in the voice review were left out of that apply
-for this rule. spell-allow drops the 23 sound rows that only the
-replaced lines used (DEC-0331). The directions Hiss, Growl, Roar and
-Wheeze were not named by the owner; they follow (1) as "any other
-direction of that kind".
+Rejected: rendering directions as sounds varied across siblings; it guesses, and it splits identical twins ("Gemido." beside "¡Nnngh!" for one speaker).
 
 ## DEC-0361. "Ratón" for the mouse (2026-10-20)
 

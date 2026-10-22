@@ -10,18 +10,16 @@
 
 The working board: what is in flight, queued and deferred. docs/ROADMAP.md
 keeps the passes and their done tests; docs/DECISIONS.md and
-docs/TOOLING.md keep the why. Every agent reads this file first, and
-subagents edit it when they finish or defer something. Update it in the
-same commit as the work. Done work leaves this file; git keeps it, and
-a run's commit subject ends in its `RUN-A###` token.
+docs/TOOLING.md keep the why. Every agent reads this file first and
+updates it in the same commit as the work. A run's commit subject ends
+in its `RUN-A###` token.
 
 ## Current position (2026-10-22)
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DEC-0145, DEC-0147, DEC-0148; TOOL-0146).
 Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
-The player-sex split stands at 3969 pairs; the check set fails on any
-unreviewed line (judge one with `player_sex_review none` or
+The check set fails on any unreviewed player-sex line (judge one with `player_sex_review none` or
 the sweep workflow). Everything blocked or deferred is in "Open owner
 calls"; read it first.
 
@@ -124,6 +122,9 @@ earlier owner call go to the owner.
 - **Bark exemption** (DEC-0360). Measure `twin_drift` without
   `tools/checks/twin_drift.py#is_bark`; keep it only for written sounds
   that follow the clip (DEC-0331), not for stage directions.
+- **Voice leftovers** (editor). Term row "pudding" "pudin"; "Día de
+  Santa Abundancia" in all five Bloodmoon Idle lines (three say "día")
+  and a proper-nouns row; variety rows for "cansino", "ojo avizor"?
 - **Majority-sweep leftovers** (DEC-0028; editor). Worn Key "Llave
   raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
   (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
@@ -149,8 +150,7 @@ earlier owner call go to the owner.
 - **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
   says "Los necesito a todos cerca de mí para ser poderoso"; the English
   wants them powerful, not him.
-- **Base-game corrections** (DEC-0431; owner). The log and the generated
-  plugin `Correcciones (es).esp` ship. Open for the owner, not logged
+- **Base-game corrections** (DEC-0431; owner). Open, not logged
   (RUN-A395): the Dark Elf "You've
   betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90

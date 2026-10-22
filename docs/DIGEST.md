@@ -179,7 +179,6 @@ here.
 
 - Never change the text of a line with a generated Spanish clip (a key on its sound path in `layers/core/voice/provenance.json`); list it instead. Lines with no clip are fixed like any text. Say branches that play one recording carry the one wording it says. The owner makes every clip; when a line and its clip disagree, the text wins and the clip is deleted with its provenance entry. A voiced female twin plays its male line's path (the Spanish clip if there is one, else the English) until the owner voices it on its own `F` path, listed next to its male line; only a clip a line owns must say its text, so a twin on that fallback may say its own words. (DEC-0341, DEC-0399, DEC-0415)
 - The game opening is plain and curt ("Levántate. Eso es. Estabas soñando. ¿Cómo te llamas?") and is the reference for the Spanish audio. A Say subtitle keeps one sentence per English sentence. (DEC-0135)
-- Voice lines aim at the ideal line, not the least change; peninsular forms go. (DEC-0195)
 - A subtitle that writes a sound keeps a Spanish onomatopoeia (laughter "¡Ja!", contempt "¡Bah!", pain "¡Ay!", the sneeze "ACHÍS"); carried-over grunts and an interjection the voice keeps ("¡Hah!") stay. Stage directions stay directions, one Spanish form per English form (Groan "Gemido.", Sigh "Suspiro.", Clears throat "Se aclara la garganta."). On a line with no clip, English interjections take Spanish forms ("em"). (DEC-0194, DEC-0331, DEC-0360)
 
 ## Books
