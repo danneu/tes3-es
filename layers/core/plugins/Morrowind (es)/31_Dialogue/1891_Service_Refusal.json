@@ -82,7 +82,7 @@
     "flags": "",
     "id": "7643304071333010596",
     "prev_id": "12930289901453217560",
-    "next_id": "1795200281150517311",
+    "next_id": "7643304071333010596F",
     "data": {
       "dialogue_type": "Persuasion",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7643304071333010596F",
+    "prev_id": "7643304071333010596",
+    "next_id": "1795200281150517311",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hablaré contigo, vampira, pero no te serviré. Busca a alguien más que te preste estos servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -117,8 +175,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1795200281150517311",
-    "prev_id": "7643304071333010596",
-    "next_id": "109391291020476665",
+    "prev_id": "7643304071333010596F",
+    "next_id": "1795200281150517311F",
     "data": {
       "dialogue_type": "Persuasion",
       "disposition": 0,
@@ -145,6 +203,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1795200281150517311F",
+    "prev_id": "1795200281150517311",
+    "next_id": "109391291020476665",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hablaré contigo, vampira, pero no te serviré. Busca a alguien más que te preste estos servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -153,7 +269,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "109391291020476665",
-    "prev_id": "1795200281150517311",
+    "prev_id": "1795200281150517311F",
     "next_id": "148473954660619803",
     "data": {
       "dialogue_type": "Persuasion",

@@ -3881,7 +3881,7 @@
     "flags": "",
     "id": "1729524241125915263",
     "prev_id": "6347300542406517624",
-    "next_id": "2261923442996430068",
+    "next_id": "1729524241125915263F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3897,14 +3897,62 @@
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\tHlo_IM003.mp3",
     "text": "Emperador, rey y justicia, ciudadano.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Guard"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1729524241125915263F",
+    "prev_id": "1729524241125915263",
+    "next_id": "2261923442996430068",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Imperial Guard",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM003.mp3",
+    "text": "Emperador, rey y justicia, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Guard"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2261923442996430068",
-    "prev_id": "1729524241125915263",
+    "prev_id": "1729524241125915263F",
     "next_id": "3182413840233463386",
     "data": {
       "dialogue_type": "Voice",
@@ -4059,7 +4107,7 @@
     "flags": "",
     "id": "10735295381060221387",
     "prev_id": "117422728542349051",
-    "next_id": "326028962057615297",
+    "next_id": "10735295381060221387F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4086,6 +4134,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Smith"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10735295381060221387F",
+    "prev_id": "10735295381060221387",
+    "next_id": "326028962057615297",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "Catia Sosia",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF001.mp3",
+    "text": "Lo que es bueno para el Imperio es bueno para los negocios, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Smith"
@@ -4094,8 +4200,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "326028962057615297",
-    "prev_id": "10735295381060221387",
-    "next_id": "7301108662290528785",
+    "prev_id": "10735295381060221387F",
+    "next_id": "326028962057615297F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4122,6 +4228,64 @@
           "type": "Integer",
           "data": 67
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";guard captain"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "326028962057615297F",
+    "prev_id": "326028962057615297",
+    "next_id": "7301108662290528785",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM007.mp3",
+    "text": "Los Nueve y el Imperio, ciudadana...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 67
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";guard captain"
@@ -4130,7 +4294,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7301108662290528785",
-    "prev_id": "326028962057615297",
+    "prev_id": "326028962057615297F",
     "next_id": "2543575681480531246",
     "data": {
       "dialogue_type": "Voice",
@@ -4321,7 +4485,7 @@
     "flags": "",
     "id": "395242592033014270",
     "prev_id": "276823656791412982",
-    "next_id": "313456592949417245",
+    "next_id": "395242592033014270F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4348,6 +4512,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "395242592033014270F",
+    "prev_id": "395242592033014270",
+    "next_id": "313456592949417245",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM010.mp3",
+    "text": "Bueno para el Imperio, bueno para todos, ¿eh, ciudadana?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Noble"
@@ -4356,7 +4578,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "313456592949417245",
-    "prev_id": "395242592033014270",
+    "prev_id": "395242592033014270F",
     "next_id": "313456592949417245F",
     "data": {
       "dialogue_type": "Voice",
@@ -4944,7 +5166,7 @@
     "flags": "",
     "id": "25897849931931415",
     "prev_id": "258317420734314469",
-    "next_id": "2380523389913919562",
+    "next_id": "25897849931931415F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4971,6 +5193,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";guard"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25897849931931415F",
+    "prev_id": "25897849931931415",
+    "next_id": "2380523389913919562",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF042.mp3",
+    "text": "No juegues con fuego, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";guard"
@@ -4979,7 +5259,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2380523389913919562",
-    "prev_id": "25897849931931415",
+    "prev_id": "25897849931931415F",
     "next_id": "358922077212707403",
     "data": {
       "dialogue_type": "Voice",
@@ -17156,7 +17436,7 @@
     "flags": "",
     "id": "23362176102284024794",
     "prev_id": "706717977208418118",
-    "next_id": "25558172742341032750",
+    "next_id": "23362176102284024794F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17194,6 +17474,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23362176102284024794F",
+    "prev_id": "23362176102284024794",
+    "next_id": "25558172742341032750",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM169.mp3",
+    "text": "¿Qué te parece Mournhold, guardia roja?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -17202,7 +17551,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25558172742341032750",
-    "prev_id": "23362176102284024794",
+    "prev_id": "23362176102284024794F",
     "next_id": "13783275893128920656",
     "data": {
       "dialogue_type": "Voice",
@@ -17344,7 +17693,7 @@
     "flags": "",
     "id": "10835126351602922805",
     "prev_id": "3015110106371423111",
-    "next_id": "2271912532231046829",
+    "next_id": "10835126351602922805F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17382,6 +17731,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=2;[breton]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10835126351602922805F",
+    "prev_id": "10835126351602922805",
+    "next_id": "2271912532231046829",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM173.mp3",
+    "text": "¿Qué te parece Mournhold, bretona?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=2;[breton]"
@@ -17390,8 +17808,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2271912532231046829",
-    "prev_id": "10835126351602922805",
-    "next_id": "193507615789114097",
+    "prev_id": "10835126351602922805F",
+    "next_id": "2271912532231046829F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17429,6 +17847,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2271912532231046829F",
+    "prev_id": "2271912532231046829",
+    "next_id": "193507615789114097",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM174.mp3",
+    "text": "¿Qué te parece Mournhold, nórdica?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -17437,8 +17924,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "193507615789114097",
-    "prev_id": "2271912532231046829",
-    "next_id": "398625975409217199",
+    "prev_id": "2271912532231046829F",
+    "next_id": "193507615789114097F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17476,6 +17963,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=8[Orc]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "193507615789114097F",
+    "prev_id": "193507615789114097",
+    "next_id": "398625975409217199",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM175.mp3",
+    "text": "¿Qué te parece Mournhold, orca?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=8[Orc]"
@@ -17484,8 +18040,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "398625975409217199",
-    "prev_id": "193507615789114097",
-    "next_id": "2938345382058922685",
+    "prev_id": "193507615789114097F",
+    "next_id": "398625975409217199F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17523,6 +18079,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1[Argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "398625975409217199F",
+    "prev_id": "398625975409217199",
+    "next_id": "2938345382058922685",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM176.mp3",
+    "text": "¿Qué te parece Mournhold, argoniana?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -17531,7 +18156,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2938345382058922685",
-    "prev_id": "398625975409217199",
+    "prev_id": "398625975409217199F",
     "next_id": "46292685399633730",
     "data": {
       "dialogue_type": "Voice",
@@ -17626,7 +18251,7 @@
     "flags": "",
     "id": "1659017963707316422",
     "prev_id": "46292685399633730",
-    "next_id": "2218294612295015309",
+    "next_id": "1659017963707316422F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17664,6 +18289,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1659017963707316422F",
+    "prev_id": "1659017963707316422",
+    "next_id": "2218294612295015309",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF141.mp3",
+    "text": "¿Qué piensas de Mournhold, guardia roja?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -17672,7 +18366,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2218294612295015309",
-    "prev_id": "1659017963707316422",
+    "prev_id": "1659017963707316422F",
     "next_id": "1225070401658614351",
     "data": {
       "dialogue_type": "Voice",
@@ -17814,7 +18508,7 @@
     "flags": "",
     "id": "13530146562813522062",
     "prev_id": "27554165632141510636",
-    "next_id": "8430266212836916815",
+    "next_id": "13530146562813522062F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17852,6 +18546,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=2;[breton]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13530146562813522062F",
+    "prev_id": "13530146562813522062",
+    "next_id": "8430266212836916815",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF145.mp3",
+    "text": "¿Qué piensas de Mournhold, bretona?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=2;[breton]"
@@ -17860,8 +18623,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8430266212836916815",
-    "prev_id": "13530146562813522062",
-    "next_id": "28933321311743320300",
+    "prev_id": "13530146562813522062F",
+    "next_id": "8430266212836916815F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17899,6 +18662,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8430266212836916815F",
+    "prev_id": "8430266212836916815",
+    "next_id": "28933321311743320300",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF146.mp3",
+    "text": "¿Qué piensas de Mournhold, nórdica?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -17907,8 +18739,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28933321311743320300",
-    "prev_id": "8430266212836916815",
-    "next_id": "167532535023113513",
+    "prev_id": "8430266212836916815F",
+    "next_id": "28933321311743320300F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17946,6 +18778,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=8[Orc]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28933321311743320300F",
+    "prev_id": "28933321311743320300",
+    "next_id": "167532535023113513",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF147.mp3",
+    "text": "¿Qué piensas de Mournhold, orca?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=8[Orc]"
@@ -17954,8 +18855,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "167532535023113513",
-    "prev_id": "28933321311743320300",
-    "next_id": "2952415478279436824",
+    "prev_id": "28933321311743320300F",
+    "next_id": "167532535023113513F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17993,6 +18894,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1[Argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "167532535023113513F",
+    "prev_id": "167532535023113513",
+    "next_id": "2952415478279436824",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF148.mp3",
+    "text": "¿Qué piensas de Mournhold, argoniana?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -18001,7 +18971,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2952415478279436824",
-    "prev_id": "167532535023113513",
+    "prev_id": "167532535023113513F",
     "next_id": "2370132213146101444",
     "data": {
       "dialogue_type": "Voice",
@@ -18096,7 +19066,7 @@
     "flags": "",
     "id": "2565204421663625971",
     "prev_id": "2370132213146101444",
-    "next_id": "814016325342225787",
+    "next_id": "2565204421663625971F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18134,6 +19104,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2565204421663625971F",
+    "prev_id": "2565204421663625971",
+    "next_id": "814016325342225787",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM079.mp3",
+    "text": "No es como Hammerfell, ¿eh, guardia roja?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -18142,7 +19181,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "814016325342225787",
-    "prev_id": "2565204421663625971",
+    "prev_id": "2565204421663625971F",
     "next_id": "9240303393152522098",
     "data": {
       "dialogue_type": "Voice",
@@ -18190,7 +19229,7 @@
     "flags": "",
     "id": "9240303393152522098",
     "prev_id": "814016325342225787",
-    "next_id": "16391294441439523484",
+    "next_id": "9240303393152522098F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18228,6 +19267,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=4[highelf]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9240303393152522098F",
+    "prev_id": "9240303393152522098",
+    "next_id": "16391294441439523484",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM081.mp3",
+    "text": "No es como la isla Summerset, ¿eh, alta elfa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=4[highelf]"
@@ -18236,7 +19344,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16391294441439523484",
-    "prev_id": "9240303393152522098",
+    "prev_id": "9240303393152522098F",
     "next_id": "17108987858417",
     "data": {
       "dialogue_type": "Voice",
@@ -18284,7 +19392,7 @@
     "flags": "",
     "id": "17108987858417",
     "prev_id": "16391294441439523484",
-    "next_id": "29503317661791818702",
+    "next_id": "17108987858417F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18322,6 +19430,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=2;[breton]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17108987858417F",
+    "prev_id": "17108987858417",
+    "next_id": "29503317661791818702",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM083.mp3",
+    "text": "No es como Roca Alta, ¿eh, bretona?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=2;[breton]"
@@ -18330,8 +19507,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29503317661791818702",
-    "prev_id": "17108987858417",
-    "next_id": "31553244151328326925",
+    "prev_id": "17108987858417F",
+    "next_id": "29503317661791818702F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18369,6 +19546,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29503317661791818702F",
+    "prev_id": "29503317661791818702",
+    "next_id": "31553244151328326925",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM084.mp3",
+    "text": "No es como Skyrim, ¿eh, nórdica?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -18377,8 +19623,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31553244151328326925",
-    "prev_id": "29503317661791818702",
-    "next_id": "312153381289611078",
+    "prev_id": "29503317661791818702F",
+    "next_id": "31553244151328326925F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18416,6 +19662,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=8[Orc]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31553244151328326925F",
+    "prev_id": "31553244151328326925",
+    "next_id": "312153381289611078",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM085.mp3",
+    "text": "No es como Orsinium, ¿eh, orca?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=8[Orc]"
@@ -18424,8 +19739,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "312153381289611078",
-    "prev_id": "31553244151328326925",
-    "next_id": "1965215352388130519",
+    "prev_id": "31553244151328326925F",
+    "next_id": "312153381289611078F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18463,6 +19778,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1[Argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "312153381289611078F",
+    "prev_id": "312153381289611078",
+    "next_id": "1965215352388130519",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM086.mp3",
+    "text": "No es como Pantano Negro, ¿eh, argoniana?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -18471,7 +19855,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1965215352388130519",
-    "prev_id": "312153381289611078",
+    "prev_id": "312153381289611078F",
     "next_id": "1448625186562815538",
     "data": {
       "dialogue_type": "Voice",
@@ -18566,7 +19950,7 @@
     "flags": "",
     "id": "2692112352758914966",
     "prev_id": "1448625186562815538",
-    "next_id": "24887327092555424272",
+    "next_id": "2692112352758914966F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18604,6 +19988,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2692112352758914966F",
+    "prev_id": "2692112352758914966",
+    "next_id": "24887327092555424272",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF075.mp3",
+    "text": "Costumbres extrañas, modos extraños, guardia roja",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -18612,7 +20065,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24887327092555424272",
-    "prev_id": "2692112352758914966",
+    "prev_id": "2692112352758914966F",
     "next_id": "641113435300107508",
     "data": {
       "dialogue_type": "Voice",
@@ -18660,7 +20113,7 @@
     "flags": "",
     "id": "641113435300107508",
     "prev_id": "24887327092555424272",
-    "next_id": "11482210691402521974",
+    "next_id": "641113435300107508F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18698,6 +20151,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=4[highelf]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "641113435300107508F",
+    "prev_id": "641113435300107508",
+    "next_id": "11482210691402521974",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF077.mp3",
+    "text": "Costumbres extrañas, formas extrañas, alta elfa",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=4[highelf]"
@@ -18706,7 +20228,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11482210691402521974",
-    "prev_id": "641113435300107508",
+    "prev_id": "641113435300107508F",
     "next_id": "19052214062276610413",
     "data": {
       "dialogue_type": "Voice",
@@ -18754,7 +20276,7 @@
     "flags": "",
     "id": "19052214062276610413",
     "prev_id": "11482210691402521974",
-    "next_id": "9482211551207021546",
+    "next_id": "19052214062276610413F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18792,6 +20314,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=2;[breton]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19052214062276610413F",
+    "prev_id": "19052214062276610413",
+    "next_id": "9482211551207021546",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF079.mp3",
+    "text": "Costumbres extrañas, modos extraños, bretona",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=2;[breton]"
@@ -18800,8 +20391,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9482211551207021546",
-    "prev_id": "19052214062276610413",
-    "next_id": "15273169042247530549",
+    "prev_id": "19052214062276610413F",
+    "next_id": "9482211551207021546F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18839,6 +20430,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9482211551207021546F",
+    "prev_id": "9482211551207021546",
+    "next_id": "15273169042247530549",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF080.mp3",
+    "text": "Costumbres extrañas, formas extrañas, nórdica",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -18847,8 +20507,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15273169042247530549",
-    "prev_id": "9482211551207021546",
-    "next_id": "32087124812460021993",
+    "prev_id": "9482211551207021546F",
+    "next_id": "15273169042247530549F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18886,6 +20546,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=8[Orc]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15273169042247530549F",
+    "prev_id": "15273169042247530549",
+    "next_id": "32087124812460021993",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF081.mp3",
+    "text": "Costumbres extrañas, formas extrañas, orca",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=8[Orc]"
@@ -18894,8 +20623,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32087124812460021993",
-    "prev_id": "15273169042247530549",
-    "next_id": "6116218072060731121",
+    "prev_id": "15273169042247530549F",
+    "next_id": "32087124812460021993F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -18933,6 +20662,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1[Argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32087124812460021993F",
+    "prev_id": "32087124812460021993",
+    "next_id": "6116218072060731121",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF082.mp3",
+    "text": "Costumbres extrañas, modos extraños, argoniana",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -18941,7 +20739,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6116218072060731121",
-    "prev_id": "32087124812460021993",
+    "prev_id": "32087124812460021993F",
     "next_id": "31956234131975919555",
     "data": {
       "dialogue_type": "Voice",
@@ -20740,7 +22538,7 @@
     "flags": "",
     "id": "25169233201244727149",
     "prev_id": "9014123971990929994",
-    "next_id": "2888314131016326889",
+    "next_id": "25169233201244727149F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 60,
@@ -20767,6 +22565,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";pleasant, positive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25169233201244727149F",
+    "prev_id": "25169233201244727149",
+    "next_id": "2888314131016326889",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM095.mp3",
+    "text": "Los Nueve y el Imperio, ciudadana...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";pleasant, positive"
@@ -20775,7 +22631,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2888314131016326889",
-    "prev_id": "25169233201244727149",
+    "prev_id": "25169233201244727149F",
     "next_id": "4016106741405530540",
     "data": {
       "dialogue_type": "Voice",
@@ -21124,7 +22980,7 @@
     "flags": "",
     "id": "2750428002156427890",
     "prev_id": "31921252412007312565",
-    "next_id": "2431515846202842417",
+    "next_id": "2750428002156427890F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 40,
@@ -21151,6 +23007,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";civil, casual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2750428002156427890F",
+    "prev_id": "2750428002156427890",
+    "next_id": "2431515846202842417",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM106.mp3",
+    "text": "Que Stendarr te acompañe, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";civil, casual"
@@ -21159,7 +23073,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2431515846202842417",
-    "prev_id": "2750428002156427890",
+    "prev_id": "2750428002156427890F",
     "next_id": "880219738794227386",
     "data": {
       "dialogue_type": "Voice",
@@ -21700,7 +23614,7 @@
     "flags": "",
     "id": "626620566947113538",
     "prev_id": "683421366771627143",
-    "next_id": "30238241231299129790",
+    "next_id": "626620566947113538F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 60,
@@ -21727,6 +23641,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";pleasant, positive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "626620566947113538F",
+    "prev_id": "626620566947113538",
+    "next_id": "30238241231299129790",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF091.mp3",
+    "text": "Salve bajo el Draque, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";pleasant, positive"
@@ -21735,8 +23707,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30238241231299129790",
-    "prev_id": "626620566947113538",
-    "next_id": "2603030064542328252",
+    "prev_id": "626620566947113538F",
+    "next_id": "30238241231299129790F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 60,
@@ -21763,6 +23735,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";pleasant, positive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30238241231299129790F",
+    "prev_id": "30238241231299129790",
+    "next_id": "2603030064542328252",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF092.mp3",
+    "text": "Lo bueno para el Imperio es bueno para los negocios, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";pleasant, positive"
@@ -21771,8 +23801,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2603030064542328252",
-    "prev_id": "30238241231299129790",
-    "next_id": "1773531737031392",
+    "prev_id": "30238241231299129790F",
+    "next_id": "2603030064542328252F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 60,
@@ -21799,6 +23829,64 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";pleasant, positive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2603030064542328252F",
+    "prev_id": "2603030064542328252",
+    "next_id": "1773531737031392",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF093.mp3",
+    "text": "Bueno para el Imperio, bueno para todos, ¿eh, ciudadana?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";pleasant, positive"
@@ -21807,7 +23895,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1773531737031392",
-    "prev_id": "2603030064542328252",
+    "prev_id": "2603030064542328252F",
     "next_id": "888610242798213581",
     "data": {
       "dialogue_type": "Voice",
@@ -21976,7 +24064,7 @@
     "flags": "",
     "id": "2642629656327448334",
     "prev_id": "8135311413171820466",
-    "next_id": "2128024245633928238",
+    "next_id": "2642629656327448334F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 40,
@@ -22003,6 +24091,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";civil, casual"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2642629656327448334F",
+    "prev_id": "2642629656327448334",
+    "next_id": "2128024245633928238",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF099.mp3",
+    "text": "Draque y Dragón, ciudadana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";civil, casual"
@@ -22011,7 +24157,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2128024245633928238",
-    "prev_id": "2642629656327448334",
+    "prev_id": "2642629656327448334F",
     "next_id": "66823422237215038",
     "data": {
       "dialogue_type": "Voice",

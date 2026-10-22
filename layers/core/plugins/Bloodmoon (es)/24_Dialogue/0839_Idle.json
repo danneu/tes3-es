@@ -6980,7 +6980,7 @@
     "flags": "",
     "id": "144945268174697908",
     "prev_id": "255398095853319134",
-    "next_id": "342815413258226002",
+    "next_id": "144945268174697908F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -7007,6 +7007,64 @@
           "type": "Integer",
           "data": 39
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "144945268174697908F",
+    "prev_id": "144945268174697908",
+    "next_id": "342815413258226002",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bIdl_NM003.mp3",
+    "text": "Estás muy lejos de la civilización, peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 39
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7015,7 +7073,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "342815413258226002",
-    "prev_id": "144945268174697908",
+    "prev_id": "144945268174697908F",
     "next_id": "31407118752317421220",
     "data": {
       "dialogue_type": "Voice",
@@ -10278,7 +10336,7 @@
     "flags": "",
     "id": "174018734156622548",
     "prev_id": "1434812459315991095",
-    "next_id": "28285631464613210",
+    "next_id": "174018734156622548F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -10305,6 +10363,64 @@
           "type": "Integer",
           "data": 39
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174018734156622548F",
+    "prev_id": "174018734156622548",
+    "next_id": "28285631464613210",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bIdl_NM003.mp3",
+    "text": "Estás muy lejos de la civilización, peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 39
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -10313,7 +10429,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28285631464613210",
-    "prev_id": "174018734156622548",
+    "prev_id": "174018734156622548F",
     "next_id": "28544281611074327114",
     "data": {
       "dialogue_type": "Voice",
@@ -13613,7 +13729,7 @@
     "flags": "",
     "id": "12998205631048211066",
     "prev_id": "274410962263064890",
-    "next_id": "2994694242423829522",
+    "next_id": "12998205631048211066F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13640,6 +13756,64 @@
           "type": "Integer",
           "data": 39
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12998205631048211066F",
+    "prev_id": "12998205631048211066",
+    "next_id": "2994694242423829522",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bIdl_NM003.mp3",
+    "text": "Estás muy lejos de la civilización, peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 39
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13648,7 +13822,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2994694242423829522",
-    "prev_id": "12998205631048211066",
+    "prev_id": "12998205631048211066F",
     "next_id": "2188020537224123670",
     "data": {
       "dialogue_type": "Voice",
@@ -16970,7 +17144,7 @@
     "flags": "",
     "id": "701132592620428575",
     "prev_id": "28716308353217419350",
-    "next_id": "1110872801380812237",
+    "next_id": "701132592620428575F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -16997,6 +17171,64 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "701132592620428575F",
+    "prev_id": "701132592620428575",
+    "next_id": "1110872801380812237",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bIdl_NM003.mp3",
+    "text": "Estás muy lejos de la civilización, peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -17005,7 +17237,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1110872801380812237",
-    "prev_id": "701132592620428575",
+    "prev_id": "701132592620428575F",
     "next_id": "18449204082189818918",
     "data": {
       "dialogue_type": "Voice",
@@ -20663,7 +20895,7 @@
     "flags": "",
     "id": "28039229082759832054",
     "prev_id": "30067293863187915830",
-    "next_id": "2440412797555026052",
+    "next_id": "28039229082759832054F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -20690,6 +20922,64 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28039229082759832054F",
+    "prev_id": "28039229082759832054",
+    "next_id": "2440412797555026052",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bIdl_NM003.mp3",
+    "text": "Estás muy lejos de la civilización, peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -20698,7 +20988,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2440412797555026052",
-    "prev_id": "28039229082759832054",
+    "prev_id": "28039229082759832054F",
     "next_id": "172129802145337386",
     "data": {
       "dialogue_type": "Voice",

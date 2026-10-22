@@ -129,7 +129,7 @@
     "flags": "",
     "id": "26937280761915621216",
     "prev_id": "311899330412314427",
-    "next_id": "31356304912056132193",
+    "next_id": "26937280761915621216F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -156,6 +156,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "AddTopic \"hechizo de curar enfermedad\"\r\nJournal \"MV_ParalyzedBarbarian\" 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26937280761915621216F",
+    "prev_id": "26937280761915621216",
+    "next_id": "31356304912056132193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes un hechizo para curar este mal? Si esto es una treta, desconocida, el tuyo será el segundo cuello que rompa. Da igual. Adelante con tu hechizo... peor de lo que estoy no puedo acabar. Trátame con justicia, %PCName, y tendrás tu gratificación. ¡Hisin Consejo-Profundo tendrá su venganza!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "AddTopic \"hechizo de curar enfermedad\"\r\nJournal \"MV_ParalyzedBarbarian\" 60"
@@ -164,8 +222,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31356304912056132193",
-    "prev_id": "26937280761915621216",
-    "next_id": "2062532424175718236",
+    "prev_id": "26937280761915621216F",
+    "next_id": "31356304912056132193F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -192,6 +250,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ParalyzedBarbarian\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31356304912056132193F",
+    "prev_id": "31356304912056132193",
+    "next_id": "2062532424175718236",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bah! ¡Me quitaré esta enfermedad de encima a pura fuerza de voluntad! Más te vale irte, desconocida, porque cuando me suelte querré probar el filo de mi hacha, y tu cuello me servirá de maravilla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_ParalyzedBarbarian\" 50"
@@ -200,8 +316,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2062532424175718236",
-    "prev_id": "31356304912056132193",
-    "next_id": "",
+    "prev_id": "31356304912056132193F",
+    "next_id": "2062532424175718236F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -217,7 +333,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí. Una bruja inmunda me contagió no sé qué enfermedad encantada y me dejó clavado en este sitio. La llamó Marchitez de bruja. ¡Vil seductora! Yo le hacía de escolta; era una mujer grande, simpática... ya sabes. Y entonces la maldita bruja me hechizó y me dejó aquí plantado, casi desnudo, ¡para exhibir mi vergüenza ante el mundo! ¡Hisin Consejo-Profundo no está acostumbrado a que se burlen de él, desconocido! ¡Pintaré el suelo con sus entrañas!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ParalyzedBarbarian\" 20\r\nChoice \"Puedo ayudarte. Encontraré una poción que cure tu paralización.\" 1 \"Debería poder curar tu paralización con un hechizo.\" 2 \"Lo siento, no hay nada que pueda hacer por ti. Simplemente tendrás que esperar hasta que se disipe.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2062532424175718236F",
+    "prev_id": "2062532424175718236",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Una bruja inmunda me contagió no sé qué enfermedad encantada y me dejó clavado en este sitio. La llamó Marchitez de bruja. ¡Vil seductora! Yo le hacía de escolta; era una mujer grande, simpática... ya sabes. Y entonces la maldita bruja me hechizó y me dejó aquí plantado, casi desnudo, ¡para exhibir mi vergüenza ante el mundo! ¡Hisin Consejo-Profundo no está acostumbrado a que se burlen de él, desconocida! ¡Pintaré el suelo con sus entrañas!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"MV_ParalyzedBarbarian\" 20\r\nChoice \"Puedo ayudarte. Encontraré una poción que cure tu paralización.\" 1 \"Debería poder curar tu paralización con un hechizo.\" 2 \"Lo siento, no hay nada que pueda hacer por ti. Simplemente tendrás que esperar hasta que se disipe.\" 3"
   }
 ]

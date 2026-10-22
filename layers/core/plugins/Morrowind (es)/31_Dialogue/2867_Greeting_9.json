@@ -3182,7 +3182,7 @@
     "flags": "",
     "id": "20886491885017883",
     "prev_id": "347265661274328386",
-    "next_id": "316986674103756615",
+    "next_id": "20886491885017883F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -3220,6 +3220,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20886491885017883F",
+    "prev_id": "20886491885017883",
+    "next_id": "316986674103756615",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te metas en problemas de los que no puedas salir, desconocida. Aquí en Tel Vos no acolchamos las esquinas para los niños.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vos ;"
@@ -3228,7 +3297,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "316986674103756615",
-    "prev_id": "20886491885017883",
+    "prev_id": "20886491885017883F",
     "next_id": "316986674103756615F",
     "data": {
       "dialogue_type": "Greeting",
@@ -6012,7 +6081,7 @@
     "flags": "",
     "id": "137031286227304367",
     "prev_id": "14073257331487111588",
-    "next_id": "18882278632915322511",
+    "next_id": "137031286227304367F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6050,6 +6119,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "137031286227304367F",
+    "prev_id": "137031286227304367",
+    "next_id": "18882278632915322511",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante, peregrina. No puedo detenerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6058,8 +6196,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18882278632915322511",
-    "prev_id": "137031286227304367",
-    "next_id": "472524071665228597",
+    "prev_id": "137031286227304367F",
+    "next_id": "18882278632915322511F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6097,6 +6235,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18882278632915322511F",
+    "prev_id": "18882278632915322511",
+    "next_id": "472524071665228597",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto es Vivec, peregrina. Es grande. ¿No logras orientarte entre los cantones?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6105,8 +6312,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "472524071665228597",
-    "prev_id": "18882278632915322511",
-    "next_id": "305533102990634705",
+    "prev_id": "18882278632915322511F",
+    "next_id": "472524071665228597F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6144,6 +6351,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "472524071665228597F",
+    "prev_id": "472524071665228597",
+    "next_id": "305533102990634705",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Concédeme el favor de tu pregunta, peregrina. ¿Necesitas que te indique algún lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6152,7 +6428,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "305533102990634705",
-    "prev_id": "472524071665228597",
+    "prev_id": "472524071665228597F",
     "next_id": "174531490565182794",
     "data": {
       "dialogue_type": "Greeting",
@@ -6546,7 +6822,7 @@
     "flags": "",
     "id": "184773932478930689",
     "prev_id": "1873731388232789012",
-    "next_id": "26673116941019615015",
+    "next_id": "184773932478930689F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6573,6 +6849,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "184773932478930689F",
+    "prev_id": "184773932478930689",
+    "next_id": "26673116941019615015",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, peregrina. Vivec es muy grande y muy confusa. Para los forasteros. ¿Buscas algún lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6581,7 +6915,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26673116941019615015",
-    "prev_id": "184773932478930689",
+    "prev_id": "184773932478930689F",
     "next_id": "269201116439833191",
     "data": {
       "dialogue_type": "Greeting",
@@ -14735,7 +15069,7 @@
     "flags": "",
     "id": "861891652003920034",
     "prev_id": "3044472221859462",
-    "next_id": "30351311622994612912",
+    "next_id": "861891652003920034F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -14773,6 +15107,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "861891652003920034F",
+    "prev_id": "861891652003920034",
+    "next_id": "30351311622994612912",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien, peregrina. Haz tu pregunta. Si es sobre algo de aquí, de Molag Mar, tal vez pueda responderte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14781,7 +15184,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30351311622994612912",
-    "prev_id": "861891652003920034",
+    "prev_id": "861891652003920034F",
     "next_id": "665610372332912244",
     "data": {
       "dialogue_type": "Greeting",
@@ -14829,7 +15232,7 @@
     "flags": "",
     "id": "665610372332912244",
     "prev_id": "30351311622994612912",
-    "next_id": "1792715720855514425",
+    "next_id": "665610372332912244F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -14867,6 +15270,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "665610372332912244F",
+    "prev_id": "665610372332912244",
+    "next_id": "1792715720855514425",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás muy lejos de casa, peregrina. Si buscas algún lugar específico de Molag Mar, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14875,7 +15347,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1792715720855514425",
-    "prev_id": "665610372332912244",
+    "prev_id": "665610372332912244F",
     "next_id": "24145220012032926420",
     "data": {
       "dialogue_type": "Greeting",
@@ -16421,7 +16893,7 @@
     "flags": "",
     "id": "52608667322866",
     "prev_id": "119901551215023562",
-    "next_id": "3144718332247099643",
+    "next_id": "52608667322866F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -16448,6 +16920,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52608667322866F",
+    "prev_id": "52608667322866",
+    "next_id": "3144718332247099643",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto es Maar Gan, peregrina. ¿Buscas a alguien en particular?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -16456,7 +16986,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3144718332247099643",
-    "prev_id": "52608667322866",
+    "prev_id": "52608667322866F",
     "next_id": "8285192549795358",
     "data": {
       "dialogue_type": "Greeting",
@@ -19509,7 +20039,7 @@
     "flags": "",
     "id": "422321920303433214",
     "prev_id": "2175420870186052516F",
-    "next_id": "169122140317670419",
+    "next_id": "422321920303433214F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -19547,6 +20077,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "422321920303433214F",
+    "prev_id": "422321920303433214",
+    "next_id": "169122140317670419",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, desconocida. ¿Buscas servicios en Hla Oad? Porque puede que te lleves una sorpresa desagradable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -19555,7 +20154,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "169122140317670419",
-    "prev_id": "422321920303433214",
+    "prev_id": "422321920303433214F",
     "next_id": "169122140317670419F",
     "data": {
       "dialogue_type": "Greeting",
@@ -22273,7 +22872,7 @@
     "flags": "",
     "id": "2886941372589632700",
     "prev_id": "1541724308325544040",
-    "next_id": "31117242492859026859",
+    "next_id": "2886941372589632700F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -22311,6 +22910,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2886941372589632700F",
+    "prev_id": "2886941372589632700",
+    "next_id": "31117242492859026859",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gnaar Mok será un lugar mejor sin ti, desconocida. ¿Por qué no captas la indirecta?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -22319,7 +22987,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31117242492859026859",
-    "prev_id": "2886941372589632700",
+    "prev_id": "2886941372589632700F",
     "next_id": "255778464242482687",
     "data": {
       "dialogue_type": "Greeting",
@@ -22666,7 +23334,7 @@
     "flags": "",
     "id": "1575225213463512227",
     "prev_id": "2687713835325477720",
-    "next_id": "207919253764111108",
+    "next_id": "1575225213463512227F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -22693,6 +23361,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1575225213463512227F",
+    "prev_id": "1575225213463512227",
+    "next_id": "207919253764111108",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has llegado a la Puerta Espiritual, peregrina. El último buen lugar al borde de la Montaña Roja. Descansa y aprovecha nuestros servicios. O, si hay alguien en particular a quien busques o un lugar específico que quieras encontrar, házmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -22701,7 +23427,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "207919253764111108",
-    "prev_id": "1575225213463512227",
+    "prev_id": "1575225213463512227F",
     "next_id": "1647730473658910313",
     "data": {
       "dialogue_type": "Greeting",
@@ -23854,7 +24580,7 @@
     "flags": "",
     "id": "2165994338214959",
     "prev_id": "24889269061641615927F",
-    "next_id": "10973662258302426",
+    "next_id": "2165994338214959F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -23892,6 +24618,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2165994338214959F",
+    "prev_id": "2165994338214959",
+    "next_id": "10973662258302426",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, ciudadana %PCName. Soy %Name. ¿En qué te ayudo? ¿Es tu primera visita a Ebonheart? ¿Buscas algún lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -23900,7 +24695,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10973662258302426",
-    "prev_id": "2165994338214959",
+    "prev_id": "2165994338214959F",
     "next_id": "10973662258302426F",
     "data": {
       "dialogue_type": "Greeting",
@@ -24017,7 +24812,7 @@
     "flags": "",
     "id": "27137204042349316395",
     "prev_id": "10973662258302426F",
-    "next_id": "26925317482508718917",
+    "next_id": "27137204042349316395F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -24044,6 +24839,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27137204042349316395F",
+    "prev_id": "27137204042349316395",
+    "next_id": "26925317482508718917",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, ciudadana %PCName. Soy %Name. Esto es Ebonheart, que debe su nombre al Castillo Ebonheart y al duque de Ebonheart, el duque Vedam Dren, quien por la gracia de nuestro emperador lo representa aquí en el distrito de Vvardenfell. ¿En qué puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24052,7 +24905,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26925317482508718917",
-    "prev_id": "27137204042349316395",
+    "prev_id": "27137204042349316395F",
     "next_id": "7104266812522721200",
     "data": {
       "dialogue_type": "Greeting",
@@ -24310,7 +25163,7 @@
     "flags": "",
     "id": "2817414399275454598",
     "prev_id": "65720041252931741F",
-    "next_id": "1221123672079428801",
+    "next_id": "2817414399275454598F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -24337,6 +25190,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2817414399275454598F",
+    "prev_id": "2817414399275454598",
+    "next_id": "1221123672079428801",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, peregrina, al menos sabes llegar a Ebonheart. Sí. Esto es Ebonheart. ¿Buscas a alguien en particular?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24345,7 +25256,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1221123672079428801",
-    "prev_id": "2817414399275454598",
+    "prev_id": "2817414399275454598F",
     "next_id": "2451418255197817571",
     "data": {
       "dialogue_type": "Greeting",
@@ -24393,7 +25304,7 @@
     "flags": "",
     "id": "2451418255197817571",
     "prev_id": "1221123672079428801",
-    "next_id": "1040212191262942388",
+    "next_id": "2451418255197817571F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -24420,6 +25331,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2451418255197817571F",
+    "prev_id": "2451418255197817571",
+    "next_id": "1040212191262942388",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Igualmente, ciudadana. ¿Tienes alguna pregunta para mí? ¿O quieres compartir un pequeño secreto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24428,8 +25397,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1040212191262942388",
-    "prev_id": "2451418255197817571",
-    "next_id": "635723791223038730",
+    "prev_id": "2451418255197817571F",
+    "next_id": "1040212191262942388F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -24456,6 +25425,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1040212191262942388F",
+    "prev_id": "1040212191262942388",
+    "next_id": "635723791223038730",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que los Nueve te bendigan, ciudadana %PCName. Tengo unos minutos para hablar, sí. ¿Por qué? Siempre me encanta compartir algo de las tradiciones de Morrowind con quienes visitan nuestra provincia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24464,8 +25491,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "635723791223038730",
-    "prev_id": "1040212191262942388",
-    "next_id": "300422119810698905",
+    "prev_id": "1040212191262942388F",
+    "next_id": "635723791223038730F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -24492,6 +25519,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "635723791223038730F",
+    "prev_id": "635723791223038730",
+    "next_id": "300422119810698905",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y tú qué tal, ciudadana %PCName? ¿Buscas algún lugar específico de Ebonheart? Puedo ayudarte a encontrarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24500,8 +25585,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "300422119810698905",
-    "prev_id": "635723791223038730",
-    "next_id": "178222156267322589",
+    "prev_id": "635723791223038730F",
+    "next_id": "300422119810698905F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -24528,6 +25613,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300422119810698905F",
+    "prev_id": "300422119810698905",
+    "next_id": "178222156267322589",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy bien, ciudadana. ¿En qué puedo ayudarte? ¿Buscas servicios aquí en Ebonheart?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24536,8 +25679,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "178222156267322589",
-    "prev_id": "300422119810698905",
-    "next_id": "60426047136083327",
+    "prev_id": "300422119810698905F",
+    "next_id": "178222156267322589F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -24564,6 +25707,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178222156267322589F",
+    "prev_id": "178222156267322589",
+    "next_id": "60426047136083327",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que tengas un día próspero, ciudadana %PCName. ¿Te ayudo a buscar a alguien en particular?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24572,8 +25773,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "60426047136083327",
-    "prev_id": "178222156267322589",
-    "next_id": "234316363675726419",
+    "prev_id": "178222156267322589F",
+    "next_id": "60426047136083327F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -24600,6 +25801,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60426047136083327F",
+    "prev_id": "60426047136083327",
+    "next_id": "234316363675726419",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Claro, peregrina. Puedo ayudarte. ¿Buscas a alguien en particular en Ebonheart?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24608,8 +25867,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "234316363675726419",
-    "prev_id": "60426047136083327",
-    "next_id": "583265262727814587",
+    "prev_id": "60426047136083327F",
+    "next_id": "234316363675726419F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -24636,6 +25895,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234316363675726419F",
+    "prev_id": "234316363675726419",
+    "next_id": "583265262727814587",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante, peregrina. Te escucho. ¿Buscas servicios en Ebonheart?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24644,7 +25961,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "583265262727814587",
-    "prev_id": "234316363675726419",
+    "prev_id": "234316363675726419F",
     "next_id": "583265262727814587F",
     "data": {
       "dialogue_type": "Greeting",
@@ -25883,7 +27200,7 @@
     "flags": "",
     "id": "17522170382810917505",
     "prev_id": "12603618377511007F",
-    "next_id": "198429732105851033",
+    "next_id": "17522170382810917505F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -25921,6 +27238,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17522170382810917505F",
+    "prev_id": "17522170382810917505",
+    "next_id": "198429732105851033",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres hacerme un favor, desconocida? Lárgate de Dagon Fel y deja de molestarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -25929,7 +27315,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "198429732105851033",
-    "prev_id": "17522170382810917505",
+    "prev_id": "17522170382810917505F",
     "next_id": "2506425649179015752",
     "data": {
       "dialogue_type": "Greeting",
@@ -26240,7 +27626,7 @@
     "flags": "",
     "id": "6183146403171411479",
     "prev_id": "26255128153215813327",
-    "next_id": "2631672761665831884",
+    "next_id": "6183146403171411479F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -26267,6 +27653,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6183146403171411479F",
+    "prev_id": "6183146403171411479",
+    "next_id": "2631672761665831884",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si buscas algún lugar específico y no lo ves, debes de estar ciega, desconocida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -26275,7 +27719,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2631672761665831884",
-    "prev_id": "6183146403171411479",
+    "prev_id": "6183146403171411479F",
     "next_id": "2631672761665831884F",
     "data": {
       "dialogue_type": "Greeting",
@@ -28295,7 +29739,7 @@
     "flags": "",
     "id": "251151904048165262",
     "prev_id": "15646302862756117954",
-    "next_id": "2980750331129316630",
+    "next_id": "251151904048165262F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -28333,6 +29777,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "251151904048165262F",
+    "prev_id": "251151904048165262",
+    "next_id": "2980750331129316630",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, ciudadana. Soy %name. Esta ciudad es Balmora, sede del Consejo de la Casa Hlaalu. Somos leales ciudadanos del Imperio, y a mucha honra. Bueno, casi todos. Entonces, ¿buscas a alguien en particular? ¿Buscas servicios? ¿Hay algún lugar específico que quieras visitar? ¿Quieres que te hable de mi oficio?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -28341,7 +29854,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2980750331129316630",
-    "prev_id": "251151904048165262",
+    "prev_id": "251151904048165262F",
     "next_id": "3014915226272654529",
     "data": {
       "dialogue_type": "Greeting",
@@ -28878,7 +30391,7 @@
     "flags": "",
     "id": "1072130059386932195",
     "prev_id": "1890674681990429455F",
-    "next_id": "356521491237621120",
+    "next_id": "1072130059386932195F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -28916,6 +30429,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1072130059386932195F",
+    "prev_id": "1072130059386932195",
+    "next_id": "356521491237621120",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, ciudadana. Soy %name. Esta ciudad es Balmora, sede del Consejo de la Casa Hlaalu. Somos leales ciudadanos del Imperio, y a mucha honra. Bueno, casi todos. Entonces, ¿buscas a alguien en particular? ¿Buscas servicios? ¿Hay algún lugar específico que quieras visitar? ¿Quieres que te hable de mi oficio?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -28924,7 +30506,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "356521491237621120",
-    "prev_id": "1072130059386932195",
+    "prev_id": "1072130059386932195F",
     "next_id": "356521491237621120F",
     "data": {
       "dialogue_type": "Greeting",
@@ -29943,7 +31525,7 @@
     "flags": "",
     "id": "27410297221289232376",
     "prev_id": "1884510984979929896",
-    "next_id": "14733238481236826832",
+    "next_id": "27410297221289232376F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -29981,6 +31563,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27410297221289232376F",
+    "prev_id": "27410297221289232376",
+    "next_id": "14733238481236826832",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que quede claro, desconocida. Mientras estés en Balmora, tienes que hacerme un favor: mantenerte bien lejos de mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -29989,7 +31640,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14733238481236826832",
-    "prev_id": "27410297221289232376",
+    "prev_id": "27410297221289232376F",
     "next_id": "2304131803256723287",
     "data": {
       "dialogue_type": "Greeting",
@@ -31360,7 +33011,7 @@
     "flags": "",
     "id": "30644297191635321514",
     "prev_id": "23493260512569413660F",
-    "next_id": "5672269144612160",
+    "next_id": "30644297191635321514F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -31398,6 +33049,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30644297191635321514F",
+    "prev_id": "30644297191635321514",
+    "next_id": "5672269144612160",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me caes bien, desconocida. Mientras estés en Ald'ruhn, no te me acerques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -31406,7 +33126,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5672269144612160",
-    "prev_id": "30644297191635321514",
+    "prev_id": "30644297191635321514F",
     "next_id": "225438945156147632",
     "data": {
       "dialogue_type": "Greeting",

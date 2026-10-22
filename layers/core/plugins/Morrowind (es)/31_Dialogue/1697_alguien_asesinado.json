@@ -336,7 +336,7 @@
     "flags": "",
     "id": "1104444413038726341",
     "prev_id": "3024723747100571902",
-    "next_id": "",
+    "next_id": "1104444413038726341F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -368,6 +368,75 @@
         "index": 1,
         "filter_type": "Function",
         "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal VA_Shashev 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1104444413038726341F",
+    "prev_id": "1104444413038726341",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald-Skar, en Ald'ruhn. Mátalo por mí, vampira, y vuelve con su llave.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "shashev",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {

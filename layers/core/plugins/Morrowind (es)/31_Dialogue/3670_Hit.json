@@ -6695,7 +6695,7 @@
     "flags": "",
     "id": "21957133713204385",
     "prev_id": "242269460963656",
-    "next_id": "2086720512140121692",
+    "next_id": "21957133713204385F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -6733,6 +6733,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21957133713204385F",
+    "prev_id": "21957133713204385",
+    "next_id": "2086720512140121692",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Hit_KF003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40"
@@ -6741,7 +6810,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2086720512140121692",
-    "prev_id": "21957133713204385",
+    "prev_id": "21957133713204385F",
     "next_id": "120321745778263263",
     "data": {
       "dialogue_type": "Voice",
@@ -7320,7 +7389,7 @@
     "flags": "",
     "id": "1818418124142572451",
     "prev_id": "5375202987824056",
-    "next_id": "185827136332615815",
+    "next_id": "1818418124142572451F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -7358,6 +7427,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40; todd - wav is 'Fetcher!'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1818418124142572451F",
+    "prev_id": "1818418124142572451",
+    "next_id": "185827136332615815",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Hit_KM003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - wav is 'Fetcher!'"
@@ -7366,7 +7504,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "185827136332615815",
-    "prev_id": "1818418124142572451",
+    "prev_id": "1818418124142572451F",
     "next_id": "250452696499765957",
     "data": {
       "dialogue_type": "Voice",
@@ -7945,7 +8083,7 @@
     "flags": "",
     "id": "2302014900430613297",
     "prev_id": "2969516749632121341",
-    "next_id": "123863762267212302",
+    "next_id": "2302014900430613297F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -7983,6 +8121,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40; todd - NOT 'Fetcher'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2302014900430613297F",
+    "prev_id": "2302014900430613297",
+    "next_id": "123863762267212302",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\Hit_IF003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - NOT 'Fetcher'"
@@ -7991,7 +8198,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "123863762267212302",
-    "prev_id": "2302014900430613297",
+    "prev_id": "2302014900430613297F",
     "next_id": "27215976195944922",
     "data": {
       "dialogue_type": "Voice",
@@ -9065,7 +9272,7 @@
     "flags": "",
     "id": "2557395332266924542",
     "prev_id": "190141418564237926",
-    "next_id": "2070531320674426103",
+    "next_id": "2557395332266924542F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -9103,6 +9310,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2557395332266924542F",
+    "prev_id": "2557395332266924542",
+    "next_id": "2070531320674426103",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Hit_OM009.mp3",
+    "text": "Recadera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=60"
@@ -9111,7 +9387,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2070531320674426103",
-    "prev_id": "2557395332266924542",
+    "prev_id": "2557395332266924542F",
     "next_id": "27286126722799512038",
     "data": {
       "dialogue_type": "Voice",
@@ -10008,7 +10284,7 @@
     "flags": "",
     "id": "1469926922318909927",
     "prev_id": "217513227692269914",
-    "next_id": "10970200981204317624",
+    "next_id": "1469926922318909927F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -10046,6 +10322,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher!'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1469926922318909927F",
+    "prev_id": "1469926922318909927",
+    "next_id": "10970200981204317624",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Hit_OF003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher!'"
@@ -10054,7 +10399,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10970200981204317624",
-    "prev_id": "1469926922318909927",
+    "prev_id": "1469926922318909927F",
     "next_id": "24706190962153129806",
     "data": {
       "dialogue_type": "Voice",
@@ -12781,7 +13126,7 @@
     "flags": "",
     "id": "535423269352310731",
     "prev_id": "886519037145528264",
-    "next_id": "17330290842396612179",
+    "next_id": "535423269352310731F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -12819,6 +13164,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher!'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "535423269352310731F",
+    "prev_id": "535423269352310731",
+    "next_id": "17330290842396612179",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Hit_HF003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher!'"
@@ -12827,7 +13241,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17330290842396612179",
-    "prev_id": "535423269352310731",
+    "prev_id": "535423269352310731F",
     "next_id": "197751326349379691",
     "data": {
       "dialogue_type": "Voice",
@@ -15491,7 +15905,7 @@
     "flags": "",
     "id": "976980263199715088",
     "prev_id": "1824216204128104535",
-    "next_id": "16192408437015565",
+    "next_id": "976980263199715088F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15529,6 +15943,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "976980263199715088F",
+    "prev_id": "976980263199715088",
+    "next_id": "16192408437015565",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Hit_BM003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher'"
@@ -15537,7 +16020,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16192408437015565",
-    "prev_id": "976980263199715088",
+    "prev_id": "976980263199715088F",
     "next_id": "27261172282299414307",
     "data": {
       "dialogue_type": "Voice",
@@ -17461,7 +17944,7 @@
     "flags": "",
     "id": "3129520123112069811",
     "prev_id": "11262216041395929151",
-    "next_id": "2369416067880228411",
+    "next_id": "3129520123112069811F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17499,6 +17982,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=80;Random>=40; not 'Fetcher.'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3129520123112069811F",
+    "prev_id": "3129520123112069811",
+    "next_id": "2369416067880228411",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Hit_AF003.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=80;Random>=40; not 'Fetcher.'"
@@ -17507,7 +18059,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2369416067880228411",
-    "prev_id": "3129520123112069811",
+    "prev_id": "3129520123112069811F",
     "next_id": "1454194013118126798",
     "data": {
       "dialogue_type": "Voice",

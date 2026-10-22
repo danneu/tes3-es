@@ -48038,7 +48038,7 @@
     "flags": "",
     "id": "19438468140368611",
     "prev_id": "14745209621699217101",
-    "next_id": "2219619382080311467",
+    "next_id": "19438468140368611F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48065,6 +48065,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19438468140368611F",
+    "prev_id": "19438468140368611",
+    "next_id": "2219619382080311467",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Déjame en paz, desconocida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -48073,7 +48131,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2219619382080311467",
-    "prev_id": "19438468140368611",
+    "prev_id": "19438468140368611F",
     "next_id": "1419021388176988992",
     "data": {
       "dialogue_type": "Greeting",
@@ -49109,7 +49167,7 @@
     "flags": "",
     "id": "17360188742258917564",
     "prev_id": "3085289412126311993",
-    "next_id": "311221576619660995",
+    "next_id": "17360188742258917564F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -49136,6 +49194,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MonsterDisease\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17360188742258917564F",
+    "prev_id": "17360188742258917564",
+    "next_id": "311221576619660995",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "din",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, desconocida. ¿Qué? ¿Qué diablos miras? ¡Lárgate de aquí antes de que te arranque la cabeza! Lo único que quiero es pescar algún pez carnicero. ¿Tan malo es? ¿Eh? ¡De nada!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_MonsterDisease",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_MonsterDisease\" 10"
@@ -49144,7 +49260,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "311221576619660995",
-    "prev_id": "17360188742258917564",
+    "prev_id": "17360188742258917564F",
     "next_id": "28563320062702624113",
     "data": {
       "dialogue_type": "Greeting",
@@ -60015,7 +60131,7 @@
     "flags": "",
     "id": "6892997366188976",
     "prev_id": "21299202901721431424",
-    "next_id": "18350244802436521771",
+    "next_id": "6892997366188976F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -60064,6 +60180,86 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6892997366188976F",
+    "prev_id": "6892997366188976",
+    "next_id": "18350244802436521771",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ethys savil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estoy hablando contigo, recadera? No. Estoy hablando con el lagarto asqueroso. Conque largo de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -60072,7 +60268,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18350244802436521771",
-    "prev_id": "6892997366188976",
+    "prev_id": "6892997366188976F",
     "next_id": "135316747931824097",
     "data": {
       "dialogue_type": "Greeting",
@@ -60181,7 +60377,7 @@
     "flags": "",
     "id": "4066320433222611312",
     "prev_id": "18715159651679613961",
-    "next_id": "257234559237286931",
+    "next_id": "4066320433222611312F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -60208,6 +60404,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4066320433222611312F",
+    "prev_id": "4066320433222611312",
+    "next_id": "257234559237286931",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ethys savil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me interesa, recadera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -60216,8 +60470,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "257234559237286931",
-    "prev_id": "4066320433222611312",
-    "next_id": "28438160681278921215",
+    "prev_id": "4066320433222611312F",
+    "next_id": "257234559237286931F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -60233,14 +60487,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Ya te dije que no me interesa, recadero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "257234559237286931F",
+    "prev_id": "257234559237286931",
+    "next_id": "28438160681278921215",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ethys savil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te dije que no me interesa, recadera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "28438160681278921215",
-    "prev_id": "257234559237286931",
+    "prev_id": "257234559237286931F",
     "next_id": "12815140581303027076",
     "data": {
       "dialogue_type": "Greeting",
@@ -60898,7 +61200,7 @@
     "flags": "",
     "id": "1472479171317616771",
     "prev_id": "2884229482104949921",
-    "next_id": "101251713252483903",
+    "next_id": "1472479171317616771F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -60925,6 +61227,64 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1472479171317616771F",
+    "prev_id": "1472479171317616771",
+    "next_id": "101251713252483903",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urven davor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo que tú digas, peregrina. Lo dejamos así. No lo molestaremos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -60933,7 +61293,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "101251713252483903",
-    "prev_id": "1472479171317616771",
+    "prev_id": "1472479171317616771F",
     "next_id": "1130623989155428017",
     "data": {
       "dialogue_type": "Greeting",

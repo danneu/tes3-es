@@ -3667,7 +3667,7 @@
     "flags": "",
     "id": "27338101851888414694",
     "prev_id": "12109247951228018206F",
-    "next_id": "395533641107511079",
+    "next_id": "27338101851888414694F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3694,6 +3694,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";brave, distrusting"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27338101851888414694F",
+    "prev_id": "27338101851888414694",
+    "next_id": "395533641107511079",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM049.mp3",
+    "text": "¿Qué quieres, desconocida? ¿Por qué estás entre los skaal?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";brave, distrusting"
@@ -3702,8 +3760,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "395533641107511079",
-    "prev_id": "27338101851888414694",
-    "next_id": "2508451653046026720",
+    "prev_id": "27338101851888414694F",
+    "next_id": "395533641107511079F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3719,14 +3777,62 @@
     "player_faction": "",
     "sound_path": "vo\\n\\m\\bHlo_NM048.mp3",
     "text": "No hay nada más que decirte, desconocido. Los skaal no te desean ningún mal, pero no se te da la bienvenida aquí.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "395533641107511079F",
+    "prev_id": "395533641107511079",
+    "next_id": "2508451653046026720",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM048.mp3",
+    "text": "No hay nada más que decirte, desconocida. Los skaal no te desean ningún mal, pero no se te da la bienvenida aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2508451653046026720",
-    "prev_id": "395533641107511079",
+    "prev_id": "395533641107511079F",
     "next_id": "2508451653046026720F",
     "data": {
       "dialogue_type": "Voice",
@@ -5657,7 +5763,7 @@
     "flags": "",
     "id": "2974614991009311728",
     "prev_id": "1985516507279882546",
-    "next_id": "8881297679496870",
+    "next_id": "2974614991009311728F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -5684,6 +5790,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";dismissive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2974614991009311728F",
+    "prev_id": "2974614991009311728",
+    "next_id": "8881297679496870",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "hidar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF017.mp3",
+    "text": "Aquí no tienes asuntos que discutir, desconocida. Vete ya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";dismissive"
@@ -5692,7 +5856,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8881297679496870",
-    "prev_id": "2974614991009311728",
+    "prev_id": "2974614991009311728F",
     "next_id": "8881297679496870F",
     "data": {
       "dialogue_type": "Voice",
@@ -5823,7 +5987,7 @@
     "flags": "",
     "id": "893332011791526352",
     "prev_id": "25321185751739114679",
-    "next_id": "1448527773380118322",
+    "next_id": "893332011791526352F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -5850,6 +6014,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";dismissive"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "893332011791526352F",
+    "prev_id": "893332011791526352",
+    "next_id": "1448527773380118322",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "aenar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM061.mp3",
+    "text": "Lárgate, desconocida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";dismissive"
@@ -5858,7 +6080,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1448527773380118322",
-    "prev_id": "893332011791526352",
+    "prev_id": "893332011791526352F",
     "next_id": "1448527773380118322F",
     "data": {
       "dialogue_type": "Voice",

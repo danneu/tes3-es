@@ -57,7 +57,7 @@
     "flags": "",
     "id": "69438808559732229",
     "prev_id": "26623107281961725336",
-    "next_id": "287729144134582816",
+    "next_id": "69438808559732229F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -95,6 +95,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampRich\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "69438808559732229F",
+    "prev_id": "69438808559732229",
+    "next_id": "287729144134582816",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathasa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Debí imaginármelo. Vete de aquí, vampira. Deja en paz a mi familia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampRich\" 40"
@@ -103,8 +172,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "287729144134582816",
-    "prev_id": "69438808559732229",
-    "next_id": "1456843831407910377",
+    "prev_id": "69438808559732229F",
+    "next_id": "287729144134582816F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -142,6 +211,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampRich\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287729144134582816F",
+    "prev_id": "287729144134582816",
+    "next_id": "1456843831407910377",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathasa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Lo harás? Interesante. Te deseo suerte en el intento, oscura. Quizá tus palabras logren lo que las mías no lograron. Encontrarás a mi hijo aquí, en la casa, a unas cuantas habitaciones de distancia. Si no le demuestras que los vampiros no son tan fuertes como él cree, temo por su vida. Busca la forma de demostrárselo, vampira.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampRich\" 30"
@@ -150,8 +288,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1456843831407910377",
-    "prev_id": "287729144134582816",
-    "next_id": "",
+    "prev_id": "287729144134582816F",
+    "next_id": "1456843831407910377F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -172,6 +310,64 @@
         "index": 0,
         "filter_type": "Function",
         "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampRich\" 20\r\nChoice \"Intentaré convencer a tu hijo.\" 1 \"No es asunto mío.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1456843831407910377F",
+    "prev_id": "1456843831407910377",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathasa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Supuse que habías oído las habladurías del pueblo. Bueno, ya no pasa nada por contártelo. Quiere unirse a ti en tu existencia de no-muerto. Cree que así tendrá el poder y el respeto que le corresponden. Qué chico tan insensato. Quizá puedas colaborar conmigo, vampira. Demuéstrale a mi hijo que los de tu especie no son todopoderosos. Convéncelo de que tienes debilidades. Tengo tesoros que hasta uno de los tuyos codiciaría.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {

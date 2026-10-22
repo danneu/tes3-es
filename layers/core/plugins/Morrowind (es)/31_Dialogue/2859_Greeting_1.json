@@ -3890,7 +3890,7 @@
     "flags": "",
     "id": "23783273332125922512",
     "prev_id": "180112992640797487",
-    "next_id": "28628277191475320214",
+    "next_id": "23783273332125922512F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3906,14 +3906,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Acabas de cometer un gran error, peregrino.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23783273332125922512F",
+    "prev_id": "23783273332125922512",
+    "next_id": "28628277191475320214",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Boss Crito",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Acabas de cometer un gran error, peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Goodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "28628277191475320214",
-    "prev_id": "23783273332125922512",
+    "prev_id": "23783273332125922512F",
     "next_id": "28628277191475320214F",
     "data": {
       "dialogue_type": "Greeting",

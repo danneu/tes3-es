@@ -548,7 +548,7 @@
     "flags": "",
     "id": "5203324011619413226",
     "prev_id": "23081155911142610798",
-    "next_id": "10273287721804217254",
+    "next_id": "5203324011619413226F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -586,6 +586,75 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5203324011619413226F",
+    "prev_id": "5203324011619413226",
+    "next_id": "10273287721804217254",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Allá tú. Recadera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Morale",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10\r\nGoodbye"
@@ -594,7 +663,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10273287721804217254",
-    "prev_id": "5203324011619413226",
+    "prev_id": "5203324011619413226F",
     "next_id": "251817598375711345",
     "data": {
       "dialogue_type": "Topic",

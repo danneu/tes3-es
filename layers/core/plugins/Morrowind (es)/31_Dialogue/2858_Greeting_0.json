@@ -985,7 +985,7 @@
     "flags": "",
     "id": "12105171323147159",
     "prev_id": "21776189282283124423",
-    "next_id": "1556426861203214287",
+    "next_id": "12105171323147159F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1028,6 +1028,86 @@
         "index": 2,
         "filter_type": "Function",
         "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12105171323147159F",
+    "prev_id": "12105171323147159",
+    "next_id": "1556426861203214287",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has cometido un crimen, vampira. Si no fueras una abominación, tal vez te dejaría vivir. ¡Prepárate para morir!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Alarmed",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCHasCrimeGold",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {

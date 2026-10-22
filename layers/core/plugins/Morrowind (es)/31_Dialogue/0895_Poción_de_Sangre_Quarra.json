@@ -68,7 +68,7 @@
     "flags": "",
     "id": "552232711132246371",
     "prev_id": "6770277233235420412",
-    "next_id": "5155151192949414183",
+    "next_id": "552232711132246371F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -128,6 +128,98 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal VA_VampBlood2 100\r\nPlayer->RemoveItem \"p_quarrablood_UNIQUE\" 1\r\nAddItem \"p_quarrablood_UNIQUE\" 1\r\nPlayer->AddItem \"dwe_jinksword_curse_Unique\" 1",
+    "_note": "\"encantación\" is the term this translation uses for the act of enchanting; nonstandard but consistent across the plugins. Leave as is."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "552232711132246371F",
+    "prev_id": "552232711132246371",
+    "next_id": "5155151192949414183",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya tienes la Sangre, vampira? Una coincidencia interesante. La maestra Dratha se alegrará de tenerla en su poder. Como gratificación por tu esfuerzo, tengo algo que a los de tu especie les puede servir. En un experimento de encantamiento creé esta espada evasiva. Es resistente y afilada, pero el encantamiento no salió como estaba previsto. Aun así, creo que alguien de tu calaña le sacará provecho, porque pareces tener una resistencia natural al hechizo en cuestión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_Rimintil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_quarrablood_UNIQUE",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_VampBlood2",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal VA_VampBlood2 100\r\nPlayer->RemoveItem \"p_quarrablood_UNIQUE\" 1\r\nAddItem \"p_quarrablood_UNIQUE\" 1\r\nPlayer->AddItem \"dwe_jinksword_curse_Unique\" 1",
@@ -137,8 +229,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5155151192949414183",
-    "prev_id": "552232711132246371",
-    "next_id": "10824318302476431338",
+    "prev_id": "552232711132246371F",
+    "next_id": "5155151192949414183F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -209,6 +301,109 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal VA_VampBlood2 100\r\nPlayer->RemoveItem \"p_quarrablood_UNIQUE\" 1\r\nAddItem \"p_quarrablood_UNIQUE\" 1\r\nPlayer->AddItem \"dwe_jinksword_curse_Unique\" 1",
+    "_note": "\"encantación\" is the term this translation uses for the act of enchanting; nonstandard but consistent across the plugins. Leave as is."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5155151192949414183F",
+    "prev_id": "5155151192949414183",
+    "next_id": "10824318302476431338",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes la Sangre. Bien hecho, vampira. Después de todo, quizás a los de tu especie sí se les pueda adiestrar. Como gratificación por tu esfuerzo, tengo algo que a los de tu clase les puede servir. En un experimento de encantamiento creé esta espada evasiva. Es resistente y afilada, pero el encantamiento no salió como estaba previsto. Aun así, creo que alguien de tu calaña le sacará provecho, porque pareces tener una resistencia natural al hechizo en cuestión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_Rimintil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_quarrablood_UNIQUE",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampBlood2",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "VA_VampBlood2",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal VA_VampBlood2 100\r\nPlayer->RemoveItem \"p_quarrablood_UNIQUE\" 1\r\nAddItem \"p_quarrablood_UNIQUE\" 1\r\nPlayer->AddItem \"dwe_jinksword_curse_Unique\" 1",
@@ -218,8 +413,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10824318302476431338",
-    "prev_id": "5155151192949414183",
-    "next_id": "118625034156105492",
+    "prev_id": "5155151192949414183F",
+    "next_id": "10824318302476431338F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -279,6 +474,97 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal VA_VampBlood2 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10824318302476431338F",
+    "prev_id": "10824318302476431338",
+    "next_id": "118625034156105492",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La maestra Dratha cree que estudiar la Sangre de los Ancianos Quarra permitiría comprender mejor las capacidades de los de tu especie. Para ella es importante conseguirla. Si su información es correcta, la poción estará cerca de Volrina Quarra, en el cubil de su clan en Druscashti. Si no, solo los de tu especie podrían saber dónde está ahora. Tráemela, vampira.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampBlood2",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "p_quarrablood_UNIQUE",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_VampBlood",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal VA_VampBlood2 15"
@@ -287,8 +573,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "118625034156105492",
-    "prev_id": "10824318302476431338",
-    "next_id": "1675511975201230755",
+    "prev_id": "10824318302476431338F",
+    "next_id": "118625034156105492F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -337,6 +623,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal VA_VampBlood2 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "118625034156105492F",
+    "prev_id": "118625034156105492",
+    "next_id": "1675511975201230755",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La maestra Dratha cree que estudiar la Sangre de los Ancianos Quarra permitiría comprender mejor las capacidades de los de tu especie. Para ella es importante conseguirla. Si su información es correcta, la poción estará cerca de Volrina Quarra, en el cubil de su clan en Druscashti. Si no, solo los de tu especie podrían saber dónde está ahora. Tráemela, vampira.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampBlood2",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "p_quarrablood_UNIQUE",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal VA_VampBlood2 10"
@@ -345,7 +711,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1675511975201230755",
-    "prev_id": "118625034156105492",
+    "prev_id": "118625034156105492F",
     "next_id": "16806197471213730780",
     "data": {
       "dialogue_type": "Topic",

@@ -16569,7 +16569,7 @@
     "flags": "",
     "id": "510835113482771",
     "prev_id": "27099147812040728032F",
-    "next_id": "24638205231777111247",
+    "next_id": "510835113482771F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -16596,6 +16596,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "510835113482771F",
+    "prev_id": "510835113482771",
+    "next_id": "24638205231777111247",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo nada más que decirte, desconocida. Los skaal no desean hacerte daño, pero dinos de una vez cuáles son tus asuntos aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -16604,8 +16662,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24638205231777111247",
-    "prev_id": "510835113482771",
-    "next_id": "767027404416328652",
+    "prev_id": "510835113482771F",
+    "next_id": "24638205231777111247F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -16632,6 +16690,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24638205231777111247F",
+    "prev_id": "24638205231777111247",
+    "next_id": "767027404416328652",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, desconocida? Los skaal no desean hacerte daño, pero tendrás que comportarte mientras estés entre nuestros muros. No haremos excepciones. Ahora, ¿qué es eso que he oído de un ataque al fuerte imperial?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -16640,8 +16756,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "767027404416328652",
-    "prev_id": "24638205231777111247",
-    "next_id": "5994255621904029621",
+    "prev_id": "24638205231777111247F",
+    "next_id": "767027404416328652F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -16668,6 +16784,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "767027404416328652F",
+    "prev_id": "767027404416328652",
+    "next_id": "5994255621904029621",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, desconocida? Los skaal no desean hacerte daño, pero tendrás que comportarte mientras estés entre nuestros muros. No haremos excepciones. Ahora, ¿qué es eso que he oído de un ataque al fuerte imperial?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -16676,7 +16850,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5994255621904029621",
-    "prev_id": "767027404416328652",
+    "prev_id": "767027404416328652F",
     "next_id": "391814678251102377",
     "data": {
       "dialogue_type": "Greeting",
@@ -16984,7 +17158,7 @@
     "flags": "",
     "id": "39301263895486482",
     "prev_id": "12012240222806132420",
-    "next_id": "21678316462971316946",
+    "next_id": "39301263895486482F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -17033,6 +17207,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "39301263895486482F",
+    "prev_id": "39301263895486482",
+    "next_id": "21678316462971316946",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este skaal no tiene nada que decirte, desconocida. Habla con Corazón-Colmillo si crees que tienes asuntos aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "tharsten heart-fang",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -17041,7 +17295,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21678316462971316946",
-    "prev_id": "39301263895486482",
+    "prev_id": "39301263895486482F",
     "next_id": "256771030330877297",
     "data": {
       "dialogue_type": "Greeting",
@@ -23074,7 +23328,7 @@
     "flags": "",
     "id": "278121828774013129",
     "prev_id": "27590292522726120584",
-    "next_id": "1240378292978419696",
+    "next_id": "278121828774013129F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -23101,6 +23355,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278121828774013129F",
+    "prev_id": "278121828774013129",
+    "next_id": "1240378292978419696",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hidar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí no tienes asuntos que discutir, desconocida. Vete ya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -23109,7 +23421,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1240378292978419696",
-    "prev_id": "278121828774013129",
+    "prev_id": "278121828774013129F",
     "next_id": "1240378292978419696F",
     "data": {
       "dialogue_type": "Greeting",
@@ -23240,7 +23552,7 @@
     "flags": "",
     "id": "3824301342951321345",
     "prev_id": "2200799951842721480",
-    "next_id": "11876604158162326",
+    "next_id": "3824301342951321345F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -23267,6 +23579,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3824301342951321345F",
+    "prev_id": "3824301342951321345",
+    "next_id": "11876604158162326",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aenar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lárgate, desconocida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -23275,7 +23645,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11876604158162326",
-    "prev_id": "3824301342951321345",
+    "prev_id": "3824301342951321345F",
     "next_id": "11876604158162326F",
     "data": {
       "dialogue_type": "Greeting",

@@ -187,7 +187,7 @@
     "flags": "",
     "id": "1230317812860918762",
     "prev_id": "1200857251798013404",
-    "next_id": "5596160032549621512",
+    "next_id": "1230317812860918762F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -214,6 +214,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 50\r\nModDisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1230317812860918762F",
+    "prev_id": "1230317812860918762",
+    "next_id": "5596160032549621512",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bah... ¡No necesito tu ayuda! ¡Lárgate de mi vista, recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_FakeSlave\" 50\r\nModDisposition -20\r\nGoodbye"
@@ -222,7 +280,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5596160032549621512",
-    "prev_id": "1230317812860918762",
+    "prev_id": "1230317812860918762F",
     "next_id": "310921095314676837",
     "data": {
       "dialogue_type": "Topic",

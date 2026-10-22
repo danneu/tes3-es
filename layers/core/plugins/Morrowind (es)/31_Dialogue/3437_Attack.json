@@ -4962,7 +4962,7 @@
     "flags": "",
     "id": "24866207512506114796",
     "prev_id": "255728734234767264",
-    "next_id": "17102235191246627970",
+    "next_id": "24866207512506114796F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4989,6 +4989,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=2;[breton]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24866207512506114796F",
+    "prev_id": "24866207512506114796",
+    "next_id": "17102235191246627970",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Atk_AM008.mp3",
+    "text": "¡Tu corazón es mío, bretona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=2;[breton]"
@@ -4997,7 +5055,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17102235191246627970",
-    "prev_id": "24866207512506114796",
+    "prev_id": "24866207512506114796F",
     "next_id": "17102235191246627970F",
     "data": {
       "dialogue_type": "Voice",
@@ -5128,7 +5186,7 @@
     "flags": "",
     "id": "22123350968923457",
     "prev_id": "6810238182239114685",
-    "next_id": "28772710488932600",
+    "next_id": "22123350968923457F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -5155,6 +5213,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=5[Imperial]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22123350968923457F",
+    "prev_id": "22123350968923457",
+    "next_id": "28772710488932600",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Atk_AM005.mp3",
+    "text": "¡Eres débil, cyrodílica!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=5[Imperial]"
@@ -5163,7 +5279,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28772710488932600",
-    "prev_id": "22123350968923457",
+    "prev_id": "22123350968923457F",
     "next_id": "24269295112880914218",
     "data": {
       "dialogue_type": "Voice",
@@ -5294,7 +5410,7 @@
     "flags": "",
     "id": "17319245691500610508",
     "prev_id": "24269295112880914218F",
-    "next_id": "2606327083158041267",
+    "next_id": "17319245691500610508F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -5321,6 +5437,64 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=8[Orc]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17319245691500610508F",
+    "prev_id": "17319245691500610508",
+    "next_id": "2606327083158041267",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Atk_AM002.mp3",
+    "text": "[¡Jaaggghh!] ¡Tu vida acaba aquí, orca!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=8[Orc]"
@@ -5329,8 +5503,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2606327083158041267",
-    "prev_id": "17319245691500610508",
-    "next_id": "148912046206727404",
+    "prev_id": "17319245691500610508F",
+    "next_id": "2606327083158041267F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -5357,6 +5531,64 @@
           "type": "Integer",
           "data": 9
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2606327083158041267F",
+    "prev_id": "2606327083158041267",
+    "next_id": "148912046206727404",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Atk_AM001.mp3",
+    "text": "¡Sufre, guardia roja!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -5365,7 +5597,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "148912046206727404",
-    "prev_id": "2606327083158041267",
+    "prev_id": "2606327083158041267F",
     "next_id": "658425605946227634",
     "data": {
       "dialogue_type": "Voice",
@@ -6284,7 +6516,7 @@
     "flags": "",
     "id": "2911184013104517626",
     "prev_id": "2215318927221919879",
-    "next_id": "598206531466011565",
+    "next_id": "2911184013104517626F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -6311,6 +6543,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1;[argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2911184013104517626F",
+    "prev_id": "2911184013104517626",
+    "next_id": "598206531466011565",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Atk_KF009.mp3",
+    "text": "Me daré un buen festín contigo, argoniana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1;[argonian]"
@@ -6319,7 +6609,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "598206531466011565",
-    "prev_id": "2911184013104517626",
+    "prev_id": "2911184013104517626F",
     "next_id": "1652212212131644362",
     "data": {
       "dialogue_type": "Voice",
@@ -6594,7 +6884,7 @@
     "flags": "",
     "id": "173002513078813616",
     "prev_id": "3056327713374422659",
-    "next_id": "724229852578528785",
+    "next_id": "173002513078813616F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -6621,6 +6911,64 @@
           "type": "Integer",
           "data": 9
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173002513078813616F",
+    "prev_id": "173002513078813616",
+    "next_id": "724229852578528785",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Atk_KF002.mp3",
+    "text": "Morirás como una rata, guardia roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -6629,7 +6977,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "724229852578528785",
-    "prev_id": "173002513078813616",
+    "prev_id": "173002513078813616F",
     "next_id": "283784680254259949",
     "data": {
       "dialogue_type": "Voice",
@@ -6834,7 +7182,7 @@
     "flags": "",
     "id": "20362222589916173",
     "prev_id": "127631023252020736",
-    "next_id": "24465815217425357",
+    "next_id": "20362222589916173F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -6861,6 +7209,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1;[argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20362222589916173F",
+    "prev_id": "20362222589916173",
+    "next_id": "24465815217425357",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Atk_KM009.mp3",
+    "text": "Me daré un buen festín contigo, argoniana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1;[argonian]"
@@ -6869,7 +7275,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24465815217425357",
-    "prev_id": "20362222589916173",
+    "prev_id": "20362222589916173F",
     "next_id": "32026179321221410113",
     "data": {
       "dialogue_type": "Voice",
@@ -7144,7 +7550,7 @@
     "flags": "",
     "id": "105952022463032649",
     "prev_id": "2886618811800323141",
-    "next_id": "1343196682454910471",
+    "next_id": "105952022463032649F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -7171,6 +7577,64 @@
           "type": "Integer",
           "data": 9
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "105952022463032649F",
+    "prev_id": "105952022463032649",
+    "next_id": "1343196682454910471",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Atk_KM002.mp3",
+    "text": "Morirás como una rata, guardia roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -7179,7 +7643,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1343196682454910471",
-    "prev_id": "105952022463032649",
+    "prev_id": "105952022463032649F",
     "next_id": "2071925182315413534",
     "data": {
       "dialogue_type": "Voice",
@@ -12251,7 +12715,7 @@
     "flags": "",
     "id": "690418752213022257",
     "prev_id": "125846976311324062",
-    "next_id": "2821208582567929522",
+    "next_id": "690418752213022257F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -12278,6 +12742,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "690418752213022257F",
+    "prev_id": "690418752213022257",
+    "next_id": "2821208582567929522",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Atk_HF004.mp3",
+    "text": "¡Suplica piedad, nórdica!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -12286,7 +12808,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2821208582567929522",
-    "prev_id": "690418752213022257",
+    "prev_id": "690418752213022257F",
     "next_id": "1066128669186263340",
     "data": {
       "dialogue_type": "Voice",
@@ -12323,7 +12845,7 @@
     "flags": "",
     "id": "1066128669186263340",
     "prev_id": "2821208582567929522",
-    "next_id": "1705913055880518129",
+    "next_id": "1066128669186263340F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -12350,6 +12872,64 @@
           "type": "Integer",
           "data": 9
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1066128669186263340F",
+    "prev_id": "1066128669186263340",
+    "next_id": "1705913055880518129",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Atk_HF002.mp3",
+    "text": "¡Tu momento se ha acabado, guardia roja!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -12358,8 +12938,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1705913055880518129",
-    "prev_id": "1066128669186263340",
-    "next_id": "140697454220725626",
+    "prev_id": "1066128669186263340F",
+    "next_id": "1705913055880518129F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -12386,6 +12966,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1705913055880518129F",
+    "prev_id": "1705913055880518129",
+    "next_id": "140697454220725626",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Atk_HF001.mp3",
+    "text": "¡Este será tu fin, bretona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -12394,7 +13032,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "140697454220725626",
-    "prev_id": "1705913055880518129",
+    "prev_id": "1705913055880518129F",
     "next_id": "121751161553541",
     "data": {
       "dialogue_type": "Voice",
@@ -12942,7 +13580,7 @@
     "flags": "",
     "id": "1888220718252088814",
     "prev_id": "31229107821559032208",
-    "next_id": "28709294402365525299",
+    "next_id": "1888220718252088814F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -12969,6 +13607,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1888220718252088814F",
+    "prev_id": "1888220718252088814",
+    "next_id": "28709294402365525299",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Atk_DF003.mp3",
+    "text": "Muere, recadera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -12977,7 +13673,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28709294402365525299",
-    "prev_id": "1888220718252088814",
+    "prev_id": "1888220718252088814F",
     "next_id": "28709294402365525299F",
     "data": {
       "dialogue_type": "Voice",
@@ -13738,7 +14434,7 @@
     "flags": "",
     "id": "14054180582060016307",
     "prev_id": "1282210422208319210F",
-    "next_id": "12466221741427226783",
+    "next_id": "14054180582060016307F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13754,14 +14450,62 @@
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Atk_DM003.mp3",
     "text": "Muere, recadero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=8[Orc]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14054180582060016307F",
+    "prev_id": "14054180582060016307",
+    "next_id": "12466221741427226783",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Atk_DM003.mp3",
+    "text": "Muere, recadera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";PCRace=8[Orc]"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "12466221741427226783",
-    "prev_id": "14054180582060016307",
+    "prev_id": "14054180582060016307F",
     "next_id": "13727213652171911064",
     "data": {
       "dialogue_type": "Voice",
@@ -15236,7 +15980,7 @@
     "flags": "",
     "id": "62652024743128147",
     "prev_id": "41952429629181328",
-    "next_id": "1198056851330829621",
+    "next_id": "62652024743128147F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15263,6 +16007,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62652024743128147F",
+    "prev_id": "62652024743128147",
+    "next_id": "1198056851330829621",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Atk_WM002.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -15271,7 +16073,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1198056851330829621",
-    "prev_id": "62652024743128147",
+    "prev_id": "62652024743128147F",
     "next_id": "2427426644198018943",
     "data": {
       "dialogue_type": "Voice",
@@ -15692,7 +16494,7 @@
     "flags": "",
     "id": "1002343791074431478",
     "prev_id": "294697381556619159",
-    "next_id": "2642991611824224206",
+    "next_id": "1002343791074431478F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15719,6 +16521,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1002343791074431478F",
+    "prev_id": "1002343791074431478",
+    "next_id": "2642991611824224206",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Atk_WF002.mp3",
+    "text": "¡Recadera!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=9[Redguard]"
@@ -15727,7 +16587,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2642991611824224206",
-    "prev_id": "1002343791074431478",
+    "prev_id": "1002343791074431478F",
     "next_id": "357071801390717912",
     "data": {
       "dialogue_type": "Voice",
@@ -15968,7 +16828,7 @@
     "flags": "",
     "id": "30681180731084230299",
     "prev_id": "228463062565661554",
-    "next_id": "2039428431265924230",
+    "next_id": "30681180731084230299F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15995,6 +16855,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=2;[breton]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30681180731084230299F",
+    "prev_id": "30681180731084230299",
+    "next_id": "2039428431265924230",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Atk_AF008.mp3",
+    "text": "¡Muere, bretona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=2;[breton]"
@@ -16003,7 +16921,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2039428431265924230",
-    "prev_id": "30681180731084230299",
+    "prev_id": "30681180731084230299F",
     "next_id": "264211940352377704",
     "data": {
       "dialogue_type": "Voice",
@@ -16148,7 +17066,7 @@
     "flags": "",
     "id": "10976151492879715262",
     "prev_id": "1047425638199622415",
-    "next_id": "22273283701254925471",
+    "next_id": "10976151492879715262F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -16175,6 +17093,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10976151492879715262F",
+    "prev_id": "10976151492879715262",
+    "next_id": "22273283701254925471",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Atk_AF003.mp3",
+    "text": "¡Muere rápido, nórdica!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -16183,7 +17159,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22273283701254925471",
-    "prev_id": "10976151492879715262",
+    "prev_id": "10976151492879715262F",
     "next_id": "182035366195415666",
     "data": {
       "dialogue_type": "Voice",
@@ -16220,7 +17196,7 @@
     "flags": "",
     "id": "182035366195415666",
     "prev_id": "22273283701254925471",
-    "next_id": "",
+    "next_id": "182035366195415666F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -16246,6 +17222,64 @@
         "value": {
           "type": "Integer",
           "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182035366195415666F",
+    "prev_id": "182035366195415666",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Atk_AF001.mp3",
+    "text": "¡Sangra, guardia roja!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],
