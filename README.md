@@ -130,8 +130,11 @@ the rules for agents and commits.
 
 `tools/layout.py` owns every path; `python3 -m tools.layout --help` lists
 what it answers. The `NN_` and `SSSS_` prefixes keep record order: do not
-rename the files. A record key starting with `_` (usually `"_note"`) is a
-translator's note that `just build` strips.
+rename the files. A record key starting with `_` is editor-only and
+`just build` strips it. `"_note"` says why a record reads as it does where
+the English and the rules do not show it; `"_note_pin"` beside it pins the
+note to the text of the lines that show it, and `just notes` fails a stale
+one (TOOL-0450). Re-read a stale note, then `just note pin` or `drop` it.
 
 ### Setup
 
@@ -173,7 +176,7 @@ argument, or `--layer <id>` where it passes arguments on; the default is
 
     just find "text seen in game"   # find the record
     just en <type> <id>             # its English and Spanish
-    just ctx <type> <id>            # all its context (tools/edit/ctx.py)
+    just ctx <type> <id>            # all its context, note and term reasons included
     just term <form>                # settled terminology
     just build [layer]              # plugins and assets -> out/<layer>/
     just release [layer]            # the player folder and zip

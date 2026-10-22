@@ -68,7 +68,8 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   the model's `protect` wording predates TOOL-0325. README.md describes
   the loop.
 - Before translating or reviewing a record whose context is not obvious, run
-  `just ctx <type> <id>`. It prints the English and Spanish, the speaker,
+  `just ctx <type> <id>`. It prints the English and Spanish, the record's
+  note and the reasons of the terms its English matches, the speaker,
   topic, decoded filters, the journal of any quest they name, the
   neighbouring lines, the identical-English twins, the cell names to keep
   verbatim, and, for a Topic, Greeting or Persuasion line, its declared
@@ -95,7 +96,7 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   commit.
 - Update `STATUS.md` in the same commit as the work: run log row, queue,
   deferred items. Subagents may edit it; they never edit ROADMAP.md,
-  DECISIONS.md, GUIDELINES.md, README.md or justfile.
+  DECISIONS.md or GUIDELINES.md, which hold the owner's decisions.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
 - Before a commit, `just check` passes (the set is

@@ -5176,3 +5176,22 @@ Rejected: a plan with no Commit progress counted as open (nothing in it
 shows pending work); counting the heading in an entry's words (it is the
 entry's name and supersedes list); folder roots such as `docs/evidence/`
 as cites of everything under them.
+
+## TOOL-0450. Record notes are pinned and gated (2026-10-22, extends DEC-0447)
+
+Rule: a `_note` sits on its chain's original line, in the first plugin
+holding it (`tools/tree/notes.py`), beside a `_note_pin`: the hash of the
+English and Spanish text and script literals of every line that shows
+the note. `just notes` fails a stale, missing or orphan pin, a note on a
+copy, one over 300 characters, and one repeating a keep row's reason
+(equal once folded, or a difflib ratio of 0.85). `just ctx` and
+batch-extract show the note and the matched terms' reasons; a batch
+item's `rationale` writes the note, and apply refuses a changed noted
+line that returns none.
+
+Why: an unpinned note goes stale unseen, and a reason no tool shows
+reaches nobody (plan/261022-1259/D6, D7).
+
+Rejected: keying the pin on plugin, type and id (INFO ids repeat across
+topics); re-pinning on apply without a rationale (it certifies a stale
+note); a substring keep repeat (it flags added evidence).

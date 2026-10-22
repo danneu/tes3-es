@@ -17,7 +17,13 @@ have nothing to say are left out.
                          gets one section per topic, headed by it
     en:/es:              each text field, English and current Spanish
     copies:              per-file text, only when the plugin copies disagree
-    speaker:             DialogueInfo: speaker id, race, class, faction,
+    note:                the record's `_note`, or for a copy of a line (a
+                         female twin, a speaker-sex copy) its owner's
+                         (tools/tree/notes.py)
+    terms:               each term whose matching accepts the English, with
+                         its rationale and rejected forms
+                         (tools/terms/glossary.py#term_reasons)
+    speaker:            DialogueInfo: speaker id, race, class, faction,
                          cell, sex and rank, as far as they are set
     topic:               the Dialogue record the entry lives under, and its
                          dialogue_type
@@ -70,6 +76,7 @@ from typing import Any, NamedTuple, Protocol, TypedDict
 
 from tools.tree import align  # noqa: E402
 from tools.tree import markers
+from tools.tree import notes
 from tools.tree import protect  # noqa: E402
 from tools.tree.aligned import parse_aligned  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
@@ -426,6 +433,7 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     args.aligned = args.aligned or str(layout.aligned(layer))
     args.map = args.map or linkmap.default_map(layer)
+    args.layer = layer
 
     if len(args.what) == 1:
         want_type, want_id = None, args.what[0]
@@ -499,6 +507,13 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
             for path, text2 in others.items():
                 print(f"    {short(path)}: {text2}")
 
+    shown = notes.notes_shown([(rec, copies[0][0], topic)], args.aligned)[0]
+    if shown is not None:
+        owner, note = shown
+        print("note:" if owner.lower() == rid.lower() else f"note (of {owner}, whose copy this is):")
+        print(f"  {note}")
+    show_terms(aligned, args.layer)
+
     if dialogue:
         matches = aligned.get("text", [])
         for english in dict.fromkeys(row[3] for row in matches) or [""]:
@@ -527,6 +542,29 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
         for name, kind in found:
             print(f"  {kind:5s} {name}")
     print()
+
+
+def term_reasons(aligned: dict[str, list[ContextRow]], layer: str) -> list[dict[str, Any]]:
+    """The reasons of every term the record's English matches, each term
+    once (tools/terms/glossary.py#term_reasons)."""
+    from tools.terms import glossary  # the term store loads only for a record with English
+    found: dict[str, dict[str, Any]] = {}
+    for field, rows in aligned.items():
+        for row in rows:
+            for term in glossary.term_reasons(row[3], field, row[8] or layer):
+                found.setdefault(term["id"], term)
+    return list(found.values())
+
+
+def show_terms(aligned: dict[str, list[ContextRow]], layer: str) -> None:
+    found = term_reasons(aligned, layer)
+    if not found:
+        return
+    print("terms:")
+    for term in found:
+        print(f"  {term['id']} -> {term['preferred']}: {term['rationale']}")
+        for item in term["rejected"]:
+            print(f"    rejected {item['form']}: {item['reason']}")
 
 
 class Neighbour(TypedDict):

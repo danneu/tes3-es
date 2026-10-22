@@ -234,7 +234,7 @@ history in tokens.
   tokens and so wait for them (D2, D3, D14, I1, I4, PO2).
 - [x] C3. Size ratchet (D12) and the orphan check for evidence, briefs and
   plans (I5). `doc_paths`' log exemption stays (AR5).
-- [ ] C4. Audit of the existing notes (D15), then note pins and gate, the
+- [x] C4. Audit of the existing notes (D15), then note pins and gate, the
   batch `rationale` field, and term rationale and notes in `just ctx`,
   `batch-extract`, `batch-apply` and the workflow verifier (D6, D7, I2,
   I3, PO3).

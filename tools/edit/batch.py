@@ -69,6 +69,12 @@ Usage:
         it nothing the item lacks. --no-context leaves it out. `apply` never
         reads it (TOOL-0327).
 
+        "record_note" ({"owner", "note"}) is the note the record shows, its
+        own or, for a copy of a line, its owner's (tools/tree/notes.py);
+        "term_reasons" lists each term whose matching accepts "en", with its
+        rationale and rejected forms (tools/terms/glossary.py#term_reasons).
+        Both are read-only context, present only when not empty.
+
         "meta" carries what a
         translator needs to judge register: for DialogueInfo the speaker,
         race, class, faction and cell, the Dialogue topic the entry lives
@@ -112,7 +118,14 @@ Usage:
              [--skip <ids.txt>]... [--allow-protected <id>]... [--from-finish]
 
         <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
-        "links_new"?, "unprotect"?, "player_sex"?}.
+        "rationale"?, "links_new"?, "unprotect"?, "player_sex"?}.
+
+        "note" is the run's control channel ("keeps", "unsplit:") and is
+        never written to a record. "rationale" is the record's durable
+        note: apply writes it as the `_note` of the line's owner, pinned to
+        the text the batch leaves, and "" drops the note
+        (`note_changes`). An item that changes a line whose note stands and
+        returns no rationale is refused, even with --force.
 
         "player_sex" is a batch verifier's verdict on a spoken line
         (.claude/workflows/translate-batches.js). Only `just run finish`
@@ -204,6 +217,8 @@ from tools.tree.aligned import read_aligned as aligned_rows  # noqa: E402
 from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
 from tools.checks import player_sex  # noqa: E402
+from tools.terms import glossary  # noqa: E402
+from tools.tree import notes  # noqa: E402
 
 # The placeholder tokens and book tags are the `typography` gate's
 # (tools/checks/typography.py#TOKEN, #MARKUP), so the apply and the commit
@@ -660,6 +675,7 @@ def extract(args: argparse.Namespace) -> int:
     scripts: dict[str, str] | None = None
 
     out, missing = [], []
+    noted: list[tuple[dict[str, Any], dict[str, Any], str, str | None]] = []
     for key, recs in found.items():
         rtype, rid, key_topic = key
         loc = f"{rtype}:{rid}".lower()
@@ -740,6 +756,12 @@ def extract(args: argparse.Namespace) -> int:
                     manifest = linkmap.Manifest(read_manifest(args.map))
                 item["links"] = linkmap.links_object(spoken.rows(
                     manifest, str(rec.get("id", rid)), str(topics[key][0] or "")))
+            # Filled below, with one read of the aligned table for the batch.
+            noted.append((item, rec, paths[key][shown], topics[key][0]))
+            if en and not is_script(rtype, field):
+                reasons = glossary.term_reasons(en, field, "core")
+                if reasons:
+                    item["term_reasons"] = reasons
             if unprotect:
                 item["unprotect"] = unprotect
             if pair is not None:
@@ -755,6 +777,11 @@ def extract(args: argparse.Namespace) -> int:
                     ctx_rows[0], args.aligned, ctx_rows[1],
                     paths[key][shown]))
             out.append(item)
+
+    for (item, *_rest), shown_note in zip(noted, notes.notes_shown(
+            [(rec, path, topic) for _item, rec, path, topic in noted], args.aligned)):
+        if shown_note is not None:
+            item["record_note"] = {"owner": shown_note[0], "note": shown_note[1]}
 
     for key in set(by_record) - {k[:2] for k in found}:
         missing.append(f"{key[0]}:{key[1]} (no record in src)")
@@ -1051,6 +1078,100 @@ def twin_article_fails(item: Mapping[str, Any], index: Mapping[Any, Any],
             for found in player_sex.article_agreement(male, str(item.get("es_new") or ""))]
 
 
+RATIONALE = "rationale"
+# (path, the owner's position in that file) -> (the note to write, "" to drop
+# it; the owner's "Type:id")
+NoteWrites: TypeAlias = dict[tuple[str, int], tuple[str, str]]
+
+
+def note_changes(targets: Sequence[tuple[Mapping[str, Any], tuple[str, str, str],
+                                         list[tuple[str, Any]], bool]],
+                 aligned: str, dumps: Sequence[str] = (),
+                 dirs: Sequence[str] = ()
+                 ) -> tuple[list[tuple[str, str]], NoteWrites, "NoteState"]:
+    """(failures, the notes to write, what `write_notes` reuses) for a
+    batch's record notes.
+
+    `targets` holds each item that passed the identity checks: the item, its
+    record's key, its plugin copies and whether the batch changes its text.
+    A note belongs to the original line of a chain of copies
+    (tools/tree/notes.py), so items are grouped by that owner, read in the
+    plugin that owns the record (`notes.first_copy` over `dirs`, the
+    plugin directories in load order): a later plugin's copy holds no
+    note, so a rationale is written once, never to every copy. An item's
+    "rationale" becomes the owner's note, with a fresh pin once the text is
+    written; "" drops the note. The run's `note` field is a control channel
+    and is never written. A chain whose note stands, whose text the batch
+    changes and that no item gives a rationale for is refused: the note
+    would be stale, and only the writer can say whether it still holds."""
+    fails: list[tuple[str, str]] = []
+    writes: NoteWrites = {}
+    first = {id(copies): notes.first_copy([path for path, _r in copies], dirs)
+             for _i, _k, copies, _c in targets}
+    files = {path: notes.read_records(path) for path in sorted(set(first.values()))}
+    ids: set[str] = set()
+    for records in files.values():
+        ids |= notes.file_ids(records)
+    english = notes.English.read(aligned, ids, dumps) if os.path.exists(aligned) \
+        else notes.English({})
+    owners = {path: notes.owners(records, path, english) for path, records in files.items()}
+    chains: dict[tuple[str, int], list[tuple[Mapping[str, Any], bool]]] = {}
+    for item, key, copies, changes in targets:
+        path = first[id(copies)]
+        pos = next((p for p, k in enumerate(notes.keys(files[path])) if k == key), None)
+        if pos is not None:
+            chains.setdefault((path, owners[path][pos]), []).append((item, changes))
+    for (path, owner), members in chains.items():
+        rec = files[path][owner]
+        name = f"{rec.get('type')}:{rec.get('id')}"
+        where = f"{name} note"
+        given = {str(i[RATIONALE]) for i, _c in members if RATIONALE in i}
+        wrong = [i[RATIONALE] for i, _c in members
+                 if RATIONALE in i and not isinstance(i[RATIONALE], str)]
+        if wrong:
+            fails.append((where, "rationale must be a string"))
+        elif len(given) > 1:
+            fails.append((where, "the items of one line give different rationales"))
+        elif given:
+            text = given.pop().strip()
+            problem = notes.text_problem(text) if text else ""
+            if problem:
+                fails.append((where, problem))
+            else:
+                writes[(path, owner)] = (text, name)
+        elif rec.get(notes.NOTE) and any(changes for _i, changes in members):
+            fails.append((where, "the batch changes a line this note justifies; return "
+                                 "\"rationale\": the note kept or rewritten, or \"\" to "
+                                 "drop it: " + str(rec[notes.NOTE])))
+    return fails, writes, (english, owners)
+
+
+# The English of the batch's files and the owner of each of their records,
+# read once by `note_changes`. A batch rewrites text only, so the owners
+# still hold once it has written.
+NoteState: TypeAlias = tuple[notes.English, dict[str, list[int]]]
+
+
+def write_notes(writes: NoteWrites, state: NoteState) -> int:
+    """Write the planned notes, each pinned to the text as the batch left it."""
+    english, owners = state
+    by_path: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
+    for (path, owner), (text, _name) in writes.items():
+        by_path[path].append((owner, text))
+    for path, changes in by_path.items():
+        records = notes.read_records(path)
+        found = owners[path]
+        for owner, text in changes:
+            rec = records[owner]
+            rec.pop(notes.NOTE, None)
+            rec.pop(notes.PIN, None)
+            if text:
+                rec[notes.NOTE] = text
+                rec[notes.PIN] = notes.pin(records, notes.members(found, owner), path, english)
+        notes.write_records(path, records)
+    return len(writes)
+
+
 def verdict_count(items: Sequence[Any]) -> int:
     """How many items carry a verifier's "player_sex" verdict."""
     return sum(1 for i in items if isinstance(i, dict) and "player_sex" in i)
@@ -1093,6 +1214,8 @@ def apply(args: argparse.Namespace) -> int:
             topic_as_written.setdefault(key, str(topic or ""))
 
     fails, warns, noops, plan = [], [], [], []
+    targets: list[tuple[Mapping[str, Any], tuple[str, str, str], list[tuple[str, Any]],
+                        bool]] = []
     rewrites: list[linkmap.Rewrite] = []
     identity_failed = False
     # No script edits a record the layer's record lists name, a twin
@@ -1166,10 +1289,21 @@ def apply(args: argparse.Namespace) -> int:
             noops.append(where)
         elif not item_fails or args.force:
             plan.append((item, es, copies))
+        targets.append((item, next(key for key in index if index[key] is copies), copies,
+                        not noop and (not item_fails or args.force)))
     for unused in sorted(allowed - allowed_used):
         fails.append((f"--allow-protected {unused}",
                       "no item of the batch edits a protected record of that id"))
         identity_failed = True
+    # A stale note is never written, even with --force: the note gate would
+    # fail the commit, and only the writer knows whether the note holds.
+    note_fails, note_writes, note_state = note_changes(targets, args.aligned, args.english,
+                                                         args.src_dirs)
+    if note_writes and not os.path.exists(args.aligned):
+        note_fails.append(("rationale", f"{args.aligned} is missing; a note's pin reads "
+                                        "its English, run `just align` first"))
+    fails.extend(note_fails)
+    identity_failed = identity_failed or bool(note_fails)
 
     # The spoken lines' links, judged for the whole batch against links.tsv,
     # and the rows the batch leaves behind (linkmap.check_rewrites).
@@ -1205,6 +1339,9 @@ def apply(args: argparse.Namespace) -> int:
         for row in rows_changed:
             print(f"links.tsv: {sign} {row.shown()}"
                   + (f" -- {row.note}" if row.note else ""))
+
+    for text, name in note_writes.values():
+        print(f"note: {name}: " + (f"<- {text}" if text else "dropped"))
 
     if args.dry_run:
         for item, es, _ in plan:
@@ -1256,6 +1393,8 @@ def apply(args: argparse.Namespace) -> int:
     # batch never leaves a stale or missing row behind.
     if links is not None and (links.dropped or links.added):
         linkmap.write_map(args.map, links.rows)
+    # After the text, so each pin hashes the text the batch leaves.
+    write_notes(note_writes, note_state)
     print(f"batch apply: {changed_records} records in {changed_files} files"
           f", {len(noops)} no-ops, {len(warns)} warnings, links.tsv "
           f"-{len(changes[0])} +{len(changes[1])} rows")
@@ -1314,6 +1453,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     a.add_argument("--topics",
                    help="the topic registry, to retire an en-* row a new link "
                         "carries (default: the root layer's)")
+    a.add_argument("--english", action="append", metavar="JSON",
+                   help="an English master dump, for the English script a note's pin "
+                        "covers; repeatable, in load order (default: the layer's masters)")
     a.add_argument("--from-finish", action="store_true",
                    help="`just run finish` applies the file and writes its "
                         "player-sex verdicts itself")
@@ -1328,7 +1470,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.aligned = args.aligned or str(layout.aligned(args.layer))
         args.lexicon = args.lexicon or variety.default_lexicon(args.layer)
         args.map = args.map or linkmap.default_map(args.layer)
-        if args.mode == "extract" and args.english is None:
+        if args.english is None:
             args.english = [str(layout.english(m)) for m in layout.masters(args.layer)]
         if args.mode == "extract" and args.pairs is None:
             args.pairs = str(layout.place(args.layer, "player-sex-pairs"))

@@ -7025,8 +7025,7 @@
       "spell_type": "Spell",
       "cost": 3,
       "flags": "AUTO_CALCULATE"
-    },
-    "_note": "The full name fits its width budget (DEC-0386), so the old abbreviation is undone."
+    }
   },
   {
     "type": "Spell",
@@ -7072,8 +7071,7 @@
       "spell_type": "Spell",
       "cost": 3,
       "flags": "AUTO_CALCULATE"
-    },
-    "_note": "The full name fits its width budget (DEC-0386), so the old abbreviation is undone."
+    }
   },
   {
     "type": "Spell",
@@ -10908,7 +10906,8 @@
       "cost": 30,
       "flags": "AUTO_CALCULATE | ALWAYS_SUCCEEDS"
     },
-    "_note": "The English record is named \"Hand of Dagoth\", an upstream data bug; the spell is Azura's, so \"Mano de Azura\" is deliberate."
+    "_note": "The English record is named \"Hand of Dagoth\", an upstream data bug; the spell is Azura's, so \"Mano de Azura\" is deliberate.",
+    "_note_pin": "a125c2f7d147"
   },
   {
     "type": "Spell",
@@ -11586,7 +11585,8 @@
       "cost": 30,
       "flags": "AUTO_CALCULATE"
     },
-    "_note": "English \"Hide\" is the verb, the spell that hides the caster; \"Escondite\" is a hiding place or the children's game."
+    "_note": "English \"Hide\" is the verb: the spell hides the caster. Hence \"Ocultarse\", not \"Escondite\" (a hiding place, or the children's game).",
+    "_note_pin": "6078cf4f368d"
   },
   {
     "type": "Spell",
@@ -20048,7 +20048,8 @@
       "cost": 36,
       "flags": "AUTO_CALCULATE"
     },
-    "_note": "The English record is named \"Surpassing Sunlight\", an upstream data bug; the spell is sureflight, so it joins the \"Tiro firme\" family (DEC-0161)."
+    "_note": "The English record is named \"Surpassing Sunlight\", an upstream data bug; the spell is sureflight, so it joins the \"Tiro firme\" family (DEC-0161).",
+    "_note_pin": "fc90b919844b"
   },
   {
     "type": "Spell",

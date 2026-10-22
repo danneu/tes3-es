@@ -235,7 +235,7 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertNotIn("unprotect", item)
 
     def test_application_changes_only_selected_topic_in_every_copy(self) -> None:
-        records = self.dialogue("First", "Primero.", _note="Keep this note")
+        records = self.dialogue("First", "Primero.")
         first = self.write_records("topics.json", records + self.dialogue("Second", "Segundo."))
         second = self.write_records("copy.json", records)
         item = {"type": "DialogueInfo", "id": "reused", "field": "text",
@@ -249,7 +249,6 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertEqual([r["text"] for r in json.loads(first.read_text()) if r["type"] == "DialogueInfo"],
                          ["Nuevo.", "Segundo."])
         self.assertEqual(json.loads(second.read_text())[1]["text"], "Nuevo.")
-        self.assertEqual(json.loads(first.read_text())[1]["_note"], "Keep this note")
 
     def test_a_file_with_player_sex_verdicts_applies_only_through_finish(self) -> None:
         """TOOLING 429 left a gap: a bare apply wrote a verified file and

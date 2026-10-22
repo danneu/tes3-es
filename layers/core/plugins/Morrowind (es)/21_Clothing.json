@@ -669,8 +669,7 @@
       "weight": 0.2,
       "value": 30000,
       "enchantment": 150
-    },
-    "_note": "English \"Sheogorath's Signet Ring\"; it is a ring, and the other signet rings read \"Anillo de Sello Aundae\" / \"Anillo del Sello Real\"."
+    }
   },
   {
     "type": "Clothing",
@@ -2090,7 +2089,8 @@
       "value": 2,
       "enchantment": 10
     },
-    "_note": "EN \"Brawler's Belt\". Pendenciero is the word the dialogue already uses for a brawler; Luchador is taken by the Fighters Guild and the class."
+    "_note": "EN \"Brawler's Belt\". Pendenciero is the word the dialogue already uses for a brawler; Luchador is taken by the Fighters Guild and the class.",
+    "_note_pin": "4bf67112885e"
   },
   {
     "type": "Clothing",
@@ -6864,8 +6864,7 @@
       "weight": 2.0,
       "value": 100,
       "enchantment": 75
-    },
-    "_note": "Cilicio is the Spanish word for a hair shirt (DEC-0156); typecheck exempts the record."
+    }
   },
   {
     "type": "Clothing",
@@ -7019,7 +7018,8 @@
       "value": 15,
       "enchantment": 75
     },
-    "_note": "The English record is named \"Expensive Shirt\" but the item is a skirt (C_Skirt mesh); \"Falda Cara\" is right and matches expensive_skirt_01/02/04."
+    "_note": "The English record is named \"Expensive Shirt\" but the item is a skirt (C_Skirt mesh); \"Falda cara\" is right and matches expensive_skirt_01/02/04.",
+    "_note_pin": "8e37a2e7936a"
   },
   {
     "type": "Clothing",
@@ -10692,7 +10692,8 @@
       "value": 80,
       "enchantment": 10
     },
-    "_note": "English is \"Robe of Burdens\" and the record is a Robe (clothing_type Robe, mesh C_M_Robe_Common_3, chest slot); the upstream \"Anillo\" (ring) was wrong. \"Sobrecarga\" is the established Spanish name of the Burden effect (GameSetting sEffectBurden, Spell \"Sobrecarga\", the Burden potions), so only the head noun changed."
+    "_note": "The record is a robe (clothing_type Robe, chest slot); the upstream \"Anillo\" (ring) was wrong. \"Sobrecarga\" is the established name of the Burden effect (sEffectBurden, the spell, the potions), so only the head noun changed.",
+    "_note_pin": "28a6f1d75168"
   },
   {
     "type": "Clothing",

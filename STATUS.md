@@ -446,7 +446,10 @@ None open.
   (`just cites`, TOOL-0448) and the header notes, are done, and so is C3,
   the size ratchet and the orphan gate (`just sizes`, `just orphans`,
   TOOL-0449: a commit that drops a file's last cite deletes the file).
-  Next is C4: the note audit, pins and gate. The
+  C4 is done: 132 notes audited to 82, pinned and gated (`just notes`,
+  TOOL-0450), with notes and term reasons in `just ctx` and batches. The
+  five "encantación" notes hold one term-wide reason that a term row
+  should own (D4). Next is C5: the term index untracked. The
   compaction brief is `docs/briefs/20261022-compaction-brief.md`.
 - **Player-sex split** (DEC-0388; orchestrator). Tooling done
   (TOOL-0389; RUN-A324, RUN-A325, RUN-A326, RUN-A327). Brief done (RUN-A328). The workflow pilot `ps-p1`

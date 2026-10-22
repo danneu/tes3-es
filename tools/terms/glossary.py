@@ -23,6 +23,7 @@ stale policy: a rule that excuses no finding is printed and fails the check.
 import argparse
 import collections
 from collections.abc import Callable, Iterable, Iterator
+import functools
 from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
@@ -386,6 +387,33 @@ def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
             if form in english and pattern.search(english):
                 matched[position].add(form)
     return matched
+
+
+@functools.cache
+def loaded_scope(scope: str) -> CompiledScope:
+    """The layer's compiled terms, loaded once per process."""
+    return compile_scope(Store.load(), scope)
+
+
+def term_reasons(english: str, field_name: str, scope: str) -> list[dict[str, Any]]:
+    """The terms whose matching accepts the unescaped English of one field,
+    each with its reasons, for a reader judging the record (`just ctx`,
+    batch-extract): {"id", "preferred", "rationale", "rejected"}. A term
+    whose sense rules blank every occurrence (`CompiledTerm.narrowed`) is
+    left out, as `analyze` leaves it."""
+    compiled = loaded_scope(scope)
+    out: list[dict[str, Any]] = []
+    for position in sorted(english_matches(compiled, fold(english))):
+        term = compiled.terms[position]
+        if term.exclusions or term.names_only is not None:
+            narrowed, _credited = term.narrowed(english, field_name)
+            if not term.occurrences(narrowed):
+                continue
+        definition = term.resolved.definition
+        out.append({"id": definition["id"], "preferred": definition["spanish"]["preferred"],
+                    "rationale": definition["rationale"],
+                    "rejected": [dict(item) for item in definition["rejected"]]})
+    return out
 
 
 def analyze(store: Store, rows: Iterable[AlignedRow],

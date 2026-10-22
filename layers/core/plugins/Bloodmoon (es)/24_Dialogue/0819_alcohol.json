@@ -2055,7 +2055,8 @@
       }
     ],
     "script_text": "ModDisposition 40\r\nset gavebooze to 1\r\nPlayer->RemoveItem potion_comberry_brandy_01 1\r\nAddItem potion_comberry_brandy_01 1\r\nJournal BM_Morale 30",
-    "_note": "'greef' is the Nord drink, spelled 'greef' in the other 30 places in src; the English master misspells it 'grief' in this one line."
+    "_note": "'greef' is the Nord drink, spelled 'greef' in the other 30 places in src; the English master misspells it 'grief' in this one line.",
+    "_note_pin": "aa0353778d95"
   },
   {
     "type": "DialogueInfo",
@@ -2135,8 +2136,7 @@
         }
       }
     ],
-    "script_text": "ModDisposition 40\r\nset gavebooze to 1\r\nPlayer->RemoveItem potion_comberry_brandy_01 1\r\nAddItem potion_comberry_brandy_01 1\r\nJournal BM_Morale 30",
-    "_note": "'greef' is the Nord drink, spelled 'greef' in the other 30 places in src; the English master misspells it 'grief' in this one line."
+    "script_text": "ModDisposition 40\r\nset gavebooze to 1\r\nPlayer->RemoveItem potion_comberry_brandy_01 1\r\nAddItem potion_comberry_brandy_01 1\r\nJournal BM_Morale 30"
   },
   {
     "type": "DialogueInfo",

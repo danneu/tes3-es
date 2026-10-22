@@ -132,6 +132,11 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # core only in the logged fields (tools/checks/corrections.py,
         # DEC-0431). Reads the English dumps `align` writes.
         'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
+        # Every record note is pinned to the English and Spanish of the
+        # lines that show it, sits on its chain's original line, and stays
+        # short and off the keep rows' reasons (tools/checks/notes.py,
+        # plan/261022-1259/I2, I3). Reads the aligned table `align` wrote.
+        'notes': ['python3', '-m', 'tools.checks.notes', '--layer', layer],
         # Every DECISIONS and TOOLING entry is cited in the digest, and every
         # cite names a real entry (tools/checks/digest_check.py).
         'digest': ['just', '_digest', '--json'],
@@ -641,6 +646,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     patterns = {
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
+        'notes': ('problems', r'^notes: (\d+) problems, \d+ notes$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

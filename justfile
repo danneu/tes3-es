@@ -149,8 +149,8 @@ en a b="" layer="":
     fi
 
 # Everything needed to judge one record: `just ctx [<type>] <id> [--full] [--layer <id>]`.
-# English, Spanish, speaker, topic, filters, journal, neighbours, twins and
-# the phrases a rewrite must keep. Builds the root layer's aligned table if it
+# English, Spanish, the record's note and its terms' reasons, speaker, topic,
+# filters, journal, neighbours, twins and the phrases a rewrite must keep. Builds the root layer's aligned table if it
 # is missing.
 [positional-arguments]
 ctx *args:
@@ -324,6 +324,21 @@ orphans:
 
 _orphans:
     python3 -m tools.checks.orphans
+
+# Every record note is pinned to the text of the lines that show it, sits on
+# its chain's original line, and stays short and off the keep reasons
+# (tools/checks/notes.py, plan/261022-1259/I2, I3); must report 0
+notes layer="":
+    @[ -f "$({{layout}} aligned "{{layer}}")" ] || just align "{{layer}}"
+    python3 -m tools.checks.notes --layer "$({{layout}} layer "{{layer}}")"
+
+# Write, re-pin or drop a record's note: `just note pin|set|drop <type> <id>
+# [text] [--topic T]` (tools/edit/notes.py). Re-read the note against the text
+# before `pin`: the pin certifies that it still holds.
+[positional-arguments]
+note *args:
+    @[ -f "$({{layout}} aligned)" ] || just align
+    @python3 -m tools.edit.notes "$@"
 
 # Rewrite the layer's default font, its licence and its coverage table from
 # the pinned MysticCards in references/openmw (tools/build/font.py, TOOL-0374)

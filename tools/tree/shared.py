@@ -98,6 +98,14 @@ def preload_english(paths: list[str], load: Callable[[str], Any]) -> None:
     _preload(_ENGLISH, paths, load)
 
 
+def holds(path: str | os.PathLike[str]) -> bool:
+    """Whether `parsed` or `english` would hand out the store's value of
+    `path` now, without reading the file."""
+    full = key(path)
+    found = _PLUGINS.get(full) or _ENGLISH.get(full)
+    return found is not None and full not in _TAKEN and signature(full) == found[0]
+
+
 def stored() -> list[str]:
     """Every path the stores hold."""
     return sorted(_PLUGINS) + sorted(_ENGLISH)

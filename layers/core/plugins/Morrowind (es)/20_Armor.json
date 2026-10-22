@@ -3542,8 +3542,7 @@
       "health": 25,
       "enchantment": 60,
       "armor_rating": 5
-    },
-    "_note": "Nordic Fur is Piel, not Cuero: it is the Solstheim winter set. Upstream said Cuero on nine of the ten pieces and Piel here; the set now follows this one (DEC-0027)."
+    }
   },
   {
     "type": "Armor",
@@ -7279,7 +7278,8 @@
       "enchantment": 200,
       "armor_rating": 16
     },
-    "_note": "English is \"Storm Helm\" and the record is a helmet (armor_type Helmet, head slot, bonemold helm mesh); the upstream \"Escudo\" (shield) was wrong. \"Casco\" follows the other unique Helm artifacts (Casco del Gusano de Sangre, Casco de Oreyn Garra-de-Oso, Casco Imperial de Plata); \"Yelmo\" is kept for English \"Helmet\"."
+    "_note": "The record is a helmet (armor_type Helmet, head slot); the upstream \"Escudo\" (shield) was wrong. \"Casco\" follows the other unique Helm artifacts; \"Yelmo\" is kept for English \"Helmet\".",
+    "_note_pin": "b6e2e970dc04"
   },
   {
     "type": "Armor",
