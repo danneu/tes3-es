@@ -19,7 +19,7 @@ the workflow input as it is, plus a `run` block that only `finish` reads.
 `finish` reads that file, or the chunk paths it is given in its place, and
 recomputes everything from disk each time. With chunk paths the run's name
 is `--name`, by default the stem the chunks share (`unit_of`:
-tmp/batches/x.000.json -> x), and its layer `--layer`, by default the root
+tmp/batches/x.000.json and tmp/batches/x.json -> x), and its layer `--layer`, by default the root
 layer; an args file names both, so `finish` refuses the two options with one.
 The chunks are the batch files the writers read, never their .verified.json.
 `batch apply` refuses a real apply of a file whose items carry the
@@ -459,7 +459,7 @@ def read_sources(sources: Sequence[str], name: str | None, layer: str | None,
                               '(a JSON list of batch items)')
         if source.endswith('.verified.json'):
             raise SourceError(f'{source}: name the chunk, not its verified file')
-    stems = {unit_of(s) for s in sources}
+    stems = {re.sub(r'\.json$', '', unit_of(s)) for s in sources}
     if not name and len(stems) != 1:
         raise SourceError('the chunks share no stem (' + ', '.join(sorted(stems))
                           + '); name the run with --name')

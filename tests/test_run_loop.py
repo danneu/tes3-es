@@ -474,6 +474,11 @@ class RunLoopTests(unittest.TestCase):
         code, _, err = self.finish_chunks(*self.chunks)
         self.assertEqual(code, 2)
         self.assertIn('share no stem (mw-mq-04, mw-mq-05); name the run with --name', err)
+        # An unchunked batch file is its own stem, without ".json".
+        whole = 'tmp/batches/whole.json'
+        self.write(whole, [])
+        self.finish_chunks(whole)
+        self.assertTrue((self.root / 'tmp/runs/whole.disputes.json').is_file())
 
     def test_finish_refuses_mixed_or_wrong_sources(self) -> None:
         self.ready()
