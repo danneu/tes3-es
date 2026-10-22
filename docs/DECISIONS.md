@@ -6595,3 +6595,29 @@ Consequences: a female player may hear "Bienvenido" under the subtitle
 "Bienvenida" until the owner promotes the twin's clip; that is the
 fallback, not a defect. 399(2) still deletes a clip that disagrees with
 the line that owns it.
+
+## 417. "Snowman" said to a female Nord is "mujer de las nieves" (2026-10-21)
+
+Context: in the run ps-p7 (STATUS A369) an Argonian's Attack bark to a
+Nord player, "You're finished, snowman!" (24269295112880914218), reads
+"¡Estás acabado, hombre de las nieves!". The writer made the female twin
+"¡Estás acabada, mujer de las nieves!"; the verifier kept "hombre de las
+nieves" as a fixed insult noun, since "el hombre de las nieves" is the
+yeti in Spanish and the brief keeps an insult noun's form ("Eres un
+perro").
+
+Decision (the owner, 2026-10-21): "snowman" calls the player a Nord, one
+from the ice lands, not a yeti. It is a race nickname, so it agrees with
+her like any race word said to her: "mujer de las nieves". The same holds
+for every line that calls a female Nord player "snowman", including the
+Khajiit Attack lines "Eres torpe, hombre de las nieves."
+(3088193112997815896, 28220200571916315946) and "¡Suplica piedad, hombre
+de las nieves!" (2903927988192572256), which split for the noun alone.
+
+Rejected: keeping "hombre de las nieves" for her as the yeti's fixed name:
+the English names the Nord's homeland, and calling a woman "hombre" reads
+as an error, not a joke.
+
+Consequences: the twin of 24269295112880914218 takes the writer's text.
+The three Khajiit lines need splits; the scan must take "hombre de las
+nieves" as an address to the player, since no agreeing word flags them.
