@@ -36,7 +36,6 @@ limit (DECISIONS 386).
 from __future__ import annotations
 
 import hashlib
-import json
 import math
 import re
 from collections.abc import Iterable
@@ -45,6 +44,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.layout import Tree
+from tools.tree import shared
 from tools.tree.english import load as load_english
 
 FONT_LINE = re.compile(r'^# font: (\S+) sha256 ([0-9a-f]{64})$')
@@ -151,7 +151,7 @@ def narrowest(lists: Iterable[NameList]) -> NameList | None:
 
 
 def json_records(path: Path) -> list[dict[str, Any]]:
-    return dict_records(json.loads(path.read_text(encoding='utf-8')))
+    return dict_records(shared.parsed(path))  # the loader's parse in a forked check
 
 
 def dict_records(data: Any) -> list[dict[str, Any]]:

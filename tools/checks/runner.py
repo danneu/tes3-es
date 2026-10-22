@@ -46,7 +46,7 @@ import time
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any, TypeAlias
 
-from tools.checks import cache
+from tools.checks import cache, zygote
 from tools.layout import LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOLING 181
 
@@ -151,9 +151,14 @@ BESIDE_ALIGN: frozenset[str] = frozenset({
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
 # The unit tests keep the collector.
 NO_GC = 'TES3ES_NO_GC'
-# The heaviest single check's peak memory: the runner starts no more checks
-# at once than half the machine's memory holds at this peak.
-PEAK_BYTES = 5 * 2**29  # 2.5 GiB
+# The heaviest single check process's peak memory, and the loader's
+# (tools/checks/zygote.py), which holds the parsed tree for the whole run:
+# the runner starts no more checks at once than half the machine's memory
+# holds beside the loader. Measured as the physical footprint (macOS
+# proc_pid_rusage), which charges a forked check only the pages it copies;
+# the heaviest is `align`, which runs as its own process.
+PEAK_BYTES = 7 * 2**28  # 1.75 GiB
+LOADER_BYTES = 3 * 2**29  # 1.5 GiB
 
 
 def workers() -> int:
@@ -163,7 +168,7 @@ def workers() -> int:
         memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
     except (OSError, ValueError):
         return max(1, min(cores, 2))
-    return max(1, min(cores, memory // 2 // PEAK_BYTES))
+    return max(1, min(cores, (memory // 2 - LOADER_BYTES) // PEAK_BYTES))
 
 
 # The doc names (tools/layout.py) the digest gate reads.
@@ -739,20 +744,89 @@ class Job:
 UNIT = 'unit-tests'
 
 
+class Forks:
+    """The run's loader process (tools/checks/zygote.py) and how each
+    check runs in it, worked out on first use."""
+
+    def __init__(self, root: Path, layer: str, env: dict[str, str], out: Path) -> None:
+        self.root = root
+        self.lock = threading.Lock()
+        self.known: tuple[JsonObject | None, dict[str, str]] | None = None
+        folder = out / 'trace' / '_loader'
+        folder.mkdir(parents=True)
+        self.loader = zygote.Loader(root, layer, dict(env, **{cache.TRACE: str(folder)}),
+                                    out / '_loader.log')
+
+    def plan(self, job: Job) -> tuple[zygote.Plan, dict[str, str]] | None:
+        """How to fork the job and the variables `just` would export for
+        it, or None to run it as a subprocess."""
+        if job.name == UNIT:
+            return None
+        with self.lock:
+            if self.known is None:
+                self.known = zygote.recipes(self.root)
+            recipes, exported = self.known
+        steps = zygote.plan(job.command, self.root, recipes)
+        if steps is None:
+            return None
+        return steps, (exported if steps.echo else {})
+
+
 class Pool:
     """Runs jobs side by side, each in its own process group, and stops
-    every live one when the run is interrupted (`stop`)."""
+    every live one when the run is interrupted (`stop`). With `forks`, a
+    check it can fork runs in the loader process, sharing the parsed
+    plugin tree; one that exits non-zero there runs again as a
+    subprocess, so a failure's logs are the ones the command writes."""
 
     def __init__(self, root: Path, out: Path,
-                 reuse: Callable[[Job], bool] | None = None) -> None:
+                 reuse: Callable[[Job], bool] | None = None,
+                 forks: Forks | None = None) -> None:
         self.root, self.out = root, out
         self.lock = threading.Lock()
         self.live: set[subprocess.Popen[bytes]] = set()
+        self.forked: set[int] = set()
         self.stopping = False
         # `reuse(job)` is true when it put a saved result in the job's logs.
         self.reuse = reuse
+        self.forks = forks
         # Each executed job's start (time.time_ns), for its trace.
         self.started: dict[str, int] = {}
+
+    def trace(self, job: Job, env: dict[str, str] | None) -> dict[str, str] | None:
+        """The job's environment with a fresh trace folder, when traced."""
+        if not job.traced:
+            return env
+        folder = self.out / 'trace' / job.name
+        shutil.rmtree(folder, ignore_errors=True)
+        folder.mkdir(parents=True)
+        return dict(os.environ if env is None else env, **{cache.TRACE: str(folder)})
+
+    def fork(self, job: Job, steps: zygote.Plan, env: dict[str, str]) -> int:
+        """Run one check in the loader process; its exit code."""
+        assert self.forks is not None
+        stdout_path, stderr_path = logs(self.out, job.name)
+        with self.lock:
+            if self.stopping:
+                raise KeyboardInterrupt
+            print(f'Checking {job.name}...', flush=True)
+            self.started[job.name] = time.time_ns()
+        child = self.forks.loader.run(job.name, steps, stdout_path, stderr_path, env,
+                                      english_needed=bool(job.after))
+        assert child.pid is not None
+        with self.lock:
+            self.forked.add(child.pid)
+            stopping = self.stopping
+        if stopping:
+            self.stop()
+        try:
+            code = child.wait()
+        finally:
+            with self.lock:
+                self.forked.discard(child.pid)
+        if code is None:
+            raise OSError(self.forks.loader.failed or 'the loader process ended')
+        return code
 
     def run(self, job: Job) -> int:
         """Run one job to its end, its output in the job's two logs; a
@@ -763,12 +837,15 @@ class Pool:
         if self.reuse is not None and self.reuse(job):
             print(f'Reused {job.name}', flush=True)
             return 0
+        planned = self.forks.plan(job) if self.forks is not None else None
+        if planned is not None:
+            steps, exported = planned
+            env = self.trace(job, job.env)
+            code = self.fork(job, steps, dict(os.environ if env is None else env, **exported))
+            if code <= 0:
+                return code  # passed, or ended by a signal: never run again
         stdout_path, stderr_path = logs(self.out, job.name)
-        env = job.env
-        if job.traced:
-            folder = self.out / 'trace' / job.name
-            folder.mkdir(parents=True)
-            env = dict(os.environ if env is None else env, **{cache.TRACE: str(folder)})
+        env = self.trace(job, job.env)
         with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
             with self.lock:
                 if self.stopping:
@@ -787,11 +864,15 @@ class Pool:
                     self.live.discard(process)
 
     def stop(self) -> None:
-        """Start no more jobs and end every live one with its children."""
+        """Start no more jobs and end every live one with its children,
+        the loader process's included."""
         with self.lock:
             self.stopping = True
             live = list(self.live)
+            forked = list(self.forked)
         for signal_number in (signal.SIGTERM, signal.SIGKILL):
+            for pid in forked:
+                zygote.end(pid, signal_number)
             for process in live:
                 if process.poll() is None:
                     with contextlib.suppress(ProcessLookupError, PermissionError):
@@ -799,6 +880,8 @@ class Pool:
             for process in live:
                 with contextlib.suppress(subprocess.TimeoutExpired):
                     process.wait(timeout=5)
+        if self.forks is not None:
+            self.forks.loader.stop()
 
     def all(self, jobs: list[Job], limit: int,
             done: Callable[[Job, int | None, str | None], None]) -> None:
@@ -874,7 +957,8 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
 
 def execute(layout: Tree, layer: str, out: Path,
             commands: dict[str, list[str]] | None = None,
-            tests: list[str] | None = None, reuse: bool = False) -> JsonObject:
+            tests: list[str] | None = None, reuse: bool = False,
+            fork: bool = False) -> JsonObject:
     """New directory only. Failures retain logs; an interrupted receipt never passes.
 
     `tests` is the unit-test command a full run (`main`) passes; the receipt
@@ -888,7 +972,11 @@ def execute(layout: Tree, layer: str, out: Path,
     logs come from the run that executed it, named in its row's
     `reused_from` (tools/checks/cache.py states the invariant). Every
     executed check that passed saves an entry at the end of a run whose
-    tree, inputs and fingerprint did not move."""
+    tree, inputs and fingerprint did not move.
+
+    With `fork`, the checks that can run in the loader process do
+    (`Forks`, tools/checks/zygote.py), sharing one parse of the plugin
+    tree and the English dumps."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
     out.mkdir(parents=True, exist_ok=False)
@@ -972,8 +1060,14 @@ def execute(layout: Tree, layer: str, out: Path,
                 for line in failure_lines(job.name, row, stdout_path, stderr_path, stdout):
                     print(line, flush=True)
 
-        pool = Pool(root, out, reused)
-        pool.all(jobs, workers(), done)
+        checks_env = next((job.env for job in jobs if job.name != UNIT and job.env), None)
+        forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
+        pool = Pool(root, out, reused, forks)
+        try:
+            pool.all(jobs, workers(), done)
+        finally:
+            if forks is not None:
+                forks.loader.stop()
         try:
             receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt)
         except (OSError, ValueError) as error:
@@ -1014,7 +1108,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
     none: what it read depended on timing."""
     root = layout.root
     store = cache_dir(layout, layer)
-    hashes = cache.Hashes(root, basis_now)
+    hashes = cache.Hashes(root, basis_now, still=True)
     found: dict[str, cache.Manifest | str] = {}
     written: dict[str, set[str]] = {}
     for name, row in rows.items():
@@ -1149,7 +1243,7 @@ def main(argv: list[str] | None = None) -> int:
                     raise ValueError('another checks runner is active')
                 fresh = args.fresh or os.environ.get(cache.NO_REUSE) == '1'
                 result = execute(layout, layer, directory.resolve(), commands_for(layer),
-                                 UNIT_TESTS, reuse=not fresh)
+                                 UNIT_TESTS, reuse=not fresh, fork=True)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))

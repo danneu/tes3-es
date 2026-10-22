@@ -28,6 +28,7 @@ import os
 import sys
 from typing import Any
 
+from tools.tree import shared
 from tools.tree.english import load as load_english
 
 Record = dict[str, Any]
@@ -96,8 +97,7 @@ def check(master_files: list[tuple[str, list[str], list[Record]]],
 
 
 def load(path: str) -> list[Record]:
-    with open(path, encoding="utf-8") as handle:
-        data = json.load(handle)
+    data = shared.parsed(path)  # the loader's parse in a forked check
     return data if isinstance(data, list) else [data]
 
 

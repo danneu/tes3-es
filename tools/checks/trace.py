@@ -72,6 +72,8 @@ class Recorder:
         self.env: set[str] = set()
         self.problems: list[str] = []
         self.busy = False
+        # The loader process forks its checks on purpose (tools/checks/zygote.py).
+        self.forking = False
 
     def mark(self, kind: str, path: Any) -> None:
         self.events.append((kind, path, time.monotonic_ns()))
@@ -143,7 +145,7 @@ class Recorder:
                                 else [os.fsdecode(args[0])])
         elif event in ('os.posix_spawn', 'os.exec'):
             self.spawned.append([os.fsdecode(a) for a in args[1]])
-        elif event in UNPLACEABLE:
+        elif event in UNPLACEABLE and not (self.forking and event == 'os.fork'):
             self.problems.append(f'event {event}')
 
     def wrap_stat(self) -> None:
@@ -178,25 +180,67 @@ class Recorder:
                 found.append(os.path.normpath(os.path.join(os.getcwd(), name)))
         return sorted(set(found))
 
+    def record(self) -> dict[str, Any]:
+        return {'pid': self.pid, 'ppid': os.getppid(), 'argv': sys.argv,
+                'cwd': self.cwd, **self.tables(),
+                'spawned': self.spawned, 'env': sorted(self.env),
+                'modules': self.modules(), 'problems': self.problems}
+
     def write(self) -> None:
         self.busy = True
-        record = {'pid': self.pid, 'ppid': os.getppid(), 'argv': sys.argv,
-                  'cwd': self.cwd, **self.tables(),
-                  'spawned': self.spawned, 'env': sorted(self.env),
-                  'modules': self.modules(), 'problems': self.problems}
         if os.getpid() != self.pid:
             return  # a forked child without exec; `os.fork` is a problem already
-        temporary = os.path.join(self.folder, f'.{self.pid}.tmp')
-        with open(temporary, 'w', encoding='utf-8') as handle:
-            json.dump(record, handle)
-        os.replace(temporary, os.path.join(self.folder, f'{self.pid}.json'))
+        save(self.folder, self.record())
+
+    def snapshot(self, leave: set[str]) -> dict[str, Any]:
+        """What the loader read before a fork, for each child's trace: its
+        reads, listings, probes and environment reads, without the files in
+        `leave` (the stores, which count only when a child takes a value)
+        and without its writes, which are no child's outputs."""
+        busy, self.busy = self.busy, True
+        try:
+            found = self.record()
+        finally:
+            self.busy = busy
+        found['reads'] = {p: t for p, t in found['reads'].items() if p not in leave}
+        found['writes'], found['removed'] = {}, {}
+        return found
+
+    def rebind(self, folder: str) -> None:
+        """Start a fresh record in a forked child, into `folder`."""
+        self.folder, self.pid, self.cwd = folder, os.getpid(), os.getcwd()
+        self.events, self.spawned, self.env, self.problems = [], [], set(), []
+        self.forking = False
+        self.busy = True
+        try:
+            start(folder, self.pid)
+        finally:
+            self.busy = False
+
+
+def save(folder: str, record: dict[str, Any]) -> None:
+    """Write one process's record as `<pid>.json` in `folder`."""
+    temporary = os.path.join(folder, f".{record['pid']}.tmp")
+    with open(temporary, 'w', encoding='utf-8') as handle:
+        json.dump(record, handle)
+    os.replace(temporary, os.path.join(folder, f"{record['pid']}.json"))
+
+
+def start(folder: str, pid: int) -> None:
+    """Mark a traced process as started; its record must follow."""
+    with open(os.path.join(folder, f'{pid}.start'), 'w'):
+        pass
+
+
+# The process's recorder once `install` has run.
+RECORDER: Recorder | None = None
 
 
 def install(folder: str) -> Recorder:
     """Start recording this process into `folder`; returns the recorder."""
-    recorder = Recorder(folder)
-    with open(os.path.join(folder, f'{recorder.pid}.start'), 'w'):
-        pass
+    global RECORDER
+    recorder = RECORDER = Recorder(folder)
+    start(folder, recorder.pid)
     recorder.wrap_stat()
     recorder.wrap_environ()
     sys.addaudithook(recorder.hook)

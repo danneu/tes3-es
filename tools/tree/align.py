@@ -87,6 +87,7 @@ from collections.abc import Callable, Container, Iterable
 from typing import TYPE_CHECKING, TypedDict, Any
 
 from tools.tree.aligned import AlignedRow
+from tools.tree import shared
 from tools.tree.atomic import atomic_text
 from tools.tree.literals import script_literals, sub_script_literals
 from tools.tree.english import load as load_english
@@ -248,8 +249,8 @@ def key(rec):
 
 
 def read_json(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    # A forked check takes the loader's parse (tools/tree/shared.py).
+    return shared.parsed(path)
 
 
 def json_files(paths):

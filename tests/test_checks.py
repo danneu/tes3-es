@@ -316,8 +316,9 @@ class ChecksTests(unittest.TestCase):
 
     def test_workers_are_capped_by_cores_and_memory(self) -> None:
         gib = 2**30
-        for cores, memory, expected in ((10, 32 * gib, 6), (4, 64 * gib, 4),
-                                        (16, 8 * gib, 1), (None, 64 * gib, 1)):
+        for cores, memory, expected in ((10, 32 * gib, 8), (4, 64 * gib, 4),
+                                        (16, 8 * gib, 1), (16, 2 * gib, 1),
+                                        (None, 64 * gib, 1)):
             values = {'SC_PAGE_SIZE': 4096, 'SC_PHYS_PAGES': memory // 4096}
             with self.subTest(cores=cores, memory=memory), \
                     patch.object(checks.os, 'cpu_count', lambda c=cores: c), \

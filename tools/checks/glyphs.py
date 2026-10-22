@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -39,7 +38,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.layout import tree
-from tools.tree import markers
+from tools.tree import markers, shared
 
 EXEMPT: frozenset[str] = frozenset(' \t\r\n')
 FONT_TAG = re.compile(r'<font\b[^>]*>', re.IGNORECASE)
@@ -94,7 +93,7 @@ def texts(layer: str) -> Iterator[tuple[str, str]]:
     if layout.has(layer, 'ini-source'):
         files.append(layout.path(layer, 'ini-source'))
     for path in files:
-        data = json.loads(path.read_text(encoding='utf-8'))
+        data = shared.parsed(path)  # the loader's parse in a forked check
         for record in data if isinstance(data, list) else [data]:
             name = record_name(record, path, root)
             if isinstance(record, dict) and record.get('type') == 'DialogueInfo' \

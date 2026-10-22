@@ -24,6 +24,8 @@ from pathlib import Path
 import sys
 from typing import Any
 
+from tools.tree import shared
+
 FOLDER = '.parsed'
 # The entries kept per folder: one set of dumps and the one before it.
 KEEP = 8
@@ -39,7 +41,13 @@ def entry(path: Path, data: bytes) -> Path:
 
 
 def load(path: str | os.PathLike[str]) -> Any:
-    """The parsed JSON of one English dump (see the module docstring)."""
+    """The parsed JSON of one English dump (see the module docstring);
+    in a forked check, the loader's (tools/tree/shared.py)."""
+    return shared.english(path, parse)
+
+
+def parse(path: str | os.PathLike[str]) -> Any:
+    """`load` without the loader's store."""
     source = Path(path)
     data = source.read_bytes()
     kept = entry(source, data)

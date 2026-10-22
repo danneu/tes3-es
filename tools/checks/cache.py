@@ -25,6 +25,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import threading
 from typing import Any, Callable, TypeAlias
@@ -69,26 +70,35 @@ def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
 
 class Hashes:
     """File digests for one run: seeded from the runner's basis (repository
-    files, by relative path) and otherwise remembered by path and stat."""
+    files, by relative path) and otherwise remembered by path and stat.
+    `still` is for one moment in which nothing moves (the end of a run):
+    listings and kinds are then remembered by path too; a lookup during
+    the run must see each path as it is when the check's turn comes."""
 
-    def __init__(self, root: Path, seed: dict[str, str] | None = None) -> None:
+    def __init__(self, root: Path, seed: dict[str, str] | None = None,
+                 still: bool = False) -> None:
         self.root = root
+        self.base = str(root)
         self.seed = dict(seed or {})
         self.memo: dict[tuple[str, int, int, int, int], str] = {}
+        self.still: dict[tuple[str, str], str | None] | None = {} if still else None
         self.lock = threading.Lock()
+
+    def full(self, path: str) -> str:
+        return os.path.join(self.base, path)
 
     def file(self, path: str) -> str | None:
         """The sha256 of a file, or None when it is not a readable file."""
         if path in self.seed:
             return self.seed[path]
-        full = self.root / path
+        full = self.full(path)
         try:
             st = os.stat(full)
         except OSError:
             return None
-        if not os.path.isfile(full):
-            return 'dir' if os.path.isdir(full) else None
-        key = (str(full), st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        if not stat.S_ISREG(st.st_mode):
+            return 'dir' if stat.S_ISDIR(st.st_mode) else None
+        key = (full, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
         with self.lock:
             found = self.memo.get(key)
         if found is None:
@@ -101,22 +111,40 @@ class Hashes:
                 self.memo[key] = found
         return found
 
+    def remembered(self, what: str, path: str, measure: Callable[[str], str | None]) -> str | None:
+        if self.still is None:
+            return measure(path)
+        with self.lock:
+            if (what, path) in self.still:
+                return self.still[(what, path)]
+        found = measure(path)
+        with self.lock:
+            self.still[(what, path)] = found
+        return found
+
     def listing(self, path: str) -> str | None:
         """A digest of a directory's entry names and kinds, or None."""
+        return self.remembered('listing', path, self._listing)
+
+    def _listing(self, path: str) -> str | None:
         try:
-            with os.scandir(self.root / path) as entries:
+            with os.scandir(self.full(path)) as entries:
                 names = sorted(f"{e.name}{'/' if e.is_dir() else ''}" for e in entries)
         except OSError:
             return None
         return hashlib.sha256('\0'.join(names).encode('utf-8', 'surrogateescape')).hexdigest()
 
     def kind(self, path: str) -> str | None:
-        full = self.root / path
-        if os.path.isdir(full):
-            return 'dir'
-        if os.path.isfile(full):
-            return 'file'
-        return 'other' if os.path.lexists(full) else None
+        """'dir', 'file', 'other' or None for a path that is not there."""
+        return self.remembered('kind', path, self._kind)
+
+    def _kind(self, path: str) -> str | None:
+        full = self.full(path)
+        try:
+            mode = os.stat(full).st_mode
+        except OSError:
+            return 'other' if os.path.lexists(full) else None
+        return 'dir' if stat.S_ISDIR(mode) else 'file' if stat.S_ISREG(mode) else 'other'
 
 
 def declared(name: str, root: Path, env: dict[str, str]) -> dict[str, Any]:
@@ -163,11 +191,11 @@ class Manifest:
 
 
 def relative(root: Path, path: str) -> str:
-    """A path as an entry keeps it: relative to the root when inside it."""
-    try:
-        return str(Path(path).relative_to(root))
-    except ValueError:
-        return path
+    """A path as an entry keeps it: relative to the root when inside it.
+    Both are normalized absolute paths (the traces' and the runner's), so a
+    prefix test answers; `Path.relative_to` cost seconds per run."""
+    prefix = str(root).rstrip(os.sep) + os.sep
+    return path[len(prefix):] if path.startswith(prefix) else path
 
 
 def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: set[str],
@@ -194,6 +222,7 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
     reads: dict[str, int] = {}
     writes: dict[str, int] = {}
     result = Manifest()
+    traces = str(folder.parent) + os.sep  # the run's own trace files are no output
     for record in records:
         if record['problems']:
             return f"trace problem: {record['problems'][0]}"
@@ -208,7 +237,8 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
             return 'a Python child was not traced'
         for table, merged in ((record['reads'], reads), (record['writes'], writes)):
             for path, stamp in table.items():
-                merged[path] = min(stamp, merged.get(path, stamp))
+                if not path.startswith(traces):
+                    merged[path] = min(stamp, merged.get(path, stamp))
         result.dirs.update(record['listed'])
         result.probes.update(record['probed'])
         result.env.update(record['env'])

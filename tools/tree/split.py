@@ -30,6 +30,8 @@ import unicodedata
 from collections.abc import Iterator
 from typing import Any
 
+from tools.tree import shared
+
 # A record is a decoded tes3conv JSON object; only "type" and "id" are used here.
 Record = dict[str, Any]
 
@@ -69,8 +71,7 @@ def dump(obj: Any, path: str) -> None:
 
 
 def load(path: str) -> Any:
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    return shared.parsed(path)  # the loader's parse in a forked check
 
 
 def group_key(rec: Record) -> str:

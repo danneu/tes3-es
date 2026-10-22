@@ -55,6 +55,7 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 from tools.tree import align
+from tools.tree import shared
 from tools.tree.english import load as load_english
 
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
@@ -767,8 +768,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
 # --- driver --------------------------------------------------------------
 
 def load(path: str) -> list[Record]:
-    with open(path, encoding="utf-8") as handle:
-        data = json.load(handle)
+    data = shared.parsed(path)  # the loader's parse in a forked check
     return data if isinstance(data, list) else [data]
 
 

@@ -72,7 +72,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import re
 import sys
 from collections import Counter
@@ -84,7 +83,7 @@ from typing import Any
 from tools.checks import spell
 from tools.links import topics
 from tools.layout import tree
-from tools.tree import keeps
+from tools.tree import keeps, shared
 from tools.tree.english import load as load_english
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
@@ -380,7 +379,7 @@ def english_topics(registry: Path) -> dict[str, str]:
 
 
 def json_records(path: Path) -> list[dict[str, Any]]:
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = shared.parsed(path)  # the loader's parse in a forked check
     return [r for r in (data if isinstance(data, list) else [data]) if isinstance(r, dict)]
 
 
