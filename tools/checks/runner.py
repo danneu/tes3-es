@@ -570,6 +570,37 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     return {key: count}, count == 0
 
 
+# How many of a failed check's own problem lines the console shows
+# (`failure_lines`); the log holds the rest.
+SHOWN_PROBLEMS = 5
+# The scan's count lines, which `failure_lines` does not repeat.
+SCAN_COUNTS = re.compile(r'^player-sex-scan: \d+ (?:candidates in|unreviewed lines)')
+
+
+def failure_lines(name: str, row: JsonObject, stdout_path: Path, stderr_path: Path,
+                  stdout: str) -> list[str]:
+    """What the console prints under a failed check's status line, which
+    shows only its metrics or error: the check's two logs, and for
+    player-sex-scan the lines it names (an unreviewed line, a stale row, a
+    twin's gendered Choice label), the first SHOWN_PROBLEMS of them and how
+    many more. The scan's log names only the first unreviewed lines
+    (tools/checks/player_sex_scan.py#unreviewed_lines), so the count of the
+    rest comes from the `unreviewed` metric."""
+    out = [f'  log: {stdout_path}', f'  log: {stderr_path}']
+    if name != 'player-sex-scan':
+        return out
+    named = [line for line in stdout.splitlines()
+             if line.startswith('player-sex-scan: ') and not SCAN_COUNTS.match(line)]
+    listed = sum(1 for line in named if line.startswith('player-sex-scan: unreviewed '))
+    unreviewed = (row.get('metrics') or {}).get('unreviewed', 0)
+    total = len(named) - listed + max(listed, unreviewed)
+    shown = named[:SHOWN_PROBLEMS]
+    out += [f'  {line}' for line in shown]
+    if total > len(shown):
+        out.append(f'  ... and {total - len(shown)} more (see the log)')
+    return out
+
+
 RATCHET_COLUMNS: tuple[str, ...] = ('check', 'metric', 'value', 'note')
 
 
@@ -852,6 +883,13 @@ def execute(layout: Tree, layer: str, out: Path,
             save(out / 'receipt.json', receipt)
             print(f"{job.name}: {row['status']} {row.get('metrics', row.get('error', ''))}",
                   flush=True)
+            if not row['passed']:
+                try:
+                    stdout = stdout_path.read_text()
+                except (OSError, ValueError):
+                    stdout = ''
+                for line in failure_lines(job.name, row, stdout_path, stderr_path, stdout):
+                    print(line, flush=True)
 
         Pool(root, out).all(jobs_for(active, tests), workers(), done)
         try:

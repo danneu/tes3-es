@@ -302,6 +302,38 @@ class FixedPlayerSexTest(unittest.TestCase):
         self.assertIsNone(self.fixed({"speaker_id": "habasi", "filters": []}))
 
 
+def hello(iid: str, disposition: int, sex: int | None = None,
+          speaker_sex: str = "Male") -> dict[str, object]:
+    """An English Nord Hello line, testing PcSex Equal `sex` when given."""
+    filters = [] if sex is None else [{"index": 0, "filter_type": "Function",
+                                       "function": "PcSex", "comparison": "Equal", "id": "",
+                                       "value": {"type": "Integer", "data": sex}}]
+    return {"type": "DialogueInfo", "id": iid, "speaker_race": "Nord",
+            "data": {"dialogue_type": "Voice", "disposition": disposition,
+                     "speaker_sex": speaker_sex, "speaker_rank": -1, "player_rank": -1},
+            "filters": filters}
+
+
+class VanillaPairTest(unittest.TestCase):
+    """STATUS A386: the pair test ignored disposition, speaker sex and order,
+    so the Nord's "Get out of here, before you get hurt!" at 0 counted as
+    covered by "What is it, lass?" at 50 and no sweep saw it."""
+
+    def paired(self, *recs: dict[str, object]) -> list[str]:
+        return [str(r["id"]) for r in scan.sex_paired(list(recs))]
+
+    def test_a_line_after_a_female_line_under_the_same_conditions_is_male_only(self) -> None:
+        self.assertEqual(self.paired(hello("lass", 50, 1), hello("new", 50)), ["lass", "new"])
+
+    def test_another_disposition_speaker_sex_or_order_covers_nobody(self) -> None:
+        self.assertEqual(self.paired(hello("lass", 50, 1), hello("hurt", 0)), ["lass"])
+        self.assertEqual(self.paired(hello("lass", 50, 1, "Female"), hello("new", 50)),
+                         ["lass"])
+        self.assertEqual(self.paired(hello("new", 50), hello("lass", 50, 1)), ["lass"])
+        # A male-player line leaves the next line to women: not a male half.
+        self.assertEqual(self.paired(hello("lad", 50, 0), hello("new", 50)), ["lad"])
+
+
 class LostLinksTest(unittest.TestCase):
     def test_a_topic_holding_a_hit_word_in_o_is_lost(self) -> None:
         self.assertEqual(scan.lost_links(["forastero", "Nerevarine"],

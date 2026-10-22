@@ -70,7 +70,8 @@ Two refinements over T58 drop hits that do not gender the player:
     FIXED_NOUNS.
 A line is left out when it already tests PcSex (a split male line and its
 twin included), when its English is the unfiltered half of a vanilla pair
-split by PcSex, or when a `SameSex` filter and the speaker's known sex fix
+split by PcSex (a female-player line under exactly its conditions comes
+first, `sex_paired`), or when a `SameSex` filter and the speaker's known sex fix
 the player's sex (fixed_player_sex). A line that fires for a female player
 only is fixed in place, not split; the summary lists those ids. Last, a
 line the layer's `player-sex-keep` list (id, note; tools/tree/keeps.py)
@@ -623,13 +624,37 @@ def read_english(masters: list[Path]) -> English:
                 by_topic[topic].append(rec)
     paired: set[tuple[str, str]] = set()
     for topic, recs in by_topic.items():
-        female = {conditions(r, True) for r in recs if tests_pc_sex(r)}
-        if not female:
-            continue  # no PcSex line, no pair: most topics
-        for r in recs:
-            if tests_pc_sex(r) or conditions(r, False) in female:
-                paired.add((topic, str(r.get('id'))))
+        paired.update((topic, str(r.get('id'))) for r in sex_paired(recs))
     return English(dict(by_id), paired)
+
+
+def fires_when(rec: Record, drop_sex: bool) -> str:
+    """Every condition of an English line, its speaker's sex and the
+    disposition it needs included (`conditions` leaves those out)."""
+    data = rec.get('data') or {}
+    return json.dumps([conditions(rec, drop_sex), data.get('speaker_sex'),
+                       data.get('disposition')])
+
+
+def sex_paired(recs: list[Record]) -> list[Record]:
+    """The lines of one English topic, in file order, that are a half of a
+    vanilla PcSex pair: each line that tests PcSex, and each line after a
+    female-player line that fires under exactly its other conditions. The
+    engine takes the first line that fires, so a woman hears the earlier
+    line and only a man reaches the later one. A female line at another
+    disposition or for the other speaker sex covers nobody: "What is it,
+    lass?" at 50 does not keep a woman from the Nord's "Get out of here,
+    before you get hurt!" at 0 (STATUS A386)."""
+    out: list[Record] = []
+    female: set[str] = set()
+    for r in recs:
+        if tests_pc_sex(r):
+            out.append(r)
+            if for_female_player(r):
+                female.add(fires_when(r, True))
+        elif female and fires_when(r, False) in female:
+            out.append(r)
+    return out
 
 
 def read_aligned(path: Path) -> tuple[dict[tuple[str, str], str], set[tuple[str, str]]]:

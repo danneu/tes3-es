@@ -421,6 +421,46 @@ class ChecksTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checks.metrics('player-sex-scan', 'player-sex-scan: done', '')
 
+    def test_a_failed_check_prints_its_logs_and_the_scan_its_lines(self) -> None:
+        # STATUS A386: a failed player-sex-scan showed only its metrics; the
+        # lines were in its log alone.
+        stdout_path, stderr_path = Path('r/x.stdout.log'), Path('r/x.stderr.log')
+        self.assertEqual(checks.failure_lines('lint', {}, stdout_path, stderr_path, 'anything'),
+                         ['  log: r/x.stdout.log', '  log: r/x.stderr.log'])
+        named = [f'player-sex-scan: unreviewed Morrowind (es)|{n}|Hello (Voice)'
+                 for n in range(20)]
+        out = '\n'.join(['player-sex-scan: 7 candidates in 5 topics -> c.tsv',
+                         'player-sex-scan: 26 unreviewed lines (Voice 26)', *named,
+                         '  ... and 6 more (--unreviewed-out writes them all)',
+                         '  judge them: ...'])
+        row = {'metrics': {'candidates': 7, 'unreviewed': 26}}
+        lines = checks.failure_lines('player-sex-scan', row, stdout_path, stderr_path, out)
+        self.assertEqual(lines[2:], [f'  {line}' for line in named[:checks.SHOWN_PROBLEMS]]
+                         + [f'  ... and {26 - checks.SHOWN_PROBLEMS} more (see the log)'])
+        # A stale row counts beside the unreviewed lines; with few, no tail.
+        out = ('player-sex-scan: 7 candidates in 5 topics -> c.tsv\n'
+               'player-sex-scan: 1 unreviewed lines (Topic 1)\n'
+               'player-sex-scan: unreviewed T (es)|1|a (Topic)\n'
+               'player-sex-scan: stale player-sex-reviewed:9 T (es) 2 (a): names no line\n')
+        lines = checks.failure_lines('player-sex-scan', {'metrics': {'unreviewed': 1}},
+                                     stdout_path, stderr_path, out)
+        self.assertEqual(lines[2:], ['  player-sex-scan: unreviewed T (es)|1|a (Topic)',
+                                     '  player-sex-scan: stale player-sex-reviewed:9 T (es) 2 '
+                                     '(a): names no line'])
+        # A scan that exited 1 has no metrics: the lines it printed still show.
+        self.assertEqual(len(checks.failure_lines('player-sex-scan', {}, stdout_path,
+                                                  stderr_path, out)), 4)
+
+    def test_execute_prints_the_logs_of_a_failed_check_only(self) -> None:
+        printed = io.StringIO()
+        commands = self.commands(exit_codes={'lint': 3})
+        with contextlib.redirect_stdout(printed):
+            checks.execute(self.tree, 'core', self.out, commands)
+        text = printed.getvalue()
+        self.assertIn(f"  log: {self.out / 'lint.stdout.log'}", text)
+        self.assertIn(f"  log: {self.out / 'lint.stderr.log'}", text)
+        self.assertNotIn('typecheck.stdout.log', text)
+
     def test_typography_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['typography'],
                          ['python3', '-m', 'tools.checks.typography', '--layer', 'core'])
