@@ -6545,6 +6545,42 @@
     "flags": "",
     "id": "509077162812228948",
     "prev_id": "6986172382590219429",
+    "next_id": "509077162812228948F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "No tengo mucho trabajo para alguien con el rango de espadachín. Estos Redoran son bastante honorables y mantienen las cosas tranquilas por aquí. Si necesitas algún consejo o tienes preguntas sobre tus órdenes, ven a hablar conmigo. Yo solía ser el maestro del Gremio. Hay algunas cosas que podría decir a un futuro %PCRank. Busca a Eydis Ojo-de-Fuego en Balmora o a Hrundi en Sadrith Mora si buscas desafíos. Puedes hablar con Lorbumol gro-Uglakh en Vivec para que te dé órdenes.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "509077162812228948F",
+    "prev_id": "509077162812228948",
     "next_id": "726618815414722443",
     "data": {
       "dialogue_type": "Topic",
@@ -6561,14 +6597,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "No tengo mucho trabajo para alguien con el rango de espadachín. Estos Redoran son bastante honorables y mantienen las cosas tranquilas por aquí. Si necesitas algún consejo o tienes preguntas sobre tus órdenes, ven a hablar conmigo. Yo solía ser el maestro del Gremio. Hay algunas cosas que podría decir a un futuro %PCRank. Busca a Eydis Ojo-de-Fuego en Balmora o a Hrundi en Sadrith Mora si buscas desafíos. Puedes hablar con Lorbumol gro-Uglakh en Vivec para que te dé órdenes.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "726618815414722443",
-    "prev_id": "509077162812228948",
+    "prev_id": "509077162812228948F",
     "next_id": "1925031993149376817",
     "data": {
       "dialogue_type": "Topic",

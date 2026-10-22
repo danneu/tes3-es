@@ -10,6 +10,53 @@
     "flags": "",
     "id": "15207325092576622666",
     "prev_id": "",
+    "next_id": "15207325092576622666F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, están cerca. Busca guía en los de la ciudad a quienes conoces y en quienes confías. Encuentra a quienes puedan darle uso a objetos como estos. Prueba tu temple ante mí, Nerevarine, ¡y pronto estaremos juntos de nuevo!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15207325092576622666F",
+    "prev_id": "15207325092576622666",
     "next_id": "3162028350852509",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3162028350852509",
-    "prev_id": "15207325092576622666",
+    "prev_id": "15207325092576622666F",
     "next_id": "3073815932232449506",
     "data": {
       "dialogue_type": "Topic",

@@ -690,6 +690,53 @@
     "flags": "",
     "id": "92038942909521601",
     "prev_id": "22911232913039718394F",
+    "next_id": "92038942909521601F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando tengas la certeza de que Ald Daedroth es seguro, volverás aquí conmigo. Entonces te acompañaré y juntos podremos cruzar el agua hasta Ald Daedroth. Si llego a salvo al viejo santuario y veo la gran estatua del santuario interior, el lugar es seguro para mi pueblo. No domino las artes de la guerra, pero tengo coraje. Apuesto mi vida por que mi pueblo esté a salvo. Pero si Ald Daedroth no es seguro... si muero en el viaje... recuerda... si muero, no te nombrarán Nerevarine Ahemmusa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50; \r\nJournal \"B2_AhemmusaSafe\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "92038942909521601F",
+    "prev_id": "92038942909521601",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -716,6 +763,17 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

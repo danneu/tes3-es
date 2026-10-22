@@ -25902,6 +25902,53 @@
     "flags": "",
     "id": "834231106227620177",
     "prev_id": "11650288282545167",
+    "next_id": "834231106227620177F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Hlo_KF010.mp3",
+    "text": "Vuelve al pantano, lagarto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1[Argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "834231106227620177F",
+    "prev_id": "834231106227620177",
     "next_id": "2742715885188863080",
     "data": {
       "dialogue_type": "Voice",
@@ -25929,6 +25976,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -25937,7 +25995,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2742715885188863080",
-    "prev_id": "834231106227620177",
+    "prev_id": "834231106227620177F",
     "next_id": "19292776168551930",
     "data": {
       "dialogue_type": "Voice",
@@ -34412,6 +34470,53 @@
     "flags": "",
     "id": "22110306541847621216",
     "prev_id": "8988138352014524425",
+    "next_id": "22110306541847621216F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Hlo_KM010.mp3",
+    "text": "Vuelve al pantano, lagarto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1[Argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22110306541847621216F",
+    "prev_id": "22110306541847621216",
     "next_id": "1068915293256262618",
     "data": {
       "dialogue_type": "Voice",
@@ -34439,6 +34544,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -34447,7 +34563,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1068915293256262618",
-    "prev_id": "22110306541847621216",
+    "prev_id": "22110306541847621216F",
     "next_id": "684144442631023898",
     "data": {
       "dialogue_type": "Voice",
@@ -55032,6 +55148,42 @@
     "flags": "",
     "id": "12466288081175912522",
     "prev_id": "3045657162447931105",
+    "next_id": "12466288081175912522F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Hlo_OM086.mp3",
+    "text": "Te saludo como a un amigo.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12466288081175912522F",
+    "prev_id": "12466288081175912522",
     "next_id": "10162304963215917131",
     "data": {
       "dialogue_type": "Voice",
@@ -55048,14 +55200,26 @@
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM086.mp3",
     "text": "Te saludo como a un amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "10162304963215917131",
-    "prev_id": "12466288081175912522",
+    "prev_id": "12466288081175912522F",
     "next_id": "10162304963215917131F",
     "data": {
       "dialogue_type": "Voice",
@@ -62642,6 +62806,42 @@
     "flags": "",
     "id": "32054218891714421460",
     "prev_id": "30216228961165010910",
+    "next_id": "32054218891714421460F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Hlo_OF086.mp3",
+    "text": "Te saludo como a un amigo.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32054218891714421460F",
+    "prev_id": "32054218891714421460",
     "next_id": "233503813207404794",
     "data": {
       "dialogue_type": "Voice",
@@ -62658,14 +62858,26 @@
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF086.mp3",
     "text": "Te saludo como a un amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "233503813207404794",
-    "prev_id": "32054218891714421460",
+    "prev_id": "32054218891714421460F",
     "next_id": "233503813207404794F",
     "data": {
       "dialogue_type": "Voice",

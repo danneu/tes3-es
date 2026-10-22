@@ -693,6 +693,53 @@
     "flags": "",
     "id": "1619129454666713012",
     "prev_id": "86832617126282925",
+    "next_id": "1619129454666713012F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bIdl_NM017.mp3",
+    "text": "Extraño e invitado...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1619129454666713012F",
+    "prev_id": "1619129454666713012",
     "next_id": "32326141201046222833",
     "data": {
       "dialogue_type": "Voice",
@@ -720,6 +767,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -728,7 +786,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32326141201046222833",
-    "prev_id": "1619129454666713012",
+    "prev_id": "1619129454666713012F",
     "next_id": "804231054706829371",
     "data": {
       "dialogue_type": "Voice",

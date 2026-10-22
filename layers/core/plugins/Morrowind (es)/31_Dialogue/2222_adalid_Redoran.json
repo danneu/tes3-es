@@ -5220,6 +5220,53 @@
     "flags": "",
     "id": "186815983863029704",
     "prev_id": "2878816960106924190",
+    "next_id": "186815983863029704F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Con mi influencia, los demás consejeros deberían acceder a nombrarte adalid. Todos menos Bolvyn Venim. Él jamás permitiría que se nombrara adalid a un forastero, y tampoco puedes matarlo sin más, porque provocarías a los demás consejeros. Pero si cuentas con el respaldo del Consejo Redoran, quizá Venim acepte un duelo honorable.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "186815983863029704F",
+    "prev_id": "186815983863029704",
     "next_id": "16231210523020915328",
     "data": {
       "dialogue_type": "Topic",
@@ -5247,6 +5294,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5255,7 +5313,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16231210523020915328",
-    "prev_id": "186815983863029704",
+    "prev_id": "186815983863029704F",
+    "next_id": "16231210523020915328F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Rescataste a mi hijo. No hay palabras para expresar mi gratitud. Por consiguiente, te nombro adalid de la Casa Redoran. También prometo emplear mi influencia ante los demás consejeros de la Casa Redoran. Por desgracia, queda un obstáculo. Bolvyn Venim jamás nombrará adalid a un forastero. Pero si cuentas con el respaldo total del consejo, quizá acceda a un duelo honorable.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_RescueSarethi",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16231210523020915328F",
+    "prev_id": "16231210523020915328",
     "next_id": "1423530265133302510",
     "data": {
       "dialogue_type": "Topic",
@@ -5294,6 +5410,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100"
@@ -5302,7 +5429,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1423530265133302510",
-    "prev_id": "16231210523020915328",
+    "prev_id": "16231210523020915328F",
+    "next_id": "1423530265133302510F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rescataste a mi hijo. No hay palabras para expresar mi gratitud. Por consiguiente, te nombro adalid de la Casa Redoran. También prometo emplear mi influencia ante los demás consejeros de la Casa Redoran. Por desgracia, queda un obstáculo. Bolvyn Venim jamás nombrará adalid a un forastero. Pero si cuentas con el respaldo total del consejo, quizá acceda a un duelo honorable.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_RescueSarethi",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100\r\nmodFactionReaction Redoran Nerevarine 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1423530265133302510F",
+    "prev_id": "1423530265133302510",
     "next_id": "303225232287294982",
     "data": {
       "dialogue_type": "Topic",
@@ -5341,6 +5526,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100\r\nmodFactionReaction Redoran Nerevarine 4"
@@ -5349,7 +5545,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "303225232287294982",
-    "prev_id": "1423530265133302510",
+    "prev_id": "1423530265133302510F",
     "next_id": "12781408915510135",
     "data": {
       "dialogue_type": "Topic",
@@ -5480,6 +5676,75 @@
     "flags": "",
     "id": "410511855111512100",
     "prev_id": "12781408915510135F",
+    "next_id": "410511855111512100F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Rescataste a mi hijo. No hay palabras para expresar mi gratitud. Por consiguiente, te nombro adalid de la Casa Redoran. También prometo emplear mi influencia ante los demás consejeros de la Casa Redoran. Por desgracia, queda un obstáculo. Bolvyn Venim jamás nombrará adalid a un forastero. Pero si cuentas con el respaldo total del consejo, quizá acceda a un duelo honorable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_RescueSarethi",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";don't mod faction reaction if you belong to Redoran already.\r\nJournal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "410511855111512100F",
+    "prev_id": "410511855111512100",
     "next_id": "2011844183008930558",
     "data": {
       "dialogue_type": "Topic",
@@ -5529,6 +5794,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";don't mod faction reaction if you belong to Redoran already.\r\nJournal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100"
@@ -5537,7 +5813,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2011844183008930558",
-    "prev_id": "410511855111512100",
+    "prev_id": "410511855111512100F",
+    "next_id": "2011844183008930558F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rescataste a mi hijo. No hay palabras para expresar mi gratitud. Por consiguiente, te nombro adalid de la Casa Redoran. También prometo emplear mi influencia ante los demás consejeros de la Casa Redoran. Por desgracia, queda un obstáculo. Bolvyn Venim jamás nombrará adalid a un forastero. Pero si cuentas con el respaldo total del consejo, quizá acceda a un duelo honorable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_RescueSarethi",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100\r\nmodFactionReaction Redoran Nerevarine 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2011844183008930558F",
+    "prev_id": "2011844183008930558",
     "next_id": "1981528871510324346",
     "data": {
       "dialogue_type": "Topic",
@@ -5587,6 +5932,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_SarethiHort\" 50\r\nJournal HR_RescueSarethi 100\r\nmodFactionReaction Redoran Nerevarine 4"
@@ -5595,7 +5951,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1981528871510324346",
-    "prev_id": "2011844183008930558",
+    "prev_id": "2011844183008930558F",
     "next_id": "671619443762427879",
     "data": {
       "dialogue_type": "Topic",

@@ -745,6 +745,42 @@
     "flags": "",
     "id": "1861830449286939983",
     "prev_id": "712511666137751854",
+    "next_id": "1861830449286939983F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las estatuas inquietan, pero desde luego no son asunto de un forastero.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1861830449286939983F",
+    "prev_id": "1861830449286939983",
     "next_id": "1973822960200924559",
     "data": {
       "dialogue_type": "Topic",
@@ -761,14 +797,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Las estatuas inquietan, pero desde luego no son asunto de un forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1973822960200924559",
-    "prev_id": "1861830449286939983",
+    "prev_id": "1861830449286939983F",
     "next_id": "2944011921228814250",
     "data": {
       "dialogue_type": "Topic",

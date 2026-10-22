@@ -535,6 +535,64 @@
     "flags": "",
     "id": "5554327322441623692",
     "prev_id": "128565411267027790",
+    "next_id": "5554327322441623692F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen trabajo, %PCName. Eres el primer %PCRank que logra que Manwe pague sus cuotas. Sabía que podía contar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_JoinUs",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_PayDues 100\r\nPlayer->RemoveItem Gold_001 1000\r\nModDisposition 15\r\nModPCFacRep 5 \"Mages Guild\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5554327322441623692F",
+    "prev_id": "5554327322441623692",
     "next_id": "26207289852195416322",
     "data": {
       "dialogue_type": "Topic",
@@ -573,6 +631,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_PayDues 100\r\nPlayer->RemoveItem Gold_001 1000\r\nModDisposition 15\r\nModPCFacRep 5 \"Mages Guild\""
@@ -581,7 +650,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26207289852195416322",
-    "prev_id": "5554327322441623692",
+    "prev_id": "5554327322441623692F",
+    "next_id": "26207289852195416322F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen trabajo, %PCName. Eres el primer %PCRank que consigue que Manwe pague sus cuotas. Sabía que podía contar contigo. ¿Convenciste también a Llarar Bereloth de unirse a nosotros?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_PayDues 100\r\nPlayer->RemoveItem Gold_001 1000\r\nModDisposition 15\r\nModPCFacRep 5 \"Mages Guild\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26207289852195416322F",
+    "prev_id": "26207289852195416322",
     "next_id": "216047938293154011",
     "data": {
       "dialogue_type": "Topic",
@@ -609,6 +725,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_PayDues 100\r\nPlayer->RemoveItem Gold_001 1000\r\nModDisposition 15\r\nModPCFacRep 5 \"Mages Guild\""
@@ -617,7 +744,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "216047938293154011",
-    "prev_id": "26207289852195416322",
+    "prev_id": "26207289852195416322F",
     "next_id": "16847177657230130",
     "data": {
       "dialogue_type": "Topic",

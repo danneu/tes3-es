@@ -370,6 +370,42 @@
     "flags": "",
     "id": "946486301438720371",
     "prev_id": "31965221502410729584",
+    "next_id": "946486301438720371F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ahora estás al mando del Gremio de Luchadores, %PCName. ¿Serás un buen %PCRank? El tiempo lo dirá.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "946486301438720371F",
+    "prev_id": "946486301438720371",
     "next_id": "2248484191897682",
     "data": {
       "dialogue_type": "Topic",
@@ -386,14 +422,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "Ahora estás al mando del Gremio de Luchadores, %PCName. ¿Serás un buen %PCRank? El tiempo lo dirá.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2248484191897682",
-    "prev_id": "946486301438720371",
+    "prev_id": "946486301438720371F",
     "next_id": "9465236251712630838",
     "data": {
       "dialogue_type": "Topic",
