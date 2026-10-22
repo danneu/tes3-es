@@ -20,10 +20,15 @@ Spanish must agree with a female player. That covers:
 - adjectives and participles about her ("estás herido", "pareces cansado");
 - address nouns ("forastero", "orco", "ciudadano");
 - titles ("el Nerevarine", "el Encarnado");
-- third-person mentions of her ("ese forastero que dice ser...");
+- third-person mentions of her, even in a remark that sounds general
+  ("Venim nunca nombrará adalid a un forastero", said of her own bid);
 - relatives ("eres el que");
 - comparisons or groups that count her;
-- "juntos" from a female speaker;
+- "juntos", "nosotros", "ambos" from a female speaker when the group is
+  just her and the player ("pronto estaremos juntos", "entre nosotros");
+- an adjective or article about her before %PCRank or %PCClass ("un buen
+  %PCRank", "el primer %PCRank", "un futuro %PCRank"): the rank keeps its
+  form, but the words around it describe her (DECISIONS 393(4));
 - Choice labels she picks ("Soy el Nerevarine").
 
 NOT counted:
@@ -32,7 +37,7 @@ NOT counted:
 - generic statements;
 - groups that do not include her;
 - a male speaker's "juntos";
-- faction rank names (DECISIONS 390(6));
+- faction rank names themselves (DECISIONS 390(6));
 - words with one form for both sexes;
 - a task noun after "de" (DECISIONS 408);
 - set cries ("¡Al ladrón!").
