@@ -304,7 +304,7 @@ The model is `topic_graph.py`'s, imported, not copied:
   `keywordsearch.cpp:39-99`).
 - Speaker compatibility. A topic links only for a speaker who has a
   response on it (`mActorKnownTopics`, `dialoguemanagerimp.cpp:123` and
-  `:344-374`; DEC-0206). This is checked field by field over speaker
+  `:344-374`; DEC-0064). This is checked field by field over speaker
   id, race, class, faction and sex, cell-blind (`cells=False`), as in
   `topic_graph.py`.
 - Self-echo. A Topic response naming its own topic teaches nothing new.
@@ -367,7 +367,7 @@ After the first `seed` on the current tree:
   (inflection rows and the `faith` `*` rule), which is why `topic-graph`
   cannot see the loss. `fe verdadera` is spoken only in an Idle bark
   (Voice, which never links, TOOL-0238) and in its own response
-  (self-echo), so the claim in DEC-0206 that the topic stays
+  (self-echo), so the claim, when `fe` became `fe verdadera`, that the topic stays
   learnable no longer holds. The `locked door` topic is `puerta cerrada`
   in Spanish. It is still learnable through 8 lines, but the Trels Varis
   info's `AddTopic` grant is broken. English has 188 topics granted by
@@ -488,7 +488,7 @@ pair, is reported by `check` at commit.
    Answered 2026-10-19: accepted as recommended.
 4. **Should accident rows need a note?** 518 prefix accidents carry none.
    Recommendation: no. The word key already makes each one visible and
-   reviewable, and DEC-0206 accepted the big ones (`guardia`, `salud`,
+   reviewable, and DEC-0064 accepted the big ones (`guardia`, `salud`,
    `fuerza`...) at the topic level. Require a note only for whole-word
    accidents if the owner wants parity with `topic-collisions-ok.tsv`.
    Answered 2026-10-16: no note (RUN-A206).

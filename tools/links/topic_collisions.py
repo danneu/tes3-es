@@ -45,7 +45,7 @@ for the cell when one is a case-insensitive prefix of the other. The engine
 tests a cell filter as a prefix of the player's cell name
 (apps/openmw/mwdialogue/filter.cpp:196-203 `Filter::testActor`,
 `ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
-topic only paints in the window of an NPC who answers it (DEC-0206), so
+topic only paints in the window of an NPC who answers it (DEC-0064), so
 a line said in one cell cannot link a topic answered only in another.
 Rank, disposition and the script filters are ignored. A line with no speaker
 filters is compatible with everything, which is the case that matters: a

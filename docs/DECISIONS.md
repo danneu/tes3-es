@@ -38,11 +38,16 @@ Rejected:
 - A hand row per twin: it only repeats the male line's.
 - Leaving listed text unreviewed: the lists protect a register, not a review.
 
-## DEC-0004. Topic ids are renamed only through a tool (2026-09-03)
-Context: the engine links a topic when its id appears verbatim, accent-sensitive, in dialogue text. Fixing a misspelled word in text silently breaks the link unless the topic id changes with it.
-Decision: `scripts/rename_topic.py` is the only way to rename a topic; it updates AddTopic refs and the topic file. Filters that name a class/race/faction are left alone (f6df938).
-Consequences: 11 topic renames in the spelling pass; more in pass 2.
-Status: applied.
+## DEC-0004. Topic renames (2026-09-03)
+
+Rule: Rename a topic id only with `tools/edit/rename_topic.py`; filters naming a class, race or faction stay. A renamed topic deletes its English original with one DELETED Dialogue record, alone in its file, numbered after the last file of its `NN_Dialogue` directory, in the plugin translating the owning master, only once every English info sits under the Spanish topic and no Spanish plugin declares the id. A Spanish line that translates an English info takes that info's id, chain and filters.
+
+Why: the engine links an id verbatim, so a text fix breaks a link unless the id moves with it. A live English original plays its lines twice, once untranslated. An INFO after a DELETED DIAL falls into the previous topic.
+
+Rejected:
+- Exception rows for a live original (a second live topic is a bug).
+- Renumbering the Dialogue directories.
+- Deleting English infos one by one.
 
 ## DEC-0005. Script text is authoritative; OpenMW compiles it (2026-09-03)
 Context: tes3conv preserves compiled script bytecode and never recompiles, so a text edit does not change what the vanilla engine runs. OpenMW compiles every script from source at load time.
@@ -288,11 +293,16 @@ Why: the player matches the name on screen; a link must not force "a el"; the fi
 
 Rejected: "el Imperio" as the topic id; thinning a repeated emphatic under the filler quota.
 
-## DEC-0053. Crassius Curio's pet names and the "join X" topic ids (2026-09-04)
-Context: the run 8 review raised two corpus splits. (a) Curio calls the player "dumpling" (31 lines), "pudding" (18) and "honey" (11); the Spanish had "bola de carne" for both dumpling and pudding, plus "masa de carne", "budín", "pastelito" and the calque "miel". "Bola de carne" reads as an insult, not an endearment. (b) Seven join topics were preposition-initial ids ("al Templo", "al Consejo", "al Gremio de Luchadores", "al Gremio de Magos", "al Culto Imperial", "a la Morag Tong", "a la Casa Redoran"). The engine links the longest id found in a line, so every "ve al Templo" in unrelated dialogue linked the join topic, and writers had to phrase around 250-odd incidental matches.
-Decision: (a) One Spanish word per English word, chosen by the English of each record: dumpling -> "bomboncito", pudding -> "pastelito", honey -> "cariño". The four idle lines "Ummm... pudding!" are food and keep "pudin". Rejected: keeping "bola de carne" as a grotesque tic; the English tic is saccharine, not grotesque. (b) The seven ids are renamed to "unirte a X", the form the NPC lines already use ("si quieres unirte al Templo"), with `rename_topic.py`. "a nuestra causa" stays: it almost never appears incidentally. Lines that say "unirme a" or "unirse a" lose the inline link but keep the topic through the result scripts; they are not rewritten.
-Consequences: 50 Curio records swept by id (`tmp/curio.py`); seven topic files renamed; "bomboncito" in spell-allow.txt. Writers no longer need to avoid "al Templo" and the like; the brief's protect list is unchanged because the topic ids are still matched verbatim.
-Status: applied.
+## DEC-0053. Crassius Curio's pet names (2026-09-04)
+
+Rule: Each of Curio's endearments takes one Spanish word, chosen by the English of the record: "dumpling" is "bomboncito", "pudding" is "pastelito" and "honey" is "cariño". His idles "Ummm... pudding!" mean food and keep "pudin".
+
+Why: the English tic is saccharine, not grotesque, and one word per English word keeps it recognizable.
+
+Rejected:
+- "bola de carne" for dumpling or pudding (it reads as an insult).
+- "miel" for honey (a calque).
+- "masa de carne" and "budín" (each splits one English word into several renderings).
 
 ## DEC-0054. Misspelled ids, journal terms, accidental links (2026-09-05)
 
@@ -361,11 +371,16 @@ Why: An agentless passive stays impersonal in Spanish, with no gender mark on th
 
 Rejected: "Consigue expiar tus culpas": not a Spanish collocation.
 
-## DEC-0064. Topic ids that are Spanish words: "Vas" becomes "ruinas de Vas" (2026-09-05)
-Context: the engine hyperlinks a topic id wherever it occurs whole-word, case-insensitively, in a line whose speaker has a response on that topic. Some translated ids are ordinary Spanish words. The Dwemer ruin "Vas" is answered by Percius Mercius and Ulyne Henim, so every generic "vas a" line either of them can speak linked to the ruin. English never has this problem, and a data-driven check is needed because Tamriel Rebuilt will add topics of its own.
-Decision: (1) `just topic-collisions` (scripts/topic_collisions.py) reports these lines for every single-word topic id that hunspell accepts as a Spanish word; accepted rows go in `topic-collisions-ok.tsv`. It is a review list, not a zero-target lint: links to the topic's own concept (guardia, bendición, magia) are fine. (2) A common-word topic that names a place or item gets a qualified id: "Vas" is now "ruinas de Vas"; the cell keeps its name, the journal keeps the bare name, and the eight dialogue lines whose English names the ruin say "las ruinas de Vas" so they keep linking (the topic has no AddTopic script and is learned only through Percius's Órdenes line). (3) The other common-word topics are triaged in their own pass under this policy: proper names and items get a qualifier, verb or function-word topics take a noun form when the English allows, content words are accepted.
-Consequences: `scripts/rename_topic.py` for the id, one prose script for the eight lines; `topic-collisions` drops from 56 Vas rows to 0.
-Status: applied for Vas; the triage of the remaining topics is pending.
+## DEC-0064. Topic ids that are ordinary words (2026-09-05)
+
+Rule: Rename an ordinary-word id that is the problem: a place or item takes a qualified id ("ruinas de Vas"); a verb, participle or fragment, a noun phrase its lines say ("deberes", "unirte al Templo", "fondos malversados"). Every line the English links, the teaching line first, must say the new id; a journal uses it only where it says the same. Keep an id that links its own concept or inflections, that the English over-links alike, or that is idiomatic ("fui expulsado"); "salud" stays despite "Saludos" (owner). Fix strays and verb clashes ("lanzar") in the line.
+
+Why: an id links at any word it starts, for an NPC who answers it, and painting teaches the topic.
+
+Rejected:
+- Renaming by cost alone ("Imperiales"), or to a form linking lines cannot say ("favores").
+- Ids that collide as much ("la fe", "la ley", "encantamiento").
+- Rewording each "deberías" over renaming `deber`.
 
 ## DEC-0065. Outlander is reserved; the stranger palette (2026-09-05)
 
@@ -476,52 +491,6 @@ Why: forcing the guard would let any other dropped token through unseen. Louis s
 Rejected:
 - Smoothing Louis's false starts into fluent Spanish: it loses the character the English draws.
 - Taking his "barco volador" as the corpus term for airship: the corpus uses three words, and no quest title was decided here.
-
-## DEC-0103. Aesliip's account and strength-test completion (2026-09-08)
-
-Context: run 38 reviews bm-quest-08, 22 dialogue fields continuing the
-BM_Draugr strength test. Both roles independently read all target contexts,
-the complete 16-stage journal, unfiltered Aesliip/Korst/Tharsten dialogue and
-four quest scripts. Each retained 267 complete English source records.
-
-Decision: Greeting 1/9350210202355119218's "this poor soul" refers to Aesliip,
-not the player's soul. His full account identifies stronger frost daedra and
-his own miserable existence. Preserve the conditional threat if interrupted.
-English grew old/3258053912282825504 (Spanish envejecí/1344831305125161186)
-describes an Eater of Flesh, not viscera. Restore the voluntary extension of
-his life and past ability to maintain the barrier for his people's survival.
-The journal and scripts distinguish immortal life from invulnerability and
-support both hostile death and voluntary release after the daedra die.
-
-Korst's Aesliip/2661814100341231315 says he read historical accounts, not heard
-stories. Preserve his early incomplete knowledge rather than inserting the
-later revelation. Greeting 1/271356762257920696 asks for news about Aesliip;
-match the meaning of Hello/5732240791013118403. The completion branches
-313774185293056124 and 1914988672101923 distinguish discovering more creatures
-from recognizing Aesliip's unexpected nature. Korst's "would be proud" remains
-conditional personal endorsement, not formal admission or a future promise.
-
-Retain aldea skaal in the parallel return instructions. Replacing it with
-poblado skaal caused the longer cell match to hide the separate Skaal topic
-match in two lines. Both phrases express village accurately; no protection
-exception is necessary. Retain the Vas cell string naturally in the existing
-directive "Vas a probar tu fuerza". No topic/cell renames or term changes.
-
-The generated writer and verifier tasks were used for actual work for the
-first time. The verifier independently corrected three "al aldea" agreement
-errors introduced by the writer's late phrase substitution. Final review:
-19 accepted, three corrected, zero disputed; 18 changed fields across four
-files and four unchanged. No companions, owner choices or application
-exceptions. The exact parent/output bindings and full research are retained
-in tmp/runs/run38/; scratch/20260908-run38-review.md records the audit.
-
-Validation: all required checks pass, including zero lint name/prose findings,
-type mismatches, unknown words and variety hits; all four plugins build.
-complete-run confirms matching review, application and checks. Snapshot audit
-confirms only the 18 reviewed text fields changed. No implementation changed;
-the previously passing 232-test suite was not rerun. One frozen unit is credited;
-next is bm-quest-09. Generate both human and JSON handoffs next time so agents
-can inspect hashes without parsing the human prompt's embedded JSON.
 
 ## DEC-0105. Castle Karstaag investigation and prophecy branches (2026-09-08)
 
@@ -740,19 +709,6 @@ Decision: The cell "Fort Frostmoth, Imperial Cult Shrine" is "Fuerte Frostmoth, 
 Consequences: one cell renamed with scripts/rename_cell.py (1 cell record, 3 door destinations, 1 path grid, 2 info cell filters, 3 Script literals); 32 prose mentions in Bloodmoon dialogue and journals swept to "Santuario del Culto Imperial"; the earlier "Templo del Culto Imperial" keep and its sweep of nine records are superseded by this wording.
 Status: applied.
 
-## DEC-0131. The ash vampire topic id is plural, "vampiros de ceniza" (2026-09-09)
-
-Decision: The topic id "vampiro de ceniza" is renamed "vampiros de ceniza" (scripts/rename_topic.py). The English id "ash vampire" links inside "ash vampires" because the singular is a prefix of the plural; Spanish cannot do that, and the English prose is plural nearly everywhere. Where the English is plural the Spanish now says the natural plural with normal agreement ("los vampiros de ceniza", "sus parientes vampiros de ceniza", "a los que llaman vampiros de ceniza"); the topic's own two description lines become plural too. Where the English names one being ("Dagoth Uthol the Ash Vampire", "an Ash Vampire lair", the creature list "the ash ghoul, the ascended sleeper, and the ash vampire", the scholar's quoted singular term in Vampires of Vvardenfell) the singular stays and no longer links, which is accepted. Term entry "ash vampire" -> "vampiro de ceniza", plural "vampiros de ceniza".
-Consequences: one topic record and file renamed; 30 dialogue records swept to the plural (one also repairs a number disagreement, "lo sirven los de su estirpe"); 16 singular occurrences kept in 14 records and 3 books. Casing of the epithet ("el Vampiro de Ceniza" for Dagoth Uthol against lower case for his six brothers) is left to the casing pass.
-Status: applied.
-
-## DEC-0132. Run 49 (bm-quest-42..65): the "slaughter" topic is "matanza"; "Muy bien. Aquí tienes." (2026-09-09)
-
-Context: pass 6 run 49 rewrote Bloodmoon quest units bm-quest-42..65 (615 accepted, 39 corrected, 8 disputed; the review is in `scratch/20260904-prose-disputes.md`). Two decisions reach beyond the batch.
-Decision: (1) The Bloodmoon topic "slaughter" (Carnius Magius's "drastic measures" plan) was translated as the verb phrase "matarme", an upstream misreading ("if the native Nords slaughter all of the colonists" became "quisieran matarme a mi y a todos los colonos"); the id also merged in game with the vanilla Morrowind topic "matarme" ("kill me", Tongue-Toad), so the two plugins shared one topic. Under entry DEC-0064(3) the id takes the noun form "matanza" (scripts/rename_topic.py, Bloodmoon tree only). The three Carnius lines that carry it say "una matanza de todos los colonos" and "al margen de la matanza" so the link survives; the Morrowind "matarme" topic is untouched. (2) "Very well. Here you are.", Carnius's answer when he buys a stock certificate, keeps "Muy bien. Aquí tienes." across all 17 twins: "Muy bien" is native acquiescence to a Mexican ear, not a calque, and the brief's "De acuerdo/Está bien" mapping for "Very well" is a palette for calques, not a ban; the one twin that read "De acuerdo" is aligned. (3) Under entry DEC-0078, links born of typos are dropped without rewording: "bloqueo de hielo" for "block of ice" linked the Block skill in three Carnius lines, which now say "bloque". (4) "He's of no consequence" about Graring is "No es nadie importante": the null-subject "No tiene ninguna importancia" reads as the impersonal "it does not matter". (5) "your factor-ness" is the coinage "su factorencia" (spell-allow).
-Consequences: 24 chunks; three forced applies (bm-quest-49, 60, 62); one topic renamed with its file (0823_matanza.json); one sweep script (`tmp/run49-sweep.py`: the "medidas drásticas" opening line and the "De acuerdo" twin); one variety fix ("Hasta que tengas"); seven spell-allow rows.
-Status: applied.
-
 ## DEC-0133. Quest titles, journal tense, sanctioned link drops (2026-09-09)
 
 Rule: An English gerund or imperative quest title is a Spanish infinitive ("Recoger jalea de scrib"); "Hortator" is "Adalid" in titles too; tribe titles are the bare "Nerevarine Urshilaku"; the Imperial Cult alms titles keep "Misión". A quest name never carries a link, so a protect failure on a Name record never keeps a mistranslated title. Journal events take the preterite ("Maté a X"); the present perfect only for a current state. Links born of mistranslations or typos, common-word accidents and ids subsumed by a longer live topic may be dropped. "retribution" in BM_Retribution is the wergild the player collects, "compensación".
@@ -826,12 +782,21 @@ Decision: (1) `sDifficulty`, `sEasy` and `sHard` are added to `src/Espanol - Mor
 Consequences: three GameSetting records added (1494 -> 1497); two OMWEngine values changed; the term table's "Windowed Fullscreen" row and its closing constraint section revised, and its "no precedent" claim corrected; the brief's screenshot step replaced by the character count, and its inaccurate note on `\n` escapes in double-quoted scalars fixed. `just l10n` still reports 0 errors, and the three Difficulty keys no longer warn, which confirms the new GameSettings resolve.
 Status: applied. The l10n pass is closed.
 
-## DEC-0150. The inverted-mark link audit: 147 lines reworded so their topics link (2026-09-09)
+## DEC-0150. Topics an inverted mark blocks are reached by rewording (2026-09-09)
 
-Context: entry TOOL-0142 (TOOLING) found that "¿Drulene Falen sigue teniendo un problema con bandidos?" never links the name, because OpenMW's keyword walk only starts a match after one of eight separator bytes and "¿"/"¡" are not among them; the player learns topics from what NPCs say, so a quest can stall on a line like that. `just links` (TOOL-0149) listed 162 such (line, topic) pairs in 152 records; four Opus agents decided them against `scratch/20260909-links-brief.md`, and `tmp/link-audit/apply.py` verified every rewrite before writing it (the topic now links whole-word after a separator, no link or cell name the old text had is lost unless a longer topic containing it now links instead, placeholders and line breaks unchanged, twins identical).
-Decision: (1) The fix is wording, never punctuation: no space after the mark, no dropped mark, no zero-width character. Spanish makes it natural: verb first ("¿Sigue Drulene Falen teniendo un problema con bandidos?", "¿Se escaparon Bedal Alen y Hloggar el Sangriento?", "¿Está muerta Ulyne Henim?"), a lead-in inside the question ("¿Hablas de Marena Gilnith?", "¿Te refieres a Sunel Hlas?", "¿Cómo que asesinado?", "¿Acaso te conozco?"), a vocative moved ("¡Ah, Dilborn!"), or a reported clause for a rumour ("¿Ya te enteraste? Dicen que son siete víctimas.", the twenty Vivec twins). (2) A question-shaped topic id keeps its plain form and is reached with a lead-in ("¿Y quién eres tú?"): renaming "quién eres tú" or "te conozco" to carry the mark was rejected because other lines use the phrase mid-sentence and would stop linking. (3) A homonym is left alone with a keep row: "Habla" (the Ashlander Talk) as the imperative, "lanza" (the Spear skill) as the verb, "preparado" (the Bloodmoon ready to go), "matarme", "ir contigo", "necesitas ayuda" where the English line links nothing, and "tanto" where the adverb is not the Akaviri dagger; a line whose own result script adds the topic (Ahnassi, addtopic "curar al adicto al skooma") is kept too. (4) The verb "vas" that "¡Es maravilloso que Vivec te haya proclamado su campeón y vas..." linked to the Dwemer ruin was an accidental link and the rewrite dropped it on purpose. (5) Elone's greeting turns five questions into one list ("¿A Pelagiad, Balmora, Caldera, Ebonheart o Vivec?"), which links all five; the Gnisis greeting and Dagoth Ulen's "¿Qué quieres? ¿Acaso te conozco? ¿Y bien? ¡Un pez carnicero!" were merged by hand from two rows' rewrites. (6) A rewrite may not put another topic behind the mark: "¿Preguntas por Kogoruhn?" hid "preguntas" and became "¿Hablas de Kogoruhn?".
-Consequences: 147 records rewritten in 60 files (145 by the script, the two Kogoruhn twins by hand), 10 keep rows in `link-keep.tsv`, `just links` 0; the STATUS deferred item is closed. Open for a later rename pass: the homonym topic ids ("preparado", "lanza", "Habla", "tanto", "matarme", "preguntas") will keep tripping the check and the collision check alike; "listo para partir" for "preparado" is the agents' suggestion.
-Status: applied.
+Rule: A topic right after "¿" or "¡" never links, so the fix is wording:
+- the verb first;
+- a lead-in ("¿Hablas de...?", "¿Te refieres a...?");
+- a moved vocative;
+- a reported clause.
+
+A question-shaped id keeps its plain form and is reached with a lead-in ("¿Y quién eres tú?"). A rewrite may not put another topic behind the mark. Two cases take a `link-keep.tsv` row instead: a homonym the English does not link, and a line whose own result script adds the topic.
+
+Why: OpenMW starts a match only after a separator byte, and the player learns topics from what NPCs say, so a blocked link can stall a quest.
+
+Rejected:
+- Punctuation tricks (no space after the mark, a dropped mark, a zero-width character).
+- Renaming a question-shaped id to carry the mark (other lines say it mid-sentence and would stop linking).
 
 ## DEC-0152. Spell names: faithful first, one word per family (2026-09-10)
 
@@ -911,18 +876,6 @@ Consequences: no file change; two deferred items removed from STATUS.
 
 Status: applied.
 
-## DEC-0163. Topic-collision triage: 24 topic ids renamed, the rest fixed line by line, and the report becomes a gate (2026-09-10)
-
-Context: `just topic-collisions` (entry DEC-0064) reported 2819 dialogue lines on 175 topics whose Spanish id is an ordinary word the engine hyperlinks by accident. An Opus triage (`scratch/20260910-topic-triage-brief.md`, `tmp/triage/topics.tsv`) sorted the topics; the orchestrator then costed every proposed rename by the deliberate links it breaks (a line that links the topic in English must contain the new id verbatim in Spanish, or `just links` fails). The owner asked for the ideal fix over the cheap one: the Spanish topic graph must equal the English one, no missing link and no stray link.
-
-Decision: (1) A topic id is renamed when the id itself is the problem: a proper name or item that is a common word, a bare verb, participle or adjective, or a weak rendering. 24 ids: Fondo -> Trasfondo (Background; the Morrowind sibling already said so), Fuertes -> fuertes de la Legión, Favor -> un favor ("favores" rejected: keeps none of the real links; "un favor" keeps 43 of 96 and ends every "por favor" link), prueba -> pruebas, picos -> picos de minero, Encargo -> encargo de Sharn, Lamento -> hoja Lamento (Keening), perdido -> esposo desaparecido, asesinado -> asesinato de Falco, robado -> pieles de guar robadas, encanta -> encantar, sacarme -> liberarme, entrega -> rendición, ceder -> rendirse (entry DEC-0067(1)), reclamado -> regreso de Caius, inestable -> el Mecánico inestable, Nórdica -> armas nórdicas, bailar -> el baile, someto -> quiero ser vampiro, Consejo -> tu consejo (Counsel; 209 strays from "Gran Consejo" and "Consejo Telvanni"), Manos -> Sus Manos (Hands; "las Manos" rejected, 21 strays left), escrito -> mandato (Writ; "escrito" is a document, not an order, and the books already say "Mandato honorable de ejecución"), recompensa -> precio por tu cabeza (bounty; "recompensa" stays the word for a reward), magia -> magicka (term magicka.attribute). Every line that links the topic in English is rewritten to carry the new id. (2) A topic id is kept when the English over-links the same way, and only the lines whose English lacks the word are reworded: Imperial, Órdenes, esclavo, Portal, ocupado, asuntos, fortuna, destino, lanza, escritura, beneficio, sagrado, Espadas, Disculpas, trabajos ("trabajos forzados" becomes "trabajo forzado") and the 15 topics the triage marked for rewording. A stray that hides a weak rendering is fixed as a rendering ("pulpa" for the ingredient Bloat). (3) Two collisions are accepted: "guardia" inside "Guardia rojo", the race name (127 lines, one note in `topic-collisions-ok.tsv`; renaming the race rejected), and content nouns that link their own concept (the 119 ACCEPT topics), which are not exceptions at all: the English links them too. (4) The report joins `just lint` and the check set with `topic-collisions-ok.tsv` as the only exception list, and a topic-record count per plugin against the English (TOOLING entry to follow).
-
-Rejected: renaming by cost alone (Imperial to "Imperiales" would break about 970 real links for 16 strays; kept ids with line rewrites are the ideal there); "magika"; "Manos de la señora", "precio por su cabeza" (the corpus addresses the player as tú).
-
-Consequences (renames, this entry's commit): 23 topic ids renamed through `scripts/rename_topic.py`; 235 records rewritten so their links survive (188 of them the Writ lines, 230 plugin copies); GameSetting `sBounty` "Precio por tu cabeza"; terms `writ.concept` and `bounty.crime` added (the bounty term matches only "bounty on her head": bare "bounty" is the reward sense in 97 prose lines); the two archaic "writ" participles in `bookskill_destruction5` are term exceptions. Eight ids differ from the list above because the decided phrase could not occur in the one line the player learns the topic from (none of these topics has an AddTopic call, so an unsayable id is an unlearnable topic): Encargo -> un encargo (Sharn cannot name herself), robado -> mis pieles de guar, reclamado -> regreso a la Ciudad Imperial, inestable -> el Mecánico se ha vuelto inestable, Nórdica -> acero nórdico (the response is about steel; the weapon lines are feminine), someto -> me someto a tu voluntad, Consejo -> mi consejo (every linking line says my/her counsel), recompensa -> precio a su cabeza (Pemenie's topic; "su" is Pemenie). Eleven English links are left unlinked on purpose, each with its reason in `tmp/triage/renames-report.md` (a fort that is not the Legion's, Falco's own lines about his assassination, "I will not yield on this"), and the ~40 English "bounty" lines in the reward sense stay unlinked: the English topic has two unfiltered responses, so English over-links them. Collision report 2819 hits on 175 topics -> 1943 on 156. Decisions (2) to (4) are applied by their own entries.
-
-Status: (1) applied; (2) to (4) follow.
-
 ## DEC-0173. Spanish dialogue links exactly the topics its English links (2026-09-10)
 
 Rule: A dialogue line links in Spanish exactly the topics its English links. A missing or extra link is accepted one line at a time, with its reason, in `layers/core/links.tsv`: an English accident (a common word in another sense), an inflection no Spanish line can carry, or a link to the concept the line is about. A `*` row is only for a Spanish id narrowed on purpose (`docs/links.md`). "business" in the trade sense is "negocio" and does not link Tribunal's "asuntos".
@@ -931,15 +884,16 @@ Why: Painting a topic teaches it, so a stray link teaches the wrong topic and a 
 
 Rejected: A wildcard rule per topic for the big accidents: a row per line is exact, and a rewritten line drops out as stale instead of hiding behind the wildcard.
 
-## DEC-0176. The topic registry's residue: nine pairings settled, three journal ids unmangled (2026-09-10)
+## DEC-0176. One Spanish topic per English topic across the masters (2026-09-10)
 
-Context: TOOL-0175 seeded `topics.tsv` from the heuristic pairing and left nine Spanish topics without an English one, and three Spanish `Journal` records under ids that an old "sure" -> "claro" replace had mangled (`HH_SunkenTreaClaro`, `HH_BuriedTreaClaro`).
+Rule: Each English topic has one Spanish topic, and every master's infos sit under it. A Spanish info keeps its English id, and the prev/next ids the English gives it, so the merged topic plays in English order. A journal `Name` is overridden the same way. A duplicate that is untranslated, or that nothing teaches, folds into its partner. A split stays only when each topic is reachable and no NPC answers both: Tribunal's "asuntos" (Dovor Oren) beside "negocio", and Bloodmoon's "reclutar guardias" beside "contratar guardias".
 
-Decision: (1) Six rows are ordinary pairs the stages could not see (`latest rumors`, `Boots of the Apostle`, `Forts`, `Fort Frostmoth`, `Dissident Priests`, `Services`); where the Spanish record has fewer entries, the remainder are Morrowind-master infos the Morrowind layer already translates, and the row's note says so. (2) `Risi Ice-Mane` was an untranslated leftover holding the one entry `Risi Melena-Helada` lacked: folded in, record deleted. `armadura de Stalhrim` and `proteger a Barenziah` each had a second record whose info carried the English id and an English prev/next chain the Spanish topic does not contain: merged into the chained record (Stalhrim's lost `speaker_id` restored from the twin), so each topic is one record with every entry. (3) Two Tribunal `Services` entries (2853524411223339493, 25770154614365306) were in no Spanish file; translated, keeping the English ids. (4) A Spanish plugin overrides a master's Journal `Name` by reusing the English info id (the shape of the Bloodmoon journals and of `IL_TalosTreason`), so the two Tribunal records were rebuilt that way as well as renamed; the Correccion Quests duplicate, whose `Name` the plugin's own `HH_SunkenTreasure` record already supplies, was deleted. (5) The links the new pairs exposed were settled per DEC-0173: seven lines rewritten, among them "bandidos" -> "Reavers" in three rumours, the word the `Reavers` topic itself uses, and four keep/ok rows.
+Why: a DELETED English id erases every master's infos under it, and an empty prev_id puts an info first in the merged topic.
 
-Rejected: renaming the mangled ids without restoring the info ids (the record would add a second Name entry instead of overriding one); renaming the Correccion Quests duplicate (two Dialogue records with one id in one plugin); keeping the English-id twins and dropping the chained entries.
-
-Consequences: registry 2195 -> 2183 rows, 1 without an English topic (`Tumbas de Skaalara`) and 33 without a Spanish one; `just topics` 0 problems, one heuristic warning (`pequeño secreto`, where the stages guess wrong and the row is right); `tmp/aligned.tsv` +111/-1 rows, no previously aligned row changed partner; topic-graph 0/0; 320 tests. `topics.py seed` now keeps the note of every row, paired or not. Open: the Bloodmoon topic `Reavers` keeps the English id, so its links can only be written with the English word (STATUS deferred).
+Rejected:
+- Merging a reachable split for one name.
+- An AddTopic, or a link written into a line, to rescue a split.
+- Renaming a mangled journal id without restoring its info id (that adds a second Name).
 
 ## DEC-0178. The unpaired remainder was mostly a plugin that adds instead of overriding (2026-09-11)
 
@@ -950,17 +904,6 @@ Decision: (1) The 121 untranslated English records are translated in place: 21 G
 Rejected: exception rows for the duplicated rumours (they are a bug, not a note); keeping the invented ids and only translating the 29 the pairing missed; leaving the choice-3/4 swap to a later pass (the English Choice prompt settles it).
 
 Consequences: aligned.tsv 45645 -> 45534 rows, 173 keys added, 284 removed, 2 corrected, no row changed partner; five stale term exceptions retired; coverage 0/0/0 with the two kept rows unchanged; topic-graph 0/0 after three accepted English-accident rows and 42 stale exception rows re-keyed or dropped; 7 spell-allow words; 337 tests. Open: the same invented-id shape survives in the Spanish Bloodmoon rumours (33), the two museum blade records (8 each) and, far wider, 335 renamed topics whose English original the Tribunal and Bloodmoon plugins never delete (STATUS deferred); the next check covers both. The 21 new GameSetting strings are sentence case while their upstream neighbours are Title Case; the sweep is a separate decision.
-
-## DEC-0180. A renamed topic must delete the English one, and an added line must take its id (2026-09-11)
-
-Context: TOOL-0179's first reading was 7 duplicate lines and 335 registry rows whose English topic is still live. The player gets those lines twice, once untranslated, and sees both topic names in the same conversation.
-
-Decision: (1) The 7 lines take the English ids. The six Spanish `berserkers` entries translate the English topic one for one in order, so each takes its counterpart's id, prev/next chain and filter list and keeps the Spanish text and the translated cell names; the `Greeting 5` Dram Bero line takes 25222165362837925006, and its neighbours, which carried that id one link further down the chain, are re-linked to the master's. (2) The English original of a renamed topic is deleted: one DELETED Dialogue record per English topic id, in the Spanish plugin that translates the master owning the topic -- 175 Tribunal, 152 Bloodmoon, 6 Morrowind, 333 files for the 335 rows because `Favor` and `guard` carry a row per master. A deletion file holds that one record and nothing else: the engine sends an INFO following a DELETED DIAL into the previous topic. The files are numbered after the last file of their `NN_Dialogue` directory, so no existing file moves. (3) A topic is only erased once every English info of it is confirmed present under the Spanish partner topic, and only when no Spanish plugin declares that id itself.
-
-Rejected: exception rows for the renamed topics (a second live topic is a bug, not a note); renumbering the Dialogue directories so the deletions sit beside the topics they erase (it would rewrite three thousand paths to save nothing); keeping the invented ids and deleting the English infos one by one (a record per line where a record per topic does).
-
-Consequences: `just dupes` 0/0/0, aligned.tsv unchanged at 45534 rows (7 keys added, 7 removed, none changed partner), the `ropa` stray exception re-keyed to the new `berserkers` id, topic-graph 0/0, coverage 0/0/0, 359 tests. The build round trip finds 1662 DELETED Dialogue records in the four plugins and none followed by an info. What stays by design: the 559 Correccion Quests twins that sit beside a DELETED stub of the master's id, and the 3073 entries of renamed topics whose English original is now erased.
-
 
 ## DEC-0184. GameSetting string values take sentence case (2026-09-11)
 
@@ -1150,16 +1093,6 @@ Why: a player with the expansions sees only the last master's text, so an older 
 
 Rejected: keeping a fuller older text that describes an effect wrongly (DetectAnimal). Keeping a blanked name as a courtesy tooltip.
 
-## DEC-0206. Prefix links: five topic ids renamed, two verbs reworded, five content words accepted (2026-09-11)
-
-Context: entry DEC-0064 settled the common-word topic ids the old whole-word scan could see. TOOL-0201 made `topic_collisions.py` model the engine (a topic paints wherever it starts a word, nothing required after), which exposed a second class: `deber` inside "deberías", `fe` inside "feliz", `lanza` inside "lanzar", `salud` inside "Saludos". Parity against the English masters holds (18.9% of engine hits are prefix links in Spanish, 15.5% in English), so the class as a whole is engine behaviour, but eight ids ran far above their English partner. Two engine facts sized the fix: a topic paints only in the window of an NPC who answers it (`apps/openmw/mwdialogue/dialoguemanagerimp.cpp:344-412`, f4bec414), so `deber` reaches one speaker, Sul-Matuul; and the same scan teaches the topic (`dialoguemanagerimp.cpp:117-125`), so a false hit hands the player a topic, which is why confined ids still matter.
-
-Decision, under entry DEC-0064's policy. (1) Verb and short-word topics take the noun or qualified form the English allows, through `rename_topic.py`: `deber` -> `deberes`, `servir` -> `servir a Lord Dagoth` (the topic is Dagoth Ur's offer), `fe` -> `fe verdadera` (the Ordinators' "Tres dioses, Una Fe Verdadera"), `plan` -> `mi plan`, `autor` -> `un autor`. Each new id scores zero prefix hits over the corpus, and the lines its responders speak carry it verbatim so it is still learnable: Sul-Matuul's four duty lines say "deberes", Dagoth Odros's two lines "servir a Lord Dagoth", the Ordinator response "Ten fe verdadera en la ley", Tashpi Ashibael's line "Tal vez mi plan sirva...", Barenziah's line already said "Un autor". Journal and cell text keep the bare words. (2) Where the collision is the verb `lanzar` or `encantar` and never the topic, the line is reworded: 19 records ("un mago del Gremio de Magos" for "lanzador de hechizos", "conjurar" for "lanzar hechizos", "a quien los invoca" for "al lanzador", "Con mucho gusto" for "Me encantaría"). Lines where the word is the concept ("Entre las lanzas..."; the enchanter's "encantarlo") stay. (3) `guardia`, `salud`, `fuerza`, `ley`, `vocal`, `forastero`, `mercader`, `Imperial`, `sanador`, `mandato`, `pergamino`, `Orco`, `enfermedad` are accepted: their prefix hits are inflections of their own concept, or, for `salud`, a link from "Saludos" to the health stat that costs a rare misclick against six attribute lists made worse by "puntos de salud". Owner's call, 2026-09-11. No exception rows for them: `just topic-collisions` is a review list (entry DEC-0064), and `topic-collisions-ok.tsv` belongs to the `topic-graph` gate, where a row that excuses nothing is stale.
-
-Rejected: rewording the 59 "deberías" strings instead of renaming `deber`; `la fe` and `la ley` (they prefix "la feria" and "la leyenda"); renaming `encantar` to `encantamiento` (85 prefix hits of its own); sweeping "lanzador" out of skill descriptions and lines no `lanza` responder can speak.
-
-Consequences: `just topic-collisions` 2478 hits on 100 topics -> 1551 on 95; `topic-graph` 0/0 with five `*` keep rows for the English ids that keep linking where the Spanish no longer does (duty, faith, to serve, plan, author) and four stray rows; `plan` needed a DELETED stub for the English topic of the same name, which `rename_topic.py` did not emit (tooling follow-up). STATUS run E06.
-
 ## DEC-0208. The folded journal flags reviewed against the English: four fixed, nine kept (2026-09-11)
 
 Context: entry DEC-0202 folded the upstream author's journal corrections into the plugins without judging the 69 that differ from vanilla. A replay of the load order against the last English master finds 14 live journal entries whose quest state or index differs (`scratch/archive/20260911-journal-flags-review.md`). The engine resolves a journal index to the first entry that carries it (`apps/openmw/mwdialogue/journalentry.cpp:87-99`, f4bec414), so a second entry at the same index never fires.
@@ -1274,15 +1207,16 @@ Why: one English family had two Spanish shapes; keeping the family together coun
 
 Rejected: "supremo" for arch-: an adjective of degree that reads "most exalted". "maestro supremo" for the Redoran Archmaster alone. "arzo-" coinages ("arzocanónigo"): a fossil that survives only in arzobispo.
 
-## DEC-0235. Stray Mara and guar links: reword only where the line paints (2026-09-23)
+## DEC-0235. A Spanish-only stray link is reworded only where it paints (2026-09-23)
 
-Context: OpenMW links a topic id wherever it starts a word, case-insensitively, with no end-of-word check (`apps/openmw/mwdialogue/keywordsearch.cpp:36-63`, openmw f4bec414), and only in the window of an NPC who answers the topic (entry DEC-0206). So "Mara" paints "maravilla", "maravilloso" and "guar" paints "guarnición", "guarda", "guarida". The recount (scratch/20260923-topic-recount.md) found 86 Mara and 92 guar Spanish-only strays, but `topic_collisions.compatible` compares filters, not actors: a line with only a race filter counts as compatible with a faction-filtered response. Owner, Q1 of 2026-09-23.
+Rule: A prefix link the English lacks ("Mara" in "maravilloso", "guar" in "guarnición") is reworded only when a real NPC can both say the line and answer the topic. Test the NPC's race, class, faction, sex and cell against the line's filters and every response's filters. The reword is a natural synonym ("magnífico", "tropas", "Mantén la distancia"). Three kinds of line stay as they are: lines that cannot paint, lines whose English links the same id as a prefix ("Maran", "guars"), and protected names.
 
-Decision: (1) A Spanish-only stray is reworded only when an actual NPC can both say the line and answer the topic: English NPC race, class, faction, sex and placement cell tested against the line's filters and every response's filters (scratch/20260923-t47-resolve.py). Mara is answered by 16 Imperial Cult healers, monks and priests; guar by Llovyn Andus, Gudling the Rascal and Briring. (2) Voice lines (Hello, Idle, Attack, ...) never paint: the engine shows them as a subtitle message box (`apps/openmw/mwdialogue/dialoguemanagerimp.cpp:655-656`), not in the dialogue window. (3) The reword is a natural synonym for the context: "maravilloso" -> "magnífico"; "guarnición" -> "tropas", "cuartel", "destacamento", "puesto fronterizo"; "Guarda las distancias" -> "Mantén la distancia". (4) Lines that cannot paint, lines whose English links the same id as a prefix ("guard", "guars", "Maran", "Marayn") and protected names stay as they are.
+Why: most strays never paint, and where they do not, the stray word is the right word.
 
-Rejected: rewording all 178 Spanish-only strays: most never paint, and "maravilla" and "guarnición" are the right words there. Renaming the topics: "Mara" and "guar" are the English names. Reviewed ok rows for the remaining lines: `topic-graph` does not see prefix strays, so the rows would be stale.
-
-Consequences: 13 lines, 15 edits; `just topic-collisions` 1949 -> 1937. Open: the cell "Ebonheart, Guarnición de la Legión Hawkmoth" still paints guar for Briring in 3 lines (160421721681293499, 243872450548217434, 716021976685527181); renaming it is an owner call. STATUS run RUN-A75.
+Rejected:
+- Rewording every Spanish-only stray.
+- Renaming "Mara" or "guar" (they are the English names).
+- Keep rows for prefix strays (`topic-graph` does not see them, so the rows would be stale).
 
 ## DEC-0236. Vivec canton interiors are "Vivec, <Cantón>, <Lugar>" (2026-09-23)
 
@@ -1293,16 +1227,6 @@ Decision: (1) A Vivec interior whose English name starts with a canton ("Hlaalu"
 Rejected: prefix-shaped Spanish names such as "Vivec, Hlaalu Tesorería": not Spanish word order. Widening the filters one by one: a filter cannot list several cells, and doing so would need one info per cell.
 
 Consequences: 90 cells through `rename_cell.py --map` (scratch/20260923-t48-renames.tsv): 25 info cell filters, 4 Cell/NotCell ids, 21 Script literals, 2 AI packages, 286 door destinations, 90 path grids; 89 split files renamed with `git mv`. scratch/20260923-t48-parity.py reports no Vivec losses or gains. Open, the same bug outside Vivec (owner call): "Mournhold" (551 infos) misses the seven "Templo de Mournhold..." cells, "Caldera" misses "Mina de Caldera", "Ebonheart, Cámaras del Gran Consejo" misses its Torre, "Mournhold, Palacio Real" misses "Salón del Trono del Palacio Real". STATUS run RUN-A76.
-
-## DEC-0237. The topic "Argonian" is "Argoniano" (2026-09-23)
-
-Context: the race topic had kept its English id "Argonian", which Spanish prose never spells, so the link was lost in every line and eight keep rows said the rename was a topic-level decision (RUN-A49). The engine links an id where it starts a word, with no end check (`apps/openmw/mwdialogue/keywordsearch.cpp:36-63`), so "argoniano" links it, while "argoniana(s)" does not, and "argonianos" links the longer topic "Argonianos" (Argonians) first. Owner, Q7 of 2026-09-23.
-
-Decision: (1) The topic is "Argoniano", renamed with rename_topic.py, with a DELETED stub for the English id (entry DEC-0180). It is capitalized like the other race topics (Bretón, Nórdico, Orco, Khajiita, Argonianos); entry DEC-0030's lower case is for demonyms in prose, and the engine matches ids case-insensitively. (2) A line is reworded to the singular where the singular is natural: "la población argoniana" -> "el pueblo argoniano", "los derechos de los argonianos" -> "los derechos del pueblo argoniano". (3) The feminine and plural lines stay and take keep rows: Okur is a woman ("la argoniana"), "las razas khajiita y argoniana" agrees with "razas", the title "La lujuriosa criada argoniana" is not reworded, and a plural "argonianos" links "Argonianos", which is what those sentences mean.
-
-Rejected: rewording every line to the singular: it would misgender Okur and turn plurals into generic singulars no Spanish speaker uses. Keeping the English id: it links nowhere.
-
-Consequences: 1 topic, 8 lines reworded (two twin groups), 3 stale keep rows deleted, 8 keep rows added, 5 kept rows re-noted. STATUS run RUN-A77.
 
 ## DEC-0239. Cell ids keep the English prefix coverage outside Vivec; the Hawkmoth garrison is a "Cuartel" (2026-09-23)
 
@@ -1344,16 +1268,6 @@ Rejected: reverting Nchuleft to "Ruinas de Nchuleft" for uniformity (it would lo
 
 Consequences: rename_cell.py --map scratch/20260923-writer13-t3-renames.tsv: 2 exterior cells, 2 result-script `ShowMap` literals (lugares dwemer, anteproyectos); 2 split files `git mv`'d. cell-parity 0, cell-refs 0. STATUS run RUN-A99.
 
-## DEC-0248. Topic ids that were broken verb phrases or English-shaped passives become noun phrases where one serves (2026-09-23)
-
-Context: a topic id is linked where a line contains it at the start of a word (apps/openmw/mwdialogue/keywordsearch.cpp:36-63), so a Spanish id that copies an English fragment forces every line that teaches it into the same shape. Five ids did: "malversado fondos" (English "embezzled funds"), a participle with no auxiliary, ungrammatical on its own, which forced "encontrar a quien ha malversado fondos" into Canctunian Ponius's thanks (RUN-A92); and four passives that RUN-A91 had to keep, "esposo fue asesinado" ("husband was murdered", Widow Vabdas), "sido infectado" ("been infected", Korst Wind-Eye), "secuestrada por cultistas" ("taken by cultists", Sason) and "fui expulsado" ("was cast out", Aesliip). Each quest was read in full (IC14 Ponius/Mossanon journals and both pledge topics; IL_WidowLand; Korst's greetings, "proteger a esta gente" and BM_WolfGiver; MV_CultistVictim; Aesliip's "mi historia").
-
-Decision: (1) An id that no Spanish sentence can carry naturally is renamed to the noun phrase the lines can say: "fondos malversados" ("Gracias de nuevo por recuperar nuestros fondos malversados"), "asesinato de mi esposo" ("Si tienes pruebas del asesinato de mi esposo"; "El asesinato de mi esposo lo cometió un legionario"), "infectado" ("Tú, mi amigo, estás infectado"; "Sé que estos hombres lobo te dejaron infectado"). (2) An id that is already idiomatic Spanish stays. "fui expulsado" is how Spanish tells its own expulsion ("fui expulsado del colegio"), and Aesliip's three lines read naturally with it; "secuestrada por cultistas" is the Spanish quest name (MV_CultistVictim 0, "Secuestrada por cultistas", English "Kidnapped by Cultists"), and "¡Mi esposa ha sido secuestrada por cultistas!" is the ordinary Spanish exclamation for a kidnapping, where the agent is the news. (3) A journal line that says the same thing uses the same noun phrase where the English does ("lo encaré por los fondos malversados", "the embezzled funds"); a journal line with the English verb keeps the verb ("ha malversado fondos").
-
-Rejected: "destierro"/"mi destierro" for "was cast out" (the lines would need "me condenó al destierro", heavier than the English). "cultistas" or "unos cultistas" for "taken by cultists" (Sason's own answers say "esos cultistas" and would link where the English does not, and "unos cultistas" is no label). "infección" for "been infected" (Korst's answers say "la infección" where the English does not link). "secuestro de mi esposa" (the greeting cannot carry it without an added sentence).
-
-Consequences: 3 topics renamed with rename_topic.py (no AddTopic, no stubs: none of the old ids was an English id); 14 lines and journals for "fondos malversados" (RUN-A101); 8 for the other two (RUN-A102). topic-graph 0/0/0.
-
 ## DEC-0250. A magic school in prose is lower case (2026-09-23)
 
 Rule: A magic school named in running text is lower case ("la escuela de alteración", "las escuelas de magia", "un maestro de la ilusión"). The capital stays where the word stands alone as a label (the skill list, menus, the MagicEffect school names, GMSTs) and at a sentence start.
@@ -1384,7 +1298,7 @@ back to 121 in RUN-A121) with the plan to gate at 0 once swept. Writer 19 swept 
 
 Decision: (1) Every copy of a drifting line takes one Spanish, chosen against
 the English, the terms and the topic ids each copy must keep, not by majority.
-(2) Two groups differ on purpose and stay apart, because each copy must say
+(2) One group differs on purpose and stays apart, because each copy must say
 something the other must not:
 
 - Eno Hlaalu, English "With this Belt, you have returned all the Threads of
@@ -1398,17 +1312,9 @@ something the other must not:
   esto has devuelto..." (RUN-A124), the wording of the eleven "With this, ..."
   lines, since there the English "ring" also covered a belt (Impacto
   sanguíneo, Belt of Sanguine Smiting) and no term enforces "anillo".
-- Vedam Dren, "Once our business is concluded, I will consider your
-  advancement." The Morrowind copy 26003290602717310479 (topic Ascenso)
-  says "consideraré tu ascenso", which links Ascenso, the Morrowind plugin's
-  Advancement topic; the Tribunal copy 26392230222764727173 (topic Avance)
-  cannot: there "ascenso" is a topic-graph stray (Tribunal's Advancement is
-  "Avance"), so it says "consideraré subirte de rango". Both share "Cuando
-  concluyan nuestros asuntos" ("asuntos" is Tribunal's business topic).
 
 Rejected: a keep list for twin_drift.py (the task forbade inventing a
-mechanism); renaming the Tribunal topic "Avance" to "Ascenso" to merge the two
-(a topic-registry question beyond the sweep, possibly worth an owner look).
+mechanism).
 
 Consequences: `twins groups 2` in ratchet.tsv, the note naming both. Gating
 twins at 0 needs either an exemption file for twin_drift.py (in the shape of
@@ -1433,26 +1339,6 @@ Why: an unmarked wording serves both sexes where no split is possible, but forci
 
 Rejected: putting the unmarked rewordings back to the masculine: each was needed anyway and reads naturally. A pass rewording lines to avoid gender: it cannot cover every line, and some rewordings come out stiffer.
 
-## DEC-0266. The other cross-master topic splits: "mi ocupación" and "Conocimiento de Morrowind" merged; "asuntos" and "reclutar guardias" kept (2026-09-23)
-
-Context: after 267, review R23 asked for the other English topics that topics.tsv gives a different Spanish name in different masters (business, my trade, Morrowind lore, hire guards; "Imperial law" is deliberate per TOOLING and was not reopened). A scan of topics.tsv finds no others. The Morrowind plugin DELETEs every one of these English ids (31_Dialogue/3182_business.json, 3205_my_trade.json, 2135_Morrowind_lore.json, 2805_hire_guards.json), which erases the Tribunal and Bloodmoon English infos with them (267), so the other master's Spanish topic is a topic of its own. OpenMW lists a topic only when the player knows it, through AddTopic or a line said by an actor who has an answer in that topic (openmw apps/openmw/mwdialogue/dialoguemanagerimp.cpp:117-125, 344-372). None of the English ids is taught by AddTopic in any master. For each split: which infos sit in the other topic, whether a line of one of its answerers contains the Spanish id, and whether an NPC answers in both. Evidence: scratch/20260923-writer21-splits.py and its outputs scratch/20260923-writer21-split-{trade,lore,business,hire}.txt. Writer 21, 2026-09-23.
-
-Decision: (1) my trade. Tribunal's "mi ocupación" held the Gardener, Caretaker and Journalist class lines (Mournhold: Gee-Pop Varis, Granny Varis, Narisa and Narissa Adus, Trels Varis), and Bloodmoon's held Erich the Unworthy's. The only Spanish line containing "mi ocupación" is Ten-Tongues Weerhat's (a Pawnbroker, no answer there), so the topic was unreachable, and those NPCs had no answer under "mi oficio". Renamed to "mi oficio" on both trees; Gardener prev_id 773225812415418147 and Journalist next_id 496627295199233926 as the English; Erich keeps the empty prev_id (English too). Ten-Tongues' "los secretos de mi ocupación" (English "my trade secrets", which links my trade) -> "los secretos de mi oficio". (2) Morrowind lore. Tribunal's "Conocimiento de Morrowind" held Holmar's, Denegor's and Salas Valor's refusals and the Mournhold cell line ("Mournhold is built on the site on a much older city..."); no line or AddTopic taught it, so a Mournhold NPC asked "tradiciones de Morrowind" gave a Vvardenfell answer. Renamed to "tradiciones de Morrowind"; Salas Valor's next_id 440036312672719594, the Mournhold line's prev_id 3105320014233258053 and next_id 862322798312026753, as the English. (3) business stays split. Tribunal's "asuntos" holds Dovor Oren's five MS_Warlords lines and nothing else. Dovor's own Greeting 1 line at MS_Warlords 0 ("Aquí no tienes asuntos que discutir") teaches it, and he has an answer there at every stage (14510793294318382 has no filter); MS_Warlords 10 is set from inside "asuntos", so the quest cannot start before the greeting has played. "negocio" has no answer Dovor matches (its generic lines are Hlaalu in Balmora or Vivec), so he shows one topic, and his five lines keep their English relative order. (4) hire guards stays split. "contratar guardias" is Galsa Gindu and Persius Mercius (the Hlaalu stronghold); "reclutar guardias" is the Raven Rock colonists, taught by Falco Galenus and Carnius Magius, who say "reclutar guardias" in asignación while they hold an answer in it. No NPC answers in both, and each topic keeps the English order. The quest title "Contratar guardias" (CO_11) is a journal name, not a link.
-
-Rejected: merging "asuntos" into "negocio" and "reclutar guardias" into "contratar guardias" for one name per English topic (nothing is unreachable or misordered; merging "asuntos" would mean rewording Dovor's greeting around "negocio", and "reclutar" fits a call for volunteers). Teaching the orphaned topics with AddTopic (two names in the list for one English topic).
-
-Consequences: topics.tsv Tribunal and Bloodmoon my trade -> "mi oficio", Tribunal Morrowind lore -> "tradiciones de Morrowind"; the merged topics have 137 and 211 infos, in English order with every English info present (scratch/20260923-writer21-order.py). Not changed and outside this entry: the Bloodmoon "promotion" topic is "ascenso", which merges case-insensitively into Morrowind's "Ascenso" with Carnius Magius's and Falco Galenus's sixteen lines at its head, a speaker-filtered block that answers as the English promotion topic did. STATUS runs RUN-A135, RUN-A136.
-
-## DEC-0267. Tribunal's Advancement topic merges into "Ascenso"; correction to 86 and 258 (2026-09-23)
-
-Context: the Morrowind plugin translates the English topic Advancement as "Ascenso" and DELETEs the English id "Advancement" (src/Espanol - Morrowind/31_Dialogue/2689_Advancement.json). The Spanish plugins load after all three masters, and a DELETED Dialogue erases the merged topic with the infos every master gave it (openmw apps/openmw/mwworld/esmstore.cpp:449-454, Store<ESM::Dialogue>::eraseStatic), so Tribunal's two English Advancement infos for Vedam Dren went with it. Tribunal carried their translations under a topic of its own, "Avance" (26392230222764727173, English 714828109185914298 "Once our business is concluded, I will consider your advancement.", player rank 8; 2805147082959621558, English 1558828954153928039 "Yes, you clearly deserve the rank of %NextPCRank. Congratulations, %PCName.", rank 7 with HH_WinSaryoni >= 100). A topic enters the player's list only through AddTopic or a line of a speaker who has it; no AddTopic names "Avance" and no line Vedam Dren says contains "avance", so neither info could play: a Hlaalu at rank 7 who had won the Saryoni quest never got that congratulation, and at rank 8 Vedam's own line never came up. The same split forced DEC-0258(2) to keep Vedam's rank-7 and rank-8 lines apart ("consideraré tu ascenso" / "consideraré subirte de rango"). Review R23; writer 21, 2026-09-23.
-
-Decision: (1) Tribunal's "Avance" is renamed "Ascenso" (rename_topic.py), so its two infos join the Morrowind plugin's Ascenso, where Vedam Dren's other lines are. (2) Info order: 26392230222764727173 had an empty prev_id, and OpenMW puts an info with an empty prev first in the merged topic (components/esm3/infoorder.hpp:35-42), which would have put the rank-8 line before Vedam's Grandmaster line. Its prev_id is 307481458477726961, the English 714828109185914298's; 2805147082959621558's next_id is 26003290602717310479, as the English 1558828954153928039's. The merged order is the English one: Grandmaster (rank 9), rank 8, rank 7 with the journal, rank 7. (3) The two copies of Vedam's "Once our business is concluded" line read "Cuando concluyan nuestros asuntos, consideraré tu ascenso.", and twins-keep.tsv loses its Vedam Dren row. (4) The Vedam bullet of DEC-0258(2) and its Rejected clause on this rename are superseded; so is the Avance clause of 86 (Caius 7182300462392120168 no longer says "avance", and no Avance topic remains to link). The other "avance" in dialogue ("el avance del brote", Nerile Andaren 19814279753196710524; the HH_Stronghold lines) is ordinary prose and links nothing now.
-
-Rejected: keeping "Avance" and teaching it with an AddTopic in Tribunal (two topics for one English topic in the same list, the same answer asked two ways); adding "avance" to a Vedam line (a link written to rescue a registry split).
-
-Consequences: topics.tsv Tribunal Advancement -> Ascenso; the file is 0859_Ascenso.json. Order checked with scratch/20260923-writer21-order.py (a simulation of infoorder.hpp over the three English masters and the three Spanish plugins, re-created Spanish ids compared at their English partner's place): the merged Ascenso holds 182 infos, 0 pairs out of English order, the English Advancement and Bloodmoon promotion infos all present. twins 0, 0 stale. STATUS run RUN-A134.
-
 ## DEC-0268. "pinta" for appearance is rewritten; "tipos de mala pinta" stays (2026-09-23)
 
 Rule: "pinta" meaning looks ("tener buena/mala pinta", "qué pinta") is rewritten line by line as "te ves", "se ve", "aspecto", "cara de" or a like wording the English supports. "tipos de mala pinta" and its forms stay, and so does "pinta" for a horse's coat. A `variety-lexicon.tsv` row flags the appearance sense.
@@ -1462,24 +1348,6 @@ Why: A Mexican reader understands the appearance sense but hears Spain in it. "t
 Rejected:
 - Rewriting "tipos de mala pinta" too ("tipos sospechosos", "con mala facha").
 - Leaving every use.
-
-## DEC-0269. On-Wan's topic is "esclava fugitiva" (2026-09-23)
-
-Context: the Morrowind topic "runaway slave" was "esclavo fugitivo" in Spanish. Only two NPCs answer it, On_Wan and Im_Kilaya, both in the Argonian Mission in Ebonheart (src/Espanol - Morrowind/31_Dialogue/1872_esclava_fugitiva.json), and it is about On-Wan herself: she teaches it in "limosnas para los pobres" (168792232029707820, English "I am a runaway slave. I have nothing...") and Im_Kilaya answers it once the player reports her. On-Wan is female (Npc on_wan), so her line said "Soy un esclavo fugitivo" and the journal IC9_slave_hiding "un esclavo argoniano llamado On-Wan escondido". The owner wanted her line to keep its hyperlink. No AddTopic and no Script names the topic. The other "esclavo fugitivo" lines speak of other slaves (Haj-Ei, J'Saddha, the Twin Lamps rumors, MV_RunawaySlave) and no speaker of theirs answers the topic. Orchestrator, with the owner, 2026-09-23; writer 23.
-
-Decision: (1) The topic is renamed "esclava fugitiva" (rename_topic.py; topics.tsv row). (2) On-Wan's line reads "Soy una esclava fugitiva. No tengo nada. ..." and links the topic as the English does. (3) IC9_slave_hiding: "Encontré a una esclava argoniana llamada On-Wan escondida en una celda..."; its generic "dar refugio a un esclavo fugitivo es un delito" stays. (4) The other "esclavo fugitivo" lines keep the masculine. Two of them change what topic_graph.py sees, though not what the engine does: the Suran line 20208306532946321830 (Haj-Ei) no longer carries the id, and gets a topic-graph-keep.tsv row for "runaway slave" (no Suran NPC answers the topic; the check leaves cells out); its "slave" row is stale and removed, since "esclavo" now links there. The Twin Lamps line 3778278632912118248 now links "esclavo", which the id used to eat, and gets a topic-collisions-ok.tsv row (English "runaway slaves", the plural of the topic "slave").
-
-Rejected: keeping the masculine topic and writing "Soy una esclava fugitiva" (the line would lose its link, and the player could not ask Im_Kilaya). Teaching the topic by AddTopic from On-Wan's line (a second mechanism for a link the text can carry).
-
-Consequences: topic-graph 0 missing, 0 stray, 0 stale; `just links` 0. STATUS run RUN-A139.
-
-## DEC-0270. Corrections to 266 (2026-09-23)
-
-Context: review R25 of writer 21's work (DEC-0266) found two errors of fact.
-
-Decision: (1) 266's Context says "None of the English ids is taught by AddTopic in any master." That is wrong for my trade: the Spanish chargen captain's line (Morrowind 1729913769476329813, topic tareas, speaker chargen captain) runs `addtopic "mi oficio"`, so every player knows "mi oficio" from the start. The conclusion of DEC-0266(1) stands and is stronger: nothing taught "mi ocupación", while "mi oficio" was known, so the Mournhold gardeners, caretaker and journalists and Erich the Unworthy had no answer under the topic every player has. (2) DEC-0266(4) says "contratar guardias" is the Hlaalu stronghold. It is the Redoran stronghold: Galsa Gindu is Redoran and the lines are filtered on HR_Stronghold. The decision to keep "contratar guardias" and "reclutar guardias" apart is unchanged.
-
-Consequences: none on the tree.
 
 ## DEC-0274. Class lines of "mi oficio" that describe the speaker are split into Male and Female copies (2026-09-24)
 
@@ -1537,55 +1405,6 @@ Consequences: 70 Female infos in the Morrowind "mi oficio"; 0 pairs out of
 English order (scratch/20260924-writer24/order.sh); topic-graph 0/0/0,
 links 0, twins 0.
 
-## DEC-0279. The topic "slave" is "esclava", Falura Llervu's; the mi oficio Slave line is split (2026-09-24)
-
-Context: the Morrowind topic "slave" was "esclavo" in Spanish. Only Falura
-Llervu answers it, a woman (Npc falura llervu, FEMALE), in three infos
-filtered on B3_ZainabBride (242353080333663429 at 40-46, 19305127511043825617
-at 30-46, 32110160961009722548 at 25-46: "Me llamo Falura Llervu..."). The
-three carry only a comment as result script, so the quest advances without
-the topic (review R27). No AddTopic and no Script names it. Her first
-greeting, "[La esclava mira al suelo esperando a que hables.]" (Greeting 5,
-93157056201147893), is the English's link to the topic and did not link
-("esclava" is not "esclavo"; topic-graph-keep row), and her own lines
-called her "un esclavo" ("mejor que ser un esclavo", "hechizos de esclavo
-doméstico", "una vida de esclavo"). For the same reason DEC-0277(4) left
-the mi oficio Slave line 16121119831397932765 unsplit: "Soy una esclava"
-would have dropped the id. The case is the one DEC-0269 settled for
-On-Wan and "esclava fugitiva" (RUN-A139). Orchestrator, 2026-09-24; writer 25, RUN-A150.
-
-Decision: (1) The topic is renamed "esclava" (rename_topic.py; topics.tsv
-row). (2) The mi oficio Slave line is split per DEC-0274: the Male
-original keeps "Soy un esclavo, sera. ..."; the Female copy
-(2038584011611703692) says "Soy una esclava, sera." and the rest unchanged
-("Sirvo a mi dueño y señor" speaks of the master, and the English has no
-other word about the speaker), so it links the topic, as the English does
-for Falura. (3) Falura speaks of herself in the feminine: "mejor que ser
-esclava" (9703141368216906), "hechizos de esclava doméstica"
-(2691292701868521581), "Antes yo era esclava;" (1608012281368725721, "Before,
-I was a slave"). (4) The lines of B3_ZainabBride that mean her, the slave to
-be passed off as a Telvanni lady, say "esclava": journal 25 "cómo vestir a
-la esclava", 30 "hacer pasar a una esclava", 35 "para vestir a la esclava
-Falura Llervu", 45 "mejor que ser esclava"; Savile Imayn 17711726492724879
-"¿Necesitas una esclava que se haga pasar...?"; Sonummu Zabamat
-1821411532332019224 "necesitas una esclava: una dunmer bonita" (and "mi
-amiga, Savile Imayn", who is a woman). (5) Every other "esclavo" stays: the
-generic and male slaves of other lines. Their English "slave" links nothing
-in the game, since no speaker of theirs answers the topic, so each gets a
-topic-graph-keep "slave" row (8 lines, plus the Male Slave copy); the 7
-"esclavo" rows of topic-collisions-ok.tsv (plurals that linked "esclavo")
-are stale and removed, as is the greeting's keep row.
-
-Rejected: keeping "esclavo" and leaving the Slave line unsplit (DEC-0277(4); the
-greeting and her lines would keep the wrong gender or lose the link);
-teaching the topic by AddTopic (a second mechanism for a link the text can
-carry, as in 269).
-
-Consequences: at B3_ZainabBride 25-39 her first greeting links "esclava"
-and she answers it (scratch/20260924-writer25/falura_sim.py); a Female
-Slave's mi oficio answer links it too. 71 Female infos in "mi oficio".
-topic-graph 0/0/0; `just links` 0.
-
 ## DEC-0280. Corrections to 277 (2026-09-24)
 
 Context: review R27 of writer 24's work (DEC-0277) found a miscount in
@@ -1605,58 +1424,20 @@ pelear..." (warrior), where "armero" names the trade. R27's "el trabajo de
 armero lo hago yo misma" was not used: "trabajo" is the topic "work" and
 linked a stray in both lines. (3) The Master-at-Arms Female copy said
 "Estoy dispuesto a entrenarte": now "dispuesta". (4) DEC-0277(4), the Slave line
-left unsplit, is superseded by DEC-0279.
+left unsplit, is superseded: the topic is "esclava" and the line is
+split (DEC-0300).
 
 Consequences: RUN-A151. topic-graph 0/0/0.
 
-## DEC-0282. Corrections to 279; three more Slave lines split by speaker sex (2026-09-24)
+## DEC-0282. Self-descriptions in any topic are split by speaker sex (2026-09-24)
 
-Context: review R28 of writer 25's work (DEC-0279, RUN-A150) found
-a miscount, a claim about the game that does not hold, and three sex-Any
-lines of slaves that describe the speaker in the masculine though the
-population that says them has women in it. Writer 26, 2026-09-24.
+Rule: A sex-Any line in any topic, not only "mi oficio", where the speaker describes themselves and women say it is split as DEC-0274 splits the class lines: the Male original, and a Female copy right after it that changes only the words about the speaker ("go free", "Twin Lamps", the Caldera Mine slave line). A word pair that `gender_only` does not read as agreement ("este"/"esta", "al pobre"/"a la pobre") gets a `twins-sex-words.tsv` row.
 
-Decision: (1) DEC-0279(5) says the generic "esclavo" lines got "8 lines, plus
-the Male Slave copy" of topic-graph-keep "slave" rows. There were 7 generic
-lines plus the Male Slave copy, 8 rows (RUN-A150 corrected to match).
-(2) DEC-0279(2) and its Consequences say the Female mi oficio Slave copy
-(2038584011611703692) links "esclava" for Falura, "as the English does".
-The text is right and stays, but the link never shows in the game: the
-line, like its English, carries the filter NotLocal NoLore == 0, and
-Falura's FaluraScript declares `noLore` (0), as slaveScript does for every
-scripted slave, so neither she nor any slave with slaveScript is offered
-the line; and she is the only speaker who answers the topic. (3) DEC-0279(5)'s
-"their English 'slave' links nothing in the game" has one exception, the
-Caldera Mine line 25286185281740314077 ("This slave says nothing. Stay
-safe? Stay quiet.", smuggling raw ebony, class Slave, cell Caldera Mine,
-no sex filter). All four Caldera Mine slaves (Neesha, Khazura, Inorra,
-Gilm) are women, so it is split per DEC-0274: the Male original keeps
-"Este esclavo no dice nada. ..."; the Female copy 4917644708489080822 says
-"Esta esclava no dice nada. ¿Estar a salvo? Guardar silencio." and links
-"esclava" as the English links "slave". Falura could meet the line only by
-following the player into the mine during B3_ZainabBride (FaluraScript's
-follow package), and then the English and the Spanish link alike. The
-line's keep row now reads as the Male Slave copy's (inflection, masculine;
-the Female copy links). (4) Two more sex-Any Slave lines describe the
-speaker, and female slaves say them; both are split per DEC-0274,
-which prefers the split for a self-description: "go free" 303214343264320459
-(Khajiit, choice 2, "Please do not punish poor %Name"), Male "no castigues
-al pobre %Name", Female copy 8321442384934511194 "no castigues a la pobre
-%Name"; "Twin Lamps" 11533968133135718 ("%Name was sure..."; its result
-script Journal HH_TwinLamps1 5 is copied), Male "%Name estaba seguro...",
-Female copy 2425542472785078177 "%Name estaba segura...". (5)
-twins-sex-words.tsv gains "este"/"esta" and "al pobre"/"a la pobre", which
-gender_only does not read as agreement (-e/-a is not an o/a ending; "al"
-against "a la" changes the word count).
+Why: the women who say such a line would describe themselves in the masculine, and the split keeps every word the English says of the speaker.
 
-Rejected: R28's neutral wordings "%Name lo siente muchísimo. Por favor, ten
-piedad de %Name." and "%Name creía que sí..." (each drops a word the
-English says of the speaker, "poor" and "sure", where the split keeps it);
-leaving the Caldera line masculine because its link is nearly unreachable
-(the speakers are all women, which 274 settles by itself).
-
-Consequences: RUN-A153, RUN-A154 and RUN-A155. Info order 0 pairs out of
-English order in the three topics; topic-graph 0/0/0, links 0, twins 0.
+Rejected:
+- Neutral wordings ("%Name lo siente muchísimo", "%Name creía que sí..."): each drops a word the English says of the speaker, "poor" or "sure".
+- Leaving a line masculine because its link is nearly unreachable: the speakers decide it, not the link.
 
 ## DEC-0283. 2920 datelines read as Spanish dates (2026-09-24)
 
@@ -1783,76 +1564,17 @@ Why: the style is a descriptive apposition (DEC-0244); "sera" is lower case in o
 
 Rejected: "Señores y Soberanos de Todo"; "Gobernadores"; "Firma" for Seal; "por el presente documento"; "Muthsera" mid-sentence; expanding "D." to "dwemer".
 
-## DEC-0300. Four quest links restored: centurión araña, encontrado muerto, fe verdadera in the Ordinator greeting, AddTopic "puerta cerrada" (2026-09-24)
+## DEC-0300. Every topic the English makes learnable stays learnable (2026-09-24)
 
-Context: the first `linkmap learnable` run (TOOL-0301) found three
-English-learnable topics that no Spanish line or script taught, and one
-AddTopic naming a dead id. `topic-graph` could not see any of them,
-because each English link was excused line by line in
-`topic-graph-keep.tsv`, including the `faith` `*` rule of entry DEC-0206.
+Rule: A topic the English teaches through a spoken line is taught in Spanish through that same line. Either rename the id to the number and gender the line says, or reword the line to carry the id. Every AddTopic names a live Spanish topic.
 
-- `centurion spider`: the English links it in 246551470990629104 and
-  5249272462913321422 ("the centurion spider, the centurion sphere, and
-  the steam centurion"). The Spanish id was the plural "centuriones
-  araña", while the lines, the topic's own two responses and the Creature
-  term all say "el centurión araña".
-- `found dead`: answered only by Meralyn Othan and Almalexia (Tribunal,
-  TR_ShowPower). Almalexia's line under "Final de los Tiempos"
-  (617217641178732517, English "many of their members have been found
-  dead") is how the player learns the quest topic. The eight others
-  report a man found dead (Meralyn's brother, Drinar Varyon, Fedris Hler,
-  Vandas, Ienas Sarandas, Gavas). Every subject is masculine, and the
-  feminine id "encontrada muerta" matched none of them.
-- `faith`: its only responder is ordinator_high fane. The English teaches
-  the topic chiefly through that Ordinator's own greeting, "Faith, law,
-  and justice. Walk on." (10226130343113922755, 1592024070112572945). The
-  Spanish id "fe verdadera" (entry DEC-0206) appeared only in an Idle bark,
-  which never links (TOOL-0238), and in the topic's own response.
-- DialogueInfo 259416102111428375 (escritor anónimo, TR09_Journalist
-  20): its result script said `addtopic "locked door"`, but the topic is
-  "puerta cerrada".
+Why: the player learns a topic only from an AddTopic or from a line spoken by an NPC who answers it. An id that no teaching line can say leaves the topic unreachable.
 
-Decision: (1) `rename_topic.py "centuriones araña" "centurión araña"`. The
-two lines already spell the singular and now link it. The list line
-2702611209137626743 ("spider centurions" in the English) now links it
-too, as it already linked "centurión esfera", and it is accepted as the
-same concept. (2) `rename_topic.py "encontrada muerta" "encontrado
-muerto"`, and seven lines reworded so the id appears where the English
-says "found dead":
-- "Lo han encontrado muerto"
-- "¡Han encontrado muerto a Drinar Varyon en su cabaña!"
-- "Han encontrado muerto a Fedris Hler."
-- "el pobre Vandas fue encontrado muerto"
-- "Dicen que Ienas Sarandas fue encontrado muerto en su casa" (in both
-  rumor copies)
-- Almalexia's "a muchos de sus miembros los han encontrado muertos",
-  where "encontrado muertos" links by prefix.
-
-Two Almalexia lines already said "Han encontrado muerto". (3) The
-Ordinator greeting becomes "Fe verdadera, ley y justicia. Sigue tu
-camino." It mirrors how the English teaches the topic, and it is the
-Ordinators' own formula ("Una Fe Verdadera"). An AddTopic would teach
-without the English's line. (4) The literal becomes `addtopic "puerta
-cerrada"`. It slipped through by this path: the upstream translation
-already renamed the topic and left the literal in its initial state
-(58e569ca). The live English topic "locked door" kept the grant working
-until entry DEC-0180's dupes gate (82e11976) wrote a DELETED stub for "locked
-door". That stub deleted the English topic the literal still named, and
-nothing checked AddTopic literals against deleted ids. `rename_topic.py`
-was never involved, and it does rewrite AddTopic literals. `linkmap
-learnable` now reports any AddTopic naming no live Spanish topic.
-
-Rejected: reverting "fe verdadera" to "fe" (the 227 prefix hits of entry
-DEC-0206); an AddTopic for faith (the English teaches it through a spoken
-line); "encontrado muerto" in Meralyn's own response (a self-echo teaches
-nothing); another `*` or per-line keep row for any of the three.
-
-Consequences: `linkmap learnable` reports 2032 ok, 0 lost, 0 dead-addtopic.
-`links.tsv` gains 14 link rows and loses the 11 en-drop rows. In
-`topic-graph-keep.tsv`, the 11 rows for centurion spider and found dead
-are removed as stale. `topic-collisions-ok.tsv` gains one row
-(centurión araña, 2702611209137626743). `topic-graph` reads 0/0/0 and
-`topics` 0 problems. STATUS L01.
+Rejected:
+- An AddTopic for a topic the English teaches through a line (a second mechanism for a link the text can carry).
+- The id in the topic's own response only (a self-echo teaches nothing).
+- A keep row for a lost topic.
+- Reverting "fe verdadera" to "fe" (it links inside "feliz", "feria" and hundreds of other words).
 
 ## DEC-0302. One letter writer, one formula; "Estimado señor:" (2026-09-28)
 
@@ -2158,27 +1880,6 @@ Rule: (1) A Spanish clone of a renamed interior is compared with the masters as 
 Why: this is DEC-0348(3) applied to clones, info order and the two expansions, neither of which masters the other.
 
 Rejected: resetting prev_id and next_id from the masters wholesale: it detaches the female copies and points re-created infos at ids their topic lacks.
-
-## DEC-0352. 'Tumbas de Skaalara' is removed; DEC-0185 is amended (2026-10-19)
-
-Context: DEC-0185 kept `Tumbas de Skaalara`. It is a topic the upstream
-import added, with one Korst Wind-Eye info (1287921638283156835, "Están
-ubicadas al este y un poco al sur del poblado skaal.") and no English
-counterpart. DEC-0348(3) says the plugins carry only the translation. The
-topic fits none of that entry's exceptions: it is not a renamed topic,
-not a speaker-sex split and not a journal flag.
-
-Decision: the topic and its info are removed, for parity with vanilla.
-The directions stay where vanilla gives them, in journal BM_Ceremony1
-index 20 ("al este y un poco al sur del poblado skaal"). Other text that
-mentions the place is unchanged. This amends DEC-0185; 185's other points
-stand.
-
-Rejected: keeping it with a keep row in `esm-drift-keep.tsv` (DEC-0348(3)).
-
-Consequences: the dialogue file is deleted. The `topics.tsv` row, the
-`coverage-keep.tsv` row and the one `links.tsv` accident row (Skaal) go
-with it. No AddTopic or test named the topic.
 
 ## DEC-0353. Prophecy verse titles: sentence case, in quotes (2026-10-19)
 

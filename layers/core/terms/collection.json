@@ -1993,10 +1993,12 @@
           "Centurión araña"
         ]
       },
-      "rationale": "Head noun stays Centurión; minority form chosen for consistency.",
+      "rationale": "Head noun stays Centurión; minority form chosen for consistency. The topic id is the singular 'centurión araña', which its lines and its own responses say; the plural 'centuriones araña' never linked.",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        "DEC-0300"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -4546,7 +4548,7 @@
           "id": "40628024154631030",
           "field": "text",
           "topic": "Karstangz-Bcharn",
-          "reason": "the line must keep the topic id \"los dwemer\" verbatim for the hyperlink the English offers, so the name cannot contract to \"el cohesor dwemer\" (DEC-0163 and DEC-0214).",
+          "reason": "the line must keep the topic id \"los dwemer\" verbatim for the hyperlink the English offers, so the name cannot contract to \"el cohesor dwemer\" (DEC-0064 and DEC-0214).",
           "status": "accepted"
         }
       ],
@@ -15012,7 +15014,7 @@
           "Ash Vampire",
           "Ash Vampires"
         ],
-        "sense": "Dagoth Ur's kin; the topic id is the plural \"vampiros de ceniza\" because Spanish cannot link the singular inside the plural. DEC-0131."
+        "sense": "Dagoth Ur's kin; the topic id is the plural \"vampiros de ceniza\" because Spanish cannot link the singular inside the plural."
       },
       "spanish": {
         "preferred": "vampiro de ceniza",
@@ -15040,16 +15042,16 @@
           "Vampiros de Ceniza"
         ]
       },
-      "rationale": "Dagoth Ur's kin; the topic id is the plural \"vampiros de ceniza\" because Spanish cannot link the singular inside the plural. DEC-0131.",
+      "rationale": "Dagoth Ur's kin. The topic id is the plural \"vampiros de ceniza\": Spanish cannot link the singular inside the plural, and the English prose is plural nearly everywhere. Where the English names one being (Dagoth Uthol, a lair, a creature list), the singular stays and does not link; accepted. DEC-0073.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "los vampiro de ceniza",
-          "reason": "DEC-0131: the invariable plural of the singular-id era reads as a typo."
+          "reason": "the invariable plural of the singular-id era reads as a typo."
         }
       ],
       "decision_refs": [
-        "DEC-0131"
+        "DEC-0073"
       ],
       "reservations": [],
       "replacements": [],
@@ -45331,16 +45333,16 @@
           "mandato"
         ]
       },
-      "rationale": "DEC-0163: 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0159).",
+      "rationale": "DEC-0064: 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0159).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "escrito",
-          "reason": "DEC-0163: a document, not an order, and the id caught 'ha escrito', 'por escrito', 'nada hay escrito'."
+          "reason": "DEC-0064: a document, not an order, and the id caught 'ha escrito', 'por escrito', 'nada hay escrito'."
         }
       ],
       "decision_refs": [
-        "DEC-0163"
+        "DEC-0064"
       ],
       "reservations": [],
       "replacements": [],
@@ -45354,7 +45356,7 @@
           "id": "bookskill_destruction5",
           "field": "text",
           "topic": "",
-          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DEC-0163).",
+          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DEC-0064).",
           "status": "accepted"
         },
         {
@@ -45365,7 +45367,7 @@
           "id": "bookskill_destruction5_open",
           "field": "text",
           "topic": "",
-          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DEC-0163).",
+          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DEC-0064).",
           "status": "accepted"
         }
       ],
@@ -45401,16 +45403,16 @@
           "precio a su cabeza"
         ]
       },
-      "rationale": "DEC-0163: the crime bounty is what the player owes, not a reward; the Pemenie topic reads 'precio a su cabeza' because every line that must link speaks of her in the third person.",
+      "rationale": "DEC-0064: the crime bounty is what the player owes, not a reward; the Pemenie topic reads 'precio a su cabeza' because every line that must link speaks of her in the third person.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "recompensa",
-          "reason": "DEC-0163: the reward word; the bounty is what the player owes."
+          "reason": "DEC-0064: the reward word; the bounty is what the player owes."
         }
       ],
       "decision_refs": [
-        "DEC-0163"
+        "DEC-0064"
       ],
       "reservations": [],
       "replacements": [],
@@ -45447,7 +45449,7 @@
           "trabajo forzado"
         ]
       },
-      "rationale": "DEC-0163(2) chose \"trabajo forzado\" for the sentence; \"labores forzadas\" was a drift back. Prose only: no record name carries it.",
+      "rationale": "DEC-0064 chose \"trabajo forzado\" for the sentence; \"labores forzadas\" was a drift back. Prose only: no record name carries it.",
       "provenance": "documented",
       "rejected": [
         {
@@ -45460,7 +45462,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0163"
+        "DEC-0064"
       ],
       "reservations": [],
       "replacements": [],

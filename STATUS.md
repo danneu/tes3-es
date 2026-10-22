@@ -13,7 +13,7 @@ keeps the passes and their done tests; docs/DECISIONS.md and
 docs/TOOLING.md keep the why. Every agent reads this file first, and
 subagents edit it when they finish or defer something. Update it in the
 same commit as the work. Done work leaves this file; git keeps it, and
-a run's commit subject ends in its `RUN-A###` token. Plain ASCII except Spanish text.
+a run's commit subject ends in its `RUN-A###` token.
 
 ## Current position (2026-10-22)
 
@@ -64,7 +64,7 @@ unblock it. Close an item by doing the work and deleting it here; a
 ruling that outlives the item goes to its live owner (an entry, term
 row, note or docstring; DEC-0447).
 
-Ask the owner one call at a time (AGENTS.md). Wording and register calls are the editor's;
+Wording and register calls are the editor's;
 destructive steps, rows of the two protected lists and reversals of an
 earlier owner call go to the owner.
 
@@ -116,7 +116,8 @@ earlier owner call go to the owner.
 
 - **Project slimming** (DEC-0447, plan/261022-1259; brief
   `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
-  notes hold one term-wide reason a term row should own (D4).
+  notes hold one term-wide reason a term row should own (D4). DEC-0282
+  goes once DEC-0274 covers all self-descriptions.
 - **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
   bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
   lesson paragraph opens with ' (now one ', ten ").

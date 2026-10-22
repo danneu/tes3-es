@@ -1742,7 +1742,9 @@
         }
       }
     ],
-    "script_text": ";Slave; prepared food, ingredients, garments, cash, fish"
+    "script_text": ";Slave; prepared food, ingredients, garments, cash, fish",
+    "_note": "The Female copy links 'esclava' as the English links 'slave', but the line's NoLore == 0 filter hides it from every scripted slave, Falura included, and she alone answers the topic, so the link never shows in game. Kept for fidelity.",
+    "_note_pin": "b8d8f9f45771"
   },
   {
     "type": "DialogueInfo",

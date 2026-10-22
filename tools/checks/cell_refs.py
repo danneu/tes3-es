@@ -298,7 +298,7 @@ def unreplaced(masters: dict[str, list[Record]],
     removes it); an info is keyed by its topic and id on both sides, since
     the engine orders and replaces infos per dialogue (components/esm3/
     infoorder.hpp). An info also goes when a Spanish plugin DELETEs its
-    topic (DEC-0180), for good: the DELETE erases the Dialogue with
+    topic (DEC-0004), for good: the DELETE erases the Dialogue with
     the infos the masters gave it, and a later plugin that declares the
     topic again starts it empty: the loader erases a DELETED record at
     load time (apps/openmw/mwworld/esmstore.cpp:450-454, openmw f4bec414),

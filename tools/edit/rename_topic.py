@@ -40,7 +40,7 @@ keeping editor-only "_note" keys instead of stripping them.
 When the old id names a live English Topic in the master that owns the
 topic (its English dump, tools/layout.py), renaming the Spanish Dialogue record alone
 would leave that English topic and its untranslated infos live in the load
-order: nothing deletes it. Per DEC-0180, the rename also writes a
+order: nothing deletes it. Per DEC-0004, the rename also writes a
 DELETED Dialogue stub for the old id -- one record, in a file of its own,
 numbered after the last file of the NN_Dialogue directory of the Spanish
 plugin that translates that master -- unless a Spanish plugin already
