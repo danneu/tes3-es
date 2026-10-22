@@ -799,8 +799,16 @@ class Pool:
         # ran or could not be taken.
         self.sample: Callable[[Job], JsonObject] | None = None
         self.samples: dict[str, JsonObject | None] = {}
-        # Each executed job's end (time.time_ns), for its outputs.
+        # Each executed job's end (time.time_ns), for its outputs and its
+        # row's `seconds`.
         self.ended: dict[str, int] = {}
+
+    def seconds(self, name: str) -> float | None:
+        """An executed job's wall time, for the next run's order."""
+        with self.lock:
+            if name not in self.started or name not in self.ended:
+                return None
+            return round((self.ended[name] - self.started[name]) / 1e9, 3)
 
     def trace(self, job: Job, env: dict[str, str] | None) -> dict[str, str] | None:
         """The job's environment with a fresh trace folder, when traced."""
@@ -847,7 +855,10 @@ class Pool:
             print(f'Reused {job.name}', flush=True)
             return 0
         if self.sample is None or not job.traced:
-            return self.execute(job)
+            code = self.execute(job)
+            with self.lock:
+                self.ended[job.name] = time.time_ns()
+            return code
         before = self.sampled(job)
         code = self.execute(job)
         with self.lock:
@@ -952,11 +963,14 @@ def logs(out: Path, name: str) -> tuple[Path, Path]:
     return out / f'{name}.stdout.log', out / f'{name}.stderr.log'
 
 
-def jobs_for(active: dict[str, list[str]], tests: list[str] | None) -> list[Job]:
+def jobs_for(active: dict[str, list[str]], tests: list[str] | None,
+             times: dict[str, float] | None = None) -> list[Job]:
     """The run's jobs: `align` first, the unit tests (without git's hook
     variables, `without_git_env`) and the `BESIDE_ALIGN` checks beside it,
-    every other check after it, each group in `active` order. The checks
-    run without the cyclic garbage collector (`NO_GC`)."""
+    every other check after it. With `times` (`past_times`), the jobs after
+    `align` go longest first, a job never timed before any timed one;
+    otherwise, and among equals, in `active` order. The checks run without
+    the cyclic garbage collector (`NO_GC`)."""
     first = [name for name in active if name == 'align']
     checks = dict(os.environ, **{NO_GC: '1'})
     checks.pop(cache.TRACE, None)
@@ -968,7 +982,37 @@ def jobs_for(active: dict[str, list[str]], tests: list[str] | None) -> list[Job]
         jobs.append(Job(UNIT, tests, tested, ()))
     jobs += [Job(name, command, checks, () if name in BESIDE_ALIGN else tuple(first))
              for name, command in active.items() if name != 'align']
+    if times is not None:
+        head, rest = jobs[:len(first)], jobs[len(first):]
+        jobs = head + sorted(rest, key=lambda job: -times.get(job.name, float('inf')))
     return jobs
+
+
+# How many of the newest receipts `past_times` reads.
+PAST_RECEIPTS = 20
+
+
+def past_times(layout: Tree, layer: str) -> dict[str, float]:
+    """Each job's wall time in the newest receipt where it executed (a
+    reused row has none), from the layer's last `PAST_RECEIPTS`
+    receipts; a damaged receipt is skipped."""
+    base = receipts(layout, layer)
+    found: dict[str, float] = {}
+    try:
+        directories = sorted((p for p in base.iterdir() if p.is_dir()), reverse=True)
+    except OSError:
+        return found
+    for directory in directories[:PAST_RECEIPTS]:
+        try:
+            receipt = json.loads((directory / 'receipt.json').read_text())
+            rows = [*receipt['checks'], {'name': UNIT, **receipt.get('unit_tests', {})}]
+            for row in rows:
+                seconds = row.get('seconds')
+                if isinstance(seconds, (int, float)) and row.get('reused_from') is None:
+                    found.setdefault(row['name'], float(seconds))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return found
 
 
 def cache_dir(layout: Tree, layer: str) -> Path:
@@ -1027,7 +1071,7 @@ def execute(layout: Tree, layer: str, out: Path,
         if tests is not None:
             receipt['unit_tests'] = {'command': tests, 'exit_code': None, 'passed': False}
         save(out / 'receipt.json', receipt)
-        jobs = jobs_for(active, tests)
+        jobs = jobs_for(active, tests, past_times(layout, layer))
         envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
         store = cache_dir(layout, layer)
         hashes = cache.Hashes(root, receipt['basis'])
@@ -1056,6 +1100,7 @@ def execute(layout: Tree, layer: str, out: Path,
                 row['passed'] = code == 0
                 if error is not None:
                     row['error'] = error
+                row['seconds'] = pool.seconds(job.name)
                 row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
                 save(out / 'receipt.json', receipt)
                 print(f"unit tests: {'passed' if row['passed'] else 'failed'}", flush=True)
@@ -1077,6 +1122,8 @@ def execute(layout: Tree, layer: str, out: Path,
             except (OSError, ValueError, KeyError, TypeError) as failure:
                 row['error'] = str(failure)
             row['status'] = 'passed' if row['passed'] else 'failed'
+            if row['reused_from'] is None:
+                row['seconds'] = pool.seconds(job.name)
             row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
             save(out / 'receipt.json', receipt)
             print(f"{job.name}: {row['status']} {row.get('metrics', row.get('error', ''))}",

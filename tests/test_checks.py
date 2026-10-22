@@ -590,6 +590,37 @@ class ChecksTests(unittest.TestCase):
         self.assertNotIn('build: second', result.stdout)
 
 
+
+class JobOrderTests(unittest.TestCase):
+    """The checks start longest first, by the times of past receipts."""
+
+    def test_jobs_after_align_go_longest_first_and_unknown_first(self) -> None:
+        active = {name: ['true'] for name in ('align', 'lint', 'spell', 'dupes', 'twins')}
+        times = {'lint': 1.0, 'spell': 5.0, 'dupes': 1.0, checks.UNIT: 3.0}
+        names = [job.name for job in checks.jobs_for(active, ['python3'], times)]
+        self.assertEqual(names, ['align', 'twins', 'spell', checks.UNIT, 'lint', 'dupes'])
+        # Without times, the order of the commands.
+        self.assertEqual([job.name for job in checks.jobs_for(active, ['python3'])],
+                         ['align', checks.UNIT, 'lint', 'spell', 'dupes', 'twins'])
+
+    def test_past_times_take_the_newest_executed_row(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            tree = build(Path(temp), Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            base = checks.receipts(tree, 'core')
+            rows = {'20260101T000000Z': [{'name': 'lint', 'seconds': 4.0, 'reused_from': None},
+                                         {'name': 'spell', 'seconds': 2.0, 'reused_from': None}],
+                    '20260102T000000Z': [{'name': 'lint', 'seconds': 0.1,
+                                          'reused_from': '20260101T000000Z'},
+                                         {'name': 'spell', 'seconds': 3.0, 'reused_from': None}]}
+            for name, checked in rows.items():
+                write(base / name / 'receipt.json',
+                      json.dumps({'checks': checked, 'unit_tests': {'seconds': 6.0}}))
+            write(base / '20260103T000000Z' / 'receipt.json', '{')
+            self.assertEqual(checks.past_times(tree, 'core'),
+                             {'lint': 4.0, 'spell': 3.0, checks.UNIT: 6.0})
+            shutil.rmtree(base)
+            self.assertEqual(checks.past_times(tree, 'core'), {})
+
 class CommitGateTests(unittest.TestCase):
     """The pre-commit hook runs no check: a commit passes only when a saved
     full receipt verified exactly the index's tree under the same outside
