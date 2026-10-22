@@ -13,9 +13,8 @@ Each line ends with the entries it comes from, by token: `DEC-NNNN` for
 DECISIONS.md, `TOOL-NNNN` for TOOLING.md, one token per entry, no ranges. The logs hold the why; open them
 only for that. Upkeep: a new entry adds or updates its line here in the same
 commit. An entry that supersedes another deletes it from its log and its
-cite from here (DEC-0447); "History only" lists dead entries still in the logs,
-which the compaction of plan/261022-1259 deletes. `just digest` fails when
-an entry has no cite here.
+cite from here (DEC-0447). `just digest` fails when an entry has no cite
+here.
 
 ## Scope
 
@@ -254,6 +253,7 @@ an entry has no cite here.
 - `variety.py` prefilters with a hashed candidate regex; any lexicon edit updates `LEXICON_CANDIDATE` and its hash, or the tests fail. "achís" is on the vosotros stop list. (DEC-0194, TOOL-0197, TOOL-0263, TOOL-0272, TOOL-0278)
 - `tools/checks/runner.py` aligns once, then runs each check once. (TOOL-0196, TOOL-0369)
 - `sentence_case.py` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`. (DEC-0333, TOOL-0334)
+- Dead TOOLING entries, deleted when TOOLING is compacted (plan/261022-1259): TOOL-0084 run 30 follow-ups; TOOL-0085, TOOL-0092, TOOL-0096, TOOL-0098, TOOL-0101, TOOL-0102 run-state layer, removed; TOOL-0088 apply-reviewed tool, removed; TOOL-0089 completion command, removed; TOOL-0110, TOOL-0111 completion ledger, removed; TOOL-0112 progress table, removed; TOOL-0113, TOOL-0114, TOOL-0115, TOOL-0116, TOOL-0118, TOOL-0119, TOOL-0120, TOOL-0121, TOOL-0122, TOOL-0123, TOOL-0124 missing-link diagnostics, removed; TOOL-0174 superseded by TOOL-0323; TOOL-0230 one-shot scripts retired; TOOL-0232 stale tooling rows pruned; TOOL-0284 make_book_units fix; TOOL-0321 superseded by TOOL-0344; TOOL-0190, TOOL-0191 superseded by TOOL-0369; TOOL-0420, TOOL-0422, TOOL-0423 superseded by TOOL-0428; TOOL-0437 reuse in `just check` superseded by TOOL-0440.
 
 ## Checks
 
@@ -288,7 +288,3 @@ an entry has no cite here.
 - `out/core/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (TOOL-0210, TOOL-0367)
 - A Spanish plugin is named after the English plugin it translates plus " (es)" (`Morrowind (es).esp`), its directory under `layers/<id>/plugins/` likewise, and a `.cel`, `.top` or `.mrk` companion takes the same stem. `content=` lines are written unquoted; OpenMW reads them verbatim. (TOOL-0370)
 - The release ships `layers/core/assets/l10n`. The upstream art in `layers/core/assets/` ships, credited; replacing it is a far-future goal tied to no version. (DEC-0147, DEC-0348, DEC-0371)
-
-## History only
-
-DEC-0001 superseded by DEC-0039; DEC-0002 superseded by DEC-0026; DEC-0010 pass 2 term scoping; DEC-0024 superseded by DEC-0156; DEC-0048 pass 6 batching; DEC-0061 FG_AlofsFarm journal fix; DEC-0081 Bloodmoon journal titles; DEC-0084, TOOL-0084 run 30 follow-ups; TOOL-0085, TOOL-0092, TOOL-0096, TOOL-0098, TOOL-0101, TOOL-0102 run-state layer, removed; TOOL-0088 apply-reviewed tool, removed; TOOL-0089 completion command, removed; DEC-0090, DEC-0091, DEC-0093, DEC-0095, DEC-0097, DEC-0099, DEC-0104, DEC-0117, DEC-0124, DEC-0125, DEC-0126, DEC-0127 Bloodmoon run notes; TOOL-0110, TOOL-0111 completion ledger, removed; TOOL-0112 progress table, removed; TOOL-0113, TOOL-0114, TOOL-0115, TOOL-0116, TOOL-0118, TOOL-0119, TOOL-0120, TOOL-0121, TOOL-0122, TOOL-0123, TOOL-0124 missing-link diagnostics, removed; DEC-0122 topic correspondences confirmed; TOOL-0174 superseded by TOOL-0323; TOOL-0230 one-shot scripts retired; TOOL-0232 stale tooling rows pruned; DEC-0273 book pass order; TOOL-0284 make_book_units fix; TOOL-0321 superseded by TOOL-0344; TOOL-0190, TOOL-0191 superseded by TOOL-0369; DEC-0417 superseded by DEC-0418; TOOL-0420, TOOL-0422, TOOL-0423 superseded by TOOL-0428; TOOL-0437 reuse in `just check` superseded by TOOL-0440.

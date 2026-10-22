@@ -91,10 +91,9 @@ earlier owner call go to the owner.
   `adamantium_shortsword_db` at exactly 277 px). Once the first split ships, also
   check that OpenMW loads `Morrowind (es).top` (TOOL-0389): a marked word
   such as "forastera" is a link that opens its topic.
-- **Licence and redistribution note** (no entry yet; owner). Settle a
-  licence and write a redistribution note before any public release; 0.0.3
-  is private, for testers. It must cover the upstream Spanish plugins that
-  `layers/core/plugins/` derives from (DEC-0348(5)), the upstream art
+- **Licence and redistribution note** (no entry yet; owner). Write a
+  licence and redistribution note before any public release, covering the
+  upstream Spanish plugins that `layers/core/plugins/` derives from (DEC-0348(5)), the upstream art
   in `layers/core/assets/Bookart` and `layers/core/assets/Textures`, the
   ElevenLabs clips in `layers/core/assets/Sound/Vo` (some with voices cloned
   from the English lines), and the Bethesda record data the plugins carry.
@@ -140,11 +139,11 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Project slimming** (DEC-0447, plan/261022-1259). Its "Commit
-  progress" says which commits are done; next is C7, the DECISIONS
-  compaction. Open: the five "encantación" notes hold one term-wide reason
-  that a term row should own (D4). The compaction brief is
-  `docs/briefs/20261022-compaction-brief.md`.
+- **Project slimming** (DEC-0447, plan/261022-1259; brief
+  `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
+  notes hold one term-wide reason a term row should own (D4).
+- **Term English guard** (TOOL-0448). Check that a term row's English
+  occurs in the English (the token rename broke five).
 - **Player-sex leftovers** (DEC-0388; editor). The twin
   2743228013242411209F says "Querida amiga, no seas prestatario ni
   comerciante honrado", a proverb said to her; it needs a ruling (from

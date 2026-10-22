@@ -10,7 +10,7 @@ Spanish contains none of the Spanish words that kind is rendered with. It
 catches an English Ring that came out as a Túnica, not a term variant: every
 rendering the upstream uses legitimately for a kind is listed in KINDS, so
 Cofre / Baúl / Arcón all pass (choosing between them is a glossary matter,
-see DEC-0010).
+settled in the term store).
 
 Output is TSV: type, id, en, es, expected.
 """

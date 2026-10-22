@@ -27,18 +27,6 @@ Template:
     Why: the reason, in one to three sentences.
     Rejected: each option turned down, one line each.
 
-## DEC-0001. Keep Spain Spanish and tú (2026-09-03)
-Context: upstream uses vosotros (421), coger (343), "vale" (70); tú 766 vs usted 6.
-Decision: keep castellano and tú; do not introduce usted or Latin American forms.
-Consequences: GUIDELINES "Variety" section.
-Status: superseded by DEC-0039.
-
-## DEC-0002. Keep upstream Title Case in names until a dedicated pass (2026-09-03)
-Context: 94% of multiword names are Title Case ("Cofre de Madera"); standard Spanish and Bethesda's official localizations use sentence case. Switching touches 4812 name rows and needs a proper-noun table.
-Decision: match the upstream for now; sentence case is ROADMAP pass 6, one mechanical commit.
-Consequences: case-only fixes in earlier passes normalize toward Title Case, not away from it.
-Status: superseded by DEC-0026.
-
 ## DEC-0003. Deliberate misspellings are protected by a list, not by judgment per run (2026-09-03)
 Context: illiterate letters, drunk slurring, hissing daedra and seseo dialect would be "corrected" by any scripted pass.
 Decision: `spell-nofix.txt` names the records; every scripted pass skips them; they are edited by hand only, and each carries a `_note`.
@@ -80,12 +68,6 @@ Context: 39 records used "lords" inside Spanish sentences ("los Lords Daédricos
 Decision: señores/Señores wherever lords is a Spanish plural noun. "Lord" as a title before a name (Lord Vivec) stays, as upstream does. Señores vs Príncipes Daedra for the plural-of-title is open for pass 3.
 Consequences: topic "Lords Daedra" -> "Señores Daedra"; 46 replacements; 6 lint rows for "los Lord Daedra".
 Status: applied (e81a271).
-
-## DEC-0010. Chest, Crate, Jug and Common are pass 3 term decisions, not pass 2 errors (2026-09-03)
-Context: the glossary report listed "Arcón" for Crate and "Botella" for Jug among errors, but each is a term with several live renderings (Cofre/Baúl/Arcón is a three-way tie).
-Decision: pass 2 fixes only what the English alone settles; contested terms wait for pass 3 so one decision drives one rename pass.
-Consequences: ROADMAP pass 3 items.
-Status: applied (e73e745).
 
 ## DEC-0011. Plugin copies of one record carry the same Spanish (2026-09-03)
 Context: several journal entries and GameSettings existed with English or divergent Spanish in the Bloodmoon plugin, which loads last and therefore overrode the translated text.
@@ -165,12 +147,6 @@ Decision: Oxidado. Corrects the glossary line, not the translation.
 Consequences: two renames (Rusty Dwemer Key, Rusted Riekling Blade); 30 lint rows resolved.
 Status: applied.
 
-## DEC-0024. Goldbrand and Eltonbrand are a matched pair, pending a better one (2026-09-04)
-Context: "brand" here is the archaic word for a blade, so neither Marca (a cattle brand) nor upstream's Estigma (a stigma) is right; the two names existed in both renderings and did not match each other.
-Decision: Marca Dorada and Marca de Elton for pass 3, so the pair is consistent and one word governs both. A truer rendering goes on the pass-5 artifact list.
-Consequences: two renames; glossary line for Eltonbrand added.
-Status: applied; revisit in pass 6.
-
 ## DEC-0025. A name that passes 31 characters is abbreviated, never re-worded (2026-09-04)
 Context: the engine shows 31 characters of an item name, and entries DEC-0016, DEC-0017, DEC-0018, DEC-0019 lengthened four head nouns (Cofre, Guantelete, Mandoble) while shortening two (Grebas, Brazal). Eight names came out over the limit, and eight abbreviated ones now fit unabbreviated.
 Decision: keep the decided word and shorten the rest of the name the way upstream already does -- the "Guant." abbreviation for Guantelete, dropping a preposition ("Cofre Abastos Gremio de Magos"), never by picking a different head noun. Where the decided word is shorter, the abbreviation is undone.
@@ -178,7 +154,7 @@ Consequences: `glossary.py fix` skips and lists any name it would push over 31 i
 Status: applied.
 
 ## DEC-0026. Sentence case for names, run right after pass 3 (2026-09-04)
-Context: entry DEC-0002 kept upstream Title Case ("Zapato Común") and deferred sentence case to the last pass. With the term pass done and lint clean on names, the prose passes are next, and they quote item names; writing them against final casing avoids a second correction round.
+Context: upstream Title Case ("Zapato Común") had been kept, with sentence case deferred to the last pass. With the term pass done and lint clean on names, the prose passes are next, and they quote item names; writing them against final casing avoids a second correction round.
 Decision: names switch to standard Spanish sentence case ("Zapato común", "Espada de hierro") as ROADMAP pass 4, one mechanical commit driven by a proper-noun table, before any prose work. glossary.tsv converts in the same commit.
 Consequences: ROADMAP passes renumbered (prose is 5, flavor is 6); GUIDELINES "Names" to be rewritten when the pass lands; the "Deferred convention changes" section is folded into pass 4.
 Status: applied (286ea7a, f8841de), with the demonym half decided by entry DEC-0030.
@@ -256,8 +232,8 @@ Consequences: GUIDELINES "Names" bullet; Riscazor and Zarzarrú stand over the o
 Status: applied.
 
 ## DEC-0039. Target variety is neutral Latin American Spanish, Mexican tie-break (2026-09-04)
-Context: entry DEC-0001 kept the upstream's castellano (vosotros 421, coger 343, "vale" 70) because no pass had reached prose yet. The owner's readers are Latin American, Mexican first. Naturalness (the prose pass) is dialect-relative: "coge el dinero, vale" is natural castellano and unnatural for a Mexican, so every prose rewrite done under the old target would be touched twice.
-Decision: the target is "español latino neutro", the dubbing and game-localization standard: Latin American Spanish that avoids regionalisms, with Mexican usage as the tie-breaker when varieties disagree. Not Mexican slang. Concretely: ustedes replaces vosotros (with the verb moving to third person plural), the peninsular lexicon is replaced (coger -> tomar/agarrar, vale -> "está bien"/"de acuerdo", and the rest of `variety-lexicon.tsv`), tú stays as the informal address (entry DEC-0001's second half stands; usted for particular formal speakers is a flavor choice for the whimsy pass, not a migration item). The present perfect for recent past and leísmo are NOT migrated globally: both are understood everywhere and a blanket rewrite would do more harm; the prose pass handles a line only when it sounds off.
+Context: the upstream's castellano had been kept (vosotros 421, coger 343, "vale" 70) because no pass had reached prose yet. The owner's readers are Latin American, Mexican first. Naturalness (the prose pass) is dialect-relative: "coge el dinero, vale" is natural castellano and unnatural for a Mexican, so every prose rewrite done under the old target would be touched twice.
+Decision: the target is "español latino neutro", the dubbing and game-localization standard: Latin American Spanish that avoids regionalisms, with Mexican usage as the tie-breaker when varieties disagree. Not Mexican slang. Concretely: ustedes replaces vosotros (with the verb moving to third person plural), the peninsular lexicon is replaced (coger -> tomar/agarrar, vale -> "está bien"/"de acuerdo", and the rest of `variety-lexicon.tsv`), tú stays as the informal address (usted for particular formal speakers is a flavor choice for the whimsy pass, not a migration item). The present perfect for recent past and leísmo are NOT migrated globally: both are understood everywhere and a blanket rewrite would do more harm; the prose pass handles a line only when it sounds off.
 Vosotros and the reverential vos ("vos sois", "vuestra merced") keep one deliberate use: as the archaic or sacred register that Latin American readers know from the Bible and dubbed period drama. They are allowed where the English itself marks register (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric speech, prophecies, ancient books. They are not used to mark foreigners or Imperials: that would split shared guard and greeting lines by race, be impossible to keep consistent, and carry overtones the project does not want. The migration must otherwise be complete, since a stray vosotros in a guard's line reads as a bug, not flavor.
 Consequences: new ROADMAP pass 5 "Variety", before prose; the old passes 5 and 6 become 6 and 7 (earlier entries that say "pass 5" mean prose and "pass 6" mean whimsy). `scripts/variety.py` and `just variety` report peninsular usages; `variety-lexicon.tsv` holds the word list; `variety-keep.txt` lists the records that keep the archaic register, in the format of `spell-nofix.txt`, each with a reason, and every scripted pass skips them. GUIDELINES "Variety" rewritten. Names get the same lexicon sweep (few hits expected); the whimsy pass already follows the Mexican tie-break (entry DEC-0033).
 Status: applied (pass 5 closed 2026-09-04: 665 dialogue lines, 67 script records, 147 mixed items, 135 books and the follow-up batches through the reviewed-batch workflow; entries DEC-0040 to 42 record what the pass taught).
@@ -382,12 +358,6 @@ Decision: direct objects take lo/la/los/las, indirect objects le/les, in every r
 Consequences: `scripts/leismo.py` (modelled on ranks.py) reports every candidate with a class; `--apply` rewrites the unambiguous class, the rest goes to `scratch/20260904-leismo-check.tsv` and the prose batches finish it inside their lines. Records in spell-nofix.txt and variety-keep.txt are untouched. The rule joins the prose brief.
 Status: applied (see git log for the scripted commit).
 
-## DEC-0048. Pass 6 is batched by journal quest, then by topic, one book per unit (2026-09-04)
-Context: the first pass 6 item asked for a batching unit. A survey (`scratch/20260904-batching.md`) counted 34471 DialogueInfo (6609 journal entries, 27857 spoken lines, of which 9501 attach to one of 668 quests through their filters and 18356 to no quest) and 579 distinct books. 77% of quests span more than one topic and 950 of 2191 spoken topics mix lines of two or more quests.
-Decision: a quest's spoken lines and journal entries form one unit; the lines that attach to no quest are grouped by Dialogue topic; every book is its own unit; a unit over 40 records is split into ordered parts of 25 to 40. That gives about 1645 units covering every record once. Order of work: Morrowind main quest, Morrowind side quests, generic Morrowind topics, Tribunal, Bloodmoon, Correccion journals, books; Voice barks (about 190 units) go last and may be deferred. One unit is one chunk of the `translate-batches` workflow; Sonnet writes dialogue and journal units, Opus writes books, Opus verifies everything (entry DEC-0040). Rejected: pure topic units, same cost, but no reviewer would see a storyline whole.
-Consequences: `scripts/prose_report.py` (`just prose-report`) emits the variety-style report a unit needs and `--write-plan` the full plan; `batch.py extract` chunks it as before. The brief is `scratch/20260904-prose-brief.md`.
-Status: applied.
-
 ## DEC-0049. Prose style rulings for pass 6 (2026-09-04)
 Context: the calque inventories (`scratch/20260904-calques-dialogue.md`, `scratch/20260904-calques-books.md`) raised choices the brief must settle before the first batch.
 Decision: (1) Dialogue inside books uses the raya (U+2014) with Spanish punctuation placement and the speech tag outside the quote; quoted speech inside NPC lines uses double straight quotes, never single quotes (579 records to convert). (2) "el Nerevarine" carries the article in third-person reference and none in the vocative. (3) Fillers that track the English token for token (realmente, por supuesto, sentence-initial "Así que", "Oh,") are thinned to at most one per paragraph and never two in a row; a speaker whose English is fussy keeps the tic. (4) Removing a progressive or a passive may restructure the whole sentence (entry DEC-0040). (5) Carried English capitalization in dialogue is a scripted casing pass (`scripts/dialogue_case.py`, `scratch/20260904-dialogue-case.md`), not writers' work: a cited record name follows its name field, an explicit list of common nouns lowercases in prose, a journal quest name is a title in sentence case with a capital after the colon, and the proper-noun table gains the person and place names pass 4 never saw because they only occur in prose. "Casas", "Grandes Casas", "Tribunal" and "Nueve Divinos" keep their capitals as decided names; "dios", "dioses" and "disidentes" beside a lowercase head noun lose theirs. (6) "solo" and the demonstratives carry no accent (2010 orthography), in books too. (7) "DOLOR SOBRE TI" (and Bloodmoon's "CALAMIDAD SOBRE TI") in the scroll incantation for "WOE UPON YOU" becomes "¡AY DE TI!", in capitals like every other Daedric-font inscription: 83 records. (8) Interior section headings in books follow sentence case (entry DEC-0044 extended); a book title cited inside prose follows the book's name field verbatim. (9) Left as is: the era format "426 3E"; verse keeps literal fidelity and takes rhyme only when it comes free. Rejected: quotation marks in fiction (the most visible anglicism in the corpus), deleting fillers whenever deletable (flattens fussy speakers), rewriting rhyme at the cost of meaning.
@@ -458,12 +428,6 @@ Status: applied.
 Context: pass 6 run 17 rewrote the 41 side-quest journal units of Morrowind (1242 accepted, 119 corrected, 34 disputed; the review is in `scratch/20260904-prose-disputes.md`). Four of its disputes were corpus splits.
 Decision: (1) English "gold" as a sum is "N de oro" (corpus 289 to 111 against "N monedas de oro"); "draques" stays reserved for English "drake"; "septims" stays "septims". (2) "northeast" is "noreste", the Mexican tie-break (84 prose lines and the cell "Tel Vos, Torre del Noreste" swept; "nordeste" is gone). (3) Councilman of a Great House is "consejero" in prose and in the Faction rank label alike: prose already said "consejero" 38 times, only the two rank labels and 21 prose lines said "concejal"; glossary row added. (4) Golden Saint takes the feminine "Santa dorada" for named Aureals such as Staada; glossary variants added. (5) The cornerclub is "Las Flores de Oro", after its cell name.
 Consequences: sweeps ride in the run 17 commit; `04_Faction.json` rank labels renamed; glossary rows Councilman and Golden Saint.
-Status: applied.
-
-## DEC-0061. FG_AlofsFarm: the missing index-15 journal entry (2026-09-05)
-Context: the run 17 review found that the Spanish journal FG_AlofsFarm has four entries where the English has five. The Spanish record with id 53567799791415 sits at index 10 and carries the text of the English index-10 entry (id 33331678365682641); the English index-15 entry ("Alof was our source of information on this, and he's dead", the id 53567799791415 proper) is missing, so a player who finds Alof dead never gets that entry.
-Decision: the id chain is restored to the English one. The index-10 record takes its true id 33331678365682641; a new record 53567799791415 at index 15 is inserted with a fresh translation and the prev/next links of the English; the index-30 record's prev_id follows. This is a structural fix, kept in its own commit so it is easy to audit.
-Consequences: one file, `31_Dialogue/0413_FG_AlofsFarm.json`; `just typecheck` and `just build` confirm the chain.
 Status: applied.
 
 ## DEC-0062. Greeting sweeps: "se ha alzado", "sentencia", the caravaners' "O si" (2026-09-05)
@@ -567,25 +531,6 @@ Decision: (1) A topic whose Dialogue record is DELETED ("saber", "Nords") carrie
 Consequences: 24 chunks, 757 items (687 accepted, 47 corrected, 23 disputed: 3 writer, 17 verifier, 3 third); four forced applies (tr-topic-26, -30, -37, -45) for eleven dead or mistranslation-born links; three sweeps (7 records) plus the variety sweep (16 records); one glossary row, one variety-lexicon row, three prose-ok rows ("diamond pattern" is "estampado de rombos" twice; "an old man" about the dead king), eight spell-allow rows. Open owner call in STATUS.md: whether scripts/protect.py should skip DELETED topics (recommended yes).
 Status: applied.
 
-## DEC-0081. Reconcile the exposed Bloodmoon journal-title copies (2026-09-08)
-
-Context: provenance-aware alignment exposed nine term findings in eight live
-Bloodmoon journal titles that previously disappeared behind other plugin
-copies. The owner approved the established Spanish terms after reviewing
-the English, old wording and recommended forms.
-Decision: apply pantanera, Medallón de Hlervu, acechador, portal, ladrón
-maestro, bastón and bastón de Magnus to these titles. Each Bloodmoon title
-now agrees with its live Tribunal counterpart, following entry DEC-0011.
-"Gateway Ghost" is "El fantasma del portal", not a ghostly entrance.
-The two Marshmerrow titles share "Culto Imperial: Recogiendo pantanera".
-Consequences: one text field in each of IC1_marshmerrow,
-IC1_marshmerrow_not, TG_SS_Generosity1, FG_CorprusStalker, town_Sadrith,
-FG_BigBosses, TG_EbonyStaff and MG_StaffMagnus is corrected. The corresponding
-old Correccion Quests records are DELETED and remain untouched. No record,
-topic or cell identifiers change. This applies the existing term definitions;
-it does not change matching rules or add exceptions.
-Status: applied.
-
 ## DEC-0082. Gather full context before title and sense decisions (2026-09-08)
 
 Context: run 30's Gaenor quest title, "The Natural", was recommended as
@@ -661,17 +606,6 @@ No gameplay filters, quest stages or result scripts change. Detailed review,
 application and validation records are linked from STATUS.md and
 scratch/20260908-run30-adjudication.md.
 
-## DEC-0084. Run 30 preflight and validation follow-ups (2026-09-08)
-
-(translation part) Accept 21811258015411882 dropping "diamante" for the
-fabric's "estampado de rombos", and 168302404413426767 replacing "juego de
-mesa ... enano" with "vajilla dwemer", consistent with Detritus's dialogue and
-entry DEC-0078. Add one exact Diamond forward exception for the fabric-pattern
-journal entry; do not weaken the gemstone rule elsewhere. Normalize "Insulté"
-in 1624416215278124343 to composed Unicode so the Windows-1252 ESP encoder can
-write it. The tooling half of this entry is in TOOLING.md.
-Status: applied.
-
 ## DEC-0086. Run 31: Louis Beauchamp context and narrow application exceptions (2026-09-08)
 
 Context: the owner authorized a small Bloodmoon batch through the shared
@@ -707,244 +641,6 @@ events. A pre-apply report establishes review completion; source readback
 establishes application. Version 1 reports the intentionally changed source
 basis as stale afterward, so that report alone cannot represent completion.
 Validation and the remaining infrastructure work are recorded in STATUS.md.
-
-## DEC-0090. Ristaag dialogue context and name references (2026-09-08)
-
-Context: run 32 reviews the 28 records in `bm-quest-02`, the first dialogue
-unit for BM_BearHunt1. Complete BearHunt1, BearHunt2 and FrostGiant1 journals,
-associated character dialogue and the alternate branches were checked by the
-writer and independently by the verifier (28 accepted, no disputes).
-
-Decision: preserve Rolf's third-person self-reference and the change from
-player as helper to player as leader. Match in-batch references to the NPC
-name fields `grerid axe-wife` (Grerid Esposa-Hacha) and `sattir the bold`
-(Sattir el Osado); this changes no NPC name or established term. Both ritual
-purpose twins receive identical Spanish. The Hello twins remain consistent.
-
-Korst's castle directions restore the omitted underwater entrance. English
-DialogueInfo 28183214392602821366 locates it in the waters north of the castle;
-BM_FrostGiant1 29424225121377211373 explicitly specifies under the water.
-The previous Spanish omitted a fact the player needs to find the entrance.
-Keep Korst's suspicion of mortal involvement uncertain, as the full quest
-later clears the rieklings. The protected `trabajo` links fit both rewrites.
-
-Consequences: 21 text fields change across five Bloodmoon dialogue files;
-seven reviewed records remain unchanged. No link waiver, placeholder repair,
-source recovery, renaming operation or out-of-batch sweep is required.
-This completes one frozen unit, not the whole Ristaag quest or its journals.
-Evidence and infrastructure inventory: `scratch/20260908-run32-review.md`.
-
-## DEC-0091. Ristaag completion, hunt language and invitation twins (2026-09-08)
-
-Context: run 33 covers frozen unit bm-quest-03 (28 targets) and one explicit
-companion, the identical-English invitation 7585277012213828179. The writer
-and independent verifier read the complete BearHunt1/2 and Ceremony1 journals
-and relevant NPC dialogue, including unfiltered lines. All 29 targets were
-accepted, with no corrections or disputes.
-
-Decision: preserve the hunt's completion deadline and conditional failure
-warning. English journal 17474207751222521222 requires slaying the Spirit
-Bear and returning its heart by daybreak; dialogue 26117263882304727628 and
-314634311347826444 describe the deadline and possible divine displeasure.
-Assisting means helping the hunters, not merely attending the ceremony
-(33121380253777860 and journal 5851227881731623173); both affected lines
-retain asistir with the hunters as its explicit object. Praise in
-88162600726978799 becomes Alabado sea el Creador.
-
-Dialogue 3178757569999592 describes a ritual kill, not murder. Its final
-text is "Hemos abatido al Espíritu Oso. Debemos llevarle el corazón a
-Ojo-de-Viento." Drop only the accidental asesinado topic link for that
-exact text. All ten responses to that topic belong to Carnius or Falco's
-unrelated assassination branches; none belongs to Rolf. Preflight refused
-the drop before the exact amendment, then passed with all other guards
-intact. This requires no broad force flag or topic rename.
-
-Invitation twins 303272634939816501 and 7585277012213828179 use identical
-Spanish, including the existing NPC name Rolf Diente-Largo. Their separate
-BearHunt1 and Ceremony1 gates lead into the same hunt; both result scripts
-set BearHunt1 to 15. Correct the other in-batch Diente-largo references to
-that name's casing, without renaming an NPC or changing terminology.
-
-Consequences: 22 fields change across three files; seven stay unchanged.
-The companion is separately registered and verified before the combined
-application, with the original preparation basis preserved. Completion
-counts 29 targets and two chunks, but only one frozen unit is credited;
-bm-quest-06 and the quest journals remain queued. Evidence and infrastructure
-inventory: scratch/20260908-run33-review.md.
-
-## DEC-0093. Ulfgar's quest context and cured-werewolf dialogue (2026-09-08)
-
-Context: run 34 reviews bm-quest-04 (23 targets) with four explicit companions
-prepared by --companions. Full Brodir Grove journals, Ulfgar's living/ghost
-dialogue, bk_Sovngarde and the stone scripts establish the story; the Hircine
-mission and cure journals establish Korst's and the witch's alternate gates.
-Two missing English lines were recovered by matching the corresponding topic,
-speaker, data, quest filters and result script: Spanish22205205841615211722
-to English191342994444195886, and Spanish1942945082700022113 to
-English1302623000259477530. Prepared English fields remain untouched; research
-records the exact original sources.
-
-Decision: preserve Ulfgar's mistaken search for a physical entrance before
-bk_Sovngarde and journal1178610488487319471 reveal honorable death as the
-entrance. Keep his five-hundred-year and Ysgramor claims as the English gives
-them. Fix the elf greetings' hewn/oak image to talado/roble and the blood's
-owner to the addressed player. Keep repeated greetings identical. Distinct
-ghost greetings retain their triggers and the first greeting's additional
-thanks for willingness to help. Each stone grants its own attribute, as the
-four stone scripts establish; do not promise all attributes from one stone.
-
-Keep the coughs, gasps and interruption in death speech1680795301035110486.
-Its final "Ya vooo..." renders the source's interrupted "I'm cccooo...";
-vooo is an explicit spell allowance for this utterance. Pronoun las refers
-to the gates Ulfgar sees before mentioning his brothers. No broad exclusion
-or protected-record change is needed.
-
-Korst's cured-curse response first restores friendship with the skaal, then
-names the player Blodskaal. It does not say that tribal membership has already
-been restored. The primary and two companions receive identical wording,
-retaining Rigmor Mediamano and camarada de sangre. The witch's primary and
-two companions retain Hircine as the player's master and require finishing
-his current orders before the cure ritual continues. Full BearHunt2,
-Ceremony2, FrostGiant2 and cure branches support the same text at all gates.
-No new term, title, topic rename or link waiver is introduced.
-
-## DEC-0095. Carius disappearance dialogue in full quest context (2026-09-08)
-
-Context: run 35 reviews all 36 targets in bm-quest-05 after the filename
-migration. Fresh alignment and preparation use current Spanish filenames;
-all 640 migrated files were byte-identical renames, and all 4611 aligned
-source paths exist. Record IDs and game references are unchanged.
-
-Decision: preserve the different accounts in the full BM_CariusGone journal
-and associated unfiltered NPC dialogue. Gaea suspects the skaal; Saenus
-denies they instigated the attack but believes they know more. Their orders
-to earn trust and remain in the village keep that distinction. In
-13282156451364528343, the clear course is the next action, not a clear road.
-Gaea's Npc record establishes female agreement in 49481578831127375.
-
-Tharsten's disclosure refusal means all he is willing to say, not all he can
-say. His twin descriptions of Imperial toil mean poor results and slow
-self-destruction; unfiltered English632432633395725344 and1557527166286930339
-support that reading, without inventing mutual killing. The returned gift
-is ancestral remains: journal20/25 and the misc_Skull_Skaal transfer identify
-the skull. Korst asks what winds brought the visitor, not what news they
-bring. Repeated English lines remain consistent across alternate gates.
-
-Tharsten's greeting5994255621904029621 speaks for the skaal: we do not know
-you. Correct no te conozco to no te conocemos. Dropping exactly te conozco
-is allowed only for this reviewed final text: that unrelated topic has one
-Blatta Hateria response1729619450435728325, gated by A2_4_MiloGone>=20.
-Tharsten has no response to it. The exact-link amendment handles the correction
-without a general force flag, topic rename or manual source edit.
-
-## DEC-0097. Ristaag preparations and the cursed captain (2026-09-08)
-
-Context: run 36 reviews bm-quest-06 (33 targets) and one explicit journal
-companion. Full BM_Ceremony1/2 and BM_CursedCaptain/_a journals, Geilir's
-related BM_SadSeer branches, unfiltered NPC dialogue, the complete English
-bk_BM_Aevar and relevant scripts establish the story. Writer and independent
-verifier recovered two missing English lines by topic plus exact record
-signature: ES 31268104452642012994 -> EN 2915219787326317995 and
-ES 1397818698383126190 -> EN 22290490614177109, both under that night at sea.
-Signatures alone also match other topics, so topic identity is essential.
-
-Decision: restore the companion journal 30/12062275342203125141's missing
-negation and duration: Thormoor has not slept since the wreck, over six months
-ago. Preserve his guilt after the curse is lifted and the permanent curse if
-Geilir dies. Correct Gyldenhul reward directions to a barrow on an island off
-the northeastern coast, rather than equating the barrow with the island.
-Whitespace-only English reward variants 2467914181324123642 and 3187114073240217891
-now share identical Spanish. Preserve 71382752095631387's explicit English
-ice-dungeon variant; its common key/map scripts and actual tomb interior do
-not justify silently harmonizing a discrepancy in the original dialogue.
-
-For the Ristaag, EN 2526574592875611269 says the time has almost come;
-EN 212221359119662936 assigns retrieval to the player. The latter's divine
-breath image concerns the All-Maker's spirit/favor, not anxious breathing:
-bk_BM_Aevar identifies the Winds with his Spirit, and Korst's
-Oneness 826332363216429923 connects harmony to his grace. Preserve the image
-as the Creador's aliento not flowing freely among the Skaal. Wolf summoning
-explicitly puts the wolves at their side. Existing reviewed cure, witch and
-invitation twins stay unchanged; Hello 1327476691554731527 matches the existing
-Greeting 1/240861350657846783.
-
-Tumbas de Skaalara 1287921638283156835 has no direct English counterpart
-found. Keep it unchanged: BM_Ceremony1 journal 20/10707733998420530 and
-Korst 3617189622590827468 independently corroborate its directions. This is
-content corroboration, not a recovered English record.
-
-One exact-link amendment permits robado to disappear from
-DialogueInfo 3369166081042929178's reviewed simple-past theft wording.
-All four live robado responses belong exclusively to Athanden Girith and
-MV_OutcastAshlanders, concerning stolen guar hides; Korst has no response.
-Preflight refused the drop before the amendment and passed afterward.
-No general force switch, source bypass or protection-rule change is used.
-
-The live topics eterno despertar and mi único amigo remain unchanged in this
-text-only run. The former describes sleeplessness; the latter refers to
-Oddfrid, explicitly female in Geilir 1690423295912415616 and 20888149043190219153.
-A separate rename_topic.py operation must correct labels and linked prose
-together; these are recorded follow-ups, not permission to drop functional
-links in batches.
-
-Consequences: 30 accepted, four verifier corrections, no disputes; 30 fields
-change across seven files, four stay unchanged. One companion earns no extra
-frozen-unit credit, and later journal units remain queued. Both ordinary
-writer/verifier pairs use run-state record with explicit writer parents;
-the link amendment still uses an explicit spec. Operative preparation and
-receipts: tmp/runs/run36-expanded/. Audit: scratch/20260908-run36-review.md.
-
-## DEC-0099. Aesliip and the test of strength (2026-09-08)
-
-Context: run 37 reviews bm-quest-07 and three explicit BM_Draugr journal
-companions. Full English quest journals, unfiltered Aesliip/Korst/Tharsten
-dialogue and the barrier, frost-daedra and Aesliip scripts establish the
-sequence, alternate outcomes and prophetic meaning of the lake fire.
-
-Decision: restore the forces involved in Korst's lake explanation
-(ES70118945228974565 / EN12900302982468010011), not additional work to do.
-EN261332120581947192 identifies the fire as a prophecy sign. Aesliip's account
-(ES19720256761346027373 / EN1484314981653727885) says the daedra would destroy
-island life and his people; remove the invented personal victim and restore
-the certainty of their plans. EN31723277251434822930 describes living flesh,
-not fresh flesh. EN17076290772015220859 preserves possible victory and an
-unholy plane, not guaranteed victory and pagan religion. Mortal in
-EN9090145591785413729 addresses the player, corroborated by the unfiltered
-greeting 25975301582375416567; retain the vocative.
-
-The farewell 14708102491166918715 allows Aesliip to rest, rather than imposing
-an obligation. BMFrostDaedraScript reaches journal 80 after ten deaths;
-aeslipScript forces the farewell, whose result grants the ring, sets stage 85
-and kills him. Refusal and earlier death remain separate branches.
-
-Companion journal 62/1650197381186913157 restores the Skaal's actual refusal
-to listen and figurative exclusion, before his self-transformation. Journal 65/
-85037611666131569 restores eventual death anticipated in the past, not
-imminent present death. Journal 100/9873180303193814842 reports what happened,
-not a plot. Aesliip 1984363691010128667 and 3258053912282825504 independently
-corroborate the sequence. Remaining journal prose stays in its queued unit.
-
-Missing ES 16151297751687713013 is recovered as EN 41071852046625801 under
-lago Fjalding/Lake Fjalding. All nontext fields except adjacency/record IDs
-and the translated speaker_cell match; normalize only Skaal Village to
-Poblado Skaal. Both require BM_Draugr >=100. The question asks what the lake
-events mean, not what other speakers mean by their words.
-
-Exact-link review covers trabajo on Korst's explanation and matarme on
-Aesliip's account. Every live trabajo response is restricted to other named
-Morrowind NPCs (79 responses). The only matarme responses are seven for
-Tongue-Toad and two for Carnius Magius. Neither topic has a response for the
-relevant speaker. Source-grounded amendments must bind the exact unchanged
-verified text and actual dropped links; no broader protection waiver applies.
-
-Operative research and receipts: tmp/runs/run37-expanded/. Tracked audit:
-scratch/20260908-run37-review.md. The three companions earn no additional
-frozen-unit credit, and the initial preparation remains preserved.
-
-Consequences: all 25 targets independently accepted, no corrections or disputes;
-25 fields changed across 12 files. Both exact-link amendments use the supported
-helper on unchanged verified output, after preflight refused each drop in turn.
-All required checks and completion pass, with no other exceptions or warnings.
 
 ## DEC-0103. Aesliip's account and strength-test completion (2026-09-08)
 
@@ -991,58 +687,6 @@ confirms only the 18 reviewed text fields changed. No implementation changed;
 the previously passing 232-test suite was not rerun. One frozen unit is credited;
 next is bm-quest-09. Generate both human and JSON handoffs next time so agents
 can inspect hashes without parsing the human prompt's embedded JSON.
-
-## DEC-0104. Athellor's research, hiring and ancestry links (2026-09-08)
-
-Context: run 39 reviews bm-quest-09 plus one explicit refusal companion.
-Both roles independently read all 19 unfiltered Athellor responses, the full
-eight-stage BM_Falmer journal, the complete bk_snowprince and SnowPrinceBook
-script. Fresh expanded preparation retained the original 14 targets and added
-the refusal response; no approval was inherited from the initial preparation.
-
-Decision: preserve Athellor's personal conviction about Falmer ancestry and
-assimilation. The book supplies evidence he interprets; it does not prove his
-genealogy. English Elven ancestry/73568883172923504 and BM_Falmer30/
-51002920850123312 describe understanding himself and his past. Render this
-naturally as conocerme mejor, and preserve his current long-standing belief.
-Some physical work means part of the work, not most. Hire an explorer/
-109292383113818899 sends the player alone; Athellor remains behind. Restore
-the missing insulting judgment in some research/2825917023607604 and Solstheim
-in 935324048267962220. Keep the deliberate vacííío and the farewell's drink-or-
-three joke. Identical returning-player questions retain identical Spanish.
-
-The companion, Spanish contratar un explorador/31046653311261338, maps to
-English hire an explorer/291199704243078759. Fix ibas a ayúdame and restore
-the explicit offer remaining open unless another person accepts. This is
-the same quest's refusal branch, with Choice2 and BM_Falmer40.
-
-Permit only the exact descubrimiento drop on ancestros elfos/
-32160324403001111747. Its sole response, Falco Galenus/25073168511684320665,
-describes burial-cavern ice and starts CO_8; Athellor cannot answer it.
-The source's self-discovery does not require this unrelated topic. Record
-the source-settled exception against the unchanged verified text.
-
-Independent verification also restores ancestros elfos in noción absurda/
-17893171522351311733: English absurd notion/2454977152471127391 explicitly
-mentions the functioning Elven Ancestry topic. Both inherited ancestros élficos
-and the writer's ascendencia élfica missed the Spanish topic phrase. The
-current protection guard only detects dropped existing matches; it cannot
-detect this already-missing link. This supports the existing topic-graph TODO,
-without adding new infrastructure in this translation run.
-
-Queued follow-up in bm-journal-07: BM_Falmer100/30751120132903932323 should
-attribute the Falmer identification to Athellor (English "he's convinced"),
-rather than state it as independently established. This journal record has
-no wording dependency on the current dialogue rewrite and remains unedited
-for its scheduled full journal review. No new term or topic names are chosen.
-
-Validation: all required checks pass in tmp/runs/run39-expanded/checks1/:
-zero lint name/prose findings, type mismatches, unknown words and variety hits;
-all four plugins build. complete-run confirms matching review, application
-and checks. Final count: 15 reviewed, 14 accepted, one corrected, no disputes;
-14 changed fields across five files. One frozen unit credited; next is
-bm-quest-10. No implementation changed; the previously passing 232-test suite
-was not rerun.
 
 ## DEC-0105. Castle Karstaag investigation and prophecy branches (2026-09-08)
 
@@ -1245,186 +889,9 @@ or spelling allowances. Lint name/prose, typecheck, spell and variety report
 zero, and all four plugins build. No implementation changed; the previously
 passing 244-test suite was not rerun. Next: bm-quest-14 (run44).
 
-## DEC-0117. Snow-bear custom armor orders and exact snow-topic exception (2026-09-08)
-
-Pass 6 run44 reviews all 26 BM_FurArmor part2 targets independently: seventeen
-changes and nine sound run43 companion retentions. Acceptance branches restore
-pelts and a medida with exact equipment/laterality; material refusals restore
-prices and one custom piece; the menu distinguishes prices and pelt requirements.
-English acceptance IDs include 31139237591274818592, 25152127992769625724 and
-1959926876901527781; menu4354257353146619625 and full bk_fur_armor/sc_fur_armor
-settle the order/material context. The spoken timing stays intact; no scripts
-or topic IDs change. Full quest and unfiltered NPC context was independently read.
-
-An exact nieve exception on Spanish menu14142419785319565 permits correcting
-malformed Oso de las nieve to oso de las nieves while preserving the full armor
-topic. The English names the animal pelts, not weather. Both reviewers read all
-five snow responses; a generic Solstheim response exists, so this is a semantic
-exception rather than speaker ineligibility. No unrelated prose is inserted to
-preserve the accidental singular match.
-
-The advisory diagnostic lists zero paired-topic candidates but 72 unmapped topics,
-including nieve. Its clean candidate count is not a full-coverage guarantee.
-Keep this case for topic-pairing investigation; do not introduce enforcement.
-The run's review and first durable completion bookkeeping are documented in
-scratch/20260908-run44-review.md. No new allowance, companion or owner dispute.
-
-## DEC-0122. Confirm cell-based topic identity without approving its prose (2026-09-08)
-
-(translation part) Full-topic review confirms the topic correspondences
-Glaciar de Mortrag/Mortrag Glacier, Imperial @ley#/Imperial law (Bloodmoon
-Skaal response only), lago Fjalding/Lake Fjalding, hombres lobo/werewolves,
-alcohol/booze, nieve/snow and lobos/wolves, plus peregrinaje/pilgrimage. This
-approves correspondence only, not the prose. Two prose defects stay queued with
-their quest reviews: the glacier line ES222958101825330773 turns reported
-collapse news into direct hearing (BM_WildHunt, bm-quest-37..39), and the
-alcohol line ES23081155911142610798 reverses the no-more-alcohol negation
-(BM_Morale, bm-quest-21..24). ES3002219667257447001 loses the alcoholic sense
-of "spirits"; carry that audit into the same BM_Morale review. One `_note`
-records the upstream grief/greef typo. No owner taste decision is needed.
-The tooling half of this entry is in TOOLING.md.
-
-## DEC-0124. Bind contextual topic choices to their complete source evidence (2026-09-09)
-
-(translation part) Run 44's 17 snow mentions are armor/pelt species references
-and incidental word matches, not a lost topic link: "oso de las nieves" stands,
-the singular "nieve" does not match it, and no weather clause or prose edit is
-justified. The exact menu exception remains valid. The tooling half of this
-entry is in TOOLING.md.
-
-## DEC-0125. Ingmar's rite and Thirsk's restored dialogue (2026-09-09)
-
-Run 45 covers bm-quest-15 plus three explicitly prepared companions: two Ingmar
-journal entries repeating the same mistranslation and Svenja's exact victory
-twin. Both roles independently read full quest journals, unfiltered character
-dialogue, all three Thirsk histories and the relevant NPC/script mechanics.
-The original preparation is research only; run45-expanded binds all 40 targets.
-
-Single-handedly means without help, not with one hand. English Valbrandr draugr
-627514773120215849 / 28754201552050312126, BM_Ingmar's alternate branches and
-ValbrandrDraugr establish that Ingmar attacks while the player only distracts.
-Correct dialogue 85462554531125202 and journals 292571872914728085 and
-258263071952125877 together. Restore the player as the target of his accusation,
-the player as decoy, and helping yourself as taking the offered treasure.
-Untested in 15915104702809517947 means he never proved his valor in the rite,
-not merely that he lacks experience. Svenja's gender, lone defense of Thirsk,
-advisory role, hope for the hall and seven-day shipment timing follow the full
-source. Jastal's works are books and his revised-history gifts are first copies.
-
-The advisory diagnostic identifies three existing exact-topic gaps: English
-heart mentions in Greetings 45853406240032362, 129751035215718132 and
-332313450127732401 include the Udyrfrykte; Spanish del Udyrfrykte loses the
-article-bearing topic el Udyrfrykte. Same-speaker post-kill responses are
-available in these quest branches. Both roles confirm the real counterpart
-access. The verifier restores the exact name with a local question/apposition;
-descriptive heart wording does not rename the Ingredient or change mechanics.
-The final spoken diagnostic reports zero findings across 38 targets, with
-65 diagnostic mapping gaps still explicit. Journal companions are excluded
-from this spoken-only command, which rejects them if supplied directly.
-
-Two exact exceptions remove unrelated protections: reclamado from Svenja's
-trophy request 22619176112669910646 (the topic is Caius's recall to the capital),
-and trabajos from Jastal's book offer 9924196552157422842 (the topic requires
-Thieves Guild quest givers/faction). Both are source-settled, with live response
-filters and full context reviewed. A separate journal text amendment retains
-the standalone draugr mention after the longer draugr de Valbrandr phrase;
-the original English repeats it, avoiding another exception.
-
-Review: 36 accepted, four corrected, zero disputes, followed by that one exact
-text amendment and two link decisions. Application 4 changes 38 text fields in
-six files and keeps two barks. Earlier preflight failures wrote no source.
-No spelling allowances, terms or implementation changes. Evidence:
-scratch/20260909-run45-review.md and tmp/runs/run45-expanded/.
-
-All required checks and complete-run pass with application4/checks1: zero lint
-name/prose, type, spell and variety findings; all four plugins build. The
-immutable completion ledger credits one bound unit, bringing required progress
-to 720/1456, with 736 remaining and 189 optional. Next: bm-quest-16, run46.
-
-## DEC-0126. Thirsk's hunting orders and species wording (2026-09-09)
-
-Run46 reviews bm-quest-16 plus its explicit unfiltered menu companion, five
-targets in asuntos del Salón del Aguamiel. Both roles independently read the
-full relevant journals, unfiltered Svenja dialogue, NPC flags and hunting/trophy
-mechanics. Four proposals are accepted; the verifier retains gender-independent
-mi señoría in the menu, which has no player-sex filter. Svenja's own role becomes
-segunda al mando, supported by both NPC records and BM_MeadHall stage 100.
-
-English 139422788656786719 says another hunt would be useless, not unnecessary:
-ES 17202201501848429139 now preserves that distinction and the elusive animals.
-The other responses clarify wilderness, obtained pelts and mounted hunting
-trophies. The completion script gives five of each unique pelt and advances
-BM_MeadHall_c to 20; meadhallhead enables the two plaque Activators then.
-The prose retains the original vague timing and omits unstated reward counts.
-The shared day counter and dispatch script do not support adding an exact
-five-day promise. Full source IDs and evidence: scratch/20260909-run46-review.md.
-
-Two exact source-settled lobos exceptions, at 17202201501848429139 and
-24230310401350118095, allow consistent lobos de la nieve species wording.
-The longer topic consumes the generic match in longest-first protection.
-The specific Thirsk response discusses Ondjage; generic Solstheim responses
-also exist, so their supposed ineligibility is not the rationale. No topic
-rename or artificial extra generic-wolf sentence is needed. These English
-lines use singular snow wolf pelts; do not call this a diagnosed lost plural
-English topic link. Baseline advisory findings are two incidental snow/nieve
-species matches. The final combined scan checks all five with zero findings,
-while retaining 65 diagnostic mapping gaps and all eligibility limitations.
-
-Application1 changes exactly five text fields in one file, with scripts and
-filters unchanged. No terms, spelling allowances or implementation changed.
-Operative evidence: tmp/runs/run46-expanded/. All required checks and complete-run
-pass with application1/checks1: zero lint name/prose, type, spelling and variety
-findings; all four plugins build. Durable credit brings required progress to
-721/1456, with 735 remaining and 189 optional. Next: bm-quest-17, run47.
-
-## DEC-0127. Mirisa's disappearance and the Thirsk witnesses (2026-09-09)
-
-Run47 reviews bm-quest-17, the first BM_Missionary dialogue batch: 28 targets,
-all independently accepted, 22 changes and six retentions in three files.
-Both roles read the full quest, unfiltered character dialogue, farewell note
-and relevant rescue/death scripts. Five empty aligned English fields are
-manually matched by full topic context and conditions; the exact counterparts
-are documented in scratch/20260909-run47-review.md. No alignment change.
-
-English 119216989599615869 describes frozen wastes, not ruins, and an absence
-of over a month. Jeleen's missionary program is suspended, not permanently
-cancelled (16965120772667329718). Erich's ongoing abuse in 6391326961312014944
-is restored from the inherited past tense, and his self-righteous accusation
-in 16851108133131815789 becomes santurrona rather than honesta. His feigned
-crying in 1554930775122174012 survives as Bua, bua. Jeleen's overdue expectation
-in 919225818719726697 is no longer a claim that Mirisa probably returned.
-The branches preserve his hesitant affection, Svenja's clan loyalty and her
-uncertainty about Mirisa's destination. Brandr describes a woman, not a literal
-thing; de raza guardia rojo preserves the existing race topic naturally.
-
-Two explicit spelling allowances precede review registration and application:
-bua for Erich's mock sobbing (ES 2045531024130495343), and fulanita, the
-contemptuous diminutive of fulana, for little tramp (ES 2943756913043310634).
-The verifier accepts both against their English and character context. Final
-writer and verifier spelling checks each pass with zero unknowns. No terms
-or implementation changes, and no lost-topic exceptions or companions.
-
-The baseline advisory sacarme/get me out finding is non-actionable. All seven
-generic responses require prisonerFreed, a local absent from MirisaFollow;
-OpenMW rejects that missing local, while remaining responses name other NPCs.
-The final natural request happens to contain sacarme but does not repair a
-usable topic link. Final diagnostic: 23 checked, five manually researched
-missing-English skips, zero findings, 65 mapping gaps still explicit.
-
-The BM_Missionary journal remains queued in bm-journal-08. Its masculine title
-El misionero perdido conflicts with the female Mirisa; review it alongside
-the journal's elapsed-time and safe-return details. No journal credit here.
-Operative run evidence: tmp/runs/run47/application1/ and the tracked audit.
-
-All required checks and complete-run pass with application1/checks1: zero
-lint name/prose, type, spelling and variety findings; all four plugins build.
-Durable completion credits one frozen unit, bringing required progress to
-722/1456, with 734 remaining and 189 optional. Next: run48, bm-quest-18,
-BM_Missionary part 2 (27 targets).
-
 ## DEC-0128. Run 48 (bm-quest-18..41): red de contrabando, líder de Thirsk, Templo del Culto Imperial (2026-09-09)
 
-Decision: (1) A "smuggling ring" is "una red de contrabando": the upstream "anillo de contrabando" was a mistranslation whose only effect was an accidental link to Fargoth's ring topic (entry DEC-0078(2) plus the speaker test); fifteen records forced across bm-quest-28 and -30. (2) The Thirsk "chieftain" is "el líder" (term row): "cabecilla" is pejorative and belongs to bandit ringleaders, and "jefe" fails in the vocatives ("mi líder", "gran líder"); extends the wording of entries DEC-0125 and DEC-0126. Two records swept now, the fourteen untouched upstream ones surface through lint in their queued Thirsk units; the Snow Prince book's "chieftain Ingjaldr" is a war-chief outside this scope. (3) Dialogue naming the Fort Frostmoth "Imperial Cult Shrine" uses the cell label "Templo del Culto Imperial" (term row), not "Altar del Culto Imperial", which is the Activator "Imperial cult altar" (second term row, lower case); entry DEC-0108's rule applied to a second Bloodmoon cell. Fifteen records in the run, nine swept. Whether the cell itself should say "Santuario" for "Shrine" is an open owner call in STATUS.md. (4) "atone" in the Skaal loyalty quest is "compensar" (term row), the verb of the live topic id "mucho que compensar" (entry DEC-0075(5)); one journal swept. (5) "Templo" is a live topic id for the Tribunal Temple and is not introduced into Imperial Cult prose except when naming that cell; "servicios del santuario" stays the corpus phrase for shrine services. (6) The speaker test now covers a topic whose every info carries a speaker id, faction or cell the line's own speaker cannot satisfy: seven Vvardenfell and Mournhold topics were cleared this way for Solstheim speakers ("anillo", "trabajo", "trabajos", "esta materia", "asistir", "ocupado", "otros problemas"). (7) Verifier rulings restated: "Iba rumbo a Thirsk", not "camino de"; "en el Fuerte Frostmoth" for "at"; "spirits of the gods" in a drunk's line is "licores", not "espíritus"; "pero igual te hablo" (Rioplatense "igual", Mexican "te hablo" = phone) is "pero de todos modos hablo contigo"; "cursed with" is "padecer la maldición de"; "Something very cloudy" is "borroso", not "turbio"; "no longer shadows your soul" is "ya no ensombrece tu alma"; a hedged "kind of spiteful" stays hedged; an agentless "has been brought to justice" stays agentless ("ya está ante la justicia"). (8) Engar's judge line is "¿qué quieres de mí?" in both twins.
+Decision: (1) A "smuggling ring" is "una red de contrabando": the upstream "anillo de contrabando" was a mistranslation whose only effect was an accidental link to Fargoth's ring topic (entry DEC-0078(2) plus the speaker test); fifteen records forced across bm-quest-28 and -30. (2) The Thirsk "chieftain" is "el líder" (term row): "cabecilla" is pejorative and belongs to bandit ringleaders, and "jefe" fails in the vocatives ("mi líder", "gran líder"). Two records swept now, the fourteen untouched upstream ones surface through lint in their queued Thirsk units; the Snow Prince book's "chieftain Ingjaldr" is a war-chief outside this scope. (3) Dialogue naming the Fort Frostmoth "Imperial Cult Shrine" uses the cell label "Templo del Culto Imperial" (term row), not "Altar del Culto Imperial", which is the Activator "Imperial cult altar" (second term row, lower case); entry DEC-0108's rule applied to a second Bloodmoon cell. Fifteen records in the run, nine swept. Whether the cell itself should say "Santuario" for "Shrine" is an open owner call in STATUS.md. (4) "atone" in the Skaal loyalty quest is "compensar" (term row), the verb of the live topic id "mucho que compensar" (entry DEC-0075(5)); one journal swept. (5) "Templo" is a live topic id for the Tribunal Temple and is not introduced into Imperial Cult prose except when naming that cell; "servicios del santuario" stays the corpus phrase for shrine services. (6) The speaker test now covers a topic whose every info carries a speaker id, faction or cell the line's own speaker cannot satisfy: seven Vvardenfell and Mournhold topics were cleared this way for Solstheim speakers ("anillo", "trabajo", "trabajos", "esta materia", "asistir", "ocupado", "otros problemas"). (7) Verifier rulings restated: "Iba rumbo a Thirsk", not "camino de"; "en el Fuerte Frostmoth" for "at"; "spirits of the gods" in a drunk's line is "licores", not "espíritus"; "pero igual te hablo" (Rioplatense "igual", Mexican "te hablo" = phone) is "pero de todos modos hablo contigo"; "cursed with" is "padecer la maldición de"; "Something very cloudy" is "borroso", not "turbio"; "no longer shadows your soul" is "ya no ensombrece tu alma"; a hedged "kind of spiteful" stays hedged; an agentless "has been brought to justice" stays agentless ("ya está ante la justicia"). (8) Engar's judge line is "¿qué quieres de mí?" in both twins.
 Consequences: 24 chunks, 669 items (593 accepted, 54 corrected, 22 disputed: 14 writer, 5 verifier, 3 third; thirteen of the writer rulings were dead-link records where only the drop was disputed); two forced applies (bm-quest-28, -30; 15 records); four sweeps (13 records); one term entry ("chieftain of Thirsk" -> "líder de Thirsk", keyed on the phrase because bare "chieftain" also names war-chiefs in the books; the shrine, altar and "atone" rules stay in this entry only, since the store's legacy matcher would flag every generic Imperial cult shrine and every "Do you wish to atone?" in the guild-expulsion lines) plus a mechanical sweep of "jefe/cabecilla de Thirsk" in eight queued Bloodmoon records; seven spell-allow rows (quie, for the interrupted "¿Qué quie..." of the drunk soldiers, and six enclitics).
 Status: applied.
 
@@ -1535,7 +1002,7 @@ Status: applied.
 ## DEC-0151. The deferred dialogue items: closed, with two topic renames and the N de oro sweep finished (2026-09-09)
 
 Context: with the books deferred in favour of what the player sees most, the STATUS deferred list was worked through. Three Opus agents reviewed the items that needed judgment; the rest were mechanical.
-Decision: (1) CharGenWoman1 reads "Entre más pronto te vayas, más pronto podremos seguir" (DEC-0135), and the one other correlative "Cuanto antes ..., antes ..." (Maar Gan, 5047145472968829961) follows; `variety-lexicon.tsv` gains that correlative only, because bare "cuanto antes" and "cuanto más ..., más ..." are universal Spanish and stay. (2) The cursed captain topics are renamed through `rename_topic.py`: "eterno despertar" -> "desvelo eterno" (English "eternal wakefulness": Thormoor cannot sleep, 31268104452642012994, 3077212374232484619, journal 12062275342203125141; "vigilia eterna" rejected as a wake, "insomnio eterno" as clinical) and "mi único amigo" -> "mi única amiga" (Oddfrid White-Lip, a female skull, 20888149043190219153); 10 records reworded so the new ids link, and the rename also removes two accidental links English never had (Baro Egnatius 304917567221853653, Teris Raledran 3113587232413124358, left as they are). (3) The cell-pairing review's three Bloodmoon prose flags (DEC-0122: Mortrag collapse, the Morale refusal, "spirits") and the two journal flags (DEC-0127 BM_Missionary title, DEC-0104 BM_Falmer100 attribution) were all already fixed by runs 48 and 50; the review ran against ce3a0aef, which predates those commits. Its remaining alcohol notes are stale for the same reason and are not queued. (4) DEC-0060's "N de oro" had not held: 130 numeric "N monedas de oro" / "N piezas de oro" remained in dialogue, journal and Choice strings; swept to "N de oro" (skipping the never-edit lists). Books keep their ~40 for the books pass, where the register may want "monedas".
+Decision: (1) CharGenWoman1 reads "Entre más pronto te vayas, más pronto podremos seguir" (DEC-0135), and the one other correlative "Cuanto antes ..., antes ..." (Maar Gan, 5047145472968829961) follows; `variety-lexicon.tsv` gains that correlative only, because bare "cuanto antes" and "cuanto más ..., más ..." are universal Spanish and stay. (2) The cursed captain topics are renamed through `rename_topic.py`: "eterno despertar" -> "desvelo eterno" (English "eternal wakefulness": Thormoor cannot sleep, 31268104452642012994, 3077212374232484619, journal 12062275342203125141; "vigilia eterna" rejected as a wake, "insomnio eterno" as clinical) and "mi único amigo" -> "mi única amiga" (Oddfrid White-Lip, a female skull, 20888149043190219153); 10 records reworded so the new ids link, and the rename also removes two accidental links English never had (Baro Egnatius 304917567221853653, Teris Raledran 3113587232413124358, left as they are). (3) The cell-pairing review's three Bloodmoon prose flags (Mortrag collapse, the Morale refusal, "spirits") and the two journal flags (BM_Missionary title, BM_Falmer100 attribution) were all already fixed by runs 48 and 50; the review ran against ce3a0aef, which predates those commits. Its remaining alcohol notes are stale for the same reason and are not queued. (4) DEC-0060's "N de oro" had not held: 130 numeric "N monedas de oro" / "N piezas de oro" remained in dialogue, journal and Choice strings; swept to "N de oro" (skipping the never-edit lists). Books keep their ~40 for the books pass, where the register may want "monedas".
 Consequences: 1 script line, 1 lexicon row, 2 topic renames with 10 reworded records, 130 gold sums in 58 files; five deferred items closed. Checks all pass.
 Status: applied.
 
@@ -1570,7 +1037,7 @@ Status: applied.
 ## DEC-0156. Pass 7 artifact and unique item names: 809 records reviewed, 175 renamed by family, 8 held behind the legacy freeze (2026-09-10)
 
 Context: ROADMAP pass 7, fourth item. Four Opus reviewers read the 809 Weapon, Armor, Clothing and MiscItem records that are not plain stock (`tmp/pass7/items.tsv`, sorted with the item noun stripped so that families and twins sit together) against `scratch/20260910-items-brief.md`, the NPC brief of entry DEC-0155 adapted for items; the orchestrator reconciled the families that crossed slices (the -eater/-guard/-mirror robes, mole crab, spring dart, Horny Fist, the guard shields, the lockets, the Colovian helms, the Sunder fakes, the Stendarran belt).
-Decision: (1) Sense corrections: Sunder is "Quebrantador" (the fakes "* Quebrantador *"; "Divisor" is the arithmetic word beside Keening "Lamento" and Wraithguard "Guardamano Espectral"); Fork of Horripilation is "Tenedor de la horripilación" (a table fork, `da_forkScript`; a horca is a pitchfork or gallows); Barilzar's Mazed Band is "Sortija laberíntica de Barilzar" (a ring on a ring mesh, "a powerful ring" in the dialogue; a cinta is a ribbon); Mace of Slurring "Maza del balbuceo" (Drain Speechcraft: slurred speech, not slander); Mehrunes' Razor "Navaja de Mehrunes"; Bittercup "Copa Amarga" (jícara is a regional gourd cup); Blood Feat Shield "Escudo del festín de sangre" (the id and enchantment say Feast; Absorb Health); Hair Shirt of Saint Aralor "Cilicio de San Aralor"; Boethiah's Walking Stick "Bastón de paseo de Boethiah" (the joke is that it is a walking stick; a cayado is a crook, which Herder's Crook now takes); Delyna's Locket and the Mandas locket "Medallón" like the Hlervu one; Heartstone "Piedra del corazón", Heart Wall "Muro del corazón"; Ancient is "antiguo/a" (ancestral belongs to the Ancestor family, entry DEC-0154); Hawkshaw Ring "Anillo del sabueso" (a hawkshaw is a detective); Icicle "Carámbano" (cerrión is dialectal); Last Rites "Últimos ritos"; St. Sotha's Judgement "Juicio de San Sotha"; Amulet of Shades "Amuleto de ánimas" (it summons a bonewalker; Shadows already owns sombras); Skink's Amulet "Amuleto de Lagarto" after the journals; Juicedaw Feather Ring "Anillo de pluma de Juicedaw" (the feather is the point); Gravedigger "Sepulturero", Clanbringer "Alzaclanes" (Rally Humanoid on the Thirsk chieftain's blade), Enamor stays (the dialogue treats it as a name). (2) Rung and enchantment families follow entry DEC-0152: Wild "desatado/a" and Cruel "cruel" on the rings and blades that still said "indomable" and "brutal"; Dire Flamebolt joins "de llamas"; the four base throwing stars are "Estrella de X" like Flamestar; Wounds is "de heridas" (Helm of Wounding "Casco hiriente" to stay distinct); Spring Dart "Dardo de resorte"; the Sureflight knife "tiro firme"; Horny Fist is "puño córneo" on all twelve gauntlets, bracers and gloves as on every Horny Fist spell (óseo is bone); Hornhand "mano córnea", Icegrip "agarre helado", Hoptoad "sapo saltarín", Night-Eye "visión nocturna", Poisonblooms "brotes venenosos", Frost "hielo", the charms "Fetiche de <spell>" without article, the despair amulets "desesperación de sangre / carmesí / roja" (the first preposition dropped where 31 forces it), the Heart- set without the stray article. (3) Coinages on the verb+noun pattern: the -eater/-guard/-mirror robes are one word each on the Magickguard model ("Túnica tragafuegos / guardafuegos / reflejafuegos", hielos, veneno, electricidad), replacing five different shapes including the pasted spell label "Túnica de resistencia: fuego"; Foe-Grinder "Trituraenemigos", Foe-Quern "Muelenemigos", Foeburner "Quemaenemigos", Spirit-Eater "Devoraespíritus", Temreki "Temreki, Encadenalmas" (Shackler), Clutterbane "Matatrastos", Bonedancer "danzahuesos", Bonebiter "roehuesos", Graveward "guardatumbas", BanHammer "Martillo de baneo", Extra-Comfy Pillow "Almohada requetecómoda"; the glued English compounds Shadowsting, Stormfang and Winterwound open into Spanish ("Aguijón de sombra", "Colmillo de tormenta", "Daga de herida invernal"). (4) Family words: Demon is "demoniaco" and Devil "diabólico" on armor as on weapons (Demon Helm and Devil Helm had collapsed into one name); mole crab is "cangrejo topo" (lunar read mole as a beauty spot); Dust Adept "adepto del polvo"; the three house guard shields "Escudo de guardia <casa>"; Velothian "velothiano" against Velothi's "velothi" (the non-word velothiánico retired); Blood is "de sangre" on the axe; the Berne amulet takes the bare clan name like Aundae and Quarra; Blessed "bendito/a"; Maran, Merisan and Stendarran are devotional adjectives in lower case (entry DEC-0030; the Merisan club's enchantment is `rest of st. merris_en`); the sanguine items recover "de" (a bare "d" is not an entry DEC-0025 abbreviation) and the Balanced Armor belt follows the spell "Armadura media"; the Glory gauntlets un-abbreviate since they fit; the Dark Brotherhood set is one shape with the colon gone; Wolf-Runner's paws follow entry DEC-0155 ("Zarpas del Corre-con-Lobos"); Griss, Graff, Erna and Erur-Dan keep their epithet capitals (entry DEC-0155(3)); Pop Je is a person. (5) Casing registry: "Copa Amarga" replaces "Jícara de la Amargura" and "Temreki, Encadenalmas" is added in `scratch/20260904-case-exceptions.tsv`. (6) Held for the owner behind the legacy-term freeze (`tmp/pass7/items-held.json`): Goldbrand "Tizona Dorada" and Eltonbrand "Tizona de Elton" (the truer word entry DEC-0024 asked for: a tizona is a sword, and the golden katana burns), the Frostguard Robe and Helseth's twin ("Túnica guardahielos", so the robe family is complete), and the three Colovian fur helms ("Casco de piel coloviana", "coloviana rojo", "coloviana blanco": the fur is Colovian, as "piel nórdica" in entry DEC-0027). (7) Kept with flags: Amulet of Light and Light Amulet share "Amuleto de luz" (a forced distinction reads worse); Fat Lute "Laúd grande" (the id says phat, every equivalent is regional slang); Divine Judgement Silver Staff "Bastón plata del juicio divino" (33 characters in full); Gambolpuddy "Batiburrillo"; Madstone "Piedra insana de los Ahemmusa" (family shape and 31); Mephala's Teacher, Magebane, Ring of Khajiit, Widowmaker "Enviudadora", the slave bracers' "esposa" pun (entry DEC-0018); the three "FOR SPELL CASTING" developer bolts stay translated.
+Decision: (1) Sense corrections: Sunder is "Quebrantador" (the fakes "* Quebrantador *"; "Divisor" is the arithmetic word beside Keening "Lamento" and Wraithguard "Guardamano Espectral"); Fork of Horripilation is "Tenedor de la horripilación" (a table fork, `da_forkScript`; a horca is a pitchfork or gallows); Barilzar's Mazed Band is "Sortija laberíntica de Barilzar" (a ring on a ring mesh, "a powerful ring" in the dialogue; a cinta is a ribbon); Mace of Slurring "Maza del balbuceo" (Drain Speechcraft: slurred speech, not slander); Mehrunes' Razor "Navaja de Mehrunes"; Bittercup "Copa Amarga" (jícara is a regional gourd cup); Blood Feat Shield "Escudo del festín de sangre" (the id and enchantment say Feast; Absorb Health); Hair Shirt of Saint Aralor "Cilicio de San Aralor"; Boethiah's Walking Stick "Bastón de paseo de Boethiah" (the joke is that it is a walking stick; a cayado is a crook, which Herder's Crook now takes); Delyna's Locket and the Mandas locket "Medallón" like the Hlervu one; Heartstone "Piedra del corazón", Heart Wall "Muro del corazón"; Ancient is "antiguo/a" (ancestral belongs to the Ancestor family, entry DEC-0154); Hawkshaw Ring "Anillo del sabueso" (a hawkshaw is a detective); Icicle "Carámbano" (cerrión is dialectal); Last Rites "Últimos ritos"; St. Sotha's Judgement "Juicio de San Sotha"; Amulet of Shades "Amuleto de ánimas" (it summons a bonewalker; Shadows already owns sombras); Skink's Amulet "Amuleto de Lagarto" after the journals; Juicedaw Feather Ring "Anillo de pluma de Juicedaw" (the feather is the point); Gravedigger "Sepulturero", Clanbringer "Alzaclanes" (Rally Humanoid on the Thirsk chieftain's blade), Enamor stays (the dialogue treats it as a name). (2) Rung and enchantment families follow entry DEC-0152: Wild "desatado/a" and Cruel "cruel" on the rings and blades that still said "indomable" and "brutal"; Dire Flamebolt joins "de llamas"; the four base throwing stars are "Estrella de X" like Flamestar; Wounds is "de heridas" (Helm of Wounding "Casco hiriente" to stay distinct); Spring Dart "Dardo de resorte"; the Sureflight knife "tiro firme"; Horny Fist is "puño córneo" on all twelve gauntlets, bracers and gloves as on every Horny Fist spell (óseo is bone); Hornhand "mano córnea", Icegrip "agarre helado", Hoptoad "sapo saltarín", Night-Eye "visión nocturna", Poisonblooms "brotes venenosos", Frost "hielo", the charms "Fetiche de <spell>" without article, the despair amulets "desesperación de sangre / carmesí / roja" (the first preposition dropped where 31 forces it), the Heart- set without the stray article. (3) Coinages on the verb+noun pattern: the -eater/-guard/-mirror robes are one word each on the Magickguard model ("Túnica tragafuegos / guardafuegos / reflejafuegos", hielos, veneno, electricidad), replacing five different shapes including the pasted spell label "Túnica de resistencia: fuego"; Foe-Grinder "Trituraenemigos", Foe-Quern "Muelenemigos", Foeburner "Quemaenemigos", Spirit-Eater "Devoraespíritus", Temreki "Temreki, Encadenalmas" (Shackler), Clutterbane "Matatrastos", Bonedancer "danzahuesos", Bonebiter "roehuesos", Graveward "guardatumbas", BanHammer "Martillo de baneo", Extra-Comfy Pillow "Almohada requetecómoda"; the glued English compounds Shadowsting, Stormfang and Winterwound open into Spanish ("Aguijón de sombra", "Colmillo de tormenta", "Daga de herida invernal"). (4) Family words: Demon is "demoniaco" and Devil "diabólico" on armor as on weapons (Demon Helm and Devil Helm had collapsed into one name); mole crab is "cangrejo topo" (lunar read mole as a beauty spot); Dust Adept "adepto del polvo"; the three house guard shields "Escudo de guardia <casa>"; Velothian "velothiano" against Velothi's "velothi" (the non-word velothiánico retired); Blood is "de sangre" on the axe; the Berne amulet takes the bare clan name like Aundae and Quarra; Blessed "bendito/a"; Maran, Merisan and Stendarran are devotional adjectives in lower case (entry DEC-0030; the Merisan club's enchantment is `rest of st. merris_en`); the sanguine items recover "de" (a bare "d" is not an entry DEC-0025 abbreviation) and the Balanced Armor belt follows the spell "Armadura media"; the Glory gauntlets un-abbreviate since they fit; the Dark Brotherhood set is one shape with the colon gone; Wolf-Runner's paws follow entry DEC-0155 ("Zarpas del Corre-con-Lobos"); Griss, Graff, Erna and Erur-Dan keep their epithet capitals (entry DEC-0155(3)); Pop Je is a person. (5) Casing registry: "Copa Amarga" replaces "Jícara de la Amargura" and "Temreki, Encadenalmas" is added in `scratch/20260904-case-exceptions.tsv`. (6) Held for the owner behind the legacy-term freeze (`tmp/pass7/items-held.json`): Goldbrand "Tizona Dorada" and Eltonbrand "Tizona de Elton" (a truer word for "brand": a tizona is a sword, and the golden katana burns), the Frostguard Robe and Helseth's twin ("Túnica guardahielos", so the robe family is complete), and the three Colovian fur helms ("Casco de piel coloviana", "coloviana rojo", "coloviana blanco": the fur is Colovian, as "piel nórdica" in entry DEC-0027). (7) Kept with flags: Amulet of Light and Light Amulet share "Amuleto de luz" (a forced distinction reads worse); Fat Lute "Laúd grande" (the id says phat, every equivalent is regional slang); Divine Judgement Silver Staff "Bastón plata del juicio divino" (33 characters in full); Gambolpuddy "Batiburrillo"; Madstone "Piedra insana de los Ahemmusa" (family shape and 31); Mephala's Teacher, Magebane, Ring of Khajiit, Widowmaker "Enviudadora", the slave bracers' "esposa" pun (entry DEC-0018); the three "FOR SPELL CASTING" developer bolts stay translated.
 Rejected: "Cáliz Amargo" (a cup, not a chalice); "Anillo laberíntico" (sortija keeps "es un anillo poderoso" from repeating); "Guiaclanes"; "Relicario de Delyna" (locket is one word); "Piedra de la locura ahemmusa" (36 characters); "Instructor de Mephala"; "Amuleto de sombras" for Shades; "Cenizas de Lord Brinne" (the corpus lowercases lord before a name); "Cayado de Boethiah"; "Casco de piel coloviano rojo" (the demonym agrees with piel).
 Consequences: 175 item names through the apply step (61 Weapon, 72 Clothing, 35 Armor, 7 MiscItem); 83 field sweeps through the apply step plus hand sweeps in the scripts, books and the Correccion Quests plugin (Sunder, Mehrunes' Razor, the Mazed Band, the Fork, the hair shirt, the ancestor ring, the Juicedaw ring, BiPolar, Winterwound); 6 topic ids renamed through `scripts/rename_topic.py` (Espada BiPolar, Horca de la Horripilación, Maza de la Difamación, Anillo de Juicedaw, Cinta Laberíntica de Barilzar, and Armadura Equilibrada sanguínea, which entry DEC-0152's spell rename had left behind); the Hollowed-Out Icicle container follows the weapon ("Carámbano hueco"); scripts/typecheck.py exempts the cilicio; the Dire Flamebolt weapon joins the held rows (flamebolt.legacy pins "Virote horrendo de fuego") and the base throwing-star, Juicedaw, Detect Enchantment and Dire Flamebolt terms were dropped as substrings of other names; `terms/core` entries with this number for every changed name, juicedaw-ring.item updated; 21 spell-allow lines (the coinages, baneo, requetecómoda); 2 casing registry rows; `tmp/pass7/apply_names.py` unchanged apart from the twin-exceptions entry for the Velothian shield.
 Status: applied except (6) and the Dire Flamebolt row, held for the owner.
@@ -1935,7 +1402,7 @@ Consequences: 125 fields in 10 files of `src/Espanol - Morrowind/`, 0 reverts in
 
 ## DEC-0202. Correccion Quests is folded into the three plugins and retired (2026-09-11)
 
-Context: the fourth plugin was not a quest-text mod. Morrowind.esm carries no journal metadata; Tribunal.esm and Bloodmoon.esm re-save the whole base-game journal to add quest titles and Finished flags, and `Espanol - Morrowind.esp`, loading after every ESM, overrode those journal entries in the flagless Morrowind.esm shape and wiped them. Correccion Quests put them back: 888 overrides restoring `quest_state` and the journal index, 558 deletions of the vanilla-id title record the Bloodmoon plugin carries plus 558 titles re-added under its own ids, and one new entry. All 559 topics are base-game quests. The two copies of each title had drifted 32 ways (entry DEC-0081 was this surfacing on 8 of them).
+Context: the fourth plugin was not a quest-text mod. Morrowind.esm carries no journal metadata; Tribunal.esm and Bloodmoon.esm re-save the whole base-game journal to add quest titles and Finished flags, and `Espanol - Morrowind.esp`, loading after every ESM, overrode those journal entries in the flagless Morrowind.esm shape and wiped them. Correccion Quests put them back: 888 overrides restoring `quest_state` and the journal index, 558 deletions of the vanilla-id title record the Bloodmoon plugin carries plus 558 titles re-added under its own ids, and one new entry. All 559 topics are base-game quests. The two copies of each title had drifted 32 ways.
 
 Decision: (1) The overrides are applied to the record that already carries the id in the parent plugin (885 Morrowind, 1 Tribunal, 1 Bloodmoon; `DA_Mephala` 2039573792836428252, declared only by Bloodmoon.esm, is added to the Bloodmoon plugin). Every non-title info id that was live stays live under the same id: saved games look journal entries up by id (`apps/openmw/mwdialogue/quest.cpp:70-80`, `journalentry.cpp:42`, f4bec414). The A1_6_AddhiranirrInformant twin at index 45 moves to the Morrowind plugin as it is. (2) Titles go on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin, so an install with either expansion keeps them; a title is found by its flag, not its id (`quest.cpp:35-45`), so the 558 CQ ids are dropped with the 558 deletions. Where the copies disagreed the live (CQ) text wins, with one exception: `MV_MissingCompanion` keeps "sabuesos nix", the current `nix-hound` term (entry DEC-0161), not CQ's pre-161 "sabuesos de la nada". `VA_VampChild`, whose title record is flagless even in the English masters, gets its Name flag back instead of a delete-and-re-add. (3) The plugin, its release content line, and every script path that existed only for its shape go: `align.rename_stubs` and `PATCH` (proven to change no aligned.tsv row), the patch-plugin branches in `topics.py`, the `cq-journal` units in `prose_report.py`.
 
@@ -2383,16 +1850,6 @@ Decision: (1) 266's Context says "None of the English ids is taught by AddTopic 
 
 Consequences: none on the tree.
 
-## DEC-0273. The book pass resumes before any Voice drift pass (2026-09-24)
-
-Context: the 2026-09-23 polish left two large jobs, both needing the translate-batches workflow: the book pass (ROADMAP 6, 579 units, parked since 2026-09-10), which would also clear the STATUS book queue (about 30 fixes found during the polish), and the Voice-topic twin drift (440 groups, about 1,200 records, reported by twin_drift.py and not ratcheted).
-
-Decision: owner, 2026-09-24: resume the book pass first, with the book queue folded into it. The Voice drift pass waits.
-
-Rejected: both passes in a row (token cost); Voice first (a consistency issue, where the books hold meaning errors); stopping after the polish.
-
-Consequences: ROADMAP 6 is the current pass again; Voice drift stays a reported metric.
-
 ## DEC-0274. Class lines of "mi oficio" that describe the speaker are split into Male and Female copies (2026-09-24)
 
 Context: DEC-0076(7) keeps gendered words out of lines with no speaker sex filter. Review R26 (scratch/20260923-review-r26/oficio-gendered.tsv) found about 67 class lines in "mi oficio" that describe the speaker in the masculine ("Soy un esclavo", "Soy hechicero", "Soy ladrón", "Soy ropero") though the class has female members, often most of them. Only Savant already has Male and Female copies. DEC-0265(3) had rewritten the Temple priests without gender ("Pertenezco al clero...").
@@ -2573,7 +2030,7 @@ English order in the three topics; topic-graph 0/0/0, links 0, twins 0.
 ## DEC-0283. Books run 03: the Great Sage, the potentado, 2920 datelines (2026-09-24)
 
 Context: run B03 (plan units 49-72, the first books run on the combined
-brief, DEC-0273) put several volumes of three series through parallel
+brief) put several volumes of three series through parallel
 chunks, and their verified texts disagreed on terms the series shares.
 Three disputes and the series pass after the workflow.
 
@@ -6603,33 +6060,7 @@ Consequences: a female player may hear "Bienvenido" under the subtitle
 fallback, not a defect. DEC-0399(2) still deletes a clip that disagrees with
 the line that owns it.
 
-## DEC-0417. "Snowman" said to a female Nord is "mujer de las nieves" (2026-10-21)
-
-Context: in the run ps-p7 (RUN-A369) an Argonian's Attack bark to a
-Nord player, "You're finished, snowman!" (24269295112880914218), reads
-"¡Estás acabado, hombre de las nieves!". The writer made the female twin
-"¡Estás acabada, mujer de las nieves!"; the verifier kept "hombre de las
-nieves" as a fixed insult noun, since "el hombre de las nieves" is the
-yeti in Spanish and the brief keeps an insult noun's form ("Eres un
-perro").
-
-Decision (the owner, 2026-10-21): "snowman" calls the player a Nord, one
-from the ice lands, not a yeti. It is a race nickname, so it agrees with
-her like any race word said to her: "mujer de las nieves". The same holds
-for every line that calls a female Nord player "snowman", including the
-Khajiit Attack lines "Eres torpe, hombre de las nieves."
-(3088193112997815896, 28220200571916315946) and "¡Suplica piedad, hombre
-de las nieves!" (2903927988192572256), which split for the noun alone.
-
-Rejected: keeping "hombre de las nieves" for her as the yeti's fixed name:
-the English names the Nord's homeland, and calling a woman "hombre" reads
-as an error, not a joke.
-
-Consequences: the twin of 24269295112880914218 takes the writer's text.
-The three Khajiit lines need splits; the scan must take "hombre de las
-nieves" as an address to the player, since no agreeing word flags them.
-
-## DEC-0418. "Snowman" is "muñeco de nieve", and "muñeca de nieve" for her (2026-10-21, supersedes DEC-0417)
+## DEC-0418. "Snowman" is "muñeco de nieve", and "muñeca de nieve" for her (2026-10-21)
 
 Context: 417 kept "hombre de las nieves" for the Attack taunt "snowman"
 at a Nord player and gave her "mujer de las nieves". Run ps-p7 (RUN-A370)

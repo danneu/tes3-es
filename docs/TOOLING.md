@@ -753,7 +753,7 @@ and prose still need contextual review; structural identity is advisory.
 Five names qualify: alcohol, Glaciar de Mortrag, hombres lobo, lago Fjalding and
 lobos. The stricter all-copy search exposes complete competitors excluded from
 the original structural matcher's candidate pool: nieve matches both snow and
-Thirsk; Imperial @ley# matches both Imperial law and Apelles Matius. DEC-0122
+Thirsk; Imperial @ley# matches both Imperial law and Apelles Matius. TOOL-0122
 settled their contextual identities, but that review is not encoded as
 input-bound machine evidence. Keep both unresolved rather than weakening the
 uniqueness test. Reused-ID peregrinaje remains an explicit replacement only.
@@ -791,7 +791,7 @@ Normal alignment is untouched; accepted choices only feed advisory detection.
 No automatic refresh: recheck changed context before renewing the evidence hash.
 Full-file binding is deliberately conservative, even for unrelated master edits.
 
-The DEC-0122 review's recorded source/master hashes were rechecked unchanged.
+The TOOL-0122 review's recorded source/master hashes were rechecked unchanged.
 Its nieve/snow and Imperial @ley#/Imperial law choices are now recorded with
 reasons and the tracked context audit. Both accept on the corpus, reducing the
 diagnostic gap from 67 to 65 (normal alignment remains at 72). Run39 still finds
@@ -1192,7 +1192,7 @@ improvements in scripts/align.py.
 | infra-22 | added `just fetch-references`: ignored shallow OpenMW stable checkout; initial fetch, repeat refresh and local-change guard verified; translation queue unchanged | | | | | cad3b40b |
 | infra-23 | conservative Creature recognition and explicit speaker IDs in missing links; TOOL-0116 | | | | | 9cdaec4f |
 | infra-24 | complete unique cell-based advisory recovery; five names, preserved copy evidence and ambiguity; TOOL-0123 | | | | | f2c45665 |
-| infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; DEC-0124 | | | | | 9267c48f |
+| infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; TOOL-0124 | | | | | 9267c48f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (TOOL-0094) | | | | | be2261fb |
 | infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOL-0137; 139 tests pass | | | | | 1f28c48d |
 | infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOL-0138; 144 tests pass | | | | | 1283cfcc |

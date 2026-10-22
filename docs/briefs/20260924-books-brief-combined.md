@@ -260,7 +260,7 @@ must pass: placeholders, markup tags and `\r\n` count unchanged. Never write
 # Books brief, addendum of 2026-09-24
 
 Supplement to `docs/briefs/20260909-books-brief.md` for the resumed book pass
-(ROADMAP 6 "Books", DEC-0273: the book queue is folded into the runs).
+(ROADMAP 6 "Books": the book queue is folded into the runs).
 Everything below was decided after that brief was written. Where this file
 and the brief (or the prose brief) disagree, this file wins. GUIDELINES.md
 already carries some of these rules; they are repeated here because a book

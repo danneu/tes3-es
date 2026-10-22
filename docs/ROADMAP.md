@@ -42,7 +42,7 @@ Settle terms before prose passes so prose is written against them.
 ## 4. Sentence case for names
 
 One scripted pass, run before the prose passes so dialogue and books are
-written against final casing (DEC-0002 is superseded).
+written against final casing.
 
 - [x] The proper-noun table and phrase exceptions
       (`layers/core/tables/proper-nouns.tsv`, `case-exceptions.tsv`); every
@@ -69,19 +69,19 @@ naturalness is judged against the target variety.
 Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 
 - [x] Batching unit and workflow: quest, topic and book units
-      (DEC-0048), `translate-batches.js` with
+      `translate-batches.js` with
       `docs/briefs/20260904-prose-brief.md`
 - [x] Groundwork: demonym topic ids, DialogueInfo identity (type, id, topic)
       (DEC-0045), demonstrative accents, leísmo (DEC-0047), rank
       words (DEC-0046), book headings (DEC-0044), calques
       (DEC-0049), prose term divergences (DEC-0050), Bloodmoon
-      journal titles (DEC-0081)
+      journal titles
 - [x] Morrowind main quest, faction and side quests, generic topics
-      (DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0057, DEC-0058, DEC-0059, DEC-0060, DEC-0061, DEC-0062, DEC-0063, DEC-0064, DEC-0065, DEC-0066, DEC-0067, DEC-0068, DEC-0069, DEC-0070, DEC-0071, DEC-0072, DEC-0073, DEC-0074)
-- [x] Tribunal (DEC-0075, DEC-0076, DEC-0077, DEC-0078, DEC-0082, DEC-0083, DEC-0084) and Bloodmoon (DEC-0086, DEC-0090,
-      DEC-0091, DEC-0093, DEC-0095, DEC-0097, DEC-0099, DEC-0103, DEC-0104, DEC-0105, DEC-0107, DEC-0108, DEC-0109, DEC-0117, DEC-0122, DEC-0124, DEC-0125, DEC-0126, DEC-0127, DEC-0128, DEC-0129, DEC-0131, DEC-0132, DEC-0133,
+      (DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0057, DEC-0058, DEC-0059, DEC-0060, DEC-0062, DEC-0063, DEC-0064, DEC-0065, DEC-0066, DEC-0067, DEC-0068, DEC-0069, DEC-0070, DEC-0071, DEC-0072, DEC-0073, DEC-0074)
+- [x] Tribunal (DEC-0075, DEC-0076, DEC-0077, DEC-0078, DEC-0082, DEC-0083) and Bloodmoon (DEC-0086,
+      DEC-0103, DEC-0105, DEC-0107, DEC-0108, DEC-0109, DEC-0128, DEC-0129, DEC-0131, DEC-0132, DEC-0133,
       DEC-0136 for the run entries, DEC-0135 for the opening)
-- [x] Books: runs B01-B25, every required book reviewed once (DEC-0273, DEC-0274, DEC-0277, DEC-0279, DEC-0280, DEC-0282, DEC-0283, DEC-0285, DEC-0286, DEC-0287, DEC-0288, DEC-0289, DEC-0290, DEC-0291, DEC-0292, DEC-0293, DEC-0294, DEC-0295, DEC-0296, DEC-0297, DEC-0298, DEC-0299, DEC-0300, DEC-0302, DEC-0303, DEC-0304, DEC-0305, DEC-0306, DEC-0307, DEC-0308, DEC-0309)
+- [x] Books: runs B01-B25, every required book reviewed once (DEC-0274, DEC-0277, DEC-0279, DEC-0280, DEC-0282, DEC-0283, DEC-0285, DEC-0286, DEC-0287, DEC-0288, DEC-0289, DEC-0290, DEC-0291, DEC-0292, DEC-0293, DEC-0294, DEC-0295, DEC-0296, DEC-0297, DEC-0298, DEC-0299, DEC-0300, DEC-0302, DEC-0303, DEC-0304, DEC-0305, DEC-0306, DEC-0307, DEC-0308, DEC-0309)
 - [x] Protected books, by hand (DEC-0312; run P01, DEC-0313)
 - [x] Done: every required batch reviewed once; the optional voice units
       stay a backlog outside the done test (DEC-0311, DEC-0312)

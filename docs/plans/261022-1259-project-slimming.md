@@ -12,7 +12,7 @@ history in tokens.
   Its run log is most of that, and one row can pass 600 characters.
 - E2. `docs/DECISIONS.md` (630 KB, 277 entries) and `docs/TOOLING.md`
   (405 KB, 160 entries) are append-only by rule. Agents grep them, so dead
-  entries cost tokens too. DEC-0417 was superseded by 418 the same
+  entries cost tokens too. One entry was superseded the same
   day and is still read.
 - E3. Entries tell a story (run ids, record ids, writer and verifier
   moves) where the rule that lives on is one line. 418 is really one term
@@ -68,10 +68,10 @@ history in tokens.
   > DEC-N spell these `## 417.`, `DECISIONS 417` and `A385`.
   <!-- /history-note -->
 
-- D3. One searchable token per entry and run: `DEC-0417`, `TOOL-0325`,
+- D3. One searchable token per entry and run: `DEC-0418`, `TOOL-0325`,
   `RUN-A392`; a sub-item is `DEC-0399(3)`. Four digits, zero padded. The
   shared number sequence and every existing number are kept, gaps
-  allowed. Headings read `## DEC-0417. Title (date)`.
+  allowed. Headings read `## DEC-0418. Title (date)`.
 - D4. A reason lives once, at the widest scope it is true for, and tools
   bring it to each record:
   - a rule over many records: a DECISIONS entry (an ADR);
