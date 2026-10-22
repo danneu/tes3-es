@@ -584,6 +584,136 @@ class CrossPluginChainTests(unittest.TestCase):
                                      [[PLUGIN, "10", "", "Hola, forastera."]])
 
 
+class RenamedTopicTests(unittest.TestCase):
+    """In a renamed topic a later plugin's line that follows the male line
+    is pointed at the twin.
+
+    Regression (STATUS A409): `split` refused 307481458477726961@Ascenso
+    because Tribunal (es)'s 26392230222764727173 follows it. No English
+    master holds "Ascenso" (topics.tsv renames "Advancement"), so the engine
+    reads every line of it as new and puts a line whose prev_id is the male
+    line right after it, between the halves
+    (components/esm3/infoorder.hpp#InfoOrder::insertInfo).
+    """
+
+    TOPIC = "Ascenso"
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.dirs = [self.root / PLUGIN, self.root / "Tribunal (es)"]
+        head = {"type": "Dialogue", "flags": "", "id": self.TOPIC, "dialogue_type": "Topic"}
+        self.original = {
+            PLUGIN: [head, info("10", "Eres el gran maestro.", nxt="40", kind="Topic"),
+                     info("40", "Cuando concluyan nuestros asuntos.", prev="10", kind="Topic")],
+            "Tribunal (es)": [head, info("55", "Cuando concluyan.", prev="10", nxt="66",
+                                         kind="Topic"),
+                              info("66", "Sí, sin duda.", prev="55", nxt="40", kind="Topic")]}
+        self.save(self.original)
+        self.table = player_sex.Table(str(self.root / "pairs.tsv"), list(player_sex.HEAD), [])
+
+    def save(self, plugins: dict[str, list[Record]]) -> None:
+        for name, records in plugins.items():
+            self.file(name).parent.mkdir(parents=True, exist_ok=True)
+            self.file(name).write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+
+    def file(self, name: str) -> Path:
+        return self.root / name / "31_Dialogue" / "0001_Ascenso.json"
+
+    def records(self, name: str) -> list[Record]:
+        return json.loads(self.file(name).read_text(encoding="utf-8"))
+
+    def index(self, renamed: bool = True) -> player_sex.Index:
+        index = player_sex.index_dirs(self.dirs)
+        if renamed:
+            index.renamed = {self.TOPIC.lower()}
+        return index
+
+    def run_and_save(self, step: Any, *args: Any) -> Any:
+        index = self.index()
+        result = step(self.table, index, *args)
+        paths = result[0] if isinstance(result, tuple) else result
+        for path in paths:
+            player_sex.write_json(path, index.files[path])
+        return result
+
+    def merged(self) -> list[str]:
+        """The engine's order of the topic, the plugins read in load order
+        into a topic no master holds."""
+        from tools.checks.check_esm_reverts import Order
+        order = Order()
+        for name in (PLUGIN, "Tribunal (es)"):
+            for rec in self.records(name)[1:]:
+                order.insert(rec)
+        return [r["id"] for r in order.final()]
+
+    def chain(self, name: str) -> list[tuple[str, str]]:
+        return [(r["id"], r["prev_id"]) for r in self.records(name)[1:]]
+
+    def test_the_renamed_topic_registry_names_the_ids_no_english_topic_has(self) -> None:
+        path = self.root / "topics.tsv"
+        path.write_text("Morrowind\tTopic\tAdvancement\tAscenso\t\n"
+                        "Morrowind\tTopic\tVivec\tVivec\t\n"
+                        "Morrowind\tTopic\t\tnuevo\ta Spanish topic of its own\n",
+                        encoding="utf-8")
+        self.assertEqual(player_sex.renamed_topics(path), {"ascenso", "nuevo"})
+
+    def test_split_points_the_later_line_at_the_twin_and_unsplit_points_it_back(self) -> None:
+        self.assertEqual(self.merged(), ["10", "55", "66", "40"])
+        changed = self.run_and_save(player_sex.split, [[PLUGIN, "10", "", "Eres la gran maestra."]])
+        self.assertEqual(len(changed), 2)
+        self.assertEqual(self.chain(PLUGIN), [("10", ""), ("10F", "10"), ("40", "10F")])
+        self.assertEqual(self.chain("Tribunal (es)"), [("55", "10F"), ("66", "55")])
+        self.assertEqual(self.merged(), ["10", "10F", "55", "66", "40"])
+        self.assertEqual(player_sex.check(self.table, self.index()), [])
+        self.run_and_save(player_sex.unsplit, ["10"])
+        for name, records in self.original.items():
+            self.assertEqual(json.dumps(self.records(name), ensure_ascii=False),
+                             json.dumps(records, ensure_ascii=False), name)
+
+    def test_a_male_line_followed_only_by_a_later_line_keeps_its_twin_next(self) -> None:
+        # The gap the refusal hid: with no follower in its own file, the old
+        # split left 55 at the male line, and the engine put it between the halves.
+        self.original[PLUGIN] = self.original[PLUGIN][:2]
+        self.save(self.original)
+        self.run_and_save(player_sex.split, [[PLUGIN, "10", "", "Eres la gran maestra."]])
+        self.assertEqual(self.merged(), ["10", "10F", "55", "66"])
+        self.assertEqual(player_sex.check(self.table, self.index()), [])
+
+    def test_a_later_line_left_at_the_male_line_fails_the_gate(self) -> None:
+        self.run_and_save(player_sex.split, [[PLUGIN, "10", "", "Eres la gran maestra."]])
+        records = self.records("Tribunal (es)")
+        records[1]["prev_id"] = "10"
+        self.save({"Tribunal (es)": records})
+        self.assertEqual(self.merged()[:2], ["10", "55"])
+        problems = player_sex.check(self.table, self.index())
+        self.assertEqual([p.kind for p in problems], ["order"])
+        self.assertIn("55 follows the male line in a renamed topic", problems[0].detail)
+
+    def test_a_later_line_naming_the_twin_fails_the_gate_in_a_topic_a_master_holds(self) -> None:
+        self.original["Tribunal (es)"][1]["prev_id"] = "40"
+        self.save(self.original)
+        index = self.index(renamed=False)
+        for path in player_sex.split(self.table, index,
+                                     [[PLUGIN, "10", "", "Eres la gran maestra."]]):
+            player_sex.write_json(path, index.files[path])
+        records = self.records("Tribunal (es)")
+        records[1]["prev_id"] = "10F"
+        self.save({"Tribunal (es)": records})
+        problems = player_sex.check(self.table, self.index(renamed=False))
+        self.assertEqual([p.kind for p in problems], ["order"])
+        self.assertIn("only a renamed topic", problems[0].detail)
+
+    def test_a_later_redefinition_of_an_own_follower_still_refuses_the_split(self) -> None:
+        records = self.records("Tribunal (es)") + [
+            info("40", "Cuando concluyan.", prev="10", kind="Topic")]
+        self.save({"Tribunal (es)": records})
+        with self.assertRaisesRegex(ValueError, "redefines 40"):
+            player_sex.split(self.table, self.index(),
+                             [[PLUGIN, "10", "", "Eres la gran maestra."]])
+
+
 class PlaceTests(unittest.TestCase):
     """A split moves the lines its male line leads; their pairs and places.
 

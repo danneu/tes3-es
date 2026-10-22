@@ -53,7 +53,8 @@ review them, and many drafts still say what the male line says.
   order      the chain is broken: F.prev_id is not M, M.next_id is not F,
               another line of M's topic names M as its prev_id, a line
               whose prev_id is F sits before F in the file (placed_before),
-              or a later plugin would reorder the pair (later_conflicts);
+              or a later plugin would reorder the pair (later_conflicts:
+              in a renamed topic, a later line must name F, not M);
   changed     a half's text, script, filters or place changed since the
               pair was last accepted; the message names the half that moved,
               so an edit to M that F did not follow is caught;
@@ -74,7 +75,9 @@ row. `--dry-run` reports the same and writes nothing.
 
 The chain is the prev_id links, not the order of the file, and a prev_id may
 name a line of another plugin; `split` and `unsplit` change only the links
-of the male line's own topic file (make_pair).
+of the male line's own topic file (make_pair), but in a renamed topic, one
+no English master holds (`renamed_topics`), where they also relink a later
+plugin's line that follows the male line (`relinked`).
 
 An id given to `sync` or `unsplit` is a male id or its twin's, and may name
 its topic as `<id>@<topic>`, for an INFO id two rows name (`select`).
@@ -298,6 +301,11 @@ class Index:
     plugins: list[str] = field(default_factory=list)
     # (plugin, lowercased topic) -> (path, position of its Dialogue record)
     topics: dict[tuple[str, str], tuple[str, int]] = field(default_factory=dict)
+    # The lowercased topic ids no English master holds (`renamed_topics`).
+    renamed: set[str] = field(default_factory=set)
+
+    def is_renamed(self, topic: str) -> bool:
+        return topic.lower() in self.renamed
 
     def find(self, plugin: str, iid: str, dialogue: str = "") -> list[Located]:
         found = self.infos.get((plugin, iid.lower()), [])
@@ -352,36 +360,90 @@ def placed_before(records: list[Record], pos: int, led: Iterable[Record]) -> lis
     return [str(r.get("id") or "") for r in records[:pos] if id(r) in wanted]
 
 
-def later_conflicts(index: Index, male: Located, led: Iterable[Record]) -> list[str]:
+@dataclass
+class Later:
+    """A line of a plugin loading after the male line's, in its topic file."""
+    plugin: str
+    path: str
+    rec: Record
+
+    @property
+    def id(self) -> str:
+        return str(self.rec.get("id") or "")
+
+
+def later_led(index: Index, male: Located, iid: str) -> list[Later]:
+    """The lines of the plugins loading after the male line's, in its topic,
+    whose prev_id names `iid` (the male line or its twin)."""
+    out: list[Later] = []
+    for plugin in index.later(male):
+        place = index.topics.get((plugin, male.topic.lower()))
+        if place is not None:
+            out.extend(Later(plugin, place[0], other)
+                       for other in led_by(index.files[place[0]], place[1], iid))
+    return out
+
+
+def relinked(index: Index, male: Located, led: Iterable[Record]) -> list[Later]:
+    """The later plugins' lines `split` points at the twin: in a renamed
+    topic (`renamed_topics`), each line that follows the male line, but a
+    redefinition of a line of `led`, the male line's own followers.
+
+    No master holds a renamed topic, so the engine reads every line of it
+    as new and puts a line whose prev_id is the male line right after the
+    male line, between the halves. Pointed at the twin, it lands right after
+    the twin instead, ahead of the lines of `led`, as the English master
+    put it ahead of them after the male line. This adds no dependency: the
+    male line itself exists only in the earlier plugin's copy of the topic.
+    """
+    if not index.is_renamed(male.topic):
+        return []
+    led_ids = {str(r.get("id") or "").lower() for r in led}
+    return [x for x in later_led(index, male, str(male.rec.get("id") or ""))
+            if x.id.lower() not in led_ids]
+
+
+def later_conflicts(index: Index, male: Located, led: Iterable[Record],
+                    planned: bool = False) -> list[str]:
     """How a plugin loading after the male line's would break its pair.
 
-    Every Spanish plugin loads after the English masters, and the engine
-    moves an info only when its prev_id differs from the one it holds. So
-    the new twin lands right after its male line, and a line X a later
-    plugin keeps at its master's prev_id, the male line, stays after the
-    twin. Three cases break the pair: a later plugin redefines the male
-    line (its filters replace the `PcSex` slot); it redefines a line the
-    split chained after the twin (`led`) back to the male line, between the
-    halves; or it keeps such an X while `led` is not empty, so the lines of
-    `led` jump ahead of X, out of the English order.
+    Every Spanish plugin loads after the English masters, and in a topic a
+    master holds the engine moves an info only when its prev_id differs
+    from the one it holds. So the new twin lands right after its male line,
+    and a line X a later plugin keeps at its master's prev_id, the male
+    line, stays after the twin. Three cases break the pair: a later plugin
+    redefines the male line (its filters replace the `PcSex` slot); it
+    redefines a line the split chained after the twin (`led`) back to the
+    male line, between the halves; or it keeps such an X while `led` is not
+    empty, so the lines of `led` jump ahead of X, out of the English order.
+
+    In a renamed topic nothing is held: any X with prev_id the male line
+    lands between the halves, unless it names the twin (`relinked`; when
+    `planned`, the split is about to point it there). A later line names
+    the twin only so: in a topic a master holds, that link is reported.
     """
     out: list[str] = []
     iid = str(male.rec.get("id") or "")
+    renamed = index.is_renamed(male.topic)
     led_ids = {str(r.get("id") or "").lower() for r in led}
     for plugin in index.later(male):
         if index.find(plugin, iid, male.topic):
             out.append(f"{plugin} redefines the male line, so its filters replace the split's")
-        place = index.topics.get((plugin, male.topic.lower()))
-        if place is None:
-            continue
-        for other in led_by(index.files[place[0]], place[1], iid):
-            oid = str(other.get("id") or "")
-            if oid.lower() in led_ids:
-                out.append(f"{plugin} redefines {oid} with prev_id the male line, "
-                           "so the engine puts it between the halves")
-            elif led_ids:
-                out.append(f"{plugin}'s {oid} also follows the male line, so "
-                           + ", ".join(sorted(led_ids)) + " after the twin would jump ahead of it")
+    for x in later_led(index, male, iid):
+        if x.id.lower() in led_ids:
+            out.append(f"{x.plugin} redefines {x.id} with prev_id the male line, "
+                       "so the engine puts it between the halves")
+        elif renamed:
+            if not planned:
+                out.append(f"{x.plugin}'s {x.id} follows the male line in a renamed topic, "
+                           "so the engine puts it between the halves; it must name the twin")
+        elif led_ids:
+            out.append(f"{x.plugin}'s {x.id} also follows the male line, so "
+                       + ", ".join(sorted(led_ids)) + " after the twin would jump ahead of it")
+    if not renamed:
+        for x in later_led(index, male, align.twin_id(iid)):
+            out.append(f"{x.plugin}'s {x.id} names the twin as its prev_id, but only a "
+                       "renamed topic links a later plugin's line to the twin")
     return out
 
 
@@ -410,8 +472,21 @@ def index_dirs(dirs: Iterable[Path]) -> Index:
     return index
 
 
+def renamed_topics(registry: str | os.PathLike[str]) -> set[str]:
+    """The lowercased Spanish topic ids of the rename registry (topics.tsv,
+    tools/links/topics.py) that are no English topic's id: no master holds
+    them, so the engine reads every line of such a topic as new."""
+    from tools.links import topics  # noqa: E402
+    rows = topics.read_registry(registry).rows
+    english = {row.topic_en.lower() for row in rows if row.topic_en}
+    return {row.topic_es.lower() for row in rows if row.topic_es} - english
+
+
 def layer_index(layer: str | None) -> Index:
-    return index_dirs(tree().plugin_dirs(layer))
+    layout = tree()
+    index = index_dirs(layout.plugin_dirs(layer))
+    index.renamed = renamed_topics(layout.place(layout.layer(layer).id, "topics"))
+    return index
 
 
 # --- the gate -----------------------------------------------------------------
@@ -751,13 +826,17 @@ def pc_filter(index: int, value: int) -> Record:
             "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}}
 
 
-def make_pair(index: Index, male: Located, text: str, script: str | None = None) -> Record:
-    """Split one male line in place; the twin record it inserted. The twin
-    takes `script` as its result script when given, else the male line's.
+def make_pair(index: Index, male: Located, text: str,
+              script: str | None = None) -> tuple[Record, list[Later]]:
+    """Split one male line in place; the twin record it inserted, and the
+    later plugins' lines it pointed at the twin. The twin takes `script` as
+    its result script when given, else the male line's.
 
     The lines of the file whose prev_id is the male line now follow the
     twin. A link to a line of another plugin is left alone: that plugin
-    loads its own copy, and the engine keeps it where it was.
+    loads its own copy, and the engine keeps it where it was. In a renamed
+    topic a later plugin's line that follows the male line is pointed at the
+    twin too (`relinked`).
     """
     rec = male.rec
     iid = str(rec.get("id") or "")
@@ -769,7 +848,8 @@ def make_pair(index: Index, male: Located, text: str, script: str | None = None)
     if slot is None or len(rec.get("filters") or []) >= MAX_FILTERS:
         raise ValueError(f"{iid}: no free filter slot")
     led = led_by(male.records, male.pos, iid)
-    conflicts = later_conflicts(index, male, led)
+    later = relinked(index, male, led)
+    conflicts = later_conflicts(index, male, led, planned=True)
     early = placed_before(male.records, male.pos, led)
     if early:
         conflicts.append(", ".join(early) + " names the male line as its prev_id but sits "
@@ -787,15 +867,16 @@ def make_pair(index: Index, male: Located, text: str, script: str | None = None)
     if script is not None:
         twin["script_text"] = script
     rec["next_id"] = twin["id"]
-    for other in led:
+    for other in led + [x.rec for x in later]:
         other["prev_id"] = twin["id"]
     male.records.insert(male.pos + 1, twin)
-    return twin
+    return twin, later
 
 
-def current_rows(table: Table, male: Located, recs: Iterable[Record]) -> list[tuple[PairRow, Record]]:
+def current_rows(table: Table, plugin: str, topic: str,
+                 recs: Iterable[Record]) -> list[tuple[PairRow, Record]]:
     """The rows of `table` whose male line is one of `recs`, lines of
-    `male`'s topic, and whose recorded male hash is current.
+    `plugin`'s `topic`, and whose recorded male hash is current.
 
     `split` and `unsplit` repoint such a line's prev_id, and its hash then
     goes stale though only its place moved. A row already stale (an edit
@@ -805,9 +886,9 @@ def current_rows(table: Table, male: Located, recs: Iterable[Record]) -> list[tu
     for rec in recs:
         iid = str(rec.get("id") or "").lower()
         for row in table.rows:
-            if (row.plugin == male.plugin and row.male_id.lower() == iid
-                    and row.dialogue.lower() in ("", male.topic.lower())
-                    and row.male == male_hash(rec, male.topic)):
+            if (row.plugin == plugin and row.male_id.lower() == iid
+                    and row.dialogue.lower() in ("", topic.lower())
+                    and row.male == male_hash(rec, topic)):
                 out.append((row, rec))
     return out
 
@@ -887,11 +968,16 @@ def split(table: Table, index: Index, rows: list[list[str]],
         plugin, male_id, dialogue = row[:3]
         note = row[4] if len(row) > 4 and row[4] else "DECISIONS 388"
         male = index.find(plugin, male_id, dialogue)[0]
-        moved = current_rows(table, male, led_by(male.records, male.pos,
-                                                 str(male.rec.get("id") or "")))
-        twin = make_pair(index, male, text, script)
+        led = led_by(male.records, male.pos, str(male.rec.get("id") or ""))
+        moved = current_rows(table, male.plugin, male.topic, led)
+        for x in relinked(index, male, led):
+            moved += current_rows(table, x.plugin, male.topic, [x.rec])
+        twin, later = make_pair(index, male, text, script)
         for other_row, other in moved:
             other_row.male = male_hash(other, male.topic)
+        for x in later:
+            if x.path not in changed_files:
+                changed_files.append(x.path)
         # The twin moved every later line of its file down one place.
         for places in index.infos.values():
             for place in places:
@@ -1041,8 +1127,9 @@ def row_for(table: Table, spec: str) -> PairRow:
     return rows[0]
 
 
-def unsplit_pair(index: Index, male: Located) -> Record:
-    """Undo one split in place, the inverse of make_pair; the deleted twin."""
+def unsplit_pair(index: Index, male: Located) -> tuple[Record, list[Later]]:
+    """Undo one split in place, the inverse of make_pair; the deleted twin,
+    and the later plugins' lines it pointed back at the male line."""
     rec = male.rec
     twin = male.after()
     iid = str(rec.get("id") or "")
@@ -1051,10 +1138,11 @@ def unsplit_pair(index: Index, male: Located) -> Record:
     if twin.get("prev_id") != rec.get("id") or rec.get("next_id") != twin.get("id"):
         raise ValueError(f"{iid}: M.next_id and F.prev_id do not name each other")
     led = led_by(male.records, male.pos, str(twin.get("id") or ""))
+    later = later_led(index, male, str(twin.get("id") or ""))
     restored = align.unsplit([rec, twin])[0]
     restored["next_id"] = twin.get("next_id") or ""
     male.records[male.pos] = restored
-    for other in led:
+    for other in led + [x.rec for x in later]:
         other["prev_id"] = restored["id"]
     del male.records[male.pos + 1]
     for places in index.infos.values():
@@ -1062,7 +1150,7 @@ def unsplit_pair(index: Index, male: Located) -> Record:
         for place in places:
             if place.path == male.path and place.pos > male.pos + 1:
                 place.pos -= 1
-    return twin
+    return twin, later
 
 
 def unsplit(table: Table, index: Index, ids: list[str]) -> tuple[list[str], list[Undone]]:
@@ -1086,12 +1174,17 @@ def unsplit(table: Table, index: Index, ids: list[str]) -> tuple[list[str], list
         # Positions moved under earlier undos in the same file: look again.
         male, _why = resolve(row, index)
         assert male is not None
-        twin = male.after()
-        moved = current_rows(table, male, led_by(male.records, male.pos,
-                                                 str((twin or {}).get("id") or "")))
-        twin = unsplit_pair(index, male)
+        twin_id = str((male.after() or {}).get("id") or "")
+        moved = current_rows(table, male.plugin, male.topic,
+                             led_by(male.records, male.pos, twin_id))
+        for x in later_led(index, male, twin_id):
+            moved += current_rows(table, x.plugin, male.topic, [x.rec])
+        twin, later = unsplit_pair(index, male)
         for other_row, other in moved:
             other_row.male = male_hash(other, male.topic)
+        for x in later:
+            if x.path not in changed_files:
+                changed_files.append(x.path)
         table.rows.remove(row)
         forms = [form for _beg, _end, form in markers.explicit(str(twin.get("text") or ""))]
         undone.append(Undone(row, male.topic, forms, twin_clip(male.rec)))

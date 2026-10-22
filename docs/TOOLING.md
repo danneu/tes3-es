@@ -5068,3 +5068,63 @@ Consequences: cold forked runs, three alternating pairs, took 26.3,
 `align` ended at 16.2 s instead of 18.5 s (STATUS A401). `variety`,
 about 16 s and running beside `align`, now bounds a cold run; making it
 faster is the next gain there.
+
+## 446. A split in a renamed topic relinks a later plugin's follower (2026-10-22, extends 389)
+
+Context: `player_sex split` refused 307481458477726961@Ascenso, Vedam
+Dren's "Eres el gran maestro de la Casa Hlaalu, %PCName.", which run
+ps-p13 held (STATUS A409, A410). Tribunal (es)'s 26392230222764727173
+also names it as its prev_id, and 389(2c) refuses that shape. 389 reasoned
+that a later plugin's line that keeps its master's prev_id stays in place
+(references/openmw f4bec414,
+`components/esm3/infoorder.hpp#InfoOrder::insertInfo`). That holds only in
+a topic an English master holds under the same id. "Ascenso" renames
+"Advancement" (`layers/core/topics.tsv`), so no master holds it, and the
+engine reads every line of it as new. A line whose prev_id is the male
+line then lands right after the male line, between the halves. Leaving our
+own follower at the male line did not help either: esm-reverts' merged
+order put 26392230222764727173 between the halves anyway. The same thing
+happens to a male line whose only follower is in a later plugin: `split`
+allowed it, and only esm-reverts' `split_order` would have caught it at
+`just check`.
+
+Decision: (1) `tools/checks/player_sex.py#renamed_topics` reads the
+rename registry. A topic is renamed when its Spanish id is no English
+topic's id. `layer_index` stores the set in `Index.renamed`. (2) In a
+renamed topic, `split` also points the twin's way each later plugin's line
+whose prev_id is the male line (`player_sex.py#relinked`). It leaves out a
+later redefinition of one of the male line's own followers, which 389(2b)
+still refuses. `unsplit` points the later lines that name the twin back
+at the male line (`player_sex.py#later_led`). Both write those files and
+refresh the hash of a pair whose male line only moved
+(`player_sex.py#current_rows`). (3) The gate's `order`
+(`player_sex.py#later_conflicts`) reports a later line in a renamed topic
+that still names the male line. It also reports a later line that names
+the twin in a topic a master holds, so the cross-plugin link is allowed
+only where (2) makes it. (4) The ps-p13 hold is split: Tribunal (es)'s
+26392230222764727173 now names 307481458477726961F, and the merged order
+is the male line, its twin, 26392230222764727173, 2805147082959621558,
+26003290602717310479. esm-reverts reports 0 drift.
+
+Rejected: (1) 389's Rejected (2), which kept a later plugin's line off the
+twin because Tribunal (es) does not master Morrowind (es). That reason
+does not hold in a renamed topic. Its line already names the male line,
+which exists only in Morrowind (es)'s copy of the topic. Without Morrowind
+(es) loaded, the line falls to the end of the topic whether its prev_id
+names the male line or the twin, so the relink adds no dependency. The
+English order is kept: the master put the line ahead of the male line's
+own followers, and a line pointed at the twin lands ahead of them too.
+(2) Leaving the male line's own followers at the male line when a later
+plugin follows it. That works in a topic a master holds, where the engine
+keeps them in place behind the later line. In a renamed topic,
+esm-reverts showed the later line between the halves anyway. (3) Rewording
+the line neutrally: Vedam Dren names her rank, and DECISIONS 444(1) makes
+it hers. (4) Reading the masters to decide whether a topic is held: the
+registry already pairs every Spanish topic with its English one, and
+reading it costs about 7 ms.
+
+Consequences: the scan lists 0 candidates, and the ratchet row falls from
+1 to 0. On 3805 pairs, the gate reports nothing new: no existing pair in a
+renamed topic has a later follower. `player-sex` CPU time is unchanged
+within noise (index plus check, two runs each: 4.68 and 4.80 s before, 4.96
+and 4.59 s after, with other jobs loading the machine).

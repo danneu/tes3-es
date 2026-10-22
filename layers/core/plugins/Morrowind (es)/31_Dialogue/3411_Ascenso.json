@@ -10,7 +10,7 @@
     "flags": "",
     "id": "307481458477726961",
     "prev_id": "",
-    "next_id": "26003290602717310479",
+    "next_id": "307481458477726961F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -26,14 +26,62 @@
     "player_faction": "Hlaalu",
     "sound_path": "",
     "text": "Eres el gran maestro de la Casa Hlaalu, %PCName.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "307481458477726961F",
+    "prev_id": "307481458477726961",
+    "next_id": "26003290602717310479",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Eres la @gran maestra# de la Casa Hlaalu, %PCName.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "26003290602717310479",
-    "prev_id": "307481458477726961",
+    "prev_id": "307481458477726961F",
     "next_id": "29754274322251324644",
     "data": {
       "dialogue_type": "Topic",
