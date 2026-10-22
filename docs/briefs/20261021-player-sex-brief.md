@@ -141,12 +141,46 @@ with it:
 
 Voiced lines whose sound file has a Spanish clip never reach a batch: the
 clip says the male text, so their twins wait for a new clip (DECISIONS
-388(3)). To check a line by hand, look its `sound_path` up in the
+388(3)). A twin plays its male line's clip until the owner makes its own
+(399(3)), and the `voice-text` gate holds it to that clip's text (TOOLING
+397), so a feminine twin of such a line fails the gate. To check a line by hand, look its `sound_path` up in the
 layer's voice provenance (`layers/core/voice/provenance.json`): the key is the path with the `vo\`
 prefix stripped and `/` for `\` (`tools/voice/voice_stale.py#clip_key`),
 compared lowercased, since the keys keep the files' case. The scan's
 `clip` column does the same (`tools/checks/player_sex_scan.py#read_clips`). A Voice twin in a batch plays the English audio and gets a
 feminine subtitle like any other line.
+
+## Voice lines
+
+A Voice item (`meta.dialogue_type` Voice: Hello, Idle, Attack, Hit and the
+rest) is a short bark the NPC says on sight. The same rules apply, with
+these additions:
+
+- A bark aimed at the player follows her sex, unless it names Nerevar
+  (DECISIONS 393(3)): "Bienvenida, forastera", "Estás herida, amiga",
+  "Que seas bendecida". "Bienvenido, Nerevar" stays and is not in a batch.
+- The twin's text is what the owner's own clip for the twin will say
+  later (399(3)). Write plain speech: no marker, nothing a voice cannot
+  read aloud.
+- Several lines can share one recording (one sound path), and their twins
+  then share one future clip. The voice UI refuses one clip for twins of
+  the same file that say different things
+  (`tools/voice/ui/server.py#refuse_split_twins`; TOOLING 402). So in a
+  Voice batch, twins whose male lines say the same thing read exactly the
+  same, with no exception for context; the orchestrator keeps them in one
+  chunk. The verifier checks it across the chunk.
+- A race word said to her agrees with her where Spanish has a feminine:
+  "Bienvenida, argoniana", "bretona", "nórdica", "guardia roja";
+  "dunmer", "altmer", "bosmer", "khajiita" and "imperial" do not change.
+  "Orca" is a word whose feminine has another meaning (390(5)); write
+  "orca", which a female orc already says of herself in the game ("Soy una
+  orca", `layers/core/plugins/Morrowind (es)/31_Dialogue/1642_Chancro_de_ceniza.json`),
+  and say so in `note`, so the editor can rule.
+- A Khajiit speaker's "este" for "this one" can mean the player ("This one
+  is sickly, unclean", said to a sick player): it then agrees with her.
+  Read the English and the filters (the `context` lists them).
+- The speaker's own words stay: "Estoy preparada", "Estoy seguro",
+  "Estoy bendecido por estar a tu servicio" describe the speaker.
 
 ## Natural wording
 
@@ -369,7 +403,9 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core`.
    Cut the chunks by hand rather than with `--chunk 40`, which cuts through
    groups: about 40 items each, in run order, every Topic topic whole and
-   every group of lines with the same English in one chunk. Write each
+   every group of lines with the same English in one chunk, and every
+   group of Voice lines that share one sound path in one chunk (their
+   twins must read the same; see "Voice lines"). Write each
    chunk's rows of the report to its own report file and extract it to
    `tmp/batches/ps-<run>.NNN.json`, so each chunk gets its own journals file.
    The scan's report names the topic of a reused INFO id (`<id>F@<topic>`),

@@ -82,7 +82,7 @@
     "flags": "",
     "id": "1561421557898423058",
     "prev_id": "15768297661664816899",
-    "next_id": "",
+    "next_id": "1561421557898423058F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -108,6 +108,64 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50; \r\nJournal \"A2_6_Incarnate\" 52"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1561421557898423058F",
+    "prev_id": "1561421557898423058",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llevas el Luna-y-Estrella, el anillo de Nerevar. Nadie puede negarlo; tú ERES Nerevar Renacido, la Encarnada profetizado. El Templo te considerará un enemigo. Los ordenanzas buscarán tu muerte, y los Fieles al Tribunal de las Grandes Casas te odiarán y temerán. Los escépticos de las Tribus pondrán a prueba tu fuerza y dudarán de tu honor. Todos sabrán quién eres. Debes prepararte y estar listo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],
