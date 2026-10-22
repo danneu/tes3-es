@@ -118,6 +118,53 @@
     "flags": "",
     "id": "15815302591153123672",
     "prev_id": "2010118207227512960",
+    "next_id": "15815302591153123672F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "galsa gindu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Estoy lista para darte una fortaleza digna de un consejero de la Casa Redoran. Pero primero tienes que hablar con el cacique Guls en tu fortaleza. Pregúntale qué hace falta para atraer más colonos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HR_Stronghold 210"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15815302591153123672F",
+    "prev_id": "15815302591153123672",
     "next_id": "315227697298816094",
     "data": {
       "dialogue_type": "Topic",
@@ -145,6 +192,17 @@
           "type": "Integer",
           "data": 200
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HR_Stronghold 210"
@@ -153,7 +211,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "315227697298816094",
-    "prev_id": "15815302591153123672",
+    "prev_id": "15815302591153123672F",
     "next_id": "240611293709011872",
     "data": {
       "dialogue_type": "Topic",
@@ -882,6 +940,53 @@
     "flags": "",
     "id": "858884131743224106",
     "prev_id": "2475085552784532466",
+    "next_id": "858884131743224106F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "dondos driler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Las mejoras de tu fortaleza ya están terminadas. Vuelve a hablar conmigo cuando necesites una fortaleza digna de un consejero de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "858884131743224106F",
+    "prev_id": "858884131743224106",
     "next_id": "30817221541316219332",
     "data": {
       "dialogue_type": "Topic",
@@ -909,6 +1014,17 @@
           "type": "Integer",
           "data": 200
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -917,7 +1033,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30817221541316219332",
-    "prev_id": "858884131743224106",
+    "prev_id": "858884131743224106F",
     "next_id": "3697260952335814895",
     "data": {
       "dialogue_type": "Topic",

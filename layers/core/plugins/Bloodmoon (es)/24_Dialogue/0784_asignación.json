@@ -809,6 +809,64 @@
     "flags": "",
     "id": "178518559450011767",
     "prev_id": "2571319610102614459",
+    "next_id": "178518559450011767F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "Me superas en rango, factor. No puedo darte ninguna asignación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_Estate",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178518559450011767F",
+    "prev_id": "178518559450011767",
     "next_id": "5590524792004984",
     "data": {
       "dialogue_type": "Topic",
@@ -847,6 +905,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -855,7 +924,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5590524792004984",
-    "prev_id": "178518559450011767",
+    "prev_id": "178518559450011767F",
     "next_id": "2306631122445229588",
     "data": {
       "dialogue_type": "Topic",
@@ -961,6 +1030,75 @@
     "flags": "",
     "id": "7582191632551613083",
     "prev_id": "2306631122445229588",
+    "next_id": "7582191632551613083F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora mismo no hay nada que requiera tu atención, factor. Quizá cuando termine la obra haya algo de qué ocuparse, pero por ahora no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_13",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "ColonyState",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7582191632551613083F",
+    "prev_id": "7582191632551613083",
     "next_id": "23576163852842721428",
     "data": {
       "dialogue_type": "Topic",
@@ -1010,6 +1148,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1018,7 +1167,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23576163852842721428",
-    "prev_id": "7582191632551613083",
+    "prev_id": "7582191632551613083F",
     "next_id": "101423922293169153",
     "data": {
       "dialogue_type": "Topic",

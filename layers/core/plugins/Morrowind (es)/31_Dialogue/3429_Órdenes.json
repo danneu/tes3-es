@@ -5126,6 +5126,53 @@
     "flags": "",
     "id": "1191528235155573474",
     "prev_id": "1937259083260119688",
+    "next_id": "1191528235155573474F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Qué puedo hacer por ti, maestro del Gremio?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_HungerLoose",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1191528235155573474F",
+    "prev_id": "1191528235155573474",
     "next_id": "7649231411580718429",
     "data": {
       "dialogue_type": "Topic",
@@ -5153,6 +5200,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5161,7 +5219,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7649231411580718429",
-    "prev_id": "1191528235155573474",
+    "prev_id": "1191528235155573474F",
     "next_id": "2659576601744128536",
     "data": {
       "dialogue_type": "Topic",
