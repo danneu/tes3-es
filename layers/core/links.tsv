@@ -29034,7 +29034,6 @@ link	467367331887231260		viajar juntos
 link	5047145472968829961		viajar juntos		
 link	564528474115875775		viajar juntos		
 link	5940107471522920775		viajar juntos		
-link	605882651780015993		viajar juntos		
 link	618515556232026335		viajar juntos		
 link	6629187212827317790		viajar juntos		
 link	727731658393432332		viajar juntos		
@@ -32775,3 +32774,4 @@ en-drop	25286185281740314077		slave		keeps: inflection, masculine. The Caldera M
 en-drop	1715821388983222209		the Dwemer		keeps: el inglés enlaza "the Dwemer" porque su tema es "Dwemer's sin", que no aparece en la línea; el tema español "pecado de los dwemer" sí aparece y se traga "los dwemer" (autoeco). No se puede soltar el id del propio tema sin perderlo del texto: es un problema de nombre de tema, no de esta línea.
 en-drop	2940914149935422219		Thieves Guild		keeps: the English topic is "Thieves Guild bosses", which the English text ("the bosses of the Thieves Guild") does not spell, so English falls back to linking "Thieves Guild". In Spanish the topic id is "jefes del Gremio de Ladrones", the exact phrase this line uses and its own topic, so the longest-match walk swallows "Gremio de Ladrones" and the self-echo rule then drops it. That id is protected here, so no rewrite of this line can free the shorter one; a topic-level decision.
 en-drop	*		to serve		keeps: the Spanish id is "servir a Lord Dagoth", not "servir", because the bare verb prefixed 232 lines of "servirte"/"serviré"; the English phrase "to serve" keeps linking and the Spanish links only Dagoth Odros's own offer, which is what the topic answers.
+en-drop	605882651780015993		travel together		keeps: player sex (editor ruling, DECISIONS 390(4)): the line has six filters, so it cannot be split, and "viajar juntos" would gender the player; it reads "Vamos a viajar tú y yo". The topic stays learnable: Falura's next greeting (16538300371313719685 and its twin, journal >= 45, which this line sets) links "viajar juntos" in both halves.
