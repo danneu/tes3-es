@@ -1624,7 +1624,7 @@ phrase, the feminine one the Female half says instead, and a note; it
 applies to a pair when its masculine side is in the Male half and its
 feminine side in the Female half, matched case- and accent-insensitive on
 whole words, longest rows first. (2) Nine rows: sacerdote/sacerdotisa,
-guardián/cuidadora (the Temple priestess, DEC-0277(2)), monje/monja,
+guardián/cuidadora (the Temple priestess, DEC-0277), monje/monja,
 príncipe/princesa, ropero/costurera, peleadores/peleadoras, and the three
 reworded clauses that keep a topic id: the monks' "me defiendo cuerpo a
 cuerpo y desprotegido" / "practico la defensa cuerpo a cuerpo y el arte de

@@ -86,7 +86,9 @@
         }
       }
     ],
-    "script_text": "Journal MT_S_Smiting 100\r\nPlayer->RemoveItem SanguineBeltSmiting 1\r\nPlayer->AddSpell SkillMephala_SP\r\nSet ThreadsWebspinner to ThreadsWebspinner + 1\r\nModPCFacRep 25 \"Morag Tong\"\r\nModDisposition 25"
+    "script_text": "Journal MT_S_Smiting 100\r\nPlayer->RemoveItem SanguineBeltSmiting 1\r\nPlayer->AddSpell SkillMephala_SP\r\nSet ThreadsWebspinner to ThreadsWebspinner + 1\r\nModPCFacRep 25 \"Morag Tong\"\r\nModDisposition 25",
+    "_note": "The English says \"ring\", but this topic's item is the Belt of Sanguine Smiting: Bethesda reused the info across Sanguine topics. So every \"With this ring\" copy says \"Con esto\", as the \"With this, ...\" lines do. No term enforces \"anillo\".",
+    "_note_pin": "6d2432dd02c8"
   },
   {
     "type": "DialogueInfo",

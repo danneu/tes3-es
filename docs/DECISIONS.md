@@ -357,11 +357,13 @@ Why: the corpus favored "N de oro" 289 to 111 but stayed split until swept twice
 
 Rejected: "N monedas de oro" for a bare "N gold". "nordeste".
 
-## DEC-0062. Greeting sweeps: "se ha alzado", "sentencia", the caravaners' "O si" (2026-09-05)
-Context: pass 6 run 18 rewrote the 54 greeting units of Morrowind (1357 accepted, 98 corrected, 49 disputed; the review is in `scratch/20260904-prose-disputes.md`). Three of its decisions reach identical twins outside the batch.
-Decision: (1) The Dagoth greeting "The Sixth House has risen" is "La Sexta Casa se ha alzado" (47 twins; "ha emergido" was a calque of the surface sense). (2) In the same twin set "the verdict is death" is "su sentencia es la muerte" (15 twins); a verdict that kills is a sentence in Spanish. (3) The caravaners' greetings list alternatives with a repeated English "Or"; that is content, so the Spanish repeats "O si", not "Y si" (3 occurrences in two records). (4) Three greetings drop an accidental topic link to keep fidelity: "oportunidades" (Vistha-Kai, "take your chances with me" is "arriesgarte conmigo"), and the feminine "esclava" and "patrona" where the speaker is a woman, applied with `--force` under entry DEC-0054.
-Consequences: one sweep script in the run 18 commit; no glossary change.
-Status: applied.
+## DEC-0062. "La Sexta Casa se ha alzado" and "su sentencia es la muerte" (2026-09-05)
+
+Rule: The Dagoth greeting "The Sixth House has risen" is "La Sexta Casa se ha alzado", and "the verdict is death" is "su sentencia es la muerte", in every copy.
+
+Why: "ha emergido" renders only the surface sense of "risen"; a verdict that kills is a sentence in Spanish.
+
+Rejected: "ha emergido" (a calque of the surface sense); "el veredicto es la muerte", the upstream wording run 18 replaced (a verdict that kills is a sentence).
 
 ## DEC-0063. Two formulas: "Te expulsaron" and "Ve a expiar tus culpas" (2026-09-05)
 
@@ -643,55 +645,13 @@ Application1/checks1 pass complete-run; lint name/prose, typecheck, spell and
 variety report zero, and all four plugins build. No implementation changed;
 the previously passing 244-test suite was not rerun. Next: bm-quest-13 (run43).
 
-## DEC-0109. Brynjolfr's custom armor orders and shared refusals (2026-09-08)
+## DEC-0109. A line keeps what its English promises, not what its script does (2026-09-08)
 
-Run 43 covers bm-quest-13, BM_FurArmor part 1/2, plus nine explicitly
-prepared identical-English bear-armor companions. Both roles independently
-found the eight insufficient-gold twins and one work-in-progress twin before
-writing. Fresh run43-expanded preparation includes all 35 targets; the initial
-run43 is research only. Its original chunk and English masters stayed identical.
+Rule: A line says what its English states even where the script implements it differently: Brynjolfr's "twenty-four hours" stays, though BrynjolfrScript counts day changes. Add no claim the English does not make.
 
-The full English journal (138282586133313863, 2776324218122586917,
-2087519112815410551), all unfiltered Brynjolfr dialogue, both complete price
-lists (Book bk_fur_armor and sc_fur_armor), order filters/result scripts and
-BrynjolfrScript establish the following readings:
+Why: the translation renders the author's text, not the engine's mechanism; a line rewritten to describe its script, or given a claim the English lacks, is a new line, not a translation.
 
-- Come through in the eight successful order responses means supplying the
-  required materials and money, not merely returning. EN2137324268882516639
-  (ES134117710257325065, helmet) and its seven equipment variants remove
-  snow wolf pelts and gold and set the specific crafting flag. Restore pieles
-  and the missing custom-made sense. Preserve each item, grammatical number,
-  left/right distinction and the promise to return tomorrow at the same time.
-- All sixteen insufficient-gold twins refer to requirements AND prices;
-  making fine armor takes work AND skill, and that quality costs money.
-  EN840455041025321946 and bear EN1244467361973820396 exemplify the
-  identical source. Restore prices and remove the unsupported perfection
-  claim consistently across both armor topics.
-- The eight insufficient-pelt responses likewise mention prices and a single
-  custom piece, with suitable materials and enough snow wolf pelts. English
-  453030616165777395 and its seven variants are all in the main selection.
-- Busy responses EN17064242641141122709 and EN189122828877515431 mean
-  one custom piece is already underway: be patient; quality cannot be rushed.
-  Preserve armadura a medida and use the same Spanish in both branches.
-- The ordering menu EN29386163853098932001 specifies one custom piece,
-  pelts and gold, prices and pelt requirements, and twenty-four hours.
-  BrynjolfrScript counts calendar day changes; it does not substantiate a
-  literal elapsed-hour timer. Preserve the stated English promise rather
-  than changing dialogue to describe that implementation detail.
-
-The delivered price list is sc_fur_armor (granted by EN2721026021117127366
-and EN19687285231110129998); it distinguishes both pauldrons correctly.
-No book, script, item name or topic rename is needed for these dialogue fixes.
-Related bear-specific orders, journals and books remain in their queued units.
-The nine companions earn no additional frozen-unit credit. Research and
-review artifacts: tmp/runs/run43-expanded/ and original research in run43;
-tracked audit: scratch/20260908-run43-review.md.
-
-Validation: all 35 accepted, no corrections or disputes; all 35 fields change
-across two files. Application1/checks1 pass complete-run with no exceptions
-or spelling allowances. Lint name/prose, typecheck, spell and variety report
-zero, and all four plugins build. No implementation changed; the previously
-passing 244-test suite was not rerun. Next: bm-quest-14 (run44).
+Rejected: rewording a promise to describe the script's timer or counter; keeping an upstream claim the English does not make (the "perfection" boast in Brynjolfr's refusals).
 
 ## DEC-0128. Bloodmoon quest phrases and filtered topics in the speaker test (2026-09-09)
 
@@ -895,15 +855,13 @@ Rejected:
 - An AddTopic, or a link written into a line, to rescue a split.
 - Renaming a mangled journal id without restoring its info id (that adds a second Name).
 
-## DEC-0178. The unpaired remainder was mostly a plugin that adds instead of overriding (2026-09-11)
+## DEC-0178. A Spanish line overrides its master's info by reusing its id (2026-09-11)
 
-Context: TOOL-0177's first coverage reading was 122 en-only and 46 es-only. The en-only side was a translation run; the es-only side was assumed to be pairing residue.
+Rule: A Spanish record that translates a master info carries the English info id, so it overrides that line; a new id adds a second line, and the player gets it twice, once in English. A live twin beside a DELETED stub of the master id is a plugin's correction shape and keeps its ids. A Voice grunt keeps its onomatopoeia and translates its stage direction.
 
-Decision: (1) The 121 untranslated English records are translated in place: 21 GameSettings (the persuasion and refusal window titles OpenMW builds as "s" + topic id, the save and loading messages, the launcher leftovers), 73 Voice grunts, 9 vampire Greeting 2 lines with their Spanish cell filters, 16 Topic and Journal lines. A grunt keeps its onomatopoeia and translates its stage direction, the convention the same topics already follow. (2) The es-only side was not residue: a Spanish record that gives an info a new id adds a second line to the topic instead of overriding the master's, so the player gets the line twice, once untranslated. The Spanish Tribunal `últimos rumores` record did this 311 times; the 266 that re-translate Morrowind rumours the Spanish Morrowind plugin already overrides are deleted, the 45 Tribunal-only ones take the English ids. Four Correccion Quests duplicates go the same way. A live twin beside a DELETED stub of the master id is not a duplicate but that plugin's correction shape (OpenMW drops deleted infos in `Dialogue::postLoad`, so the `Name` flag must sit on the live twin); such twins keep their ids and take the wording the Tribunal and Bloodmoon plugins use for the same entry. (3) A Spanish text found sitting on its neighbour's id is restored to its English original, filter and result script included, and the displaced line is translated: `archimagíster` choices 3/4, `profecías Nerevarine`, `lugar específico`. (4) `just coverage` joins the `lint` line and the check set.
+Why: OpenMW merges a plugin's infos into the master's by id and drops deleted ones once loading ends, so only the live twin plays (tools/checks/dupes.py cites the loader). `just dupes` replays the loader and gates both shapes.
 
-Rejected: exception rows for the duplicated rumours (they are a bug, not a note); keeping the invented ids and only translating the 29 the pairing missed; leaving the choice-3/4 swap to a later pass (the English Choice prompt settles it).
-
-Consequences: aligned.tsv 45645 -> 45534 rows, 173 keys added, 284 removed, 2 corrected, no row changed partner; five stale term exceptions retired; coverage 0/0/0 with the two kept rows unchanged; topic-graph 0/0 after three accepted English-accident rows and 42 stale exception rows re-keyed or dropped; 7 spell-allow words; 337 tests. Open: the same invented-id shape survives in the Spanish Bloodmoon rumours (33), the two museum blade records (8 each) and, far wider, 335 renamed topics whose English original the Tribunal and Bloodmoon plugins never delete (STATUS deferred); the next check covers both. The 21 new GameSetting strings are sentence case while their upstream neighbours are Title Case; the sweep is a separate decision.
+Rejected: exception rows for duplicated lines (a duplicate is a bug, not a note); keeping invented ids and translating only the lines the pairing missed.
 
 ## DEC-0184. GameSetting string values take sentence case (2026-09-11)
 
@@ -1289,39 +1247,13 @@ Rejected:
 - A capital with no article everywhere, like "San" and "Lord": at a sentence start "Bendita Almalexia la Guardiana es..." reads as "Blessed be Almalexia".
 - Lower-case "la bendita Almalexia": a plain adjective, which loses the title beside "San" and "Lord".
 
-## DEC-0258. Twin drift swept; two kept groups (2026-09-23)
+## DEC-0258. Twin copies of a drifting line take one wording (2026-09-23)
 
-Context: TOOL-0229 ratcheted `twins groups` at 121 (122 after TOOL-0234,
-back to 121 in RUN-A121) with the plan to gate at 0 once swept. Writer 19 swept all
-121 groups of scratch/20260923-writer19-twins0.tsv in RUN-A123, RUN-A124, RUN-A125, RUN-A126
-(232 records rewritten; choices in scratch/20260923-writer19-targets.py).
+Rule: Every copy of one speaker's line with the same English takes one Spanish, chosen against the English, the terms and the topic ids each copy must keep. A copy that must say something the others must not (an item word a reused info gets wrong, a topic id only one plugin has) differs on purpose and gets a `twins-keep.tsv` row with the reason.
 
-Decision: (1) Every copy of a drifting line takes one Spanish, chosen against
-the English, the terms and the topic ids each copy must keep, not by majority.
-(2) One group differs on purpose and stays apart, because each copy must say
-something the other must not:
+Why: a player who meets the line twice sees the drift, and an inherited majority wording has no authority of its own.
 
-- Eno Hlaalu, English "With this Belt, you have returned all the Threads of
-  the Webspinner..." (info 327162818482521907). Bethesda reused one INFO id
-  in five Sanguine topics and wrote the item word by hand in each; "Belt" is
-  right for Tiro firme sanguíneo (Belt of Sanguine Sure Flight) and wrong for
-  Acecho sanguíneo (Shoes of Sanguine Stalking; filter item
-  sanguineshoesstalking). The Spanish says "cinto" and "zapatos". "Con esto"
-  for both was tried and fails lint: belt.legacy wants "cinto" wherever the
-  English says belt. The sibling "With this ring" group was unified on "Con
-  esto has devuelto..." (RUN-A124), the wording of the eleven "With this, ..."
-  lines, since there the English "ring" also covered a belt (Impacto
-  sanguíneo, Belt of Sanguine Smiting) and no term enforces "anillo".
-
-Rejected: a keep list for twin_drift.py (the task forbade inventing a
-mechanism).
-
-Consequences: `twins groups 2` in ratchet.tsv, the note naming both. Gating
-twins at 0 needs either an exemption file for twin_drift.py (in the shape of
-topic-graph-keep.tsv: speaker, English or id, reason) or the owner accepting 2
-as the floor. Two topic-graph-keep.tsv rows added for Bols Indalen's "come
-talk to me" twins (27729292201631324256, 9584147022979210220), the English
-accident already kept for 2266616290512232662 (RUN-A123).
+Rejected: choosing the wording by majority; forcing one wording on copies whose English needs different words (the terms or a topic id then fail in one copy).
 
 ## DEC-0264. The prophecy's trials are lower case (2026-09-23)
 
@@ -1349,85 +1281,21 @@ Rejected:
 - Rewriting "tipos de mala pinta" too ("tipos sospechosos", "con mala facha").
 - Leaving every use.
 
-## DEC-0274. Class lines of "mi oficio" that describe the speaker are split into Male and Female copies (2026-09-24)
+## DEC-0274. A line that describes its speaker is split into Male and Female copies (2026-09-24)
 
-Context: DEC-0076 keeps gendered words out of lines with no speaker sex filter. Review R26 (scratch/20260923-review-r26/oficio-gendered.tsv) found about 67 class lines in "mi oficio" that describe the speaker in the masculine ("Soy un esclavo", "Soy hechicero", "Soy ladrón", "Soy ropero") though the class has female members, often most of them. Only Savant already has Male and Female copies. DEC-0265(3) had rewritten the Temple priests without gender ("Pertenezco al clero...").
+Rule: A line with no speaker-sex filter whose words describe the speaker ("Soy herrero", "orgulloso"), said by speakers who include women, becomes two infos: the original filtered Male, and a Spanish-only Female copy right after it, with the same filters otherwise, that changes only the words about the speaker. Both copies keep every topic id the line carries; where the feminine would drop one, the Female copy is reworded (DEC-0277). A line already narrowed by sex, or whose speakers include no woman, is not split.
 
-Decision: (1) Owner, 2026-09-24: the ideal rendering, with no workaround: each such line becomes two infos, the original filtered to Male and a new copy filtered to Female, placed right after it, with the same filters otherwise, as Savant has ("Soy herrero" / "Soy herrera"). (2) Condition: every hyperlink the line carries must survive in both copies. Where the feminine form would lose a topic id (a topic whose id is the masculine word), that line is not split and is reported to the owner. (3) Gendered adjectives about the speaker in these lines ("orgulloso", "ataviado") follow the same split. (4) This supersedes DEC-0265(3) and review R26's proposed Imperial Cult rewording: the Temple and Imperial Cult priest lines return to "Soy sacerdote..." on the Male copy and take "Soy sacerdotisa..." on the Female copy. (5) A line that a sex filter already narrows, or whose class has no female member, is not split.
+Why: owner, 2026-09-24: the ideal rendering, with no workaround; a masculine label on a woman reads as an error in Spanish.
 
-Rejected: rewording without gender (roundabout next to "Soy herrero", and some classes, such as Slave, have no natural neutral form); keeping the masculine as a generic label (reads as an error in Spanish); a mix of the two.
+Rejected: wording without gender, including the priests' "Pertenezco al clero..." (roundabout next to "Soy herrero", and some classes have no neutral form); the masculine as a generic label; a mix of the two; leaving a line unsplit because its feminine drops a topic id.
 
-Consequences: about 67 new Spanish-only infos in "mi oficio", chained in order and accepted by the coverage, dupes, twins and cell-parity tooling the way the Savant pair is.
+## DEC-0277. Wording of the Female copies of a speaker-sex split (2026-09-24)
 
-## DEC-0277. The "mi oficio" Male/Female split: wording of the Female copies (2026-09-24)
+Rule: A Female copy changes only the words about the speaker; words about the player (DEC-0388) and generic ones ("un buen bardo") stay. A class noun takes its regular feminine (herrera, caballera, barda, sacerdotisa); the Clothier is "costurera", the Merchant "una mercader", the Boyante Armiger epicene, the Redoran noble "caballera y campeona del clan". Where the feminine would drop a topic id, the copy is reworded so the id names the trade, not the speaker; each such pair is a `twins-sex-words.tsv` row.
 
-Context: DEC-0274 split 70 class lines of "mi oficio" (review R26's 67
-and the Temple pair, less the Slave line, plus the two Nightblade lines, which say "cuando me veo
-amenazado" of the speaker; plus the Clothier pair writer 24a made). Each
-Female copy changes only the words about the speaker; words about the
-player (DEC-0388(7): "TÚ eres forastero", "para que seas mejor ladrón")
-and generic ones ("ser minero normalmente significa", "un buen bardo",
-"cualquier guerrero ... se hace llamar cruzado", "nosotros somos mineros
-peligrosos" for a crew) stay. Writer 24, 2026-09-24; RUN-A145, RUN-A146, RUN-A147.
+Why: the regular feminines read naturally in context ("Soy barda" cannot be the Mexican wall there); the rewordings keep the link without a masculine noun for a woman.
 
-Decision: (1) Feminine class words: costurera (Clothier; writer 24a's
-choice, since "ropera" also reads as a wardrobe), sacerdotisa, noble, una
-mercader, herrera, cantinera, tiradora, bruja, Boyante Armiger (epicene),
-campeona, plebeya, minera, maestra de armas, cazadora, pastora, granjera,
-matona, encantadora, instructora, caravanera, capitana de barco, gondolera,
-vendedora de libros, apotecaria, cazadora de brujos, maga (de combate),
-sanadora, hechicera, barda, peregrina, monja, ladrona, asesina, pícara,
-arquera, exploradora, caballera, cruzada, bárbara, guerrera. "Caballera"
-and "barda" are the regular feminines of the class nouns; "barda" is also
-a wall in Mexico, but "Soy barda. Como artista, comparto
-canciones..." cannot be misread. The Redoran noble is "caballera y campeona
-del clan", the Hlaalu one "una princesa de los mercaderes". (2) Where the
-feminine would drop a topic id the line must keep, the Female copy is
-reworded so the id stays in a masculine or neutral phrase: the Temple
-priestess is "cuidadora del templo" ("guardiana" would link "guardia");
-healers "para pelear sin armas y con el cuerpo desprotegido" and monks
-"Practico la defensa cuerpo a cuerpo y el arte de pelear desprotegido"
-(topic "desprotegido", English "unarmored"); crusader and warrior "yo misma
-hago de armero" (topic "armero", English "armorer"). (3) Terms: the Warlock
-copy says "Soy una bruja", the feminine of Brujo; warlock.legacy gets an
-accepted exception for that copy only, since "Bruja" is the Witch class and
-cannot be an inflection of Brujo. enforcer.class gains "matona",
-"matonas". (4) The Slave line 16121119831397932765 ("Soy un esclavo, sera")
-is not split: "esclava" drops the topic "esclavo", which Falura Llervu, a
-female Slave, answers (B3_ZainabBride). Owner question.
-
-Rejected: rewording the priestess, healer, monk, crusader and warrior copies
-without the topic id (DEC-0274(2)); "dama caballero" (archaic, and a
-title rather than a trade); "mercadera" (rare; "la mercader" is the common
-feminine).
-
-Consequences: 70 Female infos in the Morrowind "mi oficio"; 0 pairs out of
-English order (scratch/20260924-writer24/order.sh); topic-graph 0/0/0,
-links 0, twins 0.
-
-## DEC-0280. Corrections to 277 (2026-09-24)
-
-Context: review R27 of writer 24's work (DEC-0277) found a miscount in
-the Context and a wording in DEC-0277(2) that does not read as Spanish.
-
-Decision: (1) 277's Context says 70 lines were "review R26's 67 and the
-Temple pair, less the Slave line, plus the two Nightblade lines ... plus the
-Clothier pair writer 24a made". The Clothier pair is already one of R26's
-67. The count is 67, less the Slave line, plus the two Temple priests
-(which R26 did not count, DEC-0265(3) having made them neutral), plus the two
-Nightblades: 70. With the Slave line (279) there are 71. (2) DEC-0277(2)'s
-crusader and warrior copies said "yo misma hago de armero", which keeps the
-topic "armero" but uses a masculine noun for the speaker. They now say "así
-que de las labores de armero me encargo yo misma" (crusader) and "Y como
-toda buena guerrera, de las labores de armero me encargo yo misma: no quiero
-pelear..." (warrior), where "armero" names the trade. R27's "el trabajo de
-armero lo hago yo misma" was not used: "trabajo" is the topic "work" and
-linked a stray in both lines. (3) The Master-at-Arms Female copy said
-"Estoy dispuesto a entrenarte": now "dispuesta". (4) DEC-0277(4), the Slave line
-left unsplit, is superseded: the topic is "esclava" and the line is
-split (DEC-0300).
-
-Consequences: RUN-A151. topic-graph 0/0/0.
+Rejected: "ropera" (a wardrobe); "mercadera" (rare); "dama caballero" (archaic, a title); "guardiana" for the priestess (links "guardia"); "yo misma hago de armero" (masculine for her); "el trabajo de armero lo hago yo misma" ("trabajo" links the topic "work").
 
 ## DEC-0282. Self-descriptions in any topic are split by speaker sex (2026-09-24)
 

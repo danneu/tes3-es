@@ -81,7 +81,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Tribunal (DEC-0075, DEC-0076, DEC-0077, DEC-0078) and Bloodmoon (DEC-0086,
       DEC-0105, DEC-0107, DEC-0108, DEC-0109, DEC-0128, DEC-0129, DEC-0133,
       DEC-0135 for the opening; git holds the run entries)
-- [x] Books: runs B01-B25, every required book reviewed once (DEC-0274, DEC-0277, DEC-0280, DEC-0282, DEC-0283, DEC-0290, DEC-0291, DEC-0292, DEC-0293, DEC-0294, DEC-0295, DEC-0296, DEC-0297, DEC-0298, DEC-0299, DEC-0300, DEC-0302, DEC-0303, DEC-0304, DEC-0307, DEC-0309)
+- [x] Books: runs B01-B25, every required book reviewed once (DEC-0274, DEC-0277, DEC-0282, DEC-0283, DEC-0290, DEC-0291, DEC-0292, DEC-0293, DEC-0294, DEC-0295, DEC-0296, DEC-0297, DEC-0298, DEC-0299, DEC-0300, DEC-0302, DEC-0303, DEC-0304, DEC-0307, DEC-0309)
 - [x] Protected books, by hand (DEC-0003; run P01, DEC-0313)
 - [x] Done: every required batch reviewed once; the optional voice units
       stay a backlog outside the done test (DEC-0311, DEC-0003)

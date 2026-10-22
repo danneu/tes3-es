@@ -263,7 +263,7 @@ The method:
 | Added info with no English counterpart | 1 | 1 | 0 | 0 |
 
 KEEP:
-- 74 `speaker_sex` splits and their 74 Female copies (DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, DEC-0280, TOOL-0281, DEC-0282).
+- 74 `speaker_sex` splits and their 74 Female copies (DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, TOOL-0281, DEC-0282).
 - 29 script rows whose only difference is a translated string (ShowMap cells, Choice labels, `addtopic`; DEC-0200(1)).
 - 10 journal flags (202, 208(4)).
 - The 'peregrinaje' filter (TOOL-0167).
@@ -482,7 +482,7 @@ TOOL-0212 still hold. The JSON gains keys:
    - Pair through `topics.tsv` and `cell_parity.refit_keys`.
    - Structural excuses, not keep rows:
      - an info pair split by speaker sex (the original takes Male, the
-       Female copy follows it, the other fields are equal; DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, DEC-0280, TOOL-0281, DEC-0282);
+       Female copy follows it, the other fields are equal; DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, TOOL-0281, DEC-0282);
      - a PcSex split;
      - a journal flag under 202;
      - a literal that is a cell name or a topic id mapped through the

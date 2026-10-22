@@ -185,7 +185,7 @@ these additions:
   "orca", which a female orc already says of herself in the game ("Soy una
   orca", `layers/core/plugins/Morrowind (es)/31_Dialogue/1642_Chancro_de_ceniza.json`).
   The editor has ruled for "orca" (ps-p6); no note is needed.
-- "Knight" said to her is "caballera" (DEC-0277(1)), never "dama
+- "Knight" said to her is "caballera" (DEC-0277), never "dama
   caballero": "¿Su petición, caballera?".
 - A Khajiit speaker's "este" for "this one" can mean the player ("This one
   is sickly, unclean", said to a sick player): it then agrees with her.
