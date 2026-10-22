@@ -409,8 +409,10 @@ class ChecksTests(unittest.TestCase):
     def test_the_scan_count_is_recorded_for_the_ratchet_not_gated(self) -> None:
         self.assertIn('player-sex-scan', checks.commands_for('core'))
         out = ('player-sex-scan: 1017 candidates in 163 topics -> tmp/core/c.tsv\n'
-               '  by kind: Voice 492\n')
-        self.assertEqual(checks.metrics('player-sex-scan', out, ''), ({'candidates': 1017}, True))
+               '  by kind: Voice 492\n'
+               'player-sex-scan: 6111 unreviewed lines (Topic 3512, Voice 2599)\n')
+        self.assertEqual(checks.metrics('player-sex-scan', out, ''),
+                         ({'candidates': 1017, 'unreviewed': 6111}, True))
         with self.assertRaises(ValueError):
             checks.metrics('player-sex-scan', 'player-sex-scan: done', '')
 

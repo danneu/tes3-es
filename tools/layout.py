@@ -102,6 +102,9 @@ PARTS: dict[str, Part] = {
     'player-sex-pairs': Part('tables/player-sex-pairs.tsv'),
     # The substitutions that draft a female twin from its male line.
     'player-sex-words': Part('tables/player-sex-words.tsv', INHERITED),
+    # One verdict per spoken line a player-sex sweep judged
+    # (tools/checks/player_sex_review.py).
+    'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv'),
 }
 
 # The docs a tool reads or writes, relative to the repository root, and the

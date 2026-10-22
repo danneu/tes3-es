@@ -4,6 +4,7 @@
 Usage:
     python3 -m tools.checks.player_sex_scan [--layer <id>] [--out <tsv>]
             [--topics <topic>[,<topic>...]] [--report <tsv>]
+            [--unreviewed-out <jsonl>]
 
 DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
 genders the player into a male line and a female twin. This scan finds the
@@ -46,7 +47,13 @@ layer layout; the hit rules are the same:
           un %PCRace decente", "Sí, tú, %PCRace feo."; PCRACE_RE), which
           DECISIONS 398(1) rewords in her twin;
   pc1     the player's first person in a Choice label ("Sí, soy digno",
-          "Soy el Nerevarine").
+          "Soy el Nerevarine");
+  audit   a line the layer's `player-sex-reviewed` table holds as a twin
+          and no rule above flags, as "audit:<words> [<shape>]" (a Choice
+          label's in the choices). The table keeps one verdict per line a
+          sweep judged (tools/checks/player_sex_review.py), so a line a
+          reader found stays a candidate until it is split; the rules
+          above stay as a guard until the table covers every line.
 The solo and title rules are this scan's, not T58's: the ps-p3 writers
 found their lines unflagged (STATUS A348); so are the prophecy and third
 rules, and a copula's demonstrative ("¿Eres tú ese forastero?"; STATUS
@@ -113,6 +120,14 @@ whose only hit is a Choice label still gets text rows when its text holds a
 word the layer's player-sex-words table drafts ("word:amigo" for "gran
 amigo", which no rule takes), so the writer sees the twin's text too.
 
+A spoken line no rule flags whose table row is missing, or whose row's
+hash is for another text, is unreviewed, unless it is split, fixed to a
+male player by `SameSex`, the English half of a vanilla pair or kept; the
+scan prints their count ("N unreviewed lines", ratcheted like the
+candidates), and `--unreviewed-out` writes them as JSON Lines, the next
+sweep's input. A table row that names no line fails the scan, as a stale
+keep row does; a row whose line is split stays.
+
 Needs `just align` (the English dumps and the aligned table). Prints the
 counts by kind, voiced, clip, full filters, speaker-sex pairs and lost links,
 and the protected lines.
@@ -131,7 +146,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.layout import tree
-from tools.checks import player_sex
+from tools.checks import player_sex, player_sex_review as review
 from tools.tree import align, keeps, markers
 from tools.voice.voice_stale import clip_key
 from tools.tree.english import load as load_english
@@ -684,7 +699,8 @@ def lost_links(links: list[str], hits: list[str], drafted: set[str]) -> list[str
     address the hits miss ("Bienvenido, amigo del clan"). An upper bound:
     the word may also sit in a topic the line links about someone else.
     """
-    words = {w.lower() for hit in hits for w in GENDERED.findall(hit.split(':', 1)[1])}
+    words = {w.lower() for hit in hits
+             for w in GENDERED.findall(hit.split(':', 1)[1].split(' [', 1)[0])}
     return [topic for topic in links
             if (words | drafted) & {w.lower() for w in GENDERED.findall(topic)}]
 
@@ -785,17 +801,33 @@ def keep_out(kept: keeps.Keeps, used: set[keeps.Key], iid: str) -> bool:
 
 
 @dataclass
+class Unreviewed:
+    """A spoken line no verdict covers, as the next sweep reads it."""
+    plugin: str
+    topic: str
+    kind: str
+    rec: Record
+    english: str
+    labels: list[str]
+    notes: list[str]
+
+
+@dataclass
 class Scan:
     """What one scan found: the candidates, the counts of lines left out,
     the ids of the lines that fire for a female player only, the
-    player-sex-keep rows no line used (only on a scan of every topic), and
-    the female twins whose Choice label still genders the player.
+    player-sex-keep rows no line used (only on a scan of every topic), the
+    female twins whose Choice label still genders the player, the lines no
+    verdict of the reviewed table covers, and that table's rows naming no
+    line (only on a scan of every topic).
     """
     candidates: list[Candidate]
     skipped: Counter[str]
     female_only: list[str]
     stale: list[keeps.Row]
     twin_choices: list[str] = field(default_factory=list)
+    unreviewed: list[Unreviewed] = field(default_factory=list)
+    stale_reviewed: list[review.Row] = field(default_factory=list)
 
 
 def scan(layer: str, topics: set[str]) -> Scan:
@@ -819,8 +851,29 @@ def scan(layer: str, topics: set[str]) -> Scan:
     links = read_links(layout.place(layer, 'links'))
     clips = read_clips(layout.place(layer, 'voice-provenance'))
     drafted = drafted_words(layer)
+    reviewed = review.read(str(layout.place(layer, 'player-sex-reviewed')))
+    unreviewed: list[Unreviewed] = []
     out: list[Candidate] = []
     skipped: Counter[str] = Counter()
+
+    def to_review(plugin: str, topic: str, kind: str, rec: Record, text: str,
+                  labels: list[str], row: review.Row | None) -> None:
+        """Count a line no rule flags as unreviewed unless a current verdict
+        covers it, or it is split, fixed to a male player, the English half
+        of a vanilla pair or kept."""
+        if row is not None and row.hash == review.review_hash(text, labels):
+            return
+        iid = str(rec.get('id') or '')
+        if tests_pc_sex(rec) or (iid.lower(),) in kept:
+            return
+        fixed = fixed_player_sex(rec, female_npcs, npcs)
+        en = aligned.get((iid.lower(), topic.lower()), '')
+        if fixed == 0 or english.is_paired(iid, en):
+            return
+        notes = ['SameSex fixes player sex: female'] if fixed == 1 else []
+        if row is not None:
+            notes.append(f'its {row.verdict} verdict was for another text')
+        unreviewed.append(Unreviewed(plugin, topic, kind, rec, en, labels, notes))
     for directory in layout.plugin_dirs(layer):
         plugin = directory.name
         lines: list[tuple[str, list[Record], int]] = []
@@ -841,14 +894,25 @@ def scan(layer: str, topics: set[str]) -> Scan:
                 continue
             text = str(rec.get('text') or '')
             labels = choices(str(rec.get('script_text') or ''))
+            iid = str(rec.get('id') or '')
+            reused = seen[iid.lower()] > 1
+            row = reviewed.find(plugin, iid, topic, reused)
+            twin = row is not None and row.verdict == review.TWIN
             # The rank names only drop hits, so a line with no hit without
             # them has none with them: most lines are settled by one pass.
             raw_2p, raw_1p = hits_2p(text), hits_1p(' | '.join(labels))
-            if not raw_2p and not raw_1p:
+            if not raw_2p and not raw_1p and not twin:
+                to_review(plugin, topic, kind, rec, text, labels, row)
                 continue
             hits = hits_2p(text, ranks) if raw_2p else []
             choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels), ranks)]
-            iid = str(rec.get('id') or '')
+            if twin and row is not None and not hits and not choice_hits:
+                # A verdict of the reviewed table: the words that change.
+                hit = f'audit:{row.words} [{row.shape}]'
+                if row.shape == review.CHOICE_SHAPE:
+                    choice_hits.append(hit)
+                else:
+                    hits.append(hit)
             if tests_pc_sex(rec):
                 skipped['already tests PcSex'] += 1
                 # A female twin copies its male line's result script, so a
@@ -863,6 +927,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
                 continue
             if not hits and not choice_hits:
                 skipped['only a rank name'] += 1
+                to_review(plugin, topic, kind, rec, text, labels, row)
                 continue
             if fixed == 1:
                 skipped['female player only (SameSex), fix in place'] += 1
@@ -876,7 +941,6 @@ def scan(layer: str, topics: set[str]) -> Scan:
                 skipped[KEPT] += 1
                 continue
             speaker_pair = speaker_sex_pair(records, pos, topic, sex_copies)
-            reused = seen[iid.lower()] > 1
             line_links = links.get((iid.lower(), topic.lower() if reused else ''), [])
             sound = str(rec.get('sound_path') or '')
             out.append(Candidate(
@@ -887,7 +951,8 @@ def scan(layer: str, topics: set[str]) -> Scan:
                 lost_links(line_links, hits, drafted) if kind != 'Voice' else [],
                 hits, labels if choice_hits else [], choice_hits, en, text,
                 protected_by(iid, lists)))
-    return Scan(out, skipped, female_only, [] if topics else kept.stale(used), twin_choices)
+    return Scan(out, skipped, female_only, [] if topics else kept.stale(used), twin_choices,
+                unreviewed, [] if topics else reviewed.stale())
 
 
 def report_rows(cands: list[Candidate], swaps: list[player_sex.Swap]) -> list[list[str]]:
@@ -918,6 +983,9 @@ def main(argv: list[str] | None = None) -> int:
                                                  'player-sex-candidates.tsv)')
     parser.add_argument('--topics', default='', help='only these topics, comma-separated')
     parser.add_argument('--report', type=Path, help="also write the twins' batch-extract report")
+    parser.add_argument('--unreviewed-out', type=Path,
+                        help='also write the unreviewed lines as JSON Lines, the next '
+                             "sweep's input (tools/checks/player_sex_review.py#sweep_item)")
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
@@ -934,6 +1002,8 @@ def main(argv: list[str] | None = None) -> int:
                                + ''.join('\t'.join(r) + '\n'
                                          for r in report_rows(cands, layer_swaps(layer))),
                                encoding='utf-8')
+    if args.unreviewed_out:
+        write_unreviewed(args.unreviewed_out, found.unreviewed, layer)
     kinds = Counter(c.kind for c in cands)
     print(f"player-sex-scan: {len(cands)} candidates in "
           f"{len({(c.plugin, c.topic.lower()) for c in cands})} topics -> {out}")
@@ -962,7 +1032,32 @@ def main(argv: list[str] | None = None) -> int:
         print(row.stale_line('player-sex-scan'))
     for line in found.twin_choices:
         print(f"player-sex-scan: a female twin's Choice label genders the player: {line}")
-    return 1 if found.stale or found.twin_choices else 0
+    audit = sum(1 for c in cands if any(h.startswith('audit:') for h in c.hits + c.choice_hits))
+    print(f"  from the reviewed table: {audit} candidates no rule flags")
+    print(f"player-sex-scan: {len(found.unreviewed)} unreviewed lines ("
+          + ', '.join(f'{k} {n}' for k, n in
+                      Counter(u.kind for u in found.unreviewed).most_common())
+          + ')' + (f' -> {args.unreviewed_out}' if args.unreviewed_out else ''))
+    for stale in found.stale_reviewed:
+        print(stale.stale_line('player-sex-scan'))
+    return 1 if found.stale or found.twin_choices or found.stale_reviewed else 0
+
+
+def write_unreviewed(path: Path, lines: list[Unreviewed], layer: str) -> None:
+    """The unreviewed lines as JSON Lines in the sweep's input format,
+    sorted by kind, topic and file order."""
+    layout = tree()
+    ancestry = [d for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
+    npc_info = review.read_npc_info(ancestry)
+    order = {'Topic': 0, 'Greeting': 1, 'Persuasion': 2, 'Voice': 3}
+    items = sorted(enumerate(lines), key=lambda p: (order.get(p[1].kind, 9),
+                                                    p[1].topic.lower(), p[0]))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', encoding='utf-8') as out:
+        for _, u in items:
+            item = review.sweep_item(u.plugin, u.rec, u.topic, u.kind, u.english, u.labels,
+                                     npc_info, u.notes)
+            out.write(json.dumps(item, ensure_ascii=False) + '\n')
 
 
 if __name__ == '__main__':

@@ -105,8 +105,11 @@ table has no row for; as "unchanged:<word>" each word the draft let
 through that a writer must look at, a scan hit's word whose hit no longer
 matches or a noun in apposition to a swapped address ("Bienvenida,
 argoniano", `unchanged_words`); and as "race:<words>" each agreement with %PCRace
-the draft holds (`race_agreement`), which `split` refuses. The draft is for
-a writer to correct; nothing applies it but `split`.
+the draft holds (`race_agreement`), which `split` refuses. A line the
+layer's `player-sex-reviewed` table holds as a twin also has that row's
+words made feminine where the table left them (`audit_draft`), as
+"audit:<piece>><feminine>", or named as "left:audit:<piece>". The draft is
+for a writer to correct; nothing applies it but `split`.
 
 `split` reads plugin, male_id, dialogue, text (the reviewed female text,
 escaped as aligned.tsv escapes it), an optional note, and an optional
@@ -149,6 +152,7 @@ from tools.tree import align, keeps, markers
 from tools.tree.literals import sub_script_literals
 
 if TYPE_CHECKING:
+    from tools.checks.player_sex_review import Reviewed
     from tools.voice import clips
     from tools.voice.ui import audio, store
 
@@ -831,8 +835,11 @@ def draft(text: str, swaps: list[Swap], linked: bool) -> tuple[str, list[str]]:
     return out, used
 
 
-def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap]) -> list[list[str]]:
-    """The `split` TSV for the given (plugin, male_id, dialogue) rows."""
+def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap],
+               reviewed: Reviewed | None = None) -> list[list[str]]:
+    """The `split` TSV for the given (plugin, male_id, dialogue) rows. A line
+    the reviewed table holds as a twin also has its `words` drafted
+    (`audit_draft`), after the words table."""
     out: list[list[str]] = []
     for row in rows:
         plugin, male_id, dialogue = (row + ["", "", ""])[:3]
@@ -842,12 +849,95 @@ def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap]) -> list[l
         male = found[0]
         text = str(male.rec.get("text") or "")
         proposal, used = draft(text, swaps, male.kind in markers.MARKED_KINDS)
+        verdict = reviewed.find(plugin, male_id, male.topic, bool(dialogue)) if reviewed else None
+        audit_left: list[str] = []
+        if verdict is not None and verdict.verdict == "twin" and verdict.source != "scan":
+            proposal, audit_used = audit_draft(text, proposal, verdict.words)
+            used = used + [r for r in audit_used if not r.startswith("left:")]
+            audit_left = [r for r in audit_used if r.startswith("left:")]
         race = ["race:" + found for found in race_agreement(markers.shown(proposal))]
         left = left_hits(proposal)
         out.append([plugin, male_id, dialogue, align.esc(proposal), "", align.esc(text),
-                    ", ".join(used + left + unchanged_words(text, proposal, used, left) + race),
+                    ", ".join(used + left + audit_left
+                              + unchanged_words(text, proposal, used, left) + race),
                     ""])
     return out
+
+
+# The words an audit row's piece keeps: adverbs ("medio muerto", "mucho más
+# sano"), pronouns, and the nouns of one gender (the scan's FIXED_NOUNS).
+AUDIT_KEEP: frozenset[str] = frozenset({
+    "medio", "mucho", "poco", "algo", "tanto", "cuanto", "demasiado", "como", "cuando",
+    "pero", "luego", "pronto", "dentro", "bajo", "lejos", "claro", "solo", "sólo", "todo",
+    "nos", "vos", "dos", "esto", "eso", "aquello", "ello", "lo"})
+AUDIT_REPEAT = re.compile(r"\(x(\d+)\)")
+AUDIT_LAST_WORD = re.compile(r"([^\W\d_]+)\s+$")
+# A reader's aside in the words: "(address)", "(estés mejor protegido)".
+AUDIT_ASIDE = re.compile(r"\([^)]*\)")
+AUDIT_ENDINGS: tuple[tuple[str, str], ...] = (("os", "as"), ("o", "a"), ("ón", "ona"),
+                                              ("dor", "dora"), ("tor", "tora"), ("sor", "sora"))
+
+
+def audit_feminine(piece: str) -> str:
+    """A piece of an audit row's words made feminine word by word: a
+    determiner by FEMININE_DETERMINERS ("del" -> "de la"), a word of three
+    letters or more by its ending (-o, -os, -ón, -dor), the rest kept. A
+    capitalized word after the first is a name and stays, and so does a
+    "del" before it ("maestro del Gremio" -> "maestra del Gremio"); after
+    another determiner it is the player's title ("el Necio" -> "la Necia",
+    "un Redoran" -> "una Redoran")."""
+    from tools.checks.player_sex_scan import FIXED_NOUNS
+
+    def one(m: re.Match[str]) -> str:
+        word = m.group(0)
+        low = word.lower()
+        if m.start() and word[:1].isupper():
+            before = AUDIT_LAST_WORD.search(piece, 0, m.start())
+            last = before.group(1).lower() if before else ""
+            if last not in FEMININE_DETERMINERS or last == "del":
+                return word
+        if low in FEMININE_DETERMINERS:
+            if low == "del" and NAME_AFTER.match(piece, m.end()):
+                return word
+            return cased(FEMININE_DETERMINERS[low], word)
+        if low in AUDIT_KEEP or low in FIXED_NOUNS or len(low) < 3:
+            return word
+        for masc, fem in AUDIT_ENDINGS:
+            if low.endswith(masc):
+                return word[:len(word) - len(masc)] + fem
+        return word
+    return WORDS.sub(one, piece)
+
+
+def audit_draft(male: str, proposal: str, words: str) -> tuple[str, list[str]]:
+    """(`proposal` with an audit row's words made feminine, the rules used).
+
+    `words` lists the pieces that change, separated by commas or
+    semicolons, "(xN)" after a piece said N times; another parenthesis is
+    an aside and is dropped. A piece the words table already changed is done; a
+    piece is swapped only where the draft still holds it as often as the
+    row says (once by default), and a bare determiner only when it occurs
+    once, as "audit:<piece>><feminine>". A piece not found, found another
+    number of times, or with no ending to change, is "left:audit:<piece>"
+    for the writer."""
+    used: list[str] = []
+    for raw in re.split(r"[,;]", words):
+        times = AUDIT_REPEAT.search(raw)
+        piece = AUDIT_ASIDE.sub("", raw).strip()
+        if not piece:
+            continue
+        want = int(times.group(1)) if times else 1
+        pattern = whole_word(piece)
+        before, now = len(pattern.findall(male)), len(pattern.findall(proposal))
+        if before and not now:
+            continue  # the words table changed it
+        feminine = audit_feminine(piece)
+        if now != want or feminine == piece:
+            used.append("left:audit:" + piece)
+            continue
+        proposal = pattern.sub(lambda m: audit_feminine(m.group(0)), proposal)
+        used.append(f"audit:{piece}>{feminine}")
+    return proposal, used
 
 
 def left_hits(proposal: str) -> list[str]:
@@ -1321,7 +1411,9 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("draft needs <in.tsv> <out.tsv>")
         paths = [layout.place(item.id, "player-sex-words") for item in layout.ancestry(layer)
                  if layout.has(item.id, "player-sex-words")]
-        out = draft_rows(read_tsv(args.args[0]), index, read_words(paths))
+        from tools.checks import player_sex_review
+        reviewed = player_sex_review.read(str(layout.place(layer, "player-sex-reviewed")))
+        out = draft_rows(read_tsv(args.args[0]), index, read_words(paths), reviewed)
         head = "# plugin\tmale_id\tdialogue\ttext\tnote\tmale_text\trules\tscript\n"
         Path(args.args[1]).write_text(head + "".join("\t".join(r) + "\n" for r in out),
                                       encoding="utf-8")

@@ -1,0 +1,199 @@
+"""The player-sex verdict table (tools/checks/player_sex_review.py), the
+scan's use of it and the draft of its words (STATUS A380)."""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
+from fixture_layers import Declared, build, write
+from tools import layout
+from tools.checks import player_sex
+from tools.checks import player_sex_review as review
+from tools.checks import player_sex_scan as scan
+
+Record = dict[str, Any]
+PLUGIN = 'P (es)'
+PC_SEX_FILTER: Record = {'index': 0, 'filter_type': 'Function', 'function': 'PcSex',
+                         'comparison': 'Equal', 'id': '',
+                         'value': {'type': 'Integer', 'data': 0}}
+
+
+def info(iid: str, text: str, filters: list[Record] | None = None) -> Record:
+    return {'type': 'DialogueInfo', 'flags': '', 'id': iid, 'prev_id': '', 'next_id': '',
+            'data': {'dialogue_type': 'Greeting', 'disposition': 0, 'speaker_rank': -1,
+                     'speaker_sex': 'Any', 'player_rank': -1},
+            'speaker_id': '', 'speaker_race': '', 'speaker_class': '', 'speaker_faction': '',
+            'speaker_cell': '', 'player_faction': '', 'sound_path': '', 'text': text,
+            'filters': filters or [], 'script_text': ''}
+
+
+def row(iid: str, topic: str, verdict: str, text: str = '', words: str = 'amigo',
+        line: int = 0, **over: str) -> review.Row:
+    values = dict(plugin=PLUGIN, id=iid, topic=topic, type='Greeting',
+                  hash=review.review_hash(text, []), verdict=verdict, source='audit',
+                  words=words if verdict == review.TWIN else '',
+                  shape='address' if verdict == review.TWIN else '',
+                  note='Said to the player.' if verdict == review.TWIN else '')
+    values.update(over)
+    return review.Row(**values, line=line)
+
+
+class ReadTest(unittest.TestCase):
+    def table(self, body: str) -> str:
+        with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False,
+                                         encoding='utf-8') as f:
+            f.write('# ' + '\t'.join(review.COLUMNS) + '\n' + body)
+        self.addCleanup(Path(f.name).unlink)
+        return f.name
+
+    def test_a_none_row_needs_no_words_and_a_twin_row_does(self) -> None:
+        ok = self.table(f'{PLUGIN}\t1\tHello\tVoice\tabc\tnone\taudit\t\t\t\n')
+        self.assertEqual(len(review.read(ok).rows), 1)
+        bad = self.table(f'{PLUGIN}\t1\tHello\tVoice\tabc\ttwin\taudit\t\t\t\n')
+        with self.assertRaisesRegex(ValueError, 'words is required'):
+            review.read(bad)
+
+    def test_a_second_row_for_one_line_and_a_bad_verdict_fail(self) -> None:
+        line = f'{PLUGIN}\t1\tHello\tVoice\tabc\tnone\taudit\t\t\t\n'
+        with self.assertRaisesRegex(ValueError, 'duplicate row'):
+            review.read(self.table(line + line))
+        with self.assertRaisesRegex(ValueError, 'verdict'):
+            review.read(self.table(line.replace('none', 'maybe')))
+
+    def test_the_hash_covers_text_and_choice_labels(self) -> None:
+        base = review.review_hash('Hola.', [])
+        self.assertNotEqual(base, review.review_hash('Hola, amigo.', []))
+        self.assertNotEqual(base, review.review_hash('Hola.', ['Sí, soy digno.']))
+
+
+class ScanTest(unittest.TestCase):
+    """The scan over a fixture layer with a reviewed table."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        tree = build(root, Declared('core', masters=['P.esm'], plugins=[(PLUGIN, 'P.esm')]))
+        context = layout.override(tree)
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+        folder = tree.plugin_dirs('core')[0] / '31_Dialogue'
+        write(folder / '0001_Greeting_1.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 1', 'dialogue_type': 'Greeting'},
+            info('1', 'Hola.'),                       # twin row: a candidate
+            info('2', 'Hola.', [PC_SEX_FILTER]),      # twin row, split: done
+            info('3', 'Adiós.'),                      # twin row and keep row: kept
+            info('4', 'Buenas.'),                     # none row, current
+            info('5', 'Buenas.'),                     # none row, text changed
+            info('6', 'Buenas.'),                     # no row
+            info('7', 'Hola.'),                       # reused id, row on Greeting 2
+        ], ensure_ascii=False))
+        write(folder / '0002_Greeting_2.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 2', 'dialogue_type': 'Greeting'},
+            info('7', 'Hola.'),
+        ], ensure_ascii=False))
+        write(tree.english('P.esm'), '[]')
+        write(tree.aligned('core'), 'type\tid\tfield\ttopic\ten\tmatch\n')
+        write(tree.place('core', 'links'), '')
+        write(tree.place('core', 'player-sex-keep'), '# id\tnote\n3\tFalse hit.\n')
+        review.write(str(tree.place('core', 'player-sex-reviewed')), [
+            row('1', 'Greeting 1', review.TWIN, 'Hola.'),
+            row('2', 'Greeting 1', review.TWIN, 'Hola.'),
+            row('3', 'Greeting 1', review.TWIN, 'Adiós.'),
+            row('4', 'Greeting 1', review.NONE, 'Buenas.'),
+            row('5', 'Greeting 1', review.NONE, 'Buenas tardes.'),
+            row('7', 'Greeting 2', review.TWIN, 'Hola.'),
+            row('99', 'Greeting 1', review.NONE, 'Nada.'),
+        ])
+        self.found = scan.scan('core', set())
+
+    def test_an_unsplit_twin_row_is_a_candidate_with_the_audit_rule(self) -> None:
+        got = {(c.male_id, c.topic): c.hits for c in self.found.candidates}
+        self.assertEqual(got, {('1', 'Greeting 1'): ['audit:amigo [address]'],
+                               ('7', 'Greeting 2'): ['audit:amigo [address]']})
+
+    def test_a_split_or_kept_twin_row_is_no_candidate_and_not_stale(self) -> None:
+        self.assertEqual(self.found.skipped['already tests PcSex'], 1)
+        self.assertEqual(self.found.skipped[scan.KEPT], 1)
+        self.assertEqual(self.found.stale, [])
+        self.assertEqual([r.id for r in self.found.stale_reviewed], ['99'])
+
+    def test_a_line_with_no_current_verdict_is_unreviewed(self) -> None:
+        got = sorted((u.rec['id'], u.topic) for u in self.found.unreviewed)
+        self.assertEqual(got, [('5', 'Greeting 1'), ('6', 'Greeting 1'),
+                               ('7', 'Greeting 1')])
+        notes = {u.rec['id']: u.notes for u in self.found.unreviewed}
+        self.assertEqual(notes['5'], ['its none verdict was for another text'])
+
+    def test_the_sweep_item_carries_the_audit_fields_and_hash(self) -> None:
+        line = next(u for u in self.found.unreviewed if u.rec['id'] == '6')
+        item = review.sweep_item(line.plugin, line.rec, line.topic, line.kind,
+                                 'Hello, friend.', line.labels, {}, line.notes)
+        self.assertEqual(item['why'], {'en_words': ['friend'], 'vocative': [],
+                                       'choices': False})
+        self.assertEqual(item['hash'], review.review_hash('Buenas.', []))
+        self.assertEqual(item['spanish'], 'Buenas.')
+
+
+class MainTest(unittest.TestCase):
+    def run_main(self, found: scan.Scan) -> tuple[int, str]:
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(scan, 'scan', return_value=found), \
+                contextlib.redirect_stdout(out):
+            code = scan.main(['--layer', 'core', '--out', str(Path(folder) / 'c.tsv')])
+        return code, out.getvalue()
+
+    def test_the_unreviewed_count_prints_and_a_stale_row_fails(self) -> None:
+        line = scan.Unreviewed(PLUGIN, 'Hello', 'Voice', info('6', 'Buenas.'), '', [], [])
+        code, out = self.run_main(scan.Scan([], Counter(), [], [], [], [line], []))
+        self.assertEqual(code, 0)
+        self.assertIn('player-sex-scan: 1 unreviewed lines (Voice 1)', out)
+        stale = row('99', 'Greeting 1', review.NONE, line=7)
+        code, out = self.run_main(scan.Scan([], Counter(), [], [], [], [], [stale]))
+        self.assertEqual(code, 1)
+        self.assertIn('player-sex-scan: stale player-sex-reviewed:7', out)
+
+
+class AuditDraftTest(unittest.TestCase):
+    def test_a_piece_is_made_feminine_word_by_word(self) -> None:
+        cases = {'el adalid del que habla': 'la adalid de la que habla',
+                 'Otro pobre viajero desafortunado': 'Otra pobre viajera desafortunada',
+                 'medio muerto': 'medio muerta', 'el guardia rojo': 'la guardia roja',
+                 'nuevo maestro del Gremio': 'nueva maestra del Gremio',
+                 'el Necio': 'la Necia', 'un Redoran': 'una Redoran'}
+        for male, female in cases.items():
+            with self.subTest(male=male):
+                self.assertEqual(player_sex.audit_feminine(male), female)
+
+    def test_the_race_noun_before_a_verb_is_drafted(self) -> None:
+        # The words table leaves an address noun before another word.
+        text = '¿Sabe el nórdico hablar?'
+        self.assertEqual(player_sex.audit_draft(text, text, 'el nórdico'),
+                         ('¿Sabe la nórdica hablar?', ['audit:el nórdico>la nórdica']))
+
+    def test_a_piece_found_another_number_of_times_is_left(self) -> None:
+        text = 'El orco y el orco.'
+        self.assertEqual(player_sex.audit_draft(text, text, 'el orco'),
+                         (text, ['left:audit:el orco']))
+        self.assertEqual(player_sex.audit_draft(text, text, 'el orco (x2)')[0],
+                         'La orca y la orca.')
+
+    def test_a_piece_the_table_changed_or_missing_or_unchanging(self) -> None:
+        self.assertEqual(player_sex.audit_draft('Hola, amigo.', 'Hola, amiga.', 'amigo'),
+                         ('Hola, amiga.', []))
+        self.assertEqual(player_sex.audit_draft('Hola.', 'Hola.', 'amigo')[1],
+                         ['left:audit:amigo'])
+        self.assertEqual(player_sex.audit_draft('Eres un héroe.', 'Eres un héroe.',
+                                                'héroe')[1], ['left:audit:héroe'])
+
+
+if __name__ == '__main__':
+    unittest.main()

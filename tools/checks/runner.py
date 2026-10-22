@@ -533,9 +533,13 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == 'player-sex-scan':
         # Not a gate: the candidates are work to do. The ratchet holds the
         # count, so a change that adds one fails and a split run lowers it.
-        count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$',
-                          stdout + '\n' + stderr)
-        return {'candidates': count}, True
+        # It holds the unreviewed lines too (tools/checks/player_sex_review.py):
+        # a sweep lowers them, and an edit that changes a judged line raises
+        # them, which the ratchet makes a visible diff.
+        text = stdout + '\n' + stderr
+        count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$', text)
+        unreviewed = one_count(r'^player-sex-scan: (\d+) unreviewed lines \(.*$', text)
+        return {'candidates': count, 'unreviewed': unreviewed}, True
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
