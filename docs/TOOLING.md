@@ -3929,3 +3929,51 @@ seven alternating runs); the whole scan 3.5 -> 3.3 CPU-s, within noise.
 `voice-text` 0.2 CPU-s, as before. A race word in apposition is only
 warned: the right form ("orca", "guardia roja") is the editor's call (the
 brief's "Voice lines").
+
+## 419. Twin drift compares the shown text; the scan takes "muñeco de nieve" (2026-10-21, amends 229 and 389, extends 416)
+
+Context: the run ps-p7 (STATUS A369, A370) left two tool gaps. (1)
+Tharsten Heart-Fang's Bloodmoon Hello 12109247951228018206 says what his
+Greeting line 1929830229122142844 says, with the same English. The
+accepted Greeting twin carries the explicit link "@forastera#"; a Voice
+twin may carry no marker (TOOLING 238), so it says "forastera". The
+`twins` gate (`tools/checks/twin_drift.py#collect`) compared the raw
+Spanish, so no Voice wording could match, and the line was held. (2)
+DECISIONS 418 makes "snowman" "muñeco de nieve", and "muñeca de nieve"
+for her. The scan had no shape for an address noun that no word agrees
+with, so the six "snowman" lines had to be found by hand (A370, A371).
+
+Decision: (1) `twin_drift.py#collect` groups each line by the text the
+player sees, `tools/tree/markers.py#shown`, behind an "@" substring test.
+Two twins that differ only by a marker read the same; a shown word that
+differs still drifts. (2) `tools/checks/player_sex_scan.py#VOC_WORDS`
+gains "muñeco de nieve", so a vocative "snowman" is a `voc` hit; running
+text ("Hice un muñeco de nieve") is not. `player-sex-words.tsv` gains the
+row "muñeco de nieve" to "muñeca de nieve", so `draft` writes the twin.
+(3) `tools/checks/player_sex.py#unchanged_words` judges a scan hit by its
+gendered word (`head_word`: the last word in -o/-os/-ón/-dor, else the
+last word). The draft no longer warns "unchanged:nieve" after a right
+swap, and "maldito orco" and "mi señor" keep their old word.
+
+Rejected: (1) A `twins-keep.tsv` row for Tharsten's group: it excuses a
+difference the player never sees, and the next marker-only pair would need
+another. (2) Allowing markers in Voice lines: a subtitle would show the
+marks (TOOLING 238). (3) A table of every address noun the player is
+called, in this entry. A sweep over the unsplit lines measured it:
+race words would add 469 lines (465 Voice; "imperial", 22 of them, has one
+form for both sexes); "ciudadano", "vampiro", "desconocido", "recadero",
+"peregrino", "amo", "campesino", "novato", "extraño" and "plebeyo" 155
+more; pet names ("bomboncito", "pastelito", "cielo") do not change for
+her. About 600 lines is a run to scope, not a narrow scan shape.
+
+Consequences: Tharsten's Hello splits with "Intentaba explicarte,
+forastera, que tienes mucho que compensar." (1966 pairs). The `twins`
+gate reported its group before the change and nothing after; no keep row
+went stale, and the Voice count stays 251. The "muñeco de nieve" shape
+adds no candidate, since A371 split every "snowman" line; the scan lists
+14 lines, down from 15 for Tharsten's split, and the ratchet row follows.
+Timing, best of 5 in process on the real tree: `collect` 0.373 s against
+0.372 s on raw text; the scan's hit rules over 33761 texts 1.632 s
+against 1.633 s without the new word. A Topic twin that drops a marker
+it needs is still caught: its `link` row no longer links, and `linkmap`
+fails it. The address-noun lines wait for the orchestrator. (4) The justfile's `bsa` and `release` recipes list assets with `git ls-files`, which still names a clip deleted but not yet staged, so the build failed (rsync exit 23) until the deletion was staged. Both now pass `--ignore-missing-args` to rsync.

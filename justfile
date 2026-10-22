@@ -46,7 +46,7 @@ bsa layer="":
     rm -rf "${tmp:?}/bsa-data"
     mkdir -p "$tmp/bsa-data" "$out"
     (cd "$art" && git ls-files -z Bookart Sound Textures) \
-        | rsync -a --from0 --files-from=- "$art/" "$tmp/bsa-data/"
+        | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$tmp/bsa-data/"
     rm -f "$archive"
     "{{archive_tool}}" create "$archive" "$tmp/bsa-data" --format tes3
     chmod 0644 "$archive"
@@ -432,7 +432,7 @@ release layer="": (build layer)
         if [ -f "$top" ]; then cp "$top" "$folder/"; fi
     done < <({{layout}} content "$L")
     (cd "$art" && git ls-files -z Bookart Fonts Sound Textures l10n) \
-        | rsync -a --from0 --files-from=- "$art/" "$folder/"
+        | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$folder/"
     sed "s/@VERSION@/$version/" "$({{layout}} path "$L" leeme)" > "$folder/LEEME.txt"
     printf '%s\n' "$version" > "$folder/VERSION"
     {
