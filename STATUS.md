@@ -8,11 +8,8 @@
 > DEC-0447 spell these `## 417.`, `DECISIONS 417` and `A385`.
 <!-- /history-note -->
 
-The working board: what is in flight, queued and deferred. docs/ROADMAP.md
-keeps the passes and their done tests; docs/DECISIONS.md and
-docs/TOOLING.md keep the why. Every agent reads this file first and
-updates it in the same commit as the work. A run's commit subject ends
-in its `RUN-A###` token.
+The working board: what is in flight, queued and deferred. A run's
+commit subject ends in its `RUN-A###` token.
 
 ## Current position (2026-10-22)
 
@@ -56,8 +53,7 @@ Optional: 189.
 
 ## Open owner calls
 
-The one list of blocked or deferred work. ROADMAP.md "Deferred" and
-TODO.md "Owner" point here. Each item names its owning entry and who can
+The one list of blocked or deferred work. Each item names its owning entry and who can
 unblock it. Close an item by doing the work and deleting it here; a
 ruling that outlives the item goes to its live owner (an entry, term
 row, note or docstring; DEC-0447).
@@ -150,6 +146,9 @@ earlier owner call go to the owner.
 - **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
   says "Los necesito a todos cerca de mí para ser poderoso"; the English
   wants them powerful, not him.
+- **Karstaag is "amo"** (owner ruled). Rename topic "maestro se ha ido"
+  (`rename_topic.py`); fix Dulk's horker line and Krish's "El
+  Maestro... digooo"; add the sense to the `master` term row.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged
   (RUN-A395): the Dark Elf "You've
   betrayed the clan" lines (27144723304283456 and its male clip lines on
