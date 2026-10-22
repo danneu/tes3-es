@@ -112,7 +112,8 @@ the rules for agents and commits.
                         (the default font, `just font`) and the translated
                         Morrowind.ini; an OpenMW data directory
       ini/              the Morrowind.ini text as `Ini` records
-      terms/            the term store (collection.json) and its generated index
+      terms/            the term store (collection.json) and the legacy ledger;
+                        `just term-index` writes its index under tmp/
       topics.tsv        the topic registry
       links.tsv         the declared link manifest (docs/links.md)
       keep/             the exception files and word lists

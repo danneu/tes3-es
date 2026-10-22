@@ -1,8 +1,7 @@
 """Rewrite entry headings and cites to the tokens of plan/261022-1259/D3.
 
 <!-- history-note -->
-One pass over the live files tools/checks/cites.py#live_files lists, minus
-the generated term index (`just term-index` rewrites it):
+One pass over the live files tools/checks/cites.py#live_files lists:
 - a log heading `## 417. Title` becomes `## DEC-0417. Title` in
   docs/DECISIONS.md and `## TOOL-0325. Title` in docs/TOOLING.md;
 - `DECISIONS 417`, `DECISIONS 399(3)`, `TOOLING 325` and their lists
@@ -14,8 +13,7 @@ the generated term index (`just term-index` rewrites it):
 - in docs and data, a bare number after an entry verb (amends, extends,
   supersedes, superseded by, corrects, replaces, entry) and a bare sub-item
   `390(6)` become the token of the one log that heads that number;
-- a term row's `decision_refs` and `historical_decision_refs` numbers become
-  `DEC-` tokens; its `legacy_notes` quote the frozen legacy ledger and are
+- a term row's `decision_refs` numbers become `DEC-` tokens; its `legacy_notes` quote the frozen legacy ledger and are
   left as they are.
 A bare number is rewritten only when exactly one log heads it; a cite whose
 number no log of its spelling heads is left as it is and reported, and so is
@@ -87,7 +85,7 @@ VERBS = (r'amends|amended by|amending|extends|extended by|supersedes|superseded 
 KEYWORD = re.compile(rf'(?P<kw>\b(?i:{VERBS}))(?P<gap>{G1})(?P<list>{VERB_LIST})')
 # The run token's prefix; a run id follows it.
 RUN = 'RUN-'
-REF_KEYS: frozenset[str] = frozenset({'decision_refs', 'historical_decision_refs'})
+REF_KEYS: frozenset[str] = frozenset({'decision_refs'})
 # Term row keys that quote the frozen legacy ledger verbatim
 # (tests/test_legacy_ledger.py), and so keep their old spellings.
 QUOTE_KEYS: frozenset[str] = frozenset({'legacy_notes'})
@@ -344,13 +342,9 @@ def run(layout: Tree, files: list[str], write: bool,
     logs = Logs.parse(layout.doc('decisions').read_text(encoding='utf-8'),
                       layout.doc('tooling').read_text(encoding='utf-8'))
     report = Report()
-    index = {str(layout.place(layer.id, 'term-index').relative_to(root))
-             for layer in layout.ordered()}
     terms = {str(layout.place(layer.id, 'terms').relative_to(root))
              for layer in layout.ordered()}
     for path, how in live_files(layout, files).items():
-        if path in index:
-            continue
         full = root / path
         raw = read(full)
         if how == 'notes' and b'"_' not in raw:

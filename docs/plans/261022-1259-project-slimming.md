@@ -25,9 +25,10 @@ history in tokens.
   `417(3)`, `STATUS A385`, bare `A385`<!-- /history-note -->). A git search for one misses the
   others and a bare number hits record ids and counts.
 - E6. Other dead weight under the same rule: `docs/run-log-archive.md`
-  (265 KB), `layers/core/terms/decisions.md` (330 KB, generated, with
-  heading-slug links that break on any heading edit), `docs/evidence/`
-  (4.9 MB), `docs/briefs/` (280 KB) and finished plans.
+  (265 KB), the term-to-decision index that `just term-index` generated
+  beside the term store (330 KB, with heading-slug links that break on
+  any heading edit), `docs/evidence/` (4.9 MB), `docs/briefs/` (280 KB)
+  and finished plans.
 - E7. Records already carry notes. DEC-0006 makes any `_` key on a
   record editor-only; `tools/tree/split.py#strip_private` drops it at
   build. 132 records in `layers/core/plugins/` have a `_note`. Nothing
@@ -115,7 +116,7 @@ history in tokens.
   term row, note or docstring). Then the run log, resolved calls and
   `docs/run-log-archive.md` are deleted. `just run finish` prints a commit
   subject ending in `(RUN-A###)` in place of a draft run-log row.
-- D10. `layers/core/terms/decisions.md` is no longer committed; `just term-index`
+- D10. The term-to-decision index is no longer committed; `just term-index`
   writes it under `tmp/`. `historical_decision_refs` is dropped. A term's
   provenance counts as documented when its `rationale` is non-empty, with
   or without a decision ref, so a term-only decision can leave DECISIONS
@@ -238,7 +239,7 @@ history in tokens.
   batch `rationale` field, and term rationale and notes in `just ctx`,
   `batch-extract`, `batch-apply` and the workflow verifier (D6, D7, I2,
   I3, PO3).
-- [ ] C5. Term index untracked, `historical_decision_refs` dropped, term
+- [x] C5. Term index untracked, `historical_decision_refs` dropped, term
   provenance by rationale (D10).
 - [ ] C6. STATUS audit and slimming, `run finish` subject, run-log
   archive deleted (D9, PO1).

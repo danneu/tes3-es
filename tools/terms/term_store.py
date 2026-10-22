@@ -101,7 +101,6 @@ class Term(TypedDict):
     provenance: Literal["documented", "missing", "partial"]
     rejected: list[QualifiedForm]
     decision_refs: list[str]
-    historical_decision_refs: list[str]
     reservations: list[Reservation]
     replacements: list[Replacement]
     retired_replacements: list[Replacement]
@@ -267,11 +266,12 @@ def _term(value: Any, where: str, decisions: set[str]) -> Term:
     provenance = obj["provenance"]
     if provenance not in ("documented", "missing", "partial"):
         raise ValueError(f"{where}: invalid provenance status")
+    # A nonempty rationale documents the term on its own; a decision ref is
+    # optional, but must name a live entry (plan/261022-1259/D10).
     _string(obj["rationale"], f"{where}.rationale", empty=provenance != "documented")
     _strings(obj["legacy_notes"], f"{where}.legacy_notes")
     _strings(obj["limitations"], f"{where}.limitations", nonempty=provenance != "documented")
-    _refs(obj["decision_refs"], where, decisions, nonempty=provenance == "documented")
-    _refs(obj["historical_decision_refs"], where, decisions)
+    _refs(obj["decision_refs"], where, decisions)
     _qualified(obj["rejected"], f"{where}.rejected")
     for reservation in _list(obj["reservations"], where):
         reservation = _object(reservation, set(Reservation.__required_keys__), set(), where)
@@ -340,7 +340,8 @@ class Store:
         self.parents = parents
         self.root_layer = next(name for name, parent in parents.items() if parent is None)
         self.documents: dict[Path, Collection] = {}
-        self.term_index_path = layout.place(self.root_layer, "term-index")
+        # The index is generated and untracked (plan/261022-1259/D10).
+        self.term_index_path = layout.tmp(self.root_layer) / "term-index.md"
         self.decisions_path = decisions_path
         self.decision_titles = decision_titles
         self._resolved: dict[str, dict[str, ResolvedTerm]] = {}
@@ -495,12 +496,10 @@ class Store:
                 term = resolved.definition
                 current = ", ".join(f"[{n}]({target}#{self._decision_anchor(n)})"
                                     for n in term["decision_refs"]) or "none recorded"
-                historical = ", ".join(f"[{n}]({target}#{self._decision_anchor(n)})"
-                                       for n in term["historical_decision_refs"]) or "none"
                 chain = " -> ".join(item.layer for item in resolved.ancestry)
                 lines.append(f"- `{term_id}`: {term['english']['canonical']} -> {term['spanish']['preferred']}; "
                              f"origin {resolved.origin}; ancestry {chain}; current {current}; "
-                             f"historical {historical}; provenance {term['provenance']}.")
+                             f"provenance {term['provenance']}.")
             lines.append("")
         return "\n".join(lines)
 

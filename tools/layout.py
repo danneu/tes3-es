@@ -58,7 +58,6 @@ PARTS: dict[str, Part] = {
     # and the .ttf and the licence sit beside it (tools/build/font.py).
     'font': Part('assets/Fonts/TES3ES_Cards.omwfont'),
     'terms': Part('terms/collection.json'),
-    'term-index': Part('terms/decisions.md'),
     'term-ledger': Part('terms/legacy'),
     'migration-report': Part('terms/legacy/migration-report.json'),
     'topics': Part('topics.tsv'),
@@ -126,13 +125,13 @@ DOCS: dict[str, str] = {
 }
 
 # Parts no check reads: the assets, the voice records and the player notes
-# ship or document the layer; the term index and the frozen ledger are
-# generated or historical. The l10n files are an asset the checks do read
-# (`l10n`, `typography`, `glyphs`), so they are not here; nor is the voice
-# provenance, which `voice-text` and `player-sex-scan` read.
+# ship or document the layer; the frozen ledger is historical. The l10n
+# files are an asset the checks do read (`l10n`, `typography`, `glyphs`), so
+# they are not here; nor is the voice provenance, which `voice-text` and
+# `player-sex-scan` read.
 UNCHECKED: frozenset[str] = frozenset({
     'assets', 'ini-built', 'audio', 'voices',
-    'voice-progress', 'leeme', 'term-index', 'term-ledger', 'migration-report'})
+    'voice-progress', 'leeme', 'term-ledger', 'migration-report'})
 
 # The files of a directory part the checks read: the plugin and ini JSON and
 # the l10n YAML.

@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None, layout: Tree | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--index", action="store_true", help="print generated Markdown decision index")
     parser.add_argument("--write-index", action="store_true",
-                        help="write the decision index where the layout places it")
+                        help="write the decision index under tmp/ (it is not tracked)")
     args = parser.parse_args(argv)
     if not (args.index or args.write_index) and args.query is None:
         parser.error("supply a term query, --index or --write-index")
@@ -56,7 +56,9 @@ def main(argv: list[str] | None = None, layout: Tree | None = None) -> int:
             print(store.decision_index(), end="")
             return 0
         if args.write_index:
+            store.term_index_path.parent.mkdir(parents=True, exist_ok=True)
             store.term_index_path.write_text(store.decision_index(), encoding="utf-8")
+            print(store.term_index_path.relative_to(store.layout.root))
             return 0
         ambiguities = store.ambiguities(args.layer)
         results = []

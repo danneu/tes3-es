@@ -5195,3 +5195,20 @@ reaches nobody (plan/261022-1259/D6, D7).
 Rejected: keying the pin on plugin, type and id (INFO ids repeat across
 topics); re-pinning on apply without a rationale (it certifies a stale
 note); a substring keep repeat (it flags added evidence).
+
+## TOOL-0451. The term index is untracked and a rationale documents a term (2026-10-22, extends DEC-0447)
+
+Rule: `just term-index` writes the term-to-decision index to
+`tmp/<layer>/term-index.md`; nothing tracks or checks it. A term row has
+no `historical_decision_refs`. A term with provenance "documented" needs a
+nonempty `rationale`; its `decision_refs` may be empty, and each one it
+lists must name a live DECISIONS entry. An override still needs a reason
+and a decision ref.
+
+Why: the tracked index was 330 KB of generated text whose heading links
+broke on any heading edit, and git keeps the old refs. A term-only reason
+can then leave DECISIONS without leaving its term invalid
+(plan/261022-1259/D10).
+
+Rejected: deriving provenance from the rationale, which would relabel the
+partial terms whose limitations are still open.

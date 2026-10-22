@@ -55,7 +55,7 @@ an entry has no cite here.
 
 ## Terms
 
-- `layers/<layer>/terms/collection.json` is the term store, with stable concept ids. A child addition needs a rationale; an override replaces the whole definition with a reason and a decision ref. Lookup, lint, name fixes and casing read the same definitions. Run `just term` before disputing a rendering; `just term-index` refreshes the decision links. (TOOL-0080, TOOL-0328)
+- `layers/<layer>/terms/collection.json` is the term store, with stable concept ids. A nonempty `rationale` documents a term (decision refs optional) and a child addition needs one; an override needs a reason and a decision ref. Run `just term` before disputing a rendering; `just term-index` writes an index under `tmp/`. (TOOL-0080, TOOL-0328, TOOL-0451)
 - The English settles a term; a corpus count only breaks a tie between two defensible renderings. Other Spanish translations (ESO, Skyrim, Legends, wiki) are informative only; a rejected one goes in the term's rationale. Whimsy is fine where it lands for a Spanish speaker. (DEC-0028, DEC-0038, DEC-0445)
 - Every name change gets a term with its decision ref, except a common word lint would match inside other names (Star, Herd, Reflect, Wither, Woe, Tower Key, Duke's Guard), recorded in DECISIONS only. Two terms never own one English form. A line quoting a renamed name is swept to the new form, a topic named after it is renamed, and the retired form goes in `rejected`. (DEC-0159, TOOL-0160, DEC-0161)
 - The legacy migration ledger is provenance, not a freeze: a `.legacy` term changes like any other; `tests/test_legacy_ledger.py` checks only the archive. (TOOL-0160, DEC-0161, TOOL-0213)

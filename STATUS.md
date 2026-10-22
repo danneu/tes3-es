@@ -441,16 +441,11 @@ None open.
 
 ### Open for the orchestrator
 
-- **Project slimming** (DEC-0447, plan/261022-1259). C1, the policy, and
-  C2, the `DEC-`/`TOOL-`/`RUN-` rename with its parsers, the cite gate
-  (`just cites`, TOOL-0448) and the header notes, are done, and so is C3,
-  the size ratchet and the orphan gate (`just sizes`, `just orphans`,
-  TOOL-0449: a commit that drops a file's last cite deletes the file).
-  C4 is done: 132 notes audited to 82, pinned and gated (`just notes`,
-  TOOL-0450), with notes and term reasons in `just ctx` and batches. The
-  five "encantación" notes hold one term-wide reason that a term row
-  should own (D4). Next is C5: the term index untracked. The
-  compaction brief is `docs/briefs/20261022-compaction-brief.md`.
+- **Project slimming** (DEC-0447, plan/261022-1259). Its "Commit
+  progress" says which commits are done; next is C6, the STATUS audit.
+  Open: the five "encantación" notes hold one term-wide reason that a
+  term row should own (D4). The compaction brief is
+  `docs/briefs/20261022-compaction-brief.md`.
 - **Player-sex split** (DEC-0388; orchestrator). Tooling done
   (TOOL-0389; RUN-A324, RUN-A325, RUN-A326, RUN-A327). Brief done (RUN-A328). The workflow pilot `ps-p1`
   is applied (RUN-A338, RUN-A339: 189 pairs), and the tools learned from it

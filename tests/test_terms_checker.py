@@ -23,7 +23,7 @@ def term(identifier: str = "ring", english: str = "Ring", spanish: str = "Anillo
         "matching": {"policy": "legacy-v1", "forward_english_forms": [english],
                      "forward_spanish_forms": [spanish]},
         "rationale": "An explicit fixture choice.", "provenance": "documented",
-        "rejected": [], "decision_refs": ["DEC-0018"], "historical_decision_refs": [],
+        "rejected": [], "decision_refs": ["DEC-0018"],
         "reservations": [], "replacements": [], "retired_replacements": [],
         "exceptions": [], "legacy_notes": [], "limitations": [],
     }

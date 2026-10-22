@@ -50,7 +50,7 @@ class TermIntegrationTest(unittest.TestCase):
             "matching": {"policy": "legacy-v1", "forward_english_forms": ["Golden Sword"],
                 "forward_spanish_forms": ["Espada Dorada"]},
             "rationale": "Fixture choice.", "rejected": [{"form": "Hoja Dorada", "reason": "Fixture rejection."}],
-            "decision_refs": [], "historical_decision_refs": [], "provenance": "missing",
+            "decision_refs": [], "provenance": "missing",
             "reservations": [], "replacements": [{"old": "Sable", "new": "Espada Dorada",
                 "reason": "Fixture rule.", "decision_refs": []}],
             "retired_replacements": [], "exceptions": [], "legacy_notes": ["Historical Casing"],

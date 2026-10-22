@@ -32,7 +32,7 @@ def definition(term_id: str = "outlander.person", english: str = "Outlander",
                      "forward_spanish_forms": [spanish]},
         "rationale": "Preserve the social distinction.", "provenance": "documented",
         "rejected": [{"form": "Extranjero", "reason": "Different sense."}],
-        "decision_refs": ["DEC-0001"], "historical_decision_refs": [],
+        "decision_refs": ["DEC-0001"],
         "reservations": [], "replacements": [], "retired_replacements": [],
         "exceptions": [], "legacy_notes": [], "limitations": [],
     }
@@ -86,7 +86,6 @@ class StoreTests(unittest.TestCase):
         child_term = definition(spanish="Fuereño")
         child_term["override"] = {"reason": "Mod register.", "decision_refs": ["DEC-0002"]}
         child_term["decision_refs"] = ["DEC-0002"]
-        child_term["historical_decision_refs"] = ["DEC-0001"]
         core = collection("core", None, [core_term])
         child = collection("child", "core", [child_term])
         grand = collection("grand", "child", [definition("new.object", "Box", "Caja")])
@@ -144,6 +143,8 @@ class StoreTests(unittest.TestCase):
             (("decision_refs",), [True], "DEC-NNNN tokens"),
             (("decision_refs",), [1], "DEC-NNNN tokens"),
             (("decision_refs",), ["DEC-1"], "DEC-NNNN tokens"),
+            (("decision_refs",), ["DEC-0999"], "unknown decisions"),
+            (("historical_decision_refs",), [], "unknown keys"),
             (("english", "aliases"), "Outlanders", "expected a list"),
             (("rationale",), "", "nonempty string"),
             (("english", "sense"), "", "nonempty string"),
@@ -155,6 +156,17 @@ class StoreTests(unittest.TestCase):
             target[path[-1]] = value
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, message):
                 self.load(collection("core", None, [cast(Term, term)]))
+
+    def test_rationale_alone_documents_a_term(self) -> None:
+        # plan/261022-1259/D10: a nonempty rationale is the provenance; a
+        # decision ref is optional.
+        term = definition()
+        term["decision_refs"] = []
+        store = self.load(collection("core", None, [term]))
+        self.assertEqual(store.resolve()[term["id"]].definition["provenance"], "documented")
+        term["rationale"] = " "
+        with self.assertRaisesRegex(ValueError, "rationale: expected a nonempty string"):
+            self.load(collection("core", None, [term]))
 
     def test_rejections_and_knowledge_do_not_activate_matching_or_fixes(self) -> None:
         term = definition()
@@ -213,19 +225,22 @@ class StoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "root layer core has no term collection"):
             Store.from_documents({}, layout=tree)
 
-    def test_lookup_and_index_expose_missing_and_historical_provenance(self) -> None:
+    def test_lookup_and_index_expose_missing_provenance(self) -> None:
         term = definition()
         term["provenance"] = "missing"
         term["rationale"] = ""
         term["decision_refs"] = []
-        term["historical_decision_refs"] = ["DEC-0001"]
         term["limitations"] = ["Awaiting sense separation; legacy acceptance preserved.", "No decision recorded."]
         term["legacy_notes"] = ["Unclassified upstream variants."]
+        cited = definition("box.object", "Box", "Caja")
         before = self.decisions.read_bytes()
-        store = self.load(collection("core", None, [term]))
+        store = self.load(collection("core", None, [term, cited]))
         self.assertIn("Awaiting sense separation", store.lookup(term["id"])[0].definition["limitations"][0])
         index = store.decision_index()
         self.assertIn("current none recorded", index)
+        # The index is generated under tmp/, never beside the tracked
+        # collection (plan/261022-1259/D10).
+        self.assertEqual(store.term_index_path, store.layout.tmp("core") / "term-index.md")
         # Each link resolves from the index's own folder (plan/261020-0900/PO10).
         target = re.search(r"\[DEC-0001\]\(([^)#]+)#dec-0001-original-choice\)", index)
         assert target is not None
