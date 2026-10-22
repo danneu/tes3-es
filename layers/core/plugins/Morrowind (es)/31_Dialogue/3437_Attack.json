@@ -4998,6 +4998,53 @@
     "flags": "",
     "id": "17102235191246627970",
     "prev_id": "24866207512506114796",
+    "next_id": "17102235191246627970F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Atk_AM007.mp3",
+    "text": "¡Estás acabado, dunmer!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=3[darkelf]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17102235191246627970F",
+    "prev_id": "17102235191246627970",
     "next_id": "6810238182239114685",
     "data": {
       "dialogue_type": "Voice",
@@ -5025,6 +5072,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=3[darkelf]"
@@ -5033,7 +5091,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6810238182239114685",
-    "prev_id": "17102235191246627970",
+    "prev_id": "17102235191246627970F",
     "next_id": "22123350968923457",
     "data": {
       "dialogue_type": "Voice",
@@ -5142,6 +5200,53 @@
     "flags": "",
     "id": "24269295112880914218",
     "prev_id": "28772710488932600",
+    "next_id": "24269295112880914218F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Atk_AM003.mp3",
+    "text": "¡Estás acabado, hombre de las nieves!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24269295112880914218F",
+    "prev_id": "24269295112880914218",
     "next_id": "17319245691500610508",
     "data": {
       "dialogue_type": "Voice",
@@ -5169,6 +5274,17 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -5177,7 +5293,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17319245691500610508",
-    "prev_id": "24269295112880914218",
+    "prev_id": "24269295112880914218F",
     "next_id": "2606327083158041267",
     "data": {
       "dialogue_type": "Voice",
@@ -8597,6 +8713,53 @@
     "flags": "",
     "id": "152976333253830761",
     "prev_id": "96732069221237565",
+    "next_id": "152976333253830761F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Atk_OF014.mp3",
+    "text": "Eres un insensato al luchar conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "152976333253830761F",
+    "prev_id": "152976333253830761",
     "next_id": "3447978387419303",
     "data": {
       "dialogue_type": "Voice",
@@ -8624,6 +8787,17 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=60"
@@ -8632,7 +8806,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3447978387419303",
-    "prev_id": "152976333253830761",
+    "prev_id": "152976333253830761F",
     "next_id": "313976372312620693",
     "data": {
       "dialogue_type": "Voice",
@@ -9639,6 +9813,53 @@
     "flags": "",
     "id": "30003104762489313343",
     "prev_id": "2211031586698313587",
+    "next_id": "30003104762489313343F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Atk_NM012.mp3",
+    "text": "¡Corre mientras aún puedas, niño!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30003104762489313343F",
+    "prev_id": "30003104762489313343",
     "next_id": "928239161409712530",
     "data": {
       "dialogue_type": "Voice",
@@ -9666,6 +9887,17 @@
           "type": "Integer",
           "data": 85
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=40"
@@ -9674,7 +9906,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "928239161409712530",
-    "prev_id": "30003104762489313343",
+    "prev_id": "30003104762489313343F",
     "next_id": "200051571036147762",
     "data": {
       "dialogue_type": "Voice",
@@ -9747,6 +9979,53 @@
     "flags": "",
     "id": "22976268523049429244",
     "prev_id": "200051571036147762",
+    "next_id": "22976268523049429244F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Atk_NM009.mp3",
+    "text": "¡Estás vencido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=1;[argonian]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22976268523049429244F",
+    "prev_id": "22976268523049429244",
     "next_id": "24889277061849810544",
     "data": {
       "dialogue_type": "Voice",
@@ -9774,6 +10053,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=1;[argonian]"
@@ -9782,7 +10072,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24889277061849810544",
-    "prev_id": "22976268523049429244",
+    "prev_id": "22976268523049429244F",
     "next_id": "2207018998577911706",
     "data": {
       "dialogue_type": "Voice",
@@ -9891,6 +10181,53 @@
     "flags": "",
     "id": "31478203043070115128",
     "prev_id": "121201118160104163",
+    "next_id": "31478203043070115128F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Atk_NM005.mp3",
+    "text": "¡Ríndete! ¡Ya estás muerto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=6[Khajiit]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31478203043070115128F",
+    "prev_id": "31478203043070115128",
     "next_id": "2946929036125233770",
     "data": {
       "dialogue_type": "Voice",
@@ -9918,6 +10255,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=6[Khajiit]"
@@ -9926,7 +10274,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2946929036125233770",
-    "prev_id": "31478203043070115128",
+    "prev_id": "31478203043070115128F",
     "next_id": "2835922470113854711",
     "data": {
       "dialogue_type": "Voice",
@@ -14092,6 +14440,53 @@
     "flags": "",
     "id": "10356274632849514516",
     "prev_id": "23344246311694427744",
+    "next_id": "10356274632849514516F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Atk_BM004.mp3",
+    "text": "¡Pronto estarás muerto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10356274632849514516F",
+    "prev_id": "10356274632849514516",
     "next_id": "31765197442107226147",
     "data": {
       "dialogue_type": "Voice",
@@ -14119,6 +14514,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -14127,7 +14533,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31765197442107226147",
-    "prev_id": "10356274632849514516",
+    "prev_id": "10356274632849514516F",
     "next_id": "228953167243984402",
     "data": {
       "dialogue_type": "Voice",

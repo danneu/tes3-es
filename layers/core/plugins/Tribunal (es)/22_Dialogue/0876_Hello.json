@@ -106,7 +106,7 @@
     "flags": "",
     "id": "625222600830924946",
     "prev_id": "27772346327573737",
-    "next_id": "300651204143631816",
+    "next_id": "625222600830924946F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -122,14 +122,62 @@
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM002.mp3",
     "text": "¡Viajero! ¡Escucha! ¡Tengo un mensaje que debo darte!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";ghost; young male dark elf tragically slain in the flower of his youth"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "625222600830924946F",
+    "prev_id": "625222600830924946",
+    "next_id": "300651204143631816",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Male",
+      "player_rank": 0
+    },
+    "speaker_id": "ancestor_ghost_Variner",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM002.mp3",
+    "text": "¡Viajera! ¡Escucha! ¡Tengo un mensaje que debo darte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";ghost; young male dark elf tragically slain in the flower of his youth"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "300651204143631816",
-    "prev_id": "625222600830924946",
+    "prev_id": "625222600830924946F",
     "next_id": "1164712684117468837",
     "data": {
       "dialogue_type": "Voice",
@@ -238,6 +286,53 @@
     "flags": "",
     "id": "13481273313242624470",
     "prev_id": "21122322943109211731",
+    "next_id": "13481273313242624470F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM003.mp3",
+    "text": "¿Conque tú eres el Nerevarine? Pues a mí eso no me dice nada, f'lah. Me da igual que seas el maldito emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";sneers at PC; PC is Nerevarine"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13481273313242624470F",
+    "prev_id": "13481273313242624470",
     "next_id": "1140444811059222443",
     "data": {
       "dialogue_type": "Voice",
@@ -265,6 +360,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";sneers at PC; PC is Nerevarine"
@@ -273,7 +379,43 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1140444811059222443",
-    "prev_id": "13481273313242624470",
+    "prev_id": "13481273313242624470F",
+    "next_id": "1140444811059222443F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM004.mp3",
+    "text": "Vaya. ¿Y quién eres tú? ¿Debería importarme? No me importa si eres el dios viviente que camina entre nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";sneers at PC, just because"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1140444811059222443F",
+    "prev_id": "1140444811059222443",
     "next_id": "923103783253719553",
     "data": {
       "dialogue_type": "Voice",
@@ -290,14 +432,26 @@
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM004.mp3",
     "text": "Vaya. ¿Y quién eres tú? ¿Debería importarme? No me importa si eres el dios viviente que camina entre nosotros.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";sneers at PC, just because"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "923103783253719553",
-    "prev_id": "1140444811059222443",
+    "prev_id": "1140444811059222443F",
     "next_id": "1812524881391224502",
     "data": {
       "dialogue_type": "Voice",
@@ -502,7 +656,7 @@
     "flags": "",
     "id": "14773150232564028029",
     "prev_id": "7637215702034024129",
-    "next_id": "1905829874436222353",
+    "next_id": "14773150232564028029F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -529,6 +683,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";wary"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14773150232564028029F",
+    "prev_id": "14773150232564028029",
+    "next_id": "1905829874436222353",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "eno romari",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM010.mp3",
+    "text": "Cuídate, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";wary"
@@ -537,7 +749,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1905829874436222353",
-    "prev_id": "14773150232564028029",
+    "prev_id": "14773150232564028029F",
     "next_id": "300634558165114885",
     "data": {
       "dialogue_type": "Voice",
@@ -790,7 +1002,7 @@
     "flags": "",
     "id": "14374215072967530344",
     "prev_id": "235646141671230512",
-    "next_id": "666436204205866",
+    "next_id": "14374215072967530344F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -828,6 +1040,75 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";shrewd and keen-minded queen"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14374215072967530344F",
+    "prev_id": "14374215072967530344",
+    "next_id": "666436204205866",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF014.mp3",
+    "text": "Corren tiempos extraños, mi amiga. La gente tiene miedo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_SothaSil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MournWeather",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";shrewd and keen-minded queen"
@@ -836,7 +1117,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "666436204205866",
-    "prev_id": "14374215072967530344",
+    "prev_id": "14374215072967530344F",
     "next_id": "14306244003007918055",
     "data": {
       "dialogue_type": "Voice",
@@ -3660,7 +3941,7 @@
     "flags": "",
     "id": "3182413840233463386",
     "prev_id": "2261923442996430068",
-    "next_id": "117422728542349051",
+    "next_id": "3182413840233463386F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3687,6 +3968,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Enchanter, enthusiastic techie dweeb"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3182413840233463386F",
+    "prev_id": "3182413840233463386",
+    "next_id": "117422728542349051",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM005.mp3",
+    "text": "¡Bienvenida a la Arena robot!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Enchanter, enthusiastic techie dweeb"
@@ -3695,7 +4034,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "117422728542349051",
-    "prev_id": "3182413840233463386",
+    "prev_id": "3182413840233463386F",
     "next_id": "10735295381060221387",
     "data": {
       "dialogue_type": "Voice",
@@ -4018,7 +4357,7 @@
     "flags": "",
     "id": "313456592949417245",
     "prev_id": "395242592033014270",
-    "next_id": "22703306871502720991",
+    "next_id": "313456592949417245F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4034,14 +4373,62 @@
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\tHlo_IM011.mp3",
     "text": "¡Qué bueno verte otra vez, amigo! Estaba escribiendo un poco.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313456592949417245F",
+    "prev_id": "313456592949417245",
+    "next_id": "22703306871502720991",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM011.mp3",
+    "text": "¡Qué bueno verte otra vez, amiga! Estaba escribiendo un poco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Noble"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "22703306871502720991",
-    "prev_id": "313456592949417245",
+    "prev_id": "313456592949417245F",
     "next_id": "29772289041447114598",
     "data": {
       "dialogue_type": "Voice",
@@ -5445,6 +5832,53 @@
     "flags": "",
     "id": "17500288682162528542",
     "prev_id": "9351152751985229080",
+    "next_id": "17500288682162528542F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM090.mp3",
+    "text": "Sé rápido, y te serviré, sera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17500288682162528542F",
+    "prev_id": "17500288682162528542",
     "next_id": "20584149752237421387",
     "data": {
       "dialogue_type": "Voice",
@@ -5472,6 +5906,17 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5480,7 +5925,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20584149752237421387",
-    "prev_id": "17500288682162528542",
+    "prev_id": "17500288682162528542F",
     "next_id": "1101331758223962775",
     "data": {
       "dialogue_type": "Voice",
@@ -5541,7 +5986,7 @@
     "flags": "",
     "id": "2292818764904922440",
     "prev_id": "1101331758223962775",
-    "next_id": "30039437991726608",
+    "next_id": "2292818764904922440F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 40,
@@ -5568,6 +6013,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2292818764904922440F",
+    "prev_id": "2292818764904922440",
+    "next_id": "30039437991726608",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Gran Bazar",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF053.mp3",
+    "text": "Haz honor a esta ciudad, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5576,7 +6079,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30039437991726608",
-    "prev_id": "2292818764904922440",
+    "prev_id": "2292818764904922440F",
     "next_id": "24260178810134264",
     "data": {
       "dialogue_type": "Voice",
@@ -5685,7 +6188,7 @@
     "flags": "",
     "id": "884530348268704920",
     "prev_id": "16073184153240723724",
-    "next_id": "15703190402809212067",
+    "next_id": "884530348268704920F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 40,
@@ -5712,6 +6215,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "884530348268704920F",
+    "prev_id": "884530348268704920",
+    "next_id": "15703190402809212067",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Gran Bazar",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF057.mp3",
+    "text": "Vive en paz aquí, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5720,7 +6281,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15703190402809212067",
-    "prev_id": "884530348268704920",
+    "prev_id": "884530348268704920F",
     "next_id": "7354201082468917851",
     "data": {
       "dialogue_type": "Voice",
@@ -5961,7 +6522,7 @@
     "flags": "",
     "id": "199861382699653860",
     "prev_id": "104211707826956760",
-    "next_id": "30292248491503214155",
+    "next_id": "199861382699653860F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 20,
@@ -5977,14 +6538,62 @@
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM010.mp3",
     "text": "Cuídate, viajero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199861382699653860F",
+    "prev_id": "199861382699653860",
+    "next_id": "30292248491503214155",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM010.mp3",
+    "text": "Cuídate, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "30292248491503214155",
-    "prev_id": "199861382699653860",
+    "prev_id": "199861382699653860F",
     "next_id": "239681420492001925",
     "data": {
       "dialogue_type": "Voice",
@@ -6885,6 +7494,53 @@
     "flags": "",
     "id": "32392179431870729696",
     "prev_id": "2156523765158936697",
+    "next_id": "32392179431870729696F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF079.mp3",
+    "text": "Sé rápido, y te serviré, sera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32392179431870729696F",
+    "prev_id": "32392179431870729696",
     "next_id": "988596213246617117",
     "data": {
       "dialogue_type": "Voice",
@@ -6912,6 +7568,17 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6920,7 +7587,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "988596213246617117",
-    "prev_id": "32392179431870729696",
+    "prev_id": "32392179431870729696F",
     "next_id": "2182618353565521157",
     "data": {
       "dialogue_type": "Voice",
@@ -6981,7 +7648,7 @@
     "flags": "",
     "id": "118373041764813330",
     "prev_id": "2182618353565521157",
-    "next_id": "70964660656414435",
+    "next_id": "118373041764813330F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 40,
@@ -7008,6 +7675,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "118373041764813330F",
+    "prev_id": "118373041764813330",
+    "next_id": "70964660656414435",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Gran Bazar",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM105.mp3",
+    "text": "Haz honor a nuestra ciudad, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7016,7 +7741,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "70964660656414435",
-    "prev_id": "118373041764813330",
+    "prev_id": "118373041764813330F",
     "next_id": "296863176667139269",
     "data": {
       "dialogue_type": "Voice",
@@ -7125,7 +7850,7 @@
     "flags": "",
     "id": "1328527269418019976",
     "prev_id": "9525233022451624161",
-    "next_id": "5897222412032120349",
+    "next_id": "1328527269418019976F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 40,
@@ -7152,6 +7877,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1328527269418019976F",
+    "prev_id": "1328527269418019976",
+    "next_id": "5897222412032120349",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Gran Bazar",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM109.mp3",
+    "text": "Vive en paz aquí, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7160,7 +7943,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5897222412032120349",
-    "prev_id": "1328527269418019976",
+    "prev_id": "1328527269418019976F",
     "next_id": "16108246581691411649",
     "data": {
       "dialogue_type": "Voice",
@@ -15343,7 +16126,7 @@
     "flags": "",
     "id": "8993130123272927893",
     "prev_id": "147814442133604586",
-    "next_id": "290429964282319605",
+    "next_id": "8993130123272927893F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15370,6 +16153,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Warlock"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8993130123272927893F",
+    "prev_id": "8993130123272927893",
+    "next_id": "290429964282319605",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 6
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Mages Guild",
+    "sound_path": "vo\\i\\f\\tHlo_IF058.mp3",
+    "text": "Veo que eres brujo del gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Warlock"
@@ -15378,7 +16219,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "290429964282319605",
-    "prev_id": "8993130123272927893",
+    "prev_id": "8993130123272927893F",
     "next_id": "1860113317476327488",
     "data": {
       "dialogue_type": "Voice",

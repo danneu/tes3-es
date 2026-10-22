@@ -5668,7 +5668,7 @@
     "flags": "",
     "id": "292021543148782094",
     "prev_id": "2474915009239248142",
-    "next_id": "290554002600331405",
+    "next_id": "292021543148782094F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 30,
@@ -5695,6 +5695,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "292021543148782094F",
+    "prev_id": "292021543148782094",
+    "next_id": "290554002600331405",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\a\\m\\Hlo_AM054.mp3",
+    "text": "No nos faltan colmillos, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=60"
@@ -5703,7 +5761,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "290554002600331405",
-    "prev_id": "292021543148782094",
+    "prev_id": "292021543148782094F",
     "next_id": "300597418300110767",
     "data": {
       "dialogue_type": "Voice",

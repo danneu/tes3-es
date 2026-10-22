@@ -412,7 +412,7 @@
     "flags": "",
     "id": "235771227094803517",
     "prev_id": "193547054475829552",
-    "next_id": "60402783913321633",
+    "next_id": "235771227094803517F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -428,14 +428,62 @@
     "player_faction": "",
     "sound_path": "Vo\\n\\m\\bHlo_NM067.mp3",
     "text": "Ten cuidado aquí, en tierra salvaje, amigo. Hay más que lobos y osos vagando por ahí.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235771227094803517F",
+    "prev_id": "235771227094803517",
+    "next_id": "60402783913321633",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_reinhardt",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\m\\bHlo_NM067.mp3",
+    "text": "Ten cuidado aquí, en tierra salvaje, amiga. Hay más que lobos y osos vagando por ahí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "60402783913321633",
-    "prev_id": "235771227094803517",
+    "prev_id": "235771227094803517F",
     "next_id": "24735214791899020629",
     "data": {
       "dialogue_type": "Voice",
@@ -816,7 +864,7 @@
     "flags": "",
     "id": "2677424690294586587",
     "prev_id": "6804143281430127152",
-    "next_id": "1763019496141908149",
+    "next_id": "2677424690294586587F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -832,14 +880,62 @@
     "player_faction": "",
     "sound_path": "vo\\n\\m\\bHlo_NM007.mp3",
     "text": "¡Ouaaaaah! Hola otra vez, mi amigo. Gracias a ti, puedo dormir de nuevo. Ouaaaaaah...",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";tired/sleeps all the time (inside Thirsk)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2677424690294586587F",
+    "prev_id": "2677424690294586587",
+    "next_id": "1763019496141908149",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "thormoor_thirsk",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM007.mp3",
+    "text": "¡Ouaaaaah! Hola otra vez, mi amiga. Gracias a ti, puedo dormir de nuevo. Ouaaaaaah...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";tired/sleeps all the time (inside Thirsk)"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1763019496141908149",
-    "prev_id": "2677424690294586587",
+    "prev_id": "2677424690294586587F",
     "next_id": "6787158202142225603",
     "data": {
       "dialogue_type": "Voice",
@@ -958,7 +1054,7 @@
     "flags": "",
     "id": "523114323269029757",
     "prev_id": "1982727632099012913",
-    "next_id": "20552277492062218275",
+    "next_id": "523114323269029757F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -985,6 +1081,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; (pre Udyrfrykte)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "523114323269029757F",
+    "prev_id": "523114323269029757",
+    "next_id": "20552277492062218275",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "brynjolfr",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM011.mp3",
+    "text": "¡Acércate, amiga! Hago la mejor armadura de todo Solstheim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; (pre Udyrfrykte)"
@@ -993,7 +1147,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20552277492062218275",
-    "prev_id": "523114323269029757",
+    "prev_id": "523114323269029757F",
     "next_id": "3183417241344419147",
     "data": {
       "dialogue_type": "Voice",
@@ -1138,7 +1292,7 @@
     "flags": "",
     "id": "1198359172836425410",
     "prev_id": "2807300764708564",
-    "next_id": "5936917927707931",
+    "next_id": "1198359172836425410F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1154,14 +1308,62 @@
     "player_faction": "",
     "sound_path": "vo\\n\\m\\bHlo_NM016.mp3",
     "text": "Este es el mejor salón del aguamiel que hay, amigo. No encontrarás otro mejor ni en la misma Shkyrim.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";drunk"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1198359172836425410F",
+    "prev_id": "1198359172836425410",
+    "next_id": "5936917927707931",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "andrelheim",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM016.mp3",
+    "text": "Este es el mejor salón del aguamiel que hay, amiga. No encontrarás otro mejor ni en la misma Shkyrim.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";drunk"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "5936917927707931",
-    "prev_id": "1198359172836425410",
+    "prev_id": "1198359172836425410F",
     "next_id": "30513231273074612964",
     "data": {
       "dialogue_type": "Voice",
@@ -1293,7 +1495,7 @@
     "flags": "",
     "id": "4117169342999321614",
     "prev_id": "18995306523063670",
-    "next_id": "24407293992122021839",
+    "next_id": "4117169342999321614F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1331,6 +1533,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; (post-Udyrfrykte attack)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4117169342999321614F",
+    "prev_id": "4117169342999321614",
+    "next_id": "24407293992122021839",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF006.mp3",
+    "text": "Ten cuidado cerca de Erich, amiga. Es un cerdo. Lástima que sea mi hermano de clan...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "erich the unworthy",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; (post-Udyrfrykte attack)"
@@ -1339,7 +1610,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24407293992122021839",
-    "prev_id": "4117169342999321614",
+    "prev_id": "4117169342999321614F",
     "next_id": "1907224351276532723",
     "data": {
       "dialogue_type": "Voice",
@@ -1495,7 +1766,7 @@
     "flags": "",
     "id": "718208892910616454",
     "prev_id": "7495242412720613344",
-    "next_id": "16518234015818361",
+    "next_id": "718208892910616454F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1522,6 +1793,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; (post-quest complete)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "718208892910616454F",
+    "prev_id": "718208892910616454",
+    "next_id": "16518234015818361",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "geilir the mumbling",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM018.mp3",
+    "text": "Oddfrid me dice cosas, amiga. Cosas secretas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SadSeer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; (post-quest complete)"
@@ -1530,7 +1859,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16518234015818361",
-    "prev_id": "718208892910616454",
+    "prev_id": "718208892910616454F",
     "next_id": "3685290651284420171",
     "data": {
       "dialogue_type": "Voice",
@@ -1747,7 +2076,7 @@
     "flags": "",
     "id": "1737630156257491541",
     "prev_id": "1327476691554731527",
-    "next_id": "3099267392146519194",
+    "next_id": "1737630156257491541F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1774,6 +2103,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1737630156257491541F",
+    "prev_id": "1737630156257491541",
+    "next_id": "3099267392146519194",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM025.mp3",
+    "text": "No eres bienvenida aquí mientras sigas el camino de la bestia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1782,7 +2169,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3099267392146519194",
-    "prev_id": "1737630156257491541",
+    "prev_id": "1737630156257491541F",
     "next_id": "5925285081832111156",
     "data": {
       "dialogue_type": "Voice",
@@ -1913,7 +2300,7 @@
     "flags": "",
     "id": "5732240791013118403",
     "prev_id": "1299214529132521205",
-    "next_id": "134942162393626352",
+    "next_id": "5732240791013118403F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1951,6 +2338,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5732240791013118403F",
+    "prev_id": "5732240791013118403",
+    "next_id": "134942162393626352",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM029.mp3",
+    "text": "¿Qué hay de Aesliip, amiga mía?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1959,8 +2415,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "134942162393626352",
-    "prev_id": "5732240791013118403",
-    "next_id": "1739631475957823339",
+    "prev_id": "5732240791013118403F",
+    "next_id": "134942162393626352F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1987,6 +2443,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134942162393626352F",
+    "prev_id": "134942162393626352",
+    "next_id": "1739631475957823339",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM030.mp3",
+    "text": "Ah... ya llegaste. Vivimos tiempos extraños, mi amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1995,8 +2509,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1739631475957823339",
-    "prev_id": "134942162393626352",
-    "next_id": "24245298792039923720",
+    "prev_id": "134942162393626352F",
+    "next_id": "1739631475957823339F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2023,6 +2537,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1739631475957823339F",
+    "prev_id": "1739631475957823339",
+    "next_id": "24245298792039923720",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM031.mp3",
+    "text": "Hola de nuevo, amiga. ¿Qué puedo hacer por ti?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2031,7 +2603,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24245298792039923720",
-    "prev_id": "1739631475957823339",
+    "prev_id": "1739631475957823339F",
     "next_id": "178891993033261868",
     "data": {
       "dialogue_type": "Voice",
@@ -2079,7 +2651,7 @@
     "flags": "",
     "id": "178891993033261868",
     "prev_id": "24245298792039923720",
-    "next_id": "2916517714270631329",
+    "next_id": "178891993033261868F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2106,6 +2678,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178891993033261868F",
+    "prev_id": "178891993033261868",
+    "next_id": "2916517714270631329",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM033.mp3",
+    "text": "Saludos, viajera. ¿Por qué has vuelto a nuestro poblado?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2114,7 +2744,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2916517714270631329",
-    "prev_id": "178891993033261868",
+    "prev_id": "178891993033261868F",
     "next_id": "83412066354614003",
     "data": {
       "dialogue_type": "Voice",
@@ -2233,7 +2863,7 @@
     "flags": "",
     "id": "817830275188118428",
     "prev_id": "16286247903273515195",
-    "next_id": "2084324280176055447",
+    "next_id": "817830275188118428F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2271,6 +2901,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "817830275188118428F",
+    "prev_id": "817830275188118428",
+    "next_id": "2084324280176055447",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM034.mp3",
+    "text": "Recibe mis saludos, viajera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2279,7 +2978,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2084324280176055447",
-    "prev_id": "817830275188118428",
+    "prev_id": "817830275188118428F",
     "next_id": "19096176362409917010",
     "data": {
       "dialogue_type": "Voice",
@@ -2970,7 +3669,7 @@
     "flags": "",
     "id": "2508451653046026720",
     "prev_id": "395533641107511079",
-    "next_id": "6304545325813013",
+    "next_id": "2508451653046026720F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2986,14 +3685,62 @@
     "player_faction": "",
     "sound_path": "vo\\n\\m\\bHlo_NM047.mp3",
     "text": "Has vuelto a nuestra aldea, forastero. ¿Qué asunto te trae por aquí?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2508451653046026720F",
+    "prev_id": "2508451653046026720",
+    "next_id": "6304545325813013",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM047.mp3",
+    "text": "Has vuelto a nuestra aldea, forastera. ¿Qué asunto te trae por aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "6304545325813013",
-    "prev_id": "2508451653046026720",
+    "prev_id": "2508451653046026720F",
     "next_id": "53696501651623088",
     "data": {
       "dialogue_type": "Voice",
@@ -3138,7 +3885,7 @@
     "flags": "",
     "id": "9468289082706916707",
     "prev_id": "1988531525327642472",
-    "next_id": "1664622050128032653",
+    "next_id": "9468289082706916707F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3176,6 +3923,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";patient [lago Fjalding later]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9468289082706916707F",
+    "prev_id": "9468289082706916707",
+    "next_id": "1664622050128032653",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM054.mp3",
+    "text": "Vuelve al anochecer, mi amiga. Celebraremos el Ristaag.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "rolftime",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";patient [lago Fjalding later]"
@@ -3184,7 +4000,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1664622050128032653",
-    "prev_id": "9468289082706916707",
+    "prev_id": "9468289082706916707F",
     "next_id": "5149413463721696",
     "data": {
       "dialogue_type": "Voice",
@@ -3269,7 +4085,7 @@
     "flags": "",
     "id": "4800225941948027787",
     "prev_id": "1864358711356726625",
-    "next_id": "1803920886702419691",
+    "next_id": "4800225941948027787F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3296,6 +4112,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";grateful, strong"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4800225941948027787F",
+    "prev_id": "4800225941948027787",
+    "next_id": "1803920886702419691",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "engar ice-mane",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM057.mp3",
+    "text": "Has limpiado mi nombre y me has devuelto el honor. ¿Qué puedo hacer por ti, mi amiga?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";grateful, strong"
@@ -3304,7 +4178,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1803920886702419691",
-    "prev_id": "4800225941948027787",
+    "prev_id": "4800225941948027787F",
     "next_id": "41322780289626877",
     "data": {
       "dialogue_type": "Voice",
@@ -3388,7 +4262,7 @@
     "flags": "",
     "id": "1090223112734429209",
     "prev_id": "41322780289626877",
-    "next_id": "1396897612855526899",
+    "next_id": "1090223112734429209F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3415,6 +4289,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1090223112734429209F",
+    "prev_id": "1090223112734429209",
+    "next_id": "1396897612855526899",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\bHlo_IM051.mp3",
+    "text": "Me alegra verte de nuevo, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3423,7 +4355,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1396897612855526899",
-    "prev_id": "1090223112734429209",
+    "prev_id": "1090223112734429209F",
     "next_id": "36506880309807004",
     "data": {
       "dialogue_type": "Voice",
@@ -3471,7 +4403,7 @@
     "flags": "",
     "id": "36506880309807004",
     "prev_id": "1396897612855526899",
-    "next_id": "60621522532615976",
+    "next_id": "36506880309807004F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3498,6 +4430,64 @@
           "type": "Integer",
           "data": 55
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "36506880309807004F",
+    "prev_id": "36506880309807004",
+    "next_id": "60621522532615976",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\bHlo_IM001.mp3",
+    "text": "Sé fuerte, mi amiga. Saldrás adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3506,7 +4496,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "60621522532615976",
-    "prev_id": "36506880309807004",
+    "prev_id": "36506880309807004F",
     "next_id": "23434244193158826517",
     "data": {
       "dialogue_type": "Voice",
@@ -3673,7 +4663,7 @@
     "flags": "",
     "id": "3099322991412830438",
     "prev_id": "1368105358624604",
-    "next_id": "21463325793924005",
+    "next_id": "3099322991412830438F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3689,14 +4679,62 @@
     "player_faction": "",
     "sound_path": "vo\\i\\f\\bHlo_IF005.mp3",
     "text": "Sé fuerte, mi amigo. Saldrás adelante.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3099322991412830438F",
+    "prev_id": "3099322991412830438",
+    "next_id": "21463325793924005",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bHlo_IF005.mp3",
+    "text": "Sé fuerte, mi amiga. Saldrás adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "21463325793924005",
-    "prev_id": "3099322991412830438",
+    "prev_id": "3099322991412830438F",
     "next_id": "2109239401427432644",
     "data": {
       "dialogue_type": "Voice",
@@ -4431,7 +5469,7 @@
     "flags": "",
     "id": "68079003628822376",
     "prev_id": "193419224975110833",
-    "next_id": "1985516507279882546",
+    "next_id": "68079003628822376F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4458,6 +5496,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68079003628822376F",
+    "prev_id": "68079003628822376",
+    "next_id": "1985516507279882546",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "hidar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF015.mp3",
+    "text": "¿Vienes por las armas de Stalhrim, amiga?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";friendly"
@@ -4466,7 +5562,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1985516507279882546",
-    "prev_id": "68079003628822376",
+    "prev_id": "68079003628822376F",
     "next_id": "2974614991009311728",
     "data": {
       "dialogue_type": "Voice",
@@ -4539,7 +5635,7 @@
     "flags": "",
     "id": "8881297679496870",
     "prev_id": "2974614991009311728",
-    "next_id": "25321185751739114679",
+    "next_id": "8881297679496870F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4566,6 +5662,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8881297679496870F",
+    "prev_id": "8881297679496870",
+    "next_id": "25321185751739114679",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "aenar",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM059.mp3",
+    "text": "¿Vienes por la armadura de Stalhrim, amiga?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";friendly"
@@ -4574,7 +5728,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25321185751739114679",
-    "prev_id": "8881297679496870",
+    "prev_id": "8881297679496870F",
     "next_id": "893332011791526352",
     "data": {
       "dialogue_type": "Voice",
@@ -4647,7 +5801,7 @@
     "flags": "",
     "id": "1448527773380118322",
     "prev_id": "893332011791526352",
-    "next_id": "5838125493191428372",
+    "next_id": "1448527773380118322F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4674,6 +5828,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";friendly"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1448527773380118322F",
+    "prev_id": "1448527773380118322",
+    "next_id": "5838125493191428372",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "graring",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM062.mp3",
+    "text": "¿Qué pasa, amiga?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_8",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";friendly"
@@ -4682,7 +5894,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5838125493191428372",
-    "prev_id": "1448527773380118322",
+    "prev_id": "1448527773380118322F",
     "next_id": "161978476173073903",
     "data": {
       "dialogue_type": "Voice",
