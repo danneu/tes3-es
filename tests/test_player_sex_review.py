@@ -1,5 +1,5 @@
-"""The player-sex verdict table (tools/checks/player_sex_review.py), the
-scan's use of it and the draft of its words (STATUS A380)."""
+"""The player-sex verdict table (tools/checks/player_sex_review.py) and the
+scan's use of it, its only source (STATUS A380, A389)."""
 from __future__ import annotations
 
 import contextlib
@@ -14,7 +14,6 @@ from unittest import mock
 
 from fixture_layers import Declared, build, write
 from tools import layout
-from tools.checks import player_sex
 from tools.checks import player_sex_review as review
 from tools.checks import player_sex_scan as scan
 
@@ -23,12 +22,19 @@ PLUGIN = 'P (es)'
 PC_SEX_FILTER: Record = {'index': 0, 'filter_type': 'Function', 'function': 'PcSex',
                          'comparison': 'Equal', 'id': '',
                          'value': {'type': 'Integer', 'data': 0}}
+FEMALE_FILTER: Record = {**PC_SEX_FILTER, 'value': {'type': 'Integer', 'data': 1}}
 
 
-def info(iid: str, text: str, filters: list[Record] | None = None) -> Record:
+def same_sex(value: int) -> Record:
+    return {'index': 0, 'filter_type': 'Function', 'function': 'SameSex',
+            'comparison': 'Equal', 'id': '', 'value': {'type': 'Integer', 'data': value}}
+
+
+def info(iid: str, text: str, filters: list[Record] | None = None,
+         speaker_sex: str = 'Any') -> Record:
     return {'type': 'DialogueInfo', 'flags': '', 'id': iid, 'prev_id': '', 'next_id': '',
             'data': {'dialogue_type': 'Greeting', 'disposition': 0, 'speaker_rank': -1,
-                     'speaker_sex': 'Any', 'player_rank': -1},
+                     'speaker_sex': speaker_sex, 'player_rank': -1},
             'speaker_id': '', 'speaker_race': '', 'speaker_class': '', 'speaker_faction': '',
             'speaker_cell': '', 'player_faction': '', 'sound_path': '', 'text': text,
             'filters': filters or [], 'script_text': ''}
@@ -89,47 +95,64 @@ class ScanTest(unittest.TestCase):
             {'type': 'Dialogue', 'id': 'Greeting 1', 'dialogue_type': 'Greeting'},
             info('1', 'Hola.'),                       # twin row: a candidate
             info('2', 'Hola.', [PC_SEX_FILTER]),      # twin row, split: done
-            info('3', 'Adiós.'),                      # twin row and keep row: kept
+            info('3', 'Adiós.'),                      # twin row, text changed
             info('4', 'Buenas.'),                     # none row, current
             info('5', 'Buenas.'),                     # none row, text changed
             info('6', 'Buenas.'),                     # no row
             info('7', 'Hola.'),                       # reused id, row on Greeting 2
+            info('8', 'Hola, amigo.', [same_sex(1)], 'Male'),   # male player only
+            info('9', 'Hola, amigo.', [same_sex(0)], 'Male'),   # female only, twin row
+            info('10', 'Hola, amigo.'),               # English half of a vanilla pair
         ], ensure_ascii=False))
         write(folder / '0002_Greeting_2.json', json.dumps([
             {'type': 'Dialogue', 'id': 'Greeting 2', 'dialogue_type': 'Greeting'},
             info('7', 'Hola.'),
         ], ensure_ascii=False))
-        write(tree.english('P.esm'), '[]')
+        write(tree.english('P.esm'), json.dumps([
+            {'type': 'Dialogue', 'id': 'Greeting 1', 'dialogue_type': 'Greeting'},
+            info('lass', 'Hello, lass.', [FEMALE_FILTER]),
+            info('10', 'Hello, friend.'),
+        ]))
         write(tree.aligned('core'), 'type\tid\tfield\ttopic\ten\tmatch\n')
         write(tree.place('core', 'links'), '')
-        write(tree.place('core', 'player-sex-keep'), '# id\tnote\n3\tFalse hit.\n')
         review.write(str(tree.place('core', 'player-sex-reviewed')), [
             row('1', 'Greeting 1', review.TWIN, 'Hola.'),
             row('2', 'Greeting 1', review.TWIN, 'Hola.'),
-            row('3', 'Greeting 1', review.TWIN, 'Adiós.'),
+            row('3', 'Greeting 1', review.TWIN, 'Adiós, amigo.'),
             row('4', 'Greeting 1', review.NONE, 'Buenas.'),
             row('5', 'Greeting 1', review.NONE, 'Buenas tardes.'),
             row('7', 'Greeting 2', review.TWIN, 'Hola.'),
+            row('9', 'Greeting 1', review.TWIN, 'Hola, amigo.'),
             row('99', 'Greeting 1', review.NONE, 'Nada.'),
         ])
         self.found = scan.scan('core', set())
 
-    def test_an_unsplit_twin_row_is_a_candidate_with_the_audit_rule(self) -> None:
-        got = {(c.male_id, c.topic): c.hits for c in self.found.candidates}
-        self.assertEqual(got, {('1', 'Greeting 1'): ['audit:amigo [address]'],
-                               ('7', 'Greeting 2'): ['audit:amigo [address]']})
+    def test_only_a_current_twin_row_on_an_unsplit_line_is_a_candidate(self) -> None:
+        got = {(c.male_id, c.topic): c.verdict.words for c in self.found.candidates}
+        self.assertEqual(got, {('1', 'Greeting 1'): 'amigo', ('7', 'Greeting 2'): 'amigo'})
+        self.assertEqual(self.found.female_only, [f'{PLUGIN} 9'])
 
-    def test_a_split_or_kept_twin_row_is_no_candidate_and_not_stale(self) -> None:
-        self.assertEqual(self.found.skipped['already tests PcSex'], 1)
-        self.assertEqual(self.found.skipped[scan.KEPT], 1)
-        self.assertEqual(self.found.stale, [])
+    def test_every_spoken_line_falls_in_exactly_one_class(self) -> None:
+        # The invariant of STATUS A389: split, a vanilla pair half, fixed to
+        # one player sex by SameSex, a current verdict, or unreviewed; no
+        # other way past the verdicts.
+        self.assertEqual(self.found.classes, Counter({
+            scan.SPLIT: 1, scan.MALE_ONLY: 1, scan.VANILLA_PAIR: 1, scan.CANDIDATE: 2,
+            scan.FEMALE_ONLY: 1, scan.NONE: 1, scan.UNREVIEWED: 4}))
+        self.assertEqual(sum(self.found.classes.values()), 11)  # every line of both files
+        self.assertLessEqual(set(self.found.classes), set(scan.CLASSES))
+        self.assertEqual(self.found.classes[scan.CANDIDATE], len(self.found.candidates))
+        self.assertEqual(self.found.classes[scan.UNREVIEWED], len(self.found.unreviewed))
+
+    def test_a_split_twin_row_is_no_candidate_and_not_stale(self) -> None:
         self.assertEqual([r.id for r in self.found.stale_reviewed], ['99'])
 
     def test_a_line_with_no_current_verdict_is_unreviewed(self) -> None:
         got = sorted((u.rec['id'], u.topic) for u in self.found.unreviewed)
-        self.assertEqual(got, [('5', 'Greeting 1'), ('6', 'Greeting 1'),
+        self.assertEqual(got, [('3', 'Greeting 1'), ('5', 'Greeting 1'), ('6', 'Greeting 1'),
                                ('7', 'Greeting 1')])
         notes = {u.rec['id']: u.notes for u in self.found.unreviewed}
+        self.assertEqual(notes['3'], ['its twin verdict was for another text'])
         self.assertEqual(notes['5'], ['its none verdict was for another text'])
 
     def test_the_sweep_item_carries_the_audit_fields_and_hash(self) -> None:
@@ -153,11 +176,11 @@ class MainTest(unittest.TestCase):
 
     def test_the_unreviewed_count_prints_and_a_stale_row_fails(self) -> None:
         line = scan.Unreviewed(PLUGIN, 'Hello', 'Voice', info('6', 'Buenas.'), '', [], [])
-        code, out = self.run_main(scan.Scan([], Counter(), [], [], [], [line], []))
+        code, out = self.run_main(scan.Scan([], Counter(), unreviewed=[line]))
         self.assertEqual(code, 0)
         self.assertIn('player-sex-scan: 1 unreviewed lines (Voice 1)', out)
         stale = row('99', 'Greeting 1', review.NONE, line=7)
-        code, out = self.run_main(scan.Scan([], Counter(), [], [], [], [], [stale]))
+        code, out = self.run_main(scan.Scan([], Counter(), stale_reviewed=[stale]))
         self.assertEqual(code, 1)
         self.assertIn('player-sex-scan: stale player-sex-reviewed:7', out)
 
@@ -300,7 +323,6 @@ class NoneMainTest(unittest.TestCase):
             info('1', 'Hola.'),
             info('7', 'Buenas.'),                     # reused id, row on Greeting 2
             info('8', 'Hola.', [PC_SEX_FILTER]),      # split: needs no row
-            info('9', 'Bienvenido, amigo.'),          # the scan's rules flag it
         ], ensure_ascii=False))
         write(folder / '0002_Greeting_2.json', json.dumps([
             {'type': 'Dialogue', 'id': 'Greeting 2', 'dialogue_type': 'Greeting'},
@@ -312,16 +334,19 @@ class NoneMainTest(unittest.TestCase):
         self.table = tree.place('core', 'player-sex-reviewed')
         review.write(str(self.table), [row('7', 'Greeting 2', review.NONE, 'Hola.')])
 
-    def run_main(self, *ids: str) -> tuple[int, str, str]:
+    def run_main(self, *ids: str, extra: tuple[str, ...] = ('none', '--note', 'neutral')
+                 ) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = review.main(['none', '--ids', *ids, '--source', 'editor',
-                                '--note', 'neutral', '--layer', 'core'])
+            code = review.main([extra[0], '--ids', *ids, '--source', 'editor',
+                                *extra[1:], '--layer', 'core'])
         return code, out.getvalue(), err.getvalue()
 
     def rows(self) -> list[tuple[str, str, str, str]]:
         return sorted((r.id, r.topic, r.hash, r.source)
                       for r in review.read(str(self.table)).rows)
+
+    TWIN = ('twin', '--words', 'amigo', '--shape', 'Address noun', '--note', 'Said to her.')
 
     def test_none_rows_take_the_line_as_it_stands_and_the_rest_stay(self) -> None:
         code, out, err = self.run_main('1F', 'P (es)|7|greeting 1')
@@ -348,43 +373,42 @@ class NoneMainTest(unittest.TestCase):
                 self.assertIn(message, err)
                 self.assertEqual(self.table.read_text(encoding='utf-8'), before)
 
-    def test_a_line_the_rules_flag_is_warned_about(self) -> None:
-        code, out, _ = self.run_main('9')
-        self.assertEqual(code, 0)
-        self.assertIn('warning: 9: the scan\'s rules flag it', out)
+    def test_twin_rows_take_the_line_as_it_stands_with_the_verdict(self) -> None:
+        # STATUS A388: twin rows were typed or sliced by hand.
+        code, out, err = self.run_main('1', '7@Greeting 1', extra=self.TWIN)
+        self.assertEqual(code, 0, err)
+        got = {(r.id, r.topic): (r.verdict, r.hash, r.words, r.shape, r.note, r.source)
+               for r in review.read(str(self.table)).rows}
+        self.assertEqual(got[('1', 'Greeting 1')],
+                         ('twin', review.review_hash('Hola.', []), 'amigo', 'address',
+                          'Said to her.', 'editor'))
+        self.assertEqual(got[('7', 'Greeting 1')][0], 'twin')
+        self.assertEqual(got[('7', 'Greeting 2')][0], 'none')
+        self.assertIn('player-sex-review: 2 lines: 2 twin, 0 none', out)
+
+    def test_a_twin_ruling_needs_its_words_and_refuses_a_bad_line(self) -> None:
+        before = self.table.read_text(encoding='utf-8')
+        code, _, err = self.run_main('1', extra=('twin', '--words', ' ', '--shape', 'address',
+                                                 '--note', 'x'))
+        self.assertEqual((code, 'no words' in err), (1, True))
+        code, _, err = self.run_main('8', extra=self.TWIN)
+        self.assertEqual((code, 'split by player sex' in err), (1, True))
+        self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+
+    def test_an_abbreviated_option_is_refused(self) -> None:
+        # STATUS A388: `--ids` read as a prefix crashed a tool.
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            review.main(['none', '--id', '1', '--source', 'x', '--note', 'y'])
 
 
-class AuditDraftTest(unittest.TestCase):
-    def test_a_piece_is_made_feminine_word_by_word(self) -> None:
-        cases = {'el adalid del que habla': 'la adalid de la que habla',
-                 'Otro pobre viajero desafortunado': 'Otra pobre viajera desafortunada',
-                 'medio muerto': 'medio muerta', 'el guardia rojo': 'la guardia roja',
-                 'nuevo maestro del Gremio': 'nueva maestra del Gremio',
-                 'el Necio': 'la Necia', 'un Redoran': 'una Redoran'}
-        for male, female in cases.items():
-            with self.subTest(male=male):
-                self.assertEqual(player_sex.audit_feminine(male), female)
+class PiecesTest(unittest.TestCase):
+    def test_pieces_split_at_commas_and_drop_asides(self) -> None:
+        self.assertEqual(review.pieces('el orco (x2); Bienvenido, amigo (address)'),
+                         ['el orco', 'Bienvenido', 'amigo'])
 
-    def test_the_race_noun_before_a_verb_is_drafted(self) -> None:
-        # The words table leaves an address noun before another word.
-        text = '¿Sabe el nórdico hablar?'
-        self.assertEqual(player_sex.audit_draft(text, text, 'el nórdico'),
-                         ('¿Sabe la nórdica hablar?', ['audit:el nórdico>la nórdica']))
-
-    def test_a_piece_found_another_number_of_times_is_left(self) -> None:
-        text = 'El orco y el orco.'
-        self.assertEqual(player_sex.audit_draft(text, text, 'el orco'),
-                         (text, ['left:audit:el orco']))
-        self.assertEqual(player_sex.audit_draft(text, text, 'el orco (x2)')[0],
-                         'La orca y la orca.')
-
-    def test_a_piece_the_table_changed_or_missing_or_unchanging(self) -> None:
-        self.assertEqual(player_sex.audit_draft('Hola, amigo.', 'Hola, amiga.', 'amigo'),
-                         ('Hola, amiga.', []))
-        self.assertEqual(player_sex.audit_draft('Hola.', 'Hola.', 'amigo')[1],
-                         ['left:audit:amigo'])
-        self.assertEqual(player_sex.audit_draft('Eres un héroe.', 'Eres un héroe.',
-                                                'héroe')[1], ['left:audit:héroe'])
+    def test_names_any_folds_case(self) -> None:
+        self.assertTrue(review.names_any('soy digno', ['Sí, Soy digno.']))
+        self.assertFalse(review.names_any('amigo', ['Sí.']))
 
 
 if __name__ == '__main__':

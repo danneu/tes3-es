@@ -4473,3 +4473,54 @@ lines to judge, which got none rows (STATUS A386). Over the English
 masters, `sex_paired` gives the same pair halves in file order and in
 the engine's merged order (`tools/checks/check_esm_reverts.py#merged_topics`).
 The scan's time did not change.
+
+## 428. The player-sex scan reads only the verdict table (2026-10-22)
+
+Supersedes 420, 422 and 423; amends 389, 392, 394, 396, 403, 409, 414,
+416, 419, 424 and 426.
+
+Context: the verdict table now covers every spoken line of a split kind
+(STATUS A380-A388). The scan's regex rules found nothing the table
+lacked. They also kept their own ways past the table: a rank-name skip,
+a keep list of false hits, and a draft whose word swaps writers had to
+undo. The owner wanted them retired.
+
+Decision:
+
+1. `tools/checks/player_sex_scan.py#classify` puts each spoken line in
+   one class: split, male only by `SameSex`, English half of a vanilla
+   pair, current twin verdict, current none verdict, or unreviewed. Only
+   a current twin verdict on an unsplit line is a candidate. A stale row
+   of either verdict is unreviewed. A unit test holds the partition.
+2. The scan's regex rules, the rank-name skip, the lost-links column,
+   `player_sex draft`, `player-sex-words.tsv` and `player-sex-keep.tsv`
+   are gone. The keep list's rulings were already none rows.
+3. A female twin fails the scan when its Choice labels equal its male
+   line's and the male line's twin verdict is about them
+   (`tools/checks/player_sex_scan.py#twin_labels_unchanged`).
+4. The scan's list and report carry the verdict's words, shape and why,
+   so each batch item's flags show the reader's finding.
+5. `split` starts a twin as its male line's text when the text column is
+   empty, so writers start from the male line.
+6. `python3 -m tools.checks.player_sex_review twin` writes twin rows from
+   the line as it stands, as `none` does.
+7. Parsers whose options share a prefix refuse abbreviations (A388:
+   `--ids` was read as `--ids-file`).
+8. `tools/checks/doc_paths.py#once_tracked` lets a live log entry cite a
+   file git once tracked. Append-only entries cite the tree of their
+   day, and would otherwise block any deletion. Other docs still fail on
+   a deleted path.
+
+Rejected: keeping the regex rules as a guard, since they found no line
+the sweeps missed after A382 and their exceptions were a second,
+hand-kept verdict list. Computing lost links from the verdict's words,
+since knowing whether a link survives needs the feminine form, which is
+the draft again; each item's links and the batch-apply and linkmap gates
+catch a lost link. Letting DIGEST cite a deleted file, since DIGEST
+states the live rules.
+
+Consequences: a twin split before A380 whose male line has no verdict
+row gets no Choice-label check; the old rule flagged none of them. Any
+edit to an unsplit spoken line's Spanish leaves it unreviewed until a
+verdict covers it, so every pass that edits dialogue must judge its
+lines.

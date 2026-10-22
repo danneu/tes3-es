@@ -20,7 +20,11 @@ so does an OpenMW source path, which names no top-level entry here.
 
 A claimed path passes when git tracks it as a file or a folder. A `<name>`
 placeholder or a `*` matches any one segment. A `#anchor`, `:line` suffix
-or trailing punctuation is not part of the path.
+or trailing punctuation is not part of the path. In a live entry of an
+append-only log, a path no longer tracked also passes when a commit of the
+history once touched it (`once_tracked`): the entry cites the tree of its
+day, and a later commit may delete the file (STATUS A389 deleted two
+tables that TOOLING entries name). Everywhere else a deleted path fails.
 
 Prints `doc-paths: <file>:<line> <path>` per problem, then
 `doc-paths: N problems`; exits 1 when N > 0.
@@ -28,7 +32,9 @@ Prints `doc-paths: <file>:<line> <path>` per problem, then
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 import fnmatch
+import os
 from pathlib import PurePosixPath
 import posixpath
 import re
@@ -62,6 +68,17 @@ def tracked(root: str) -> list[str]:
     out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root,
                          capture_output=True, check=True).stdout.decode()
     return [p for p in out.split('\0') if p]
+
+
+def once_tracked(root: str, paths: list[str]) -> set[str]:
+    """The `paths` some commit of the history touched, by one `git log`
+    limited to them (literal pathspecs)."""
+    if not paths:
+        return set()
+    out = subprocess.run(['git', '-c', 'core.quotepath=false', 'log', '--format=', '--name-only',
+                          '--', *paths], cwd=root, capture_output=True, check=True,
+                         env=dict(os.environ, GIT_LITERAL_PATHSPECS='1')).stdout.decode()
+    return {line for line in out.splitlines() if line}
 
 
 class Index:
@@ -145,10 +162,14 @@ def claims(line: str, doc: str, index: Index) -> list[tuple[str, str]]:
     return found
 
 
-def check(layout: Tree, index: Index) -> list[str]:
+def check(layout: Tree, index: Index,
+          history: Callable[[list[str]], set[str]] | None = None) -> list[str]:
+    """The problem lines. `history` gives the paths a commit once touched
+    (default `once_tracked` on the checkout); it is asked once, and only for
+    the misses of the logs' live entries."""
     root = layout.root
     logs = {str(layout.doc(name).relative_to(root)) for name in LOGS}
-    problems: list[str] = []
+    misses: list[tuple[str, bool, str]] = []  # (problem, in a log entry, path)
     for doc in live_docs(layout, index):
         entry = 0
         for number, line in enumerate((root / doc).read_text(encoding='utf-8').splitlines(), 1):
@@ -160,8 +181,14 @@ def check(layout: Tree, index: Index) -> list[str]:
                     continue
             for raw, path in claims(line, doc, index):
                 if not index.has(PLACEHOLDER.sub('*', path)):
-                    problems.append(f'doc-paths: {doc}:{number} {raw}')
-    return problems
+                    misses.append((f'doc-paths: {doc}:{number} {raw}', doc in logs, path))
+    logged = sorted({path for _, in_log, path in misses
+                     if in_log and not PLACEHOLDER.search(path) and '*' not in path})
+    if history is None:
+        def history(paths: list[str]) -> set[str]:
+            return once_tracked(str(root), paths)
+    once = history(logged) if logged else set()
+    return [problem for problem, in_log, path in misses if not (in_log and path in once)]
 
 
 def main(argv: list[str] | None = None) -> int:

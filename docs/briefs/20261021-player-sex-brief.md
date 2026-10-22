@@ -18,10 +18,10 @@ with a rank name kept masculine.
 
 Each item is one field of a female twin: its `text`, or its `script_text`
 when a Choice label genders the player. The id ends in "F". Before the run
-the orchestrator made each twin from its male line and filled its text
-with a mechanical draft (`player-sex-words.tsv`). So `es` is that draft,
-not reviewed Spanish: it may miss words, and it may feminize a word that
-is not about the player.
+the orchestrator made each twin from its male line, so `es` is the male
+line's text (or result script) as it stands: you write every change. A
+line whose male text put an article or adjective on `%PCRace` holds a
+provisional reword instead (see "What not to touch"); review it.
 
 Beside the usual fields (`en`, `es`, `flags`, `protect`, `twins`, `meta`,
 `context`, `links`), every item carries `pair`:
@@ -31,10 +31,14 @@ Beside the usual fields (`en`, `es`, `flags`, `protect`, `twins`, `meta`,
 `other_es` is the male line as it stands. It is your reference and it is
 read-only: the male line is never in a batch, and no item may change it.
 
-- `flags` are the scan's hits on the male line ("player-sex:voc:forastero",
-  "player-sex:cop2:estás herido"). They are hints. The scan misses about
-  one line in ten, so every word in the line that genders the player is in
-  scope, flagged or not.
+- `flags` carry the line's verdict from `player-sex-reviewed.tsv`, the
+  reader's finding that the line genders the player:
+  "player-sex:verdict:<words> [<shape>] why: <reason>", for example
+  "player-sex:verdict:Bienvenido, forastero [address] why: Hello said to
+  the player.". The words are the pieces that change, separated by commas
+  or semicolons, "(x2)" for a piece said twice. They are a start, not a
+  limit: every word in the line that genders the player is in scope, named
+  or not, and a named word that turns out not to be the player stays.
 - `twins` lists the other lines with the very same English. The male half
   appears there; it is not a twin to unify with. Other female twins with
   the same English (their ids end in "F") should read the same as yours
@@ -274,10 +278,10 @@ links and teaches "forastero" exactly as the male line does (DECISIONS
 - An accident lost to the feminine needs nothing: no marker.
 - Every shown form needs a row in `layers/core/tables/phrase-forms.tsv`
   (phrase, topic, note), or the dry-run fails with "unreachable ... an
-  explicit link names it only through phrase-forms.tsv". The orchestrator
-  adds the rows before the run, so you should rarely need one. If you need
-  a form that has no row (a phrase nobody foresaw), first check that no
-  other writer added it meanwhile (`rg -n '^<form>\t'
+  explicit link names it only through phrase-forms.tsv". Many forms have a
+  row from earlier runs; the orchestrator seeds none for this run. If you
+  need a form that has no row, first check that no other writer added it
+  meanwhile (`rg -n '^<form>\t'
   layers/core/tables/phrase-forms.tsv`); a phrase twice in the table
   breaks every dry-run. Only if nothing matches, append exactly one row
   with a single shell append (`printf '%s\t%s\t%s\n' '<form>' '<topic id>'
@@ -357,34 +361,40 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
 
 1. `just align`, then the candidates of the run's topics:
    `python3 -m tools.checks.player_sex_scan --topics "<topic>,<topic>" --out tmp/core/ps/<run>.tsv --report tmp/core/ps/<run>.report.tsv`.
+   A candidate is an unsplit line with a current twin verdict in
+   `layers/core/tables/player-sex-reviewed.tsv`; nothing else makes one.
    The script's docstring (`tools/checks/player_sex_scan.py`) defines
-   every column. Running it without `--topics` lists every line still to
+   every column; `words`, `shape`, `why` and `source` are the verdict, and
+   the report's `match` carries words, shape and why into each item's
+   `flags`. Running it without `--topics` lists every line still to
    split, with the counts.
 2. Screen the list, and delete from both files the rows that stay out of
    this run: `filters` 6 (no slot for PcSex; reword the line neutrally
    by hand instead, DECISIONS 390(4)), a `protected` line (see step 3),
-   and plain false hits. A `speaker_sex` "pair" row (a DECISIONS 274
-   copy, which aligned.tsv matches as `sex-copy`, or its sibling) is
-   split like any other line, into the chain of four (DECISIONS 390(3)):
-   split both halves of the pair in the same run, and draft the female
-   speaker's twin from her own line, so it keeps what she says of
-   herself ("Soy plebeya"). Give a
-   false hit a row in `layers/core/keep/player-sex-keep.tsv` (id, note
-   with the reason and the STATUS row), so the next scan leaves it out;
-   do the same for each pair step 9 undoes as "unsplit:" whose line the
-   scan's rules flag (step 9 gives the others a none row). A row whose line
-   the scan no longer flags fails the scan as stale. The scan's summary
-   lists the lines a `SameSex` filter already gives to a female player
-   only; those are fixed in place, not split.
-3. Make the twins with the draft:
-   `python3 -m tools.checks.player_sex draft tmp/core/ps/<run>.tsv tmp/core/ps/<run>.draft.tsv`,
-   then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
-   Before the split, trim the draft: turn a marker into plain words where the
-   line has no `link` row for its topic, and revert a swap that is not the
-   player that the draft did not already leave alone (it skips a word
-   after "tu" or "su", after the speaker's "estoy" or "soy", before a
-   name, and "señor" before another word, and makes a determiner right
-   before a swapped word agree). `split` records the new hash of an
+   and a verdict you find wrong. A wrong verdict is not left in the
+   table: `python3 -m tools.checks.player_sex_review none --ids
+   '<id>@<topic>' --source editor --note "<why>"` replaces it with a none
+   row from the line as it stands, and the line is no longer a candidate.
+   To add a twin verdict the sweeps missed, run `python3 -m
+   tools.checks.player_sex_review twin --ids '<id>@<topic>' --words
+   "<words>" --shape "<shape>" --source editor --note "<why>"` and scan
+   again; never type or slice a row by hand. A `speaker_sex` "pair" row
+   (a DECISIONS 274 copy, which aligned.tsv matches as `sex-copy`, or its
+   sibling) is split like any other line, into the chain of four
+   (DECISIONS 390(3)): split both halves of the pair in the same run, and
+   the female speaker's twin starts from her own line, so it keeps what
+   she says of herself ("Soy plebeya"). The scan's summary lists the lines
+   with a twin verdict that a `SameSex` filter already gives to a female
+   player only; those are fixed in place, not split.
+3. Make the twins: `cut -f1-3 tmp/core/ps/<run>.tsv > tmp/core/ps/<run>.split.tsv`,
+   then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.split.tsv`.
+   A row with no text column starts the twin as its male line's text,
+   which the writers then change; the item's `flags` tell them what the
+   verdict found. `split` refuses a twin text that puts an article or
+   adjective on `%PCRace`, so a male line that does needs its row's
+   fourth column, `text`, filled with a provisional reword (398(1); the
+   text escaped as aligned.tsv escapes it), which the writer reviews.
+   `split` records the new hash of an
    accepted pair whose male line it moves after a new twin, and refuses a
    male line whose follower the file holds before it ("sits before it in
    the file"); hold such a line out. If esm-reverts still reports
@@ -398,20 +408,15 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    one-row TSV and `--allow-protected <id>`, and `sync` it in the prep:
    `batch-extract` skips a listed line, so no writer sees it, and
    `batch-apply` refuses it without the same `--allow-protected <id>`. A
-   twin whose Choice label changes takes its whole result script in the
-   TSV's eighth column, `script` (after `draft`'s male_text and rules);
-   `split` refuses a script that differs beyond its shown literals. A
-   draft that leaves an article or adjective on `%PCRace` is marked
-   "race:" in the rules column, and `split` refuses it; give it a
-   provisional reword (398(1)) before the split, and the writer reviews
-   it.
-4. Seed `layers/core/tables/phrase-forms.tsv` with a row for each
-   `unmapped` form `python3 -m tools.links.phrase_forms check` lists: the
-   forms the draft wrote. A dry-run refuses every twin item of a line
-   whose marker has no row, so these rows must exist before the writers
-   start. Seed no other form: a writer appends any form the draft did not
-   write (DECISIONS 390(2)), and the gate fails an unused row, so a
-   pre-seeded form only leaves a row to prune.
+   twin whose Choice label changes at the split takes its whole result
+   script in the TSV's eighth column, `script` (columns 6 and 7 are
+   ignored); `split` refuses a script that differs beyond its shown
+   literals. Otherwise the writer changes the label in its `script_text`
+   item.
+4. Seed no phrase-forms rows: the twins hold no marker yet, and a writer
+   appends the form a marker needs (see "Explicit links"; DECISIONS
+   390(2)). The gate fails an unused row, so a pre-seeded form only leaves
+   a row to prune.
 5. `just align` again (the twins take their male lines' English), then
    `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core`.
    Cut the chunks by hand rather than with `--chunk 40`, which cuts through
@@ -452,10 +457,9 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    as unreviewed: `python3 -m tools.checks.player_sex_review none
    --ids-file tmp/runs/ps-<run>.unsplit.txt --source editor --note "<why>"`
    writes a none row per line from the line as it stands (a twin id names
-   its restored male line; never type a row by hand). It warns about a
-   line the scan's rules still flag: a none row leaves that one a
-   candidate, so give it a `player-sex-keep` row as well (step 2). The command ends by printing the lines still
-   unreviewed; there must be none.
+   its restored male line; never type a row by hand), and replaces the
+   line's twin verdict, so it is no longer a candidate. The command ends
+   by printing the lines still unreviewed; there must be none.
    Then accept the rest: `python3 -m tools.checks.player_sex sync
    --ids-file <the run's male ids, minus the undone ones>`; an id that
    names no row is refused, and so is a bare id two rows name, so the

@@ -24,6 +24,9 @@ class DocPathsTest(unittest.TestCase):
                                  self.rel(self.tree.place('core', 'links'))]
         for name in list(self.files):
             write(self.root / name, '')
+        # The paths the fixture's history once tracked (`once_tracked`).
+        self.history: set[str] = set()
+        self.asked: list[list[str]] = []
 
     def rel(self, path: Path) -> str:
         return path.relative_to(self.root).as_posix()
@@ -34,7 +37,10 @@ class DocPathsTest(unittest.TestCase):
         self.files.append(name)
 
     def problems(self) -> list[str]:
-        return doc_paths.check(self.tree, doc_paths.Index(self.files))
+        def history(paths: list[str]) -> set[str]:
+            self.asked.append(paths)
+            return self.history & set(paths)
+        return doc_paths.check(self.tree, doc_paths.Index(self.files), history)
 
     def test_a_live_doc_citing_an_untracked_file_fails(self) -> None:
         self.doc('README.md', 'See `tools/tool.py` and `tools/gone.py`.\n')
@@ -78,6 +84,23 @@ class DocPathsTest(unittest.TestCase):
                  f'## {cutover + 1}. Later\n\nNow `scripts/old.py`.\n')
         log = self.rel(self.tree.doc('tooling'))
         self.assertEqual(self.problems(), [f'doc-paths: {log}:9 scripts/old.py'])
+
+    def test_a_log_entry_may_cite_a_file_the_history_once_tracked(self) -> None:
+        # STATUS A389 deleted two tables that live TOOLING entries name.
+        self.history = {'tools/deleted.tsv'}
+        cutover = doc_paths.CUTOVER
+        self.doc(self.tree.doc('tooling'), f'# Tooling\n\n## {cutover + 1}. Later\n\n'
+                                           'Reads `tools/deleted.tsv` and `tools/never.tsv`.\n')
+        self.doc('README.md', 'Reads `tools/deleted.tsv`.\n')
+        log = self.rel(self.tree.doc('tooling'))
+        self.assertEqual(self.problems(), ['doc-paths: README.md:1 tools/deleted.tsv',
+                                           f'doc-paths: {log}:5 tools/never.tsv'])
+        self.assertEqual(self.asked, [['tools/deleted.tsv', 'tools/never.tsv']])
+
+    def test_the_history_is_not_asked_without_a_log_miss(self) -> None:
+        self.doc('README.md', 'See `tools/gone.py`.\n')
+        self.problems()
+        self.assertEqual(self.asked, [])
 
     def test_frozen_folders_are_not_read(self) -> None:
         self.doc(self.tree.doc('evidence') / '12' / 'notes.md', 'scratch/x.md\n')

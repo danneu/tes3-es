@@ -14,23 +14,26 @@ whether it genders the player and so needs a female twin:
              its result script's Choice labels
     verdict  twin (it genders the player; split it) or none (it does not)
     source   who judged it: audit, critic, grep (the A380 sweep and its
-             checks), scan (a line the scan's rules flagged, read by a run),
-             keep (a player-sex-keep ruling), editor (a ruling), or the
-             name a later sweep gives `import`
-    words    twin rows: the words that change for a female player
+             checks), scan (a line the retired regex rules flagged, read by
+             a run), keep (a ruling of the retired player-sex-keep list),
+             editor (a ruling), or the name a later sweep gives `import`
+    words    twin rows: the words that change for a female player, pieces
+             separated by commas or semicolons; "(xN)" after a piece and
+             any other parenthesis are asides (`pieces`)
     shape    twin rows: what kind of reference it is ("address noun",
              "third person", "copula+adj")
     note     why; required on a twin row
 
-`tools/checks/player_sex_scan.py` reads it. A twin row whose line is still
-unsplit is a candidate with the rule `audit`, whatever its hash: a writer
-reads the whole line when it splits it. A line with no row, or whose row's
-hash no longer matches, is unreviewed (unless the scan already lists it,
-it is split or kept): the next sweep reads it, and `--unreviewed-out`
-writes those lines in the sweep's input format (`sweep_item`). A row that
-names no live line of the layer is stale and fails the scan; a row whose
-line has been split stays, harmless. A line already split needs no row:
-the pair table's male hash already guards it.
+`tools/checks/player_sex_scan.py` reads it, and it is the scan's only
+source: a current twin row on an unsplit line is a candidate, and a line
+with no row, or whose row's hash no longer matches (a twin row's too), is
+unreviewed unless it is split, given to a male player by `SameSex` or the
+English half of a vanilla pair (`player_sex_scan.classify`): the next
+sweep reads it, and `--unreviewed-out` writes those lines in the sweep's
+input format (`sweep_item`). A row that names no live line of the layer is
+stale and fails the scan; a row whose line has been split stays, harmless.
+A line already split needs no row: the pair table's male hash already
+guards it.
 
 `import` records a sweep's verdicts: every line of its slices (the
 `--unreviewed-out` format, hash included) becomes a row, `twin` if the
@@ -40,20 +43,25 @@ already had:
     python3 -m tools.checks.player_sex_review import --slices '<glob>' \
         --twins <twins.json> --source <name> [--note <text>] [--layer <id>]
 
-`none` records a one-off ruling, a none row per line named, with plugin,
-id, topic, type and hash taken from the line as it stands (`locate`,
-`none_items`), so nobody types a row by hand (STATUS A385: four hand-typed
-rows of A382 named the wrong topic of a reused id):
+`none` and `twin` record a one-off ruling, a row per line named, with
+plugin, id, topic, type and hash taken from the line as it stands
+(`locate`, `line_items`), so nobody types or slices a row by hand (STATUS
+A385: four hand-typed rows of A382 named the wrong topic of a reused id):
 
     python3 -m tools.checks.player_sex_review none --ids <line>... \
         [--ids-file <path>] --source <name> --note <text> [--layer <id>]
+    python3 -m tools.checks.player_sex_review twin --ids <line>... \
+        [--ids-file <path>] --words <words> --shape <shape> --source <name> \
+        --note <why> [--layer <id>]
 
 A line is `<id>`, `<id>@<topic>` or `plugin|id|topic`; an id the plugin
 uses in two topics needs its topic. A twin id that names no line names
 its male line, so the unsplit list of a run (`tmp/runs/<run>.unsplit.txt`)
-serves as is after `player_sex unsplit`. Both commands replace a line's
-old row, and only that line's (`merge`), then print the lines the scan
-still finds unreviewed, which the check set requires to be none.
+serves as is after `player_sex unsplit`. `twin` buckets its shape as
+`import` does (`shape_bucket`) and gives every line it names the same
+words, shape and note. Every command replaces a line's old row, and only
+that line's (`merge`), then prints the lines the scan still finds
+unreviewed, which the check set requires to be none.
 """
 
 from __future__ import annotations
@@ -84,6 +92,20 @@ REQUIRED: tuple[str, ...] = ('plugin', 'id', 'topic', 'type', 'hash', 'verdict',
 TWIN_REQUIRED: tuple[str, ...] = ('words', 'shape', 'note')
 # The shape of a twin row whose words are in a Choice label, not the text.
 CHOICE_SHAPE = 'choice label'
+# A reader's aside in a twin row's words: "(x2)", "(address)".
+ASIDE = re.compile(r'\([^)]*\)')
+
+
+def pieces(words: str) -> list[str]:
+    """The pieces of a twin row's words that change for a female player:
+    split at commas and semicolons, asides dropped."""
+    return [p for p in (ASIDE.sub('', raw).strip() for raw in re.split(r'[,;]', words)) if p]
+
+
+def names_any(words: str, texts: list[str]) -> bool:
+    """Whether a piece of `words` occurs in one of `texts`, case folded."""
+    low = [t.casefold() for t in texts]
+    return any(p.casefold() in t for p in pieces(words) for t in low)
 
 
 def review_hash(text: str, labels: list[str]) -> str:
@@ -426,14 +448,11 @@ def locate(index: player_sex.Index, spec: str) -> player_sex.Located:
     return place
 
 
-def none_items(index: player_sex.Index, specs: list[str]) -> tuple[list[dict[str, Any]],
-                                                                   list[str]]:
-    """(the lines `specs` name, as `merge` reads slice lines; warnings). A
-    line the scan's rules flag is a candidate whatever its row says, so it
-    is warned about: it wants a player-sex-keep row instead."""
-    from tools.checks.player_sex_scan import choices, hits_1p, hits_2p
+def line_items(index: player_sex.Index, specs: list[str]) -> list[dict[str, Any]]:
+    """The lines `specs` name (`locate`), as `merge` reads slice lines; a
+    line two specs name is refused."""
+    from tools.checks.player_sex_scan import choices
     items: list[dict[str, Any]] = []
-    warnings: list[str] = []
     seen: dict[tuple[str, str, str], str] = {}
     for spec in specs:
         place = locate(index, spec)
@@ -444,15 +463,11 @@ def none_items(index: player_sex.Index, specs: list[str]) -> tuple[list[dict[str
         seen[key] = spec
         text = str(rec.get('text') or '')
         labels = choices(str(rec.get('script_text') or ''))
-        hits = hits_2p(text) + hits_1p(' | '.join(labels))
-        if hits:
-            warnings.append(f"{spec}: the scan's rules flag it ({'; '.join(hits)}), so a none "
-                            "row leaves it a candidate; a false hit wants a player-sex-keep row")
         items.append({'plugin': place.plugin, 'id': str(rec.get('id') or ''),
                       'topic': place.topic,
                       'type': str((rec.get('data') or {}).get('dialogue_type') or ''),
                       'hash': review_hash(text, labels)})
-    return items, warnings
+    return items
 
 
 def report_unreviewed(layer: str) -> None:
@@ -474,18 +489,31 @@ def report_unreviewed(layer: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0], allow_abbrev=False)
     commands = parser.add_subparsers(dest='command', required=True)
-    one = commands.add_parser('none', help='record a one-off ruling: these lines do not '
-                                           'gender the player')
-    one.add_argument('--ids', nargs='+', default=[],
-                     help='the lines: <id>, <id>@<topic> or plugin|id|topic')
-    one.add_argument('--ids-file', help='also the lines of this file, one per line ("#" '
-                                        'comments skipped), as `unsplit` reads them')
-    one.add_argument('--source', required=True, help="the rows' source (editor, a sweep)")
+    one = commands.add_parser('none', allow_abbrev=False,
+                              help='record a one-off ruling: these lines do not gender the '
+                                   'player')
+    two = commands.add_parser('twin', allow_abbrev=False,
+                              help='record a one-off ruling: these lines gender the player and '
+                                   'want a twin')
+    for sub in (one, two):
+        sub.add_argument('--ids', nargs='+', default=[],
+                         help='the lines: <id>, <id>@<topic> or plugin|id|topic')
+        sub.add_argument('--ids-file', help='also the lines of this file, one per line ("#" '
+                                            'comments skipped), as `unsplit` reads them')
+        sub.add_argument('--source', required=True, help="the rows' source (editor, a sweep)")
+        sub.add_argument('--layer', default='', help='the layer (default: the root layer)')
     one.add_argument('--note', required=True, help='why the lines need no twin')
-    one.add_argument('--layer', default='', help='the layer (default: the root layer)')
-    imp = commands.add_parser('import', help="record a sweep's verdicts in the table")
+    two.add_argument('--words', required=True,
+                     help='the words that change for a female player, pieces separated by '
+                          'commas or semicolons')
+    two.add_argument('--shape', required=True,
+                     help='the kind of reference ("address", "choice label", ...); bucketed '
+                          'as `import` buckets it')
+    two.add_argument('--note', required=True, help='why the lines want a twin')
+    imp = commands.add_parser('import', allow_abbrev=False,
+                              help="record a sweep's verdicts in the table")
     imp.add_argument('--slices', required=True,
                      help="a glob of the sweep's JSONL slices (`player_sex_scan "
                           "--unreviewed-out` format)")
@@ -502,22 +530,28 @@ def main(argv: list[str] | None = None) -> int:
     path = str(layout.place(layer, 'player-sex-reviewed'))
     try:
         index = player_sex.layer_index(layer)
-        if args.command == 'none':
+        if args.command in ('none', 'twin'):
             specs = list(args.ids) + (player_sex.read_ids(args.ids_file) if args.ids_file
                                       else [])
             if not specs:
                 raise ValueError("no line given (--ids or --ids-file)")
             if not one_line(args.note):
                 raise ValueError("no note")
-            lines, warnings = none_items(index, specs)
-            rows, counts = merge(read(path).rows, lines, [], args.source, args.note,
+            lines = line_items(index, specs)
+            twins: list[dict[str, Any]] = []
+            if args.command == 'twin':
+                twins = [{'plugin': item['plugin'], 'id': item['id'], 'topic': item['topic'],
+                          'words': args.words, 'shape': args.shape, 'why': args.note}
+                         for item in lines]
+            rows, counts = merge(read(path).rows, lines, twins, args.source,
+                                 args.note if args.command == 'none' else '',
                                  reused_ids(index))
             what = f"{len(lines)} lines"
         else:
             paths = sorted(glob.glob(args.slices))
             if not paths:
                 raise ValueError(f"no slice matches {args.slices}")
-            lines, warnings = read_slices(paths), []
+            lines = read_slices(paths)
             with open(args.twins, encoding='utf-8') as stream:
                 twins = json.load(stream)
             if not isinstance(twins, list):
@@ -529,8 +563,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"player-sex-review: {error}; nothing written", file=sys.stderr)
         return 1
     write(path, rows)
-    for warning in warnings:
-        print(f"player-sex-review: warning: {warning}")
     print(f"player-sex-review: {what}: "
           f"{counts[TWIN]} twin, {counts[NONE]} none; {counts['replaced']} replace a row, "
           f"{counts['added']} are new; {len(rows)} rows -> {path}")

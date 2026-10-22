@@ -1,6 +1,5 @@
 """The player-sex pair gate: a split passes, and each planted defect fails it."""
 import contextlib
-import copy
 import io
 import json
 import tempfile
@@ -239,6 +238,19 @@ class PairGateTests(unittest.TestCase):
         self.assertEqual((twin["id"], twin["script_text"]), ("20F", 'Choice "Sí, soy digna." 1'))
         self.assertEqual(index.files[str(self.file)][3]["script_text"], 'Choice "Sí, soy digno." 1')
 
+    def test_an_empty_text_starts_the_twin_as_the_male_text(self) -> None:
+        # STATUS A389: with `draft` retired, the scan's first three columns
+        # are a `split` input; the writers then change the twin.
+        index = self.index()
+        player_sex.split(self.table, index, [[PLUGIN, "20", ""]])
+        male, twin = index.files[str(self.file)][3:5]
+        self.assertEqual((twin["id"], twin["text"]), ("20F", male["text"]))
+
+    def test_an_abbreviated_option_is_refused(self) -> None:
+        # STATUS A388: `--ids` was read as `--ids-file` and crashed `sync`.
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            player_sex.main(["sync", "--ids", "x.txt"])
+
     def test_an_empty_script_column_copies_the_male_script(self) -> None:
         index = self.index()
         player_sex.split(self.table, index, [[PLUGIN, "20", "", "Hola, amiga.", "", "", "", ""]])
@@ -255,14 +267,14 @@ class PairGateTests(unittest.TestCase):
         # failed the gate's race rule, and was undone and split again.
         rows = [[PLUGIN, "20", "", "Hola, amiga.", ""],
                 [PLUGIN, "10F", "", "¡Asqueroso %PCRace!", ""]]
-        with self.assertRaisesRegex(ValueError, r'"Asqueroso %PCRace".*398\(1\).*race:'):
+        with self.assertRaisesRegex(ValueError, r'"Asqueroso %PCRace".*398\(1\)'):
             player_sex.split(self.table, self.index(), rows)
         # Every row is checked first: the good row before it was not split.
         self.assertEqual(len(self.table.rows), 1)
         self.assertEqual([r["id"] for r in self.records()[1:]], ["10", "10F", "20"])
 
     def test_allow_protected_is_refused_outside_split(self) -> None:
-        for command in ("check", "sync", "draft", "unsplit"):
+        for command in ("check", "sync", "unsplit"):
             with self.subTest(command=command), self.assertRaises(SystemExit), \
                     contextlib.redirect_stderr(io.StringIO()):
                 player_sex.main([command, "--allow-protected", "20"])
@@ -627,237 +639,6 @@ class ArticleAgreementTests(unittest.TestCase):
         self.assertIn("article", gate.kinds())
         gate.edit("10F", text="Bienvenida, una @forastera#.")
         self.assertNotIn("article", gate.kinds())
-
-
-class DraftTests(unittest.TestCase):
-    SWAPS =[("bienvenido", "bienvenida"), ("forastero", "@forastera#"),
-             ("señor", "señora"), ("mi amigo", "@mi amiga#"), ("amigo", "amiga")]
-
-    def swaps(self) -> list[player_sex.Swap]:
-        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
-            f.write("# masculine\tfeminine\tnote\n"
-                    + "".join(f"{m}\t{w}\tn\n" for m, w in self.SWAPS))
-        self.addCleanup(Path(f.name).unlink)
-        return player_sex.read_words([Path(f.name)])
-
-    def test_a_draft_swaps_whole_words_and_keeps_the_capital(self) -> None:
-        text, used = player_sex.draft("Bienvenido, forastero. Forastero, mi amigo, señores no.",
-                                      self.swaps(), linked=True)
-        self.assertEqual(text, "Bienvenida, @forastera#. @Forastera#, @mi amiga#, señores no.")
-        self.assertIn("mi amigo>@mi amiga#", used)
-        self.assertNotIn("amigo>amiga", used)
-
-    def test_a_draft_names_the_scan_hits_it_left(self) -> None:
-        # Intent: the twins of 223464930179589062 kept "hijo mío" because the
-        # table had no row; the writer and the table owner must see that.
-        index = PairGateTests("test_split_makes_the_p2_shape_and_passes")
-        index.setUp()
-        self.addCleanup(index.doCleanups)
-        index.edit("20", text="No estás bien, hijo mío.")
-        rows = player_sex.draft_rows([[PLUGIN, "20", ""]], index.index(), self.swaps())
-        self.assertIn("left:voc:hijo mío", rows[0][6])
-
-    def test_the_layer_table_drafts_the_vocative_hijo_mio(self) -> None:
-        from tools.layout import tree
-        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
-        text, _ = player_sex.draft("No estás bien, hijo mío. Tu hijo no.", swaps, linked=True)
-        self.assertEqual(text, "No estás bien, hija mía. Tu hijo no.")
-
-    def test_a_determiner_agrees_with_the_swapped_noun(self) -> None:
-        # Regression (STATUS A363): "como a un hermana" (1122911765647629599).
-        swaps = self.swaps() + player_sex.read_words([self.table_of([("hermano", "hermana")])])
-        text, _ = player_sex.draft("Te recibiré como a un hermano. Un amigo, el amigo, "
-                                   "del forastero, al señor.", swaps, linked=False)
-        self.assertEqual(text, "Te recibiré como a una hermana. Una amiga, la amiga, "
-                               "de la forastera, a la señora.")
-        # Through an adjective that agrees, or an invariable "gran".
-        text, _ = player_sex.draft("Eres un buen amigo, un gran amigo y el buen hermano "
-                                   "del gran forastero.", swaps, linked=False)
-        self.assertEqual(text, "Eres una buena amiga, una gran amiga y la buena hermana "
-                               "de la gran forastera.")
-
-    def test_words_that_are_not_the_player_stay(self) -> None:
-        # Regression (STATUS A358, A363): the reverted swaps of ps-p4 and ps-p5.
-        swaps = self.swaps() + player_sex.read_words(
-            [self.table_of([("cansado", "cansada"), ("hermano", "hermana")])])
-        for text in ("Con un señor daedra de aliado, ¿cómo podrías perder?",
-                     "Te veo, %PCName, y mi señor te ve.",
-                     "Lo haría yo mismo, pero estoy demasiado cansado para eso.",
-                     "Es mi buen amigo Caius.",
-                     "Saluda a tu hermano y a su amigo."):
-            self.assertEqual(player_sex.draft(text, swaps, linked=False)[0], text, text)
-        self.assertEqual(player_sex.draft("Sí, señor. Gracias, señor %PCName. Pareces cansado.",
-                                          swaps, linked=False)[0],
-                         "Sí, señora. Gracias, señora %PCName. Pareces cansada.")
-
-    def test_a_draft_flags_an_agreement_with_the_race(self) -> None:
-        index = PairGateTests("test_split_makes_the_p2_shape_and_passes")
-        index.setUp()
-        self.addCleanup(index.doCleanups)
-        index.edit("20", text="¡Asqueroso %PCRace! ¡Esa nota es de Ahnia!")
-        rows = player_sex.draft_rows([[PLUGIN, "20", ""]], index.index(), self.swaps())
-        self.assertIn("race:Asqueroso %PCRace", rows[0][6])
-        self.assertEqual(len(rows[0]), len(player_sex.SPLIT_COLUMNS))
-
-    def table_of(self, pairs: list[tuple[str, str]]) -> Path:
-        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
-            f.write("# masculine\tfeminine\tnote\n" + "".join(f"{m}\t{w}\tn\n" for m, w in pairs))
-        self.addCleanup(Path(f.name).unlink)
-        return Path(f.name)
-
-    def test_a_voice_draft_carries_no_marks(self) -> None:
-        text, _ = player_sex.draft("¡Forastero!", self.swaps(), linked=False)
-        self.assertEqual(text, "¡Forastera!")
-
-    def test_an_adjective_after_a_swapped_noun_agrees(self) -> None:
-        # Regression (STATUS A366): Peakstar's 1561421557898423058 drafted
-        # "la Encarnada profetizado".
-        swaps = self.swaps() + player_sex.read_words(
-            [self.table_of([("el Encarnado", "la Encarnada"), ("hermano", "hermana")])])
-        text, _ = player_sex.draft("ERES Nerevar Renacido, el Encarnado profetizado. "
-                                   "Amigo mío, hermano querido, forasteros perdidos.",
-                                   swaps, linked=False)
-        self.assertEqual(text, "ERES Nerevar Renacido, la Encarnada profetizada. "
-                               "Amiga mía, hermana querida, forasteros perdidos.")
-        # A STOP word, a fixed noun, a gerund, a name or punctuation stays.
-        for male, female in (("Un forastero como tú.", "Una forastera como tú."),
-                             ("Amigo, todo va bien.", "Amiga, todo va bien."),
-                             ("Hola, amigo Caius.", "Hola, amigo Caius."),
-                             ("Eres un amigo cuando quieres.", "Eres una amiga cuando quieres."),
-                             ("Mi amigo llorando.", "Mi amiga llorando."),
-                             ("Un amigo peligro.", "Una amiga peligro.")):
-            self.assertEqual(player_sex.draft(male, swaps, linked=False)[0], female, male)
-
-    def test_the_layer_table_drafts_the_words_of_run_ps_p6(self) -> None:
-        # Regression (STATUS A367): the writers made these by hand.
-        from tools.layout import tree
-        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
-        for male, female in (
-                ("Saludos, ciudadano. ¡Ladrón! Hola, viajero.",
-                 "Saludos, ciudadana. ¡Ladrona! Hola, viajera."),
-                ("Estás casi muerto, malherido, enfermo e impuro. ¿Sigues vivo?",
-                 "Estás casi muerta, malherida, enferma e impura. ¿Sigues viva?"),
-                ("Bendice y sé bendecido. Sé que Hrothmund te ha bendecido.",
-                 "Bendice y sé bendecida. Sé que Hrothmund te ha bendecido."),
-                ("Eres un candidato digno.", "Eres una candidata digna."),
-                ("Pareces ridículo. ¡Es ridículo, te lo digo!",
-                 "Pareces ridícula. ¡Es ridículo, te lo digo!"),
-                ("Todo ser vivo es sagrado.", "Todo ser vivo es sagrado."),
-                ("Estás listo para partir. Estás infectado.",
-                 "Estás @lista para partir#. Estás @infectada#.")):
-            self.assertEqual(player_sex.draft(male, swaps, linked=True)[0], female, male)
-
-    def test_the_layer_table_drafts_race_and_status_addresses_only(self) -> None:
-        # STATUS A373: a race or status noun genders the player only as an
-        # address; before another word it is someone else ("un orco me atacó").
-        from tools.layout import tree
-        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
-        for male, female in (
-                ("¿Qué pasa, orco?", "¿Qué pasa, orca?"),
-                ("¡Sangra, guardia rojo!", "¡Sangra, guardia roja!"),
-                ("Saludos, ciudadano %PCName.", "Saludos, ciudadana %PCName."),
-                ("¿Amo? Vete, vampiro.", "¿Ama? Vete, vampira."),
-                ("Un orco me atacó, bretón.", "Un orco me atacó, bretona."),
-                ("Mi amo te espera, peregrino.", "Mi amo te espera, peregrina.")):
-            self.assertEqual(player_sex.draft(male, swaps, linked=False)[0], female, male)
-
-    def test_the_speakers_state_and_no_after_an_address_are_not_flagged(self) -> None:
-        # Regression (STATUS A373): "unchanged:ocupado", "unchanged:no".
-        for male, female, rule in (
-                ("Ahora no, orco, estoy ocupado.", "Ahora no, orca, estoy ocupado.", "orco>orca"),
-                ("Hablaré contigo, vampiro, pero no te serviré.",
-                 "Hablaré contigo, vampira, pero no te serviré.", "vampiro>vampira")):
-            self.assertEqual(player_sex.unchanged_words(male, female, [rule], []), [], male)
-
-    def test_a_draft_names_a_flagged_word_it_let_through(self) -> None:
-        swaps = self.swaps()
-        # A word in apposition to a swapped address, which no scan rule takes.
-        self.assertEqual(player_sex.unchanged_words(
-            "Bienvenido, argoniano, habla.", "Bienvenida, argoniano, habla.",
-            ["bienvenido>bienvenida"], []), ["unchanged:argoniano"])
-        self.assertEqual(player_sex.unchanged_words(
-            "Bienvenido, guardia rojo.", "Bienvenida, guardia rojo.",
-            ["bienvenido>bienvenida"], []), ["unchanged:rojo"])
-        # Not a word a left: hit names already, nor a STOP word or "favor".
-        proposal, used = player_sex.draft("Se te ve indispuesto, amigo.", swaps, linked=False)
-        left = player_sex.left_hits(proposal)
-        self.assertEqual(left, ["left:cop2:Se te ve indispuesto"])
-        self.assertEqual(player_sex.unchanged_words("Se te ve indispuesto, amigo.", proposal,
-                                                    used, left), [])
-        self.assertEqual(player_sex.unchanged_words(
-            "Bienvenido, por favor, todo bien.", "Bienvenida, por favor, todo bien.",
-            ["bienvenido>bienvenida"], []), [])
-        # A scan word the draft kept though its hit no longer matches.
-        self.assertEqual(player_sex.unchanged_words(
-            "Eres muy listo.", "Eres muy simpática y listo.", [], []), ["unchanged:listo"])
-
-    def test_a_phrase_address_is_judged_by_its_gendered_word(self) -> None:
-        # "nieve" never changes; "muñeco" is the word that agrees (DECISIONS 418).
-        self.assertEqual(player_sex.unchanged_words(
-            "Eres torpe, muñeco de nieve.", "Eres torpe, muñeca de nieve.",
-            ["muñeco de nieve>muñeca de nieve"], []), [])
-        self.assertEqual(player_sex.unchanged_words(
-            "Eres torpe, muñeco de nieve.", "Eres torpe, muñeco de nieve.", [], []),
-            ["unchanged:muñeco"])
-        self.assertEqual(player_sex.head_word("maldito orco"), "orco")
-        self.assertEqual(player_sex.head_word("buen hombre"), "hombre")
-        self.assertEqual(player_sex.head_word("mi señor"), "señor")
-
-    def test_the_layer_table_drafts_the_prophecy_title_and_the_third_person(self) -> None:
-        # STATUS A378: "la Nerevarine" (DECISIONS 390(1)) and the player as
-        # an outlander in the third person (393(2)).
-        from tools.layout import tree
-        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
-        for male, female in (
-                ("Si eres el Nerevarine, ¿por qué no lo demuestras?",
-                 "Si eres la Nerevarine, ¿por qué no lo demuestras?"),
-                ("¿Y tú eres el Nerevarine anunciado?", "¿Y tú eres la Nerevarine anunciada?"),
-                ("Te ha declarado el Encarnado.", "Te ha declarado la Encarnada."),
-                ("Siente curiosidad por este forastero que afirma ser el Nerevarine.",
-                 "Siente curiosidad por esta @forastera# que afirma ser la Nerevarine."),
-                ("Oigo rumores, invitado de honor. Oigo que el Forastero reclama ser "
-                 "nombrado \"Nerevarine\".",
-                 "Oigo rumores, invitada de honor. Oigo que la @Forastera# reclama ser "
-                 "nombrada \"Nerevarine\"."),
-                ("Busca cumplir las profecías y ser nombrado Nerevarine.",
-                 "Busca cumplir las profecías y ser nombrada Nerevarine.")):
-            self.assertEqual(player_sex.draft(male, swaps, linked=True)[0], female, male)
-
-    def test_a_prophecy_title_is_judged_by_its_article(self) -> None:
-        # "Nerevarine" never changes; "el" is the word that agrees (STATUS A378).
-        self.assertEqual(player_sex.unchanged_words(
-            "Eres el Nerevarine.", "Eres la Nerevarine.",
-            ["el Nerevarine>la Nerevarine"], []), [])
-        self.assertEqual(player_sex.unchanged_words(
-            "Te acepten como el Nerevarine.", "Te acepten como la Nerevarine.",
-            ["el Nerevarine>la Nerevarine"], []), [])
-
-    def test_the_layer_table_drafts_the_relative_and_the_blessing(self) -> None:
-        # STATUS A379: "eres la que", "Bendita seas", "Tú, bendecida".
-        from tools.layout import tree
-        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
-        for male, female in (
-                ("¿Eres el que bajó de ese barco?", "¿Eres la que bajó de ese barco?"),
-                ("Eres al que llaman el Nerevarine.", "Eres a la que llaman la Nerevarine."),
-                ("Bendito seas, y benditos todos tus empeños.",
-                 "Bendita seas, y benditos todos tus empeños."),
-                ("Tú, bendecido por Azura, debes ir. Airan, bendecido por Azura, no.",
-                 "Tú, bendecida por Azura, debes ir. Airan, bendecido por Azura, no."),
-                ("Quizá no seas lo bastante devoto para ser el %NextPCRank.",
-                 "Quizá no seas lo bastante devota para ser el %NextPCRank.")):
-            self.assertEqual(player_sex.draft(male, swaps, linked=False)[0], female, male)
-        self.assertEqual(player_sex.unchanged_words(
-            "¿Eres el que bajó?", "¿Eres la que bajó?", ["eres el que>eres la que"], []), [])
-
-    def test_a_race_hit_is_named_by_race_not_unchanged(self) -> None:
-        # STATUS A379: the twin rewords "un %PCRace" (DECISIONS 398(1)); the
-        # rules column says `race:` and `left:`, not "unchanged:PCRace".
-        male = "Creo que eres un %PCRace decente."
-        proposal, used = player_sex.draft(male, [], linked=False)
-        left = player_sex.left_hits(proposal)
-        self.assertEqual(left, ["left:pcrace:eres un %PCRace"])
-        self.assertEqual(player_sex.unchanged_words(male, proposal, used, left), [])
-        self.assertEqual(player_sex.race_agreement(proposal), ["un %PCRace"])
 
 
 if __name__ == "__main__":

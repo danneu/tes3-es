@@ -528,7 +528,8 @@ def records(found: list[Group]) -> int:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description=__doc__,
+    # No abbreviations: `--out` is a prefix of the other outputs (STATUS A389).
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("aligned", nargs="?")
     parser.add_argument("src", nargs="*")

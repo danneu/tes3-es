@@ -439,10 +439,12 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
 
 def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
          root: Path = ROOT) -> int:
-    parser = argparse.ArgumentParser(description=__doc__,
+    # No abbreviations: `--journal` is a prefix of `--journals-root` (STATUS A389).
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('prepare', help='extract a run and write the workflow args')
+    p = sub.add_parser('prepare', help='extract a run and write the workflow args',
+                       allow_abbrev=False)
     p.add_argument('prefix', help='unit prefix (mw-mq, mw-quest, ...) or "book"')
     p.add_argument('first', type=int)
     p.add_argument('last', type=int)
@@ -452,7 +454,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--writer', default='opus', choices=('opus', 'sonnet'),
                    help='opus for every prose-pass batch (DECISIONS 51)')
     p.add_argument('--layer', help='the layer the run edits (default: the root layer)')
-    f = sub.add_parser('finish', help='disputes, dry-run, spelling, row; apply and check')
+    f = sub.add_parser('finish', help='disputes, dry-run, spelling, row; apply and check',
+                       allow_abbrev=False)
     f.add_argument('args', help='tmp/runs/<name>.args.json from prepare')
     f.add_argument('--journal', action='append', default=[],
                    help='a workflow journal.jsonl, in launch order (default: found)')

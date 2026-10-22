@@ -5,7 +5,6 @@ Usage:
     python3 -m tools.checks.player_sex check [--layer <id>]
     python3 -m tools.checks.player_sex sync  [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
     python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
-    python3 -m tools.checks.player_sex draft [--layer <id>] <in.tsv> <out.tsv>
     python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
                                              [--allow-protected <id>]...
 
@@ -90,39 +89,19 @@ plays stays, and the output names that twin.
 Both take the ids as arguments or from `--ids-file` (one id per line; blank
 lines and "#" comments are skipped).
 
-`draft` proposes a female text for each male line of a TSV (plugin, male_id,
-dialogue, ...; extra columns are ignored) by the substitutions of the
-layer's `player-sex-words` table (masculine, feminine, note: whole words,
-case-insensitive, the first letter's case kept, longest first). A
-determiner before a swapped word agrees with it, through "buen" or
-"gran" ("un hermano" -> "una hermana", "un buen amigo" -> "una buena
-amiga"), and so does an adjective or participle right after it ("la
-Encarnada profetizado" -> "profetizada", `agree_after`); a match that is
-not the player stays (`about_player`:
-after "tu" or "su", after the speaker's own "estoy" or "soy", before a
-name, and "señor" before another word). It writes the TSV `split` reads,
-with the male text and the rules used beside the draft; the rules column
-also names, as "left:<hit>", each hit of the scan
-(tools/checks/player_sex_scan.py#hits_2p) the draft still holds, a word the
-table has no row for; as "unchanged:<word>" each word the draft let
-through that a writer must look at, a scan hit's word whose hit no longer
-matches or a noun in apposition to a swapped address ("Bienvenida,
-argoniano", `unchanged_words`); and as "race:<words>" each agreement with %PCRace
-the draft holds (`race_agreement`), which `split` refuses. A line the
-layer's `player-sex-reviewed` table holds as a twin also has that row's
-words made feminine where the table left them (`audit_draft`), as
-"audit:<piece>><feminine>", or named as "left:audit:<piece>". The draft is
-for a writer to correct; nothing applies it but `split`.
-
-`split` reads plugin, male_id, dialogue, text (the reviewed female text,
-escaped as aligned.tsv escapes it), an optional note, and an optional
-eighth column `script`, after `draft`'s male_text and rules (SPLIT_COLUMNS):
-the twin's result script, escaped the same way, when a Choice label
-changes; empty, the twin copies the male line's. A script that differs
-beyond its shown literals is refused. It makes each pair in
-the plugins (the male filter, the twin, the chain) and adds its table row
-with fresh hashes, as a draft. A twin text that agrees with %PCRace is
-refused, since the gate's `race` rule would fail it. A line of the file whose prev_id is the
+`split` reads plugin, male_id, dialogue, text (the twin's text, escaped as
+aligned.tsv escapes it; empty or absent, the twin starts as the male
+line's text, which the writers then change), an optional note, and an
+optional eighth column `script` (SPLIT_COLUMNS): the twin's result script,
+escaped the same way, when a Choice label changes; empty, the twin copies
+the male line's. So the first three columns of the scan's candidate list
+(tools/checks/player_sex_scan.py) are a `split` input as they stand. A
+script that differs beyond its shown literals is refused. It makes each
+pair in the plugins (the male filter, the twin, the chain) and adds its
+table row with fresh hashes, as a draft. A twin text that agrees with
+%PCRace is refused, since the gate's `race` rule would fail it; a male
+text that does needs a provisional reword in the text column (DECISIONS
+398(1)). A line of the file whose prev_id is the
 male line now follows the twin; when it is itself the male line of a pair
 whose recorded hash was current, `split` records the new hash, since only
 its place moved (`current_rows`); `unsplit` does the same for the lines it
@@ -139,7 +118,6 @@ from __future__ import annotations
 import argparse
 import copy
 import difflib
-import functools
 import hashlib
 import json
 import os
@@ -153,11 +131,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from tools.layout import tree
-from tools.tree import align, keeps, markers
+from tools.tree import align, markers
 from tools.tree.literals import sub_script_literals
 
 if TYPE_CHECKING:
-    from tools.checks.player_sex_review import Reviewed
     from tools.voice import clips
     from tools.voice.ui import audio, store
 
@@ -172,7 +149,6 @@ STATES: tuple[str, ...] = (DRAFT, ACCEPTED)
 # A note that starts so excuses an accepted twin that says what its male line
 # says; the rest of the note says why.
 IDENTICAL_NOTE = "identical:"
-WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 # The dialogue kinds a line may be split in: the window's spoken kinds and
 # the Voice barks (DECISIONS 388(1), (3)). A journal stage is the first info
 # of its index, with no filter evaluated, so it cannot be split.
@@ -589,6 +565,9 @@ FEMININE_ENDINGS: tuple[tuple[str, str], ...] = (
     ("on", "ona"), ("es", "as"), ("e", "a"))
 
 
+WORDS = re.compile(r"[^\W\d_]+")
+
+
 def fold(word: str) -> str:
     """`word` lowercased with its accents dropped ("campeón" -> "campeon")."""
     plain = unicodedata.normalize("NFD", word.lower())
@@ -744,360 +723,6 @@ def sync(table: Table, index: Index, specs: Iterable[str]) -> list[Problem]:
     return refused
 
 
-# --- drafts -------------------------------------------------------------------
-
-@dataclass(frozen=True)
-class Swap:
-    masculine: str
-    feminine: str
-    pattern: re.Pattern[str]
-
-
-def read_words(paths: Iterable[Path]) -> list[Swap]:
-    """The substitution rows along the ancestry, longest masculine first."""
-    swaps: list[Swap] = []
-    for path in paths:
-        for row in keeps.read(str(path), WORD_COLUMNS).rows.values():
-            masculine, feminine = row.values
-            pattern = re.compile(r"(?<![\w@])" + re.escape(masculine) + r"(?![\w#])", re.I)
-            swaps.append(Swap(masculine, feminine, pattern))
-    return sorted(swaps, key=lambda s: (-len(s.masculine), s.masculine.lower()))
-
-
-# A determiner right before a swapped noun agrees with it: "como a un
-# hermano" -> "como a una hermana" (STATUS A363).
-FEMININE_DETERMINERS: dict[str, str] = {
-    "un": "una", "el": "la", "del": "de la", "al": "a la", "este": "esta", "ese": "esa",
-    "aquel": "aquella", "otro": "otra", "algún": "alguna", "ningún": "ninguna",
-    "nuestro": "nuestra", "vuestro": "vuestra", "buen": "buena"}
-DETERMINER_BEFORE = re.compile(
-    r"(?<![\w@])(" + "|".join(FEMININE_DETERMINERS) + r")(\s+)$", re.IGNORECASE)
-# An invariable adjective a determiner agrees across: "un gran amigo".
-INVARIABLE_BEFORE = re.compile(r"(?<![\w@])gran(\s+)$", re.IGNORECASE)
-# Someone else's: "tu hermano", "su amigo" name a third person.
-OTHERS_BEFORE = re.compile(r"(?<![\w@])(?:su|sus|tu|tus)\s+$", re.IGNORECASE)
-# A name right after the word: "mi buen amigo Caius" (STATUS A358).
-NAME_AFTER = re.compile(r"\s+[A-ZÁÉÍÓÚÜÑ]")
-# Words that gender the player only as an address, closed by punctuation or
-# a placeholder: before a word, "señor" is a title or a subject ("un señor
-# daedra", "mi señor te ve"; STATUS A363), and so is a race or status noun
-# ("un orco me atacó"; STATUS A373).
-WORD_AFTER = re.compile(r"\s+[^\W\d_]")
-
-
-@functools.cache
-def address_only() -> frozenset[str]:
-    """The words a swap leaves before another word: "señor" and the scan's
-    address nouns (tools/checks/player_sex_scan.py#ADDRESS_NOUNS)."""
-    from tools.checks.player_sex_scan import ADDRESS_NOUNS
-    return frozenset({"señor", *ADDRESS_NOUNS})
-
-
-@functools.cache
-def speaker_before() -> re.Pattern[str]:
-    """A first-person copula and its degree words right before a word: the
-    speaker's own state, "estoy demasiado cansado" (STATUS A363). The verbs
-    are the scan's (tools/checks/player_sex_scan.py#PC1)."""
-    from tools.checks.player_sex_scan import DEGREE, PC1
-    return re.compile(rf"(?<![\w@])(?:{PC1})\s+{DEGREE}$", re.IGNORECASE)
-
-
-def about_player(before: str, after: str, swap: Swap) -> bool:
-    """Whether a match of `swap` between `before` and `after` may be the
-    player: not someone else's ("tu hermano"), not the speaker ("estoy
-    cansado"), not before a name ("amigo Caius"), and an address-only word
-    not before another word ("señor daedra")."""
-    if OTHERS_BEFORE.search(before) or speaker_before().search(before):
-        return False
-    if NAME_AFTER.match(after) and not after.lstrip().startswith("%"):
-        return False
-    return not (swap.masculine.lower() in address_only() and WORD_AFTER.match(after))
-
-
-def cased(word: str, like: str) -> str:
-    """`word` with the first letter's case of `like`, past a leading "@"."""
-    if not like[:1].isupper():
-        return word
-    at = 1 if word.startswith("@") else 0
-    return word[:at] + word[at:at + 1].upper() + word[at + 1:]
-
-
-def agree_before(head: str) -> str:
-    """`head`, the text right before a swapped word, with the determiners
-    that end it made feminine, walking back over each one and over an
-    invariable "gran": "un buen" -> "una buena", "del gran" -> "de la gran"."""
-    end = len(head)
-    tail = ""
-    while True:
-        part = head[:end]
-        same = INVARIABLE_BEFORE.search(part)
-        if same:
-            tail = part[same.start():] + tail
-            end = same.start()
-            continue
-        det = DETERMINER_BEFORE.search(part)
-        if det is None:
-            return part + tail
-        tail = cased(FEMININE_DETERMINERS[det.group(1).lower()], det.group(1)) + det.group(2) + tail
-        end = det.start()
-
-
-# The word right after a swapped one, past spaces only: an adjective or
-# participle that agrees with it ("la Encarnada profetizado" -> "profetizada",
-# STATUS A366). Lower case, so a name stays.
-WORD_AFTER_SWAP = re.compile(r"(\s+)([a-záéíóúüñ]{2,}?)(os|o)(?![\w#])")
-
-
-@functools.cache
-def not_agreeing() -> frozenset[str]:
-    """Words in -o/-os that do not agree with a noun before them: the scan's
-    STOP words ("como", "todo") and nouns of one gender (FIXED_NOUNS), but
-    for the speaker's "mío", which does ("amiga mía")."""
-    from tools.checks.player_sex_scan import FIXED_NOUNS, STOP
-    return (STOP | FIXED_NOUNS) - {"mío"}
-
-
-def agree_after(tail: str) -> tuple[str, int]:
-    """(the feminine of the adjective or participle that starts `tail`, the
-    text right after a swapped word, with the spaces before it; how many
-    characters of `tail` it replaces): " profetizado" -> " profetizada",
-    " mío" -> " mía". ("", 0) when no such word starts it: a gerund, a STOP
-    word or a fixed noun stays."""
-    from tools.checks.player_sex_scan import GERUND
-    m = WORD_AFTER_SWAP.match(tail)
-    if m is None:
-        return "", 0
-    word = m.group(2) + m.group(3)
-    if word in not_agreeing() or GERUND.search(word):
-        return "", 0
-    return m.group(1) + m.group(2) + ("as" if m.group(3) == "os" else "a"), m.end()
-
-
-def swap_plain(plain: str, swap: Swap, linked: bool) -> tuple[str, bool]:
-    """One row applied to text outside the markers; whether it changed any.
-
-    A match that `about_player` rules out stays; the determiners right before
-    a swapped word agree with it (`agree_before`), and so does an adjective
-    or participle right after it (`agree_after`).
-    """
-    word = swap.feminine if linked else markers.shown(swap.feminine)
-    pieces: list[str] = []
-    pos = 0
-    for m in swap.pattern.finditer(plain):
-        if not about_player(plain[:m.start()], plain[m.end():], swap):
-            continue
-        if m.start() < pos:
-            continue  # the word `agree_after` already made feminine
-        after, used = agree_after(plain[m.end():])
-        pieces.append(agree_before(plain[pos:m.start()]) + cased(word, m.group(0)) + after)
-        pos = m.end() + used
-    if not pieces:
-        return plain, False
-    pieces.append(plain[pos:])
-    return "".join(pieces), True
-
-
-def draft(text: str, swaps: list[Swap], linked: bool) -> tuple[str, list[str]]:
-    """(the drafted female text, the rules applied).
-
-    A feminine form may carry an explicit link (`@forastera#`); in a line
-    the engine does not parse for links (`linked` false, a Voice bark) the
-    marks are dropped. A rule never applies inside a marker it wrote, nor
-    where `about_player` says the word is someone else.
-    """
-    used: list[str] = []
-    out = text
-    for swap in swaps:
-        protected = markers.explicit(out)
-        pieces: list[str] = []
-        pos = 0
-        hit = False
-        for beg, end, _form in protected + [(len(out), len(out), "")]:
-            new, changed_here = swap_plain(out[pos:beg], swap, linked)
-            hit = hit or changed_here
-            pieces.append(new + out[beg:end])
-            pos = end
-        if hit:
-            used.append(f"{swap.masculine}>{swap.feminine}")
-            out = "".join(pieces)
-    return out, used
-
-
-def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap],
-               reviewed: Reviewed | None = None) -> list[list[str]]:
-    """The `split` TSV for the given (plugin, male_id, dialogue) rows. A line
-    the reviewed table holds as a twin also has its `words` drafted
-    (`audit_draft`), after the words table."""
-    out: list[list[str]] = []
-    for row in rows:
-        plugin, male_id, dialogue = (row + ["", "", ""])[:3]
-        found = index.find(plugin, male_id, dialogue)
-        if len(found) != 1:
-            raise ValueError(f"{plugin} {male_id}: {len(found)} lines match")
-        male = found[0]
-        text = str(male.rec.get("text") or "")
-        proposal, used = draft(text, swaps, male.kind in markers.MARKED_KINDS)
-        verdict = reviewed.find(plugin, male_id, male.topic, bool(dialogue)) if reviewed else None
-        audit_left: list[str] = []
-        if verdict is not None and verdict.verdict == "twin" and verdict.source != "scan":
-            proposal, audit_used = audit_draft(text, proposal, verdict.words)
-            used = used + [r for r in audit_used if not r.startswith("left:")]
-            audit_left = [r for r in audit_used if r.startswith("left:")]
-        race = ["race:" + found for found in race_agreement(markers.shown(proposal))]
-        left = left_hits(proposal)
-        out.append([plugin, male_id, dialogue, align.esc(proposal), "", align.esc(text),
-                    ", ".join(used + left + audit_left
-                              + unchanged_words(text, proposal, used, left) + race),
-                    ""])
-    return out
-
-
-# The words an audit row's piece keeps: adverbs ("medio muerto", "mucho más
-# sano"), pronouns, and the nouns of one gender (the scan's FIXED_NOUNS).
-AUDIT_KEEP: frozenset[str] = frozenset({
-    "medio", "mucho", "poco", "algo", "tanto", "cuanto", "demasiado", "como", "cuando",
-    "pero", "luego", "pronto", "dentro", "bajo", "lejos", "claro", "solo", "sólo", "todo",
-    "nos", "vos", "dos", "esto", "eso", "aquello", "ello", "lo"})
-AUDIT_REPEAT = re.compile(r"\(x(\d+)\)")
-AUDIT_LAST_WORD = re.compile(r"([^\W\d_]+)\s+$")
-# A reader's aside in the words: "(address)", "(estés mejor protegido)".
-AUDIT_ASIDE = re.compile(r"\([^)]*\)")
-AUDIT_ENDINGS: tuple[tuple[str, str], ...] = (("os", "as"), ("o", "a"), ("ón", "ona"),
-                                              ("dor", "dora"), ("tor", "tora"), ("sor", "sora"))
-
-
-def audit_feminine(piece: str) -> str:
-    """A piece of an audit row's words made feminine word by word: a
-    determiner by FEMININE_DETERMINERS ("del" -> "de la"), a word of three
-    letters or more by its ending (-o, -os, -ón, -dor), the rest kept. A
-    capitalized word after the first is a name and stays, and so does a
-    "del" before it ("maestro del Gremio" -> "maestra del Gremio"); after
-    another determiner it is the player's title ("el Necio" -> "la Necia",
-    "un Redoran" -> "una Redoran")."""
-    from tools.checks.player_sex_scan import FIXED_NOUNS
-
-    def one(m: re.Match[str]) -> str:
-        word = m.group(0)
-        low = word.lower()
-        if m.start() and word[:1].isupper():
-            before = AUDIT_LAST_WORD.search(piece, 0, m.start())
-            last = before.group(1).lower() if before else ""
-            if last not in FEMININE_DETERMINERS or last == "del":
-                return word
-        if low in FEMININE_DETERMINERS:
-            if low == "del" and NAME_AFTER.match(piece, m.end()):
-                return word
-            return cased(FEMININE_DETERMINERS[low], word)
-        if low in AUDIT_KEEP or low in FIXED_NOUNS or len(low) < 3:
-            return word
-        for masc, fem in AUDIT_ENDINGS:
-            if low.endswith(masc):
-                return word[:len(word) - len(masc)] + fem
-        return word
-    return WORDS.sub(one, piece)
-
-
-def audit_draft(male: str, proposal: str, words: str) -> tuple[str, list[str]]:
-    """(`proposal` with an audit row's words made feminine, the rules used).
-
-    `words` lists the pieces that change, separated by commas or
-    semicolons, "(xN)" after a piece said N times; another parenthesis is
-    an aside and is dropped. A piece the words table already changed is done; a
-    piece is swapped only where the draft still holds it as often as the
-    row says (once by default), and a bare determiner only when it occurs
-    once, as "audit:<piece>><feminine>". A piece not found, found another
-    number of times, or with no ending to change, is "left:audit:<piece>"
-    for the writer."""
-    used: list[str] = []
-    for raw in re.split(r"[,;]", words):
-        times = AUDIT_REPEAT.search(raw)
-        piece = AUDIT_ASIDE.sub("", raw).strip()
-        if not piece:
-            continue
-        want = int(times.group(1)) if times else 1
-        pattern = whole_word(piece)
-        before, now = len(pattern.findall(male)), len(pattern.findall(proposal))
-        if before and not now:
-            continue  # the words table changed it
-        feminine = audit_feminine(piece)
-        if now != want or feminine == piece:
-            used.append("left:audit:" + piece)
-            continue
-        proposal = pattern.sub(lambda m: audit_feminine(m.group(0)), proposal)
-        used.append(f"audit:{piece}>{feminine}")
-    return proposal, used
-
-
-def left_hits(proposal: str) -> list[str]:
-    """The scan's hits the draft left in place, as "left:<hit>": a word the
-    words table has no row for ("hijo mío" before it had one), which the
-    writer must change by hand and the table may want."""
-    from tools.checks.player_sex_scan import hits_2p
-    return ["left:" + hit for hit in hits_2p(markers.shown(proposal))]
-
-
-WORDS = re.compile(r"[^\W\d_]+")
-# A masculine word in apposition to a swapped address: "Bienvenida,
-# argoniano", "Bienvenida, guardia rojo" (STATUS A367).
-APPOSED = r",\s+(?:[a-záéíóúüñ]+\s+)?([a-záéíóúüñ]+(?:os|o|ón|[dts]or))(?![\w#])"
-
-
-def whole_word(word: str) -> re.Pattern[str]:
-    return re.compile(r"(?<![\w@])" + re.escape(word) + r"(?![\w#])", re.IGNORECASE)
-
-
-# The ending of a word that names its gender, as APPOSED reads it.
-GENDERED = re.compile(r"(?:os|o|ón|[dts]or)$", re.IGNORECASE)
-
-
-def head_word(body: str) -> str:
-    """The word of a hit that agrees with the player: the last one with a
-    gendered ending ("muñeco" in "muñeco de nieve", "orco" in "maldito
-    orco"), else the last word ("hombre" in "buen hombre")."""
-    words = WORDS.findall(body)
-    return next((w for w in reversed(words) if GENDERED.search(w)), words[-1])
-
-
-def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) -> list[str]:
-    """The words the draft let through unchanged that a writer must look at,
-    as "unchanged:<word>", each once and none a `left:` hit already names:
-    the word of each scan hit on the male text (a title whole, a prophecy
-    title with its article, "el Nerevarine", and "el que" likewise) that the
-    draft keeps as often as the male line has it, though the hit itself no
-    longer matches, but for a `pcrace` hit, which `race:` names; and a lower-case word in -o/-os/-ón/-dor (-tor, -sor)
-    set off by a comma after a swapped word, a race or other noun in
-    apposition to the address ("Bienvenida, argoniano"), which no scan rule
-    takes."""
-    from tools.checks.player_sex_scan import hits_2p
-    shown, plain = markers.shown(proposal), markers.shown(male)
-    named = {w.lower() for hit in left for w in WORDS.findall(hit.split(":", 1)[1])}
-    found: list[str] = []
-    for hit in hits_2p(plain):
-        kind, body = hit.split(":", 1)
-        if kind == "pcrace":
-            continue  # reworded, not swapped: `race:` and `left:` name it (DECISIONS 398(1))
-        word = (body if kind == "title"
-                # A prophecy title keeps its word ("la Nerevarine"), and "el
-                # que" its pronoun ("la que"): the article is what agrees.
-                else " ".join(WORDS.findall(body)[-2:]) if kind in ("prophecy", "relative")
-                else head_word(body))
-        pattern = whole_word(word)
-        if (len(pattern.findall(shown)) >= len(pattern.findall(plain)) > 0
-                and not {w.lower() for w in WORDS.findall(word)} <= named):
-            found.append(word)
-    for rule in used:
-        feminine = markers.shown(rule.split(">", 1)[1])
-        for m in re.finditer(r"(?<![\w@])(?i:" + re.escape(feminine) + ")" + APPOSED, shown):
-            word = m.group(1)
-            # Not "no" ("vampira, pero no") nor the speaker's own state
-            # ("Ahora no, orca, estoy ocupado"; STATUS A373).
-            if (len(word) > 2 and whole_word(word).search(plain)
-                    and word.lower() not in named and word.lower() not in not_agreeing()
-                    and not speaker_before().search(shown[:m.start(1)])):
-                found.append(word)
-    return ["unchanged:" + word for word in dict.fromkeys(found)]
-
-
 # --- split --------------------------------------------------------------------
 
 def unesc(text: str) -> str:
@@ -1171,9 +796,10 @@ def current_rows(table: Table, male: Located, recs: Iterable[Record]) -> list[tu
     return out
 
 
-# The columns of a `split` row, by position: the first four are required,
-# `note` defaults to "DECISIONS 388", `male_text` and `rules` are what
-# `draft` writes for the writer and are ignored, and `script` is optional.
+# The columns of a `split` row, by position: the first three are required,
+# an empty `text` copies the male line's, `note` defaults to "DECISIONS
+# 388", `male_text` and `rules` are ignored (the retired `draft` wrote
+# them; kept so `script` stays the eighth column), and `script` is optional.
 SPLIT_COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "text", "note",
                                   "male_text", "rules", "script")
 
@@ -1211,8 +837,8 @@ def split(table: Table, index: Index, rows: list[list[str]],
     edit the owner approved one id at a time; an allowed id that no row
     splits, or that no list names, is refused too, so a stale permission
     does not linger in a command. A twin text that agrees with %PCRace is
-    refused, since the gate's `race` rule would fail it (DECISIONS 398(1));
-    `draft` marks such a row "race:" in its rules column. Every row is
+    refused, since the gate's `race` rule would fail it (DECISIONS 398(1)).
+    An empty text starts the twin as the male line's text. Every row is
     checked before any is split.
     """
     wanted = {i.lower() for i in allowed}
@@ -1228,7 +854,7 @@ def split(table: Table, index: Index, rows: list[list[str]],
         if len(found) != 1:
             raise ValueError(f"{plugin} {male_id}: {len(found)} lines match")
         if not text.strip():
-            raise ValueError(f"{plugin} {male_id}: no female text")
+            text = align.esc(str(found[0].rec.get("text") or ""))
         if f"dialogueinfo:{male_id}".lower() in protected and male_id.lower() not in wanted:
             raise ValueError(f"{male_id}: a list of records no script rewrites "
                              "(variety-keep, spell-nofix) names it; split it only "
@@ -1237,9 +863,8 @@ def split(table: Table, index: Index, rows: list[list[str]],
         if race:
             raise ValueError(f"{male_id}: the twin text puts " + ", ".join(f'"{r}"' for r in race)
                              + " on %PCRace, which prints one masculine name, so the gate's "
-                             "`race` rule fails it; reword it, as the race as a form of "
-                             "address (DECISIONS 398(1)); `draft` marks the row \"race:\" "
-                             "in its rules column")
+                             "`race` rule fails it; give the row's text column a reword, as "
+                             "the race as a form of address (DECISIONS 398(1))")
         planned.append((row, unesc(text), split_script(row, found[0].rec)))
     changed_files: list[str] = []
     for row, text, script in planned:
@@ -1462,8 +1087,8 @@ def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("command", choices=("check", "sync", "draft", "split", "unsplit"))
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
+    parser.add_argument("command", choices=("check", "sync", "split", "unsplit"))
     parser.add_argument("args", nargs="*")
     parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
     parser.add_argument("--dry-run", action="store_true",
@@ -1494,19 +1119,6 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if problems else 0
     if args.command == "sync":
         return run_sync(table, index, ids, args.dry_run)
-    if args.command == "draft":
-        if len(args.args) != 2:
-            parser.error("draft needs <in.tsv> <out.tsv>")
-        paths = [layout.place(item.id, "player-sex-words") for item in layout.ancestry(layer)
-                 if layout.has(item.id, "player-sex-words")]
-        from tools.checks import player_sex_review
-        reviewed = player_sex_review.read(str(layout.place(layer, "player-sex-reviewed")))
-        out = draft_rows(read_tsv(args.args[0]), index, read_words(paths), reviewed)
-        head = "# plugin\tmale_id\tdialogue\ttext\tnote\tmale_text\trules\tscript\n"
-        Path(args.args[1]).write_text(head + "".join("\t".join(r) + "\n" for r in out),
-                                      encoding="utf-8")
-        print(f"player-sex: {len(out)} drafts -> {args.args[1]}")
-        return 0
     if args.command == "unsplit":
         if not ids:
             parser.error("unsplit needs ids")
