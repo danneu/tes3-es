@@ -44,13 +44,16 @@ class VoiceTextTest(unittest.TestCase):
                                          "source_text": "¿Qué quieres, dunmer?"}}
         self.assertEqual(self.found([line("1", "¿Qué quieres, dunmer?")], provenance), [])
 
-    def test_a_female_twin_on_the_male_lines_clip_is_checked(self) -> None:
-        # Intent: a twin plays its male line's clip (DECISIONS 388(3)), so a
-        # feminized twin of a voiced line no longer matches what is heard.
+    def test_a_female_twin_on_the_male_lines_clip_is_held_to_nothing(self) -> None:
+        # Intent: a twin with no clip of its own falls back to its male
+        # line's clip (DECISIONS 415), so a feminized twin of a voiced line
+        # may differ from it; the male line is still held to its clip.
         provenance = {"a/m/Hlo_1.mp3": {"text": "¡Hola, forastero!"}}
         records = [line("1", "¡Hola, forastero!", filters=pc(0)),
                    line("1F", "¡Hola, forastera!", "1", filters=pc(1))]
-        self.assertEqual(self.found(records, provenance), [("1F", "A/M/Hlo_1.mp3")])
+        self.assertEqual(self.found(records, provenance), [])
+        records[0]["text"] = "¡Hola, amigo!"
+        self.assertEqual(self.found(records, provenance), [("1", "A/M/Hlo_1.mp3")])
 
     def test_a_clip_with_no_stored_text_and_an_unvoiced_line_are_skipped(self) -> None:
         provenance = {"a/m/Hlo_1.mp3": {"marked": True, "reason": "no speech"}}

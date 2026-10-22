@@ -109,9 +109,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # The lines still to split by player sex (tools/checks/player_sex_scan.py,
         # TOOLING 392); the count is ratcheted, so it may only fall.
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
-        # Every voiced line says the text its Spanish clip was recorded from,
-        # a female twin included (tools/checks/voice_text.py, DECISIONS
-        # 388(3)); exceptions in the layer's voice-text-keep file.
+        # Every voiced line says the text of the Spanish clip it owns; a
+        # female twin on its male line's path owns none (DECISIONS 415), and
+        # twins of one recording read the same (tools/checks/voice_text.py);
+        # exceptions in the layer's voice-text-keep file.
         'voice-text': ['python3', '-m', 'tools.checks.voice_text', '--layer', layer],
         # Every `@form#` explicit link sits in a female twin's spoken line and
         # has a phrase-forms row naming a live topic; no row goes unused

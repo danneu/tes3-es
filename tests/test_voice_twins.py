@@ -162,15 +162,38 @@ class GateTest(unittest.TestCase):
         self.assertIn("python3 -m tools.voice.clips drop --layer core 1",
                       found[0].line("core"))
 
-    def test_a_twin_on_the_male_clip_is_told_to_get_its_own(self) -> None:
-        # Intent: deleting the male clip would take a right clip from the male
-        # line; the twin's fix is its own clip (DECISIONS 399(3)).
-        found = self.found(pair(), {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"}})
-        self.assertEqual([m.id for m in found], ["1F"])
-        shown = found[0].line("core")
-        self.assertNotIn("clips drop", shown)
-        self.assertIn("just voice-ui", shown)
-        self.assertIn("n/m/Hlo_1F.mp3", shown)
+    def test_a_twin_on_the_male_clip_owns_no_clip_and_is_held_to_nothing(self) -> None:
+        # Intent: a twin with no clip of its own falls back to its male
+        # line's Spanish clip (DECISIONS 415); only the male line is held to
+        # it, so the 11 lines with a Spanish clip may split.
+        self.assertEqual(self.found(pair(), {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"}}),
+                         [])
+
+    def groups(self, records: list[dict[str, Any]]) -> list[voice_text.TwinGroup]:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), records)
+            return voice_text.problems([fixture.plugin], {})[1]
+
+    def test_twins_of_one_recording_must_read_the_same(self) -> None:
+        # Intent: twins of male lines on one recording will share one clip
+        # on the twin path; the gate holds them together at commit time, not
+        # only the voice UI at promote time (STATUS A367).
+        def two(second: str, sound: str = MALE) -> list[dict[str, Any]]:
+            return pair() + [info("2", "¡Fuera, forastero!", "1F", 0, nxt="2F"),
+                             info("2F", second, "2", 1, sound=sound)]
+        self.assertEqual(self.groups(two("Fuera, forastera...")), [])
+        found = self.groups(two("¡Largo, forastera!"))
+        self.assertEqual([(g.male, sorted(g.texts)) for g in found],
+                         [("n/m/Hlo_1.mp3", ["1F", "2F"])])
+        self.assertIn("n/m/Hlo_1F.mp3", found[0].line())
+        # A twin already on its own path still counts with the others.
+        self.assertEqual(len(self.groups(two("¡Largo, forastera!", OWN))), 1)
+
+    def test_twins_of_different_recordings_may_differ(self) -> None:
+        records = pair() + [info("2", "¡Fuera, forastero!", "1F", 0, sound="Vo\\n\\m\\Hlo_2.mp3",
+                                 nxt="2F"),
+                            info("2F", "¡Largo, forastera!", "2", 1, sound="Vo\\n\\m\\Hlo_2.mp3")]
+        self.assertEqual(self.groups(records), [])
 
     def test_a_twin_on_its_own_path_is_held_to_its_own_clip(self) -> None:
         provenance = {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"},
@@ -270,6 +293,29 @@ class ServerTest(unittest.TestCase):
         with self.assertRaises(server.ApiError) as caught:
             self.run_promote(records)
         self.assertEqual(caught.exception.status, 409)
+
+    def test_a_male_clip_promotes_beside_a_fallback_twin_that_differs(self) -> None:
+        # Intent: DECISIONS 415, the owner may promote a male clip alone; its
+        # twin keeps the male path and falls back to the new clip, and the
+        # voice-text gate holds only the male line to it.
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        fixture = Fixture(root, pair())
+        vo = root / "vo"
+        (vo / "n" / "m").mkdir(parents=True)
+        (vo / "n" / "m" / "Hlo_1.mp3").write_bytes(b"")
+        state = self.state(fixture, catalog.build(vo, [], [("Morrowind", fixture.plugin)]))
+        male = "n/m/Hlo_1.mp3"
+        candidate = store.uuid7()
+        fixture.store.write_candidate(male, candidate, b"raw", {"text": "¡Fuera, forastero!"})
+        fixture.store.candidate_files(male, candidate)[1].write_bytes(b"mp3")
+        with mock.patch.object(server.State, "run_voice_progress"), \
+                mock.patch.object(server.State, "file_json", return_value={}):
+            state.promote(male, candidate)
+        self.assertEqual(fixture.store.provenance()[male]["source_text"], "¡Fuera, forastero!")
+        self.assertEqual(fixture.records()[2]["sound_path"], MALE)
+        self.assertEqual(voice_text.problems([fixture.plugin],
+                                             recorded_texts(fixture.store.provenance())),
+                         ([], []))
 
 
     def test_a_dropped_clip_is_listed_as_a_line_to_voice(self) -> None:

@@ -93,13 +93,18 @@ layer's `player-sex-words` table (masculine, feminine, note: whole words,
 case-insensitive, the first letter's case kept, longest first). A
 determiner before a swapped word agrees with it, through "buen" or
 "gran" ("un hermano" -> "una hermana", "un buen amigo" -> "una buena
-amiga"), and a match that is not the player stays (`about_player`:
+amiga"), and so does an adjective or participle right after it ("la
+Encarnada profetizado" -> "profetizada", `agree_after`); a match that is
+not the player stays (`about_player`:
 after "tu" or "su", after the speaker's own "estoy" or "soy", before a
 name, and "señor" before another word). It writes the TSV `split` reads,
 with the male text and the rules used beside the draft; the rules column
 also names, as "left:<hit>", each hit of the scan
 (tools/checks/player_sex_scan.py#hits_2p) the draft still holds, a word the
-table has no row for, and as "race:<words>" each agreement with %PCRace
+table has no row for; as "unchanged:<word>" each word the draft let
+through that a writer must look at, a scan hit's word whose hit no longer
+matches or a noun in apposition to a swapped address ("Bienvenida,
+argoniano", `unchanged_words`); and as "race:<words>" each agreement with %PCRace
 the draft holds (`race_agreement`), which `split` refuses. The draft is for
 a writer to correct; nothing applies it but `split`.
 
@@ -737,11 +742,43 @@ def agree_before(head: str) -> str:
         end = det.start()
 
 
+# The word right after a swapped one, past spaces only: an adjective or
+# participle that agrees with it ("la Encarnada profetizado" -> "profetizada",
+# STATUS A366). Lower case, so a name stays.
+WORD_AFTER_SWAP = re.compile(r"(\s+)([a-záéíóúüñ]{2,}?)(os|o)(?![\w#])")
+
+
+@functools.cache
+def not_agreeing() -> frozenset[str]:
+    """Words in -o/-os that do not agree with a noun before them: the scan's
+    STOP words ("como", "todo") and nouns of one gender (FIXED_NOUNS), but
+    for the speaker's "mío", which does ("amiga mía")."""
+    from tools.checks.player_sex_scan import FIXED_NOUNS, STOP
+    return (STOP | FIXED_NOUNS) - {"mío"}
+
+
+def agree_after(tail: str) -> tuple[str, int]:
+    """(the feminine of the adjective or participle that starts `tail`, the
+    text right after a swapped word, with the spaces before it; how many
+    characters of `tail` it replaces): " profetizado" -> " profetizada",
+    " mío" -> " mía". ("", 0) when no such word starts it: a gerund, a STOP
+    word or a fixed noun stays."""
+    from tools.checks.player_sex_scan import GERUND
+    m = WORD_AFTER_SWAP.match(tail)
+    if m is None:
+        return "", 0
+    word = m.group(2) + m.group(3)
+    if word in not_agreeing() or GERUND.search(word):
+        return "", 0
+    return m.group(1) + m.group(2) + ("as" if m.group(3) == "os" else "a"), m.end()
+
+
 def swap_plain(plain: str, swap: Swap, linked: bool) -> tuple[str, bool]:
     """One row applied to text outside the markers; whether it changed any.
 
     A match that `about_player` rules out stays; the determiners right before
-    a swapped word agree with it (`agree_before`).
+    a swapped word agree with it (`agree_before`), and so does an adjective
+    or participle right after it (`agree_after`).
     """
     word = swap.feminine if linked else markers.shown(swap.feminine)
     pieces: list[str] = []
@@ -749,8 +786,11 @@ def swap_plain(plain: str, swap: Swap, linked: bool) -> tuple[str, bool]:
     for m in swap.pattern.finditer(plain):
         if not about_player(plain[:m.start()], plain[m.end():], swap):
             continue
-        pieces.append(agree_before(plain[pos:m.start()]) + cased(word, m.group(0)))
-        pos = m.end()
+        if m.start() < pos:
+            continue  # the word `agree_after` already made feminine
+        after, used = agree_after(plain[m.end():])
+        pieces.append(agree_before(plain[pos:m.start()]) + cased(word, m.group(0)) + after)
+        pos = m.end() + used
     if not pieces:
         return plain, False
     pieces.append(plain[pos:])
@@ -795,8 +835,10 @@ def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap]) -> list[l
         text = str(male.rec.get("text") or "")
         proposal, used = draft(text, swaps, male.kind in markers.MARKED_KINDS)
         race = ["race:" + found for found in race_agreement(markers.shown(proposal))]
-        out.append([plugin, male_id, dialogue, align.esc(proposal), "",
-                    align.esc(text), ", ".join(used + left_hits(proposal) + race), ""])
+        left = left_hits(proposal)
+        out.append([plugin, male_id, dialogue, align.esc(proposal), "", align.esc(text),
+                    ", ".join(used + left + unchanged_words(text, proposal, used, left) + race),
+                    ""])
     return out
 
 
@@ -806,6 +848,46 @@ def left_hits(proposal: str) -> list[str]:
     writer must change by hand and the table may want."""
     from tools.checks.player_sex_scan import hits_2p
     return ["left:" + hit for hit in hits_2p(markers.shown(proposal))]
+
+
+WORDS = re.compile(r"[^\W\d_]+")
+# A masculine word in apposition to a swapped address: "Bienvenida,
+# argoniano", "Bienvenida, guardia rojo" (STATUS A367).
+APPOSED = r",\s+(?:[a-záéíóúüñ]+\s+)?([a-záéíóúüñ]+(?:os|o|ón|[dts]or))(?![\w#])"
+
+
+def whole_word(word: str) -> re.Pattern[str]:
+    return re.compile(r"(?<![\w@])" + re.escape(word) + r"(?![\w#])", re.IGNORECASE)
+
+
+def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) -> list[str]:
+    """The words the draft let through unchanged that a writer must look at,
+    as "unchanged:<word>", each once and none a `left:` hit already names:
+    the word of each scan hit on the male text (a title whole) that the
+    draft keeps as often as the male line has it, though the hit itself no
+    longer matches; and a lower-case word in -o/-os/-ón/-dor (-tor, -sor)
+    set off by a comma after a swapped word, a race or other noun in
+    apposition to the address ("Bienvenida, argoniano"), which no scan rule
+    takes."""
+    from tools.checks.player_sex_scan import hits_2p
+    shown, plain = markers.shown(proposal), markers.shown(male)
+    named = {w.lower() for hit in left for w in WORDS.findall(hit.split(":", 1)[1])}
+    found: list[str] = []
+    for hit in hits_2p(plain):
+        kind, body = hit.split(":", 1)
+        word = body if kind == "title" else WORDS.findall(body)[-1]
+        pattern = whole_word(word)
+        if (len(pattern.findall(shown)) >= len(pattern.findall(plain)) > 0
+                and not {w.lower() for w in WORDS.findall(word)} <= named):
+            found.append(word)
+    for rule in used:
+        feminine = markers.shown(rule.split(">", 1)[1])
+        for m in re.finditer(r"(?<![\w@])(?i:" + re.escape(feminine) + ")" + APPOSED, shown):
+            word = m.group(1)
+            if (whole_word(word).search(plain) and word.lower() not in named
+                    and word.lower() not in not_agreeing()):
+                found.append(word)
+    return ["unchanged:" + word for word in dict.fromkeys(found)]
 
 
 # --- split --------------------------------------------------------------------

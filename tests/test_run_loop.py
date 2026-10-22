@@ -182,6 +182,40 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual([d['chunk'] for d in disputes], [self.chunks[0]])
         self.assertEqual(self.runner.applied(), [])
 
+    def test_the_verified_path_is_taken_from_a_wordy_field(self) -> None:
+        # Regression, STATUS A367: chunk 003 of ps-p6 was blocked because its
+        # verifier wrote a sentence after the path in `verified`.
+        rel = self.chunks[0].replace('.json', '.verified.json')
+        for wordy, path in ((f'{self.root / rel} (all 40 items checked; spelling clean)',
+                             str(self.root / rel)),
+                            (f'`{rel}`', rel), (f'Wrote {rel}.', rel),
+                            (f'"{self.root / rel}"', str(self.root / rel))):
+            with self.subTest(wordy=wordy):
+                self.assertEqual(rl.verified_path(wordy), path)
+        self.assertIsNone(rl.verified_path('done, see above'))
+        for chunk in self.chunks:
+            self.verified(chunk)
+        results = [self.result(c) for c in self.chunks]
+        results[0]['verified'] += ' (all items checked; the dry run is clean)'
+        results[1]['verified'] = f'Wrote `{results[1]["verified"]}`.'
+        self.journal('s1', results, 100)
+        code, out, _ = self.finish('--apply')
+        self.assertEqual(code, 0, out)
+        self.assertNotIn('BLOCKED', out)
+
+    def test_a_verified_field_with_no_path_blocks_its_chunk_by_name(self) -> None:
+        for chunk in self.chunks:
+            self.verified(chunk)
+        results = [self.result(c) for c in self.chunks]
+        results[1]['verified'] = 'done, see above'
+        self.journal('s1', results, 100)
+        code, out, err = self.finish('--apply', '--journal', str(
+            self.root / 'journals/s1/subagents/workflows/wf_1/journal.jsonl'))
+        self.assertEqual(code, 1)
+        self.assertIn("names no .verified.json file: 'done, see above'", err)
+        self.assertIn(f'BLOCKED {self.chunks[1]}: no verify result in any journal', out)
+        self.assertEqual(self.runner.applied(), [])
+
     def test_missing_verified_or_result_blocks_apply(self) -> None:
         self.verified(self.chunks[0])
         self.journal('s1', [self.result(self.chunks[0])], 100)

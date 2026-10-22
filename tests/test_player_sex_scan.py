@@ -48,6 +48,22 @@ class HitsTest(unittest.TestCase):
         self.assertEqual(scan.hits_2p("Serás el primero en morir."), ["cop2:Serás el primero"])
         self.assertEqual(scan.hits_2p("Eres un forastero."), ["cop2:Eres un forastero"])
 
+    def test_resultar_and_se_te_ve_about_the_player_hit(self) -> None:
+        # Regression (STATUS A367): the ps-p6 writers found these unflagged.
+        self.assertEqual(scan.hits_2p("No me estás resultando muy encantador que digamos."),
+                         ["cop2:estás resultando muy encantador"])
+        self.assertEqual(scan.hits_2p("Se te ve indispuesto."), ["cop2:Se te ve indispuesto"])
+        self.assertEqual(scan.hits_2p("No se te ve preparado para esa clase de emociones."),
+                         ["cop2:se te ve preparado"])
+        self.assertEqual(scan.hits_2p("Me resultas muy trabajador."),
+                         ["cop2:resultas muy trabajador"])
+
+    def test_other_subjects_of_resultar_and_ver_do_not_hit(self) -> None:
+        for text in ("No me resulta agradable.", "Resultas mejor así.",
+                     "Se te ve bastante lejos de casa.",
+                     "Se te ve muy cansada."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
 
 def same_sex(value: int, **rec: object) -> dict[str, object]:
     return {"filters": [{"function": "SameSex", "comparison": "Equal",

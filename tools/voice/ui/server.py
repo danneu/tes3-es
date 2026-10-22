@@ -59,11 +59,11 @@ def check_sample_limits(count: int, total_seconds: float) -> None:
 def refuse_split_twins(entry: dict[str, Any]) -> None:
     """Refuse one clip for female twins that say different things: the twin
     path serves every twin of the male file (catalog.twin_entry)."""
-    texts = {catalog.normalize_voice_text(text): text for text in entry.get("twin_texts") or []}
-    if len(texts) > 1:
+    texts = catalog.differing_texts(entry.get("twin_texts") or [])
+    if texts:
         raise ApiError(
             f"the female twins on {entry['path']} say different things; make their texts "
-            "agree before promoting one clip for them: " + " | ".join(texts.values()),
+            "agree before promoting one clip for them: " + " | ".join(texts),
             status=409,
         )
 

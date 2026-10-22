@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
-"""Every voiced line keeps the text its Spanish clip says (DECISIONS 388(3)).
+"""Every voiced line keeps the text of the clip it owns (DECISIONS 399, 415).
 
 The layer's voice provenance file stores, for each generated clip, the text
 it was recorded from. A DialogueInfo whose sound path has such a clip must
 say that text, compared as the voice tool compares it
 (tools/voice/ui/catalog.py#normalize_voice_text, against
-tools/voice/voice_stale.py#recorded_texts). The female twin of a split line
-shares its male line's sound, so it is held to the male clip's text until
-the owner makes its own clip; then it sits on its own path
-(tools/tree/align.py#twin_sound_path) and is held to that clip. A twin on
-its own path with no clip there is a problem too: no vanilla file stands
-behind that path, so the player would hear nothing (DECISIONS 399(3)).
+tools/voice/voice_stale.py#recorded_texts).
+
+A line is held to the clip it owns (DECISIONS 415). A female twin that still
+plays its male line's sound path owns no clip: it falls back to the male
+clip, Spanish or English, and is held to nothing here; the `player-sex`
+gate holds its text to the male line. Once the owner makes its own clip it
+sits on its own path (tools/tree/align.py#twin_sound_path) and is held to
+that clip. A twin on its own path with no clip there is a problem too: no
+vanilla file stands behind that path, so the player would hear nothing
+(DECISIONS 399(3)).
+
+The twins of male lines that share one recording will share one clip on
+the twin path (catalog.twin_entry), so they must read the same, compared
+as above (tools/voice/ui/catalog.py#differing_texts, which the voice
+UI's promote also uses). A group whose texts differ is a problem whether
+its twins sit on the male path or their own.
 
 The fix for a mismatch is deleting the clip, not a keep row (DECISIONS
 399(2)): the text wins and the line plays the English recording until the
@@ -20,8 +30,8 @@ owner voices it again. Each problem prints the command that does it
 Usage: python3 -m tools.checks.voice_text [--layer ID]
 Reads the layer's own plugin directories, its voice provenance and its
 `voice-text-keep` file (id, clip, note: a line knowingly left saying other
-words than its clip). Prints one line per mismatch and per stale keep row,
-then
+words than its clip). Prints one line per mismatch, per group of twins
+that differ and per stale keep row, then
     voice-text: N problems, K stale (J kept)
 Exit 1 on any problem or stale row.
 """
@@ -31,36 +41,31 @@ import argparse
 import json
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from tools.tree import align, keeps
-from tools.voice.ui.catalog import normalize_voice_text
+from tools.voice.ui.catalog import differing_texts, normalize_voice_text
 from tools.voice.voice_stale import clip_key, recorded_texts
 
 KEEP_COLUMNS: tuple[str, ...] = ("id", "clip", "note")
 # Most dialogue files hold no voiced line; this skips them before parsing.
 VOICED = re.compile(r'"sound_path"\s*:\s*"[^"]')
 
+Record = dict[str, Any]
+
 
 @dataclass(frozen=True)
 class Mismatch:
-    """One voiced line whose text is not its clip's; `recorded` None for a
-    twin on its own path with no clip there. `own` is the twin path of a
-    female twin that plays its male line's clip: deleting that clip would
-    take a right clip from the male line, so the fix is the twin's own."""
+    """One voiced line whose text is not the clip it owns; `recorded` None
+    for a twin on its own path with no clip there."""
     id: str
     clip: str
     text: str
     recorded: str | None
-    own: str = ""
 
     def line(self, layer: str) -> str:
-        if self.own:
-            return (f"voice-text: {self.id} {self.clip}\n  text  {self.text}\n"
-                    f"  clip  {self.recorded}\n  fix: a female twin plays its male line's "
-                    f"clip; voice it in `just voice-ui`, where promoting its clip moves it "
-                    f"to {self.own} (DECISIONS 399(3))")
         if self.recorded is None:
             return (f"voice-text: {self.id} {self.clip}\n  a female twin on its own path with "
                     f"no clip there plays nothing\n  fix: promote its clip in `just voice-ui`, "
@@ -70,44 +75,82 @@ class Mismatch:
                 f"python3 -m tools.voice.clips drop --layer {layer} {self.id}")
 
 
-def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[Mismatch]:
-    """The voiced lines of `dirs` whose normalized text differs from their
-    clip's (`recorded`, as `recorded_texts` builds it), once per id and
-    clip, and the female twins on their own path with no recorded clip
-    there. The provenance stands for the file: promoting writes both and
+@dataclass
+class TwinGroup:
+    """The female twins whose male lines play one recording `male`: one
+    clip on the twin path will serve them all. `texts` maps each twin id to
+    its text."""
+    male: str
+    texts: dict[str, str] = field(default_factory=dict)
+
+    def line(self) -> str:
+        shown = "\n".join(f"  {iid}  {text}" for iid, text in self.texts.items())
+        return (f"voice-text: the female twins of {self.male} say different things\n{shown}\n"
+                f"  fix: make them read the same; they will share one clip on "
+                f"{clip_key(align.twin_sound_path(self.male))} (DECISIONS 399(3))")
+
+
+def file_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
+                    twins: dict[str, TwinGroup] | None = None) -> list[Mismatch]:
+    """The voiced lines of one dialogue file whose normalized text differs
+    from the clip they own (`recorded`, as `recorded_texts` builds it), and
+    the female twins on their own path with no recorded clip there. A twin
+    on its male line's path owns no clip and is skipped (DECISIONS 415).
+    Each twin is also added to `twins`, by its male line's folded clip key."""
+    out: list[Mismatch] = []
+    prev: Record | None = None
+    for rec in records:
+        before, prev = prev, (rec if rec.get("type") == "DialogueInfo" else None)
+        sound = str(rec.get("sound_path") or "")
+        if rec.get("type") != "DialogueInfo" or not sound or align.deleted(rec):
+            continue
+        key = clip_key(sound)
+        text = str(rec.get("text") or "")
+        iid = str(rec.get("id") or "")
+        where = ""
+        if before is not None and align.player_sex_copy_of(rec, before) is not None:
+            where = align.twin_sound(rec, before)
+            if twins is not None:
+                male = clip_key(str(before.get("sound_path") or ""))
+                twins.setdefault(male.lower(), TwinGroup(male)).texts[iid] = text
+        if where == "male":
+            continue
+        found = recorded.get(key.lower())
+        if found is None:
+            if where == "own":
+                out.append(Mismatch(iid, key, text, None))
+            continue
+        if normalize_voice_text(text) != normalize_voice_text(found[0]):
+            out.append(Mismatch(iid, key, text, found[0]))
+    return out
+
+
+def problems(dirs: list[Path],
+             recorded: dict[str, tuple[str, str]]) -> tuple[list[Mismatch], list[TwinGroup]]:
+    """The mismatches of every voiced line of `dirs`, once per id and clip,
+    and the groups of twins on one recording that say different things. The
+    provenance stands for the file: promoting writes both and
     `tools/voice/clips.py#drop` deletes both, and a receipt hashes only the
     provenance."""
     out: list[Mismatch] = []
     seen: set[tuple[str, str]] = set()
+    twins: dict[str, TwinGroup] = {}
     for directory in dirs:
         for path in sorted(directory.glob("*_Dialogue/*.json")):
             raw = path.read_text(encoding="utf-8")
             if not VOICED.search(raw):
                 continue
-            prev: dict[str, object] | None = None
-            for rec in json.loads(raw):
-                before, prev = prev, (rec if rec.get("type") == "DialogueInfo" else None)
-                sound = str(rec.get("sound_path") or "")
-                if rec.get("type") != "DialogueInfo" or not sound or align.deleted(rec):
-                    continue
-                key = clip_key(sound)
-                found = recorded.get(key.lower())
-                text = str(rec.get("text") or "")
-                iid = str(rec.get("id") or "")
-                where = ""
-                if before is not None and align.player_sex_copy_of(rec, before) is not None:
-                    where = align.twin_sound(rec, before)
-                if where == "own" and found is None:
-                    out.append(Mismatch(iid, key, text, None))
-                    continue
-                if found is None:
-                    continue
-                if (normalize_voice_text(text) != normalize_voice_text(found[0])
-                        and (iid.lower(), key.lower()) not in seen):
-                    seen.add((iid.lower(), key.lower()))
-                    own = clip_key(align.twin_sound_path(sound)) if where == "male" else ""
-                    out.append(Mismatch(iid, key, text, found[0], own))
-    return out
+            for found in file_mismatches(json.loads(raw), recorded, twins):
+                if (found.id.lower(), found.clip.lower()) not in seen:
+                    seen.add((found.id.lower(), found.clip.lower()))
+                    out.append(found)
+    split = [group for group in twins.values() if differing_texts(group.texts.values())]
+    return out, split
+
+
+def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[Mismatch]:
+    """The mismatches of `problems`, without the twin groups."""
+    return problems(dirs, recorded)[0]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -125,7 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     kept = keeps.read(str(layout.place(layer, "voice-text-keep")), KEEP_COLUMNS)
     used: set[keeps.Key] = set()
     left: list[Mismatch] = []
-    for found in mismatches(list(layout.plugin_dirs(layer)), recorded):
+    found_all, split = problems(list(layout.plugin_dirs(layer)), recorded)
+    for found in found_all:
         hit = kept.match((found.id.lower(), found.clip.lower()))
         if hit is None:
             left.append(found)
@@ -134,10 +178,13 @@ def main(argv: list[str] | None = None) -> int:
     stale = kept.stale(used)
     for found in left:
         print(found.line(layer))
+    for group in split:
+        print(group.line())
     for row in stale:
         print(row.stale_line("voice-text"))
-    print(f"voice-text: {len(left)} problems, {keeps.summary(len(stale), len(kept))}")
-    return 1 if left or stale else 0
+    print(f"voice-text: {len(left) + len(split)} problems, "
+          f"{keeps.summary(len(stale), len(kept))}")
+    return 1 if left or split or stale else 0
 
 
 if __name__ == "__main__":

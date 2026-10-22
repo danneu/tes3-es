@@ -73,6 +73,19 @@ def normalize_voice_text(text: str) -> str:
     return " ".join(collapsed.split())
 
 
+def differing_texts(texts: Iterable[str]) -> list[str]:
+    """The distinct texts of female twins whose male lines share one
+    recording, compared by `normalize_voice_text`, when there is more than
+    one; else []. Such twins will share one clip on the twin path
+    (`twin_entry`), so they must read the same: the voice UI refuses the
+    promote (tools/voice/ui/server.py#refuse_split_twins) and the voice-text
+    gate fails the tree (tools/checks/voice_text.py)."""
+    found: dict[str, str] = {}
+    for text in texts:
+        found.setdefault(normalize_voice_text(text), text)
+    return list(found.values()) if len(found) > 1 else []
+
+
 def normalize_sound_path(raw: str) -> str:
     """Return a sound_path in canonical form: forward slashes, no `vo/`, folded."""
     text = raw.replace("\\", "/").strip().strip("/")

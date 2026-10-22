@@ -142,8 +142,22 @@ def chunk_of_verified(path: str, root: Path) -> str:
     return str(p).replace('.verified.json', '.json')
 
 
+# The path in a verify result's `verified` field. A verifier may wrap it in
+# quotes or backticks or write a sentence before or after it (run ps-p6,
+# STATUS A367), so the path is the first token ending in ".verified.json".
+VERIFIED_PATH = re.compile(r"[^\s`'\"]+\.verified\.json")
+
+
+def verified_path(value: str) -> str | None:
+    """The verified file a result's `verified` string names, or None."""
+    found = VERIFIED_PATH.search(value)
+    return found.group(0) if found else None
+
+
 def verify_results(journal: Path, root: Path) -> dict[str, JsonObject]:
-    """chunk -> its last verify result in one journal."""
+    """chunk -> its last verify result in one journal. A `verified` string
+    that names no verified file is reported on stderr with the journal; its
+    chunk then has no result and `finish` blocks it."""
     found: dict[str, JsonObject] = {}
     for line in journal.read_text(encoding='utf-8').splitlines():
         if not line.strip():
@@ -152,7 +166,12 @@ def verify_results(journal: Path, root: Path) -> dict[str, JsonObject]:
         result: Any = event.get('result') if isinstance(event, dict) else None
         if event.get('type') == 'result' and isinstance(result, dict) \
                 and isinstance(result.get('verified'), str):
-            found[chunk_of_verified(result['verified'], root)] = result
+            path = verified_path(result['verified'])
+            if path is None:
+                print(f'run-loop: {journal}: a verify result names no .verified.json file: '
+                      f'{result["verified"][:200]!r}', file=sys.stderr)
+                continue
+            found[chunk_of_verified(path, root)] = result
     return found
 
 

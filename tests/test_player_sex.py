@@ -669,6 +669,66 @@ class DraftTests(unittest.TestCase):
         text, _ = player_sex.draft("¡Forastero!", self.swaps(), linked=False)
         self.assertEqual(text, "¡Forastera!")
 
+    def test_an_adjective_after_a_swapped_noun_agrees(self) -> None:
+        # Regression (STATUS A366): Peakstar's 1561421557898423058 drafted
+        # "la Encarnada profetizado".
+        swaps = self.swaps() + player_sex.read_words(
+            [self.table_of([("el Encarnado", "la Encarnada"), ("hermano", "hermana")])])
+        text, _ = player_sex.draft("ERES Nerevar Renacido, el Encarnado profetizado. "
+                                   "Amigo mío, hermano querido, forasteros perdidos.",
+                                   swaps, linked=False)
+        self.assertEqual(text, "ERES Nerevar Renacido, la Encarnada profetizada. "
+                               "Amiga mía, hermana querida, forasteros perdidos.")
+        # A STOP word, a fixed noun, a gerund, a name or punctuation stays.
+        for male, female in (("Un forastero como tú.", "Una forastera como tú."),
+                             ("Amigo, todo va bien.", "Amiga, todo va bien."),
+                             ("Hola, amigo Caius.", "Hola, amigo Caius."),
+                             ("Eres un amigo cuando quieres.", "Eres una amiga cuando quieres."),
+                             ("Mi amigo llorando.", "Mi amiga llorando."),
+                             ("Un amigo peligro.", "Una amiga peligro.")):
+            self.assertEqual(player_sex.draft(male, swaps, linked=False)[0], female, male)
+
+    def test_the_layer_table_drafts_the_words_of_run_ps_p6(self) -> None:
+        # Regression (STATUS A367): the writers made these by hand.
+        from tools.layout import tree
+        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
+        for male, female in (
+                ("Saludos, ciudadano. ¡Ladrón! Hola, viajero.",
+                 "Saludos, ciudadana. ¡Ladrona! Hola, viajera."),
+                ("Estás casi muerto, malherido, enfermo e impuro. ¿Sigues vivo?",
+                 "Estás casi muerta, malherida, enferma e impura. ¿Sigues viva?"),
+                ("Bendice y sé bendecido. Sé que Hrothmund te ha bendecido.",
+                 "Bendice y sé bendecida. Sé que Hrothmund te ha bendecido."),
+                ("Eres un candidato digno.", "Eres una candidata digna."),
+                ("Pareces ridículo. ¡Es ridículo, te lo digo!",
+                 "Pareces ridícula. ¡Es ridículo, te lo digo!"),
+                ("Todo ser vivo es sagrado.", "Todo ser vivo es sagrado."),
+                ("Estás listo para partir. Estás infectado.",
+                 "Estás @lista para partir#. Estás @infectada#.")):
+            self.assertEqual(player_sex.draft(male, swaps, linked=True)[0], female, male)
+
+    def test_a_draft_names_a_flagged_word_it_let_through(self) -> None:
+        swaps = self.swaps()
+        # A word in apposition to a swapped address, which no scan rule takes.
+        self.assertEqual(player_sex.unchanged_words(
+            "Bienvenido, argoniano, habla.", "Bienvenida, argoniano, habla.",
+            ["bienvenido>bienvenida"], []), ["unchanged:argoniano"])
+        self.assertEqual(player_sex.unchanged_words(
+            "Bienvenido, guardia rojo.", "Bienvenida, guardia rojo.",
+            ["bienvenido>bienvenida"], []), ["unchanged:rojo"])
+        # Not a word a left: hit names already, nor a STOP word or "favor".
+        proposal, used = player_sex.draft("Se te ve indispuesto, amigo.", swaps, linked=False)
+        left = player_sex.left_hits(proposal)
+        self.assertEqual(left, ["left:cop2:Se te ve indispuesto"])
+        self.assertEqual(player_sex.unchanged_words("Se te ve indispuesto, amigo.", proposal,
+                                                    used, left), [])
+        self.assertEqual(player_sex.unchanged_words(
+            "Bienvenido, por favor, todo bien.", "Bienvenida, por favor, todo bien.",
+            ["bienvenido>bienvenida"], []), [])
+        # A scan word the draft kept though its hit no longer matches.
+        self.assertEqual(player_sex.unchanged_words(
+            "Eres muy listo.", "Eres muy simpática y listo.", [], []), ["unchanged:listo"])
+
 
 if __name__ == "__main__":
     unittest.main()
