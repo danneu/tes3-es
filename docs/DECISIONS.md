@@ -6785,3 +6785,33 @@ corrections row may only bound a test the line already makes (435).
 
 Consequences: none for the tools; `linkmap-learnable` already checks
 that a dropped link leaves the topic reachable.
+
+## 443. A group said to the player counts her (2026-10-22, extends 388)
+
+Context: a third random reread of the lines judged `none` found 3 misses
+in 600, and a targeted reread on their patterns found 24 more. Their
+largest group was a plural noun with "como tú" said to the player
+("los forasteros como tú", "los zoquetes como tú"). The table judged it
+both ways: "patanes como tú" got a twin ("tipas como tú"), "aventureros
+como tú" was refuted as a generic plural, and the first targeted reread's
+own instructions said such groups stay masculine.
+
+Decision: (1) A plural noun or adjective with "como tú" (or "como usted")
+said to the player counts her in the group, so it agrees with a female
+player, in a neutral remark or an insult alike: "las forasteras como
+tú", "aventureras como tú" (owner 2026-10-22). (2) The same holds when
+the line places her in a group: "eres de esos amantes del lagarto"
+becomes "de esas", "no eres de los nuestros" becomes "de las nuestras".
+(3) A line that adds her to the speaker's mixed following keeps the
+masculine: Almalexia's "te cuento entre los míos" means her people, not
+her women. (4) Advice to the listener with an adjective on "te" ("te
+vuelve rápido y estúpido", "te hace sentir fuertísimo") is a twin, as
+the armor lines already were.
+
+Rejected: (1) Only insults agree: the line between an insult and a
+remark is a call each time, and a woman told "aventureros como tú"
+still hears herself grouped as men. (2) Always masculine: it would undo
+the "tipas como tú" twin and read wrong to a female player.
+
+Consequences: `docs/briefs/player-sex-verdict.md` lists the group cases.
+Run ps-p12 splits the 24 lines.

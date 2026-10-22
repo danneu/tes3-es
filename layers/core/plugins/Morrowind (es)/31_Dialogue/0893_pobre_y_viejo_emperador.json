@@ -10,6 +10,42 @@
     "flags": "",
     "id": "932108451282930609",
     "prev_id": "",
+    "next_id": "932108451282930609F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador se está haciendo viejo. No sé cuánto más aguantará. Y todo el Imperio igual, ya que estamos. Envejeciendo, digo. El emperador y las legiones han mantenido unido el Imperio durante cientos de años. Ha sido algo bueno, en general. Pero quizá ya sea hora de un cambio. Hora de algo joven y nuevo. ¿Qué? Ni idea. Porque soy viejo. A perro viejo no le llegan ideas nuevas. Pero quizá los jóvenes como tú deberían probar ideas nuevas. No sé. Podría ponerse feo. Pero el cambio nunca es bonito.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "932108451282930609F",
+    "prev_id": "932108451282930609",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -26,7 +62,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "El emperador se está haciendo viejo. No sé cuánto más aguantará. Y todo el Imperio igual, ya que estamos. Envejeciendo, digo. El emperador y las legiones han mantenido unido el Imperio durante cientos de años. Ha sido algo bueno, en general. Pero quizá ya sea hora de un cambio. Hora de algo joven y nuevo. ¿Qué? Ni idea. Porque soy viejo. A perro viejo no le llegan ideas nuevas. Pero quizá los jóvenes como tú deberían probar ideas nuevas. No sé. Podría ponerse feo. Pero el cambio nunca es bonito.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

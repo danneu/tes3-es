@@ -10,7 +10,7 @@ Bloodmoon (es)	314254978230829820	Greeting 0	Greeting	4a01e0bbf9ea	twin	audit	un
 Bloodmoon (es)	2022623305278403449	Greeting 0	Greeting	ea014705ebc4	none	audit			
 Bloodmoon (es)	4268234201271522767	Greeting 0	Greeting	8359404b01ec	none	audit			
 Bloodmoon (es)	4445282811792129285	Greeting 0	Greeting	0fe8a1465827	none	audit			
-Bloodmoon (es)	6534313421794514813	Greeting 0	Greeting	358a53b7ab43	none	audit			
+Bloodmoon (es)	6534313421794514813	Greeting 0	Greeting	358a53b7ab43	twin	editor	de los nuestros	comparison or group	A Skaal greeting tells the player 'you are not of our people'. She is the subject of the partitive, so the line becomes 'no eres de las nuestras', as the player-sex brief rules for 'uno de los nuestros'; run ps-p12 (A407)
 Bloodmoon (es)	14685265822458631302	Greeting 0	Greeting	2ccf0f19b525	none	audit			
 Bloodmoon (es)	21776189282283124423	Greeting 0	Greeting	8359404b01ec	none	audit			
 Bloodmoon (es)	27638249131682119725	Greeting 0	Greeting	9765cfa14205	none	audit			
@@ -4546,7 +4546,7 @@ Morrowind (es)	2608978782032312857	Greeting 5	Greeting	b7dce839c276	none	audit
 Morrowind (es)	2618730816270503334	Greeting 5	Greeting	2883097c4b8d	none	audit			
 Morrowind (es)	2629414065284123305	Greeting 5	Greeting	6f4fb4527039	twin	audit	el responsable	predicate noun	Player is the one responsible.
 Morrowind (es)	2633015505182120312	Greeting 5	Greeting	fac6a15dbb78	none	audit			
-Morrowind (es)	2640199572654020499	Greeting 5	Greeting	c5548adad99f	none	audit			
+Morrowind (es)	2640199572654020499	Greeting 5	Greeting	c5548adad99f	twin	editor	esos caciques	comparison or group	'No eres de esos caciques del pueblo' asks if the player belongs to the townbosses. Under the 'eres de esos nativos' -> 'de esas' precedent, a female player gets 'esas'; run ps-p12 (A407)
 Morrowind (es)	2646320955271516510	Greeting 5	Greeting	8513259f9228	none	audit			
 Morrowind (es)	2658031032260410329	Greeting 5	Greeting	2b9f29070ada	none	audit			
 Morrowind (es)	2664332391951626719	Greeting 5	Greeting	bff2c09899e6	none	sweep-1			
@@ -6625,7 +6625,7 @@ Morrowind (es)	22382137861203922950	alguien asesinado	Topic	d613e1a9d237	twin	au
 Morrowind (es)	1248469011642291	alguien en particular	Topic	96bf9dca6ba0	none	audit			
 Morrowind (es)	5553705712003887	alguien en particular	Topic	ebb5dd6e0032	none	sweep-1			
 Morrowind (es)	6318612083747919	alguien en particular	Topic	6686943257ed	none	audit			
-Morrowind (es)	10555270992657418	alguien en particular	Topic	77b62a82b7a9	none	audit			
+Morrowind (es)	10555270992657418	alguien en particular	Topic	77b62a82b7a9	twin	editor	partidario	predicate noun	'Si no eres Telvanni ni partidario de los Telvanni' describes the listener herself, so a female player needs 'partidaria'; run ps-p12 (A407)
 Morrowind (es)	14245092772722720	alguien en particular	Topic	e09b969a2cf6	none	sweep-1			
 Morrowind (es)	34622617239783310	alguien en particular	Topic	5b5166b0f6e6	none	audit			
 Morrowind (es)	49844641175214412	alguien en particular	Topic	c25e918bab6e	none	audit			
@@ -9951,7 +9951,7 @@ Morrowind (es)	580687901619326537	Dunmer	Topic	5bce0c5dca73	none	sweep-1
 Morrowind (es)	1099415527244467957	Dunmer	Topic	d54a3ed697f1	none	sweep-1			
 Morrowind (es)	1709656033245726087	Dunmer	Topic	f18d4c704749	none	audit			
 Morrowind (es)	2383529902280815725	Dunmer	Topic	5e1e1d5cf0f6	none	sweep-1			
-Morrowind (es)	2768358951609618900	Dunmer	Topic	032dbbfa9d80	none	audit			
+Morrowind (es)	2768358951609618900	Dunmer	Topic	032dbbfa9d80	twin	editor	forasteros	comparison or group	Vedam Dren tells the player that the Dunmer will fight beside 'outlanders like you'. Under the owner ruling the group counts her: 'codo con codo con forasteras como tú'; run ps-p12 (A407)
 Morrowind (es)	6658279302972929041	Dunmer	Topic	f18d4c704749	none	audit			
 Morrowind (es)	9639165152960224367	Dunmer	Topic	30845f426767	none	sweep-1			
 Morrowind (es)	17339189141133213639	Dunmer	Topic	ab4b9b2de0d5	none	audit			
@@ -10711,7 +10711,7 @@ Morrowind (es)	103529874438814500	expiar	Topic	926073c2a0b1	none	audit
 Morrowind (es)	109151125391286498	expiar	Topic	9e82428d97b0	none	audit			
 Morrowind (es)	137014233828513376	expiar	Topic	e68aade840a9	none	audit			
 Morrowind (es)	169214992578629842	expiar	Topic	6ff7c4bd7893	none	audit			Refuted: %PCRace prints a masculine race name, and 'ningún' agrees with that printed noun. The line reads correctly for a woman too. The brief forbids agreement across %PCRace only in a twin; this is no address or copula shape, so it needs no twin.
-Morrowind (es)	191153171265434993	expiar	Topic	c2d1c0eb0e92	none	audit			
+Morrowind (es)	191153171265434993	expiar	Topic	c2d1c0eb0e92	twin	editor	de los nuestros	comparison or group	'You are not of the fellowship' is said to %PCName. The player-sex brief lists 'uno de los nuestros' -> 'una de las nuestras', and precedent 296091549943003757 settles 'eres de esos' -> 'de esas', so here: 'No eres de las nuestras'; run ps-p12 (A407)
 Morrowind (es)	217853089931466267	expiar	Topic	5d46b542fe0f	none	audit			
 Morrowind (es)	231882382698622131	expiar	Topic	9d03d08470f0	none	audit			
 Morrowind (es)	271324816566017278	expiar	Topic	06f71f534df3	none	audit			
@@ -11304,9 +11304,9 @@ Morrowind (es)	2034180072117528938	Grazelands	Topic	0b91925a9266	none	sweep-1
 Morrowind (es)	2242221488342626566	Grazelands	Topic	d8e04746c664	none	sweep-1			
 Morrowind (es)	2493620117244669532	Grazelands	Topic	d8e04746c664	none	sweep-1			
 Morrowind (es)	2741620771306707872	Grazelands	Topic	25f297a88a5b	none	sweep-1			
-Morrowind (es)	204622623729111807	greef	Topic	b90b33ee7f35	none	audit			
-Morrowind (es)	821927189225231220	greef	Topic	b90b33ee7f35	none	audit			
-Morrowind (es)	19502326473064029723	greef	Topic	b90b33ee7f35	none	audit			
+Morrowind (es)	204622623729111807	greef	Topic	b90b33ee7f35	twin	editor	fuertísimo	predicate adj	Generic-you advice with an adjective on te ('te hace sentir fuertísimo'), matching precedent 16323104462012610132: fuertísima ('torpe' stays); run ps-p12 (A407)
+Morrowind (es)	821927189225231220	greef	Topic	b90b33ee7f35	twin	editor	fuertísimo	predicate adj	Same greef line: 'te hace sentir fuertísima' for a female listener; run ps-p12 (A407)
+Morrowind (es)	19502326473064029723	greef	Topic	b90b33ee7f35	twin	editor	fuertísimo	predicate adj	Same greef line: 'te hace sentir fuertísima' for a female listener; run ps-p12 (A407)
 Morrowind (es)	4552588072723760	Gremio de Ladrones	Topic	4023cea856cc	none	audit			
 Morrowind (es)	13731163488516640	Gremio de Ladrones	Topic	6c7bf3a40eae	none	audit			
 Morrowind (es)	20542870625208619	Gremio de Ladrones	Topic	72c61555dd93	none	audit			
@@ -12304,7 +12304,7 @@ Morrowind (es)	228318266398231471	lagarto asqueroso	Topic	3bfa507d9206	none	swee
 Morrowind (es)	263100942239126784	lagarto asqueroso	Topic	a21170a364d2	none	sweep-1			
 Morrowind (es)	788124170173441370	lagarto asqueroso	Topic	daf220508a20	none	audit			
 Morrowind (es)	2050727572292896028	lagarto asqueroso	Topic	405726d952d2	none	audit			
-Morrowind (es)	2811822118191877957	lagarto asqueroso	Topic	eb36f36dbc24	none	audit			
+Morrowind (es)	2811822118191877957	lagarto asqueroso	Topic	eb36f36dbc24	twin	editor	esos	comparison or group	'¿Eres de esos amantes del lagarto?' asks if the player belongs to that group. It follows the settled 'eres de esos nativos' -> 'de esas' precedent (296091549943003757); run ps-p12 (A407)
 Morrowind (es)	5780240082796110303	lagarto asqueroso	Topic	56e722fb73a4	none	sweep-1			
 Morrowind (es)	32703240341435732611	lagarto asqueroso	Topic	7933adf25ac4	none	audit			
 Morrowind (es)	16387268341934210306	Lago Amaya	Topic	afb7fa232114	none	audit			
@@ -12823,7 +12823,7 @@ Morrowind (es)	258030180245451464	Maleficio negro	Topic	8718c5479bda	none	audit
 Morrowind (es)	274411852152014200	Maleficio negro	Topic	8e038ebfd9f0	none	audit			
 Morrowind (es)	710931352669115448	Maleficio negro	Topic	eed6e8119314	none	audit			
 Morrowind (es)	1301327073112815215	Maleficio negro	Topic	7bdad12eb791	none	audit			
-Morrowind (es)	1381345251844718733	Maleficio negro	Topic	1df886d40bb8	none	audit			
+Morrowind (es)	1381345251844718733	Maleficio negro	Topic	1df886d40bb8	twin	editor	sirvientes	comparison or group	Under the owner ruling, 'mere servants like you' counts the player, who was sent by Dratha, so it becomes 'simples sirvientas como tú'; run ps-p12 (A407)
 Morrowind (es)	1563516389297868833	Maleficio negro	Topic	f6dc5791d0a7	none	audit			
 Morrowind (es)	1801015442259206251	Maleficio negro	Topic	8eeaee66e357	none	audit			
 Morrowind (es)	2332118487701510594	Maleficio negro	Topic	9de79243caa0	none	audit			
@@ -13009,7 +13009,7 @@ Morrowind (es)	14907237482778020549	mensaje codificado	Topic	c7c2f46c2b06	none	a
 Morrowind (es)	16476267211507815211	mensaje codificado	Topic	61ee39854825	none	sweep-1			
 Morrowind (es)	21664174012860815518	mensaje codificado	Topic	aaa9a33ad369	none	audit			
 Morrowind (es)	22456288281347113467	mensaje codificado	Topic	afd91d394526	none	audit			
-Morrowind (es)	29884170711652327409	mensaje codificado	Topic	e7f18951cf80	none	audit			
+Morrowind (es)	29884170711652327409	mensaje codificado	Topic	e7f18951cf80	twin	editor	los que	comparison or group	Divayth Fyr is rebuking the player. 'Those as young as you' is a group defined by her and that counts her, so the owner ruling makes it 'las que son tan jóvenes como tú'; run ps-p12 (A407)
 Morrowind (es)	1740610969133214148	mentiras sangrientas	Topic	d629821c8d25	none	audit			
 Morrowind (es)	14496281543190528927	mentiras sangrientas	Topic	24a67935d825	none	sweep-1			
 Morrowind (es)	151688412179425756	mercader	Topic	a00199514661	none	audit			
@@ -14843,7 +14843,7 @@ Morrowind (es)	389521061191299872	pequeño secreto	Topic	d8d28647a006	none	sweep
 Morrowind (es)	452027941264710687	pequeño secreto	Topic	66ddb43b5549	none	audit			
 Morrowind (es)	456720023181477534	pequeño secreto	Topic	7681e37a8d20	none	audit			
 Morrowind (es)	673821472106711099	pequeño secreto	Topic	32c1abf73e7e	none	audit			
-Morrowind (es)	703916010385010941	pequeño secreto	Topic	60e0278a5f3d	none	audit			
+Morrowind (es)	703916010385010941	pequeño secreto	Topic	60e0278a5f3d	twin	editor	Los forasteros	comparison or group	This is the exact case in the owner ruling: 'You're an outlander' addresses her, so 'Los forasteros como tú' becomes 'Las forasteras como tú'; run ps-p12 (A407)
 Morrowind (es)	785732822678819521	pequeño secreto	Topic	32c1abf73e7e	none	audit			
 Morrowind (es)	882713976215622955	pequeño secreto	Topic	3f2ebd0f6b54	none	audit			
 Morrowind (es)	892231101795131411	pequeño secreto	Topic	34cdc480827c	none	audit			
@@ -15022,7 +15022,7 @@ Morrowind (es)	32211263923028324412	Plantación Dren	Topic	d0feb758b1dd	none	aud
 Morrowind (es)	26941327052309030909	plata	Topic	a4583eb22bd0	none	sweep-1			
 Morrowind (es)	10342193718913446	plumas de riscazor	Topic	0c1c2845e95c	none	sweep-1			
 Morrowind (es)	19159312491610111973	plumas de riscazor	Topic	0c1c2845e95c	none	sweep-1			
-Morrowind (es)	932108451282930609	pobre y viejo emperador	Topic	f2a98376595c	none	audit			
+Morrowind (es)	932108451282930609	pobre y viejo emperador	Topic	f2a98376595c	twin	editor	los jóvenes	comparison or group	Under the owner ruling, 'young folks like you' counts the player in the group, so the article agrees with her: 'las jóvenes como tú'; run ps-p12 (A407)
 Morrowind (es)	472124081241971946	pociones	Topic	9abfce545dee	none	audit			
 Morrowind (es)	3144611471925214760	pociones	Topic	9abfce545dee	none	audit			
 Morrowind (es)	3237732066846131594	pociones	Topic	9abfce545dee	none	audit			
@@ -16463,12 +16463,12 @@ Morrowind (es)	10598195842914226196	Sjoring Corazón-de-Piedra	Topic	69596ad39ed
 Morrowind (es)	30204235622024525152	Sjoring Corazón-de-Piedra	Topic	e6ee17da6545	none	audit			
 Morrowind (es)	31547305661085429731	Sjoring Corazón-de-Piedra	Topic	aefe163b3cb5	none	audit			
 Morrowind (es)	185161417613490273	Sjorvar Boca-de-Caballo	Topic	99147dce4a8e	none	audit			
-Morrowind (es)	161885324679832454	skooma	Topic	688d77c2020c	none	audit			
-Morrowind (es)	256681892893712889	skooma	Topic	fc4cd5a36db4	none	audit			
-Morrowind (es)	291629891287021266	skooma	Topic	688d77c2020c	none	audit			
-Morrowind (es)	2200231351129827390	skooma	Topic	fc4cd5a36db4	none	audit			
-Morrowind (es)	2521731792966111939	skooma	Topic	688d77c2020c	none	audit			
-Morrowind (es)	19239314151101228532	skooma	Topic	fc4cd5a36db4	none	audit			
+Morrowind (es)	161885324679832454	skooma	Topic	688d77c2020c	twin	editor	rápido; estúpido	predicate adj	Same generic-you line as 2521731792966111939: 'te vuelve rápida ... estúpida' for a female listener; run ps-p12 (A407)
+Morrowind (es)	256681892893712889	skooma	Topic	fc4cd5a36db4	twin	editor	rápido; estúpido	predicate adj	Same generic-you adjectives on te as the %Name variant; only the last sentence differs: rápida, estúpida; run ps-p12 (A407)
+Morrowind (es)	291629891287021266	skooma	Topic	688d77c2020c	twin	editor	rápido; estúpido	predicate adj	Same generic-you line as 2521731792966111939: 'te vuelve rápida ... estúpida' for a female listener; run ps-p12 (A407)
+Morrowind (es)	2200231351129827390	skooma	Topic	fc4cd5a36db4	twin	editor	rápido; estúpido	predicate adj	Same generic-you adjectives on te as the %Name variant; only the last sentence differs: rápida, estúpida; run ps-p12 (A407)
+Morrowind (es)	2521731792966111939	skooma	Topic	688d77c2020c	twin	editor	rápido; estúpido	predicate adj	Generic-you advice with adjectives on te ('te vuelve rápido y fuerte, pero torpe y estúpido'), same as the settled 16323104462012610132 precedent: rápida, estúpida (fuerte, torpe stay); run ps-p12 (A407)
+Morrowind (es)	19239314151101228532	skooma	Topic	fc4cd5a36db4	twin	editor	rápido; estúpido	predicate adj	Same generic-you adjectives on te as the %Name variant; only the last sentence differs: rápida, estúpida; run ps-p12 (A407)
 Morrowind (es)	9994018184987189	Skyrim	Topic	83961b971d0e	none	audit			
 Morrowind (es)	11435168465822993	Skyrim	Topic	83961b971d0e	none	audit			
 Morrowind (es)	41782332526963666	Skyrim	Topic	83961b971d0e	none	audit			
@@ -17643,7 +17643,7 @@ Morrowind (es)	28722210552542225114	unirte al Gremio de Ladrones	Topic	232ee8bff
 Morrowind (es)	29105304272092326474	unirte al Gremio de Ladrones	Topic	84c199262d64	none	audit			
 Morrowind (es)	9302122742326012	unirte al Gremio de Luchadores	Topic	b9993e470fc9	twin	sweep-1	Traidor despreciable	address	"Worthless traitor. Get out of my sight." calls the player a traitor to her face, as a guild member turned away from the Fighters Guild. A female player needs "Traidora despreciable".
 Morrowind (es)	87143819197936888	unirte al Gremio de Luchadores	Topic	3eff8d33624c	none	audit			
-Morrowind (es)	292531804432634565	unirte al Gremio de Luchadores	Topic	f3551f6d99a1	none	audit			Refuted: The article agrees with the rank name the placeholder prints, which stays masculine under DECISIONS 390(6). The brief keeps 'eres el archimaestro de la Casa Redoran' as is and drops a rank's article only before a feminine predicate (ps-p2 ruling). This line has no feminine predicate, so 'el %NextPCRank' is fine for a woman and nothing genders her.
+Morrowind (es)	292531804432634565	unirte al Gremio de Luchadores	Topic	f3551f6d99a1	twin	editor	el %NextPCRank; preparado	predicate adj	The player has just joined, so the article before her new rank describes her (DECISIONS 393(4)), and 'cuando te sientas preparado' is a participle about her; both take the feminine for a female player; run ps-p12 (A407)
 Morrowind (es)	2498952861388531122	unirte al Gremio de Luchadores	Topic	6fa75cb515ed	none	audit			
 Morrowind (es)	20537145132165415588	unirte al Gremio de Luchadores	Topic	1b785e9aaa8d	none	audit			
 Morrowind (es)	24869190251394419206	unirte al Gremio de Luchadores	Topic	c1f167180202	none	sweep-1			
@@ -17720,7 +17720,7 @@ Morrowind (es)	2701357291645311948	vampirismo	Topic	70bdd7ae11d3	none	sweep-1
 Morrowind (es)	12045269321106310824	vampirismo	Topic	71ac4bbb4688	none	audit			
 Morrowind (es)	9496591091148345	vampiros	Topic	a84783806c33	none	sweep-1			
 Morrowind (es)	14870871278879258	vampiros	Topic	1851a55edce6	none	sweep-1			
-Morrowind (es)	28134581168723745	vampiros	Topic	1f408f6e75f9	none	editor			unsplit: "el Nerevarine" names the prophecy figure, as 3025523536158696475F; editor A384
+Morrowind (es)	28134581168723745	vampiros	Topic	1f408f6e75f9	twin	editor	el Nerevarine	title	Kaushad's line has a B3_ZainabBride >= 5 filter, so the player has been named Nerevarine. 'el Nerevarine no tiene nada que temer' points at her ('so you have nothing to worry about'), so a female player needs 'la Nerevarine'; run ps-p12 (A407)
 Morrowind (es)	43968095295613136	vampiros	Topic	572f9629adef	none	audit			
 Morrowind (es)	147188869406924347	vampiros	Topic	9b36976dc440	none	audit			
 Morrowind (es)	152598349116099679	vampiros	Topic	9b36976dc440	none	audit			
@@ -22276,7 +22276,7 @@ Tribunal (es)	2422207641853619720	Greeting 1	Greeting	ebf5b2124eba	none	audit
 Tribunal (es)	2437984541039226907	Greeting 1	Greeting	e34c82a173e8	none	audit			
 Tribunal (es)	2456069213170710951	Greeting 1	Greeting	51d9e8ab7ebb	none	sweep-1			
 Tribunal (es)	2456347492827431491	Greeting 1	Greeting	df78010b84c0	none	audit			
-Tribunal (es)	2458884461596521935	Greeting 1	Greeting	633259f6f548	none	audit			
+Tribunal (es)	2458884461596521935	Greeting 1	Greeting	633259f6f548	twin	editor	aventureros	comparison or group	Trels Varis says 'adventurers like you' to the player. The owner ruling names this case: 'aventureras como tú'; run ps-p12 (A407)
 Tribunal (es)	2503632720735818187	Greeting 1	Greeting	26484315334e	none	sweep-1			
 Tribunal (es)	2520446032464019980	Greeting 1	Greeting	b933216e19aa	none	audit			
 Tribunal (es)	2522617779939027197	Greeting 1	Greeting	b3262c872d41	twin	audit	el valiente %PCName	third person	"la valiente %PCName" for a female player.
@@ -23035,7 +23035,7 @@ Tribunal (es)	32061131621299025489	Chrysamere	Topic	4fca7231a38a	none	audit
 Tribunal (es)	12575149702803028773	Ciudad Mecánica	Topic	c185e56cbb0f	none	audit			
 Tribunal (es)	114081229067071273	coleccionista	Topic	a87044e1867c	none	audit			
 Tribunal (es)	166313732200628430	coleccionista	Topic	16c87137b62d	none	audit			
-Tribunal (es)	224922331640914658	coleccionista	Topic	fca9a5fa5325	none	audit			
+Tribunal (es)	224922331640914658	coleccionista	Topic	fca9a5fa5325	twin	editor	los zoquetes	comparison or group	Geon Auline insults the player with 'oafs like you'. The owner ruling names this exact case: 'las zoquetes como tú'; run ps-p12 (A407)
 Tribunal (es)	233528457296777232	coleccionista	Topic	d5cae6335e91	none	audit			
 Tribunal (es)	1471723992466816280	coleccionista	Topic	b63231df51b6	none	audit			
 Tribunal (es)	61982505850111334	Colmillo de Haynekhtnamet	Topic	a2f0da395eba	none	audit			
@@ -23976,7 +23976,7 @@ Tribunal (es)	2295813895379914141	Ofertas especiales	Topic	5c22b04ab944	none	aud
 Tribunal (es)	2371819802309949221	Ofertas especiales	Topic	4b222f98e662	none	audit			
 Tribunal (es)	2465476842073618630	Ofertas especiales	Topic	3f4095b3b4aa	none	sweep-1			
 Tribunal (es)	2510369071092228686	Ofertas especiales	Topic	13fe71cd37d0	none	audit			
-Tribunal (es)	2661891033107710170	Ofertas especiales	Topic	7661bb522670	none	audit			
+Tribunal (es)	2661891033107710170	Ofertas especiales	Topic	7661bb522670	twin	editor	clientes distinguidos	comparison or group	Ten-Tongues says 'valued customers like yourself' to the player. Under the owner ruling the group counts her: 'clientas distinguidas como tú' (at the least, distinguidas); run ps-p12 (A407)
 Tribunal (es)	17531312191488331465	Ofertas especiales	Topic	e351c1cf2bb2	none	audit			
 Tribunal (es)	17567202471447812467	Ofertas especiales	Topic	a28e21528be4	none	audit			
 Tribunal (es)	19030310932854616575	Ofertas especiales	Topic	1a094946a9b7	none	audit			

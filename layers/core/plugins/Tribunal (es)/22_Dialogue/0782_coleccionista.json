@@ -46,6 +46,53 @@
     "flags": "",
     "id": "224922331640914658",
     "prev_id": "114081229067071273",
+    "next_id": "224922331640914658F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizá tenga más suerte si abro una tienda de algún tipo, ya que los zoquetes como tú parecen más interesados en vender cosas que en conseguírselas a los inversionistas. ¿Oíste eso, %PCName? Es SARCASMO.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_EstateSale",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224922331640914658F",
+    "prev_id": "224922331640914658",
     "next_id": "1471723992466816280",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1471723992466816280",
-    "prev_id": "224922331640914658",
+    "prev_id": "224922331640914658F",
     "next_id": "166313732200628430",
     "data": {
       "dialogue_type": "Topic",

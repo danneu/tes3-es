@@ -10,6 +10,53 @@
     "flags": "",
     "id": "28134581168723745",
     "prev_id": "",
+    "next_id": "28134581168723745F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los vampiros son monstruos que se alimentan de sangre humanoide. Alguna vez fueron humanos como tú y yo, pero contraen la enfermedad de sangre de otro vampiro y se convierten ellos mismos en vampiros. Por eso siguen existiendo. Todos los odian, y aun así nadie quiere acercarse a ninguno. Pero ¿no dice la profecía que el Nerevarine no tiene nada que temer de la enfermedad? De modo que no tienes de qué preocuparte, estoy seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28134581168723745F",
+    "prev_id": "28134581168723745",
     "next_id": "14870871278879258",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14870871278879258",
-    "prev_id": "28134581168723745",
+    "prev_id": "28134581168723745F",
     "next_id": "1899743161758025545",
     "data": {
       "dialogue_type": "Topic",

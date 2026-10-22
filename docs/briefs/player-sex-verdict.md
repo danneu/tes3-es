@@ -23,7 +23,11 @@ Spanish must agree with a female player. That covers:
 - third-person mentions of her, even in a remark that sounds general
   ("Venim nunca nombrará adalid a un forastero", said of her own bid);
 - relatives ("eres el que");
-- comparisons or groups that count her;
+- comparisons or groups that count her: a plural with "como tú" said
+  to her ("las forasteras como tú", insult or not), and a group she is
+  placed in ("eres de esas...", "de las nuestras") (DECISIONS 443);
+- advice to the listener with an adjective on "te" ("te hace sentir
+  fuertísima");
 - "juntos", "nosotros", "ambos" from a female speaker when the group is
   just her and the player ("pronto estaremos juntos", "entre nosotros");
 - an adjective or article about her before %PCRank or %PCClass ("un buen
@@ -35,7 +39,8 @@ NOT counted:
 
 - words about the speaker or a third party;
 - generic statements;
-- groups that do not include her;
+- groups that do not include her, and the speaker's mixed following she
+  joins ("te cuento entre los míos");
 - a male speaker's "juntos";
 - faction rank names themselves (DECISIONS 390(6));
 - words with one form for both sexes;
