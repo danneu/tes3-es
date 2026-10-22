@@ -169,9 +169,18 @@ Prose passes run on `.claude/workflows/translate-batches.js`. Each chunk goes
 to a writer, which rewrites the flagged lines against a brief in
 `docs/briefs/` using each item's `context` and journals file. An Opus verifier
 then fixes clear defects, keeps the writer's choice where two readings are
-defensible and reports those as disputes. The owner decides the disputes,
-`batch-apply` writes each verified chunk, the checks run and the batch is
-committed. Nothing in the workflow writes `layers/core/plugins/`.
+defensible and reports those as disputes. The verifier also judges whether
+each spoken line it checks genders the player
+(`docs/briefs/player-sex-verdict.md`) and stores the verdict in the line's
+verified entry. The owner decides the disputes, then
+`just run finish <args> --apply` writes each verified chunk and the
+verifiers' player-sex verdicts into `player-sex-reviewed.tsv`, then runs the
+checks, and the batch is committed. A twin verdict makes its line a
+candidate of a later player-sex run, and `finish` names any edited line left
+without a verdict, with the command that judges it. A batch set not made by
+`just run prepare` needs an args file for `finish`:
+`{"chunks": ["tmp/batches/x.000.json", ...], "layer": "core", "run": {"name": "<pass>"}}`.
+Nothing in the workflow writes `layers/core/plugins/`.
 
 ### Checks and exception files
 

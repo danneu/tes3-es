@@ -4524,3 +4524,53 @@ row gets no Choice-label check; the old rule flagged none of them. Any
 edit to an unsplit spoken line's Spanish leaves it unreviewed until a
 verdict covers it, so every pass that edits dialogue must judge its
 lines.
+
+## 429. The batch workflow judges player sex on the lines it edits (2026-10-22)
+
+Extends 345, 426 and 428.
+
+Context: since TOOLING 426 and 428, an edit to the Spanish of an
+unsplit spoken line of a split kind changes its review hash. The line is
+then unreviewed, and the check set fails until a verdict covers it.
+Every pass that edits dialogue would stop there.
+
+Decision:
+
+1. `docs/briefs/player-sex-verdict.md` holds the rules for judging a
+   line and the verdict's format. The sweep workflow's readers and
+   refuters and the batch workflow's verifiers read it. Each script names
+   it as `VERDICT_RULES`, and a test checks both name the same file.
+2. The verifier of `.claude/workflows/translate-batches.js` judges every
+   DialogueInfo item of a split kind that is neither a female twin nor
+   split. It judges the line as its file leaves it, text and Choice
+   labels. The verdict goes in the item's verified entry as
+   `player_sex`: none, or twin with words, shape and why.
+3. `just run finish` writes one entry per edited DialogueInfo line, with
+   its verdict, to `tmp/runs/<run>.player-sex.json`
+   (`tools/runs/run_loop.py#verdict_lines`). It sets a verdict aside when
+   the decided es_new is not the `es_writer` the dispute reported, and
+   when one line's items carry two verdicts. It runs
+   `player_sex_review run --dry-run` before apply, and a failure blocks
+   apply. It runs `player_sex_review run` after the batches and before
+   the checks.
+4. `python3 -m tools.checks.player_sex_review run` writes a row for every
+   plugin copy of each line, hashed on the line as applied
+   (`tools/checks/player_sex_review.py#run_plan`). A line whose row is
+   still current keeps it, and a verdict that disagrees with that row is
+   named, not applied. A line of another kind or a split line takes no
+   row (`#needs_no_row`). A line whose field is not the run's text is
+   reported, not judged.
+5. `run` names the twin verdicts as candidates of a later player-sex run,
+   and lists the run's lines the scan still finds unreviewed, with the
+   commands that judge them (`#report_run`).
+
+Rejected: a `twin` or `none` call per line, since each ends in a full
+scan. Verdicts in the journal's verify result, since disputes there are
+keyed by id alone and an INFO id can sit in two topics. Blocking apply on
+a missing verdict, since the check set already fails on it and `finish`
+names the line.
+
+Consequences: a pass applied with bare `batch-apply` writes no verdicts;
+an args file lets `finish` drive it (README.md#the-batch-loop). A
+disputed verdict is also set aside when the verifier's `es_writer` quote
+is inexact; that line then needs a one-off ruling.
