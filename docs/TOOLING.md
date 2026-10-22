@@ -4435,3 +4435,41 @@ Rejected: keeping a ratchet on the unreviewed count, which allows a
 rise. Making the scan exit 1, which would break the sweep and drop the
 scan's metrics. Giving `unsplit` its own flags to write rows, which
 would make two writers of none rows.
+
+## 427. A failed check prints its logs, and the vanilla-pair skip needs a matching female line first (2026-10-22)
+
+Context: a failed `player-sex-scan` in `just check` printed only its
+metrics. The lines it names were only in its log under the receipt
+folder. A look for unsplit lines that share a recording with a split
+line showed why some gendered lines escaped the scan and every sweep.
+The scan took a line for the English half of a vanilla PcSex pair when
+any PcSex line of its topic had the same filters and speaker fields; it
+ignored disposition, speaker sex and order. So one Nord "What is it,
+lass?" at disposition 50 covered every unfiltered Nord Hello, including
+"Get out of here, before you get hurt!" at disposition 0, which a woman
+hears. Such lines were neither candidates nor unreviewed. This extends
+TOOLING 424 and 426.
+
+Decision:
+
+1. Under a failed check's status line, the runner prints its stdout and
+   stderr logs (`tools/checks/runner.py#failure_lines`). For
+   player-sex-scan it also prints the first few lines the scan names
+   (unreviewed lines, stale rows, a twin's gendered Choice label), then
+   how many more, counted from the `unreviewed` metric.
+2. A line is a half of a vanilla pair when it tests PcSex itself, or
+   when a female-player line with exactly its other conditions, speaker
+   sex and disposition included, comes before it in its topic
+   (`tools/checks/player_sex_scan.py#sex_paired`, `#fires_when`). The
+   engine takes the first line that fires, so only then does a woman
+   never reach the line.
+
+Rejected: a check keyed on shared recordings (an unsplit line on a split
+line's clip). It catches only lines whose clip happens to have a split
+line, while the loose pair rule hid lines on every clip.
+
+Consequences: the scan found new candidates a woman hears and neutral
+lines to judge, which got none rows (STATUS A386). Over the English
+masters, `sex_paired` gives the same pair halves in file order and in
+the engine's merged order (`tools/checks/check_esm_reverts.py#merged_topics`).
+The scan's time did not change.
