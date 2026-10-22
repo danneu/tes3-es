@@ -1,7 +1,7 @@
 # Titles and topic-id casing: apply brief (2026-10-19)
 
 Read AGENTS.md, docs/evidence/356/20261019-titles/report.md, findings.tsv, and
-DEC-0157, DEC-0185, DEC-0264, DEC-0293, DEC-0296, DEC-0304, DEC-0347, DEC-0353 first.
+DEC-0157, DEC-0185, DEC-0264, DEC-0293, DEC-0296, DEC-0304, DEC-0347, DEC-0356 first.
 
 ## The rule (owner, 2026-10-19)
 
@@ -71,8 +71,8 @@ with a capital and DEC-0185 says otherwise; report what you chose.
 - Never edit DECISIONS, TOOLING, README, ROADMAP, GUIDELINES or the
   justfile. Draft one unnumbered entry,
   docs/evidence/356/20261019-titles/decisions-titles.md, for the rule, its
-  exceptions, the answers and the counts (it amends DEC-0353 only by
-  generalizing it), and one TOOLING draft if rename_topic.py changes.
+  exceptions, the answers and the counts (it generalizes the prophecy-verse
+  title rule to every cited title), and one TOOLING draft if rename_topic.py changes.
 - Commits: Conventional Commits, why-body, no attribution, STATUS run row
   in the same commit. One commit per kind: the quotes/case fixes; the
   names (batalla, Herramientas, Reina Loba, J'Zhirr); the script support

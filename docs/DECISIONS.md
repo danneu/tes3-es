@@ -213,20 +213,12 @@ Rejected:
 - An "atracar" -> "asaltar" lexicon row: the uses left are nautical, so it would flag only correct sentences.
 
 ## DEC-0044. Headings inside book text follow the names' sentence case (2026-09-04)
-Context: pass 4 sentence-cased every Book `name`, but the title, part and
-chapter lines inside the `text` field kept the upstream Title Case, so the
-inventory read "Un baile en el fuego, cap. 1" and the open book "Un Baile en
-el Fuego, Capítulo I". 251 books were affected.
-Decision: every heading line inside a book (title, part, chapter, volume,
-the lowercase part after a colon) takes the same sentence case as names,
-with the same proper-noun tables; bylines, datelines and ALL-CAPS headings
-(scroll incantations, a few shouted titles) stay as written. A title cited
-inside prose is prose and is left to the prose pass.
-Consequences: `scripts/book_headings.py` (dry-run by default, `--apply`);
-251 records, 41 of them in the skip lists done by hand; one pass 4 residue
-found on the way (names whose small words stayed capitalized, "Un juego En
-La cena") is fixed in the same wave.
-Status: applied.
+
+Rule: Every heading line inside a book's text (title, part, chapter, volume, and the part after a colon, which starts lower case) takes the sentence case of Book names, with the same proper-noun tables. Bylines, datelines and ALL-CAPS headings (scroll incantations, shouted titles) stay as written; `layers/core/tables/book-sections.tsv` holds the per-line rulings. A title cited inside prose is not a heading; DEC-0356 governs it.
+
+Why: The inventory showed "Un baile en el fuego, cap. 1" while the open book read "Un Baile en el Fuego, Capítulo I"; one book should not carry two casings of its own title.
+
+Rejected: Keeping the upstream Title Case inside the text: English capitalization, and it splits from the name field.
 
 ## DEC-0045. DialogueInfo records are keyed by topic; duplicated vanilla ids are real (2026-09-04)
 Context: the roadmap listed two DialogueInfo ids that exist twice with
@@ -1323,41 +1315,6 @@ Why: the English article is a calque in a Spanish title; nothing in the game exp
 
 Rejected: "Una breve historia del Imperio"; "volumen N" on the title line; "los Furias" (masculine article, drops "men"); "Esqueletos" for Bonemen; "los Transformados"; "Acuse de Recibo de Barca".
 
-## DEC-0292. "Sobre Morrowind, la provincia imperial": the subtitle is lower case, and the dialogue cites it that way (2026-09-24)
-
-Context: run B07's bk_OnMorrowind writer lower-cased the subtitle line
-"the Imperial Province" ("la provincia imperial"). The verifier agreed but
-logged a dispute, because 6 of the 8 dialogue lines that cite the full
-title wrote "Sobre Morrowind, la Provincia Imperial" (topic historia de
-Morrowind, 1071_historia_de_Morrowind.json: 12474147772691111755,
-26641290942936731915, 2824215751328330834, 31831207152653332496,
-26431244142805929937, 27365739087626328). The other two (book_history
-236713753295718220, book_OnMorrowind 2792793691877310201) were already
-lower case. The book's name field is only "Sobre Morrowind" (DEC-0157),
-and no entry had settled the subtitle.
-
-Decision: (1) The orchestrator ruled lower case. Spanish titles capitalize
-only the first word and proper names, and the subtitle is a descriptive
-apposition. It says what Morrowind is, a province of the Empire, and the
-book's thesis is Morrowind's "transition from an independent nation to a
-province of the Empire". It is not Cyrodiil's byname "the Imperial
-Province", which keeps its capitals ("Cyrodiil (also known as the Imperial
-Province)"). The reasoning is DEC-0244's split between descriptive
-apposition and byname, applied to a title. (2) The book keeps "Sobre
-Morrowind<BR>la provincia imperial" as its title lines. The 6 capitalized
-dialogue citations now read "Sobre Morrowind, la provincia imperial", so
-all 8 citations and the book agree. No other record in src/ cites the
-title. None of the 6 lines is in spell-nofix.txt or variety-keep.txt, and
-the change of case touches no topic link.
-
-Rejected: "la Provincia Imperial" (the English title case, and the byname
-of another province); following the 6-to-2 dialogue majority (a majority
-does not settle orthography, DEC-0290).
-
-Consequences: STATUS B07; the addendum's "Series set by run B07". No
-terms/core entry, because the title is not a name field and legacy-v1
-matching cannot tell case.
-
 ## DEC-0293. Forms the House of Troubles run fixed for the books (2026-09-24)
 
 Rule: bk_HouseOfTroubles_c and _o carry one text, with the impersonal "se le / se les" of DEC-0047. These forms hold across the books: Tsaesci's "Snake Palace" is "Palacio de la Serpiente" and Tang Mo "Mil Islas de los Monos"; "Mount Dagoth-Ur" is "Monte Dagoth-Ur", "Mount of Dagoth-Ur" "el Monte de Dagoth-Ur"; Guildmagister is "magíster del Gremio", Palatinus "el palatino"; "alto señor artesano"; Nocturnal is "la Señora de la Noche", "mistress" "señora"; "Associate Scribe" is "escriba asociado".
@@ -1522,39 +1479,15 @@ Rejected: "la Lady" for a house's Lady. Coining Spanish pun names: a naming deci
 
 ## DEC-0316. The Saryoni graces reworded in the books and the shrine scripts together (2026-10-15)
 
-Context: entry DEC-0313 kept the sermon books' grace text identical to the
-shrine scripts' MessageBox text and deferred its faults. A reading of
-all seven graces against the English found two named faults and four
-more: Justice's "el reparto justo obtiene ... como fruto" (fair dealing
-is conduct, and "como fruto" is padding); Pride's "me mantendré junto a
-ellos" ("stay beside them" for "insist upon them"); Humility's
-"grandioso mundo" ("grandiose" for "greater") with two verbs sharing one
-object; Valor's "desalentaré" ("lose heart" for "quail"); Daring's
-"evitaré ... bajo la máscara" ("shun", "behind"); Courtesy's
-"perniciosa" ("ruinous" for "hurtful").
+Rule: The seven Saryoni graces have one Spanish wording, shared by the two sermon books and the seven shrine Script records; a change to one changes all. A script edit changes only `text`, since OpenMW compiles the source at load. Pride reads "los haré valer, a ellos y a mis antiguos derechos": "hacer valer" is the Spanish for insisting on rights.
 
-Decision: (1) The six graces read: Valor "No me arredraré ni daré la
-espalda, sino que haré frente a mis enemigos y a mi miedo"; Daring "No
-rehuiré el riesgo ni me esconderé tras la máscara del consejo prudente,
-pues la fortuna favorece a los audaces"; Justice "... pues el trato
-justo se gana el amor, la confianza y el respeto de nuestro pueblo";
-Courtesy "No diré palabra hiriente ni áspera, sino que hablaré con
-respeto, ..."; Pride "... y los haré valer, a ellos y a mis antiguos
-derechos" ("hacer valer" is the Spanish for insisting on rights);
-Humility "No me pavonearé ni me acicalaré con vanidad, sino que
-conoceré el lugar que ocupo en el ancho mundo y daré gracias por él".
-Generosity stays as aligned in run RUN-A118. (2) The books and the scripts
-change together and stay identical; the scripts change only `text`, as
-in RUN-A118, since OpenMW compiles the source at load.
+Why: The books quote the MessageBox the player reads at the shrine, so two wordings would read as two prayers.
 
-Rejected: Pride "me afirmaré en ellos" (with persons it reads "lean on
-them"); "los defenderé con firmeza" (adds "defend"); Courtesy "aplacar
-la ira" ("apartar" keeps the Proverbs echo).
-
-Consequences: two books (keep-listed, edited by hand) and seven Script
-records in 08_Script.json. The book headings stay lower case ("La
-gracia del valor") while the scripts write "La Gracia del Valor"; that
-casing is left for a later pass, not a fault of meaning.
+Rejected:
+- The upstream wordings, each a fault of meaning: Pride "me mantendré junto a ellos", Valor "desalentaré", Humility "grandioso mundo", Courtesy "perniciosa", Justice "como fruto", Daring "evitaré".
+- Pride "me afirmaré en ellos": with persons it reads "lean on them".
+- Pride "los defenderé con firmeza": it adds "defend".
+- Courtesy "aplacar la ira": "apartar" keeps the Proverbs echo.
 
 ## DEC-0317. "Lord X" and "Lady X" are titles, in prose and in names (2026-10-15)
 
@@ -1739,48 +1672,16 @@ Why: this is DEC-0348(3) applied to clones, info order and the two expansions, n
 
 Rejected: resetting prev_id and next_id from the masters wholesale: it detaches the female copies and points re-created infos at ids their topic lacks.
 
-## DEC-0353. Prophecy verse titles: sentence case, in quotes (2026-10-19)
-
-Context: the owner had kept the capitals of the prophecy-verse titles in the
-journals ("El Extraño", "Las Siete Maldiciones"), per DEC-0264. The owner
-revisited that call: a verse title is a title and follows the sentence
-case of book titles, like the Book names already did ("El extraño", "Las
-siete maldiciones", "La profecía perdida").
-
-Decision: (1) The three verse titles are written in sentence case,
-inside quotes, everywhere, journals included: "El extraño", "Las siete
-maldiciones", "La profecía perdida". "Las siete maldiciones del Sharmat"
-(EN "The Seven Curses of the Sharmat", the same prophecy as one speaker
-remembers it) follows them. (2) "las Siete Visiones" keeps its capitals
-as the prophecy's name (DEC-0264). (3) A book heading that is the verse
-itself stays unquoted. (4) The descriptive "siete maldiciones" of the
-verses and lines ("las siete maldiciones de Dagoth Ur") stays lower case
-and unquoted.
-
-Rejected: the capitalized form (the first answer).
-
-Consequences: 14 records. 9 dialogue lines and journal entries change
-case (2619330914230387314 also gains its quotes); 4 lines put an
-unquoted title in quotes ('Herramientas de Kagrenac'
-568820157669732248, 'profecías Nerevarine' 308574348295993367, 'pasar la
-prueba' 309174525291904929, 'Primera prueba' 1449919062308162706), as
-does "Las siete maldiciones" in Sharn's notes (bk_a1_4_sharnsnotes).
-None is voiced. The `Siete Maldiciones` row leaves
-tables/proper-nouns.tsv. Left for the orchestrator: the topic ids "La
-Profecía Perdida", "Las Siete Maldiciones" and "el Extraño" keep their
-capitals. Changing them is a case-only rename, which `rename_topic.py`
-does not handle safely (347 Consequences, "Durmientes").
-
 ## DEC-0356. Cited work titles: sentence case in straight double quotes (2026-10-19)
 
-Rule: A cited book, poem, song, sermon, prophecy verse or foreign title is sentence case in straight double quotes, a needed article outside (`las "Crónicas de Nchuleft"`). A thing in the world keeps its capitals ("las Siete Visiones"); laws and charters keep theirs with no quotes ("Ley de Gremios"); a label (a Book's name, a quest name, a title line) takes no quotes, and a name's own quote marks stay where the English has them ("'Diez-Lenguas' Weerhat"; spoken lines write the topic id). A title topic id is sentence case like any topic id (DEC-0185).
+Rule: A cited book, poem, song, sermon, prophecy verse or foreign title is sentence case in straight double quotes, a needed article outside (`las "Crónicas de Nchuleft"`). A thing in the world keeps its capitals ("las Siete Visiones"); laws and charters keep theirs, unquoted ("Ley de Gremios"); a label (a Book's name, quest name, title line) takes no quotes, and a name's own quote marks stay as in the English ("'Diez-Lenguas' Weerhat"; spoken lines write the topic id). A title's words used as a description are plain ("las siete maldiciones"). A title topic id is sentence case (DEC-0185).
 
 Why: A bare sentence-case title reads as prose. Curly quotes and « are not separators in OpenMW's keyword search and break links.
 
 Rejected:
 - Title case inside the quotes: it copies the English.
-- Quotes in quest names: they nest in the journal heading.
-- Bare foreign titles: they read as names of classics.
+- Quotes in quest names: they nest in journal headings.
+- Bare foreign titles: they read as classics' names.
 
 ## DEC-0359. Out-of-batch twin fixes, Voice filters and description families (2026-10-20)
 
@@ -1864,27 +1765,13 @@ Rejected:
 
 ## DEC-0375. An unpaired " -- " break is "..." (2026-10-20)
 
-Context: the release sweep of 2026-10-20 found the English double hyphen
-copied into Spanish as " -- " in six level-up texts (`Level_Up_Level4`, 6,
-12, 15, 17 and 20, shown at every level-up) and in denegorScript. For
-example: "Toda la energía y el tiempo que desperdiciaste -- es un pecado."
-Spanish does not write a double hyphen. DEC-0313 covers only the
-signature "-- Name", which is "—Name".
+Rule: An English " -- " that breaks a sentence with nothing to pair it becomes "..." in Spanish, written as the project writes "..." elsewhere ("...que desperdiciaste... es un pecado."). A paired dash around an aside takes the Spanish raya pair, and a signature "-- Name" is "—Name" (DEC-0313). A deliberate "--" (a stutter such as "D-d--d-disculpa", separator lines, a rules list) is listed in `layers/core/keep/typography-keep.tsv`; the `typography` gate fails on any other.
 
-Decision (owner 2026-10-20): an English " -- " that breaks a sentence with
-nothing to pair it becomes "..." in Spanish, written the way the project
-writes "..." elsewhere: "...que desperdiciaste... es un pecado." The seven
-texts are changed (RUN-A277). A paired English dash around an aside is
-not covered here; it keeps the raya pair of Spanish typography.
+Why: Spanish does not write a double hyphen.
 
-Rejected: (1) A lone raya "—". In Spanish a raya opens and closes an aside;
-one with no partner reads as English. (2) A colon or comma chosen by sense
-for each line. More idiomatic in places, but it loses the pause the level-up
-texts are written around.
-
-Kept: the English stutter "E-e--e-excuse me" ("D-d--d-disculpa"), developer
-separator lines, and the rules list of bk_bm_aevar; `layers/core/keep/typography-keep.tsv`
-lists each. The `typography` gate fails on any other "--" (TOOL-0376).
+Rejected:
+- A lone raya "—": a raya opens and closes an aside; alone it reads as English.
+- A colon or comma chosen per line: more idiomatic in places, but it loses the pause the level-up texts are written around.
 
 ## DEC-0378. Honorifics are lower case before a name (2026-10-20)
 

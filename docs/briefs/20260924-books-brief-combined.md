@@ -521,7 +521,7 @@ English changes.
 - **No-h's picture book** keeps "Boat Ack" verbatim; both copies one text.
 - **bk_ChangedOnes**: "el Empeño Psijic" for "Psijic Endeavor".
 
-### Series set by run B07 (draft DEC-0292, DEC-0293)
+### Series set by run B07 (draft DEC-0293)
 
 - **"Sobre Morrowind, la provincia imperial"**: the subtitle is a
   descriptive apposition, lower case, in the book and in every dialogue
