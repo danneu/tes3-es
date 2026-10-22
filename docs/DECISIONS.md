@@ -6726,3 +6726,35 @@ already proves every row.
 
 Consequences: A394's 32 rows (35 rows, 48 lines with the twins). Its
 open patterns are owner questions in STATUS.
+
+## 434. The owner's rulings on repeated base-game slips (2026-10-22, extends 433)
+
+Context: 433(4) sends a slip repeated across many lines to the owner.
+A394 left five such patterns.
+
+Decision: (1) Hostile greetings that test ReactionLow (or ReactionHigh)
+`>= -2` test `ReactionLow <= -2`, as their comments and male clip lines
+show; ReactionLow is 0 for a player in no rival faction, so `>= -2`
+fired for nearly everyone. FactionRankDifference lines whose comment or
+male clip line names a reaction follow. (2) The "heard of you" Hello
+lines that test the speaker's Reputation, where their comments say
+PCReputation, test PcReputation. The clothing lines that test the
+speaker's Reputation stay. (3) A ladder whose milder rung comes first,
+so the harsher line never plays, keeps its order and text; the mild
+rung gets an upper bound in an empty filter slot (PcCrimeLevel >= 100
+gains < 1000). The bound may only limit what the line already tests.
+(4) 7324245462460320100 ("give up crime") tests PcCrimeLevel >= 100
+with that bound, its Random100 test being the slip. (5) A wounds ladder
+whose text speaks of the player's wounds tests PcHealthPercent, not the
+speaker's HealthPercent. (6) A run that is the same as a ruled one on
+the same clips takes the same fix, though the owner did not name it.
+
+Rejected: leaving the patterns as vanilla, since the owner wants a
+correct game; swapping a ladder's values, which mismatches the text;
+capping a ladder whose text would then insult the better-dressed player
+more harshly (two Dark Elf and Breton clothing ladders).
+
+Consequences: A395, 101 rows (136 rows, 171 lines with the twins); 66
+dead Hello lines now play and none becomes unreachable. Left for the
+owner in STATUS: the Redguard female Attack `== 25` / `== 15` lines and
+a few runs without evidence of the value meant.

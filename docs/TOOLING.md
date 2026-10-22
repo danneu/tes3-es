@@ -4676,3 +4676,41 @@ with their twins). Core's built files are byte-identical. Only
 DialogueInfo rows are supported; another type needs its own placement
 rules first. LEEME tells the player the last content= line may be
 deleted to play the game as it shipped.
+
+## 435. Corrections rows that fill an empty filter slot (2026-10-22)
+
+Extends 432; implements DECISIONS 434(3).
+
+Context: a 432 row can only change a value the line already holds, so
+the upper bound of DECISIONS 434(3) needs a new filter. The engine takes
+a filter's slot from the first byte of its SCVR rule and tests every
+filter of a line, whatever their order
+(components/esm3/dialoguecondition.cpp#DialogueCondition::load,
+apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStructs,
+references/openmw f4bec414). The player-sex split puts PcSex last in
+both halves (tools/tree/align.py#pc_sex).
+
+Decision: (1) A row whose was is null adds a filter. Its field is
+filters[N], N the number of filters the core line has, so the filter is
+appended; on a split line both halves get it after PcSex. (2) now is a
+whole filter whose index is a slot from 0 to 5 that neither half and the
+English line use. (3) Once all the line's rows apply, another filter of
+the line must test the same filter_type, function and variable, so the
+new filter only bounds what the line already tests
+(tools/build/corrections.py#empty_slot_problem, #ladder_problem). (4)
+The corrections check reports a row that breaks this as `empty`, and as
+`english` when the master has a filter at that place or in that slot.
+
+Rejected: (1) Renumbering PcSex to put the bound before it, an unlogged
+change to a field. (2) Letting a row name any list position or slot,
+which can collide with PcSex on a split line. (3) Allowing any new
+filter, which would let a row add a design condition rather than fix a
+slip.
+
+Consequences: A395's bounds use it. Core and the player-sex structure do
+not change. A row's filters[N] depends on whether core splits the line:
+a later split or unsplit of a bounded line fails the corrections check
+until the row is renumbered, loudly. Nothing yet flags two filters of
+one line sharing a slot index (core's split of 14229176771973728820 gave
+PcSex the slot its clothing filter uses); OpenMW reads the index from
+the rule, so it is harmless there.
