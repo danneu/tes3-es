@@ -17,19 +17,25 @@ an explicit link `@forastera#` reads as "forastera", so a Topic twin that
 carries one matches a Voice twin, which may carry none. A player who repeats the choice or reloads hears both, and the
 conventions rule is that identical English and filters get identical
 Spanish. The count is a ratchet metric of the layer's ratchet, held at 0 since
-the sweep (DEC-0258); the check is TOOL-0229.
+the sweep (DEC-0258). A ratchet at 0 already fails any rise, so the check
+runner adds no gate of its own on the count.
 
 The speaker is the DialogueInfo's `speaker_id` in the Spanish plugins (the
-last plugin that carries the id wins, as the loader has it).
+last plugin that carries the id wins, as the loader has it). Dialogue lines
+of two speaker ids are never grouped: a player does not compare what two
+named NPCs say.
 
 A line with no speaker id is counted apart, per Spanish topic id and English
 text: a guard, a class or a faction population says it, and a player who
-asks the same topic of two of them compares the answers. Those groups are
+asks the same topic of two of them compares the answers. The topic is the
+Spanish id, the name the player sees and the name the report and the keep
+file use, not the English one. Those groups are
 split by where they are said. A group with a line in a spoken topic
 (Topic, Greeting, Persuasion) is a `speakerless` group, ratcheted like the
 speaker groups. A group said only in Voice topics (Hello, Idle, Attack,
 Flee, Thief...) is printed with its count and not ratcheted: barks are
-varied across sibling records and a Voice pass reviews them.
+varied across sibling records on purpose, a Voice pass reviews them, and
+a ratchet row would make every Voice edit that moves the count rewrite it.
 
 A third count covers the player-visible literals of scripts (MessageBox
 and its buttons, Choice buttons, Say subtitles; tools/tree/literals.py),
@@ -41,7 +47,7 @@ every other wording that must differ, such as the two DEC-0339 renderings of
 "Nevermind" or a button that names a slave's sex, takes a keep row of kind
 "literal" with "any" as its who.
 
-Two kinds of difference are deliberate and are not counted, following the
+These differences are deliberate and are not counted, following the
 audit's classification:
 
   * barks: in a Voice topic only, an English line of at most 16
@@ -57,7 +63,8 @@ audit's classification:
     speaker_faction filters name different factions: "del %Faction" for
     the Gremio and "de la %Faction" for the Legión follow each faction's
     gender, while two copies for one faction, or a copy with no faction
-    filter, must say the same article. No table of faction genders is
+    filter, must say the same article. A dropped preposition ("del
+    %Faction" against "%Faction") still counts. No table of faction genders is
     kept: the check needs only to know that the copies' factions differ,
     which their filters show, and a table would be one more file to keep
     current.
@@ -90,7 +97,9 @@ number of Spanish wordings the group was accepted with). A group with
 another number of wordings is not excused, so a third wording that drifts
 in beside the accepted two is reported, and the row goes stale with it. A
 row that excuses no group is stale, as in every exception file of the tree
-(keeps.py).
+(keeps.py). A row is keyed by who and English, as the report prints a
+group, not by info id: one group can span several ids and topics, and the
+copies of a line have ids of their own.
 
 Output (TSV, --out): speaker, en, variants (" || "-joined), ids;
 (--out-speakerless) kind (spoken or voice), topic, en, variants, ids; and
@@ -160,7 +169,9 @@ def is_bark(en: str, voice: bool) -> bool:
 
 def stem(word: str) -> str:
     """The word without a gendered ending. Only o/a and os/as: stripping -e
-    too would make "continúa" and "continúe" (tú and usted) one word."""
+    too would make "continúa" and "continúe" (tú and usted) one word. So
+    "señores" against "señoras" counts as drift; that pair is rare and is
+    accepted, to be read by hand."""
     return re.sub(r"(os|as|o|a)$", "", word)
 
 
@@ -246,7 +257,12 @@ class SexWords:
     """The rows of the `twins-sex-words` list: a masculine word or phrase of the
     Male half of a split line and the feminine one its Female half says
     instead ("sacerdote" / "sacerdotisa", "soy mi propio armero" / "de las
-    labores de armero me encargo yo misma"), and the rows a pair used."""
+    labores de armero me encargo yo misma"), and the rows a pair used.
+
+    A twins-keep row per reworded group was rejected: it excuses the group
+    while it has two wordings, so an edit to one half would pass. A built-in
+    map of Spanish gendered nouns was rejected too: it would hold words no
+    line uses, with no stale check."""
     keep: keeps.Keeps
     used: set[keeps.Key] = field(default_factory=set)
 
@@ -455,7 +471,8 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files
     only when both records show the same number of literals: a Spanish
     script that adds a line has no safe pairing, so it is left out. A
     DialogueInfo whose Spanish id is not the English one has no English
-    record to pair with and is left out too."""
+    record to pair with and is left out too; pairing it would need
+    tools/tree/align.py to export the English id it matched."""
     english = typography.english_literals(masters)
     to_english = typography.english_topics(registry)
     out: list[tuple[str, str, str]] = []
@@ -486,7 +503,11 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files
 def literal_groups(pairs: list[tuple[str, str, str]]) -> list[Group]:
     """("", English, {Spanish: [records]}) for every English literal whose
     Spanish differs other than in gender agreement. The group is the English
-    string alone, whoever says it: a button or a message reads one way."""
+    string alone, whoever says it: a button or a message reads one way.
+
+    Grouping per speaker or topic was rejected: it split infos reused across
+    topics into separate groups. No literal is a bark: `deliberate` is told
+    no literal is voiced."""
     table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for en, es, where in pairs:
         ids = table[en][es]

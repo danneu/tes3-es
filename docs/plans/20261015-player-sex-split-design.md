@@ -412,7 +412,7 @@ These generalize the DEC-0274 machinery:
   (TOOL-0276 rule). The keyword walk models explicit `@x#` links through
   the `.top` table. `learnable` counts explicit links.
 - **twin_drift:** halves are compared through the subst table
-  (`twins-sex-words.tsv`, TOOL-0281, extended to the player's words).
+  (`twins-sex-words.tsv`, `tools/checks/twin_drift.py#SexWords`, extended to the player's words).
 - **dupes:** F's signature includes PcSex, so no `line` finding arises; F
   counts as new content (d).
 - **voice_stale:** 11 Voice candidates have a Spanish clip. F needs its own

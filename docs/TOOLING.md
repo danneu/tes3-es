@@ -105,44 +105,6 @@ Consequences: `out/` now contains one deterministic-scope asset archive for a
 custom engine to load after the upstream archives. The loose-file OpenMW
 release remains unchanged.
 
-## TOOL-0229. Same-speaker twin drift is ratcheted (2026-09-23)
-
-Context: the cleanup audit found about 115 groups where one NPC says one English line two ways in Spanish, the regression DEC-0056 kept meeting.
-
-Decision: `scripts/twin_drift.py` counts groups of (speaker_id, English DialogueInfo text) whose Spanish twins differ; the speaker comes from the Spanish plugins, last one wins, and lines with no speaker id are not counted. Barks (at most 16 characters and 2 words, no `%`, DEC-0194) and variants that differ only in gender endings or articles are excluded. A `twins` check in `checks.py` records `groups`, and `ratchet.tsv` pins it so it can only fall; it becomes a gate at 0 after the sweep.
-
-Rejected: gating now; counting cross-speaker drift, which a player does not compare.
-
-Consequences: `twins groups 121` (393 records); tests/test_twin_drift.py. STATUS run RUN-A61.
-
-## TOOL-0234. twin_drift.py: barks only in Voice topics, gender stems only o/a (2026-09-23)
-
-Context: R10 found two exemptions wider than DEC-0194 and the gender rule meant. `is_bark` excused any English line of at most 16 characters and two words, so a short answer in a spoken topic ("Very well.") said two ways was never counted. `stem` also stripped -e and -es, so "continúa" against "continúe" (tú against usted) passed as a gender variant.
-
-Decision: (1) A group is a bark group only when every one of its lines sits in a Dialogue record of type Voice (`voice_topics`); one spoken-topic line makes the whole group count. (2) A gender stem strips only o, a, os and as. "señores" against "señoras" now counts too; that pair is rare and is accepted as drift to read rather than a hole for tú/usted. Tests in tests/test_twin_drift.py.
-
-Consequences: the ratchet rises from 121 to 122 groups. The one new group is Holmar's "Wha?" (26 lines, "¿Qué?" against "¿Eh?"), outside a Voice topic; it goes to the twin sweep (T8). STATUS run RUN-A74.
-
-## TOOL-0260. twin_drift.py reads a keep file, twins-keep.tsv; the twins ratchet is 0 (2026-09-23)
-
-Context: DEC-0258 left `twins groups 2` in ratchet.tsv: two groups differ on purpose (Eno Hlaalu's "With this Belt", info 327162818482521907, cinto/zapatos; Vedam Dren's advancement line, 26003290602717310479 / 26392230222764727173, ascenso/subirte de rango), and twin_drift.py had no way to exempt a group, so the ratchet could not reach 0, and a new drift group arriving in the same commit that settled one of the two would pass unseen. 258's Consequences named the fix: an exemption file in the shape of topic-graph-keep.tsv. Writer 20's task 8, 2026-09-23.
-
-Decision: (1) New twins-keep.tsv, read through keeps.py: columns `kind, who, en, note`; kind "speaker" (who is the speaker id, en the English line, as tmp/twin-drift.tsv prints them), keys case-folded, no wildcard, note required. (2) A group a row matches is not counted; a row that matches no group is stale: twin_drift.py prints `twin-drift: stale twins-keep.tsv:N ...` for it and exits 1. The summary line becomes `twin-drift: N groups, M records, S stale (K kept) -> <out>`, K the groups a row excused. (3) checks.py reads that line; the twins check records `groups` and `stale` and fails on a stale row, as every exception file does (TOOL-0181). (4) The two DEC-0258 groups are its first rows, and `twins groups` in ratchet.tsv is 0, so any new group fails the check set.
-
-Rejected: keying a row by info id (Eno Hlaalu's group is one id in five topics, and Vedam Dren's two ids are the two copies; the group itself is speaker plus English, which is what the report prints). A gate in checks.py on groups == 0 (the ratchet at 0 already fails any rise, and keeps one mechanism for the count).
-
-Consequences: `twins groups 0`, 2 kept, 0 stale. Tests: tests/test_twin_drift.py `KeepTests` (a kept group is not counted; without the row it counts; a row that excuses nothing is stale and exits 1); tests/test_checks.py reads the new summary and fails on a stale row. keeps.py's list of files names twins-keep.tsv. STATUS run RUN-A130.
-
-## TOOL-0261. twin_drift.py counts speakerless drift per topic and English; spoken topics ratcheted, Voice topics reported (2026-09-23)
-
-Context: TOOL-0229 left out every line with no speaker id ("different NPCs saying one line a little differently is not drift a player compares"). Writer 19's recount (scratch/20260923-writer19-speakerless.py, -speakerless.tsv) found 475 such groups of one topic and one English line whose Spanish differs: 452 in Voice topics (Hello, Idle, Attack, Flee, Thief) and 23 in spoken topics. A speakerless line in a spoken topic is said by a population (a class, a faction, the guards of a cell), and a player who asks the same topic of two of its members does compare the answers: "¿Qué querías preguntar?" and "¿Qué quieres preguntar?" (Greeting 9), "patrono de carniceros" in one priest's list of lesser saints and not in the next. About nine of the 23 differ only in the article before %Faction ("del %Faction" for a Guild, "de la %Faction" for the Legión or a House), which follows the faction filter. Writer 20's task 9, 2026-09-23.
-
-Decision: (1) twin_drift.py also groups the lines with no speaker id by (Spanish topic id, English text). A group with a line outside a Voice topic is a `speakerless` group; a group said only in Voice topics is a `voice` group. (2) The exemptions of 229 and 234 apply to both (barks in Voice topics only; o/a gender variants), and one is added for every group, speaker groups included: the article before %Faction, contracted or not ("del", "de la", "al", "a la", "el", "la", "los", "las"), is read as agreement, since %Faction expands to the name of the faction the line's filter names. A dropped preposition ("del %Faction" against "%Faction") still counts. (3) twins-keep.tsv takes kind "topic" (who is the Spanish topic id) for a speakerless group that must differ. (4) The report is tmp/twin-drift-speakerless.tsv (kind spoken or voice, topic, en, variants, ids), and a second summary line, `twin-drift speakerless: N spoken groups, M records; V Voice groups, W records (not ratcheted) -> <out>`. checks.py records `speakerless` and `voice`; ratchet.tsv holds `twins speakerless`, and `voice` has no row. It is left to the Voice pass, where barks are varied across sibling records on purpose (DEC-0194).
-
-Rejected: grouping by the English topic (tmp/aligned.tsv carries the Spanish topic id, the name the player sees, and the report and keep file name the same thing). Ratcheting the Voice groups (most are bark wording varied on purpose, the optional Voice units are not planned, and a ratchet row would make every Voice edit that moves the count rewrite it). Exempting the %Faction article only in speakerless groups (a speaker line can carry a faction filter too; the rule is the same).
-
-Consequences: on the tree before the sweep, 25 spoken groups (102 records) and 442 Voice groups (1194 records); the speaker count stays 0 (2 kept). Writer 19's 23 and 452 used an older tree and no %Faction rule. Tests in tests/test_twin_drift.py `SpeakerlessTests` (a spoken-topic group counts and a Voice one is apart; other topics and speaker lines do not join; the %Faction article is agreement and a dropped preposition is not) and `KeepTests` (a kind "topic" row excuses a speakerless group); tests/test_checks.py reads both lines, and the speakerless line is required. STATUS run RUN-A131; the sweep is RUN-A132.
-
 ## TOOL-0276. A copy uses the link rows of the line it copies (2026-09-24)
 
 Rule: A line aligned as a speaker-sex copy uses the links.tsv rows of
@@ -161,53 +123,6 @@ Rejected:
   more with each split.
 - Excusing by English text: a row would then cover every twin of a
   line, which per-id rows deliberately do not.
-
-## TOOL-0281. twin_drift.py compares the halves of a sex-split line through twins-sex-words.tsv (2026-09-24)
-
-Context: `tools/checks/twin_drift.py#split_by_sex` let twin_drift.py skip any pair of variants that
-are the Male and Female halves of a line split by speaker sex (DEC-0274),
-since "sacerdote" / "sacerdotisa" is not an o/a ending. The skip is
-blanket: an edit to one half that the other does not follow is never
-reported (review R27 fix 2). 275's Rejected also says a keep row per split
-line would have been "about 70 rows"; in fact 58 of the 71 pairs differ only
-in agreement, which gender_only already accepts, and only 13 pairs, in 9
-kinds of difference, need anything more. Writer 25, 2026-09-24.
-
-Decision: (1) The halves are compared: the Male text, with the rows of a
-new exception file twins-sex-words.tsv applied, must differ from the Female
-text only in gender agreement (gender_only, with the %Faction article
-pinned as between copies of one faction). A row names a masculine word or
-phrase, the feminine one the Female half says instead, and a note; it
-applies to a pair when its masculine side is in the Male half and its
-feminine side in the Female half, matched case- and accent-insensitive on
-whole words, longest rows first. (2) Nine rows: sacerdote/sacerdotisa,
-guardián/cuidadora (the Temple priestess, DEC-0277), monje/monja,
-príncipe/princesa, ropero/costurera, peleadores/peleadoras, and the three
-reworded clauses that keep a topic id: the monks' "me defiendo cuerpo a
-cuerpo y desprotegido" / "practico la defensa cuerpo a cuerpo y el arte de
-pelear desprotegido", the healers' "sin armas y desprotegido" / "sin armas y
-con el cuerpo desprotegido", the crusader's and warrior's "soy mi propio
-armero" / "de las labores de armero me encargo yo misma". (3) The file is
-read by keeps.py like every exception file (header `# masculine<TAB>feminine
-<TAB>note`); a row no pair uses is stale, prints a `twin-drift: stale` line,
-counts in the summary's stale figure and makes the run exit 1. (4) Tests in
-tests/test_twin_drift.py: a listed word is accepted; an unlisted one is
-drift; agreement alone needs no row; an edit to one half only is reported;
-a listed phrase stands for a reworded clause and an unlisted rewording is
-still reported; a row the halves do not use is stale, and main exits 1 on
-it.
-
-Rejected: a twins-keep.tsv row per reworded group (it excuses the group as
-long as it has two wordings, so an edit to one half would still pass,
-which is the defect); a built-in map of Spanish gendered nouns (it would
-hold words no line uses, with no stale check); a wider stem rule in
-gender_only (-e/-a would make the tú and usted forms "continúa" /
-"continúe" one word, and it would apply to every twin, not only the halves
-of a split).
-
-Consequences: twins 0 / 0 stale, speakerless 0, voice 440; an edit to one
-half is reported (a changed Male warrior line in a copy of aligned.tsv gives
-1 spoken group). Corrects an earlier "about 70 rows". RUN-A152.
 
 ## TOOL-0301. One declared manifest holds every link exception (2026-09-24)
 
@@ -458,31 +373,6 @@ Rejected: dropping "¿" and "¡" (the RAE requires them).
 Rejected: Better Dialogue Font or a patched Bethesda font (CP437 again; Bethesda's licence).
 Rejected: an .omwfont named `magic_cards_regular` (the game's .fnt of that name wins).
 Rejected: rewriting the "ª" and "º" strings (the owner kept the text).
-
-## TOOL-0383. `twins` groups script literals by their English (2026-10-21)
-
-Context: the release scans of 2026-10-20 (`tmp/scans/faithfulness.md`)
-found identical English Choice and MessageBox strings rendered several
-ways: "raise the gold" five ways, "dispuesto" against "ansioso" for
-"willing", Wraithguard shortened to "Guardamano". `twin_drift.py` compared
-dialogue text only (TOOL-0229).
-
-Decision: `twins` also groups every MessageBox, Choice and Say literal, in
-Scripts and in result scripts, by its English string alone, whoever says
-it. Each Spanish literal is paired by position, and only when both records
-show the same number of literals. The group count is ratcheted at 0
-(`ratchet.tsv`, `twins literals`). Only gender agreement is excused on its
-own; a group that must differ takes a `literal any <en> <variants> <note>`
-row in `twins-keep.tsv`.
-
-Rejected: (1) Grouping per speaker or topic: 110 groups, and it split
-infos reused across topics. (2) Exempting barks.
-
-Consequences: the two "Nevermind" rows let records use either wording of
-DEC-0339. Records whose Spanish id has no English record (about 300,
-regenerated or Spanish-only info ids) or whose literal count differs go
-unchecked; pairing them would need align to export the English id it
-matched.
 
 ## TOOL-0389. Lines split by player sex: one shape every tool knows (2026-10-21)
 

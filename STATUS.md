@@ -38,8 +38,7 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 Hand-kept from `layers/core/tables/prose-plan.tsv`, updated with each
 run. Its unit partition is frozen (written once by `just prose-report
---write-plan`); regenerating it shifts units. Required units: 0.
-Optional: 189.
+--write-plan`); regenerating it shifts units.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
@@ -116,9 +115,10 @@ earlier owner call go to the owner.
 - **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
   bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
   lesson paragraph opens with ' (now one ', ten ").
-- **Bark exemption** (DEC-0360). Measure `twin_drift` without
+- **Twin gaps** (DEC-0360). Measure `twin_drift` without
   `tools/checks/twin_drift.py#is_bark`; keep it only for written sounds
-  that follow the clip (DEC-0331), not for stage directions.
+  that follow the clip (DEC-0331), not for stage directions. Pair what
+  `#literal_pairs` skips.
 - **Voice leftovers** (editor). Term row "pudding" "pudin"; "Día de
   Santa Abundancia" in all five Bloodmoon Idle lines (three say "día")
   and a proper-nouns row; variety rows for "cansino", "ojo avizor"?
