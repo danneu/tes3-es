@@ -34,7 +34,7 @@ Every fix defensible by pointing at the English.
 Settle terms before prose passes so prose is written against them.
 
 - [x] Chest, Greaves, Helm, Bracer, Gauntlet, Belt, Sanguine and the other
-      judgment calls (DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0050); names fixed with `just lint-fix`
+      judgment calls (DEC-0016, DEC-0021); names fixed with `just lint-fix`
       and by hand; Verminous Fabricant (DEC-0043)
 - [x] Done: `just lint` reports zero name-field divergences; the prose
       divergences carried into pass 6
@@ -74,7 +74,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Groundwork: demonym topic ids, DialogueInfo identity (type, id, topic)
       (DEC-0045), demonstrative accents, leísmo (DEC-0047), rank
       words (DEC-0046), book headings (DEC-0044), calques
-      (DEC-0049), prose term divergences (DEC-0050), Bloodmoon
+      (DEC-0049), prose term divergences (DEC-0214), Bloodmoon
       journal titles
 - [x] Morrowind main quest, faction and side quests, generic topics
       (DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0057, DEC-0058, DEC-0059, DEC-0060, DEC-0062, DEC-0063, DEC-0064, DEC-0065, DEC-0066, DEC-0067, DEC-0068, DEC-0069, DEC-0070, DEC-0071, DEC-0072, DEC-0073, DEC-0074)

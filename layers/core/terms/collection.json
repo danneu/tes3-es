@@ -684,7 +684,7 @@
         "alternatives": [
           {
             "form": "Cinto",
-            "reason": "DEC-0020: the Sanguine belt quest lines and journals still say \"cinto\"; the item names say Cinturón since DEC-0386 lifted the length limit for names no list clips. Not a default prose synonym."
+            "reason": "DEC-0016: the Sanguine belt quest lines and journals still say \"cinto\"; the item names say Cinturón since DEC-0386 lifted the length limit for names no list clips. Not a default prose synonym."
           },
           {
             "form": "Cintos",
@@ -707,11 +707,11 @@
           "Cintos"
         ]
       },
-      "rationale": "Cinturón is canonical; Cinto is the length variant, kept only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón (DEC-0377).",
+      "rationale": "Cinturón in names and prose. \"Cinto\" survives only in the Sanguine belt quest lines and journals, which still say it; it is not a prose synonym.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0020",
+        "DEC-0016",
         "DEC-0377"
       ],
       "reservations": [],
@@ -885,7 +885,7 @@
         "canonical": "Bittergreen Plant",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. One word, as in \"pétalos de verdeamarga\"; the hyphenated Verde-Amarga was dropped (DEC-0050)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. One word, as in \"pétalos de verdeamarga\"; the hyphenated Verde-Amarga was dropped (DEC-0016)."
       },
       "spanish": {
         "preferred": "Planta de verdeamarga",
@@ -902,11 +902,11 @@
           "Planta de verdeamarga"
         ]
       },
-      "rationale": "One word, as in \"pétalos de verdeamarga\"; the hyphenated Verde-Amarga was dropped (DEC-0050).",
+      "rationale": "One word, as in \"pétalos de verdeamarga\"; the hyphenated Verde-Amarga was dropped (DEC-0016).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -1094,7 +1094,7 @@
         "canonical": "Bolt",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Crossbow ammunition; upstream Saeta is an arrow. Variants: a Spell or enchanted ring named \"-bolt\" is Rayo, and the MiscItem \"Bolt of Cloth\" is Rollo. DEC-0035."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Crossbow ammunition; upstream Saeta is an arrow. Variants: a Spell or enchanted ring named \"-bolt\" is Rayo, and the MiscItem \"Bolt of Cloth\" is Rollo. DEC-0016."
       },
       "spanish": {
         "preferred": "Virote",
@@ -1122,16 +1122,16 @@
           "Rollos"
         ]
       },
-      "rationale": "Crossbow ammunition; upstream Saeta is an arrow. Variants: a Spell or enchanted ring named \"-bolt\" is Rayo, and the MiscItem \"Bolt of Cloth\" is Rollo. DEC-0035.",
+      "rationale": "Crossbow ammunition; upstream Saeta is an arrow. Variants: a Spell or enchanted ring named \"-bolt\" is Rayo, and the MiscItem \"Bolt of Cloth\" is Rollo. DEC-0016.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Saeta",
-          "reason": "DEC-0035: an arrow, not the crossbow Virote; valid in other English senses."
+          "reason": "DEC-0016: an arrow, not the crossbow Virote; valid in other English senses."
         }
       ],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -1316,7 +1316,7 @@
         "canonical": "Bonemold",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Item names say \"de hueso\" (all 25 pieces fit 31 chars); prose names the material \"pasta de hueso\". DEC-0032."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Item names say \"de hueso\" (all 25 pieces fit 31 chars); prose names the material \"pasta de hueso\". DEC-0016."
       },
       "spanish": {
         "preferred": "de hueso",
@@ -1324,7 +1324,7 @@
         "alternatives": [
           {
             "form": "pasta de hueso",
-            "reason": "DEC-0032: prose names the material; item names use de hueso for length."
+            "reason": "DEC-0016: prose names the material; item names use de hueso for length."
           }
         ],
         "unclassified": []
@@ -1339,11 +1339,11 @@
           "pasta de hueso"
         ]
       },
-      "rationale": "Item names say \"de hueso\" (all 25 pieces fit 31 chars); prose names the material \"pasta de hueso\". DEC-0032.",
+      "rationale": "Item names say \"de hueso\" (all 25 pieces fit 31 chars); prose names the material \"pasta de hueso\". DEC-0016.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0032"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -1391,19 +1391,19 @@
       "rejected": [
         {
           "form": "Muerto viviente",
-          "reason": "DEC-0161: the generic Spanish word for undead broke the bestiary line that names bonewalkers against 'zombies' (bk_legionsofthedead) and doubled for plain 'undead' elsewhere."
+          "reason": "DEC-0159: the generic Spanish word for undead broke the bestiary line that names bonewalkers against 'zombies' (bk_legionsofthedead) and doubled for plain 'undead' elsewhere."
         },
         {
           "form": "Muerto viviente mayor",
-          "reason": "DEC-0161: the Greater rung follows the head word to 'Andahuesos mayor'."
+          "reason": "DEC-0159: the Greater rung follows the head word to 'Andahuesos mayor'."
         },
         {
           "form": "Muertos vivientes",
-          "reason": "DEC-0161: the coinage is invariable in the plural."
+          "reason": "DEC-0159: the coinage is invariable in the plural."
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -1538,16 +1538,16 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0018"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [
         {
           "old": "Muñequera",
           "new": "Brazal",
-          "reason": "A muñequera is a sports wristband (DEC-0018).",
+          "reason": "A muñequera is a sports wristband (DEC-0016).",
           "decision_refs": [
-            "DEC-0018"
+            "DEC-0016"
           ]
         }
       ],
@@ -2452,7 +2452,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0019"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -2728,7 +2728,7 @@
         "canonical": "Colovian Fur Helm",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Fur -> Piel (DEC-0027); the red and white siblings already said Piel and are the variants."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Fur -> Piel (DEC-0016); the red and white siblings already said Piel and are the variants."
       },
       "spanish": {
         "preferred": "Casco de piel coloviana",
@@ -2750,25 +2750,25 @@
           "Casco de piel coloviana blanco"
         ]
       },
-      "rationale": "Fur -> Piel (DEC-0027); the red and white siblings already said Piel and are the variants.",
+      "rationale": "Fur -> Piel (DEC-0016); the red and white siblings already said Piel and are the variants.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Casco de piel coloviano",
-          "reason": "DEC-0161: the demonym agrees with 'piel' (DEC-0027); the masculine form made the helm Colovian and the fur nothing."
+          "reason": "DEC-0159: the demonym agrees with 'piel' (DEC-0016); the masculine form made the helm Colovian and the fur nothing."
         },
         {
           "form": "Casco de piel rojo coloviano",
-          "reason": "DEC-0161: the colour was splitting the base name; it belongs at the end."
+          "reason": "DEC-0159: the colour was splitting the base name; it belongs at the end."
         },
         {
           "form": "Casco de piel blanco coloviano",
-          "reason": "DEC-0161: the colour was splitting the base name; it belongs at the end."
+          "reason": "DEC-0159: the colour was splitting the base name; it belongs at the end."
         }
       ],
       "decision_refs": [
-        "DEC-0027",
-        "DEC-0161"
+        "DEC-0016",
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -2855,7 +2855,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -2905,7 +2905,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -2943,7 +2943,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -2981,7 +2981,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3019,7 +3019,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3057,7 +3057,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3095,7 +3095,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3133,7 +3133,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3171,7 +3171,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3209,7 +3209,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0017"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3517,7 +3517,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0018"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3643,7 +3643,7 @@
       "rejected": [],
       "decision_refs": [
         "DEC-0022",
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -3790,7 +3790,7 @@
         "canonical": "Dart of Judgment",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Dart -> Dardo; Virote is the crossbow bolt (DEC-0035)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Dart -> Dardo; Virote is the crossbow bolt (DEC-0016)."
       },
       "spanish": {
         "preferred": "Dardo del juicio",
@@ -3807,11 +3807,11 @@
           "Dardo del juicio"
         ]
       },
-      "rationale": "Dart -> Dardo; Virote is the crossbow bolt (DEC-0035).",
+      "rationale": "Dart -> Dardo; Virote is the crossbow bolt (DEC-0016).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3836,7 +3836,7 @@
         "alternatives": [
           {
             "form": "Aventurera muerta",
-            "reason": "DEC-0161: the records carrying the FEMALE flag take the feminine label."
+            "reason": "DEC-0159: the records carrying the FEMALE flag take the feminine label."
           }
         ],
         "unclassified": []
@@ -3851,13 +3851,12 @@
           "Aventurera muerta"
         ]
       },
-      "rationale": "Sentence case since DEC-0155; the records with the FEMALE flag say 'Aventurera muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DEC-0159).",
+      "rationale": "Sentence case since DEC-0155; the records with the FEMALE flag say 'Aventurera muerta', accepted beside the masculine (DEC-0159).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         "DEC-0155",
-        "DEC-0159",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -3897,7 +3896,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -3922,7 +3921,7 @@
         "alternatives": [
           {
             "form": "Heroína muerta",
-            "reason": "DEC-0161: the records carrying the FEMALE flag take the feminine label."
+            "reason": "DEC-0159: the records carrying the FEMALE flag take the feminine label."
           }
         ],
         "unclassified": []
@@ -3937,13 +3936,12 @@
           "Heroína muerta"
         ]
       },
-      "rationale": "Sentence case since DEC-0155; the records with the FEMALE flag say 'Heroína muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DEC-0159).",
+      "rationale": "Sentence case since DEC-0155; the records with the FEMALE flag say 'Heroína muerta', accepted beside the masculine (DEC-0159).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         "DEC-0155",
-        "DEC-0159",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -3974,7 +3972,7 @@
         "canonical": "Dead Rat",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Dead is muerto/muerta, as in Dead Adventurer/Hero/Smuggler; mortecino is a word for pallor. DEC-0035."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Dead is muerto/muerta, as in Dead Adventurer/Hero/Smuggler; mortecino is a word for pallor. DEC-0016."
       },
       "spanish": {
         "preferred": "Rata muerta",
@@ -3991,11 +3989,11 @@
           "Rata muerta"
         ]
       },
-      "rationale": "Dead is muerto/muerta, as in Dead Adventurer/Hero/Smuggler; mortecino is a word for pallor. DEC-0035.",
+      "rationale": "Dead is muerto/muerta, as in Dead Adventurer/Hero/Smuggler; mortecino is a word for pallor. DEC-0016.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -4033,7 +4031,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -4058,7 +4056,7 @@
         "alternatives": [
           {
             "form": "Contrabandista muerta",
-            "reason": "DEC-0161: the record carrying the FEMALE flag takes the feminine label."
+            "reason": "DEC-0159: the record carrying the FEMALE flag takes the feminine label."
           }
         ],
         "unclassified": []
@@ -4073,13 +4071,12 @@
           "Contrabandista muerta"
         ]
       },
-      "rationale": "Sentence case since DEC-0155; the record with the FEMALE flag says 'Contrabandista muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DEC-0159).",
+      "rationale": "Sentence case since DEC-0155; the record with the FEMALE flag says 'Contrabandista muerta', accepted beside the masculine (DEC-0159).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         "DEC-0155",
-        "DEC-0159",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -4333,12 +4330,21 @@
           }
         ]
       },
-      "rationale": "The septim; \"draques\" is the currency word throughout.",
+      "rationale": "The septim; \"draques\" is the currency word throughout. In the Imperial greeting \"Drake and Dragon\" (\"Draque y Dragón\", \"Salve bajo el Draque\") the coin is the dragon coin, so \"draque\" carries both readings as \"drake\" does.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Dragón y Dragón",
+          "reason": "in the greeting it loses the pair"
+        },
+        {
+          "form": "draco",
+          "reason": "a new word"
+        }
+      ],
       "decision_refs": [
         "DEC-0013",
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -4814,7 +4820,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -5143,12 +5149,12 @@
         },
         {
           "form": "Busca-Bestias",
-          "reason": "DEC-0161: the Reynos scroll takes the verb+noun coinage 'buscabestias' (DEC-0033) instead of the capitalized hyphen compound."
+          "reason": "DEC-0159: the Reynos scroll takes the verb+noun coinage 'buscabestias' (DEC-0031) instead of the capitalized hyphen compound."
         }
       ],
       "decision_refs": [
         "DEC-0072",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -5321,16 +5327,16 @@
       "rejected": [
         {
           "form": "Virote horrendo de fuego",
-          "reason": "DEC-0161: the Flame family word is 'llamas' on every other rung ('Virote cruel de llamas', 'Flecha horrenda de llamas')."
+          "reason": "DEC-0159: the Flame family word is 'llamas' on every other rung ('Virote cruel de llamas', 'Flecha horrenda de llamas')."
         },
         {
           "form": "Virote de fuego",
-          "reason": "DEC-0183: the flame ammunition family uses 'de llamas' on every rung, including the base."
+          "reason": "DEC-0156: the flame ammunition family uses 'de llamas' on every rung, including the base."
         }
       ],
       "decision_refs": [
-        "DEC-0035",
-        "DEC-0161"
+        "DEC-0016",
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -5595,11 +5601,11 @@
       "rejected": [
         {
           "form": "Túnica de resistencia: hielo",
-          "reason": "DEC-0161: a spell label pasted onto a robe; the -guard robes take the family shape."
+          "reason": "DEC-0159: a spell label pasted onto a robe; the -guard robes take the family shape."
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -5861,7 +5867,7 @@
         "alternatives": [
           {
             "form": "Guant.",
-            "reason": "DEC-0018 and DEC-0025: name-length abbreviation."
+            "reason": "DEC-0016 and DEC-0025: name-length abbreviation."
           }
         ],
         "unclassified": [
@@ -5889,16 +5895,16 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0018"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [
         {
           "old": "Guante",
           "new": "Guantelete",
-          "reason": "Guante is Glove; the two cannot share a word (DEC-0018).",
+          "reason": "Guante is Glove; the two cannot share a word (DEC-0016).",
           "decision_refs": [
-            "DEC-0018"
+            "DEC-0016"
           ]
         }
       ],
@@ -5918,7 +5924,7 @@
         "canonical": "Glass",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The material, in names and prose alike (DEC-0050); cristal is kept only for crystal, and the drinking Green/Yellow Glass is a Vaso. \"glass-like\" is vítreo."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The material, in names and prose alike (DEC-0016); cristal is kept only for crystal, and the drinking Green/Yellow Glass is a Vaso. \"glass-like\" is vítreo."
       },
       "spanish": {
         "preferred": "Vidrio",
@@ -5962,16 +5968,16 @@
           }
         ]
       },
-      "rationale": "The material, in names and prose alike (DEC-0050); cristal is kept only for crystal, and the drinking Green/Yellow Glass is a Vaso. \"glass-like\" is vítreo.",
+      "rationale": "The material, in names and prose alike (DEC-0016); cristal is kept only for crystal, and the drinking Green/Yellow Glass is a Vaso. \"glass-like\" is vítreo.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Cristal",
-          "reason": "DEC-0050: the material is vidrio; cristal remains for crystal, not globally forbidden."
+          "reason": "DEC-0016: the material is vidrio; cristal remains for crystal, not globally forbidden."
         }
       ],
       "decision_refs": [
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -6131,7 +6137,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -6301,16 +6307,16 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0018"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [
         {
           "old": "Canilleras",
           "new": "Grebas",
-          "reason": "The expansions' word; the base game says Grebas (DEC-0018).",
+          "reason": "The expansions' word; the base game says Grebas (DEC-0016).",
           "decision_refs": [
-            "DEC-0018"
+            "DEC-0016"
           ]
         }
       ],
@@ -6642,7 +6648,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0033"
+        "DEC-0031"
       ],
       "reservations": [],
       "replacements": [],
@@ -6762,16 +6768,16 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0018"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [
         {
           "old": "Yelmo",
           "new": "Casco",
-          "reason": "DEC-0018.",
+          "reason": "DEC-0016.",
           "decision_refs": [
-            "DEC-0018"
+            "DEC-0016"
           ]
         }
       ],
@@ -7105,7 +7111,7 @@
         "canonical": "Holly Bush",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The upstream name was a bare \"Arbusto \" with a trailing space (DEC-0050)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The upstream name was a bare \"Arbusto \" with a trailing space (DEC-0016)."
       },
       "spanish": {
         "preferred": "Arbusto de acebo",
@@ -7122,11 +7128,11 @@
           "Arbusto de acebo"
         ]
       },
-      "rationale": "The upstream name was a bare \"Arbusto \" with a trailing space (DEC-0050).",
+      "rationale": "The upstream name was a bare \"Arbusto \" with a trailing space (DEC-0016).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -7165,15 +7171,15 @@
       "rejected": [
         {
           "form": "Honorable escrito de ejecución",
-          "reason": "DEC-0161: the Royal Writ of Execution already said 'Mandato real de ejecución', and a Morag Tong writ is a licence to kill, not a plain escrito."
+          "reason": "DEC-0159: the Royal Writ of Execution already said 'Mandato real de ejecución', and a Morag Tong writ is a licence to kill, not a plain escrito."
         },
         {
           "form": "Honorables escritos de ejecución",
-          "reason": "DEC-0161: retired with the singular; the plural no longer occurs in src."
+          "reason": "DEC-0159: retired with the singular; the plural no longer occurs in src."
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -7323,7 +7329,7 @@
           "Espada de hielo del monarca"
         ]
       },
-      "rationale": "It is a claymore, so Espada; Sable and Hoja dropped.",
+      "rationale": "It is a claymore, so Espada; Sable and Hoja dropped. A name, not the kind, so not Mandoble.",
       "provenance": "partial",
       "rejected": [],
       "decision_refs": [],
@@ -7420,7 +7426,7 @@
         "canonical": "Jinkblade",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Every \"-blade\" in the silver family is Cuchilla; Jinksword stays Espada evasiva. DEC-0035."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Every \"-blade\" in the silver family is Cuchilla; Jinksword stays Espada evasiva. DEC-0016."
       },
       "spanish": {
         "preferred": "Cuchilla evasiva",
@@ -7437,11 +7443,11 @@
           "Cuchilla evasiva"
         ]
       },
-      "rationale": "Every \"-blade\" in the silver family is Cuchilla; Jinksword stays Espada evasiva. DEC-0035.",
+      "rationale": "Every \"-blade\" in the silver family is Cuchilla; Jinksword stays Espada evasiva. DEC-0016.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -7976,7 +7982,7 @@
         "canonical": "Kwama Queen",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Head-first Spanish order, matching every prose mention (DEC-0050); the name used to say Kwama reina."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Head-first Spanish order, matching every prose mention (DEC-0016); the name used to say Kwama reina."
       },
       "spanish": {
         "preferred": "Reina kwama",
@@ -7996,11 +8002,11 @@
           "Reinas kwama"
         ]
       },
-      "rationale": "Head-first Spanish order, matching every prose mention (DEC-0050); the name used to say Kwama reina.",
+      "rationale": "Head-first Spanish order, matching every prose mention (DEC-0016); the name used to say Kwama reina.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -8041,11 +8047,11 @@
       "rejected": [
         {
           "form": "Cojitranco corprus",
-          "reason": "DEC-0161: 'cojitranco' is a rare peninsular colloquialism for a plain English 'lame'; the bestiary's 'deformed, deranged victim' takes the neutral 'tullido', keeping the noun+corprus shape of 'Acechador corprus'."
+          "reason": "DEC-0159: 'cojitranco' is a rare peninsular colloquialism for a plain English 'lame'; the bestiary's 'deformed, deranged victim' takes the neutral 'tullido', keeping the noun+corprus shape of 'Acechador corprus'."
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -8394,11 +8400,16 @@
           "Magísteres"
         ]
       },
-      "rationale": "Telvanni rank 9, below Archmagister; the Faction rank name said \"Maestro supremo\" twice until 2026-09-04. The same word is the title of a Mages Guild magister (the Palla books) and of the Psijic Magister of the Isle, lower case in prose (DEC-0233(2), DEC-0330).",
+      "rationale": "Telvanni rank 9, below Archmagister; the Faction rank name said \"Maestro supremo\" twice until 2026-09-04. The same word is the title of a Mages Guild magister (the Palla books) and of the Psijic Magister of the Isle, lower case in prose (DEC-0233(2)).",
       "provenance": "partial",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "gran maestro",
+          "reason": "the Grandmaster tier of seven item names; a second name for one title"
+        }
+      ],
       "decision_refs": [
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -8578,7 +8589,7 @@
         "canonical": "Marshmerrow",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Coined with the -era plant suffix, the swamp plant; upstream \"Malvavisco\" read as the candy. Topic \"pantanera\". DEC-0033."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Coined with the -era plant suffix, the swamp plant; upstream \"Malvavisco\" read as the candy. Topic \"pantanera\". DEC-0031."
       },
       "spanish": {
         "preferred": "Pantanera",
@@ -8595,20 +8606,20 @@
           "Pantanera"
         ]
       },
-      "rationale": "Coined with the -era plant suffix, the swamp plant; upstream \"Malvavisco\" read as the candy. Topic \"pantanera\". DEC-0033.",
+      "rationale": "Coined with the -era plant suffix, the swamp plant; upstream \"Malvavisco\" read as the candy. Topic \"pantanera\". DEC-0031.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Malvavisco",
-          "reason": "DEC-0033: names the candy."
+          "reason": "DEC-0031: names the candy."
         },
         {
           "form": "Marismera",
-          "reason": "DEC-0033: pantano is more dialect-neutral than marisma."
+          "reason": "DEC-0031: pantano is more dialect-neutral than marisma."
         }
       ],
       "decision_refs": [
-        "DEC-0033"
+        "DEC-0031"
       ],
       "reservations": [],
       "replacements": [],
@@ -9089,12 +9100,12 @@
           "amantes"
         ]
       },
-      "rationale": "Telvanni title: Maestra Therana; \"mistress\" as lover is amante.",
+      "rationale": "Telvanni title: Maestra Therana; \"mistress\" as lover is amante. Palla in bookskill_enchant3 is \"mi amada\": a courtly beloved, where \"mi amante\" would suggest an affair.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         "DEC-0013",
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -9108,7 +9119,7 @@
           "id": "bookskill_enchant3",
           "field": "text",
           "topic": "",
-          "reason": "\"my mistress\" is Palla, the narrator's beloved, not a title: \"mi amada\". The Magister spans hid the line until DEC-0330 replaced \"gran maestro\".",
+          "reason": "\"my mistress\" is Palla, the narrator's beloved, not a title: \"mi amada\". The Magister spans hid the line until DEC-0214 replaced \"gran maestro\".",
           "status": "accepted"
         }
       ],
@@ -9237,7 +9248,7 @@
       "provenance": "partial",
       "rejected": [],
       "decision_refs": [
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [
@@ -9337,16 +9348,16 @@
       "rejected": [
         {
           "form": "Sabueso de la nada",
-          "reason": "DEC-0161: 'de la nada' reads nix as Latin/German for nothing and invents a meaning the English does not have; every in-game mention treats nix as an opaque species word, so the opaque half stays after the head noun, as Kreshweed -> 'Hierba kresh' (DEC-0037)."
+          "reason": "DEC-0159: 'de la nada' reads nix as Latin/German for nothing and invents a meaning the English does not have; every in-game mention treats nix as an opaque species word, so the opaque half stays after the head noun, as Kreshweed -> 'Hierba kresh' (DEC-0037)."
         },
         {
           "form": "Sabuesos de la nada",
-          "reason": "DEC-0161: retired with the singular."
+          "reason": "DEC-0159: retired with the singular."
         }
       ],
       "decision_refs": [
         "DEC-0069",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -9365,7 +9376,7 @@
         "canonical": "Nordic Fur",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Solstheim winter armor is fur, not leather; upstream had Cuero on nine of ten pieces (DEC-0027)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Solstheim winter armor is fur, not leather; upstream had Cuero on nine of ten pieces (DEC-0016)."
       },
       "spanish": {
         "preferred": "Piel nórdica",
@@ -9382,11 +9393,11 @@
           "Piel nórdica"
         ]
       },
-      "rationale": "The Solstheim winter armor is fur, not leather; upstream had Cuero on nine of ten pieces (DEC-0027).",
+      "rationale": "The Solstheim winter armor is fur, not leather; upstream had Cuero on nine of ten pieces (DEC-0016).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0027"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -9784,7 +9795,7 @@
       "rejected": [],
       "decision_refs": [
         "DEC-0046",
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -10130,7 +10141,7 @@
         "canonical": "Peach Glass Bowl",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Bowl -> Cuenco, Glass -> Vidrio (DEC-0050); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Bowl -> Cuenco, Glass -> Vidrio (DEC-0016); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039)."
       },
       "spanish": {
         "preferred": "Cuenco de vidrio durazno",
@@ -10147,13 +10158,13 @@
           "Cuenco de vidrio durazno"
         ]
       },
-      "rationale": "Bowl -> Cuenco, Glass -> Vidrio (DEC-0050); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039).",
+      "rationale": "Bowl -> Cuenco, Glass -> Vidrio (DEC-0016); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         "DEC-0028",
         "DEC-0039",
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -10170,7 +10181,7 @@
         "canonical": "Peach Glass Pot",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Pot -> Vasija, Glass -> Vidrio (DEC-0050); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039)."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Pot -> Vasija, Glass -> Vidrio (DEC-0016); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039)."
       },
       "spanish": {
         "preferred": "Vasija de vidrio durazno",
@@ -10187,13 +10198,13 @@
           "Vasija de vidrio durazno"
         ]
       },
-      "rationale": "Pot -> Vasija, Glass -> Vidrio (DEC-0050); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039).",
+      "rationale": "Pot -> Vasija, Glass -> Vidrio (DEC-0016); peach is a colour, not Marrón (brown); durazno, not melocotón (DEC-0039).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         "DEC-0028",
         "DEC-0039",
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -10210,7 +10221,7 @@
         "canonical": "Petty Soul Gem",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Smallest rung of the tier ladder ínfima/menor/común/mayor/grande; upstream Banal means trivial, not small. DEC-0035."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Smallest rung of the tier ladder ínfima/menor/común/mayor/grande; upstream Banal means trivial, not small. DEC-0016."
       },
       "spanish": {
         "preferred": "Gema de alma ínfima",
@@ -10227,16 +10238,16 @@
           "Gema de alma ínfima"
         ]
       },
-      "rationale": "Smallest rung of the tier ladder ínfima/menor/común/mayor/grande; upstream Banal means trivial, not small. DEC-0035.",
+      "rationale": "Smallest rung of the tier ladder ínfima/menor/común/mayor/grande; upstream Banal means trivial, not small. DEC-0016.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Banal",
-          "reason": "DEC-0035: trivial, not the smallest size tier."
+          "reason": "DEC-0016: trivial, not the smallest size tier."
         }
       ],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -10280,7 +10291,7 @@
       "rejected": [],
       "decision_refs": [
         "DEC-0073",
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -10805,7 +10816,7 @@
         "canonical": "Raw Adamantium",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Mineable rock Container, so it takes the \"Veta de X\" pattern of Raw Ebony and Raw Glass; \"en bruto\" is the Ingredient form and adamantium has no ingredient. DEC-0035."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Mineable rock Container, so it takes the \"Veta de X\" pattern of Raw Ebony and Raw Glass; \"en bruto\" is the Ingredient form and adamantium has no ingredient. DEC-0016."
       },
       "spanish": {
         "preferred": "Veta de adamantio",
@@ -10822,11 +10833,11 @@
           "Veta de adamantio"
         ]
       },
-      "rationale": "Mineable rock Container, so it takes the \"Veta de X\" pattern of Raw Ebony and Raw Glass; \"en bruto\" is the Ingredient form and adamantium has no ingredient. DEC-0035.",
+      "rationale": "Mineable rock Container, so it takes the \"Veta de X\" pattern of Raw Ebony and Raw Glass; \"en bruto\" is the Ingredient form and adamantium has no ingredient. DEC-0016.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -10869,7 +10880,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -10967,17 +10978,21 @@
           }
         ]
       },
-      "rationale": "Owner call 2026-09-11: the Bloodmoon topic id \"Reavers\" is renamed \"Asoladores\", so every line that links it writes the Spanish word. Asolador keeps the menace the English carries; raider is a separate term (raider.legacy, Saqueador, for the Riekling Raider).",
+      "rationale": "Owner call 2026-09-11: the Bloodmoon topic id \"Reavers\" is renamed \"Asoladores\", so every line that links it writes the Spanish word. Asolador keeps the menace the English carries; raider is a separate term (raider.legacy, Saqueador, for the Riekling Raider). Ennbjof's \"old reaver\" is \"un viejo asolador\" too: he is not a Solstheim Reaver, but the English word has the same sense, a Nord sea raider.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Asaltantes",
           "reason": "Literal, and already the corpus's word for raider; it also made the Spanish gloss its own topic id."
+        },
+        {
+          "form": "saqueador",
+          "reason": "raider's word, raider.legacy; it puts two English words on one Spanish word"
         }
       ],
       "decision_refs": [
         "DEC-0185",
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -11238,18 +11253,17 @@
           "Resistencia al fuego"
         ]
       },
-      "rationale": "Held behind the legacy-term freeze: the Spell records say 'Resistir fuego' since DEC-0152 (the Resist family drops the article, matching sEffectResistFire); the archived forms stay until the owner lifts the freeze (DEC-0159).",
+      "rationale": "The Resist family drops the article, matching sEffectResistFire (DEC-0152).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Resistir el fuego",
-          "reason": "DEC-0161: the Resist family drops the article, matching sEffectResistFire; the Spell records have said 'Resistir fuego' since DEC-0152."
+          "reason": "DEC-0159: the Resist family drops the article, matching sEffectResistFire; the Spell records have said 'Resistir fuego' since DEC-0152."
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0159",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -11648,24 +11662,24 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0023"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [
         {
           "old": "Herrumbrada",
           "new": "Oxidada",
-          "reason": "DEC-0023.",
+          "reason": "DEC-0016.",
           "decision_refs": [
-            "DEC-0023"
+            "DEC-0016"
           ]
         },
         {
           "old": "Herrumbrado",
           "new": "Oxidado",
-          "reason": "DEC-0023.",
+          "reason": "DEC-0016.",
           "decision_refs": [
-            "DEC-0023"
+            "DEC-0016"
           ]
         }
       ],
@@ -13088,18 +13102,17 @@
           "Tiro firme insuperable"
         ]
       },
-      "rationale": "Held behind the legacy-term freeze: 'Sunlight' is a typo for Sureflight (id 'surpassing sureflight'); the Sureflight family says 'Tiro firme' and the record awaits 'Tiro firme insuperable' when the owner lifts the freeze (DEC-0152, DEC-0159).",
+      "rationale": "'Sunlight' is a vanilla typo on the record 'surpassing sureflight', which joins its family as 'Tiro firme insuperable'; the sunlight spell 'surpassing sunlight' is 'Luz del sol insuperable' (DEC-0152).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Tiro insuperable",
-          "reason": "DEC-0161: the 'surpassing sureflight' record joins the Sureflight family, which says 'Tiro firme' (DEC-0152)."
+          "reason": "DEC-0159: the 'surpassing sureflight' record joins the Sureflight family, which says 'Tiro firme' (DEC-0152)."
         }
       ],
       "decision_refs": [
         "DEC-0152",
-        "DEC-0159",
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -13527,7 +13540,7 @@
         "canonical": "Tower Shield",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The upstream hyphen was dropped: \"Escudo-Torre\" is un-Spanish (DEC-0050). The books say escudo de torre."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The upstream hyphen was dropped: \"Escudo-Torre\" is un-Spanish (DEC-0016). The books say escudo de torre."
       },
       "spanish": {
         "preferred": "Escudo torre",
@@ -13547,11 +13560,11 @@
           "Escudo de torre"
         ]
       },
-      "rationale": "The upstream hyphen was dropped: \"Escudo-Torre\" is un-Spanish (DEC-0050). The books say escudo de torre.",
+      "rationale": "The upstream hyphen was dropped: \"Escudo-Torre\" is un-Spanish (DEC-0016). The books say escudo de torre.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0050"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -13559,9 +13572,9 @@
         {
           "old": "Escudo Torre",
           "new": "Escudo-Torre",
-          "reason": "Upstream's hyphen; revisited with the case pass. Retired by DEC-0050: current Escudo torre rejects the upstream hyphen.",
+          "reason": "Upstream's hyphen; revisited with the case pass. Retired by DEC-0016: current Escudo torre rejects the upstream hyphen.",
           "decision_refs": [
-            "DEC-0050"
+            "DEC-0016"
           ]
         }
       ],
@@ -13747,7 +13760,7 @@
       "provenance": "partial",
       "rejected": [],
       "decision_refs": [
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -14223,7 +14236,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0035"
+        "DEC-0016"
       ],
       "reservations": [],
       "replacements": [],
@@ -14720,7 +14733,7 @@
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        "DEC-0033"
+        "DEC-0031"
       ],
       "reservations": [],
       "replacements": [],
@@ -15900,12 +15913,12 @@
           "Comearmaduras"
         ]
       },
-      "rationale": "English is a playful compound; DEC-0033 prefers a Spanish verb+noun coinage over an 'X de Y' gloss. DisintegrateArmor, so the sense is exact.",
+      "rationale": "English is a playful compound; DEC-0031 prefers a Spanish verb+noun coinage over an 'X de Y' gloss. DisintegrateArmor, so the sense is exact.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Devorador de armadura",
-          "reason": "English is a playful compound; DEC-0033 prefers a Spanish verb+noun coinage over an 'X de Y' gloss. DisintegrateArmor, so the sense is exact."
+          "reason": "English is a playful compound; DEC-0031 prefers a Spanish verb+noun coinage over an 'X de Y' gloss. DisintegrateArmor, so the sense is exact."
         }
       ],
       "decision_refs": [
@@ -15941,12 +15954,12 @@
           "Curaplagas de Aryon"
         ]
       },
-      "rationale": "'Cura de la plaga de Aryon' parses as 'the cure for Aryon's blight'. Verb+noun coinage (DEC-0033) removes the double 'de' and keeps the effect word (Curar Enfermedad de Plaga).",
+      "rationale": "'Cura de la plaga de Aryon' parses as 'the cure for Aryon's blight'. Verb+noun coinage (DEC-0031) removes the double 'de' and keeps the effect word (Curar Enfermedad de Plaga).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Cura de la plaga de Aryon",
-          "reason": "'Cura de la plaga de Aryon' parses as 'the cure for Aryon's blight'. Verb+noun coinage (DEC-0033) removes the double 'de' and keeps the effect word (Curar Enfermedad de Plaga)."
+          "reason": "'Cura de la plaga de Aryon' parses as 'the cure for Aryon's blight'. Verb+noun coinage (DEC-0031) removes the double 'de' and keeps the effect word (Curar Enfermedad de Plaga)."
         }
       ],
       "decision_refs": [
@@ -15991,12 +16004,11 @@
         },
         {
           "form": "Maldición de ceniza: magia",
-          "reason": "DEC-0164: 'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
+          "reason": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
         }
       ],
       "decision_refs": [
-        "DEC-0152",
-        "DEC-0164"
+        "DEC-0152"
       ],
       "reservations": [],
       "replacements": [],
@@ -16192,12 +16204,12 @@
           "Contraplaga"
         ]
       },
-      "rationale": "English is a one-word coinage; the Spanish was a flat descriptive gloss. 'Contraplaga' is a transparent native compound (DEC-0033). 'Guardaplagas' was rejected: the guarda- pattern names what is guarded.",
+      "rationale": "English is a one-word coinage; the Spanish was a flat descriptive gloss. 'Contraplaga' is a transparent native compound (DEC-0031). 'Guardaplagas' was rejected: the guarda- pattern names what is guarded.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Protección contra la plaga",
-          "reason": "English is a one-word coinage; the Spanish was a flat descriptive gloss. 'Contraplaga' is a transparent native compound (DEC-0033). 'Guardaplagas' was rejected: the guarda- pattern names what is guarded."
+          "reason": "English is a one-word coinage; the Spanish was a flat descriptive gloss. 'Contraplaga' is a transparent native compound (DEC-0031). 'Guardaplagas' was rejected: the guarda- pattern names what is guarded."
         }
       ],
       "decision_refs": [
@@ -16696,21 +16708,20 @@
           "Magicka maldita"
         ]
       },
-      "rationale": "'Spell Points' is the old name for Magicka and is rendered 'magia' everywhere else (Ash Curse: Spell Points, Grave Curse: Magicka; sEffectDamageMagicka = 'Dañar Magia'). The Dread Curse: Spell Points row in another slice needs the same fix and would then stop needing its abbreviation.",
+      "rationale": "'Spell Points' is the old name for Magicka, so the pool word 'magicka' (term magicka.attribute), as in Ash Curse: Spell Points and Grave Curse: Magicka.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Puntos de hechizo malditos",
-          "reason": "'Spell Points' is the old name for Magicka and is rendered 'magia' everywhere else (Ash Curse: Spell Points, Grave Curse: Magicka; sEffectDamageMagicka = 'Dañar Magia'). The Dread Curse: Spell Points row in another slice needs the same fix and would then stop needing its abbreviation."
+          "reason": "'Spell Points' is the old name for Magicka, so the pool word 'magicka' (term magicka.attribute), as in Ash Curse: Spell Points and Grave Curse: Magicka."
         },
         {
           "form": "Magia maldita",
-          "reason": "DEC-0164: 'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
+          "reason": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
         }
       ],
       "decision_refs": [
-        "DEC-0152",
-        "DEC-0164"
+        "DEC-0152"
       ],
       "reservations": [],
       "replacements": [],
@@ -16911,21 +16922,20 @@
           "Maldición espantosa: magicka"
         ]
       },
-      "rationale": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka ('Dañar Magia'); the siblings Grave Curse: Magicka and Ash Curse: Spell Points already say 'magia'. Spelling it out also removes the 'esp.' abbreviation (26 chars).",
+      "rationale": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka, so 'magicka' (term magicka.attribute); spelling it out also removes the 'esp.' abbreviation.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Maldición esp.: puntos hechizo",
-          "reason": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka ('Dañar Magia'); the siblings Grave Curse: Magicka and Ash Curse: Spell Points already say 'magia'. Spelling it out also removes the 'esp.' abbreviation (26 chars)."
+          "reason": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka, so 'magicka' (term magicka.attribute); spelling it out also removes the 'esp.' abbreviation."
         },
         {
           "form": "Maldición espantosa: magia",
-          "reason": "DEC-0164: 'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
+          "reason": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
         }
       ],
       "decision_refs": [
-        "DEC-0152",
-        "DEC-0164"
+        "DEC-0152"
       ],
       "reservations": [],
       "replacements": [],
@@ -17326,12 +17336,12 @@
           "Trabapuertas de Fenrick"
         ]
       },
-      "rationale": "'Cerrojo' is a bolt on a door; the joke is that the spell jams the door (Lock effect). A verb+noun coinage is the native pattern for a playful English compound (DEC-0033), and it matches the wording the item already uses. Quoted in a name: Clothing 'fenrick's doorjam ring' is currently 'Anillo puerta trabada d Fenrick' (also carrying a broken 'd'), and would become 'Anillo trabapuertas de Fenrick' (30). Needs a spell-allow line for 'Trabapuertas'.",
+      "rationale": "'Cerrojo' is a bolt on a door; the joke is that the spell jams the door (Lock effect). A verb+noun coinage is the native pattern for a playful English compound (DEC-0031), and it matches the wording the item already uses. Quoted in a name: Clothing 'fenrick's doorjam ring' is currently 'Anillo puerta trabada d Fenrick' (also carrying a broken 'd'), and would become 'Anillo trabapuertas de Fenrick' (30). Needs a spell-allow line for 'Trabapuertas'.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Cerrojo de Fenrick",
-          "reason": "'Cerrojo' is a bolt on a door; the joke is that the spell jams the door (Lock effect). A verb+noun coinage is the native pattern for a playful English compound (DEC-0033), and it matches the wording the item already uses. Quoted in a name: Clothing 'fenrick's doorjam ring' is currently 'Anillo puerta trabada d Fenrick' (also carrying a broken 'd'), and would become 'Anillo trabapuertas de Fenrick' (30). Needs a spell-allow line for 'Trabapuertas'."
+          "reason": "'Cerrojo' is a bolt on a door; the joke is that the spell jams the door (Lock effect). A verb+noun coinage is the native pattern for a playful English compound (DEC-0031), and it matches the wording the item already uses. Quoted in a name: Clothing 'fenrick's doorjam ring' is currently 'Anillo puerta trabada d Fenrick' (also carrying a broken 'd'), and would become 'Anillo trabapuertas de Fenrick' (30). Needs a spell-allow line for 'Trabapuertas'."
         }
       ],
       "decision_refs": [
@@ -18823,12 +18833,12 @@
           "Guardamagia"
         ]
       },
-      "rationale": "A transparent English compound rendered as a flat gloss; DEC-0033 asks for a Spanish coinage on a native pattern (guarda- + noun, as in guardabosques, guardaespaldas). Needs a spell-allow.txt line.",
+      "rationale": "A transparent English compound rendered as a flat gloss; DEC-0031 asks for a Spanish coinage on a native pattern (guarda- + noun, as in guardabosques, guardaespaldas). Needs a spell-allow.txt line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Protección contra la magia",
-          "reason": "A transparent English compound rendered as a flat gloss; DEC-0033 asks for a Spanish coinage on a native pattern (guarda- + noun, as in guardabosques, guardaespaldas). Needs a spell-allow.txt line."
+          "reason": "A transparent English compound rendered as a flat gloss; DEC-0031 asks for a Spanish coinage on a native pattern (guarda- + noun, as in guardabosques, guardaespaldas). Needs a spell-allow.txt line."
         }
       ],
       "decision_refs": [
@@ -19151,12 +19161,12 @@
           "Fuerza orca"
         ]
       },
-      "rationale": "Race words are adjectives in this project ('virote orco', DEC-0035), lower case; 'de orco' is the English shape.",
+      "rationale": "Race words are adjectives in this project ('virote orco', DEC-0016), lower case; 'de orco' is the English shape.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Fuerza de orco",
-          "reason": "Race words are adjectives in this project ('virote orco', DEC-0035), lower case; 'de orco' is the English shape."
+          "reason": "Race words are adjectives in this project ('virote orco', DEC-0016), lower case; 'de orco' is the English shape."
         }
       ],
       "decision_refs": [
@@ -19397,12 +19407,12 @@
           "Pudrehuesos"
         ]
       },
-      "rationale": "Untranslated. Transparent English compound, so a Spanish coinage on the verb+noun pattern (DEC-0033, as Rompehechizos/Matalobos), and it reads like a village name for a disease.",
+      "rationale": "Untranslated. Transparent English compound, so a Spanish coinage on the verb+noun pattern (DEC-0031, as Rompehechizos/Matalobos), and it reads like a village name for a disease.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Rotbone",
-          "reason": "Untranslated. Transparent English compound, so a Spanish coinage on the verb+noun pattern (DEC-0033, as Rompehechizos/Matalobos), and it reads like a village name for a disease."
+          "reason": "Untranslated. Transparent English compound, so a Spanish coinage on the verb+noun pattern (DEC-0031, as Rompehechizos/Matalobos), and it reads like a village name for a disease."
         }
       ],
       "decision_refs": [
@@ -19438,12 +19448,12 @@
           "Chancro de herrumbre"
         ]
       },
-      "rationale": "Quoted in prose (three healer lines). A chancre is not 'herrumbrado' (rusted, and DEC-0023 gave that sense to Oxidado for items); the English is a chancre of rust, the colour of the rash the dialogue describes.",
+      "rationale": "Quoted in prose (three healer lines). A chancre is not 'herrumbrado' (rusted, and DEC-0016 gave that sense to Oxidado for items); the English is a chancre of rust, the colour of the rash the dialogue describes.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Chancro herrumbrado",
-          "reason": "Quoted in prose (three healer lines). A chancre is not 'herrumbrado' (rusted, and DEC-0023 gave that sense to Oxidado for items); the English is a chancre of rust, the colour of the rash the dialogue describes."
+          "reason": "Quoted in prose (three healer lines). A chancre is not 'herrumbrado' (rusted, and DEC-0016 gave that sense to Oxidado for items); the English is a chancre of rust, the colour of the rash the dialogue describes."
         }
       ],
       "decision_refs": [
@@ -19776,12 +19786,12 @@
           "Sombra del farol celeste"
         ]
       },
-      "rationale": "\"Sombra celestial\" drops Skylamp entirely and reads as a generic heavenly shadow; skylamp is a transparent sky+lamp coinage (it appears nowhere else in the English masters, so no lore anchor constrains it) and gets a Spanish compound by DEC-0033. Effect is FortifyAttribute Speed, so nothing in the sense is at stake.",
+      "rationale": "\"Sombra celestial\" drops Skylamp entirely and reads as a generic heavenly shadow; skylamp is a transparent sky+lamp coinage (it appears nowhere else in the English masters, so no lore anchor constrains it) and gets a Spanish compound by DEC-0031. Effect is FortifyAttribute Speed, so nothing in the sense is at stake.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Sombra celestial",
-          "reason": "\"Sombra celestial\" drops Skylamp entirely and reads as a generic heavenly shadow; skylamp is a transparent sky+lamp coinage (it appears nowhere else in the English masters, so no lore anchor constrains it) and gets a Spanish compound by DEC-0033. Effect is FortifyAttribute Speed, so nothing in the sense is at stake."
+          "reason": "\"Sombra celestial\" drops Skylamp entirely and reads as a generic heavenly shadow; skylamp is a transparent sky+lamp coinage (it appears nowhere else in the English masters, so no lore anchor constrains it) and gets a Spanish compound by DEC-0031. Effect is FortifyAttribute Speed, so nothing in the sense is at stake."
         }
       ],
       "decision_refs": [
@@ -19940,12 +19950,12 @@
           "Pellizcalmas"
         ]
       },
-      "rationale": "Transparent one-word English coinage rendered as a verb phrase with the wrong verb (aguijonear is to goad, not to pinch). DEC-0033 wants a Spanish verb+noun coinage on the Rompehechizos pattern. Needs a spell-allow.txt line.",
+      "rationale": "Transparent one-word English coinage rendered as a verb phrase with the wrong verb (aguijonear is to goad, not to pinch). DEC-0031 wants a Spanish verb+noun coinage on the Rompehechizos pattern. Needs a spell-allow.txt line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Aguijonear alma",
-          "reason": "Transparent one-word English coinage rendered as a verb phrase with the wrong verb (aguijonear is to goad, not to pinch). DEC-0033 wants a Spanish verb+noun coinage on the Rompehechizos pattern. Needs a spell-allow.txt line."
+          "reason": "Transparent one-word English coinage rendered as a verb phrase with the wrong verb (aguijonear is to goad, not to pinch). DEC-0031 wants a Spanish verb+noun coinage on the Rompehechizos pattern. Needs a spell-allow.txt line."
         }
       ],
       "decision_refs": [
@@ -20186,12 +20196,12 @@
           "Bebehechizos superior"
         ]
       },
-      "rationale": "Spelldrinker is a playful English coinage answered with the bare effect name; GUIDELINES \"Names\" and DEC-0038 say coin instead of borrowing the plain word. Verb+noun on the Rompehechizos pattern. Reach is small: \"spelldrinker\" occurs in the masters only as these three Spell names plus NPC spell-list ids. FAMILY: Weak Spelldrinker (\"Absorción débil\") -> \"Bebehechizos débil\", Wild Spelldrinker -> \"Bebehechizos desatado\". Needs a spell-allow.txt line.",
+      "rationale": "Spelldrinker is a playful English coinage answered with the bare effect name; GUIDELINES \"Names\" and DEC-0028 say coin instead of borrowing the plain word. Verb+noun on the Rompehechizos pattern. Reach is small: \"spelldrinker\" occurs in the masters only as these three Spell names plus NPC spell-list ids. FAMILY: Weak Spelldrinker (\"Absorción débil\") -> \"Bebehechizos débil\", Wild Spelldrinker -> \"Bebehechizos desatado\". Needs a spell-allow.txt line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Absorber hechizo superior",
-          "reason": "Spelldrinker is a playful English coinage answered with the bare effect name; GUIDELINES \"Names\" and DEC-0038 say coin instead of borrowing the plain word. Verb+noun on the Rompehechizos pattern. Reach is small: \"spelldrinker\" occurs in the masters only as these three Spell names plus NPC spell-list ids. FAMILY: Weak Spelldrinker (\"Absorción débil\") -> \"Bebehechizos débil\", Wild Spelldrinker -> \"Bebehechizos desatado\". Needs a spell-allow.txt line."
+          "reason": "Spelldrinker is a playful English coinage answered with the bare effect name; GUIDELINES \"Names\" and DEC-0028 say coin instead of borrowing the plain word. Verb+noun on the Rompehechizos pattern. Reach is small: \"spelldrinker\" occurs in the masters only as these three Spell names plus NPC spell-list ids. FAMILY: Weak Spelldrinker (\"Absorción débil\") -> \"Bebehechizos débil\", Wild Spelldrinker -> \"Bebehechizos desatado\". Needs a spell-allow.txt line."
         }
       ],
       "decision_refs": [
@@ -20227,12 +20237,12 @@
           "Fiebre de pantano"
         ]
       },
-      "rationale": "A real-world mosquito disease dropped into Vvardenfell, exactly the case the brief names; the English is a plain compound and its sixteen siblings are all rendered literally (rockjoint -> articulación de piedra, brown rot -> putrefacción marrón). Pantano over marisma per DEC-0033. Quoted in prose: topic id \"Malaria\" must be renamed with rename_topic.py, and ~14 dialogue rows follow, including the three copies of the sixteen-diseases list, the Malaria topic entry, and \"Seyda Neen, capital mundial de la malaria\" (Greeting 9).",
+      "rationale": "A real-world mosquito disease dropped into Vvardenfell, exactly the case the brief names; the English is a plain compound and its sixteen siblings are all rendered literally (rockjoint -> articulación de piedra, brown rot -> putrefacción marrón). Pantano over marisma per DEC-0031. Quoted in prose: topic id \"Malaria\" must be renamed with rename_topic.py, and ~14 dialogue rows follow, including the three copies of the sixteen-diseases list, the Malaria topic entry, and \"Seyda Neen, capital mundial de la malaria\" (Greeting 9).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Malaria",
-          "reason": "A real-world mosquito disease dropped into Vvardenfell, exactly the case the brief names; the English is a plain compound and its sixteen siblings are all rendered literally (rockjoint -> articulación de piedra, brown rot -> putrefacción marrón). Pantano over marisma per DEC-0033. Quoted in prose: topic id \"Malaria\" must be renamed with rename_topic.py, and ~14 dialogue rows follow, including the three copies of the sixteen-diseases list, the Malaria topic entry, and \"Seyda Neen, capital mundial de la malaria\" (Greeting 9)."
+          "reason": "A real-world mosquito disease dropped into Vvardenfell, exactly the case the brief names; the English is a plain compound and its sixteen siblings are all rendered literally (rockjoint -> articulación de piedra, brown rot -> putrefacción marrón). Pantano over marisma per DEC-0031. Quoted in prose: topic id \"Malaria\" must be renamed with rename_topic.py, and ~14 dialogue rows follow, including the three copies of the sixteen-diseases list, the Malaria topic entry, and \"Seyda Neen, capital mundial de la malaria\" (Greeting 9)."
         }
       ],
       "decision_refs": [
@@ -20520,12 +20530,12 @@
           "cazahechizos Tranasa"
         ]
       },
-      "rationale": "'Hechizo trampa' is the English noun-pair copied over; Spelltrap is a transparent coinage, so verb+noun on the Rompehechizos pattern (GUIDELINES Names, DEC-0033). Needs a spell-allow line.",
+      "rationale": "'Hechizo trampa' is the English noun-pair copied over; Spelltrap is a transparent coinage, so verb+noun on the Rompehechizos pattern (GUIDELINES Names, DEC-0031). Needs a spell-allow line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Hechizo trampa de Tranasa",
-          "reason": "'Hechizo trampa' is the English noun-pair copied over; Spelltrap is a transparent coinage, so verb+noun on the Rompehechizos pattern (GUIDELINES Names, DEC-0033). Needs a spell-allow line."
+          "reason": "'Hechizo trampa' is the English noun-pair copied over; Spelltrap is a transparent coinage, so verb+noun on the Rompehechizos pattern (GUIDELINES Names, DEC-0031). Needs a spell-allow line."
         }
       ],
       "decision_refs": [
@@ -20816,12 +20826,11 @@
         },
         {
           "form": "Resistir magia variable",
-          "reason": "DEC-0164: the English is Resist Magicka, the pool, not magic."
+          "reason": "the English is Resist Magicka, the pool, not magic."
         }
       ],
       "decision_refs": [
-        "DEC-0152",
-        "DEC-0164"
+        "DEC-0152"
       ],
       "reservations": [],
       "replacements": [],
@@ -21058,12 +21067,12 @@
           "Bebehechizos débil"
         ]
       },
-      "rationale": "Family: Spelldrinker is a transparent one-word coinage rendered three different flat ways (Weak 'Absorción débil', Strong 'Absorber hechizo superior', Wild 'Absorción de hechizo desatada'). Verb+noun coinage per DEC-0033. Strong Spelldrinker is in another slice and must become 'Bebehechizos superior'. Needs a spell-allow line.",
+      "rationale": "Family: Spelldrinker is a transparent one-word coinage rendered three different flat ways (Weak 'Absorción débil', Strong 'Absorber hechizo superior', Wild 'Absorción de hechizo desatada'). Verb+noun coinage per DEC-0031. Strong Spelldrinker is in another slice and must become 'Bebehechizos superior'. Needs a spell-allow line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Absorción débil",
-          "reason": "Family: Spelldrinker is a transparent one-word coinage rendered three different flat ways (Weak 'Absorción débil', Strong 'Absorber hechizo superior', Wild 'Absorción de hechizo desatada'). Verb+noun coinage per DEC-0033. Strong Spelldrinker is in another slice and must become 'Bebehechizos superior'. Needs a spell-allow line."
+          "reason": "Family: Spelldrinker is a transparent one-word coinage rendered three different flat ways (Weak 'Absorción débil', Strong 'Absorber hechizo superior', Wild 'Absorción de hechizo desatada'). Verb+noun coinage per DEC-0031. Strong Spelldrinker is in another slice and must become 'Bebehechizos superior'. Needs a spell-allow line."
         }
       ],
       "decision_refs": [
@@ -22626,12 +22635,12 @@
           "Sorbeseso"
         ]
       },
-      "rationale": "A disease named with an infinitive verb. Bane follows Wolfsbane -> Matalobos (DEC-0033): verb+noun, built on the Spanish idiom 'sorber el seso' (to addle the wits), which lands the village-nickname register the disease names want. No topic id, no prose quotes. Needs a spell-allow line.",
+      "rationale": "A disease named with an infinitive verb. Bane follows Wolfsbane -> Matalobos (DEC-0031): verb+noun, built on the Spanish idiom 'sorber el seso' (to addle the wits), which lands the village-nickname register the disease names want. No topic id, no prose quotes. Needs a spell-allow line.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Atontar",
-          "reason": "A disease named with an infinitive verb. Bane follows Wolfsbane -> Matalobos (DEC-0033): verb+noun, built on the Spanish idiom 'sorber el seso' (to addle the wits), which lands the village-nickname register the disease names want. No topic id, no prose quotes. Needs a spell-allow line."
+          "reason": "A disease named with an infinitive verb. Bane follows Wolfsbane -> Matalobos (DEC-0031): verb+noun, built on the Spanish idiom 'sorber el seso' (to addle the wits), which lands the village-nickname register the disease names want. No topic id, no prose quotes. Needs a spell-allow line."
         }
       ],
       "decision_refs": [
@@ -23409,12 +23418,12 @@
           "Atronach de hielo horrendo"
         ]
       },
-      "rationale": "\"Atronach congelado\" reads as a frozen atronach and hides the family word: Frost Atronach is \"Atronach de hielo\". DEC-0152(2) settles Dire -> horrendo. 26 chars.",
+      "rationale": "\"Atronach congelado\" reads as a frozen atronach and hides the family word: Frost Atronach is \"Atronach de hielo\". DEC-0152 settles Dire -> horrendo. 26 chars.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Atronach congelado",
-          "reason": "\"Atronach congelado\" reads as a frozen atronach and hides the family word: Frost Atronach is \"Atronach de hielo\". DEC-0152(2) settles Dire -> horrendo. 26 chars."
+          "reason": "\"Atronach congelado\" reads as a frozen atronach and hides the family word: Frost Atronach is \"Atronach de hielo\". DEC-0152 settles Dire -> horrendo. 26 chars."
         }
       ],
       "decision_refs": [
@@ -23860,12 +23869,12 @@
           "Grahl guardaluz"
         ]
       },
-      "rationale": "\"poseedor de luz\" is a gloss, not a name, and it disagrees with the ingredient ingred_eyeball_unique \"Flaming Eye of the Lightkeeper\" = \"Ojo llameante portador de luz\"; Lightkeeper is a transparent English compound, so it gets a verb+noun coinage (DEC-0033/152 Guardamagia, Trabapuertas) and keeps the family shape Grahl + modifier (Grahl temible, Grahl mortifero). No prose quotes it; the ingredient should be swept to \"Ojo llameante del guardaluz\" (outside this slice).",
+      "rationale": "\"poseedor de luz\" is a gloss, not a name, and it disagrees with the ingredient ingred_eyeball_unique \"Flaming Eye of the Lightkeeper\" = \"Ojo llameante portador de luz\"; Lightkeeper is a transparent English compound, so it gets a verb+noun coinage (DEC-0031/152 Guardamagia, Trabapuertas) and keeps the family shape Grahl + modifier (Grahl temible, Grahl mortifero). No prose quotes it; the ingredient should be swept to \"Ojo llameante del guardaluz\" (outside this slice).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Grahl poseedor de luz",
-          "reason": "\"poseedor de luz\" is a gloss, not a name, and it disagrees with the ingredient ingred_eyeball_unique \"Flaming Eye of the Lightkeeper\" = \"Ojo llameante portador de luz\"; Lightkeeper is a transparent English compound, so it gets a verb+noun coinage (DEC-0033/152 Guardamagia, Trabapuertas) and keeps the family shape Grahl + modifier (Grahl temible, Grahl mortifero). No prose quotes it; the ingredient should be swept to \"Ojo llameante del guardaluz\" (outside this slice)."
+          "reason": "\"poseedor de luz\" is a gloss, not a name, and it disagrees with the ingredient ingred_eyeball_unique \"Flaming Eye of the Lightkeeper\" = \"Ojo llameante portador de luz\"; Lightkeeper is a transparent English compound, so it gets a verb+noun coinage (DEC-0031/152 Guardamagia, Trabapuertas) and keeps the family shape Grahl + modifier (Grahl temible, Grahl mortifero). No prose quotes it; the ingredient should be swept to \"Ojo llameante del guardaluz\" (outside this slice)."
         }
       ],
       "decision_refs": [
@@ -24106,12 +24115,12 @@
           "Riekling domajabalíes"
         ]
       },
-      "rationale": "\"maestro\" drops the boars and reads as a rank. The English record shows this one on foot (mesh r\\IceMinion.NIF, unlike Riekling Raider's r\\IceMRaider.NIF), so he handles the boars rather than riding: a handler, like Goblin Handler = \"Entrenador goblin\". Verb+noun coinage per DEC-0033 for the English compound; \"jabalí\" follows the English word boar (the species Bristleback is also \"jabalí\" in the creature, the ingredient and the prose, entry DEC-0154(6)). No prose quotes it.",
+      "rationale": "\"maestro\" drops the boars and reads as a rank. The English record shows this one on foot (mesh r\\IceMinion.NIF, unlike Riekling Raider's r\\IceMRaider.NIF), so he handles the boars rather than riding: a handler, like Goblin Handler = \"Entrenador goblin\". Verb+noun coinage per DEC-0031 for the English compound; \"jabalí\" follows the English word boar (the species Bristleback is also \"jabalí\" in the creature, the ingredient and the prose, tusked-bristleback.creature). No prose quotes it.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Riekling maestro",
-          "reason": "\"maestro\" drops the boars and reads as a rank. The English record shows this one on foot (mesh r\\IceMinion.NIF, unlike Riekling Raider's r\\IceMRaider.NIF), so he handles the boars rather than riding: a handler, like Goblin Handler = \"Entrenador goblin\". Verb+noun coinage per DEC-0033 for the English compound; \"jabalí\" follows the English word boar (the species Bristleback is also \"jabalí\" in the creature, the ingredient and the prose, entry DEC-0154(6)). No prose quotes it."
+          "reason": "\"maestro\" drops the boars and reads as a rank. The English record shows this one on foot (mesh r\\IceMinion.NIF, unlike Riekling Raider's r\\IceMRaider.NIF), so he handles the boars rather than riding: a handler, like Goblin Handler = \"Entrenador goblin\". Verb+noun coinage per DEC-0031 for the English compound; \"jabalí\" follows the English word boar (the species Bristleback is also \"jabalí\" in the creature, the ingredient and the prose, tusked-bristleback.creature). No prose quotes it."
         }
       ],
       "decision_refs": [
@@ -24275,7 +24284,7 @@
           "Jabalí colmilludo"
         ]
       },
-      "rationale": "Solstheim's boar; the topic id already used the plain word.",
+      "rationale": "Solstheim's boar; the topic id already used the plain word. The ingredient Bristleback Leather follows the species: \"Cuero de jabalí\".",
       "provenance": "documented",
       "rejected": [
         {
@@ -25827,12 +25836,12 @@
           "Gudling el Granuja"
         ]
       },
-      "rationale": "'Canalla' is a villain; the dialogue recommends him warmly ('If you're interested in the hunter's craft, he's worth talking to'), so the English register is playful. 'Bribon' is taken by Scamp (DEC-0035). Quoted in prose (1). Renamed to Granuja in DEC-0173: Bribón is the Scamp.",
+      "rationale": "'Canalla' is a villain; the dialogue recommends him warmly ('If you're interested in the hunter's craft, he's worth talking to'), so the English register is playful. 'Bribon' is taken by Scamp (DEC-0016). Quoted in prose (1). Renamed to Granuja in DEC-0173: Bribón is the Scamp.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Gudling el Canalla",
-          "reason": "'Canalla' is a villain; the dialogue recommends him warmly ('If you're interested in the hunter's craft, he's worth talking to'), so the English register is playful. 'Bribon' is taken by Scamp (DEC-0035). Quoted in prose (1)."
+          "reason": "'Canalla' is a villain; the dialogue recommends him warmly ('If you're interested in the hunter's craft, he's worth talking to'), so the English register is playful. 'Bribon' is taken by Scamp (DEC-0016). Quoted in prose (1)."
         },
         {
           "form": "Gudling el Pillo",
@@ -27937,12 +27946,12 @@
           "Pico nórdico antiguo"
         ]
       },
-      "rationale": "Ancient is 'antiguo' in every other name (Ancient Steel set, Cofre antiguo, Antigua llave daedrica); 'ancestral' is the Ancestor family's word (DEC-0154(3)).",
+      "rationale": "Ancient is 'antiguo' in every other name (Ancient Steel set, Cofre antiguo, Antigua llave daedrica); 'ancestral' is the Ancestor family's word (DEC-0154).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pico ancestral nórdico",
-          "reason": "Ancient is 'antiguo' in every other name (Ancient Steel set, Cofre antiguo, Antigua llave daedrica); 'ancestral' is the Ancestor family's word (DEC-0154(3))."
+          "reason": "Ancient is 'antiguo' in every other name (Ancient Steel set, Cofre antiguo, Antigua llave daedrica); 'ancestral' is the Ancestor family's word (DEC-0154)."
         }
       ],
       "decision_refs": [
@@ -28440,6 +28449,10 @@
         {
           "form": "Clanbringer",
           "reason": "Left untranslated. Transparent English compound, so a Spanish verb+noun coinage: the enchantment 'chieftainblade_en' is Rally Humanoid + Sanctuary + Fortify Attribute and the script is 'thirskdudes', so it is the Thirsk chieftain's blade that raises the clan. No prose reach (1 row in aligned.tsv)."
+        },
+        {
+          "form": "Guiaclanes",
+          "reason": "the blade raises the clan, Rally Humanoid; it does not guide it"
         }
       ],
       "decision_refs": [
@@ -30204,6 +30217,10 @@
         {
           "form": "Cinta laberíntica de Barilzar",
           "reason": "The record is clothing_type Ring on a ring mesh and the dialogue calls it 'a powerful ring' (DialogueInfo 10932256582270514819, 146085280198217368); 'cinta' is a ribbon. 'Sortija' keeps the sentence 'la sortija... es un anillo poderoso' from repeating itself. Quoted in prose (28)."
+        },
+        {
+          "form": "Anillo laberíntico de Barilzar",
+          "reason": "\"sortija\" keeps \"la sortija... es un anillo poderoso\" from repeating itself"
         }
       ],
       "decision_refs": [
@@ -30577,12 +30594,16 @@
           "Medallón de Delyna"
         ]
       },
-      "rationale": "A locket is a 'relicario' -- a pendant that holds a keepsake, which is the point of the quest (it cures Arethan Mandas's madness, DialogueInfo 21517185743027323784); 'dije' is any trinket. Quoted in prose (6). Reconciled: locket is Medallón everywhere (Hlervu, Mandas).",
+      "rationale": "A locket holds a keepsake, the point of the quest (it cures Arethan Mandas's madness, DialogueInfo 21517185743027323784). Locket is \"Medallón\" on every locket (Hlervu, Mandas); \"dije\" is any trinket.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Dije de Delyna",
-          "reason": "A locket is a 'relicario' -- a pendant that holds a keepsake, which is the point of the quest (it cures Arethan Mandas's madness, DialogueInfo 21517185743027323784); 'dije' is any trinket. Quoted in prose (6). Reconciled: locket is Medallón everywhere (Hlervu, Mandas)."
+          "reason": "A locket holds a keepsake, the point of the quest (it cures Arethan Mandas's madness, DialogueInfo 21517185743027323784). Locket is \"Medallón\" on every locket (Hlervu, Mandas); \"dije\" is any trinket."
+        },
+        {
+          "form": "Relicario de Delyna",
+          "reason": "locket takes one word, \"Medallón\", on all three lockets"
         }
       ],
       "decision_refs": [
@@ -31807,12 +31828,12 @@
           "Anillo ancestral Nervion"
         ]
       },
-      "rationale": "Nervion is the family, not an ancestor so named; the ring summons an ancestral ghost (enchanting 'summon ancestral ghost_en') and DEC-0154(3) put the Ancestor family on the adjective 'ancestral'.",
+      "rationale": "Nervion is the family, not an ancestor so named; the ring summons an ancestral ghost (enchanting 'summon ancestral ghost_en') and DEC-0154 put the Ancestor family on the adjective 'ancestral'.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Anillo del antepasado Nervion",
-          "reason": "Nervion is the family, not an ancestor so named; the ring summons an ancestral ghost (enchanting 'summon ancestral ghost_en') and DEC-0154(3) put the Ancestor family on the adjective 'ancestral'."
+          "reason": "Nervion is the family, not an ancestor so named; the ring summons an ancestral ghost (enchanting 'summon ancestral ghost_en') and DEC-0154 put the Ancestor family on the adjective 'ancestral'."
         }
       ],
       "decision_refs": [
@@ -31889,12 +31910,12 @@
           "Anillo de brotes venenosos"
         ]
       },
-      "rationale": "DEC-0152(2) put -bloom on 'Brote de X' and the spell Poisonbloom is 'Brote venenoso'; 'destellos' is a flash of light.",
+      "rationale": "DEC-0152 put -bloom on 'Brote de X' and the spell Poisonbloom is 'Brote venenoso'; 'destellos' is a flash of light.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Anillo de destellos de veneno",
-          "reason": "DEC-0152(2) put -bloom on 'Brote de X' and the spell Poisonbloom is 'Brote venenoso'; 'destellos' is a flash of light."
+          "reason": "DEC-0152 put -bloom on 'Brote de X' and the spell Poisonbloom is 'Brote venenoso'; 'destellos' is a flash of light."
         }
       ],
       "decision_refs": [
@@ -32094,12 +32115,12 @@
           "Cinturón de ante de riscazor"
         ]
       },
-      "rationale": "Suede is ante; 'cuero' is the corpus word for leather (Netch Leather, DEC-0027) and conflating the two loses the distinction.",
+      "rationale": "Suede is ante; 'cuero' is the corpus word for leather (Netch Leather, DEC-0016) and conflating the two loses the distinction.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Cinturón de cuero de riscazor",
-          "reason": "Suede is ante; 'cuero' is the corpus word for leather (Netch Leather, DEC-0027) and conflating the two loses the distinction."
+          "reason": "Suede is ante; 'cuero' is the corpus word for leather (Netch Leather, DEC-0016) and conflating the two loses the distinction."
         }
       ],
       "decision_refs": [
@@ -32453,6 +32474,10 @@
         {
           "form": "Amuleto de penumbras",
           "reason": "Shades here are the spirits of the dead: the amulet's enchantment is 'summon least bonewalker_en'. 'Penumbra' is the corpus word for Twilight ('Invocar penumbra alada') and 'sombras' is taken by Amulet of Shadows; 'ánimas' is the souls-of-the-dead word and is unused elsewhere."
+        },
+        {
+          "form": "Amuleto de sombras",
+          "reason": "Shadows already owns \"sombras\""
         }
       ],
       "decision_refs": [
@@ -32529,12 +32554,12 @@
           "Túnica tragaelectricidad"
         ]
       },
-      "rationale": "Title Case and English hyphen-compounding. One-word verb+noun coinage per DEC-0033/152; the family should read Túnica tragafuegos / tragahielo / tragaveneno / tragaelectricidad (the other three rows are in other slices).",
+      "rationale": "Title Case and English hyphen-compounding. One-word verb+noun coinage per DEC-0031/152; the family should read Túnica tragafuegos / tragahielo / tragaveneno / tragaelectricidad (the other three rows are in other slices).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Túnica Traga-Electricidad",
-          "reason": "Title Case and English hyphen-compounding. One-word verb+noun coinage per DEC-0033/152; the family should read Túnica tragafuegos / tragahielo / tragaveneno / tragaelectricidad (the other three rows are in other slices)."
+          "reason": "Title Case and English hyphen-compounding. One-word verb+noun coinage per DEC-0031/152; the family should read Túnica tragafuegos / tragahielo / tragaveneno / tragaelectricidad (the other three rows are in other slices)."
         }
       ],
       "decision_refs": [
@@ -33339,12 +33364,12 @@
           "Hombrera izq. de la Hermandad Oscura"
         ]
       },
-      "rationale": "The invented colon is the spell-label calque the brief names (cf. DEC-0154(2)); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "The invented colon is the spell-label calque the brief names (cf. DEC-0154); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars). DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Hombrera izq: Hermandad Oscura",
-          "reason": "The invented colon is the spell-label calque the brief names (cf. DEC-0154(2)); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars)."
+          "reason": "The invented colon is the spell-label calque the brief names (cf. DEC-0154); 'Hombrera' has no abbreviation in the corpus, so both prepositions drop to fit 31 (30 chars)."
         },
         {
           "form": "Hombrera izq. Hermandad Oscura",
@@ -34410,6 +34435,10 @@
         {
           "form": "Jícara de la Amargura",
           "reason": "A Daedric artifact cup with no prose reach (1 row in aligned.tsv). 'Jicara' is a regional Mexican/Central American gourd cup and fails the 'words every dialect knows' rule (GUIDELINES Names); the English is a two-word coinage, so the Spanish is a short coined pair, not an 'X de Y'."
+        },
+        {
+          "form": "Cáliz Amargo",
+          "reason": "a cup, not a chalice"
         }
       ],
       "decision_refs": [
@@ -35206,12 +35235,12 @@
           "Pergamino de ojo magistral de Dedres"
         ]
       },
-      "rationale": "Masterful is 'magistral' (DEC-0152(2)); the 'd' for 'de' is not an abbreviation. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Masterful is 'magistral' (DEC-0152); the 'd' for 'de' is not an abbreviation. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino: ojo experto d Dedres",
-          "reason": "Masterful is 'magistral' (DEC-0152(2)); the 'd' for 'de' is not an abbreviation."
+          "reason": "Masterful is 'magistral' (DEC-0152); the 'd' for 'de' is not an abbreviation."
         },
         {
           "form": "Perg. ojo magistral de Dedres",
@@ -35539,12 +35568,12 @@
           "Pergamino de explosión: electricidad"
         ]
       },
-      "rationale": "Shock is 'electricidad' in the effect vocabulary (DEC-0152(3), 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "Shock is 'electricidad' in the effect vocabulary (DEC-0152, 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31. DEC-0377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino de explosión: rayos",
-          "reason": "Shock is 'electricidad' in the effect vocabulary (DEC-0152(3), 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31."
+          "reason": "Shock is 'electricidad' in the effect vocabulary (DEC-0152, 'Barrera eléctrica'/'Resistir electricidad'), not 'rayos'; 'elemental' does not fit in 31."
         },
         {
           "form": "Perg. explosión: electricidad",
@@ -35812,12 +35841,12 @@
           "Pergamino de cebagemas de Fphyggi"
         ]
       },
-      "rationale": "Effect Soul Trap: the scroll feeds the soul gem (unlike The Mind Feeder, which feeds on minds); verb+noun coinage per DEC-0033.",
+      "rationale": "Effect Soul Trap: the scroll feeds the soul gem (unlike The Mind Feeder, which feeds on minds); verb+noun coinage per DEC-0031.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Perg. Alimenta-Gemas de Fphyggi",
-          "reason": "Effect Soul Trap: the scroll feeds the soul gem (unlike The Mind Feeder, which feeds on minds); verb+noun coinage per DEC-0033."
+          "reason": "Effect Soul Trap: the scroll feeds the soul gem (unlike The Mind Feeder, which feeds on minds); verb+noun coinage per DEC-0031."
         },
         {
           "form": "Pergamino: cebagemas de Fphyggi",
@@ -36007,12 +36036,12 @@
           "Pergamino de dominación mayor"
         ]
       },
-      "rationale": "Greater = 'mayor' (DEC-0152(2)); the whole rung fits with 'de', so the colon is unnecessary.",
+      "rationale": "Greater = 'mayor' (DEC-0152); the whole rung fits with 'de', so the colon is unnecessary.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino: dominación mayor",
-          "reason": "Greater = 'mayor' (DEC-0152(2)); the whole rung fits with 'de', so the colon is unnecessary."
+          "reason": "Greater = 'mayor' (DEC-0152); the whole rung fits with 'de', so the colon is unnecessary."
         }
       ],
       "decision_refs": [
@@ -36448,12 +36477,12 @@
           "Pergamino de arrebatamagia"
         ]
       },
-      "rationale": "FLAG: effect Absorb Magicka 5-25; mana is 'magia' (DEC-0152(2), Spell Points). Verb+noun coinage keeping the violence of the English ('arrebatar' = snatch away); the name was untranslated. Owner may prefer a blunter word.",
+      "rationale": "FLAG: effect Absorb Magicka 5-25; mana is 'magia' (DEC-0152, Spell Points). Verb+noun coinage keeping the violence of the English ('arrebatar' = snatch away); the name was untranslated. Owner may prefer a blunter word.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino de Manarape",
-          "reason": "FLAG: effect Absorb Magicka 5-25; mana is 'magia' (DEC-0152(2), Spell Points). Verb+noun coinage keeping the violence of the English ('arrebatar' = snatch away); the name was untranslated. Owner may prefer a blunter word."
+          "reason": "FLAG: effect Absorb Magicka 5-25; mana is 'magia' (DEC-0152, Spell Points). Verb+noun coinage keeping the violence of the English ('arrebatar' = snatch away); the name was untranslated. Owner may prefer a blunter word."
         }
       ],
       "decision_refs": [
@@ -36495,12 +36524,12 @@
           "Pergamino de trabamandíbulas de Nerusi"
         ]
       },
-      "rationale": "Effect is Silence 30s: the jaw is locked. Verb+noun coinage on the 'Trabapuertas' model (DEC-0152); 'tétano' is a real-world diagnosis, which DEC-0152(1) forbids.",
+      "rationale": "Effect is Silence 30s: the jaw is locked. Verb+noun coinage on the 'Trabapuertas' model (DEC-0152); 'tétano' is a real-world diagnosis, which DEC-0152 forbids.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino: tétano de Nerusi",
-          "reason": "Effect is Silence 30s: the jaw is locked. Verb+noun coinage on the 'Trabapuertas' model (DEC-0152); 'tétano' is a real-world diagnosis, which DEC-0152(1) forbids."
+          "reason": "Effect is Silence 30s: the jaw is locked. Verb+noun coinage on the 'Trabapuertas' model (DEC-0152); 'tétano' is a real-world diagnosis, which DEC-0152 forbids."
         }
       ],
       "decision_refs": [
@@ -37556,12 +37585,12 @@
           "Pergamino del devoramentes"
         ]
       },
-      "rationale": "This one feeds on minds (absorbs Intelligence, Luck, Personality, Willpower), unlike Fphyggi's Gem-Feeder; coinage on the 'Devoraespíritus' model (DEC-0156(3)).",
+      "rationale": "This one feeds on minds (absorbs Intelligence, Luck, Personality, Willpower), unlike Fphyggi's Gem-Feeder; coinage on the 'Devoraespíritus' model (DEC-0156).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino alimenta mentes",
-          "reason": "This one feeds on minds (absorbs Intelligence, Luck, Personality, Willpower), unlike Fphyggi's Gem-Feeder; coinage on the 'Devoraespíritus' model (DEC-0156(3))."
+          "reason": "This one feeds on minds (absorbs Intelligence, Luck, Personality, Willpower), unlike Fphyggi's Gem-Feeder; coinage on the 'Devoraespíritus' model (DEC-0156)."
         }
       ],
       "decision_refs": [
@@ -37789,12 +37818,12 @@
           "Pergamino de pluma de Ulm Juiceda"
         ]
       },
-      "rationale": "'Pluma' as in the spell 'Ulms's Juicedaw's Feather' = 'Pluma de Juicedaw de Ulms' and the Juicedaw ring (DEC-0156(1)); 'Per.' is not a sanctioned rung.",
+      "rationale": "'Pluma' as in the spell 'Ulms's Juicedaw's Feather' = 'Pluma de Juicedaw de Ulms' and the Juicedaw ring (DEC-0156); 'Per.' is not a sanctioned rung.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Per. de emplumar de Ulm Juiceda",
-          "reason": "'Pluma' as in the spell 'Ulms's Juicedaw's Feather' = 'Pluma de Juicedaw de Ulms' and the Juicedaw ring (DEC-0156(1)); 'Per.' is not a sanctioned rung."
+          "reason": "'Pluma' as in the spell 'Ulms's Juicedaw's Feather' = 'Pluma de Juicedaw de Ulms' and the Juicedaw ring (DEC-0156); 'Per.' is not a sanctioned rung."
         },
         {
           "form": "Pergamino: pluma de Ulm Juiceda",
@@ -37881,12 +37910,12 @@
           "Pergamino de bendición del guerrero"
         ]
       },
-      "rationale": "Doubled space removed; Blessing = 'Bendición' (DEC-0152(2)).",
+      "rationale": "Doubled space removed; Blessing = 'Bendición' (DEC-0152).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Perg.  bendición del guerrero",
-          "reason": "Doubled space removed; Blessing = 'Bendición' (DEC-0152(2))."
+          "reason": "Doubled space removed; Blessing = 'Bendición' (DEC-0152)."
         },
         {
           "form": "Perg. bendición del guerrero",
@@ -37927,12 +37956,12 @@
           "Pergamino de trotavientos"
         ]
       },
-      "rationale": "FLAG: 'peatón del viento' is a literal miss (a peaton is a pedestrian). Coinage on the native 'trotamundos'/'tragafuegos' pattern (DEC-0033); owner may prefer 'pisavientos'.",
+      "rationale": "FLAG: 'peatón del viento' is a literal miss (a peaton is a pedestrian). Coinage on the native 'trotamundos'/'tragafuegos' pattern (DEC-0031); owner may prefer 'pisavientos'.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Pergamino de peatón del viento",
-          "reason": "FLAG: 'peatón del viento' is a literal miss (a peaton is a pedestrian). Coinage on the native 'trotamundos'/'tragafuegos' pattern (DEC-0033); owner may prefer 'pisavientos'."
+          "reason": "FLAG: 'peatón del viento' is a literal miss (a peaton is a pedestrian). Coinage on the native 'trotamundos'/'tragafuegos' pattern (DEC-0031); owner may prefer 'pisavientos'."
         }
       ],
       "decision_refs": [
@@ -40601,6 +40630,10 @@
         {
           "form": "Preparación de cadáver vol. I",
           "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+        },
+        {
+          "form": "Preparar el cadáver",
+          "reason": "an infinitive for a noun title"
         }
       ],
       "decision_refs": [
@@ -40647,6 +40680,10 @@
         {
           "form": "Preparación de cadáver vol. II",
           "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+        },
+        {
+          "form": "Preparar el cadáver",
+          "reason": "an infinitive for a noun title"
         }
       ],
       "decision_refs": [
@@ -40693,6 +40730,10 @@
         {
           "form": "Preparación de cadáver vol. III",
           "reason": "the short form the old 31-character cap forced; DEC-0377 lifts the cap to 38"
+        },
+        {
+          "form": "Preparar el cadáver",
+          "reason": "an infinitive for a noun title"
         }
       ],
       "decision_refs": [
@@ -41383,6 +41424,10 @@
         {
           "form": "Cuentas de los bancos Hlaalu",
           "reason": "Prose calls the Hlaalu Vaults 'el Banco Hlaalu' (DialogueInfo 1997316701148224721, 2446926709295014304), singular; the old plural 'los bancos' had no source. Same family shape as the Gnisis row."
+        },
+        {
+          "form": "Cuentas de la bóveda Hlaalu",
+          "reason": "the corpus calls the vaults \"Banco X\""
         }
       ],
       "decision_refs": [
@@ -42461,6 +42506,10 @@
         {
           "form": "Libro cuentas del banco Redoran",
           "reason": "'Libro cuentas' was ungrammatical. 'Libro de cuentas de la bóveda Telvanni' is 37, so the vault pair takes the shorter head 'Cuentas de la bóveda X' and both members look alike."
+        },
+        {
+          "form": "Cuentas de la bóveda Redoran",
+          "reason": "the corpus calls the vaults \"Banco X\""
         }
       ],
       "decision_refs": [
@@ -42995,6 +43044,10 @@
         {
           "form": "Cuentas del banco Telvanni",
           "reason": "Pairs with the Redoran vault ledger; 'vault' recovered, 29 characters."
+        },
+        {
+          "form": "Cuentas de la bóveda Telvanni",
+          "reason": "the corpus calls the vaults \"Banco X\""
         }
       ],
       "decision_refs": [
@@ -43901,12 +43954,12 @@
           "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form; the book's own title line keeps the full title (DEC-0157 and DEC-0214)."
         }
       },
-      "rationale": "'real' was a calque of 'true'. 'La verdadera naturaleza de los orcos' is 36; the race word goes adjectival as in DEC-0152(4) ('Fuerza orca').",
+      "rationale": "'real' was a calque of 'true'. 'La verdadera naturaleza de los orcos' is 36; the race word goes adjectival as in DEC-0152 ('Fuerza orca').",
       "provenance": "documented",
       "rejected": [
         {
           "form": "La real naturaleza de los orcos",
-          "reason": "'real' was a calque of 'true'. 'La verdadera naturaleza de los orcos' is 36; the race word goes adjectival as in DEC-0152(4) ('Fuerza orca')."
+          "reason": "'real' was a calque of 'true'. 'La verdadera naturaleza de los orcos' is 36; the race word goes adjectival as in DEC-0152 ('Fuerza orca')."
         }
       ],
       "decision_refs": [
@@ -44546,12 +44599,11 @@
         },
         {
           "form": "Resistir magia",
-          "reason": "DEC-0164: the English is Resist Magicka, the pool, not magic."
+          "reason": "the English is Resist Magicka, the pool, not magic."
         }
       ],
       "decision_refs": [
-        "DEC-0152",
-        "DEC-0164"
+        "DEC-0152"
       ],
       "reservations": [],
       "replacements": [],
@@ -45015,7 +45067,7 @@
       ],
       "decision_refs": [
         "DEC-0158",
-        "DEC-0330"
+        "DEC-0214"
       ],
       "reservations": [],
       "replacements": [],
@@ -45056,7 +45108,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -45100,7 +45152,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -45141,7 +45193,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -45182,7 +45234,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -45217,16 +45269,16 @@
           "Anillo horrendo de llamarada"
         ]
       },
-      "rationale": "The Flame family word is 'llamas' on every other member ('Virote cruel de llamas', 'Flecha horrenda de llamas'); 'de fuego' was the only 'fuego'. Held: flamebolt.legacy pins \"Virote horrendo de fuego\".",
+      "rationale": "The Flame family word is 'llamas' on every other member ('Virote cruel de llamas', 'Flecha horrenda de llamas'); 'de fuego' was the only 'fuego'.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Virote horrendo de fuego",
-          "reason": "The Flame family word is 'llamas' on every other member ('Virote cruel de llamas', 'Flecha horrenda de llamas'); 'de fuego' was the only 'fuego'. Held: flamebolt.legacy pins \"Virote horrendo de fuego\"."
+          "reason": "The Flame family word is 'llamas' on every other member ('Virote cruel de llamas', 'Flecha horrenda de llamas'); 'de fuego' was the only 'fuego'."
         }
       ],
       "decision_refs": [
-        "DEC-0161"
+        "DEC-0159"
       ],
       "reservations": [],
       "replacements": [],
@@ -45258,12 +45310,12 @@
           "Pergamino de buscabestias de Reynos"
         ]
       },
-      "rationale": "Effect Detect Animal 40-80; verb+noun coinage (DEC-0033), replacing the capitalized hyphen compound. Held: finder.legacy pins Rastreador.",
+      "rationale": "Effect Detect Animal 40-80; verb+noun coinage (DEC-0031), replacing the capitalized hyphen compound.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Perg. Busca-Bestias de Reynos",
-          "reason": "Effect Detect Animal 40-80; verb+noun coinage (DEC-0033), replacing the capitalized hyphen compound. Held: finder.legacy pins Rastreador."
+          "reason": "Effect Detect Animal 40-80; verb+noun coinage (DEC-0031), replacing the capitalized hyphen compound."
         },
         {
           "form": "Perg. buscabestias de Reynos",
@@ -45271,7 +45323,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0161",
+        "DEC-0159",
         "DEC-0377"
       ],
       "reservations": [],
@@ -45309,7 +45361,7 @@
           "mandato"
         ]
       },
-      "rationale": "DEC-0163: 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0161).",
+      "rationale": "DEC-0163: 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0159).",
       "provenance": "documented",
       "rejected": [
         {
@@ -45642,21 +45694,19 @@
           "magicka"
         ]
       },
-      "rationale": "DEC-0164: \"magicka\" is a loanword in Spanish too. It is feminine (\"la magicka\") and has no plural. \"Magia\" stays wherever the English says magic.",
+      "rationale": "\"magicka\" is a loanword in Spanish too: feminine (\"la magicka\"), no plural, lower case mid-sentence. It stands wherever the English says Magicka, \"Spell Points\" or the misspellings \"magica\"/\"Magika\", decided line by line. \"Magia\" stays for magic, and Powerwell, Magickguard, Manarape, War Magic, Severa Magia, archaic \"magick\" and \"puntos de hechizo\" keep their own words.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "magia",
-          "reason": "DEC-0164: the English coins \"Magicka\" to keep the pool of magical energy apart from magic the craft; \"magia\" collapses the two and made \"Resistir magia\" ambiguous."
+          "reason": "the English coins \"Magicka\" to keep the pool of magical energy apart from magic the craft; \"magia\" collapses the two and made \"Resistir magia\" ambiguous."
         },
         {
           "form": "magika",
-          "reason": "DEC-0164: a spelling no edition of the series uses; a player from any other language would not recognize it."
+          "reason": "a spelling no edition of the series uses; a player from any other language would not recognize it."
         }
       ],
-      "decision_refs": [
-        "DEC-0164"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46793,7 +46843,7 @@
           "Rasgos"
         ]
       },
-      "rationale": "Owner call 2026-10-20 after the targeted review: the ability list is \"Rasgos\". \"Habilidades\" sat on the same screens as the skills, which are \"Habilidad\" (sSkill). Only sBirthsignmenu1's \"Abilities:\" is matched: a bare \"Abilities\" would also catch the Spell names Gaenor's Abilities and Divine Abilities and the prose sense. Do not reopen.",
+      "rationale": "Owner call 2026-10-20 after the targeted review: the ability list is \"Rasgos\". \"Habilidades\" sat on the same screens as the skills, which are \"Habilidad\" (sSkill). Only sBirthsignmenu1's \"Abilities:\" is matched: a bare \"Abilities\" would also catch the Spell names Gaenor's Abilities and Divine Abilities and the prose sense. Do not reopen. Prose that says a race, sign or god \"has abilities\" keeps \"habilidades\", and the ability Spell names (\"Habilidades de Gaenor\") stay names.",
       "provenance": "documented",
       "rejected": [
         {
@@ -46801,9 +46851,7 @@
           "reason": "the skills' word on the same screens (sSkill \"Habilidad\")"
         }
       ],
-      "decision_refs": [
-        "DEC-0365"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46849,7 +46897,7 @@
           "levedad"
         ]
       },
-      "rationale": "Owner call 2026-10-20 after the targeted review: the effect is \"Levedad\", a noun as the English is, beside \"Sobrecarga\" for Burden. The spells follow DEC-0152 (\"Levedad mayor\", \"Levedad superior\"), the potions keep their quality words. Only effect-specific English forms are matched: a bare \"Feather\" would catch the kept names Juicedaw Feather Ring, Ulms's Juicedaw's Feather, Scroll of Ulm Juiceda's Feather and Tern-Feather. Do not reopen.",
+      "rationale": "Owner call 2026-10-20 after the targeted review: the effect is \"Levedad\", a noun as the English is, beside \"Sobrecarga\" for Burden. The spells follow DEC-0152 (\"Levedad mayor\", \"Levedad superior\"), the potions keep their quality words. Only effect-specific English forms are matched: a bare \"Feather\" would catch the kept names Juicedaw Feather Ring, Ulms's Juicedaw's Feather, Scroll of Ulm Juiceda's Feather and Tern-Feather. Do not reopen. The Feather Shield, Belt and Ring carry the Feather enchantment (feather_en) on plain meshes, so they are named for the effect (\"Escudo de levedad\").",
       "provenance": "documented",
       "rejected": [
         {
@@ -46857,9 +46905,7 @@
           "reason": "a verb where the English has a noun, and it reads as covering with feathers"
         }
       ],
-      "decision_refs": [
-        "DEC-0365"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -46907,9 +46953,7 @@
           "reason": "a bolt, not the lock the effect sets"
         }
       ],
-      "decision_refs": [
-        "DEC-0365"
-      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -47031,7 +47075,7 @@
           "Toque de sobrecarga"
         ]
       },
-      "rationale": "One family, one word (DEC-0152(2)): the higher rungs say 'Toque de sobrecarga pesada' and 'Toque de sobrecarga aplastante', and the effect is 'Sobrecarga'.",
+      "rationale": "One family, one word (DEC-0152): the higher rungs say 'Toque de sobrecarga pesada' and 'Toque de sobrecarga aplastante', and the effect is 'Sobrecarga'.",
       "provenance": "documented",
       "rejected": [
         {

@@ -41,9 +41,6 @@ A player-sex run takes `docs/briefs/20261021-player-sex-brief.md` plus an
 addendum with its rules and per-line notes; git log has earlier
 addenda (`git log --diff-filter=D -- docs/briefs/`).
 
-Pass 7 set names with `docs/evidence/A256/20260911-pass7/apply_names.py`;
-DEC-0152, DEC-0153, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159 cite it by its old path, tmp/pass7/apply_names.py.
-
 ## Queue
 
 ### Remaining units
@@ -142,6 +139,9 @@ earlier owner call go to the owner.
 - **Project slimming** (DEC-0447, plan/261022-1259; brief
   `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
   notes hold one term-wide reason a term row should own (D4).
+- **Majority-sweep leftovers** (DEC-0028; editor). Worn Key "Llave
+  raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
+  (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
 - **Term English guard** (TOOL-0448). Check that a term row's English
   occurs in the English (the token rename broke five).
 - **Player-sex leftovers** (DEC-0388; editor). The twin

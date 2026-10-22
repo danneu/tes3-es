@@ -199,7 +199,7 @@ respect the batch's scope.
   fandom wiki) are worth checking to see how a term was read, but they
   are informative only. Where the English has a unique or playful word,
   coin one rather than borrowing a plain dictionary word from them
-  (DEC-0038).
+  (DEC-0028).
 - Whimsy is fine: Morrowind's own English is odd and playful, and a
   coinage, a form or a turn of phrase may be too. It must land for a
   Spanish speaker, who gets the joke or the flavor without stumbling over

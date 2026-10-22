@@ -59,7 +59,7 @@ term/direction/scope/type/ID/field/topic exceptions cannot exempt names.
 Consequences: 310 glossary rows become 306 concepts, with 288 exact exceptions
 and the separate Outlander reservation. The archived TSV bytes and the
 line-by-line migration report preserve every row and note. Tower Shield's old
-hyphen instruction stays inactive under entry DEC-0050; Resist Fire's instruction
+hyphen instruction stays inactive under the tower-shield.legacy term; Resist Fire's instruction
 stays inactive because its old form is already accepted by the current choice.
 Two reused-ID Belt allowances are narrowed to the ring/boots topics identified
 by their existing reasons, not expanded to every copy. The frozen comparison
@@ -866,7 +866,7 @@ Status: applied.
 
 ## TOOL-0160. The legacy migration ledger is provenance, not a freeze (2026-09-10)
 
-Context: entry TOOL-0080 migrated the old glossary TSVs into `terms/core/collection.json` and proved the migration lossless with `tests/test_term_migration.py`, which compared every migrated `.legacy` term's Spanish forms, exceptions, reservations and replacements against the line-by-line ledger in `terms/migration-report.json`. The proof was never retired, so it became a translation constraint: a legacy rendering could not change without failing the test. Pass 7 held 39 reviewed renames behind it (DEC-0154(7), DEC-0156(6), DEC-0157(8)) and could not record five more (DEC-0159(5)).
+Context: entry TOOL-0080 migrated the old glossary TSVs into `terms/core/collection.json` and proved the migration lossless with `tests/test_term_migration.py`, which compared every migrated `.legacy` term's Spanish forms, exceptions, reservations and replacements against the line-by-line ledger in `terms/migration-report.json`. The proof was never retired, so it became a translation constraint: a legacy rendering could not change without failing the test. Pass 7 held 39 reviewed renames behind it (DEC-0154, DEC-0156, DEC-0157) and could not record five more (DEC-0159).
 Decision: the archive stays and the freeze goes. The test keeps checking that the archived TSV bytes hash to the ledger, that every old row is listed with a disposition, that every term id the ledger names still exists, and that each migrated term keeps the row's English form and its original note in `legacy_notes`; it no longer compares a migrated term's Spanish forms, exceptions, reservations or replacements against the ledger, and the historical totals stay as recorded. Migrated terms keep their `.legacy` ids (294 exceptions and the index reference them) and change under the same rule as every other term: a decision reference per change, the retired form in `rejected`. The 138 legacy terms with provenance `partial` remain unenforced until a pass documents them.
 Consequences: `tests/test_term_migration.py` rewritten (the frozen-comparison test becomes the archive check, docstring updated); no data change in this step. The held pass 7 rows are applied next with their own DECISIONS entry.
 Status: applied.
@@ -2747,8 +2747,8 @@ owner's in-game check that "637ª", "¿", "¡", "Ñ" and "Á" display (STATUS).
 Context: the release sweep of 2026-10-20 found written rules that no check
 enforced, after 15 item names had used "d" for "de" against DEC-0025 and
 DEC-0225. Among them were inverted marks with no partner, double spaces, invisible
-characters, curly quotes, the English "--", and capitals that DEC-0164,
-DEC-0299 and DEC-0303 lower. `lint` folds case and accents, so none of these could
+characters, curly quotes, the English "--", and capitals that the term
+magicka.attribute, DEC-0299 and DEC-0303 lower. `lint` folds case and accents, so none of these could
 live there.
 
 Decision: `tools/checks/typography.py` (`just typography`) joins the check
@@ -2758,7 +2758,7 @@ DEC-0194); (2) spaces: a double space the field's English lacks; (3) invisible:
 soft hyphens, no-break and zero-width spaces; (4) quotes: curly or angle
 quotes (DEC-0144, DEC-0313(4)); (5) dashes: "--", except runs of three or more
 hyphens (DEC-0375); (6) magicka: "Magicka" capitalized mid-sentence
-(DEC-0164); (7) honorific: "muthsera", and "serjo" or "kena" with no
+(term magicka.attribute); (7) honorific: "muthsera", and "serjo" or "kena" with no
 name after, capitalized mid-sentence (DEC-0299, DEC-0303).
 `layers/core/keep/typography-keep.tsv` excuses a record from one rule with
 a reason; a row that excuses nothing is stale and fails, as in the other

@@ -26,7 +26,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              English " -- " break is "..." (owner, 2026-10-20). A run of
              three or more hyphens (a separator) is not "--".
   magicka    "Magicka" with a capital where no sentence starts
-             (DEC-0164).
+             (term magicka.attribute).
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
              no sentence starts, alone or before a name, and "Sera" so
              before a name (DEC-0299, DEC-0378, DEC-0379: titles of address are

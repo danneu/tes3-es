@@ -16,7 +16,7 @@ unit is where the old wording survives.
   digits no separator ("1000 septims", "2000 años"); five or more grouped
   in threes with a plain space ("10 000", "24 500"). Never a point, never
   U+00A0. Years and era dates ("3E 427"), ids and codes are untouched.
-- **Magicka** (DEC-0164, replaces DEC-0143(6)'s "magicka is magia"): the
+- **Magicka** (term magicka.attribute, replaces DEC-0143(6)'s "magicka is magia"): the
   pool/attribute is "magicka" (feminine, "la magicka", no plural) wherever
   the English says Magicka; "magia" only where the English says magic.
 - **Proper-noun table** is `layers/core/tables/proper-nouns.tsv` (the brief's
@@ -99,7 +99,7 @@ unit is where the old wording survives.
   "matón/matones" (247, 249). **Writ** "mandato" (163). **close combat**
   "combate cercano" (173). **Willpower** "fuerza de voluntad", **major/minor
   skills** "habilidades mayores/menores", **el cilicio** masculine (186).
-- **Pass 7 names** (DEC-0152, DEC-0153, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159, TOOL-0160, DEC-0161): a book that names a spell, disease,
+- **Pass 7 names** (DEC-0152, DEC-0153, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159, TOOL-0160): a book that names a spell, disease,
   creature, NPC, artifact or another book uses the record's current name
   (Sorbeseso, Articulación pétrea, Fantasma ancestral, Centurión araña,
   Andahuesos, Señor de los huesos, Sabueso nix, Tizona Dorada, Quebrantador,
@@ -214,7 +214,7 @@ English changes.
   "Tsaesci es 'Palacio de Víbora'") keeps its capital.
 - **"Bone" (Medium Armor2-3)**: the armorer is Gorkith (the English
   alternates Gorkith/Gorklith; Gorkith is the form it gives when naming
-  him); bonemold is "pasta de hueso" (DEC-0032).
+  him); bonemold is "pasta de hueso" (DEC-0016).
 - **"Earth Bones"** is "Huesos de la Tierra"; bk_AedraAndDaedra and
   bk_Aedra_Tarer_Unique carry one text.
 
@@ -836,7 +836,7 @@ flag; the classes are in Part 1. The English settles every item below.
   reverses "You're quite sane"; the curly quotes need the raya; the "Y."
   line drops "until"; Siyasat is female but is "su vecino". Each English
   dialogue line opens with the next letter of the alphabet; keep that where
-  Spanish allows. Title "A contrapelo" (DEC-0156(1)).
+  Spanish allows. Title "A contrapelo" (DEC-0157).
 - **Found in run B16** (series above): **bookskill_unarmored2** (404,
   done in B17): "cuidador" at its 8 "caretaker" sites.
   **BookSkill_Mysticism5** (spell-nofix, by hand, done in B17): the series

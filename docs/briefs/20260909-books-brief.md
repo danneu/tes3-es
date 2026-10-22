@@ -1,7 +1,7 @@
 # Naturalness in prose, books: rewrite brief
 
 Supplement to `docs/briefs/20260904-prose-brief.md` for the book units of pass 6
-(ROADMAP pass 6 "Books"; DEC-0042, DEC-0044, DEC-0049, DEC-0050, DEC-0051, DEC-0066). Read the prose
+(ROADMAP pass 6 "Books"; DEC-0016, DEC-0042, DEC-0044, DEC-0049, DEC-0051, DEC-0066). Read the prose
 brief in full first: everything in it applies to a book, above all "What to
 change" 1-12, "Register", "Fidelity", "What must survive untouched",
 "Output", "Books" and "Leísmo". This file adds what a whole book needs and
@@ -172,7 +172,7 @@ list covers most of these; the additions are marked.
 - `terms/` and `just term` settle a rendering; `just lint` runs after the
   batch and a divergence is a defect, not a variant. "Heartwight" is
   `espectro del Corazón` (DEC-0066), "glass" the material is `vidrio`
-  (DEC-0050), "Nerevarine" takes the article in third person and none in
+  (DEC-0016), "Nerevarine" takes the article in third person and none in
   the vocative, "outlander" is `forastero/a` and reserved for it (DEC-0065).
 - Ranks, offices, member nouns, demonyms and race words are lower case in
   prose (DEC-0046, GUIDELINES "Names"): `el emperador Uriel`, `los
@@ -242,7 +242,7 @@ that carries it; fix it when that record comes up in a run.
   `un simple camiseta` (agreement) and `Sus caballos` for English "Their
   horse".
 - **`bk_Artifacts_Tamriel` and `bk_Yagrum's_Book`** are 15 characters apart
-  today. Under DEC-0050 the two intro paragraphs stay different (the
+  today. Under DEC-0188 the two intro paragraphs stay different (the
   English intros differ) and everything from the artifact list on is one
   text: whichever comes up second copies the first from the list on.
 
