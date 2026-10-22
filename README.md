@@ -178,9 +178,10 @@ verifiers' player-sex verdicts into `player-sex-reviewed.tsv`, then runs the
 checks, and the batch is committed. A twin verdict makes its line a
 candidate of a later player-sex run, and `finish` names any edited line left
 without a verdict, with the command that judges it. A batch set not made by
-`just run prepare` needs an args file for `finish`:
-`{"chunks": ["tmp/batches/x.000.json", ...], "layer": "core", "run": {"name": "<pass>"}}`.
-Nothing in the workflow writes `layers/core/plugins/`.
+`just run prepare` goes to `finish` by its chunk paths:
+`just run finish tmp/batches/x.000.json ... [--name <run>] --apply`.
+`just batch-apply` refuses a verified file whose items carry verdicts and
+names that command, so no apply drops them. Nothing in the workflow writes `layers/core/plugins/`.
 
 ### Checks and exception files
 

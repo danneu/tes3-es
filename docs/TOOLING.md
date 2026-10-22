@@ -4574,3 +4574,50 @@ Consequences: a pass applied with bare `batch-apply` writes no verdicts;
 an args file lets `finish` drive it (README.md#the-batch-loop). A
 disputed verdict is also set aside when the verifier's `es_writer` quote
 is inexact; that line then needs a one-off ruling.
+
+## 430. No apply drops the batch verifiers' player-sex verdicts (2026-10-22)
+
+Extends 345 and 429.
+
+Context: TOOLING 429 left two gaps. A pass applied with bare
+`batch-apply` dropped the verifiers' player-sex verdicts and said
+nothing. And `just run finish`, the one path that writes them, needed a
+hand-written args file for a batch set `just run prepare` did not make.
+
+Decision:
+
+1. `just run finish` takes the chunk paths in place of the args file:
+   `just run finish tmp/batches/x.000.json ... [--name <run>]
+   [--layer <id>] --apply` (`tools/runs/run_loop.py#read_sources`). One
+   JSON object with "chunks" is an args file; otherwise every source must
+   be a chunk, a JSON list. The run's name defaults to the stem the
+   chunks share (without `.NNN.json`, or `.json` for an unchunked batch)
+   and is required when they share none. The layer defaults to the root
+   layer. `--name` and `--layer` are refused with an args file, which
+   names both. A `.verified.json` is refused, since `finish` finds it
+   from its chunk. `--run` stays the draft row's label. The `just run`
+   recipe forwards its arguments, so the justfile is unchanged.
+2. `batch apply` refuses a real apply of a file in which any item
+   carries a `player_sex` verdict, even with `--force`, and names the
+   `just run finish` command (`tools/edit/batch.py#verdict_count`). A
+   dry run is never refused, so the verifiers' `batch-apply-dry` works.
+   `finish` passes `--from-finish` on its real applies.
+
+Rejected: `batch apply` writing the verdicts itself. The set-aside for a
+decided dispute compares es_new with the `es_writer` that only the
+workflow journals hold (`tools/runs/run_loop.py#verdict_lines`), and
+`batch apply` sees one verified file. It would hash a verdict on the
+writer's text onto the owner's decided text. It would also lose the
+check for two verdicts on one line across chunks, and run the scan once
+per chunk. This is not 429's rejected "blocking apply on a missing
+verdict": that blocked on verdicts that are absent; this blocks an apply
+that would throw away verdicts that are present.
+
+Consequences: a batch set made by hand or by `just batch-extract` goes
+through `finish` with its chunk paths; no args file is written by hand.
+Hand batches, female-twin chunks and book chunks carry no verdicts and
+apply with bare `batch-apply` as before. When a chunk's journal is lost,
+`finish --journal <path>` points at it; failing that, a hand
+`batch apply --from-finish` followed by one-off `player_sex_review`
+rulings is the escape. `tools/runs/apply_run.sh` prints the refusal for
+a verdict file but, through its `| tail -1`, still exits 0.
