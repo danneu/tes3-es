@@ -74,10 +74,10 @@ build layer="": (bsa layer)
         "{{tes3conv}}" "$tmp/$name.json" "$out/$name.esp"
     done < <({{layout}} plugins "$L")
     # One <plugin>.top per plugin from the phrase-forms table, for the
-    # explicit @word# links of DECISIONS 388 (none when the table is empty).
+    # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
     # The base-game corrections plugin from the layer's log and its plugins
-    # (tools/build/corrections.py, DECISIONS 431); none without a log.
+    # (tools/build/corrections.py, DEC-0431); none without a log.
     python3 -m tools.build.corrections build --layer "$L"
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
@@ -115,7 +115,7 @@ voice-stale layer="" *args:
     python3 -m tools.voice.voice_stale --layer "{{layer}}" {{args}}
 
 # Delete Spanish clips with their provenance entries, by line id or clip
-# path: the fix for a voice-text mismatch (DECISIONS 399, TOOLING 402).
+# path: the fix for a voice-text mismatch (DEC-0399, TOOL-0402).
 # `just voice-drop [layer] [--dry-run] <info-id|clip>...`
 voice-drop layer="" *targets:
     python3 -m tools.voice.clips drop --layer "{{layer}}" {{targets}}
@@ -173,7 +173,7 @@ _typecheck layer="":
 term *args:
     @python3 -m tools.terms.term "$@"
 
-# Refresh the disposable term-to-decision index; DECISIONS.md remains append-only
+# Refresh the disposable term-to-decision index
 term-index:
     @python3 -m tools.terms.term --write-index
 
@@ -196,12 +196,12 @@ _links layer="":
         --aligned "$({{layout}} aligned "{{layer}}")"
 
 # Every dialogue cell filter and script cell literal must name a live cell
-# (TOOLING 223); exceptions in the layer's cell-refs-keep file
+# (TOOL-0223); exceptions in the layer's cell-refs-keep file
 cell-refs layer="": (align layer)
     python3 -m tools.checks.cell_refs --layer "{{layer}}"
 
 # Every Spanish cell filter and GetPCCell/ShowMap literal must cover the
-# cells its English covers (TOOLING 241); exceptions in the layer's
+# cells its English covers (TOOL-0241); exceptions in the layer's
 # cell-parity-keep file
 cell-parity layer="": (align layer)
     python3 -m tools.checks.cell_parity --layer "{{layer}}"
@@ -213,11 +213,11 @@ lint-fix layer="" *args: (align layer)
 
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
 # (every topic id; speaker and cell filters), skipping what the layer's
-# links.tsv declares (TOOLING 322)
+# links.tsv declares (TOOL-0322)
 topic-collisions layer="": (align layer)
     python3 -m tools.links.topic_collisions --layer "{{layer}}"
 
-# Diagnostic (TOOLING 323, 344): report dialogue lines whose links differ from
+# Diagnostic (TOOL-0323, TOOL-0344): report dialogue lines whose links differ from
 # the English, raw (nothing excused; the accepted differences are rows of the
 # layer's links.tsv). Not in the check set; linkmap is the link gate.
 topic-graph layer="": (align layer)
@@ -226,7 +226,7 @@ topic-graph layer="": (align layer)
 _topic-graph layer="":
     python3 -m tools.links.topic_graph --layer "{{layer}}"
 
-# The declared hyperlink manifest (the layer's links.tsv, TOOLING 301): every
+# The declared hyperlink manifest (the layer's links.tsv, TOOL-0301): every
 # link of every spoken line declared, every English-learnable topic still
 # learnable. Must report 0 problems and 0 lost/unpaired/dead-addtopic
 linkmap layer="": (align layer)
@@ -246,7 +246,7 @@ _topics layer="":
 
 # Exceptions: the layer's coverage-keep file. English or Spanish fields with
 # no partner in the aligned table; must report 0 en-only, 0 es-only, 0 stale
-# (TOOLING 177, DECISIONS 178)
+# (TOOL-0177, DEC-0178)
 coverage layer="": (align layer)
     just _coverage "{{layer}}"
 
@@ -254,7 +254,7 @@ _coverage layer="":
     python3 -m tools.checks.coverage check --layer "{{layer}}"
 
 # Every non-text value of the plugins equals the GOG masters outside
-# DECISIONS 348(3)'s exceptions (records, cells, dialogue); other exceptions
+# DEC-0348(3)'s exceptions (records, cells, dialogue); other exceptions
 # live in the layer's esm-drift-keep file. Must report 0 drift, 0 stale.
 # Needs the English dumps.
 esm-reverts layer="": (align layer)
@@ -264,7 +264,7 @@ _esm-reverts layer="" *args:
     python3 -m tools.checks.check_esm_reverts --layer "{{layer}}" {{args}}
 
 # Every DELETED interior deletes each vanilla reference of its cell, matched
-# by RefNum (DECISIONS 203); must report 0 missing, 0 orphan. Needs the
+# by RefNum (DEC-0203); must report 0 missing, 0 orphan. Needs the
 # English dumps.
 cell-stubs layer="": (align layer)
     just _cell-stubs "{{layer}}"
@@ -275,15 +275,16 @@ _cell-stubs layer="" *args:
 # Exceptions: the layer's dupes-keep file. A Spanish line the English still
 # says beside it, and a renamed topic whose English original is still live;
 # replays the load order as OpenMW does. Must report 0 line, 0 topic, 0 stale
-# (TOOLING 179)
+# (TOOL-0179)
 dupes layer="": (align layer)
     just _dupes "{{layer}}"
 
 _dupes layer="":
     python3 -m tools.checks.dupes check --layer "{{layer}}"
 
-# Every DECISIONS.md and TOOLING.md entry is cited in DIGEST.md (D<N>, T<N>),
-# and every cite names a real entry. Must report 0 missing, 0 unknown.
+# Every DECISIONS.md and TOOLING.md entry is cited in DIGEST.md by its token
+# (DEC-NNNN, TOOL-NNNN), and every cite names a real entry. Must report
+# 0 missing, 0 unknown, 0 empty.
 digest:
     just _digest
 
@@ -299,8 +300,17 @@ doc-paths:
 _doc-paths:
     python3 -m tools.checks.doc_paths
 
+# Every DEC-/TOOL-/RUN- token in a live file is well formed and names a live
+# entry, and no retired cite spelling is left (tools/checks/cites.py):
+# `cites: <file>:<line> <kind> <token>` per problem; must report 0
+cites:
+    just _cites
+
+_cites:
+    python3 -m tools.checks.cites
+
 # Rewrite the layer's default font, its licence and its coverage table from
-# the pinned MysticCards in references/openmw (tools/build/font.py, TOOLING 374)
+# the pinned MysticCards in references/openmw (tools/build/font.py, TOOL-0374)
 font layer="":
     nix develop -c python3 -m tools.build.font --layer "{{layer}}"
 
@@ -334,7 +344,7 @@ spell layer="":
 # Exceptions: the layer's variety-keep list, which is also read as the
 # report's own keep file: a listed record with no peninsular usage left is
 # reported as stale. Not a gate -- the list is the tree's never-edited
-# registry (TOOLING 181). Report peninsular Spanish (vosotros, coger, vale...)
+# registry (TOOL-0181). Report peninsular Spanish (vosotros, coger, vale...)
 # -> variety.tsv in the layer's tmp folder: `just variety [layer] [--category ...]`
 variety layer="" *args:
     mkdir -p "$({{layout}} tmp "{{layer}}")"
@@ -377,7 +387,7 @@ check-quick layer="":
 run-checks *args:
     python3 -m tools.checks.runner "$@"
 
-# One pass 6 run around the translate-batches workflow (TOOLING 345):
+# One pass 6 run around the translate-batches workflow (TOOL-0345):
 # `just run prepare mw-mq 29 42 --brief docs/briefs/b.md --what "dialogue lines"`,
 # then `just run finish tmp/runs/mw-mq-29-42.args.json [--apply --decided]`.
 # `prepare` takes --layer.
@@ -397,13 +407,13 @@ ratchet *args:
 
 # Pull the records a variety report flags into a JSON batch for translation;
 # each DialogueInfo item carries ctx's context and its journals sit in
-# <out>.journals.json (TOOLING 327). Takes --layer.
+# <out>.journals.json (TOOL-0327). Takes --layer.
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"
     python3 -m tools.edit.batch extract "{{report}}" "{{out}}" {{args}}
 
 # Write a translated batch back into the layer's plugins and its rows into the
-# layer's links.tsv (TOOLING 325; pass --dry-run first). Takes --layer.
+# layer's links.tsv (TOOL-0325; pass --dry-run first). Takes --layer.
 batch-apply batch *args:
     python3 -m tools.edit.batch apply "{{batch}}" {{args}}
 

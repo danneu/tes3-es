@@ -40,7 +40,7 @@ What it reports (one line each on stderr, exit 1 if any):
   * `line`: a live Spanish info in a topic the English still has, where a
     surviving English info of that topic -- one no Spanish record overrode
     or deleted -- fires on the same signature. Both halves are checked: the
-    Spanish id the masters do not carry (the invented id of DECISIONS 178)
+    Spanish id the masters do not carry (the invented id of DEC-0178)
     and, as a cheap mirror, the Spanish id they do. An entry with neither
     text nor sound file -- the blank `nohello` / `noidle` gate record every
     Voice topic opens with -- is not a line, on either side of the pair;
@@ -66,7 +66,7 @@ and `id` the Spanish info id; for a `topic` row, `topic` is the English topic
 id and `id` the Spanish one, which may be `*` for every Spanish partner of
 that English topic.
 
-`report` prints the plugin x class table the probe behind DECISIONS 178 used,
+`report` prints the plugin x class table the probe behind DEC-0178 used,
 for auditing: for every live Spanish info whose id no master carries,
 a = a delete-and-add override (a DELETED stub of the same file and text
 carries the English id, or nothing English survives in the topic), b = a live
@@ -194,7 +194,7 @@ def replay(files: list[ContentFile]) -> Replay:
             snapshot_english(state)
         current: TopicState | None = None
         # A split male line is compared as it was before the split
-        # (align.unsplit, DECISIONS 388); its female twin is new content.
+        # (align.unsplit, DEC-0388); its female twin is new content.
         for rec in align.unsplit(records):
             rtype = rec.get("type")
             if rtype == "Dialogue":

@@ -30,7 +30,7 @@ The check is data-driven, so it also covers Tamriel Rebuilt:
   * every live Topic id is a candidate. Until 2026-09-23 only single-word
     ids hunspell es_ES knew were, which hid ids that are not words but
     prefix ones: `guar` paints "guardia" and "guarida", `Mara` paints
-    "maravilloso" (TOOLING 231);
+    "maravilloso" (TOOL-0231);
   * a line is reported when its Spanish contains the topic id the way the
     engine would link it (leading separator, no trailing check, overlaps
     resolved longest-first), its English does NOT already spell the English
@@ -45,7 +45,7 @@ for the cell when one is a case-insensitive prefix of the other. The engine
 tests a cell filter as a prefix of the player's cell name
 (apps/openmw/mwdialogue/filter.cpp:196-203 `Filter::testActor`,
 `ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
-topic only paints in the window of an NPC who answers it (DECISIONS 206), so
+topic only paints in the window of an NPC who answers it (DEC-0206), so
 a line said in one cell cannot link a topic answered only in another.
 Rank, disposition and the script filters are ignored. A line with no speaker
 filters is compatible with everything, which is the case that matters: a
@@ -57,14 +57,14 @@ Output (TSV, --out, default topic-collisions.tsv in the layer's tmp folder):
 `snippet` 120 characters of the Spanish around the match. `type` and `id`
 address the record, so `just ctx DialogueInfo <id>` opens it.
 
-Declared links (default the layer's links.tsv, TOOLING 322): a match the
+Declared links (default the layer's links.tsv, TOOL-0322): a match the
 hyperlink manifest already declares is not reported. That is a `link` row
 for the topic, or an `accident` row for the topic whose `word` is the word
 the match sits in (`linkmap.word_at`), on the line itself or, for a
 speaker-sex copy aligned as one, on its sibling, exactly as `linkmap check`
 looks rows up (`linkmap.Manifest.for_line`). The manifest is the only
 exception list: the separate ok file this script also read was deleted
-(TOOLING 344), and the manifest carried every row of it. This review list
+(TOOL-0344), and the manifest carried every row of it. This review list
 reports no stale rows: `linkmap check` does that for the manifest.
 
 Exit code is always 0; the count is the report.
@@ -91,7 +91,7 @@ if TYPE_CHECKING:
 # Voice (Hello, Idle, Attack, Hit, Flee, Thief...): `DialogueManager::say`
 # shows those only as a subtitle message box, never through the dialogue
 # window's hypertext (openmw f4bec41444214a7903bebd178389ca22ca13f646,
-# apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656; TOOLING 238).
+# apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656; TOOL-0238).
 LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 
 # The speaker filters that are compared; rank and the script filters are
@@ -274,7 +274,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         `pligrimage`, and both `topic_collisions.py` and `topic_graph.py`
         then read the graph wrong on either side. Excluding them is not a
         change of pairing policy: `protect.Vocabulary.add` already refuses
-        the same records (DECISIONS 78(1), 130).
+        the same records (DEC-0078(1), TOOL-0130).
       * `aligned` turns the remaining unpaired live topics over to
         `vote_pairs`, which reads the pairing align.py already committed to
         line by line instead of guessing from signature overlap. That is
@@ -398,11 +398,11 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
 def copy_owners(lines: Iterable[tuple[str, str, str]], copies: set[str]
                 ) -> dict[tuple[str, str], str]:
     """(id lower, topic lower) -> the id whose links.tsv rows the line
-    shares, for each line aligned as a copy (TOOLING 276).
+    shares, for each line aligned as a copy (TOOL-0276).
 
     `lines` gives (id, topic, copy_of), copy_of being `align.sex_copy_of`
     the line before it. A copy can copy a copy: in a line split by speaker
-    and by player sex (DECISIONS 390(3)) FmF copies Fm, which copies Mm, and
+    and by player sex (DEC-0390(3)) FmF copies Fm, which copies Mm, and
     only Mm holds rows. So the walk follows copy_of while each line on the
     way is aligned as a copy, and stops at the first line that is not
     (Regression: 4177538260429124847F found only its sibling's sibling's
@@ -433,7 +433,7 @@ def read_english(aligned: str | os.PathLike[str],
     """(id (lower), topic (lower)) -> English text, plus an id-only index.
 
     `copies`, when given, collects the lower ids aligned as speaker-sex
-    copies, the ones whose sibling's manifest rows apply (TOOLING 276)."""
+    copies, the ones whose sibling's manifest rows apply (TOOL-0276)."""
     by_key: dict[tuple[str, str], str] = {}
     by_id: dict[str, str] = {}
     rows = list(read_aligned(aligned, core_only=True))

@@ -10,7 +10,7 @@ Usage:
     python3 -m tools.checks.player_sex reslot [--layer <id>] [<id>...] [--ids-file <path>]
                                               [--dry-run] [--allow-protected <id>]...
 
-DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
+DEC-0388 splits a Topic, Greeting, Persuasion or Voice line that
 genders the player into two stored lines. The male line M keeps its id and
 gains a last filter `PcSex Equal 0`, in the highest slot its other filters
 leave free (align.free_slot); its female twin F has the id M + "F"
@@ -41,12 +41,11 @@ review them, and many drafts still say what the male line says.
   slot        two filters of the line share a slot index;
   fields      the halves differ in speaker, data, sound, flags or result
               script beyond its shown literals; a voiced twin may sit on
-              its own sound path instead (align.twin_sound, DECISIONS
-              399(3));
+              its own sound path instead (align.twin_sound, DEC-0399(3));
   race        the twin puts an article or adjective on %PCRace ("una
               %PCRace", "%PCRace lista"): a race name prints in its one
-              masculine form, so nothing agrees across it (DECISIONS
-              398(1), `race_agreement`);
+              masculine form, so nothing agrees across it (DEC-0398(1),
+              `race_agreement`);
   article     the twin made a word feminine but kept the masculine
               determiner the male line has before it ("a un asesina" for
               "a un asesino"; `article_agreement`);
@@ -112,8 +111,8 @@ script that differs beyond its shown literals is refused. It makes each
 pair in the plugins (the male filter, the twin, the chain) and adds its
 table row with fresh hashes, as a draft. A twin text that agrees with
 %PCRace is refused, since the gate's `race` rule would fail it; a male
-text that does needs a provisional reword in the text column (DECISIONS
-398(1)). A line of the file whose prev_id is the
+text that does needs a provisional reword in the text column (DEC-0398(1)).
+A line of the file whose prev_id is the
 male line now follows the twin; when it is itself the male line of a pair
 whose recorded hash was current, `split` records the new hash, since only
 its place moved (`current_rows`); `unsplit` does the same for the lines it
@@ -162,7 +161,7 @@ STATES: tuple[str, ...] = (DRAFT, ACCEPTED)
 # says; the rest of the note says why.
 IDENTICAL_NOTE = "identical:"
 # The dialogue kinds a line may be split in: the window's spoken kinds and
-# the Voice barks (DECISIONS 388(1), (3)). A journal stage is the first info
+# the Voice barks (DEC-0388(1), (3)). A journal stage is the first info
 # of its index, with no filter evaluated, so it cannot be split.
 SPLIT_KINDS: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion", "Voice"})
 # The Construction Set writes a filter slot as one digit and offers six.
@@ -203,7 +202,7 @@ class Table:
 
 
 HEAD = [
-    "# Lines split by player sex (DECISIONS 388), read by tools/checks/player_sex.py.",
+    "# Lines split by player sex (DEC-0388), read by tools/checks/player_sex.py.",
     "# plugin: the plugin directory; male_id: the male line, whose female twin is",
     "# male_id + \"F\"; dialogue: the topic, only for an INFO id reused in two",
     "# topics; male, female: the hashes each half was accepted with (`sync`).",
@@ -529,7 +528,7 @@ def structure(male: Located, index: Index) -> list[tuple[str, str]]:
                     + ("; `reslot` moves PcSex to a free one"
                        if filters[-1].get("index") in shared else "")))
     # A voiced twin plays its male line's clip until the owner makes its own,
-    # then sits on its own path (align.twin_sound, DECISIONS 399(3)).
+    # then sits on its own path (align.twin_sound, DEC-0399(3)).
     differ = [f for f in SHARED_FIELDS if f != "sound_path" and rec.get(f) != twin.get(f)]
     if align.twin_sound(twin, rec) == "other":
         differ.append("sound_path")
@@ -636,7 +635,7 @@ def race_agreement(text: str) -> list[str]:
 
 
 # The masculine determiners a female twin must change with the noun right
-# after them: "a un asesino" -> "a una asesina" (STATUS A384, where seven twins
+# after them: "a un asesino" -> "a una asesina" (RUN-A384, where seven twins
 # read "a un asesina").
 MASCULINE_DETERMINERS: frozenset[str] = frozenset({
     "un", "el", "del", "al", "este", "ese", "aquel", "nuestro", "vuestro", "mismo",
@@ -739,7 +738,7 @@ def check(table: Table, index: Index) -> list[Problem]:
             for found in race_agreement(str((twin or {}).get("text") or "")):
                 problems.append(Problem("race", f"{row.where()} {row.shown()}",
                                         f"\"{found}\" agrees with %PCRace, which prints one "
-                                        "masculine name; reword it (DECISIONS 398(1))"))
+                                        "masculine name; reword it (DEC-0398(1))"))
             for found in twin_articles(male.rec, twin or {}):
                 problems.append(Problem("article", f"{row.where()} {row.shown()}",
                                         f"\"{found}\": the word follows her sex but the "
@@ -894,8 +893,8 @@ def current_rows(table: Table, plugin: str, topic: str,
 
 
 # The columns of a `split` row, by position: the first three are required,
-# an empty `text` copies the male line's, `note` defaults to "DECISIONS
-# 388", `male_text` and `rules` are ignored (the retired `draft` wrote
+# an empty `text` copies the male line's, `note` defaults to "DEC-0388
+# ", `male_text` and `rules` are ignored (the retired `draft` wrote
 # them; kept so `script` stays the eighth column), and `script` is optional.
 SPLIT_COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "text", "note",
                                   "male_text", "rules", "script")
@@ -934,7 +933,7 @@ def split(table: Table, index: Index, rows: list[list[str]],
     edit the owner approved one id at a time; an allowed id that no row
     splits, or that no list names, is refused too, so a stale permission
     does not linger in a command. A twin text that agrees with %PCRace is
-    refused, since the gate's `race` rule would fail it (DECISIONS 398(1)).
+    refused, since the gate's `race` rule would fail it (DEC-0398(1)).
     An empty text starts the twin as the male line's text. Every row is
     checked before any is split.
     """
@@ -961,12 +960,12 @@ def split(table: Table, index: Index, rows: list[list[str]],
             raise ValueError(f"{male_id}: the twin text puts " + ", ".join(f'"{r}"' for r in race)
                              + " on %PCRace, which prints one masculine name, so the gate's "
                              "`race` rule fails it; give the row's text column a reword, as "
-                             "the race as a form of address (DECISIONS 398(1))")
+                             "the race as a form of address (DEC-0398(1))")
         planned.append((row, unesc(text), split_script(row, found[0].rec)))
     changed_files: list[str] = []
     for row, text, script in planned:
         plugin, male_id, dialogue = row[:3]
-        note = row[4] if len(row) > 4 and row[4] else "DECISIONS 388"
+        note = row[4] if len(row) > 4 and row[4] else "DEC-0388"
         male = index.find(plugin, male_id, dialogue)[0]
         led = led_by(male.records, male.pos, str(male.rec.get("id") or ""))
         moved = current_rows(table, male.plugin, male.topic, led)

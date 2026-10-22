@@ -18,8 +18,8 @@ same record id, "topic+filters" when it came from the DialogueInfo fallback
 below, "sex-copy" for a Spanish-only entry that is the Female (or Male)
 copy of the entry right before it in its topic's chain, with identical
 filters but the speaker sex, and so translates that entry's English
-(`sex_copy_of`, DECISIONS 274), and "player-sex-copy" for the female twin
-of a line split by player sex (`player_sex_copy_of`, DECISIONS 388).
+(`sex_copy_of`, DEC-0274), and "player-sex-copy" for the female twin
+of a line split by player sex (`player_sex_copy_of`, DEC-0388).
 Readers that only want the text can ignore the column.
 
 `topic` is the Dialogue topic a DialogueInfo lives under, empty for every
@@ -292,7 +292,7 @@ MATCH_ID = "id"
 MATCH_FALLBACK = "topic+filters"
 MATCH_SEX_COPY = "sex-copy"
 
-# The speaker_sex values a sex copy and its sibling may carry (DECISIONS 274).
+# The speaker_sex values a sex copy and its sibling may carry (DEC-0274).
 SEXES = ("Male", "Female")
 
 # Fields a DialogueInfo carries that translation never touches. Together they
@@ -317,7 +317,7 @@ def _without_sex(rec: dict[str, Any]) -> str:
                          rec.get("sound_path") or ""], sort_keys=True)
 
 
-# A line split by player sex (DECISIONS 388): the male half M keeps its id
+# A line split by player sex (DEC-0388): the male half M keeps its id
 # and gains a last filter `PcSex Equal 0`; the female twin, id M + "F",
 # follows it directly with the same filter set to 1 and `prev_id` M.
 PC_SEX = "PcSex"
@@ -330,7 +330,7 @@ FILTER_SLOTS = 6
 TWIN_SUFFIX = "F"
 MATCH_PLAYER_SEX_COPY = "player-sex-copy"
 # The matches of a Spanish-only copy that shares its sibling's link rows
-# (TOOLING 276): a speaker-sex copy and a female twin.
+# (TOOL-0276): a speaker-sex copy and a female twin.
 COPY_MATCHES = (MATCH_SEX_COPY, MATCH_PLAYER_SEX_COPY)
 
 
@@ -432,7 +432,7 @@ def _shared_with_twin(rec: dict[str, Any]) -> str:
 
 def twin_sound_path(male_path: str) -> str:
     """The sound path a voiced female twin moves to once the owner makes its
-    own clip (DECISIONS 399(3)): the male path with `TWIN_SUFFIX` before
+    own clip (DEC-0399(3)): the male path with `TWIN_SUFFIX` before
     the extension: vo/n/m/Hlo_NM022.mp3 -> vo/n/m/Hlo_NM022F.mp3."""
     cut = max(male_path.rfind("/"), male_path.rfind("\\"))
     dot = male_path.rfind(".")
@@ -461,11 +461,11 @@ def twin_sound(twin: dict[str, Any], male: dict[str, Any]) -> str:
 def player_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str | None:
     """The id of the male line `rec` is the female twin of, or None.
 
-    By place, id and filters alone (DECISIONS 388): `rec` follows `prev`
+    By place, id and filters alone (DEC-0388): `rec` follows `prev`
     in the chain, its id is `twin_id(prev)`, the two carry `PcSex` 1 and 0
     in the last slot, and they share everything else that decides when and
     how the line fires (`_shared_with_twin`). A twin may sit on its own
-    sound path instead of its male line's (`twin_sound`, DECISIONS 399(3)).
+    sound path instead of its male line's (`twin_sound`, DEC-0399(3)).
     """
     if prev is None or rec.get("prev_id") != prev.get("id"):
         return None
@@ -485,7 +485,7 @@ def sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None,
     """The id of the entry `rec` copies by speaker or player sex, or None.
 
     A female twin of a player-sex split copies the line right before it
-    (`player_sex_copy_of`). A speaker-sex copy (DECISIONS 274) copies its
+    (`player_sex_copy_of`). A speaker-sex copy (DEC-0274) copies its
     Male sibling: the line right before it, or, when that line is itself a
     female twin, the one before the twin (`before_prev`), so a line split
     both ways chains Mm, MmF, Fm, FmF (design 20261015 section 5).
@@ -506,7 +506,7 @@ def speaker_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str
 
     Spanish marks gender where English does not, so a line whose English
     serves a speaker of either sex can be split into a Male entry and a
-    Female entry (DECISIONS 274). The Male one keeps the English id; the
+    Female entry (DEC-0274). The Male one keeps the English id; the
     Female one is a Spanish-only entry that translates the same English. It
     is recognised by its place and its filters, nothing else: it follows its
     sibling directly in the prev_id chain of the same topic, the two carry
@@ -1169,7 +1169,7 @@ def copy_source(rec: dict[str, Any], ti: int,
     twin of a speaker-sex copy (FmF of the chain Mm, MmF, Fm, FmF) reaches
     Mm. The walk also stops at a line `has_english` names: one with English
     of its own is the source, though place and filters make it look like a
-    speaker-sex copy of the line before it (Regression, STATUS A377: Zainab's
+    speaker-sex copy of the line before it (Regression, RUN-A377: Zainab's
     10508252262594319629F took the English of 774318286171811680, a vanilla
     line of the other speaker sex right before its male line). The match is
     `MATCH_PLAYER_SEX_COPY` when `rec` itself is a female twin,

@@ -32,7 +32,7 @@ def definition(term_id: str = "outlander.person", english: str = "Outlander",
                      "forward_spanish_forms": [spanish]},
         "rationale": "Preserve the social distinction.", "provenance": "documented",
         "rejected": [{"form": "Extranjero", "reason": "Different sense."}],
-        "decision_refs": [1], "historical_decision_refs": [],
+        "decision_refs": ["DEC-0001"], "historical_decision_refs": [],
         "reservations": [], "replacements": [], "retired_replacements": [],
         "exceptions": [], "legacy_notes": [], "limitations": [],
     }
@@ -48,8 +48,8 @@ class StoreTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name).resolve()
         self.decisions = self.root / "DECISIONS.md"
-        self.decisions.write_text("# Decisions\n\n## 1. Original choice\nOriginal reason.\n\n"
-                                  "## 2. Mod choice\nA later choice.\n")
+        self.decisions.write_text("# Decisions\n\n## DEC-0001. Original choice\nOriginal reason.\n\n"
+                                  "## DEC-0002. Mod choice\nA later choice.\n")
         self.trees = 0
 
     def tearDown(self) -> None:
@@ -84,9 +84,9 @@ class StoreTests(unittest.TestCase):
         core_term["reservations"] = [{"spanish_forms": ["forastero"],
                                       "required_english_forms": ["outlander"], "reason": "Reserved."}]
         child_term = definition(spanish="Fuereño")
-        child_term["override"] = {"reason": "Mod register.", "decision_refs": [2]}
-        child_term["decision_refs"] = [2]
-        child_term["historical_decision_refs"] = [1]
+        child_term["override"] = {"reason": "Mod register.", "decision_refs": ["DEC-0002"]}
+        child_term["decision_refs"] = ["DEC-0002"]
+        child_term["historical_decision_refs"] = ["DEC-0001"]
         core = collection("core", None, [core_term])
         child = collection("child", "core", [child_term])
         grand = collection("grand", "child", [definition("new.object", "Box", "Caja")])
@@ -116,23 +116,23 @@ class StoreTests(unittest.TestCase):
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
                 self.load(*declarations)
         unknown = definition("absent.concept")
-        unknown["override"] = {"reason": "Override.", "decision_refs": [2]}
+        unknown["override"] = {"reason": "Override.", "decision_refs": ["DEC-0002"]}
         with self.assertRaisesRegex(ValueError, "unknown override target"):
             self.load(core, collection("mod", "core", [unknown]))
 
     def test_overrides_require_complete_definition_reason_and_decision(self) -> None:
         core = collection("core", None, [definition()])
         for edit, message in [
-            ({"override": {"reason": "", "decision_refs": [2]}}, "nonempty"),
+            ({"override": {"reason": "", "decision_refs": ["DEC-0002"]}}, "nonempty"),
             ({"override": {"reason": "Choice", "decision_refs": []}}, "nonempty"),
-            ({"override": {"reason": "Choice", "decision_refs": [999]}}, "unknown decisions"),
+            ({"override": {"reason": "Choice", "decision_refs": ["DEC-0999"]}}, "unknown decisions"),
         ]:
             modified = cast(dict[str, Any], definition())
             modified.update(cast(dict[str, Any], edit))
             with self.subTest(edit=edit), self.assertRaisesRegex(ValueError, message):
                 self.load(core, collection("mod", "core", [cast(Term, modified)]))
         incomplete = cast(dict[str, Any], definition())
-        incomplete["override"] = {"reason": "Choice", "decision_refs": [2]}
+        incomplete["override"] = {"reason": "Choice", "decision_refs": ["DEC-0002"]}
         del incomplete["exceptions"]
         with self.assertRaisesRegex(ValueError, "missing keys.*exceptions"):
             self.load(core, collection("mod", "core", [cast(Term, incomplete)]))
@@ -141,7 +141,9 @@ class StoreTests(unittest.TestCase):
         for path, value, message in [
             (("matching", "policy"), "morphology-v2", "unsupported matching"),
             (("matching", "context_regex"), ".*", "unknown keys"),
-            (("decision_refs",), [True], "positive integers"),
+            (("decision_refs",), [True], "DEC-NNNN tokens"),
+            (("decision_refs",), [1], "DEC-NNNN tokens"),
+            (("decision_refs",), ["DEC-1"], "DEC-NNNN tokens"),
             (("english", "aliases"), "Outlanders", "expected a list"),
             (("rationale",), "", "nonempty string"),
             (("english", "sense"), "", "nonempty string"),
@@ -169,7 +171,7 @@ class StoreTests(unittest.TestCase):
 
     def test_invalid_active_replacements_fail_but_retired_history_survives(self) -> None:
         term = definition()
-        stale: Replacement = {"old": "Antiguo", "new": "Extranjero", "reason": "Old choice.", "decision_refs": [1]}
+        stale: Replacement = {"old": "Antiguo", "new": "Extranjero", "reason": "Old choice.", "decision_refs": ["DEC-0001"]}
         term["retired_replacements"] = [stale]
         store = self.load(collection("core", None, [term]))
         self.assertEqual(store.lookup("Antiguo")[0].definition["retired_replacements"], [stale])
@@ -216,7 +218,7 @@ class StoreTests(unittest.TestCase):
         term["provenance"] = "missing"
         term["rationale"] = ""
         term["decision_refs"] = []
-        term["historical_decision_refs"] = [1]
+        term["historical_decision_refs"] = ["DEC-0001"]
         term["limitations"] = ["Awaiting sense separation; legacy acceptance preserved.", "No decision recorded."]
         term["legacy_notes"] = ["Unclassified upstream variants."]
         before = self.decisions.read_bytes()
@@ -225,7 +227,7 @@ class StoreTests(unittest.TestCase):
         index = store.decision_index()
         self.assertIn("current none recorded", index)
         # Each link resolves from the index's own folder (plan/261020-0900/PO10).
-        target = re.search(r"\[1\]\(([^)#]+)#1-original-choice\)", index)
+        target = re.search(r"\[DEC-0001\]\(([^)#]+)#dec-0001-original-choice\)", index)
         assert target is not None
         resolved = (store.term_index_path.parent / target.group(1)).resolve()
         self.assertEqual(resolved, store.decisions_path)
@@ -278,7 +280,7 @@ class StoreTests(unittest.TestCase):
     def test_lookup_finds_active_replacement_without_accepting_old_form(self) -> None:
         term = definition()
         term["replacements"] = [{"old": "Foráneo", "new": "Forastero",
-                                  "reason": "Approved replacement.", "decision_refs": [1]}]
+                                  "reason": "Approved replacement.", "decision_refs": ["DEC-0001"]}]
         store = self.load(collection("core", None, [term]))
         found = store.lookup("foraneo")[0].definition
         self.assertEqual(found["id"], term["id"])

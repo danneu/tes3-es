@@ -3,22 +3,22 @@
 `linkmap/` declares, line by line, which topic hyperlinks the Spanish dialogue
 is meant to make, and checks the tree against that declaration.
 
-**Status: live and the link gate** (TOOLING 301, 323). `tools/checks/runner.py`
+**Status: live and the link gate** (TOOL-0301, TOOL-0323). `tools/checks/runner.py`
 runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
 must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
 file, `topics.tsv` or `links.tsv` is staged. `topic-graph` is no longer in
-the check set (TOOLING 323); `just topic-graph` still runs as a diagnostic.
-Its two keep files were deleted with the owner's yes (TOOLING 344; the
+the check set (TOOL-0323); `just topic-graph` still runs as a diagnostic.
+Its two keep files were deleted with the owner's yes (TOOL-0344; the
 integration plan is at the end), so `links.tsv` is the one list of link
 exceptions, of any kind. `tools/edit/batch.py` shows each spoken line's rows
-in an extracted batch and holds `apply` to them (TOOLING 325).
+in an extracted batch and holds `apply` to them (TOOL-0325).
 
 ## Maintaining links.tsv when you change dialogue
 
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -36,13 +36,13 @@ Files:
 when the English links a topic and the Spanish does not, and a `stray` row
 for the reverse. The accepted exceptions lived in two keep files,
 `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`, keyed by (topic, id)
-(deleted, TOOLING 344). Three things slipped through that design:
+(deleted, TOOL-0344). Three things slipped through that design:
 
 - A keep row does not say which word makes the link. When a rewrite swaps
   one accident for another ("vas a" becomes "vasija"), the row still
   excuses it.
 - Prefix links on the Spanish side are never reported (`whole_word_only`,
-  TOOLING 142), so about 520 accidental links such as `guar` in "guarda",
+  TOOL-0142), so about 520 accidental links such as `guar` in "guarda",
   `lanza` in "lanzado" and `Mara` in "maravilla" are recorded nowhere.
 - Every exception is per line. A topic whose every English link is excused
   line by line can become unlearnable in Spanish without any row saying so.
@@ -119,7 +119,7 @@ accidents of one topic sit together (all `guar` rows, all `lanza` rows).
 
 ### Special lines
 
-- **Speaker-sex copies** (DECISIONS 274, TOOLING 276). A Female copy that
+- **Speaker-sex copies** (DEC-0274, TOOL-0276). A Female copy that
   `aligned.tsv` pairs as `sex-copy` shares its Male sibling's rows: a line
   sees its own rows plus its sibling's. `seed` writes no row for a copy that
   duplicates its sibling's row. If the copy is rewritten so that it loses a
@@ -132,7 +132,7 @@ accidents of one topic sit together (all `guar` rows, all `lanza` rows).
 - **Plugin copies**. The same record in several plugin files (Morrowind,
   Tribunal, Bloodmoon) is one key. Each copy is checked, and identical
   findings are printed once.
-- **Voice lines and books** are never walked (TOOLING 238, `protect.links_text`).
+- **Voice lines and books** are never walked (TOOL-0238, `protect.links_text`).
   Only Topic, Greeting and Persuasion lines are
   (`topic_collisions.LINE_TYPES`).
 
@@ -177,7 +177,7 @@ the existing `en-*` row, a `*` row included. Failing that it writes an
 The first seed also read the two keep files: a "same concept" note in
 `topic-collisions-ok.tsv` made a stray `link`, and a `topic-graph-keep.tsv`
 note became an `en-accident` or `en-drop` row. Every such row is now in
-`links.tsv`, so the files and those inputs were deleted (TOOLING 344);
+`links.tsv`, so the files and those inputs were deleted (TOOL-0344);
 reseeding the committed manifest without them is a byte-identical no-op.
 
 Notes already written are always kept, whatever else changes. Reseeding a
@@ -300,11 +300,11 @@ The model is `topic_graph.py`'s, imported, not copied:
 
 - The keyword walk. A candidate starts at the text start or after one of
   `\n \r space tab ' " ( [`. Nothing is required after it, so prefixes link.
-  Overlapping candidates go to the globally longest match (TOOLING 142;
+  Overlapping candidates go to the globally longest match (TOOL-0142;
   `keywordsearch.cpp:39-99`).
 - Speaker compatibility. A topic links only for a speaker who has a
   response on it (`mActorKnownTopics`, `dialoguemanagerimp.cpp:123` and
-  `:344-374`; DECISIONS 206). This is checked field by field over speaker
+  `:344-374`; DEC-0206). This is checked field by field over speaker
   id, race, class, faction and sex, cell-blind (`cells=False`), as in
   `topic_graph.py`.
 - Self-echo. A Topic response naming its own topic teaches nothing new.
@@ -318,7 +318,7 @@ same journal state. The reverse also holds: speaker compatibility is an
 over-approximation, so a line reported `unreachable` for "no response on
 this topic" really cannot link. The cell is ignored because both languages
 are tested with the Spanish line's filters and cell names are translated.
-TOOLING 231 keeps the cell-aware version in `topic_collisions.py`. The
+TOOL-0231 keeps the cell-aware version in `topic_collisions.py`. The
 `Barracones` rows are cases where only a cell filter blocks a link that
 the model calls possible.
 
@@ -366,14 +366,14 @@ After the first `seed` on the current tree:
   Each lost topic is excused line by line in `topic-graph-keep.tsv`
   (inflection rows and the `faith` `*` rule), which is why `topic-graph`
   cannot see the loss. `fe verdadera` is spoken only in an Idle bark
-  (Voice, which never links, TOOLING 238) and in its own response
-  (self-echo), so the claim in DECISIONS 206 that the topic stays
+  (Voice, which never links, TOOL-0238) and in its own response
+  (self-echo), so the claim in DEC-0206 that the topic stays
   learnable no longer holds. The `locked door` topic is `puerta cerrada`
   in Spanish. It is still learnable through 8 lines, but the Trels Varis
   info's `AddTopic` grant is broken. English has 188 topics granted by
   AddTopic and the Spanish has 187; this is the one missing.
 
-**After the fixes of DECISIONS 300** (same day, after books runs B10 and
+**After the fixes of DEC-0300** (same day, after books runs B10 and
 B11): the drift check on the B10/B11 tree reported 0 problems, so no row
 changed for drift. The four learnable findings were fixed. Two topics were
 renamed (`centuriones araña` -> `centurión araña`, `encontrada muerta` ->
@@ -384,11 +384,11 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 
 ## Integration plan
 
-Every step is done: 1 (TOOLING 301), 2 (TOOLING 321), 3 (TOOLING 323),
-4 (TOOLING 322, 344) and 5 (TOOLING 320) of "the keep files retire" below,
-and the batch-extract and batch-apply work (TOOLING 325).
+Every step is done: 1 (TOOL-0301), 2 (TOOL-0321), 3 (TOOL-0323),
+4 (TOOL-0322, TOOL-0344) and 5 (TOOL-0320) of "the keep files retire" below,
+and the batch-extract and batch-apply work (TOOL-0325).
 
-**batch-extract** (done, TOOLING 325). The text of a spoken line (Topic,
+**batch-extract** (done, TOOL-0325). The text of a spoken line (Topic,
 Greeting, Persuasion; `linkmap.is_spoken`) gains a `links` object built
 from the manifest rows for (id, meta.topic), sibling rows included
 (`Spoken.rows`, which is `Manifest.for_line`):
@@ -406,7 +406,7 @@ same `protect` for one line (`protect.Vocabulary.guarded` holds the
 freely, and a new link is declared in the item (`links_new`), never
 silently added.
 
-**batch-apply** (done, TOOLING 325). `linkmap.check_rewrites` judges the
+**batch-apply** (done, TOOL-0325). `linkmap.check_rewrites` judges the
 whole batch at once. It walks every line that shares a row with a
 rewritten one (plugin copies, the speaker-sex sibling or copy, the other
 topic of a reused id) with the batch's text in place, against the rows
@@ -423,7 +423,7 @@ when:
 On success, `apply` rewrites the rows in the same run (`write_map`): it
 adds the declared rows, drops accident rows no line uses any more, and
 drops an en-* row of the line whose English topic a new `link` row now
-carries (paired through `topics.tsv`). `unprotect` (TOOLING 168) now means
+carries (paired through `topics.tsv`). `unprotect` (TOOL-0168) now means
 "the item removes its own `link` row for this topic"; a row that belongs
 to the speaker-sex sibling is refused. A stray-removal batch is an
 ordinary item: an accident needs nothing, an intentional link needs
@@ -438,27 +438,27 @@ pair, is reported by `check` at commit.
    from the check set. They are skippable in `--staged`
    mode only when no Dialogue file, Script file, `topics.tsv`,
    `links.tsv`, `tools/`, `tests/` or `justfile` is staged.
-2. Done (TOOLING 321): `topic-graph-keep.tsv` and
+2. Done (TOOL-0321): `topic-graph-keep.tsv` and
    `topic-collisions-ok.tsv` were frozen. New exceptions went only into
    `links.tsv`. A `keep-freeze` check failed on a row added to either file
-   and, since TOOLING 324, on a keep row no manifest row carried. It left
+   and, since TOOL-0324, on a keep row no manifest row carried. It left
    with the files in step 4.
-3. Done (TOOLING 323): `topic-graph` is retired as the gate. `check` is
+3. Done (TOOL-0323): `topic-graph` is retired as the gate. `check` is
    strictly stronger: `missing` is a subset of `not-carried` plus
    `unreachable`, and `stray` is a subset of `undeclared`, which also
    covers prefix links. Two tests hold the claim.
    `tests/test_linkmap.py#TopicGraphSubsumedTest` runs both checks
    on one fixture: a dropped carried link and a whole-word stray fail both,
    and a prefix stray fails `check` alone.
-   Until step 4, `keep-freeze` (TOOLING 324) held every keep row to a
+   Until step 4, `keep-freeze` (TOOL-0324) held every keep row to a
    manifest row with the same topic and id; on 2026-10-15 there were no
    gaps (1390 and 693 rows). `topic-graph` stays as a diagnostic
    (`just topic-graph`).
-4. Done (TOOLING 344, the owner's yes of 2026-10-16): the two keep files
-   are deleted, with `keep-freeze`, its script `keep_freeze.py` (TOOLING 344), their
+4. Done (TOOL-0344, the owner's yes of 2026-10-16): the two keep files
+   are deleted, with `keep-freeze`, its script `keep_freeze.py` (TOOL-0344), their
    `tools/tree/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
    keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
-   now reports raw differences from the English. Done before it (TOOLING 322):
+   now reports raw differences from the English. Done before it (TOOL-0322):
    `topic_collisions.py` skips every match `links.tsv` declares (a `link`
    row for the topic, or an `accident` row through the same word, on the
    line or its speaker-sex sibling). With the manifest the ok file skipped
@@ -467,15 +467,15 @@ pair, is reported by `check` at commit.
    declares. On the 2026-10-16 tree the report after the deletion is
    byte-identical to the one before (241 hits on 113 topics). `link-keep.tsv` (inverted marks) stays: it
    serves the optional `links` diagnostic, not the graph.
-5. Done (TOOLING 320): `rename_topic.py` rewrites the `topic` column of
+5. Done (TOOL-0320): `rename_topic.py` rewrites the `topic` column of
    `links.tsv` for the renamed id (Spanish rows) and leaves the `topic`
    of `en-*` rows alone. The `dialogue` column names a Spanish topic on
    every kind, so it follows the rename on every row.
 
 ## Open questions for the owner
 
-1. Settled: the three lost topics and the dead AddTopic (DECISIONS 300).
-2. Settled by step 5 (TOOLING 320): `rename_topic.py` rewrites
+1. Settled: the three lost topics and the dead AddTopic (DEC-0300).
+2. Settled by step 5 (TOOL-0320): `rename_topic.py` rewrites
    `links.tsv`. It renames the `topic` of `link` and `accident` rows and
    the `dialogue` of every row, and leaves the English `topic` of `en-*`
    rows and every `word` alone. A rename that would give two rows one key
@@ -488,12 +488,12 @@ pair, is reported by `check` at commit.
    Answered 2026-10-19: accepted as recommended.
 4. **Should accident rows need a note?** 518 prefix accidents carry none.
    Recommendation: no. The word key already makes each one visible and
-   reviewable, and DECISIONS 206 accepted the big ones (`guardia`, `salud`,
+   reviewable, and DEC-0206 accepted the big ones (`guardia`, `salud`,
    `fuerza`...) at the topic level. Require a note only for whole-word
    accidents if the owner wants parity with `topic-collisions-ok.tsv`.
-   Answered 2026-10-16: no note (STATUS A206).
+   Answered 2026-10-16: no note (RUN-A206).
 5. **English prefix links are never demanded** (rule 5 uses whole-word
-   English links, TOOLING 142 policy). "overdue payments" therefore does not
+   English links, TOOL-0142 policy). "overdue payments" therefore does not
    require "pago atrasado". The seed still classifies such a Spanish link as
    intentional when it exists. Recommendation: keep the policy. Demanding
    prefix links would bring back the "entrega"/"entregado" false demands.

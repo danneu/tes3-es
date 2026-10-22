@@ -1,7 +1,7 @@
 # Naturalness in prose: rewrite brief
 
 Shared instructions for the agents that rewrite a batch (ROADMAP pass 6;
-DECISIONS 47 leísmo, 48 batching, 49 the style rulings below).
+DEC-0047 leísmo, 48 batching, 49 the style rulings below).
 A batch is a JSON list of items with `type`, `id`, `field`, `en` (the
 English original), `es` (the current Spanish), `flags` (here only the unit
 name, never a list of things to fix), `protect` (the phrases that must
@@ -30,7 +30,7 @@ Neutral Latin American Spanish, Mexican tie-break. No Mexican slang, no
 regionalism of any country: the word every Spanish speaker knows first;
 when varieties disagree, the Mexican form. NPCs address the player with tú,
 always. Never introduce usted, vos or voseo into an NPC line. Inside books,
-address follows the characters (DECISIONS 42, see Books).
+address follows the characters (DEC-0042, see Books).
 
 ## What to change
 
@@ -55,7 +55,7 @@ statement turned into a question.
 dialogue, 403 in books). The English progressive is not a reason to use the
 Spanish one. Test: is the action happening at this instant, and does the
 line contrast it with something else? If not, simple present. You may
-restructure the whole question to do it (DECISIONS 40).
+restructure the whole question to do it (DEC-0040).
 
 - "What are you looking for in Molag Mar?" -> `¿Qué estás buscando en Molag
   Mar?` -> `¿Qué buscas en Molag Mar?`
@@ -202,8 +202,8 @@ are only illegal in Morrowind": it is `Aunque`.
 - Thousands separators are Spanish: `10,000` -> `10.000`.
 - "solo" never carries an accent (2010 orthography), and demonstratives
   (`este`, `ese`, `aquel`) never carry one. Do not reintroduce either
-  (DECISIONS 49).
-- The scroll incantation `DOLOR SOBRE TI` is `¡Ay de ti!` (DECISIONS 49); a
+  (DEC-0049).
+- The scroll incantation `DOLOR SOBRE TI` is `¡Ay de ti!` (DEC-0049); a
   scripted commit does the 81 identical scroll records, so you should not
   meet one in a batch.
 
@@ -260,10 +260,10 @@ book.
 
 - The unit you own is the whole item. A meaning error is in scope
   everywhere in it, not only in the sentence you were rewriting anyway
-  (GUIDELINES "No calques", DECISIONS 41). There is no "note, do not fix"
+  (GUIDELINES "No calques", DEC-0041). There is no "note, do not fix"
   in this pass.
 - Fidelity is to the meaning and register of the English, never to its
-  shape (DECISIONS 40). Restructuring a clause, a sentence or a whole
+  shape (DEC-0040). Restructuring a clause, a sentence or a whole
   question is expected.
 - Terms follow `glossary.tsv`: one English name gets one Spanish name, and
   a rendering that disagrees with the glossary is a defect, not a variant.
@@ -306,7 +306,7 @@ book.
 - **Deliberate flavor:** slurred, hissing or dialect speech, in-fiction
   misspellings, invented language, ciphered text, ALL-CAPS raving.
 - **Sentence case** as passes 4 and 6 left it: names, rank words, offices
-  and member nouns are lower case in prose (DECISIONS 46), demonyms and
+  and member nouns are lower case in prose (DEC-0046), demonyms and
   race words are lower case (`espada dwemer`, `los dunmer`). Carried
   English capitals of common nouns mid-sentence are a separate scripted
   pass: fix a capital only inside a sentence you are already rewriting, and
@@ -356,7 +356,7 @@ it: register, address and terminology are per-record decisions.
     curly ones and never single ones. In a dialogue line (NPC speech,
     outside books) quoted speech always uses double straight quotes; the
     raya is for book fiction only.
-- **Address (DECISIONS 42).** Between characters: tú between equals, kin,
+- **Address (DEC-0042).** Between characters: tú between equals, kin,
   friends and from a superior downward; usted upward where the English is
   deferential; vos and vosotros only in the archaic register. Honorifics
   are the fossilized `Su Majestad`, `Su Alteza`, `Su Excelencia`, `Su
@@ -373,7 +373,7 @@ it: register, address and terminology are per-record decisions.
   valía` in the title and `una cinta dorada del mérito` in the text.
 - **Headings.** Interior section headings follow sentence case, the same
   rule and the same proper-noun tables as titles, parts and chapters
-  (DECISIONS 44, extended): `Los Fantasmas Caminan Entre Ellos` -> `Los
+  (DEC-0044, extended): `Los Fantasmas Caminan Entre Ellos` -> `Los
   fantasmas caminan entre ellos`; `Recetas para Aventureros` -> `Recetas
   para aventureros`. Bylines, datelines and ALL-CAPS heading lines stay as
   written.
@@ -389,7 +389,7 @@ it: register, address and terminology are per-record decisions.
 
 ## Leísmo
 
-DECISIONS 47: `lo` / `la` / `los` / `las` for the direct object, `le` /
+DEC-0047: `lo` / `la` / `los` / `las` for the direct object, `le` /
 `les` for the indirect object only. A scripted pass has already converted the
 unambiguous cases; you finish the rest inside the lines you rewrite.
 
@@ -430,7 +430,7 @@ the same passives, capitals and calques as any other prose.
 - The passives ride along here too: `La ejecución fue declarada un crimen`
   -> `Denunciaron la ejecución como un crimen`.
 
-## Terms decided on 2026-09-05 (DECISIONS 65)
+## Terms decided on 2026-09-05 (DEC-0065)
 
 - "Outlander" is `forastero/forastera`, and that word is reserved for it:
   never use a forastero form for anything else. "foreigner/foreign" is

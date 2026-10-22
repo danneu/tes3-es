@@ -1,7 +1,7 @@
 # Variety migration: rewrite brief
 
 Shared instructions for the agents that rewrite a batch (ROADMAP pass 5,
-DECISIONS 39). A batch is a JSON list of items with `type`, `id`, `field`,
+DEC-0039). A batch is a JSON list of items with `type`, `id`, `field`,
 `en` (the English original), `es` (the current Spanish), `flags` (the
 peninsular usages found in `es`), `protect` (the phrases that must survive
 verbatim), `twins` (other entries whose English is the very same, with
@@ -36,7 +36,7 @@ voseo.
 - `twins` lists the other entries that say the very same thing in English.
   If their Spanish already reads well and neutral, match it; if you rewrite
   differently on purpose, say why in `note`.
-- No calques (GUIDELINES "No calques", DECISIONS 40). A flagged fix may
+- No calques (GUIDELINES "No calques", DEC-0040). A flagged fix may
   restructure the clause it sits in: turn an English passive active
   ("fuimos tomados por sorpresa" -> "nos tomaron por sorpresa"), reorder,
   drop a possessive or article Spanish would not use. Keeping the English

@@ -12,7 +12,7 @@ history in tokens.
   Its run log is most of that, and one row can pass 600 characters.
 - E2. `docs/DECISIONS.md` (630 KB, 277 entries) and `docs/TOOLING.md`
   (405 KB, 160 entries) are append-only by rule. Agents grep them, so dead
-  entries cost tokens too. DECISIONS 417 was superseded by 418 the same
+  entries cost tokens too. DEC-0417 was superseded by 418 the same
   day and is still read.
 - E3. Entries tell a story (run ids, record ids, writer and verifier
   moves) where the rule that lives on is one line. 418 is really one term
@@ -21,14 +21,14 @@ history in tokens.
 - E4. Facts are stored twice. TOOLING entries repeat commit bodies, which
   the global commit rule already requires to explain why. The run log
   repeats commits; its own header says the commit holds the details.
-- E5. Cites use many spellings (`## 417.`, `DECISIONS 417`, `D417`,
-  `417(3)`, `STATUS A385`, bare `A385`). A git search for one misses the
+- E5. Cites use many spellings (<!-- history-note -->`## 417.`, `DECISIONS 417`, `D417`,
+  `417(3)`, `STATUS A385`, bare `A385`<!-- /history-note -->). A git search for one misses the
   others and a bare number hits record ids and counts.
 - E6. Other dead weight under the same rule: `docs/run-log-archive.md`
   (265 KB), `layers/core/terms/decisions.md` (330 KB, generated, with
   heading-slug links that break on any heading edit), `docs/evidence/`
   (4.9 MB), `docs/briefs/` (280 KB) and finished plans.
-- E7. Records already carry notes. DECISIONS 6 makes any `_` key on a
+- E7. Records already carry notes. DEC-0006 makes any `_` key on a
   record editor-only; `tools/tree/split.py#strip_private` drops it at
   build. 132 records in `layers/core/plugins/` have a `_note`. Nothing
   checks them and `just ctx` does not show them.
@@ -59,11 +59,13 @@ history in tokens.
 - D2. Every slimmed file (DECISIONS, TOOLING, STATUS, DIGEST, GUIDELINES)
   opens with this note, with N the policy entry's number:
 
+  <!-- history-note -->
   > This file holds only what is in force. Superseded entries and older
   > wording are deleted; git keeps them. Find an entry with
   > `git log -S DEC-0417`, a run with `git log --grep RUN-A385`, and old
   > wording with `git log -S "<phrase>" -- <file>`. Commits before
   > DEC-N spell these `## 417.`, `DECISIONS 417` and `A385`.
+  <!-- /history-note -->
 
 - D3. One searchable token per entry and run: `DEC-0417`, `TOOL-0325`,
   `RUN-A392`; a sub-item is `DEC-0399(3)`. Four digits, zero padded. The
@@ -78,7 +80,7 @@ history in tokens.
   (1 to 3 sentences), Rejected (one line each). No context story, no
   consequences list, no run ids; record ids only when the rule is about
   those records.
-- D6. A record note is the record's own `_note` (DECISIONS 6), plus a
+- D6. A record note is the record's own `_note` (DEC-0006), plus a
   sibling `_note_pin`: a hash of the English and Spanish text of every
   record that shows the note, which is the owner and each member of its
   copy chain (female twin, speaker-sex copy, and the four-way chains of
@@ -136,7 +138,7 @@ history in tokens.
 
 - I1. Every `DEC-`, `TOOL-` or `RUN-` token in a live file is well formed,
   and every `DEC-`/`TOOL-` token names a live entry. Old spellings
-  (`DECISIONS 417`, `TOOLING 325`, `D417`, `T325`, `STATUS A385`) fail in
+  (<!-- history-note -->`DECISIONS 417`, `TOOLING 325`, `D417`, `T325`, `STATUS A385`<!-- /history-note -->) fail in
   live files. Live files: as `tools/checks/doc_paths.py` defines them,
   plus code comments, the justfile, term rows and `_note`s. The D2 header
   block is exempt, since it names the old spellings on purpose.
@@ -224,10 +226,10 @@ history in tokens.
 
 ## Commit progress
 
-- [x] C1. Policy: the DECISIONS entry (DECISIONS 447; supersedes
+- [x] C1. Policy: the DECISIONS entry (DEC-0447; supersedes
   plan/261020-0900/D8 and the append-only rule), its DIGEST line, AGENTS.md
   rules, the compaction brief in `docs/briefs/`.
-- [ ] C2. ID rename over the tree, the parsers of E11 on the new
+- [x] C2. ID rename over the tree, the parsers of E11 on the new
   spellings, the cite gate, and the D2 header notes, which name the new
   tokens and so wait for them (D2, D3, D14, I1, I4, PO2).
 - [ ] C3. Size ratchet (D12) and the orphan check for evidence, briefs and

@@ -10,7 +10,7 @@ Spanish contains none of the Spanish words that kind is rendered with. It
 catches an English Ring that came out as a Túnica, not a term variant: every
 rendering the upstream uses legitimately for a kind is listed in KINDS, so
 Cofre / Baúl / Arcón all pass (choosing between them is a glossary matter,
-see DECISIONS 10).
+see DEC-0010).
 
 Output is TSV: type, id, en, es, expected.
 """
@@ -33,7 +33,7 @@ def fold(s):
 # English kind keywords -> the Spanish words that render them. Every form
 # listed is one the upstream already uses for that kind, including the
 # abbreviations a name falls back on when it would pass its length limit
-# (DECISIONS 377; "Perg." for Pergamino, "Guant." for Guantelete).
+# (DEC-0377; "Perg." for Pergamino, "Guant." for Guantelete).
 # Forms are matched as whole words, so "perg" matches "Perg." but not
 # "Pergamino"; both are listed where both occur.
 KINDS = [
@@ -82,7 +82,7 @@ CONTAINER_KINDS = {"chest", "crate", "barrel", "sack", "urn"}
 WEARABLE_TYPES = {"Armor", "Clothing"}
 
 # Alchemy names graded by quality drop "Poción" for a whole family when its
-# longest member would pass the name limit with it (DECISIONS 225, 377:
+# longest member would pass the name limit with it (DEC-0225, DEC-0377:
 # "Bargain Fortify Intelligence" is "Fortalecer inteligencia asequible", and
 # "Poción de" would take it to 43).
 GRADES = re.compile(r"^(bargain|cheap|standard|quality|exclusive|fresh)\b")
@@ -94,10 +94,10 @@ EXEMPT = {
     # right and matches expensive_skirt_01/02/04.
     ("Clothing", "expensive_skirt_03"),
     # "Hair Shirt of Saint Aralor" is a cilicio, the Spanish word for the
-    # penitential garment (DECISIONS 156); "camisa" would be a calque.
+    # penitential garment (DEC-0156); "camisa" would be a calque.
     ("Clothing", "expensive_shirt_hair"),
     # No-h's Picture Book of Wood is "Álbum de maderas de No-h": a picture
-    # book is an álbum, not a libro (DECISIONS 157).
+    # book is an álbum, not a libro (DEC-0157).
     ("Book", "bk_briefhistoryofwood"),
     ("Book", "bk_briefhistoryofwood_01"),
 }

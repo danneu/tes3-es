@@ -6,7 +6,7 @@ reviewed and accepted, with the reason in the last column. A row that
 excuses nothing is a problem of its own: it is the record of a decision
 that no longer describes the tree. Every checker that reads one of these
 files reports its stale rows one line each and exits 1, exactly as
-`coverage` and `dupes` did first (TOOLING 177, 179).
+`coverage` and `dupes` did first (TOOL-0177, TOOL-0179).
 
 The exception files of a layer (tools/layout.py names them by part), their
 columns and the column a `*` may stand in:
@@ -28,7 +28,7 @@ tools/checks/runner.py) use this reader too.
 
 A hyperlink exception is a row of the layer's links.tsv, which has its own
 reader (`linkmap.read_map`) and its own stale rule (`linkmap check`). The
-two topic-graph keep files it replaced were deleted (TOOLING 344).
+two topic-graph keep files it replaced were deleted (TOOL-0344).
 
 The format is the same in all of them:
 

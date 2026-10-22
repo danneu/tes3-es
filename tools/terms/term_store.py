@@ -39,7 +39,7 @@ class Spanish(TypedDict):
 
 
 class EnglishExclusion(TypedDict):
-    """An English sense that is not this term (TOOLING 328).
+    """An English sense that is not this term (TOOL-0328).
 
     `pattern` is a Python regex matched against the unescaped, unfolded
     English, so it is case-sensitive unless it says `(?i)`. Every span it
@@ -72,7 +72,7 @@ class Replacement(TypedDict):
     old: str
     new: str
     reason: str
-    decision_refs: list[int]
+    decision_refs: list[str]
 
 
 class ExceptionRule(TypedDict):
@@ -89,7 +89,7 @@ class ExceptionRule(TypedDict):
 
 class Override(TypedDict):
     reason: str
-    decision_refs: list[int]
+    decision_refs: list[str]
 
 
 class Term(TypedDict):
@@ -100,8 +100,8 @@ class Term(TypedDict):
     rationale: str
     provenance: Literal["documented", "missing", "partial"]
     rejected: list[QualifiedForm]
-    decision_refs: list[int]
-    historical_decision_refs: list[int]
+    decision_refs: list[str]
+    historical_decision_refs: list[str]
     reservations: list[Reservation]
     replacements: list[Replacement]
     retired_replacements: list[Replacement]
@@ -183,18 +183,23 @@ def _strings(value: Any, where: str, *, nonempty: bool = False) -> list[str]:
     return result
 
 
-def _refs(value: Any, where: str, decisions: set[int], *, nonempty: bool = False
-          ) -> list[int]:
+# A decision reference is the token of a DECISIONS.md entry (plan/261022-1259/D3).
+DECISION_REF = re.compile(r"DEC-\d{4}")
+DECISION_HEADING = re.compile(r"^## (DEC-\d{4})\. (.+)$", re.MULTILINE)
+
+
+def _refs(value: Any, where: str, decisions: set[str], *, nonempty: bool = False
+          ) -> list[str]:
     result = _list(value, where)
-    if any(type(v) is not int or v <= 0 for v in result):
-        raise ValueError(f"{where}: decision references must be positive integers")
+    if any(type(v) is not str or not DECISION_REF.fullmatch(v) for v in result):
+        raise ValueError(f"{where}: decision references must be DEC-NNNN tokens")
     if len(result) != len(set(result)) or (nonempty and not result):
         raise ValueError(f"{where}: decision references must be unique"
                          + (" and nonempty" if nonempty else ""))
     unknown = set(result) - decisions
     if unknown:
         raise ValueError(f"{where}: unknown decisions {sorted(unknown)}")
-    return cast(list[int], result)
+    return cast(list[str], result)
 
 
 def _qualified(value: Any, where: str) -> None:
@@ -204,7 +209,7 @@ def _qualified(value: Any, where: str) -> None:
             _string(obj[key], f"{where}.{key}")
 
 
-def _term(value: Any, where: str, decisions: set[int]) -> Term:
+def _term(value: Any, where: str, decisions: set[str]) -> Term:
     obj = _object(value, set(Term.__annotations__) - {"override"}, {"override"}, where)
     term_id = _string(obj["id"], f"{where}.id")
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", term_id):
@@ -328,7 +333,7 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 class Store:
     def __init__(self, collections: dict[str, Collection], parents: dict[str, str | None],
-                 decisions_path: Path, decision_titles: dict[int, str],
+                 decisions_path: Path, decision_titles: dict[str, str],
                  layout: Tree) -> None:
         self.layout = layout
         self.collections = collections
@@ -375,8 +380,7 @@ class Store:
         at its path; a layer with no document has an empty collection."""
         layout = layout or layout_tree()
         decisions_path = Path(decisions_path or layout.doc("decisions")).resolve()
-        titles = {int(number): title for number, title in re.findall(
-            r"^## (\d+)\. (.+)$", decisions_path.read_text(), re.MULTILINE)}
+        titles = dict(DECISION_HEADING.findall(decisions_path.read_text()))
         owner_of = {layout.place(layer.id, "terms").resolve(): layer.id
                     for layer in layout.ordered()}
         parents = {layer.id: layer.parent for layer in layout.ordered()}
@@ -500,6 +504,6 @@ class Store:
             lines.append("")
         return "\n".join(lines)
 
-    def _decision_anchor(self, number: int) -> str:
-        title = f"{number}. {self.decision_titles[number]}".lower()
+    def _decision_anchor(self, ref: str) -> str:
+        title = f"{ref}. {self.decision_titles[ref]}".lower()
         return re.sub(r"[^\w\- ]", "", title).replace(" ", "-")

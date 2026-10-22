@@ -11,7 +11,7 @@ its aligned table, a report in its tmp folder and its `link-keep` file.
 OpenMW links a topic id in a line only when the id starts at the text start
 or right after one of eight bytes: newline, carriage return, space, tab,
 apostrophe, straight double quote, "(" and "[" (references/openmw commit
-f4bec414, apps/openmw/mwdialogue/keywordsearch.cpp:45, TOOLING 142). The
+f4bec414, apps/openmw/mwdialogue/keywordsearch.cpp:45, TOOL-0142). The
 check is byte-wise on a char, so the multi-byte "¿" and "¡" are never
 separators: in "¿Drulene Falen sigue teniendo un problema?" the name never
 links, and since the player learns topics from the text NPCs say, a quest
@@ -82,7 +82,7 @@ def lost_links(text: str, trie: protect.Trie) -> list[str]:
 
     Whole-word on the spaced text, because a topic inside a longer word
     ("guardia" in "¡GUARDIAS!", "salud" in "¡Saludos") is an accidental
-    prefix link the project never counts (TOOLING 142, `whole_word_only`).
+    prefix link the project never counts (TOOL-0142, `whole_word_only`).
     """
     if not any(m in text for m in MARKS):
         return []

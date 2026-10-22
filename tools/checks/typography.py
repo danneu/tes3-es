@@ -9,7 +9,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
 
   marks      every "?" and "!" closes a "¿" or "¡" opened in the same
              sentence, and every opener is closed before the sentence ends
-             (DECISIONS 49, 74, 194). A run of one mark counts once
+             (DEC-0049, DEC-0074, DEC-0194). A run of one mark counts once
              ("¡¡¡AAAH!!!"); "..." does not end a sentence, so an
              interrupted question still needs its "?" ("¿Puedes...?").
   spaces     a run of two or more spaces between two words where the
@@ -18,41 +18,41 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              the English has none there either; text with no English pairs
              against nothing, so any inner double space counts.
   invisible  a soft hyphen, a no-break space or a zero-width character
-             (DECISIONS 217 forbids U+00A0 in numbers; elsewhere it is a
+             (DEC-0217 forbids U+00A0 in numbers; elsewhere it is a
              paste accident).
   quotes     curly or angle quotes; quotes are straight, single inside a
-             script literal (DECISIONS 144, 292, 333; DIGEST "Typography").
-  dashes     "--": the raya is "—" (DECISIONS 49, 313) and an unpaired
+             script literal (DEC-0144, DEC-0292, DEC-0333; DIGEST "Typography").
+  dashes     "--": the raya is "—" (DEC-0049, DEC-0313) and an unpaired
              English " -- " break is "..." (owner, 2026-10-20). A run of
              three or more hyphens (a separator) is not "--".
   magicka    "Magicka" with a capital where no sentence starts
-             (DECISIONS 164).
+             (DEC-0164).
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
              no sentence starts, alone or before a name, and "Sera" so
-             before a name (DECISIONS 299, 378, 379: titles of address are
+             before a name (DEC-0299, DEC-0378, DEC-0379: titles of address are
              lower case; a bare "Sera" may be another word). A line start, so a
              signature, keeps the capital.
   numbers    a numeral outside the tags written "1.000" or "1,000", five or
              more digits with no grouping, or four digits split by a space
-             (DECISIONS 217: up to four digits bare, five or more in groups
+             (DEC-0217: up to four digits bare, five or more in groups
              of three with a plain space).
   gold       a digit sum of "monedas de oro" or "piezas de oro": a sum of
-             gold is "N de oro" (DECISIONS 60, 151); a sum written in words
+             gold is "N de oro" (DEC-0060, DEC-0151); a sum written in words
              is narrative and passes.
   months     a month name in other capitals than the sMonth GameSettings
              ("Caída de la escarcha"), where the English of the field names
-             a month, or is unknown (DECISIONS 143). The English decides
+             a month, or is unknown (DEC-0143). The English decides
              because "lucero del alba" is also the weapon "morningstar".
   lord       a "Lord" or "Lady" the logs lower: after an article ("el Lord
              Brinne", DIGEST "Names": titles take no article), before a
              bare Great House name (the house rank "un lord Redoran"), or
-             in a compound ("lord-mago", DECISIONS 298(4)) where no sentence
-             starts (DECISIONS 46, 319, 343). The bynames of the
+             in a compound ("lord-mago", DEC-0298(4)) where no sentence
+             starts (DEC-0046, DEC-0319, DEC-0343). The bynames of the
              proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
              a possessive keeps the title ("mi Lord Dagoth").
   placeholders  the placeholder tokens ("%PCName", "%s", "%.0f") differ
              from the English of the field in kind or count, case aside
-             (DECISIONS 86: a dropped placeholder is restored, never
+             (DEC-0086: a dropped placeholder is restored, never
              forced). Text with no English (l10n, whose ICU placeholders
              `just l10n` checks) is not compared.
   markup     the book tags (<BR>, <P>, <DIV ...>, <FONT ...>, <IMG ...> and
@@ -64,7 +64,7 @@ The English pairing comes from the layer's aligned table (`just align`) and,
 for script literals, from the English masters' scripts by literal index.
 Deliberate cases (drunk speech, the Esperanto book, developer notes) are
 rows of the layer's `typography-keep` file (rule, record, note); a row that
-excuses nothing is stale and fails, as in every keep file (TOOLING 181).
+excuses nothing is stale and fails, as in every keep file (TOOL-0181).
 
 Usage: python3 -m tools.checks.typography [--layer ID]
 """
@@ -209,7 +209,7 @@ NUMBERS = re.compile(r'(?<![\w.,])(?:\d{1,3}(?:[.,]\d{3})+|\d{5,}|\d \d{3}(?! \d
 GOLD = re.compile(r'(?<![\w.,])\d[\d ]*\s(?:monedas|piezas) de oro\b', re.IGNORECASE)
 
 
-# The month names as the sMonth GameSettings write them (DECISIONS 143), and
+# The month names as the sMonth GameSettings write them (DEC-0143), and
 # the English months that make a case variant a month and not a word.
 MONTHS: tuple[str, ...] = (
     'Lucero del Alba', 'Aurora del Sol', 'Primera Semilla', 'Mano de la Lluvia',
@@ -328,7 +328,7 @@ def unescape(value: str) -> str:
 def english_fields(aligned: Path) -> dict[tuple[str, str, str, str], str]:
     """(type, id, field, topic) -> English text, from the aligned table.
 
-    A DialogueInfo id can recur under another topic (DECISIONS 45), so a line
+    A DialogueInfo id can recur under another topic (DEC-0045), so a line
     is keyed by its Spanish topic too, the table's `topic` column; the key
     with an empty topic is the fallback for a table without one."""
     out: dict[tuple[str, str, str, str], str] = {}

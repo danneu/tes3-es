@@ -6,7 +6,7 @@ Usage:
     python3 -m tools.links.phrase_forms build [--layer <id>] [--out <dir>]
 
 A female twin whose feminine word loses a topic id says `@forastera#`
-(DECISIONS 388(2)), and OpenMW maps the shown form to its topic through a
+(DEC-0388(2)), and OpenMW maps the shown form to its topic through a
 `<plugin>.top` file beside the plugin (`Translation::Storage`, references/
 openmw f4bec414, components/translation/translation.cpp). The layer's
 `phrase-forms` table (tools/layout.py) is the tracked source of that file:
@@ -31,7 +31,7 @@ no row, `build` writes no file and removes the layer's old ones.
               dialogue window parses hypertext; a subtitle or a book would
               show the marks;
   not-twin    a marker in a line that is not a female twin (`<id>F`,
-              DECISIONS 388(2): only those lines carry markers);
+              DEC-0388(2): only those lines carry markers);
   unmapped    a marker whose shown form has no row;
   dead        a row whose topic is no live Spanish Topic id;
   bad-row     a row the engine cannot read as written: a form or topic with
@@ -253,7 +253,7 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
                 continue
             if not iid.endswith(TWIN_SUFFIX):
                 problems.append(Problem("not-twin", where,
-                                        f"@{form}# outside a female twin (DECISIONS 388(2))"))
+                                        f"@{form}# outside a female twin (DEC-0388(2))"))
             if form in by_phrase:
                 used.add(form)
             else:

@@ -1,14 +1,14 @@
 # Player-sex split: rewrite brief
 
 Shared instructions for the agents that write and verify a batch of the
-player-sex split (DECISIONS 388, TOOLING 389). A Spanish line that
+player-sex split (DEC-0388, TOOL-0389). A Spanish line that
 addresses or describes the player has to pick a gender, and today every
 such line is masculine. The split gives the line a female twin: the male
 line M keeps its id and fires for a male player, and the twin `<M>F`
 follows it and fires for a female player. Your job is the twin's text.
 
 Read `GUIDELINES.md` first. This brief says what to change in this pass;
-the guidelines say what every line must respect. DECISIONS 393 settles
+the guidelines say what every line must respect. DEC-0393 settles
 cases the first run raised: a bait line the player is meant to take for
 herself, a question about "an outlander" that challenges her own claim, a
 bark that does not name Nerevar, and a feminine word that would agree
@@ -61,7 +61,7 @@ has to mark the gender where English does not:
 
 These stay masculine:
 
-- the speaker describing themself (a speaker-sex matter, DECISIONS 274,
+- the speaker describing themself (a speaker-sex matter, DEC-0274,
   not this pass);
 - anyone else: a third person who is not the player, a generic rule
   ("Va contra nuestras costumbres que un forastero hable con un ashkhan"),
@@ -91,17 +91,17 @@ with it:
 - nouns with a feminine form: amigo/amiga, hermano/hermana,
   hijo/hija, muchacho/muchacha, compañero/compañera, viajero/viajera,
   extranjero/extranjera, forastero/forastera, héroe/heroína;
-- "sir" and "brother" to a woman are "señora" and "hermana" (DECISIONS
-  243(3), 388(6)), even when the English says "sir";
+- "sir" and "brother" to a woman are "señora" and "hermana" (DEC-0243(3), DEC-0388(6)),
+  even when the English says "sir";
 - the prophecy titles, where the line calls the player by them: "la
-  Encarnada", "la Elegida" (DECISIONS 388(4)), and "la Nerevarine": the
-  word stays and the article agrees (DECISIONS 390(1));
+  Encarnada", "la Elegida" (DEC-0388(4)), and "la Nerevarine": the
+  word stays and the article agrees (DEC-0390(1));
 - the title the game gives the player, "campeón de los cacharros" ->
   "campeona de los cacharros", in any person (the term
   `champion-of-clutter.title` lists the feminine form);
 - a comparison that counts the player among the people compared: "otra
   mercader tan perspicaz como tú" for "another trader as sharp as you"
-  (DECISIONS 398(2)). A third person she is not one of stays masculine.
+  (DEC-0398(2)). A third person she is not one of stays masculine.
 
 ## What not to touch
 
@@ -116,13 +116,13 @@ with it:
   Seven Visions keeps its wording, even where the speaker applies it to
   the player.
 - A faction rank name, which is a record name shared with `%PCRank`. It
-  keeps the rank record's form (DECISIONS 390(6)); a word that would agree
-  with it is reworded away (393(4)). This holds where the line names the
+  keeps the rank record's form (DEC-0390(6)); a word that would agree
+  with it is reworded away (DEC-0393(4)). This holds where the line names the
   player's rank ("eres el archimaestro de la Casa Redoran", "consejero").
   A rank-like word the speaker uses to address her or to describe her
   ("hermano", "amigo del clan" as a form of address or a bond) is not a
   rank name: it follows her sex, as "@amiga del clan#" did in the pilot.
-  The editor's rulings from the run ps-p2 (STATUS A343) show the shapes:
+  The editor's rulings from the run ps-p2 (RUN-A343) show the shapes:
   - a rank before a feminine predicate drops its article: "Como ya eres
     archimaestro de la Casa Redoran, serás la adalid";
   - a rank and a feminine noun do not share one predicate: "consejero
@@ -140,14 +140,14 @@ with it:
   `%PCRace`, which prints one masculine race name: a twin that would put an
   article or adjective on it ("una %PCRace", "%PCRace lista") is reworded,
   most simply with the race as a form of address ("es obvio que tienes
-  recursos, %PCRace."; DECISIONS 398(1)). The `player-sex` gate fails such a
+  recursos, %PCRace."; DEC-0398(1)). The `player-sex` gate fails such a
   twin.
 
 A voiced line whose sound file has a Spanish clip splits like any other.
 Its twin falls back to the male line's clip until the owner makes the
 twin's own, so a woman may hear "Bienvenido" under "Bienvenida"; that is
-the fallback, not a defect (DECISIONS 415). The `voice-text` gate holds
-only a twin on its own `F` path to its clip (TOOLING 416). To check a line by hand, look its `sound_path` up in the
+the fallback, not a defect (DEC-0415). The `voice-text` gate holds
+only a twin on its own `F` path to its clip (TOOL-0416). To check a line by hand, look its `sound_path` up in the
 layer's voice provenance (`layers/core/voice/provenance.json`): the key is the path with the `vo\`
 prefix stripped and `/` for `\` (`tools/voice/voice_stale.py#clip_key`),
 compared lowercased, since the keys keep the files' case. The scan's
@@ -161,31 +161,31 @@ rest) is a short bark the NPC says on sight. The same rules apply, with
 these additions:
 
 - A bark aimed at the player follows her sex, unless it names Nerevar
-  (DECISIONS 393(3)): "Bienvenida, forastera", "Estás herida, amiga",
+  (DEC-0393(3)): "Bienvenida, forastera", "Estás herida, amiga",
   "Que seas bendecida". "Bienvenido, Nerevar" stays and is not in a batch.
   The same holds outside Voice: Peakstar's "tú ERES Nerevar Renacido, el
   Encarnado profetizado" (1561421557898423058) keeps "Nerevar Renacido",
   which names Nerevar, and makes the title agree: "la Encarnada
-  profetizada" (388(4)).
+  profetizada" (DEC-0388(4)).
 - The twin's text is what the owner's own clip for the twin will say
-  later (399(3)). Write plain speech: no marker, nothing a voice cannot
+  later (DEC-0399(3)). Write plain speech: no marker, nothing a voice cannot
   read aloud.
 - Several lines can share one recording (one sound path), and their twins
   then share one future clip. The voice UI refuses one clip for twins of
   the same file that say different things
-  (`tools/voice/ui/server.py#refuse_split_twins`; TOOLING 402), and the
-  `voice-text` gate fails such a group at commit (TOOLING 416). So in a
+  (`tools/voice/ui/server.py#refuse_split_twins`; TOOL-0402), and the
+  `voice-text` gate fails such a group at commit (TOOL-0416). So in a
   Voice batch, twins whose male lines say the same thing read exactly the
   same, with no exception for context; the orchestrator keeps them in one
   chunk. The verifier checks it across the chunk.
 - A race word said to her agrees with her where Spanish has a feminine:
   "Bienvenida, argoniana", "bretona", "nórdica", "guardia roja";
   "dunmer", "altmer", "bosmer", "khajiita" and "imperial" do not change.
-  "Orca" is a word whose feminine has another meaning (390(5)); write
+  "Orca" is a word whose feminine has another meaning (DEC-0390(5)); write
   "orca", which a female orc already says of herself in the game ("Soy una
   orca", `layers/core/plugins/Morrowind (es)/31_Dialogue/1642_Chancro_de_ceniza.json`).
   The editor has ruled for "orca" (ps-p6); no note is needed.
-- "Knight" said to her is "caballera" (DECISIONS 277(1)), never "dama
+- "Knight" said to her is "caballera" (DEC-0277(1)), never "dama
   caballero": "¿Su petición, caballera?".
 - A Khajiit speaker's "este" for "this one" can mean the player ("This one
   is sickly, unclean", said to a sick player): it then agrees with her.
@@ -212,7 +212,7 @@ Each dialogue item carries `links`, the line's declared hyperlinks from
     "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
               "en": [["smuggling", "en-drop", "<note>"]]}
 
-A female twin shares its male line's rows (TOOLING 276, 389), so `links`
+A female twin shares its male line's rows (TOOL-0276, TOOL-0389), so `links`
 is the male line's.
 
 - `link`: topics the line links on purpose. Every one must still link in
@@ -258,8 +258,8 @@ was: "forastera" does not start with "forastero", "amiga del clan" does
 not contain "amigo del clan". The twin then carries the word as an
 explicit link, `@forastera#`. The engine shows "forastera", and the
 layer's `phrase-forms.tsv` maps the shown form to the topic, so the word
-links and teaches "forastero" exactly as the male line does (DECISIONS
-388(2); `tools/tree/markers.py`).
+links and teaches "forastero" exactly as the male line does (DEC-0388(2);
+`tools/tree/markers.py`).
 
 - Use a marker only where the feminine wording loses a topic in `link`:
   the id no longer starts a word of `es_new`. "sanadora" keeps
@@ -370,7 +370,7 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    split, with the counts.
 2. Screen the list, and delete from both files the rows that stay out of
    this run: `filters` 6 (no slot for PcSex; reword the line neutrally
-   by hand instead, DECISIONS 390(4)), a `protected` line (see step 3),
+   by hand instead, DEC-0390(4)), a `protected` line (see step 3),
    and a verdict you find wrong. A wrong verdict is not left in the
    table: `python3 -m tools.checks.player_sex_review none --ids
    '<id>@<topic>' --source editor --note "<why>"` replaces it with a none
@@ -379,9 +379,9 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    tools.checks.player_sex_review twin --ids '<id>@<topic>' --words
    "<words>" --shape "<shape>" --source editor --note "<why>"` and scan
    again; never type or slice a row by hand. A `speaker_sex` "pair" row
-   (a DECISIONS 274 copy, which aligned.tsv matches as `sex-copy`, or its
+   (a DEC-0274 copy, which aligned.tsv matches as `sex-copy`, or its
    sibling) is split like any other line, into the chain of four
-   (DECISIONS 390(3)): split both halves of the pair in the same run, and
+   (DEC-0390(3)): split both halves of the pair in the same run, and
    the female speaker's twin starts from her own line, so it keeps what
    she says of herself ("Soy plebeya"). The scan's summary lists the lines
    with a twin verdict that a `SameSex` filter already gives to a female
@@ -392,7 +392,7 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    which the writers then change; the item's `flags` tell them what the
    verdict found. `split` refuses a twin text that puts an article or
    adjective on `%PCRace`, so a male line that does needs its row's
-   fourth column, `text`, filled with a provisional reword (398(1); the
+   fourth column, `text`, filled with a provisional reword (DEC-0398(1); the
    text escaped as aligned.tsv escapes it), which the writer reviews.
    `split` records the new hash of an
    accepted pair whose male line it moves after a new twin, and refuses a
@@ -400,10 +400,10 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    the file"); hold such a line out. If esm-reverts still reports
    `.prev_id(order)` drift, undo that pair with `unsplit`, hold the line
    out, and report the tool gap. `split` also refuses a line that
-   `variety-keep.txt` or `spell-nofix.txt` names (TOOLING 412; the scan's
+   `variety-keep.txt` or `spell-nofix.txt` names (TOOL-0412; the scan's
    `protected` column shows it); hold it out
    and ask the owner. A twin shares its male line's rows there, so only
-   the owner can approve such a split, one id at a time (DECISIONS 413).
+   the owner can approve such a split, one id at a time (DEC-0413).
    Split an approved line in its own call, with its final twin text in a
    one-row TSV and `--allow-protected <id>`, and `sync` it in the prep:
    `batch-extract` skips a listed line, so no writer sees it, and
@@ -414,8 +414,8 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    literals. Otherwise the writer changes the label in its `script_text`
    item.
 4. Seed no phrase-forms rows: the twins hold no marker yet, and a writer
-   appends the form a marker needs (see "Explicit links"; DECISIONS
-   390(2)). The gate fails an unused row, so a pre-seeded form only leaves
+   appends the form a marker needs (see "Explicit links"; DEC-0390(2)).
+   The gate fails an unused row, so a pre-seeded form only leaves
    a row to prune.
 5. `just align` again (the twins take their male lines' English), then
    `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core`.
@@ -431,7 +431,7 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    how many it skipped.
 6. Write `tmp/runs/ps-<run>.args.json` by hand: `chunks` (the chunk
    paths), `brief` (this file), `what` ("female twins of dialogue lines"),
-   `writer` "opus" (a judgment pass, DECISIONS 51), `layer` "core", and a
+   `writer` "opus" (a judgment pass, DEC-0051), `layer` "core", and a
    `run` block with `name` and `units` (the topics). Launch
    translate-batches with it.
 7. `just run finish tmp/runs/ps-<run>.args.json`, without `--apply`: it

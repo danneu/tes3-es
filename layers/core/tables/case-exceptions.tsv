@@ -12,7 +12,7 @@
 #           record -- Type:id of one record no prose pass touches;
 #                     tools/edit/sentence_case.py ignores the row
 #           gmst   -- a Python regex over GameSetting ids; the record of
-#                     the DECISIONS 184 keeps, read by no script since
+#                     the DEC-0184 keeps, read by no script since
 #                     gmst_case.py was retired (2026-09-23)
 #           policy -- advisory only, tools/edit/sentence_case.py ignores the row;
 #                     it records a recommendation for a class of names
@@ -32,9 +32,9 @@ policy	Class names	convert	Character classes are common nouns ("Mago de batalla"
 policy	Race names	convert	"Elfo oscuro", "Alto elfo" is what Bethesda's own Spanish localizations use -- BUT this overlaps the demonym decision, so run it in whichever direction demonyms go.
 policy	Creature names	convert	Mostly descriptive ("Rata gigante"); the named ones ("Dagoth Aladus", "Lobo Caenlorn") are all proper-noun words and are protected already.
 policy	Door and container names	convert	Purely descriptive ("Puerta de celda", "Cofre de madera").
-policy	GameSetting values	convert	DECIDED 2026-09-11 (DECISIONS 184): the interface labels are ordinary Spanish and take sentence case like every other name; the retired scripts/gmst_case.py ran them once, protecting the first word of each sentence, the two tables, and the `gmst` keeps below.
+policy	GameSetting values	convert	DECIDED 2026-09-11 (DEC-0184): the interface labels are ordinary Spanish and take sentence case like every other name; the retired scripts/gmst_case.py ran them once, protecting the first word of each sentence, the two tables, and the `gmst` keeps below.
 policy	Cell names	keep	Ids the engine matches on; renamed only through tools/edit/rename_cell.py (GUIDELINES, "What never changes").
-policy	Shop and tavern signs	keep	An Activator whose name names a live cell is a sign and carries the cell's name verbatim, capitals included (DECISIONS 215, 333); tools/edit/sentence_case.py#sign_names derives the names from the cells, so no row per sign.
+policy	Shop and tavern signs	keep	An Activator whose name names a live cell is a sign and carries the cell's name verbatim, capitals included (DEC-0215, DEC-0333); tools/edit/sentence_case.py#sign_names derives the names from the cells, so no row per sign.
 policy	Dialogue topic ids	keepIds the engine matches on, accent- and case-sensitively; renamed only through tools/edit/rename_topic.py.
 policy	Npc names	keep	Proper names of people; nothing in them is a common noun to lowercase.
 policy	Named artifacts	keep	A handful of unique objects whose English name is one coined word (Goldbrand, Trueflame, Wraithguard). The Spanish renders them as a multiword proper name, so the whole string is a name, not a description -- listed below.
@@ -52,7 +52,7 @@ regex	_	keep	Any name with an underscore is an id leaked into the name field, no
 #
 # ------------------------------------------------------- GameSetting keeps
 #
-# kind `gmst` was read only by scripts/gmst_case.py (DECISIONS 184), retired
+# kind `gmst` was read only by scripts/gmst_case.py (DEC-0184), retired
 # 2026-09-23 with its job done; the rows stay as the record of which settings
 # keep their case, and the value is a Python regex over the GameSetting id.
 #
@@ -66,13 +66,13 @@ name	Lucan Scriptholder	keep	Internal Activator marker, not a player-visible nam
 name	Nels Llendo Scriptholder	keep	Internal Activator marker, not a player-visible name.
 name	Caída del Príncipe de las Nieves	keep	The Snow Prince is a character; prose writes "Príncipe de las Nieves" 13 times out of 13.
 name	Entrada del Censo e Impuestos	keep	The institution "Oficina del Censo e Impuestos" abbreviated; the full phrase does not fit in 31 characters.
-name	Llave celda Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DECISIONS 377).
-name	Llave sector Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DECISIONS 377).
-name	Vari: Encantador	keep	A sign for the cell "Ald-ruhn, Llether Vari: Encantador" that, like its English, shortens the owner's name, so sentence_case.py#sign_names cannot match it; it keeps the cell's capitals (DECISIONS 333).
-name	Sala del Vidriero	keep	The banner of the cell "Vivec, San Delyn, Sala del Vidriero"; it names its cell with the cell's capitals (DECISIONS 333), and the cell's three-part shape keeps sentence_case.py#sign_names from matching it.
+name	Llave celda Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DEC-0377).
+name	Llave sector Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DEC-0377).
+name	Vari: Encantador	keep	A sign for the cell "Ald-ruhn, Llether Vari: Encantador" that, like its English, shortens the owner's name, so sentence_case.py#sign_names cannot match it; it keeps the cell's capitals (DEC-0333).
+name	Sala del Vidriero	keep	The banner of the cell "Vivec, San Delyn, Sala del Vidriero"; it names its cell with the cell's capitals (DEC-0333), and the cell's three-part shape keeps sentence_case.py#sign_names from matching it.
 name	Santuario Sagrado	keep	The Sanctus Shrine and its blessing spell name the place "Santuario Sagrado", the cell and the topic, with its capitals.
 name	Canal Puzle	keep	The Vivec canal "Canal Puzle", as its cells and topic write it (term puzzle-canal.legacy).
-name	Aparición del Portal	keep	"Portal" names the Sadrith Mora inn, "Posada del Portal" (DECISIONS 29); the creature keeps the capital its topic "aparición del Portal" and prose have (term gateway-haunt.legacy).
+name	Aparición del Portal	keep	"Portal" names the Sadrith Mora inn, "Posada del Portal" (DEC-0029); the creature keeps the capital its topic "aparición del Portal" and prose have (term gateway-haunt.legacy).
 name	Escritura del Feudo Rethan	keep	"Feudo Rethan" is the place's cell label and keeps its capitals inside the title (term rethan-manor-land-deed.book).
 name	La Abadía de San Delyn el Sabio	keep"el Sabio" is an epithet of the saint, capitalized as in "Alfonso X el Sabio".
 #
@@ -84,13 +84,13 @@ name	La Abadía de San Delyn el Sabio	keep"el Sabio" is an epithet of the saint,
 # de ébano", "Botas de velocidad cegadora") reads as a description in both
 # languages and converts.
 #
-name	Marca Dorada	keep	Goldbrand; a proper name of a unique sword (DECISIONS 24), not "a golden brand".
+name	Marca Dorada	keep	Goldbrand; a proper name of a unique sword (DEC-0024), not "a golden brand".
 name	Llama Verdadera	keep	Trueflame; proper name of Nerevar's blade.
 name	Llama de Esperanza	keep	Hopesfire; proper name of Almalexia's blade, the matched pair of Trueflame.
 name	Guardamano Espectral	keep	Wraithguard; proper name of one of the three Tools of Kagrenac.
-name	Copa Amarga	keep	Bittercup; proper name of a Daedric artifact (DECISIONS 156 replaced "Jícara de la Amargura", a regional gourd cup).
-name	Temreki, Encadenalmas	keep	Temreki, Shackler of Souls; proper name of a unique blade (DECISIONS 156).
-record	Book:bk_firmament	keep	ROADMAP pass 6: The Firmament is entirely about the thirteen constellations, where "el Guerrero", "el Mago", "el Ladrón", "el Aprendiz", the Guardians and their Wards are birthsign names, not ranks; scripts/ranks.py skipped the whole record (retired, TOOLING 213).
+name	Copa Amarga	keep	Bittercup; proper name of a Daedric artifact (DEC-0156 replaced "Jícara de la Amargura", a regional gourd cup).
+name	Temreki, Encadenalmas	keep	Temreki, Shackler of Souls; proper name of a unique blade (DEC-0156).
+record	Book:bk_firmament	keep	ROADMAP pass 6: The Firmament is entirely about the thirteen constellations, where "el Guerrero", "el Mago", "el Ladrón", "el Aprendiz", the Guardians and their Wards are birthsign names, not ranks; scripts/ranks.py skipped the whole record (retired, TOOL-0213).
 record	Birthsign:Elfborn	keep	ROADMAP pass 6: the description names the constellation "El Aprendiz", a birthsign, not a rank.
 record	Birthsign:Fay	keep	ROADMAP pass 6: the description names the constellation "El Mago", a birthsign, not a rank.
 record	Birthsign:Hara	keep	ROADMAP pass 6: the description names the constellation "El Ladrón", a birthsign, not a rank.

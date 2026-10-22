@@ -27,7 +27,7 @@ class TermIntegrationTest(unittest.TestCase):
         self.root = Path(self.temp.name).resolve()
         self.tree = build(self.root, Declared("core", masters=["Main"],
                                               plugins=[("spanish", "Main")]),
-                          decisions="# Decisions\n\n## 18. A fixture decision\n")
+                          decisions="# Decisions\n\n## DEC-0018. A fixture decision\n")
         self.collection = self.tree.place("core", "terms")
         self.collection.parent.mkdir(parents=True)
         self.source = self.tree.plugin_dirs("core")[0]
@@ -111,7 +111,7 @@ class TermIntegrationTest(unittest.TestCase):
         definition["spanish"]["preferred"] = "Hoja"
         definition["matching"]["forward_spanish_forms"] = ["Hoja"]
         definition["replacements"] = []
-        definition["override"] = {"reason": "Fixture local choice.", "decision_refs": [18]}
+        definition["override"] = {"reason": "Fixture local choice.", "decision_refs": ["DEC-0018"]}
         path = self.tree.place("mod", "terms")
         path.parent.mkdir(parents=True)
         path.write_text(json.dumps(child), encoding="utf-8")

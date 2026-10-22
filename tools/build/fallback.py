@@ -12,7 +12,7 @@ With `--font <omwfont>`, a last line sets Fonts_Font_0, the default font,
 to that file's stem: OpenMW loads fonts/<stem>.fnt or, failing that,
 fonts/<stem>.omwfont (components/fontloader/fontloader.cpp#FontLoader::loadFont).
 The layer ships its own TrueType font because the game's bitmap fonts
-cannot draw "¿", "¡", "Ñ" or accented capitals (TOOLING 374). Fonts_Font_2,
+cannot draw "¿", "¡", "Ñ" or accented capitals (TOOL-0374). Fonts_Font_2,
 the Daedric scroll font, is left alone.
 
 Usage: python3 -m tools.build.fallback <Morrowind.ini> [--encoding cp1252]

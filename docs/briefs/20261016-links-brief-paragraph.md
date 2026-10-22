@@ -3,7 +3,7 @@
 Paste the section below into any rewrite brief whose batch holds dialogue
 lines (Topic, Greeting, Persuasion). It replaces the topic-id half of an
 older brief's `protect` wording; cell names in `protect` still stay
-verbatim. Tooling: TOOLING 325, `tools/edit/batch.py` (`apply`),
+verbatim. Tooling: TOOL-0325, `tools/edit/batch.py` (`apply`),
 `tools/links/linkmap.py#check_rewrites`.
 
 ## Topic links

@@ -13,7 +13,7 @@ whether it genders the player and so needs a female twin:
     hash     `review_hash` of what the reader judged: the Spanish text and
              its result script's Choice labels
     verdict  twin (it genders the player; split it) or none (it does not)
-    source   who judged it: audit, critic, grep (the A380 sweep and its
+    source   who judged it: audit, critic, grep (the RUN-A380 sweep and its
              checks), scan (a line the retired regex rules flagged, read by
              a run), keep (a ruling of the retired player-sex-keep list),
              editor (a ruling), or the name a later sweep gives `import`
@@ -45,8 +45,8 @@ already had:
 
 `none` and `twin` record a one-off ruling, a row per line named, with
 plugin, id, topic, type and hash taken from the line as it stands
-(`locate`, `line_items`), so nobody types or slices a row by hand (STATUS
-A385: four hand-typed rows of A382 named the wrong topic of a reused id):
+(`locate`, `line_items`), so nobody types or slices a row by hand (RUN-A385:
+four hand-typed rows of RUN-A382 named the wrong topic of a reused id):
 
     python3 -m tools.checks.player_sex_review none --ids <line>... \
         [--ids-file <path>] --source <name> --note <text> [--layer <id>]
@@ -154,7 +154,7 @@ class Row:
 
 
 HEAD: list[str] = [
-    "# One row per spoken line a player-sex sweep judged (STATUS A380),",
+    "# One row per spoken line a player-sex sweep judged (RUN-A380),",
     "# read by tools/checks/player_sex_scan.py; the columns are explained in",
     "# tools/checks/player_sex_review.py. verdict twin: the line genders the",
     "# player and wants a female twin; none: it does not. A row whose hash no",
@@ -237,7 +237,7 @@ def write(path: str, rows: list[Row]) -> None:
 
 # The English words that may concern the player, and a vocative shape in the
 # Spanish: the sweep's readers start from these (tmp/audit/ps/build_audit.py
-# of STATUS A380 wrote the same fields).
+# of RUN-A380 wrote the same fields).
 EN_WORDS: tuple[str, ...] = (
     'you', 'your', 'yours', 'yourself', 'he', 'him', 'his', 'himself', 'outlander',
     'stranger', 'friend', 'sera', 'muthsera', 'serjo', 'sir', 'lad', 'nerevarine',
@@ -300,7 +300,7 @@ def one_line(text: str) -> str:
 
 def shape_bucket(shape: str) -> str:
     """A reader's free shape as one of the table's shapes; a Choice label
-    becomes CHOICE_SHAPE, which the scan routes to the labels (the A380
+    becomes CHOICE_SHAPE, which the scan routes to the labels (the RUN-A380
     seed, docs/evidence/A380/20261022-reviewed-seed/seed.py, bucketed so)."""
     s = shape.lower()
     for key, name in (('choice', CHOICE_SHAPE), ('plural', 'plural incl. player'),
@@ -353,7 +353,7 @@ def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, A
     by plugin and id, and by topic only where the table or the slices hold
     the id twice or the plugin uses it in two topics (`reused`, lowercased
     (plugin, id) pairs, `reused_ids`): one row of such an id belongs to its
-    other topic's line, not to a renamed topic (STATUS A385). A twins entry
+    other topic's line, not to a renamed topic (RUN-A385). A twins entry
     that names no slice line, or two, or that lacks words, shape or why, is
     an error and nothing is merged."""
     by_line: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -664,7 +664,7 @@ def report_run(plan: RunPlan, layer: str, applied: bool) -> None:
 
 def report_unreviewed(layer: str) -> None:
     """Print what the scan still finds unreviewed after a write, so a line
-    the write missed shows at once (STATUS A385), and the rows that name no
+    the write missed shows at once (RUN-A385), and the rows that name no
     line."""
     from tools.checks import player_sex_scan as scan
     try:

@@ -23,7 +23,7 @@ placeholder or a `*` matches any one segment. A `#anchor`, `:line` suffix
 or trailing punctuation is not part of the path. In a live entry of an
 append-only log, a path no longer tracked also passes when a commit of the
 history once touched it (`once_tracked`): the entry cites the tree of its
-day, and a later commit may delete the file (STATUS A389 deleted two
+day, and a later commit may delete the file (RUN-A389 deleted two
 tables that TOOLING entries name). Everywhere else a deleted path fails.
 
 Prints `doc-paths: <file>:<line> <path>` per problem, then
@@ -32,7 +32,7 @@ Prints `doc-paths: <file>:<line> <path>` per problem, then
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 import fnmatch
 import os
 from pathlib import PurePosixPath
@@ -54,7 +54,7 @@ RETIRED: frozenset[str] = frozenset({
 # Generated or ignored roots: a path under one names an output, not a file.
 OUTPUTS: frozenset[str] = frozenset({'tmp', 'out', 'release', 'references'})
 LOGS: tuple[str, ...] = ('decisions', 'tooling')
-ENTRY = re.compile(r'^## (\d+)\. ')
+ENTRY = re.compile(r'^## (?:DEC|TOOL)-(\d{4})\. ')
 PROGRESS = re.compile(r'^## Commit progress\s*$(.*?)(?=^## |\Z)', re.MULTILINE | re.DOTALL)
 OPEN_BOX = re.compile(r'^\s*- \[ \]', re.MULTILINE)
 LINK = re.compile(r'\]\(([^)\s]+)\)')
@@ -105,7 +105,7 @@ def finished(text: str) -> bool:
     return progress is not None and not OPEN_BOX.search(progress.group(1))
 
 
-def live_docs(layout: Tree, index: Index) -> list[str]:
+def live_docs(layout: Tree, files: Iterable[str]) -> list[str]:
     """The tracked Markdown files the gate reads, frozen ones left out."""
     root = layout.root
     frozen = [str(layout.doc(name).relative_to(root)) for name in ('run-log-archive', 'evidence')]
@@ -113,7 +113,7 @@ def live_docs(layout: Tree, index: Index) -> list[str]:
         frozen.append(str(layout.place(layer.id, 'plugins').relative_to(root)))
         frozen.append(str(layout.place(layer.id, 'term-ledger').relative_to(root)))
     plans = str(layout.doc('plans').relative_to(root)) + '/'
-    return sorted(f for f in index.files if f.endswith('.md')
+    return sorted(f for f in files if f.endswith('.md')
                   and not any(f == x or f.startswith(x + '/') for x in frozen)
                   and not (f.startswith(plans)
                            and finished((root / f).read_text(encoding='utf-8'))))
@@ -170,7 +170,7 @@ def check(layout: Tree, index: Index,
     root = layout.root
     logs = {str(layout.doc(name).relative_to(root)) for name in LOGS}
     misses: list[tuple[str, bool, str]] = []  # (problem, in a log entry, path)
-    for doc in live_docs(layout, index):
+    for doc in live_docs(layout, index.files):
         entry = 0
         for number, line in enumerate((root / doc).read_text(encoding='utf-8').splitlines(), 1):
             if doc in logs:

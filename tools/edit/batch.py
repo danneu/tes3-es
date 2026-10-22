@@ -23,7 +23,7 @@ Usage:
         `meta.copies_disagree` that their text differs; `meta.copy_texts`
         retains each distinct value. The copy carrying
         the reported hits is the one shown, and `apply` overwrites them all
-        (DECISIONS 11). "en" is the English of the same field from
+        (DEC-0011). "en" is the English of the same field from
         the layer's aligned table (`just align` writes it), empty when the aligner
         does not cover the field, which it does not for a record whose id
         differs between the English and Spanish plugins. "flags"
@@ -45,12 +45,12 @@ Usage:
         A "link" topic must still link after the rewrite, in any wording;
         an accident may disappear. "unprotect" appears only when the report
         row's category is "stray:<topic_es>" (tools/links/topic_graph.py): the
-        rewrite is there to take that link away (TOOLING 168, 325). "twins" lists
+        rewrite is there to take that link away (TOOL-0168, TOOL-0325). "twins" lists
         the other DialogueInfo entries whose English is the very same, with
         their current Spanish, so the same line does not drift apart in two
         places; both are empty lists when there is nothing to say. A half of
         a line split by player sex carries "pair" ({"half", "other_id",
-        "other_es"}, DECISIONS 388): the other half's same field (its result
+        "other_es"}, DEC-0388): the other half's same field (its result
         script for a script item) must follow an edit, or the `player-sex`
         gate fails. A DialogueInfo script item's "en" is the English result
         script (of the male line, for a twin), read from the English master
@@ -67,7 +67,7 @@ Usage:
         beside the batch file (and beside each chunk), only when an item
         names one. A Book or any other record gets no "context": ctx shows
         it nothing the item lacks. --no-context leaves it out. `apply` never
-        reads it (TOOLING 327).
+        reads it (TOOL-0327).
 
         "meta" carries what a
         translator needs to judge register: for DialogueInfo the speaker,
@@ -122,7 +122,7 @@ Usage:
         and the message names the `just run finish` command; `finish` passes
         --from-finish. A dry run is never refused for it.
         Every plugin copy of the record has the field set to "es_new", so the
-        copies keep agreeing (DECISIONS 11).
+        copies keep agreeing (DEC-0011).
 
         A DialogueInfo is addressed by its topic as well as its id, taken
         from the item's "meta.topic" (which `extract` writes): Bethesda
@@ -167,7 +167,7 @@ Usage:
         record at a time with `--allow-protected <id>`, the item's id as
         written (a twin's `<id>F`); an allowed id that no item edits as a
         protected record refuses the batch too, so a stale permission does
-        not linger in a command (as `player_sex split` does, TOOLING 412).
+        not linger in a command (as `player_sex split` does, TOOL-0412).
 
         On success links.tsv is rewritten in the same run, through
         `linkmap.write_map`: the "links_new" rows are added, the removed
@@ -494,7 +494,7 @@ def unprotected(pairs: Sequence[tuple[str, str]]) -> list[str]:
     hyperlinks and the English line never did -- and the rewrite exists to
     remove it, so the link check has to be told which ids may go. On a
     spoken line the ids come from links.tsv and an unprotected id
-    removes the line's own `link` row (TOOLING 325); on any other text
+    removes the line's own `link` row (TOOL-0325); on any other text
     every other id in the text stays protected as before.
     """
     seen: dict[str, None] = {}
@@ -588,7 +588,7 @@ def bundle(found: ctx.DialogueContext) -> dict[str, Any]:
     """The part of ctx's dialogue sections an item does not already hold.
 
     `meta` carries the topic and its dialogue_type, so ctx's `topic` line is
-    left out; everything else is kept as ctx computes it (TOOLING 327).
+    left out; everything else is kept as ctx computes it (TOOL-0327).
     """
     return {k: v for k, v in found.items() if k != "topic"}
 
@@ -744,7 +744,7 @@ def extract(args: argparse.Namespace) -> int:
                 item["unprotect"] = unprotect
             if pair is not None:
                 # The other half of a player-sex split: an edit to one
-                # half alone fails the `player-sex` gate (DECISIONS 388).
+                # half alone fails the `player-sex` gate (DEC-0388).
                 item["pair"] = pair
             if args.context and rtype == "DialogueInfo":
                 if ctx_rows is None:
@@ -806,7 +806,7 @@ def write_batch(path: str, items: Sequence[Mapping[str, Any]]) -> None:
 
     Lines of one quest name the same journals, so an item's
     `context.journals` keeps only their names and `journals_path` holds
-    each journal once, by name (TOOLING 327). A stale sidecar from an
+    each journal once, by name (TOOL-0327). A stale sidecar from an
     earlier extract to the same path is removed when no item names one.
     """
     journals: dict[str, dict[str, Any]] = {}
@@ -881,7 +881,7 @@ def check_item(item, es, vocab, lexicon, rec=None):
         fails.append("field 'id' is an engine identifier: use rename_topic.py")
 
     # An explicit link `@form#` belongs only in the text of a female twin's
-    # spoken line (DECISIONS 388(2)); anywhere else the player sees the marks.
+    # spoken line (DEC-0388(2)); anywhere else the player sees the marks.
     if markers.has_marker(es_new) and not markers.has_marker(es):
         dialogue_kind = link_kind(item, rec)[0]
         if not (item.get("type") == "DialogueInfo" and base_field(field) == "text"
@@ -965,7 +965,7 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     links.tsv does not yet hold, in the shape of the `links` object extract
     writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
     [topic, word, note]]}. `unprotect` names `link` rows the item removes
-    (TOOLING 168). Both apply only to a spoken line; elsewhere `unprotect`
+    (TOOL-0168). Both apply only to a spoken line; elsewhere `unprotect`
     keeps its old meaning in `check_item`.
     """
     declared = item.get("links_new")
@@ -1097,7 +1097,7 @@ def apply(args: argparse.Namespace) -> int:
     identity_failed = False
     # No script edits a record the layer's record lists name, a twin
     # included through its male line's row (align.listed_key), unless the
-    # owner approved that item's id (TOOLING 412, DECISIONS 413).
+    # owner approved that item's id (TOOL-0412, DEC-0413).
     listed_rows = variety.read_skip(args.skip if args.skip
                                     else variety.protected_lists(args.layer))
     allowed = {str(i).lower() for i in args.allow_protected}

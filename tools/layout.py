@@ -92,22 +92,22 @@ PARTS: dict[str, Part] = {
     'font-coverage': Part('tables/font-coverage.txt'),
     'font-widths': Part('tables/font-widths.txt'),
     # The shown form of each explicit `@form#` link and its topic, built into
-    # each plugin's .top (tools/links/phrase_forms.py, DECISIONS 388(2)).
+    # each plugin's .top (tools/links/phrase_forms.py, DEC-0388(2)).
     'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED),
     # The lines split by player sex and the hashes their halves were
-    # accepted with (tools/checks/player_sex.py, DECISIONS 388(1), (5)).
+    # accepted with (tools/checks/player_sex.py, DEC-0388(1), (5)).
     'player-sex-pairs': Part('tables/player-sex-pairs.tsv'),
     # One verdict per spoken line a player-sex sweep judged
     # (tools/checks/player_sex_review.py).
     'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv'),
     # The base-game corrections log: each row one field of a vanilla record
-    # the game's own data shows is wrong (DECISIONS 431). A layer that has
+    # the game's own data shows is wrong (DEC-0431). A layer that has
     # it gets the generated corrections plugin (tools/build/corrections.py).
     'corrections': Part('tables/corrections.tsv'),
 }
 
 # The stem of the generated plugin a layer's corrections log builds; it
-# loads after the layer's Spanish plugins (DECISIONS 431).
+# loads after the layer's Spanish plugins (DEC-0431).
 CORRECTIONS_PLUGIN = 'Correcciones (es)'
 
 # The docs a tool reads or writes, relative to the repository root, and the

@@ -1,7 +1,7 @@
 """Explicit hyperlinks `@shown#` in dialogue text, read as OpenMW reads them.
 
 A female twin whose feminine word no longer contains a topic id carries the
-word as `@forastera#` (DECISIONS 388(2)). The engine cuts such a marker out
+word as `@forastera#` (DEC-0388(2)). The engine cuts such a marker out
 before its keyword walk, shows the text between `@` and `#`, and links the
 topic the layer's phrase-forms table maps that text to
 (references/openmw f4bec414, apps/openmw/mwdialogue/keywordsearch.cpp
@@ -29,8 +29,8 @@ Span = tuple[int, int, str]   # (begin, end, shown form); the span covers both m
 
 # The dialogue kinds whose lines may carry a marker: the ones the dialogue
 # window draws as hypertext (topic_collisions.LINE_TYPES). A Voice line is a
-# subtitle (TOOLING 238) and would show the marks; a journal entry is parsed
-# but cannot be split by player sex, so it never needs one (DECISIONS 388(2)).
+# subtitle (TOOL-0238) and would show the marks; a journal entry is parsed
+# but cannot be split by player sex, so it never needs one (DEC-0388(2)).
 MARKED_KINDS: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion"})
 
 

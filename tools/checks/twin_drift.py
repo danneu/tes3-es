@@ -17,7 +17,7 @@ an explicit link `@forastera#` reads as "forastera", so a Topic twin that
 carries one matches a Voice twin, which may carry none. A player who repeats the choice or reloads hears both, and the
 conventions rule is that identical English and filters get identical
 Spanish. The count is a ratchet metric of the layer's ratchet, held at 0 since
-the sweep (DECISIONS 258); the check is TOOLING 229.
+the sweep (DEC-0258); the check is TOOL-0229.
 
 The speaker is the DialogueInfo's `speaker_id` in the Spanish plugins (the
 last plugin that carries the id wins, as the loader has it).
@@ -37,14 +37,14 @@ in Scripts and in DialogueInfo result scripts. A literal group is one
 English literal, whoever says it: a button reads one way across the game.
 Each Spanish literal pairs with the English one at its position in the
 English record (`literal_pairs`). Only gender agreement is excused here;
-every other wording that must differ, such as the two DECISIONS 339 renderings of
+every other wording that must differ, such as the two DEC-0339 renderings of
 "Nevermind" or a button that names a slave's sex, takes a keep row of kind
 "literal" with "any" as its who.
 
 Two kinds of difference are deliberate and are not counted, following the
 audit's classification:
 
-  * barks (DECISIONS 194(1)): in a Voice topic only, an English line of at
+  * barks (DEC-0194(1)): in a Voice topic only, an English line of at
     most 16 characters and two words with no `%` variable, such as "Groan."
     or "Hmph!". Sounds are varied across sibling records on purpose; a
     short answer in a spoken topic ("Very well.") is not a bark.
@@ -57,7 +57,7 @@ audit's classification:
     the Gremio and "de la %Faction" for the Legión follow each faction's
     gender, while two copies for one faction, or a copy with no faction
     filter, must say the same article.
-  * a line split by speaker sex (DECISIONS 274): a Spanish-only copy that
+  * a line split by speaker sex (DEC-0274): a Spanish-only copy that
     align.py pairs with the English of its sibling (match "sex-copy") may
     word the speaker as it must ("sacerdote" / "sacerdotisa" is not an o/a
     ending). When every copy of one variant is such a sex copy and the two
@@ -71,14 +71,14 @@ audit's classification:
     and an edit to one half that the other does not follow is reported.
     A row no pair uses is stale. Copies that the English itself filters by
     sex are compared as any twins, as are two copies of one sex.
-  * a line split by player sex (DECISIONS 388): its female twin (match
+  * a line split by player sex (DEC-0388): its female twin (match
     "player-sex-copy") is grouped apart, under its speaker or topic with
     " [PcSex 1]" appended, so female twins are compared with each other
     and male lines with male and unsplit ones. That the two halves of one
     pair move together is tools/checks/player_sex.py's gate.
 
 A group that differs on purpose, where each copy must say something the
-other must not (DECISIONS 258: an item word, a topic id only one plugin
+other must not (DEC-0258: an item word, a topic id only one plugin
 has), is excused by a row of the `twins-keep` file (kind, who, en, variants,
 note; kind "speaker" with the speaker id as who, or "topic" with the
 Spanish topic id of a speakerless group; en the English line; variants the
@@ -132,7 +132,7 @@ KINDS: tuple[str, ...] = ("speaker", "topic", "literal")
 # The `who` of a literal keep row: a literal group spans every speaker.
 ANY_SPEAKER = "any"
 # Appended to the speaker or topic of a group of female twins, which are
-# compared only with each other (DECISIONS 388); a keep row names it too.
+# compared only with each other (DEC-0388); a keep row names it too.
 FEMALE_PLAYER = " [PcSex 1]"
 
 GENDER_WORDS = {"el", "la", "lo", "los", "las", "un", "una", "del", "al"}
@@ -146,7 +146,7 @@ def fold(text: str) -> str:
 
 
 def is_bark(en: str, voice: bool) -> bool:
-    """A short sound line whose Spanish is varied on purpose (DECISIONS 194(1)).
+    """A short sound line whose Spanish is varied on purpose (DEC-0194(1)).
 
     Only a Voice topic has barks; a short line of a spoken topic ("Very
     well.") is an answer and must read the same every time.
@@ -220,7 +220,7 @@ def opposite_sexes(a: set[str], b: set[str]) -> bool:
 def split_by_sex(a: list[str], b: list[str], sex: dict[str, str],
                  copies: set[str]) -> bool:
     """Whether variants `a` and `b` (their ids) are the two halves of a line
-    split by speaker sex (DECISIONS 274): opposite sexes, and one of them
+    split by speaker sex (DEC-0274): opposite sexes, and one of them
     made only of Spanish-only sex copies."""
     def all_copies(ids: list[str]) -> bool:
         return all(i.lower() in copies for i in ids)
@@ -365,7 +365,7 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
             continue
         who_key = row["topic"] if speakerless else speaker
         if row["match"] == align.MATCH_PLAYER_SEX_COPY:
-            # A female twin (DECISIONS 388) is compared only with the other
+            # A female twin (DEC-0388) is compared only with the other
             # female twins of its group: identical English and filters get
             # identical Spanish, and its PcSex 1 filter is its own.
             who_key += FEMALE_PLAYER
@@ -528,7 +528,7 @@ def records(found: list[Group]) -> int:
 
 
 def main(argv: list[str]) -> int:
-    # No abbreviations: `--out` is a prefix of the other outputs (STATUS A389).
+    # No abbreviations: `--out` is a prefix of the other outputs (RUN-A389).
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("aligned", nargs="?")

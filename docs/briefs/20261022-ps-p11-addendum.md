@@ -9,7 +9,7 @@ gender the player. Each item's `flags` and `context.player_sex_review`
 repeat the verdict; the notes below say what the editor expects. All lines
 are in Morrowind (es) unless a note says otherwise. No line has a Spanish
 clip. The voiced ones (the Voice items) fall back to the male clip, which
-is fine (DECISIONS 415); never change a male line. The run's two Choice
+is fine (DEC-0415); never change a male line. The run's two Choice
 lines to Ulyne Henim were split and accepted in the prep, their labels
 saying "juntas", so no item of the batch holds a script.
 
@@ -38,7 +38,7 @@ saying "juntas", so no item of the batch holds a script.
   una amiga." Both read exactly the same.
 - 834231106227620177F, 22110306541847621216F (Hello, said to an Argonian
   player): "Vuelve al pantano, lagarta." Both read exactly the same.
-  Editor ruling (DECISIONS 390(5)): the insult takes the feminine
+  Editor ruling (DEC-0390(5)): the insult takes the feminine
   "lagarta" for a female player. Its other sense, "a sly woman", only
   sharpens the insult; this is not the "orca" case, and no dispute or note
   is needed.
@@ -49,7 +49,7 @@ saying "juntas", so no item of the batch holds a script.
 ## Lines that agree across `%PCRank`
 
 Nothing agrees across `%PCRank`, which prints the rank record's one form
-(DECISIONS 390(6), 393(4), 413(3)). In these twins, reword the clause
+(DEC-0390(6), DEC-0393(4), DEC-0413(3)). In these twins, reword the clause
 around the rank so no article, adjective or ordinal agrees with it. The
 reword may differ from the male line by more than a word swap; that
 difference is forced by gender, so the verifier's rule 1 accepts it. Keep

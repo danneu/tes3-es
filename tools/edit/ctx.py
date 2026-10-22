@@ -37,7 +37,7 @@ have nothing to say are left out.
                          declared hyperlinks in links.tsv, its
                          speaker-sex sibling's rows included -- the topics
                          that must still link, the accidents that may
-                         vanish, and the en rows (TOOLING 325). It is the
+                         vanish, and the en rows (TOOL-0325). It is the
                          `links` object batch-extract gives the same line
     protect:             Cell names, and for any text but a spoken line
                          also Dialogue topic ids, that occur in the Spanish
@@ -57,7 +57,7 @@ comes from aligned.tsv, which `just align` writes.
 The speaker, topic, filters, script, journal, neighbours and candidates
 sections are computed by `dialogue_context` and printed from it;
 `batch.py extract` bundles the same data into each DialogueInfo item's
-`context` (TOOLING 327).
+`context` (TOOL-0327).
 """
 
 import argparse
@@ -276,7 +276,7 @@ class Src:
 
     def pair_of(self, rid: str, topic: str | None,
                 field: str = "text") -> dict[str, str] | None:
-        """The other half of a line split by player sex (DECISIONS 388), or
+        """The other half of a line split by player sex (DEC-0388), or
         None: {"half": "male" or "female" (this line's), "other_id",
         "other_es"}. "other_es" is the other half's `field`: its result
         script for a script item, whose Choice labels are what the writer

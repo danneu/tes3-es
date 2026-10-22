@@ -1,7 +1,7 @@
 """Every character the default font draws is in the shipped font.
 
-The release sets Fonts_Font_0 to the layer's own TrueType font (TOOLING
-374). MyGUI draws a character only when the font's cmap maps it and the
+The release sets Fonts_Font_0 to the layer's own TrueType font (TOOL-0374).
+MyGUI draws a character only when the font's cmap maps it and the
 .omwfont's Codes ranges list it; anything else shows as the SubstituteCode
 glyph or nothing. This check reads the text the default font shows and
 reports every character outside both sets, with the record that holds it:

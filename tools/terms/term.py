@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None, layout: Tree | None = None) -> int:
                 "only explicit forward forms enforce; linguistic inflections and "
                 "alternative reasons do not select senses or expand matching.")
             payload["decision_links"] = [
-                {"number": n, "path": str(store.decisions_path),
+                {"token": n, "path": str(store.decisions_path),
                  "title": store.decision_titles[n]}
                 for n in resolved.definition["decision_refs"]]
             results.append(payload)

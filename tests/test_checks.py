@@ -304,6 +304,7 @@ class ChecksTests(unittest.TestCase):
         # the layout helpers for them; a new one must leave BESIDE_ALIGN.
         modules = {'variety': ['tools.checks.variety'], 'digest': ['tools.checks.digest_check'],
                    'doc-paths': ['tools.checks.doc_paths'],
+                   'cites': ['tools.checks.cites', 'tools.checks.doc_paths'],
                    'build': ['tools.links.phrase_forms', 'tools.build.ini_text',
                              'tools.build.corrections'],
                    'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
@@ -364,17 +365,24 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 1}', ''),
                          ({'missing': 0, 'orphan': 1}, False))
 
-    def test_digest_metric_gates_missing_and_unknown(self) -> None:
-        self.assertEqual(checks.metrics('digest', '{"missing": 0, "unknown": 0}', ''),
-                         ({'missing': 0, 'unknown': 0}, True))
-        self.assertFalse(checks.metrics('digest', '{"missing": 1, "unknown": 0}', '')[1])
-        self.assertFalse(checks.metrics('digest', '{"missing": 0, "unknown": 2}', '')[1])
+    def test_digest_metric_gates_missing_unknown_and_empty(self) -> None:
+        ok = '{"missing": 0, "unknown": 0, "empty": 0}'
+        self.assertEqual(checks.metrics('digest', ok, ''),
+                         ({'missing': 0, 'unknown': 0, 'empty': 0}, True))
+        for key in ('missing', 'unknown', 'empty'):
+            with self.subTest(key=key):
+                self.assertFalse(checks.metrics('digest', ok.replace(f'"{key}": 0', f'"{key}": 1'),
+                                                '')[1])
 
-    def test_doc_paths_metric_gates_problems(self) -> None:
+    def test_doc_paths_and_cites_metrics_gate_problems(self) -> None:
         self.assertEqual(checks.metrics('doc-paths', 'doc-paths: 0 problems\n', ''),
                          ({'problems': 0}, True))
         failing = 'doc-paths: README.md:3 scratch/x.md\ndoc-paths: 1 problems\n'
         self.assertEqual(checks.metrics('doc-paths', failing, ''), ({'problems': 1}, False))
+        self.assertEqual(checks.metrics('cites', 'cites: 0 problems\n', ''),
+                         ({'problems': 0}, True))
+        failing = 'cites: STATUS.md:3 old DECISIONS 1\ncites: 1 problems\n'
+        self.assertEqual(checks.metrics('cites', failing, ''), ({'problems': 1}, False))
 
     def test_glyphs_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['glyphs'],

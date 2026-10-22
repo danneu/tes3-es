@@ -1628,7 +1628,7 @@ function buildRow(f, index) {
     cp.appendChild(el("span", "src", bits.join(" / ")));
   }
   if (f.twin_of) {
-    /* A female twin (DECISIONS 399(3)): it plays the male clip until a clip
+    /* A female twin (DEC-0399(3)): it plays the male clip until a clip
        is promoted here, which moves it onto this path. */
     cp.appendChild(el("span", "src", "female twin of " + f.twin_of
       + (f.has_spanish ? "" : "; plays its clip until one is promoted here")));

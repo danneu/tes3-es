@@ -25,19 +25,19 @@ Spanish must agree with a female player. That covers:
 - relatives ("eres el que");
 - comparisons or groups that count her: a plural with "como tú" said
   to her ("las forasteras como tú", insult or not), and a group she is
-  placed in ("eres de esas...", "de las nuestras") (DECISIONS 443);
+  placed in ("eres de esas...", "de las nuestras") (DEC-0443);
 - advice to the listener with an adjective on "te" ("te hace sentir
   fuertísima");
 - "juntos", "nosotros", "ambos" from a female speaker when the group is
   just her and the player ("pronto estaremos juntos", "entre nosotros");
 - an adjective or article about her before %PCRank or %PCClass ("un buen
   %PCRank", "el primer %PCRank", "un futuro %PCRank"): the rank keeps its
-  form, but the words around it describe her (DECISIONS 393(4)), and so
+  form, but the words around it describe her (DEC-0393(4)), and so
   does "un %PCRank" in a remark that means her ("No tengo tareas para un
   %PCRank");
 - a rank name written out in the line about her, with its article: "Una
   conjuradora del Gremio", "eres gran maestra", "maestra del Gremio"; a
-  rank with no settled feminine ("factor") is reworded (DECISIONS 444);
+  rank with no settled feminine ("factor") is reworded (DEC-0444);
 - Choice labels she picks ("Soy el Nerevarine").
 
 NOT counted:
@@ -47,10 +47,10 @@ NOT counted:
 - groups that do not include her, and the speaker's mixed following she
   joins ("te cuento entre los míos");
 - a male speaker's "juntos";
-- the rank the %PCRank tag prints (DECISIONS 390(6)), and remarks about
+- the rank the %PCRank tag prints (DEC-0390(6)), and remarks about
   other holders of a rank ("A diferencia de un %PCRank de verdad");
 - words with one form for both sexes;
-- a task noun after "de" (DECISIONS 408);
+- a task noun after "de" (DEC-0408);
 - set cries ("¡Al ladrón!").
 
 Read the English to judge who is meant, and the line's context (speaker,

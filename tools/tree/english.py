@@ -11,7 +11,7 @@ parse to: a changed dump is a new name, never a stale hit. Every call
 returns a fresh object, so a caller may change what it gets.
 
 Only the English dumps go through here: the plugin files are small and
-many, and reading them costs more than parsing (TOOLING 406).
+many, and reading them costs more than parsing (TOOL-0406).
 """
 from __future__ import annotations
 

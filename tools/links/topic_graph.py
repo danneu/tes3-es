@@ -15,16 +15,16 @@ overlapping candidates are resolved by the globally longest match
 apps/openmw/mwdialogue/keywordsearch.cpp:39-99
 `KeywordSearch::highlightKeywords`; the ids seeded into the search are the
 Topic dialogue ids, apps/openmw/mwgui/dialogue.cpp:634). That walk is
-mirrored by `protect.trie_matches` + `protect.resolve_overlaps` (TOOLING
-142), which this check reuses the way `link_marks.py` does. An explicit
+mirrored by `protect.trie_matches` + `protect.resolve_overlaps` (TOOL-0142),
+which this check reuses the way `link_marks.py` does. An explicit
 link `@form#` is a link to the topic the layer's phrase-forms table maps
 its form to, and the walk runs only on the text between such links
-(`protect.hyperlinks`, `Side.matches`; DECISIONS 388(2)).
+(`protect.hyperlinks`, `Side.matches`; DEC-0388(2)).
 
 This is a diagnostic, run by `just topic-graph`. Neither the check set nor
 `just lint` runs it: `linkmap check` (tools/links/linkmap.py) is the link gate,
-and every finding this check can make is a linkmap finding too (TOOLING
-323). Its Spanish scan and engine model stay the ones linkmap imports.
+and every finding this check can make is a linkmap finding too (TOOL-0323).
+Its Spanish scan and engine model stay the ones linkmap imports.
 
 The player learns topics from the words NPCs say, so the Spanish line has to
 offer the same topics the English line does -- no more and no fewer:
@@ -50,7 +50,7 @@ Two rules narrow a raw walk to a link that matters:
   * self-echo. A Topic response that names its own topic is not a link: the
     player clicked that topic to hear the line (as `link_marks.py` has it).
 
-Prefix matches are treated as TOOLING 142 treats them, conservatively in
+Prefix matches are treated as TOOL-0142 treats them, conservatively in
 both directions: the reference side is read whole-word
 (`protect.whole_word_only`, so the engine's accidental "entrega" inside
 "entregado" never becomes a demand), and the side under test is credited
@@ -69,7 +69,7 @@ topic is already settled and is not counted as unpaired.
 
 Only the dialogue kinds the engine draws in the dialogue window are walked
 (Topic, Greeting, Persuasion -- `topic_collisions.LINE_TYPES`; a Voice line
-is only ever a subtitle message box, TOOLING 238), and only lines that have
+is only ever a subtitle message box, TOOL-0238), and only lines that have
 both an English and a Spanish text.
 
 Output (TSV, --out, default topic-graph.tsv in the layer's tmp folder):
@@ -82,7 +82,7 @@ pairs with. `en` and `es` are escaped like aligned.tsv (\\n, \\r, \\t).
 The report is raw: nothing is excused. The accepted exceptions are rows of
 the layer's links.tsv (`en-accident`/`en-drop` for a missing link, `link` or
 `accident` for a stray one), and `linkmap check` reads them; the two keep
-files this script used to read were deleted (TOOLING 344).
+files this script used to read were deleted (TOOL-0344).
 
 Summary on stderr, so stdout stays free for a JSON caller:
     topic-graph: N missing, M stray -> <out>

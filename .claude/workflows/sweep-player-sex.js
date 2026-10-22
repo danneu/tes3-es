@@ -10,7 +10,7 @@ export const meta = {
   ],
 }
 
-// Loop (TOOLING 424): the scan's --unreviewed-out lists the lines with no
+// Loop (TOOL-0424): the scan's --unreviewed-out lists the lines with no
 // verdict or a stale hash -> readers -> refuters -> import. A twin verdict
 // becomes a scan candidate for the next run; a none verdict is skipped until
 // the line's text or Choice labels change. Nothing here commits.

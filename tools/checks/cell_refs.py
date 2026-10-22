@@ -258,7 +258,7 @@ def first_word_compiles(func: str) -> bool:
 
     A script that does not compile runs none of its lines, so its other
     cell literals are dead too; `refs` still reports them. The masters hold
-    no English bare multi-word GetPCCell (TOOLING 252), so skipping them
+    no English bare multi-word GetPCCell (TOOL-0252), so skipping them
     would guard nothing today, and a finding on a dead line is noise a
     reviewer can keep, never a missed break.
     """
@@ -298,7 +298,7 @@ def unreplaced(masters: dict[str, list[Record]],
     removes it); an info is keyed by its topic and id on both sides, since
     the engine orders and replaces infos per dialogue (components/esm3/
     infoorder.hpp). An info also goes when a Spanish plugin DELETEs its
-    topic (DECISIONS 180), for good: the DELETE erases the Dialogue with
+    topic (DEC-0180), for good: the DELETE erases the Dialogue with
     the infos the masters gave it, and a later plugin that declares the
     topic again starts it empty: the loader erases a DELETED record at
     load time (apps/openmw/mwworld/esmstore.cpp:450-454, openmw f4bec414),

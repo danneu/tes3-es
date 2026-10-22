@@ -2,7 +2,7 @@
 
 Status: parked. The owner decided that Patch for Purists (PfP) 5.0.7 will
 be the project's first mod layer and its test of the layer system
-(DECISIONS 348(4)), after the player-sex work is finished and checked.
+(DEC-0348(4)), after the player-sex work is finished and checked.
 Shape chosen by the owner: players install the English PfP from Nexus;
 the layer ships a generated plugin that loads after the Spanish core
 plugins and merges PfP's fixes with core's Spanish. This note is the
@@ -23,7 +23,7 @@ core's 1,662 renamed-topic stubs remove PfP's lines in those topics.
 The generator must translate PfP's English topic ids, cell names and
 RefNums into core's Spanish ones.
 
-The finding also undoes the premise of DECISIONS 348's rejected (1), "A
+The finding also undoes the premise of DEC-0348's rejected (1), "A
 player who wants the fixes installs the patch". The English PfP and core
 cannot be combined as they stand. Loaded before core, PfP loses its lines
 in renamed topics and its fixes to every object core carries. Loaded
@@ -34,7 +34,7 @@ after core, PfP's English replaces core's Spanish.
 Proposed, not decided; it needs a DECISIONS entry. It replaces the
 override plugin that the sections below assume.
 
-Core is vanilla's English plus a translation. DECISIONS 348(3) requires
+Core is vanilla's English plus a translation. DEC-0348(3) requires
 every non-text field to equal the masters, except what translating needs
 (renames, player-sex splits, journal flags). `align` pairs each core
 record with its English source. Applied to a different English base
@@ -190,7 +190,7 @@ weather), 90 it misses. The log stays for players without PfP.
    Under the rebased build, 1 becomes the build's release name, and 2
    and 3 are settled by the rebase rule for corrections rows.
 
-1. The plugin's name ("Patch for Purists (es)" fits TOOLING 370).
+1. The plugin's name ("Patch for Purists (es)" fits TOOL-0370).
 2. Its order relative to `Correcciones (es)` and whether it folds in the
    rows PfP misses.
 3. Rows PfP covers: keep, mark or drop.

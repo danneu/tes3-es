@@ -4,25 +4,25 @@ Tooling to build for later layers such as Tamriel Rebuilt, in order. Each open i
 names the pain point it removes.
 
 - [x] **Structured term store with scopes.** Done: `layers/core/terms/`,
-      `just term` (TOOLING 80).
+      `just term` (TOOL-0080).
 - [x] **Explicit matching rules in the glossary checker.** Done: a term's
-      `matching.excluded_english` and `matching.names_only` (TOOLING 328).
+      `matching.excluded_english` and `matching.names_only` (TOOL-0328).
 - [x] **One-command run loop.** Done as a thin loop over the existing
-      pieces: `just run` (TOOLING 345). It does not own the workflow launch
+      pieces: `just run` (TOOL-0345). It does not own the workflow launch
       (the session's Workflow tool) or the sweeps (judgment, different every
       run).
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
-      test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and
+      test (DEC-0067, DEC-0076), the prefix-id rule (DEC-0075) and
       dead-topic links into hard failures with a reason. Needed before TR,
       whose topics overlap Morrowind's ids; it can wait until TR's topic
       list is in hand. Status: partly. For a spoken line, `batch-apply`
       refuses a batch whose links disagree with `layers/core/links.tsv`,
-      judged by the engine model `linkmap check` uses (TOOLING 325). What TR
+      judged by the engine model `linkmap check` uses (TOOL-0325). What TR
       needs beyond that is not assessed.
 - [x] **Bundle `just ctx` output into each batch file.** Done: each
       DialogueInfo item carries `context`, and the journals sit once in
-      `<batch>.journals.json` (TOOLING 327).
+      `<batch>.journals.json` (TOOL-0327).
 
 ## Owner
 

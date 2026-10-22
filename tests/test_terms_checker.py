@@ -23,7 +23,7 @@ def term(identifier: str = "ring", english: str = "Ring", spanish: str = "Anillo
         "matching": {"policy": "legacy-v1", "forward_english_forms": [english],
                      "forward_spanish_forms": [spanish]},
         "rationale": "An explicit fixture choice.", "provenance": "documented",
-        "rejected": [], "decision_refs": [18], "historical_decision_refs": [],
+        "rejected": [], "decision_refs": ["DEC-0018"], "historical_decision_refs": [],
         "reservations": [], "replacements": [], "retired_replacements": [],
         "exceptions": [], "legacy_notes": [], "limitations": [],
     }
@@ -51,7 +51,7 @@ class TermsCheckerTest(unittest.TestCase):
             decisions = self.tree().doc("decisions")
             if not decisions.exists():
                 decisions.parent.mkdir(parents=True, exist_ok=True)
-                decisions.write_text("# Decisions\n\n## 18. A fixture decision\n",
+                decisions.write_text("# Decisions\n\n## DEC-0018. A fixture decision\n",
                                      encoding="utf-8")
         document: Collection = {"version": 1, "terms": terms, "legacy_notes": []}
         self.documents[layer] = document
@@ -251,7 +251,7 @@ class TermsCheckerTest(unittest.TestCase):
 
     def test_field_scope_not_plugin_owner_selects_definition(self) -> None:
         core, child = term(), term(spanish="Sortija")
-        child["override"] = {"reason": "A different local term.", "decision_refs": [18]}
+        child["override"] = {"reason": "A different local term.", "decision_refs": ["DEC-0018"]}
         self.collection("core", [core])
         self.collection("mod", [child], "core")
         self.collection("sibling", [], "core")
@@ -452,7 +452,7 @@ class TermsCheckerTest(unittest.TestCase):
         finding = json.loads(output.getvalue())["findings"][0]
         self.assertEqual(finding["row"], row)
         self.assertEqual(finding["term_id"], "ring")
-        self.assertEqual(finding["decision_refs"], [18])
+        self.assertEqual(finding["decision_refs"], ["DEC-0018"])
         self.assertEqual(finding["expected_forms"], ["Anillo"])
         self.assertEqual(finding["rationale"], "An explicit fixture choice.")
 
@@ -472,7 +472,7 @@ class TermsCheckerTest(unittest.TestCase):
 
     def test_fix_uses_scoped_definition_for_same_id_in_different_layers(self) -> None:
         child = term(spanish="Sortija")
-        child["override"] = {"reason": "A child term.", "decision_refs": [18]}
+        child["override"] = {"reason": "A child term.", "decision_refs": ["DEC-0018"]}
         self.collection("core", [term()])
         self.collection("mod", [child], "core")
         core = self.source([{"type": "Clothing", "id": "same", "name": "Wrong"}])
@@ -489,7 +489,7 @@ class TermsCheckerTest(unittest.TestCase):
     def test_one_store_edit_changes_lookup_lint_and_fix_together(self) -> None:
         self.collection("core", [term()])
         child = term(spanish="Sortija")
-        child["override"] = {"reason": "A local choice.", "decision_refs": [18]}
+        child["override"] = {"reason": "A local choice.", "decision_refs": ["DEC-0018"]}
         self.collection("mod", [child], "core")
         store = Store.load(self.tree())
         self.assertEqual(store.lookup("Ring", "mod")[0].definition["spanish"]["preferred"], "Sortija")
@@ -533,8 +533,8 @@ class TermsCheckerTest(unittest.TestCase):
 
     def test_fix_only_approved_mappings_and_never_protected_identifiers(self) -> None:
         ring = term()
-        ring["replacements"] = [{"old": "Aro", "new": "Anillo", "reason": "Approved name correction.", "decision_refs": [18]}]
-        ring["retired_replacements"] = [{"old": "Viejo", "new": "Anillo", "reason": "Superseded.", "decision_refs": [18]}]
+        ring["replacements"] = [{"old": "Aro", "new": "Anillo", "reason": "Approved name correction.", "decision_refs": ["DEC-0018"]}]
+        ring["retired_replacements"] = [{"old": "Viejo", "new": "Anillo", "reason": "Superseded.", "decision_refs": ["DEC-0018"]}]
         self.collection("core", [ring])
         records = [{"type": "Clothing", "id": key, "name": name} for key, name in
                    (("active", "Aro azul"), ("retired", "Viejo azul"), ("spell", "Aro azul"),
@@ -559,7 +559,7 @@ class TermsCheckerTest(unittest.TestCase):
         ring, blue = term(), term("blue", "Blue", "Azul")
         for definition, replacement in ((ring, "Anillo"), (blue, "Azul")):
             definition["replacements"] = [{"old": "Aro", "new": replacement,
-                                           "reason": "Contradictory fixture rules.", "decision_refs": [18]}]
+                                           "reason": "Contradictory fixture rules.", "decision_refs": ["DEC-0018"]}]
         self.collection("core", [ring, blue])
         path = self.source([{"type": "Clothing", "id": "same", "name": "Aro"}])
         original = path.read_bytes()

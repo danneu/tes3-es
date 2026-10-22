@@ -14,8 +14,8 @@ layer's tmp folder.
 
 The links document (docs/links.md) is the design document: the data format, the problem
 classes and their message formats, the engine model and its limits, and the
-integration plan (done: the batch round trip, TOOLING 325, and the keep
-files' deletion, TOOLING 344). In short:
+integration plan (done: the batch round trip, TOOL-0325, and the keep
+files' deletion, TOOL-0344). In short:
 
   * `links.tsv` declares, per dialogue line, each Spanish link as `link`
     (intentional, keyed by line and topic) or `accident` (keyed by line,
@@ -198,7 +198,7 @@ class Manifest:
 
     def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
-        is a speaker-sex copy (TOOLING 276). A row with a `dialogue` applies
+        is a speaker-sex copy (TOOL-0276). A row with a `dialogue` applies
         only to the line of that topic (a reused INFO id)."""
         out: list[Row] = []
         for key in (iid.lower(), sibling.lower()):
@@ -253,7 +253,7 @@ class Tree:
 
 # The lowercased word a match sits in: the match, run on to the end of the
 # word it ends in ("vas", "guardias", "gremio de luchadores"). One
-# definition, shared with topic_collisions' skip list (TOOLING 322).
+# definition, shared with topic_collisions' skip list (TOOL-0322).
 word_at = topic_collisions.word_at
 
 
@@ -297,8 +297,8 @@ def owners_of(lines: Iterable[topic_graph.Line], copies: set[str]) -> Owners:
 
 def sibling_of(line: topic_graph.Line, owners: Owners) -> str:
     """The id whose rows a sex copy shares, when aligned.tsv pairs the line
-    as a copy, followed down a chain of copies; empty otherwise (TOOLING
-    276; `topic_collisions.copy_owners`)."""
+    as a copy, followed down a chain of copies; empty otherwise (TOOL-0276;
+    `topic_collisions.copy_owners`)."""
     return owners.get((line.id.lower(), line.topic.lower()), "")
 
 

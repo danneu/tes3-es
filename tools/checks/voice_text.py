@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every voiced line keeps the text of the clip it owns (DECISIONS 399, 415).
+"""Every voiced line keeps the text of the clip it owns (DEC-0399, DEC-0415).
 
 The layer's voice provenance file stores, for each generated clip, the text
 it was recorded from. A DialogueInfo whose sound path has such a clip must
@@ -7,14 +7,14 @@ say that text, compared as the voice tool compares it
 (tools/voice/ui/catalog.py#normalize_voice_text, against
 tools/voice/voice_stale.py#recorded_texts).
 
-A line is held to the clip it owns (DECISIONS 415). A female twin that still
+A line is held to the clip it owns (DEC-0415). A female twin that still
 plays its male line's sound path owns no clip: it falls back to the male
 clip, Spanish or English, and is held to nothing here; the `player-sex`
 gate holds its text to the male line. Once the owner makes its own clip it
 sits on its own path (tools/tree/align.py#twin_sound_path) and is held to
 that clip. A twin on its own path with no clip there is a problem too: no
 vanilla file stands behind that path, so the player would hear nothing
-(DECISIONS 399(3)).
+(DEC-0399(3)).
 
 The twins of male lines that share one recording will share one clip on
 the twin path (catalog.twin_entry), so they must read the same, compared
@@ -22,8 +22,8 @@ as above (tools/voice/ui/catalog.py#differing_texts, which the voice
 UI's promote also uses). A group whose texts differ is a problem whether
 its twins sit on the male path or their own.
 
-The fix for a mismatch is deleting the clip, not a keep row (DECISIONS
-399(2)): the text wins and the line plays the English recording until the
+The fix for a mismatch is deleting the clip, not a keep row (DEC-0399(2)):
+the text wins and the line plays the English recording until the
 owner voices it again. Each problem prints the command that does it
 (tools/voice/clips.py).
 
@@ -71,7 +71,7 @@ class Mismatch:
                     f"no clip there plays nothing\n  fix: promote its clip in `just voice-ui`, "
                     f"or put it back on its male line's path")
         return (f"voice-text: {self.id} {self.clip}\n  text  {self.text}\n"
-                f"  clip  {self.recorded}\n  fix: delete the clip (DECISIONS 399(2)): "
+                f"  clip  {self.recorded}\n  fix: delete the clip (DEC-0399(2)): "
                 f"python3 -m tools.voice.clips drop --layer {layer} {self.id}")
 
 
@@ -87,7 +87,7 @@ class TwinGroup:
         shown = "\n".join(f"  {iid}  {text}" for iid, text in self.texts.items())
         return (f"voice-text: the female twins of {self.male} say different things\n{shown}\n"
                 f"  fix: make them read the same; they will share one clip on "
-                f"{clip_key(align.twin_sound_path(self.male))} (DECISIONS 399(3))")
+                f"{clip_key(align.twin_sound_path(self.male))} (DEC-0399(3))")
 
 
 def file_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
@@ -95,7 +95,7 @@ def file_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
     """The voiced lines of one dialogue file whose normalized text differs
     from the clip they own (`recorded`, as `recorded_texts` builds it), and
     the female twins on their own path with no recorded clip there. A twin
-    on its male line's path owns no clip and is skipped (DECISIONS 415).
+    on its male line's path owns no clip and is skipped (DEC-0415).
     Each twin is also added to `twins`, by its male line's folded clip key."""
     out: list[Mismatch] = []
     prev: Record | None = None

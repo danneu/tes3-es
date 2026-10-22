@@ -1,5 +1,13 @@
 # Translation guidelines
 
+<!-- history-note -->
+> This file holds only what is in force. Superseded entries and older
+> wording are deleted; git keeps them. Find an entry with
+> `git log -S DEC-0417`, a run with `git log --grep RUN-A385`, and old
+> wording with `git log -S "<phrase>" -- <file>`. Commits before
+> DEC-0447 spell these `## 417.`, `DECISIONS 417` and `A385`.
+<!-- /history-note -->
+
 These are the conventions of this translation. The upstream Spanish text
 was one person's forum work and only where the project started: it carries
 no authority, and no pass is anchored to it. Every term and line is open to
@@ -22,7 +30,7 @@ one-word-per-word verbs are calques, and a calque is an error even when
 every word is correct. A fix may restructure the clause it sits in; a
 minimal edit that leaves a calque standing is not finished. Fidelity is to
 the meaning and the register of the English, never to its shape
-(DECISIONS 40).
+(DEC-0040).
 
 A meaning error is never out of scope. Whatever a pass is for, an agent
 that rewrites a clause fixes every error in that clause: a mistranslated
@@ -31,7 +39,7 @@ a reversed sense ("spare" is "prescindir de", not "reponer"), a gender
 slip, a dropped "please" or "as well", a wrong tense. The unit is the sentence
 that carries the flag, whichever clause the flag sits in. Judgment edits in other
 sentences of the record are noted, not fixed, so the pass stays reviewable
-(DECISIONS 41). A mechanical error needs no judgment and is fixed wherever
+(DEC-0041). A mechanical error needs no judgment and is fixed wherever
 it is: a typo ("cn" for "con"), a missing accent, a doubled word, a stray
 or missing punctuation mark. Scope limits opinions, not corrections.
 
@@ -73,7 +81,7 @@ respect the batch's scope.
 - Neutral Latin American Spanish ("español latino neutro"), with Mexican
   usage as the tie-breaker when varieties disagree. Not Mexican slang:
   prefer the word every dialect knows; when none exists, the Mexican one.
-  The upstream was castellano (DECISIONS 39); `just variety` lists any
+  The upstream was castellano (DEC-0039); `just variety` lists any
   vosotros or peninsular word left.
 - Ustedes, not vosotros, with the verb in third person plural ("marchaos"
   -> "márchense", "vuestro" -> "su"). "Coger" -> tomar, agarrar; "vale" ->
@@ -83,17 +91,17 @@ respect the batch's scope.
 - Direct objects take lo/la/los/las, indirect objects le/les ("matarlo",
   "la vi", "los ayudé"; "le di", "le salvó la vida", "se le llama").
   Verbs that admit both (ayudar, seguir, creer, escuchar, obedecer) take
-  lo/la unless the English shows an indirect object (DECISIONS 47).
+  lo/la unless the English shows an indirect object (DEC-0047).
 - NPCs address the player with tú. "Usted" appears only a handful of times;
   do not introduce it as a default. A rank vocative ("mi señor", "mi
   señoría", "sera") does not switch the grammar to usted: "mi señoría,
   ¿quieres...?" is the pattern.
 - A word that addresses or describes the player is masculine, the Spanish
-  generic default (DECISIONS 243(1)). A line rewritten for another reason
+  generic default (DEC-0243(1)). A line rewritten for another reason
   may take a wording with no gender ("criatura" for "my child", the item
-  as subject instead of an adjective; DECISIONS 77(7), 265), but there is
+  as subject instead of an adjective; DEC-0077(7), DEC-0265), but there is
   no neutral-rewording pass. Splitting lines by player sex is deferred
-  (243(2)); the design waits on the owner in STATUS.md "Open owner calls".
+  (DEC-0243(2)); the design waits on the owner in STATUS.md "Open owner calls".
 - Forms of address inside books follow the characters, not the player
   rule. Between characters: tú between equals, kin, friends and from a
   superior downward; usted upward where the English is deferential (a
@@ -104,7 +112,7 @@ respect the batch's scope.
   third-person agreement ("Su Majestad debe ser valiente"), never "Vuestra
   Majestad" outside the archaic register. One form per ordered pair of
   characters per book; asymmetry is normal. A fix that changes one pair's
-  address brings the pair's other lines with it (DECISIONS 42).
+  address brings the pair's other lines with it (DEC-0042).
 - Vosotros and the reverential vos ("vos sois", "vuestra merced") survive
   only as an archaic or sacred register, where the English itself marks one
   (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric
@@ -122,7 +130,7 @@ respect the batch's scope.
   hierro"), as Bethesda's own Spanish localizations do. This covers item,
   container, door, creature, spell, class and faction rank names, and book
   titles. The upstream's Title Case was converted in one pass
-  (DECISIONS 26 and 30, `tools/edit/sentence_case.py`).
+  (DEC-0026 and DEC-0030, `tools/edit/sentence_case.py`).
 - Faction, Region and Birthsign names keep their capitals: they are proper
   names of organizations, places and constellations. So do the five coined
   artifact names and any name carrying an `_`, both listed in
@@ -153,27 +161,27 @@ respect the batch's scope.
   bynames ("Señora de la Misericordia", "Príncipe Daedra", "Rey Sombrío"),
   the office phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado.
   An epithet in descriptive apposition, saying what a god is, is lower case:
-  "Julianos, dios de la sabiduría y la lógica" (DECISIONS 244). A magic
+  "Julianos, dios de la sabiduría y la lógica" (DEC-0244). A magic
   school in running text is a branch of knowledge and is lower case: "la
   escuela de alteración", "un maestro de la ilusión"; a skill or school
-  standing alone as a label keeps its capital (DECISIONS 250).
-  San and Santa keep their capital by DECISIONS 30. "Bendita" before
+  standing alone as a label keeps its capital (DEC-0250).
+  San and Santa keep their capital by DEC-0030. "Bendita" before
   Almalexia is her devotional title: capital, with the article in prose ("la
   voz de la Bendita Almalexia"), without it in a list or a book title
-  (DECISIONS 253). The prophecy trials are numbered steps and lower case,
+  (DEC-0253). The prophecy trials are numbered steps and lower case,
   the prophecy's name is not: "la cuarta prueba de las Siete Visiones"
-  (DECISIONS 264). An Npc name that begins
+  (DEC-0264). An Npc name that begins
   with its title keeps that capital as the first word of a label, so prose and
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
   Dren" in what people say about him (the pass-6 rank sweep, `docs/briefs/rank-words.md`).
   Lord and Lady before a name stay titles, with no article, whether or not
   the English has "the": "Lord Vivec", "Lord Symmachus", "Lady Almalexia",
-  "Lady Barenziah" (DECISIONS 314(4), 317). The devotional "our Lady
+  "Lady Barenziah" (DEC-0314(4), DEC-0317). The devotional "our Lady
   Almalexia" is "nuestra señora Almalexia", and a bare "the Lord and Lady"
   with no name is "el señor y la señora". A hyphenated byname capitalizes
   each content word and takes no article: "Fanar Barba-Partida", "Dumac
-  Enano-Orco" (DECISIONS 155, 315). The seven graces are proper names: "la
-  Gracia del Valor" (DECISIONS 318).
+  Enano-Orco" (DEC-0155, DEC-0315). The seven graces are proper names: "la
+  Gracia del Valor" (DEC-0318).
 - One English name gets one Spanish name within its terminology scope.
   `layers/core/terms/` is the authoritative store of decided concepts; `just term`
   retrieves them and `just lint` reports fields that disagree. Different
@@ -191,11 +199,11 @@ respect the batch's scope.
   fandom wiki) are worth checking to see how a term was read, but they
   are informative only. Where the English has a unique or playful word,
   coin one rather than borrowing a plain dictionary word from them
-  (DECISIONS 38).
+  (DEC-0038).
 - Whimsy is fine: Morrowind's own English is odd and playful, and a
   coinage, a form or a turn of phrase may be too. It must land for a
   Spanish speaker, who gets the joke or the flavor without stumbling over
-  it (DECISIONS 445(3)).
+  it (DEC-0445(3)).
 - Proper nouns of people and places are kept as in English unless the
   upstream already translated them (for example "Sexta Casa" for Sixth
   House). Check `tmp/core/aligned.tsv` before translating a name that looks
@@ -225,7 +233,7 @@ respect the batch's scope.
 - Quoted speech inside an NPC line uses double straight quotes ("..."),
   never single quotes. Dialogue inside a book uses the raya (U+2014) with
   Spanish placement of the punctuation and the speech tag outside the
-  quote (DECISIONS 49).
+  quote (DEC-0049).
 - "solo" and the demonstratives carry no accent (2010 orthography).
 - Fillers that track the English word for word (realmente, por supuesto,
   a sentence-initial "Así que", "Oh,") are thinned to one per paragraph at

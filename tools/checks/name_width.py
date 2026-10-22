@@ -1,8 +1,8 @@
 """How wide a display name draws in the narrowest OpenMW list that shows it.
 
 OpenMW clips a name, with no ellipsis, in a few fixed-width lists. The
-width of a name is measured with the release's own default font (TOOLING
-374): the layer's `font-widths` table, written by
+width of a name is measured with the release's own default font (TOOL-0374):
+the layer's `font-widths` table, written by
 `tools/build/font_widths.py` from the shipped .ttf, holds each glyph's
 advance as MyGUI lays it out. A line is the sum of its advances, rounded up
 once, scaled by font size / the font's default height (MyGUI
@@ -31,7 +31,7 @@ The lists and their text widths at GUI scale 1.0 and the default font size
 
 The spell merchant list and the magic menu are wider at their defaults; the
 magic menu is resizable. A name that reaches no list here has no length
-limit (DECISIONS 386).
+limit (DEC-0386).
 """
 from __future__ import annotations
 

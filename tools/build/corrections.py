@@ -1,6 +1,6 @@
 """The base-game corrections plugin, generated from core and the log.
 
-DECISIONS 431: core stays a translation, and every correction of a vanilla
+DEC-0431: core stays a translation, and every correction of a vanilla
 mistake is a row of the layer's `corrections` log (tools/layout.py). This
 module reads the log, finds each row's record in the layer's Spanish
 plugins and writes a separate plugin, `tools/layout.py#CORRECTIONS_PLUGIN`,
@@ -18,7 +18,7 @@ How the engine merges it (references/openmw f4bec414):
   (apps/openmw/mwworld/esmstore.cpp#ESMStore::load), so each topic's DIAL,
   copied from the same core plugin, comes first. Reloading a known DIAL
   keeps its infos.
-- A line split by player sex (DECISIONS 388) is two records, the male line
+- A line split by player sex (DEC-0388) is two records, the male line
   and its twin `<id>F` right after it. A row names the male line and covers
   both; the twin follows its male line in the file.
 - The engine reads a filter's slot from its SCVR rule's first byte and tests
@@ -62,7 +62,7 @@ COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong
 # placement rules first.
 TYPES: frozenset[str] = frozenset({'DialogueInfo'})
 # Fields no row may change: the record's identity and place, its flags and
-# its text (DECISIONS 431(6): a wrong English line is a translation matter).
+# its text (DEC-0431(6): a wrong English line is a translation matter).
 FORBIDDEN: frozenset[str] = frozenset({'type', 'id', 'prev_id', 'next_id', 'flags', 'text'})
 FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
 STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
@@ -258,7 +258,7 @@ class Hit:
         return self.records[self.pos]
 
     def twin(self) -> Record | None:
-        """The female twin when the line is split by player sex (DECISIONS 388)."""
+        """The female twin when the line is split by player sex (DEC-0388)."""
         following = self.records[self.pos + 1] if self.pos + 1 < len(self.records) else None
         return following if align.is_split_male(self.rec, following) else None
 
@@ -376,7 +376,7 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
             continue
         if str(row.path[0]) in FORBIDDEN:
             problem('field', f'{row.path[0]} is not a field a correction may change '
-                             '(DECISIONS 431(6))')
+                             '(DEC-0431(6))')
             continue
         if row.was == row.now:
             problem('same', 'was and now are equal')
@@ -410,7 +410,7 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
                 broken = True
             elif now != row.was:
                 problem('core', f'{target.get("id")} holds {json.dumps(now)}, not the was '
-                                f'{json.dumps(row.was)} (core keeps the master, DECISIONS 348(3))')
+                                f'{json.dumps(row.was)} (core keeps the master, DEC-0348(3))')
                 broken = True
         if broken:
             continue

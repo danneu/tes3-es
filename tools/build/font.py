@@ -7,7 +7,7 @@ tries fonts/<name>.fnt first and then fonts/<name>.omwfont
 (references/openmw components/fontloader/fontloader.cpp). The base is
 OpenMW's own MysticCards (SIL OFL 1.1), which lacks "ª" and "º". This tool
 adds them and renames the font, because the OFL reserves the names
-"MysticCards" and "Pelagiad" for the original (TOOLING 374).
+"MysticCards" and "Pelagiad" for the original (TOOL-0374).
 
 It reads the pinned inputs from references/openmw (`just fetch-references`)
 and writes, beside the layer's `font` part (tools/layout.py):
@@ -247,7 +247,7 @@ def coverage(codes: list[int], ttf: bytes, stem: str) -> str:
     head = [
         '# The code points the default font maps, written by',
         '# `python3 -m tools.build.font`; do not edit. tools/checks/glyphs.py',
-        '# reads it with the shipped .omwfont Codes (TOOLING 374).',
+        '# reads it with the shipped .omwfont Codes (TOOL-0374).',
         f'# font: {stem}.ttf sha256 {sha256(ttf)}',
         f'# source: references/openmw {SOURCE_TAG}',
     ]

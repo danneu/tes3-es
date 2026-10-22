@@ -51,7 +51,7 @@ from typing import Any, TypeAlias
 
 from tools.checks import cache, zygote
 from tools.layout import LAYERS_DIR, Tree, tree
-from tools.tree import keeps  # the one reader for the tree's TSV files, TOOLING 181
+from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
 
@@ -69,7 +69,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # (English masters from `align`, then the Spanish plugins).
         'cell-refs': ['python3', '-m', 'tools.checks.cell_refs', '--layer', layer],
         # Every Spanish cell filter and GetPCCell/ShowMap literal covers the
-        # cells its English covers (value level, no record ids; TOOLING 241).
+        # cells its English covers (value level, no record ids; TOOL-0241).
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],
@@ -78,7 +78,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
         'variety': ['just', 'variety', layer],
         # Every character the default font draws is in the shipped font's
-        # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOLING 374).
+        # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOL-0374).
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
         # The written form of the text: marks, spaces, quotes, capitals the
         # logs lower, numbers, and the placeholders and book tags the
@@ -88,12 +88,12 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
         # The engine UI strings against OpenMW's pinned English l10n: key
         # parity and order, YAML, ICU placeholders (tools/checks/
-        # l10n_check.py, TOOLING 146). Errors gate; warnings are recorded.
+        # l10n_check.py, TOOL-0146). Errors gate; warnings are recorded.
         'l10n': ['python3', '-m', 'tools.checks.l10n_check', '--layer', layer],
-        # The declared hyperlink manifest (docs: docs/links.md, TOOLING
-        # 301): every link of every spoken line declared, and every topic the
+        # The declared hyperlink manifest (docs: docs/links.md, TOOL-0301):
+        # every link of every spoken line declared, and every topic the
         # English makes learnable still learnable in Spanish. It is the link
-        # gate: `topic-graph` is no longer run here (TOOLING 323), because
+        # gate: `topic-graph` is no longer run here (TOOL-0323), because
         # every missing or stray link it reports is also a linkmap problem
         # (tests/test_linkmap.py#TopicGraphSubsumedTest). `just topic-graph`
         # stays as a diagnostic.
@@ -104,7 +104,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'coverage': ['just', '_coverage', layer],
         'esm-reverts': ['just', '_esm-reverts', layer, '--json'],
         # Every DELETED interior deletes each vanilla reference of its cell, by
-        # RefNum (DECISIONS 203); a gate, no ratchet row.
+        # RefNum (DEC-0203); a gate, no ratchet row.
         'cell-stubs': ['just', '_cell-stubs', layer, '--json'],
         'dupes': ['just', '_dupes', layer],
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);
@@ -112,25 +112,25 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
         # Every line split by player sex has its twin in place, with the
         # right filters, and neither half changed since the pair was
-        # accepted (tools/checks/player_sex.py, DECISIONS 388).
+        # accepted (tools/checks/player_sex.py, DEC-0388).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         # The lines still to split by player sex (tools/checks/player_sex_scan.py,
-        # TOOLING 392); the count is ratcheted, so it may only fall. It fails
+        # TOOL-0392); the count is ratcheted, so it may only fall. It fails
         # on any spoken line no current verdict covers (`metrics`).
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
         # Every voiced line says the text of the Spanish clip it owns; a
-        # female twin on its male line's path owns none (DECISIONS 415), and
+        # female twin on its male line's path owns none (DEC-0415), and
         # twins of one recording read the same (tools/checks/voice_text.py);
         # exceptions in the layer's voice-text-keep file.
         'voice-text': ['python3', '-m', 'tools.checks.voice_text', '--layer', layer],
         # Every `@form#` explicit link sits in a female twin's spoken line and
         # has a phrase-forms row naming a live topic; no row goes unused
-        # (tools/links/phrase_forms.py, DECISIONS 388(2)).
+        # (tools/links/phrase_forms.py, DEC-0388(2)).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
         # Every row of the base-game corrections log holds the English
         # master's value and core's, and the generated plugin differs from
         # core only in the logged fields (tools/checks/corrections.py,
-        # DECISIONS 431). Reads the English dumps `align` writes.
+        # DEC-0431). Reads the English dumps `align` writes.
         'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
         # Every DECISIONS and TOOLING entry is cited in the digest, and every
         # cite names a real entry (tools/checks/digest_check.py).
@@ -138,6 +138,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # No live doc cites a repository path git does not track
         # (tools/checks/doc_paths.py, plan/261020-0900/I5).
         'doc-paths': ['just', '_doc-paths'],
+        # Every entry and run cite in a live file is a well-formed token
+        # naming a live entry, and no retired spelling is left
+        # (tools/checks/cites.py, plan/261022-1259/I1).
+        'cites': ['just', '_cites'],
     }
 
 
@@ -148,7 +152,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 # checks"); tests/test_checks.py pins the set against the modules' sources.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
-    'phrase-forms', 'digest', 'doc-paths'})
+    'phrase-forms', 'digest', 'doc-paths', 'cites'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -390,8 +394,11 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     paths.update(root.glob('flake.*'))
     paths.add(root / 'justfile')
     paths.update(layout.doc(name) for name in DIGEST_DOCS)
-    # The doc-path gate reads every Markdown file.
+    # The doc-path gate reads every Markdown file, and the cite gate the
+    # tracked workflows and hooks too.
     paths.update(root.glob('*.md'))
+    paths.update(root.glob('.claude/workflows/*.js'))
+    paths.update(root.glob('.githooks/*'))
     paths.update(layout.doc('docs').rglob('*.md'))
     return {str(p.relative_to(root)): sha(p) for p in sorted(paths) if p.is_file()}
 
@@ -492,7 +499,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('topics summary line not found')
         problems = int(found.group(1))
-        # Heuristic warnings are diagnostic, not problems (TOOLING 175);
+        # Heuristic warnings are diagnostic, not problems (TOOL-0175);
         # recorded so the ratchet can hold them down.
         warned = one_count(r'^topics: (\d+) heuristic warnings$',
                            stdout + '\n' + stderr)
@@ -515,14 +522,14 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                 lines == 0 and topics == 0 and stale == 0)
     if name == 'twins':
         # The group count is held by the ratchet (at 0 since the sweep,
-        # DECISIONS 258); a stale row of the `twins-keep` file fails here, as in
+        # DEC-0258); a stale row of the `twins-keep` file fails here, as in
         # every exception file.
         found = re.search(r'^twin-drift: (\d+) groups, \d+ records, (\d+) stale '
                           r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
             raise ValueError('twin-drift summary line not found')
         stale = int(found.group(2))
-        # Lines with no speaker id, per topic and English (TOOLING 261): the
+        # Lines with no speaker id, per topic and English (TOOL-0261): the
         # spoken-topic count is ratcheted, the Voice-topic count is recorded
         # for the Voice pass and has no ratchet row.
         loose = re.search(r'^twin-drift speakerless: (\d+) spoken groups, \d+ records; '
@@ -555,12 +562,15 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return counts, not any(counts.values())
     if name == 'digest':
         report = json.loads(stdout)
-        counts = {key: report[key] for key in ('missing', 'unknown')}
+        counts = {key: report[key] for key in ('missing', 'unknown', 'empty')}
         if not all(isinstance(value, int) for value in counts.values()):
             raise ValueError('invalid digest counts')
         return counts, not any(counts.values())
     if name == 'doc-paths':
         count = one_count(r'^doc-paths: (\d+) problems$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'cites':
+        count = one_count(r'^cites: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'player-sex':
         found = re.search(r'^player-sex: (\d+) problems, (\d+) pairs$',
@@ -576,7 +586,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # every spoken line needs a current verdict, so an edit that changes
         # a judged line fails until a sweep or a `none` ruling judges it
         # again; the scan's log names the lines and the commands. A ratchet
-        # let the count rise and hid a wrong row (STATUS A385).
+        # let the count rise and hid a wrong row (RUN-A385).
         text = stdout + '\n' + stderr
         count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$', text)
         unreviewed = one_count(r'^player-sex-scan: (\d+) unreviewed lines \(.*$', text)
@@ -599,7 +609,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('missing or ambiguous l10n summary')
         errors, warnings = (int(n) for n in found[0])
         # Warnings (a value equal to the English, a GameSetting mismatch) are
-        # often deliberate (TOOLING 146): recorded, not required.
+        # often deliberate (TOOL-0146): recorded, not required.
         return {'errors': errors, 'warnings': warnings}, errors == 0
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.

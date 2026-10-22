@@ -1,4 +1,4 @@
-"""One pass 6 run in two halves around the workflow (TOOLING 345).
+"""One pass 6 run in two halves around the workflow (TOOL-0345).
 
     python3 -m tools.runs.run_loop prepare mw-mq 29 42 --brief docs/briefs/x.md --what "dialogue lines"
     python3 -m tools.runs.run_loop prepare book 1 24 --brief docs/briefs/y.md --what "books"
@@ -34,7 +34,7 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   tmp/runs/<name>.unsplit.txt (the player-sex pass), empty when there are
   none, so a list an earlier finish wrote never outlives its notes
 - the DialogueInfo lines the verified files edit, with each one's
-  player-sex verdict from the verifier (STATUS A390), written to
+  player-sex verdict from the verifier (RUN-A390), written to
   tmp/runs/<name>.player-sex.json; `player_sex_review run --dry-run` then
   says which rows apply would write and which edited lines lack a verdict
 - one summary line: the dry-runs that passed and failed, the unknown
@@ -165,7 +165,7 @@ def chunk_of_verified(path: str, root: Path) -> str:
 
 # The path in a verify result's `verified` field. A verifier may wrap it in
 # quotes or backticks or write a sentence before or after it (run ps-p6,
-# STATUS A367), so the path is the first token ending in ".verified.json".
+# RUN-A367), so the path is the first token ending in ".verified.json".
 VERIFIED_PATH = re.compile(r"[^\s`'\"]+\.verified\.json")
 
 
@@ -276,7 +276,7 @@ def spell_report(chunks: Sequence[Chunk], root: Path, name: str, layer: str,
     """Unknown words in the proposed text, as spell-allow candidates.
 
     Raises SpellBatchError when spell-batch exits with neither 0 nor 1 or
-    prints no JSON report (Regression, STATUS A358: a batch with Choice
+    prints no JSON report (Regression, RUN-A358: a batch with Choice
     script items made it refuse the batch, and `finish` printed one line and
     went on)."""
     folder = root / 'tmp/runs' / f'{name}.spell'
@@ -385,7 +385,11 @@ def review_cmd(listed: str, name: str, layer: str, dry: bool) -> list[str]:
 
 def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
               unsplit: int = 0) -> str:
-    """A STATUS.md run-log row; the scope cell is a start, not the record."""
+    """A STATUS.md run-log row; the scope cell is a start, not the record.
+    A label that is a bare run id is written as its `RUN-` token
+    (plan/261022-1259/D3)."""
+    if re.fullmatch(r'A\d+', label):
+        label = f'RUN-{label}'
     run: JsonObject = workflow.get('run', {})
     units: list[str] = run.get('units', [])
     results = [c.result for c in chunks if c.result]
@@ -592,7 +596,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
 
 def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
          root: Path = ROOT) -> int:
-    # No abbreviations: `--journal` is a prefix of `--journals-root` (STATUS A389).
+    # No abbreviations: `--journal` is a prefix of `--journals-root` (RUN-A389).
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='cmd', required=True)
@@ -605,7 +609,7 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--brief', required=True)
     p.add_argument('--what', required=True)
     p.add_argument('--writer', default='opus', choices=('opus', 'sonnet'),
-                   help='opus for every prose-pass batch (DECISIONS 51)')
+                   help='opus for every prose-pass batch (DEC-0051)')
     p.add_argument('--layer', help='the layer the run edits (default: the root layer)')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, row; apply and check',
                        allow_abbrev=False)

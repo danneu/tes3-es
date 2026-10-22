@@ -84,7 +84,7 @@ protocol or legal documents, and -- tolerated, not required -- in an absolute
 use naming one holder ("el Rey" in an official text). Vocatives are lowercase:
 "Sí, capitán." RAE also lowercases "san/santa" before a saint's name, keeping
 the capital only in toponyms and building names ("Cantón de San Delyn");
-DECISIONS 30 already decided the project keeps "San/Santa" capitalized
+DEC-0030 already decided the project keeps "San/Santa" capitalized
 everywhere, and this brief does not reopen it.
 
 Bethesda's Spanish localizations (from memory -- treat as indicative, I have
@@ -114,7 +114,7 @@ sentence case leaves capitalized for free. No Npc name has to change.
   ("ordenanza" = an orderly, a by-law) never occur in this corpus, and every
   hit is disambiguated by the masculine article on a feminine-looking noun
   ("los Ordenanzas"); the risk is theoretical. **Recommend lowercase**, which
-  only carries out the "Ordenanza" AMBIGUOUS row DECISIONS 30 already
+  only carries out the "Ordenanza" AMBIGUOUS row DEC-0030 already
   resolved to lowercase "following the ranks".
 - **Adalid** (739 hits, 426 records). A unique office (Hortator), never a
   surname; but so are "el papa" and "el emperador", and the English writes
@@ -135,13 +135,13 @@ sentence case leaves capitalized for free. No Npc name has to change.
   "Mujer(es) Sabia(s)" as a phrase** and lowercasing bare Sabia/Sabio
   elsewhere ("el sabio Erur-Dan").
 - **Lord / Lady** (875 hits, 468 records). English loans the project keeps:
-  DECISIONS 22 fixes "Señor Daedra" / "Príncipe Daedra", glossary line 138
+  DEC-0022 fixes "Señor Daedra" / "Príncipe Daedra", glossary line 138
   keeps "Lord" in Telvanni usage ("Lord Mago"). An English word in Spanish
   prose has no Spanish lowercase form. **Recommend keep**, before a name
   ("Lord Vanech") and in "Malla del Lord"; likewise the kept English
   "Armiger", with **"Boyante(s) Armiger" protected as a phrase** (Boyante
   precedes Armiger in 99 of its 101 hits).
-- **San / Santa** -- settled by DECISIONS 30, keeps the capital. Untouched.
+- **San / Santa** -- settled by DEC-0030, keeps the capital. Untouched.
 - **Deity and Tribunal titles** -- "la Señora de la Misericordia", "la Madre,
   el Lord y el Mago" (BookSkill_Block1) are god names, not ranks: **protect
   them as phrases**, not as bare words.
@@ -172,7 +172,7 @@ Paste into GUIDELINES.md, under "Names", after the demonym bullet:
 > ("Gremio de Magos", "Guardia Real", "Boyante Armiger"), god names and
 > epithets ("Señora de la Misericordia", "Príncipe Daedra"), the office
 > phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado. San and
-> Santa keep their capital by DECISIONS 30. An Npc name that begins with its
+> Santa keep their capital by DEC-0030. An Npc name that begins with its
 > title keeps that capital as the first word of a label, so prose and label
 > diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
 > Dren" in what people say about him.
@@ -210,7 +210,7 @@ already there), plus Encarnado and Nerevarine as words. Any `%` token, and
 fields, 4345 DialogueInfo text/script_text fields, 25 Script records with
 quoted literals). About 1319 are the before-a-name shape, 3942 follow an
 article or preposition, ~1000 are appositions and vocatives; 246 first-word
-and 589 protected-phrase occurrences are excluded. A `demonyms.py` (retired, TOOLING 213)
+and 589 protected-phrase occurrences are excluded. A `demonyms.py` (retired, TOOL-0213)
 -shaped script on the same table does it all; no judgment past the
 first-word and phrase tests.
 
@@ -223,13 +223,13 @@ lowercase than capitalized for 14 of the commonest ranks, so "keep" means
 English settles the question. (3) Pass 4 already lowercased these words in
 every item name and `rank_names` entry, so keeping prose capitals gives
 "Botas del apóstol" in the inventory and "las Botas del Apóstol" in the line
-that hands them to you. (4) It contradicts the demonym rule (DECISIONS 30),
+that hands them to you. (4) It contradicts the demonym rule (DEC-0030),
 decided on the same ground: common nouns are lower case.
 
 **Topic ids that would need renaming** (through `tools/edit/rename_topic.py`,
 which also fixes the `AddTopic` literals in Script records; the engine
 matches topic ids case-insensitively, so nothing breaks either way -- this is
-cosmetic consistency with the prose, like the 126 demonym topics DECISIONS 30
+cosmetic consistency with the prose, like the 126 demonym topics DEC-0030
 left open): Adalid, Adalid Hlaalu, Adalid Redoran, Adalid Telvanni, Adalid y
 Nerevarine, deber del Adalid, elegir un Adalid, Capitán Carius, encontrar al
 Capitán, Ashkhan Kaushad, Cacique Abelmawia, Ordenanzas, Ordenanzas han

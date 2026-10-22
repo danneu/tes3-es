@@ -54,7 +54,7 @@ drift are the ones in the table. `layers/core/plugins/*/` has no Levelled* file,
 lists cannot drift.
 
 Origin: every non-dialogue row comes from the upstream import (58e569ca). No
-project commit introduced non-text drift outside dialogue. DECISIONS 200
+project commit introduced non-text drift outside dialogue. DEC-0200
 rebased only records that two or more masters define. `check_esm_reverts.py`
 never saw the records that one master alone defines. So most rows are
 Morrowind-only records the upstream changed.
@@ -76,7 +76,7 @@ What the upstream changes look like: two kinds.
   covers 21 items: 11 record fields, 10 scripts and the Morvayn Manor
   ownership.
   - Recommended: restore vanilla.
-    - DECISIONS 200 Rejected already ruled "faithfulness wins" for
+    - DEC-0200 Rejected already ruled "faithfulness wins" for
       `treboniusScript`'s duplicate `PCRaiseRank`.
     - 205 ruled that our record follows a master that blanks a field.
     - A translation that quietly carries part of a patch, without that
@@ -153,7 +153,7 @@ that produce them are `detail.py`, `origin.py`, `gmst.py`,
 
 ### 1.4 Scripts (logic with strings and comments masked): all DOUBT, owner call F1
 
-Bytecode is ignored, because OpenMW compiles the source (DECISIONS 200(4)).
+Bytecode is ignored, because OpenMW compiles the source (DEC-0200(4)).
 All of these come from upstream. Diffs are in `scripts-only.txt`.
 
 | Script | Change | Reading |
@@ -263,10 +263,10 @@ The method:
 | Added info with no English counterpart | 1 | 1 | 0 | 0 |
 
 KEEP:
-- 74 `speaker_sex` splits and their 74 Female copies (DECISIONS 274-282).
-- 29 script rows whose only difference is a translated string (ShowMap cells, Choice labels, `addtopic`; DECISIONS 200(1)).
+- 74 `speaker_sex` splits and their 74 Female copies (DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, DEC-0279, DEC-0280, TOOL-0281, DEC-0282).
+- 29 script rows whose only difference is a translated string (ShowMap cells, Choice labels, `addtopic`; DEC-0200(1)).
 - 10 journal flags (202, 208(4)).
-- The 'peregrinaje' filter (TOOLING 167).
+- The 'peregrinaje' filter (TOOL-0167).
 - 'Tumbas de Skaalara' (185(3)).
 
 No plugin deletes a DialogueInfo. Every English topic that a DELETED Dialogue erases (1662) has a live Spanish partner with every info.
@@ -275,7 +275,7 @@ No plugin deletes a DialogueInfo. Every English topic that a DELETED Dialogue er
 
 - **A1_6, index 70 (project slip).**
   - Upstream moved Addhiranirr's "smugglers" entry 5594065291889243 to index 70.
-  - ef8302ee (DECISIONS 178) put it back at 45, and 63931fef (208) dropped the twin.
+  - ef8302ee (DEC-0178) put it back at 45, and 63931fef (208) dropped the twin.
   - But 'culto de la Sexta Casa' 19596203352217613160 and 305462521182802563 still run `Journal, "A1_6_AddhiranirrInformant", 70` (checked in the snapshot).
   - OpenMW throws "unknown journal index" (`apps/openmw/mwdialogue/journalentry.cpp#idFromIndex`), so the entry is never written. Seven filters test `< 70`.
   - Restore 45 and the master's filters.
@@ -284,7 +284,7 @@ No plugin deletes a DialogueInfo. Every English topic that a DELETED Dialogue er
   - Any NPC the player talks to while undetected ends the talk with -5 disposition.
 - **Orc female race hellos (8 infos)** are shifted one PCRace value: an Argonian hears "¿Un bosmer?".
 - **Thieves Guild bounty deal** 28131227231632925176 lost its PCHasGoldDiscount check, so a player who cannot pay is cleared anyway. The greeting-side gates (DOUBT) go with it.
-- **Expansion reverts DECISIONS 200 missed**, because the check skips Dialogue:
+- **Expansion reverts DEC-0200 missed**, because the check skips Dialogue:
   - 'cazavampiros' ×5 lost `AddTopic "future rewards"`.
   - 'futuros incentivos' sets VA_VampHunter 100 again, which ends the quest early.
   - HH_WinCamonna 110.
@@ -393,7 +393,7 @@ deletes a reference that is not vanilla.
   script that addresses `hecerinde`, `nine_toes` or `Golena Sadri_a` from
   outside their cell can reach the ghost copy instead of the clone's.
 
-**The repair (DECISIONS 203(1)'s method).** No script for 203 survives in
+**The repair (DEC-0203(1)'s method).** No script for 203 survives in
 `scripts/` or `scratch/archive/` (d2076588 changed only data). The rule is:
 - For each missing RefNum, append to the stub's `references` the vanilla
   reference object as it is.
@@ -431,7 +431,7 @@ data only: no text changes. So no glossary, link or voice gate is affected.
 ### 4.1 `tools/checks/check_esm_reverts.py` becomes a drift check
 
 Keep the name and the `just esm-reverts` recipe, so the receipt line and
-TOOLING 212 still hold. The JSON gains keys:
+TOOL-0212 still hold. The JSON gains keys:
 `{"reverts": N, "drift": M, "stale": K}`.
 
 1. **Every record that any master defines is compared.**
@@ -482,14 +482,12 @@ TOOLING 212 still hold. The JSON gains keys:
    - Pair through `topics.tsv` and `cell_parity.refit_keys`.
    - Structural excuses, not keep rows:
      - an info pair split by speaker sex (the original takes Male, the
-       Female copy follows it, the other fields are equal; DECISIONS
-       274-282);
+       Female copy follows it, the other fields are equal; DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, DEC-0279, DEC-0280, TOOL-0281, DEC-0282);
      - a PcSex split;
      - a journal flag under 202;
      - a literal that is a cell name or a topic id mapped through the
        rename tables.
-   - `--staged` then fires on `NN_Dialogue/` paths too (amends TOOLING
-     212).
+   - `--staged` then fires on `NN_Dialogue/` paths too (amends TOOL-0212).
 7. **Excuses.** A new `esm-drift-keep.tsv` read through `tools/tree/keeps.py`:
    - header `# type<TAB>id<TAB>field<TAB>note`;
    - `*` allowed in `field`;

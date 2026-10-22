@@ -20,12 +20,12 @@
 #   example   one record that uses it
 #   note      set when the row needs a human decision
 #
-# category "demonym" is DECIDED (DECISIONS 30, 2026-09-04): demonyms and race
+# category "demonym" is DECIDED (DEC-0030, 2026-09-04): demonyms and race
 # adjectives are lower case in names and in prose, as standard Spanish writes
 # them ("espada dwemer", "casco nordico", "los daneses"). The rows are kept so
 # the list of words is one list: sentence_case.py --demonyms lowercases them in
 # names; scripts/demonyms.py read the same rows for the prose pass before it
-# was retired (TOOLING 213). A
+# was retired (TOOL-0213). A
 # demonym that is part of a protected phrase below ("Legion Imperial", "Ciudad
 # Imperial") keeps its capital through that phrase, not through its own row.
 #
@@ -92,7 +92,7 @@ Antonius	person	2	npc,prose 12U/0l	Container:de_p_closet_02_nuncius  Armario de 
 Arano	person	2	npc,cell,prose 3U/0l	MiscItem:Key_Arano_chest  Llave del cofre de Arano	
 Aren	person	2	npc,cell,prose 20U/0l	Container:de_r_chest_01_aleri  Cofre de Aleri Aren	
 Arenim	person	2	npc,cell,prose 11U/0l	MiscItem:key_Arenim  Llave del sepulcro de Arenim	
-Armiger	person	2	npc,cell,prose 94U/0l	Spell:shield of the armiger  El Escudo del Armiger	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Buoyant Armiger order title, unclear if proper in Spanish
+Armiger	person	2	npc,cell,prose 94U/0l	Spell:shield of the armiger  El Escudo del Armiger	DECIDED 2026-09-04 (DEC-0030), keeps its capital: Buoyant Armiger order title, unclear if proper in Spanish
 Barilzar	person	2	prose 15U/0l	Clothing:mazed_band  Cinta Laberíntica de Barilzar	
 Bivale	person	2	npc,cell,prose 41U/0l	MiscItem:key_bivaleteneran_01  Llave de Bivale Teneran	
 Brallion	person	2	npc,prose 19U/0l	MiscItem:key_brallion  Llave de Brallion	
@@ -164,7 +164,7 @@ Variner	person	2	prose 27U/0l	Creature:ancestor_ghost_Variner  Fantasma de Varin
 Varyon	person	2	npc,cell,prose 32U/0l	MiscItem:key_chest_drinarvaryon_01  Llave de Drinar Varyon	
 Velos	person	2	prose 7U/0l	Creature:ash_ghoul_fgr  Dagoth Velos	added after the sentence_case.py dry run; the inventory missed it
 Venim	person	2	npc,cell,prose 95U/0l	MiscItem:key_Venim  Llave grabada "Venim"	
-Wyrd	person	2	npc,prose 5U/0l	Creature:glenmoril_raven  Ettiene de Glenmoril Wyrd	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Wyrd Tree / Wyrd sisters; loanword used as both name and modifier
+Wyrd	person	2	npc,prose 5U/0l	Creature:glenmoril_raven  Ettiene de Glenmoril Wyrd	DECIDED 2026-09-04 (DEC-0030), keeps its capital: Wyrd Tree / Wyrd sisters; loanword used as both name and modifier
 Ahnassi	person	1	npc,cell,prose 172U/0l	MiscItem:key_ahnassi  Llave de Ahnassi	
 Ahnia	person	1	npc,prose 9U/0l	Book:bk_ahnia  Nota para Ahnia	
 Airan-Ahhe	person	1	prose 8U/0l	Weapon:Airan_Ahhe's_Spirit_Spear_uniq  Lanza Espiritual de Airan-Ahhe	
@@ -487,7 +487,7 @@ Yagrum	person	1	prose 10U/0l	MiscItem:key_yagram  Llave de Yagrum
 Zainab	person	1	npc,cell,prose 228U/0l	Clothing:thong  Azote Zainab	
 Zainsubani	person	1	npc,prose 60U/0l	Book:bk_a1_11_zainsubaninotes  Notas de Zainsubani	
 Zoaraym	person	1	prose 0U/0l	Book:bookskill_hand to hand5  El Cuento del Maestro Zoaraym	
-San	place	23	cell,prose 261U/0l	Spell:ordeal of st. olms  Viacrucis de San Olms	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: `san` is lowercase before a saint's name but capitalized in place names (`Cantón de San Delyn`)
+San	place	23	cell,prose 261U/0l	Spell:ordeal of st. olms  Viacrucis de San Olms	DECIDED 2026-09-04 (DEC-0030), keeps its capital: `san` is lowercase before a saint's name but capitalized in place names (`Cantón de San Delyn`)
 Dagoth	place	19	cell,prose 775U/0l	Spell:dagoth's bosom  Pecho de Dagoth	
 Ur	place	9	cell,prose 509U/0l	Spell:dagoth_ur_shield_01  Fuego de Dagoth Ur	
 Tel	place	8	cell,prose 417U/0l	MiscItem:key_nelothtelnaga  Llave de Tel Naga	
@@ -497,10 +497,10 @@ Delyn	place	5	cell,prose 83U/0l	Spell:shield of st. delyn  Escudo de San Delyn
 Gan	place	5	cell,prose 207U/0l	Spell:shrine_maargan_npc_sp  Bendiciones de Maar Gan	
 Gnisis	place	4	cell,prose 206U/0l	Spell:shrine_gnisis_sp  Bendición Santuario de Gnisis	
 Hlormaren	place	4	cell,prose 4U/0l	MiscItem:index_hlor  Índice Propylon de Hlormaren	
-Ministerio	place	4	cell,prose 45U/0l	MiscItem:key_ministry_cells  Llave Celda Ministerio d Verdad	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: `Ministerio de la Verdad` (proper) vs generic ministry
+Ministerio	place	4	cell,prose 45U/0l	MiscItem:key_ministry_cells  Llave Celda Ministerio d Verdad	DECIDED 2026-09-04 (DEC-0030), keeps its capital: `Ministerio de la Verdad` (proper) vs generic ministry
 Naga	place	4	cell,prose 50U/0l	MiscItem:key_nelothtelnaga  Llave de Tel Naga	added after the sentence_case.py dry run; the inventory missed it
 Aesliip	place	3	cell,prose 14U/0l	Creature:draugr_aesliip  Draugr Lord Aesliip	
-Consejo	place	3	cell,prose 283U/237l	Activator:furn_banner_councilclub  Club del Consejo	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: the Grand Council vs generic council
+Consejo	place	3	cell,prose 283U/237l	Activator:furn_banner_councilclub  Club del Consejo	DECIDED 2026-09-04 (DEC-0030), keeps its capital: the Grand Council vs generic council
 Gedna	place	3	cell,prose 18U/0l	Spell:relvel_damage  Daño de Gedna	
 Gimothran	place	3	cell,prose 0U/0l	MiscItem:Key_Gimothran_chest  Llave del cofre de Gimothran	
 Kagrenac	place	3	cell,prose 83U/0l	Book:bk_kagrenac'sjournal_excl  Diario de Kagrenac	
@@ -510,7 +510,7 @@ Mok	place	3	cell,prose 104U/0l	Activator:Act_banner_Gnaar_Mok  Gnaar Mok	added a
 Oad	place	3	cell,prose 95U/0l	Activator:Act_banner_Hla_Oad  Hla Oad	added after the sentence_case.py dry run; the inventory missed it
 Pelagiad	place	3	cell,prose 189U/0l	MiscItem:key_standard_01_pel_fort_prison  Llave Prisión Fuerte Pelagiad	
 Vos	place	3	cell,prose 165U/0l	MiscItem:key_telvosjailslaves_01  Llave Cárcel Esclavos Tel Vos	
-Abadía	place	2	cell,prose 2U/0l	Activator:furn_banner_temple_Delyn  La Abadía de San Delyn el Sabio	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: named abbey vs common noun
+Abadía	place	2	cell,prose 2U/0l	Activator:furn_banner_temple_Delyn  La Abadía de San Delyn el Sabio	DECIDED 2026-09-04 (DEC-0030), keeps its capital: named abbey vs common noun
 Abebaal	place	2	cell,prose 5U/0l	MiscItem:key_abebaalslaves_01  Llave del Esclavo de Abebaal	
 Addamasartus	place	2	cell,prose 2U/0l	MiscItem:key_addamasartusslaves_01  Llave d Esclavo de Addamasartus	
 Andasreth	place	2	cell,prose 13U/0l	MiscItem:index_andra  Índice Propylon de Andasreth	
@@ -599,7 +599,7 @@ Yakanalit	place	1	cell,prose 0U/0l	MiscItem:key_yakanalitslaves_01  Llave del Es
 Zainsipilu	place	1	cell,prose 2U/0l	MiscItem:key_zainsipiluslaves_01  Llave del Esclavo de Zainsipilu	
 Zebabi	place	1	cell,prose 0U/0l	MiscItem:key_zebabislaves_01  Llave del Esclavo de Zebabi	
 Vivec	deity	54	cell,prose 912U/0l	Spell:HealingTouch_SP_uniq  Toque de Vivec	
-Almsivi	deity	9	prose 48U/0l	Spell:Almsivi Restoration  Restauración de Almsivi	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: deity triad acronym, used adjectivally in `Intervención Almsivi`
+Almsivi	deity	9	prose 48U/0l	Spell:Almsivi Restoration  Restauración de Almsivi	DECIDED 2026-09-04 (DEC-0030), keeps its capital: deity triad acronym, used adjectivally in `Intervención Almsivi`
 Azura	deity	9	cell,region,prose 183U/0l	Region:Azura's Coast Region  Región de la Costa de Azura	
 Boethiah	deity	9	prose 30U/0l	Weapon:boethiah's walking stick  Cayado de Boethiah	
 Zenithar	deity	9	prose 58U/0l	Spell:Zenithar_blessing  Bendición de Zenithar	
@@ -625,22 +625,22 @@ Talos	deity	2	faction,prose 36U/0l	Faction:Talos Cult  Culto de Talos
 Clavicus	deity	1	prose 11U/0l	Armor:daedric_helm_clavicusvile  Máscara de Clavicus Vile	
 Vaermina	deity	1	prose 2U/0l	Book:sc_vaerminaspromise  Pergamino: Promesa de Vaermina	
 Vile	deity	1	prose 11U/0l	Armor:daedric_helm_clavicusvile  Máscara de Clavicus Vile	
-Ysmir	deity	1	prose 4U/0l	Spell:ysmir's cough  Tos de Ysmir	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: epithet/deity name used as a title
+Ysmir	deity	1	prose 4U/0l	Spell:ysmir's cough  Tos de Ysmir	DECIDED 2026-09-04 (DEC-0030), keeps its capital: epithet/deity name used as a title
 Telvanni	faction	19	npc,cell,faction,prose 1166U/0l	Faction:Telvanni  Gran Casa Telvanni	
-Casa	faction	18	cell,faction,prose 1940U/380l	MiscItem:key_maryn  Llave de la Casa de Maren	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Great House (`Casa Dagoth`) vs `casa` the building
+Casa	faction	18	cell,faction,prose 1940U/380l	MiscItem:key_maryn  Llave de la Casa de Maren	DECIDED 2026-09-04 (DEC-0030), keeps its capital: Great House (`Casa Dagoth`) vs `casa` the building
 Redoran	faction	16	npc,cell,faction,prose 1004U/0l	Faction:Redoran  Gran Casa Redoran	
 Hlaalu	faction	14	npc,cell,faction,prose 981U/0l	Faction:Hlaalu  Gran Casa Hlaalu	
-Imperio	faction	11	cell,faction,prose 562U/1l	Faction:East Empire Company  Compañía del Imperio del Este	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: the Empire as a polity vs generic `imperio`
-Gremio	faction	6	cell,faction,prose 1016U/171l	Class:Guild Guide  Guía del Gremio	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: named Guilds (`Gremio de Magos`) vs generic guild
+Imperio	faction	11	cell,faction,prose 562U/1l	Faction:East Empire Company  Compañía del Imperio del Este	DECIDED 2026-09-04 (DEC-0030), keeps its capital: the Empire as a polity vs generic `imperio`
+Gremio	faction	6	cell,faction,prose 1016U/171l	Class:Guild Guide  Guía del Gremio	DECIDED 2026-09-04 (DEC-0030), keeps its capital: named Guilds (`Gremio de Magos`) vs generic guild
 Quarra	faction	4	npc,faction,prose 79U/0l	Faction:Clan Quarra  Clan Quarra	
-Templo	faction	4	cell,faction,prose 1146U/58l	MiscItem:key_temple_01  Llave del Templo	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: the Tribunal Temple (institution) vs a generic temple building
+Templo	faction	4	cell,faction,prose 1146U/58l	MiscItem:key_temple_01  Llave del Templo	DECIDED 2026-09-04 (DEC-0030), keeps its capital: the Tribunal Temple (institution) vs a generic temple building
 Aundae	faction	3	npc,faction,prose 51U/0l	Faction:Clan Aundae  Clan Aundae	
-Legión	faction	3	cell,faction,prose 267U/38l	Activator:active_sign_buckmoth_01  Fuerte de la Legión Buckmoth	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: organization (Legión Imperial) vs common noun `legion`
-Tong	faction	3	cell,faction,prose 555U/0l	Faction:Camonna Tong  Camonna Tong	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: part of the `Morag Tong` organization name
+Legión	faction	3	cell,faction,prose 267U/38l	Activator:active_sign_buckmoth_01  Fuerte de la Legión Buckmoth	DECIDED 2026-09-04 (DEC-0030), keeps its capital: organization (Legión Imperial) vs common noun `legion`
+Tong	faction	3	cell,faction,prose 555U/0l	Faction:Camonna Tong  Camonna Tong	DECIDED 2026-09-04 (DEC-0030), keeps its capital: part of the `Morag Tong` organization name
 Berne	faction	2	npc,faction,prose 61U/0l	Faction:Clan Berne  Clan Berne	
-Censo	faction	2	cell,faction,prose 45U/0l	Faction:Census and Excise  Oficina del Censo e Impuestos	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Census and Excise office (institution) vs common noun
-Morag	faction	1	cell,faction,prose 285U/0l	Armor:morag_tong_helm  Casco de Morag Tong	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: part of the `Morag Tong` organization name
-Nerevarine	faction	1	faction,prose 819U/0l	Book:bk_a1_4_sharnsnotes  Notas del Culto Nerevarine	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: prophesied title; may be a role (lowercase) or a name
+Censo	faction	2	cell,faction,prose 45U/0l	Faction:Census and Excise  Oficina del Censo e Impuestos	DECIDED 2026-09-04 (DEC-0030), keeps its capital: Census and Excise office (institution) vs common noun
+Morag	faction	1	cell,faction,prose 285U/0l	Armor:morag_tong_helm  Casco de Morag Tong	DECIDED 2026-09-04 (DEC-0030), keeps its capital: part of the `Morag Tong` organization name
+Nerevarine	faction	1	faction,prose 819U/0l	Book:bk_a1_4_sharnsnotes  Notas del Culto Nerevarine	DECIDED 2026-09-04 (DEC-0030), keeps its capital: prophesied title; may be a role (lowercase) or a name
 Talara	artifact	6	prose 0U/0l	Book:BookSkill_Acrobatics5  Misterio de Talara, Parte 1	
 Odros	artifact	4	prose 1U/0l	Spell:hand of odros  Mano de Odros	
 Tureynul	artifact	4	prose 1U/0l	Spell:hand of tureynul  Mano de Tureynul	
@@ -676,7 +676,7 @@ Graff	artifact	1	prose 0U/0l	Armor:imperial_helm_frald_uniq  Casco de Graff el B
 Igniis	artifact	1	prose 0U/0l	Clothing:amulet of igniis  Amuleto de Igniis	
 Inas	artifact	1	prose 0U/0l	Book:sc_inaschastening  Pergamino: Reprimenda de Inas	
 Kemel-Ze	artifact	1	prose 0U/0l	Book:bk_tamrielicreligions  Las Ruinas de Kemel-Ze	
-Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn, dios de los mortales	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: world name, always proper, but appears adjectivally
+Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn, dios de los mortales	DECIDED 2026-09-04 (DEC-0030), keeps its capital: world name, always proper, but appears adjectivally
 Pai	artifact	1	prose 0U/0l	Clothing:ring of the five fingers of pai  Anillo d los Cinco Dedos de Pai	
 Pelagius	artifact	1	prose 0U/0l	Book:bk_madnessofpelagius  La Demencia de Pelagius	
 Radrene	artifact	1	prose 0U/0l	Book:sc_radrenesspellbreaker  Per.Tritura-Hechizos de Radrene	
@@ -685,22 +685,22 @@ Sertises	artifact	1	prose 0U/0l	Book:sc_sertisesporphyry  Pergamino: Pórfido de
 Ulm	artifact	1	prose 0U/0l	Book:sc_ulmjuicedasfeather  Per. de Emplumar de Ulm Juiceda	
 Usheeja	artifact	1	prose 0U/0l	Clothing:amulet_usheeja  Amuleto de Usheeja	
 Zarek	artifact	1	prose 0U/0l	Book:BookSkill_Athletics1  La Liberación de Zarek	
-I	numeral	9	prose 0U/0l	Book:BookSkill_Enchant1  Feyfolken I	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-II	numeral	9	prose 7U/0l	Book:BookSkill_Conjuration1  Feyfolken II	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-III	numeral	6	prose 0U/0l	Book:BookSkill_Conjuration2  Feyfolken III	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-IV	numeral	3	prose 0U/0l	Book:bk_poisonsong4  Canción Venenosa IV	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-V	numeral	3	prose 1U/0l	Book:bk_RealBarenziah5  La Auténtica Barenziah: v. V	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-VI	numeral	2	prose 0U/0l	Book:bk_poisonsong6  Canción Venenosa VI	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-VII	numeral	2	prose 11U/0l	Book:bk_poisonsong7  Canción Venenosa VII	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
-VIII	numeral	1	prose 0U/0l	Book:BookSkill_Enchant2  La Reina Loba, Libro VIII	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+I	numeral	9	prose 0U/0l	Book:BookSkill_Enchant1  Feyfolken I	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+II	numeral	9	prose 7U/0l	Book:BookSkill_Conjuration1  Feyfolken II	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+III	numeral	6	prose 0U/0l	Book:BookSkill_Conjuration2  Feyfolken III	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+IV	numeral	3	prose 0U/0l	Book:bk_poisonsong4  Canción Venenosa IV	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+V	numeral	3	prose 1U/0l	Book:bk_RealBarenziah5  La Auténtica Barenziah: v. V	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+VI	numeral	2	prose 0U/0l	Book:bk_poisonsong6  Canción Venenosa VI	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+VII	numeral	2	prose 11U/0l	Book:bk_poisonsong7  Canción Venenosa VII	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
+VIII	numeral	1	prose 0U/0l	Book:BookSkill_Enchant2  La Reina Loba, Libro VIII	DECIDED 2026-09-04 (DEC-0030), keeps its capital: flagged in the 20260903 inventory
 Indoril	other	11	prose 39U/0l	Armor:indoril boots  Botas Indoril	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Beram	other	5	prose 0U/0l	Book:bk_BeramJournal1  Diario de Beram: Entrada 1	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Gah-Julan	other	5	prose 0U/0l	Armor:bonemold_gah-julan_cuirass  Coraza de Hueso Gah-Julan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Stalhrim	other	5	prose 48U/1l	Weapon:BM ice dagger  Daga de Stalhrim	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: material name of Nord origin; material or proper substance
+Stalhrim	other	5	prose 48U/1l	Weapon:BM ice dagger  Daga de Stalhrim	DECIDED 2026-09-04 (DEC-0030), keeps its capital: material name of Nord origin; material or proper substance
 Armun-An	other	4	prose 0U/0l	Armor:bonemold_armun-an_cuirass  Coraza de Hueso de Armun-An	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Koniinge	other	4	prose 0U/0l	Book:BookSkill_Mysticism5  Charwich y Koniinge, Volumen 3	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Roris	other	4	prose 22U/0l	Spell:roris' bloom  Germinación de Roris	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Santa	other	4	prose 34U/11l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: saint title vs adjective || Spanish writes 'santa Rilms' lowercase before a name but 'Santa Delyn' in a place name
+Santa	other	4	prose 34U/11l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	DECIDED 2026-09-04 (DEC-0030), keeps its capital: saint title vs adjective || Spanish writes 'santa Rilms' lowercase before a name but 'Santa Delyn' in a place name
 Brinne	other	3	prose 0U/0l	MiscItem:devote_Brinne_Dust_00  Cenizas de Lord Brinne	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Caenlorn	other	3	prose 6U/0l	Creature:BM_wolf_caenlorn1  Lobo Caenlorn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Felms	other	3	prose 26U/0l	Spell:felms' glory  Gloria de Felms	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -708,7 +708,7 @@ Meris	other	3	prose 10U/0l	Spell:meris' warding  Protección de Meris	no record 
 Merisan	other	3	prose 0U/0l	Weapon:merisan club  Garrote de Merisan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Morrowind	other	3	prose 605U/1l	Book:bk_OnMorrowind  En Morrowind	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Vvardenfell	other	3	prose 637U/0l	Book:bk_guide_to_vvardenfell  Guía de Vvardenfell	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Anuad	other	2	prose 8U/0l	Book:bk_AnnotatedAnuad  El Comentado Anuad	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: title of a work (`Anuad Pictórico`) vs in-world common noun
+Anuad	other	2	prose 8U/0l	Book:bk_AnnotatedAnuad  El Comentado Anuad	DECIDED 2026-09-04 (DEC-0030), keeps its capital: title of a work (`Anuad Pictórico`) vs in-world common noun
 Asmelech	other	2	prose 0U/0l	MiscItem:key_Ashmelech  Llave de Asmelech 	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Bryant	other	2	prose 0U/0l	MiscItem:devote_Nan_Dust_00  Cenizas de D. Bryant	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Droth	other	2	prose 23U/0l	Weapon:silver dagger_droth_unique  Daga Droth	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -719,14 +719,14 @@ Linus	other	2	prose 23U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de L
 Lyngas	other	2	prose 0U/0l	MiscItem:devote_Lyngas_Dust_00  Cenizas de G. Lyngas	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Maran	other	2	prose 4U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de Linus Iulus	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || adjective derived from Mara; behaves like a demonym
 Mezalf	other	2	prose 14U/0l	Creature:Dahrk Mezalf  Dahrk Mezalf	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Molagmer	other	2	prose 90U/0l	Clothing:common_glove_l_balmolagmer  Guante Izq. de Bal Molagmer	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Dunmer word used as a modifier || part of the order name 'Bal Molagmer'; keep while Bal is kept
+Molagmer	other	2	prose 90U/0l	Clothing:common_glove_l_balmolagmer  Guante Izq. de Bal Molagmer	DECIDED 2026-09-04 (DEC-0030), keeps its capital: Dunmer word used as a modifier || part of the order name 'Bal Molagmer'; keep while Bal is kept
 Nirthfly	other	2	prose 0U/0l	Container:flora_plant_02  Tallos de Nirthfly	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Rilms	other	2	prose 27U/0l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Timsa-Viene	other	2	prose 0U/0l	Container:flora_plant_03  Flores Timsa-Viene	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Utchoo	other	2	prose 0U/0l	Container:contain_corpse_Peke  Cadáver de Peke Utchoo	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Xyr	other	2	prose 7U/0l	Book:bookskill_destruction1  El Horror del Castillo Xyr	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Ícaro	other	2	prose 0U/0l	Spell:icarian_flight  Vuelo de Ícaro	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: mythological name used as a product name (`Suerte de Ícaro`) || mythological name used as a product name ('Vuelo de Ícaro') -- keep
-Aegis	other	1	prose 0U/0l	Weapon:steel jinkblade of the aegis  Cuchilla Evasiva Acero de Aegis	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: loanword used as an artifact name || loanword used as an artifact name; keep only if the artifact reading is intended
+Ícaro	other	2	prose 0U/0l	Spell:icarian_flight  Vuelo de Ícaro	DECIDED 2026-09-04 (DEC-0030), keeps its capital: mythological name used as a product name (`Suerte de Ícaro`) || mythological name used as a product name ('Vuelo de Ícaro') -- keep
+Aegis	other	1	prose 0U/0l	Weapon:steel jinkblade of the aegis  Cuchilla Evasiva Acero de Aegis	DECIDED 2026-09-04 (DEC-0030), keeps its capital: loanword used as an artifact name || loanword used as an artifact name; keep only if the artifact reading is intended
 Ahnissi	other	1	prose 0U/0l	Book:bk_wordsclanmother  Palabras Madre Clan Ahnissi	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Akavir	other	1	prose 5U/0l	Book:bk_MysteriousAkavir  El Misterioso Akavir	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Ald'ruhn	other	1	prose 426U/0l	Book:bk_guide_to_ald_ruhn  Guía de Ald'ruhn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -768,42 +768,42 @@ Sentinel	other	1	prose 0U/0l	Book:bookskill_blunt weapon3  Cae la Noche En Senti
 Sethans	other	1	prose 0U/0l	Activator:furn_banner_tavern_a4_01  Tienda de Sethans	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Sheorgorath	other	1	prose 0U/0l	Activator:talker_dae_sheogorath  Estatua Parlante de Sheorgorath	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Varner	other	1	prose 0U/0l	Container:contain_dead_mehrunes00  Cadáver de Varner Hleras	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Dwemer	demonym	114	cell,prose 537U/6l	Spell:summon_centurion_unique  Animunculi Dwemer	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Imperial	demonym	73	npc,cell,faction,race,prose 1532U/4l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Daédrica	demonym	28	prose 62U/28l	Spell:daedric agility  Agilidad Daédrica	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Nórdica	demonym	28	npc,prose 11U/1l	Weapon:BM nordic silver axe  Hacha Nórdica de Plata	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Daédrico	demonym	18	prose 42U/1l	Spell:daedric bite  Mordisco Daédrico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Enana	demonym	16	prose 6U/3l	Weapon:dwarven battle axe  Hacha de Guerra Enana	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Nórdico	demonym	14	cell,race,prose 174U/5l	Weapon:BM Nordic Pick  Pico Ancestral Nórdico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Dunmer	demonym	10	prose 874U/1l	Activator:furn_banner_tavern_01  Taberna Dunmer	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Orco	demonym	8	race,prose 118U/33l	Spell:orc's strength  Fuerza de Orco	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Daedra	demonym	7	prose 331U/45l	Ingredient:ingred_cursed_daedras_heart_01  Corazón de Daedra	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Enano	demonym	7	prose 17U/15l	MiscItem:misc_dwarfbone_unique  Hueso Enano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Imperiales	demonym	7	cell,faction,prose 282U/5l	Faction:Imperial Knights  Caballeros Imperiales	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Riekling	demonym	5	prose 15U/0l	Weapon:BM riekling lance  Lanza Riekling	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Orca	demonym	4	prose 8U/0l	Weapon:orcish bolt  Saeta Orca	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Ascadian	demonym	3	region,prose 98U/0l	Region:Ascadian Isles Region  Región de las Islas Ascadian	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Coloviano	demonym	3	prose 4U/0l	Armor:fur_colovian_helm_red  Casco de Piel Rojo Coloviano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Daédricas	demonym	3	prose 54U/3l	Armor:daedric_boots  Botas Daédricas	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Dremora	demonym	2	prose 7U/11l	Spell:summon dremora  Invocar Dremora	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Nórdicas	demonym	2	prose 0U/0l	Armor:BM_NordicMail_Boots  Botas Nórdicas de Malla	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Orcas	demonym	2	prose 0U/0l	Armor:orcish_boots  Botas Orcas	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Orcos	demonym	2	prose 42U/11l	Book:bk_truenatureoforcs  La Real Naturaleza de los Orcos	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Velothiano	demonym	2	prose 10U/0l	Armor:velothian_helm  Casco Velothiano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Élficas	demonym	2	cell,prose 24U/2l	Activator:furn_banner_tavern_V_ENC  Club de las Naciones Élficas	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Akaviriano	demonym	1	prose 18U/0l	Spell:akaviri danger-sense  Sentido del Peligro Akaviriano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Arcturiana	demonym	1	prose 0U/0l	Book:bk_ArcturianHeresy  La Herejía Arcturiana	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Argoniana	demonym	1	cell,prose 69U/0l	Book:bk_lustyargonianmaid  La Lujuriosa Criada Argoniana	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Ashland	demonym	1	prose 9U/0l	Book:bk_Ashland_Hymns  Himnos Ashland	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Bretón	demonym	1	race,prose 92U/0l	Activator:misc_skull00_shishi  Un Cráneo Bretón	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Cyrodílico	demonym	1	prose 112U/3l	Alchemy:potion_cyro_brandy_01  Brandy Cyrodílico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Dewmer	demonym	1	prose 0U/0l	MiscItem:misc_dwrv_goblet10_tgcp  Cáliz Dewmer Grande	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Elfo	demonym	1	race,prose 95U/26l	Race:High Elf  Alto Elfo	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Elfos	demonym	1	prose 99U/14l	Book:bk_wildelves  Los Elfos Salvajes	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Khajiita	demonym	1	race,prose 170U/2l	Clothing:ring_khajiit_unique  Anillo del Khajiita	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Stendarran	demonym	1	prose 1U/0l	Clothing:Linus_Iulus_Stendarran_Belt  Cinto Stendarran de Linus Iulus	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Tamriélica	demonym	1	prose 5U/0l	Book:bk_Yagrum's_Book  Ciencia Tamriélica	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
-Velothiánico	demonym	1	prose 0U/0l	Armor:velothian shield  Escudo Velothiánico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOLING 213).
+Dwemer	demonym	114	cell,prose 537U/6l	Spell:summon_centurion_unique  Animunculi Dwemer	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Imperial	demonym	73	npc,cell,faction,race,prose 1532U/4l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Daédrica	demonym	28	prose 62U/28l	Spell:daedric agility  Agilidad Daédrica	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Nórdica	demonym	28	npc,prose 11U/1l	Weapon:BM nordic silver axe  Hacha Nórdica de Plata	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Daédrico	demonym	18	prose 42U/1l	Spell:daedric bite  Mordisco Daédrico	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Enana	demonym	16	prose 6U/3l	Weapon:dwarven battle axe  Hacha de Guerra Enana	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Nórdico	demonym	14	cell,race,prose 174U/5l	Weapon:BM Nordic Pick  Pico Ancestral Nórdico	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Dunmer	demonym	10	prose 874U/1l	Activator:furn_banner_tavern_01  Taberna Dunmer	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Orco	demonym	8	race,prose 118U/33l	Spell:orc's strength  Fuerza de Orco	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Daedra	demonym	7	prose 331U/45l	Ingredient:ingred_cursed_daedras_heart_01  Corazón de Daedra	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Enano	demonym	7	prose 17U/15l	MiscItem:misc_dwarfbone_unique  Hueso Enano	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Imperiales	demonym	7	cell,faction,prose 282U/5l	Faction:Imperial Knights  Caballeros Imperiales	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Riekling	demonym	5	prose 15U/0l	Weapon:BM riekling lance  Lanza Riekling	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Orca	demonym	4	prose 8U/0l	Weapon:orcish bolt  Saeta Orca	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Ascadian	demonym	3	region,prose 98U/0l	Region:Ascadian Isles Region  Región de las Islas Ascadian	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Coloviano	demonym	3	prose 4U/0l	Armor:fur_colovian_helm_red  Casco de Piel Rojo Coloviano	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Daédricas	demonym	3	prose 54U/3l	Armor:daedric_boots  Botas Daédricas	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Dremora	demonym	2	prose 7U/11l	Spell:summon dremora  Invocar Dremora	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Nórdicas	demonym	2	prose 0U/0l	Armor:BM_NordicMail_Boots  Botas Nórdicas de Malla	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Orcas	demonym	2	prose 0U/0l	Armor:orcish_boots  Botas Orcas	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Orcos	demonym	2	prose 42U/11l	Book:bk_truenatureoforcs  La Real Naturaleza de los Orcos	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Velothiano	demonym	2	prose 10U/0l	Armor:velothian_helm  Casco Velothiano	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Élficas	demonym	2	cell,prose 24U/2l	Activator:furn_banner_tavern_V_ENC  Club de las Naciones Élficas	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Akaviriano	demonym	1	prose 18U/0l	Spell:akaviri danger-sense  Sentido del Peligro Akaviriano	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Arcturiana	demonym	1	prose 0U/0l	Book:bk_ArcturianHeresy  La Herejía Arcturiana	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Argoniana	demonym	1	cell,prose 69U/0l	Book:bk_lustyargonianmaid  La Lujuriosa Criada Argoniana	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Ashland	demonym	1	prose 9U/0l	Book:bk_Ashland_Hymns  Himnos Ashland	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Bretón	demonym	1	race,prose 92U/0l	Activator:misc_skull00_shishi  Un Cráneo Bretón	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Cyrodílico	demonym	1	prose 112U/3l	Alchemy:potion_cyro_brandy_01  Brandy Cyrodílico	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Dewmer	demonym	1	prose 0U/0l	MiscItem:misc_dwrv_goblet10_tgcp  Cáliz Dewmer Grande	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Elfo	demonym	1	race,prose 95U/26l	Race:High Elf  Alto Elfo	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Elfos	demonym	1	prose 99U/14l	Book:bk_wildelves  Los Elfos Salvajes	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Khajiita	demonym	1	race,prose 170U/2l	Clothing:ring_khajiit_unique  Anillo del Khajiita	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Stendarran	demonym	1	prose 1U/0l	Clothing:Linus_Iulus_Stendarran_Belt  Cinto Stendarran de Linus Iulus	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Tamriélica	demonym	1	prose 5U/0l	Book:bk_Yagrum's_Book  Ciencia Tamriélica	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
+Velothiánico	demonym	1	prose 0U/0l	Armor:velothian shield  Escudo Velothiánico	DECIDED 2026-09-04 (DEC-0030): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; the prose was swept by scripts/demonyms.py, retired (TOOL-0213).
 #
 # Multiword phrases. Matched before single words, so every word
 # inside the phrase keeps the capital it has here. These exist
@@ -861,8 +861,8 @@ Boyante Armiger	faction	40	phrase	Class:Buoyant Armiger	the Temple order; "Armig
 Boyantes Armiger	faction	63	phrase	Class:Buoyant Armiger	plural of the same order
 Mujer Sabia	other	23	phrase	DialogueInfo:16236176453205128578	the ashlander Wise Woman, a defined office; bare "sabia" is an adjective ("la sabia Manirai" reads as "wise Manirai")
 Mujeres Sabias	other	8	phrase	DialogueInfo:16236176453205128578	plural of the same office
-Sacerdotes Disidentes	faction	70	phrase	Book:bk_kagrenac'stools	the Dissident Priests, a named group of the Temple, as the faction name only; "los sacerdotes disidentes" in lower case stays (DECISIONS 385(6))
-Sacerdote Disidente	faction	3	phrase	Book:bk_kagrenac'stools	singular of the same group, as the faction name only (DECISIONS 385(6))
+Sacerdotes Disidentes	faction	70	phrase	Book:bk_kagrenac'stools	the Dissident Priests, a named group of the Temple, as the faction name only; "los sacerdotes disidentes" in lower case stays (DEC-0385(6))
+Sacerdote Disidente	faction	3	phrase	Book:bk_kagrenac'stools	singular of the same group, as the faction name only (DEC-0385(6))
 Oficina de los Vigías	faction	92	phrase	DialogueInfo:1245199422851992	the Office of the Watch, an Ordinator office
 Orden de los Vigías	faction	14	phrase	DialogueInfo:1245199422851992	the Order of Watchmen, one of the four Temple orders
 Gremio de los Guerreros	faction	70	phrase	Faction:Fighters Guild	the journal titles' name for the Fighters Guild
@@ -872,11 +872,11 @@ Guardia Imperial	faction	30	phrase	Faction:Imperial Legion	the Imperial Guard, a
 Guardia Costera	faction	4	phrase	DialogueInfo:1160119214684515811	the Coastguard of the Census and Excise, an organization
 Guardias Costeros	faction	4	phrase	DialogueInfo:1160119214684515811	plural of the same organization
 Guardia Vulkhel	place	2	phrase	DialogueInfo:34622617239783310	Vulkhel Guard, a town of Summerset
-Príncipe Daedra	deity	0	phrase	DECISIONS 22	the Daedric Prince title; prose writes "daedra" in lower case since pass 4, so this row only guards the capitalized spelling
-Príncipes Daedra	deity	0	phrase	DECISIONS 22	plural of the same title
-Señor Daedra	deity	0	phrase	DECISIONS 22	the Daedra Lord title; see Príncipe Daedra
-Señores Daedra	deity	0	phrase	DECISIONS 22	plural of the same title
-Señora Daedra	deity	0	phrase	DECISIONS 22	feminine of the same title
+Príncipe Daedra	deity	0	phrase	DEC-0022	the Daedric Prince title; prose writes "daedra" in lower case since pass 4, so this row only guards the capitalized spelling
+Príncipes Daedra	deity	0	phrase	DEC-0022	plural of the same title
+Señor Daedra	deity	0	phrase	DEC-0022	the Daedra Lord title; see Príncipe Daedra
+Señores Daedra	deity	0	phrase	DEC-0022	plural of the same title
+Señora Daedra	deity	0	phrase	DEC-0022	feminine of the same title
 Señora de la Misericordia	deity	12	phrase	DialogueInfo:0827_Almalexia	Almalexia's name as a goddess, not an office
 Señora de la Noche	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Nocturnal's name
 Señor de las Penalidades	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Molag Bal's name
@@ -931,33 +931,33 @@ Mercado de Esclavos	place	13	phrase	Cell:Suran, Mercado de Esclavos de Suran	the
 Cuarteles de la Guardia	place	1	phrase	Cell:Mournhold, Palacio Real: Cuarteles de la Guardia	the Guard Quarters, a cell name
 Señora de la Gracia	deity	2	phrase	DialogueInfo:30039437991726608	Almalexia's name as a goddess, beside "Señora de la Misericordia"
 Sotha Sil el Mago	deity	8	phrase	DialogueInfo:65849731318017552	"Sotha Sil the Magus", the god's epithet after his name, as in "Erur-Dan el Sabio"
-Almalexia la Guardiana	deity	8	phrase	DialogueInfo:23400124302873729725	"Blessed Almalexia the Warden", the goddess's byname (DECISIONS 244(2), 253), as "Sotha Sil el Mago"
+Almalexia la Guardiana	deity	8	phrase	DialogueInfo:23400124302873729725	"Blessed Almalexia the Warden", the goddess's byname (DEC-0244(2), DEC-0253), as "Sotha Sil el Mago"
 Vivec el Poeta	deity	8	phrase	DialogueInfo:16285227431144530493	"Lord Vivec the Poet", the god's byname, as "Sotha Sil el Mago"
-San Nerevar el Capitán	person	7	phrase	DialogueInfo:2365823626664218951	"Saint Nerevar the Captain", the saint's byname, so a rank-word sweep keeps "el Capitán" (DECISIONS 244(2))
-San Veloth el Peregrino	person	8	phrase	DialogueInfo:4282270025255243	"Saint Veloth the Pilgrim", the saint's byname (DECISIONS 244(2))
+San Nerevar el Capitán	person	7	phrase	DialogueInfo:2365823626664218951	"Saint Nerevar the Captain", the saint's byname, so a rank-word sweep keeps "el Capitán" (DEC-0244(2))
+San Veloth el Peregrino	person	8	phrase	DialogueInfo:4282270025255243	"Saint Veloth the Pilgrim", the saint's byname (DEC-0244(2))
 el Lord y el Mago	deity	1	phrase	Book:BookSkill_Block1	the ALMSIVI named by epithet, "la Madre, el Lord y el Mago"
 el Lord, y el Mago	deity	1	phrase	Book:bk_poisonsong5	the same triad, second spelling
 la Madre, y el Mago	deity	1	phrase	Book:bk_poisonsong2	the same triad, third spelling
-Lord, Madre y Mago	deity	1	phrase	Book:BookSkill_Medium Armor2	the same triad as an oath, "¡Lord, Madre y Mago!" (DECISIONS 342)
+Lord, Madre y Mago	deity	1	phrase	Book:BookSkill_Medium Armor2	the same triad as an oath, "¡Lord, Madre y Mago!" (DEC-0342)
 Señores y Gobernadores	deity	6	phrase	Book:bk_indreledeed	the ALMSIVI's title in the land deeds, "Señores y Gobernadores de Todo"
 Señor de Morrowind	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Vivec's name in the catalogue of gods, beside "Señora de la Noche"
 Rey Dragón	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Alkosh's name in the same catalogue
 Rey Mecánico	deity	1	phrase	Book:bookskill_sneak5	Sotha Sil's name in the 36 Lessons
 Rey Mecanismo de Relojería	deity	1	phrase	Book:BookSkill_Athletics3	the same name, long form
 Reyes Cercenados	deity	6	phrase	DialogueInfo:239266742890828599	Tiber Septim's title, "Heredero del Trono de los Reyes Cercenados"
-Dios Ausente	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Lorkhan's byname "the Missing God" (bk_ChangedOnes, bk_manyfacesmissinggod), a byname standing for the name (DECISIONS 244(2)); draft DECISIONS 306
-Madre Morrowind	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Almalexia's byname "Mother Morrowind" in the catalogue of gods (draft DECISIONS 306)
-Devorador del Mundo	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Alduin's byname "World-Eater" in the same catalogue; the quoted nickname "el devorador del mundo" in running text is the book's own lower case (draft DECISIONS 306)
-Papá Alto	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Ruptga's byname "Tall Papa", never "Alto Papa" (papa reads as pope or potato); bk_manyfacesmissinggod takes it by hand (draft DECISIONS 306)
-Matadioses	person	0	phrase	Book:bk_varietiesoffaithintheempire	Nerevar's byname "Godslayer" in the catalogue of gods (draft DECISIONS 306)
-Nacido de Dragón	person	0	phrase	DialogueInfo:15428152652162430120	Tiber Septim's byname "the Dragonborn" (A105, DECISIONS 244(2)); the Lost Prophecy's descriptive "un nacido de Dragón" stays lower case
-Pueblo Transmutado	other	0	phrase	Book:bk_varietiesoffaithintheempire	"the Changed Folk", the Chimer's name, beside "los Transmutados" (DECISIONS 291)
-Empeño Psijic	other	0	phrase	Book:bk_ChangedOnes	"the Psijic Endeavor" (DECISIONS 291), also bk_varietiesoffaithintheempire
+Dios Ausente	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Lorkhan's byname "the Missing God" (bk_ChangedOnes, bk_manyfacesmissinggod), a byname standing for the name (DEC-0244(2)); draft DEC-0306
+Madre Morrowind	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Almalexia's byname "Mother Morrowind" in the catalogue of gods (draft DEC-0306)
+Devorador del Mundo	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Alduin's byname "World-Eater" in the same catalogue; the quoted nickname "el devorador del mundo" in running text is the book's own lower case (draft DEC-0306)
+Papá Alto	deity	0	phrase	Book:bk_varietiesoffaithintheempire	Ruptga's byname "Tall Papa", never "Alto Papa" (papa reads as pope or potato); bk_manyfacesmissinggod takes it by hand (draft DEC-0306)
+Matadioses	person	0	phrase	Book:bk_varietiesoffaithintheempire	Nerevar's byname "Godslayer" in the catalogue of gods (draft DEC-0306)
+Nacido de Dragón	person	0	phrase	DialogueInfo:15428152652162430120	Tiber Septim's byname "the Dragonborn" (RUN-A105, DEC-0244(2)); the Lost Prophecy's descriptive "un nacido de Dragón" stays lower case
+Pueblo Transmutado	other	0	phrase	Book:bk_varietiesoffaithintheempire	"the Changed Folk", the Chimer's name, beside "los Transmutados" (DEC-0291)
+Empeño Psijic	other	0	phrase	Book:bk_ChangedOnes	"the Psijic Endeavor" (DEC-0291), also bk_varietiesoffaithintheempire
 Lejanas Costas	place	0	phrase	Book:bk_varietiesoffaithintheempire	"the Far Shores", the Redguard afterlife (bk_manyfacesmissinggod, bk_varietiesoffaithintheempire)
-Danza de las Dos Lunas	other	0	phrase	Book:bk_varietiesoffaithintheempire	"Two-Moons Dance", the Riddle'Thar (orchestrator, draft DECISIONS 306); bookskill_hand to hand5 takes it in its run
-Amuleto de los Reyes	artifact	0	phrase	Book:bk_wherewereyoudragonbroke	"the Amulet of Kings", a named artifact with no record, capitalized as the English (DECISIONS 294(2), as "Anillo de los Antepasados")
-Melena	person	0	phrase	Book:bk_wherewereyoudragonbroke	"the Mane", the Khajiit spiritual leader, feminine noun: "la Melena" (owner, 2026-09-28; draft DECISIONS 305); common-noun "melena" (hair) is lower case
-Cuentos y Velas	other	0	phrase	Book:bookskill_enchant3	"Tales and Tallows", a holiday (Palla I and II; draft DECISIONS 306)
+Danza de las Dos Lunas	other	0	phrase	Book:bk_varietiesoffaithintheempire	"Two-Moons Dance", the Riddle'Thar (orchestrator, draft DEC-0306); bookskill_hand to hand5 takes it in its run
+Amuleto de los Reyes	artifact	0	phrase	Book:bk_wherewereyoudragonbroke	"the Amulet of Kings", a named artifact with no record, capitalized as the English (DEC-0294(2), as "Anillo de los Antepasados")
+Melena	person	0	phrase	Book:bk_wherewereyoudragonbroke	"the Mane", the Khajiit spiritual leader, feminine noun: "la Melena" (owner, 2026-09-28; draft DEC-0305); common-noun "melena" (hair) is lower case
+Cuentos y Velas	other	0	phrase	Book:bookskill_enchant3	"Tales and Tallows", a holiday (Palla I and II; draft DEC-0306)
 Profeta Vacío	other	1	phrase	Book:BookSkill_Armorer5	one of the named things of the Scripture of Numbers, beside "La Estrella Herida"
 Vidente Cautivo	other	1	phrase	Book:BookSkill_Armorer5	another name of the same list
 Brujas Skeffington	faction	5	phrase	Book:BookSkill_Conjuration3	the Skeffington coven, "la Asamblea de Brujas Skeffington"
@@ -966,7 +966,7 @@ Haema la Visionaria	person	1	phrase	Npc:Haema la Visionaria	epithet after the na
 Viudas y Huérfanos	faction	13	phrase	DialogueInfo:16720155441557895	the Imperial Cult's Widows and Orphans Fund, an organization ("Fondo de Viudas y Huérfanos", "Fundación de Viudas y Huérfanos")
 Abuelo Escarcha	person	1	phrase	Book:sc_GrandfatherFrost	Grandfather Frost, a character name; pass 4 lowercased it in the scroll name field (ROADMAP pass 6)
 Tío Repartedulces	person	1	phrase	Book:sc_unclesweetshare	Uncle Sweetshare, a character name; pass 4 lowercased "Tío" in the scroll name field (ROADMAP pass 6)
-Menta Na	person	1	phrase	MiscItem:key_menta_na	the daedroth Menta Na (Creature daedroth_menta_unique); pass 4 lowercased "Menta" in her key's name (DECISIONS 333)
+Menta Na	person	1	phrase	MiscItem:key_menta_na	the daedroth Menta Na (Creature daedroth_menta_unique); pass 4 lowercased "Menta" in her key's name (DEC-0333)
 #
 # ROADMAP pass 6, the dialogue casing pass (docs/evidence/49/20260904-dialogue-case.md).
 # Person and place names that never sat in a non-initial position of a `name`
@@ -1189,7 +1189,7 @@ Belan	person	0	dialogue prose 5U/0l	Npc:galuro belan  Galuro Belan	added by the 
 Anhaedra	other	0	dialogue prose 5U/0l	Creature:dremora_ttmg  Anhaedra	added by the dialogue casing pass (ROADMAP pass 6)
 Tribunal	deity	0	dialogue prose	the three god-kings as one being, beside the `Tribunos` row	added by the dialogue casing pass (ROADMAP pass 6)
 Legiones	faction	0	dialogue prose	plural of the DECIDED `Legión` row	added by the dialogue casing pass (ROADMAP pass 6)
-Occidental	demonym	0	dialogue prose	Western, of the western provinces; DECISIONS 30 lower-cases it	added by the dialogue casing pass (ROADMAP pass 6)
+Occidental	demonym	0	dialogue prose	Western, of the western provinces; DEC-0030 lower-cases it	added by the dialogue casing pass (ROADMAP pass 6)
 #
 # Phrases of the same pass. Matched before single words, so every word inside
 # keeps the capital it has here.
@@ -1208,7 +1208,7 @@ Salón del Aguamiel	place	0	phrase	dialogue prose	the Mead Hall of Thirsk
 Fondo Buckmoth	place	0	phrase	dialogue prose	the Buckmoth fund of the Legion fort
 Barrio Paraíso	place	0	phrase	dialogue prose	the Paradise district of Mournhold
 Valle del Viento	place	0	phrase	dialogue prose	the Valley of the Wind
-Tierras Centrales	place	0	phrase	dialogue prose	the Heartland of Cyrodiil, "las Tierras Centrales" (DECISIONS 285)
+Tierras Centrales	place	0	phrase	dialogue prose	the Heartland of Cyrodiil, "las Tierras Centrales" (DEC-0285)
 Luna Sangrienta	deity	0	phrase	dialogue prose	the Bloodmoon prophecy
 Nueve Divinos	deity	0	phrase	dialogue prose	the Nine Divines
 Grandes Casas	faction	0	phrase	dialogue prose	the Great Houses, plural of the DECIDED `Casa` row
@@ -1219,42 +1219,42 @@ Segunda Era	other	0	phrase	dialogue prose	the same
 Tercera Era	other	0	phrase	dialogue prose	the same
 Cuarta Era	other	0	phrase	dialogue prose	the same
 Tejedora de Telarañas	deity	0	phrase	dialogue prose	Mephala as the Webspinner, and the 27 Threads
-Sacerdotes Disidentes	faction	0	phrase	dialogue prose	the Dissident Priests as the faction name only; beside a lower-case head noun the phrase is lower case, "los sacerdotes disidentes" (DECISIONS 49(5), 385(6))
+Sacerdotes Disidentes	faction	0	phrase	dialogue prose	the Dissident Priests as the faction name only; beside a lower-case head noun the phrase is lower case, "los sacerdotes disidentes" (DEC-0049(5), DEC-0385(6))
 Casa de los Problemas	deity	0	phrase	dialogue prose	the House of Troubles
 Cuatro Esquinas	deity	0	phrase	dialogue prose	the Four Corners of the House of Troubles
 Siete Visiones	other	0	phrase	dialogue prose	the prophecy of the Nerevarine
 Siete Gracias	other	0	phrase	dialogue prose	the Seven Graces of the Temple pilgrimage
 Guar Alado	place	0	phrase	dialogue prose	the Winged Guar, a Mournhold tavern
-Hist	race-or-people	0	prose 17U/0l	Book:bk_annotatedanuad	the Argonians' sacred trees, "los Hist" (DECISIONS 286)
+Hist	race-or-people	0	prose 17U/0l	Book:bk_annotatedanuad	the Argonians' sacred trees, "los Hist" (DEC-0286)
 Septim	person	0	dialogue prose 125U/1l	Npc:Tiber Septim	the imperial dynasty; "septim" the coin stays lower case
 Espadas	faction	0	dialogue prose 76U/49l	Faction:Blades  Espadas	the Blades, the faction name; "espada" the weapon and the member noun stay lower case
-Encarnado	other	0	dialogue prose 127U/4l	DialogueInfo:la senda del Encarnado	the Incarnate, the epithet DECISIONS 46 keeps capitalized ("el encarnado" would read as "the red one")
+Encarnado	other	0	dialogue prose 127U/4l	DialogueInfo:la senda del Encarnado	the Incarnate, the epithet DEC-0046 keeps capitalized ("el encarnado" would read as "the red one")
 Encarnada	other	0	dialogue prose	DialogueInfo	the same epithet, feminine
 Demonio Dagoth Ur	deity	50	phrase	DialogueInfo:1703220502371112246	"the Devil Dagoth Ur", the Temple epithet before the name; English capitalizes it in every line (run 6 disputes)
 Profetizado	other	0	dialogue prose	DialogueInfo	the Prophesied One, epithet of the Nerevarine like Encarnado (run 20 disputes)
-Mecánico	deity	3	word	DialogueInfo:672016509845110433	Sotha Sil as "the Tinkerer" (DECISIONS 77)
-Misión de Skyrim	place	0	phrase	Cell:Ebonheart, Misión de Skyrim	the Skyrim Mission, the Ebonheart embassy cell and the live topic id; the alms quest titles follow the cell label (DECISIONS 133)
-El Lord Loco	person	0	phrase	DialogueInfo:23481756870716288	the Mad Lord, Arethan Mandas and Sheogorath; "Lord" is a kept English word and the corpus capitalizes the epithet (DECISIONS 133)
-Final de la Cosecha	other	0	phrase	DialogueInfo:148837738556911082	Harvest's End, the Imperial Cult festival; the quest titles and their bodies capitalize it (DECISIONS 141)
-Mina de Huevos	place	0	phrase	Cell:Gnisis, Mina de Huevos	the egg mine, the cell label; prose naming a cell follows the label (DECISIONS 108, 133(1), 141)
-Lucero del Alba	other	0	phrase	GameSetting:sMonth*  Lucero del Alba	the month Morning Star of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Aurora del Sol	other	0	phrase	GameSetting:sMonth*  Aurora del Sol	the month Sun's Dawn of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Primera Semilla	other	0	phrase	GameSetting:sMonth*  Primera Semilla	the month First Seed of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Mano de la Lluvia	other	0	phrase	GameSetting:sMonth*  Mano de la Lluvia	the month Rain's Hand of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Segunda Semilla	other	0	phrase	GameSetting:sMonth*  Segunda Semilla	the month Second Seed of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Año Medio	other	0	phrase	GameSetting:sMonth*  Año Medio	the month Mid Year of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Apogeo del Sol	other	0	phrase	GameSetting:sMonth*  Apogeo del Sol	the month Sun's Height of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Última Semilla	other	0	phrase	GameSetting:sMonth*  Última Semilla	the month Last Seed of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Fuego del Hogar	other	0	phrase	GameSetting:sMonth*  Fuego del Hogar	the month Hearthfire of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Caída de la Escarcha	other	0	phrase	GameSetting:sMonth*  Caída de la Escarcha	the month Frostfall of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Ocaso del Sol	other	0	phrase	GameSetting:sMonth*  Ocaso del Sol	the month Sun's Dusk of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Estrella Vespertina	other	0	phrase	GameSetting:sMonth*  Estrella Vespertina	the month Evening Star of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DECISIONS 143)
-Xbox	other	0	GameSetting	GameSetting:sNotifyMessage4XBOX	the console brand name in the Xbox-only messages (DECISIONS 184)
-Warnings	other	0	GameSetting	GameSetting:sGeneralMastPlugMismatchMsg	the file name "Warnings.txt" the engine writes, quoted in the load-error message (DECISIONS 184)
-Sociedad Imperial	faction	0	phrase	Book:bk_tamrielicreligions	the learned body "the Imperial Society" (the Society) of Rolard Nordssen's Kemel-Ze account (DECISIONS 304); the dialogue's common noun "sociedad imperial" (1805, 3167) stays lower case
-Voz del Pueblo	person	0	phrase	Book:bookskill_mercantile4	"the Voice of the People", the Silvenar's byname (DECISIONS 308); "el pueblo" alone stays lower case
-Comisión de la Construcción	faction	0	phrase	Book:BookSkill_Acrobatics2	"the Atrius/Vanech Building Commission", the named building companies of A Dance in Fire, as "Compañía del Imperio del Este" (DECISIONS 308); generic or plural "comisión de construcción" stays lower case
-Molag Mar	place	0	phrase	Cell:Molag Mar  Molag Mar	the town; its two signs name it (DECISIONS 333)
-Caldera	place	0	cell	Cell:Caldera  Caldera	the town; "Gremio de Magos de Caldera" and "Compañía Minera de Caldera" signs (DECISIONS 333)
-Mebestian	person	0	npc	Npc:mebestian ence  Mebestian Ence	Mebestian Ence; his sign "Suministros de Mebestian" (DECISIONS 333)
-Compañía Minera de Caldera	faction	0	phrase	Cell:Caldera, Mining Company Office  Caldera, Oficina de la Compañía Minera	the named mining company, as "Compañía del Imperio del Este" (DECISIONS 333)
+Mecánico	deity	3	word	DialogueInfo:672016509845110433	Sotha Sil as "the Tinkerer" (DEC-0077)
+Misión de Skyrim	place	0	phrase	Cell:Ebonheart, Misión de Skyrim	the Skyrim Mission, the Ebonheart embassy cell and the live topic id; the alms quest titles follow the cell label (DEC-0133)
+El Lord Loco	person	0	phrase	DialogueInfo:23481756870716288	the Mad Lord, Arethan Mandas and Sheogorath; "Lord" is a kept English word and the corpus capitalizes the epithet (DEC-0133)
+Final de la Cosecha	other	0	phrase	DialogueInfo:148837738556911082	Harvest's End, the Imperial Cult festival; the quest titles and their bodies capitalize it (DEC-0141)
+Mina de Huevos	place	0	phrase	Cell:Gnisis, Mina de Huevos	the egg mine, the cell label; prose naming a cell follows the label (DEC-0108, DEC-0133(1), DEC-0141)
+Lucero del Alba	other	0	phrase	GameSetting:sMonth*  Lucero del Alba	the month Morning Star of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Aurora del Sol	other	0	phrase	GameSetting:sMonth*  Aurora del Sol	the month Sun's Dawn of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Primera Semilla	other	0	phrase	GameSetting:sMonth*  Primera Semilla	the month First Seed of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Mano de la Lluvia	other	0	phrase	GameSetting:sMonth*  Mano de la Lluvia	the month Rain's Hand of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Segunda Semilla	other	0	phrase	GameSetting:sMonth*  Segunda Semilla	the month Second Seed of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Año Medio	other	0	phrase	GameSetting:sMonth*  Año Medio	the month Mid Year of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Apogeo del Sol	other	0	phrase	GameSetting:sMonth*  Apogeo del Sol	the month Sun's Height of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Última Semilla	other	0	phrase	GameSetting:sMonth*  Última Semilla	the month Last Seed of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Fuego del Hogar	other	0	phrase	GameSetting:sMonth*  Fuego del Hogar	the month Hearthfire of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Caída de la Escarcha	other	0	phrase	GameSetting:sMonth*  Caída de la Escarcha	the month Frostfall of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Ocaso del Sol	other	0	phrase	GameSetting:sMonth*  Ocaso del Sol	the month Sun's Dusk of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Estrella Vespertina	other	0	phrase	GameSetting:sMonth*  Estrella Vespertina	the month Evening Star of the Tamrielic calendar; the game's date display (sMonth* GameSettings) capitalizes it and the 2920 book names and datelines follow (DEC-0143)
+Xbox	other	0	GameSetting	GameSetting:sNotifyMessage4XBOX	the console brand name in the Xbox-only messages (DEC-0184)
+Warnings	other	0	GameSetting	GameSetting:sGeneralMastPlugMismatchMsg	the file name "Warnings.txt" the engine writes, quoted in the load-error message (DEC-0184)
+Sociedad Imperial	faction	0	phrase	Book:bk_tamrielicreligions	the learned body "the Imperial Society" (the Society) of Rolard Nordssen's Kemel-Ze account (DEC-0304); the dialogue's common noun "sociedad imperial" (1805, 3167) stays lower case
+Voz del Pueblo	person	0	phrase	Book:bookskill_mercantile4	"the Voice of the People", the Silvenar's byname (DEC-0308); "el pueblo" alone stays lower case
+Comisión de la Construcción	faction	0	phrase	Book:BookSkill_Acrobatics2	"the Atrius/Vanech Building Commission", the named building companies of A Dance in Fire, as "Compañía del Imperio del Este" (DEC-0308); generic or plural "comisión de construcción" stays lower case
+Molag Mar	place	0	phrase	Cell:Molag Mar  Molag Mar	the town; its two signs name it (DEC-0333)
+Caldera	place	0	cell	Cell:Caldera  Caldera	the town; "Gremio de Magos de Caldera" and "Compañía Minera de Caldera" signs (DEC-0333)
+Mebestian	person	0	npc	Npc:mebestian ence  Mebestian Ence	Mebestian Ence; his sign "Suministros de Mebestian" (DEC-0333)
+Compañía Minera de Caldera	faction	0	phrase	Cell:Caldera, Mining Company Office  Caldera, Oficina de la Compañía Minera	the named mining company, as "Compañía del Imperio del Este" (DEC-0333)

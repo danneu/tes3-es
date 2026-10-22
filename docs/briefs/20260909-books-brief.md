@@ -1,7 +1,7 @@
 # Naturalness in prose, books: rewrite brief
 
 Supplement to `docs/briefs/20260904-prose-brief.md` for the book units of pass 6
-(ROADMAP pass 6 "Books"; DECISIONS 42, 44, 49, 50, 51, 66). Read the prose
+(ROADMAP pass 6 "Books"; DEC-0042, DEC-0044, DEC-0049, DEC-0050, DEC-0051, DEC-0066). Read the prose
 brief in full first: everything in it applies to a book, above all "What to
 change" 1-12, "Register", "Fidelity", "What must survive untouched",
 "Output", "Books" and "Leísmo". This file adds what a whole book needs and
@@ -18,7 +18,7 @@ the Spanish, decide register, address and terminology for the record as a
 whole, then write the whole `es_new`.
 
 Books are never hyperlinked, so `protect` is empty and the apply check does
-not test topic links on a book (DECISIONS 42). It does test placeholders,
+not test topic links on a book (DEC-0042). It does test placeholders,
 markup and the `\r\n` breaks.
 
 `just ctx Book <id>` prints the English and the Spanish side by side with the
@@ -34,7 +34,7 @@ list covers most of these; the additions are marked.
   Barenziah, Poison Song, A Dance in Fire, the 2920 calendar): ordinary
   narrative Spanish, indefinido/imperfecto, dialogue with the raya (U+2014,
   the character itself, never `--`). Speech tags lower case after the raya.
-  Address between characters per DECISIONS 42 (below).
+  Address between characters per DEC-0042 (below).
 - **Histories, treatises, guidebooks, essays** (`bk_briefhistoryempire*`,
   `bk_guide_to_*`, `bk_ancestorsandthedunmer`, the pocket guides): expository
   Spanish, present or past as the English, no chattiness added, no fillers.
@@ -65,7 +65,7 @@ list covers most of these; the additions are marked.
 - **Verse and song** (`bk_cantatasofvivec`, `bk_words_of_the_wind`,
   `bk_ashland_hymns`, `bk_istunondescosmology`'s song, `sc_grandfatherfrost`,
   `sc_unclesweetshare`): keep every line break and the register. Literal
-  fidelity comes first; rhyme only when it comes free (DECISIONS 49). Do not
+  fidelity comes first; rhyme only when it comes free (DEC-0049). Do not
   pad a line to force a rhyme, do not drop a line, and translate every line
   the English has (the two Bloodmoon songs lost lines upstream). Every
   exclamative line opens its `¡`. The English parenthetical "pray" is `te lo
@@ -86,7 +86,7 @@ list covers most of these; the additions are marked.
   English case exactly (`Secret_Of_Dwemer1.tga`), because the file system
   may be case-sensitive.
 
-## Address between characters (DECISIONS 42)
+## Address between characters (DEC-0042)
 
 - tú between equals, kin, friends and from a superior downward; usted upward
   where the English is deferential; vos and vosotros only in the archaic
@@ -104,7 +104,7 @@ list covers most of these; the additions are marked.
   usted mismo`); a bandit to a lady is usted; a garrison report closes on
   `sus órdenes`.
 - A book that addresses the player uses tú and never genders the player
-  (DECISIONS 74, 75(6), 77(7), 135(3), 139(2), 143): nouns, impersonals
+  (DEC-0074, DEC-0075(6), DEC-0077(7), DEC-0135(3), DEC-0139(2), DEC-0143): nouns, impersonals
   and common-gender words replace agreeing adjectives (`Dices que sabes
   cazar`, not `Te haces llamar cazador`; `¿Serás tú quien lo consiga?`, not
   `el primero`). The flyers `bk_fur_armor`, `sc_fur_armor` and
@@ -121,7 +121,7 @@ list covers most of these; the additions are marked.
 - **Interior headings** (parts, chapters, sections, volume lines, the
   lower-case part after a colon) take sentence case with the proper-noun
   tables of GUIDELINES "Names" and `layers/core/tables/proper-nouns.tsv`
-  (DECISIONS 44): `Los fantasmas caminan entre ellos`, `Recetas para
+  (DEC-0044): `Los fantasmas caminan entre ellos`, `Recetas para
   aventureros`, `El santuario familiar`. Bylines, datelines, speaker
   attributions and ALL-CAPS heading lines stay as written. A heading that is
   an item name (`bk_artifacts_tamriel`, `bk_yagrum's_book`, `bk_custom_armor`)
@@ -171,12 +171,11 @@ list covers most of these; the additions are marked.
 
 - `terms/` and `just term` settle a rendering; `just lint` runs after the
   batch and a divergence is a defect, not a variant. "Heartwight" is
-  `espectro del Corazón` (DECISIONS 66), "glass" the material is `vidrio`
-  (DECISIONS 50), "Nerevarine" takes the article in third person and none in
-  the vocative, "outlander" is `forastero/a` and reserved for it (DECISIONS
-  65).
+  `espectro del Corazón` (DEC-0066), "glass" the material is `vidrio`
+  (DEC-0050), "Nerevarine" takes the article in third person and none in
+  the vocative, "outlander" is `forastero/a` and reserved for it (DEC-0065).
 - Ranks, offices, member nouns, demonyms and race words are lower case in
-  prose (DECISIONS 46, GUIDELINES "Names"): `el emperador Uriel`, `los
+  prose (DEC-0046, GUIDELINES "Names"): `el emperador Uriel`, `los
   ordenadores`, `una espada dwemer`. Organizations, gods, places, holy days
   and the entries of `layers/core/tables/proper-nouns.tsv` keep their capitals.
 - **Epithets** (`Ojo-Blanco`, `Melena-Helada`, `el Lobo Cruel`, `el Dios de
@@ -228,11 +227,11 @@ that carries it; fix it when that record comes up in a run.
   where the item exists (`just term`, or `rg` the name in `layers/core/plugins/*/`); the rest
   of the line is ordinary sentence case (`2 partes de sangre de traidores`).
 - **`bk_Dagoth_Urs_Plans`** writes `seres del corazón` twice for
-  "heartwights": both become `espectros del Corazón` (DECISIONS 66). The
+  "heartwights": both become `espectros del Corazón` (DEC-0066). The
   record carries a deferred `layers/core/terms/legacy/prose-ok.tsv` allowance that this
   closes.
 - **`bk_a1_1_packagedecoded`** is rank-pass residue: six lower-case
-  `su Majestad` and `caballero-Errante de la Orden imperial` (DECISIONS 46
+  `su Majestad` and `caballero-Errante de la Orden imperial` (DEC-0046
   gives `Su Majestad`, a lower-case rank and a capitalized organization).
 - **`bk_InvocationOfAzura`** is the last month-name residue in the books:
   `el 3 del Fuego de la Chimenea` is `Fuego del Hogar`.
@@ -243,7 +242,7 @@ that carries it; fix it when that record comes up in a run.
   `un simple camiseta` (agreement) and `Sus caballos` for English "Their
   horse".
 - **`bk_Artifacts_Tamriel` and `bk_Yagrum's_Book`** are 15 characters apart
-  today. Under DECISIONS 50 the two intro paragraphs stay different (the
+  today. Under DEC-0050 the two intro paragraphs stay different (the
   English intros differ) and everything from the artifact list on is one
   text: whichever comes up second copies the first from the list on.
 

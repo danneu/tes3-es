@@ -1,44 +1,44 @@
 # The shown form of an explicit link `@form#` and the topic it opens
-# (DECISIONS 388(2)), read by tools/links/phrase_forms.py and built into
+# (DEC-0388(2)), read by tools/links/phrase_forms.py and built into
 # each plugin's .top. The form is matched exactly and case-sensitively:
 # "Forastera" at the start of a sentence needs its own row. Every row must
 # be used by a marker, and every marker needs a row.
 # phrase	topic	note
-forastera	forastero	The topic "forastero" said to a woman (DECISIONS 388(2)).
-amiga del clan	amigo del clan	The topic "amigo del clan" said to a woman (DECISIONS 388(2)).
+forastera	forastero	The topic "forastero" said to a woman (DEC-0388(2)).
+amiga del clan	amigo del clan	The topic "amigo del clan" said to a woman (DEC-0388(2)).
 Amiga del clan	amigo del clan	The same at a sentence start.
 Forastera	forastero	The same at a sentence start.
-ser curada	ser curado	The topic "ser curado" said to a woman (DECISIONS 388(2)).
-Falsa Encarnada	Falso Encarnado	The topic "Falso Encarnado" said to a woman (DECISIONS 388(2), (4)).
-amiga MUY especial	amigo MUY especial	The topic "amigo MUY especial" said to a woman (DECISIONS 388(2)).
-eres la Elegida	eres el elegido	The topic "eres el elegido" said to a woman (DECISIONS 388(2), (4)).
-asustada	asustado	The topic "asustado" said to a woman (DECISIONS 388(2)).
-infectada	infectado	The topic "infectado" said to a woman (DECISIONS 388(2)).
-lista para partir	listo para partir	The topic "listo para partir" said to a woman (DECISIONS 388(2)).
-armera	armero	The topic "armero" said to a woman (DECISIONS 388(2)).
-viajar juntas	viajar juntos	The topic "viajar juntos" said by a woman to a woman (DECISIONS 388(2)).
-pasar sin ser vista	pasar sin ser visto	The topic "pasar sin ser visto" said to a woman (DECISIONS 388(2)).
-mi amiga	mi amigo	The topic "mi amigo" said to a woman (DECISIONS 388(2)).
-no vinieses preparada	no vinieses preparado	The topic "no vinieses preparado" said to a woman (DECISIONS 388(2)).
-Necia de Azura	Necio de Azura	The topic "Necio de Azura" said of a woman (DECISIONS 388(2), (4)).
-exploraremos juntas	exploraremos juntos	The topic "exploraremos juntos" said by a woman to a woman (DECISIONS 388(2)).
-luchar juntas	luchar juntos	The topic "luchar juntos" said by a woman to a woman (DECISIONS 388(2)).
-nuestra enemiga	nuestro enemigo	The topic "nuestro enemigo" said of a woman (DECISIONS 388(2)).
-nueva amiga	nuevo amigo	The topic "nuevo amigo" said to a woman (DECISIONS 388(2)).
-verdadera y buena amiga	verdadero y buen amigo	The topic "verdadero y buen amigo" said to a woman (DECISIONS 388(2)).
-ocupada	ocupado	The topic "ocupado" said of a woman (DECISIONS 388(2)).
-la sin vida	el sin vida	The topic "el sin vida" said of a woman (DECISIONS 388(2)).
-jefa de guerra	jefe de guerra	The topic "jefe de guerra" said of a woman (DECISIONS 388(2)).
-argoniana	Argoniano	The topic "Argoniano" said of a woman (DECISIONS 388(2)).
-protectora de Morrowind	protector de Morrowind	The topic "protector de Morrowind" said of a woman (DECISIONS 388(2)).
-Jugadora del Juego	Jugador del Juego	The topic "Jugador del Juego" said to a woman (DECISIONS 388(2)).
-sanadoras seglares	sanadores seglares	The topic "sanadores seglares" said of a woman who would join them (DECISIONS 388(2), 408(2)).
-guerra a la Nerevarine	guerra al Nerevarine	The topic "guerra al Nerevarine" said of a woman (DECISIONS 390(1)).
-nombrar a la Nerevarine	nombrar al Nerevarine	The topic "nombrar al Nerevarine" said of a woman (DECISIONS 390(1)).
-patrona	patrón	The topic "patrón" said of a woman (DECISIONS 388(2)).
-forasteras	forastero	The topic "forastero" in a plural group that counts a female player (DECISIONS 443).
-gran maestra	gran maestro	The rank "gran maestro" said of a woman who holds it (DECISIONS 444(1)).
-maestra del Gremio	maestro del Gremio	The rank "maestro del Gremio" said of a woman who holds it (DECISIONS 444(1)).
-archimaga	archimago	The rank "archimago" said of a woman who holds it (DECISIONS 444(1)).
-ascendida a operativa	ascendido a operativo	The topic "ascendido a operativo" said of a woman promoted to the rank (DECISIONS 444(1)).
-ascendido a operativa	ascendido a operativo	The topic "ascendido a operativo" after "te han", where the participle stays invariable and only the rank agrees with a woman (DECISIONS 444(1)).
+ser curada	ser curado	The topic "ser curado" said to a woman (DEC-0388(2)).
+Falsa Encarnada	Falso Encarnado	The topic "Falso Encarnado" said to a woman (DEC-0388(2), (4)).
+amiga MUY especial	amigo MUY especial	The topic "amigo MUY especial" said to a woman (DEC-0388(2)).
+eres la Elegida	eres el elegido	The topic "eres el elegido" said to a woman (DEC-0388(2), (4)).
+asustada	asustado	The topic "asustado" said to a woman (DEC-0388(2)).
+infectada	infectado	The topic "infectado" said to a woman (DEC-0388(2)).
+lista para partir	listo para partir	The topic "listo para partir" said to a woman (DEC-0388(2)).
+armera	armero	The topic "armero" said to a woman (DEC-0388(2)).
+viajar juntas	viajar juntos	The topic "viajar juntos" said by a woman to a woman (DEC-0388(2)).
+pasar sin ser vista	pasar sin ser visto	The topic "pasar sin ser visto" said to a woman (DEC-0388(2)).
+mi amiga	mi amigo	The topic "mi amigo" said to a woman (DEC-0388(2)).
+no vinieses preparada	no vinieses preparado	The topic "no vinieses preparado" said to a woman (DEC-0388(2)).
+Necia de Azura	Necio de Azura	The topic "Necio de Azura" said of a woman (DEC-0388(2), (4)).
+exploraremos juntas	exploraremos juntos	The topic "exploraremos juntos" said by a woman to a woman (DEC-0388(2)).
+luchar juntas	luchar juntos	The topic "luchar juntos" said by a woman to a woman (DEC-0388(2)).
+nuestra enemiga	nuestro enemigo	The topic "nuestro enemigo" said of a woman (DEC-0388(2)).
+nueva amiga	nuevo amigo	The topic "nuevo amigo" said to a woman (DEC-0388(2)).
+verdadera y buena amiga	verdadero y buen amigo	The topic "verdadero y buen amigo" said to a woman (DEC-0388(2)).
+ocupada	ocupado	The topic "ocupado" said of a woman (DEC-0388(2)).
+la sin vida	el sin vida	The topic "el sin vida" said of a woman (DEC-0388(2)).
+jefa de guerra	jefe de guerra	The topic "jefe de guerra" said of a woman (DEC-0388(2)).
+argoniana	Argoniano	The topic "Argoniano" said of a woman (DEC-0388(2)).
+protectora de Morrowind	protector de Morrowind	The topic "protector de Morrowind" said of a woman (DEC-0388(2)).
+Jugadora del Juego	Jugador del Juego	The topic "Jugador del Juego" said to a woman (DEC-0388(2)).
+sanadoras seglares	sanadores seglares	The topic "sanadores seglares" said of a woman who would join them (DEC-0388(2), DEC-0408(2)).
+guerra a la Nerevarine	guerra al Nerevarine	The topic "guerra al Nerevarine" said of a woman (DEC-0390(1)).
+nombrar a la Nerevarine	nombrar al Nerevarine	The topic "nombrar al Nerevarine" said of a woman (DEC-0390(1)).
+patrona	patrón	The topic "patrón" said of a woman (DEC-0388(2)).
+forasteras	forastero	The topic "forastero" in a plural group that counts a female player (DEC-0443).
+gran maestra	gran maestro	The rank "gran maestro" said of a woman who holds it (DEC-0444(1)).
+maestra del Gremio	maestro del Gremio	The rank "maestro del Gremio" said of a woman who holds it (DEC-0444(1)).
+archimaga	archimago	The rank "archimago" said of a woman who holds it (DEC-0444(1)).
+ascendida a operativa	ascendido a operativo	The topic "ascendido a operativo" said of a woman promoted to the rank (DEC-0444(1)).
+ascendido a operativa	ascendido a operativo	The topic "ascendido a operativo" after "te han", where the participle stays invariable and only the rank agrees with a woman (DEC-0444(1)).

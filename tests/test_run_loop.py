@@ -463,7 +463,7 @@ class RunLoopTests(unittest.TestCase):
         self.assertIn('| pass-x | pass-x; 0 units, 2 chunks, 2 changed, 0 already matching |', out)
         # The --run label stays the row's label only.
         _, out, _ = self.finish_chunks(*self.chunks, '--name', 'pass-x', '--run', 'A9')
-        self.assertIn('| A9 | pass-x; 0 units,', out)
+        self.assertIn('| RUN-A9 | pass-x; 0 units,', out)
 
     def test_the_run_name_defaults_to_the_chunks_shared_stem(self) -> None:
         self.ready()

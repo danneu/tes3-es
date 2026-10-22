@@ -7,15 +7,15 @@
 # kind "literal": who is "any" and en a script literal (MessageBox, Choice or
 # Say string), as tmp/core/twin-drift-literals.tsv prints it.
 # variants is the number of Spanish wordings accepted: a group with more (or
-# fewer) is reported, and the row goes stale (TOOLING 272).
+# fewer) is reported, and the row goes stale (TOOL-0272).
 # `#` comments allowed, note required; a row that excuses no group is stale
 # and fails the check (keeps.py).
 # kind	who	en	variants	note
-# DECISIONS 258: the group the twin sweep (STATUS A123-A126) kept apart (its Vedam Dren group merged in STATUS A134)
-speaker	eno hlaalu	With this Belt, you have returned all the Threads of the Webspinner to the Morag Tong. You will be blessed by Mephala's skill.	2	DECISIONS 258: info 327162818482521907 sits in five Sanguine topics and the English says "Belt" in each; the Spanish names the real item, "cinto" for Tiro firme sanguíneo (a belt, lint's belt.legacy) and "zapatos" for Acecho sanguíneo (Shoes of Sanguine Stalking, filter item sanguineshoesstalking).
+# DEC-0258: the group the twin sweep (RUN-A123, RUN-A124, RUN-A125, RUN-A126) kept apart (its Vedam Dren group merged in RUN-A134)
+speaker	eno hlaalu	With this Belt, you have returned all the Threads of the Webspinner to the Morag Tong. You will be blessed by Mephala's skill.	2	DEC-0258: info 327162818482521907 sits in five Sanguine topics and the English says "Belt" in each; the Spanish names the real item, "cinto" for Tiro firme sanguíneo (a belt, lint's belt.legacy) and "zapatos" for Acecho sanguíneo (Shoes of Sanguine Stalking, filter item sanguineshoesstalking).
 # The %Faction article (docs/evidence/346/20261019-eval/verified.md "2a", owner call 3 of 2026-10-19): the filtered lines take "de la %Faction", the unfiltered one "de la facción %Faction".
 topic	Greeting 6	By your actions, you have lost the trust of the %Faction. Until you make amends, expect no favor from me.	2	Owner call 3 (2026-10-19, docs/evidence/346/20261019-eval/owner-calls.md): the faction-filtered copies say "de la %Faction"; 714212201106014849 has no faction filter, so no article fits every faction and it says "de la facción %Faction".
 # Script literals that must differ (tools/checks/twin_drift.py#literal_groups).
 literal	any	Buy the slave.	2	Savile Imayn's slave buttons (info 536523139115938165 in six slave topics, and 253158668146226794) name the slave's sex: "Compro a la esclava." for Ciralinde and Davina, the women, "Compro al esclavo." for the men.
-literal	any	Nevermind.	2	DECISIONS 339: "Olvídalo." backs out of a choice; "No me interesa." is kept where the button declines an offer (a slave, a contract, a copy for sale, the Beden Giladren ransom). Buttons that answer a question or sit in expiar say "Olvídalo.".
-literal	any	No, nevermind.	2	DECISIONS 339, as "Nevermind.": "No, no me interesa." declines an offer to join a faction, buy wives or fund the widow; "No, olvídalo." answers "Is that report for me?", "Shall we travel on?", "Would you take 200 drakes?" and "Do you have a diamond?".
+literal	any	Nevermind.	2	DEC-0339: "Olvídalo." backs out of a choice; "No me interesa." is kept where the button declines an offer (a slave, a contract, a copy for sale, the Beden Giladren ransom). Buttons that answer a question or sit in expiar say "Olvídalo.".
+literal	any	No, nevermind.	2	DEC-0339, as "Nevermind.": "No, no me interesa." declines an offer to join a faction, buy wives or fund the widow; "No, olvídalo." answers "Is that report for me?", "Shall we travel on?", "Would you take 200 drakes?" and "Do you have a diamond?".

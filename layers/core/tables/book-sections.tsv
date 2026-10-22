@@ -1,4 +1,4 @@
-# Rulings for scripts/book_sections.py (ROADMAP pass 6, DECISIONS 44/49).
+# Rulings for scripts/book_sections.py (ROADMAP pass 6, DEC-0044/49).
 # ruling: heading (sentence-case it) | title (write the Book name verbatim)
 #         | verse | name | skip (leave the line alone)
 id	line	ruling	replacement	why
@@ -7,21 +7,21 @@ sc_GrandfatherFrost	Llega el Abuelo Escarcha	verse		refrain of the song
 sc_fjaldingnote	Heinlen el Pesado	name		signature, a personal epithet
 sc_jeleen	sacerdote del Culto Imperial, Fuerte Frostmoth	skip		signature; "Fuerte Frostmoth" is a cell name
 sc_unclesweetshare	Llega el Tío Repartedulces	verse		refrain of the song
-BookSkill_Acrobatics2	Lugar: La Ciudad Imperial, Cyrodiil	skip		dateline (DECISIONS 44)
-BookSkill_Acrobatics2	Fecha: 7 del Deshielo, 397 3E	skip		dateline (DECISIONS 44)
-BookSkill_Alchemy1	-- Nerris Gan, Editor	skip		byline (DECISIONS 44)
+BookSkill_Acrobatics2	Lugar: La Ciudad Imperial, Cyrodiil	skip		dateline (DEC-0044)
+BookSkill_Acrobatics2	Fecha: 7 del Deshielo, 397 3E	skip		dateline (DEC-0044)
+BookSkill_Alchemy1	-- Nerris Gan, Editor	skip		byline (DEC-0044)
 BookSkill_Athletics4	Vivec les dijo, su Trino:	skip		a speech tag introducing the quoted sermon, not a heading
 BookSkill_Block1	Prometió entonces por el Templo y el Sagrado Tribunal	verse		a line of the sermon, not a heading
-BookSkill_Conjuration3	Gideon, Pantano Negro	skip		dateline (DECISIONS 44)
-BookSkill_Long Blade2	Gideon, Pantano Negro	skip		dateline (DECISIONS 44)
+BookSkill_Conjuration3	Gideon, Pantano Negro	skip		dateline (DEC-0044)
+BookSkill_Long Blade2	Gideon, Pantano Negro	skip		dateline (DEC-0044)
 BookSkill_Long Blade2	El Año Continúa en la Aurora del Sol	skip		colophon naming a month; month case is a books-batch question
-BookSkill_Mercantile3	El Mar Interior, Morrowind	skip		dateline (DECISIONS 44)
-BookSkill_Mysticism2	La Isla de Artaeum, Summerset	skip		dateline (DECISIONS 44)
-BookSkill_Mysticism2	Gilverdale, Bosque de Valen	skip		dateline (DECISIONS 44)
-BookSkill_Restoration4	Puerto-Helado, Inconsciencia	skip		dateline (DECISIONS 44)
-BookSkill_Restoration4	La Isla de Artaeum, Summerset	skip		dateline (DECISIONS 44)
-BookSkill_Sneak2	Paso Dorsza, Pantano Negro	skip		dateline (DECISIONS 44)
-BookSkill_Speechcraft3	Gideon, Pantano Negro	skip		dateline (DECISIONS 44)
+BookSkill_Mercantile3	El Mar Interior, Morrowind	skip		dateline (DEC-0044)
+BookSkill_Mysticism2	La Isla de Artaeum, Summerset	skip		dateline (DEC-0044)
+BookSkill_Mysticism2	Gilverdale, Bosque de Valen	skip		dateline (DEC-0044)
+BookSkill_Restoration4	Puerto-Helado, Inconsciencia	skip		dateline (DEC-0044)
+BookSkill_Restoration4	La Isla de Artaeum, Summerset	skip		dateline (DEC-0044)
+BookSkill_Sneak2	Paso Dorsza, Pantano Negro	skip		dateline (DEC-0044)
+BookSkill_Speechcraft3	Gideon, Pantano Negro	skip		dateline (DEC-0044)
 bk_A1_7_HuleeyaInformant	Estrella Cúspide y otros Encarnados en el pasado	skip		already converted; the row keeps the pass idempotent over "Estrella Cúspide"
 bk_AnnotatedAnuad	Los dwemer (los Profundos, a veces llamados enanos)	name		gloss list: the Anuad names of the peoples
 bk_AnnotatedAnuad	Los dunmer (los Oscuros o Malditos, los elfos oscuros)	name		gloss list: the Anuad names of the peoples
@@ -32,7 +32,7 @@ bk_ChildrensAnuad	Los bosmer (los Verdes o del Bosque, los elfos del bosque)	nam
 bk_HomiliesOfBlessedAlmalexia	Sotha Sil y los scribs	skip		already converted; the row keeps the pass idempotent over "Sotha Sil"
 bk_PilgrimsPath	El Canal Puzle: el santuario de la cortesía	skip		already converted; the row keeps the pass idempotent over "Canal Puzle"
 bk_ShortHistoryMorrowind	[en el Distrito de Vvardenfell]	skip		editorial insert; "Distrito de Vvardenfell" is a place name
-bk_TalMarogKersResearches	Final de la Recolección, año 172 3E	skip		dateline (DECISIONS 44)
+bk_TalMarogKersResearches	Final de la Recolección, año 172 3E	skip		dateline (DEC-0044)
 bk_a1_1_packagedecoded	Secretario Personal del emperador	skip		byline
 bk_a2_2_dagoth_message	Mi Señor, Amigo, y Compañero	skip		salutation in the archaic register (hand: variety-keep)
 bk_bartendersguide	2 Partes de Sangre de Traidores	skip		list line: item names follow the glossary
@@ -70,7 +70,7 @@ bk_firmament	El Ritual	name		Birthsign name, kept capitalized (GUIDELINES, Names
 bk_firmament	El Amante	name		Birthsign name, kept capitalized (GUIDELINES, Names)
 bk_firmament	La Sombra	name		Birthsign name, kept capitalized (GUIDELINES, Names)
 bk_firmament	La Torre	name		Birthsign name, kept capitalized (GUIDELINES, Names)
-bk_hospitality_papers	maestro Muthsera Angaredhel Lord-mago	skip		signature; "Lord-mago" keeps its capital (DECISIONS 46)
+bk_hospitality_papers	maestro Muthsera Angaredhel Lord-mago	skip		signature; "Lord-mago" keeps its capital (DEC-0046)
 bk_istunondescosmology	La Bahía Iliac	verse		a line of the song
 bk_istunondescosmology	Con la poco entusiasmada sociedad Occidental	verse		a line of the song
 bk_landdeed_hhrd	Rovone Arvel	name		a personal name
@@ -79,27 +79,27 @@ bk_letterfromllaalam	Mercancías Duraderas - +15%	skip		list line: item names fo
 bk_letterfromllaalam	Productos de Papel - +6%	skip		list line: item names follow the glossary
 bk_letterfromllaalam2	Mercancías Duraderas - +15%	skip		list line: item names follow the glossary
 bk_letterfromllaalam2	Productos de Papel - +6%	skip		list line: item names follow the glossary
-bk_manyfacesmissinggod	El Dios Dragón y el Dios Ausente	skip		god epithets the whole record capitalizes (DECISIONS 46); a books-batch question
+bk_manyfacesmissinggod	El Dios Dragón y el Dios Ausente	skip		god epithets the whole record capitalizes (DEC-0046); a books-batch question
 bk_notefrombildren	Liquen Verde	skip		list line: item names follow the glossary
 bk_notefromferele	Liquen Verde	skip		list line: item names follow the glossary
-bk_pillowinvoice	Enviado: día 8 del Lucero del Alba, 426 3E	skip		dateline (DECISIONS 44)
-bk_redbook426	Año 426 de la Era imperial	skip		dateline (DECISIONS 44)
+bk_pillowinvoice	Enviado: día 8 del Lucero del Alba, 426 3E	skip		dateline (DEC-0044)
+bk_redbook426	Año 426 de la Era imperial	skip		dateline (DEC-0044)
 bk_redbookofriddles	Los poetas conocen las almas de los Hombres	verse		a line of the riddle (hand: spell-nofix)
-bk_stronghold_c_hlaalu	Firma de Su Excelencia, duque de Vvardenfell	skip		"Su Excelencia" is a fixed treatment formula (DECISIONS 46)
+bk_stronghold_c_hlaalu	Firma de Su Excelencia, duque de Vvardenfell	skip		"Su Excelencia" is a fixed treatment formula (DEC-0046)
 bk_stronghold_ld_hlaalu	Baren Alen, Tesorero de la Gran Casa Hlaalu	skip		byline
-bk_uleni's_papers	La maestra Muthsera dunmer-de-Muy-Lejos Lord mago	skip		signature; "Lord" keeps its capital (DECISIONS 46)
+bk_uleni's_papers	La maestra Muthsera dunmer-de-Muy-Lejos Lord mago	skip		signature; "Lord" keeps its capital (DEC-0046)
 bk_wherewereyoudragonbroke	Mehra Nabisi, dunmer, maestra Triuna del Nuevo Templo:	skip		speaker attribution; "Nuevo Templo" is an organization
 bk_wherewereyoudragonbroke	R'leyt-harhr, khajiita, Compasivo con el Crines:	skip		speaker attribution with a personal epithet
-bk_wherewereyoudragonbroke	Mannimarco, Dios de los Gusanos, los Nigromantes:	skip		speaker attribution; "Dios de los Gusanos" is a god epithet (DECISIONS 46)
+bk_wherewereyoudragonbroke	Mannimarco, Dios de los Gusanos, los Nigromantes:	skip		speaker attribution; "Dios de los Gusanos" is a god epithet (DEC-0046)
 bk_ynglingletter	Archicanónigo Saryoni	skip		a letter's salutation, not a heading
 bookskill_conjuration5	Y el Corcel enviado, se une al acto	verse		a line of the poem
 bookskill_destruction1	ANARA:  Gracias, no, no tengo frío --	verse		a line of the play
 bookskill_destruction3	Un Fantasma	name		a dramatis personae entry
 bookskill_hand to hand4	Anterior Administrador de la Hacienda	skip		byline
 bookskill_light armor3	El primer hombre en la Sala	verse		a line of the song
-bookskill_light armor3	Había dejado al Lord de Gaer	verse		a line of the song; "Lord" keeps its capital (DECISIONS 46)
-bookskill_mercantile5	Lugar: Silvenar, Bosque de Valen	skip		dateline (DECISIONS 44)
-bookskill_mercantile5	Fecha: Día 13 del Ocaso del Sol, 397 3E	skip		dateline (DECISIONS 44)
+bookskill_light armor3	Había dejado al Lord de Gaer	verse		a line of the song; "Lord" keeps its capital (DEC-0046)
+bookskill_mercantile5	Lugar: Silvenar, Bosque de Valen	skip		dateline (DEC-0044)
+bookskill_mercantile5	Fecha: Día 13 del Ocaso del Sol, 397 3E	skip		dateline (DEC-0044)
 bk_playscript	ANARA:  No, gracias, no tengo frío --	verse		a line of the play (hand: spell-nofix)
 bk_a1_4_sharnsnotes	El Extraño	title		cited title of bk_a2_1_thestranger
 bk_a1_4_sharnsnotes	Profecías Perdidas	heading		section heading

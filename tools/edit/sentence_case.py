@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert Spanish `name` fields from upstream Title Case to sentence case.
 
-ROADMAP pass 4, DECISIONS 26. Upstream writes item, creature, spell and rank
+ROADMAP pass 4, DEC-0026. Upstream writes item, creature, spell and rank
 names in English Title Case ("Zapato Comun", "Espada de Hierro"); standard
 Spanish, and Bethesda's own Spanish localizations, capitalize only the first
 word and proper nouns ("Zapato comun", "Espada de hierro").
@@ -190,12 +190,12 @@ def convert(name: str, words: set[str], demonyms: set[str], phrases: list[str],
 
 
 def sign_names(records) -> set[str]:
-    """Every name a sign may carry to name a live cell (DECISIONS 215, 333).
+    """Every name a sign may carry to name a live cell (DEC-0215, DEC-0333).
 
     A sign names its cell verbatim, with the cell's capitals: the part after
     the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell
     "Vivec, <Cantón>, <Lugar>" gives its sign the natural order "<Lugar>
-    <Cantón>" (DECISIONS 236(4)). An Activator whose name is one of these is
+    <Cantón>" (DEC-0236(4)). An Activator whose name is one of these is
     a sign and keeps its casing, so this pass cannot undo it.
     """
     names: set[str] = set()

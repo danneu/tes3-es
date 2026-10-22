@@ -1,6 +1,6 @@
 """The base-game corrections log against the English masters and core.
 
-DECISIONS 431(5). For the layer's `corrections` log (tools/layout.py) this
+DEC-0431(5). For the layer's `corrections` log (tools/layout.py) this
 check reports, one line each:
 
   read       the log cannot be read (columns, JSON values, field paths);
@@ -9,7 +9,7 @@ check reports, one line each:
              two rows on one field, a type it cannot copy, a field that is
              text or the record's identity, was equal to now, no live core
              line, a row naming a female twin, or a core value (male line or
-             twin) other than was, which DECISIONS 348(3) keeps;
+             twin) other than was, which DEC-0348(3) keeps;
   empty      a row whose was is null and that does not fill an empty filter
              slot as tools/build/corrections.py#empty_slot_problem and
              #ladder_problem define it;

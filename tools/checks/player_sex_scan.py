@@ -6,7 +6,7 @@ Usage:
             [--topics <topic>[,<topic>...]] [--report <tsv>]
             [--unreviewed-out <jsonl>]
 
-DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
+DEC-0388 splits a Topic, Greeting, Persuasion or Voice line that
 genders the player into a male line and a female twin. The layer's
 `player-sex-reviewed` table (tools/checks/player_sex_review.py) holds one
 verdict per spoken line a reader judged: twin (it genders the player) or
@@ -33,9 +33,9 @@ exactly one class (`classify`), in this order:
                `--unreviewed-out` writes them as JSON Lines, the next
                sweep's input. The scan still exits 0 for them, since a sweep
                runs it to list them, but the check set fails on any
-               (tools/checks/runner.py#metrics; STATUS A385).
+               (tools/checks/runner.py#metrics; RUN-A385).
 No other rule lets a line through: the regex rules that once found
-candidates and excused false hits are retired (STATUS A389), so a line
+candidates and excused false hits are retired (RUN-A389), so a line
 genders the player only by its verdict.
 
 The scan exits 1 on a table row that names no line (on a scan of every
@@ -44,7 +44,7 @@ Choice labels still equal its male line's though the male line's twin
 verdict is about them: its shape is "choice label", or a piece of its
 words occurs in a label (`twin_labels_unchanged`). `split` copies the male
 line's result script, so a label nobody reworded keeps "Soy el
-Nerevarine" (STATUS A379).
+Nerevarine" (RUN-A379).
 
 The output is a TSV whose first three columns name the line as `split`
 reads them:
@@ -58,11 +58,11 @@ reads them:
   clip        "es" when that sound file has a Spanish clip
               (the layer's voice provenance): its text waits for the clip
   speaker_sex "pair" when the line is a half of a speaker-sex pair
-              (DECISIONS 274; aligned.tsv matches the copy `sex-copy`),
-              which a split turns into a chain of four (DECISIONS 390(3))
+              (DEC-0274; aligned.tsv matches the copy `sex-copy`),
+              which a split turns into a chain of four (DEC-0390(3))
   protected   the record lists that name the line (spell-nofix,
               variety-keep): `split` refuses it unless the owner approves
-              it with `--allow-protected <id>` (DECISIONS 413)
+              it with `--allow-protected <id>` (DEC-0413)
   words, shape, why, source
               the twin verdict: what changes for a female player, the
               kind of reference, the reader's reason and who judged it
@@ -279,7 +279,7 @@ def sex_paired(recs: list[Record]) -> list[Record]:
     line and only a man reaches the later one. A female line at another
     disposition or for the other speaker sex covers nobody: "What is it,
     lass?" at 50 does not keep a woman from the Nord's "Get out of here,
-    before you get hurt!" at 0 (STATUS A386)."""
+    before you get hurt!" at 0 (RUN-A386)."""
     out: list[Record] = []
     female: set[str] = set()
     for r in recs:
@@ -311,11 +311,11 @@ def read_aligned(path: Path) -> tuple[dict[tuple[str, str], str], set[tuple[str,
 def speaker_sex_pair(records: list[Record], pos: int, topic: str,
                      sex_copies: set[tuple[str, str]]) -> bool:
     """True when the line at `pos` is a half of a speaker-sex pair
-    (DECISIONS 274): it, or the line right after it, is aligned as a
+    (DEC-0274): it, or the line right after it, is aligned as a
     speaker-sex copy and copies the line before it by place and filters
     (`align.speaker_sex_copy_of`). Place and filters alone are not enough:
     two vanilla lines that differ only by speaker sex, each with its own
-    English, match them too, and are no copy (Regression, STATUS A376:
+    English, match them too, and are no copy (Regression, RUN-A376:
     5856306951826118985 and four more were held as pairs)."""
     rec = records[pos]
     prev = records[pos - 1] if pos else None
@@ -601,7 +601,7 @@ def in_order(lines: list[Unreviewed]) -> list[Unreviewed]:
 def unreviewed_lines(lines: list[Unreviewed]) -> list[str]:
     """What to print about the unreviewed lines: each line's plugin, id and
     topic, the first SHOWN_UNREVIEWED of them, and how to judge them. The
-    check set fails on any (tools/checks/runner.py#metrics, STATUS A385)."""
+    check set fails on any (tools/checks/runner.py#metrics, RUN-A385)."""
     if not lines:
         return []
     ordered = in_order(lines)

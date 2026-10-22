@@ -9,7 +9,7 @@ With no files, checks every `<context>/es.yaml` of the layer's l10n assets;
 the GameSettings come from its ancestry's plugin directories (tools/layout.py).
 
 These files are outside the plugins, so `spell.py`, `glossary.py` and `variety.py`
-never see them (DECISIONS 145, TOOLING 146). Nothing else checks them either,
+never see them (DEC-0145, TOOL-0146). Nothing else checks them either,
 and the failure that matters is silent: OpenMW's `Manager::readLangData`
 catches a parse or format error, logs "Cannot load message bundles" and moves
 on, so one bad file drops its whole context back to English with nothing on

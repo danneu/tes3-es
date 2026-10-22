@@ -130,7 +130,7 @@ def load_lines(src_dirs, skip):
     """Every DialogueInfo and Book field with text, in the plugins' reading order.
 
     A record held by several plugins is kept once, under the first plugin
-    that holds it: `batch.py apply` writes every copy anyway (DECISIONS 11).
+    that holds it: `batch.py apply` writes every copy anyway (DEC-0011).
     """
     lines, seen, topic_type = [], set(), None
     order = 0
@@ -381,7 +381,7 @@ def plan_rows(lines, target, minimum, maximum):
                  ["--plugin", plugin, "--unattached", "--type", kind], "--topic")
 
     # 6. Books, one unit per book: a book is far longer than a dialogue line,
-    # so the unit is the record, and Opus writes them (DECISIONS 40 note).
+    # so the unit is the record, and Opus writes them (DEC-0040 note).
     for ln in books:
         slug = re.sub(r"[^a-z0-9._-]+", "-", ln.id.lower()).strip("-")
         rows.append((f"book-{slug}", ["--books", ln.id], 1))

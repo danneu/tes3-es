@@ -43,7 +43,7 @@ LINK_SEPARATORS = "\n\r \t'\"(["
 # Record types whose text the engine draws without parsing hypertext.
 # Ini: the class-quiz and level-up strings are drawn by InfoBoxDialog and
 # the level-up window as plain MyGUI captions; no parseHyperText
-# (apps/openmw/mwgui/charactercreation.cpp, levelupdialog.cpp; TOOLING 138).
+# (apps/openmw/mwgui/charactercreation.cpp, levelupdialog.cpp; TOOL-0138).
 UNLINKED_TYPES = {"Book", "Ini"}
 
 
@@ -63,12 +63,12 @@ def links_text(record_type, dialogue_type=None, quest_state=None):
     journalviewmodel.cpp:108, inside `BaseEntry::ensureLoaded`, over
     `mEntry->getText()` -- a journal entry's body. So a topic id that a
     quest title happens to contain never linked, and a title losing one is a
-    checker artifact, never a reason to keep a mistranslation (DECISIONS 133).
+    checker artifact, never a reason to keep a mistranslation (DEC-0133).
 
     A Voice line (Hello, Idle, Attack, Hit, Flee, Thief...) is not
     hyperlinked either: `DialogueManager::say` shows it only as a subtitle
     message box (openmw f4bec414, apps/openmw/mwdialogue/
-    dialoguemanagerimp.cpp:655-656; TOOLING 238).
+    dialoguemanagerimp.cpp:655-656; TOOL-0238).
     """
     if record_type in UNLINKED_TYPES:
         return False
@@ -217,7 +217,7 @@ class Vocabulary:
             # A topic the plugin deletes (the English id replaced by a
             # Spanish one) never links in game, so its id is not a phrase
             # to protect even when it is also a Spanish word ("saber",
-            # "Arena"). DECISIONS 78(1), 130.
+            # "Arena"). DEC-0078(1), TOOL-0130.
             if "DELETED" in str(rec.get("flags", "")):
                 return
             self._put(self.topics, rec.get("id"))

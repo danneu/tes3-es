@@ -41,9 +41,9 @@ between two marker comments: a `data=` line with a placeholder path, one
 character-creation questions and level-up messages, and last
 `fallback=Fonts_Font_0,TES3ES_Cards`. That line makes the layer's own
 TrueType font, in `Fonts/`, the default font: the game's bitmap fonts cannot
-draw "¿", "¡", "Ñ" or accented capitals (TOOLING 374). The last `content=`
+draw "¿", "¡", "Ñ" or accented capitals (TOOL-0374). The last `content=`
 line, `Correcciones (es).esp`, is the base-game corrections plugin
-(DECISIONS 431): fixes of vanilla mistakes that the game's own data shows,
+(DEC-0431): fixes of vanilla mistakes that the game's own data shows,
 generated from `layers/core/tables/corrections.tsv`. It changes no text,
 and a player may delete its line.
 
@@ -66,7 +66,7 @@ The release ships loose files, not the BSA. OpenMW registers every BSA before
 every data directory, so a loose file overrides the same path in any BSA
 (`components/vfs/registerarchives.cpp#VFS::registerArchives`), and a loose
 folder needs no `fallback-archive=` line. `just bsa` still builds the archive
-for the custom engine of TOOLING 210.
+for the custom engine of TOOL-0210.
 
 ## Credits
 
@@ -75,7 +75,7 @@ Morrowind translation was made by Josseh and Eiduk, and the Tribunal and
 Bloodmoon translations by Clan DLAN. The upstream maintainers also made the
 Spanish artwork this project keeps: maps, menu textures and journal buttons.
 Their plugins were a starting point only: `layers/core/plugins/` was unpacked
-from them once and is now the only source (DECISIONS 348). Git history keeps
+from them once and is now the only source (DEC-0348). Git history keeps
 the upstream plugins under `original/` (last in fc08b69d).
 
 ## Spanish voice acting
@@ -217,7 +217,7 @@ names that command, so no apply drops them. Nothing in the workflow writes `laye
 
 `just check` runs every check of the set (`tools/checks/runner.py#commands_for`).
 `just check-quick` reuses a check's stored result when its inputs are
-unchanged (`tools/checks/cache.py`, TOOLING 437 and 440): fast feedback while
+unchanged (`tools/checks/cache.py`, TOOL-0437 and TOOL-0440): fast feedback while
 editing. The pre-commit hook runs no check: it accepts a commit only when a
 passing `just check` receipt verified exactly the staged tree under the same
 MW_DATA masters and tools (stage everything, run `just check`, then commit).
@@ -241,9 +241,10 @@ may rewrite, and their stale rows do not fail. `just replace` skips only
 
 `STATUS.md` is the working board. In `docs/`: `GUIDELINES.md` the style
 rules, `ROADMAP.md` the passes, `DECISIONS.md` and `TOOLING.md` the
-append-only logs, and `DIGEST.md` their live rules by topic. `just digest`
+logs, and `DIGEST.md` their live rules by topic. `just digest`
 fails when the digest misses an entry. `just doc-paths` fails when a live doc
-cites a path git does not track.
+cites a path git does not track. `just cites` fails a cite that is not one
+live token (`DEC-0447`, `TOOL-0325`, `RUN-A392`).
 
 ## Dependencies
 

@@ -1,7 +1,7 @@
 # Splitting player-gendered lines by player sex: design
 
 Read-only research, 2026-10-15, for the ROADMAP Deferred item "Split lines
-that gender the player by player sex" (DECISIONS 243). It builds on the T58
+that gender the player by player sex" (DEC-0243). It builds on the T58
 research (`docs/evidence/243/20260923-t58-gender-research.md`), rechecks its engine facts,
 and adds one finding that removes 243's blocker.
 
@@ -27,16 +27,16 @@ T58 used). Line numbers refer to that commit.
   and no string globals.
 - Recommendation (section 6): split, using explicit links plus a `.top`
   file for the lost-link lines; store F in `layers/core/plugins/`, gated against M; generalize
-  the DECISIONS 274 tooling. Owner calls are marked **[OWNER]**.
+  the DEC-0274 tooling. Owner calls are marked **[OWNER]**.
 
 ## 1. The problem
 
 Spanish marks gender where English does not. A line that addresses or
 describes the player ("Bienvenido, forastero", "estás herido", "eres el
-Elegido") must pick one gender, and the line plays for both sexes. DECISIONS
-243(1) set the masculine as the generic. 243(2) deferred the split until the
+Elegido") must pick one gender, and the line plays for both sexes. DEC-0243(1)
+set the masculine as the generic. 243(2) deferred the split until the
 lost-link problem is solved. 243(3) already ruled on "sir" and "brother": the
-female version says "señora" and "hermana". DECISIONS 265(1) allows unmarked
+female version says "señora" and "hermana". DEC-0265(1) allows unmarked
 wording when a line is rewritten for another reason. GUIDELINES.md does not
 state the 243 rule; its only rule about addressing the player is tú (line 88).
 
@@ -102,7 +102,7 @@ break: "forastera" does not contain "forastero", and the same goes for
     - In 7 of T58's candidates an expansion master inserts an info ahead of
       M, so Q is not M's stored prev, and a check must replay the load order.
     - It degrades safely: a missing F gives women the masculine line.
-  - **(P2) house pattern of DECISIONS 274:** M filtered PcSex=0, F filtered
+  - **(P2) house pattern of DEC-0274:** M filtered PcSex=0, F filtered
     PcSex=1 placed *after* M with F.prev = M.
     - M's prev is unchanged, and F's prev is already known when F loads, so
       file order and expansion inserts don't matter. No replay is needed.
@@ -156,7 +156,7 @@ break: "forastera" does not contain "forastero", and the same goes for
   of the word (the match length is the keyword length,
   `keywordsearch.cpp:62`). It is not useful here.
 - Side finding: the Bloodmoon topic id `Imperial @ley#` (topics.tsv row for
-  "Imperial law"; since STATUS A280 renamed to "ley imperial",
+  "Imperial law"; since RUN-A280 renamed to "ley imperial",
   `layers/core/plugins/Bloodmoon (es)/24_Dialogue/0746_ley_imperial.json`)
   contains the markers itself. No text can link it: any `@ley#` in a line is
   cut out as an explicit link to "ley". The id appears in nothing in `layers/core/plugins/`
@@ -182,7 +182,7 @@ macro-based solution does not exist without an engine change.
 The T58 candidate script (`docs/evidence/243/20260923-t58-candidates.py`), rerun
 read-only today on the current tree. Its outputs are kept as
 the candidate lines and the lines that cannot be split, two working
-lists deleted as uncited in run A257:
+lists deleted as uncited in run RUN-A257:
 
 | | count |
 |---|---|
@@ -333,11 +333,11 @@ recommended.
   - `rg` finds no other filter comparison in `scripts/` or `linkmap/`.
 
   So P2 creates no new finding class.
-- The four-way case. A few "mi oficio" lines are already DECISIONS 274
+- The four-way case. A few "mi oficio" lines are already DEC-0274
   speaker-sex pairs whose words also gender the player. In the current
   candidates these are the Commoner pair ("Soy plebeyo/plebeya")
   15382100702495829733 / 4177538260429124847 and the Knight pair
-  22218271942514215093 / 5750208291801544620. DECISIONS 277 kept "TÚ eres
+  22218271942514215093 / 5750208291801544620. DEC-0277 kept "TÚ eres
   forastero" in such copies, so the scan may find a few more.
   - Under P2 each of these becomes a chain of four infos:
     - Mm: speaker Male, PcSex 0;
@@ -355,7 +355,7 @@ recommended.
 
 - **Ids:** `female_id = male_id + "F"`, as T58 proposed. Every vanilla INFO
   id is all digits, so this cannot collide, and it makes the pair visible
-  in any grep. DECISIONS 274 minted ad-hoc numeric ids
+  in any grep. DEC-0274 minted ad-hoc numeric ids
   (commit 7b4ee591), which works but hides the pair. A search of `scripts/`
   and `linkmap/` (`rg "isdigit\(|\\d+|int\(.*id"`) found no code that
   parses an INFO id as a number. The only `isdigit` is in `voice_ui/store.py`,
@@ -404,15 +404,15 @@ and stays masculine by design.
 
 ### Tooling to change
 
-These generalize the DECISIONS 274 machinery:
+These generalize the DEC-0274 machinery:
 
 - **align / coverage:** `sex_copy_of` recognizes a PcSex pair, and F takes
   M's English with match `sex-copy`.
 - **topic_graph / linkmap:** a PcSex copy shares its sibling's rows
-  (TOOLING 276 rule). The keyword walk models explicit `@x#` links through
+  (TOOL-0276 rule). The keyword walk models explicit `@x#` links through
   the `.top` table. `learnable` counts explicit links.
 - **twin_drift:** halves are compared through the subst table
-  (`twins-sex-words.tsv`, TOOLING 281, extended to the player's words).
+  (`twins-sex-words.tsv`, TOOL-0281, extended to the player's words).
 - **dupes:** F's signature includes PcSex, so no `line` finding arises; F
   counts as new content (d).
 - **voice_stale:** 11 Voice candidates have a Spanish clip. F needs its own

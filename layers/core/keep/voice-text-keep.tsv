@@ -3,7 +3,7 @@
 # from (the layer's voice provenance, compared as the voice tool compares it).
 # The fix the gate names is deleting the clip, not a row here: the text wins,
 # and the line plays the English recording until the owner voices it again
-# (DECISIONS 399(2); `python3 -m tools.voice.clips drop <id>`). A row is for
+# (DEC-0399(2); `python3 -m tools.voice.clips drop <id>`). A row is for
 # a mismatch the owner chooses to hear, with the reason. Columns:
 # id<TAB>clip<TAB>note. id is the INFO id; clip the provenance key, as the
 # check prints it. `#` comments allowed, note required; a row that excuses

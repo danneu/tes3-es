@@ -5,9 +5,9 @@ the Spanish text the clip was synthesized from. A dialogue record whose
 current text differs from that has a stale clip that must be regenerated.
 
 The female twin of a line split by player sex plays its male line's clip
-(DECISIONS 388(3)), so its feminine text is no sign of a stale clip: only
+(DEC-0388(3)), so its feminine text is no sign of a stale clip: only
 the male line is compared (align.player_sex_copy_of). A twin on its own
-path (align.twin_sound, DECISIONS 399(3)) has its own clip and is compared.
+path (align.twin_sound, DEC-0399(3)) has its own clip and is compared.
 """
 from __future__ import annotations
 

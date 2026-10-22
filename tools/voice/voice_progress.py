@@ -29,7 +29,7 @@ def audio_paths(directory: Path) -> set[str]:
 
 def unmatched_paths(english: set[str], spanish: set[str]) -> set[str]:
     """The Spanish files with no English counterpart. A female twin's own
-    clip (DECISIONS 399(3)) has none of its own: it stands beside its male
+    clip (DEC-0399(3)) has none of its own: it stands beside its male
     line's file, and is not a vanilla file to port, so it is not counted."""
     twins = {twin_sound_path(path).casefold() for path in english}
     return spanish - english - twins

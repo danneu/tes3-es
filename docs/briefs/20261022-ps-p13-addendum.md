@@ -4,7 +4,7 @@ Read `docs/briefs/20261021-player-sex-brief.md` in full first. It is the
 brief of this run; this file adds the editor's notes for its 135 items.
 Where the two differ, this file wins for these lines only.
 
-The run carries out DECISIONS 444 (a rank about the player follows her
+The run carries out DEC-0444 (a rank about the player follows her
 sex). A targeted reread of the player's rank found these lines, whose
 verdict was `none`, and a sweep of the existing female twins found 40
 that still put a masculine rank on her. Lines are in Morrowind (es)
@@ -20,13 +20,13 @@ There are two kinds of item:
   masculine rank about her. The flag says what to change. Change only
   that; the rest of the twin was accepted and stays.
 
-## The rules (DECISIONS 444)
+## The rules (DEC-0444)
 
 1. A rank name written out in the line and said of the player takes her
    sex, with its article and adjectives: "Una conjuradora del Gremio de
    Magos", "eres la gran maestra", "te nombraré nueva gran maestra",
    "maestra del Gremio", "archimaga", "ladrona maestra" (the glossary's
-   forms), "caballera" (DECISIONS 277(1)), "consejera", "servidora",
+   forms), "caballera" (DEC-0277(1)), "consejera", "servidora",
    "guardiana", "hermana de la Casa". Do not reword around a rank that has
    a feminine: 444 rejected that.
 2. A rank with one form for both sexes changes only its article:
@@ -37,10 +37,10 @@ There are two kinds of item:
    and "clérigo" (1204330962313544360F).
 4. The `%PCRank` and `%NextPCRank` tags print the rank record's one name,
    so the tag keeps its form and the words around it are reworded so no
-   article or adjective agrees with it (390(6), 393(4)): "Desde ahora
+   article or adjective agrees with it (DEC-0390(6), DEC-0393(4)): "Desde ahora
    eres %PCName, %NextPCRank.", "Tienes el rango de %PCRank de la Casa
    Redoran.", "¿Qué puedo hacer por ti, %PCRank?". This covers "un
-   %PCRank" in a remark that means her (444(3)): "No tengo tareas para el
+   %PCRank" in a remark that means her (DEC-0444(3)): "No tengo tareas para el
    rango de %PCRank", "alguien con el rango de %PCRank". Never write "una
    %PCRank" or "la %PCRank".
 5. A rank held by someone else stays: the speaker's own ("Yo solía ser el
@@ -85,7 +85,7 @@ lines stand; the others are replaced here.
 - 1668115217884521023F, 2980832791150510933F: "¿Qué puedo hacer por ti,
   %PCRank?"; 2584955311486720318F "¿Y qué te trae por aquí, %PCRank?";
   8645196023238827264F (Ajira) "¿Qué le pides a Ajira, %PCRank?".
-- "un %PCRank" that means her (444(3)): 8815193872095518737F,
+- "un %PCRank" that means her (DEC-0444(3)): 8815193872095518737F,
   2665319200174794018F, 12572144892470120733F, 25623103982660214250F,
   58218803273127145F, 26152322701389323290F, 233647502054425429F,
   96971868859129593F ("ningún %PCRank" -> "nadie con el rango de
@@ -166,7 +166,7 @@ lines stand; the others are replaced here.
 Each flag names the change. In short: "maestra del Gremio" (and
 "Felicidades, maestra %PCName") in eight twins; "gran maestra" in five,
 two of which (1976331762827310505F, 7188160771830629224F) carry an older
-verdict note that kept "gran maestro" under 390(6): DECISIONS 444
+verdict note that kept "gran maestro" under DEC-0390(6): DEC-0444
 overrides it; "archimaga", "archimaestra", "caballera del Dragón
 Imperial", "consejera", "capitana", "bruja", "novata", "operativa",
 "título de maestra"; the factor reword in 1687916831263988386F; and Ranis
@@ -190,7 +190,7 @@ operativo" row goes unused once 22194207702261424617F and
 
 The 9 new Tribunal (es) Hello twins and 9 existing ones are Voice lines
 with no Spanish clip; each twin falls back to its male line's clip
-(DECISIONS 415) and takes no marker. The four "Lancero y legionaria"
+(DEC-0415) and takes no marker. The four "Lancero y legionaria"
 twins (2733827307666132740F, 21433278452848329161F, 1407628182211415018F,
 6996112071539525271F) become "Lancera y legionaria." and the four
 "Campeón y legionaria" twins (2130010009260328435F, 289981310164114895F,

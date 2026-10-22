@@ -1,0 +1,263 @@
+"""Every entry and run cite in a live file is one well-formed, live token.
+
+The cite gate of plan/261022-1259 (I1, D3, D14). An entry of
+docs/DECISIONS.md is cited as `DEC-NNNN`, one of docs/TOOLING.md as
+`TOOL-NNNN` (four digits; a sub-item is `DEC-0399(3)`), and a run as
+`RUN-A###` (an A and the run's number). A problem is:
+- malformed: a `DEC-`, `TOOL-` or `RUN-` token not of that shape;
+- dead: a well-formed `DEC-`/`TOOL-` token that heads no entry of its log;
+- old: a spelling the rename of tools/edit/rename_cites.py retired (the
+  log's name or "STATUS" before a number or run, an untokened log heading,
+  and in the digest a one-letter cite);
+- empty: a log with no entry heading at all, so a heading pattern that
+  matches nothing cannot pass.
+`DEC-NNNN`, `TOOL-NNNN` and `RUN-A###` are placeholders and pass, and so
+does a bare prefix such as `DEC-`, which names the kind of token.
+
+Live files: the docs tools/checks/doc_paths.py#live_docs reads, the tracked
+code and recipes (tools/, scripts/, .claude/, .githooks/, the justfile), each
+layer's term rows (but their `legacy_notes`, quotes of the frozen legacy
+ledger), keep and table files, and the `_`-keyed lines of its plugins
+(record notes). The tests are not live. Text between the markers
+`<!-- history-note -->` and `<!-- /history-note -->` is exempt: the header
+note of plan/261022-1259/D2 names the old spellings on purpose.
+
+Prints `cites: <file>:<line> <kind> <token>` per problem, then
+`cites: N problems`; exits 1 when N > 0.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+import re
+import sys
+from typing import Literal
+
+from tools.checks.doc_paths import live_docs, tracked
+from tools.layout import Tree, tree
+
+Kind = Literal['DEC', 'TOOL']
+# Each log's token prefix, by its doc name in tools/layout.py.
+LOGS: dict[Kind, str] = {'DEC': 'decisions', 'TOOL': 'tooling'}
+HEADING = re.compile(r'^## (DEC|TOOL)-(\d{4})\. ', re.MULTILINE)
+OLD_HEADING = re.compile(r'^## \d+\. ', re.MULTILINE)
+MARKED = re.compile(r'<!-- history-note -->.*?<!-- /history-note -->', re.DOTALL)
+# What follows a token's prefix, up to the first space or prose mark, with
+# an optional parenthesized sub-item; checked whole, so a doubled hyphen or
+# a sub-item that is not a number (or a range of them) is malformed.
+ENTRY_TOKEN = re.compile(r'\b(DEC|TOOL)-([\w#-]*(?:\([^)\s]*\))?)')
+RUN_TOKEN = re.compile(r'\bRUN-([\w#-]*)')
+ENTRY_SHAPE = re.compile(r'(\d{4}|NNNN)(?:\(\d{1,2}(?:[-–]\d{1,2})?\))?')
+# These stand for any token, and a bare prefix (`DEC-` alone) names the kind.
+PLACEHOLDERS: frozenset[str] = frozenset({'NNNN', 'A###'})
+# Bare spellings the rename turned into tokens: a run id (two or three
+# digits, not inside a path or word) and an entry's sub-item. They are old
+# only where the rename read them: a run id everywhere, a sub-item outside
+# code and plans, and only when one log alone heads its number.
+# The literal comes first so the scan can skip ahead to each "A".
+BARE_RUN = re.compile(r'A(?<![\w/.\-]A)(\d{2,3})(?:[-–]A(\d{2,3}))?(?![\w/])')
+SUB_ITEM = re.compile(r'(?<![\w./#\-])(\d{2,3})(\(\d{1,2}\))(?![\w])')
+# Where a sub-item may close a number: a scan for this is far faster than
+# one for SUB_ITEM, which `sub_items` then matches at each hit.
+SUB_OPEN = re.compile(r'\((?<=\d\()\d{1,2}\)')
+# A line break inside a comment or docstring may sit between the log's
+# name and its number.
+GAP = r'(?:\s|#|//|\*)+'
+OLD_CITE = re.compile(r'\b(?:DECISIONS|TOOLING)' + GAP + r'\d+|\bSTATUS' + GAP + r'A\d+')
+OLD_DIGEST = re.compile(r'(?<![\w/-])[DT]\d+\b')
+# The code and recipe roots whose tracked files are live.
+CODE: tuple[str, ...] = ('tools/', 'scripts/', '.claude/', '.githooks/')
+CODE_FILES: frozenset[str] = frozenset({'justfile'})
+CODE_SUFFIXES: tuple[str, ...] = ('.py', '.sh', '.js', '.html', '.md', '')
+# A term row's `legacy_notes`: quotes of the frozen legacy ledger, which keep
+# its old spellings (tests/test_legacy_ledger.py).
+LEGACY_NOTES = re.compile(r'"legacy_notes": \[(?:\s*"(?:[^"\\]|\\.)*",?)*\s*\]')
+# A layer's data files outside its plugins whose notes may cite.
+DATA_SUFFIXES: tuple[str, ...] = ('.tsv', '.txt', '.toml')
+
+
+@dataclass(frozen=True)
+class Entries:
+    """The entry numbers each log heads."""
+    numbers: dict[Kind, frozenset[int]]
+
+    @classmethod
+    def parse(cls, logs: dict[Kind, str]) -> Entries:
+        return cls({kind: frozenset(int(n) for k, n in HEADING.findall(text) if k == kind)
+                    for kind, text in logs.items()})
+
+    def has(self, kind: Kind, number: int) -> bool:
+        return number in self.numbers.get(kind, frozenset())
+
+    def unique(self, number: int) -> bool:
+        """Whether exactly one log heads `number`."""
+        return sum(number in found for found in self.numbers.values()) == 1
+
+
+def exempt(text: str) -> str:
+    """`text` with each marked history note blanked, its line breaks kept."""
+    return MARKED.sub(lambda m: '\n' * m.group(0).count('\n'), text)
+
+
+def sub_items(text: str) -> list[re.Match[str]]:
+    """The SUB_ITEM matches of `text`, found from each SUB_OPEN hit."""
+    found: list[re.Match[str]] = []
+    for hit in SUB_OPEN.finditer(text):
+        start = hit.start()
+        while start > 0 and text[start - 1].isdigit() and hit.start() - start < 4:
+            start -= 1
+        m = SUB_ITEM.match(text, start)
+        if m is not None and m.end() == hit.end():
+            found.append(m)
+    return found
+
+
+def problems_in(text: str, entries: Entries, *, digest: bool = False,
+                log: Kind | None = None, bare_items: bool = True
+                ) -> list[tuple[int, str, str]]:
+    """(line, kind, token) for each problem of one file's text. `digest`
+    adds the digest's retired one-letter cites; `log` names the log the text
+    is, whose headings must carry its own prefix; `bare_items` checks bare
+    sub-items, which code and plans may hold as other numbering."""
+    text = exempt(text)
+    found: list[tuple[int, str, str]] = []
+    # Line numbers counted on from the last match, since each pattern's
+    # matches come in order; counting from the start each time made a large
+    # table quadratic.
+    last = [0, 1]
+
+    def line(at: int) -> int:
+        if at < last[0]:
+            last[:] = [0, 1]
+        last[1] += text.count('\n', last[0], at)
+        last[0] = at
+        return last[1]
+
+    # A substring test is far cheaper than a scan, and most files hold
+    # neither kind of token.
+    entry_scan = 'DEC-' in text or 'TOOL-' in text
+    old_scan = 'DECISIONS' in text or 'TOOLING' in text or 'STATUS' in text
+    for m in ENTRY_TOKEN.finditer(text) if entry_scan else ():
+        kind, rest = m.group(1), m.group(2)
+        shape = ENTRY_SHAPE.fullmatch(rest)
+        if rest in PLACEHOLDERS or (not rest and not text[m.end():m.end() + 1].isalnum()):
+            continue
+        if shape is None:
+            found.append((line(m.start()), 'malformed', m.group(0)))
+        elif (shape.group(1) != 'NNNN'
+              and not entries.has(kind, int(shape.group(1)))):  # type: ignore[arg-type]
+            found.append((line(m.start()), 'dead', m.group(0)))
+    for m in RUN_TOKEN.finditer(text) if 'RUN-' in text else ():
+        rest = m.group(1)
+        if rest in PLACEHOLDERS or (not rest and not text[m.end():m.end() + 1].isalnum()):
+            continue
+        if not re.fullmatch(r'A\d+', rest):
+            found.append((line(m.start()), 'malformed', m.group(0)))
+    if bare_items:
+        for m in sub_items(text):
+            if entries.unique(int(m.group(1))):
+                found.append((line(m.start()), 'old', m.group(0)))
+    retired: list[tuple[int, int]] = []
+    for m in OLD_CITE.finditer(text) if old_scan else ():
+        retired.append(m.span())
+        found.append((line(m.start()), 'old', ' '.join(m.group(0).split())))
+    for m in BARE_RUN.finditer(text) if 'A' in text else ():
+        # A run id inside a retired STATUS cite is reported once, as that cite.
+        if not any(start <= m.start() < end for start, end in retired):
+            found.append((line(m.start()), 'old', m.group(0)))
+    if digest:
+        for m in OLD_DIGEST.finditer(text):
+            found.append((line(m.start()), 'old', m.group(0)))
+    if log is not None:
+        for m in OLD_HEADING.finditer(text):
+            found.append((line(m.start()), 'old', m.group(0).strip()))
+        for m in HEADING.finditer(text):
+            if m.group(1) != log:
+                found.append((line(m.start()), 'misfiled', f'{m.group(1)}-{m.group(2)}'))
+    return sorted(found)
+
+
+NOTE_LINE = re.compile(r'^[ \t]*"_.*$', re.MULTILINE)
+
+
+def notes(text: str) -> list[tuple[int, str]]:
+    """(line number, line) for each `_`-keyed line of a plugin file."""
+    return [(text.count('\n', 0, m.start()) + 1, m.group(0)) for m in NOTE_LINE.finditer(text)]
+
+
+def live_files(layout: Tree, files: list[str]) -> dict[str, str]:
+    """Each live file, repository-relative, with how it is read: 'doc',
+    'code', 'data' or 'notes' (a plugin file, of which only the record
+    notes count)."""
+    root = layout.root
+    found: dict[str, str] = {doc: 'doc' for doc in live_docs(layout, files)}
+    for f in files:
+        if (f in CODE_FILES or f.startswith(CODE)) and Path(f).suffix in CODE_SUFFIXES:
+            found.setdefault(f, 'code')
+    for layer in layout.ordered():
+        home = str(layer.home.relative_to(root)) + '/'
+        plugins = str(layout.place(layer.id, 'plugins').relative_to(root)) + '/'
+        skipped = tuple(str(layout.place(layer.id, part).relative_to(root)) + '/'
+                        for part in ('assets', 'ini', 'term-ledger'))
+        terms = str(layout.place(layer.id, 'terms').relative_to(root))
+        for f in files:
+            if not f.startswith(home) or f.startswith(skipped):
+                continue
+            if f.startswith(plugins):
+                if f.endswith('.json'):
+                    found[f] = 'notes'
+            elif f == terms or f.endswith(DATA_SUFFIXES):
+                found.setdefault(f, 'data')
+    return dict(sorted(found.items()))
+
+
+def load_entries(layout: Tree) -> tuple[Entries, dict[Kind, str]]:
+    """The logs' entries, and each log's repository-relative path."""
+    texts = {kind: layout.doc(name).read_text(encoding='utf-8') for kind, name in LOGS.items()}
+    paths = {kind: str(layout.doc(name).relative_to(layout.root)) for kind, name in LOGS.items()}
+    return Entries.parse(texts), paths
+
+
+def check(layout: Tree, files: list[str]) -> list[str]:
+    """The problem lines of the checkout's live files."""
+    root = layout.root
+    entries, logs = load_entries(layout)
+    problems = [f'cites: {logs[kind]}:0 empty no entry heading'
+                for kind in LOGS if not entries.numbers[kind]]
+    log_of = {path: kind for kind, path in logs.items()}
+    digest = str(layout.doc('digest').relative_to(root))
+    terms = {str(layout.place(layer.id, 'terms').relative_to(root)) for layer in layout.ordered()}
+    plans = str(layout.doc('plans').relative_to(root)) + '/'
+    for f, how in live_files(layout, files).items():
+        raw = (root / f).read_bytes()
+        if how == 'notes' and b'"_' not in raw:
+            continue
+        text = raw.decode('utf-8')
+        if f in terms:
+            text = LEGACY_NOTES.sub(lambda m: '\n' * m.group(0).count('\n'), text)
+        if how == 'notes':
+            for at, line in notes(text):
+                for _, kind, token in problems_in(line, entries):
+                    problems.append(f'cites: {f}:{at} {kind} {token}')
+            continue
+        bare_items = how != 'code' and not f.startswith(plans)
+        for number, kind, token in problems_in(text, entries, digest=f == digest,
+                                               log=log_of.get(f), bare_items=bare_items):
+            problems.append(f'cites: {f}:{number} {kind} {token}')
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.parse_args(argv)
+    layout = tree()
+    problems = check(layout, tracked(str(layout.root)))
+    for problem in problems:
+        print(problem)
+    print(f'cites: {len(problems)} problems')
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

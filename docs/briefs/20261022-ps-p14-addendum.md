@@ -4,7 +4,7 @@ Read `docs/briefs/20261021-player-sex-brief.md` in full first. It is the
 brief of this run; this file adds the editor's notes for its 162 items.
 Where the two differ, this file wins for these lines only.
 
-The run carries out DECISIONS 444 and 445 on the rank greetings. A
+The run carries out DEC-0444 and DEC-0445 on the rank greetings. A
 targeted read of the lines that say the player's rank found 151 Tribunal
 (es) Hello greetings that address her by her rank, and 11 other lines.
 The editor added Caius Cosades's "Si quieres ser mago, únete". Every
@@ -15,8 +15,8 @@ male line.
 ## The rules
 
 1. A rank written out and said to or of the player takes her sex, with
-   its article and adjectives (DECISIONS 444(1)).
-2. The ranks whose feminine was in doubt take these forms (445(1)):
+   its article and adjectives (DEC-0444(1)).
+2. The ranks whose feminine was in doubt take these forms (DEC-0445(1)):
    Patriarch "matriarca", Curate "clériga", Primate "primada", Factor
    "factora", "brujo" "bruja", "padre de la Casa" "madre de la Casa",
    "caballero" "caballera". Every other rank takes its regular feminine
@@ -24,7 +24,7 @@ male line.
    one form for both sexes changes only its article ("Caballera novel"
    keeps "novel").
 3. The twin keeps the male line's articles and adjectives, now agreeing
-   (445(2)). Do not drop an address or reword around a rank that has a
+   (DEC-0445(2)). Do not drop an address or reword around a rank that has a
    feminine; where a flag's `why` or an older note says to, these rules
    win.
 4. Change only the rank and the words that agree with it. The rest of the
@@ -62,7 +62,7 @@ greetings come in groups of four).
 - The Houses: "Servidora", "Juramentada", "Letrada", "Prima", "Hermana",
   "Madre de la Casa" (Hlaalu and Redoran), "Maestra" and "Maga de la Casa
   Telvanni", "Consejera", "Archimaestra de Redoran", "Gran maestra de la
-  Casa Hlaalu". "Madre de la Casa" is now settled (445(1)).
+  Casa Hlaalu". "Madre de la Casa" is now settled (DEC-0445(1)).
 
 ### The other lines
 
@@ -74,12 +74,12 @@ greetings come in groups of four).
   ayudará a tu ascenso a consejera, bomboncito."
 - Morrowind (es) fortaleza 15815302591153123672F and 858884131743224106F:
   "una fortaleza digna de una consejera de la Casa Redoran / Hlaalu". The
-  stronghold is hers, so the councilor meant is her (444(3); editor
+  stronghold is hers, so the councilor meant is her (DEC-0444(3); editor
   ruling).
 - Morrowind (es) Gremio de Magos 1468412484186589768F (Caius Cosades to
   the player): "Si quieres ser maga, únete y ve ascendiendo en los
   rangos." The "magos a sueldo" earlier in the line are others and stay.
-- Bloodmoon (es) factor lines, "factora" (445(1); not the reword the
+- Bloodmoon (es) factor lines, "factora" (DEC-0445(1); not the reword the
   sweep's note proposed): 30416620203256618F "¿Qué puedo hacer por ti,
   factora?"; 2962629379244376300F and 2398417763206421432F "Saludos,
   factora. No... no me vas a hacer daño, ¿verdad?" (the two read the
@@ -95,4 +95,4 @@ colonos" ...).
 ## Voice
 
 The 151 Hello twins are Voice lines with no Spanish clip; each twin falls
-back to its male line's clip (DECISIONS 415) and takes no marker.
+back to its male line's clip (DEC-0415) and takes no marker.

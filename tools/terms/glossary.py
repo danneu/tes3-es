@@ -15,7 +15,7 @@ names what it excuses, and a row that excuses nothing is stale. `check`
 prints one line per stale row and exits 1.
 
 A term's sense rules (`matching.excluded_english`, `matching.names_only`,
-TOOLING 328) narrow where its English demands the Spanish, for a whole class
+TOOL-0328) narrow where its English demands the Spanish, for a whole class
 of records at once. They never touch a name field, and they follow the same
 stale policy: a rule that excuses no finding is printed and fails the check.
 """
@@ -41,17 +41,17 @@ ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 # A name that OpenMW shows in a list that clips it must fit that list's
 # width in the release font (`tools/checks/name_width.py`); any other display
 # name has no length limit. A faction rank name stays at 31 characters,
-# because the file format gives it a fixed 32-byte field (DECISIONS 386).
+# because the file format gives it a fixed 32-byte field (DEC-0386).
 RANK_LIMIT = 31
 # A lone "d" standing for "de" in a name: the length rule shortens a name by
-# dropping a preposition or article, never by eliding "de" (DECISIONS 25,
-# 225, 377). An apostrophe on either side is a proper name's "d'".
+# dropping a preposition or article, never by eliding "de" (DEC-0025,
+# DEC-0225, DEC-0377). An apostrophe on either side is a proper name's "d'".
 ELIDED_DE = re.compile(r"(?<![\w'’])d(?![\w'’])")
 ELIDED_DE_ID = "name-shape.elided-de"
 NAME_LENGTH_ID = "name-shape.length"
 NAME_WIDTH_ID = "name-shape.width"
 # A one-letter abbreviation ("H.", "F.") is never a way to shorten a name
-# (DECISIONS 377(5)); an initial the English name also writes ("G. Lyngas")
+# (DEC-0377(5)); an initial the English name also writes ("G. Lyngas")
 # is a person's initial, not an abbreviation.
 ONE_LETTER = re.compile(r"(?<![\w.])(\w)\.")
 ONE_LETTER_ID = "name-shape.one-letter"
@@ -109,7 +109,7 @@ def name_overflow(row: AlignedRow, name: str,
 
     A name in a clipping list is measured in pixels (none without `widths`,
     a tree that ships no font); a faction rank in characters; any other
-    name has no limit (DECISIONS 386).
+    name has no limit (DEC-0386).
     """
     budget = (widths.budget(row["type"], row["id"])
               if widths is not None and row["field"] == "name" else None)
@@ -121,13 +121,13 @@ def name_overflow(row: AlignedRow, name: str,
             NAME_WIDTH_ID, f"{pixels} px", f"<= {budget.pixels} px",
             f"The {budget.label} list gives a name {budget.pixels} px in the "
             "release font and clips a wider one; it is shortened by the rungs "
-            "of DECISIONS 377 (DECISIONS 386).")
+            "of DEC-0377 (DEC-0386).")
     if not row["field"].startswith("rank_names") or len(name) <= RANK_LIMIT:
         return None
     return Overflow(
         NAME_LENGTH_ID, str(len(name)), f"<= {RANK_LIMIT}",
         f"A faction rank name runs to {RANK_LIMIT} characters, the file "
-        "format's fixed field (DECISIONS 386).")
+        "format's fixed field (DEC-0386).")
 
 
 def load_widths(layout: Tree, rows: list[AlignedRow]) -> NameWidths | None:
@@ -224,7 +224,7 @@ class Diagnostic:
     row: AlignedRow
     origin: str
     rationale: str
-    decision_refs: list[int]
+    decision_refs: list[str]
     explanation: str = ""
     expected_forms: list[str] = field(default_factory=list)
     exception: ExceptionRule | None = None
@@ -511,7 +511,7 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                 'A name shortened to fit its length limit drops a preposition '
                 'or article; it never writes "d" for "de".', [25, 225, 377]))
         if row["type"] in ID_NAMED:
-            # A cell name is an identifier too (DECISIONS 377 leaves it alone).
+            # A cell name is an identifier too (DEC-0377 leaves it alone).
             continue
         overflow = name_overflow(row, row["es"], widths)
         if overflow is not None:

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Report every non-text value of the plugins that differs from the GOG masters.
 
-DECISIONS 348(3): the plugins carry only the translation. Every non-text
+DEC-0348(3): the plugins carry only the translation. Every non-text
 value equals the last master that defines it (Morrowind.esm, Tribunal.esm,
 Bloodmoon.esm load in that order and every ESP loads after them), except
 what translating requires: renamed topics and cells with their DELETED
 stubs, speaker-sex and player-sex splits, and journal flags. Those three are structural
 excuses below; anything else needs a row in the layer's `esm-drift-keep` file citing its
 DECISIONS entry. A finding that equals an earlier master's value is also
-counted as a "revert", the class DECISIONS 200 first gated (TOOLING 212).
+counted as a "revert", the class DEC-0200 first gated (TOOL-0212).
 
 What is compared:
   records    every record a master defines, ids case-folded; text paths
@@ -538,8 +538,8 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
     """The non-text fields where `rec` differs from the master's `last`.
 
     `sex_split` excuses the speaker sex of a line split by speaker sex
-    (DECISIONS 274); `player_split` the `PcSex 0` a line split by player
-    sex adds in its last slot (DECISIONS 388, align.is_split_male).
+    (DEC-0274); `player_split` the `PcSex 0` a line split by player
+    sex adds in its last slot (DEC-0388, align.is_split_male).
     """
     if player_split:
         rec = dict(rec, filters=list(rec.get("filters") or [])[:-1])
@@ -564,12 +564,12 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
 
 
 def copy_of(rec: Record, by_id: dict[str, Record]) -> Record | None:
-    """The original a Female copy follows (DECISIONS 274): it is chained
+    """The original a Female copy follows (DEC-0274): it is chained
     after the original or after another copy of it, speaks for Female
     speakers, and equals the original in every other non-text field."""
     prev = by_id.get(str(rec.get("prev_id") or ""))
     if prev is not None:
-        # The female twin of a line split by player sex (DECISIONS 388)
+        # The female twin of a line split by player sex (DEC-0388)
         # copies the line right before it.
         twin = align.player_sex_copy_of(rec, prev)
         if twin is not None:
@@ -606,7 +606,7 @@ def topic_infos(layer: Layer) -> dict[str, dict[str, Record]]:
 
 def split_order(infos: list[Record]) -> list[Finding]:
     """A line split by player sex whose twin does not follow it in the merged
-    order (DECISIONS 388): a later plugin moved a line between the halves.
+    order (DEC-0388): a later plugin moved a line between the halves.
 
     The English order check skips the twin, so it cannot see this.
     """

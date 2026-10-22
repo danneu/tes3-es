@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Delete Spanish voice clips, and move voiced female twins between paths.
 
-DECISIONS 399: when a voiced line and its Spanish clip disagree, the text
+DEC-0399: when a voiced line and its Spanish clip disagree, the text
 wins. The clip and its provenance entry are deleted, the line plays the
 original English recording again, and `just voice-ui` lists it as a line to
 voice. A voiced female twin plays its male line's clip until the owner

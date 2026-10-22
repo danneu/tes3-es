@@ -1,7 +1,7 @@
 # Log compaction: rewrite brief
 
 Shared instructions for the agents that compact one DIGEST.md topic of
-`docs/DECISIONS.md` or `docs/TOOLING.md` (plan/261022-1259, DECISIONS 447).
+`docs/DECISIONS.md` or `docs/TOOLING.md` (plan/261022-1259, DEC-0447).
 The input is the topic's DIGEST lines and every entry they cite, in full.
 Nothing here changes a record's Spanish; the built plugins stay
 byte-identical.

@@ -80,16 +80,16 @@ class DocPathsTest(unittest.TestCase):
     def test_log_entries_up_to_the_cutover_keep_their_paths(self) -> None:
         cutover = doc_paths.CUTOVER
         self.doc(self.tree.doc('tooling'),
-                 f'# Tooling\n\n## {cutover}. The move\n\nWas `scripts/old.py`.\n\n'
-                 f'## {cutover + 1}. Later\n\nNow `scripts/old.py`.\n')
+                 f'# Tooling\n\n## TOOL-{cutover:04d}. The move\n\nWas `scripts/old.py`.\n\n'
+                 f'## TOOL-{cutover + 1:04d}. Later\n\nNow `scripts/old.py`.\n')
         log = self.rel(self.tree.doc('tooling'))
         self.assertEqual(self.problems(), [f'doc-paths: {log}:9 scripts/old.py'])
 
     def test_a_log_entry_may_cite_a_file_the_history_once_tracked(self) -> None:
-        # STATUS A389 deleted two tables that live TOOLING entries name.
+        # RUN-A389 deleted two tables that live TOOLING entries name.
         self.history = {'tools/deleted.tsv'}
         cutover = doc_paths.CUTOVER
-        self.doc(self.tree.doc('tooling'), f'# Tooling\n\n## {cutover + 1}. Later\n\n'
+        self.doc(self.tree.doc('tooling'), f'# Tooling\n\n## TOOL-{cutover + 1:04d}. Later\n\n'
                                            'Reads `tools/deleted.tsv` and `tools/never.tsv`.\n')
         self.doc('README.md', 'Reads `tools/deleted.tsv`.\n')
         log = self.rel(self.tree.doc('tooling'))

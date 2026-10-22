@@ -40,7 +40,7 @@ keeping editor-only "_note" keys instead of stripping them.
 When the old id names a live English Topic in the master that owns the
 topic (its English dump, tools/layout.py), renaming the Spanish Dialogue record alone
 would leave that English topic and its untranslated infos live in the load
-order: nothing deletes it. Per DECISIONS 180, the rename also writes a
+order: nothing deletes it. Per DEC-0180, the rename also writes a
 DELETED Dialogue stub for the old id -- one record, in a file of its own,
 numbered after the last file of the NN_Dialogue directory of the Spanish
 plugin that translates that master -- unless a Spanish plugin already
@@ -49,8 +49,8 @@ the English one (case-insensitively): then no other check catches the
 survivor, because `tools/checks/dupes.py`'s renamed-topic check only looks at
 rows where the English and Spanish ids of the registry differ.
 
-The layer's hyperlink manifest `links.tsv` (docs/links.md, TOOLING
-320) names Spanish topic ids in two columns, and both follow the rename:
+The layer's hyperlink manifest `links.tsv` (docs/links.md, TOOL-0320)
+names Spanish topic ids in two columns, and both follow the rename:
 the `topic` column of `link` and `accident` rows, and the `dialogue` column
 (the line's own topic, filled only for a reused INFO id) of every row. The
 `topic` of an `en-accident` or `en-drop` row is an English id and is left

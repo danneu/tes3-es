@@ -5,7 +5,7 @@ The catalog is the read-only backbone of the voice UI: every English mp3 under
 line, the records it came from, and the group (voice bank or Misc family) it
 belongs to.
 
-A voiced female twin (DECISIONS 388, 399(3)) gets an entry of its own right
+A voiced female twin (DEC-0388, DEC-0399(3)) gets an entry of its own right
 after its male line's, in the same group: its path is the twin path
 (tools/tree/align.py#twin_sound_path), which has no English file, so
 `english_path` names the male line's for playback, loudness and cloning.

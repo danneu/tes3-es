@@ -435,7 +435,7 @@ class State:
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
         if twin_of:
             # The twins now have a clip of their own: move them onto it
-            # (DECISIONS 399(3)).
+            # (DEC-0399(3)).
             clips.move_twins(clips.voiced_lines(self.plugin_dirs), twin_of, own=True)
         self.run_voice_progress()
         return self.file_json(entry)
