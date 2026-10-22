@@ -82,7 +82,7 @@
     "flags": "",
     "id": "177882818415072153",
     "prev_id": "25600147066227241",
-    "next_id": "298815949633225620",
+    "next_id": "177882818415072153F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, tómala.\" 1 \"No, olvídalo.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "177882818415072153F",
+    "prev_id": "177882818415072153",
+    "next_id": "298815949633225620",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dremora_ttpc",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como ves, estoy desarmado. Pero tú eres valiente y gallarda. <suspiro> ¿Me darás tu espada larga para que tenga alguna oportunidad contra tu poderío?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "silver longsword",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, tómala.\" 1 \"No, olvídalo.\" 2"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "298815949633225620",
-    "prev_id": "177882818415072153",
+    "prev_id": "177882818415072153F",
     "next_id": "1967785902196119714",
     "data": {
       "dialogue_type": "Topic",

@@ -104,7 +104,7 @@
     "flags": "",
     "id": "1009816624940419026",
     "prev_id": "185298859198819009",
-    "next_id": "4298256092639324742",
+    "next_id": "1009816624940419026F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -164,6 +164,97 @@
           "type": "Integer",
           "data": 108
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1009816624940419026F",
+    "prev_id": "1009816624940419026",
+    "next_id": "4298256092639324742",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me enteré de que la vieja gatita murió. Ojalá ya hayas arreglado las cosas con Vorar Helas. Sabe que la responsable eres tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Rabinna",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 108
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -172,7 +263,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4298256092639324742",
-    "prev_id": "1009816624940419026",
+    "prev_id": "1009816624940419026F",
     "next_id": "41043841529232122",
     "data": {
       "dialogue_type": "Topic",

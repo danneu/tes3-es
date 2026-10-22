@@ -10,7 +10,7 @@
     "flags": "",
     "id": "106411591944909590",
     "prev_id": "",
-    "next_id": "",
+    "next_id": "106411591944909590F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -26,7 +26,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Voy a matarte. No me crees; si no, no estarías aquí. Eres el retador, así que, por costumbre de la Casa Dagoth, el primer movimiento es tuyo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Araynys [thief-mage]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106411591944909590F",
+    "prev_id": "106411591944909590",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth araynys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Voy a matarte. No me crees; si no, no estarías aquí. Eres la retadora, así que, por costumbre de la Casa Dagoth, el primer movimiento es tuyo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Dagoth Araynys [thief-mage]"
   }
 ]

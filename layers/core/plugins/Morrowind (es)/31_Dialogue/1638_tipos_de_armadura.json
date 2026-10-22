@@ -10,7 +10,7 @@
     "flags": "",
     "id": "16323104462012610132",
     "prev_id": "",
-    "next_id": "27433173532992515824",
+    "next_id": "16323104462012610132F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16323104462012610132F",
+    "prev_id": "16323104462012610132",
+    "next_id": "27433173532992515824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "flaenia amiulusus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos, y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso: no puedes pelear si el peso de la armadura te deja exhausta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
@@ -45,8 +103,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27433173532992515824",
-    "prev_id": "16323104462012610132",
-    "next_id": "255013037534525357",
+    "prev_id": "16323104462012610132F",
+    "next_id": "27433173532992515824F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -73,6 +131,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27433173532992515824F",
+    "prev_id": "27433173532992515824",
+    "next_id": "255013037534525357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angoril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos, y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso: no puedes pelear si el peso de la armadura te deja exhausta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
@@ -81,8 +197,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "255013037534525357",
-    "prev_id": "27433173532992515824",
-    "next_id": "1684913885145113658",
+    "prev_id": "27433173532992515824F",
+    "next_id": "255013037534525357F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -109,6 +225,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "255013037534525357F",
+    "prev_id": "255013037534525357",
+    "next_id": "1684913885145113658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dumbuk gro-bolak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos, y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso: no puedes pelear si el peso de la armadura te deja exhausta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
@@ -117,8 +291,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1684913885145113658",
-    "prev_id": "255013037534525357",
-    "next_id": "288330919293624636",
+    "prev_id": "255013037534525357F",
+    "next_id": "1684913885145113658F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -145,6 +319,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1684913885145113658F",
+    "prev_id": "1684913885145113658",
+    "next_id": "288330919293624636",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "snorri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos, y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso: no puedes pelear si el peso de la armadura te deja exhausta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
@@ -153,8 +385,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "288330919293624636",
-    "prev_id": "1684913885145113658",
-    "next_id": "15521296224428802",
+    "prev_id": "1684913885145113658F",
+    "next_id": "288330919293624636F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -181,6 +413,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "288330919293624636F",
+    "prev_id": "288330919293624636",
+    "next_id": "15521296224428802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miles gloriosus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos, y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso: no puedes pelear si el peso de la armadura te deja exhausta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
@@ -189,8 +479,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15521296224428802",
-    "prev_id": "288330919293624636",
-    "next_id": "",
+    "prev_id": "288330919293624636F",
+    "next_id": "15521296224428802F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -216,6 +506,64 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15521296224428802F",
+    "prev_id": "15521296224428802",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garothmuk gro-muzgub",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos, y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso: no puedes pelear si el peso de la armadura te deja exhausta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

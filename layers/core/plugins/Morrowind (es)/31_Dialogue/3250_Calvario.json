@@ -57,7 +57,7 @@
     "flags": "",
     "id": "3034420745259728564",
     "prev_id": "2327321102406727401",
-    "next_id": "669288821868719731",
+    "next_id": "3034420745259728564F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -95,6 +95,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3034420745259728564F",
+    "prev_id": "3034420745259728564",
+    "next_id": "669288821868719731",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muerto. Bueno, entonces. Quizá me equivoqué. Quizá tú debas ser la Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "calvario",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -103,8 +172,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "669288821868719731",
-    "prev_id": "3034420745259728564",
-    "next_id": "",
+    "prev_id": "3034420745259728564F",
+    "next_id": "669288821868719731F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -120,7 +189,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Es un vampiro. Joven, pero muy peligroso, claro. Como bien sabrá un aventurero de tu amplia experiencia. Seguramente lo echaron de su guarida vampiros más viejos y poderosos. Jamás me atrevería a dar consejo a alguien de tu reputación. Pero tal vez convendría visitar a los alquimistas y encantadores de Tel Vos y Tel Mora. Yo no recurro a ellos, pero dicen que las pociones y los pergaminos vienen de maravilla en un aprieto.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "669288821868719731F",
+    "prev_id": "669288821868719731",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una vampira. Joven, pero muy peligroso, claro. Como bien sabrá una aventurera de tu amplia experiencia. Seguramente lo echaron de su guarida vampiros más viejos y poderosos. Jamás me atrevería a dar consejo a alguien de tu reputación. Pero tal vez convendría visitar a los alquimistas y encantadores de Tel Vos y Tel Mora. Yo no recurro a ellos, pero dicen que las pociones y los pergaminos vienen de maravilla en un aprieto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

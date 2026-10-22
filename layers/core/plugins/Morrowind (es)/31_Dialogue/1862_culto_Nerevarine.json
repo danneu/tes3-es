@@ -595,6 +595,64 @@
     "flags": "",
     "id": "266167143838114101",
     "prev_id": "2294319044234813059",
+    "next_id": "266167143838114101F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, %PCName, eres un héroe, y la gente venera a los héroes. Debe de ser extraño tener un culto que te venere.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "266167143838114101F",
+    "prev_id": "266167143838114101",
     "next_id": "693611116985216283",
     "data": {
       "dialogue_type": "Topic",
@@ -633,6 +691,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -641,7 +710,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "693611116985216283",
-    "prev_id": "266167143838114101",
+    "prev_id": "266167143838114101F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

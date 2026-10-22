@@ -1232,6 +1232,97 @@
     "flags": "",
     "id": "1934884321254667",
     "prev_id": "23811261797211995",
+    "next_id": "1934884321254667F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un consejo. Consíguete un atuendo más apropiado. A menos que no te moleste que te confundan con un esclavo o un mendigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 10; PCClothingMod < 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1934884321254667F",
+    "prev_id": "1934884321254667",
     "next_id": "102871757476131592",
     "data": {
       "dialogue_type": "Greeting",
@@ -1303,6 +1394,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Reputation >= 10; PCClothingMod < 20"
@@ -1311,7 +1413,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "102871757476131592",
-    "prev_id": "1934884321254667",
+    "prev_id": "1934884321254667F",
     "next_id": "7916225451405919152",
     "data": {
       "dialogue_type": "Greeting",
@@ -1392,7 +1494,7 @@
     "flags": "",
     "id": "7916225451405919152",
     "prev_id": "102871757476131592",
-    "next_id": "181672323070924613",
+    "next_id": "7916225451405919152F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1452,6 +1554,97 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Reputation >= 5; PCClothingMod >= 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7916225451405919152F",
+    "prev_id": "7916225451405919152",
+    "next_id": "181672323070924613",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hacía tiempo que no veía un atuendo tan espléndido, %PCRace. ¿Puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcClothingModifier",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1500
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Khajiit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Argonian",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Reputation >= 5; PCClothingMod >= 1000"
@@ -1460,7 +1653,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "181672323070924613",
-    "prev_id": "7916225451405919152",
+    "prev_id": "7916225451405919152F",
     "next_id": "169104681990620045",
     "data": {
       "dialogue_type": "Greeting",

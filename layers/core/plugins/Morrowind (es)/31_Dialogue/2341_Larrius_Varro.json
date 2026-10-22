@@ -209,7 +209,7 @@
     "flags": "",
     "id": "1976331762827310505",
     "prev_id": "24085202841292028941",
-    "next_id": "253313125156330802",
+    "next_id": "1976331762827310505F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -247,6 +247,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MT_WritVarro 100\r\nPlayer->AddItem Gold_001 4000\r\nModPCFacRep 5 \"Morag Tong\"\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1976331762827310505F",
+    "prev_id": "1976331762827310505",
+    "next_id": "253313125156330802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Excelente trabajo, %PCRank. Me contaron con qué astucia mataste a Larrius Varro. Como eres el gran maestro y la ejecutora del mandato, la paga completa te corresponde.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritVarro",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MT_WritVarro 100\r\nPlayer->AddItem Gold_001 4000\r\nModPCFacRep 5 \"Morag Tong\"\r\nModDisposition 20"
@@ -255,7 +324,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "253313125156330802",
-    "prev_id": "1976331762827310505",
+    "prev_id": "1976331762827310505F",
     "next_id": "2899935162062922393",
     "data": {
       "dialogue_type": "Topic",

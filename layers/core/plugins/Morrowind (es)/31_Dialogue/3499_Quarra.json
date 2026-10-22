@@ -10,7 +10,7 @@
     "flags": "",
     "id": "224072086945326856",
     "prev_id": "",
-    "next_id": "24480637466627054",
+    "next_id": "224072086945326856F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "224072086945326856F",
+    "prev_id": "224072086945326856",
+    "next_id": "24480637466627054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Aundae",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Brutos. Feos y necios. Ofenden a la vista. Viven y se alimentan por pura fuerza física. Y son fuertes, caminante oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24480637466627054",
-    "prev_id": "224072086945326856",
+    "prev_id": "224072086945326856F",
     "next_id": "21387263362837827343",
     "data": {
       "dialogue_type": "Topic",

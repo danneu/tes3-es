@@ -469,7 +469,7 @@
     "flags": "",
     "id": "1463222556837720941",
     "prev_id": "2544011216521116564",
-    "next_id": "20827244871287715568",
+    "next_id": "1463222556837720941F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -540,6 +540,108 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal B5_VenimHort 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1463222556837720941F",
+    "prev_id": "1463222556837720941",
+    "next_id": "20827244871287715568",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bolvyn venim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Usaste tus triquiñuelas con los demás consejeros, pero conmigo no van a funcionar. Esto ha llegado demasiado lejos. Si no eres una cobarde además de una farsante, pondré fin a tus ambiciones en el Coliseo de Vivec. Allí te espero, si te atreves a enfrentarte a mí en un duelo a muerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_ArobarHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_LlethriHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_MorvaynHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RamoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal B5_VenimHort 30"
@@ -548,7 +650,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20827244871287715568",
-    "prev_id": "1463222556837720941",
+    "prev_id": "1463222556837720941F",
     "next_id": "20827244871287715568F",
     "data": {
       "dialogue_type": "Topic",
@@ -1088,7 +1190,7 @@
     "flags": "",
     "id": "1416302811026009",
     "prev_id": "1828612091392631172F",
-    "next_id": "1464211512273844402",
+    "next_id": "1416302811026009F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1115,6 +1217,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_ArobarHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1416302811026009F",
+    "prev_id": "1416302811026009",
+    "next_id": "1464211512273844402",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miner arobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He hablado con Athyn Sarethi. Cree tu historia y dice que se puede confiar en ti. Conozco a Athyn Sarethi desde que era niño y tengo fe ciega en su juicio. Por favor, acepta mis disculpas por no haberte buscado ni aceptado de inmediato. Perdóname también por haber creído esos rumores de que eras una espía imperial. Tienes mi voto. Por la presente, Miner Arobar confirma a %PCName como adalid de la Casa Redoran. Diles a los demás consejeros que te he dado mi bendición.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_ArobarHort\" 50"
@@ -1123,7 +1283,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1464211512273844402",
-    "prev_id": "1416302811026009",
+    "prev_id": "1416302811026009F",
     "next_id": "129001121962487496",
     "data": {
       "dialogue_type": "Topic",
@@ -1160,7 +1320,7 @@
     "flags": "",
     "id": "129001121962487496",
     "prev_id": "1464211512273844402",
-    "next_id": "117446442114211947",
+    "next_id": "129001121962487496F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1187,6 +1347,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Correcto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "129001121962487496F",
+    "prev_id": "129001121962487496",
+    "next_id": "117446442114211947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miner arobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Viniste a decirme que eres la reencarnación de Indoril Nerevar. Azura habló contigo. En una cueva. Y te dijo que, por ser la reencarnación de Nerevar, debes convertirte en la adalid de las tres Grandes Casas. Y por eso estás aquí ahora, de pie ante mí, contándome esta historia de que el Tribunal le robó el poder al corazón de un dios con herramientas dwemer. Y que Dagoth Ur no está muerto, sino que en este mismo momento conspira para conquistar Morrowind con el poder de ese supuesto corazón. ¿Es así?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Correcto.\" 3"
@@ -1195,7 +1413,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "117446442114211947",
-    "prev_id": "129001121962487496",
+    "prev_id": "129001121962487496F",
     "next_id": "117446442114211947F",
     "data": {
       "dialogue_type": "Topic",
@@ -1290,7 +1508,7 @@
     "flags": "",
     "id": "3117283612745114922",
     "prev_id": "117446442114211947F",
-    "next_id": "32281294482271119434",
+    "next_id": "3117283612745114922F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1328,6 +1546,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_ArobarHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3117283612745114922F",
+    "prev_id": "3117283612745114922",
+    "next_id": "32281294482271119434",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miner arobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He hablado con Athyn Sarethi. Cree tu historia y dice que se puede confiar en ti. Conozco a Athyn Sarethi desde que era niño y tengo fe ciega en su juicio. Por favor, acepta mis disculpas por no haberte buscado ni aceptado de inmediato. Perdóname también por haber creído esos rumores de que eras una espía imperial. Tienes mi voto. Por la presente, Miner Arobar confirma a %PCName como adalid de la Casa Redoran. Diles a los demás consejeros que te he dado mi bendición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_ArobarHort\" 50"
@@ -1336,7 +1623,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32281294482271119434",
-    "prev_id": "3117283612745114922",
+    "prev_id": "3117283612745114922F",
     "next_id": "32281294482271119434F",
     "data": {
       "dialogue_type": "Topic",
@@ -1431,7 +1718,7 @@
     "flags": "",
     "id": "2930931091158234039",
     "prev_id": "32281294482271119434F",
-    "next_id": "179611936327036796",
+    "next_id": "2930931091158234039F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1458,6 +1745,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2930931091158234039F",
+    "prev_id": "2930931091158234039",
+    "next_id": "179611936327036796",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miner arobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy un hombre paciente y he oído muchas historias como esta. No hay nada peor que verse obligado a escuchar a alguien que disfruta más del sonido de su propia voz que del contenido y la relevancia de sus palabras. Quizá pudiera prestarte una copia del sermón de Saryoni contra la maledicencia y los peligros de la lengua suelta... Pero eso solo lo haría por una amiga, y tú no eres más que una espía imperial y una impostora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1466,7 +1811,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "179611936327036796",
-    "prev_id": "2930931091158234039",
+    "prev_id": "2930931091158234039F",
     "next_id": "11663236652320923447",
     "data": {
       "dialogue_type": "Topic",
@@ -1539,7 +1884,7 @@
     "flags": "",
     "id": "3325284562977032589",
     "prev_id": "11663236652320923447",
-    "next_id": "1775623094153987557",
+    "next_id": "3325284562977032589F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1588,6 +1933,86 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3325284562977032589F",
+    "prev_id": "3325284562977032589",
+    "next_id": "1775623094153987557",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Adalid? Mataste a Brara Morvayn. Dicen que la provocaste, que te comportaste como una bestia. Es una gran injusticia que sigas libre y estés aquí ante mí, %PCRace. Nunca serás adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "RedoranMurdered",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "brara morvayn",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 5"
@@ -1596,7 +2021,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1775623094153987557",
-    "prev_id": "3325284562977032589",
+    "prev_id": "3325284562977032589F",
+    "next_id": "1775623094153987557F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Adalid? Asesinaste a un consejero. Bonito trabajo para un héroe. No te nombraré adalid. No te nombraré nada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "RedoranMurdered",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1775623094153987557F",
+    "prev_id": "1775623094153987557",
     "next_id": "138298492254217571",
     "data": {
       "dialogue_type": "Topic",
@@ -1635,6 +2118,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 10"
@@ -1643,8 +2137,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "138298492254217571",
-    "prev_id": "1775623094153987557",
-    "next_id": "25033171472581523126",
+    "prev_id": "1775623094153987557F",
+    "next_id": "138298492254217571F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1682,6 +2176,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "138298492254217571F",
+    "prev_id": "138298492254217571",
+    "next_id": "25033171472581523126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Adalid? Mataste a un consejero. Dicen que lo provocaste, que prácticamente lo obligaste a defender su honor y sus bienes. Un adalid no amenaza. Un adalid no roba. Un adalid no miente. Tú no eres ninguna adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "RedoranMurdered",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 5"
@@ -1690,7 +2253,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25033171472581523126",
-    "prev_id": "138298492254217571",
+    "prev_id": "138298492254217571F",
     "next_id": "3134019987294163174",
     "data": {
       "dialogue_type": "Topic",
@@ -1706,7 +2269,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Conque el consejo está de acuerdo? Entonces eres nuestro adalid. Pídele a Athyn Sarethi el anillo del adalid: es un anillo encantado que llevan los campeones del consejo. Ahora ve a la guerra, %PCName. Haz que la Casa Redoran se sienta orgullosa.",
+    "text": "¿Conque el consejo está de acuerdo? Entonces eres adalid de nuestra casa. Pídele a Athyn Sarethi el anillo del adalid: es un anillo encantado que llevan los campeones del consejo. Ahora ve a la guerra, %PCName. Haz que la Casa Redoran se sienta orgullosa.",
     "filters": [
       {
         "index": 0,
@@ -1818,7 +2381,7 @@
     "flags": "",
     "id": "31483178572323413094",
     "prev_id": "3134019987294163174",
-    "next_id": "6532283702474716283",
+    "next_id": "31483178572323413094F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1845,6 +2408,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31483178572323413094F",
+    "prev_id": "31483178572323413094",
+    "next_id": "6532283702474716283",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hablé con Athyn Sarethi. Me gusta lo que me dijo de ti. Sacas las cosas adelante y tienes buen juicio. Tu historia es una locura, pero eso a mí no me importa, mientras puedas hacer algo contra Dagoth Ur y sus sirvientes. Eres mi candidata a adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 50"
@@ -1853,7 +2474,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6532283702474716283",
-    "prev_id": "31483178572323413094",
+    "prev_id": "31483178572323413094F",
     "next_id": "302023902120415873",
     "data": {
       "dialogue_type": "Topic",
@@ -1984,7 +2605,7 @@
     "flags": "",
     "id": "161313297113642105",
     "prev_id": "302023902120415873F",
-    "next_id": "18879125951316324172",
+    "next_id": "161313297113642105F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2022,6 +2643,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161313297113642105F",
+    "prev_id": "161313297113642105",
+    "next_id": "18879125951316324172",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hablé con Athyn Sarethi. Me gusta lo que me dijo de ti. Sacas las cosas adelante y tienes buen juicio. Tu historia es una locura, pero eso a mí no me importa, mientras puedas hacer algo contra Dagoth Ur y sus sirvientes. Eres mi candidata a adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 50"
@@ -2030,8 +2720,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18879125951316324172",
-    "prev_id": "161313297113642105",
-    "next_id": "1825146562838218905",
+    "prev_id": "161313297113642105F",
+    "next_id": "18879125951316324172F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2058,6 +2748,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18879125951316324172F",
+    "prev_id": "18879125951316324172",
+    "next_id": "1825146562838218905",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "¿Cómo esperas que alguien crea semejante historia? Todo eso de profecías, héroes reencarnados y señores daedra que aparecen en cuevas... Y Berel Sala asegura que eres una espía imperial. Pero basta de charla. Yo juzgo a un hombre por sus actos. Por lo que he oído, podrías ser una buena adalid de la Casa Redoran. Hablaré con los demás consejeros, pero es lo único que te prometo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 20"
@@ -2066,8 +2814,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1825146562838218905",
-    "prev_id": "18879125951316324172",
-    "next_id": "20370327152812129152",
+    "prev_id": "18879125951316324172F",
+    "next_id": "1825146562838218905F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -2094,6 +2842,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_LlethriHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1825146562838218905F",
+    "prev_id": "1825146562838218905",
+    "next_id": "20370327152812129152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo esperas que alguien crea semejante historia? Todo eso de profecías, héroes reencarnados y señores daedra que aparecen en cuevas... También he oído que eres una espía imperial. Pero basta de charla. Yo juzgo a un hombre por sus actos, y de los tuyos no sé gran cosa. Hablaré con los demás consejeros, pero es lo único que te prometo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_LlethriHort\" 20"
@@ -2102,8 +2908,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20370327152812129152",
-    "prev_id": "1825146562838218905",
-    "next_id": "3060716412796732004",
+    "prev_id": "1825146562838218905F",
+    "next_id": "20370327152812129152F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2130,6 +2936,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20370327152812129152F",
+    "prev_id": "20370327152812129152",
+    "next_id": "3060716412796732004",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es ridículo. Si fueras mi amiga o alguien importante, quizá escucharía tus tonterías. Pero Berel Sala dice que no eres más que una espía imperial y una impostora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2138,7 +3002,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3060716412796732004",
-    "prev_id": "20370327152812129152",
+    "prev_id": "20370327152812129152F",
     "next_id": "64423561424831876",
     "data": {
       "dialogue_type": "Topic",
@@ -2175,7 +3039,7 @@
     "flags": "",
     "id": "64423561424831876",
     "prev_id": "3060716412796732004",
-    "next_id": "2394692293780509",
+    "next_id": "64423561424831876F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2202,6 +3066,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "64423561424831876F",
+    "prev_id": "64423561424831876",
+    "next_id": "2394692293780509",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlaren ramoran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres la adalid de la Casa Redoran, %PCName. Que el Tribunal guíe tu mano.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2210,7 +3132,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2394692293780509",
-    "prev_id": "64423561424831876",
+    "prev_id": "64423561424831876F",
     "next_id": "680230401106012546",
     "data": {
       "dialogue_type": "Topic",
@@ -2504,6 +3426,53 @@
     "flags": "",
     "id": "4309257111100915213",
     "prev_id": "30287646762963533",
+    "next_id": "4309257111100915213F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "hlaren ramoran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Creo tu historia. Tu anillo es auténtico. A mí me pareces un héroe. Eres miembro de nuestra Casa y, por lo que sé, de los buenos. Berel Sala debe de estar equivocado con eso de que espías para el Imperio, porque cualquiera que te conozca como yo sabe dónde está tu verdadera lealtad. Eres mi elección para adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_RamoranHort\" 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4309257111100915213F",
+    "prev_id": "4309257111100915213",
     "next_id": "5123131011300322246",
     "data": {
       "dialogue_type": "Topic",
@@ -2531,6 +3500,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_RamoranHort\" 60"
@@ -2539,7 +3519,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5123131011300322246",
-    "prev_id": "4309257111100915213",
+    "prev_id": "4309257111100915213F",
     "next_id": "1456115711738720142",
     "data": {
       "dialogue_type": "Topic",
@@ -2587,6 +3567,53 @@
     "flags": "",
     "id": "1456115711738720142",
     "prev_id": "5123131011300322246",
+    "next_id": "1456115711738720142F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlaren ramoran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una buena historia. Y un anillo impresionante. Pareces un héroe. Pero eres de fuera y no sé si puedo confiar en ti. Sobre todo cuando el honorable Berel Sala afirma que eres un espía imperial. Déjame hablar con los demás. Pensaré en lo que has dicho, pero es todo lo que puedo prometer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_RamoranHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1456115711738720142F",
+    "prev_id": "1456115711738720142",
     "next_id": "14417192451076228163",
     "data": {
       "dialogue_type": "Topic",
@@ -2614,6 +3641,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_RamoranHort\" 20"
@@ -2622,7 +3660,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14417192451076228163",
-    "prev_id": "1456115711738720142",
+    "prev_id": "1456115711738720142F",
     "next_id": "560213468728959",
     "data": {
       "dialogue_type": "Topic",
@@ -2978,7 +4016,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Los miembros del Consejo Redoran están de acuerdo. Serás el adalid de la Casa Redoran. Habla con Athyn Sarethi. Te dará el anillo del adalid y confirmará tu título. ¡Que ALMSIVI te bendiga!",
+    "text": "Los miembros del Consejo Redoran están de acuerdo. Serás adalid de la Casa Redoran. Habla con Athyn Sarethi. Te dará el anillo del adalid y confirmará tu título. ¡Que ALMSIVI te bendiga!",
     "filters": [
       {
         "index": 0,
@@ -3137,7 +4175,7 @@
     "flags": "",
     "id": "305041683888531658",
     "prev_id": "25346251511004930750",
-    "next_id": "6021193181017429038",
+    "next_id": "305041683888531658F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3164,6 +4202,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_MorvaynHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305041683888531658F",
+    "prev_id": "305041683888531658",
+    "next_id": "6021193181017429038",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Athyn Sarethi dice que cree tu historia y que se puede confiar en ti. Yo aún tengo mis dudas, sobre todo con esos rumores de que eres una espía del Imperio, pero nadie vive sin correr riesgos. Coincido en que necesitamos un adalid, y no veo mejor candidata que tú. Que conste en acta: la consejera Morvayn confirma a %PCName como adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_MorvaynHort\" 50"
@@ -3172,7 +4268,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6021193181017429038",
-    "prev_id": "305041683888531658",
+    "prev_id": "305041683888531658F",
     "next_id": "24303229992019226825",
     "data": {
       "dialogue_type": "Topic",
@@ -3209,6 +4305,64 @@
     "flags": "",
     "id": "24303229992019226825",
     "prev_id": "6021193181017429038",
+    "next_id": "24303229992019226825F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Estoy inquieta. En política espero sutileza y engaño. Pero no del Templo. Creo tu historia. Tu anillo es auténtico. Y tienes el porte de un héroe. He oído los rumores de que eres un espía del Imperio, pero recuperaste la estatua de ceniza maldita del Feudo Morvayn, así que sé que puedes luchar contra la Sexta Casa. Y confío en ti. Por eso te nombro, %PCName, adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_MorvaynHort\" 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24303229992019226825F",
+    "prev_id": "24303229992019226825",
     "next_id": "23657120290844621",
     "data": {
       "dialogue_type": "Topic",
@@ -3247,6 +4401,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_MorvaynHort\" 60"
@@ -3255,7 +4420,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23657120290844621",
-    "prev_id": "24303229992019226825",
+    "prev_id": "24303229992019226825F",
     "next_id": "2775771473304315",
     "data": {
       "dialogue_type": "Topic",
@@ -3292,7 +4457,7 @@
     "flags": "",
     "id": "2775771473304315",
     "prev_id": "23657120290844621",
-    "next_id": "24873265732116619784",
+    "next_id": "2775771473304315F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3330,6 +4495,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_MorvaynHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2775771473304315F",
+    "prev_id": "2775771473304315",
+    "next_id": "24873265732116619784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Athyn Sarethi dice que cree tu historia y que se puede confiar en ti. Yo aún tengo mis dudas, sobre todo con esos rumores de que eres una espía del Imperio, pero nadie vive sin correr riesgos. Coincido en que necesitamos un adalid, y no veo mejor candidata que tú. Que conste en acta: la consejera Morvayn confirma a %PCName como adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_SarethiHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_MorvaynHort\" 50"
@@ -3338,7 +4572,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24873265732116619784",
-    "prev_id": "2775771473304315",
+    "prev_id": "2775771473304315F",
+    "next_id": "24873265732116619784F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy inquieta. En la política espero sutilezas y engaños. Pero no de mi Templo. Creo tu historia. Tu anillo es auténtico. Y tienes madera de héroe. Pero no te conozco, y no puedo confiar a ciegas. Debo pensar en tu petición y compartir mis dudas con los demás consejeros. Es todo lo que puedo decir por ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_MorvaynHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24873265732116619784F",
+    "prev_id": "24873265732116619784",
     "next_id": "3019623541886827530",
     "data": {
       "dialogue_type": "Topic",
@@ -3366,6 +4647,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_MorvaynHort\" 20"
@@ -3374,7 +4666,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3019623541886827530",
-    "prev_id": "24873265732116619784",
+    "prev_id": "24873265732116619784F",
     "next_id": "2911463683658306",
     "data": {
       "dialogue_type": "Topic",
@@ -3494,7 +4786,7 @@
     "flags": "",
     "id": "11217227232954010165",
     "prev_id": "14919302731437521463",
-    "next_id": "1046227966266644646",
+    "next_id": "11217227232954010165F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3521,6 +4813,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11217227232954010165F",
+    "prev_id": "11217227232954010165",
+    "next_id": "1046227966266644646",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres nuestra adalid, %PCName. Ahora ve y lucha por la Casa Redoran hasta borrar de esta tierra a Dagoth Ur y su plaga.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3529,7 +4879,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1046227966266644646",
-    "prev_id": "11217227232954010165",
+    "prev_id": "11217227232954010165F",
     "next_id": "27676281911702111150",
     "data": {
       "dialogue_type": "Topic",
@@ -3747,7 +5097,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Consejo de la Casa Redoran está de acuerdo. Eres el adalid de la Casa Redoran. Espero que tengas el mismo éxito al convencer al resto de Morrowind de unirse contra Dagoth Ur y sus huestes infestadas. En nombre de la casa y el consejo, toma el anillo del adalid, símbolo de tu cargo. Por este anillo los demás te reconocerán como nuestro campeón elegido.",
+    "text": "El Consejo de la Casa Redoran está de acuerdo. Eres adalid de la Casa Redoran. Espero que tengas el mismo éxito al convencer al resto de Morrowind de unirse contra Dagoth Ur y sus huestes infestadas. En nombre de la casa y el consejo, toma el anillo del adalid, símbolo de tu cargo. Por este anillo los demás sabrán que te elegimos para luchar por nosotros.",
     "filters": [
       {
         "index": 0,
@@ -4036,7 +5386,7 @@
     "flags": "",
     "id": "12781408915510135",
     "prev_id": "303225232287294982",
-    "next_id": "410511855111512100",
+    "next_id": "12781408915510135F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4063,6 +5413,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B5_SarethiHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12781408915510135F",
+    "prev_id": "12781408915510135",
+    "next_id": "410511855111512100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Es una historia asombrosa... pero, si de verdad eres la Nerevarine, lo peor está por llegar. Mucho peor. Tengo una deuda personal contigo y me alegrará saldarla, si quieres este honor. Pero creo en ti, de veras. Te veo con la fuerza para emprender esta misión, y con el valor y la pasión para llevarla hasta el final. Te nombro, %PCName, héroe y adalid de la Casa Redoran. Estoy seguro de que los demás consejeros estarán de acuerdo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B5_SarethiHort\" 50"
@@ -4071,7 +5479,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "410511855111512100",
-    "prev_id": "12781408915510135",
+    "prev_id": "12781408915510135F",
     "next_id": "2011844183008930558",
     "data": {
       "dialogue_type": "Topic",
@@ -4260,7 +5668,7 @@
     "flags": "",
     "id": "1623590251523815497",
     "prev_id": "671619443762427879",
-    "next_id": "261771224292836112",
+    "next_id": "1623590251523815497F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4298,6 +5706,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1623590251523815497F",
+    "prev_id": "1623590251523815497",
+    "next_id": "261771224292836112",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya me enteré. Eres la adalid de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4306,7 +5783,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "261771224292836112",
-    "prev_id": "1623590251523815497",
+    "prev_id": "1623590251523815497F",
     "next_id": "15332302291304920360",
     "data": {
       "dialogue_type": "Topic",

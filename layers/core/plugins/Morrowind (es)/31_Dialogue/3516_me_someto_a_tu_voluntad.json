@@ -361,7 +361,7 @@
     "flags": "",
     "id": "30742075127519401",
     "prev_id": "12981339121322322",
-    "next_id": "1672014651682310489",
+    "next_id": "30742075127519401F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -399,6 +399,75 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nModFight 2\r\nChoice \"Niño estúpido.\" 5 \"No comprendes la soledad de la no-vida.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30742075127519401F",
+    "prev_id": "30742075127519401",
+    "next_id": "1672014651682310489",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dolor? Pero... claro, Oscura. ¡Dolor para los mortales de los que nos alimentaremos! Acabaré con ellos sin piedad. Recorreré la noche con verdadero poder. Mataré a todo el que no me muestre respeto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -5\r\nModFight 2\r\nChoice \"Niño estúpido.\" 5 \"No comprendes la soledad de la no-vida.\" 6"
@@ -407,8 +476,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1672014651682310489",
-    "prev_id": "30742075127519401",
-    "next_id": "89033079519326591",
+    "prev_id": "30742075127519401F",
+    "next_id": "1672014651682310489F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -446,6 +515,75 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nChoice \"Niño estúpido.\" 5 \"No comprendes la soledad de la no-vida.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1672014651682310489F",
+    "prev_id": "1672014651682310489",
+    "next_id": "89033079519326591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ridículo? ¡Tú...! No, ya veo. Quieres ponerme a prueba. Soy digno, Oscura. Por favor, tienes que creerme. Ejerceré mi poder sin remordimiento alguno. Haré que los demás mortales tiemblen al verme. Quiero un poder como el tuyo. Podrías aplastarme con las manos casi sin esfuerzo. ¡Necesito ese poder!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -7\r\nModFight 5\r\nChoice \"Niño estúpido.\" 5 \"No comprendes la soledad de la no-vida.\" 6"
@@ -454,7 +592,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "89033079519326591",
-    "prev_id": "1672014651682310489",
+    "prev_id": "1672014651682310489F",
     "next_id": "10190134643227725723",
     "data": {
       "dialogue_type": "Topic",

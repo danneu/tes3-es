@@ -214,7 +214,7 @@
     "flags": "",
     "id": "526323690307305232",
     "prev_id": "1953354682713416801",
-    "next_id": "64156531260844632",
+    "next_id": "526323690307305232F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -241,6 +241,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IL_Courtesy 100\r\nPlayer->AddItem BookSkill_Speechcraft3 1\r\nModPCFacRep 10 \"Imperial Legion\"\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "526323690307305232F",
+    "prev_id": "526323690307305232",
+    "next_id": "64156531260844632",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya lo supe. Ganaste un certamen de acertijos en verso contra Salyn Sarethi, el mejor de los Boyantes Armiger. Lo que daría por estar ahora mismo en la Torre del Anochecer... Ah, pero ya que no eres una simple guerrera, quizá te guste este libro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IL_Courtesy 100\r\nPlayer->AddItem BookSkill_Speechcraft3 1\r\nModPCFacRep 10 \"Imperial Legion\"\r\nModDisposition 20"
@@ -249,7 +307,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "64156531260844632",
-    "prev_id": "526323690307305232",
+    "prev_id": "526323690307305232F",
     "next_id": "387128214255514101",
     "data": {
       "dialogue_type": "Topic",

@@ -259,7 +259,7 @@
     "flags": "",
     "id": "27049231571584021920",
     "prev_id": "6620313491186629988",
-    "next_id": "",
+    "next_id": "27049231571584021920F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -285,6 +285,64 @@
         "value": {
           "type": "Integer",
           "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "AddTopic \"Pemenie la mercader\"\r\nJournal \"MV_TraderAbandoned\" 10\r\nChoice \"Puedo llevarte a Gnaar Mok.\" 1 \"Lo siento. Estás sola en esto.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27049231571584021920F",
+    "prev_id": "27049231571584021920",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "pemenie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mira, no soy más que una pobre mercader que trata de llegar a Gnaar Mok con unas mercancías. Me vendría bien un escolta, eso sí, porque el mío parece que se largó. Si estuvieras dispuesta a llevarme, te doy... no, no debería. Aunque, la verdad, es un viaje peligroso. Está bien, te doy las botas de velocidad cegadora, aunque con eso te pago de más, y por mucho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_TraderAbandoned",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

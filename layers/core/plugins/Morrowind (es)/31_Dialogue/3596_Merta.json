@@ -10,7 +10,7 @@
     "flags": "",
     "id": "14033221161550124909",
     "prev_id": "",
-    "next_id": "9319185523192029877",
+    "next_id": "14033221161550124909F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -70,6 +70,97 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCountess\" 50\r\nPlayer->AddItem \"amulet_berne\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14033221161550124909F",
+    "prev_id": "14033221161550124909",
+    "next_id": "9319185523192029877",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raxle berne",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿La mataste? ¡Asombroso! Ya te daba por muerta. Tal vez tengas algo de potencial, horrible accidente. Toma este amuleto: te permitirá volver a Galom Daeus cuando lo necesites. Mata a unos cuantos vampiros inútiles de los otros clanes y quizá tenga futuros incentivos para ti. No vuelvas a dirigirme la palabra. Ya no te necesito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "merta",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_VampCountess",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCountess\" 50\r\nPlayer->AddItem \"amulet_berne\" 1"
@@ -78,7 +169,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9319185523192029877",
-    "prev_id": "14033221161550124909",
+    "prev_id": "14033221161550124909F",
     "next_id": "11559303023151614752",
     "data": {
       "dialogue_type": "Topic",

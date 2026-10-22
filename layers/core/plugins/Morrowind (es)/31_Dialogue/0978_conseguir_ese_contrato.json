@@ -151,7 +151,7 @@
     "flags": "",
     "id": "14986323301312031738",
     "prev_id": "613825782528379",
-    "next_id": "217772183310916781",
+    "next_id": "14986323301312031738F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -178,6 +178,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Deed\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14986323301312031738F",
+    "prev_id": "14986323301312031738",
+    "next_id": "217772183310916781",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alusaron",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Excelente! Sabía que eras de las que reconocen un buen trato en cuanto lo oyen. Seguro que tiene el contrato guardado bajo llave en sus aposentos privados, debajo de la tienda, pero no creo que lo tenga bien vigilado. ¡Buena suerte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"EB_Deed\" 30"
@@ -186,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "217772183310916781",
-    "prev_id": "14986323301312031738",
+    "prev_id": "14986323301312031738F",
     "next_id": "217772183310916781F",
     "data": {
       "dialogue_type": "Topic",

@@ -82,6 +82,64 @@
     "flags": "",
     "id": "13256133222837523490",
     "prev_id": "12971163431110427628",
+    "next_id": "13256133222837523490F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya mataste a Honthjolf? Cuanto antes, mejor, supongo. Debes de tener un espíritu aventurero para ir tú solo a un lugar como Aharnabi.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "honthjolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "IL_TraitorWarrior",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IL_TraitorWarrior 100\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13256133222837523490F",
+    "prev_id": "13256133222837523490",
     "next_id": "266821685363619849",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +178,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IL_TraitorWarrior 100\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 10"
@@ -128,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "266821685363619849",
-    "prev_id": "13256133222837523490",
+    "prev_id": "13256133222837523490F",
     "next_id": "17800272171933632584",
     "data": {
       "dialogue_type": "Topic",

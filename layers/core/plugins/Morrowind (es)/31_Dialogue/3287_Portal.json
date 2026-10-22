@@ -10,6 +10,42 @@
     "flags": "",
     "id": "1749492502145129794",
     "prev_id": "",
+    "next_id": "1749492502145129794F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Portal es el hostal oficial de los Telvanni para los de fuera que visitan Sadrith Mora. Si no eres servidor ni pariente de un Telvanni, no puedes dormir en ningún otro sitio de Sadrith Mora. Si no eres servidor ni pariente de un Telvanni, tampoco puedes andar por Sadrith Mora sin los papeles de hospitalidad que expide el prefecto de hospitalidad, Angaredhel el dunmer, en el Portal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; Dunmer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1749492502145129794F",
+    "prev_id": "1749492502145129794",
     "next_id": "24938220543234722849",
     "data": {
       "dialogue_type": "Topic",
@@ -26,14 +62,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "El Portal es el hostal oficial de los Telvanni para los de fuera que visitan Sadrith Mora. Si no eres servidor ni pariente de un Telvanni, no puedes dormir en ningún otro sitio de Sadrith Mora. Si no eres servidor ni pariente de un Telvanni, tampoco puedes andar por Sadrith Mora sin los papeles de hospitalidad que expide el prefecto de hospitalidad, Angaredhel el dunmer, en el Portal.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Sadrith Mora; Dunmer"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24938220543234722849",
-    "prev_id": "1749492502145129794",
+    "prev_id": "1749492502145129794F",
+    "next_id": "24938220543234722849F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si no eres servidor ni pariente de un Telvanni, se supone que no puedes dormir en ningún sitio de Sadrith Mora salvo el Portal, el hostal oficial de los Telvanni para los visitantes de fuera. En teoría, tampoco puedes andar por Sadrith Mora si no eres servidor ni pariente de un Telvanni, salvo que lleves los papeles de hospitalidad que expide el prefecto de hospitalidad, Angaredhel el dunmer, en el Portal. En la práctica, no te metas en líos y podrás ir a donde quieras y hacer lo que quieras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; non-Dumer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24938220543234722849F",
+    "prev_id": "24938220543234722849",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -50,7 +134,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Si no eres servidor ni pariente de un Telvanni, se supone que no puedes dormir en ningún sitio de Sadrith Mora salvo el Portal, el hostal oficial de los Telvanni para los visitantes de fuera. En teoría, tampoco puedes andar por Sadrith Mora si no eres servidor ni pariente de un Telvanni, salvo que lleves los papeles de hospitalidad que expide el prefecto de hospitalidad, Angaredhel el dunmer, en el Portal. En la práctica, no te metas en líos y podrás ir a donde quieras y hacer lo que quieras.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Sadrith Mora; non-Dumer"
   }
 ]

@@ -104,7 +104,7 @@
     "flags": "",
     "id": "1232025441586514082",
     "prev_id": "155311419625522406F",
-    "next_id": "143615274198053934",
+    "next_id": "1232025441586514082F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -142,6 +142,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCurse\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1232025441586514082F",
+    "prev_id": "1232025441586514082",
+    "next_id": "143615274198053934",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mastrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Caminante nocturna, qué bueno que viniste. Quizá tú puedas liberarme de mi reclusión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCurse",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCurse\" 10"
@@ -150,7 +219,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "143615274198053934",
-    "prev_id": "1232025441586514082",
+    "prev_id": "1232025441586514082F",
     "next_id": "28288248112506910274",
     "data": {
       "dialogue_type": "Greeting",
@@ -397,7 +466,7 @@
     "flags": "",
     "id": "23984433100155166",
     "prev_id": "19208178212016431195F",
-    "next_id": "29122277261103617235",
+    "next_id": "23984433100155166F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -435,6 +504,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23984433100155166F",
+    "prev_id": "23984433100155166",
+    "next_id": "29122277261103617235",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marara",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, caminante oscura. ¿Qué te trae a mi hogar? ¿Has venido a librarme de esta no-vida?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "VA_VampMarara",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -443,7 +581,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29122277261103617235",
-    "prev_id": "23984433100155166",
+    "prev_id": "23984433100155166F",
     "next_id": "29122277261103617235F",
     "data": {
       "dialogue_type": "Greeting",
@@ -795,7 +933,7 @@
     "flags": "",
     "id": "1059811772497023760",
     "prev_id": "344985061647627648",
-    "next_id": "29730146331941318055",
+    "next_id": "1059811772497023760F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -833,6 +971,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1059811772497023760F",
+    "prev_id": "1059811772497023760",
+    "next_id": "29730146331941318055",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, Oscura. Te pertenezco. Me someto a tu voluntad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "VA_VampRich",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -841,7 +1048,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29730146331941318055",
-    "prev_id": "1059811772497023760",
+    "prev_id": "1059811772497023760F",
     "next_id": "29730146331941318055F",
     "data": {
       "dialogue_type": "Greeting",
@@ -1140,7 +1347,7 @@
     "flags": "",
     "id": "14947169611632517274",
     "prev_id": "9806271031984225130F",
-    "next_id": "6827178201292127974",
+    "next_id": "14947169611632517274F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1178,6 +1385,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14947169611632517274F",
+    "prev_id": "14947169611632517274",
+    "next_id": "6827178201292127974",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathasa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, asesina de niños. Supongo que has venido por mi hijo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "VA_VampRich",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1186,7 +1462,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6827178201292127974",
-    "prev_id": "14947169611632517274",
+    "prev_id": "14947169611632517274F",
     "next_id": "305311403560112764",
     "data": {
       "dialogue_type": "Greeting",
@@ -1615,7 +1891,7 @@
     "flags": "",
     "id": "24097136242586527318",
     "prev_id": "23288195233207216141F",
-    "next_id": "1059410975162981253",
+    "next_id": "24097136242586527318F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1664,6 +1940,86 @@
           "type": "Integer",
           "data": 120
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24097136242586527318F",
+    "prev_id": "24097136242586527318",
+    "next_id": "1059410975162981253",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dhaunayne aundae",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Acaso planeas servirme otra vez, Oscura?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampChild",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1672,7 +2028,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1059410975162981253",
-    "prev_id": "24097136242586527318",
+    "prev_id": "24097136242586527318F",
     "next_id": "2603930950322915943",
     "data": {
       "dialogue_type": "Greeting",
@@ -2065,7 +2421,7 @@
     "flags": "",
     "id": "4048140942163818175",
     "prev_id": "2611018385464224428F",
-    "next_id": "10287422524627363",
+    "next_id": "4048140942163818175F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2114,6 +2470,86 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4048140942163818175F",
+    "prev_id": "4048140942163818175",
+    "next_id": "10287422524627363",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué pasa, Amiga de Sangre? ¿En qué puede servirte Lord Irarak?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCult\" 70"
@@ -2122,7 +2558,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10287422524627363",
-    "prev_id": "4048140942163818175",
+    "prev_id": "4048140942163818175F",
     "next_id": "10287422524627363F",
     "data": {
       "dialogue_type": "Greeting",
@@ -2300,6 +2736,53 @@
     "flags": "",
     "id": "18401181952688331057",
     "prev_id": "18312298182980820012",
+    "next_id": "18401181952688331057F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "derar hlervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué desea el sin vida?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18401181952688331057F",
+    "prev_id": "18401181952688331057",
     "next_id": "13121158613201513548",
     "data": {
       "dialogue_type": "Greeting",
@@ -2327,6 +2810,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2335,7 +2829,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13121158613201513548",
-    "prev_id": "18401181952688331057",
+    "prev_id": "18401181952688331057F",
     "next_id": "3044221498305878208",
     "data": {
       "dialogue_type": "Greeting",
@@ -2430,7 +2924,7 @@
     "flags": "",
     "id": "179574422478717327",
     "prev_id": "3044221498305878208",
-    "next_id": "259221507852426785",
+    "next_id": "179574422478717327F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2468,6 +2962,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "179574422478717327F",
+    "prev_id": "179574422478717327",
+    "next_id": "259221507852426785",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Berne",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Desembucha, potra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2476,8 +3039,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "259221507852426785",
-    "prev_id": "179574422478717327",
-    "next_id": "969440011069428633",
+    "prev_id": "179574422478717327F",
+    "next_id": "259221507852426785F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2515,6 +3078,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259221507852426785F",
+    "prev_id": "259221507852426785",
+    "next_id": "969440011069428633",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 0,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Clan Berne",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me hagas daño, oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2523,7 +3155,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "969440011069428633",
-    "prev_id": "259221507852426785",
+    "prev_id": "259221507852426785F",
     "next_id": "11337101222612612920",
     "data": {
       "dialogue_type": "Greeting",
@@ -2905,6 +3537,75 @@
     "flags": "",
     "id": "182493256931859663",
     "prev_id": "997961793009723664F",
+    "next_id": "182493256931859663F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahhh... uno de los oscuros. Los tuyos son una especie interesante. La maestra Dratha tiene una tarea para ti. Quiere que elimines al altmer llamado Rimintil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dratha",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "VA_Rimintil",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "182493256931859663F",
+    "prev_id": "182493256931859663",
     "next_id": "23135326841307430151",
     "data": {
       "dialogue_type": "Greeting",
@@ -2954,6 +3655,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2962,7 +3674,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23135326841307430151",
-    "prev_id": "182493256931859663",
+    "prev_id": "182493256931859663F",
     "next_id": "1500915192974013252",
     "data": {
       "dialogue_type": "Greeting",
@@ -3289,7 +4001,7 @@
     "flags": "",
     "id": "259876592925710398",
     "prev_id": "183721970211230303F",
-    "next_id": "726744581494319467",
+    "next_id": "259876592925710398F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3316,6 +4028,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259876592925710398F",
+    "prev_id": "259876592925710398",
+    "next_id": "726744581494319467",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una vampira. ¡Qué curioso! Tengo en mente ciertos experimentos para alguien de tu especie. ¿Qué es lo que quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3324,8 +4094,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "726744581494319467",
-    "prev_id": "259876592925710398",
-    "next_id": "265292642811853343",
+    "prev_id": "259876592925710398F",
+    "next_id": "726744581494319467F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3352,6 +4122,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "726744581494319467F",
+    "prev_id": "726744581494319467",
+    "next_id": "265292642811853343",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mmm... una vampira. Interesante. ¿Qué es lo que quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3360,7 +4188,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "265292642811853343",
-    "prev_id": "726744581494319467",
+    "prev_id": "726744581494319467F",
     "next_id": "265292642811853343F",
     "data": {
       "dialogue_type": "Greeting",
@@ -4271,7 +5099,7 @@
     "flags": "",
     "id": "1168020397697927416",
     "prev_id": "127216720183781120F",
-    "next_id": "1901771442409431438",
+    "next_id": "1168020397697927416F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4298,6 +5126,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Vampire; mage; sorcerer;; mage"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1168020397697927416F",
+    "prev_id": "1168020397697927416",
+    "next_id": "1901771442409431438",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Asombroso. Una vampira. En Morrowind. Y todavía viva... por decirlo así. [Risa ahogada.] Si buscas la cura del vampirismo, no puedo ayudarte. Pero sí puedo decirte por dónde empezar a buscar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";default NON-DUNMER;PC Vampire; mage; sorcerer;; mage"
@@ -4306,8 +5192,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1901771442409431438",
-    "prev_id": "1168020397697927416",
-    "next_id": "22154188692129820500",
+    "prev_id": "1168020397697927416F",
+    "next_id": "1901771442409431438F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4334,6 +5220,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Vampire; mage; sorcerer;; mage"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1901771442409431438F",
+    "prev_id": "1901771442409431438",
+    "next_id": "22154188692129820500",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Asombroso. Una vampira. En Morrowind. Y todavía viva... por decirlo así. [Risa ahogada.] Si buscas la cura del vampirismo, no puedo ayudarte. Pero sí puedo decirte por dónde empezar a buscar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";default NON-DUNMER;PC Vampire; mage; sorcerer;; mage"
@@ -4342,7 +5286,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22154188692129820500",
-    "prev_id": "1901771442409431438",
+    "prev_id": "1901771442409431438F",
     "next_id": "22154188692129820500F",
     "data": {
       "dialogue_type": "Greeting",
@@ -4459,7 +5403,7 @@
     "flags": "",
     "id": "11657146863060720256",
     "prev_id": "22154188692129820500F",
-    "next_id": "263042661832839078",
+    "next_id": "11657146863060720256F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4486,6 +5430,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default DUNMER;PC Vampire; \r\nGoodbye\r\nModFlee 100\r\nModDisposition -50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11657146863060720256F",
+    "prev_id": "11657146863060720256",
+    "next_id": "263042661832839078",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Una vampira! ¡Lárgate, criatura inmunda!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";default DUNMER;PC Vampire; \r\nGoodbye\r\nModFlee 100\r\nModDisposition -50"
@@ -4494,7 +5496,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "263042661832839078",
-    "prev_id": "11657146863060720256",
+    "prev_id": "11657146863060720256F",
     "next_id": "263042661832839078F",
     "data": {
       "dialogue_type": "Greeting",

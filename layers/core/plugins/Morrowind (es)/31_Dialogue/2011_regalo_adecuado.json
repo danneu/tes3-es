@@ -1406,7 +1406,7 @@
     "flags": "",
     "id": "29210153361932113685",
     "prev_id": "4572154092732332664F",
-    "next_id": "1254811306722630168",
+    "next_id": "29210153361932113685F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1422,15 +1422,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Quieres ofrecerme un regalo? Pobre forastero. Hasta estas pequeñeces son un enigma para ti. Entonces tráeme algo de raíz de trama para mi despensa. Soy cazador, y escarbar en la tierra es indigno de mí. Pero ¿tú? Quizá esta sea una tarea de la que sí puedas encargarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29210153361932113685F",
+    "prev_id": "29210153361932113685",
+    "next_id": "1254811306722630168",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shallath-piremus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Pobre @forastera#. Hasta estas pequeñeces son un enigma para ti. Entonces tráeme algo de raíz de trama para mi despensa. Soy cazador, y escarbar en la tierra es indigno de mí. Pero ¿tú? Quizá esta sea una tarea de la que sí puedas encargarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1254811306722630168",
-    "prev_id": "29210153361932113685",
-    "next_id": "8162279352552127730",
+    "prev_id": "29210153361932113685F",
+    "next_id": "1254811306722630168F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1446,15 +1494,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Quieres ofrecerme un regalo? Pobre forastero. Hasta estas pequeñeces son un enigma para ti. Entonces tráeme algo de raíz de trama para mi despensa. Soy cazador, y escarbar en la tierra es indigno de mí. Pero ¿tú? Quizá esta sea una tarea de la que sí puedas encargarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1254811306722630168F",
+    "prev_id": "1254811306722630168",
+    "next_id": "8162279352552127730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shabinbael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Pobre @forastera#. Hasta estas pequeñeces son un enigma para ti. Entonces tráeme algo de raíz de trama para mi despensa. Soy cazador, y escarbar en la tierra es indigno de mí. Pero ¿tú? Quizá esta sea una tarea de la que sí puedas encargarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "8162279352552127730",
-    "prev_id": "1254811306722630168",
-    "next_id": "2920761741085323386",
+    "prev_id": "1254811306722630168F",
+    "next_id": "8162279352552127730F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1470,14 +1566,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Quieres ofrecerme un regalo? Pobre forastero. Hasta estas pequeñeces son un enigma para ti. Entonces tráeme algo de raíz de trama para mi despensa. Soy cazador, y escarbar en la tierra es indigno de mí. Pero ¿tú? Quizá esta sea una tarea de la que sí puedas encargarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8162279352552127730F",
+    "prev_id": "8162279352552127730",
+    "next_id": "2920761741085323386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo? Pobre @forastera#. Hasta estas pequeñeces son un enigma para ti. Entonces tráeme algo de raíz de trama para mi despensa. Soy cazador, y escarbar en la tierra es indigno de mí. Pero ¿tú? Quizá esta sea una tarea de la que sí puedas encargarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2920761741085323386",
-    "prev_id": "8162279352552127730",
+    "prev_id": "8162279352552127730F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

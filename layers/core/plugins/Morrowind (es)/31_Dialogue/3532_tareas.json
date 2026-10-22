@@ -165,7 +165,7 @@
     "flags": "",
     "id": "40549300124732275",
     "prev_id": "210385542530924589",
-    "next_id": "3071232399314903054",
+    "next_id": "40549300124732275F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -192,6 +192,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "40549300124732275F",
+    "prev_id": "40549300124732275",
+    "next_id": "3071232399314903054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo más tareas para ti. Si quieres ascender en la Casa Redoran, necesitarás que uno de los consejeros te apadrine. Habla con cada uno de ellos y averigua si alguno está dispuesto a apadrinar a una @forastera#. También podrías hablar con Faral Retheran, en Vivec. Puede que ella también tenga tareas para ti.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_GuardSarethi",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -200,7 +258,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3071232399314903054",
-    "prev_id": "40549300124732275",
+    "prev_id": "40549300124732275F",
     "next_id": "10744240782657723616",
     "data": {
       "dialogue_type": "Topic",
@@ -758,7 +816,7 @@
     "flags": "",
     "id": "3264025540281619986",
     "prev_id": "13848608238057368F",
-    "next_id": "42726710987518585",
+    "next_id": "3264025540281619986F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 40,
@@ -807,6 +865,86 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3264025540281619986F",
+    "prev_id": "3264025540281619986",
+    "next_id": "42726710987518585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Te has ganado el respaldo de todos los consejeros salvo uno, el archimaestro Bolvyn Venim. Nunca permitirá que una @forastera# llegue a archimaestro de la Casa Redoran. La única forma de quedarte con el mando de la Casa Redoran es desafiar a Bolvyn Venim a un duelo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_ArobarKidnap",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -815,7 +953,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "42726710987518585",
-    "prev_id": "3264025540281619986",
+    "prev_id": "3264025540281619986F",
     "next_id": "1975635751737631429",
     "data": {
       "dialogue_type": "Topic",
@@ -1700,7 +1838,7 @@
     "flags": "",
     "id": "251855314403011227",
     "prev_id": "18236135821707522383",
-    "next_id": "278612141121837673",
+    "next_id": "251855314403011227F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 40,
@@ -1716,14 +1854,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tengo ningún trabajo para un forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "251855314403011227F",
+    "prev_id": "251855314403011227",
+    "next_id": "278612141121837673",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuveso beleth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo ningún trabajo para una @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "278612141121837673",
-    "prev_id": "251855314403011227",
+    "prev_id": "251855314403011227F",
     "next_id": "1282332470702522696",
     "data": {
       "dialogue_type": "Topic",
@@ -4631,7 +4817,7 @@
     "flags": "",
     "id": "30524119021564022102",
     "prev_id": "16904325532021818427",
-    "next_id": "3696567475216468",
+    "next_id": "30524119021564022102F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4658,6 +4844,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30524119021564022102F",
+    "prev_id": "30524119021564022102",
+    "next_id": "3696567475216468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ajira te ha contado sus secretos. ¿Qué puede hacer Ajira por su amiga %PCName?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WarlocksRing",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4666,8 +4910,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3696567475216468",
-    "prev_id": "30524119021564022102",
-    "next_id": "25152716866532525",
+    "prev_id": "30524119021564022102F",
+    "next_id": "3696567475216468F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -4694,6 +4938,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3696567475216468F",
+    "prev_id": "3696567475216468",
+    "next_id": "25152716866532525",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Ajira le contará otro secreto a su amiga %PCName. Ajira también sabe del anillo del brujo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_StaffMagnus",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4702,8 +5004,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25152716866532525",
-    "prev_id": "3696567475216468",
-    "next_id": "12952263732722719692",
+    "prev_id": "3696567475216468F",
+    "next_id": "25152716866532525F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -4730,6 +5032,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25152716866532525F",
+    "prev_id": "25152716866532525",
+    "next_id": "12952263732722719692",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Ajira no tiene tareas para la amiga %PCName, pero está dispuesta a contarte un secreto. Ajira lo sabe todo sobre el bastón de Magnus.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_StolenReport",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4738,7 +5098,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12952263732722719692",
-    "prev_id": "25152716866532525",
+    "prev_id": "25152716866532525F",
     "next_id": "12952263732722719692F",
     "data": {
       "dialogue_type": "Topic",
@@ -5310,7 +5670,7 @@
     "flags": "",
     "id": "1151151071937623156",
     "prev_id": "2154428172139971663",
-    "next_id": "32263171852856715239",
+    "next_id": "1151151071937623156F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -5348,6 +5708,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";put conditions for PC is Nerevarine through PC has met with Vivec"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1151151071937623156F",
+    "prev_id": "1151151071937623156",
+    "next_id": "32263171852856715239",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que afirmas ser la Nerevarine. No sé qué pensar de esto, pero no confío en ti y no te asignaré tareas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";put conditions for PC is Nerevarine through PC has met with Vivec"
@@ -5356,7 +5785,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32263171852856715239",
-    "prev_id": "1151151071937623156",
+    "prev_id": "1151151071937623156F",
     "next_id": "29851225101441531345",
     "data": {
       "dialogue_type": "Topic",
@@ -5429,6 +5858,53 @@
     "flags": "",
     "id": "1058810547208135983",
     "prev_id": "29851225101441531345",
+    "next_id": "1058810547208135983F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora el archicanónigo eres tú, %PCName. Me retiraré de la política del Templo y dedicaré el resto de mi vida a escribir.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Assarnibibi",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1058810547208135983F",
+    "prev_id": "1058810547208135983",
     "next_id": "2042718435325457034",
     "data": {
       "dialogue_type": "Topic",
@@ -5456,6 +5932,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank"
@@ -5464,7 +5951,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2042718435325457034",
-    "prev_id": "1058810547208135983",
+    "prev_id": "1058810547208135983F",
     "next_id": "1737211599267764273",
     "data": {
       "dialogue_type": "Topic",

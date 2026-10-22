@@ -130,7 +130,7 @@
     "flags": "",
     "id": "16346166811715129232",
     "prev_id": "304213482752510432",
-    "next_id": "151028097240432189",
+    "next_id": "16346166811715129232F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -146,15 +146,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "El campamento en sí queda al nornoroeste del Monte Assarnibibi, en los yermos de Molag Amur. No hay senderos, hay pocas referencias y el camino es duro. Hasta nosotros, los ashlanders, nos perdemos en Molag Amur. No puedes ir en línea recta: los lagos de lava, las crestas y los barrancos cierran todas las rutas. ¿Un forastero como tú? Camina hacia el norte como un peregrino desde Molag Mar, encuentra el santuario del Monte Assarnibibi y desde ahí busca el campamento hacia el norte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16346166811715129232F",
+    "prev_id": "16346166811715129232",
+    "next_id": "151028097240432189",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Hunter",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento en sí queda al nornoroeste del Monte Assarnibibi, en los yermos de Molag Amur. No hay senderos, hay pocas referencias y el camino es duro. Hasta nosotros, los ashlanders, nos perdemos en Molag Amur. No puedes ir en línea recta: los lagos de lava, las crestas y los barrancos cierran todas las rutas. ¿Una @forastera# como tú? Camina hacia el norte como un peregrino desde Molag Mar, encuentra el santuario del Monte Assarnibibi y desde ahí busca el campamento hacia el norte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "ShowMap \"Campamento Erabenimsun\""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "151028097240432189",
-    "prev_id": "16346166811715129232",
-    "next_id": "101959143184119976",
+    "prev_id": "16346166811715129232F",
+    "next_id": "151028097240432189F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -170,14 +218,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "El campamento en sí queda al nornoroeste del Monte Assarnibibi, en los yermos de Molag Amur. No hay senderos, hay pocas referencias y el camino es duro. Hasta nosotros, los ashlanders, nos perdemos en Molag Amur. No puedes ir en línea recta: los lagos de lava, las crestas y los barrancos cierran todas las rutas. ¿Un forastero como tú? Camina hacia el norte como un peregrino desde Molag Mar, encuentra el santuario del Monte Assarnibibi y desde ahí busca el campamento hacia el norte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap \"Campamento Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151028097240432189F",
+    "prev_id": "151028097240432189",
+    "next_id": "101959143184119976",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El campamento en sí queda al nornoroeste del Monte Assarnibibi, en los yermos de Molag Amur. No hay senderos, hay pocas referencias y el camino es duro. Hasta nosotros, los ashlanders, nos perdemos en Molag Amur. No puedes ir en línea recta: los lagos de lava, las crestas y los barrancos cierran todas las rutas. ¿Una @forastera# como tú? Camina hacia el norte como un peregrino desde Molag Mar, encuentra el santuario del Monte Assarnibibi y desde ahí busca el campamento hacia el norte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "ShowMap \"Campamento Erabenimsun\""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "101959143184119976",
-    "prev_id": "151028097240432189",
+    "prev_id": "151028097240432189F",
     "next_id": "18271123811149321082",
     "data": {
       "dialogue_type": "Topic",

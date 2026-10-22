@@ -82,7 +82,7 @@
     "flags": "",
     "id": "1069934151909518569",
     "prev_id": "6380274872805310243",
-    "next_id": "",
+    "next_id": "1069934151909518569F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -98,7 +98,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No me parece pedir demasiado: morir como corresponde a un guerrero, en combate. Pero esta es mi maldición: no he encontrado a nadie capaz de superarme en combate. ¿Serás tú? ¿Podrás librarme de las cadenas de esta vida? ¡Ven, pues, y conviértete en el nuevo portador de Umbra!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Umbra\" 30\r\nChoice \"Te daré la muerte que te mereces.\" 1 \"No, lo siento.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1069934151909518569F",
+    "prev_id": "1069934151909518569",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "umbra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me parece pedir demasiado: morir como corresponde a un guerrero, en combate. Pero esta es mi maldición: no he encontrado a nadie capaz de superarme en combate. ¿Serás tú? ¿Podrás librarme de las cadenas de esta vida? ¡Ven, pues, y conviértete en la nueva portadora de Umbra!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"MS_Umbra\" 30\r\nChoice \"Te daré la muerte que te mereces.\" 1 \"No, lo siento.\" 2"
   }
 ]

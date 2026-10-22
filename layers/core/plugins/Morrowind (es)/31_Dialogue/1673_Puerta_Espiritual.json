@@ -82,7 +82,7 @@
     "flags": "",
     "id": "55751640100522301",
     "prev_id": "89619130211014407",
-    "next_id": "152821974433545033",
+    "next_id": "55751640100522301F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "55751640100522301F",
+    "prev_id": "55751640100522301",
+    "next_id": "152821974433545033",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres de las desconfiadas. Pero quizá no pueda culparte. Recelas de lo que te pide un viejo extraño en un lugar extraño como este. Bueno, no voy a insistir. Pero te agradecería mucho el favor si llegaras a cambiar de opinión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "152821974433545033",
-    "prev_id": "55751640100522301",
+    "prev_id": "55751640100522301F",
     "next_id": "1411310541799015643",
     "data": {
       "dialogue_type": "Topic",
@@ -190,6 +248,42 @@
     "flags": "",
     "id": "8366295712082413670",
     "prev_id": "1411310541799015643",
+    "next_id": "8366295712082413670F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "wulf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Vaya lugar del demonio! ¿Qué te trae por aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Quizás debería mantenerlo en secreto.\" 1 \"Soy el Nerevarine y voy a enfrentarme a Dagoth Ur en su ciudadela.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8366295712082413670F",
+    "prev_id": "8366295712082413670",
     "next_id": "2626117175692425578",
     "data": {
       "dialogue_type": "Topic",
@@ -206,14 +300,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¡Vaya lugar del demonio! ¿Qué te trae por aquí?",
-    "filters": [],
-    "script_text": "Choice \"Quizás debería mantenerlo en secreto.\" 1 \"Soy el Nerevarine y voy a enfrentarme a Dagoth Ur en su ciudadela.\" 2"
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Quizás debería mantenerlo en secreto.\" 1 \"Soy la Nerevarine y voy a enfrentarme a Dagoth Ur en su ciudadela.\" 2"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2626117175692425578",
-    "prev_id": "8366295712082413670",
+    "prev_id": "8366295712082413670F",
     "next_id": "98508021598210761",
     "data": {
       "dialogue_type": "Topic",
@@ -451,7 +557,7 @@
     "flags": "",
     "id": "2003465172665322982",
     "prev_id": "7699289213174031515",
-    "next_id": "128701751226129810",
+    "next_id": "2003465172665322982F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -478,6 +584,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2003465172665322982F",
+    "prev_id": "2003465172665322982",
+    "next_id": "128701751226129810",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alabado sea Almsivi! ¡Se acabó la plaga y el Demonio Dagoth Ur está vencido! ¡Alabado sea la Nerevarine! Bendita seas por liberar a nuestro pueblo, y que la Puerta Espiritual siga en pie para siempre como monumento a nuestra victoria.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -486,7 +650,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "128701751226129810",
-    "prev_id": "2003465172665322982",
+    "prev_id": "2003465172665322982F",
     "next_id": "4979140451658731096",
     "data": {
       "dialogue_type": "Topic",

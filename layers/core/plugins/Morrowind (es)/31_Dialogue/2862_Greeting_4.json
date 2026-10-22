@@ -511,7 +511,7 @@
     "flags": "",
     "id": "2363816523715520806",
     "prev_id": "1935914985132526094",
-    "next_id": "1478925705354615614",
+    "next_id": "2363816523715520806F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -538,6 +538,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2363816523715520806F",
+    "prev_id": "2363816523715520806",
+    "next_id": "1478925705354615614",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sarayn sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No eres rival para mí, cachorra de la Morag Tong!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritSadus",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -546,7 +604,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1478925705354615614",
-    "prev_id": "2363816523715520806",
+    "prev_id": "2363816523715520806F",
     "next_id": "74942758379332376",
     "data": {
       "dialogue_type": "Greeting",
@@ -5667,7 +5725,7 @@
     "flags": "",
     "id": "2118970791704128723",
     "prev_id": "14064224683174427359F",
-    "next_id": "2713117172612110286",
+    "next_id": "2118970791704128723F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5694,6 +5752,64 @@
           "type": "Integer",
           "data": 1000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2118970791704128723F",
+    "prev_id": "2118970791704128723",
+    "next_id": "2713117172612110286",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No queremos tratos con una forajida de mala fama. Hasta que limpies tu nombre o pagues tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
@@ -5702,8 +5818,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2713117172612110286",
-    "prev_id": "2118970791704128723",
-    "next_id": "96122919404920193",
+    "prev_id": "2118970791704128723F",
+    "next_id": "2713117172612110286F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5730,6 +5846,64 @@
           "type": "Integer",
           "data": 1000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2713117172612110286F",
+    "prev_id": "2713117172612110286",
+    "next_id": "96122919404920193",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No queremos tratos con una forajida de mala fama. Hasta que limpies tu nombre o pagues tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
@@ -5738,8 +5912,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "96122919404920193",
-    "prev_id": "2713117172612110286",
-    "next_id": "12560149042482210158",
+    "prev_id": "2713117172612110286F",
+    "next_id": "96122919404920193F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5766,6 +5940,64 @@
           "type": "Integer",
           "data": 1000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "96122919404920193F",
+    "prev_id": "96122919404920193",
+    "next_id": "12560149042482210158",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No queremos tratos con una forajida de mala fama. Hasta que limpies tu nombre o pagues tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
@@ -5774,7 +6006,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12560149042482210158",
-    "prev_id": "96122919404920193",
+    "prev_id": "96122919404920193F",
     "next_id": "2689112858236774173",
     "data": {
       "dialogue_type": "Greeting",
@@ -5811,7 +6043,7 @@
     "flags": "",
     "id": "2689112858236774173",
     "prev_id": "12560149042482210158",
-    "next_id": "25044215512484215955",
+    "next_id": "2689112858236774173F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5838,6 +6070,64 @@
           "type": "Integer",
           "data": 1000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2689112858236774173F",
+    "prev_id": "2689112858236774173",
+    "next_id": "25044215512484215955",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Census and Excise",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No queremos tratos con una forajida de mala fama. Hasta que limpies tu nombre o pagues tu deuda con la sociedad, no nos hables.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran, Imperial Legion; Temple; Morag Tong; Census and Excise; PCCrime >=1000; \r\nModDisposition -30\r\nGoodbye"
@@ -5846,8 +6136,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25044215512484215955",
-    "prev_id": "2689112858236774173",
-    "next_id": "62773153919433452",
+    "prev_id": "2689112858236774173F",
+    "next_id": "25044215512484215955F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 10,
@@ -5874,6 +6164,64 @@
           "type": "Integer",
           "data": 1000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Mages Guild; PCCrime >=1000;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25044215512484215955F",
+    "prev_id": "25044215512484215955",
+    "next_id": "62773153919433452",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué eres? ¿Una bárbara salvaje? El Gremio de Magos es una sociedad civilizada de eruditos, no una congregación tenebrosa de nigromantes y forajidos. Nos has decepcionado mucho. O consigues limpiar tu nombre de estos crímenes, o pagas tu deuda con la sociedad, o tendremos que negarte refugio y servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Mages Guild; PCCrime >=1000;"
@@ -5882,8 +6230,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "62773153919433452",
-    "prev_id": "25044215512484215955",
-    "next_id": "2487219107717122917",
+    "prev_id": "25044215512484215955F",
+    "next_id": "62773153919433452F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5910,6 +6258,64 @@
           "type": "Integer",
           "data": 1000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Mages Guild; PCCrime >=1000;\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62773153919433452F",
+    "prev_id": "62773153919433452",
+    "next_id": "2487219107717122917",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué eres? ¿Una bárbara salvaje? El Gremio de Magos es una sociedad civilizada de eruditos, no una congregación tenebrosa de nigromantes y forajidos. Nos has decepcionado mucho. O consigues limpiar tu nombre de estos crímenes, o pagas tu deuda con la sociedad, o tendremos que negarte refugio y servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Mages Guild; PCCrime >=1000;\r\nModDisposition -20"
@@ -5918,7 +6324,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2487219107717122917",
-    "prev_id": "62773153919433452",
+    "prev_id": "62773153919433452F",
     "next_id": "2487219107717122917F",
     "data": {
       "dialogue_type": "Greeting",
@@ -6552,7 +6958,7 @@
     "flags": "",
     "id": "234062858210319067",
     "prev_id": "17772755227103419F",
-    "next_id": "26088221171563722505",
+    "next_id": "234062858210319067F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -6601,6 +7007,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCCrime >=1000; \r\nModFlee 100\r\nModDisposition -30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234062858210319067F",
+    "prev_id": "234062858210319067",
+    "next_id": "26088221171563722505",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco. Eres %PCName, la forajida de mala fama... Déjame salir de aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Level",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCCrime >=1000; \r\nModFlee 100\r\nModDisposition -30"
@@ -6609,8 +7095,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26088221171563722505",
-    "prev_id": "234062858210319067",
-    "next_id": "1844147142793817211",
+    "prev_id": "234062858210319067F",
+    "next_id": "26088221171563722505F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 10,
@@ -6648,6 +7134,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCCrime >=1000;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26088221171563722505F",
+    "prev_id": "26088221171563722505",
+    "next_id": "1844147142793817211",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y no pienso con claridad cuando estoy asustado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCCrime >=1000;"
@@ -6656,8 +7211,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1844147142793817211",
-    "prev_id": "26088221171563722505",
-    "next_id": "",
+    "prev_id": "26088221171563722505F",
+    "next_id": "1844147142793817211F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -6691,6 +7246,75 @@
         "function": "NotFaction",
         "comparison": "Equal",
         "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCCrime >=1000; \r\nModDisposition -30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1844147142793817211F",
+    "prev_id": "1844147142793817211",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y no pienso con claridad cuando estoy asustado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Thieves Guild",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

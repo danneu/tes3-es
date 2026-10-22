@@ -82,6 +82,53 @@
     "flags": "",
     "id": "29201145402589323155",
     "prev_id": "1125358522520518302",
+    "next_id": "29201145402589323155F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Apronia te dio su sable? Vaya, ya es algo. ¿No dijiste que Baro lo mencionó, y también lo buen luchador que era Elberoth? Mmm. Ojo, no te digo que le mientas, pero si no sabe que Elberoth está muerto, quizá se lleve una buena sorpresa al ver ese sable en manos de otro. ¿Entiendes por dónde voy, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29201145402589323155F",
+    "prev_id": "29201145402589323155",
     "next_id": "1484451961351015519",
     "data": {
       "dialogue_type": "Topic",
@@ -109,6 +156,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal CO_5 55"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1484451961351015519",
-    "prev_id": "29201145402589323155",
+    "prev_id": "29201145402589323155F",
     "next_id": "20441198903816337",
     "data": {
       "dialogue_type": "Topic",
@@ -176,6 +234,53 @@
     "flags": "",
     "id": "20441198903816337",
     "prev_id": "1484451961351015519",
+    "next_id": "20441198903816337F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tienes su sable? ¿El que mencionó Baro? Mmm. Ojo, no te digo que le mientas, pero si no sabe que Elberoth está muerto, quizá se lleve una buena sorpresa al ver ese sable en manos de otro. ¿Entiendes por dónde voy, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CO_5",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_5 55"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20441198903816337F",
+    "prev_id": "20441198903816337",
     "next_id": "2411199222583431617",
     "data": {
       "dialogue_type": "Topic",
@@ -203,6 +308,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal CO_5 55"
@@ -211,7 +327,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2411199222583431617",
-    "prev_id": "20441198903816337",
+    "prev_id": "20441198903816337F",
     "next_id": "304917567221853653",
     "data": {
       "dialogue_type": "Topic",

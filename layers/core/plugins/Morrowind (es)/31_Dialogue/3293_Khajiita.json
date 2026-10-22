@@ -46,7 +46,7 @@
     "flags": "",
     "id": "296091549943003757",
     "prev_id": "188120737128422991",
-    "next_id": "3115916883575115137",
+    "next_id": "296091549943003757F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "296091549943003757F",
+    "prev_id": "296091549943003757",
+    "next_id": "3115916883575115137",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, Ahnassi es %Race. Y %PCName es %PCRace. ¿Qué importa? No eres de esas nativas que odian a los de otra raza, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3115916883575115137",
-    "prev_id": "296091549943003757",
+    "prev_id": "296091549943003757F",
     "next_id": "2787660882401720616",
     "data": {
       "dialogue_type": "Topic",

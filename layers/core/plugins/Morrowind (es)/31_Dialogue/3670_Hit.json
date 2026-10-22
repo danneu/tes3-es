@@ -16552,7 +16552,7 @@
     "flags": "",
     "id": "30296141122756419159",
     "prev_id": "2563829786153074519",
-    "next_id": "20646224198548797",
+    "next_id": "30296141122756419159F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -16590,6 +16590,76 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=80",
+    "_note": "Deliberate hissing speech of the daedra, rendering the English \"Stoopid.\" Do not spellcheck."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30296141122756419159F",
+    "prev_id": "30296141122756419159",
+    "next_id": "20646224198548797",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Hit_WM005.mp3",
+    "text": "Esstúpida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=80",
@@ -16599,7 +16669,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20646224198548797",
-    "prev_id": "30296141122756419159",
+    "prev_id": "30296141122756419159F",
     "next_id": "86069935725910106",
     "data": {
       "dialogue_type": "Voice",
@@ -17225,7 +17295,7 @@
     "flags": "",
     "id": "51094922166184975",
     "prev_id": "290218920663821232",
-    "next_id": "29110150972695727977",
+    "next_id": "51094922166184975F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -17263,6 +17333,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "51094922166184975F",
+    "prev_id": "51094922166184975",
+    "next_id": "29110150972695727977",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hit_WF005.mp3",
+    "text": "Esstúpida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=80"
@@ -17271,7 +17410,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29110150972695727977",
-    "prev_id": "51094922166184975",
+    "prev_id": "51094922166184975F",
     "next_id": "471224164575424003",
     "data": {
       "dialogue_type": "Voice",

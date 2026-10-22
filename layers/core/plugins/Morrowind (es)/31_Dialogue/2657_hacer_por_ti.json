@@ -115,7 +115,7 @@
     "flags": "",
     "id": "227490943195926577",
     "prev_id": "12936104522626427784",
-    "next_id": "1498326917873123975",
+    "next_id": "227490943195926577F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -164,6 +164,86 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Balur Salvu; journal IC1_marshmerrow >= 1;  journal IC1_marshmerrow < 50;  CHOICE 2; \r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "227490943195926577F",
+    "prev_id": "227490943195926577",
+    "next_id": "1498326917873123975",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balur salvu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hoy ando más que ocupado. Además, dudo que tenga mucho que enseñarle a alguien tan lista como tú. Buen día.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC1_marshmerrow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC1_marshmerrow",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Balur Salvu; journal IC1_marshmerrow >= 1;  journal IC1_marshmerrow < 50;  CHOICE 2; \r\ngoodbye"
@@ -172,7 +252,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1498326917873123975",
-    "prev_id": "227490943195926577",
+    "prev_id": "227490943195926577F",
     "next_id": "21026226012933321579",
     "data": {
       "dialogue_type": "Topic",

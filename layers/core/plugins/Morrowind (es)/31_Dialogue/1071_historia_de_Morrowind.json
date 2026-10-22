@@ -198,7 +198,7 @@
     "flags": "",
     "id": "26641290942936731915",
     "prev_id": "12474147772691111755F",
-    "next_id": "2824215751328330834",
+    "next_id": "26641290942936731915F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -214,14 +214,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No te voy a aburrir con cháchara sobre historia. Para eso está Caius. Pero si de veras te interesa, lee \"Sobre Morrowind, la provincia imperial\", de Erramanwe de Sunhold. Tengo un ejemplar de sobra que te puedes quedar. Lo que un aventurero como tú necesita DE VERDAD son unas nociones de los últimos acontecimientos. ¿Quién odia a quién? ¿Dónde se fraguan problemas? Ahí está la oportunidad para un forastero como tú.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem bk_OnMorrowind 1\r\nJournal book_OnMorrowind 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26641290942936731915F",
+    "prev_id": "26641290942936731915",
+    "next_id": "2824215751328330834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te voy a aburrir con cháchara sobre historia. Para eso está Caius. Pero si de veras te interesa, lee \"Sobre Morrowind, la provincia imperial\", de Erramanwe de Sunhold. Tengo un ejemplar de sobra que te puedes quedar. Lo que una aventurera como tú necesita DE VERDAD son unas nociones de los últimos acontecimientos. ¿Quién odia a quién? ¿Dónde se fraguan problemas? Ahí está la oportunidad para una @forastera# como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "player->additem bk_OnMorrowind 1\r\nJournal book_OnMorrowind 1"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2824215751328330834",
-    "prev_id": "26641290942936731915",
+    "prev_id": "26641290942936731915F",
     "next_id": "31831207152653332496",
     "data": {
       "dialogue_type": "Topic",

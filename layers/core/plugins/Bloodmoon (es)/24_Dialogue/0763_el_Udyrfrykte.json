@@ -292,7 +292,7 @@
     "flags": "",
     "id": "150407595771619899",
     "prev_id": "165751315957781722",
-    "next_id": "12199115862948513896",
+    "next_id": "150407595771619899F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -308,14 +308,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "[Bathmar toca su laúd y canta] ¡El Udyrfrykte fue un gran monstruo, hasta que esa bestia su destino encontró! ¡A manos de nuestro líder el monstruo cayó, y ahora su corazón yace en este mismo salón!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "150407595771619899F",
+    "prev_id": "150407595771619899",
+    "next_id": "12199115862948513896",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_bathmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Bathmar toca su laúd y canta] ¡El Udyrfrykte fue un gran monstruo, hasta que esa bestia su destino encontró! ¡A manos de nuestra líder el monstruo cayó, y ahora su corazón yace en este mismo salón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "12199115862948513896",
-    "prev_id": "150407595771619899",
+    "prev_id": "150407595771619899F",
     "next_id": "26575287452110614809",
     "data": {
       "dialogue_type": "Topic",

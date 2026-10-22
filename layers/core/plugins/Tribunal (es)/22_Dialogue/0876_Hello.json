@@ -46,7 +46,7 @@
     "flags": "",
     "id": "2195928081229820053",
     "prev_id": "291042261518712192",
-    "next_id": "27772346327573737",
+    "next_id": "2195928081229820053F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -62,14 +62,62 @@
     "player_faction": "",
     "sound_path": "vo\\d\\f\\tHlo_DF002.mp3",
     "text": "Cuídate de la Pandilla del dardo negro, aventurero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";despondent female adventurer who has lost her lover; strong character, but emotionally drained"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2195928081229820053F",
+    "prev_id": "2195928081229820053",
+    "next_id": "27772346327573737",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "Narissa Adus",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF002.mp3",
+    "text": "Cuídate de la Pandilla del dardo negro, aventurera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";despondent female adventurer who has lost her lover; strong character, but emotionally drained"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "27772346327573737",
-    "prev_id": "2195928081229820053",
+    "prev_id": "2195928081229820053F",
     "next_id": "625222600830924946",
     "data": {
       "dialogue_type": "Voice",
@@ -178,7 +226,7 @@
     "flags": "",
     "id": "300651204143631816",
     "prev_id": "625222600830924946F",
-    "next_id": "1164712684117468837",
+    "next_id": "300651204143631816F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -205,6 +253,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";impressed with PC; PC is Nerevarine"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300651204143631816F",
+    "prev_id": "300651204143631816",
+    "next_id": "1164712684117468837",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF003.mp3",
+    "text": "Vaya, la Nerevarine. Es un honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";impressed with PC; PC is Nerevarine"
@@ -213,7 +319,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1164712684117468837",
-    "prev_id": "300651204143631816",
+    "prev_id": "300651204143631816F",
     "next_id": "21122322943109211731",
     "data": {
       "dialogue_type": "Voice",
@@ -966,7 +1072,7 @@
     "flags": "",
     "id": "235646141671230512",
     "prev_id": "1394527998664329382",
-    "next_id": "14374215072967530344",
+    "next_id": "235646141671230512F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -993,6 +1099,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";shrewd and keen-minded queen"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235646141671230512F",
+    "prev_id": "235646141671230512",
+    "next_id": "14374215072967530344",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF012.mp3",
+    "text": "Ahhh...¡mi protectora! Qué bueno verte de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";shrewd and keen-minded queen"
@@ -1001,7 +1165,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14374215072967530344",
-    "prev_id": "235646141671230512",
+    "prev_id": "235646141671230512F",
     "next_id": "14374215072967530344F",
     "data": {
       "dialogue_type": "Voice",
@@ -1557,6 +1721,42 @@
     "flags": "",
     "id": "310346387515915",
     "prev_id": "16539334499287",
+    "next_id": "310346387515915F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM018.mp3",
+    "text": "Que la bendición de nuestra señora recaiga sobre ti, fiel sirviente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";archbishop"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310346387515915F",
+    "prev_id": "310346387515915",
     "next_id": "576828594152189989",
     "data": {
       "dialogue_type": "Voice",
@@ -1573,14 +1773,26 @@
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM018.mp3",
     "text": "Que la bendición de nuestra señora recaiga sobre ti, fiel sirviente.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";archbishop"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "576828594152189989",
-    "prev_id": "310346387515915",
+    "prev_id": "310346387515915F",
     "next_id": "2429369817898144",
     "data": {
       "dialogue_type": "Voice",
@@ -2959,7 +3171,7 @@
     "flags": "",
     "id": "103861626824214878",
     "prev_id": "1803024997134801549",
-    "next_id": "7426306652286916149",
+    "next_id": "103861626824214878F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2986,6 +3198,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";elite temple guard, contemptuous"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103861626824214878F",
+    "prev_id": "103861626824214878",
+    "next_id": "7426306652286916149",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "Salas Valor",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM053.mp3",
+    "text": "Conque tú eres su nueva perra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MissingHand_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";elite temple guard, contemptuous"
@@ -2994,7 +3264,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7426306652286916149",
-    "prev_id": "103861626824214878",
+    "prev_id": "103861626824214878F",
     "next_id": "943722942952127376",
     "data": {
       "dialogue_type": "Voice",
@@ -3091,7 +3361,7 @@
     "flags": "",
     "id": "2394246232368928252",
     "prev_id": "11142165942336812922",
-    "next_id": "11375205642836116305",
+    "next_id": "2394246232368928252F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3140,6 +3410,86 @@
           "type": "Integer",
           "data": 150
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";veteran showman, gracious, faint praise; listener has muddled through performance"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2394246232368928252F",
+    "prev_id": "2394246232368928252",
+    "next_id": "11375205642836116305",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "meryn othralas",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\tHlo_DM057.mp3",
+    "text": "No está mal para una aficionada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Performers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MS_Performers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MS_Performers",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";veteran showman, gracious, faint praise; listener has muddled through performance"
@@ -3148,7 +3498,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11375205642836116305",
-    "prev_id": "2394246232368928252",
+    "prev_id": "2394246232368928252F",
     "next_id": "296972921210923943",
     "data": {
       "dialogue_type": "Voice",
@@ -13058,7 +13408,7 @@
     "flags": "",
     "id": "2130010009260328435",
     "prev_id": "3226012030751624658",
-    "next_id": "289981310164114895",
+    "next_id": "2130010009260328435F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13085,6 +13435,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Champion"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2130010009260328435F",
+    "prev_id": "2130010009260328435",
+    "next_id": "289981310164114895",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\i\\m\\tHlo_IM039.mp3",
+    "text": "Campeón y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Champion"
@@ -13093,8 +13501,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "289981310164114895",
-    "prev_id": "2130010009260328435",
-    "next_id": "9837232462341613132",
+    "prev_id": "2130010009260328435F",
+    "next_id": "289981310164114895F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13121,6 +13529,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Champion"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "289981310164114895F",
+    "prev_id": "289981310164114895",
+    "next_id": "9837232462341613132",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\i\\f\\tHlo_IF035.mp3",
+    "text": "Campeón y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Champion"
@@ -13129,8 +13595,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9837232462341613132",
-    "prev_id": "289981310164114895",
-    "next_id": "1618818374766125421",
+    "prev_id": "289981310164114895F",
+    "next_id": "9837232462341613132F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13157,6 +13623,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Champion"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9837232462341613132F",
+    "prev_id": "9837232462341613132",
+    "next_id": "1618818374766125421",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\d\\m\\tHlo_DM149.mp3",
+    "text": "Campeón y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Champion"
@@ -13165,8 +13689,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1618818374766125421",
-    "prev_id": "9837232462341613132",
-    "next_id": "263228368412516140",
+    "prev_id": "9837232462341613132F",
+    "next_id": "1618818374766125421F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13193,6 +13717,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Champion"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1618818374766125421F",
+    "prev_id": "1618818374766125421",
+    "next_id": "263228368412516140",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\d\\f\\tHlo_DF121.mp3",
+    "text": "Campeón y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Champion"
@@ -13201,7 +13783,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "263228368412516140",
-    "prev_id": "1618818374766125421",
+    "prev_id": "1618818374766125421F",
     "next_id": "17734201812828721126",
     "data": {
       "dialogue_type": "Voice",
@@ -13634,7 +14216,7 @@
     "flags": "",
     "id": "105428000152559358",
     "prev_id": "283601138110027957",
-    "next_id": "317421651632609233",
+    "next_id": "105428000152559358F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13661,6 +14243,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Agent"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "105428000152559358F",
+    "prev_id": "105428000152559358",
+    "next_id": "317421651632609233",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\i\\m\\tHlo_IM043.mp3",
+    "text": "Agente y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Agent"
@@ -13669,8 +14309,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "317421651632609233",
-    "prev_id": "105428000152559358",
-    "next_id": "1127714408127229673",
+    "prev_id": "105428000152559358F",
+    "next_id": "317421651632609233F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13697,6 +14337,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Agent"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "317421651632609233F",
+    "prev_id": "317421651632609233",
+    "next_id": "1127714408127229673",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\i\\f\\tHlo_IF039.mp3",
+    "text": "Agente y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Agent"
@@ -13705,8 +14403,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1127714408127229673",
-    "prev_id": "317421651632609233",
-    "next_id": "27987103772931729052",
+    "prev_id": "317421651632609233F",
+    "next_id": "1127714408127229673F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13733,6 +14431,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Agent"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1127714408127229673F",
+    "prev_id": "1127714408127229673",
+    "next_id": "27987103772931729052",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\d\\m\\tHlo_DM153.mp3",
+    "text": "Agente y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Agent"
@@ -13741,8 +14497,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27987103772931729052",
-    "prev_id": "1127714408127229673",
-    "next_id": "1819513269248582570",
+    "prev_id": "1127714408127229673F",
+    "next_id": "27987103772931729052F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -13769,6 +14525,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Agent"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27987103772931729052F",
+    "prev_id": "27987103772931729052",
+    "next_id": "1819513269248582570",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\d\\f\\tHlo_DF125.mp3",
+    "text": "Agente y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Agent"
@@ -13777,7 +14591,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1819513269248582570",
-    "prev_id": "27987103772931729052",
+    "prev_id": "27987103772931729052F",
     "next_id": "3027922313305725763",
     "data": {
       "dialogue_type": "Voice",
@@ -14210,7 +15024,7 @@
     "flags": "",
     "id": "788326246463818846",
     "prev_id": "21986263131620322513",
-    "next_id": "2147621672796211540",
+    "next_id": "788326246463818846F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14237,6 +15051,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Trooper"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "788326246463818846F",
+    "prev_id": "788326246463818846",
+    "next_id": "2147621672796211540",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 2
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\i\\m\\tHlo_IM047.mp3",
+    "text": "Soldado y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Trooper"
@@ -14245,8 +15117,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2147621672796211540",
-    "prev_id": "788326246463818846",
-    "next_id": "733616665145711891",
+    "prev_id": "788326246463818846F",
+    "next_id": "2147621672796211540F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14273,6 +15145,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Trooper"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2147621672796211540F",
+    "prev_id": "2147621672796211540",
+    "next_id": "733616665145711891",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 2
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\i\\f\\tHlo_IF043.mp3",
+    "text": "Soldado y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Trooper"
@@ -14281,8 +15211,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "733616665145711891",
-    "prev_id": "2147621672796211540",
-    "next_id": "16497180782125025269",
+    "prev_id": "2147621672796211540F",
+    "next_id": "733616665145711891F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14309,6 +15239,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Trooper"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "733616665145711891F",
+    "prev_id": "733616665145711891",
+    "next_id": "16497180782125025269",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 2
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\d\\m\\tHlo_DM157.mp3",
+    "text": "Soldado y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Trooper"
@@ -14317,8 +15305,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16497180782125025269",
-    "prev_id": "733616665145711891",
-    "next_id": "37505001186631133",
+    "prev_id": "733616665145711891F",
+    "next_id": "16497180782125025269F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14345,6 +15333,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Trooper"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16497180782125025269F",
+    "prev_id": "16497180782125025269",
+    "next_id": "37505001186631133",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 2
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\d\\f\\tHlo_DF129.mp3",
+    "text": "Soldado y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Trooper"
@@ -14353,7 +15399,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "37505001186631133",
-    "prev_id": "16497180782125025269",
+    "prev_id": "16497180782125025269F",
     "next_id": "131921641280004544",
     "data": {
       "dialogue_type": "Voice",
@@ -14786,7 +15832,7 @@
     "flags": "",
     "id": "2733827307666132740",
     "prev_id": "155440351819226279",
-    "next_id": "21433278452848329161",
+    "next_id": "2733827307666132740F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14813,6 +15859,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Spearman"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2733827307666132740F",
+    "prev_id": "2733827307666132740",
+    "next_id": "21433278452848329161",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\i\\m\\tHlo_IM051.mp3",
+    "text": "Lancero y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Spearman"
@@ -14821,8 +15925,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21433278452848329161",
-    "prev_id": "2733827307666132740",
-    "next_id": "1407628182211415018",
+    "prev_id": "2733827307666132740F",
+    "next_id": "21433278452848329161F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14849,6 +15953,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Spearman"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21433278452848329161F",
+    "prev_id": "21433278452848329161",
+    "next_id": "1407628182211415018",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\i\\f\\tHlo_IF047.mp3",
+    "text": "Lancero y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Spearman"
@@ -14857,8 +16019,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1407628182211415018",
-    "prev_id": "21433278452848329161",
-    "next_id": "6996112071539525271",
+    "prev_id": "21433278452848329161F",
+    "next_id": "1407628182211415018F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14885,6 +16047,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Spearman"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1407628182211415018F",
+    "prev_id": "1407628182211415018",
+    "next_id": "6996112071539525271",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\d\\m\\tHlo_DM161.mp3",
+    "text": "Lancero y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Spearman"
@@ -14893,8 +16113,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6996112071539525271",
-    "prev_id": "1407628182211415018",
-    "next_id": "110032140211628150",
+    "prev_id": "1407628182211415018F",
+    "next_id": "6996112071539525271F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -14921,6 +16141,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Spearman"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6996112071539525271F",
+    "prev_id": "6996112071539525271",
+    "next_id": "110032140211628150",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\d\\f\\tHlo_DF133.mp3",
+    "text": "Lancero y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Spearman"
@@ -14929,7 +16207,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "110032140211628150",
-    "prev_id": "6996112071539525271",
+    "prev_id": "6996112071539525271F",
     "next_id": "23717309002241028063",
     "data": {
       "dialogue_type": "Voice",
@@ -15362,7 +16640,7 @@
     "flags": "",
     "id": "1003228961742030494",
     "prev_id": "4633310082842626358",
-    "next_id": "56913887194530286",
+    "next_id": "1003228961742030494F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15389,6 +16667,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Recruit"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1003228961742030494F",
+    "prev_id": "1003228961742030494",
+    "next_id": "56913887194530286",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\i\\m\\tHlo_IM055.mp3",
+    "text": "Recluta y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Recruit"
@@ -15397,8 +16733,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "56913887194530286",
-    "prev_id": "1003228961742030494",
-    "next_id": "31180275861223512367",
+    "prev_id": "1003228961742030494F",
+    "next_id": "56913887194530286F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15425,6 +16761,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Recruit"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "56913887194530286F",
+    "prev_id": "56913887194530286",
+    "next_id": "31180275861223512367",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\i\\f\\tHlo_IF051.mp3",
+    "text": "Recluta y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Recruit"
@@ -15433,8 +16827,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31180275861223512367",
-    "prev_id": "56913887194530286",
-    "next_id": "838386442730323875",
+    "prev_id": "56913887194530286F",
+    "next_id": "31180275861223512367F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15461,6 +16855,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Recruit"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31180275861223512367F",
+    "prev_id": "31180275861223512367",
+    "next_id": "838386442730323875",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "Vo\\d\\m\\tHlo_DM165.mp3",
+    "text": "Recluta y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Recruit"
@@ -15469,8 +16921,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "838386442730323875",
-    "prev_id": "31180275861223512367",
-    "next_id": "1197228574817818019",
+    "prev_id": "31180275861223512367F",
+    "next_id": "838386442730323875F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -15497,6 +16949,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";addressing a Recruit"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "838386442730323875F",
+    "prev_id": "838386442730323875",
+    "next_id": "1197228574817818019",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "Imperial Legion",
+    "sound_path": "vo\\d\\f\\tHlo_DF137.mp3",
+    "text": "Recluta y legionaria. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";addressing a Recruit"
@@ -15505,7 +17015,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1197228574817818019",
-    "prev_id": "838386442730323875",
+    "prev_id": "838386442730323875F",
     "next_id": "10114136742027319455",
     "data": {
       "dialogue_type": "Voice",
@@ -16097,7 +17607,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "Morag Tong",
     "sound_path": "Vo\\i\\m\\tHlo_IM063.mp3",
-    "text": "La Morag Tong reconoce a un hermano.",
+    "text": "La Morag Tong reconoce tu rango de hermano.",
     "filters": [
       {
         "index": 0,
@@ -19345,6 +20855,64 @@
     "flags": "",
     "id": "16391294441439523484",
     "prev_id": "9240303393152522098F",
+    "next_id": "16391294441439523484F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\tHlo_IM082.mp3",
+    "text": "No es como el Bosque de Valen, ¿eh, elfo del bosque?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=10[WoodElf]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16391294441439523484F",
+    "prev_id": "16391294441439523484",
     "next_id": "17108987858417",
     "data": {
       "dialogue_type": "Voice",
@@ -19383,6 +20951,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=10[WoodElf]"
@@ -19391,7 +20970,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17108987858417",
-    "prev_id": "16391294441439523484",
+    "prev_id": "16391294441439523484F",
     "next_id": "17108987858417F",
     "data": {
       "dialogue_type": "Voice",
@@ -20229,6 +21808,64 @@
     "flags": "",
     "id": "11482210691402521974",
     "prev_id": "641113435300107508F",
+    "next_id": "11482210691402521974F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\tHlo_IF078.mp3",
+    "text": "Costumbres extrañas, formas extrañas, elfo del bosque",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=10[WoodElf]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11482210691402521974F",
+    "prev_id": "11482210691402521974",
     "next_id": "19052214062276610413",
     "data": {
       "dialogue_type": "Voice",
@@ -20267,6 +21904,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=10[WoodElf]"
@@ -20275,7 +21923,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19052214062276610413",
-    "prev_id": "11482210691402521974",
+    "prev_id": "11482210691402521974F",
     "next_id": "19052214062276610413F",
     "data": {
       "dialogue_type": "Voice",

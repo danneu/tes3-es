@@ -793,7 +793,7 @@
     "flags": "",
     "id": "7945315681663820847",
     "prev_id": "3357160322563329943",
-    "next_id": "3045432009145311948",
+    "next_id": "7945315681663820847F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -831,6 +831,75 @@
           "type": "Integer",
           "data": 500
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 500\r\nBrallion->removeitem \"exquisite_ring_brallion\" 1\r\nbrallion->additem \"gold_001\" 500\r\nplayer->additem \"exquisite_ring_brallion\" 1\r\njournal TG_SS_GreedySlaver 30\r\nmoddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7945315681663820847F",
+    "prev_id": "7945315681663820847",
+    "next_id": "3045432009145311948",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brallion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quinientos, dices? Vaya, eres de lo más astuta. ¡Vendido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->removeitem \"gold_001\" 500\r\nBrallion->removeitem \"exquisite_ring_brallion\" 1\r\nbrallion->additem \"gold_001\" 500\r\nplayer->additem \"exquisite_ring_brallion\" 1\r\njournal TG_SS_GreedySlaver 30\r\nmoddisposition 10"
@@ -839,8 +908,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3045432009145311948",
-    "prev_id": "7945315681663820847",
-    "next_id": "2090661832779612209",
+    "prev_id": "7945315681663820847F",
+    "next_id": "3045432009145311948F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -878,6 +947,75 @@
           "type": "Integer",
           "data": 500
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3045432009145311948F",
+    "prev_id": "3045432009145311948",
+    "next_id": "2090661832779612209",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brallion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te alcanza el dinero, fanfarrona.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10"
@@ -886,7 +1024,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2090661832779612209",
-    "prev_id": "3045432009145311948",
+    "prev_id": "3045432009145311948F",
     "next_id": "198875951187315187",
     "data": {
       "dialogue_type": "Topic",
@@ -1006,7 +1144,7 @@
     "flags": "",
     "id": "108211599712468367",
     "prev_id": "714323452207912987",
-    "next_id": "27409124203229158",
+    "next_id": "108211599712468367F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1044,6 +1182,75 @@
           "type": "Integer",
           "data": 800
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "108211599712468367F",
+    "prev_id": "108211599712468367",
+    "next_id": "27409124203229158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brallion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me hagas perder el tiempo, fanfarrona.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 800
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -15"
@@ -1052,7 +1259,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27409124203229158",
-    "prev_id": "108211599712468367",
+    "prev_id": "108211599712468367F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

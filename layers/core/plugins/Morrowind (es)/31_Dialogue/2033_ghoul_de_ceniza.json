@@ -10,7 +10,7 @@
     "flags": "",
     "id": "1999628664275575595",
     "prev_id": "",
-    "next_id": "2457119632269479046",
+    "next_id": "1999628664275575595F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1999628664275575595F",
+    "prev_id": "1999628664275575595",
+    "next_id": "2457119632269479046",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no he recibido noticias del archimago Trebonius en Vivec. Hasta entonces, debo considerarte expulsada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2457119632269479046",
-    "prev_id": "1999628664275575595",
+    "prev_id": "1999628664275575595F",
     "next_id": "2457119632269479046F",
     "data": {
       "dialogue_type": "Topic",

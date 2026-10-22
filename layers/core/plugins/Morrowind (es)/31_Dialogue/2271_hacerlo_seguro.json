@@ -82,6 +82,53 @@
     "flags": "",
     "id": "361921234262745713",
     "prev_id": "877220269297527221",
+    "next_id": "361921234262745713F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Primero irás a Ald Daedroth. Vas a hacerlo seguro para los Ahemmusa. Tú eres el héroe. Tú decides qué hay que hacer. No somos mercaderes para regatear el significado de \"seguro\". No somos un pueblo belicoso. No somos fuertes en guerreros ni en magos-brujos. Haz que Ald Daedroth sea seguro para nosotros. Entonces te voy a acompañar a Ald Daedroth, y entonces tú y yo juzgaremos si es seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50; \r\nJournal \"B2_AhemmusaSafe\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "361921234262745713F",
+    "prev_id": "361921234262745713",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -108,6 +155,17 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

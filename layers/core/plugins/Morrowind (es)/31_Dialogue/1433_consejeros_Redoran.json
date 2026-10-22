@@ -57,7 +57,7 @@
     "flags": "",
     "id": "25759346779414877",
     "prev_id": "46662122842887030",
-    "next_id": "42414593202123354",
+    "next_id": "25759346779414877F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,14 +73,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a un forastero deshonrar la Casa Redoran.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25759346779414877F",
+    "prev_id": "25759346779414877",
+    "next_id": "42414593202123354",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bolvyn venim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a una @forastera# deshonrar la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "42414593202123354",
-    "prev_id": "25759346779414877",
+    "prev_id": "25759346779414877F",
     "next_id": "313867236248843459",
     "data": {
       "dialogue_type": "Topic",

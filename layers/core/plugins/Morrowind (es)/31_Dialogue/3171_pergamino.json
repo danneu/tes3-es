@@ -46,7 +46,7 @@
     "flags": "",
     "id": "1682848571679112884",
     "prev_id": "19201121931238411117",
-    "next_id": "3085427701255731121",
+    "next_id": "1682848571679112884F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_IndEsp3 50\r\nPlayer->RemoveItem \"bk_OrdersForBivaleTeneran\" 1\r\nPlayer->AddItem exquisite_shirt_01 1\r\nPlayer->AddItem extravagant_pants_02 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1682848571679112884F",
+    "prev_id": "1682848571679112884",
+    "next_id": "3085427701255731121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, como esperaba. Dile a Nileno Dorvayn que recibí el pergamino y entendí el mensaje. ¿Por qué no te llevas esta ropa? Un regalo para una mensajera tan eficiente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_IndEsp3 50\r\nPlayer->RemoveItem \"bk_OrdersForBivaleTeneran\" 1\r\nPlayer->AddItem exquisite_shirt_01 1\r\nPlayer->AddItem extravagant_pants_02 1"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3085427701255731121",
-    "prev_id": "1682848571679112884",
+    "prev_id": "1682848571679112884F",
     "next_id": "1953219243185614527",
     "data": {
       "dialogue_type": "Topic",

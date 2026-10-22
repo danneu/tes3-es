@@ -154,7 +154,7 @@
     "flags": "",
     "id": "7967257031745615915",
     "prev_id": "2562925961188227134",
-    "next_id": "9005325072360828695",
+    "next_id": "7967257031745615915F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -181,6 +181,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_ReturnBook 100\r\nPlayer->AddItem \"amulet of almsivi intervention\" 1\r\nPlayer->AddItem \"amulet of divine intervention\" 1\r\nModDisposition 10\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7967257031745615915F",
+    "prev_id": "7967257031745615915",
+    "next_id": "9005325072360828695",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Ya devolviste el libro? Buen trabajo, %PCRank. En cuanto sepa dónde están algunas ruinas dwemer, te pediré que viajes a lugares peligrosos. Estos amuletos te ayudarán a volver sana y salva.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_ReturnBook 100\r\nPlayer->AddItem \"amulet of almsivi intervention\" 1\r\nPlayer->AddItem \"amulet of divine intervention\" 1\r\nModDisposition 10\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
@@ -189,8 +247,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9005325072360828695",
-    "prev_id": "7967257031745615915",
-    "next_id": "3116585172347815368",
+    "prev_id": "7967257031745615915F",
+    "next_id": "9005325072360828695F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -228,6 +286,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_ReturnBook 100\r\nPlayer->AddItem \"amulet of almsivi intervention\" 1\r\nPlayer->AddItem \"amulet of divine intervention\" 1\r\nModDisposition 10\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9005325072360828695F",
+    "prev_id": "9005325072360828695",
+    "next_id": "3116585172347815368",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Ya devolviste el libro? Buen trabajo, %PCRank. En cuanto sepa dónde están algunas ruinas dwemer, te pediré que viajes a lugares peligrosos. Estos amuletos te ayudarán a volver sana y salva.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "bookInBox",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_ReturnBook 100\r\nPlayer->AddItem \"amulet of almsivi intervention\" 1\r\nPlayer->AddItem \"amulet of divine intervention\" 1\r\nModDisposition 10\r\nModPCFacRep 5 \"Mages Guild\"\r\nPlayer->ModReputation 1"
@@ -236,7 +363,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3116585172347815368",
-    "prev_id": "9005325072360828695",
+    "prev_id": "9005325072360828695F",
     "next_id": "3226130213217323029",
     "data": {
       "dialogue_type": "Topic",

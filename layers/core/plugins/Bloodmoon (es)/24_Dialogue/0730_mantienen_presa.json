@@ -10,7 +10,7 @@
     "flags": "",
     "id": "1101722636902327078",
     "prev_id": "",
-    "next_id": "125237607185279178",
+    "next_id": "1101722636902327078F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -48,6 +48,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"BM_Missionary\" 50\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1101722636902327078F",
+    "prev_id": "1101722636902327078",
+    "next_id": "125237607185279178",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mirisa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vine a Thirsk a predicar la palabra del Culto y a apartar a los bárbaros de su amor por la bebida. Ese infame de Erich me echó aguamiel encima. Después... después me golpeó. Desperté en su habitación. ¡De eso hace ya más de tres semanas, según mis cuentas! Cada día entra a burlarse de mí y a pegarme. ¡La única comida y bebida que me ha dado es carne podrida y... y aguamiel! ¡Por favor, tienes que liberarme para que podamos @viajar juntas# de vuelta al Santuario del Culto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Missionary",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Missionary",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"BM_Missionary\" 50\r\nModDisposition 20"
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "125237607185279178",
-    "prev_id": "1101722636902327078",
+    "prev_id": "1101722636902327078F",
     "next_id": "29025124961365432441",
     "data": {
       "dialogue_type": "Topic",
@@ -93,7 +162,7 @@
     "flags": "",
     "id": "29025124961365432441",
     "prev_id": "125237607185279178",
-    "next_id": "",
+    "next_id": "29025124961365432441F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -130,6 +199,75 @@
         "value": {
           "type": "Integer",
           "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29025124961365432441F",
+    "prev_id": "29025124961365432441",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mirisa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Debemos @viajar juntas# de vuelta al Santuario del Culto Imperial en el Fuerte Frostmoth!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Missionary",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Missionary",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

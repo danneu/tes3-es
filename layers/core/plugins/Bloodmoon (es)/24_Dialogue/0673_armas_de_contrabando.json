@@ -911,7 +911,7 @@
     "flags": "",
     "id": "1979674162303717812",
     "prev_id": "149345141147478836",
-    "next_id": "128271642135724594",
+    "next_id": "1979674162303717812F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -938,6 +938,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1979674162303717812F",
+    "prev_id": "1979674162303717812",
+    "next_id": "128271642135724594",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, supongo que si trabajamos juntas, encontraremos a esos contrabandistas y los haremos arrepentirse. Se me da bien hacer que la gente se arrepienta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -946,7 +1004,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "128271642135724594",
-    "prev_id": "1979674162303717812",
+    "prev_id": "1979674162303717812F",
     "next_id": "80879987213589358",
     "data": {
       "dialogue_type": "Topic",

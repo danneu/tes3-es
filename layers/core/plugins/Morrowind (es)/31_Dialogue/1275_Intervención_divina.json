@@ -57,7 +57,7 @@
     "flags": "",
     "id": "5080143422909823943",
     "prev_id": "3089529952262693622",
-    "next_id": "292981449246703859",
+    "next_id": "5080143422909823943F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -95,6 +95,75 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC26_AmaNin_free 5\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->additem Maras_Skirt 1\r\nplayer->additem Maras_Blouse 1\r\nplayer->modReputation 1\r\ndisable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5080143422909823943F",
+    "prev_id": "5080143422909823943",
+    "next_id": "292981449246703859",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ama Nin_DisguiseMara",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bendita seas, y benditos todos tus empeños. Adiós, y que tengas buena fortuna. Pero antes de irme, por favor, déjame al menos darte un regalo. Lo único que tengo es esta muda de ropa de la suerte que he llevado conmigo en mis viajes. Nunca me la pongo; la guardo nada más como amuleto de buena suerte. Quizá puedas ponértela en mi recuerdo, y en señal de tu generosidad con una desconocida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC26_AmaNin_free 5\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->additem Maras_Skirt 1\r\nplayer->additem Maras_Blouse 1\r\nplayer->modReputation 1\r\ndisable"
@@ -103,7 +172,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "292981449246703859",
-    "prev_id": "5080143422909823943",
+    "prev_id": "5080143422909823943F",
     "next_id": "1128619038211112222",
     "data": {
       "dialogue_type": "Topic",
@@ -151,7 +220,7 @@
     "flags": "",
     "id": "1128619038211112222",
     "prev_id": "292981449246703859",
-    "next_id": "73903210745468506",
+    "next_id": "1128619038211112222F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -178,6 +247,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC26_AmaNin_free 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1128619038211112222F",
+    "prev_id": "1128619038211112222",
+    "next_id": "73903210745468506",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ama Nin_DisguiseMara",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No TIENES un pergamino de intervención divina? Pero... ¿no eras una servidora del Culto Imperial? Seguro que todo campeón de la fe, prudente y piadoso, lleva pergaminos de intervención divina, tanto para su propio uso como para socorrer a los menos afortunados. En fin. Creo que deberías conseguir un pergamino de intervención divina y traérmelo para que me rescaten.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC26_AmaNin_free 1"
@@ -186,7 +313,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "73903210745468506",
-    "prev_id": "1128619038211112222",
+    "prev_id": "1128619038211112222F",
     "next_id": "3162927018253629519",
     "data": {
       "dialogue_type": "Topic",
@@ -234,7 +361,7 @@
     "flags": "",
     "id": "3162927018253629519",
     "prev_id": "73903210745468506",
-    "next_id": "199701931547912601",
+    "next_id": "3162927018253629519F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -272,6 +399,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC26_AmaNin_free 5\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->additem Maras_Skirt 1\r\nplayer->additem Maras_Blouse 1\r\nplayer->modReputation 1\r\ndisable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3162927018253629519F",
+    "prev_id": "3162927018253629519",
+    "next_id": "199701931547912601",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ama Nin_DisguiseMara",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bendita seas, y benditos todos tus empeños. Adiós, y que tengas buena fortuna. Pero antes de irme, por favor, déjame al menos darte un regalo. Lo único que tengo es esta muda de ropa de la suerte que he llevado conmigo en mis viajes. Nunca me la pongo; la guardo nada más como amuleto de buena suerte. Quizá puedas ponértela en mi recuerdo, y en señal de tu generosidad con una desconocida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC26_AmaNin_free 5\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->additem Maras_Skirt 1\r\nplayer->additem Maras_Blouse 1\r\nplayer->modReputation 1\r\ndisable"
@@ -280,8 +476,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "199701931547912601",
-    "prev_id": "3162927018253629519",
-    "next_id": "19859151573141413527",
+    "prev_id": "3162927018253629519F",
+    "next_id": "199701931547912601F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -308,6 +504,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das el pergamino de intervención divina.\" 1  \"Te quedas con el pergamino de intervención divina.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199701931547912601F",
+    "prev_id": "199701931547912601",
+    "next_id": "19859151573141413527",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ama Nin_DisguiseMara",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alabada sea Mara! Y tú también, por tu previsión y tu compasión. Como viniste preparada, no solo para ti, sino también para otras pobres víctimas, un pergamino de intervención divina puede sacarme de este cautiverio terrible y llevarme a salvo a un santuario del Culto Imperial. Por favor, dame ese pergamino. No quiero pasar aquí ni un momento más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Le das el pergamino de intervención divina.\" 1  \"Te quedas con el pergamino de intervención divina.\" 2"
@@ -316,7 +570,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19859151573141413527",
-    "prev_id": "199701931547912601",
+    "prev_id": "199701931547912601F",
+    "next_id": "19859151573141413527F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Jon Hawker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya suerte la mía. En respuesta a mis plegarias, los Nueve me mandan un héroe tacaño. Los dioses tienen un sentido del humor bastante curioso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19859151573141413527F",
+    "prev_id": "19859151573141413527",
     "next_id": "493197851392013947",
     "data": {
       "dialogue_type": "Topic",
@@ -355,6 +667,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -363,7 +686,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "493197851392013947",
-    "prev_id": "19859151573141413527",
+    "prev_id": "19859151573141413527F",
     "next_id": "493197851392013947F",
     "data": {
       "dialogue_type": "Topic",
@@ -563,6 +886,64 @@
     "flags": "",
     "id": "73212269203227534",
     "prev_id": "27024195352719422090",
+    "next_id": "73212269203227534F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Jon Hawker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya suerte la mía. En respuesta a mis plegarias, los Nueve me mandan un héroe tacaño. Los dioses tienen un sentido del humor bastante curioso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "73212269203227534F",
+    "prev_id": "73212269203227534",
     "next_id": "29621537671216868",
     "data": {
       "dialogue_type": "Topic",
@@ -601,6 +982,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -609,7 +1001,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29621537671216868",
-    "prev_id": "73212269203227534",
+    "prev_id": "73212269203227534F",
     "next_id": "29621537671216868F",
     "data": {
       "dialogue_type": "Topic",
@@ -726,7 +1118,7 @@
     "flags": "",
     "id": "2516522342224081737",
     "prev_id": "29621537671216868F",
-    "next_id": "",
+    "next_id": "2516522342224081737F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -749,6 +1141,64 @@
         "function": "ItemType",
         "comparison": "GreaterEqual",
         "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das el pergamino de intervención divina.\" 1  \"Te quedas con el pergamino de intervención divina.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2516522342224081737F",
+    "prev_id": "2516522342224081737",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Jon Hawker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Qué suerte la mía que vinieras preparada, no solo para ti, sino también para los demás. No te preocupes por mis cosas; no valían nada. Solo quiero salir de aquí. Dame ese pergamino y soy libre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

@@ -518,7 +518,7 @@
     "flags": "",
     "id": "3163967034428964",
     "prev_id": "163431296471108958",
-    "next_id": "1677016402215959088",
+    "next_id": "3163967034428964F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -556,6 +556,75 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3163967034428964F",
+    "prev_id": "3163967034428964",
+    "next_id": "1677016402215959088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo verás mañana. Preséntate aquí mañana y ven preparada para enfrentarte a Karrod.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -564,7 +633,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1677016402215959088",
-    "prev_id": "3163967034428964",
+    "prev_id": "3163967034428964F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

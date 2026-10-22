@@ -2708,6 +2708,64 @@
     "flags": "",
     "id": "27371247251811420932",
     "prev_id": "499186002528513897",
+    "next_id": "27371247251811420932F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te hablaré un poco de la plaga. La plaga es un fenómeno meteorológico ligado al colosal volcán de Vvardenfell, la Montaña Roja. Persistente dentro del Vallado Espiritual (esto es, en el cráter y en las laderas del volcán) e intermitente cerca del volcán, la plaga es una nube volcánica cargada de ceniza que amenaza la salud. Las plantas y las criaturas expuestas a la plaga pueden contraer toda clase de enfermedades de plaga. Mantente lejos de la Montaña Roja y de la plaga, a menos que seas algún héroe o mago poderoso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 78
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default; random100 <= 15;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27371247251811420932F",
+    "prev_id": "27371247251811420932",
     "next_id": "13515282022102628297",
     "data": {
       "dialogue_type": "Topic",
@@ -2746,6 +2804,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";default; random100 <= 15;"
@@ -2754,7 +2823,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13515282022102628297",
-    "prev_id": "27371247251811420932",
+    "prev_id": "27371247251811420932F",
     "next_id": "19763303646731313",
     "data": {
       "dialogue_type": "Topic",
@@ -6426,6 +6495,75 @@
     "flags": "",
     "id": "6833953016118840",
     "prev_id": "2951813563235179461",
+    "next_id": "6833953016118840F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te hablaré un poco de la plaga. La plaga es un fenómeno meteorológico ligado al colosal volcán de Vvardenfell, la Montaña Roja. Persistente dentro del Vallado Espiritual (esto es, en el cráter y en las laderas del volcán) e intermitente cerca del volcán, la plaga es una nube volcánica cargada de ceniza que amenaza la salud. Las plantas y las criaturas expuestas a la plaga pueden contraer toda clase de enfermedades de plaga. Mantente lejos de la Montaña Roja y de la plaga, a menos que seas algún héroe o mago poderoso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default; random100 <= 15;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6833953016118840F",
+    "prev_id": "6833953016118840",
     "next_id": "12002245001309531450",
     "data": {
       "dialogue_type": "Topic",
@@ -6475,6 +6613,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";default; random100 <= 15;"
@@ -6483,7 +6632,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12002245001309531450",
-    "prev_id": "6833953016118840",
+    "prev_id": "6833953016118840F",
     "next_id": "24435130011461122383",
     "data": {
       "dialogue_type": "Topic",

@@ -57,7 +57,7 @@
     "flags": "",
     "id": "45972471020234242",
     "prev_id": "2845710623916928470",
-    "next_id": "1334831192170672138",
+    "next_id": "45972471020234242F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -95,6 +95,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health < 200\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45972471020234242F",
+    "prev_id": "45972471020234242",
+    "next_id": "1334831192170672138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ni siquiera voy a considerar este procedimiento hasta que estés en perfecto estado de salud. Vuelve a verme cuando estés del todo curada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHealthPercent",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; PC Health < 200\r\ngoodbye"
@@ -103,7 +172,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1334831192170672138",
-    "prev_id": "45972471020234242",
+    "prev_id": "45972471020234242F",
     "next_id": "30217118852444410281",
     "data": {
       "dialogue_type": "Topic",
@@ -1172,7 +1241,7 @@
     "flags": "",
     "id": "112352034470979734",
     "prev_id": "31123226972147412041F",
-    "next_id": "1178226943322409071",
+    "next_id": "112352034470979734F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1243,6 +1312,108 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health < 200; CHOICE 1; \r\nplayer->removeitem \"misc_wraithguard_no_equip\" 1\r\nplayer->additem \"Wraithguard_jury_rig\" 1\r\nJournal CX_BackPath 65"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "112352034470979734F",
+    "prev_id": "112352034470979734",
+    "next_id": "1178226943322409071",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. [Yagrum Bagarn toma el artefacto dwemer único y hace una serie de manipulaciones. Después lo devuelve.] Ahora bien, la primera vez que te pongas el Guardamano Espectral sufrirás una terrible conmoción. Si estás en perfecto estado de salud y la has fortalecido todo lo posible, hay una leve probabilidad de que sobrevivas. Si sobrevivieras, el Guardamano Espectral funcionaría según su diseño. Si comes bien, haces ejercicio y mejoras tu salud, cuando estés MUCHO más sana, entonces PODRÍAS arriesgarte a ponértelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health < 200; CHOICE 1; \r\nplayer->removeitem \"misc_wraithguard_no_equip\" 1\r\nplayer->additem \"Wraithguard_jury_rig\" 1\r\nJournal CX_BackPath 65"
@@ -1251,7 +1422,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1178226943322409071",
-    "prev_id": "112352034470979734",
+    "prev_id": "112352034470979734F",
     "next_id": "1178226943322409071F",
     "data": {
       "dialogue_type": "Topic",

@@ -46,7 +46,7 @@
     "flags": "",
     "id": "1156972856420180",
     "prev_id": "5593309361043016430",
-    "next_id": "",
+    "next_id": "1156972856420180F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -62,7 +62,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Mala suerte la tuya. Cuesta creer que alguien tan necio pueda ser peligroso, pero no puedo darme el lujo de correr el riesgo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -30\r\nSetFight 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1156972856420180F",
+    "prev_id": "1156972856420180",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "grand inquisitor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mala suerte la tuya. Cuesta creer que alguien tan necia pueda ser peligrosa, pero no puedo darme el lujo de correr el riesgo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "ModDisposition -30\r\nSetFight 100\r\nGoodbye"
   }
 ]

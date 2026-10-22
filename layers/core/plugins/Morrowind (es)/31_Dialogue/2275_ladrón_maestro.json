@@ -200,7 +200,7 @@
     "flags": "",
     "id": "272228573618720353",
     "prev_id": "1108822922702429812",
-    "next_id": "6500325681567321531",
+    "next_id": "272228573618720353F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -227,6 +227,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_BigBosses 100\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272228573618720353F",
+    "prev_id": "272228573618720353",
+    "next_id": "6500325681567321531",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Me dicen que mataste a la ladrona maestra. Buen trabajo, %PCName. Gracias por encargarte del Gremio de Ladrones por mí. Ahora la única que puede amenazar mi puesto... eres tú. Prometías mucho, pero tenías demasiada ambición. Nadie te va a extrañar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "stacey",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_BigBosses 100\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -235,7 +293,43 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6500325681567321531",
-    "prev_id": "272228573618720353",
+    "prev_id": "272228573618720353F",
+    "next_id": "6500325681567321531F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "El ladrón maestro y su segundo al mando están en la librería de Simine Fralinie. Deshazte del gentilhombre Jim Stacey, el guardia rojo. Él es el que manda. Tampoco me molestaría que te encargaras de su lacayo. Cuando hayas dejado maltrecho al Gremio de Ladrones, te nombraré nuevo maestro del Gremio y me retiraré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_BigBosses 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6500325681567321531F",
+    "prev_id": "6500325681567321531",
     "next_id": "20614234792904519769",
     "data": {
       "dialogue_type": "Topic",
@@ -252,14 +346,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "El ladrón maestro y su segundo al mando están en la librería de Simine Fralinie. Deshazte del gentilhombre Jim Stacey, el guardia rojo. Él es el que manda. Tampoco me molestaría que te encargaras de su lacayo. Cuando hayas dejado maltrecho al Gremio de Ladrones, te nombraré nuevo maestro del Gremio y me retiraré.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal FG_BigBosses 10"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20614234792904519769",
-    "prev_id": "6500325681567321531",
+    "prev_id": "6500325681567321531F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

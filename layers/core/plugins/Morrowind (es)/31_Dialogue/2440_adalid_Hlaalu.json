@@ -433,7 +433,7 @@
     "flags": "",
     "id": "21400118082082725780",
     "prev_id": "2831431763277244087F",
-    "next_id": "18783110521547018136",
+    "next_id": "21400118082082725780F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -460,6 +460,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21400118082082725780F",
+    "prev_id": "21400118082082725780",
+    "next_id": "18783110521547018136",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres la adalid de la Casa Hlaalu, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -468,7 +526,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18783110521547018136",
-    "prev_id": "21400118082082725780",
+    "prev_id": "21400118082082725780F",
     "next_id": "882329827112216786",
     "data": {
       "dialogue_type": "Topic",
@@ -2728,7 +2786,7 @@
     "flags": "",
     "id": "621010730306702903",
     "prev_id": "1599294142758013350",
-    "next_id": "25257133392311413131",
+    "next_id": "621010730306702903F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2799,6 +2857,108 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "621010730306702903F",
+    "prev_id": "621010730306702903",
+    "next_id": "25257133392311413131",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como todos están de acuerdo, ahora eres la adalid, ¿verdad? ¿Adalid de la Casa Hlaalu? Creo que deberías volver a hablar con Crassius Curio. ¿Algo de un cinturón que confirma tu título?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2807,7 +2967,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25257133392311413131",
-    "prev_id": "621010730306702903",
+    "prev_id": "621010730306702903F",
     "next_id": "17321285041454910260",
     "data": {
       "dialogue_type": "Topic",
@@ -2880,7 +3040,7 @@
     "flags": "",
     "id": "16740301221458726694",
     "prev_id": "17321285041454910260",
-    "next_id": "2860321710148635724",
+    "next_id": "16740301221458726694F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2907,6 +3067,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16740301221458726694F",
+    "prev_id": "16740301221458726694",
+    "next_id": "2860321710148635724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah. Sí. Quieres ser adalid. Claro. Me parece muy buena idea. Serás una adalid muy especial. ¿Está bien así? ¿Tengo que decir algo oficial? A ver. ¿Qué tal...? \"En nombre de la Casa Hlaalu, por la presente declaro que eres adalid. De esta casa... la Casa Hlaalu.\" Espero que así esté bien. Cuando todos los consejeros estén de acuerdo, no dejes de ir a ver a Crassius Curio.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Orvas Dren Druglord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B6_UlesHort\" 50"
@@ -2915,7 +3133,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2860321710148635724",
-    "prev_id": "16740301221458726694",
+    "prev_id": "16740301221458726694F",
     "next_id": "13695191082559529787",
     "data": {
       "dialogue_type": "Topic",
@@ -3541,7 +3759,7 @@
     "flags": "",
     "id": "6375278122427729082",
     "prev_id": "19157251581462723365",
-    "next_id": "2650372042780418329",
+    "next_id": "6375278122427729082F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3568,6 +3786,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6375278122427729082F",
+    "prev_id": "6375278122427729082",
+    "next_id": "2650372042780418329",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, %PCName. Acabo de tener noticias de la desafortunada muerte de Orvas Dren. En cuanto a tu petición de ser nombrada adalid de la Casa Hlaalu... creo que ya no habrá más demoras. Tienes mi voto, y estoy segura de que también convencerás a los demás consejeros. Cuando todos estén de acuerdo, vuelve a hablar con Crassius Curio. Te dará el cinturón del adalid.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Orvas Dren Druglord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B6_OmaniHort\" 50"
@@ -3576,7 +3852,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2650372042780418329",
-    "prev_id": "6375278122427729082",
+    "prev_id": "6375278122427729082F",
     "next_id": "26174304701773029154",
     "data": {
       "dialogue_type": "Topic",
@@ -3793,7 +4069,7 @@
     "flags": "",
     "id": "2370273771553517900",
     "prev_id": "88136886909229306",
-    "next_id": "1156729050217751851",
+    "next_id": "2370273771553517900F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3820,6 +4096,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2370273771553517900F",
+    "prev_id": "2370273771553517900",
+    "next_id": "1156729050217751851",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres la adalid de la Casa Hlaalu. ¿Qué necesitas de mí?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3828,7 +4162,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1156729050217751851",
-    "prev_id": "2370273771553517900",
+    "prev_id": "2370273771553517900F",
     "next_id": "42633002246817969",
     "data": {
       "dialogue_type": "Topic",
@@ -4053,7 +4387,7 @@
     "flags": "",
     "id": "1418519662163017603",
     "prev_id": "304685932110689248F",
-    "next_id": "2705720037888411711",
+    "next_id": "1418519662163017603F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4080,6 +4414,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal B6_DrenHortator 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1418519662163017603F",
+    "prev_id": "1418519662163017603",
+    "next_id": "2705720037888411711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hace mucho que creo que fue un error dar la espalda a los viejos dioses. Quizá Azura sí esté contigo, después de todo. O quizá no. Te diré que he hablado con Dagoth Ur. Me prometió lo mismo: que expulsará a los extranjeros de nuestras tierras. Pero no soy de los que desaprovechan una oportunidad, ni de los que pierden el sueño por jugar con las dos caras de la moneda. Si eres de palabra, %PCRace, soy tu aliado. Les diré a Velanda Omani y a Nevena Ules que te apoyen como adalid de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal B6_DrenHortator 50"
@@ -4088,8 +4480,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2705720037888411711",
-    "prev_id": "1418519662163017603",
-    "next_id": "7169287872980015922",
+    "prev_id": "1418519662163017603F",
+    "next_id": "2705720037888411711F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4116,6 +4508,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nModDisposition -50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2705720037888411711F",
+    "prev_id": "2705720037888411711",
+    "next_id": "7169287872980015922",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres paz? ¿Como la paz del sepulcro que tenemos desde que el Tribunal nos traicionó y firmó el Armisticio? Dagoth Ur me ha hecho una oferta mejor. La Sexta Casa se alzará de nuevo y aplastará al Imperio y a esos hipócritas engreídos del Tribunal. Pero basta de charla. Ahora sé que eres mi enemiga, y tienes que morir con el resto de los demonios extranjeros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nStartCombat Player\r\nModDisposition -50\r\nGoodbye"
@@ -4124,7 +4574,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7169287872980015922",
-    "prev_id": "2705720037888411711",
+    "prev_id": "2705720037888411711F",
     "next_id": "1591816992796315541",
     "data": {
       "dialogue_type": "Topic",

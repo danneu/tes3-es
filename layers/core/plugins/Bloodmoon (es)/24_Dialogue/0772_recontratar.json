@@ -129,7 +129,7 @@
     "flags": "",
     "id": "93209701782516808",
     "prev_id": "27921265422229026446",
-    "next_id": "3084481611588732",
+    "next_id": "93209701782516808F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -167,6 +167,75 @@
           "type": "Integer",
           "data": 5000
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"gold_001\" 5000\r\nPCClearExpelled"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "93209701782516808F",
+    "prev_id": "93209701782516808",
+    "next_id": "3084481611588732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. Considérate readmitida en la Compañía del Imperio del Este. Ahora vuelve a tu asignación actual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5000
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->removeitem \"gold_001\" 5000\r\nPCClearExpelled"
@@ -175,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3084481611588732",
-    "prev_id": "93209701782516808",
+    "prev_id": "93209701782516808F",
     "next_id": "2932228696861611436",
     "data": {
       "dialogue_type": "Topic",
@@ -306,7 +375,7 @@
     "flags": "",
     "id": "1821929601107127023",
     "prev_id": "14726312652262718955",
-    "next_id": "3175734912546921099",
+    "next_id": "1821929601107127023F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -344,6 +413,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1821929601107127023F",
+    "prev_id": "1821929601107127023",
+    "next_id": "3175734912546921099",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ni lo sueñes. Mataste a Toralf y eso no te lo voy a perdonar. Date por contenta con que te haya dejado vivir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "nordhit",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -352,7 +490,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3175734912546921099",
-    "prev_id": "1821929601107127023",
+    "prev_id": "1821929601107127023F",
     "next_id": "2806138532666328446",
     "data": {
       "dialogue_type": "Topic",

@@ -712,7 +712,7 @@
     "flags": "",
     "id": "1675511975201230755",
     "prev_id": "118625034156105492F",
-    "next_id": "16806197471213730780",
+    "next_id": "1675511975201230755F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -761,6 +761,86 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampBlood\" 50\r\nPlayer->RemoveItem \"p_quarrablood_UNIQUE\" 1\r\nAddItem \"p_quarrablood_UNIQUE\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1675511975201230755F",
+    "prev_id": "1675511975201230755",
+    "next_id": "16806197471213730780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raxle berne",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿La encontraste? Me sorprendes, descastada. Como prometí, puedes usar libremente los servicios de Galom Daeus. No abuses de mi hospitalidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "p_quarrablood_UNIQUE",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampBlood",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampBlood",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampBlood\" 50\r\nPlayer->RemoveItem \"p_quarrablood_UNIQUE\" 1\r\nAddItem \"p_quarrablood_UNIQUE\" 1"
@@ -769,7 +849,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16806197471213730780",
-    "prev_id": "1675511975201230755",
+    "prev_id": "1675511975201230755F",
     "next_id": "1911122170187685658",
     "data": {
       "dialogue_type": "Topic",

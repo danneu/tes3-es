@@ -284,7 +284,7 @@
     "flags": "",
     "id": "1053123401240582096",
     "prev_id": "1228230000377717685",
-    "next_id": "",
+    "next_id": "1053123401240582096F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -310,6 +310,64 @@
         "value": {
           "type": "Integer",
           "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Mephala\" 10\r\nChoice \"Me gustaría ayudar.\" 1 \"No deseo involucrarme en esto.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1053123401240582096F",
+    "prev_id": "1053123401240582096",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "taros dral",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El gran daedra Mephala me dio información y hay que actuar en consecuencia. Si estuvieras dispuesta a trabajar conmigo, seguro que Mephala te lo agradecería.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "DA_Mephala",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

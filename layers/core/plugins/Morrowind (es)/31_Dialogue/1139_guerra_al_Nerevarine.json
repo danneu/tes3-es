@@ -10,6 +10,53 @@
     "flags": "",
     "id": "3226014863257239147",
     "prev_id": "",
+    "next_id": "3226014863257239147F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué intenté matarte? Porque amenazabas la fe de mis seguidores, y necesitaba esa fe para contener la oscuridad. Y te creía mi enemigo: un peón de la sutil señora daedra Azura, o un peón del emperador Uriel Septim, o un simple impostor; quizás un héroe, aunque no gran cosa si mis fieles podían destruirte. Ahora las circunstancias han cambiado. Te necesito, y tú me necesitas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" = 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3226014863257239147F",
+    "prev_id": "3226014863257239147",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -36,6 +83,17 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

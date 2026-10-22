@@ -419,7 +419,7 @@
     "flags": "",
     "id": "26345184372301521199",
     "prev_id": "31344168842390013365",
-    "next_id": "272436464101254065",
+    "next_id": "26345184372301521199F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -446,6 +446,64 @@
           "type": "Integer",
           "data": 9
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_ClutterCollector\" 40\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26345184372301521199F",
+    "prev_id": "26345184372301521199",
+    "next_id": "272436464101254065",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Fabuloso! He buscado por todas partes un juego completo de vajilla dwemer, sin ningún resultado. No tengo la habilidad suficiente para meterme yo en las ruinas enanas, pero tú sí, mi campeona. El juego completo lleva dos copas, una un poco más grande que la otra, un jarro decorado, un pichel y un cuenco grande. Tráemelos y te pagaré generosamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_ClutterCollector\" 40\r\nModDisposition 10"
@@ -454,7 +512,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "272436464101254065",
-    "prev_id": "26345184372301521199",
+    "prev_id": "26345184372301521199F",
     "next_id": "272436464101254065F",
     "data": {
       "dialogue_type": "Topic",
@@ -549,7 +607,7 @@
     "flags": "",
     "id": "3000259744186758",
     "prev_id": "272436464101254065F",
-    "next_id": "28233143272924773",
+    "next_id": "3000259744186758F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -576,6 +634,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, me interesa.\" 9 \"No, no me interesa.\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3000259744186758F",
+    "prev_id": "3000259744186758",
+    "next_id": "28233143272924773",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi colección está casi completa, pero me falta un juego más de objetos rarísimos. ¿Te animas al reto, mi campeona?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_ClutterCollector",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, me interesa.\" 9 \"No, no me interesa.\" 10"
@@ -584,7 +700,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28233143272924773",
-    "prev_id": "3000259744186758",
+    "prev_id": "3000259744186758F",
     "next_id": "1573509749913884",
     "data": {
       "dialogue_type": "Topic",

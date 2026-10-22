@@ -968,7 +968,7 @@
     "flags": "",
     "id": "22113202202371226133",
     "prev_id": "1151991582208817273",
-    "next_id": "6234112402309327906",
+    "next_id": "22113202202371226133F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -995,6 +995,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition 20\r\nSet MatchMakeFons to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22113202202371226133F",
+    "prev_id": "22113202202371226133",
+    "next_id": "6234112402309327906",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fons Beren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices Marena Gilnith? No me suena el nombre. Qué intrigante. ¡Pues no me queda más que conocerla! ¡No podrá resistirse! Gracias por el consejo, %PCName. Eres una buena amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition 20\r\nSet MatchMakeFons to 2"
@@ -1003,7 +1061,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6234112402309327906",
-    "prev_id": "22113202202371226133",
+    "prev_id": "22113202202371226133F",
     "next_id": "12282240422155929803",
     "data": {
       "dialogue_type": "Topic",

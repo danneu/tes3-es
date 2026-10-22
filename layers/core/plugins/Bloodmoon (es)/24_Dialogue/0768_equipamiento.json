@@ -715,7 +715,7 @@
     "flags": "",
     "id": "160774350320012726",
     "prev_id": "2840210751914314140",
-    "next_id": "319315708594216980",
+    "next_id": "160774350320012726F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -775,6 +775,97 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem \"bm huntsman war axe\" 1\r\nplayer->removeitem \"bm wolf cuirass\" 1\r\nplayer->removeitem \"bm wolf greaves\" 1\r\nadditem \"bm huntsman war axe\" 1\r\nadditem \"bm wolf cuirass\" 1\r\nadditem \"bm wolf greaves\" 1\r\nJournal CO_13a 30\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "160774350320012726F",
+    "prev_id": "160774350320012726",
+    "next_id": "319315708594216980",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Toralf",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya lo repartiste todo, ¿eh? Buena lacaya. Ahora me llevo lo que traes para mí, y luego te despachamos. Me temo que sí: son órdenes de Carnius. Parece que ya no te necesita mucho, y pensó que nos vendrías bien de calentamiento. Nada personal, ya entiendes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_13a",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "BM huntsman war axe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "BM wolf cuirass",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "BM wolf greaves",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->removeitem \"bm huntsman war axe\" 1\r\nplayer->removeitem \"bm wolf cuirass\" 1\r\nplayer->removeitem \"bm wolf greaves\" 1\r\nadditem \"bm huntsman war axe\" 1\r\nadditem \"bm wolf cuirass\" 1\r\nadditem \"bm wolf greaves\" 1\r\nJournal CO_13a 30\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -783,7 +874,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "319315708594216980",
-    "prev_id": "160774350320012726",
+    "prev_id": "160774350320012726F",
     "next_id": "11768300473069416258",
     "data": {
       "dialogue_type": "Topic",

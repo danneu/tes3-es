@@ -10,6 +10,42 @@
     "flags": "",
     "id": "346031212707530374",
     "prev_id": "",
+    "next_id": "346031212707530374F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth gares",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lord Dagoth preferiría tenerte de amigo y no de enemigo. Pero mientras no te sometas a él, los sirvientes de la Sexta Casa te tratarán como a un enemigo e intentarán destruirte. Si deseas nuestra amistad, primero preséntate ante Lord Dagoth en su ciudadela de la Montaña Roja y ríndete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 46"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "346031212707530374F",
+    "prev_id": "346031212707530374",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -26,7 +62,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Lord Dagoth preferiría tenerte de amigo y no de enemigo. Pero mientras no te sometas a él, los sirvientes de la Sexta Casa te tratarán como a un enemigo e intentarán destruirte. Si deseas nuestra amistad, primero preséntate ante Lord Dagoth en su ciudadela de la Montaña Roja y ríndete.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"A2_2_6thHouse\" 46"
   }
 ]

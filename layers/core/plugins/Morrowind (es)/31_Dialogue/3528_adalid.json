@@ -46,7 +46,7 @@
     "flags": "",
     "id": "14275283801331826815",
     "prev_id": "31873192271755619515",
-    "next_id": "",
+    "next_id": "14275283801331826815F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -105,6 +105,97 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" ;Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50; \r\nJournal \"A2_6_Incarnate\" 62"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14275283801331826815F",
+    "prev_id": "14275283801331826815",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando amenaza un enemigo mayor, las Grandes Casas dejan a un lado sus disputas para elegir un adalid, un único jefe de guerra que dirija todas las Casas. Solo el consejo de una Gran Casa puede nombrar un adalid, y todos los consejos deben estar de acuerdo. Habla con los consejeros Redoran, los consejeros Hlaalu y los consejeros Telvanni. Prueba ante ellos que Dagoth Ur es una amenaza. Cuando te hayan nombrado adalid Redoran, adalid Hlaalu y adalid Telvanni, solo entonces serás la adalid de la que habla la profecía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -356,7 +356,7 @@
     "flags": "",
     "id": "11265306233190727615",
     "prev_id": "3473137512858525320",
-    "next_id": "96141035739312294",
+    "next_id": "11265306233190727615F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -383,6 +383,64 @@
           "type": "Integer",
           "data": 110
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11265306233190727615F",
+    "prev_id": "11265306233190727615",
+    "next_id": "96141035739312294",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debo decir que me has decepcionado. ¿Quieres ser una simple mandadera y asesina al servicio de gente como Odral Helvi? No te vendas tan barato, bomboncito.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_RentCollector",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -391,7 +449,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "96141035739312294",
-    "prev_id": "11265306233190727615",
+    "prev_id": "11265306233190727615F",
     "next_id": "21975375058242792",
     "data": {
       "dialogue_type": "Topic",

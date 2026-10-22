@@ -392,7 +392,7 @@
     "flags": "",
     "id": "32082166621918115704",
     "prev_id": "2216922178153614886",
-    "next_id": "1013194036109162",
+    "next_id": "32082166621918115704F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -419,6 +419,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32082166621918115704F",
+    "prev_id": "32082166621918115704",
+    "next_id": "1013194036109162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya veo. Espero que lo reconsideres. Es mucho más seguro que el rey te tenga por una amiga leal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -427,7 +485,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1013194036109162",
-    "prev_id": "32082166621918115704",
+    "prev_id": "32082166621918115704F",
     "next_id": "277225958307892082",
     "data": {
       "dialogue_type": "Topic",

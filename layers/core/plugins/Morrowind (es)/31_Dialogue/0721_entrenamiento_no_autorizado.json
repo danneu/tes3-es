@@ -298,7 +298,7 @@
     "flags": "",
     "id": "32145121708808265",
     "prev_id": "3566170141612313632",
-    "next_id": "11369762664230669",
+    "next_id": "32145121708808265F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 40,
@@ -325,6 +325,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, acepto.\" 1 \"No, tienes que dejar de ofrecer entrenamiento.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32145121708808265F",
+    "prev_id": "32145121708808265",
+    "next_id": "11369762664230669",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "onlyhestandsthere",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y si, hipotéticamente, volvieras con Ranis Athrys y le dijeras que acepté poner fin a todo entrenamiento no autorizado...? Y supongamos que, si lo hicieras, yo decidiera ofrecerle entrenamiento a mi buena amiga %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_StopCompetition",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, acepto.\" 1 \"No, tienes que dejar de ofrecer entrenamiento.\" 2"
@@ -333,7 +391,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11369762664230669",
-    "prev_id": "32145121708808265",
+    "prev_id": "32145121708808265F",
     "next_id": "13383259681688610735",
     "data": {
       "dialogue_type": "Topic",

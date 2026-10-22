@@ -10,6 +10,53 @@
     "flags": "",
     "id": "875027284251271012",
     "prev_id": "",
+    "next_id": "875027284251271012F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he nombrado Nerevarine Ahemmusa, jefe de guerra de los Ahemmusa y protector del pueblo. Has salvado a los Ahemmusa. Ahora esperamos que cumplas también las demás profecías Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "875027284251271012F",
+    "prev_id": "875027284251271012",
     "next_id": "237664615184822521",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 50;"
@@ -45,7 +103,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "237664615184822521",
-    "prev_id": "875027284251271012",
+    "prev_id": "875027284251271012F",
+    "next_id": "237664615184822521F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he nombrado Nerevarine Ahemmusa, jefe de guerra de los Ahemmusa y protector del pueblo. Has salvado a los Ahemmusa. Ahora esperamos que cumplas también las demás profecías Nerevarine. Solo puedo quedarme un momento. Pronto debo volver al campamento Ahemmusa y preparar nuestro traslado aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "237664615184822521F",
+    "prev_id": "237664615184822521",
     "next_id": "212441521742418353",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +178,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 50;"
@@ -81,8 +197,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "212441521742418353",
-    "prev_id": "237664615184822521",
-    "next_id": "24256244912999028668",
+    "prev_id": "237664615184822521F",
+    "next_id": "212441521742418353F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +225,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 40; \r\nJournal \"B2_AhemmusaSafe\" 50\r\nAiWander 512 6 0 40 30 20 0 0 0 0 0 0\r\nPlayer->AddItem \"Madstone\" 1\r\nPlayer->ModReputation 1\r\nmodDisposition 10\r\nStartScript MoveSinnammu"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212441521742418353F",
+    "prev_id": "212441521742418353",
+    "next_id": "24256244912999028668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has asegurado este lugar para los Ahemmusa. Y por eso te nombro Nerevarine Ahemmusa, jefe de guerra de los Ahemmusa y protector del pueblo. También te entrego la Piedra Insana de los Ahemmusa, que será señal para todo dunmer de que tú eres la Nerevarine y de que los Ahemmusa te seguirán en todo, incluso hasta la muerte, hasta que el Enemigo caiga o hasta que tú mueras. Ahora bien, solo puedo quedarme un momento. Pronto debo volver al campamento Ahemmusa y preparar nuestro traslado aquí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 40; \r\nJournal \"B2_AhemmusaSafe\" 50\r\nAiWander 512 6 0 40 30 20 0 0 0 0 0 0\r\nPlayer->AddItem \"Madstone\" 1\r\nPlayer->ModReputation 1\r\nmodDisposition 10\r\nStartScript MoveSinnammu"
@@ -117,7 +291,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24256244912999028668",
-    "prev_id": "212441521742418353",
+    "prev_id": "212441521742418353F",
+    "next_id": "24256244912999028668F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Eres el Nerevarine Erabenimsun, campeón de los Erabenimsun y protector del pueblo, y así te conocerán todas las tribus ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24256244912999028668F",
+    "prev_id": "24256244912999028668",
     "next_id": "2540886782558121314",
     "data": {
       "dialogue_type": "Topic",
@@ -145,6 +366,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 50"
@@ -153,8 +385,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2540886782558121314",
-    "prev_id": "24256244912999028668",
-    "next_id": "14191307252088611793",
+    "prev_id": "24256244912999028668F",
+    "next_id": "2540886782558121314F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -181,6 +413,64 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 35\r\nJournal \"B4_KillWarLovers\" 50\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2540886782558121314F",
+    "prev_id": "2540886782558121314",
+    "next_id": "14191307252088611793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Prometo que, como ashkhan, haré cuanto pueda por enmendar la mala fama de los Erabenimsun. Y como primer acto de jefe, te nombro Nerevarine Erabenimsun, campeona de los Erabenimsun y protectora del pueblo. También debes acudir a la mujer sabia Manirai y pedirle el agarre de los Erabenimsun, una reliquia encantada de la tribu que será para todos los dunmer la señal de que los Erabenimsun te hemos nombrado Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 35\r\nJournal \"B4_KillWarLovers\" 50\r\nPlayer->ModReputation 1"
@@ -189,7 +479,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14191307252088611793",
-    "prev_id": "2540886782558121314",
+    "prev_id": "2540886782558121314F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

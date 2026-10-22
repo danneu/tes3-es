@@ -82,7 +82,7 @@
     "flags": "",
     "id": "3146559451411011020",
     "prev_id": "6086255182550620740",
-    "next_id": "",
+    "next_id": "3146559451411011020F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -98,7 +98,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí, te lo daré para que le demuestres a mi padre, Arethan Mandas, que estoy sana y salva. Pero primero tengo que *estar* sana y salva. Vamos a viajar juntos y escapar de esta torre.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3146559451411011020F",
+    "prev_id": "3146559451411011020",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delyna mandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, te lo daré para que le demuestres a mi padre, Arethan Mandas, que estoy sana y salva. Pero primero tengo que *estar* sana y salva. Vamos a @viajar juntas# y escapar de esta torre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

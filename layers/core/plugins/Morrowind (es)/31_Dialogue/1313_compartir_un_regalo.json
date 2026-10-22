@@ -10,7 +10,7 @@
     "flags": "",
     "id": "32626169693218327458",
     "prev_id": "",
-    "next_id": "16018308101007410374",
+    "next_id": "32626169693218327458F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -48,6 +48,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 90;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32626169693218327458F",
+    "prev_id": "32626169693218327458",
+    "next_id": "16018308101007410374",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, ya veo! Muy lista es la amiga de Ahnassi, y un guante muy fino es la Venda negra de Elvul. A Ahnassi le gusta mucho este guante... pero es el regalo de Ahnassi a su amiga, y su amiga debe quedárselo. Ahnassi está muy contenta de que hayamos compartido tantos regalos. Pero para eso están los amigos, ¿sí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "black_blindfold_glove",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 90;"
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16018308101007410374",
-    "prev_id": "32626169693218327458",
+    "prev_id": "32626169693218327458F",
     "next_id": "24327213582633913942",
     "data": {
       "dialogue_type": "Topic",
@@ -350,7 +419,7 @@
     "flags": "",
     "id": "7857295551774327091",
     "prev_id": "26858293782045022526",
-    "next_id": "13269293143072630372",
+    "next_id": "7857295551774327091F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -388,6 +457,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; item = Flamemirror Robe;\r\nChoice \"Le das las gracias a Ahnassi por el dato.\" 3 \"Le das a Ahnassi la túnica como obsequio.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7857295551774327091F",
+    "prev_id": "7857295551774327091",
+    "next_id": "13269293143072630372",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Oh, mira! ¡Una túnica reflejafuegos! ¡Qué lista eres! Pero eso ya lo sabíamos los dos, ¿verdad? ¡Y cielos! ¡Qué encantamientos! Y muy, muy bonita...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 85
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "flamemirror robe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; item = Flamemirror Robe;\r\nChoice \"Le das las gracias a Ahnassi por el dato.\" 3 \"Le das a Ahnassi la túnica como obsequio.\" 4"
@@ -396,7 +534,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13269293143072630372",
-    "prev_id": "7857295551774327091",
+    "prev_id": "7857295551774327091F",
     "next_id": "12064128402121312652",
     "data": {
       "dialogue_type": "Topic",
@@ -621,7 +759,7 @@
     "flags": "",
     "id": "2437228437217865212",
     "prev_id": "760513461937517880",
-    "next_id": "26886322212088215683",
+    "next_id": "2437228437217865212F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -648,6 +786,64 @@
           "type": "Integer",
           "data": 81
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 82;\r\njournal romance_ahnassi 82"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2437228437217865212F",
+    "prev_id": "2437228437217865212",
+    "next_id": "26886322212088215683",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi espera que visites a su amiga Senyndie y que aprendas muchos trucos buenos. Y ahora te toca a TI darle un regalo a Ahnassi. Y Ahnassi sabe EXACTAMENTE lo que quiere. ¡FLORES! Claro, una amiga especial sabe EXACTAMENTE qué flores llevarle. Entonces Ahnassi te lo dirá. ¡Solo dos! Una para ti y otra para mí. Una linda flor de coda para Ahnassi y una linda kanet dorada para %PCname. Ahnassi se muere de GANAS por tener sus lindas flores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 81
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 82;\r\njournal romance_ahnassi 82"
@@ -656,7 +852,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26886322212088215683",
-    "prev_id": "2437228437217865212",
+    "prev_id": "2437228437217865212F",
     "next_id": "7985093320464820",
     "data": {
       "dialogue_type": "Topic",
@@ -704,7 +900,7 @@
     "flags": "",
     "id": "7985093320464820",
     "prev_id": "26886322212088215683",
-    "next_id": "1516726798376127158",
+    "next_id": "7985093320464820F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -731,6 +927,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7985093320464820F",
+    "prev_id": "7985093320464820",
+    "next_id": "1516726798376127158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahnassi ve que su MUY buena amiga nunca para, siempre aprendiendo trucos nuevos. Por eso Ahnassi tiene que contarte un secreto. Ahnassi tiene una amiga, Senyndie, una guardia rojo muy amable que entrena luchadores en el Coliseo de Vivec. Y el secreto que Ahnassi te cuenta es que Senyndie es maestra secreta de la disciplina del gremio que llaman \"acrobacias\". ¿Sabes lo que significa eso? Que en todo Vvardenfell no hay acróbata tan bueno como Senyndie. Y nadie puede entrenarte mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80; \r\nChoice \"Continúa.\" 2"
@@ -739,8 +993,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1516726798376127158",
-    "prev_id": "7985093320464820",
-    "next_id": "30744916578855883",
+    "prev_id": "7985093320464820F",
+    "next_id": "1516726798376127158F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -767,6 +1021,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1516726798376127158F",
+    "prev_id": "1516726798376127158",
+    "next_id": "30744916578855883",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿A la amiga de Ahnassi le gustan los regalos que Ahnassi le da? Qué bueno. Entonces quizá Ahnassi piense mucho en otro buen regalo cuando su amiga venga a verla de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -775,7 +1087,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30744916578855883",
-    "prev_id": "1516726798376127158",
+    "prev_id": "1516726798376127158F",
+    "next_id": "30744916578855883F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Y Ahnassi tiene un NUEVO secreto que compartir con su verdadero y buen amigo. ¿Adivina lo que oye Ahnassi? Beldrose Dralor. ¿Conoces ese nombre? ¿El factor más ricachón de los Redoran? ¿Adivina quién tiene una llave muy especial para unos cofres muy especiales en la Tesorería Redoran del Complejo Redoran en Vivec? ¡LO ADIVINASTE! Beldrose Dralor. ¡Pero no adivinas dónde GUARDA esa llave! ¡Es tan tonto! ¡No lo vas a creer! ¡En el COFRE DE ROPA DE SU ESPOSA! ¡En su feudo del nivel más alto! ¿Qué te parece? ¿No es un buen regalo el que Ahnassi comparte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Journal Romance_Ahnassi >= 55; Agility >= 75; \r\nJournal Romance_Ahnassi 60\r\nplayer->Additem \"Extravagant_Shirt_02\" 1\r\nplayer->Additem \"Extravagant_Pants_02\" 1\r\nplayer->Additem \"BookSkill_Short Blade5\" 1\r\nJournal Romance_Ahnassi 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30744916578855883F",
+    "prev_id": "30744916578855883",
     "next_id": "1264913824304223193",
     "data": {
       "dialogue_type": "Topic",
@@ -803,6 +1162,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Journal Romance_Ahnassi >= 55; Agility >= 75; \r\nJournal Romance_Ahnassi 60\r\nplayer->Additem \"Extravagant_Shirt_02\" 1\r\nplayer->Additem \"Extravagant_Pants_02\" 1\r\nplayer->Additem \"BookSkill_Short Blade5\" 1\r\nJournal Romance_Ahnassi 50"
@@ -811,8 +1181,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1264913824304223193",
-    "prev_id": "30744916578855883",
-    "next_id": "26617211232048212511",
+    "prev_id": "30744916578855883F",
+    "next_id": "1264913824304223193F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -839,6 +1209,64 @@
           "type": "Integer",
           "data": 45
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 45; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1264913824304223193F",
+    "prev_id": "1264913824304223193",
+    "next_id": "26617211232048212511",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ves lo que encontró Ahnassi? ¿A que es bonito? ¡Y es justo de tu talla! Te vas a ver tan bien que Ahnassi está orgullosa de tener una amiga tan apuesto. ¡Y MIRA! ¡Qué sorpresa! Dentro de estas ropas, ¿y qué encuentro? Un libro, un libro muy especial, un libro que a su amiga le va a gustar, Ahnassi lo sabe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 45; \r\nChoice \"Continúa.\" 1"
@@ -847,7 +1275,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26617211232048212511",
-    "prev_id": "1264913824304223193",
+    "prev_id": "1264913824304223193F",
     "next_id": "117971235311411748",
     "data": {
       "dialogue_type": "Topic",

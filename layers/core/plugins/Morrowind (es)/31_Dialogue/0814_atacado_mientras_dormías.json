@@ -10,7 +10,7 @@
     "flags": "",
     "id": "12209570617068966",
     "prev_id": "",
-    "next_id": "",
+    "next_id": "12209570617068966F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -26,7 +26,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Eso es preocupante. La Sexta Casa sí existe. Y, por alguna razón, te quieren muerto. Quizá no sea seguro dormir en el pueblo: así les resulta demasiado fácil encontrarte. Aquí corre rápido la voz sobre los forasteros recién llegados. Tal vez sea más seguro acampar en el campo, lejos de todo. O tal vez debas atacarlos tú a ellos. Puede que tengan una base cerca.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A1_SleepersAwake\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12209570617068966F",
+    "prev_id": "12209570617068966",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es preocupante. La Sexta Casa sí existe. Y, por alguna razón, te quieren muerta. Quizá no sea seguro dormir en el pueblo: así les resulta demasiado fácil encontrarte. Aquí corre rápido la voz sobre los forasteros recién llegados. Tal vez sea más seguro acampar en el campo, lejos de todo. O tal vez debas atacarlos tú a ellos. Puede que tengan una base cerca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"A1_SleepersAwake\" 5"
   }
 ]

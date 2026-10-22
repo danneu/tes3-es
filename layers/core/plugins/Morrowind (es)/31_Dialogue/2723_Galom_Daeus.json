@@ -10,7 +10,7 @@
     "flags": "",
     "id": "7666164872754228936",
     "prev_id": "",
-    "next_id": "180694396889728168",
+    "next_id": "7666164872754228936F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -48,6 +48,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7666164872754228936F",
+    "prev_id": "7666164872754228936",
+    "next_id": "180694396889728168",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que afirmas ser la Encarnada. No sé qué hay de verdad en ello, pero por ahora no te asignaré tareas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "180694396889728168",
-    "prev_id": "7666164872754228936",
+    "prev_id": "7666164872754228936F",
     "next_id": "3068428102672472",
     "data": {
       "dialogue_type": "Topic",
@@ -411,7 +480,7 @@
     "flags": "",
     "id": "67671964516100523",
     "prev_id": "188544289117314102F",
-    "next_id": "1178218661898227202",
+    "next_id": "67671964516100523F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -427,14 +496,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Toma, por favor, los utensilios sagrados de los mayores cazavampiros del Templo. Quizá te convenga enfrentarte a algunos de los males menores de Vvardenfell antes de aceptar este reto, pero hasta ahora lo has hecho bien en el Templo. El anciano vampiro Raxle Berne se oculta de la luz en la ruina de los dwemer de Galom Daeus; acude cuando te sientas preparado. Marcaré el Sepulcro de Uvirith en tu mapa. Desde allí camina hacia el sur hasta llegar a un río de lava. Síguelo hacia el oeste hasta que termine. Galom Daeus queda enfrente de ti.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_GalomDeus 10\r\nPlayer->AddItem \"Warden's Ring\" 1\r\nPlayer->AddItem \"daedric warhammer_ttgd\" 1\r\nPlayer->AddItem \"belt of balyna's soothing balm\" 1\r\nShowMap \"Sepulcro de Uvirith\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67671964516100523F",
+    "prev_id": "67671964516100523",
+    "next_id": "1178218661898227202",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Toma, por favor, los utensilios sagrados de los mayores cazavampiros del Templo. Quizá te convenga enfrentarte a algunos de los males menores de Vvardenfell antes de aceptar este reto, pero hasta ahora lo has hecho bien en el Templo. El anciano vampiro Raxle Berne se oculta de la luz en la ruina de los dwemer de Galom Daeus; acude cuando te sientas preparada. Marcaré el Sepulcro de Uvirith en tu mapa. Desde allí camina hacia el sur hasta llegar a un río de lava. Síguelo hacia el oeste hasta que termine. Galom Daeus queda enfrente de ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal TT_GalomDeus 10\r\nPlayer->AddItem \"Warden's Ring\" 1\r\nPlayer->AddItem \"daedric warhammer_ttgd\" 1\r\nPlayer->AddItem \"belt of balyna's soothing balm\" 1\r\nShowMap \"Sepulcro de Uvirith\""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1178218661898227202",
-    "prev_id": "67671964516100523",
+    "prev_id": "67671964516100523F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

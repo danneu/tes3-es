@@ -57,7 +57,7 @@
     "flags": "",
     "id": "28939178471843227703",
     "prev_id": "1867430472425114997",
-    "next_id": "",
+    "next_id": "28939178471843227703F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -83,6 +83,64 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28939178471843227703F",
+    "prev_id": "28939178471843227703",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los dunmer de las Ashlands y los dunmer de las Casas tienen la tradición de un jefe de guerra puesto al frente de todas las tribus en tiempos de necesidad. Primero, tu labor es demostrarles su necesidad. Después tienes que demostrar que tú debes ser su jefe de guerra: la Nerevarine para los ashlanders y la adalid para las Grandes Casas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

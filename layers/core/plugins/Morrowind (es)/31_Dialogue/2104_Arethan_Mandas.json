@@ -322,7 +322,7 @@
     "flags": "",
     "id": "1926246191801826861",
     "prev_id": "430315279577012399",
-    "next_id": "18449137651122414208",
+    "next_id": "1926246191801826861F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -338,14 +338,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Me contaron que mi padre enloqueció de dolor cuando me capturaron. No sabía que las cosas estuvieran tan mal. Lo veré en cuanto pueda. Si aceptas viajar juntos lejos de aquí, te daré un dije para que se lo entregues.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1926246191801826861F",
+    "prev_id": "1926246191801826861",
+    "next_id": "18449137651122414208",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delyna mandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me contaron que mi padre enloqueció de dolor cuando me capturaron. No sabía que las cosas estuvieran tan mal. Lo veré en cuanto pueda. Si aceptas @viajar juntas# lejos de aquí, te daré un dije para que se lo entregues.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "18449137651122414208",
-    "prev_id": "1926246191801826861",
+    "prev_id": "1926246191801826861F",
     "next_id": "13446218752116128453",
     "data": {
       "dialogue_type": "Topic",

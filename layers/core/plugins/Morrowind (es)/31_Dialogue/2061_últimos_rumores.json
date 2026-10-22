@@ -46,7 +46,7 @@
     "flags": "",
     "id": "2606929671165928504",
     "prev_id": "16325102782849326701",
-    "next_id": "3339147983143010601",
+    "next_id": "2606929671165928504F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2606929671165928504F",
+    "prev_id": "2606929671165928504",
+    "next_id": "3339147983143010601",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque tú eres la Nerevarine. ¿Cuándo irás a la Montaña Roja a enfrentarte al Demonio Dagoth Ur?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,8 +139,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3339147983143010601",
-    "prev_id": "2606929671165928504",
-    "next_id": "20824296581617511761",
+    "prev_id": "2606929671165928504F",
+    "next_id": "3339147983143010601F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -120,6 +178,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3339147983143010601F",
+    "prev_id": "3339147983143010601",
+    "next_id": "20824296581617511761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los caminos del mundo son misteriosos. ¡Qué extraño! La Nerevarine, una @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -128,7 +255,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20824296581617511761",
-    "prev_id": "3339147983143010601",
+    "prev_id": "3339147983143010601F",
     "next_id": "20824296581617511761F",
     "data": {
       "dialogue_type": "Topic",
@@ -397,7 +524,7 @@
     "flags": "",
     "id": "2449632375284811909",
     "prev_id": "1124094844717977F",
-    "next_id": "208222726320210747",
+    "next_id": "2449632375284811909F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -424,6 +551,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2449632375284811909F",
+    "prev_id": "2449632375284811909",
+    "next_id": "208222726320210747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo el mundo siente mucha curiosidad por esta @forastera# que afirma ser la Nerevarine.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -432,8 +617,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "208222726320210747",
-    "prev_id": "2449632375284811909",
-    "next_id": "277571563029963872",
+    "prev_id": "2449632375284811909F",
+    "next_id": "208222726320210747F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -471,6 +656,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208222726320210747F",
+    "prev_id": "208222726320210747",
+    "next_id": "277571563029963872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conocemos las profecías Nerevarine. También hemos oído que una @forastera# viene a cumplir estas profecías. Quizás tú seas esa @forastera#. Quizás no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -479,7 +733,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "277571563029963872",
-    "prev_id": "208222726320210747",
+    "prev_id": "208222726320210747F",
     "next_id": "9419324493081823916",
     "data": {
       "dialogue_type": "Topic",
@@ -540,7 +794,7 @@
     "flags": "",
     "id": "27870218481315532293",
     "prev_id": "9419324493081823916",
-    "next_id": "59603784856727936",
+    "next_id": "27870218481315532293F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -567,6 +821,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27870218481315532293F",
+    "prev_id": "27870218481315532293",
+    "next_id": "59603784856727936",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El archicanónigo ha anunciado que Lord Vivec te ha elegido como campeona del Templo en la guerra contra Dagoth Ur y la Sexta Casa. Ahora el destino de Morrowind y de su pueblo está en tus manos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -575,7 +887,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "59603784856727936",
-    "prev_id": "27870218481315532293",
+    "prev_id": "27870218481315532293F",
     "next_id": "40192555194542875",
     "data": {
       "dialogue_type": "Topic",
@@ -695,7 +1007,7 @@
     "flags": "",
     "id": "2909914043309362504",
     "prev_id": "85619912144824421",
-    "next_id": "2006019135927810663",
+    "next_id": "2909914043309362504F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -722,6 +1034,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2909914043309362504F",
+    "prev_id": "2909914043309362504",
+    "next_id": "2006019135927810663",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me dijeron que afirmas ser la Encarnada, Nerevar renacido según la leyenda. Mi padre solía decir: \"Cuando oigas algo increíble, no te lo creas\". Por lo que oigo, tu historia ya es bastante notable sin necesidad de profecías antiguas. Te sugiero que te apoyes en tu reputación y dejes las supersticiones a los profetas y a los hombres de fe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -730,7 +1100,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2006019135927810663",
-    "prev_id": "2909914043309362504",
+    "prev_id": "2909914043309362504F",
     "next_id": "2006019135927810663F",
     "data": {
       "dialogue_type": "Topic",
@@ -5629,7 +5999,7 @@
     "flags": "",
     "id": "892922926176225716",
     "prev_id": "2156214581264491630",
-    "next_id": "127432061593917897",
+    "next_id": "892922926176225716F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -5656,6 +6026,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "892922926176225716F",
+    "prev_id": "892922926176225716",
+    "next_id": "127432061593917897",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que te has cobrado la venganza personal por el asesinato de Airan-Ahhe, el difunto esposo de nuestra mercader, Kurapli. Bien hecho, @amiga del clan#. También he oído que te dio la lanza espiritual. Que encuentre un hogar en los corazones de tus enemigos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_Kurapli_Zallay",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5664,8 +6092,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "127432061593917897",
-    "prev_id": "892922926176225716",
-    "next_id": "65592047847565529",
+    "prev_id": "892922926176225716F",
+    "next_id": "127432061593917897F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -5692,6 +6120,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->modDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "127432061593917897F",
+    "prev_id": "127432061593917897",
+    "next_id": "65592047847565529",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que te has cobrado la venganza personal por el asesinato de Airan-Ahhe, el difunto esposo de nuestra mercader, Kurapli. Bien hecho, @amiga del clan#. También he oído que te dio la lanza espiritual. Que encuentre un hogar en los corazones de tus enemigos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_Kurapli_Zallay",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->modDisposition 10"
@@ -5700,7 +6186,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "65592047847565529",
-    "prev_id": "127432061593917897",
+    "prev_id": "127432061593917897F",
     "next_id": "20129319702329227564",
     "data": {
       "dialogue_type": "Topic",
@@ -6204,7 +6690,7 @@
     "flags": "",
     "id": "981131844111033768",
     "prev_id": "17525924875528471",
-    "next_id": "281469735756630380",
+    "next_id": "981131844111033768F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -6264,6 +6750,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampHunter\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "981131844111033768F",
+    "prev_id": "981131844111033768",
+    "next_id": "281469735756630380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Gremio de Magos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Últimamente corren rumores de un cazavampiros en la ciudad, oscura. Ten cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "VA_VampHunter",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampHunter",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ano vando",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampHunter\" 40"
@@ -6272,7 +6849,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "281469735756630380",
-    "prev_id": "981131844111033768",
+    "prev_id": "981131844111033768F",
     "next_id": "350930744170832636",
     "data": {
       "dialogue_type": "Topic",
@@ -6309,7 +6886,7 @@
     "flags": "",
     "id": "350930744170832636",
     "prev_id": "281469735756630380",
-    "next_id": "7047238482708332426",
+    "next_id": "350930744170832636F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -6336,6 +6913,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "350930744170832636F",
+    "prev_id": "350930744170832636",
+    "next_id": "7047238482708332426",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No conozco ningún rumor, oscura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6344,7 +6979,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7047238482708332426",
-    "prev_id": "350930744170832636",
+    "prev_id": "350930744170832636F",
     "next_id": "31700697639112591",
     "data": {
       "dialogue_type": "Topic",
@@ -7591,7 +8226,7 @@
     "flags": "",
     "id": "17735163812640212748",
     "prev_id": "2470567291074024088",
-    "next_id": "962961081076824218",
+    "next_id": "17735163812640212748F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -7640,6 +8275,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Journal town_Vivec >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17735163812640212748F",
+    "prev_id": "17735163812640212748",
+    "next_id": "962961081076824218",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Oficina de los Vigías dice que atraparon al que mató a los dos ordenanzas. No dijeron cómo. Pero oí que fue una @forastera# la que dio con el asesino. Y también oí que la @forastera# se parecía un montón a ti, y que es %PCRace. ¡Qué asombrosa coincidencia!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Journal town_Vivec >= 50"
@@ -7648,7 +8363,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "962961081076824218",
-    "prev_id": "17735163812640212748",
+    "prev_id": "17735163812640212748F",
     "next_id": "244821213120041004",
     "data": {
       "dialogue_type": "Topic",

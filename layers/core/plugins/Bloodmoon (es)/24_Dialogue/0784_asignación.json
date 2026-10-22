@@ -6063,7 +6063,7 @@
     "flags": "",
     "id": "5741194769213660",
     "prev_id": "18815271392554213623",
-    "next_id": "356364681016942",
+    "next_id": "5741194769213660F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -6090,6 +6090,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_3 70\r\nModPCFacRep 12 \"East Empire Company\"\r\nplayer->additem \"gold_001\" 300\r\nSet ColonyState to 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5741194769213660F",
+    "prev_id": "5741194769213660",
+    "next_id": "356364681016942",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿QUÉ? ¿Que se perdió? ¡Esto es inaceptable! Con el dinero que invertí en esta empresa... Está bien, está bien. Habrá que mandar traer otro barco. Bueno, no te quedes ahí parada; cuanto más te miro, más tengo que pensar en el asunto. Toma esto y vete. Vuelve en unos días.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_3",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal CO_3 70\r\nModPCFacRep 12 \"East Empire Company\"\r\nplayer->additem \"gold_001\" 300\r\nSet ColonyState to 4"
@@ -6098,7 +6156,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "356364681016942",
-    "prev_id": "5741194769213660",
+    "prev_id": "5741194769213660F",
     "next_id": "9435257331578132695",
     "data": {
       "dialogue_type": "Topic",

@@ -46,6 +46,42 @@
     "flags": "",
     "id": "278420003126820238",
     "prev_id": "3103267973128916632",
+    "next_id": "278420003126820238F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Las Lámparas Gemelas? Ellas... eh... iluminan el camino, oh amigo amabilísimo, maravilloso y servicial. ¡Tus ojos son como lámparas gemelas de esperanza, mi bondadoso salvador! ¡Sí, eso es!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "278420003126820238F",
+    "prev_id": "278420003126820238",
     "next_id": "264327967365330698",
     "data": {
       "dialogue_type": "Topic",
@@ -62,14 +98,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Las Lámparas Gemelas? Ellas... eh... iluminan el camino, oh amigo amabilísimo, maravilloso y servicial. ¡Tus ojos son como lámparas gemelas de esperanza, mi bondadoso salvador! ¡Sí, eso es!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "264327967365330698",
-    "prev_id": "278420003126820238",
+    "prev_id": "278420003126820238F",
     "next_id": "264327967365330698F",
     "data": {
       "dialogue_type": "Topic",

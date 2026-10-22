@@ -104,7 +104,7 @@
     "flags": "",
     "id": "12428113503172216584",
     "prev_id": "18465187652110829356F",
-    "next_id": "",
+    "next_id": "12428113503172216584F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -130,6 +130,64 @@
         "value": {
           "type": "Integer",
           "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12428113503172216584F",
+    "prev_id": "12428113503172216584",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te lo dije. Este problema de la Mina de Caldera no es un trabajo del Gremio de Ladrones. Sí. Son del Gremio de Ladrones. Y si perteneces al Gremio de Ladrones y asesinas a un miembro del Gremio de Ladrones, acabas expulsada. Pero solo es asesinato si alguien denuncia el crimen. Y tú no vas a denunciarlo, ¿verdad? Y, después de todo, soy tu administradora del Gremio de Luchadores y te encargo un trabajo. No me hagas dudar de tu lealtad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Egg_Poachers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

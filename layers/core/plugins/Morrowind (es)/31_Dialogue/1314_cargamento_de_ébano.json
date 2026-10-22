@@ -500,7 +500,7 @@
     "flags": "",
     "id": "427811750143224419",
     "prev_id": "141339230316322147",
-    "next_id": "29116303411468231529",
+    "next_id": "427811750143224419F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -516,14 +516,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Ébano? ¿Por qué tienes ébano? ¿Eres mercader autorizado?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le dices la verdad: Odral Helvi me ordenó entregarlo.\" 5 \"Mientes: Sí, por supuesto.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "427811750143224419F",
+    "prev_id": "427811750143224419",
+    "next_id": "29116303411468231529",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "segunivus mantedius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ébano? ¿Por qué tienes ébano? ¿Eres mercader autorizada?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Le dices la verdad: Odral Helvi me ordenó entregarlo.\" 5 \"Mientes: Sí, por supuesto.\" 6"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "29116303411468231529",
-    "prev_id": "427811750143224419",
+    "prev_id": "427811750143224419F",
     "next_id": "2893930856184510827",
     "data": {
       "dialogue_type": "Topic",

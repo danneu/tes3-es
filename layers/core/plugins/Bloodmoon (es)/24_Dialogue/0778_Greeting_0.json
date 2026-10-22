@@ -336,6 +336,86 @@
     "flags": "",
     "id": "7685828493065609",
     "prev_id": "6534313421794514813",
+    "next_id": "7685828493065609F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alto! Eres un criminal conocido y, además, un hombre lobo. Aunque digas que te has curado de esta maldición repugnante, pasarás un tiempo en la cárcel hasta que no quede duda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Alarmed",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCKnownWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Set PCKnownReset to 0\r\nChoice \"Ve a la cárcel\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7685828493065609F",
+    "prev_id": "7685828493065609",
     "next_id": "314254978230829820",
     "data": {
       "dialogue_type": "Greeting",
@@ -396,6 +476,17 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Set PCKnownReset to 0\r\nChoice \"Ve a la cárcel\" 2"
@@ -404,7 +495,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "314254978230829820",
-    "prev_id": "7685828493065609",
+    "prev_id": "7685828493065609F",
+    "next_id": "314254978230829820F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alto! Eres un criminal conocido y, además, un hombre lobo. Aunque digas que te has curado de esta maldición repugnante, pasarás un tiempo en la cárcel hasta que no quede duda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCKnownReset",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Set PCKnownReset to 0\r\nChoice \"Ve a la cárcel\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "314254978230829820F",
+    "prev_id": "314254978230829820",
     "next_id": "4268234201271522767",
     "data": {
       "dialogue_type": "Greeting",
@@ -454,6 +614,17 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Set PCKnownReset to 0\r\nChoice \"Ve a la cárcel\" 2"
@@ -462,7 +633,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4268234201271522767",
-    "prev_id": "314254978230829820",
+    "prev_id": "314254978230829820F",
     "next_id": "21776189282283124423",
     "data": {
       "dialogue_type": "Greeting",

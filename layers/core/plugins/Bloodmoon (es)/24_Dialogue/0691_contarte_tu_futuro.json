@@ -10,7 +10,7 @@
     "flags": "",
     "id": "3958100861845114812",
     "prev_id": "",
-    "next_id": "208979040747414588",
+    "next_id": "3958100861845114812F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -48,6 +48,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3958100861845114812F",
+    "prev_id": "3958100861845114812",
+    "next_id": "208979040747414588",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "geilir the mumbling",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, todavía no, querida %PCClass. Primero tienes que traerme la calavera de Oddfrid Labio-Blanco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SadSeer",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_SadSeer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -56,7 +125,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "208979040747414588",
-    "prev_id": "3958100861845114812",
+    "prev_id": "3958100861845114812F",
+    "next_id": "208979040747414588F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "geilir the mumbling",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCClass, la calavera de Oddfrid Labio-Blanco me está hablando, me cuenta tu futuro. Dice... dice que se acerca el momento de la caza. Eres tanto el cazador como el cazado. Ve hielo a tu alrededor. ¡Cuidado con la traición! Oddfrid ve... ve un gigante. Y... ¡Sí! ¡El cazador astado! Eso es todo. No sé bien qué significa todo esto, pero Oddfrid no tiene nada más que decir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SadSeer",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SadSeer 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208979040747414588F",
+    "prev_id": "208979040747414588",
     "next_id": "2117912881112013583",
     "data": {
       "dialogue_type": "Topic",
@@ -95,6 +222,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal BM_SadSeer 100"
@@ -103,7 +241,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2117912881112013583",
-    "prev_id": "208979040747414588",
+    "prev_id": "208979040747414588F",
     "next_id": "2294628675176529453",
     "data": {
       "dialogue_type": "Topic",

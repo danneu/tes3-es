@@ -328,7 +328,7 @@
     "flags": "",
     "id": "12794306082012121145",
     "prev_id": "94694409170032778",
-    "next_id": "1256984149712316",
+    "next_id": "12794306082012121145F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -344,14 +344,62 @@
     "player_faction": "",
     "sound_path": "Vo\\n\\f\\bHlo_NF019.mp3",
     "text": "¡Todos aclaman al nuevo líder de Thirshk! ¡Por ti, el salón del Aguamiel está abierto de nuevo! ¡A tu salud!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12794306082012121145F",
+    "prev_id": "12794306082012121145",
+    "next_id": "1256984149712316",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_bergljot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\n\\f\\bHlo_NF019.mp3",
+    "text": "¡Todos aclaman a la nueva líder de Thirshk! ¡Por ti, el salón del Aguamiel está abierto de nuevo! ¡A tu salud!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1256984149712316",
-    "prev_id": "12794306082012121145",
+    "prev_id": "12794306082012121145F",
     "next_id": "193547054475829552",
     "data": {
       "dialogue_type": "Voice",
@@ -1424,7 +1472,7 @@
     "flags": "",
     "id": "290872225213372693",
     "prev_id": "30513231273074612964",
-    "next_id": "18995306523063670",
+    "next_id": "290872225213372693F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1462,6 +1510,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; (player is chieftain)"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290872225213372693F",
+    "prev_id": "290872225213372693",
+    "next_id": "18995306523063670",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "svenja snow-song",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bHlo_NF004.mp3",
+    "text": "¡Viva la líder de Thirsk! ¡Viva quien acabó con el Udyrfrykte! ¡Que el aguamiel fluya por siempre!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_MeadHall",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_MeadHall",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; (player is chieftain)"
@@ -1470,7 +1587,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18995306523063670",
-    "prev_id": "290872225213372693",
+    "prev_id": "290872225213372693F",
     "next_id": "4117169342999321614",
     "data": {
       "dialogue_type": "Voice",
@@ -2170,7 +2287,7 @@
     "flags": "",
     "id": "3099267392146519194",
     "prev_id": "1737630156257491541F",
-    "next_id": "5925285081832111156",
+    "next_id": "3099267392146519194F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2197,6 +2314,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3099267392146519194F",
+    "prev_id": "3099267392146519194",
+    "next_id": "5925285081832111156",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "Skaal",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM026.mp3",
+    "text": "Sé que estos hombres lobo te dejaron infectada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hasdisease",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2205,7 +2380,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5925285081832111156",
-    "prev_id": "3099267392146519194",
+    "prev_id": "3099267392146519194F",
     "next_id": "1299214529132521205",
     "data": {
       "dialogue_type": "Voice",
@@ -3393,7 +3568,7 @@
     "flags": "",
     "id": "247832014834818667",
     "prev_id": "2417135211879417123",
-    "next_id": "253320298499223706",
+    "next_id": "247832014834818667F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3420,6 +3595,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247832014834818667F",
+    "prev_id": "247832014834818667",
+    "next_id": "253320298499223706",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\bHlo_NM041.mp3",
+    "text": "Vas a probar tu fuerza como guerrera de los skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3428,7 +3661,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "253320298499223706",
-    "prev_id": "247832014834818667",
+    "prev_id": "247832014834818667F",
     "next_id": "5189437221986955",
     "data": {
       "dialogue_type": "Voice",

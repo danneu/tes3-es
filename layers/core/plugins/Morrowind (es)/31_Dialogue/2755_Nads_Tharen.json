@@ -476,7 +476,7 @@
     "flags": "",
     "id": "321931813509429274",
     "prev_id": "2546723342882214978",
-    "next_id": "3196716354340931582",
+    "next_id": "321931813509429274F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -503,6 +503,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "321931813509429274F",
+    "prev_id": "321931813509429274",
+    "next_id": "3196716354340931582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arvama rathri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces lista, %PCRace. Demasiado lista como para volver a preguntarme por eso. Que su muerte te sirva de lección.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_BrotherThief",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -511,7 +569,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3196716354340931582",
-    "prev_id": "321931813509429274",
+    "prev_id": "321931813509429274F",
     "next_id": "3196850732776221912",
     "data": {
       "dialogue_type": "Topic",

@@ -188,7 +188,7 @@
     "flags": "",
     "id": "28942313272930128725",
     "prev_id": "28985154651945529293",
-    "next_id": "15931235302325116010",
+    "next_id": "28942313272930128725F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -215,6 +215,64 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28942313272930128725F",
+    "prev_id": "28942313272930128725",
+    "next_id": "15931235302325116010",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "apelles matius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tal vez te hayan atacado. Eso son malos asuntos. No sé quién te quiere muerta, ni quiero saberlo. Aquí en Vvardenfell casi nunca se ha oído de actividad de la Hermandad Oscura, pero sé que en tierra firme tienen un contingente grande.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "DBAttack",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -223,8 +281,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15931235302325116010",
-    "prev_id": "28942313272930128725",
-    "next_id": "2609729964102608276",
+    "prev_id": "28942313272930128725F",
+    "next_id": "15931235302325116010F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -262,6 +320,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15931235302325116010F",
+    "prev_id": "15931235302325116010",
+    "next_id": "2609729964102608276",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "apelles matius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tal vez te hayan atacado. Eso son malos asuntos. No sé quién te quiere muerta, ni quiero saberlo. Aquí en Vvardenfell casi nunca se ha oído de actividad de la Hermandad Oscura, pero sé que en tierra firme tienen un contingente grande.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_DBAttack",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_DBAttack",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -270,7 +397,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2609729964102608276",
-    "prev_id": "15931235302325116010",
+    "prev_id": "15931235302325116010F",
     "next_id": "8796260511779828169",
     "data": {
       "dialogue_type": "Topic",
@@ -841,7 +968,7 @@
     "flags": "",
     "id": "15652291211186830394",
     "prev_id": "2694149092853523799",
-    "next_id": "2743616969271297825",
+    "next_id": "15652291211186830394F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -868,6 +995,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15652291211186830394F",
+    "prev_id": "15652291211186830394",
+    "next_id": "2743616969271297825",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé nada de quién pudo mandarte a esa gente. Si buscas ayuda, prueba con Tienius Delitian en el Palacio Real. Si eres más bien de las religiosas, prueba con Fedris Hler en el Templo. Cualquiera de los dos podría ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_DBHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -876,7 +1061,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2743616969271297825",
-    "prev_id": "15652291211186830394",
+    "prev_id": "15652291211186830394F",
     "next_id": "2743616969271297825F",
     "data": {
       "dialogue_type": "Topic",

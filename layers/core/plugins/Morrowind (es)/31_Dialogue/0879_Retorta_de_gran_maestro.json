@@ -82,6 +82,53 @@
     "flags": "",
     "id": "1857689260431831",
     "prev_id": "1043787231339532219",
+    "next_id": "1857689260431831F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, hasta yo veo que esta retorta es buena. Nuestro cliente quedará bastante satisfecho. Y aquí tienes algo de oro para dejarte satisfecho a ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_GrandmasterRetort 100\r\nPlayer->RemoveItem Apparatus_G_Retort_01 1\r\nPlayer->AddItem \"gold_001\" 200\r\nModPCFacRep 5 \"Thieves Guild\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1857689260431831F",
+    "prev_id": "1857689260431831",
     "next_id": "801518214237073056",
     "data": {
       "dialogue_type": "Topic",
@@ -109,6 +156,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TG_GrandmasterRetort 100\r\nPlayer->RemoveItem Apparatus_G_Retort_01 1\r\nPlayer->AddItem \"gold_001\" 200\r\nModPCFacRep 5 \"Thieves Guild\"\r\nModDisposition 10"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "801518214237073056",
-    "prev_id": "1857689260431831",
+    "prev_id": "1857689260431831F",
     "next_id": "2696042752400413985",
     "data": {
       "dialogue_type": "Topic",

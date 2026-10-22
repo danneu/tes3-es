@@ -336,7 +336,7 @@
     "flags": "",
     "id": "2403323401419630561",
     "prev_id": "2819428756258831443F",
-    "next_id": "",
+    "next_id": "2403323401419630561F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -352,7 +352,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Conozco un buen lugar. Se pesca de maravilla. Mi amigo(a) Mehra Milo dice que es su sitio de pesca favorito. ¿Listo para ir?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí\" 1 \"Aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2403323401419630561F",
+    "prev_id": "2403323401419630561",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Blatta Hateria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conozco un buen lugar. Se pesca de maravilla. Mi amiga(a) Mehra Milo dice que es su sitio de pesca favorito. ¿Lista para ir?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Sí\" 1 \"Aún no.\" 2"
   }
 ]

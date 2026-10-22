@@ -220,7 +220,7 @@
     "flags": "",
     "id": "22382137861203922950",
     "prev_id": "263351794215120912",
-    "next_id": "3024723747100571902",
+    "next_id": "22382137861203922950F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -269,6 +269,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_Shashev\" 100\r\nPlayer->RemoveItem \"key_shashev\" 1\r\nAddItem \"key_shashev\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22382137861203922950F",
+    "prev_id": "22382137861203922950",
+    "next_id": "3024723747100571902",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya mataste a Shashev, Oscura? Bien hecho, de veras. Y qué bueno que también me trajeras la llave. Si aún buscas algo que hacer, necesito unas cenizas de vampiro para un hechizo que estoy investigando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "shashev",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "key_shashev",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_Shashev\" 100\r\nPlayer->RemoveItem \"key_shashev\" 1\r\nAddItem \"key_shashev\" 1"
@@ -277,8 +357,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3024723747100571902",
-    "prev_id": "22382137861203922950",
-    "next_id": "1104444413038726341",
+    "prev_id": "22382137861203922950F",
+    "next_id": "3024723747100571902F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -327,6 +407,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3024723747100571902F",
+    "prev_id": "3024723747100571902",
+    "next_id": "1104444413038726341",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya mataste a Shashev, Oscura? Bien hecho, de veras. Pero necesito su llave. Consíguemela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "shashev",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "key_shashev",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -335,7 +495,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1104444413038726341",
-    "prev_id": "3024723747100571902",
+    "prev_id": "3024723747100571902F",
     "next_id": "1104444413038726341F",
     "data": {
       "dialogue_type": "Topic",

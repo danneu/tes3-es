@@ -237,7 +237,7 @@
     "flags": "",
     "id": "536523139115938165",
     "prev_id": "253158668146226794",
-    "next_id": "",
+    "next_id": "536523139115938165F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -253,7 +253,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Ah, un tradicionalista. Los khajiitas están hechos por naturaleza para la esclavitud. Cuesta lo mismo que los demás: 1000 draques.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Compro al esclavo.\" 1 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "536523139115938165F",
+    "prev_id": "536523139115938165",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, una tradicionalista. Los khajiitas están hechos por naturaleza para la esclavitud. Cuesta lo mismo que los demás: 1000 draques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Compro al esclavo.\" 1 \"No me interesa.\" 2"
   }
 ]

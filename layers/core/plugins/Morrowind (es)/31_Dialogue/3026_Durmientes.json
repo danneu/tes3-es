@@ -46,7 +46,7 @@
     "flags": "",
     "id": "1800316828321866805",
     "prev_id": "2564767992577024776",
-    "next_id": "2043527440320024575",
+    "next_id": "1800316828321866805F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 53"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1800316828321866805F",
+    "prev_id": "1800316828321866805",
+    "next_id": "2043527440320024575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen los rumores que en las ciudades, cultistas dementes llamados \"durmientes\" atacan a la gente, diciendo que Dagoth Ur ha despertado y que expulsará a los forasteros de Morrowind. Y que estos durmientes te hayan atacado puede ser una mera coincidencia. Pero no lo creo. Creo que la hora profetizada del Nerevarine ha llegado. No creo que seas la Nerevarine. Pero creo que puedes desempeñar un papel en su llegada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_SleepersAwake",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"A2_1_MeetSulMatuul\" 53"
@@ -92,8 +161,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2043527440320024575",
-    "prev_id": "1800316828321866805",
-    "next_id": "",
+    "prev_id": "1800316828321866805F",
+    "next_id": "2043527440320024575F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -119,6 +188,64 @@
         "value": {
           "type": "Integer",
           "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 53"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2043527440320024575F",
+    "prev_id": "2043527440320024575",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se rumorea que en las ciudades hay cultistas dementes llamados \"durmientes\" que atacan a la gente diciendo que Dagoth Ur ha despertado y que expulsará a los forasteros de Morrowind. Quizás es solo una coincidencia. Pero creo que es una señal del Nerevarine. No necesariamente una señal de que TÚ eres la Nerevarine. Quizás ha llegado la hora del Nerevarine. Y tú has llegado al mismo tiempo. No se trata de pasar una prueba. Pero puede significar que tengas un papel que desempeñar en la llegada del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -162,6 +162,64 @@
     "flags": "",
     "id": "1049218872541013736",
     "prev_id": "23281297942238528473",
+    "next_id": "1049218872541013736F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Antes parecía un sueño. Ahora parece real. Has pasado la tercera prueba. Ahora debes pasar la cuarta prueba y la quinta prueba... se parecen mucho. Cada tribu ashlander, cada Gran Casa de Vvardenfell debe elegirte como jefe de guerra para unir a los dunmer contra la terrible amenaza de Dagoth Ur. Cada tribu debe nombrarte \"Nerevarine\". Cada Gran Casa debe nombrarte \"adalid\". Has venido en busca de guía, y te la daré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1049218872541013736F",
+    "prev_id": "1049218872541013736",
     "next_id": "2894719009305212961",
     "data": {
       "dialogue_type": "Topic",
@@ -200,6 +258,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50;"
@@ -208,7 +277,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2894719009305212961",
-    "prev_id": "1049218872541013736",
+    "prev_id": "1049218872541013736F",
     "next_id": "11559134612724610679",
     "data": {
       "dialogue_type": "Topic",

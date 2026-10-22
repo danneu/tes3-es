@@ -190,7 +190,7 @@
     "flags": "",
     "id": "15521218342647910935",
     "prev_id": "1623726940313656748",
-    "next_id": "26176474093396680",
+    "next_id": "15521218342647910935F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -217,6 +217,64 @@
           "type": "Integer",
           "data": 25
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15521218342647910935F",
+    "prev_id": "15521218342647910935",
+    "next_id": "26176474093396680",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "atronach_frost_ttmk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ah! Primero tienes que superar el acertijo del daedra de fuego. Vete de este lugar, indigna.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TT_MountKand",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -225,7 +283,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26176474093396680",
-    "prev_id": "15521218342647910935",
+    "prev_id": "15521218342647910935F",
     "next_id": "1917828747684414781",
     "data": {
       "dialogue_type": "Topic",

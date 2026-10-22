@@ -10,7 +10,7 @@
     "flags": "",
     "id": "1561228822634628305",
     "prev_id": "",
-    "next_id": "",
+    "next_id": "1561228822634628305F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -33,6 +33,64 @@
         "function": "JournalType",
         "comparison": "GreaterEqual",
         "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1561228822634628305F",
+    "prev_id": "1561228822634628305",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para que cumplas la profecía y unas a las cuatro tribus, cada una de las cuatro tribus de Vvardenfell tiene que nombrarte Nerevarine. Cuando le cuentes tu historia al ashkhan de cada tribu y le muestres tus pruebas, debería reconocerte como Nerevarine en nombre de su tribu. Pero puede que no sea tan sencillo. Un ashkhan puede aprovechar para sacarte un favor o un servicio. O puede que los Erabenimsun no estén tan dispuestos a aceptar a una @forastera# como Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B1_UnifyUrshilaku",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

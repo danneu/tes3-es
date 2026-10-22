@@ -261,7 +261,7 @@
     "flags": "",
     "id": "2112269131757221074",
     "prev_id": "300681198467613390",
-    "next_id": "2615847683142510678",
+    "next_id": "2112269131757221074F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -288,6 +288,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50\r\nJournal HR_CalderaDisrupt 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2112269131757221074F",
+    "prev_id": "2112269131757221074",
+    "next_id": "2615847683142510678",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dahleena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, %Name es libre! Eres una buena amiga de %Name. Dahleena se irá cuando las lunas sean propicias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50\r\nJournal HR_CalderaDisrupt 50"
@@ -296,8 +354,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2615847683142510678",
-    "prev_id": "2112269131757221074",
-    "next_id": "57342934926223481",
+    "prev_id": "2112269131757221074F",
+    "next_id": "2615847683142510678F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -324,6 +382,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2615847683142510678F",
+    "prev_id": "2615847683142510678",
+    "next_id": "57342934926223481",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, %Name es libre! Eres una buena amiga de %Name.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Set slaveStatus to 3\r\nSet FreedSlavesCounter to FreedSlavesCounter + 1\r\nModDisposition 50"
@@ -332,7 +448,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "57342934926223481",
-    "prev_id": "2615847683142510678",
+    "prev_id": "2615847683142510678F",
     "next_id": "303214343264320459",
     "data": {
       "dialogue_type": "Topic",

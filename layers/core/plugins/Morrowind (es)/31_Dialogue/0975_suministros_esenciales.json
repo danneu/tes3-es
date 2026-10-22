@@ -46,7 +46,7 @@
     "flags": "",
     "id": "26545254192088211895",
     "prev_id": "2574426244513322545",
-    "next_id": "2668431443105585643",
+    "next_id": "26545254192088211895F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -62,14 +62,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Eres %PCName? Caius dijo que pasarías por aquí. He escogido de mis mejores existencias de pergaminos. No conozco tus preferencias ni tu situación, pero las bendiciones y las barreras siempre vienen bien. Pureza del cuerpo te deja de maravilla para una pelea. Y, claro, intervención divina te lleva sano y salvo a un santuario del Culto Imperial cuando todo lo demás falla. Toma. Ya están pagados. No sé de cuánto dispones, pero quizá también quieras revisar mi surtido y buscar pergaminos que se ajusten a tu estilo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem sc_divineintervention 1\r\nplayer->additem sc_secondbarrier 1\r\nplayer->additem sc_warriorsblessing 1\r\nplayer->additem sc_purityofbody 2\r\njournal A2_1_Supplies2 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26545254192088211895F",
+    "prev_id": "26545254192088211895",
+    "next_id": "2668431443105585643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crulius pontanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eres %PCName? Caius dijo que pasarías por aquí. He escogido de mis mejores existencias de pergaminos. No conozco tus preferencias ni tu situación, pero las bendiciones y las barreras siempre vienen bien. Pureza del cuerpo te deja de maravilla para una pelea. Y, claro, intervención divina te lleva sana y salva a un santuario del Culto Imperial cuando todo lo demás falla. Toma. Ya están pagados. No sé de cuánto dispones, pero quizá también quieras revisar mi surtido y buscar pergaminos que se ajusten a tu estilo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "player->additem sc_divineintervention 1\r\nplayer->additem sc_secondbarrier 1\r\nplayer->additem sc_warriorsblessing 1\r\nplayer->additem sc_purityofbody 2\r\njournal A2_1_Supplies2 5"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2668431443105585643",
-    "prev_id": "26545254192088211895",
+    "prev_id": "26545254192088211895F",
     "next_id": "25281185372478627323",
     "data": {
       "dialogue_type": "Topic",
@@ -106,7 +154,7 @@
     "flags": "",
     "id": "25281185372478627323",
     "prev_id": "2668431443105585643",
-    "next_id": "1714292802532715578",
+    "next_id": "25281185372478627323F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -122,15 +170,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí. Caius dijo que un amigo suyo se internaba en tierras remotas y que tendría necesidad de algunas pociones. Te di curaciones y fortalecimientos. No te cobro nada. Pero, si aceptas mi consejo y puedes pagarlo, haz acopio de curaciones. No hay altares de cura del Culto Imperial al norte de Ald'ruhn; el de Gnisis queda muy al oeste. Y últimamente nos llegan muchas noticias de criaturas enfermas y criaturas infestadas en las tierras salvajes del norte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem p_cure_common_s 2\r\nplayer->additem p_cure_blight_s 2\r\nplayer->additem p_fortify_health_c 1\r\nplayer->additem p_fortify_strength_c 1\r\nplayer->additem p_fortify_speed_c 1\r\njournal A2_1_Supplies 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25281185372478627323F",
+    "prev_id": "25281185372478627323",
+    "next_id": "1714292802532715578",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "somutis vunnis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Caius dijo que una amiga suyo se internaba en tierras remotas y que tendría necesidad de algunas pociones. Te di curaciones y fortalecimientos. No te cobro nada. Pero, si aceptas mi consejo y puedes pagarlo, haz acopio de curaciones. No hay altares de cura del Culto Imperial al norte de Ald'ruhn; el de Gnisis queda muy al oeste. Y últimamente nos llegan muchas noticias de criaturas enfermas y criaturas infestadas en las tierras salvajes del norte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "player->additem p_cure_common_s 2\r\nplayer->additem p_cure_blight_s 2\r\nplayer->additem p_fortify_health_c 1\r\nplayer->additem p_fortify_strength_c 1\r\nplayer->additem p_fortify_speed_c 1\r\njournal A2_1_Supplies 5"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1714292802532715578",
-    "prev_id": "25281185372478627323",
-    "next_id": "",
+    "prev_id": "25281185372478627323F",
+    "next_id": "1714292802532715578F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -156,6 +252,64 @@
         "value": {
           "type": "Integer",
           "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1714292802532715578F",
+    "prev_id": "1714292802532715578",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Antes de que vayas al campamento Urshilaku, visita a Somutis Vunnis y Crulius Pontanian en el Fuerte Moonmoth. Les he pedido que aparten algunas pociones y pergaminos para ti. Cortesía del emperador. En particular, querrás las pociones curativas; he oído que la plaga es muy mala en el norte. Y usa el pergamino de intervención divina si te encuentras en apuros. Te llevará sana y salva a un santuario del Culto Imperial, donde puedes sanarte, reequiparte y volver a intentarlo.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

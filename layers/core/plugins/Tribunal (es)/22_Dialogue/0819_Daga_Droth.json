@@ -306,7 +306,7 @@
     "flags": "",
     "id": "19064208683128428166",
     "prev_id": "1068714269254519366",
-    "next_id": "15002197181889910745",
+    "next_id": "19064208683128428166F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -344,6 +344,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Aquí tienes la daga.\" 3 \"Voy a quedarme con la daga.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19064208683128428166F",
+    "prev_id": "19064208683128428166",
+    "next_id": "15002197181889910745",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Geon Auline",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy graciosa. Ya veo que la traes ahí. Basta de juegos. Dámela de una vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "silver dagger_droth_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Aquí tienes la daga.\" 3 \"Voy a quedarme con la daga.\" 4"
@@ -352,7 +421,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15002197181889910745",
-    "prev_id": "19064208683128428166",
+    "prev_id": "19064208683128428166F",
     "next_id": "28099201681594221562",
     "data": {
       "dialogue_type": "Topic",

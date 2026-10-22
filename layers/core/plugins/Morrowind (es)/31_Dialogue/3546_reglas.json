@@ -106,7 +106,7 @@
     "flags": "",
     "id": "25215141482939015689",
     "prev_id": "26164482857116358",
-    "next_id": "31394300072970130495",
+    "next_id": "25215141482939015689F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -122,14 +122,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Roba a los tuyos, golpea a los tuyos sin que te provoquen o asesina a los tuyos, y te expulsaremos de entre nosotros y te llamaremos nuestro enemigo. No faltes a tu palabra de honor. Conoce tu lugar, sirve a tus superiores y cumple con tu deber para con tu Casa. Respeta las enseñanzas del Tribunal. Defiende tu Casa, a tu gente y tu honor.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal rules_redoran 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25215141482939015689F",
+    "prev_id": "25215141482939015689",
+    "next_id": "31394300072970130495",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Roba a los tuyos, golpea a los tuyos sin que te provoquen o asesina a los tuyos, y te expulsaremos de entre nosotros y te llamaremos @nuestra enemiga#. No faltes a tu palabra de honor. Conoce tu lugar, sirve a tus superiores y cumple con tu deber para con tu Casa. Respeta las enseñanzas del Tribunal. Defiende tu Casa, a tu gente y tu honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal rules_redoran 1"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "31394300072970130495",
-    "prev_id": "25215141482939015689",
+    "prev_id": "25215141482939015689F",
     "next_id": "18325247802902726113",
     "data": {
       "dialogue_type": "Topic",

@@ -6524,6 +6524,53 @@
     "flags": "",
     "id": "30907258721517129430",
     "prev_id": "100798467289832498",
+    "next_id": "30907258721517129430F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
+    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30907258721517129430F",
+    "prev_id": "30907258721517129430",
     "next_id": "17104183981158223885",
     "data": {
       "dialogue_type": "Voice",
@@ -6551,6 +6598,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6559,7 +6617,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17104183981158223885",
-    "prev_id": "30907258721517129430",
+    "prev_id": "30907258721517129430F",
     "next_id": "955985072540822131",
     "data": {
       "dialogue_type": "Voice",
@@ -9880,6 +9938,53 @@
     "flags": "",
     "id": "158651733684427741",
     "prev_id": "3252857672579931512",
+    "next_id": "158651733684427741F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
+    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158651733684427741F",
+    "prev_id": "158651733684427741",
     "next_id": "689422420495818624",
     "data": {
       "dialogue_type": "Voice",
@@ -9907,6 +10012,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -9915,7 +10031,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "689422420495818624",
-    "prev_id": "158651733684427741",
+    "prev_id": "158651733684427741F",
     "next_id": "26588250312039317366",
     "data": {
       "dialogue_type": "Voice",
@@ -13273,6 +13389,53 @@
     "flags": "",
     "id": "2423028706293551198",
     "prev_id": "2271626383118026324",
+    "next_id": "2423028706293551198F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
+    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2423028706293551198F",
+    "prev_id": "2423028706293551198",
     "next_id": "19871269441408312365",
     "data": {
       "dialogue_type": "Voice",
@@ -13300,6 +13463,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13308,7 +13482,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19871269441408312365",
-    "prev_id": "2423028706293551198",
+    "prev_id": "2423028706293551198F",
     "next_id": "293723730675022610",
     "data": {
       "dialogue_type": "Voice",
@@ -16688,6 +16862,53 @@
     "flags": "",
     "id": "2983721001840914737",
     "prev_id": "300614452208726724",
+    "next_id": "2983721001840914737F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
+    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2983721001840914737F",
+    "prev_id": "2983721001840914737",
     "next_id": "2188929314447113831",
     "data": {
       "dialogue_type": "Voice",
@@ -16715,6 +16936,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -16723,7 +16955,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2188929314447113831",
-    "prev_id": "2983721001840914737",
+    "prev_id": "2983721001840914737F",
     "next_id": "2764724374196614928",
     "data": {
       "dialogue_type": "Voice",
@@ -20439,6 +20671,53 @@
     "flags": "",
     "id": "17153293633250432682",
     "prev_id": "2107331031317033654",
+    "next_id": "17153293633250432682F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bIdl_IF003.mp3",
+    "text": "Mi madre me advirtió sobre patanes como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17153293633250432682F",
+    "prev_id": "17153293633250432682",
     "next_id": "170487627240738312",
     "data": {
       "dialogue_type": "Voice",
@@ -20466,6 +20745,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -20474,7 +20764,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "170487627240738312",
-    "prev_id": "17153293633250432682",
+    "prev_id": "17153293633250432682F",
     "next_id": "26828244861577925188",
     "data": {
       "dialogue_type": "Voice",
@@ -20655,6 +20945,53 @@
     "flags": "",
     "id": "299701925425058534",
     "prev_id": "26722309783243320937",
+    "next_id": "299701925425058534F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\bIdl_IF009.mp3",
+    "text": "¿Quién ES ese tipo? Mejor me hago la ocupada...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "299701925425058534F",
+    "prev_id": "299701925425058534",
     "next_id": "596113932061722045",
     "data": {
       "dialogue_type": "Voice",
@@ -20682,6 +21019,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -20690,7 +21038,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "596113932061722045",
-    "prev_id": "299701925425058534",
+    "prev_id": "299701925425058534F",
     "next_id": "20176181932863520744",
     "data": {
       "dialogue_type": "Voice",

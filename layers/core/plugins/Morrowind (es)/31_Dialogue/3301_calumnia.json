@@ -46,6 +46,42 @@
     "flags": "",
     "id": "343022925183914544",
     "prev_id": "1398821163861526653",
+    "next_id": "343022925183914544F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 75,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "meril hlaano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, está bien. Yo, Meril Hlaano, retiro lo que dije contra la Casa Redoran. Ya está. Lo dije. ¿Contento?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HR_HlaanoSlanders 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "343022925183914544F",
+    "prev_id": "343022925183914544",
     "next_id": "24947188951810428436",
     "data": {
       "dialogue_type": "Topic",
@@ -62,14 +98,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Está bien, está bien. Yo, Meril Hlaano, retiro lo que dije contra la Casa Redoran. Ya está. Lo dije. ¿Contento?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal HR_HlaanoSlanders 50"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24947188951810428436",
-    "prev_id": "343022925183914544",
+    "prev_id": "343022925183914544F",
     "next_id": "994280566571240",
     "data": {
       "dialogue_type": "Topic",
@@ -784,7 +832,7 @@
     "flags": "",
     "id": "878817419318133681",
     "prev_id": "5955146221090326843",
-    "next_id": "181646371379631072",
+    "next_id": "878817419318133681F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -822,6 +870,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IL_FalseOrdinator 100\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "878817419318133681F",
+    "prev_id": "878817419318133681",
+    "next_id": "181646371379631072",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Frald the White",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya mataste a Suryn Athones? ¿Cómo acabaste metida con él? No, olvídalo, está claro que no importa. Suryn quedó callado y punto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "suryn athones",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "IL_FalseOrdinator",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IL_FalseOrdinator 100\r\nModPCFacRep 5 \"Imperial Legion\"\r\nModDisposition 10"
@@ -830,7 +947,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "181646371379631072",
-    "prev_id": "878817419318133681",
+    "prev_id": "878817419318133681F",
     "next_id": "31271189752450227846",
     "data": {
       "dialogue_type": "Topic",

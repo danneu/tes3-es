@@ -275,7 +275,7 @@
     "flags": "",
     "id": "1673412749170796935",
     "prev_id": "1723324795122144126",
-    "next_id": "9108954969393860",
+    "next_id": "1673412749170796935F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -324,6 +324,86 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampChild\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1673412749170796935F",
+    "prev_id": "1673412749170796935",
+    "next_id": "9108954969393860",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dhaunayne aundae",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres tan inútil como patética. Fuera de mi vista.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampChild\" 40"
@@ -332,7 +412,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9108954969393860",
-    "prev_id": "1673412749170796935",
+    "prev_id": "1673412749170796935F",
     "next_id": "2539043763107130609",
     "data": {
       "dialogue_type": "Topic",

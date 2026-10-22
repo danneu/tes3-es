@@ -850,7 +850,7 @@
     "flags": "",
     "id": "32291210212957013562",
     "prev_id": "2368296857317996F",
-    "next_id": "225970523271222257",
+    "next_id": "32291210212957013562F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -877,6 +877,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_Blade 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32291210212957013562F",
+    "prev_id": "32291210212957013562",
+    "next_id": "225970523271222257",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Volver a forjar el Sable de Nerevar? He oído rumores de que la Nerevarine ha vuelto... ¿podrías ser tú? Quién sabe... Si lo que dice Almalexia es cierto, y todas las piezas de la espada están aquí en Mournhold, tengo un par de sugerencias para ti. Karrod, el campeón de Helseth, lleva una espada de antiguo diseño dwemer. Quizá él pueda contarte más. Te respeta, %PCName, y eso es rarísimo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TR_Blade 30"
@@ -885,8 +943,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "225970523271222257",
-    "prev_id": "32291210212957013562",
-    "next_id": "11238169031711913603",
+    "prev_id": "32291210212957013562F",
+    "next_id": "225970523271222257F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -913,6 +971,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "225970523271222257F",
+    "prev_id": "225970523271222257",
+    "next_id": "11238169031711913603",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Volver a forjar el Sable de Nerevar? He oído rumores de que la Nerevarine ha vuelto... ¿podrías ser tú? Quién sabe... Si lo que dice Almalexia es cierto, y todas las piezas de la espada están aquí en Mournhold, tengo un par de sugerencias para ti. Karrod, el campeón de Helseth, lleva una espada de antiguo diseño dwemer. Quizá él pueda contarte más, aunque sacarle información a Karrod no será fácil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -921,7 +1037,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11238169031711913603",
-    "prev_id": "225970523271222257",
+    "prev_id": "225970523271222257F",
     "next_id": "1667129461973216303",
     "data": {
       "dialogue_type": "Topic",

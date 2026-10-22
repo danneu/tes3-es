@@ -490,7 +490,7 @@
     "flags": "",
     "id": "14378316512003515970",
     "prev_id": "14682489440924976",
-    "next_id": "19248100042098815377",
+    "next_id": "14378316512003515970F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -517,6 +517,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ladia Flarugrius"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14378316512003515970F",
+    "prev_id": "14378316512003515970",
+    "next_id": "19248100042098815377",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ladia flarugrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nueva por aquí, ¿eh? Soy Ladia Flarugrius. ¿Buscas a alguien en particular? ¿O algún lugar específico? ¿O andas buscando servicios?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Ladia Flarugrius"
@@ -525,7 +583,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19248100042098815377",
-    "prev_id": "14378316512003515970",
+    "prev_id": "14378316512003515970F",
     "next_id": "2394055021218723078",
     "data": {
       "dialogue_type": "Greeting",
@@ -3054,7 +3112,7 @@
     "flags": "",
     "id": "134037521076824044",
     "prev_id": "2530227721720520",
-    "next_id": "218541500069228263",
+    "next_id": "134037521076824044F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3092,6 +3150,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Reputation >=20; PCCrime >=100; \r\nModDisposition -30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134037521076824044F",
+    "prev_id": "134037521076824044",
+    "next_id": "218541500069228263",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres una criminal conocida, %PCName. No quiero tener nada que ver contigo hasta que limpies tu nombre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Reputation >=20; PCCrime >=100; \r\nModDisposition -30"
@@ -3100,8 +3227,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "218541500069228263",
-    "prev_id": "134037521076824044",
-    "next_id": "226127509625010191",
+    "prev_id": "134037521076824044F",
+    "next_id": "218541500069228263F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3139,6 +3266,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Reputation >=10; PCCrime >=100;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "218541500069228263F",
+    "prev_id": "218541500069228263",
+    "next_id": "226127509625010191",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé quién eres. Eres %PCName. No eres más que una ladrona de poca monta. No puedo permitirme andar con criminales comunes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Reputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Reputation >=10; PCCrime >=100;"
@@ -3147,7 +3343,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "226127509625010191",
-    "prev_id": "218541500069228263",
+    "prev_id": "218541500069228263F",
     "next_id": "226127509625010191F",
     "data": {
       "dialogue_type": "Greeting",
@@ -3614,7 +3810,7 @@
     "flags": "",
     "id": "23494278341976926273",
     "prev_id": "232531110613222368",
-    "next_id": "10767237971994314567",
+    "next_id": "23494278341976926273F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 70,
@@ -3641,6 +3837,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23494278341976926273F",
+    "prev_id": "23494278341976926273",
+    "next_id": "10767237971994314567",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "D-d--d-disculpa, sera. Pero... bueno... eres la Nerevarine, y un gran héroe, y no sé muy bien cómo hablar con gente importante como tú. Solo puedo decir... gracias, sera. Por todo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3649,8 +3903,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10767237971994314567",
-    "prev_id": "23494278341976926273",
-    "next_id": "557423176130193685",
+    "prev_id": "23494278341976926273F",
+    "next_id": "10767237971994314567F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3677,6 +3931,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10767237971994314567F",
+    "prev_id": "10767237971994314567",
+    "next_id": "557423176130193685",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "D-d--d-disculpa, sera. Pero... bueno... eres la Nerevarine, y un gran héroe, y no sé muy bien cómo hablar con gente importante como tú. Solo puedo decir... gracias, sera. Por todo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -3685,7 +3997,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "557423176130193685",
-    "prev_id": "10767237971994314567",
+    "prev_id": "10767237971994314567F",
     "next_id": "13932126342724618148",
     "data": {
       "dialogue_type": "Greeting",
@@ -4090,6 +4402,53 @@
     "flags": "",
     "id": "15394260820452947",
     "prev_id": "13480237132727724150F",
+    "next_id": "15394260820452947F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gloria al héroe victorioso! ¡Gloria a ti, Nerevarine! Todos estamos orgullosos de ti, sera. Y muchas gracias por todo lo que has hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15394260820452947F",
+    "prev_id": "15394260820452947",
     "next_id": "21517154101711411297",
     "data": {
       "dialogue_type": "Greeting",
@@ -4117,6 +4476,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4125,7 +4495,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21517154101711411297",
-    "prev_id": "15394260820452947",
+    "prev_id": "15394260820452947F",
+    "next_id": "21517154101711411297F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Gloria al héroe victorioso! ¡Gloria a ti, Nerevarine! Todos estamos orgullosos de ti, sera. Y muchas gracias por todo lo que has hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21517154101711411297F",
+    "prev_id": "21517154101711411297",
     "next_id": "388430242013563",
     "data": {
       "dialogue_type": "Greeting",
@@ -4153,6 +4570,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -4161,7 +4589,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "388430242013563",
-    "prev_id": "21517154101711411297",
+    "prev_id": "21517154101711411297F",
     "next_id": "32702225181680823383",
     "data": {
       "dialogue_type": "Greeting",
@@ -4306,6 +4734,53 @@
     "flags": "",
     "id": "2634345891994527672",
     "prev_id": "8070195822217011416",
+    "next_id": "2634345891994527672F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué se siente ser famoso, Nerevarine? No quiero ser pesado. Sé que lo oyes todo el tiempo. Pero eres un héroe, sin duda, y si todos siguen dándote las gracias y armando tanto alboroto... en fin, ¿puedes culparlos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2634345891994527672F",
+    "prev_id": "2634345891994527672",
     "next_id": "2109332416296754006",
     "data": {
       "dialogue_type": "Greeting",
@@ -4333,6 +4808,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4341,7 +4827,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2109332416296754006",
-    "prev_id": "2634345891994527672",
+    "prev_id": "2634345891994527672F",
+    "next_id": "2109332416296754006F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué se siente ser famoso, Nerevarine? No quiero ser pesado. Sé que lo oyes todo el tiempo. Pero eres un héroe, sin duda, y si todos siguen dándote las gracias y armando tanto alboroto... en fin, ¿puedes culparlos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2109332416296754006F",
+    "prev_id": "2109332416296754006",
     "next_id": "14624315131174620048",
     "data": {
       "dialogue_type": "Greeting",
@@ -4369,6 +4902,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 50"
@@ -4377,7 +4921,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14624315131174620048",
-    "prev_id": "2109332416296754006",
+    "prev_id": "2109332416296754006F",
     "next_id": "22969240161898823491",
     "data": {
       "dialogue_type": "Greeting",
@@ -4450,7 +4994,7 @@
     "flags": "",
     "id": "212532970313742206",
     "prev_id": "22969240161898823491",
-    "next_id": "2785114411760818474",
+    "next_id": "212532970313742206F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 70,
@@ -4477,6 +5021,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; Journal \"B8_MeetVivec\" >= 50; disp 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212532970313742206F",
+    "prev_id": "212532970313742206",
+    "next_id": "2785114411760818474",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. El archicanónigo ha anunciado que Lord Vivec te eligió como campeona del Templo en la guerra contra Dagoth Ur y la Sexta Casa. Me alegro mucho, y rezaré por ti y por el éxito de tu misión. Bien. ¿Puedo ayudarte? ¿Buscas a alguien en particular? ¿Necesitas servicios? ¿Hay algún lugar específico que quieras visitar? ¿Querías saber de mi oficio? ¿Necesitas un pequeño consejo o los últimos rumores? ¿O un pequeño secreto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Temple; Journal \"B8_MeetVivec\" >= 50; disp 70"
@@ -4485,8 +5087,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2785114411760818474",
-    "prev_id": "212532970313742206",
-    "next_id": "127113284326964455",
+    "prev_id": "212532970313742206F",
+    "next_id": "2785114411760818474F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -4524,6 +5126,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; Journal \"B8_MeetVivec\" >= 50; disp 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2785114411760818474F",
+    "prev_id": "2785114411760818474",
+    "next_id": "127113284326964455",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. El archicanónigo ha anunciado que Lord Vivec te eligió como campeona del Templo en la guerra contra Dagoth Ur y la Sexta Casa. Todo esto es muy confuso. Pero tenemos fe en Lord Vivec y rezaremos por tu misión. ¿Puedo ayudarte? ¿Buscas a alguien en particular? ¿Necesitas servicios? ¿Hay algún lugar específico que quieras visitar? ¿Querías saber de mi oficio?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Temple; Journal \"B8_MeetVivec\" >= 50; disp 30"
@@ -4532,8 +5203,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "127113284326964455",
-    "prev_id": "2785114411760818474",
-    "next_id": "167282189112654531",
+    "prev_id": "2785114411760818474F",
+    "next_id": "127113284326964455F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4571,6 +5242,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; Journal \"B8_MeetVivec\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "127113284326964455F",
+    "prev_id": "127113284326964455",
+    "next_id": "167282189112654531",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El archicanónigo ha anunciado que Lord Vivec te eligió como campeona del Templo en la guerra contra Dagoth Ur y la Sexta Casa. Eso no significa que me tengas que caer bien, ni que quiera hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Temple; Journal \"B8_MeetVivec\" >= 50"
@@ -4579,7 +5319,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "167282189112654531",
-    "prev_id": "127113284326964455",
+    "prev_id": "127113284326964455F",
+    "next_id": "167282189112654531F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur está muerto y el cielo está azul sobre la Montaña Roja. Nos equivocamos contigo, Nerevarine, y lo lamentamos. Mereces nuestra gratitud y el honor que corresponde a un héroe.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran; Samefaction = 0; Journal \"B5_SarethiHort\" >= 50; disp 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "167282189112654531F",
+    "prev_id": "167282189112654531",
     "next_id": "280252104726071839",
     "data": {
       "dialogue_type": "Greeting",
@@ -4607,6 +5394,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran; Samefaction = 0; Journal \"B5_SarethiHort\" >= 50; disp 70"
@@ -4615,7 +5413,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "280252104726071839",
-    "prev_id": "167282189112654531",
+    "prev_id": "167282189112654531F",
+    "next_id": "280252104726071839F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur está muerto y el cielo está azul sobre la Montaña Roja. Nos equivocamos contigo, Nerevarine, y lo lamentamos. Mereces nuestra gratitud y el honor que corresponde a un héroe.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran; Samefaction = 0; Journal \"B5_SarethiHort\" >= 50; disp 70\r\nmoddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "280252104726071839F",
+    "prev_id": "280252104726071839",
     "next_id": "1796599641304227632",
     "data": {
       "dialogue_type": "Greeting",
@@ -4643,6 +5488,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran; Samefaction = 0; Journal \"B5_SarethiHort\" >= 50; disp 70\r\nmoddisposition 10"
@@ -4651,8 +5507,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1796599641304227632",
-    "prev_id": "280252104726071839",
-    "next_id": "21533210391263926032",
+    "prev_id": "280252104726071839F",
+    "next_id": "1796599641304227632F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -4690,6 +5546,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran; Samefaction = 0; Journal \"B5_SarethiHort\" >= 50; disp 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1796599641304227632F",
+    "prev_id": "1796599641304227632",
+    "next_id": "21533210391263926032",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. He oído que Lord Vivec te ha declarado la Encarnada y Nerevarine de la profecía. Los cambios repentinos de doctrina alteran a algunos. Pero el verdadero enemigo es Dagoth Ur, y rezamos y damos gracias por la nueva esperanza que nos traes. Bien. ¿En qué puedo ayudarte? ¿Buscas a alguien en particular? ¿Necesitas servicios? ¿Hay algún lugar específico que quieras visitar? ¿Querías saber de mi oficio? ¿Necesitas un pequeño consejo o los últimos rumores? ¿O un pequeño secreto?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran; Samefaction = 0; Journal \"B5_SarethiHort\" >= 50; disp 70"
@@ -4698,7 +5623,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21533210391263926032",
-    "prev_id": "1796599641304227632",
+    "prev_id": "1796599641304227632F",
     "next_id": "2820010349324435903",
     "data": {
       "dialogue_type": "Greeting",
@@ -4840,6 +5765,64 @@
     "flags": "",
     "id": "78801145478955349",
     "prev_id": "1785112111453522684",
+    "next_id": "78801145478955349F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName. ¿El Nerevarine? Bah. Mentiras y superstición. ¿Por qué desafías las enseñanzas del Templo? Y, peor aún, ahora nos enteramos de que eres agente del emperador, y un forajido. Te lo advierto: que yo te hable no significa que los demás lo hagan. Otros echan mano de las armas al ver a un forajido y hereje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; Samefaction = 0; Journal \"A2_6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "78801145478955349F",
+    "prev_id": "78801145478955349",
     "next_id": "27760312092948620127",
     "data": {
       "dialogue_type": "Greeting",
@@ -4878,6 +5861,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Temple; Samefaction = 0; Journal \"A2_6_Incarnate\" >= 50"
@@ -4886,8 +5880,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27760312092948620127",
-    "prev_id": "78801145478955349",
-    "next_id": "220444499162916029",
+    "prev_id": "78801145478955349F",
+    "next_id": "27760312092948620127F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4925,6 +5919,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Temple; Samefaction = 1; Journal \"A2_6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27760312092948620127F",
+    "prev_id": "27760312092948620127",
+    "next_id": "220444499162916029",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName. Afirmas ser la Nerevarine. Desafías la doctrina del Templo. La Orden de los Vigías te llama agente del emperador y forajido. Eres del Templo, así que te debemos cortesía. Y un aviso. Pero otros quizá no sean tan corteses y elijan las armas en vez de la palabra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Temple; Samefaction = 1; Journal \"A2_6_Incarnate\" >= 50"
@@ -4933,7 +5996,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "220444499162916029",
-    "prev_id": "27760312092948620127",
+    "prev_id": "27760312092948620127F",
     "next_id": "220444499162916029F",
     "data": {
       "dialogue_type": "Greeting",
@@ -5050,7 +6113,7 @@
     "flags": "",
     "id": "22604184531985211752",
     "prev_id": "220444499162916029F",
-    "next_id": "8010271431137827579",
+    "next_id": "22604184531985211752F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5077,6 +6140,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22604184531985211752F",
+    "prev_id": "22604184531985211752",
+    "next_id": "8010271431137827579",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name ya es libre. %PCName es una buena amiga de %Name.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5085,7 +6206,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8010271431137827579",
-    "prev_id": "22604184531985211752",
+    "prev_id": "22604184531985211752F",
     "next_id": "6616188451705521079",
     "data": {
       "dialogue_type": "Greeting",
@@ -6142,6 +7263,53 @@
     "flags": "",
     "id": "21817615212011794",
     "prev_id": "2674613355565124465",
+    "next_id": "21817615212011794F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur está muerto y el cielo está azul sobre la Montaña Roja. Nos equivocamos contigo, Nerevarine, y lo lamentamos. Mereces nuestra gratitud y el honor que corresponde a un héroe.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";buoyant armigers; ghostfence; Journal B8_MeetVivec >= 50; disp 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21817615212011794F",
+    "prev_id": "21817615212011794",
     "next_id": "10852283441693910590",
     "data": {
       "dialogue_type": "Greeting",
@@ -6169,6 +7337,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";buoyant armigers; ghostfence; Journal B8_MeetVivec >= 50; disp 70"
@@ -6177,8 +7356,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10852283441693910590",
-    "prev_id": "21817615212011794",
-    "next_id": "170598881205997120",
+    "prev_id": "21817615212011794F",
+    "next_id": "10852283441693910590F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 70,
@@ -6216,6 +7395,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";buoyant armigers; ghostfence; Journal B8_MeetVivec >= 50; disp 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10852283441693910590F",
+    "prev_id": "10852283441693910590",
+    "next_id": "170598881205997120",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, %PCName. El archicanónigo anunció que Lord Vivec te eligió como campeona del Templo en la guerra contra Dagoth Ur y la Sexta Casa. Tenemos órdenes de darte mapas e información de inteligencia sobre las condiciones en el interior del Vallado Espiritual. Dime si buscas a alguien en particular, servicios o un lugar específico. ¿Quieres que te hable de mi oficio? ¿Un pequeño consejo? ¿O te interesan los últimos rumores? ¿O prefieres oír un pequeño secreto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";buoyant armigers; ghostfence; Journal B8_MeetVivec >= 50; disp 70"
@@ -6224,8 +7472,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "170598881205997120",
-    "prev_id": "10852283441693910590",
-    "next_id": "",
+    "prev_id": "10852283441693910590F",
+    "next_id": "170598881205997120F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -6262,6 +7510,75 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";buoyant armigers; ghostfence; Journal B8_MeetVivec >= 50; disp 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "170598881205997120F",
+    "prev_id": "170598881205997120",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, %PCName. El archicanónigo ha anunciado que Lord Vivec te eligió como campeona del Templo en la guerra contra Dagoth Ur y la Sexta Casa. Tenemos órdenes de darte mapas e información de inteligencia sobre las condiciones en el interior del Vallado Espiritual. Dime si buscas a alguien en particular, servicios o un lugar específico. Puedo ayudarte si estás aquí de peregrinaje. ¿Quieres que te hable de mi oficio?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

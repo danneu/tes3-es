@@ -10,7 +10,7 @@
     "flags": "",
     "id": "7182300462392120168",
     "prev_id": "67952379338665913",
-    "next_id": "13405161733617114",
+    "next_id": "7182300462392120168F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -58,6 +58,86 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A1_V_VivecInformants\" 50\r\nmoddisposition 10\r\nPCRaiseRank\r\nplayer->additem gold_001 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7182300462392120168F",
+    "prev_id": "7182300462392120168",
+    "next_id": "13405161733617114",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo tu informe y haré copias de las notas de Huleeya y \"El progreso de la verdad\". Dame tiempo para leer y digerir todo esto. Mientras tanto, te asciendo a oficial. Haces un buen trabajo. Y aquí tienes 200 draques. Sal y regálate un nuevo par de zapatos. Y haz trabajos para los gremios o uno que otro trabajo por cuenta propia, solo para mantener tu tapadera. O consigue algo de entrenamiento. Entonces, cuando estés en forma y descansada, vuelve, y tendré nuevas órdenes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_10_MehraMilo",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

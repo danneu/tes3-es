@@ -211,7 +211,7 @@
     "flags": "",
     "id": "11340284251448516640",
     "prev_id": "9821130301886527157F",
-    "next_id": "15897255482452217102",
+    "next_id": "11340284251448516640F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 80,
@@ -238,6 +238,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_DiseaseCarrier 50\r\nStartScript TeleportTanusea"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11340284251448516640F",
+    "prev_id": "11340284251448516640",
+    "next_id": "15897255482452217102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tanusea veloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que en el fondo eres decente, %PCRace. Iré al Corprusarium porque me lo has pedido con mucha amabilidad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_DiseaseCarrier 50\r\nStartScript TeleportTanusea"
@@ -246,7 +304,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15897255482452217102",
-    "prev_id": "11340284251448516640",
+    "prev_id": "11340284251448516640F",
     "next_id": "25173218991436117213",
     "data": {
       "dialogue_type": "Topic",
@@ -283,7 +341,7 @@
     "flags": "",
     "id": "25173218991436117213",
     "prev_id": "15897255482452217102",
-    "next_id": "133008502190907681",
+    "next_id": "25173218991436117213F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -310,6 +368,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25173218991436117213F",
+    "prev_id": "25173218991436117213",
+    "next_id": "133008502190907681",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tanusea veloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que mi lugar está aquí, en la Ciudad de Vivec. No pienso irme solo porque me lo pida una desconocida con malos modales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -318,7 +434,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "133008502190907681",
-    "prev_id": "25173218991436117213",
+    "prev_id": "25173218991436117213F",
     "next_id": "667998672161430433",
     "data": {
       "dialogue_type": "Topic",

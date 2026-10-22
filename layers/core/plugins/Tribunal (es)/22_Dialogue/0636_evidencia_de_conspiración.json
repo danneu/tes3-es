@@ -256,7 +256,7 @@
     "flags": "",
     "id": "211661892298612859",
     "prev_id": "271320323276695869",
-    "next_id": "570628693213127746",
+    "next_id": "211661892298612859F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -294,6 +294,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "211661892298612859F",
+    "prev_id": "211661892298612859",
+    "next_id": "570628693213127746",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Forven Berano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres despreciable. Una lacaya del sangriento tirano Helseth. Te enseñaré que un verdadero noble Hlaalu sabe vivir, o morir, por el honor y la justicia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
@@ -302,7 +371,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "570628693213127746",
-    "prev_id": "211661892298612859",
+    "prev_id": "211661892298612859F",
     "next_id": "158078172662432349",
     "data": {
       "dialogue_type": "Topic",
@@ -339,7 +408,7 @@
     "flags": "",
     "id": "158078172662432349",
     "prev_id": "570628693213127746",
-    "next_id": "16757252371870817526",
+    "next_id": "158078172662432349F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -377,6 +446,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye\r\nPLAYSOUND \"mysticism cast\"\r\nJournal TR08_Hlaalu_Alen 1\r\n\"Bedal Alen\"->disable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158078172662432349F",
+    "prev_id": "158078172662432349",
+    "next_id": "16757252371870817526",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Bedal Alen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has demostrado ser honorable, %PCRace. Te lo agradezco. Me iré de Mournhold de inmediato. Y moriría antes que traicionar tu generosidad. Ahora, si me disculpas, creo que una intervención de Almsivi me sacará del peligro sin demora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye\r\nPLAYSOUND \"mysticism cast\"\r\nJournal TR08_Hlaalu_Alen 1\r\n\"Bedal Alen\"->disable"
@@ -385,7 +523,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16757252371870817526",
-    "prev_id": "158078172662432349",
+    "prev_id": "158078172662432349F",
     "next_id": "16757252371870817526F",
     "data": {
       "dialogue_type": "Topic",

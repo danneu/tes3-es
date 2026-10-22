@@ -176,7 +176,7 @@
     "flags": "",
     "id": "1243815991029010317",
     "prev_id": "135302427017235630",
-    "next_id": "",
+    "next_id": "1243815991029010317F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -213,6 +213,75 @@
         "value": {
           "type": "Integer",
           "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 80\r\nChoice \"Te dejaré vivir, por un precio.\" 1 \"Eres un bufón. Debes morir.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1243815991029010317F",
+    "prev_id": "1243815991029010317",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, bueno... también están esos beneficios. Mira, ya voy viendo por dónde vas. Aquí tengo algo bueno y no quiero que se eche a perder. Te pagaré bien por dejarnos en paz aquí, amiga vampira. Les diré que eres mi amiga de Sangre, la que camina allá arriba y difunde nuestra palabra entre los demás. Y te pagaré bien, además. ¿Qué dices?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

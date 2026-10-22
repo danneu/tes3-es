@@ -10,7 +10,7 @@
     "flags": "",
     "id": "1426926134384111555",
     "prev_id": "",
-    "next_id": "",
+    "next_id": "1426926134384111555F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -36,6 +36,64 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 51"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1426926134384111555F",
+    "prev_id": "1426926134384111555",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si lo que dices es cierto, en efecto naciste cierto día, de padres inciertos. Eso es parte de la profecía. Pero muchos cumplen años ese mismo día, y muchos no saben con certeza quiénes fueron sus padres. Es interesante. Pero eso no te hace la Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

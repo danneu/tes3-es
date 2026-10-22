@@ -234,6 +234,53 @@
     "flags": "",
     "id": "1772430844181427661",
     "prev_id": "173684618123225277",
+    "next_id": "1772430844181427661F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Esta es mi nueva prometida? Tu regalo me complace mucho, %PCName... aunque no tiene las caderas tan generosas como me gustaría. Prometo hacer de ella una prometida feliz y honrarla como a una dama Telvanni de alta cuna. Y, como dije, ahora te nombro Nerevarine Zainab, jefe de guerra de los Zainab y protector del pueblo. También debo entregarte el Cordón de Zainab, una reliquia encantada de la tribu, que será señal para todos los dunmer de que los Zainab te han nombrado Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 47
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 47; \r\nJournal \"B3_ZainabBride\" 50\r\nModDisposition 20\r\nPlayer->ModReputation 1\r\nPlayer->additem \"Thong\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1772430844181427661F",
+    "prev_id": "1772430844181427661",
     "next_id": "1357831872547726721",
     "data": {
       "dialogue_type": "Topic",
@@ -261,6 +308,17 @@
           "type": "Integer",
           "data": 47
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 47; \r\nJournal \"B3_ZainabBride\" 50\r\nModDisposition 20\r\nPlayer->ModReputation 1\r\nPlayer->additem \"Thong\" 1"
@@ -269,7 +327,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1357831872547726721",
-    "prev_id": "1772430844181427661",
+    "prev_id": "1772430844181427661F",
     "next_id": "2929320962185013745",
     "data": {
       "dialogue_type": "Topic",

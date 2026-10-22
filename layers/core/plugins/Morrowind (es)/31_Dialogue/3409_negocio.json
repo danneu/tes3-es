@@ -10,7 +10,7 @@
     "flags": "",
     "id": "2530620179628421004",
     "prev_id": "",
-    "next_id": "1915929438198417015",
+    "next_id": "2530620179628421004F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"B8_MeetVivec\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2530620179628421004F",
+    "prev_id": "2530620179628421004",
+    "next_id": "1915929438198417015",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En realidad, creo que ya terminamos nuestro negocio. Haré que el Templo sepa que eres nuestra campeona. No habrá más persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Ahora tú eres mi huésped, yo soy tu anfitrión, y tenemos tiempo para explicaciones. O mi consejo. O preguntas. O agrias recriminaciones, si quieres. O puedes irte, si así lo deseas. Como gustes. Pero creo que, antes de irte, deberías oír cómo derrotar a Dagoth Ur y cómo debes usar el artefacto Guardamano Espectral.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; Journal \"B8_MeetVivec\" >= 50"
@@ -45,7 +103,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1915929438198417015",
-    "prev_id": "2530620179628421004",
+    "prev_id": "2530620179628421004F",
+    "next_id": "1915929438198417015F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestro campeón. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nmodFactionReaction Temple Nerevarine 6\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->modReputation 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1915929438198417015F",
+    "prev_id": "1915929438198417015",
     "next_id": "20571299903066227513",
     "data": {
       "dialogue_type": "Topic",
@@ -61,7 +177,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestro campeón. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
+    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestra campeona. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
     "filters": [
       {
         "index": 0,
@@ -84,6 +200,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nmodFactionReaction Temple Nerevarine 6\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->modReputation 5"
@@ -92,8 +219,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20571299903066227513",
-    "prev_id": "1915929438198417015",
-    "next_id": "22053304572540420424",
+    "prev_id": "1915929438198417015F",
+    "next_id": "20571299903066227513F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -131,6 +258,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nmodFactionReaction Temple Nerevarine 10\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->modReputation 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20571299903066227513F",
+    "prev_id": "20571299903066227513",
+    "next_id": "22053304572540420424",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestra campeona. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nmodFactionReaction Temple Nerevarine 10\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->modReputation 5"
@@ -139,8 +335,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22053304572540420424",
-    "prev_id": "20571299903066227513",
-    "next_id": "4715135021278523560",
+    "prev_id": "20571299903066227513F",
+    "next_id": "22053304572540420424F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -167,6 +363,64 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nmodFactionReaction Temple Nerevarine 6\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nplayer->modReputation 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22053304572540420424F",
+    "prev_id": "22053304572540420424",
+    "next_id": "4715135021278523560",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestra campeona. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nmodFactionReaction Temple Nerevarine 6\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nplayer->modReputation 5"
@@ -175,8 +429,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4715135021278523560",
-    "prev_id": "22053304572540420424",
-    "next_id": "1389871372227023138",
+    "prev_id": "22053304572540420424F",
+    "next_id": "4715135021278523560F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -214,6 +468,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nmodFactionReaction Temple Nerevarine 10\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nplayer->modReputation 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4715135021278523560F",
+    "prev_id": "4715135021278523560",
+    "next_id": "1389871372227023138",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestra campeona. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nmodFactionReaction Temple Nerevarine 10\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->removeitem \"misc_Wraithguard_no_equip\" 1\r\nplayer->modReputation 5"
@@ -222,8 +545,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1389871372227023138",
-    "prev_id": "4715135021278523560",
-    "next_id": "8334214621756822057",
+    "prev_id": "4715135021278523560F",
+    "next_id": "1389871372227023138F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -250,6 +573,64 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nmodFactionReaction Temple Nerevarine 10\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->modReputation 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1389871372227023138F",
+    "prev_id": "1389871372227023138",
+    "next_id": "8334214621756822057",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Por un instante sientes que flotas y te mueves en la oscuridad absoluta, pero sin peso ni dirección.] ... te des cuenta. Ahora. Informaré al Templo de que eres nuestra campeona. Se acabará la persecución de los Sacerdotes Disidentes, y espero que ambas partes se reconcilien pronto. Hay tiempo para preguntas, si quieres. O puedes irte, si así lo prefieres. Pero antes deberías saber al menos dos cosas: cómo usar el Guardamano Espectral y cómo derrotar a Dagoth Ur.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; CHOICE 8; ; \r\nJournal \"B8_MeetVivec\" 50\r\nplayer->additem \"Wraithguard\" 1\r\nmodFactionReaction Temple Nerevarine 10\r\nmodFactionReaction Redoran Nerevarine 2\r\nmodFactionReaction Hlaalu Nerevarine 2\r\nwulf->enable\r\nplayer->modReputation 5"
@@ -258,7 +639,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8334214621756822057",
-    "prev_id": "1389871372227023138",
+    "prev_id": "1389871372227023138F",
     "next_id": "2415110759132931569",
     "data": {
       "dialogue_type": "Topic",
@@ -771,7 +1152,7 @@
     "flags": "",
     "id": "9654141542779126358",
     "prev_id": "10614846064858263",
-    "next_id": "23639281082304622292",
+    "next_id": "9654141542779126358F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -787,14 +1168,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Cuando tenía tu edad, era muy impaciente. Por eso seré breve con nuestros asuntos; quizá después haya tiempo para otras cosas. En primer lugar, propongo retirar mi maldición del Nerevarine, poner fin a la persecución de los Sacerdotes Disidentes y proclamar ante todo Morrowind que %PCName es el Encarnado y el Nerevarine: el salvador anunciado por las profecías, la última esperanza para resistir la amenaza de Dagoth Ur y la Sexta Casa. Haré todo esto tanto si lo deseas como si no.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9654141542779126358F",
+    "prev_id": "9654141542779126358",
+    "next_id": "23639281082304622292",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando tenía tu edad, era muy impaciente. Por eso seré breve con nuestros asuntos; quizá después haya tiempo para otras cosas. En primer lugar, propongo retirar mi maldición del Nerevarine, poner fin a la persecución de los Sacerdotes Disidentes y proclamar ante todo Morrowind que %PCName es la Encarnada y la Nerevarine: el salvador anunciado por las profecías, la última esperanza para resistir la amenaza de Dagoth Ur y la Sexta Casa. Haré todo esto tanto si lo deseas como si no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Vivec; \r\nChoice \"Continúa.\" 1"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "23639281082304622292",
-    "prev_id": "9654141542779126358",
+    "prev_id": "9654141542779126358F",
     "next_id": "23639281082304622292F",
     "data": {
       "dialogue_type": "Topic",
@@ -925,7 +1354,7 @@
     "flags": "",
     "id": "8973149151212329660",
     "prev_id": "27763163211212118790",
-    "next_id": "2557799611354620779",
+    "next_id": "8973149151212329660F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -963,6 +1392,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8973149151212329660F",
+    "prev_id": "8973149151212329660",
+    "next_id": "2557799611354620779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todo? No soy tan sabio como para saberlo todo sobre los ashlanders, y no deseo pasar largas horas con una extraña intentando tal labor. Si me disculpas...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10\r\nGoodbye"
@@ -971,7 +1469,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2557799611354620779",
-    "prev_id": "8973149151212329660",
+    "prev_id": "8973149151212329660F",
     "next_id": "18391127743166232332",
     "data": {
       "dialogue_type": "Topic",
@@ -1686,7 +2184,7 @@
     "flags": "",
     "id": "861676401378717692",
     "prev_id": "22289122691671718174",
-    "next_id": "201288990252962879",
+    "next_id": "861676401378717692F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1713,6 +2211,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_BeroSupport 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "861676401378717692F",
+    "prev_id": "861676401378717692",
+    "next_id": "201288990252962879",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Sería buena idea ganarte el apoyo de otro consejero, dulzura. De todos los consejeros, creo que solo Dram Bero tiene el valor de respaldar a una @forastera#.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_DestroyIndarysManor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_BeroSupport 10"
@@ -1721,8 +2277,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "201288990252962879",
-    "prev_id": "861676401378717692",
-    "next_id": "28029291762234614585",
+    "prev_id": "861676401378717692F",
+    "next_id": "201288990252962879F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1760,6 +2316,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "201288990252962879F",
+    "prev_id": "201288990252962879",
+    "next_id": "28029291762234614585",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "La Casa Redoran construyó una fortaleza sin autorización del duque. Eres perfecta para darle una lección al lord Redoran Banden Indarys, %PCRace.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_NordSmugglers",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1768,7 +2393,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28029291762234614585",
-    "prev_id": "201288990252962879",
+    "prev_id": "201288990252962879F",
     "next_id": "3650187842756516767",
     "data": {
       "dialogue_type": "Topic",

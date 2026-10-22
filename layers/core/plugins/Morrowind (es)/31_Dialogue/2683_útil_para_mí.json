@@ -10,7 +10,7 @@
     "flags": "",
     "id": "7930314222588231070",
     "prev_id": "",
-    "next_id": "21497226712804026472",
+    "next_id": "7930314222588231070F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -48,6 +48,75 @@
           "type": "Integer",
           "data": 120
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7930314222588231070F",
+    "prev_id": "7930314222588231070",
+    "next_id": "21497226712804026472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "volrina quarra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me cansa hablar contigo, becerrita. No pongas a prueba mi voluntad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -56,8 +125,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21497226712804026472",
-    "prev_id": "7930314222588231070",
-    "next_id": "146772376210691146",
+    "prev_id": "7930314222588231070F",
+    "next_id": "21497226712804026472F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +153,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21497226712804026472F",
+    "prev_id": "21497226712804026472",
+    "next_id": "146772376210691146",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "volrina quarra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmmm... ya veremos. Puede que no sea un vampiro poderoso, pero tiene muchos seguidores. Dudo que vuelva a verte, potrilla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCult\" 20"
@@ -92,8 +219,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "146772376210691146",
-    "prev_id": "21497226712804026472",
-    "next_id": "1989815408250812784",
+    "prev_id": "21497226712804026472F",
+    "next_id": "146772376210691146F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -120,6 +247,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "146772376210691146F",
+    "prev_id": "146772376210691146",
+    "next_id": "1989815408250812784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "volrina quarra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me sorprende, vampira por accidente. Fuera de mi casa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCult\" 30"
@@ -128,7 +313,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1989815408250812784",
-    "prev_id": "146772376210691146",
+    "prev_id": "146772376210691146F",
     "next_id": "319637422773129631",
     "data": {
       "dialogue_type": "Topic",

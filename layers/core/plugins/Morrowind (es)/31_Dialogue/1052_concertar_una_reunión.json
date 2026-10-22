@@ -572,6 +572,64 @@
     "flags": "",
     "id": "3025832412143820982",
     "prev_id": "311615399939819566",
+    "next_id": "3025832412143820982F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Urshilaku nunca se reunirán con un hechicero argoniano. Puede que seas el Nerevarine, pero tu pasado forastero te nubla el juicio, o no harías tales preguntas.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WiseWoman",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_WiseWoman 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025832412143820982F",
+    "prev_id": "3025832412143820982",
     "next_id": "18358113672639716828",
     "data": {
       "dialogue_type": "Topic",
@@ -610,6 +668,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_WiseWoman 25"
@@ -618,7 +687,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18358113672639716828",
-    "prev_id": "3025832412143820982",
+    "prev_id": "3025832412143820982F",
     "next_id": "2844133711727116111",
     "data": {
       "dialogue_type": "Topic",
@@ -655,7 +724,7 @@
     "flags": "",
     "id": "2844133711727116111",
     "prev_id": "18358113672639716828",
-    "next_id": "931832367131021901",
+    "next_id": "2844133711727116111F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -682,6 +751,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2844133711727116111F",
+    "prev_id": "2844133711727116111",
+    "next_id": "931832367131021901",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no he recibido noticias del archimago Trebonius en Vivec. Hasta entonces, debo considerarte expulsada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -690,7 +817,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "931832367131021901",
-    "prev_id": "2844133711727116111",
+    "prev_id": "2844133711727116111F",
     "next_id": "931832367131021901F",
     "data": {
       "dialogue_type": "Topic",

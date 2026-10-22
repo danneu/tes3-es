@@ -336,7 +336,7 @@
     "flags": "",
     "id": "202972562615025726",
     "prev_id": "4809240791970322821F",
-    "next_id": "",
+    "next_id": "202972562615025726F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -362,6 +362,64 @@
         "value": {
           "type": "Integer",
           "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202972562615025726F",
+    "prev_id": "202972562615025726",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Monasterio Holamayan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vevrana Aryon, una monja de los muelles de ahí afuera, puede organizar el viaje de vuelta a Vivec. Solo se puede entrar o salir de Holamayan al anochecer y al amanecer; a cualquier otra hora la entrada está sellada. Pero ponte cómoda aquí, por favor. Descansa en nuestras camas y aprovecha nuestros servicios. Puedes leer nuestros libros, pero no te los lleves. No abuses de nuestra hospitalidad. No tomes objetos personales, aparejos alquímicos, ingredientes ni ninguna otra propiedad privada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

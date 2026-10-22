@@ -629,7 +629,7 @@
     "flags": "",
     "id": "89002161171687025",
     "prev_id": "14063306481078030426",
-    "next_id": "178121420026479920",
+    "next_id": "89002161171687025F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -645,14 +645,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué quiere el %PCRace de la Hermandad Oscura?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Quiero a alguien muerto.\" 1 \"Me hablarás de la Hermandad Oscura.\" 2 \"Olvídalo.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89002161171687025F",
+    "prev_id": "89002161171687025",
+    "next_id": "178121420026479920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tsrazami",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres de la Hermandad Oscura, %PCRace?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Quiero a alguien muerto.\" 1 \"Me hablarás de la Hermandad Oscura.\" 2 \"Olvídalo.\" 3"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "178121420026479920",
-    "prev_id": "89002161171687025",
+    "prev_id": "89002161171687025F",
     "next_id": "72392188172573143",
     "data": {
       "dialogue_type": "Topic",
@@ -689,6 +737,42 @@
     "flags": "",
     "id": "72392188172573143",
     "prev_id": "178121420026479920",
+    "next_id": "72392188172573143F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miun_gei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pareces un guardia, así que te lo diré. Mi contacto en la Hermandad es Tsrazami, una khajiita. Está en la Plaza, aquí en el Cuartel Extranjero. Dile que vas de mi parte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MT_DB_Contact 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72392188172573143F",
+    "prev_id": "72392188172573143",
     "next_id": "25546226536338831",
     "data": {
       "dialogue_type": "Topic",
@@ -705,14 +789,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No pareces un guardia, así que te lo diré. Mi contacto en la Hermandad es Tsrazami, una khajiita. Está en la Plaza, aquí en el Cuartel Extranjero. Dile que vas de mi parte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal MT_DB_Contact 50"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "25546226536338831",
-    "prev_id": "72392188172573143",
+    "prev_id": "72392188172573143F",
     "next_id": "29275303911992717160",
     "data": {
       "dialogue_type": "Topic",

@@ -364,7 +364,7 @@
     "flags": "",
     "id": "574829537840520129",
     "prev_id": "675622753312023997",
-    "next_id": "",
+    "next_id": "574829537840520129F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -380,7 +380,55 @@
     "player_faction": "Temple",
     "sound_path": "",
     "text": "El culto se reúne allí. Solo sé que Ihinipalit está en algún lugar bajo el Cantón de San Delyn. Ve allí con fuego en los ojos y en el corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Ojalá pudiera acompañarte, %PCRank %PCName, pero no puedo. Eso sí, puedo ofrecerte estos pergaminos. Este lugar alberga tanto peligro como Ald Sotha. No creía que estuvieras preparado, pero me demostraste que me equivocaba. Espero que también me sorprendas y vuelvas ileso de Ihinipalit.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_StAralor 10\r\nPlayer->AddItem \"sc_hellfire\" 2\r\nPlayer->AddItem \"sc_elementalburstfire\" 2\r\nPlayer->AddItem \"sc_fifthbarrier\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "574829537840520129F",
+    "prev_id": "574829537840520129",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 5
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "El culto se reúne allí. Solo sé que Ihinipalit está en algún lugar bajo el Cantón de San Delyn. Ve allí con fuego en los ojos y en el corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Ojalá pudiera acompañarte, %PCRank %PCName, pero no puedo. Eso sí, puedo ofrecerte estos pergaminos. Este lugar alberga tanto peligro como Ald Sotha. No creía que estuvieras preparada, pero me demostraste que me equivocaba. Espero que también me sorprendas y vuelvas ilesa de Ihinipalit.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal TT_StAralor 10\r\nPlayer->AddItem \"sc_hellfire\" 2\r\nPlayer->AddItem \"sc_elementalburstfire\" 2\r\nPlayer->AddItem \"sc_fifthbarrier\" 2"
   }
 ]

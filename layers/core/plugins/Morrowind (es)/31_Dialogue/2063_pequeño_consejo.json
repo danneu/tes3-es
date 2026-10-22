@@ -486,7 +486,7 @@
     "flags": "",
     "id": "1248319992938512979",
     "prev_id": "124735414790028426",
-    "next_id": "16890297712091512590",
+    "next_id": "1248319992938512979F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -502,14 +502,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Si quieres llegar a viejo, compra un arma y tanta armadura como puedas llevar sin que te impida salir corriendo ante los problemas. Compra también uno o dos hechizos y no olvides practicar tus habilidades. Pero no practiques con los ciudadanos: a eso lo llamamos asesinato vil y no nos gusta. En cambio, puedes matar a cuantos contrabandistas, bandidos y demás forajidos quieras. Los forajidos no tienen derechos. Muchos aventureros se ganan la vida matándolos y saqueándolos. Por ejemplo, esa escoria de contrabandistas de Addamasartus, la cueva cercana a la plataforma del zancador de ciénagas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1248319992938512979F",
+    "prev_id": "1248319992938512979",
+    "next_id": "16890297712091512590",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "arrille",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres llegar a vieja, compra un arma y tanta armadura como puedas llevar sin que te impida salir corriendo ante los problemas. Compra también uno o dos hechizos y no olvides practicar tus habilidades. Pero no practiques con los ciudadanos: a eso lo llamamos asesinato vil y no nos gusta. En cambio, puedes matar a cuantos contrabandistas, bandidos y demás forajidos quieras. Los forajidos no tienen derechos. Muchos aventureros se ganan la vida matándolos y saqueándolos. Por ejemplo, esa escoria de contrabandistas de Addamasartus, la cueva cercana a la plataforma del zancador de ciénagas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "16890297712091512590",
-    "prev_id": "1248319992938512979",
+    "prev_id": "1248319992938512979F",
     "next_id": "3154228361751410315",
     "data": {
       "dialogue_type": "Topic",
@@ -662,6 +710,75 @@
     "flags": "",
     "id": "12917733188495939",
     "prev_id": "240211693246220355",
+    "next_id": "12917733188495939F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Piensas ganarte la vida como mercenario o héroe aventurero? Por aquí no hay mucha demanda. Nuestros únicos problemas son las ratas y uno que otro bandido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pelagiad;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12917733188495939F",
+    "prev_id": "12917733188495939",
     "next_id": "39552635230657179",
     "data": {
       "dialogue_type": "Topic",
@@ -711,6 +828,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Pelagiad;"
@@ -719,7 +847,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "39552635230657179",
-    "prev_id": "12917733188495939",
+    "prev_id": "12917733188495939F",
     "next_id": "39552635230657179F",
     "data": {
       "dialogue_type": "Topic",
@@ -1377,7 +1505,7 @@
     "flags": "",
     "id": "13515278711142814340",
     "prev_id": "131842002764323137",
-    "next_id": "1488635072214910475",
+    "next_id": "13515278711142814340F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1437,6 +1565,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tel Mora; male"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13515278711142814340F",
+    "prev_id": "13515278711142814340",
+    "next_id": "1488635072214910475",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A la maestra Dratha no le gustan los hombres. No va a asarte ni nada parecido, pero si quieres pedirle algo, como un favor o un trabajo, compórtate con mucha corrección y buenos modales. No te hagas la graciosa. Sí contrata a hombres para distintos encargos, aunque siempre me he preguntado si reserva los más desagradables para los varones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "dratha",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Tel Mora; male"
@@ -1445,7 +1664,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1488635072214910475",
-    "prev_id": "13515278711142814340",
+    "prev_id": "13515278711142814340F",
     "next_id": "31005160372891213503",
     "data": {
       "dialogue_type": "Topic",
@@ -2450,7 +2669,7 @@
     "flags": "",
     "id": "259942865635092117",
     "prev_id": "396613601281755130F",
-    "next_id": "28177259642621728771",
+    "next_id": "259942865635092117F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -2499,6 +2718,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259942865635092117F",
+    "prev_id": "259942865635092117",
+    "next_id": "28177259642621728771",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En la Legión nadie te llevará de la mano. En el Culto Imperial solo ponen a prueba tu fe y la suela de tus zapatos. Pero aquí, si tu superior te da órdenes y descubres que te quedan grandes, debes tener la sensatez de esperar, buscar entrenamiento, adquirir experiencia y conseguir nuevo equipamiento. Vuelve a intentarlo más adelante, cuando estés mejor preparada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2507,7 +2806,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28177259642621728771",
-    "prev_id": "259942865635092117",
+    "prev_id": "259942865635092117F",
     "next_id": "30111573026704475",
     "data": {
       "dialogue_type": "Topic",
@@ -2566,7 +2865,7 @@
     "flags": "",
     "id": "30111573026704475",
     "prev_id": "28177259642621728771",
-    "next_id": "2576933592066224959",
+    "next_id": "30111573026704475F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -2615,6 +2914,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30111573026704475F",
+    "prev_id": "30111573026704475",
+    "next_id": "2576933592066224959",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mira. Si eres de las obstinadas que intentan cumplir cada tarea que les da un jefe, te esperan muchos sinsabores. Pasa todo el tiempo. Sacas adelante un par de trabajos sin esfuerzo y luego te topas con uno que se te resiste. No puedo decirte qué hacer, pero yo prefiero buscar otra cosa por un tiempo. Claro, a nadie le gusta admitir que no puede con un encargo. Le das vueltas y pasas noches en vela pensando cómo vas a resolver ese problema. Pero en este negocio la paciencia y el buen juicio importan tanto como la audacia y el valor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2623,7 +3002,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2576933592066224959",
-    "prev_id": "30111573026704475",
+    "prev_id": "30111573026704475F",
     "next_id": "783617424428217896",
     "data": {
       "dialogue_type": "Topic",
@@ -2953,7 +3332,7 @@
     "flags": "",
     "id": "31356284898699424",
     "prev_id": "2929716067276717856",
-    "next_id": "17222130182467313190",
+    "next_id": "31356284898699424F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -2991,6 +3370,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31356284898699424F",
+    "prev_id": "31356284898699424",
+    "next_id": "17222130182467313190",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No llegarás lejos como ladrona si siempre robas al mismo comerciante o ni siquiera sales de la misma ciudad. Cuando ya no les quede nada, explora otro lugar y dales tiempo para reabastecerse.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2999,7 +3447,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17222130182467313190",
-    "prev_id": "31356284898699424",
+    "prev_id": "31356284898699424F",
     "next_id": "215501840788733974",
     "data": {
       "dialogue_type": "Topic",
@@ -3047,7 +3495,7 @@
     "flags": "",
     "id": "215501840788733974",
     "prev_id": "17222130182467313190",
-    "next_id": "273388995142705141",
+    "next_id": "215501840788733974F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -3085,6 +3533,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "215501840788733974F",
+    "prev_id": "215501840788733974",
+    "next_id": "273388995142705141",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pierdas de vista lo que te rodea. Por buena que seas en ocultación, siempre te conviene que no haya nadie cerca.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3093,7 +3610,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "273388995142705141",
-    "prev_id": "215501840788733974",
+    "prev_id": "215501840788733974F",
     "next_id": "3078911023292535132",
     "data": {
       "dialogue_type": "Topic",
@@ -4417,7 +4934,7 @@
     "flags": "",
     "id": "2117237921323220278",
     "prev_id": "3075413332454929067F",
-    "next_id": "508824254249168437",
+    "next_id": "2117237921323220278F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4466,6 +4983,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Suran; random100 <= 66;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2117237921323220278F",
+    "prev_id": "2117237921323220278",
+    "next_id": "508824254249168437",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pierdas el tiempo buscando una cómoda red de puentes o transbordadores para cruzar los lagos y ríos, porque no existe. Si vas por las Islas Ascadian, ve preparada para mojarte o recurrir a la magia para volar o caminar sobre el agua.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Suran; random100 <= 66;"
@@ -4474,7 +5071,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "508824254249168437",
-    "prev_id": "2117237921323220278",
+    "prev_id": "2117237921323220278F",
     "next_id": "2927230718819114830",
     "data": {
       "dialogue_type": "Topic",
@@ -5052,7 +5649,7 @@
     "flags": "",
     "id": "2018520112243419605",
     "prev_id": "16218272792095952",
-    "next_id": "26860306083247622226",
+    "next_id": "2018520112243419605F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -5101,6 +5698,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen; random100 <= 35;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2018520112243419605F",
+    "prev_id": "2018520112243419605",
+    "next_id": "26860306083247622226",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces una f'lah que sabe moverse, ¿eh? Buscas lo mismo que otros buscan. Bueno, no tienen autorización imperial, pero hay honor entre ladrones, si sabes a qué me refiero. Busca en las tabernas y los clubes, y habla con la gente. Si tienes el aspecto y el modo de hablar adecuados, te dirán lo que quieres saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Seyda Neen; random100 <= 35;"
@@ -5109,7 +5786,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26860306083247622226",
-    "prev_id": "2018520112243419605",
+    "prev_id": "2018520112243419605F",
     "next_id": "3255310583163914497",
     "data": {
       "dialogue_type": "Topic",
@@ -5549,7 +6226,7 @@
     "flags": "",
     "id": "20716865470626437",
     "prev_id": "25326318635610711",
-    "next_id": "23461272711692331735",
+    "next_id": "20716865470626437F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -5598,6 +6275,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen; random100 <= 70;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20716865470626437F",
+    "prev_id": "20716865470626437",
+    "next_id": "23461272711692331735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No sabes nada de ser aventurero? Aquí tienes lo básico: viaja ligera y corre como un kagouti. No te metas en ninguna cueva si no sabes lo que haces. Es puro sentido común.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Seyda Neen; random100 <= 70;"
@@ -5606,7 +6363,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23461272711692331735",
-    "prev_id": "20716865470626437",
+    "prev_id": "20716865470626437F",
     "next_id": "290424981117230807",
     "data": {
       "dialogue_type": "Topic",
@@ -6540,7 +7297,7 @@
     "flags": "",
     "id": "2184728842546019675",
     "prev_id": "16326288722358217525",
-    "next_id": "2441142542640818872",
+    "next_id": "2184728842546019675F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -6589,6 +7346,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Molag Mar;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2184728842546019675F",
+    "prev_id": "2184728842546019675",
+    "next_id": "2441142542640818872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Casi todos los peregrinos necesitan guardias y guías para llegar a los lugares de peregrinación, pero alguien como tú no tendrá problema por su cuenta. Sigue el Foyada Ilibaal hacia el noroeste hasta el Monte Kand; el Monte Assarnibibi queda al noreste del Monte Kand, cruzando el Foyada Zabirbael. Tómate tu tiempo, no pierdas de vista los puntos de referencia y ve preparada para volver corriendo a la fortaleza si te metes en problemas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Molag Mar;"
@@ -6597,7 +7434,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2441142542640818872",
-    "prev_id": "2184728842546019675",
+    "prev_id": "2184728842546019675F",
     "next_id": "2441142542640818872F",
     "data": {
       "dialogue_type": "Topic",
@@ -6736,6 +7573,75 @@
     "flags": "",
     "id": "29808239682462111553",
     "prev_id": "2441142542640818872F",
+    "next_id": "29808239682462111553F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Visita el santuario de la Torre y pregúntales a los sacerdotes de allí. Toda una historia. \"Ante ti, Lord Dagon, me muerdo el pulgar\". Ja, ja, ja. Todo un truco. Si eres un héroe en busca de aventuras, ¿no te gustaría medir tu ingenio con un daedra?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Maar Gan;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29808239682462111553F",
+    "prev_id": "29808239682462111553",
     "next_id": "66814576200015326",
     "data": {
       "dialogue_type": "Topic",
@@ -6785,6 +7691,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Maar Gan;"
@@ -6793,7 +7710,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "66814576200015326",
-    "prev_id": "29808239682462111553",
+    "prev_id": "29808239682462111553F",
+    "next_id": "66814576200015326F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Khuul",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me temo que por aquí no hay mucho que mantenga ocupado a un héroe andante como tú. Esto es bastante tranquilo, y así nos gusta. Aunque podrías echar un vistazo a las ruinas daédricas del suroeste. Yo no sé nada de ellas. No me meto en esos asuntos. Pero dicen que muchos de esos sitios antiguos esconden tesoros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Khuul; random100 <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66814576200015326F",
+    "prev_id": "66814576200015326",
     "next_id": "31770240923247032717",
     "data": {
       "dialogue_type": "Topic",
@@ -6843,6 +7829,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Khuul; random100 <= 50;"
@@ -6851,7 +7848,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31770240923247032717",
-    "prev_id": "66814576200015326",
+    "prev_id": "66814576200015326F",
     "next_id": "201882961974801680",
     "data": {
       "dialogue_type": "Topic",
@@ -7222,6 +8219,75 @@
     "flags": "",
     "id": "95123413300347676",
     "prev_id": "3788232451380113869",
+    "next_id": "95123413300347676F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se me ocurre una idea. Roba a los ladrones. Del todo legal. Los forajidos no tienen derechos y nadie va a extrañarlos. Eres todo un héroe si atrapas a unos cuantos ladrones. Y encima te quedas con sus cosas. Ingenioso, ¿eh? Claro que es peligroso. Pero no se sale adelante sin correr riesgos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad; random100 <= 70;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "95123413300347676F",
+    "prev_id": "95123413300347676",
     "next_id": "21185135362764217184",
     "data": {
       "dialogue_type": "Topic",
@@ -7271,6 +8337,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Hla Oad; random100 <= 70;"
@@ -7279,8 +8356,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21185135362764217184",
-    "prev_id": "95123413300347676",
-    "next_id": "847025867278623837",
+    "prev_id": "95123413300347676F",
+    "next_id": "21185135362764217184F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -7329,6 +8406,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad; default;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21185135362764217184F",
+    "prev_id": "21185135362764217184",
+    "next_id": "847025867278623837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Métete en tus asuntos: ese es el consejo que les doy a los visitantes. No andes de fisgona, que a algunos les molesta mucho. Si te crees la gran cosa y quieres imponerte, adelante. Pero ya te advertí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Hla Oad; default;"
@@ -7337,7 +8494,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "847025867278623837",
-    "prev_id": "21185135362764217184",
+    "prev_id": "21185135362764217184F",
     "next_id": "138613330761428304",
     "data": {
       "dialogue_type": "Topic",
@@ -7454,6 +8611,75 @@
     "flags": "",
     "id": "997225757237565275",
     "prev_id": "138613330761428304",
+    "next_id": "997225757237565275F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los alrededores de Gnisis son bastante tranquilos, sobre todo para un héroe en busca de aventuras como tú. Pero hacia el este hay un montón de cuevas de bandidos. Puede que allí encuentres botín y bandidos que serían presa fácil para alguien como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gnisis;  random100 <= 60;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "997225757237565275F",
+    "prev_id": "997225757237565275",
     "next_id": "99882645159588640",
     "data": {
       "dialogue_type": "Topic",
@@ -7503,6 +8729,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Gnisis;  random100 <= 60;"
@@ -7511,7 +8748,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "99882645159588640",
-    "prev_id": "997225757237565275",
+    "prev_id": "997225757237565275F",
     "next_id": "3228712911958911917",
     "data": {
       "dialogue_type": "Topic",
@@ -7744,7 +8981,7 @@
     "flags": "",
     "id": "323723948562628631",
     "prev_id": "32358161091915225615",
-    "next_id": "6126261832187221723",
+    "next_id": "323723948562628631F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -7804,6 +9041,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ghostgate;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "323723948562628631F",
+    "prev_id": "323723948562628631",
+    "next_id": "6126261832187221723",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces de las que piensan entrar en la Montaña Roja. No te lo impediremos, pero te lo advertimos: sin protección contra las enfermedades de plaga, no llegarás lejos. Y aun con protección, y con curas de plaga de sobra para cuando la protección falle, tienes que planear incursiones cortas y regresos rápidos para curarte las heridas y las enfermedades. Y las criaturas de ahí dentro son muchas y terribles. Y las ruinas y las ciudadelas, peores todavía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ghostgate;"
@@ -7812,7 +9140,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6126261832187221723",
-    "prev_id": "323723948562628631",
+    "prev_id": "323723948562628631F",
     "next_id": "3528677187410269",
     "data": {
       "dialogue_type": "Topic",
@@ -10121,7 +11449,7 @@
     "flags": "",
     "id": "994624855506220023",
     "prev_id": "577346852195211225F",
-    "next_id": "686015162159114703",
+    "next_id": "994624855506220023F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10170,6 +11498,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "994624855506220023F",
+    "prev_id": "994624855506220023",
+    "next_id": "686015162159114703",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warrior",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10178,8 +11586,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "686015162159114703",
-    "prev_id": "994624855506220023",
-    "next_id": "398716296646624119",
+    "prev_id": "994624855506220023F",
+    "next_id": "686015162159114703F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10228,6 +11636,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "686015162159114703F",
+    "prev_id": "686015162159114703",
+    "next_id": "398716296646624119",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10236,8 +11724,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "398716296646624119",
-    "prev_id": "686015162159114703",
-    "next_id": "26885228471135223483",
+    "prev_id": "686015162159114703F",
+    "next_id": "398716296646624119F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10286,6 +11774,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "398716296646624119F",
+    "prev_id": "398716296646624119",
+    "next_id": "26885228471135223483",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10294,8 +11862,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26885228471135223483",
-    "prev_id": "398716296646624119",
-    "next_id": "220082268202631355",
+    "prev_id": "398716296646624119F",
+    "next_id": "26885228471135223483F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10344,6 +11912,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26885228471135223483F",
+    "prev_id": "26885228471135223483",
+    "next_id": "220082268202631355",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10352,8 +12000,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "220082268202631355",
-    "prev_id": "26885228471135223483",
-    "next_id": "204352776296427878",
+    "prev_id": "26885228471135223483F",
+    "next_id": "220082268202631355F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10402,6 +12050,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "220082268202631355F",
+    "prev_id": "220082268202631355",
+    "next_id": "204352776296427878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Crusader",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10410,8 +12138,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "204352776296427878",
-    "prev_id": "220082268202631355",
-    "next_id": "13202208362204321252",
+    "prev_id": "220082268202631355F",
+    "next_id": "204352776296427878F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10460,6 +12188,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204352776296427878F",
+    "prev_id": "204352776296427878",
+    "next_id": "13202208362204321252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Barbarian",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10468,8 +12276,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13202208362204321252",
-    "prev_id": "204352776296427878",
-    "next_id": "2722125028149886972",
+    "prev_id": "204352776296427878F",
+    "next_id": "13202208362204321252F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -10518,6 +12326,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";fighters; random 100 >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13202208362204321252F",
+    "prev_id": "13202208362204321252",
+    "next_id": "2722125028149886972",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Archer",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No parece que te vayas a desmayar con una armadura pesada encima. Podrías pasarte por la guarnición de la Legión en el Fuerte Moonmoth. Allá les gusta la gente grande, y a lo mejor andan buscando reclutas. Buenas prestaciones, posibilidades de ascenso, un terreno al retirarte y hasta puede que acabes de caballera.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";fighters; random 100 >= 50"
@@ -10526,7 +12414,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2722125028149886972",
-    "prev_id": "13202208362204321252",
+    "prev_id": "13202208362204321252F",
     "next_id": "8100251862925913988",
     "data": {
       "dialogue_type": "Topic",
@@ -11339,7 +13227,7 @@
     "flags": "",
     "id": "4554537349246222",
     "prev_id": "1086921438100814259",
-    "next_id": "311376413397211911",
+    "next_id": "4554537349246222F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11388,6 +13276,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4554537349246222F",
+    "prev_id": "4554537349246222",
+    "next_id": "311376413397211911",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Witchhunter",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11396,8 +13364,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "311376413397211911",
-    "prev_id": "4554537349246222",
-    "next_id": "994919671120728033",
+    "prev_id": "4554537349246222F",
+    "next_id": "311376413397211911F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11446,6 +13414,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311376413397211911F",
+    "prev_id": "311376413397211911",
+    "next_id": "994919671120728033",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Spellsword",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11454,8 +13502,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "994919671120728033",
-    "prev_id": "311376413397211911",
-    "next_id": "1489031304103891440",
+    "prev_id": "311376413397211911F",
+    "next_id": "994919671120728033F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11504,6 +13552,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "994919671120728033F",
+    "prev_id": "994919671120728033",
+    "next_id": "1489031304103891440",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11512,8 +13640,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1489031304103891440",
-    "prev_id": "994919671120728033",
-    "next_id": "19787264362795921720",
+    "prev_id": "994919671120728033F",
+    "next_id": "1489031304103891440F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11562,6 +13690,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1489031304103891440F",
+    "prev_id": "1489031304103891440",
+    "next_id": "19787264362795921720",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Nightblade",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11570,8 +13778,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19787264362795921720",
-    "prev_id": "1489031304103891440",
-    "next_id": "25385219231529219907",
+    "prev_id": "1489031304103891440F",
+    "next_id": "19787264362795921720F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11620,6 +13828,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19787264362795921720F",
+    "prev_id": "19787264362795921720",
+    "next_id": "25385219231529219907",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11628,8 +13916,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25385219231529219907",
-    "prev_id": "19787264362795921720",
-    "next_id": "2745139242195616739",
+    "prev_id": "19787264362795921720F",
+    "next_id": "25385219231529219907F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11678,6 +13966,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25385219231529219907F",
+    "prev_id": "25385219231529219907",
+    "next_id": "2745139242195616739",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11686,8 +14054,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2745139242195616739",
-    "prev_id": "25385219231529219907",
-    "next_id": "2349213562990526938",
+    "prev_id": "25385219231529219907F",
+    "next_id": "2745139242195616739F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -11736,6 +14104,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";mages; random 100 <= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2745139242195616739F",
+    "prev_id": "2745139242195616739",
+    "next_id": "2349213562990526938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres hacerte un nombre como maga, no tienes muchas opciones: o el Gremio de Magos o nada. Experiencia y formación puedes sacarlas del Templo o del Culto Imperial, pero aquí, en el Oeste ya poblado, el Gremio de Magos tiene a la mejor gente, las mejores bibliotecas e instalaciones, las mejores oportunidades de trabajo. Claro que los magos DE VERDAD son dunmer Telvanni, allá en la costa este. Pero todos son gruñones, o están locos, o simplemente mezquinos. Hay que tener agallas solo para HABLAR con esos lord-magos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";mages; random 100 <= 90"
@@ -11744,7 +14192,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2349213562990526938",
-    "prev_id": "2745139242195616739",
+    "prev_id": "2745139242195616739F",
     "next_id": "32730501277161293",
     "data": {
       "dialogue_type": "Topic",

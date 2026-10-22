@@ -1501,7 +1501,7 @@
     "flags": "",
     "id": "75531922138218073",
     "prev_id": "1809225353236338266",
-    "next_id": "2948626824892725700",
+    "next_id": "75531922138218073F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1528,6 +1528,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCClearExpelled\r\nSet ExpRedoran to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "75531922138218073F",
+    "prev_id": "75531922138218073",
+    "next_id": "2948626824892725700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, rompiste las reglas de la Casa Redoran. Te lo perdono esta vez, pero si vuelves a romper nuestras reglas, te convertirás en enemiga de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCClearExpelled\r\nSet ExpRedoran to 1"
@@ -1536,7 +1594,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2948626824892725700",
-    "prev_id": "75531922138218073",
+    "prev_id": "75531922138218073F",
     "next_id": "32497265161072522680",
     "data": {
       "dialogue_type": "Topic",

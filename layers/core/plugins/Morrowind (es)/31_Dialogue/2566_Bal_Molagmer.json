@@ -433,7 +433,7 @@
     "flags": "",
     "id": "15522254661406325782",
     "prev_id": "17714146852247623309",
-    "next_id": "19316131961436220937",
+    "next_id": "15522254661406325782F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -460,6 +460,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15522254661406325782F",
+    "prev_id": "15522254661406325782",
+    "next_id": "19316131961436220937",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Corre el rumor de que asesinaste a Vala Catraso. No sé si es cierto, pero con esos rumores no puedo dejar que te hagas pasar por una Bal Molagmer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "vala catraso",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -468,7 +526,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19316131961436220937",
-    "prev_id": "15522254661406325782",
+    "prev_id": "15522254661406325782F",
     "next_id": "2545216068168188801",
     "data": {
       "dialogue_type": "Topic",

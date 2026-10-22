@@ -478,7 +478,7 @@
     "flags": "",
     "id": "25032213412473545",
     "prev_id": "421131333299977097",
-    "next_id": "278882718690161",
+    "next_id": "25032213412473545F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -505,6 +505,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "set MatchMakeSunel to 5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25032213412473545F",
+    "prev_id": "25032213412473545",
+    "next_id": "278882718690161",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sunel Hlas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te haces la graciosa? ¿No? Mmm. Bueno, historias para contar no me faltan. Lo pensaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "set MatchMakeSunel to 5\r\nGoodbye"
@@ -513,7 +571,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "278882718690161",
-    "prev_id": "25032213412473545",
+    "prev_id": "25032213412473545F",
     "next_id": "25964180101920321526",
     "data": {
       "dialogue_type": "Topic",

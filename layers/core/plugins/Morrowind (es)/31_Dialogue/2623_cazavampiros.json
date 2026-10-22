@@ -526,7 +526,7 @@
     "flags": "",
     "id": "1815207811721223488",
     "prev_id": "14317185292636531007",
-    "next_id": "",
+    "next_id": "1815207811721223488F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -563,6 +563,75 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampHunter\" 50\r\nAddTopic \"futuros incentivos\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1815207811721223488F",
+    "prev_id": "1815207811721223488",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Gremio de Magos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, se hace llamar Ano Vando y últimamente se le ha visto por aquí. No te acerques a él, joven vampira. Será tu perdición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "ano vando",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

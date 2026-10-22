@@ -57,7 +57,7 @@
     "flags": "",
     "id": "309174525291904929",
     "prev_id": "152821685159616940",
-    "next_id": "",
+    "next_id": "309174525291904929F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -83,6 +83,64 @@
         "value": {
           "type": "Integer",
           "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_1_MeetSulMatuul\" 60\r\nPlayer->AddItem \"bk_A2_1_SevenVisions\" 1\r\nPlayer->AddItem \"bk_A2_1_TheStranger\" 1\r\nmoddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "309174525291904929F",
+    "prev_id": "309174525291904929",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres la Nerevarine. Eres alguien que puede llegar a ser la Nerevarine. Es un enigma y de los difíciles. Pero has encontrado algunas de las partes y puede que encuentres más. ¿Optas por ser la Nerevarine? Entonces busca las profecías perdidas entre los sacerdotes disidentes del Templo. Encuéntralas, tráemelas y seré tu guía. Y toma estas copias: \"El extraño\" y las Siete Visiones. Ahora. Te he dicho todo lo que sé. Vete. Piensa en todo lo que te he contado. Y haz lo que debe hacerse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -845,7 +845,7 @@
     "flags": "",
     "id": "5751170581154322364",
     "prev_id": "12367187141688628360F",
-    "next_id": "2730917146129921276",
+    "next_id": "5751170581154322364F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -861,14 +861,62 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "Vaya, vaya, vaya. Un forastero. Y Telvanni. ¿Se acabarán algún día las sorpresas? Pues bien, a modo de advertencia amistosa, te ofrezco un pequeño consejo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5751170581154322364F",
+    "prev_id": "5751170581154322364",
+    "next_id": "2730917146129921276",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trerayna dalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Vaya, vaya, vaya. Una @forastera#. Y Telvanni. ¿Se acabarán algún día las sorpresas? Pues bien, a modo de advertencia amistosa, te ofrezco un pequeño consejo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2730917146129921276",
-    "prev_id": "5751170581154322364",
+    "prev_id": "5751170581154322364F",
     "next_id": "2730917146129921276F",
     "data": {
       "dialogue_type": "Greeting",
@@ -1071,7 +1119,7 @@
     "flags": "",
     "id": "257271491726010965",
     "prev_id": "2934725773208020344F",
-    "next_id": "1506124848231934131",
+    "next_id": "257271491726010965F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1098,6 +1146,64 @@
           "type": "Integer",
           "data": 102
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "257271491726010965F",
+    "prev_id": "257271491726010965",
+    "next_id": "1506124848231934131",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vorar helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes de ser la que envió Relam Arinith.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_SlaveMule",
+        "value": {
+          "type": "Integer",
+          "data": 102
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1106,7 +1212,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1506124848231934131",
-    "prev_id": "257271491726010965",
+    "prev_id": "257271491726010965F",
     "next_id": "129545582328615560",
     "data": {
       "dialogue_type": "Greeting",
@@ -1512,6 +1618,42 @@
     "flags": "",
     "id": "8324199972553515186",
     "prev_id": "3187015302332632",
+    "next_id": "8324199972553515186F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugdul gro-kharbush",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Tú el jefe aquí, ¿verdad? ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8324199972553515186F",
+    "prev_id": "8324199972553515186",
     "next_id": "2143621465335213335",
     "data": {
       "dialogue_type": "Greeting",
@@ -1528,14 +1670,26 @@
     "player_faction": "Redoran",
     "sound_path": "",
     "text": "Tú el jefe aquí, ¿verdad? ¿Qué quieres?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2143621465335213335",
-    "prev_id": "8324199972553515186",
+    "prev_id": "8324199972553515186F",
     "next_id": "13058205592685019577",
     "data": {
       "dialogue_type": "Greeting",
@@ -1917,7 +2071,7 @@
     "flags": "",
     "id": "2348427924134421016",
     "prev_id": "142495423193649005",
-    "next_id": "15651222572413527697",
+    "next_id": "2348427924134421016F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1955,6 +2109,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2348427924134421016F",
+    "prev_id": "2348427924134421016",
+    "next_id": "15651222572413527697",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya, hola, %PCRace. Siempre da gusto ver a alguien de los míos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "dancingGirl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -1963,7 +2186,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15651222572413527697",
-    "prev_id": "2348427924134421016",
+    "prev_id": "2348427924134421016F",
+    "next_id": "15651222572413527697F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Un argoniano! ¡Qué emoción! Nunca he tenido a un argoniano... de cliente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "dancingGirl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15651222572413527697F",
+    "prev_id": "15651222572413527697",
     "next_id": "202308843183408667",
     "data": {
       "dialogue_type": "Greeting",
@@ -2002,6 +2283,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -2010,8 +2302,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "202308843183408667",
-    "prev_id": "15651222572413527697",
-    "next_id": "23523322861040224446",
+    "prev_id": "15651222572413527697F",
+    "next_id": "202308843183408667F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2049,6 +2341,75 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202308843183408667F",
+    "prev_id": "202308843183408667",
+    "next_id": "23523322861040224446",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ay, no, otra khajiita no. Todavía me duele lo del último.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "dancingGirl",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -2057,7 +2418,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23523322861040224446",
-    "prev_id": "202308843183408667",
+    "prev_id": "202308843183408667F",
     "next_id": "127743205155719728",
     "data": {
       "dialogue_type": "Greeting",
@@ -3151,7 +3512,7 @@
     "flags": "",
     "id": "1217817362189026777",
     "prev_id": "290445316827329292",
-    "next_id": "683617041214825108",
+    "next_id": "1217817362189026777F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3178,6 +3539,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HR_HonorChallenge 80\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1217817362189026777F",
+    "prev_id": "1217817362189026777",
+    "next_id": "683617041214825108",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ondres nerano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Luchas bastante bien para ser una Redoran. Retiro lo que dije sobre Bolvyn Venim.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "HR_HonorChallenge",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HR_HonorChallenge 80\r\nGoodbye"
@@ -3186,7 +3605,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "683617041214825108",
-    "prev_id": "1217817362189026777",
+    "prev_id": "1217817362189026777F",
     "next_id": "130520164205134028",
     "data": {
       "dialogue_type": "Greeting",
@@ -3400,7 +3819,7 @@
     "flags": "",
     "id": "27258312461302722029",
     "prev_id": "124908687156984366",
-    "next_id": "1722320983117396478",
+    "next_id": "27258312461302722029F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3427,6 +3846,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27258312461302722029F",
+    "prev_id": "27258312461302722029",
+    "next_id": "1722320983117396478",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viatrix petilia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya me hiciste perder demasiado tiempo. Buscaré a otra plebeya que me ayude.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RichPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -3435,7 +3912,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1722320983117396478",
-    "prev_id": "27258312461302722029",
+    "prev_id": "27258312461302722029F",
     "next_id": "10553263031520607",
     "data": {
       "dialogue_type": "Greeting",
@@ -3818,7 +4295,7 @@
     "flags": "",
     "id": "2803715265865726842",
     "prev_id": "2056011092066616795",
-    "next_id": "3257124060996327291",
+    "next_id": "2803715265865726842F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3834,15 +4311,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Ay, qué lástima. Otro pobre viajero desafortunado que acabará mal.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2803715265865726842F",
+    "prev_id": "2803715265865726842",
+    "next_id": "3257124060996327291",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Surus Velvus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ay, qué lástima. Otro pobre viajera desafortunada que acabará mal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "goodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3257124060996327291",
-    "prev_id": "2803715265865726842",
-    "next_id": "180112992640797487",
+    "prev_id": "2803715265865726842F",
+    "next_id": "3257124060996327291F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3858,14 +4383,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No me importa quién seas. Solo te quiero fuera de aquí. O muerto.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3257124060996327291F",
+    "prev_id": "3257124060996327291",
+    "next_id": "180112992640797487",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Bato Veranius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me importa quién seas. Solo te quiero fuera de aquí. O muerta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Goodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "180112992640797487",
-    "prev_id": "3257124060996327291",
+    "prev_id": "3257124060996327291F",
     "next_id": "23783273332125922512",
     "data": {
       "dialogue_type": "Greeting",
@@ -4263,7 +4836,7 @@
     "flags": "",
     "id": "11810145313201124359",
     "prev_id": "6174274542428523132",
-    "next_id": "1698115947203317463",
+    "next_id": "11810145313201124359F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4323,6 +4896,97 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr ; Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; Journal B8_BackDoor3 != 1;\r\nJournal B8_BackDoor3 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11810145313201124359F",
+    "prev_id": "11810145313201124359",
+    "next_id": "1698115947203317463",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy sorprendido. Y algo decepcionado. Creí que eras la Nerevarine, ¿no? ¿Por qué no has cumplido las profecías? ¿Pasa algo? ¿Hiciste algo que no debías? He oído rumores de que el archicanónigo Tholer Saryoni, el sumo sacerdote del Templo, está desesperado y que pide que vayas a hablar con él a la Gran Catedral de la Ciudad de Vivec. Si hay algún problema, quizá deberías ir a hablar con Saryoni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "B8_BackDoor3",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Divayth Fyr ; Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; Journal B8_BackDoor3 != 1;\r\nJournal B8_BackDoor3 1"
@@ -4331,8 +4995,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1698115947203317463",
-    "prev_id": "11810145313201124359",
-    "next_id": "8310196942002629898",
+    "prev_id": "11810145313201124359F",
+    "next_id": "1698115947203317463F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4392,6 +5056,97 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Crassius Curio;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; Journal B8_BackDoor2 != 1;\r\nJournal B8_BackDoor2 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1698115947203317463F",
+    "prev_id": "1698115947203317463",
+    "next_id": "8310196942002629898",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Si eres la Nerevarine, ¿por qué no has cumplido las profecías? Seguro que no se te ha olvidado. No habrás hecho ninguna tontería, ¿verdad? No tienes por qué ser tímido, bomboncito. He oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del Templo, está MUY alterado y que espera que vayas a hablar con él a la Gran Catedral aquí en la Ciudad de Vivec. Quizá sería buena idea. ¿No crees?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "B8_BackDoor2",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Crassius Curio;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; Journal B8_BackDoor2 != 1;\r\nJournal B8_BackDoor2 1"
@@ -4400,8 +5155,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8310196942002629898",
-    "prev_id": "1698115947203317463",
-    "next_id": "29234234002085728877",
+    "prev_id": "1698115947203317463F",
+    "next_id": "8310196942002629898F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4461,6 +5216,97 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";athyn sarethi; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; Journal B8_BackDoor1 != 1;\r\nJournal B8_BackDoor1 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8310196942002629898F",
+    "prev_id": "8310196942002629898",
+    "next_id": "29234234002085728877",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pretendo meterme en tus asuntos. Pero, si eres la Nerevarine, como dicen, ¿por qué no has cumplido las profecías Nerevarine? La gente está aterrada con estos disturbios de la Sexta Casa. No te habrás metido en algún lío, ¿verdad? Un contacto discreto me dice que el archicanónigo Tholer Saryoni, el sumo sacerdote del Templo, se está desesperando y que espera que vayas a hablar con él a la Gran Catedral de la Ciudad de Vivec. Quizá sea lo mejor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "B8_BackDoor1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";athyn sarethi; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; Journal B8_BackDoor1 != 1;\r\nJournal B8_BackDoor1 1"
@@ -4469,7 +5315,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29234234002085728877",
-    "prev_id": "8310196942002629898",
+    "prev_id": "8310196942002629898F",
     "next_id": "16986678797081721",
     "data": {
       "dialogue_type": "Greeting",
@@ -4517,7 +5363,7 @@
     "flags": "",
     "id": "16986678797081721",
     "prev_id": "29234234002085728877",
-    "next_id": "2913731581755124290",
+    "next_id": "16986678797081721F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4566,6 +5412,86 @@
           "type": "Integer",
           "data": 200
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; wraithguardequipped = 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16986678797081721F",
+    "prev_id": "16986678797081721",
+    "next_id": "2913731581755124290",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Recuerda. Cuando te pongas el Guardamano Espectral por primera vez, tendrás que soportar una terrible conmoción. Aunque estés en perfecto estado de salud y la hayas fortalecido todo lo posible, lo más probable es que la conmoción te mate. Ni se te ocurra hasta que estés mucho más sana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "wraithguardEquipped",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 50; wraithguardequipped = 0"
@@ -4574,7 +5500,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2913731581755124290",
-    "prev_id": "16986678797081721",
+    "prev_id": "16986678797081721F",
     "next_id": "2913731581755124290F",
     "data": {
       "dialogue_type": "Greeting",
@@ -5212,7 +6138,7 @@
     "flags": "",
     "id": "45172065601617764",
     "prev_id": "51449342138716704",
-    "next_id": "1978721969183764879",
+    "next_id": "45172065601617764F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5250,6 +6176,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45172065601617764F",
+    "prev_id": "45172065601617764",
+    "next_id": "1978721969183764879",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manis virmaulese",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué haces aquí? ¡Seguro eres una ladrona!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_LootAldruhnMG",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TG_LootAldruhnMG",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -5258,7 +6253,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1978721969183764879",
-    "prev_id": "45172065601617764",
+    "prev_id": "45172065601617764F",
     "next_id": "1413190883195815218",
     "data": {
       "dialogue_type": "Greeting",
@@ -7040,7 +8035,7 @@
     "flags": "",
     "id": "220201511328839224",
     "prev_id": "16263146331418120752",
-    "next_id": "22810173202018316646",
+    "next_id": "220201511328839224F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -7078,6 +8073,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 10; followNow = 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "220201511328839224F",
+    "prev_id": "220201511328839224",
+    "next_id": "22810173202018316646",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, iremos juntas a Ald Daedroth, donde veremos si lograste hacerlo seguro para los Ahemmusa. Te acompañaré hasta que estemos ante la gran estatua, y allí seguiremos hablando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "followNow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal; Journal \"B2_AhemmusaSafe\" >= 10; followNow = 1"
@@ -7086,7 +8150,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22810173202018316646",
-    "prev_id": "220201511328839224",
+    "prev_id": "220201511328839224F",
     "next_id": "212372527952679549",
     "data": {
       "dialogue_type": "Greeting",
@@ -7123,7 +8187,7 @@
     "flags": "",
     "id": "212372527952679549",
     "prev_id": "22810173202018316646",
-    "next_id": "56250022135219827",
+    "next_id": "212372527952679549F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -7161,6 +8225,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212372527952679549F",
+    "prev_id": "212372527952679549",
+    "next_id": "56250022135219827",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero la doctrina del Templo sobre la Nerevarine es clara. Las profecías Nerevarine son supersticiones perversas, basadas en mentiras y engaños. E incluso si las profecías fueran auténticas, ahora que has matado a uno de los jefes de las tribus ashlander ya no hay forma de que esas tribus te acepten como la Nerevarine de la profecía. Me temo que no tenemos nada que discutir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_Failed_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -7169,7 +8302,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "56250022135219827",
-    "prev_id": "212372527952679549",
+    "prev_id": "212372527952679549F",
     "next_id": "208462687586829207",
     "data": {
       "dialogue_type": "Greeting",
@@ -8914,7 +10047,7 @@
     "flags": "",
     "id": "159141733123312338",
     "prev_id": "14218227821660222972",
-    "next_id": "1713964751441821381",
+    "next_id": "159141733123312338F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -8952,6 +10085,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; item misc_dwrv_artifact50 = 1; 1; \r\nPlayer->RemoveItem misc_dwrv_artifact50 1\r\nJournal \"A2_3_CorprusCure\" 15\r\nSetDisposition 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "159141733123312338F",
+    "prev_id": "159141733123312338",
+    "next_id": "1713964751441821381",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Un regalo? ¿Para mí? ¡Qué considerada! Y astuta. Supongo que sabes que soy un coleccionista y que un obsequio así no puede menos que complacerme. Te felicito por tus dotes diplomáticas. Entonces, ¿por qué has intentado adularme? ¿Vienes a consultar al gran Divayth Fyr? ¿Tienes la enfermedad divina? ¿Quieres saquear la mazmorra? ¿O comerte con los ojos a mis hijas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_artifact50",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Divayth Fyr; item misc_dwrv_artifact50 = 1; 1; \r\nPlayer->RemoveItem misc_dwrv_artifact50 1\r\nJournal \"A2_3_CorprusCure\" 15\r\nSetDisposition 80"
@@ -8960,7 +10162,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1713964751441821381",
-    "prev_id": "159141733123312338",
+    "prev_id": "159141733123312338F",
     "next_id": "12986238521349227591",
     "data": {
       "dialogue_type": "Greeting",
@@ -9279,7 +10481,7 @@
     "flags": "",
     "id": "2369510877628230235",
     "prev_id": "31934113292128022669",
-    "next_id": "2492049788411205",
+    "next_id": "2369510877628230235F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 50,
@@ -9306,6 +10508,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2369510877628230235F",
+    "prev_id": "2369510877628230235",
+    "next_id": "2492049788411205",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Vaya! ¡Qué placer! ¡Una visitante! ¡Una distracción entretenida! ¿Vienes a consultar al gran Divayth Fyr? ¿Tienes la enfermedad divina? ¿Quieres saquear la mazmorra? ¿O comerte con los ojos a mis hijas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Divayth Fyr"
@@ -9314,8 +10574,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2492049788411205",
-    "prev_id": "2369510877628230235",
-    "next_id": "24782174232583331520",
+    "prev_id": "2369510877628230235F",
+    "next_id": "2492049788411205F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 50,
@@ -9331,14 +10591,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Tú otra vez? ¡Qué sorpresa y qué placer! ¿No tuvimos ya una charla satisfactoria? ¿Algo más que quieras saber de la enfermedad divina? ¿Ansioso por saquear la mazmorra? ¿Tienes preguntas sobre mis hijas?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2492049788411205F",
+    "prev_id": "2492049788411205",
+    "next_id": "24782174232583331520",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tú otra vez? ¡Qué sorpresa y qué placer! ¿No tuvimos ya una charla satisfactoria? ¿Algo más que quieras saber de la enfermedad divina? ¿Ansiosa por saquear la mazmorra? ¿Tienes preguntas sobre mis hijas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24782174232583331520",
-    "prev_id": "2492049788411205",
+    "prev_id": "2492049788411205F",
     "next_id": "162417771287526700",
     "data": {
       "dialogue_type": "Greeting",
@@ -11308,7 +12616,7 @@
     "flags": "",
     "id": "16505142141215915016",
     "prev_id": "3109819437275595223",
-    "next_id": "21081215651840014044",
+    "next_id": "16505142141215915016F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11335,6 +12643,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Delte Fyr"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16505142141215915016F",
+    "prev_id": "16505142141215915016",
+    "next_id": "21081215651840014044",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delte fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me llamo Delte Fyr. ¿Querías ver a Divayth Fyr? ¿Tienes la enfermedad de corprus? ¿O eres otra héroe andante que viene a saquear la mazmorra?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Delte Fyr"
@@ -11343,7 +12709,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21081215651840014044",
-    "prev_id": "16505142141215915016",
+    "prev_id": "16505142141215915016F",
     "next_id": "111099892177678622",
     "data": {
       "dialogue_type": "Greeting",
@@ -11757,6 +13123,53 @@
     "flags": "",
     "id": "10737815943294447",
     "prev_id": "28758230782144811420",
+    "next_id": "10737815943294447F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vivec_god",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La plaga ha desaparecido y hemos sobrevivido. Ahora debemos dedicarnos a reconstruir el Templo. Y tú debes dedicarte a tus responsabilidades como protector de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; Journal \"C3_DestroyDagoth\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10737815943294447F",
+    "prev_id": "10737815943294447",
     "next_id": "245803040437511662",
     "data": {
       "dialogue_type": "Greeting",
@@ -11784,6 +13197,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; Journal \"C3_DestroyDagoth\" >= 50"
@@ -11792,7 +13216,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "245803040437511662",
-    "prev_id": "10737815943294447",
+    "prev_id": "10737815943294447F",
     "next_id": "2239657872789627356",
     "data": {
       "dialogue_type": "Greeting",
@@ -11900,7 +13324,7 @@
     "flags": "",
     "id": "22112111712176419568",
     "prev_id": "166552843338625147",
-    "next_id": "2190322223223052000",
+    "next_id": "22112111712176419568F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11960,6 +13384,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; has tools"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22112111712176419568F",
+    "prev_id": "22112111712176419568",
+    "next_id": "2190322223223052000",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí empezó. Aquí terminará. ¿Quieres decir algunas palabras de despedida? ¿O prefieres saltarte los discursos e ir directo a nuestro asunto? Al fin y al cabo, tú eres la retadora. Por eso te corresponde la cortesía del primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "wraithguard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sunder",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "keening",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur; has tools"
@@ -11968,7 +13483,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2190322223223052000",
-    "prev_id": "22112111712176419568",
+    "prev_id": "22112111712176419568F",
     "next_id": "1671715344190492888",
     "data": {
       "dialogue_type": "Greeting",
@@ -12027,7 +13542,7 @@
     "flags": "",
     "id": "1671715344190492888",
     "prev_id": "2190322223223052000",
-    "next_id": "1453257882975315967",
+    "next_id": "1671715344190492888F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -12087,6 +13602,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; has tools"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1671715344190492888F",
+    "prev_id": "1671715344190492888",
+    "next_id": "1453257882975315967",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí empezó. Aquí terminará. ¿Quieres decir algunas palabras de despedida? ¿O prefieres saltarte los discursos e ir directo a nuestro asunto? Al fin y al cabo, tú eres la retadora. Por eso te corresponde la cortesía del primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "wraithguard_jury_rig",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sunder",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "keening",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur; has tools"
@@ -12095,7 +13701,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1453257882975315967",
-    "prev_id": "1671715344190492888",
+    "prev_id": "1671715344190492888F",
     "next_id": "305361363183812110",
     "data": {
       "dialogue_type": "Greeting",
@@ -12154,7 +13760,7 @@
     "flags": "",
     "id": "305361363183812110",
     "prev_id": "1453257882975315967",
-    "next_id": "19642283041589325887",
+    "next_id": "305361363183812110F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -12181,6 +13787,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305361363183812110F",
+    "prev_id": "305361363183812110",
+    "next_id": "19642283041589325887",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué extraño! Este desenlace no lo había previsto. Que @no vinieses preparada#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -12189,8 +13853,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19642283041589325887",
-    "prev_id": "305361363183812110",
-    "next_id": "2664023040146732706",
+    "prev_id": "305361363183812110F",
+    "next_id": "19642283041589325887F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -12206,14 +13870,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Hasta que te vea mejor preparado, no tenemos nada que discutir.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur; not all tools;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19642283041589325887F",
+    "prev_id": "19642283041589325887",
+    "next_id": "2664023040146732706",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hasta que te vea mejor preparada, no tenemos nada que discutir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Dagoth Ur; not all tools;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2664023040146732706",
-    "prev_id": "19642283041589325887",
+    "prev_id": "19642283041589325887F",
     "next_id": "1788966312321918569",
     "data": {
       "dialogue_type": "Greeting",
@@ -12695,7 +14407,7 @@
     "flags": "",
     "id": "16538300371313719685",
     "prev_id": "1372422887257055964F",
-    "next_id": "3038427842789421995",
+    "next_id": "16538300371313719685F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -12744,6 +14456,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; followNow = 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16538300371313719685F",
+    "prev_id": "16538300371313719685",
+    "next_id": "3038427842789421995",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, %PCName. Vamos a @viajar juntas# al campamento Zainab. Cuando lleguemos allí, hablaremos más de mi nuevo prometido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 47
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "followNow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; followNow = 1"
@@ -12752,7 +14544,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3038427842789421995",
-    "prev_id": "16538300371313719685",
+    "prev_id": "16538300371313719685F",
     "next_id": "1994023638165959738",
     "data": {
       "dialogue_type": "Greeting",
@@ -13604,6 +15396,53 @@
     "flags": "",
     "id": "16638405123153970",
     "prev_id": "6916295372987327138",
+    "next_id": "16638405123153970F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya, vaya, vaya. ¿Qué tenemos aquí? ¿Traes tu invitación? ¿Eres un Jugador del Juego? ¿O una de las Piezas del Juego? ¿O un humilde Espectador?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Hlireni Indavel"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16638405123153970F",
+    "prev_id": "16638405123153970",
     "next_id": "22249104392701424873",
     "data": {
       "dialogue_type": "Greeting",
@@ -13631,6 +15470,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Hlireni Indavel"
@@ -13639,7 +15489,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22249104392701424873",
-    "prev_id": "16638405123153970",
+    "prev_id": "16638405123153970F",
     "next_id": "45734515193616635",
     "data": {
       "dialogue_type": "Greeting",
@@ -20730,7 +22580,7 @@
     "flags": "",
     "id": "5562177692283826616",
     "prev_id": "2215529462764623100",
-    "next_id": "2714312089177516612",
+    "next_id": "5562177692283826616F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -20757,6 +22607,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dagoth Uvil; Kogoruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5562177692283826616F",
+    "prev_id": "5562177692283826616",
+    "next_id": "2714312089177516612",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth uvil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName. ¿Heroína bendecida por las estrellas? ¿O el Peón de los daedra? Solo hay una forma de averiguarlo. Si te atreves.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Dagoth Uvil; Kogoruhn"
@@ -20765,7 +22673,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2714312089177516612",
-    "prev_id": "5562177692283826616",
+    "prev_id": "5562177692283826616F",
     "next_id": "2113134302501210239",
     "data": {
       "dialogue_type": "Greeting",
@@ -20790,7 +22698,7 @@
     "flags": "",
     "id": "2113134302501210239",
     "prev_id": "2714312089177516612",
-    "next_id": "15284121342264030153",
+    "next_id": "2113134302501210239F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -20817,6 +22725,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dagoth Ulen; Kogoruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2113134302501210239F",
+    "prev_id": "2113134302501210239",
+    "next_id": "15284121342264030153",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth ulen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Mira! ¡Es la @Necia de Azura#! Mírate nada más. Nada en ti es real. Solo una patética marioneta de la profecía. ¿Y crees que puedes confiar en los señores daedra?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Dagoth Ulen; Kogoruhn"
@@ -20825,7 +22791,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15284121342264030153",
-    "prev_id": "2113134302501210239",
+    "prev_id": "2113134302501210239F",
     "next_id": "15284121342264030153F",
     "data": {
       "dialogue_type": "Greeting",
@@ -20934,6 +22900,42 @@
     "flags": "",
     "id": "9333138913204321599",
     "prev_id": "1751832505196081433",
+    "next_id": "9333138913204321599F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth reler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un insecto. Una mala hierba. Una mota de polvo. Ocupado, ocupado, ocupado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dagoth Reler; Kogoruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9333138913204321599F",
+    "prev_id": "9333138913204321599",
     "next_id": "1132280562115717972",
     "data": {
       "dialogue_type": "Greeting",
@@ -20950,14 +22952,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Un insecto. Una mala hierba. Una mota de polvo. Ocupado, ocupado, ocupado.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Dagoth Reler; Kogoruhn"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1132280562115717972",
-    "prev_id": "9333138913204321599",
+    "prev_id": "9333138913204321599F",
     "next_id": "9182100292113015600",
     "data": {
       "dialogue_type": "Greeting",
@@ -21498,7 +23512,7 @@
     "flags": "",
     "id": "15604253692368232577",
     "prev_id": "30468157711655810188",
-    "next_id": "2944922372226625958",
+    "next_id": "15604253692368232577F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21525,6 +23539,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ash Wight; Kogoruhn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15604253692368232577F",
+    "prev_id": "15604253692368232577",
+    "next_id": "2944922372226625958",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dialog placeholder",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Kogoruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te tenemos vigilada, %PCName. Te vemos despierta y dormida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ash Wight; Kogoruhn"
@@ -21533,7 +23605,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2944922372226625958",
-    "prev_id": "15604253692368232577",
+    "prev_id": "15604253692368232577F",
     "next_id": "25738247542214816949",
     "data": {
       "dialogue_type": "Greeting",
@@ -21594,6 +23666,42 @@
     "flags": "",
     "id": "1699342602946520428",
     "prev_id": "25738247542214816949",
+    "next_id": "1699342602946520428F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ascended_sleeper",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un insecto. Una mala hierba. Una mota de polvo. Ocupado, ocupado, ocupado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; ascended sleeper"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1699342602946520428F",
+    "prev_id": "1699342602946520428",
     "next_id": "2769788482274927645",
     "data": {
       "dialogue_type": "Greeting",
@@ -21610,14 +23718,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Un insecto. Una mala hierba. Una mota de polvo. Ocupado, ocupado, ocupado.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; ascended sleeper"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2769788482274927645",
-    "prev_id": "1699342602946520428",
+    "prev_id": "1699342602946520428F",
     "next_id": "11542311312853310177",
     "data": {
       "dialogue_type": "Greeting",
@@ -22360,7 +24480,7 @@
     "flags": "",
     "id": "2335519473257483061",
     "prev_id": "1031031522181778313",
-    "next_id": "1261719499778122631",
+    "next_id": "2335519473257483061F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -22376,14 +24496,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Adelante, hablador. Habla, habla, habla. Lo que sea con tal de retrasar la derrota que se te viene encima.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Vemyn; fighter"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2335519473257483061F",
+    "prev_id": "2335519473257483061",
+    "next_id": "1261719499778122631",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth vemyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante, habladora. Habla, habla, habla. Lo que sea con tal de retrasar la derrota que se te viene encima.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Dagoth Vemyn; fighter"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1261719499778122631",
-    "prev_id": "2335519473257483061",
+    "prev_id": "2335519473257483061F",
     "next_id": "2538918382060431000",
     "data": {
       "dialogue_type": "Greeting",
@@ -22934,7 +25102,7 @@
     "flags": "",
     "id": "2591715015202587515",
     "prev_id": "15530263941652121194",
-    "next_id": "2580016962292434560",
+    "next_id": "2591715015202587515F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -22961,6 +25129,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dreamers; default Dreamer dialog; covers Dreamer_Talker01 to Dreamer_Talker12; Talked to PC = 0\r\nmodDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2591715015202587515F",
+    "prev_id": "2591715015202587515",
+    "next_id": "2580016962292434560",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Dreamers",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te tenemos en nuestro punto de mira, %PCName. Te vemos despierta y dormida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dreamers; default Dreamer dialog; covers Dreamer_Talker01 to Dreamer_Talker12; Talked to PC = 0\r\nmodDisposition -10"
@@ -22969,7 +25195,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2580016962292434560",
-    "prev_id": "2591715015202587515",
+    "prev_id": "2591715015202587515F",
     "next_id": "13485155191958727289",
     "data": {
       "dialogue_type": "Greeting",

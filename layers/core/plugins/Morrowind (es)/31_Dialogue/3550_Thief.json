@@ -1102,7 +1102,7 @@
     "flags": "",
     "id": "140702321059695555",
     "prev_id": "2937053331801429242",
-    "next_id": "1409136512275820334",
+    "next_id": "140702321059695555F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1129,6 +1129,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "140702321059695555F",
+    "prev_id": "140702321059695555",
+    "next_id": "1409136512275820334",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\f\\Thf_IF001.mp3",
+    "text": "¡Socorro! ¡Guardias! ¡Una ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1137,7 +1195,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1409136512275820334",
-    "prev_id": "140702321059695555",
+    "prev_id": "140702321059695555F",
     "next_id": "1011229148589113508",
     "data": {
       "dialogue_type": "Voice",
@@ -1850,7 +1908,7 @@
     "flags": "",
     "id": "20039323266725704",
     "prev_id": "2921899332154219332F",
-    "next_id": "236525222512116669",
+    "next_id": "20039323266725704F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1877,6 +1935,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20039323266725704F",
+    "prev_id": "20039323266725704",
+    "next_id": "236525222512116669",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Thf_OF002.mp3",
+    "text": "¡Guardias! ¡Una ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset with dialog."
@@ -1885,7 +2001,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "236525222512116669",
-    "prev_id": "20039323266725704",
+    "prev_id": "20039323266725704F",
     "next_id": "118258642054619141",
     "data": {
       "dialogue_type": "Voice",
@@ -2030,7 +2146,7 @@
     "flags": "",
     "id": "3251413082970814218",
     "prev_id": "231511527298652979",
-    "next_id": "609119514250171384",
+    "next_id": "3251413082970814218F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2057,6 +2173,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3251413082970814218F",
+    "prev_id": "3251413082970814218",
+    "next_id": "609119514250171384",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF003.mp3",
+    "text": "¡Maten a la ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset with dialog."
@@ -2065,8 +2239,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "609119514250171384",
-    "prev_id": "3251413082970814218",
-    "next_id": "30574481017472787",
+    "prev_id": "3251413082970814218F",
+    "next_id": "609119514250171384F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2093,6 +2267,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "609119514250171384F",
+    "prev_id": "609119514250171384",
+    "next_id": "30574481017472787",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF002.mp3",
+    "text": "¡Rápido, aquí! ¡Una ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset with dialog."
@@ -2101,8 +2333,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30574481017472787",
-    "prev_id": "609119514250171384",
-    "next_id": "178830953123721880",
+    "prev_id": "609119514250171384F",
+    "next_id": "30574481017472787F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2129,6 +2361,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30574481017472787F",
+    "prev_id": "30574481017472787",
+    "next_id": "178830953123721880",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Thf_NF001.mp3",
+    "text": "¡Detengan a esa ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset with dialog."
@@ -2137,7 +2427,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "178830953123721880",
-    "prev_id": "30574481017472787",
+    "prev_id": "30574481017472787F",
     "next_id": "31720300371177622304",
     "data": {
       "dialogue_type": "Voice",
@@ -2162,7 +2452,7 @@
     "flags": "",
     "id": "31720300371177622304",
     "prev_id": "178830953123721880",
-    "next_id": "1853255142486131232",
+    "next_id": "31720300371177622304F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2189,6 +2479,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset with dialog."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31720300371177622304F",
+    "prev_id": "31720300371177622304",
+    "next_id": "1853255142486131232",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM004.mp3",
+    "text": "¡Hay una ladrona aquí! ¡Guardias!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset with dialog."
@@ -2197,8 +2545,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1853255142486131232",
-    "prev_id": "31720300371177622304",
-    "next_id": "1100683671690523952",
+    "prev_id": "31720300371177622304F",
+    "next_id": "1853255142486131232F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2225,6 +2573,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1853255142486131232F",
+    "prev_id": "1853255142486131232",
+    "next_id": "1100683671690523952",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Thf_NM003.mp3",
+    "text": "¡Maten a la ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2233,7 +2639,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1100683671690523952",
-    "prev_id": "1853255142486131232",
+    "prev_id": "1853255142486131232F",
     "next_id": "1100683671690523952F",
     "data": {
       "dialogue_type": "Voice",
@@ -2494,7 +2900,7 @@
     "flags": "",
     "id": "2968517341260345072",
     "prev_id": "1369762292311520782F",
-    "next_id": "1333897801304429683",
+    "next_id": "2968517341260345072F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2532,6 +2938,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2968517341260345072F",
+    "prev_id": "2968517341260345072",
+    "next_id": "1333897801304429683",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Thf_IM001.mp3",
+    "text": "¡Socorro! ¡Guardias! ¡Una ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2540,7 +3015,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1333897801304429683",
-    "prev_id": "2968517341260345072",
+    "prev_id": "2968517341260345072F",
     "next_id": "2079411029939910790",
     "data": {
       "dialogue_type": "Voice",
@@ -3251,7 +3726,7 @@
     "flags": "",
     "id": "30503258701299723731",
     "prev_id": "825513311934212978",
-    "next_id": "3161919944775010281",
+    "next_id": "30503258701299723731F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3278,6 +3753,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30503258701299723731F",
+    "prev_id": "30503258701299723731",
+    "next_id": "3161919944775010281",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Thf_HF001.mp3",
+    "text": "¡Ah, ladronzuela! ¡Vuelve aquí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset"
@@ -3286,7 +3819,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3161919944775010281",
-    "prev_id": "30503258701299723731",
+    "prev_id": "30503258701299723731F",
     "next_id": "188122352300623914",
     "data": {
       "dialogue_type": "Voice",
@@ -3311,7 +3844,7 @@
     "flags": "",
     "id": "188122352300623914",
     "prev_id": "3161919944775010281",
-    "next_id": "11856209471280716543",
+    "next_id": "188122352300623914F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3338,6 +3871,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188122352300623914F",
+    "prev_id": "188122352300623914",
+    "next_id": "11856209471280716543",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\f\\Hlo_DF027.mp3",
+    "text": "¡Asquerosa s'wit!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset"
@@ -3346,7 +3937,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11856209471280716543",
-    "prev_id": "188122352300623914",
+    "prev_id": "188122352300623914F",
     "next_id": "2671412565237926589",
     "data": {
       "dialogue_type": "Voice",
@@ -3609,7 +4200,7 @@
     "flags": "",
     "id": "189539317100891637",
     "prev_id": "3211723823187893392",
-    "next_id": "8368220235831838",
+    "next_id": "189539317100891637F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3636,6 +4227,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Replace asset"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "189539317100891637F",
+    "prev_id": "189539317100891637",
+    "next_id": "8368220235831838",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Thf_DM002.mp3",
+    "text": "¡Miserable ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Replace asset"
@@ -3644,7 +4293,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8368220235831838",
-    "prev_id": "189539317100891637",
+    "prev_id": "189539317100891637F",
     "next_id": "8368220235831838F",
     "data": {
       "dialogue_type": "Voice",
@@ -3967,7 +4616,7 @@
     "flags": "",
     "id": "7750180291704115862",
     "prev_id": "2046123233289325377",
-    "next_id": "16382120443263716505",
+    "next_id": "7750180291704115862F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3994,6 +4643,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7750180291704115862F",
+    "prev_id": "7750180291704115862",
+    "next_id": "16382120443263716505",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Thf_BM003.mp3",
+    "text": "¡Ladrona cobarde!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4002,7 +4709,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16382120443263716505",
-    "prev_id": "7750180291704115862",
+    "prev_id": "7750180291704115862F",
     "next_id": "590823082156729994",
     "data": {
       "dialogue_type": "Voice",
@@ -4467,7 +5174,7 @@
     "flags": "",
     "id": "2211382833189414648",
     "prev_id": "3704272232177520349F",
-    "next_id": "166471770226635747",
+    "next_id": "2211382833189414648F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4494,6 +5201,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2211382833189414648F",
+    "prev_id": "2211382833189414648",
+    "next_id": "166471770226635747",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Thf_WF003.mp3",
+    "text": "¡Aquí! ¡Una ladrona!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4502,7 +5267,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "166471770226635747",
-    "prev_id": "2211382833189414648",
+    "prev_id": "2211382833189414648F",
     "next_id": "2280770961518626872",
     "data": {
       "dialogue_type": "Voice",

@@ -399,6 +399,53 @@
     "flags": "",
     "id": "28513173801072011314",
     "prev_id": "9522118712685313498",
+    "next_id": "28513173801072011314F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Elvil Vidron, en Suran, afirma ser el Nerevarine y anuncia profecías de perdición. No podemos tener dos Nerevarines. Ve a verlo y demuéstrale que el verdadero Encarnado eres tú.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_FalseIncarnate 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28513173801072011314F",
+    "prev_id": "28513173801072011314",
     "next_id": "13928406931728625",
     "data": {
       "dialogue_type": "Topic",
@@ -426,6 +473,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_FalseIncarnate 10"
@@ -434,7 +492,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13928406931728625",
-    "prev_id": "28513173801072011314",
+    "prev_id": "28513173801072011314F",
     "next_id": "2322237471579918257",
     "data": {
       "dialogue_type": "Topic",
@@ -554,7 +612,7 @@
     "flags": "",
     "id": "2943523480103622571",
     "prev_id": "2334490831858019154",
-    "next_id": "26600176262558618889",
+    "next_id": "2943523480103622571F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 50,
@@ -581,6 +639,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2943523480103622571F",
+    "prev_id": "2943523480103622571",
+    "next_id": "26600176262558618889",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elvil vidron",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me das lástima, incrédula. La tormenta te arrastrará como a la ceniza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -5\r\nGoodbye"
@@ -589,7 +705,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26600176262558618889",
-    "prev_id": "2943523480103622571",
+    "prev_id": "2943523480103622571F",
     "next_id": "1315815681109111762",
     "data": {
       "dialogue_type": "Topic",

@@ -245,7 +245,7 @@
     "flags": "",
     "id": "250321397668325662",
     "prev_id": "13609269541783720976F",
-    "next_id": "35728156407925115",
+    "next_id": "250321397668325662F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -272,6 +272,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ThiefTrader\" 35\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "250321397668325662F",
+    "prev_id": "250321397668325662",
+    "next_id": "35728156407925115",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? No te importa mucho el juramento que hiciste, ¿eh, \"hermana\"? No lo olvidaré. No, te aseguro que no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_ThiefTrader\" 35\r\nGoodbye"
@@ -280,7 +338,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "35728156407925115",
-    "prev_id": "250321397668325662",
+    "prev_id": "250321397668325662F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

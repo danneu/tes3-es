@@ -267,7 +267,7 @@
     "flags": "",
     "id": "10822149393159317396",
     "prev_id": "894426246211478972",
-    "next_id": "25282306142985410947",
+    "next_id": "10822149393159317396F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -305,6 +305,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10822149393159317396F",
+    "prev_id": "10822149393159317396",
+    "next_id": "25282306142985410947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "banor seran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pareces de las decentes. Aunque sin mucha cabeza. Te lo voy a dejar claro. No hay brandy para el Culto Imperial, ni importado ni de ningún otro tipo. ¿Me entiendes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC12_dinner",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -313,7 +382,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25282306142985410947",
-    "prev_id": "10822149393159317396",
+    "prev_id": "10822149393159317396F",
     "next_id": "34519558449010157",
     "data": {
       "dialogue_type": "Topic",

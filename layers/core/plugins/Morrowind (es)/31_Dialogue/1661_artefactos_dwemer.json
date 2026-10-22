@@ -543,7 +543,7 @@
     "flags": "",
     "id": "186065066243399448",
     "prev_id": "22868983018850449",
-    "next_id": "2032240142386719995",
+    "next_id": "186065066243399448F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -570,6 +570,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem misc_dwrv_artifact60 1\r\nAddItem misc_dwrv_artifact60 1\r\nPlayer->RemoveItem misc_dwrv_goblet00 1\r\nAddItem misc_dwrv_goblet00 1\r\nPlayer->RemoveItem misc_dwrv_bowl00 1\r\nAddItem misc_dwrv_bowl00 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "186065066243399448F",
+    "prev_id": "186065066243399448",
+    "next_id": "2032240142386719995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ra'zhid",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque sabes quién es quién por aquí. Ra'Zhid no tiene los artefactos dwemer. ¿Entiendes? Lárgate, gatita.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->RemoveItem misc_dwrv_artifact60 1\r\nAddItem misc_dwrv_artifact60 1\r\nPlayer->RemoveItem misc_dwrv_goblet00 1\r\nAddItem misc_dwrv_goblet00 1\r\nPlayer->RemoveItem misc_dwrv_bowl00 1\r\nAddItem misc_dwrv_bowl00 1"
@@ -578,7 +636,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2032240142386719995",
-    "prev_id": "186065066243399448",
+    "prev_id": "186065066243399448F",
     "next_id": "2920626030746112878",
     "data": {
       "dialogue_type": "Topic",

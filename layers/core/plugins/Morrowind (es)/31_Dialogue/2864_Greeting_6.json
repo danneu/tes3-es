@@ -1560,7 +1560,7 @@
     "flags": "",
     "id": "135323138334058449",
     "prev_id": "246142351970125790F",
-    "next_id": "2680230101858621045",
+    "next_id": "135323138334058449F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1598,6 +1598,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135323138334058449F",
+    "prev_id": "135323138334058449",
+    "next_id": "2680230101858621045",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Es %PCName! ¡La Nerevarine!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1606,7 +1675,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2680230101858621045",
-    "prev_id": "135323138334058449",
+    "prev_id": "135323138334058449F",
     "next_id": "2680230101858621045F",
     "data": {
       "dialogue_type": "Greeting",
@@ -2887,7 +2956,7 @@
     "flags": "",
     "id": "2443225763508024020",
     "prev_id": "29860737160857199F",
-    "next_id": "2224123934324487052",
+    "next_id": "2443225763508024020F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 80,
@@ -2914,6 +2983,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2443225763508024020F",
+    "prev_id": "2443225763508024020",
+    "next_id": "2224123934324487052",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Has conseguido un lugar seguro para los Ahemmusa. ¿De verdad eres la Nerevarine? Sin duda será una historia que les contaré a nuestros hijos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50"
@@ -2922,8 +3049,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2224123934324487052",
-    "prev_id": "2443225763508024020",
-    "next_id": "320002082121730642",
+    "prev_id": "2443225763508024020F",
+    "next_id": "2224123934324487052F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2950,6 +3077,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2224123934324487052F",
+    "prev_id": "2224123934324487052",
+    "next_id": "320002082121730642",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, %PCName. Has conseguido un lugar seguro para los Ahemmusa. ¿De verdad eres la Nerevarine? Sin duda será una historia que les contaré a nuestros hijos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50\r\nmodDisposition 10"
@@ -2958,7 +3143,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "320002082121730642",
-    "prev_id": "2224123934324487052",
+    "prev_id": "2224123934324487052F",
     "next_id": "2894131586171246228",
     "data": {
       "dialogue_type": "Greeting",
@@ -3006,7 +3191,7 @@
     "flags": "",
     "id": "2894131586171246228",
     "prev_id": "320002082121730642",
-    "next_id": "42493163422787408",
+    "next_id": "2894131586171246228F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 70,
@@ -3044,6 +3229,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50\r\nmodDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2894131586171246228F",
+    "prev_id": "2894131586171246228",
+    "next_id": "42493163422787408",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres %PCName. Dicen que encontraste el amuleto de Ashamanu y que ahora la mujer sabia puede curar la enfermedad. Y hemos oído a algunos decir que eres la Nerevarine. Te lo agradecemos mucho. ¿Tienes necesidad de algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50\r\nmodDisposition 20"
@@ -3052,8 +3306,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "42493163422787408",
-    "prev_id": "2894131586171246228",
-    "next_id": "2562167361630629356",
+    "prev_id": "2894131586171246228F",
+    "next_id": "42493163422787408F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3091,6 +3345,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50\r\nmodDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42493163422787408F",
+    "prev_id": "42493163422787408",
+    "next_id": "2562167361630629356",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres %PCName. Dicen que encontraste el amuleto de Ashamanu y que ahora la mujer sabia puede curar la enfermedad. Y hemos oído a algunos decir que eres la Nerevarine. Te lo agradecemos mucho. ¿Tienes necesidad de algo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50\r\nmodDisposition 20"
@@ -3099,8 +3422,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2562167361630629356",
-    "prev_id": "42493163422787408",
-    "next_id": "1155776531938025942",
+    "prev_id": "42493163422787408F",
+    "next_id": "2562167361630629356F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -3127,6 +3450,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2562167361630629356F",
+    "prev_id": "2562167361630629356",
+    "next_id": "1155776531938025942",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres %PCName. Hemos oído decir a algunos que eres la Nerevarine. ¿Qué quieres de mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Ahemmusa Camp; Journal \"A2-6_Incarnate\" >= 50"
@@ -3135,7 +3516,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1155776531938025942",
-    "prev_id": "2562167361630629356",
+    "prev_id": "2562167361630629356F",
     "next_id": "1155776531938025942F",
     "data": {
       "dialogue_type": "Greeting",

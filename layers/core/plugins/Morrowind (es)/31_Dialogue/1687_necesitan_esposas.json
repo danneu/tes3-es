@@ -370,7 +370,7 @@
     "flags": "",
     "id": "50602217210958681",
     "prev_id": "2120265051479525199",
-    "next_id": "2912240981922779",
+    "next_id": "50602217210958681F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -386,14 +386,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué? ¿Por qué iba a irme de aquí con un total desconocido para casarme con un hombre al que nunca he visto?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50602217210958681F",
+    "prev_id": "50602217210958681",
+    "next_id": "2912240981922779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathusa girethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué? ¿Por qué iba a irme de aquí con una total desconocida para casarme con un hombre al que nunca he visto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "ModDisposition -10"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2912240981922779",
-    "prev_id": "50602217210958681",
+    "prev_id": "50602217210958681F",
     "next_id": "24758244462871611733",
     "data": {
       "dialogue_type": "Topic",
@@ -682,6 +730,64 @@
     "flags": "",
     "id": "6792127312668827434",
     "prev_id": "1481725891423014868",
+    "next_id": "6792127312668827434F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galyn arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya lo sé. Eres el señor del Feudo Indarys. ¿Dijiste que necesitabas esposas allí? ¿Por qué me lo preguntas a mí? No busco esposo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 240
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Los Lámparas Gemelas iluminan el camino de la libertad. Envía tus esclavas al Feudo Indarys.\" 1 \"Lo siento. Se lo diré a otra persona.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6792127312668827434F",
+    "prev_id": "6792127312668827434",
     "next_id": "143436503739124",
     "data": {
       "dialogue_type": "Topic",
@@ -720,6 +826,17 @@
           "type": "Integer",
           "data": 240
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Los Lámparas Gemelas iluminan el camino de la libertad. Envía tus esclavas al Feudo Indarys.\" 1 \"Lo siento. Se lo diré a otra persona.\" 2"
@@ -728,7 +845,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "143436503739124",
-    "prev_id": "6792127312668827434",
+    "prev_id": "6792127312668827434F",
     "next_id": "311222780364814661",
     "data": {
       "dialogue_type": "Topic",

@@ -10,7 +10,7 @@
     "flags": "",
     "id": "754015538380312340",
     "prev_id": "",
-    "next_id": "185642253342474301",
+    "next_id": "754015538380312340F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Danso Indules;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "754015538380312340F",
+    "prev_id": "754015538380312340",
+    "next_id": "185642253342474301",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como has dado muerte a uno de los líderes de las tribus ashlander, no hay posibilidad alguna de que puedan considerarte la Nerevarine de la profecía. No te aceptarán. Y ahora tampoco hay forma de que el archicanónigo quiera hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_Failed_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Danso Indules;"
@@ -45,8 +103,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "185642253342474301",
-    "prev_id": "754015538380312340",
-    "next_id": "109492082339932715",
+    "prev_id": "754015538380312340F",
+    "next_id": "185642253342474301F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +131,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "185642253342474301F",
+    "prev_id": "185642253342474301",
+    "next_id": "109492082339932715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Todos hemos oído las noticias! ¡Es maravilloso que Vivec te haya proclamado su campeona y que vayas a enfrentarte a Dagoth Ur bajo la Montaña Roja! Y, alegría de alegrías, el Templo se ha reconciliado con los Sacerdotes Disidentes, y de nuevo estamos unidos en nuestra fe y nuestra misión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Danso Indules; Journal \"B8_MeetVivec\" >= 50;"
@@ -81,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "109492082339932715",
-    "prev_id": "185642253342474301",
+    "prev_id": "185642253342474301F",
     "next_id": "10480127003029027954",
     "data": {
       "dialogue_type": "Topic",
@@ -118,7 +234,7 @@
     "flags": "",
     "id": "10480127003029027954",
     "prev_id": "109492082339932715",
-    "next_id": "2763538231500206",
+    "next_id": "10480127003029027954F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -156,6 +272,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Danso Indules; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50\r\nJournal \"B8_MeetVivec\"  5\r\n\"ordinator_high fane\"->setFight 30\r\n\"ordinator_high fane\"->setDisposition 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10480127003029027954F",
+    "prev_id": "10480127003029027954",
+    "next_id": "2763538231500206",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El archicanónigo está en sus aposentos privados y tiene muchas ganas de hablar contigo, pero debo advertirte... tienes que evitar confrontaciones con los ordenanzas a toda costa. El archicanónigo ha hablado con los ordenanzas de la Gran Catedral, pero si eres una criminal buscada, puede que intenten arrestarte. Si se derrama la sangre de los fieles sirvientes del Templo, la reconciliación será mucho más difícil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Danso Indules; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50\r\nJournal \"B8_MeetVivec\"  5\r\n\"ordinator_high fane\"->setFight 30\r\n\"ordinator_high fane\"->setDisposition 50"
@@ -164,7 +349,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2763538231500206",
-    "prev_id": "10480127003029027954",
+    "prev_id": "10480127003029027954F",
     "next_id": "1954025441860514168",
     "data": {
       "dialogue_type": "Topic",

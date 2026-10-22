@@ -579,7 +579,7 @@
     "flags": "",
     "id": "7188160771830629224",
     "prev_id": "834312189174612450",
-    "next_id": "14807917288444646",
+    "next_id": "7188160771830629224F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -606,6 +606,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_WinCamonna 100\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7188160771830629224F",
+    "prev_id": "7188160771830629224",
+    "next_id": "14807917288444646",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, supe que eres la adalid de la Casa Hlaalu. No podrías ostentar ese rango si Orvas Dren no lo quisiera. Como ya tienes algún tipo de acuerdo con él, te nombraré nuevo gran maestro de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_WinCamonna 100\r\nPCRaiseRank \"Hlaalu\"\r\nPCRaiseRank \"Hlaalu\"\r\nPlayer->ModReputation 1"
@@ -614,7 +672,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14807917288444646",
-    "prev_id": "7188160771830629224",
+    "prev_id": "7188160771830629224F",
     "next_id": "22583368082715200",
     "data": {
       "dialogue_type": "Topic",

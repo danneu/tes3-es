@@ -281,7 +281,7 @@
     "flags": "",
     "id": "5596160032549621512",
     "prev_id": "1230317812860918762F",
-    "next_id": "310921095314676837",
+    "next_id": "5596160032549621512F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -319,6 +319,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 20\r\nChoice \"Te ayudaré a llegar a ese lugar. Es la Granja de Sterdecan, no muy lejos de aquí.\" 1 \"Lo siento. No deseo involucrarme en esto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5596160032549621512F",
+    "prev_id": "5596160032549621512",
+    "next_id": "310921095314676837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ser bondadoso y magno, de la Plantación Dren escapé hace poco. Muy crueles fueron conmigo allí. Por favor, gran amiga, ¿no quieres ayudarme? He oído que hay un lugar cerca de aquí que ayuda a los de mi condición, oh ser magno y bondadoso. Te lo ruego.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps3",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_FakeSlave\" 20\r\nChoice \"Te ayudaré a llegar a ese lugar. Es la Granja de Sterdecan, no muy lejos de aquí.\" 1 \"Lo siento. No deseo involucrarme en esto.\" 3"
@@ -327,8 +396,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "310921095314676837",
-    "prev_id": "5596160032549621512",
-    "next_id": "30831231841368617250",
+    "prev_id": "5596160032549621512F",
+    "next_id": "310921095314676837F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -366,6 +435,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_FakeSlave\" 20\r\nChoice \"Te ayudaré a llegar a ese lugar. Es la Granja de Sterdecan, no muy lejos de aquí.\" 1 \"Lo siento. No deseo involucrarme en esto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "310921095314676837F",
+    "prev_id": "310921095314676837",
+    "next_id": "30831231841368617250",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh, ser bondadoso y magno, de la Plantación Dren escapé hace poco. Muy crueles fueron conmigo allí. Por favor, gran amiga, ¿no quieres ayudarme? He oído que hay un lugar cerca de aquí que ayuda a los de mi condición, oh ser magno y bondadoso. Te lo ruego.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_TwinLamps1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_FakeSlave\" 20\r\nChoice \"Te ayudaré a llegar a ese lugar. Es la Granja de Sterdecan, no muy lejos de aquí.\" 1 \"Lo siento. No deseo involucrarme en esto.\" 3"
@@ -374,7 +512,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30831231841368617250",
-    "prev_id": "310921095314676837",
+    "prev_id": "310921095314676837F",
     "next_id": "30831231841368617250F",
     "data": {
       "dialogue_type": "Topic",

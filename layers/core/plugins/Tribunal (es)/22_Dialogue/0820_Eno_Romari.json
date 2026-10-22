@@ -58,7 +58,7 @@
     "flags": "",
     "id": "24762307961466221244",
     "prev_id": "2842026976230887887",
-    "next_id": "28919299633036421442",
+    "next_id": "24762307961466221244F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -96,6 +96,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24762307961466221244F",
+    "prev_id": "24762307961466221244",
+    "next_id": "28919299633036421442",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No quería que lo mataran! Me disgustas, necia mortal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_ShowPower",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "eno romari",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -104,7 +173,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28919299633036421442",
-    "prev_id": "24762307961466221244",
+    "prev_id": "24762307961466221244F",
     "next_id": "804810767183614665",
     "data": {
       "dialogue_type": "Topic",

@@ -46,7 +46,7 @@
     "flags": "",
     "id": "1368823450872210624",
     "prev_id": "10598195842914226196",
-    "next_id": "239495628700830035",
+    "next_id": "1368823450872210624F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1368823450872210624F",
+    "prev_id": "1368823450872210624",
+    "next_id": "239495628700830035",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Aunque Sjoring Corazón-de-Piedra está muerto, no debemos confiarnos. Me temo que se nos avecinan tiempos inquietantes, no solo para el Gremio de Luchadores, sino para todo Tamriel. Mantente alerta y siempre preparada para las amenazas que están por venir. Usa tu posición como maestro del Gremio para intentar proteger al Gremio de Luchadores, no aliándote con gente como la Camonna Tong, sino a base de trabajo duro y altas exigencias.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "239495628700830035",
-    "prev_id": "1368823450872210624",
+    "prev_id": "1368823450872210624F",
     "next_id": "239495628700830035F",
     "data": {
       "dialogue_type": "Topic",

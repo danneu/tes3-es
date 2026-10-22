@@ -237,7 +237,7 @@
     "flags": "",
     "id": "943081962865525060",
     "prev_id": "2300314513237558541",
-    "next_id": "8102273092244318883",
+    "next_id": "943081962865525060F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -264,6 +264,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "943081962865525060F",
+    "prev_id": "943081962865525060",
+    "next_id": "8102273092244318883",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Conque encontraste a Dram Bero? ¿Y te dio su respaldo? Bien. Averigua a quién más necesitas para ser la adalid Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -272,7 +330,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8102273092244318883",
-    "prev_id": "943081962865525060",
+    "prev_id": "943081962865525060F",
     "next_id": "871010716296612609",
     "data": {
       "dialogue_type": "Topic",

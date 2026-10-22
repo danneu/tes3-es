@@ -142,7 +142,7 @@
     "flags": "",
     "id": "1412532581214541508",
     "prev_id": "273467553811912986",
-    "next_id": "2387220098177636571",
+    "next_id": "1412532581214541508F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -169,6 +169,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1412532581214541508F",
+    "prev_id": "1412532581214541508",
+    "next_id": "2387220098177636571",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, %PCName, ahora eres una gran héroe, y estoy muy orgulloso del papel que tuve en hacer de ti lo que eres. Gracias por todo lo que has hecho. Y gracias, sobre todo, por mi esposa. ¿No es maravillosa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -177,7 +235,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2387220098177636571",
-    "prev_id": "1412532581214541508",
+    "prev_id": "1412532581214541508F",
     "next_id": "6029352553620237",
     "data": {
       "dialogue_type": "Topic",
@@ -250,6 +308,64 @@
     "flags": "",
     "id": "20322912486487339",
     "prev_id": "6029352553620237",
+    "next_id": "20322912486487339F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La mano que abatió al Demonio. Héroe de la Montaña Roja. Un forastero. Y Nerevarine. Es un gran honor, %PCName. Y te damos las gracias por el gran don que nos has concedido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20322912486487339F",
+    "prev_id": "20322912486487339",
     "next_id": "21553316292731128460",
     "data": {
       "dialogue_type": "Topic",
@@ -288,6 +404,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -296,7 +423,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21553316292731128460",
-    "prev_id": "20322912486487339",
+    "prev_id": "20322912486487339F",
     "next_id": "435940302789815864",
     "data": {
       "dialogue_type": "Topic",
@@ -473,7 +600,7 @@
     "flags": "",
     "id": "539330595176823837",
     "prev_id": "2177411203175932293",
-    "next_id": "8310289551400716447",
+    "next_id": "539330595176823837F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -511,6 +638,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "539330595176823837F",
+    "prev_id": "539330595176823837",
+    "next_id": "8310289551400716447",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres, en efecto, la Encarnada y Nerevarine de la profecía. Cuesta un poco hacerse a la idea. Pero el Demonio está muerto y la plaga se ha extinguido, y no hay duda de a quién debemos agradecérselo.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -519,8 +715,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8310289551400716447",
-    "prev_id": "539330595176823837",
-    "next_id": "313921700382721226",
+    "prev_id": "539330595176823837F",
+    "next_id": "8310289551400716447F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -558,6 +754,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8310289551400716447F",
+    "prev_id": "8310289551400716447",
+    "next_id": "313921700382721226",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres, en efecto, la Encarnada y Nerevarine de la profecía. Cuesta un poco hacerse a la idea. Pero el Demonio está muerto y la plaga se ha extinguido, y no hay duda de a quién debemos agradecérselo.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -566,7 +831,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "313921700382721226",
-    "prev_id": "8310289551400716447",
+    "prev_id": "8310289551400716447F",
     "next_id": "313921700382721226F",
     "data": {
       "dialogue_type": "Topic",
@@ -1075,7 +1340,7 @@
     "flags": "",
     "id": "244898016126088449",
     "prev_id": "2313659232599217051F",
-    "next_id": "6226224081015526199",
+    "next_id": "244898016126088449F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -1113,6 +1378,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "244898016126088449F",
+    "prev_id": "244898016126088449",
+    "next_id": "6226224081015526199",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alabado sea Almsivi! ¡Alabado sea la Nerevarine! ¡El Demonio está muerto y la plaga ha desaparecido!",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1121,8 +1455,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6226224081015526199",
-    "prev_id": "244898016126088449",
-    "next_id": "3025523536158696475",
+    "prev_id": "244898016126088449F",
+    "next_id": "6226224081015526199F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1160,6 +1494,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6226224081015526199F",
+    "prev_id": "6226224081015526199",
+    "next_id": "3025523536158696475",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Alabado sea Almsivi! ¡Alabado sea la Nerevarine! ¡El Demonio está muerto y la plaga ha desaparecido!",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -1168,8 +1571,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3025523536158696475",
-    "prev_id": "6226224081015526199",
-    "next_id": "2656232161960827852",
+    "prev_id": "6226224081015526199F",
+    "next_id": "3025523536158696475F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1218,6 +1621,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025523536158696475F",
+    "prev_id": "3025523536158696475",
+    "next_id": "2656232161960827852",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos oído la proclama. Vivec ha retirado su maldición sobre la Nerevarine y ha puesto fin a la persecución de los Sacerdotes Disidentes. Vivec te ha reconocido como la Encarnada y Nerevarine, el salvador profetizado de Morrowind y la última esperanza frente a la amenaza de Dagoth Ur y la Sexta Casa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1226,7 +1709,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2656232161960827852",
-    "prev_id": "3025523536158696475",
+    "prev_id": "3025523536158696475F",
     "next_id": "2656232161960827852F",
     "data": {
       "dialogue_type": "Topic",
@@ -1409,7 +1892,7 @@
     "flags": "",
     "id": "104078313290277623",
     "prev_id": "2656232161960827852F",
-    "next_id": "19166218799409018",
+    "next_id": "104078313290277623F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1447,6 +1930,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "104078313290277623F",
+    "prev_id": "104078313290277623",
+    "next_id": "19166218799409018",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A la Casa Telvanni le importa poco la doctrina religiosa, y tampoco las profecías ni otras supersticiones. Llámate la Nerevarine si quieres. Nos da igual.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1455,7 +2007,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19166218799409018",
-    "prev_id": "104078313290277623",
+    "prev_id": "104078313290277623F",
+    "next_id": "19166218799409018F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según el Templo, el Nerevarine es un hereje, y también lo son todos los que lo apoyan. Pero la política de la Casa Hlaalu es evitar las posturas religiosas extremistas. Seguimos la práctica imperial de tolerar diversos cultos y creencias, siempre que no desafíen la ley ni el orden público.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19166218799409018F",
+    "prev_id": "19166218799409018",
     "next_id": "254174067178316328",
     "data": {
       "dialogue_type": "Topic",
@@ -1494,6 +2104,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1502,8 +2123,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "254174067178316328",
-    "prev_id": "19166218799409018",
-    "next_id": "19269241621017322079",
+    "prev_id": "19166218799409018F",
+    "next_id": "254174067178316328F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1541,6 +2162,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "254174067178316328F",
+    "prev_id": "254174067178316328",
+    "next_id": "19269241621017322079",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres a la que llaman la Nerevarine. Eres un hereje, y herejes son todos los que te apoyan. Quizá creas que la ley imperial protege a los herejes, y quizá tengas razón, pero a algunos fieles del Templo les importa poco la ley imperial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1549,8 +2239,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19269241621017322079",
-    "prev_id": "254174067178316328",
-    "next_id": "14350201462720024778",
+    "prev_id": "254174067178316328F",
+    "next_id": "19269241621017322079F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1588,6 +2278,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19269241621017322079F",
+    "prev_id": "19269241621017322079",
+    "next_id": "14350201462720024778",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eres tú de quien dicen que cumple las profecías Nerevarine? Entonces eres una hereje, como dice el Templo, y no esperes buena acogida de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1596,7 +2355,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14350201462720024778",
-    "prev_id": "19269241621017322079",
+    "prev_id": "19269241621017322079F",
     "next_id": "12658279681169618925",
     "data": {
       "dialogue_type": "Topic",
@@ -1763,6 +2522,53 @@
     "flags": "",
     "id": "12310605815888204",
     "prev_id": "31724250072172831019",
+    "next_id": "12310605815888204F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Ahora eres el Nerevarine Erabenimsun. Quizá ahora veamos qué significa eso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12310605815888204F",
+    "prev_id": "12310605815888204",
     "next_id": "911323796211426388",
     "data": {
       "dialogue_type": "Topic",
@@ -1790,6 +2596,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
@@ -1798,7 +2615,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "911323796211426388",
-    "prev_id": "12310605815888204",
+    "prev_id": "12310605815888204F",
     "next_id": "824326497863529922",
     "data": {
       "dialogue_type": "Topic",
@@ -3279,7 +4096,7 @@
     "flags": "",
     "id": "25981159422980310401",
     "prev_id": "196463234774831796F",
-    "next_id": "67666712799429931",
+    "next_id": "25981159422980310401F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3317,6 +4134,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25981159422980310401F",
+    "prev_id": "25981159422980310401",
+    "next_id": "67666712799429931",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien. Lo entendemos. No queremos avergonzar a una invitada. Pero nos parece extraño que no quieras hablar de esto abiertamente con nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; CHOICE 1"
@@ -3325,7 +4211,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "67666712799429931",
-    "prev_id": "25981159422980310401",
+    "prev_id": "25981159422980310401F",
     "next_id": "67666712799429931F",
     "data": {
       "dialogue_type": "Topic",
@@ -3514,6 +4400,53 @@
     "flags": "",
     "id": "167812978418042573",
     "prev_id": "1402518176807520906F",
+    "next_id": "167812978418042573F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el Nerevarine Ahemmusa. Te he nombrado y te he dado la Piedra Insana, para que te reconozcan todos los Pueblos de los Yermos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal;Journal \"B2_AhemmusaSafe\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "167812978418042573F",
+    "prev_id": "167812978418042573",
     "next_id": "1667186542506425804",
     "data": {
       "dialogue_type": "Topic",
@@ -3541,6 +4474,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal;Journal \"B2_AhemmusaSafe\" >= 50;"
@@ -3549,7 +4493,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1667186542506425804",
-    "prev_id": "167812978418042573",
+    "prev_id": "167812978418042573F",
     "next_id": "1667186542506425804F",
     "data": {
       "dialogue_type": "Topic",
@@ -3804,7 +4748,7 @@
     "flags": "",
     "id": "2942412401152945332",
     "prev_id": "6230158342492029403",
-    "next_id": "17903201102650416252",
+    "next_id": "2942412401152945332F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3831,6 +4775,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"¿Quién es el ashkhan de los Ahemmusa?\" 1 \"Quiero que los Ahemmusa me nombren Nerevarine.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2942412401152945332F",
+    "prev_id": "2942412401152945332",
+    "next_id": "17903201102650416252",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conozco las profecías. Sé que una @forastera#, @amiga del clan# de los Urshilaku, ha hecho grandes proezas y afirma cumplir esas profecías. ¿Eres tú esa @forastera#? ¿Y por qué estás aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"¿Quién es el ashkhan de los Ahemmusa?\" 1 \"Quiero que los Ahemmusa me nombren Nerevarine.\" 2"
@@ -3839,8 +4841,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17903201102650416252",
-    "prev_id": "2942412401152945332",
-    "next_id": "4795124162833213833",
+    "prev_id": "2942412401152945332F",
+    "next_id": "17903201102650416252F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -3867,6 +4869,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "modDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17903201102650416252F",
+    "prev_id": "17903201102650416252",
+    "next_id": "4795124162833213833",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres la Nerevarine. Has salvado a los Ahemmusa, y nuestra líder, Sinnammu Mirpal, te ha nombrado Nerevarine de los Ahemmusa y te ha dado la Piedra Insana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "modDisposition 10"
@@ -3875,8 +4935,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4795124162833213833",
-    "prev_id": "17903201102650416252",
-    "next_id": "737068462647616237",
+    "prev_id": "17903201102650416252F",
+    "next_id": "4795124162833213833F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3903,6 +4963,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "modDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4795124162833213833F",
+    "prev_id": "4795124162833213833",
+    "next_id": "737068462647616237",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres la Nerevarine. Has salvado a los Ahemmusa, y nuestra líder, Sinnammu Mirpal, te ha nombrado Nerevarine de los Ahemmusa y te ha dado la Piedra Insana.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "modDisposition 10"
@@ -3911,7 +5029,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "737068462647616237",
-    "prev_id": "4795124162833213833",
+    "prev_id": "4795124162833213833F",
     "next_id": "2535824416190717409",
     "data": {
       "dialogue_type": "Topic",
@@ -3948,6 +5066,53 @@
     "flags": "",
     "id": "2535824416190717409",
     "prev_id": "737068462647616237",
+    "next_id": "2535824416190717409F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dutadalk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con la mujer sabia, Sinnammu Mirpal. Dile que encontrarás un lugar seguro para los Ahemmusa. Eso es lo que me gustaría oír de alguien que quiere que lo nombren Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dutadalk; Journal \"A2-6_Incarnate\" >= 50;\r\nJournal B2b_Dutadalk 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2535824416190717409F",
+    "prev_id": "2535824416190717409",
     "next_id": "497629294140376717",
     "data": {
       "dialogue_type": "Topic",
@@ -3975,6 +5140,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dutadalk; Journal \"A2-6_Incarnate\" >= 50;\r\nJournal B2b_Dutadalk 1"
@@ -3983,7 +5159,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "497629294140376717",
-    "prev_id": "2535824416190717409",
+    "prev_id": "2535824416190717409F",
     "next_id": "497629294140376717F",
     "data": {
       "dialogue_type": "Topic",
@@ -5251,7 +6427,7 @@
     "flags": "",
     "id": "188218893783614073",
     "prev_id": "290382292946215260",
-    "next_id": "29987156121466331572",
+    "next_id": "188218893783614073F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -5278,6 +6454,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50; \r\nJournal \"A2_6_Incarnate\" 66\r\naddtopic \"Nerevarine Urshilaku\"\r\naddtopic \"Nerevarine Ahemmusa\"\r\naddtopic \"Nerevarine Zainab\"\r\naddtopic \"Nerevarine Erabenimsun\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188218893783614073F",
+    "prev_id": "188218893783614073",
+    "next_id": "29987156121466331572",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En tiempos de gran peligro, las cuatro tribus ashlander se unen bajo el mando de un único jefe de guerra. Si logras probar a las tribus Urshilaku, Ahemmusa, Zainab y Erabenimsun que eres la Nerevarine y que las tribus deben unirse contra la amenaza de la Sexta Casa, entonces cada ashkhan te declarará \"Nerevarine\" y jefe de guerra de todas las tribus. Tienes que acudir a todos los ashkhans de las tribus, pero ve primero con Sul-Matuul, que es tu amigo y que sin duda te concederá el honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Nibani Maesa ;Journal \"A2_6_Incarnate\" >= 50; \r\nJournal \"A2_6_Incarnate\" 66\r\naddtopic \"Nerevarine Urshilaku\"\r\naddtopic \"Nerevarine Ahemmusa\"\r\naddtopic \"Nerevarine Zainab\"\r\naddtopic \"Nerevarine Erabenimsun\""
@@ -5286,7 +6520,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29987156121466331572",
-    "prev_id": "188218893783614073",
+    "prev_id": "188218893783614073F",
     "next_id": "2604522983318996564",
     "data": {
       "dialogue_type": "Topic",
@@ -5431,6 +6665,53 @@
     "flags": "",
     "id": "5760139992126023982",
     "prev_id": "107532966888859711",
+    "next_id": "5760139992126023982F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Justo como Addhiranirr dijo... una tonta superstición. ¿Quizás tuviste suerte? ¿Puede que este Dagoth, pobre viejo, esté cansado, tanto que se desplome? ¿Todas las historias que Addhiranirr oye? Te hacen parecer algún tipo de héroe o algo así.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5760139992126023982F",
+    "prev_id": "5760139992126023982",
     "next_id": "81902588260123903",
     "data": {
       "dialogue_type": "Topic",
@@ -5458,6 +6739,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5466,7 +6758,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "81902588260123903",
-    "prev_id": "5760139992126023982",
+    "prev_id": "5760139992126023982F",
     "next_id": "181082741116720959",
     "data": {
       "dialogue_type": "Topic",
@@ -5743,7 +7035,7 @@
     "flags": "",
     "id": "15389632971659330",
     "prev_id": "1123261091715017777",
-    "next_id": "104163541438428395",
+    "next_id": "15389632971659330F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -5770,6 +7062,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15389632971659330F",
+    "prev_id": "15389632971659330",
+    "next_id": "104163541438428395",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador y sus asesores quieren que satisfagas las condiciones de las profecías Nerevarine. ¿Eso te hará la Nerevarine? Me sonó estúpido. Todavía me suena a superstición ridícula. Pero sí parece... espeluznante. ¿Así funciona la historia? Quién sabe. Quién sabe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5778,7 +7128,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "104163541438428395",
-    "prev_id": "15389632971659330",
+    "prev_id": "15389632971659330F",
     "next_id": "31507225672871618785",
     "data": {
       "dialogue_type": "Topic",
@@ -6367,7 +7717,7 @@
     "flags": "",
     "id": "571545701636511390",
     "prev_id": "267775512220712783",
-    "next_id": "19545267412358616898",
+    "next_id": "571545701636511390F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -6405,6 +7755,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "571545701636511390F",
+    "prev_id": "571545701636511390",
+    "next_id": "19545267412358616898",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya. Resulta que, a fin de cuentas, la Nerevarine es una @forastera#. Y, por lo que me cuentan, ser la Nerevarine no fue ningún paseo para ti. Bien hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6413,8 +7832,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19545267412358616898",
-    "prev_id": "571545701636511390",
-    "next_id": "15433808383313408",
+    "prev_id": "571545701636511390F",
+    "next_id": "19545267412358616898F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -6452,6 +7871,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19545267412358616898F",
+    "prev_id": "19545267412358616898",
+    "next_id": "15433808383313408",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya. Resulta que, a fin de cuentas, la Nerevarine es una @forastera#. Y, por lo que me cuentan, ser la Nerevarine no fue ningún paseo para ti. Bien hecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -6460,7 +7948,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15433808383313408",
-    "prev_id": "19545267412358616898",
+    "prev_id": "19545267412358616898F",
     "next_id": "2279283641614131562",
     "data": {
       "dialogue_type": "Topic",
@@ -6497,7 +7985,7 @@
     "flags": "",
     "id": "2279283641614131562",
     "prev_id": "15433808383313408",
-    "next_id": "2376414997533914631",
+    "next_id": "2279283641614131562F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -6535,6 +8023,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1;;Journal A2_6_Incarnate >= 1; PC Nerevarine\r\nmoddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2279283641614131562F",
+    "prev_id": "2279283641614131562",
+    "next_id": "2376414997533914631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando llegaste a Vvardenfell, %PCRace, no eras más que una recién salida del cascarón. Y ahora eres la Nerevarine, la heroína más grande de Morrowind. Bueno, te conozco, y para mí es un honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Blades; SameFaction = 1;;Journal A2_6_Incarnate >= 1; PC Nerevarine\r\nmoddisposition 10"
@@ -6543,8 +8100,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2376414997533914631",
-    "prev_id": "2279283641614131562",
-    "next_id": "2547281541901429267",
+    "prev_id": "2279283641614131562F",
+    "next_id": "2376414997533914631F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -6582,6 +8139,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1;;Journal A2_6_Incarnate >= 1; PC Nerevarine\r\nmoddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2376414997533914631F",
+    "prev_id": "2376414997533914631",
+    "next_id": "2547281541901429267",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando llegaste a Vvardenfell, %PCRace, no eras más que una recién salida del cascarón. Y ahora eres la Nerevarine, la heroína más grande de Morrowind. Bueno, te conozco, y para mí es un honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Blades; SameFaction = 1;;Journal A2_6_Incarnate >= 1; PC Nerevarine\r\nmoddisposition 10"
@@ -6590,8 +8216,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2547281541901429267",
-    "prev_id": "2376414997533914631",
-    "next_id": "17856296953038220710",
+    "prev_id": "2376414997533914631F",
+    "next_id": "2547281541901429267F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -6629,6 +8255,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Blades; SameFaction = 1;;Journal A2_6_Incarnate >= 1; PC Nerevarine"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2547281541901429267F",
+    "prev_id": "2547281541901429267",
+    "next_id": "17856296953038220710",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Blades",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen que TÚ ERES la Nerevarine. El mundo es curioso, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Blades; SameFaction = 1;;Journal A2_6_Incarnate >= 1; PC Nerevarine"
@@ -6637,7 +8332,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17856296953038220710",
-    "prev_id": "2547281541901429267",
+    "prev_id": "2547281541901429267F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

@@ -46,7 +46,7 @@
     "flags": "",
     "id": "8476195742479519095",
     "prev_id": "31262260993138022234",
-    "next_id": "8226213591024718494",
+    "next_id": "8476195742479519095F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8476195742479519095F",
+    "prev_id": "8476195742479519095",
+    "next_id": "8226213591024718494",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a mandarte a hablar con Mehra Milo en Vivec. ¡Pero Mehra Milo está MUERTA! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_10_MehraMilo",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "mehra milo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8226213591024718494",
-    "prev_id": "8476195742479519095",
+    "prev_id": "8476195742479519095F",
     "next_id": "256041812384511341",
     "data": {
       "dialogue_type": "Topic",
@@ -201,7 +270,7 @@
     "flags": "",
     "id": "134044660806428478",
     "prev_id": "80032404587920907",
-    "next_id": "1774027995387524122",
+    "next_id": "134044660806428478F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -239,6 +308,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "134044660806428478F",
+    "prev_id": "134044660806428478",
+    "next_id": "1774027995387524122",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a mandarte a hablar con Divayth Fyr en Tel Fyr. ¡Pero Divayth Fyr está MUERTO! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "divayth fyr",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -247,7 +385,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1774027995387524122",
-    "prev_id": "134044660806428478",
+    "prev_id": "134044660806428478F",
     "next_id": "1302330988311795704",
     "data": {
       "dialogue_type": "Topic",
@@ -414,7 +552,7 @@
     "flags": "",
     "id": "317466845234924361",
     "prev_id": "1157411248134886970",
-    "next_id": "1457411711895630236",
+    "next_id": "317466845234924361F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -452,6 +590,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "317466845234924361F",
+    "prev_id": "317466845234924361",
+    "next_id": "1457411711895630236",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a mandarte a hablar con Raesa Pullia en el Fuerte Buckmoth. ¡Pero Raesa Pullia está MUERTA! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "raesa pullia",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -460,7 +667,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1457411711895630236",
-    "prev_id": "317466845234924361",
+    "prev_id": "317466845234924361F",
     "next_id": "44223006522931235",
     "data": {
       "dialogue_type": "Topic",
@@ -1331,7 +1538,7 @@
     "flags": "",
     "id": "91563777669810271",
     "prev_id": "4770290302917730510F",
-    "next_id": "23637233682388825458",
+    "next_id": "91563777669810271F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1358,6 +1565,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caius Cosades"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91563777669810271F",
+    "prev_id": "91563777669810271",
+    "next_id": "23637233682388825458",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, ve al campamento Urshilaku para hablar con Sul-Matuul y Nibani Maesa. Cuéntales tu historia y haz que te pongan a prueba con las profecías Nerevarine. Como líderes del culto Nerevarine, deberían poder juzgar si podrías ser la Nerevarine. Cuando hayas hablado con ellos, vuelve a informarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Caius Cosades"
@@ -1366,8 +1631,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23637233682388825458",
-    "prev_id": "91563777669810271",
-    "next_id": "3040061042687429190",
+    "prev_id": "91563777669810271F",
+    "next_id": "23637233682388825458F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1405,6 +1670,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23637233682388825458F",
+    "prev_id": "23637233682388825458",
+    "next_id": "3040061042687429190",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a enviarte a hablar con Nibani Maesa en el campamento Urshilaku. ¡Pero Nibani Maesa está MUERTA! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -1413,8 +1747,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3040061042687429190",
-    "prev_id": "23637233682388825458",
-    "next_id": "25246150001870514559",
+    "prev_id": "23637233682388825458F",
+    "next_id": "3040061042687429190F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1452,6 +1786,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3040061042687429190F",
+    "prev_id": "3040061042687429190",
+    "next_id": "25246150001870514559",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a mandarte a hablar con Sul-Matuul en el campamento Urshilaku. ¡Pero Sul-Matuul está MUERTO! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -1460,7 +1863,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25246150001870514559",
-    "prev_id": "3040061042687429190",
+    "prev_id": "3040061042687429190F",
     "next_id": "331214954264130237",
     "data": {
       "dialogue_type": "Topic",
@@ -1508,7 +1911,7 @@
     "flags": "",
     "id": "331214954264130237",
     "prev_id": "25246150001870514559",
-    "next_id": "202712574298283049",
+    "next_id": "331214954264130237F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1546,6 +1949,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "331214954264130237F",
+    "prev_id": "331214954264130237",
+    "next_id": "202712574298283049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como verás en el mensaje descodificado, el emperador y sus consejeros dicen que tienes la \"apariencia\" de satisfacer las condiciones de la profecía. ¿REALMENTE satisfaces la profecía? ¿Eres REALMENTE la Nerevarine profetizada? Al principio, pensé que solo teníamos que crear un impostor persuasivo. Ahora no sé qué pensar. Pero estoy seguro de una cosa. Esto no es solo superstición primitiva, y lo trataremos con seriedad, exactamente como manda Su Majestad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Continúa.\" 3"
@@ -1554,8 +2026,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "202712574298283049",
-    "prev_id": "331214954264130237",
-    "next_id": "328115204363039",
+    "prev_id": "331214954264130237F",
+    "next_id": "202712574298283049F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1593,6 +2065,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202712574298283049F",
+    "prev_id": "202712574298283049",
+    "next_id": "328115204363039",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El emperador y sus asesores creen que tienes la apariencia de reunir las condiciones de las profecías Nerevarine. Por eso te sacaron de prisión por orden de Su Majestad y te enviaron a mí. Para que pudieras satisfacer las condiciones de las profecías Nerevarine y convertirte en la Nerevarine. Toma. Esta es una copia descodificada del paquete codificado que me diste cuando llegaste. Léela más tarde. Debería explicarlo todo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Continúa.\" 2"
@@ -1601,7 +2142,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "328115204363039",
-    "prev_id": "202712574298283049",
+    "prev_id": "202712574298283049F",
     "next_id": "449310751594217271",
     "data": {
       "dialogue_type": "Topic",
@@ -1721,7 +2262,7 @@
     "flags": "",
     "id": "1417518546209156116",
     "prev_id": "2919124893811226563",
-    "next_id": "443826593117014513",
+    "next_id": "1417518546209156116F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1770,6 +2311,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1417518546209156116F",
+    "prev_id": "1417518546209156116",
+    "next_id": "443826593117014513",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a enviarte a hablar con Hassour Zainsubani en Ald'ruhn. ¡Pero Hassour Zainsubani está MUERTO! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "hassour zainsubani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -1778,7 +2399,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "443826593117014513",
-    "prev_id": "1417518546209156116",
+    "prev_id": "1417518546209156116F",
     "next_id": "1629619842882527404",
     "data": {
       "dialogue_type": "Topic",
@@ -2061,7 +2682,7 @@
     "flags": "",
     "id": "13405161733617114",
     "prev_id": "67952379338665913",
-    "next_id": "18776315443231526622",
+    "next_id": "13405161733617114F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2110,6 +2731,86 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A1_V_VivecInformants\" 50\r\nmoddisposition 10\r\nPCRaiseRank\r\nplayer->additem gold_001 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13405161733617114F",
+    "prev_id": "13405161733617114",
+    "next_id": "18776315443231526622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo tu informe y haré copias de las notas de Huleeya y \"El progreso de la verdad\". Dame tiempo para leer y digerir todo esto. Mientras tanto, te asciendo a oficial. Haces un buen trabajo. Y aquí tienes 200 draques. Sal y regálate un nuevo par de zapatos. Y haz trabajos para los gremios o uno que otro trabajo por cuenta propia, solo para mantener tu tapadera. O consigue algo de entrenamiento. Entonces, cuando estés en forma y descansada, vuelve, y tendré nuevas órdenes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_10_MehraMilo",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"A1_V_VivecInformants\" 50\r\nmoddisposition 10\r\nPCRaiseRank\r\nplayer->additem gold_001 200"
@@ -2118,7 +2819,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18776315443231526622",
-    "prev_id": "13405161733617114",
+    "prev_id": "13405161733617114F",
     "next_id": "2452072631834729659",
     "data": {
       "dialogue_type": "Topic",
@@ -2202,7 +2903,7 @@
     "flags": "",
     "id": "6007273451569331766",
     "prev_id": "2452072631834729659",
-    "next_id": "1089811670451623715",
+    "next_id": "6007273451569331766F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2251,6 +2952,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6007273451569331766F",
+    "prev_id": "6007273451569331766",
+    "next_id": "1089811670451623715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a mandarte a hablar con Mehra Milo en Vivec. ¡Pero Mehra Milo está MUERTA! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "mehra milo",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -2259,8 +3040,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1089811670451623715",
-    "prev_id": "6007273451569331766",
-    "next_id": "24470218281440529355",
+    "prev_id": "6007273451569331766F",
+    "next_id": "1089811670451623715F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2309,6 +3090,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1089811670451623715F",
+    "prev_id": "1089811670451623715",
+    "next_id": "24470218281440529355",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a enviarte a hablar con Huleeya en Vivec. ¡Pero Huleeya está MUERTO! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "huleeya",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -2317,8 +3178,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24470218281440529355",
-    "prev_id": "1089811670451623715",
-    "next_id": "140525241648531121",
+    "prev_id": "1089811670451623715F",
+    "next_id": "24470218281440529355F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2367,6 +3228,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24470218281440529355F",
+    "prev_id": "24470218281440529355",
+    "next_id": "140525241648531121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Iba a mandarte a hablar con Addhiranirr en Vivec. ¡Pero Addhiranirr está MUERTA! ¡Y tú fuiste la responsable! ¡FUERA DE AQUÍ! ¡Y no vuelvas! ¡NO ME IMPORTA lo que quiera el emperador! ¡NO ME IMPORTAN tus excusas! ¡LARGO DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "addhiranirr",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -2375,7 +3316,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "140525241648531121",
-    "prev_id": "24470218281440529355",
+    "prev_id": "24470218281440529355F",
     "next_id": "7418104811174331576",
     "data": {
       "dialogue_type": "Topic",
@@ -4185,6 +5126,53 @@
     "flags": "",
     "id": "1191528235155573474",
     "prev_id": "1937259083260119688",
+    "next_id": "1191528235155573474F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Qué puedo hacer por ti, maestro del Gremio?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_HungerLoose",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1191528235155573474F",
+    "prev_id": "1191528235155573474",
     "next_id": "7649231411580718429",
     "data": {
       "dialogue_type": "Topic",
@@ -4212,6 +5200,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4220,7 +5219,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7649231411580718429",
-    "prev_id": "1191528235155573474",
+    "prev_id": "1191528235155573474F",
     "next_id": "2659576601744128536",
     "data": {
       "dialogue_type": "Topic",
@@ -5023,7 +6022,7 @@
     "flags": "",
     "id": "2626719821055415482",
     "prev_id": "93724100175335103",
-    "next_id": "1592316598446865",
+    "next_id": "2626719821055415482F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -5050,6 +6049,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2626719821055415482F",
+    "prev_id": "2626719821055415482",
+    "next_id": "1592316598446865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Normalmente no daría órdenes a alguien tan inexperta como tú. Pero si te sientes capaz, Larienna Macrina quiere que le proporcionemos alguna colaboración en su expedición a las ruinas dwemer de Nchurdamz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5058,7 +6115,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1592316598446865",
-    "prev_id": "2626719821055415482",
+    "prev_id": "2626719821055415482F",
     "next_id": "12086118183258213153",
     "data": {
       "dialogue_type": "Topic",
@@ -5226,6 +6283,53 @@
     "flags": "",
     "id": "28588310542639430523",
     "prev_id": "1684411597677626113",
+    "next_id": "28588310542639430523F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "La única manera de salvar el Gremio de Luchadores de la corrupción de la Camonna Tong es deshacerse de Sjoring Corazón-de-Piedra y de los que le son leales. Si matas a sus principales partidarios, Eydis Ojo-de-Fuego y Lorbumol gro-Aglakh, pondré mi vida en juego y te respaldaré como el nuevo maestro del Gremio.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_ElithPalSupply",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28588310542639430523F",
+    "prev_id": "28588310542639430523",
     "next_id": "1875411721122089040",
     "data": {
       "dialogue_type": "Topic",
@@ -5253,6 +6357,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5261,7 +6376,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1875411721122089040",
-    "prev_id": "28588310542639430523",
+    "prev_id": "28588310542639430523F",
     "next_id": "31736303682969428548",
     "data": {
       "dialogue_type": "Topic",
@@ -5584,6 +6699,42 @@
     "flags": "",
     "id": "14084242313055710359",
     "prev_id": "1925031993149376817",
+    "next_id": "14084242313055710359F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "sjoring hard-heart",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "He seguido tu progreso en el Gremio de Luchadores, %PCName. Serás un excelente maestro del Gremio algún día. Pero con toda la intranquilidad en Cyrodiil, tenemos la necesidad de aliados para asegurarnos de que aún haya un Gremio de Luchadores aquí para ti. Necesito que mates a los jefes del Gremio de Ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14084242313055710359F",
+    "prev_id": "14084242313055710359",
     "next_id": "29657168112870911070",
     "data": {
       "dialogue_type": "Topic",
@@ -5600,14 +6751,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "He seguido tu progreso en el Gremio de Luchadores, %PCName. Serás un excelente maestro del Gremio algún día. Pero con toda la intranquilidad en Cyrodiil, tenemos la necesidad de aliados para asegurarnos de que aún haya un Gremio de Luchadores aquí para ti. Necesito que mates a los jefes del Gremio de Ladrones.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "29657168112870911070",
-    "prev_id": "14084242313055710359",
+    "prev_id": "14084242313055710359F",
     "next_id": "25826122612459431407",
     "data": {
       "dialogue_type": "Topic",

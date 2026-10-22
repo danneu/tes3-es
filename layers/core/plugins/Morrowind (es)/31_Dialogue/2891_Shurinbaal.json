@@ -58,7 +58,7 @@
     "flags": "",
     "id": "221546470299811993",
     "prev_id": "51288631815310381",
-    "next_id": "1706026348196635874",
+    "next_id": "221546470299811993F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -74,14 +74,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Llévate tus preguntas a otro sitio, pastor de guars.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "221546470299811993F",
+    "prev_id": "221546470299811993",
+    "next_id": "1706026348196635874",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drinar varyon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Llévate tus preguntas a otro sitio, pastora de guars.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "ModDisposition -20"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1706026348196635874",
-    "prev_id": "221546470299811993",
+    "prev_id": "221546470299811993F",
     "next_id": "2092630895215812011",
     "data": {
       "dialogue_type": "Topic",

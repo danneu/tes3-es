@@ -165,7 +165,7 @@
     "flags": "",
     "id": "17615179553088222918",
     "prev_id": "242948734166397219",
-    "next_id": "1835815584938527581",
+    "next_id": "17615179553088222918F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -192,6 +192,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 112\r\n\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Misión argoniana\" 0 22 19 5 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17615179553088222918F",
+    "prev_id": "17615179553088222918",
+    "next_id": "1835815584938527581",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rabinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres demasiado amable con Rabinna. Gracias de nuevo por tu ayuda. Vamos a @viajar juntas#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_SlaveMule\" 112\r\n\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Misión argoniana\" 0 22 19 5 0"
@@ -200,7 +258,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1835815584938527581",
-    "prev_id": "17615179553088222918",
+    "prev_id": "17615179553088222918F",
     "next_id": "1503123274319122007",
     "data": {
       "dialogue_type": "Topic",
@@ -436,7 +494,7 @@
     "flags": "",
     "id": "3052727299694730518",
     "prev_id": "245265752289728583",
-    "next_id": "1346614261286926469",
+    "next_id": "3052727299694730518F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -463,6 +521,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 95\r\n\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Misión argoniana\" 0 22 19 5 0\r\nAddTopic \"Rabinna\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3052727299694730518F",
+    "prev_id": "3052727299694730518",
+    "next_id": "1346614261286926469",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rabinna",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Harías eso? Sin duda, los dioses te bendijeron. Rabinna te lo agradece. Vamos a @viajar juntas#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_SlaveMule\" 95\r\n\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Misión argoniana\" 0 22 19 5 0\r\nAddTopic \"Rabinna\""
@@ -471,7 +587,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1346614261286926469",
-    "prev_id": "3052727299694730518",
+    "prev_id": "3052727299694730518F",
     "next_id": "334760582671918832",
     "data": {
       "dialogue_type": "Topic",

@@ -46,6 +46,53 @@
     "flags": "",
     "id": "90098216319059077",
     "prev_id": "1438925101452826378",
+    "next_id": "90098216319059077F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes tu regalo. Jeje... Seguro que te gusta. ¡Es una roca muy bonita! ¡Jajajaja! Héroe tonto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"Ingred_Diamond_01\" 1\r\nplayer->addItem \"Ingred_Diamond_01\" 1\r\nJournal \"MV_Bugrol\" 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "90098216319059077F",
+    "prev_id": "90098216319059077",
     "next_id": "124041023204012221",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "RemoveItem \"Ingred_Diamond_01\" 1\r\nplayer->addItem \"Ingred_Diamond_01\" 1\r\nJournal \"MV_Bugrol\" 100\r\nGoodbye"
@@ -81,8 +139,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "124041023204012221",
-    "prev_id": "90098216319059077",
-    "next_id": "5280127351902424230",
+    "prev_id": "90098216319059077F",
+    "next_id": "124041023204012221F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +167,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124041023204012221F",
+    "prev_id": "124041023204012221",
+    "next_id": "5280127351902424230",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sí, un regalo! Y de los buenos. ¡De veras! ¡Un tipo lista como yo no va a engañar a una héroe valiente como tú! ¡Vamos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -117,7 +233,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5280127351902424230",
-    "prev_id": "124041023204012221",
+    "prev_id": "124041023204012221F",
+    "next_id": "5280127351902424230F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bugrol gro-bagul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Tendrás tu regalo cuando yo tenga ayuda! ¡Vamos, gran héroe! ¡En marcha... lleva mi nota a Bashuk!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "bk_notefrombugrol",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5280127351902424230F",
+    "prev_id": "5280127351902424230",
     "next_id": "20003557271645921",
     "data": {
       "dialogue_type": "Topic",
@@ -145,6 +308,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -153,7 +327,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20003557271645921",
-    "prev_id": "5280127351902424230",
+    "prev_id": "5280127351902424230F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

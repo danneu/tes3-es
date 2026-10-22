@@ -154,6 +154,64 @@
     "flags": "",
     "id": "1588528929105317599",
     "prev_id": "1489528613257577600",
+    "next_id": "1588528929105317599F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edd theman",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si soy tu vocal, tú serás mi patrón. Tendrás que darme un bastón de plata de la paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "silver staff of peace",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Toma un bastón de plata de la paz.\" 1 \"Aún no lo tengo.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1588528929105317599F",
+    "prev_id": "1588528929105317599",
     "next_id": "116874561303526186",
     "data": {
       "dialogue_type": "Topic",
@@ -192,6 +250,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Toma un bastón de plata de la paz.\" 1 \"Aún no lo tengo.\" 2"
@@ -200,7 +269,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "116874561303526186",
-    "prev_id": "1588528929105317599",
+    "prev_id": "1588528929105317599F",
+    "next_id": "116874561303526186F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edd theman",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si soy tu vocal, tú serás mi patrón. Tendrás que darme un bastón de plata de la paz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "116874561303526186F",
+    "prev_id": "116874561303526186",
     "next_id": "1902777671926311181",
     "data": {
       "dialogue_type": "Topic",
@@ -228,6 +344,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -236,7 +363,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1902777671926311181",
-    "prev_id": "116874561303526186",
+    "prev_id": "116874561303526186F",
     "next_id": "32232176972854918728",
     "data": {
       "dialogue_type": "Topic",
@@ -345,7 +472,7 @@
     "flags": "",
     "id": "258695568698630613",
     "prev_id": "5367212781752710133",
-    "next_id": "246161228433932280",
+    "next_id": "258695568698630613F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -372,6 +499,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_RecruitEddie 100\r\nPlayer->AddItem AryonGloveRight 1\r\nModPCFacRep 5 \"Telvanni\"\r\nPCRaiseRank \"Telvanni\"\r\nModDisposition 15\r\n\"Edd Theman\"->PositionCell -305 -295 360 50 \"Sadrith Mora, Casa del Consejo Telvanni\"\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "258695568698630613F",
+    "prev_id": "258695568698630613",
+    "next_id": "246161228433932280",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Encontraste un vocal para que te represente en el Consejo. Como protegido tuyo, Eddie el Rápido hará recados para ti. Me complace ver a mi propia protegida llegar tan rápido al rango de %NextPCRank en la Casa Telvanni. Acepta este guante, por favor. Fue uno de mis primeros encantamientos logrados.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_RecruitEddie",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HT_RecruitEddie 100\r\nPlayer->AddItem AryonGloveRight 1\r\nModPCFacRep 5 \"Telvanni\"\r\nPCRaiseRank \"Telvanni\"\r\nModDisposition 15\r\n\"Edd Theman\"->PositionCell -305 -295 360 50 \"Sadrith Mora, Casa del Consejo Telvanni\"\r\nPlayer->ModReputation 1"
@@ -380,7 +565,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "246161228433932280",
-    "prev_id": "258695568698630613",
+    "prev_id": "258695568698630613F",
     "next_id": "110911103735626668",
     "data": {
       "dialogue_type": "Topic",

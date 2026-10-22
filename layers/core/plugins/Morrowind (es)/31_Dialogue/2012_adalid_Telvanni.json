@@ -104,7 +104,7 @@
     "flags": "",
     "id": "129062340266084658",
     "prev_id": "378931003059914101",
-    "next_id": "62887053404229539",
+    "next_id": "129062340266084658F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -142,6 +142,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal B7_TelvanniHort 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "129062340266084658F",
+    "prev_id": "129062340266084658",
+    "next_id": "62887053404229539",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Como única consejera superviviente de la Casa Telvanni, debes proclamarte adalid de la Casa Telvanni. Y cuando te hayan proclamado adalid de las tres Casas, Redoran, Hlaalu y Telvanni, entonces habrás superado la cuarta prueba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "TelvanniDead",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal B7_TelvanniHort 60"
@@ -150,8 +219,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "62887053404229539",
-    "prev_id": "129062340266084658",
-    "next_id": "11402119741660918784",
+    "prev_id": "129062340266084658F",
+    "next_id": "62887053404229539F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -178,6 +247,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "62887053404229539F",
+    "prev_id": "62887053404229539",
+    "next_id": "11402119741660918784",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No conozco las costumbres de los magos. He oído que honran las pruebas de la vida y la muerte, como nosotros. Los que viven, viven mucho tiempo. Los que mueren caen en el olvido. Son viejos, extraños y terribles. Sé poco. Pero tengo miedo. Y ese es mi consejo para ti: ten miedo. No es momento de ser audaz ni descuidada. No es momento de escatimar tus tesoros. Con los magos no hay una segunda oportunidad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -186,7 +313,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11402119741660918784",
-    "prev_id": "62887053404229539",
+    "prev_id": "62887053404229539F",
     "next_id": "28962177981208222539",
     "data": {
       "dialogue_type": "Topic",
@@ -247,6 +374,53 @@
     "flags": "",
     "id": "14663104692488416958",
     "prev_id": "28962177981208222539",
+    "next_id": "14663104692488416958F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si tienes los votos de todos los consejeros Telvanni supervivientes, ya eres el adalid de la Casa Telvanni. ¿Y conoces la túnica del adalid? Si no, deberías hablar con el maestro Aryon. Es una reliquia del clan creada para el adalid. Corresponde a tu cargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14663104692488416958F",
+    "prev_id": "14663104692488416958",
     "next_id": "301143734246367348",
     "data": {
       "dialogue_type": "Topic",
@@ -274,6 +448,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_TelvanniHort\" 50"
@@ -282,7 +467,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "301143734246367348",
-    "prev_id": "14663104692488416958",
+    "prev_id": "14663104692488416958F",
     "next_id": "1105133763022616003",
     "data": {
       "dialogue_type": "Topic",
@@ -1605,6 +1790,54 @@
     "flags": "",
     "id": "28180842256275449",
     "prev_id": "13965171411902217588",
+    "next_id": "28180842256275449F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "...es una caja de acero, claro. Ahí se guardan cosas como raíces de verdeamarga, se conservan frescas, con un poco de sangre de netch. ¿O eso es un adonis? Sí. O arañas. En la caja. Huevos de araña. Se conservan frescos. Con sangre de netch. ¿No traerás algunos contigo, eh? ¿Huevos de araña? ¿De los bien frescos? Bueno, anda. Muéstrame el amodis. ¿Adonis? ¿Lo traes contigo? Siempre me da gusto conseguir huevos de araña frescos. ¿O arañas? Cuando yo era MUCHO más joven, criábamos nuestras propias arañas...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSpeechcraft",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Escuchas educadamente.\" 1 \"Cuentas tu historia y pides que te confirmen como adalid.\" 2 \"La haces reír y después rápidamente pides ser nombrado adalid.\" 5",
+    "_note": "Therana's senile rambling mangles adalid into \"adonis\"/\"amodis\", rendering the English mangling of hortator into \"hormador\"/\"hordador\". Deliberate."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28180842256275449F",
+    "prev_id": "28180842256275449",
     "next_id": "15347288203167413734",
     "data": {
       "dialogue_type": "Topic",
@@ -1632,6 +1865,17 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Escuchas educadamente.\" 1 \"Cuentas tu historia y pides que te confirmen como adalid.\" 2 \"La haces reír y después rápidamente pides ser nombrado adalid.\" 5",
@@ -1641,7 +1885,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15347288203167413734",
-    "prev_id": "28180842256275449",
+    "prev_id": "28180842256275449F",
     "next_id": "13564202921700714320",
     "data": {
       "dialogue_type": "Topic",
@@ -1835,6 +2079,53 @@
     "flags": "",
     "id": "66039919174633015",
     "prev_id": "14073104443261420180",
+    "next_id": "66039919174633015F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y bien? ¿Conseguiste los votos de todos los consejeros Telvanni supervivientes? Son excelentes noticias. Ahora eres oficialmente el adalid de la Casa Telvanni. Que Azura te bendiga. ¿Y conoces la túnica del adalid? Si no, deberías hablar con el maestro Aryon. Es una reliquia del clan creada para el adalid, y deberías tenerla, pues corresponde a tu cargo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66039919174633015F",
+    "prev_id": "66039919174633015",
     "next_id": "474769151409031731",
     "data": {
       "dialogue_type": "Topic",
@@ -1862,6 +2153,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1870,7 +2172,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "474769151409031731",
-    "prev_id": "66039919174633015",
+    "prev_id": "66039919174633015F",
+    "next_id": "474769151409031731F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y bien? ¿Conseguiste los votos de todos los consejeros Telvanni supervivientes? Son excelentes noticias. Ahora eres oficialmente el adalid de la Casa Telvanni. Que Azura te bendiga. ¿Y conoces la túnica del adalid? Si no, deberías hablar con el maestro Aryon. Es una reliquia del clan creada para el adalid, y deberías tenerla, pues corresponde a tu cargo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "474769151409031731F",
+    "prev_id": "474769151409031731",
     "next_id": "20481468796965944",
     "data": {
       "dialogue_type": "Topic",
@@ -1898,6 +2247,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_TelvanniHort\" 50"
@@ -1906,7 +2266,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20481468796965944",
-    "prev_id": "474769151409031731",
+    "prev_id": "474769151409031731F",
     "next_id": "2620915482869530256",
     "data": {
       "dialogue_type": "Topic",
@@ -2145,7 +2505,7 @@
     "flags": "",
     "id": "220831367616332370",
     "prev_id": "28241284381389923877",
-    "next_id": "3612301291764127765",
+    "next_id": "220831367616332370F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2172,6 +2532,64 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_DrathaHort\" 60\r\nPlayer->AddItem \"sc_summongoldensaint\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "220831367616332370F",
+    "prev_id": "220831367616332370",
+    "next_id": "3612301291764127765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dratha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Bueno. Me alegra que te hayamos escuchado. Y que hayas insistido. Al final algo hay en esas viejas profecías. No me extraña. Los magos de combate, tercos como mulas, no hacen caso a los presagios de Lady Azura como deberían. ¿Y tú eres la Nerevarine anunciada? Muy bien, entonces. Serás nuestro adalid. Tienes mi voto. Y mis bendiciones. Y este pergamino. Te será útil adonde vas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_DrathaHort\" 60\r\nPlayer->AddItem \"sc_summongoldensaint\" 1"
@@ -2180,7 +2598,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3612301291764127765",
-    "prev_id": "220831367616332370",
+    "prev_id": "220831367616332370F",
     "next_id": "2021531528475916507",
     "data": {
       "dialogue_type": "Topic",
@@ -2551,7 +2969,7 @@
     "flags": "",
     "id": "418923825171972376",
     "prev_id": "2596722682133732133",
-    "next_id": "99232018159223730",
+    "next_id": "418923825171972376F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2578,6 +2996,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "418923825171972376F",
+    "prev_id": "418923825171972376",
+    "next_id": "99232018159223730",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vete ya. Sé la adalid. Déjame en paz.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_NelothHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2586,7 +3062,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "99232018159223730",
-    "prev_id": "418923825171972376",
+    "prev_id": "418923825171972376F",
     "next_id": "99232018159223730F",
     "data": {
       "dialogue_type": "Topic",
@@ -2922,7 +3398,7 @@
     "flags": "",
     "id": "97061008048819821",
     "prev_id": "1322299981438926449",
-    "next_id": "3143321756286653938",
+    "next_id": "97061008048819821F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2960,6 +3436,75 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50\r\nJournal \"B7_TelvanniHort\" 70\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "97061008048819821F",
+    "prev_id": "97061008048819821",
+    "next_id": "3143321756286653938",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has reunido los votos de todos los consejeros Telvanni que siguen vivos. Yo también estoy dispuesto a votar por ti como adalid. Eso significa que ya eres la adalid de la Casa Telvanni. Y tengo algo para ti. Se llama \"Túnica del adalid\". Es un artefacto antiguo que no se usa desde hace siglos. Pero creo que te gustará. Te deseo suerte, adalid. Puede que hasta rece por ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B7_AryonHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_TelvanniHort\" 50\r\nJournal \"B7_TelvanniHort\" 70\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorrobe 1"
@@ -2968,8 +3513,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3143321756286653938",
-    "prev_id": "97061008048819821",
-    "next_id": "2247352503238118193",
+    "prev_id": "97061008048819821F",
+    "next_id": "3143321756286653938F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2996,6 +3541,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 70\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3143321756286653938F",
+    "prev_id": "3143321756286653938",
+    "next_id": "2247352503238118193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has reunido los votos de todos los consejeros Telvanni supervivientes. Eso significa que ahora eres la adalid de la Casa Telvanni. Y tengo algo para ti. Se llama \"túnica del adalid\". Es un artefacto antiguo que lleva siglos sin usarse. Pero creo que te gustará. Te deseo suerte, adalid. Hasta puede que rece por ti.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_TelvanniHort\" 70\r\nPlayer->AddItem hortatorrobe 1"
@@ -3004,8 +3607,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2247352503238118193",
-    "prev_id": "3143321756286653938",
-    "next_id": "289951909118602595",
+    "prev_id": "3143321756286653938F",
+    "next_id": "2247352503238118193F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3032,6 +3635,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50\r\nJournal \"B7_TelvanniHort\" 70\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorrobe 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2247352503238118193F",
+    "prev_id": "2247352503238118193",
+    "next_id": "289951909118602595",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que has reunido los votos de todos los consejeros Telvanni supervivientes. Eso significa que ahora eres la adalid de la Casa Telvanni. Y tengo algo para ti. Se llama \"túnica del adalid\". Es un artefacto antiguo que lleva siglos sin usarse. Pero creo que te gustará. Te deseo suerte, adalid. Hasta puede que rece por ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_TelvanniHort\" 50\r\nJournal \"B7_TelvanniHort\" 70\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorrobe 1"
@@ -3040,7 +3701,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "289951909118602595",
-    "prev_id": "2247352503238118193",
+    "prev_id": "2247352503238118193F",
     "next_id": "396691791438218577",
     "data": {
       "dialogue_type": "Topic",
@@ -3481,7 +4142,7 @@
     "flags": "",
     "id": "19695221401892523088",
     "prev_id": "260007994266666478",
-    "next_id": "1565842222465521052",
+    "next_id": "19695221401892523088F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3519,6 +4180,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19695221401892523088F",
+    "prev_id": "19695221401892523088",
+    "next_id": "1565842222465521052",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me sorprende que hayas logrado que la Casa Telvanni te nombre adalid. Debes de ser la Nerevarine de verdad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3527,7 +4257,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1565842222465521052",
-    "prev_id": "19695221401892523088",
+    "prev_id": "19695221401892523088F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

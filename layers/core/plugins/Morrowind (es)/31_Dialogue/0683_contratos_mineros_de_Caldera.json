@@ -46,7 +46,7 @@
     "flags": "",
     "id": "1238238402598021610",
     "prev_id": "1419286822419213889",
-    "next_id": "1500732332906012738",
+    "next_id": "1238238402598021610F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1238238402598021610F",
+    "prev_id": "1238238402598021610",
+    "next_id": "1500732332906012738",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ojalá le hubieras perdonado la vida a Elmussa. No hay por qué ponerse celosa, dulzura, pero ojalá conociera a más ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "elmussa damori",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_CaptureSpy",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1500732332906012738",
-    "prev_id": "1238238402598021610",
+    "prev_id": "1238238402598021610F",
     "next_id": "25648551158927803",
     "data": {
       "dialogue_type": "Topic",

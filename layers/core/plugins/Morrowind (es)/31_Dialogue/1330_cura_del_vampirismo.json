@@ -57,6 +57,64 @@
     "flags": "",
     "id": "337795552873830817",
     "prev_id": "24767148812529226840",
+    "next_id": "337795552873830817F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "derar hlervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Es eso lo que viene a buscar aquí el sin vida?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_VampireCure",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "337795552873830817F",
+    "prev_id": "337795552873830817",
     "next_id": "84449491896512930",
     "data": {
       "dialogue_type": "Topic",
@@ -95,6 +153,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -103,7 +172,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "84449491896512930",
-    "prev_id": "337795552873830817",
+    "prev_id": "337795552873830817F",
     "next_id": "32354297442887026523",
     "data": {
       "dialogue_type": "Topic",

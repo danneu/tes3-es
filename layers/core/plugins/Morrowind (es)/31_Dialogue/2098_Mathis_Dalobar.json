@@ -46,7 +46,7 @@
     "flags": "",
     "id": "72911595534967662",
     "prev_id": "4814160731644529355",
-    "next_id": "92204667541930670",
+    "next_id": "72911595534967662F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCExpell \"Redoran\"\r\nSet ExpRedoran to 1\r\nModDisposition -15\r\nJournal HR_FindDalobar 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72911595534967662F",
+    "prev_id": "72911595534967662",
+    "next_id": "92204667541930670",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Me enteré de que Mathis Dalobar había muerto. No tengo ninguna prueba, pero creo que la responsable eres tú. Haré que te expulsen por esto y no te daré más tareas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "mathis dalobar",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCExpell \"Redoran\"\r\nSet ExpRedoran to 1\r\nModDisposition -15\r\nJournal HR_FindDalobar 200"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "92204667541930670",
-    "prev_id": "72911595534967662",
+    "prev_id": "72911595534967662F",
     "next_id": "837124045333916612",
     "data": {
       "dialogue_type": "Topic",

@@ -106,6 +106,53 @@
     "flags": "",
     "id": "341679941149929157",
     "prev_id": "36622168230729808",
+    "next_id": "341679941149929157F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces siempre te conocerán como %PCName el %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "341679941149929157F",
+    "prev_id": "341679941149929157",
     "next_id": "30086127161063612895",
     "data": {
       "dialogue_type": "Topic",
@@ -133,6 +180,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -141,7 +199,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30086127161063612895",
-    "prev_id": "341679941149929157",
+    "prev_id": "341679941149929157F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

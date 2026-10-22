@@ -3659,7 +3659,7 @@
     "flags": "",
     "id": "1529322178139754522",
     "prev_id": "15847243611060214429",
-    "next_id": "256993512447710148",
+    "next_id": "1529322178139754522F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3686,6 +3686,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1529322178139754522F",
+    "prev_id": "1529322178139754522",
+    "next_id": "256993512447710148",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nadie duda de tus habilidades como ladrona, pero algunos dudan de tu lealtad. Haz más trabajos para tus hermanos ladrones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3694,7 +3752,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "256993512447710148",
-    "prev_id": "1529322178139754522",
+    "prev_id": "1529322178139754522F",
     "next_id": "26171111263194021999",
     "data": {
       "dialogue_type": "Topic",
@@ -5176,7 +5234,7 @@
     "flags": "",
     "id": "18353261331048130250",
     "prev_id": "2330319711296419700",
-    "next_id": "13417788477069558",
+    "next_id": "18353261331048130250F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -5203,6 +5261,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18353261331048130250F",
+    "prev_id": "18353261331048130250",
+    "next_id": "13417788477069558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Peleas tan bien como la que más, pero parece que no sabes cumplir órdenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5211,7 +5327,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13417788477069558",
-    "prev_id": "18353261331048130250",
+    "prev_id": "18353261331048130250F",
+    "next_id": "13417788477069558F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con estas hombreras y estas botas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"templar boots\" 1\r\nPlayer->additem \"templar_pauldron_left\" 1\r\nPlayer->additem \"templar_pauldron_right\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13417788477069558F",
+    "prev_id": "13417788477069558",
     "next_id": "2694017565242772001",
     "data": {
       "dialogue_type": "Topic",
@@ -5239,6 +5402,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"templar boots\" 1\r\nPlayer->additem \"templar_pauldron_left\" 1\r\nPlayer->additem \"templar_pauldron_right\" 1"
@@ -5247,7 +5421,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2694017565242772001",
-    "prev_id": "13417788477069558",
+    "prev_id": "13417788477069558F",
+    "next_id": "2694017565242772001F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un buen soldado y cumples órdenes, pero hay dudas de que estés a la altura de los requisitos de %NextPCRank. Ejercítate un poco más y entrena con nuestros instructores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2694017565242772001F",
+    "prev_id": "2694017565242772001",
     "next_id": "2556810582441031087",
     "data": {
       "dialogue_type": "Topic",
@@ -5275,6 +5496,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5283,7 +5515,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2556810582441031087",
-    "prev_id": "2694017565242772001",
+    "prev_id": "2694017565242772001F",
+    "next_id": "2556810582441031087F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 5
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con este casco y estos brazales.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"templar_helmet_armor\" 1\r\nPlayer->additem \"templar bracer left\" 1\r\nPlayer->additem \"templar bracer right\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2556810582441031087F",
+    "prev_id": "2556810582441031087",
     "next_id": "3577298171310732405",
     "data": {
       "dialogue_type": "Topic",
@@ -5311,6 +5590,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"templar_helmet_armor\" 1\r\nPlayer->additem \"templar bracer left\" 1\r\nPlayer->additem \"templar bracer right\" 1"
@@ -5319,7 +5609,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3577298171310732405",
-    "prev_id": "2556810582441031087",
+    "prev_id": "2556810582441031087F",
+    "next_id": "3577298171310732405F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con esta coraza y estas grebas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"templar_cuirass\" 1\r\nPlayer->additem \"templar_greaves\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3577298171310732405F",
+    "prev_id": "3577298171310732405",
     "next_id": "14671138481440611745",
     "data": {
       "dialogue_type": "Topic",
@@ -5347,6 +5684,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"templar_cuirass\" 1\r\nPlayer->additem \"templar_greaves\" 1"
@@ -5355,7 +5703,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14671138481440611745",
-    "prev_id": "3577298171310732405",
+    "prev_id": "3577298171310732405F",
+    "next_id": "14671138481440611745F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con estas hombreras y estas botas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial boots\" 1\r\nPlayer->additem \"imperial right pauldron\" 1\r\nPlayer->additem \"imperial left pauldron\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14671138481440611745F",
+    "prev_id": "14671138481440611745",
     "next_id": "3184813218222121086",
     "data": {
       "dialogue_type": "Topic",
@@ -5383,6 +5778,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial boots\" 1\r\nPlayer->additem \"imperial right pauldron\" 1\r\nPlayer->additem \"imperial left pauldron\" 1"
@@ -5391,7 +5797,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3184813218222121086",
-    "prev_id": "14671138481440611745",
+    "prev_id": "14671138481440611745F",
+    "next_id": "3184813218222121086F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 2
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con este casco y estos guanteletes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial helmet armor\" 1\r\nPlayer->additem \"imperial right gauntlet\" 1\r\nPlayer->additem \"imperial left gauntlet\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3184813218222121086F",
+    "prev_id": "3184813218222121086",
     "next_id": "326478402283706212",
     "data": {
       "dialogue_type": "Topic",
@@ -5419,6 +5872,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial helmet armor\" 1\r\nPlayer->additem \"imperial right gauntlet\" 1\r\nPlayer->additem \"imperial left gauntlet\" 1"
@@ -5427,7 +5891,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "326478402283706212",
-    "prev_id": "3184813218222121086",
+    "prev_id": "3184813218222121086F",
+    "next_id": "326478402283706212F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con esta armadura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial cuirass_armor\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "326478402283706212F",
+    "prev_id": "326478402283706212",
     "next_id": "23219116441422357",
     "data": {
       "dialogue_type": "Topic",
@@ -5455,6 +5966,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial cuirass_armor\" 1"
@@ -5463,7 +5985,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23219116441422357",
-    "prev_id": "326478402283706212",
+    "prev_id": "326478402283706212F",
+    "next_id": "23219116441422357F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank, junto con este escudo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial shield\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23219116441422357F",
+    "prev_id": "23219116441422357",
     "next_id": "60031221297423319",
     "data": {
       "dialogue_type": "Topic",
@@ -5491,6 +6060,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank \"Imperial Legion\"\r\nPlayer->additem \"imperial shield\" 1"
@@ -5499,7 +6079,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "60031221297423319",
-    "prev_id": "23219116441422357",
+    "prev_id": "23219116441422357F",
+    "next_id": "60031221297423319F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un buen soldado, %PCName. Me enorgullece concederte el rango de %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";shouldn't get this one, but in for safety\r\nPCRaiseRank \"Imperial Legion\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60031221297423319F",
+    "prev_id": "60031221297423319",
     "next_id": "1051627123405714789",
     "data": {
       "dialogue_type": "Topic",
@@ -5527,6 +6154,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";shouldn't get this one, but in for safety\r\nPCRaiseRank \"Imperial Legion\""
@@ -5535,7 +6173,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1051627123405714789",
-    "prev_id": "60031221297423319",
+    "prev_id": "60031221297423319F",
     "next_id": "1051627123405714789F",
     "data": {
       "dialogue_type": "Topic",
@@ -6302,7 +6940,7 @@
     "flags": "",
     "id": "1343227074600616390",
     "prev_id": "718616131802927955",
-    "next_id": "",
+    "next_id": "1343227074600616390F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -6328,6 +6966,64 @@
         "value": {
           "type": "Integer",
           "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank \"Telvanni\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1343227074600616390F",
+    "prev_id": "1343227074600616390",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, te consideramos digna del rango de %NextPCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

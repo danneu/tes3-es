@@ -46,7 +46,7 @@
     "flags": "",
     "id": "2571748642982115907",
     "prev_id": "15571891510054331",
-    "next_id": "4677250821318325371",
+    "next_id": "2571748642982115907F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 17
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 17;\r\nsetfight 90\r\nJournal \"C3_DestroyDagoth\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2571748642982115907F",
+    "prev_id": "2571748642982115907",
+    "next_id": "4677250821318325371",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Si estás impaciente por comenzar. Adelante. Tú eres la retadora. A ti te corresponde el primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 17
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 17;\r\nsetfight 90\r\nJournal \"C3_DestroyDagoth\" 5"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4677250821318325371",
-    "prev_id": "2571748642982115907",
+    "prev_id": "2571748642982115907F",
     "next_id": "10223562561024949",
     "data": {
       "dialogue_type": "Topic",
@@ -334,7 +392,7 @@
     "flags": "",
     "id": "1042923846217663637",
     "prev_id": "19991221522926427904",
-    "next_id": "1892818683088716091",
+    "next_id": "1042923846217663637F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -361,6 +419,64 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 15; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1042923846217663637F",
+    "prev_id": "1042923846217663637",
+    "next_id": "1892818683088716091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, claro. Dudo que un plan astuto me hubiera servido de mucho una vez con las herramientas en las manos. Pero ahora nunca lo sabremos. Lástima. Pero ahora, si tienes preguntas, hazlas. De lo contrario, tú eres la retadora. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 15; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
@@ -369,8 +485,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1892818683088716091",
-    "prev_id": "1042923846217663637",
-    "next_id": "6675157001582314861",
+    "prev_id": "1042923846217663637F",
+    "next_id": "1892818683088716091F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -397,6 +513,64 @@
           "type": "Integer",
           "data": 14
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 14; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1892818683088716091F",
+    "prev_id": "1892818683088716091",
+    "next_id": "6675157001582314861",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como ya poco importa, te lo aseguro... ninguna garantía te habría servido una vez que yo pusiera las manos en esas herramientas. Lástima que no intentara negociar contigo. Habría hecho las cosas mucho más fáciles. Pero ahora, si tienes preguntas, hazlas. De lo contrario, tú eres la retadora. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 14; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
@@ -405,8 +579,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6675157001582314861",
-    "prev_id": "1892818683088716091",
-    "next_id": "3183226707231774121",
+    "prev_id": "1892818683088716091F",
+    "next_id": "6675157001582314861F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -433,6 +607,64 @@
           "type": "Integer",
           "data": 13
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 13; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6675157001582314861F",
+    "prev_id": "6675157001582314861",
+    "next_id": "3183226707231774121",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una respuesta interesante. Quizá habrías estado dispuesta a unirte a mí, pero nunca a entregar las herramientas. De lo más interesante. Me alegra no haber intentado negociar contigo. Y ahora, si tienes preguntas, hazlas. De lo contrario, tú eres la retadora. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 13; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
@@ -441,8 +673,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3183226707231774121",
-    "prev_id": "6675157001582314861",
-    "next_id": "1908263561298011864",
+    "prev_id": "6675157001582314861F",
+    "next_id": "3183226707231774121F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -469,6 +701,64 @@
           "type": "Integer",
           "data": 12
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 12; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3183226707231774121F",
+    "prev_id": "3183226707231774121",
+    "next_id": "1908263561298011864",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por tu respuesta franca. Y ahora, si tienes preguntas, hazlas. De lo contrario, tú eres la retadora. Espero tu primer golpe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 12; \r\nChoice \"Hago preguntas.\" 16 \"Acabo el diálogo y me preparo para atacar.\" 17"
@@ -477,7 +767,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1908263561298011864",
-    "prev_id": "3183226707231774121",
+    "prev_id": "3183226707231774121F",
     "next_id": "335528375683928239",
     "data": {
       "dialogue_type": "Topic",
@@ -514,7 +804,7 @@
     "flags": "",
     "id": "335528375683928239",
     "prev_id": "1908263561298011864",
-    "next_id": "234077946420010245",
+    "next_id": "335528375683928239F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -541,6 +831,64 @@
           "type": "Integer",
           "data": 11
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 11; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "335528375683928239F",
+    "prev_id": "335528375683928239",
+    "next_id": "234077946420010245",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno. Puede que aún me esperen sorpresas. O quizás ocultas tu plan por principio. O quizás eres una fanfarrona por instinto. No importa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 11; \r\nChoice \"Continúa.\" 3"
@@ -549,7 +897,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "234077946420010245",
-    "prev_id": "335528375683928239",
+    "prev_id": "335528375683928239F",
     "next_id": "42011261613880933",
     "data": {
       "dialogue_type": "Topic",
@@ -716,6 +1064,53 @@
     "flags": "",
     "id": "52072529196855721",
     "prev_id": "161812158673301622F",
+    "next_id": "52072529196855721F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi segunda pregunta es: si ganas, ¿qué piensas hacer con el poder del Corazón? ¿Te convertirás en un dios y fundarás una teocracia? ¿O completarás el Akulakhan y les disputarás el control de Tamriel a los Septims? ¿O compartirás el Corazón con tus seguidores, como he hecho yo, y engendrarás una nueva raza de inmortales divinos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 2; \r\nChoice \"Me haré a mí mismo un dios.\" 8 \"Completaré el Akulakhan.\" 9 \"Compartiré el Corazón.\" 10 \"Tengo mi propio plan secreto para el Corazón.\" 11"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "52072529196855721F",
+    "prev_id": "52072529196855721",
     "next_id": "382730072399829283",
     "data": {
       "dialogue_type": "Topic",
@@ -743,6 +1138,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 2; \r\nChoice \"Me haré a mí mismo un dios.\" 8 \"Completaré el Akulakhan.\" 9 \"Compartiré el Corazón.\" 10 \"Tengo mi propio plan secreto para el Corazón.\" 11"
@@ -751,7 +1157,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "382730072399829283",
-    "prev_id": "52072529196855721",
+    "prev_id": "52072529196855721F",
     "next_id": "1596578642857022587",
     "data": {
       "dialogue_type": "Topic",
@@ -788,7 +1194,7 @@
     "flags": "",
     "id": "1596578642857022587",
     "prev_id": "382730072399829283",
-    "next_id": "28643110711167622166",
+    "next_id": "1596578642857022587F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -815,6 +1221,64 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 6; \r\nChoice \"Continúa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1596578642857022587F",
+    "prev_id": "1596578642857022587",
+    "next_id": "28643110711167622166",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres audaz. Honro tu independencia. Eres de las que enseñan a los dioses cuáles son sus límites. Espero que los bardos canten la gloria de tu muerte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 6; \r\nChoice \"Continúa.\" 2"
@@ -823,7 +1287,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28643110711167622166",
-    "prev_id": "1596578642857022587",
+    "prev_id": "1596578642857022587F",
     "next_id": "309361049185221584",
     "data": {
       "dialogue_type": "Topic",
@@ -896,6 +1360,42 @@
     "flags": "",
     "id": "22753549287659774",
     "prev_id": "309361049185221584",
+    "next_id": "22753549287659774F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mi primera pregunta es: ¿de verdad eres Nerevar renacido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: \r\nChoice \"Por la gracia de los dioses y el destino, yo soy Nerevar renacido.\" 4 \"Soy un leal sirviente del emperador.\" 5 \"Soy un héroe obstinado y me labro mi propio destino.\" 6 \"No sé más que tú.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22753549287659774F",
+    "prev_id": "22753549287659774",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -912,7 +1412,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Mi primera pregunta es: ¿de verdad eres Nerevar renacido?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Dagoth Ur: \r\nChoice \"Por la gracia de los dioses y el destino, yo soy Nerevar renacido.\" 4 \"Soy un leal sirviente del emperador.\" 5 \"Soy un héroe obstinado y me labro mi propio destino.\" 6 \"No sé más que tú.\" 7"
   }
 ]

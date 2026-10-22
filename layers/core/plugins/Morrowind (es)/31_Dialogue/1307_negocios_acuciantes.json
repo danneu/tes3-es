@@ -82,7 +82,7 @@
     "flags": "",
     "id": "31298159051931415852",
     "prev_id": "1701148282063111743",
-    "next_id": "5362326491184315061",
+    "next_id": "31298159051931415852F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31298159051931415852F",
+    "prev_id": "31298159051931415852",
+    "next_id": "5362326491184315061",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ya tenemos nuestro acuerdo. Ahora ve, juramentada. Debes entregar esas camisas por mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderLate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5362326491184315061",
-    "prev_id": "31298159051931415852",
+    "prev_id": "31298159051931415852F",
     "next_id": "159489297246356020",
     "data": {
       "dialogue_type": "Topic",

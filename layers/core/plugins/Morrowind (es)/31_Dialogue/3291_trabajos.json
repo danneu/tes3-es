@@ -418,7 +418,7 @@
     "flags": "",
     "id": "3444290155618608",
     "prev_id": "31812106825080860",
-    "next_id": "9927911370112357",
+    "next_id": "3444290155618608F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -434,14 +434,62 @@
     "player_faction": "Thieves Guild",
     "sound_path": "",
     "text": "He oído que eres un miembro joven y prometedor, pero me gustaría verte un poco más curtido. Ven a hablar conmigo cuando seas capitán. Hasta entonces, dedícate a practicar tus habilidades y habla con Helende la Grande, Habasi o Aengoth. Suelen tener trabajo pendiente.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3444290155618608F",
+    "prev_id": "3444290155618608",
+    "next_id": "9927911370112357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "He oído que eres un miembro joven y prometedor, pero me gustaría verte un poco más curtida. Ven a hablar conmigo cuando seas capitán. Hasta entonces, dedícate a practicar tus habilidades y habla con Helende la Grande, Habasi o Aengoth. Suelen tener trabajo pendiente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "9927911370112357",
-    "prev_id": "3444290155618608",
+    "prev_id": "3444290155618608F",
     "next_id": "14769307073235427",
     "data": {
       "dialogue_type": "Topic",

@@ -129,7 +129,7 @@
     "flags": "",
     "id": "3245423813243151497",
     "prev_id": "158791326429969956",
-    "next_id": "2507536232473510507",
+    "next_id": "3245423813243151497F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -167,6 +167,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_FargothRing 100\r\nadditem \"ring_keley\" 1\r\nplayer->removeitem \"ring_keley\" 1\r\nset state to -1\r\nmoddisposition 50\r\n\"arrille\"->moddisposition 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3245423813243151497F",
+    "prev_id": "3245423813243151497",
+    "next_id": "2507536232473510507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fargoth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Lo encontraste! ¡Increíble! ¡Gracias, gracias! Ahora eres mi amiga preferida. Se lo voy a contar a los demás, sobre todo a mi amigo Arrille, el que lleva la taberna de aquí. ¡Ve a verlo, ahora se alegrará de verte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "ring_keley",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MS_FargothRing 100\r\nadditem \"ring_keley\" 1\r\nplayer->removeitem \"ring_keley\" 1\r\nset state to -1\r\nmoddisposition 50\r\n\"arrille\"->moddisposition 40"
@@ -175,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2507536232473510507",
-    "prev_id": "3245423813243151497",
+    "prev_id": "3245423813243151497F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

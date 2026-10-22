@@ -1636,7 +1636,7 @@
     "flags": "",
     "id": "5973195642898611966",
     "prev_id": "1686330112283175075",
-    "next_id": "",
+    "next_id": "5973195642898611966F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1652,7 +1652,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Si la gente te hace preguntas sobre tu trasfondo y tus aptitudes, hazte el profesional discreto: diles que se metan en sus asuntos. Pero yo dejaré escapar que me preocupa que ocultes viejos tratos estrechos con la Casa Hlaalu. Solo un tonto haría confidencias a un desconocido. Pero quizá estemos tratando con un tonto.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5973195642898611966F",
+    "prev_id": "5973195642898611966",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si la gente te hace preguntas sobre tu trasfondo y tus aptitudes, hazte la profesional discreta: diles que se metan en sus asuntos. Pero yo dejaré escapar que me preocupa que ocultes viejos tratos estrechos con la Casa Hlaalu. Solo un tonto haría confidencias a una desconocida. Pero quizá estemos tratando con un tonto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

@@ -452,6 +452,75 @@
     "flags": "",
     "id": "2041828613109525817",
     "prev_id": "17775258831904619363F",
+    "next_id": "2041828613109525817F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ni siquiera tienes cinco monedas de oro a tu nombre? Pobre de ti. Entonces bendita seas, criatura, y que tu fortuna mejore.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLuck",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Cast \"Almalexia's Blessing\" Player"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2041828613109525817F",
+    "prev_id": "2041828613109525817",
     "next_id": "1350110003178052996",
     "data": {
       "dialogue_type": "Topic",
@@ -501,6 +570,17 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Cast \"Almalexia's Blessing\" Player"
@@ -509,7 +589,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1350110003178052996",
-    "prev_id": "2041828613109525817",
+    "prev_id": "2041828613109525817F",
+    "next_id": "1350110003178052996F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ni siquiera tienes cinco monedas de oro a tu nombre? Pobre de ti. Entonces bendita seas, criatura, y que tu fortuna mejore.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1350110003178052996F",
+    "prev_id": "1350110003178052996",
     "next_id": "1108622814156138289",
     "data": {
       "dialogue_type": "Topic",
@@ -548,6 +686,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -556,7 +705,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1108622814156138289",
-    "prev_id": "1350110003178052996",
+    "prev_id": "1350110003178052996F",
     "next_id": "1108622814156138289F",
     "data": {
       "dialogue_type": "Topic",

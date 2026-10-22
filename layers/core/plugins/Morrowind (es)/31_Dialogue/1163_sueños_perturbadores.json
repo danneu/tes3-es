@@ -82,7 +82,7 @@
     "flags": "",
     "id": "1117468822341024611",
     "prev_id": "2678712498160908849",
-    "next_id": "138124787264698802",
+    "next_id": "1117468822341024611F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1117468822341024611F",
+    "prev_id": "1117468822341024611",
+    "next_id": "138124787264698802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos sueños son las artimañas de Dagoth Ur. Él te habla, pero tú debes resistirte. Él usa su poder para coaccionarte, pero tú debes resistirte. Estás en peligro, pero tu corazón es sabio. Escucha a tu corazón. No oigas la voz del Sharmat, pues te volverá loca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_Dreams",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "138124787264698802",
-    "prev_id": "1117468822341024611",
+    "prev_id": "1117468822341024611F",
     "next_id": "15329229901077311093",
     "data": {
       "dialogue_type": "Topic",
@@ -250,7 +308,7 @@
     "flags": "",
     "id": "5472310261259519094",
     "prev_id": "1686650803087916925",
-    "next_id": "78871123156192889",
+    "next_id": "5472310261259519094F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -266,15 +324,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estos sueños son envíos del Sharmat Dagoth Ur. Son envíos malignos, mentiras negras. No escuches estos sueños, o te volverán loco.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5472310261259519094F",
+    "prev_id": "5472310261259519094",
+    "next_id": "78871123156192889",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Wise Woman Service",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos sueños son envíos del Sharmat Dagoth Ur. Son envíos malignos, mentiras negras. No escuches estos sueños, o te volverán loca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "78871123156192889",
-    "prev_id": "5472310261259519094",
-    "next_id": "10203150602898217563",
+    "prev_id": "5472310261259519094F",
+    "next_id": "78871123156192889F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -290,14 +396,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estos sueños son envíos del Sharmat Dagoth Ur. Son envíos malignos, mentiras negras. No escuches estos sueños, o te volverán loco.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "78871123156192889F",
+    "prev_id": "78871123156192889",
+    "next_id": "10203150602898217563",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Wise Woman",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos sueños son envíos del Sharmat Dagoth Ur. Son envíos malignos, mentiras negras. No escuches estos sueños, o te volverán loca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "10203150602898217563",
-    "prev_id": "78871123156192889",
+    "prev_id": "78871123156192889F",
     "next_id": "26208841637366808",
     "data": {
       "dialogue_type": "Topic",

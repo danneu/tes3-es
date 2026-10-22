@@ -93,7 +93,7 @@
     "flags": "",
     "id": "6866171142138823382",
     "prev_id": "5038160252747222583",
-    "next_id": "72333715197826989",
+    "next_id": "6866171142138823382F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -131,6 +131,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"guar_llovyn_unique\"->AiFollow Player 0 0 0 0 0\r\nSet corkyFollow to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6866171142138823382F",
+    "prev_id": "6866171142138823382",
+    "next_id": "72333715197826989",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llovyn andus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Corky? Claro. ¡Eh, Corky! ¡Esta de aquí es tu nueva dueña! Es %PCRace. ¡Saluda, Corky!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "guar_llovyn_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_RentCollector",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "\"guar_llovyn_unique\"->AiFollow Player 0 0 0 0 0\r\nSet corkyFollow to 1"
@@ -139,7 +208,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "72333715197826989",
-    "prev_id": "6866171142138823382",
+    "prev_id": "6866171142138823382F",
     "next_id": "1152220974292963699",
     "data": {
       "dialogue_type": "Topic",

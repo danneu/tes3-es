@@ -10,7 +10,7 @@
     "flags": "",
     "id": "302408608291157915",
     "prev_id": "",
-    "next_id": "8044179522658327573",
+    "next_id": "302408608291157915F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -48,6 +48,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";5 Witches and warlocks; Journal \"B2_AhemmusaSafe\" >=  20; Journal \"B2_AhemmusaSafe\" <=  30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302408608291157915F",
+    "prev_id": "302408608291157915",
+    "next_id": "8044179522658327573",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlireni indavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. No quieres bailar. ¿Te da miedo salir lastimada?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";5 Witches and warlocks; Journal \"B2_AhemmusaSafe\" >=  20; Journal \"B2_AhemmusaSafe\" <=  30;"
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8044179522658327573",
-    "prev_id": "302408608291157915",
+    "prev_id": "302408608291157915F",
     "next_id": "8044179522658327573F",
     "data": {
       "dialogue_type": "Topic",

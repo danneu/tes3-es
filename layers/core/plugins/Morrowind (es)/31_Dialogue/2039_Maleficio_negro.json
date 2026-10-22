@@ -166,7 +166,7 @@
     "flags": "",
     "id": "2928129078161822531",
     "prev_id": "1301327073112815215",
-    "next_id": "1381345251844718733",
+    "next_id": "2928129078161822531F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -193,6 +193,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2928129078161822531F",
+    "prev_id": "2928129078161822531",
+    "next_id": "1381345251844718733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alven salas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces no eres más que otra cobarde Telvanni. Vuelve con tus sirvientes, %PCRace. Si es que tienes alguno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -5"
@@ -201,7 +259,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1381345251844718733",
-    "prev_id": "2928129078161822531",
+    "prev_id": "2928129078161822531F",
     "next_id": "1801015442259206251",
     "data": {
       "dialogue_type": "Topic",

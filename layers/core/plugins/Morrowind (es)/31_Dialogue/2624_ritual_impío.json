@@ -342,6 +342,53 @@
     "flags": "",
     "id": "28553310901496231627",
     "prev_id": "1059827279277047471",
+    "next_id": "28553310901496231627F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "malexa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me secuestraron mientras viajaba con mi esposo, Sason. Por favor, tienes que ayudarme a escapar y llevarme con él. ¿No me vas a ayudar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_CultistVictim",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_CultistVictim\" 35\r\nChoice \"Sígueme. Te sacaré de aquí.\" 3 \"Lo siento. No deseo verme involucrado en estos asuntos.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28553310901496231627F",
+    "prev_id": "28553310901496231627",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -368,6 +415,17 @@
         "value": {
           "type": "Integer",
           "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

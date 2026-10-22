@@ -82,7 +82,7 @@
     "flags": "",
     "id": "22065221482166914792",
     "prev_id": "1526310258128234794",
-    "next_id": "2243271898244639",
+    "next_id": "22065221482166914792F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 50,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Divayth Fyr; 1; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22065221482166914792F",
+    "prev_id": "22065221482166914792",
+    "next_id": "2243271898244639",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "divayth fyr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuentas una historia fascinante. En fin. Podrías ser la Nerevarine. No significa nada, claro. Las víctimas de corprus sufren toda clase de delirios. Pero... déjame pensar...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Divayth Fyr; 1; \r\nChoice \"Continúa.\" 3"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2243271898244639",
-    "prev_id": "22065221482166914792",
+    "prev_id": "22065221482166914792F",
     "next_id": "251914210943025613",
     "data": {
       "dialogue_type": "Topic",
@@ -525,7 +583,7 @@
     "flags": "",
     "id": "8297177471001729027",
     "prev_id": "165819908269819515",
-    "next_id": "17705199432866425078",
+    "next_id": "8297177471001729027F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -563,6 +621,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8297177471001729027F",
+    "prev_id": "8297177471001729027",
+    "next_id": "17705199432866425078",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no podemos ayudarte. No podemos curar el corprus. Las víctimas deben ir al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Te volverás loca, y tu cuerpo engordará y se desfigurará con bultos antinaturales. Siempre es fatal. A veces progresa lentamente, otras veces es cuestión de días. No hay esperanza. Ve al Corprusarium, o puede que contagies la enfermedad a otros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -571,8 +698,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17705199432866425078",
-    "prev_id": "8297177471001729027",
-    "next_id": "29922180611933810306",
+    "prev_id": "8297177471001729027F",
+    "next_id": "17705199432866425078F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -610,6 +737,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17705199432866425078F",
+    "prev_id": "17705199432866425078",
+    "next_id": "29922180611933810306",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no podemos ayudarte. No podemos curar el corprus. Las víctimas deben ir al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Te volverás loca, y tu cuerpo engordará y se desfigurará con bultos antinaturales. Siempre es fatal. A veces progresa lentamente, otras veces es cuestión de días. No hay esperanza. Ve al Corprusarium, o puede que contagies la enfermedad a otros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -618,8 +814,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29922180611933810306",
-    "prev_id": "17705199432866425078",
-    "next_id": "21555197272276730297",
+    "prev_id": "17705199432866425078F",
+    "next_id": "29922180611933810306F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -657,6 +853,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29922180611933810306F",
+    "prev_id": "29922180611933810306",
+    "next_id": "21555197272276730297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento, pero no podemos ayudarte. No podemos curar el corprus. Las víctimas deben ir al Corprusarium bajo Tel Fyr, la torre del mago Telvanni Divayth Fyr. Te volverás loca, y tu cuerpo engordará y se desfigurará con bultos antinaturales. Siempre es fatal. A veces progresa lentamente, otras veces es cuestión de días. No hay esperanza. Ve al Corprusarium, o puede que contagies la enfermedad a otros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -665,7 +930,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21555197272276730297",
-    "prev_id": "29922180611933810306",
+    "prev_id": "29922180611933810306F",
     "next_id": "63112098949915328",
     "data": {
       "dialogue_type": "Topic",

@@ -440,6 +440,53 @@
     "flags": "",
     "id": "6003260711229824663",
     "prev_id": "90982837642815098",
+    "next_id": "6003260711229824663F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Te nombraron adalid de la Casa Telvanni, así que ya tienes el respaldo de los consejeros supervivientes. Nadie merece más que tú ser el nuevo archimagíster. ¡Felicidades, archimagíster!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPCRaiseRank\r\nModPCFacRep 20 \"Telvanni\"\r\nPlayer->ModReputation 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6003260711229824663F",
+    "prev_id": "6003260711229824663",
     "next_id": "28413373290119565",
     "data": {
       "dialogue_type": "Topic",
@@ -467,6 +514,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPCRaiseRank\r\nModPCFacRep 20 \"Telvanni\"\r\nPlayer->ModReputation 2"
@@ -475,7 +533,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28413373290119565",
-    "prev_id": "6003260711229824663",
+    "prev_id": "6003260711229824663F",
+    "next_id": "28413373290119565F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Desde la intempestiva muerte de Gothren, ninguno de los consejeros ha intentado quedarse con su título. Dudo que nadie desafíe tu reclamación de ser el nuevo archimagíster de la Casa Telvanni. Felicidades, archimagíster.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "gothren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPCRaiseRank\r\nModPCFacRep 20 \"Telvanni\"\r\nPlayer->ModReputation 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28413373290119565F",
+    "prev_id": "28413373290119565",
     "next_id": "161989636323058544",
     "data": {
       "dialogue_type": "Topic",
@@ -503,6 +608,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPCRaiseRank\r\nModPCFacRep 20 \"Telvanni\"\r\nPlayer->ModReputation 2"
@@ -511,7 +627,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "161989636323058544",
-    "prev_id": "28413373290119565",
+    "prev_id": "28413373290119565F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

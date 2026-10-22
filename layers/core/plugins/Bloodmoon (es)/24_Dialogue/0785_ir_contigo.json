@@ -154,6 +154,53 @@
     "flags": "",
     "id": "25221131175922911",
     "prev_id": "107161502018728505",
+    "next_id": "25221131175922911F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Apronia Alfena",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ay, gracias! Ya no queda ni comida para aguantar, la mayor parte de los suministros se perdió... Bueno, supongo que lo mejor es que me lleves ante quien sea tu jefe. O sea, espero que no te ofendas porque doy por hecho que tú no eres el jefe; es solo que los que son jefes no suelen andar por el campo buscando a quién ayudar. Mandan a otras personas a hacer ese trabajo, ¿verdad? Oye, ¿cómo es que todavía no nos movemos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "AiFollow Player 0 0 0 0 0\r\nJournal CO_3b 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25221131175922911F",
+    "prev_id": "25221131175922911",
     "next_id": "5467115302196530180",
     "data": {
       "dialogue_type": "Topic",
@@ -181,6 +228,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "AiFollow Player 0 0 0 0 0\r\nJournal CO_3b 10\r\nGoodbye"
@@ -189,7 +247,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5467115302196530180",
-    "prev_id": "25221131175922911",
+    "prev_id": "25221131175922911F",
     "next_id": "23723824432246899",
     "data": {
       "dialogue_type": "Topic",

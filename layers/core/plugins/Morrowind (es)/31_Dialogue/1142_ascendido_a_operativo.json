@@ -10,7 +10,7 @@
     "flags": "",
     "id": "188301745237948866",
     "prev_id": "",
-    "next_id": "2114127706259639893",
+    "next_id": "188301745237948866F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "188301745237948866F",
+    "prev_id": "188301745237948866",
+    "next_id": "2114127706259639893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Eso te hace la agente de más alto rango de los Espadas aquí en el distrito de Vvardenfell mientras esté fuera. Y puede que esté fuera bastante tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloCaiusGone",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,8 +103,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2114127706259639893",
-    "prev_id": "188301745237948866",
-    "next_id": "",
+    "prev_id": "188301745237948866F",
+    "next_id": "2114127706259639893F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -72,6 +130,64 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"Gold_001\" 750\r\nPlayer->AddItem Caius_pants 1\r\nPlayer->AddItem caius_shirt 1\r\nPlayer->AddItem caius_ring 1\r\nJournal A2_4_MiloCaiusGone  5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2114127706259639893F",
+    "prev_id": "2114127706259639893",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso te convierte en la agente de los Espadas de mayor rango aquí en el distrito de Vvardenfell. Que yo sepa. Puede haber otros agentes de los Espadas aquí que no conozca. No me sorprendería. Puede que me ausente un tiempo, y tú tendrás gastos. Aquí tienes algo de oro. Y puedes usar la casa hasta que vuelva. Y no voy a necesitar esta ropa negra ni el anillo mientras esté en Cyrodiil. Quizá te sirvan. Cuídalos bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],
