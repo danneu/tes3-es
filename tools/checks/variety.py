@@ -146,7 +146,8 @@ IMP_REFLEX = {
 CLITIC = r"(?:me|te|se|le|les|lo|la|los|las|nos)"
 
 # Each rule is (name, compiled regex). The regex matches a whole word unless
-# it says otherwise; a `w` group narrows what gets reported.
+# it says otherwise; a `w` group narrows what gets reported. Rejected: one
+# combined regex for these rules (no repeatable gain over the separate ones).
 VOSOTROS_RULES = [
     ("pronoun", re.compile(BEG + r"(?:vosotros|vosotras)" + END, re.I)),
     ("vuestro", re.compile(BEG + r"vuestr[oa]s?" + END, re.I)),
@@ -223,7 +224,9 @@ def vosotros_hits(text):
 # tests/test_variety.py#LexiconPrefilterTests fails. So a new or changed
 # row widens a stem here if it needs one, recomputes the hash, and adds a
 # hit of its own to that test's sample text, which carries one per row
-# family: a missing stem then fails the test too.
+# family: a missing stem then fails the test too. Rejected: one alternation
+# of all the rules (regex backtracking made the run slower than separate
+# rules).
 LEXICON_CANDIDATE = re.compile(
     r"cog|coj|vale|venga|enfad|apete|chaval|ech|gilip|hostia|joder|capullo|"
     r"mol|guay|maj|chul|curr|pill|flip|cutre|coche|ordenador|vídeo|patata|"

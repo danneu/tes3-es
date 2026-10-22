@@ -230,7 +230,7 @@ names that command, so no apply drops them. Nothing in the workflow writes `laye
 
 `just check` runs every check of the set (`tools/checks/runner.py#commands_for`).
 `just check-quick` reuses a check's stored result when its inputs are
-unchanged (`tools/checks/cache.py`, TOOL-0437 and TOOL-0440): fast feedback while
+unchanged (`tools/checks/cache.py`, TOOL-0440): fast feedback while
 editing. The pre-commit hook runs no check: it accepts a commit only when a
 passing `just check` receipt verified exactly the staged tree under the same
 MW_DATA masters and tools (stage everything, run `just check`, then commit).

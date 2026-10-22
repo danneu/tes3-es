@@ -219,7 +219,7 @@ lint-fix layer="" *args: (align layer)
 topic-collisions layer="": (align layer)
     python3 -m tools.links.topic_collisions --layer "{{layer}}"
 
-# Diagnostic (TOOL-0323, TOOL-0301): report dialogue lines whose links differ from
+# Diagnostic (TOOL-0301): report dialogue lines whose links differ from
 # the English, raw (nothing excused; the accepted differences are rows of the
 # layer's links.tsv). Not in the check set; linkmap is the link gate.
 topic-graph layer="": (align layer)

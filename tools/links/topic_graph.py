@@ -23,7 +23,7 @@ its form to, and the walk runs only on the text between such links
 
 This is a diagnostic, run by `just topic-graph`. Neither the check set nor
 `just lint` runs it: `linkmap check` (tools/links/linkmap.py) is the link gate,
-and every finding this check can make is a linkmap finding too (TOOL-0323).
+and every finding this check can make is a linkmap finding too (tests/test_linkmap.py#TopicGraphSubsumedTest).
 Its Spanish scan and engine model stay the ones linkmap imports. It does not
 read links.tsv to excuse its findings: a second reader of the manifest would
 be more code for a report nothing gates.

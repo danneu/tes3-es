@@ -27,50 +27,6 @@ Rejected: one TSV per concern (they drifted).
 Rejected: a tracked term index (generated; its links broke on heading edits).
 Rejected: deriving provenance from the rationale (relabels partial terms still open).
 
-## TOOL-0084. Run 30 preflight and validation follow-ups (2026-09-08)
-
-Context: the complete preflight found two additional overrides explicitly
-identified in the saved verifier notes but omitted from the initial dispute
-list. The run 30 false-link overrides (a mistranslated link yields to the English, DEC-0078) are therefore not the entire override set.
-Decision: also accept 21811258015411882 dropping "diamante" for the fabric's
-"estampado de rombos", and 168302404413426767 replacing "juego de mesa ...
-enano" with "vajilla dwemer", consistent with Detritus's dialogue and entry
-DEC-0078. The final set is seven exact records in four chunks, each checked before
-any forced application. Add one exact Diamond forward exception for the
-fabric-pattern journal entry; do not weaken the gemstone rule elsewhere.
-
-Consequences: the build exposed a decomposed accent in 1624416215278124343;
-normalize "Insulté" to composed Unicode so the Windows-1252 ESP encoder can
-write it. No spell allowances are added. The migration test now freezes the
-migration report's inventory and verifies each legacy rule in the live store,
-while allowing post-migration terms and reviewed exceptions. Current store
-sizes are not historical migration invariants.
-Status: applied; final checks and run status are recorded in STATUS.md.
-
-## TOOL-0085. Project-owned review evidence across execution tools (2026-09-08)
-
-Context: run 30 crossed from Claude Workflow to direct Codex verification
-when Claude credits ran out. The owner approved continuing TODO 3 with shared
-run state independent of the execution tool. Provider journals and output
-filenames alone cannot establish which exact content a review covered.
-
-Decision: record versioned run inputs, writer/verifier attempts and targeted
-adjudications in a project-owned format. Bind direct work to exact input and
-output hashes; preserve conflicting attempts until explicitly superseded.
-Derive counts from validated target membership, retaining discrepant original
-reports. A registered review does not apply translations or authorize force.
-Research and owner-choice requirements continue to come from GUIDELINES.
-
-Consequences: historical Claude collections and direct work use the same
-registration/accounting contract. Missing original bindings remain explicit,
-so historical imports cannot become fresh application candidates. The mixed
-run 30 replay accounts for 17 Claude plus three Codex reviews, 582 targets and
-519/47/16 derived counts; separate amendments record the resolved disputes.
-Its original workflow, translations and preparation trial remain untouched.
-No new blanket model authorization or model-launch interface is introduced.
-Status: registration/reporting implemented; application, reliable checks and
-completion bookkeeping remain later increments.
-
 ## TOOL-0087. Required check evidence and thresholds (2026-09-08)
 
 Context: the owner authorized the reliable-checks increment after the run 31
@@ -91,219 +47,6 @@ masters and installed dictionaries remain environment dependencies; recheck
 after environment changes. Check evidence neither approves translations nor
 proves application, and does not update allowlists or shared review state.
 
-## TOOL-0088. Reviewed prose application and interruption recovery (2026-09-08)
-
-Context: the owner authorized the application increment after reliable checks.
-Run 31 showed that intended source changes need application evidence distinct
-from review-state freshness, and that broad force flags mix unrelated risks.
-
-Decision: preflight the complete fresh reviewed run into immutable file
-snapshots and exact source/review bindings, then apply explicitly and serially.
-Only core dialogue/book text is supported in this increment. Every plugin
-copy must agree with the prepared text. Protected exclusions, exact topic
-identity, placeholders and book markup remain enforced. A recorded amendment
-may waive only the exact dropped links for its exact final text; other
-failures cannot inherit that waiver. Renames, scripts and source-restored
-placeholders remain separate reviewed operations.
-
-Consequences: each source file is replaced atomically and checked by readback.
-After interruption, source bytes determine whether it is original, applied,
-or unexpected; retries skip applied files and refuse unexpected versions.
-The application receipt does not imply validation succeeded, and the original
-review state remains intact. Checks and application share a local lock.
-No automatic rollback overwrites an intervening edit. Validation evidence and
-the isolated real-data replay are recorded in STATUS and the run-loop plan.
-
-## TOOL-0089. Completion from matching evidence (2026-09-08)
-
-Context: review, application and checks each establish a different part of a
-run's outcome. The owner authorized the next bookkeeping increment.
-
-Decision: a read-only completion command joins the saved completed review,
-verified applied snapshots and passing checks over exactly the final source
-and rule basis. It validates required logs and metrics again, retains warnings
-and original verifier counts, and reports resolved disputes separately from
-remaining decisions. It never makes the original review basis artificially
-fresh after application.
-
-Consequences: the result includes a STATUS row draft and optional evidence
-hashes, not an automatic STATUS/queue edit or commit claim. Scope is editorial
-input; chunk count cannot substitute for frozen-plan unit coverage. Changed
-inputs or evidence require another inspection; changed external environment
-requires fresh checks. Historical/manual receipts need their existing audit
-path and cannot silently become current completion evidence.
-
-## TOOL-0092. Explicit companions during fresh run preparation (2026-09-08)
-
-Context: run 33 needed one identical-English invitation outside its frozen
-unit. The companion was reviewed normally, but preparing its input and a
-combined manifest required one-off Python. The owner authorized a supported
-preparation path and the next translation unit.
-
-Decision: extend prepare-run with --companions FILE. Each request names an
-exact core dialogue/book text target and a reason; dialogue requires its
-topic. Extract current source context through the normal batch path, retain
-protections and twins, and refuse unavailable/protected targets or conflicting
-copies. Deduplicate against selected unit targets and chunk additions normally.
-Bind the manifest to the preparation basis, preserve reasons in the inventory,
-and give companions no frozen-unit credit.
-
-Use a new run directory with the original ranges when research adds scope.
-Do not edit an existing run, infer companion membership, inherit its approvals
-or construct a parallel state-expansion mechanism. The prepared output enters
-the existing writer/verifier/application path. The live run 33 replay prepares
-29 targets in two chunks with one frozen unit and no source writes; new review
-state correctly requires both chunks to be written and verified.
-
-## TOOL-0096. Ordinary direct-result registration without handwritten specs (2026-09-08)
-
-Context: runs 31-35 used per-run Python to assemble run identities, input/output
-hashes and verifier parent IDs. The owner authorized the next infrastructure
-increment after run 35. Existing shared state remains the evidence authority.
-
-Decision: add run-state record for ordinary writer/verifier results. Derive
-identity and input hashes from saved state, hash the actual output, and pass
-through the existing validator and atomic state save. A verifier must explicitly
-name the writer event it reviewed and supply its classification report. Never
-infer the newest writer or invent a review. Origin and research references are
-required; these references remain narrative evidence, while the report content
-is embedded in the event. The caller asserts the work covered the bound inputs.
-
-Reject stale inputs and active outputs, historical runs, foreign or superseded
-parents, and invalid role arguments. Recheck freshness before publishing under
-the existing lock. Identical retries retain the same event; distinct results
-remain conflicts. Explicit register specs remain available for amendments,
-exact links, historical work and superseding attempts. No format change,
-source application, model launch or automatic bookkeeping is introduced.
-
-The live preparation-only trial registered an unchanged mechanical writer
-output for the already-completed bm-quest-05, then correctly reported missing
-verification. It gives no unit credit or application authorization. This trial
-also exposed run-state's old just argument interpolation: the recipe now passes
-positional arguments intact, including spaces, apostrophes and punctuation.
-
-## TOOL-0098. Exact-link amendments without handwritten specs (2026-09-08)
-
-Context: run 36 used run-state record for ordinary writer/verifier results,
-but the reviewed robado exception still needed a per-run Python spec wrapper.
-The owner authorized the next infrastructure increment.
-
-Decision: add run-state amend-links for one exact DialogueInfo.text target at
-a time. Require an explicit verifier/amendment parent, topic and record ID,
-complete dropped-link set, reason, origin and evidence. The field is text;
-the parent supplies the chunk, complete final text and unchanged output
-artifact. No new translation text, output copy or source write is involved.
-Books are excluded: they do not use dialogue hyperlinks, and application does
-not produce the topic-link failure that this exception handles.
-
-Require either source-settled or recorded owner authorization. These declare
-the caller's judgment; the tool cannot prove the research or approval. Inspect
-the English and the relevant speaker/quest before declaring an accidental
-match. Check the exact dropped set with the application's existing live
-vocabulary and matching rules, preserving case-insensitive, accent-sensitive
-whole-word behavior. Narrative evidence references retain their limitations.
-
-The selected chunk must be fresh and review-complete, without disputes or
-conflicts. New decisions extend its current event; exact retries of active
-chain events remain idempotent. Refuse historical, stale, superseded or foreign
-parents, topic reconciliations and new branches from older parents. Share the
-existing registration validator, state lock and atomic save, rechecking inputs
-before publication. Other chunks may remain unfinished; application still
-requires the whole run and checks every existing guard.
-
-The fresh structural trial in tmp/runs/link-amendment-trial1/ uses current
-completed run36 text, with one deliberate companion paraphrase dropping
-superviviente. All three responses to that topic belong to Falco Galenus and
-CO_3b, not the journal's Geilir. Preflight refused the drop, then passed after
-the exact amendment. Retry returned the same event and preserved state bytes.
-Trial writer/verifier records are mechanically checked fixture evidence, not
-new independent translation review. Nothing is applied and no unit is credited.
-
-Explicit register remains for changed text, disputes, superseding attempts and
-advanced operations. Launch and automatic bookkeeping remain unfinished.
-
-## TOOL-0101. Read-only next-work recommendations (2026-09-08)
-
-Context: preparation, result registration, reviewed application and checks are
-available, but deciding which writer/verifier work to launch after interruption
-still requires manual interpretation. The owner authorized run-state next as
-the next bounded step toward launch automation.
-
-Decision: derive a read-only guide from the existing report and immutable event
-bindings. Each chunk is write, verify, resolve, blocked or ready. Writing names
-the prepared chunk/hash and brief; verification names one unambiguous active
-writer event and its output/hash; resolution names the current review/amendment
-and the exact remaining disputed targets/reasons. Superseding work never
-silently selects a conflicting or mismatched parent. Ready chunks wait for the
-whole run; only all-ready recommends preflight, never direct application.
-
-Historical runs/events and stale inputs suppress work globally. Check every
-active result output, including a lone writer or an unreachable amendment;
-the report's chain checks alone cannot establish their freshness. Superseded
-outputs can be ignored only when an active review no longer depends on them.
-Local conflicts block their own chunks while retaining independent work
-elsewhere. Run-level review is an umbrella phase, not a scheduling instruction.
-
-Return human output or version 1 JSON. Read one state snapshot, repeat evidence
-inspection and compare state bytes before printing; reject observed drift.
-No lock file, directory, state mutation, provider selection, launch, reservation
-or approval inference is performed. A printed result is only a snapshot, not a
-guarantee about later inputs. Exit zero includes successfully inspected blocked
-states; unreadable/invalid state or observed drift exits nonzero.
-
-Do not discover application or check receipts. Applied translation runs retain
-their stale preparation basis, so direct the operator to existing receipts
-instead of recommending reapplication. Application preflight still checks its
-own supported operations and every protection guard.
-
-The fresh structural trial in tmp/runs/next-action-trial1/ uses bm-quest-08,
-22 targets. Initial next recommends writing; a mechanically unchanged writer
-result makes it recommend independent verification of that exact event.
-Inspection preserves state bytes. This is fixture evidence, not translation
-review: no verifier, application or queue credit is claimed. Existing completed
-run37 correctly reports blocked from its stale original basis.
-
-Validation: all 219 tests pass, including 18 new behavioral tests. Independent
-review found no blockers. Required lint name/prose, typecheck, spell and variety
-checks report zero; all four plugins build (tmp/checks/next-action1/).
-
-## TOOL-0102. Explicit direct-agent task handoffs (2026-09-08)
-
-Context: next-work recommendations identify exact eligible inputs, but direct
-agent assignments still require manually rebuilding writer/verifier instructions.
-Preserve full-context translation standards across execution tools without
-coupling the project state to a model provider.
-
-Decision: run-state task requires an explicit chunk and emits a read-only
-writer or verifier handoff from the current next recommendation. Include the
-run identity, repository root, state snapshot hash, original chunk, current
-input and brief hashes, exact writer parent and complete task instructions.
-Verification needs the original batch as well as the writer output. Refuse
-noneligible chunks, historical/stale evidence and observed concurrent drift.
-Keep independent eligible chunks available despite unrelated local conflicts.
-
-Require complete relevant English journals, alternate outcomes, unfiltered
-speaker dialogue, whole books and gameplay evidence when interpretation needs
-them. Both roles consult settled terms; the verifier independently checks the
-sources. Preserve exact target identity, including reused INFO IDs' topics,
-and return complete batches plus exact verifier classifications. Missing
-context stays unresolved; owner choices return to the orchestrator after
-research. Instructions alone do not prove the work was performed.
-
-No provider choice, launch, reservation, result registration, adjudication or
-application is added. The orchestrator assigns independent agents and new
-artifact paths, checks freshness before dispatch and records completed results.
-The packet is a snapshot; existing registration/application validators remain
-authoritative. Current GUIDELINES.md remains required reading, not a newly
-fingerprinted preparation input. Translation queue and unit credit do not change.
-
-Validation: all 232 tests pass, including 13 new handoff tests. An exact-topic
-writer/verifier registration round trip retains a dispute for only the intended
-reused INFO ID. The live mechanical trial generates a 22-target verifier task,
-checks its exact parent and all artifact hashes, and preserves state bytes;
-it dispatches no agent and grants no approval or credit. Required lint,
-typecheck, build, spell and variety checks pass in tmp/checks/task-packet1/.
-
 ## TOOL-0106. Check proposed spellings before application (2026-09-08)
 
 Run 40 discovered valid redecorar only after source application, making an
@@ -321,392 +64,6 @@ dictionary. A diagnostic does not grant review or application approval, enforce
 batch membership against a prepared run, or replace final whole-corpus checks.
 It writes no state or source and introduces no automatic rollback. Rerun after
 text/rule changes; dictionary and environment versions remain unbound.
-
-## TOOL-0110. Bind frozen-unit credit to reviewed extraction (2026-09-08)
-
-Automatic bookkeeping needs exact unit evidence. Chunk counts are unsuitable:
-preparation splits large units, deduplicates overlapping selections and adds
-companions without additional unit credit. New preparations therefore bind a
-coverage artifact, frozen-plan rows and raw topic-aware extraction membership
-into their input fingerprints and review identity. Rereading the selected rows
-after fingerprint capture closes a race where old rows could name a new plan
-hash. Changes after capture prevent publication of ready workflow arguments.
-
-Reviewed application retains those bindings. Completion validates the selected
-membership against the reviewed application, lists exact units and fills the
-STATUS draft's unit count. Overlapping units may share targets; explicit
-companions add no units. An empty selected unit is recorded within a nonempty
-run. Credit describes the extraction under existing protections and selectors,
-not every record in a whole quest or topic. All-empty review is still unsupported.
-
-Existing preparations and applications keep their identities and can complete
-with coverage unavailable. Do not upgrade their receipts or infer coverage
-from filenames, caller scope or matching counts. Missing or altered bound
-coverage fails validation. Completion remains read-only; persistent completion
-records, automatic STATUS/queue updates and commit lookup are the next increment.
-
-## TOOL-0111. Preserve completion as immutable history (2026-09-08)
-
-Live validation must become stale when source or rules change, but completed
-work must remain recorded. completion-ledger record therefore saves one
-immutable record per run identity after fresh application, checks and bound
-unit coverage pass. The record preserves the final source/rule basis, selected
-frozen-plan rows, review totals and evidence hashes. Commit it with the work.
-Temporary evidence is referenced rather than copied into a permanent archive.
-
-Historical status reads the saved records without requiring those temporary
-artifacts or revalidating current source. It counts the union of unit IDs per
-frozen-plan hash: overlapping runs retain their separate results without
-inflating unit credit. Different plan hashes are distinct inventories. An empty
-ledger contains no recorded history; it does not erase manually recorded work.
-Legacy runs lacking bound coverage cannot be upgraded through this command.
-
-Exact retries require matching request scope, application/check paths and the
-three original receipt hashes. They return previously_recorded, leave the
-record untouched and explicitly make no claim about current source. Changed
-requests fail. A complete staged file is published without replacing an
-existing record; the shared check/application lock serializes cooperating
-operations. Digests detect corruption, not maliciously recomputed history.
-Directory metadata is not fsynced; power-loss durability is outside the existing
-publication guarantee. STATUS/queue projection and commit lookup remain next.
-
-## TOOL-0112. Generate progress without resetting editorial history (2026-09-08)
-
-The completion ledger starts after run43, so it cannot alone define the
-remaining queue. progress/pass6/baseline.json explicitly preserves the existing
-718 required-unit credits and 189 optional voice units. Its frozen-plan hash
-and STATUS document at commit 479cfbd0 are bound and checked. The completed
-Morrowind topic selection includes its explicit empty unit; the baseline is
-editorial history, not a fabricated review/application receipt.
-
-progress-report unions baseline credit with matching ledger selections. It
-reports remaining required units in frozen-plan order, then optional units;
-changed plan hashes and foreign units fail. The initial report reproduces
-738 required units remaining and bm-quest-14 next. --write replaces only the
-marked STATUS section atomically, preserving manual history and deferred items.
-Repeated identical writes leave the file unchanged; observed input or STATUS
-changes prevent publication. The shared check/application lock coordinates
-writers, with the existing atomic publication limitations for external writers.
-
-Commit lookup uses actual record bytes in reachable Git history and requires
-HEAD to contain those same bytes. Staged or modified records say pending commit;
-a later report resolves the hash after commit without changing the record.
-No self-referential commit hash is inserted into its own completion record.
-Checked-in STATUS is refreshed explicitly; old manual run-row placeholders
-remain historical housekeeping rather than inferred ledger entries.
-
-## TOOL-0113. Advisory missing topic links before enforcement (2026-09-08)
-
-Run 39's inherited Spanish already lacked ancestros elfos, so preserving
-existing Spanish matches could not detect the defect. Add a read-only diagnostic
-that searches English for paired topic names, checks exact Spanish presence and
-uses the collision checker's approximate speaker compatibility. It accepts live
-dialogue or explicit proposed batches and reports candidates with context and
-input hashes. It never approves, applies, renames, blocks translations or writes
-state. Exit 0 may contain findings; invalid input exits 2.
-
-The saved writer has three candidates: the confirmed Elven ancestry link plus
-Nord and ancestors. The corrected verifier retains only the latter two. These
-are false positives from treating blank line filters as unrestricted even for
-a named NPC: Athellor is a High Elf Noble with no faction, which does not meet
-the reported generic response filters. Review evidence is in
-scratch/20260908-missing-topic-links-review.md. The next useful refinement is
-resolving known NPC attributes, followed by more findings review. Do not turn
-this approximate search into enforcement. Launch adapters remain optional and
-are deferred while this demonstrated translation-quality gap is investigated.
-
-## TOOL-0114. Conservative NPC attributes in missing-link diagnostics (2026-09-08)
-
-The first run 39 replay found the real ancestry defect plus two false positives:
-blank response/line filters hid Athellor's known race, class and faction. The
-advisory diagnostic now rejects a candidate response when a named actor's known
-attributes contradict either side's explicit filters. The NPC may be named by
-the line or the response. Race/class/faction are known only when all Spanish
-source copies agree; absent fields or disagreement remain unknown. Any deleted
-NPC copy makes its attributes unknown rather than guessing a load-order winner.
-Empty faction means no membership, unlike an unrestricted dialogue filter.
-
-The writer replay now reports only ancestros elfos; the corrected verifier has
-zero findings. Both retain the two suppressed candidates and Athellor's profile
-for review. Evidence is appended to the existing diagnostic review. This is
-still optional, read-only and approximate: quest/script eligibility and engine
-matching semantics are not implemented, and NPC sex is not inferred. Broader
-sample review is the next step before considering further rules or enforcement.
-
-## TOOL-0115. Broader missing-link review: actor kinds before runtime rules (2026-09-08)
-
-A 123-target sample from completed runs 38-43 produced ten candidates. All
-sampled final text still equals current Spanish. Nine candidates concern Dulk
-or Krish, who are Creature records absent from the NPC profile index. OpenMW's
-explicit creature speaker-ID rule settles these as false positives. The tenth,
-Korst's necromancy mention, leads only to a generic Tashpi response restricted
-to Maar Gan and unrelated quest/local conditions. It does not establish a
-missing link in Korst's normal quest context.
-
-The next bounded refinement is conservative actor-kind recognition and the
-explicit creature speaker-ID rule, followed by the same replay. Do not infer
-race/class/faction for creatures, compare static spawn cells as runtime proof,
-or add general script evaluation. Keep the diagnostic advisory. Full target
-inventory, primary engine references and validation are in
-scratch/20260908-missing-topic-links-review.md. No translation change follows
-from this sample, and no new implementation is included in this review.
-
-## TOOL-0116. Known creatures require explicitly addressed topic responses (2026-09-08)
-
-The broader sample's nine creature false positives are addressed by recognizing
-Npc versus Creature only when all Spanish source copies agree and none is
-deleted. Known creatures require explicit matching speaker IDs on both dialogue
-sides. Their NPC-only race/class/faction and sex constraints are ignored, so
-valid named creature responses remain candidates. Missing or conflicting kinds
-retain the prior approximate comparison; no creature NPC attributes are invented.
-
-The rule was checked against local OpenMW stable commit
-f4bec41444214a7903bebd178389ca22ca13f646 in
-references/openmw/apps/openmw/mwdialogue/filter.cpp, Filter::testActor.
-JSON version 2 exposes actor_profiles with kind and keeps suppressions
-inspectable. Old reports are not rewritten. The diagnostic stays advisory;
-no runtime cell, quest or script evaluator and no translation edits are added.
-See scratch/20260908-missing-topic-links-review.md for the replay and validation.
-
-## TOOL-0118. Investigate topic-pairing gaps before expanding recovery (2026-09-08)
-
-The run44 coverage gap contains 72 unpaired names among 2102 live Spanish
-topics. Structural fallback first refuses 68 ties, two below-threshold cases
-and two without overlap. The frozen pre-structural candidate pool matters:
-new structural matches do not remove competitors. Names and paths are separate;
-the filename sanitizer is not responsible.
-
-Full snow/nieve response comparison finds five regenerated INFO IDs and three
-translated cell filters. Only two signatures match, tied with Captain Carius
-and below the 50% threshold. Substituting the three independently observed cell
-names in a research-only comparison gives snow a unique 5/5 match. This is
-support for exploring validated cell correspondence, not permission to weaken
-matching or infer translations from a dictionary. Other gaps remain ambiguous,
-including snow bears/snow wolves and custom fur armor with five competitors.
-
-Next expose pairing failure reasons and candidate scores in advisory output;
-then evaluate recovery with explicit provenance and ambiguity handling. Preserve
-existing pairing behavior and no-enforcement status in this increment. The
-tracked audit includes all 72 topics, candidates and decisive snow INFO IDs:
-scratch/20260908-topic-pairing-review.md. No code or translations changed;
-run44 required-check status remains passing and fresh. The unchanged 293-test
-suite was not rerun. Translation queue and completion credit are unchanged.
-
-## TOOL-0119. Explain advisory pairing failures at the matching decision (2026-09-08)
-
-The existing topic matcher can now collect structural refusal evidence while
-returning the same pairs. The diagnostic exposes this as additive JSON v2
-pairing_failures alongside unchanged unmapped_topics: reason, signature count,
-threshold, best overlap and every positive-overlap remaining English candidate.
-Snapshot-local indices distinguish duplicate topic copies; they do not create
-stable identities or establish reviewed correspondence. Ties are reported before
-threshold failures. The candidate pool remains fixed during structural matching.
-
-Using the original decision point avoids maintaining a second heuristic in the
-diagnostic. english_ids now calls pair_topics directly, omitting unused INFO
-fallback work while retaining the same topic pairs and identical-name fallback.
-Only failures for live names with no origin are exposed. No matching recovery,
-cell normalization, translation change or blocking rule is introduced.
-
-All 298 tests pass, including five new behavioral tests for translated-cell
-mismatches, ambiguity and duplicate copies, the fixed candidate pool, empty
-signatures and report integration. The input-drift fixture accepts the new
-optional evidence argument and still verifies refusal. Run44 reproduces the
-72-topic audit (68 ties, two below threshold, two without overlap); its findings
-and unmapped list are identical to the preceding report. Run39 retains the
-single real ancestros elfos defect. Evidence: tmp/topic-pairing-tests.log and
-tmp/topic-pairing-run{39,44}.json. Next evaluate validated cell correspondence
-with provenance and ambiguity handling; do not assume all gaps share that cause.
-
-All required checks pass in tmp/checks/topic-pairing-diagnostics1/: zero lint
-name/prose, type, spelling and variety findings; all four plugins build.
-
-## TOOL-0120. Keep cell-based pairing proposals separate from established origins (2026-09-08)
-
-Exterior-grid research identifies 93 agreed candidate label correspondences,
-38 translated, including two grid witnesses for each of Poblado Skaal,
-Fuerte Frostmoth and Roca del Cuervo. In-memory exact speaker_cell substitution
-produces seven additional structural topic pairs, including nieve/snow. Bear
-and wolf topics still tie at 5/5; custom fur armor retains six candidates.
-
-The same global normalization changes peregrinaje from pligrimage to pilgrimage.
-The shared INFO 389879302635925829 has identical English prose in both topics,
-but only pilgrimage shares Spanish's additional NotFaction Ashlanders filter.
-Accounting for Puerta Espiritual/Ghostgate settles that structural counterpart;
-no Spanish prose correction is needed. Preserve this evidence for an alignment
-fix rather than silently changing established origins in a diagnostic increment.
-
-Next implement separate advisory cell-based suggestions with grid/source
-witnesses, before/after scores and explicit existing-pair replacements. Keep
-normal origins/findings and unmapped-topic coverage unchanged until recovery
-is separately vetted. Exact exterior labels only: engine cell filters use
-prefix matching, so grid correspondence does not prove complete filter reach.
-Retain ambiguity and conflicting/deleted/missing-copy uncertainty.
-
-No production code or translations changed. The tracked review contains the
-seven proposals, snow grid witnesses, pilgrimage comparison and local stable
-OpenMW evidence: scratch/20260908-cell-pairing-review.md. Required-check status
-remains passing with no stale inputs or changed logs; the unchanged 298-test
-suite was not rerun. Research hashes all source/master inputs and confirms
-unchanged bytes. Translation queue and completed-unit count remain unchanged.
-
-## TOOL-0121. Report exterior-cell proposals without changing normal pairing (2026-09-08)
-
-missing-topic-links now adds cell_pairing evidence to its advisory JSON v2.
-Exact exterior labels require agreement across observed grid/source copies;
-missing, deleted, conflicting or malformed copies and ambiguous reverse names
-prevent correspondence. Accepted and rejected witnesses remain inspectable.
-Interior cells are excluded using tes3conv's IS_INTERIOR flag. No dictionary,
-interior-name or prefix equivalence is inferred.
-
-A separate in-memory pairing comparison reports per-copy candidates,
-replacements, lost pairs and remaining unpaired copies with old/proposed topic
-indices, established origins, substituted labels and before/after overlap.
-The whole comparison's grid evidence is retained because global competition
-can affect topics without their own substitution. Normal origins, findings,
-unmapped_topics and pairing_failures remain unchanged. No recovery is promoted
-into alignment or link detection and nothing writes source or alignment files.
-
-All 305 tests pass, including seven new tests for grid/source witnesses,
-uncertain copies, reverse ambiguity, actual interior flags, exact labels,
-snow recovery, surviving bear/wolf ties, the reused-ID pilgrimage replacement,
-unchanged findings and cell-input drift refusal. An initial fixture used
-INTERIOR instead of the actual IS_INTERIOR and the first corpus replay exposed
-interior inclusion; the parser and fixture were corrected before final replay.
-The initial run/check evidence is superseded by the final artifacts below.
-
-The final run44 replay preserves all normal findings and coverage exactly.
-It exposes 93 agreed exterior labels, ten per-copy candidates (seven names
-previously unmapped; three other names already have an origin from another
-copy), one peregrinaje replacement and eight remaining unpaired copies.
-Run39 still detects its one real ancestros elfos defect. Final evidence:
-tmp/cell-pairing-run{39,44}-final.json and tmp/cell-pairing-tests.log.
-Next independently inspect full source context for proposed pairs before
-promoting any recovery. No translation, queue or unit credit changed.
-
-Final required checks pass in tmp/checks/cell-pairing2/: zero lint name/prose,
-type, spell and variety findings; all four plugins build. The cell-pairing1
-receipt detected the parser change during execution and is invalidated.
-
-## TOOL-0122. Confirm cell-based topic identity without approving its prose (2026-09-08)
-
-Full-topic review confirms Glaciar de Mortrag/Mortrag Glacier, Imperial @ley#/
-Imperial law (Bloodmoon Skaal response only), lago Fjalding/Lake Fjalding,
-hombres lobo/werewolves, alcohol/booze, nieve/snow and lobos/wolves, plus the
-peregrinaje replacement with pilgrimage. Every one of the 78 selected Spanish
-INFOs has a unique normalized-signature counterpart. Preserve English master,
-topic and INFO provenance: the Imperial law match must not import its unclaimed
-Artisa Arelas continuation or conflate it with Morrowind's whole topic.
-
-The root read the seven smaller correspondences; an independent direct agent
-read all 43 alcohol pairs. Its twelve script differences are translated Choice
-labels with unchanged branch numbers/mechanics, and one _note records the
-upstream grief/greef typo. The pilgrimage Ashlanders filter confirms the
-replacement despite the two English spellings having identical prose.
-
-This approves correspondence only. Clear existing prose findings remain
-with their queued quest reviews: glacier ES222958101825330773 /
-EN26098147251684223764 changes reported collapse news into direct hearing
-(BM_WildHunt, bm-quest-37..39); alcohol ES23081155911142610798 /
-EN12337293053027529039 reverses the no-more-alcohol negation (BM_Morale,
-bm-quest-21..24). No owner taste decision is needed; use full branch context
-and independent prose verification when applying their corrections.
-The alcohol review also records the lost alcoholic sense of spirits in
-ES3002219667257447001 / EN2662419136307604715 and repeated calques/typos;
-carry the linked audit into the same BM_Morale review.
-
-Next enable bounded advisory recovery for currently unmapped names only when
-one candidate supplies a unique counterpart for every live Spanish INFO after
-witnessed cell normalization. Keep source/copy boundaries, partial-topic
-membership and ambiguity explicit. Do not silently apply existing-origin
-replacements, merge topic names, globally rewrite alignment or enable blocking.
-
-Tracked evidence: scratch/20260908-cell-pairing-context-review.md; full snapshots,
-record pairs and unchanged source/master hashes: tmp/cell-pairing-context/.
-No production code or translations changed. Required-check status remains
-passing and fresh; the unchanged 305-test suite was not rerun. No unit credit.
-
-## TOOL-0123. Recover only structurally unique unmapped topic names (2026-09-09)
-
-The read-only missing-link diagnostic now promotes nominated cell-based
-candidates only when every live Spanish Topic copy has a witnessed exact-cell
-substitution, every Spanish INFO has a distinct normalized signature, and
-exactly one English Topic copy supplies one unique response per signature.
-Search all live English copies, including copies claimed by normal alignment;
-all Spanish copies must qualify and agree on the English name. Existing origins
-and replacement suggestions are never changed. Retain source paths, topic/INFO
-positions, paired IDs/signatures, cell witnesses and unclaimed English responses.
-Only the actual Spanish responses participate in speaker eligibility. Scripts
-and prose still need contextual review; structural identity is advisory.
-
-Five names qualify: alcohol, Glaciar de Mortrag, hombres lobo, lago Fjalding and
-lobos. The stricter all-copy search exposes complete competitors excluded from
-the original structural matcher's candidate pool: nieve matches both snow and
-Thirsk; Imperial @ley# matches both Imperial law and Apelles Matius. TOOL-0122
-settled their contextual identities, but that review is not encoded as
-input-bound machine evidence. Keep both unresolved rather than weakening the
-uniqueness test. Reused-ID peregrinaje remains an explicit replacement only.
-
-Reports preserve the normal unmapped_topics (72) and pairing_failures, add
-cell_recovery evidence and diagnostic_unmapped_topics (67), and include recovered
-names in advisory findings. Replay run44 checks 26 targets with zero findings,
-without claiming snow coverage; run39 checks 14 and retains the real ancestry
-link defect. No new findings or translation changes. Evidence:
-tmp/cell-recovery-run{39,44}.json. All 308 tests pass, covering recovery and source
-provenance, partial membership without importing English responses, incomplete
-or duplicate INFO matching, claimed English competitors, incomplete Spanish
-copies, existing-origin protection, replacement exclusion and input drift.
-All required checks pass: tmp/checks/cell-recovery1/. No frozen-unit credit changes.
-
-Next consider explicit input-bound reviewed correspondences for the two settled
-but structurally ambiguous names. The diagnostic remains nonblocking and does
-not modify alignment or authorize translation application.
-
-## TOOL-0124. Bind contextual topic choices to their complete source evidence (2026-09-09)
-
-The CLI loads topic-pairings.json to choose among complete but structurally
-ambiguous candidates after contextual review. Each choice binds all refused
-candidate copies and INFO membership, cell witnesses, and full bytes of the
-participating source files using repository-relative paths. Prose, scripts,
-changed cell evidence, or changed candidate/copy inventory invalidate it.
-A stale or inapplicable choice is reported and remains unresolved; malformed or
-duplicate entries fail inspection. The review file joins the input hash/drift
-check. Review references are human evidence, not machine proof of review.
-
-A choice must select exactly one complete candidate in every Spanish copy.
-It cannot replace established origins, import unclaimed English responses,
-resolve partial matches or distinguish duplicate English copies by name.
-Normal alignment is untouched; accepted choices only feed advisory detection.
-No automatic refresh: recheck changed context before renewing the evidence hash.
-Full-file binding is deliberately conservative, even for unrelated master edits.
-
-The TOOL-0122 review's recorded source/master hashes were rechecked unchanged.
-Its nieve/snow and Imperial @ley#/Imperial law choices are now recorded with
-reasons and the tracked context audit. Both accept on the corpus, reducing the
-diagnostic gap from 67 to 65 (normal alignment remains at 72). Run39 still finds
-the real ancestry defect. Run44 now finds 17 snow mentions in armor/pelt species
-references. All preserve oso de las nieves, where the singular nieve does not
-match. The eight equipment acceptances, eight pelt refusals and menu were already
-reviewed with complete BM_FurArmor, Brynjolfr, both price books and the snow topic.
-No weather clause or prose edit is justified; the exact menu exception remains
-valid. These are incidental word matches, not evidence of a lost intended topic.
-All show already_missing relative to today's applied source, not pre-run44 text.
-
-Evidence: tmp/reviewed-pairing-run{39,44}.json and the tracked replay audit
-scratch/20260909-reviewed-pairing-replay.md. All 315 tests pass, including stale
-source bytes/cells/copies, protected existing origins, incomplete or duplicate
-candidates, invalid manifests, newly enabled findings and review-file drift.
-All required checks pass: tmp/checks/reviewed-pairing1/. No translations or unit credit
-changed. Next resume run45, bm-quest-15, using advisory findings with context;
-retain the remaining coverage gap and avoid turning incidental matches into a
-blocking translation requirement.
-
-## Deferred tooling items
-
-Carried over from STATUS.md's old current-position narrative; each has an
-owning entry above.
-
-- Bundling `just ctx` output into each batch file (TODO 5) is not started.
 
 ## TOOL-0137. One-line install: a release config directory OpenMW chains (2026-09-09)
 
@@ -733,16 +90,6 @@ kept its own model longest and missed thousands.
 
 Rejected:
 - A whole-word or leftmost-longest regex in any tool.
-
-## TOOL-0174. The topic graph is a gate: `just lint` and the check set require 0 missing and 0 stray (2026-09-10)
-
-Context: the topic graph's first entry said the check would join the gate once the topic-collision triage rewrites landed; DEC-0173 landed them.
-
-Decision: `just lint` depends on `topic-graph` beside `links`; `scripts/pass6/checks.py` runs `just topic-graph` and requires both counts at 0, reading the summary line on stderr. Exceptions stay per line in `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` with a note each; a stale row is reported and should be removed in the commit that made it stale. `topic-collisions` (hunspell, nix) is kept as the wider single-word probe but is no longer the measure.
-
-Rejected: wildcard rules per topic (DEC-0173).
-
-Consequences: the check set has seven checks; `just lint` takes about twenty seconds longer.
 
 ## TOOL-0175. The topic pairing is a committed registry, checked by `just topics` (2026-09-10)
 
@@ -793,73 +140,6 @@ Decision: (1) `ratchet.tsv` at the root (check, metric, value, note), read by `s
 Rejected: gating the four counts at 0 (three of them are pass-6 work and an owner call, one is a diagnostic); a ratchet that only fails upwards (slack nobody spends is a baseline that lies); a `pre-push` hook (the commit is where the tree is measured); making the hook re-run `just align` or skip the spell check to be faster.
 
 Consequences: a full hook run costs 2:34 (2:28 of check set, 6 s of tests) and a docs-only one 0.05 s; the four seeded rows are the ones above. Tests in `tests/test_ratchet.py`, the hook's branches in the throwaway-repo fixture `scratch/hook-check.sh`; 389 tests.
-
-## TOOL-0190. The tables scripts read live in `tables/`, not in `scratch/` (2026-09-11)
-
-Context: `scratch/` is the directory of throwaway working notes (briefs, run reviews, probes), yet seven files in it were load-bearing: four tables read by ten scripts and the pass-6 unit extractors (proper nouns, case exceptions, the prose plan, the book section rulings) and three notes those scripts cite as their rationale (rank words, leismo, dialogue case). A reader could not tell a table the check set depends on from a note nobody would miss, and the September 4 date prefixes gave the tables a shelf life they do not have.
-
-Decision: the four tables move to `tables/` without their date prefixes (`tables/README.md` names each one and its readers); the three cited notes move to `docs/`. Every path in scripts, tests, the justfile, README, GUIDELINES and STATUS is updated; ROADMAP, DECISIONS and this file keep the old paths as history. Briefs stay in `scratch/`: a brief is an argument to one workflow run, not a standing input. Rule from here: a file a script or the check set reads never lives in `scratch/`.
-
-Rejected: moving the tables to the repository root beside the eleven exception registries (fifteen root files is the clutter TOOL-0181 was cutting, and the registries are the next thing to gather under a directory); keeping the date prefixes (they record when a table was seeded, which `git log` already does).
-
-Consequences: 7 renames, 10 scripts and 3 docs edited, `tables/README.md` added; 407 tests and the check set pass unchanged. The debt board's next registry item can move the root exception files into the same directory.
-
-## TOOL-0191. Finished working notes live in `scratch/archive/` (2026-09-11)
-
-Context: after TOOL-0190 `scratch/` still held 87 tracked files, 77 of them briefs, run reviews and probes of passes already closed, beside the three briefs that are still inputs and the current week's reports. A reader opening the directory could not tell the live books brief from a September 4 dispute list without checking STATUS.
-
-Decision: the finished files move flat into `scratch/archive/` with their names unchanged; `scratch/` top level holds only the briefs a workflow still runs against (`20260909-books-brief.md`, the `20260904-prose-brief.md` it supplements, `20260904-variety-brief.md` as the model AGENTS.md and README.md cite) and the current week's reports, which move to the archive once their pass closes. `scratch/README.md` states the split. DECISIONS, ROADMAP and this file keep the old `scratch/` paths as history; STATUS, the only live document that named archived files, is updated. Untracked files in `scratch/` are another session's and are not touched.
-
-Rejected: deleting the uncited files (29 of the 77; git keeps them, but which citations are load-bearing is the owner's call, and the move costs nothing); a per-pass subdirectory layout (the date prefix already sorts them).
-
-Consequences: 77 renames, 4 path edits in STATUS.md, `scratch/README.md` added; tests and the check set unchanged.
-
-## TOOL-0196. The check runner aligns once and invokes every gate once (2026-09-11)
-
-Context: `scripts/pass6/checks.py` invoked the public `just lint`, which already
-ran `links`, `topic-graph`, `topics`, `coverage` and `dupes`, then invoked each
-of those checks again. Every separate public recipe also regenerated
-`tmp/aligned.tsv`. A warm run took 140.4 s even though the checks themselves
-needed about half that time.
-
-Decision: the public recipes keep their alignment dependencies and `just lint`
-remains the convenient aggregate command. Each table-backed check also has a
-dependency-free private recipe. The check runner records one explicit `align`
-step, then invokes each private recipe exactly once.
-
-Rejected: caching alignment by timestamps (the source basis includes inputs
-outside `src/`, and a stale table would weaken standalone checks); removing
-checks from `just lint` (it is the documented human-facing aggregate).
-
-Consequences: the same gates, metrics, per-check logs, ratchet comparison and
-source binding remain. The full warm check set passes in 65.61 s, down from
-140.4 s (53%); 412 tests pass.
-
-## TOOL-0197. Variety rejects impossible lexicon fields before the exact rules (2026-09-11)
-
-Context: `just variety` took 14.5 s. A function profile attributed 9.6 s to
-lexicon matching, 4.8 s to the vosotros rules and 2.6 s to loading JSON. The
-47 lexicon regexes traversed each of 54,461 text fields even when no relevant
-stem occurred, producing most of the run's 3.2 million regex scans.
-
-Decision: one deliberately broad, case-insensitive candidate regex contains a
-stem consumed by every current lexicon rule. A field with no candidate skips
-the lexicon rules; a candidate still runs all 47 authoritative regexes, so the
-prefilter can add work through false positives but cannot decide that text is
-a hit. The prefilter is enabled only when the ordered source-pattern hash
-matches the checked-in lexicon; an edited or alternate lexicon falls back to
-the exact matcher until its coverage is reviewed. Tests cover every candidate
-family, contextual and named-group rules, a non-candidate field against the
-exact matcher, and that fail-safe fallback.
-
-Rejected: combining the 47 full rules into one alternation (behavioral fixtures
-passed, but regex backtracking raised the run to 23.8 s); combining the
-vosotros rules (about 1 s in isolation and no repeatable whole-run gain).
-
-Consequences: the report is byte-equivalent apart from its output pathname;
-`just variety` falls from 14.5 s to 11.3 s (22%). The fresh profile makes the
-remaining costs explicit: 5.6 s lexicon, 4.8 s vosotros, 1.5 s JSON loading;
-415 tests pass.
 
 ## TOOL-0210. Build tracked asset overrides as a TES3 BSA (2026-09-11)
 
@@ -914,20 +194,6 @@ Decision: `scripts/twin_drift.py` counts groups of (speaker_id, English Dialogue
 Rejected: gating now; counting cross-speaker drift, which a player does not compare.
 
 Consequences: `twins groups 121` (393 records); tests/test_twin_drift.py. STATUS run RUN-A61.
-
-## TOOL-0230. Three one-shot scripts retired (2026-09-23)
-
-Decision: `scripts/gmst_case.py` (DEC-0184 is applied), `scripts/spell_seed.py` (spell-allow was seeded) and `scripts/voice_ui/backfill_voices.py` (the manual ids are resolved) are deleted with their tests. No recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps.
-
-Consequences: STATUS run RUN-A62.
-
-## TOOL-0232. Stale tooling rows pruned (2026-09-23)
-
-Decision: with the method of scratch/20260923-audit-parts/8_allow.py, spell-allow.txt drops 64 lines: 50 words no unskipped record contains, and 6 hunspell es_ES now accepts (al, le, hambre, corpus, bipolar, serpiginosa, in every case form). Citations of the scripts retired on 2026-09-11 are corrected in tables/proper-nouns.tsv (demonyms.py), tables/case-exceptions.tsv (ranks.py) and STATUS.
-
-Kept on purpose: the 10 variety-keep rows (owner call 2026-09-11, entry TOOL-0181(3)) and the 5 `record` rows of case-exceptions.tsv, protection notes with no reader.
-
-Consequences: `just spell` stays at 0. STATUS run RUN-A64.
 
 ## TOOL-0234. twin_drift.py: barks only in Voice topics, gender stems only o/a (2026-09-23)
 
@@ -1066,34 +332,6 @@ Rejected:
 - Excusing by English text: a row would then cover every twin of a
   line, which per-id rows deliberately do not.
 
-## TOOL-0278. The variety "pinta" row: accented "qué", "con" only before "pinta de", and the missing tenses (2026-09-24)
-
-Context: review R26 found the "pinta" row of variety-lexicon.tsv (DEC-0268) too loose in two places and too tight in three. "qu[eé]"
-matched the relative "que", so "El artista que pinta retratos" was a hit;
-"con" matched any "con pinta(s)", so "un guar con pintas rojas" (spots) was
-a hit. And "tiene una pinta horrible", "tuvo pinta de trampa" and "gente de
-pinta rara", all the appearance sense, were missed. Writer 24, 2026-09-24.
-
-Decision: (1) Only the accented "qué" counts ("¡Qué pinta tienes!"). (2)
-"con" counts only before "pinta de" ("con pinta de pobres desamparados");
-"con esa/esta/buena/mala pinta" was and is matched through the determiner
-or the adjective. (3) "tener" in any form, now also "tuv-" (tuvo, tuve,
-tuvieron), optionally followed by "una" ("tiene una pinta horrible"). (4)
-"de pinta" followed by a word other than "de" ("gente de pinta rara"); the
-lookahead takes the singular only, so "una tela de pintas blancas" passes.
-"tipos de mala pinta" and "yegua pinta" still pass (DEC-0268). (5)
-The prefilter stem "pint" is unchanged; LEXICON_CANDIDATE_SOURCE_SHA256 is
-updated. (6) tests/test_variety.py gains the five new hits and three
-passes ("El artista que pinta retratos", "con pintas rojas", "de pintas
-blancas").
-
-Rejected: dropping "con" entirely (loses "con pinta de pobres
-desamparados", a hit case of the row since RUN-A140); excluding "una pinta
-de" (a pint) from the "tener" branch ("tiene una pinta de loco" is the
-appearance sense; a pint is rare enough to take a keep row if it appears).
-
-Consequences: variety 0 hits on the tree. STATUS run RUN-A149.
-
 ## TOOL-0281. twin_drift.py compares the halves of a sex-split line through twins-sex-words.tsv (2026-09-24)
 
 Context: `tools/checks/twin_drift.py#split_by_sex` let twin_drift.py skip any pair of variants that
@@ -1141,26 +379,6 @@ Consequences: twins 0 / 0 stale, speakerless 0, voice 440; an edit to one
 half is reported (a changed Male warrior line in a copy of aligned.tsv gives
 1 spoken group). Corrects an earlier "about 70 rows". RUN-A152.
 
-## TOOL-0284. make_book_units.sh survives a keep-listed last unit (2026-09-24)
-
-Context: run B03's extraction (plan rows 49-72) includes five 36 Lessons
-volumes, which are in variety-keep.txt and extract nothing. When such a
-unit is the last of the range, the script's `files=$(for u ...; do ls
-<chunk> 2>/dev/null; done)` ends with the failed `ls`, the substitution
-returns non-zero, and `set -e` stops the script before dedupe_units.py runs
-and before the chunk list is printed.
-
-Decision: the `ls` ends `|| true`, so a unit with no chunk contributes
-nothing and the script goes on; a range where every unit is keep-listed
-prints "no chunks: every unit in rows i..j is keep-listed" instead of an
-empty list entry. `set -e` stays for the steps that must stop the run.
-
-Rejected: dropping `set -e` (it guards prose-report and the extraction);
-filtering keep-listed units out of the plan range (the plan rows are the
-run's unit count and the keep-listed rows count toward it).
-
-Consequences: RUN-A156. Checked with rows 50-52 (Armorer3-5).
-
 ## TOOL-0301. One declared manifest holds every link exception (2026-09-24)
 
 Rule: `layers/core/links.tsv` declares every link of every spoken
@@ -1181,48 +399,9 @@ Rejected:
 - A keep file per tool.
 - A second engine model: linkmap imports `topic_graph.py`'s walk.
 
-## TOOL-0321. The topic-graph keep files are frozen, mechanically (2026-10-15)
-
-Context: step 2 of the linkmap integration plan (linkmap/README.md) freezes `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`: `linkmap/links.tsv` carries every one of their rows, and a new exception goes only there. A rule in prose would hold only while agents remember it. Nothing stopped a row being added, and an added row would excuse a `topic-graph` finding that `linkmap check` also reports, so the two gates could drift apart before the keep files retire.
-
-Decision: (1) `scripts/keep_freeze.py` reads each file with `keeps.read`, as `topic_graph.py` does, and reads the same file as it stood at commit `FROZEN_AT` (7bd8dc60, the last commit that wrote either file) with `git show`. A key of today's file that the frozen file lacks is an added row. It prints one `keep-freeze: added <file>:<line> <key>` line per added row and the summary `keep-freeze: N added (topic-graph-keep.tsv R rows, topic-collisions-ok.tsv R rows; frozen at <sha>)`, and exits 1 when N is not 0. Keys compare case-folded, so an edited note passes and a swapped key fails. A removed row passes. So does a missing file, which keeps the later deletion of both files a pure deletion. An unreadable baseline is an error, not a pass.
-
-(2) `scripts/pass6/checks.py` runs it as `keep-freeze`, gated on `added` = 0. It is not in `STRUCTURAL_CHECKS`, so `--staged` never skips it. The hook already counts every root `*.tsv` as a checked path, so a commit that stages only a keep file runs the check set and reaches it (`tests/test_pre_commit_hook.py#PreCommitHook.test_a_frozen_keep_file_runs_the_checks`).
-
-(3) Both files open with a FROZEN comment, and linkmap/README.md says new exceptions go only in links.tsv.
-
-Rejected:
-- A row count in `ratchet.tsv`: deleting a stale row and adding a new one in one commit keeps the count, and the ratchet would also demand a "lower it" edit for every stale-row removal.
-- A committed copy of the frozen keys: about 2100 rows duplicated beside the files they freeze, where git already holds the baseline.
-- Folding the check into `linkmap check`: `--staged` skips the linkmap checks when only a root TSV is staged.
-- A unit test only: the hook runs the unit tests only when `scripts/`, `tests/` or `linkmap/*.py` is staged.
-
-Status: applied.
-
-## TOOL-0323. `linkmap` replaces `topic-graph` as the link gate (2026-10-15)
-
-Context: TOOL-0301 made `linkmap` required beside `topic-graph` and left step 3 of the integration plan for later: retire `topic-graph` as the gate once `linkmap check` was shown to be strictly stronger. Running both costs a full keyword walk per check run. It also keeps two exception systems alive, the keep files and links.tsv, that agents must update in step.
-
-Decision: (1) The claim is proven before the switch, in two parts.
-- On the real tree: a test (since TOOL-0324, the `keep-freeze` check) checks that every `topic-graph-keep.tsv` row (English topic, id; `*` included) has an `en-accident` or `en-drop` row in `linkmap/links.tsv`, and that every `topic-collisions-ok.tsv` row (Spanish topic, id) has a `link` or `accident` row. On 2026-10-15 there were 0 gaps across 1390 and 693 rows, all matched by the line's own id.
-- On a fixture: `linkmap/tests/test_linkmap.py#TopicGraphSubsumedTest` runs `topic_graph.check` and `linkmap check` on one seeded fixture, then on mutations of it. A dropped carried link gives topic-graph `missing` 1 and linkmap `unreachable`, or `not-carried` when its row goes too. A whole-word stray gives `stray` 1 and `undeclared`. A prefix stray ("vasija") passes topic-graph and fails linkmap, so linkmap is stronger.
-
-(2) `topic-graph` leaves `scripts/pass6/checks.py#COMMANDS`, and with it its `metrics` branch. It was never a structural check, so this one change removes it from both the full and the `--staged` runs, and the hook needs no edit. `tests/test_checks.py` asserts that it is gone and that `linkmap` is present. `just topic-graph` and `scripts/topic_graph.py` stay as a diagnostic. The two keep files, their `scripts/keeps.py` rows and `keep-freeze` stay until the owner approves the deletion (STATUS "Waiting on the owner").
-
-(3) What the run no longer records: the `topic-pairing: N tied, N unpaired` line that rode on `topic-graph`. It has had no ratchet row since commit e0d47691 moved the pairing onto the committed `topics.tsv` registry, which `topics` gates; both counts are 0 today. A stale keep row is no longer reported by any gate. Instead, `keep-freeze` fails on a keep row that has lost its links.tsv row (`uncarried`, TOOL-0324), on every check run, so the keep row goes with it.
-
-(4) The justfile `lint` recipe depends on `linkmap` instead of `topic-graph`, so `just lint` no longer fails on a topic-graph finding; the `topic-graph` and `topic-collisions` recipe comments say what they now are, and AGENTS.md names `linkmap`, `linkmap-learnable` and `keep-freeze` among the pre-commit checks. These landed with the entry. The root README still names `topic-graph` as a gate: it holds the owner's uncommitted edit, so its update waits for that edit to be committed (STATUS "Waiting on the owner").
-
-Rejected:
-- Keeping `topic-graph` in the run as an ungated, recorded check: it would cost the walk, and it would still read the frozen keep files and report their stale rows as findings that nothing acts on.
-- Retiring it before the proof: a keep row with no manifest row would have been an exception silently lost.
-- Deleting the keep files in the same change: that deletes data and waits on the owner.
-
-Status: applied.
-
 ## TOOL-0324. `keep-freeze` also fails on an uncarried keep row; receipts hash `linkmap/` (2026-10-15)
 
-Context: TOOL-0323 retired `topic-graph`, so no gate reads the two frozen keep files any more. Its proof that every keep row has a links.tsv row lived in `linkmap/tests/test_linkmap.py#KeepFilesCarriedTest`. The pre-commit hook runs the unit tests only when `scripts/`, `tests/` or `linkmap/*.py` is staged. A dialogue commit could therefore delete a stale `en-*` row and pass, and the orphaned keep row would fail some later, unrelated tooling commit. Separately, `scripts/pass6/checks.py#basis` hashed no `linkmap/` path, so a saved receipt survived an edit of the only link gate's manifest.
+Context: once `linkmap` replaced `topic-graph` as the link gate, no gate reads the two frozen keep files any more. Its proof that every keep row has a links.tsv row lived in `linkmap/tests/test_linkmap.py#KeepFilesCarriedTest`. The pre-commit hook runs the unit tests only when `scripts/`, `tests/` or `linkmap/*.py` is staged. A dialogue commit could therefore delete a stale `en-*` row and pass, and the orphaned keep row would fail some later, unrelated tooling commit. Separately, `scripts/pass6/checks.py#basis` hashed no `linkmap/` path, so a saved receipt survived an edit of the only link gate's manifest.
 
 Decision: (1) `scripts/keep_freeze.py` reads `linkmap/links.tsv` (`--map`, default `<root>/linkmap/links.tsv`, through `linkmap.read_map`). Every row still in a keep file must be carried by a manifest row with the same topic and id, case-folded:
 - `topic-graph-keep.tsv` rows by `en-accident`/`en-drop` rows, a `*` rule by a `*` row;
@@ -1303,26 +482,6 @@ Consequences:
 - `tests/test_spell.py`: tokens of a text with `\n` and `\r\n`, and the words of a MessageBox literal with `\n` breaks. The repo run has 566 tests.
 - No word row of spell-allow.txt held a glued form, so none went stale.
 - RUN-A178.
-
-Status: applied.
-
-## TOOL-0334. `sentence_case.py` keeps a sign that names a cell (2026-10-16)
-
-Context: DEC-0333 gave 55 shop and tavern banners their cells' names verbatim, with the cells' capitals ("Ocho Platos", "Meldor: Armero"). These are the names that `scripts/sentence_case.py` lowered in the pass of DEC-0026 and DEC-0030. Nothing in the script or its tables protected them, so a rerun would undo the ruling. A row per banner in `tables/case-exceptions.tsv` would work, but it goes stale when a cell or a banner is renamed and has to be added again for every new sign.
-
-Decision: (1) `sentence_case.py#sign_names` derives the names a sign may carry from the live Spanish cells, following the ruling's own rule. That is the part after the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell "Vivec, <Cantón>, <Lugar>" also gives "<Lugar> <Cantón>", the natural order of DEC-0014 ("Mercancías Generales Hlaalu"). An Activator whose name is one of these is exempt. A DELETED cell names no sign. Other record types are never exempt, so an item that happens to share a cell's name still converts.
-
-(2) A sign whose name shortens its cell's name cannot be derived. "Vari: Encantador", for "Ald-ruhn, Llether Vari: Encantador", takes a `name` keep row. `tables/case-exceptions.tsv` also gains a `policy` row that states the rule.
-
-Rejected:
-- A `name` row per banner: it is stale-prone, and the rule already says which names qualify.
-- Exempting every Activator: that would also keep the descriptive signs that entries DEC-0026 and DEC-0030 meant to convert.
-
-Consequences:
-- `tests/test_sentence_case.py`: the derived names, including the canton order and a DELETED cell, and a dry run in which two signs keep their capitals while a non-matching Activator and a MiscItem with a cell's name still convert. The repo run has 570 tests.
-- A dry run over the tree no longer touches any of the 55 banners.
-- Still exposed, outside this entry: five older signs a rerun would lower. The Molag Mar road marker and town sign would become "Molag mar". The Caldera signs ("Gremio de Magos de Caldera", "Compañía Minera de Caldera") and "Suministros de Mebestian" would lose capitals, because "Caldera" and "Mebestian" are missing from tables/proper-nouns.tsv.
-- RUN-A182.
 
 Status: applied.
 
@@ -2128,101 +1287,9 @@ Rejected: (1) A `twin` or `none` call per line: each ends in a full scan.
 an INFO id can sit in two topics. (3) Blocking apply on a missing verdict:
 the check set fails it.
 
-## TOOL-0437. The check runner can reuse a check whose inputs are unchanged (2026-10-21)
-
-Context: with the checks side by side (TOOL-0400) and the cheaper
-checks of TOOL-0401, TOOL-0405, TOOL-0406, TOOL-0410 and TOOL-0411, a full run of
-`just check core` still took about 26 s and 100-113 CPU-s, and nearly
-all of that work repeated the last run's: a doc edit, a STATUS row or
-one tool fix re-ran 25 checks whose inputs had not moved. An earlier
-`open()` trace (TOOL-0400) had shown that each check reads a small,
-knowable set of files.
-
-Decision: (1) `tools/checks/trace.py#Recorder` records, in every Python
-process of a check job, what the process read and wrote. It uses the
-audit hooks for opens, listings, renames, removals and started programs.
-It wraps `os.stat` and `os.lstat`, because no audit event covers a probe.
-It records `os.environ` reads by name, and at exit the repository
-modules in `sys.modules`. The runner sets `TES3ES_TRACE` for each check
-job (`tools/checks/runner.py#Pool.run`); `tools/__init__.py` installs the
-recorder. Every check and every `python3 -m tools.layout` a recipe runs
-imports `tools`. Python's own imports are left out.
-(2) At the end of a run whose tree, basis and fingerprint did not move,
-`runner.py#remember` saves an entry for each check that executed and
-passed (`tools/checks/cache.py#store`, under the layer's tmp
-`checks-cache`). The entry keys on: the check's command; the runner's
-fingerprint; the environment (`cache.py#environment`: a fixed list, the
-`LC_`, `PYTHON` and `TES3ES_` prefixes, and every name a trace saw read);
-the content of every file read and module imported, with the justfile;
-the names in every directory listed; the kind of every path only probed;
-the declared inputs of the programs no trace sees (`cache.py#declared`:
-`git ls-files` and HEAD, whose history
-`tools/checks/doc_paths.py#once_tracked` reads, for doc-paths; for
-spell, hunspell's path and the dictionaries outside the nix store); and the content of every file the
-check wrote, with `align`'s tes3conv dumps (`runner.py#declared_outputs`).
-(3) A trace that cannot vouch saves nothing (`cache.py#manifest`): a
-process that left no record, a trace problem (a listing by descriptor,
-`os.system`, a fork, a socket), a program outside `cache.py#SPAWNS`, an
-untraced Python child, a file read and then rewritten, a file outside
-the basis or a listed directory that changed after the job started, or
-a file another check of the run writes that the reader does not wait
-for. `build` and the unit tests are never reused (`cache.py#NEVER`).
-(4) With reuse on (since TOOL-0440 only in `just check-quick`, never
-in the run that verifies a commit), each check's entry is looked up when its turn comes, so a
-dependent check sees what `align` just wrote or kept. On a hit the
-runner copies the saved logs into the receipt, recomputes the metrics
-from them with the current `runner.py#metrics`, and marks the row
-`reused_from` with the receipt of the run that executed it. An entry is
-never written from a reused row, so `reused_from` always names a run
-where the check executed, and every reuse re-checks the whole key: reuse
-may chain without a limit. (5) tests/test_check_cache.py changes one
-input of each kind (a record file, a new file in a listed directory, a
-module, a keep file, a probed keep file, an environment variable, the
-fingerprint) and shows the next run executes the check. It pins the
-traces that must save nothing, and the programs the check recipes start
-from their shell.
-
-The invariant: a reused row means every file the check read, every
-directory it listed, every path it probed, the environment it read or
-the runner names, the declared inputs of the programs it starts, the
-justfile and the runner's fingerprint are byte-identical to an earlier
-run in which the check executed and passed, and every file that run
-wrote still holds what it wrote. TOOL-0440 keeps a receipt with a
-reused row from verifying a commit.
-
-Rejected: (1) A hand-kept list of each check's inputs: it goes stale
-silently, and a stale list serves a wrong pass. (2) Keying on the whole
-tree, or on the whole environment: any doc edit, or a terminal variable,
-would miss everything. (3) Tracing in a separate study run: the inputs
-could differ from the run that is reused. (4) Caching `build`: its
-tes3conv, rsync and archive tool work out of sight, and its out/ files
-and the OPENMW_DATA copy are products, not reports. (5) Caching the unit
-tests: they run git in throwaway repositories and child processes no
-trace sees; parallel tests (TOOL-0439) make them cheap instead. (6)
-Trusting stored metrics: a parser change in the runner would keep stale
-numbers; recomputing from the logs costs nothing. (7) An age limit on
-reuse: the key re-checks everything each time, and a limit would only
-hide a missing input instead of finding it.
-
-Consequences: all reused, a run takes 10.5 s and 15.6 CPU-s
-(load 28 from other jobs): the unit tests and `build`. A doc-only change
-reruns doc-paths (10.7 s, 13.2 CPU-s, load 12). A tool change reruns
-the checks that import the module (typography.py: typography and twins;
-17.1 s, 24.0 CPU-s, load 11). A one-record change reruns 19 checks; the
-five that read only the aligned table and docs are reused when the table
-did not change (29.8 s, 111.5 CPU-s, load 7). Reusing nothing, a run
-takes 26.5 s and 100.9 CPU-s (load 36); the recorder costs about 2% per
-check (cell-refs 2.12 -> 2.16 CPU-s, median of five). Every metric,
-ratchet row, log and tmp/core report of a cold and of a warm run was
-byte-identical to the run before the change (RUN-A397). A check that
-starts a new program, or a recipe that runs one, must declare that
-program's inputs in `cache.py#declared` and `SPAWNS`, or it stops being
-reused; tests/test_check_cache.py fails for a recipe. A Python process
-that does not import `tools` is not traced, so a check must not run one.
-
 ## TOOL-0438. The checks share one parse of the plugin tree (2026-10-21)
 
-Context: after TOOL-0437, a run that reuses nothing still took about
+Context: after the reuse cache (`tools/checks/cache.py`), a run that reuses nothing still took about
 100 CPU-s. About fifteen checks each parsed the same plugin files of the
 layer (1 to 1.5 CPU-s apiece), and several parsed the English dumps
 again. On a one-record change 19 checks run, so the repeated parse is
@@ -2243,7 +1310,7 @@ reader of a dump asks `tools/tree/english.py#load`, which asks
 and only while the file's size, inode and times are the ones the loader
 saw; any other ask reads the file. Outside a forked check the stores are
 empty, so each check's command line works as before. A stored value a
-child takes counts as a read in its trace (TOOL-0437), and the loader's
+child takes counts as a read in its trace (`tools/checks/cache.py`), and the loader's
 own record is saved into each child's trace folder, so the cache key
 still covers what the child used.
 (3) A check forks only when `zygote.py#plan` can say how: a `python3 -m
@@ -2282,7 +1349,7 @@ Consequences: reusing nothing, three alternating pairs at 8 workers took
 79.3 to 83.4 CPU-s forked against 99.4 to 119.2 not forked; the wall
 times (19.3 to 64.0 s forked, 20.9 to 63.7 s not) follow the load from
 other jobs (13 to 52). Every metric, ratchet row, log and tmp/core report
-was byte-identical to the cold receipt of TOOL-0437 (RUN-A398). A
+was byte-identical to an earlier cold receipt (RUN-A398). A
 new reader of plugin files must use `shared.py#parsed` to gain from the
 loader; one that does not stays correct and just parses again. A recipe
 that gains a shell feature stops forking and runs as a subprocess;
@@ -2290,11 +1357,11 @@ tests/test_zygote.py pins which commands fork.
 
 ## TOOL-0439. The unit tests run in several processes (2026-10-21)
 
-Context: once checks could be reused (TOOL-0437), a run where nothing
+Context: once checks could be reused, a run where nothing
 changed was the unit tests and `build`, and the unit tests were the
 longer: `python3 -m unittest discover -s tests` ran every module in one
 process, 12 to 14 s of the 14 to 16 s such a run took. The unit tests
-are never reused (TOOL-0437, Rejected 5), so they set the floor of
+are never reused (`tools/checks/cache.py`), so they set the floor of
 every run.
 
 Decision: (1) `tools/checks/unit_tests.py` runs the test modules in
@@ -2330,93 +1397,25 @@ grows. A test that ends its process (os._exit) fails the run with
 shared path outside their temporary folder would race with each other
 now; a search of tests/ found none.
 
-## TOOL-0440. Reuse never verifies a commit (2026-10-21, supersedes TOOL-0437 in part, extends TOOL-0438)
+## TOOL-0440. Reuse never verifies a commit (2026-10-21)
 
-Context: two independent reviews of the reuse cache (TOOL-0437) and the
-loader (TOOL-0438) found ways a run could reuse a pass that a fresh run
-would not give. The first found six. (1) A forked check's own module was
-in no key: `runpy.run_module(alter_sys=True)` puts the old `__main__` back
-before the recorder reads `sys.modules`, and the recorder dropped the
-opens of Python's imports. (2) A listing and a probe followed symbolic
-links, while `Path.rglob` does not descend through one. (3) The declared
-`git ls-files` input of doc-paths was sampled at the end of the run, so
-staging a document after the check ran bound the old result to the new
-index. (4) The recorder dropped the import system's listings, so a new
-package that shadows an imported module went unseen. (5) `BASH_ENV` was
-in no key. (6) A program was keyed on its path. Those were fixed (RUN-A400),
-each with a test in tests/test_check_cache.py#ReviewFindingTests
-that failed first. The second review then found eight more, some opened
-by those fixes. (1) A module loaded from its byte code was keyed by
-neither file. (2) A missing import search path that appears later could
-shadow a module. (3) Keys and the startup-file block use the runner's
-environment, not the one a recipe exports. (4) An input deleted after the
-check read it was saved as a valid "missing" input. (5) The listing
-encoding `name@target` let a file named `x@y.json` pass for a link
-`x -> y.json`. (6) A declared input changed and restored between the
-start and end samples passed. (7) The output check compared modified
-times, so a deletion or a replacement with the old time passed. (8)
-`/usr/bin/env`, which the shebang recipes start, was in no key.
+Rule: A best-effort shortcut, such as reusing a check's earlier result
+or checking a staged subset, may speed feedback while editing (`just
+check-quick`), but never verifies a commit. The commit gate and
+`--ratchet` refuse a receipt in which any row was reused, or whose rows
+cannot say (`tools/checks/runner.py#reused`). The refusal sits in the
+gate itself, so no receipt-level flag can vouch.
 
-The pattern is the finding: each fix closes one hole, and a trace sees
-only what Python's hooks see, so the cache can never prove it saw every
-input. A wrong cache is worse than a slow check, and the commit gate is
-where a wrong one costs most.
+Why: A trace sees only what Python's hooks see, so the cache can never
+prove it saw every input. Two reviews found fourteen holes, and each fix
+closed only one. A wrong pass is worse than a slow check, and it costs
+most at the commit gate.
 
-Decision: reuse never verifies a commit. `just check` executes every
-check. Reuse moves to `just check-quick` (`--reuse`,
-`tools/checks/runner.py#main`): fast feedback while editing. The commit
-gate reads a receipt's rows and refuses one in which any row has
-`reused_from` set, or whose rows cannot say (`runner.py#reused`,
-`runner.py#gate`); its message names `just check`. The check sits in the
-gate itself, so no receipt-level flag can vouch. `--ratchet` refuses the
-same receipts (`runner.py#rewrite`). `--fresh` and `TES3ES_NO_REUSE` are
-gone: with reuse off by default they would only mislead.
-
-The cheap leaks of the second review are closed anyway, so quick runs
-mislead less; each has a test in
-tests/test_check_cache.py#SecondReviewTests that failed first. (1) A read
-of a repository `.pyc` keys the byte code and its source
-(`tools/checks/trace.py#Recorder.tables`). (2) A search path the import
-system found no directory at is probed as missing
-(`trace.py#Recorder.searched`). (5) A listing is JSON triples of name,
-kind and link target (`tools/checks/cache.py#Hashes`). (7) Each output is
-hashed as its check ends (`cache.py#completed`, `runner.py#Pool.run`),
-and one missing or changed by the end of the run saves nothing. (4) An
-input gone since the check read it saves nothing, unless its nearest
-directory shows it was absent all along (`cache.py#gone`). (8) Every
-interpreter a shebang recipe names is keyed, and for `env` the program it
-finds (`cache.py#interpreters`). The entry format is now 3
-(`cache.py#VERSION`).
-
-Known limits, left open because the gate never accepts reuse: (3) a
-recipe that exports `BASH_ENV` or a PATH is keyed by the runner's
-environment, and (6) a declared input changed and restored during a
-check passes. Both need a change to today's justfile or a concurrent
-edit.
-
-The invariant a reused row claims is unchanged: every file the check read
-(byte code with its source), every directory it or the import system
-listed, every path it probed (as it saw it, links told apart), every
-environment variable it or the runner names, the declared inputs and the
-programs (both as they were while the check ran), the justfile and the
-runner's fingerprint are byte-identical to an earlier run in which the
-check executed and passed, and every file that run wrote still holds what
-it held when the check ended. It is a best effort for quick feedback, not
-a proof, and nothing that verifies a commit relies on it.
-
-Rejected: (1) Keep reuse in the gate and close holes as reviews find
-them: two reviews found fourteen, and nothing bounds the next. (2) Keep
-`--fresh` as a no-op: nothing outside old log rows cites it. (3) Close
-finding 3 by sampling the environment a recipe exports: the forked and
-the `just` paths export differently, and the gate no longer depends on
-it. (4) Compare output times more strictly: a replacement can keep its
-time, and only content tells.
-
-Consequences: a commit costs a full run (17.2 to 18.3 s wall on this
-tree, RUN-A403); a warm `just check-quick core` takes 5.8 to 6.0 s,
-running only build and the unit tests. Fresh runs and warm quick runs
-gave byte-identical metrics, ratchet rows, logs and tmp/core reports, and
-a commit attempted on a quick receipt of the staged tree was refused.
+Rejected:
+- Keeping reuse in the gate and closing holes as reviews find them:
+  nothing bounds the next hole.
+- A `--fresh` flag or `TES3ES_NO_REUSE`: with reuse off by default, they
+  only mislead.
 
 ## TOOL-0441. The checks start longest first (2026-10-21, extends TOOL-0400)
 

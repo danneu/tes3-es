@@ -3,14 +3,19 @@
 `linkmap/` declares, line by line, which topic hyperlinks the Spanish dialogue
 is meant to make, and checks the tree against that declaration.
 
-**Status: live and the link gate** (TOOL-0301, TOOL-0323). `tools/checks/runner.py`
+**Status: live and the link gate** (TOOL-0301). `tools/checks/runner.py`
 runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
 must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
 file, `topics.tsv` or `links.tsv` is staged. `topic-graph` is no longer in
-the check set (TOOL-0323); `just topic-graph` still runs as a diagnostic.
-Its two keep files were deleted with the owner's yes (TOOL-0301; the
-integration plan is at the end), so `links.tsv` is the one list of link
-exceptions, of any kind. `tools/edit/batch.py` shows each spoken line's rows
+the check set; `just topic-graph` still runs as a diagnostic and reports
+raw differences from the English. `check` is strictly stronger: `missing`
+is a subset of `not-carried` plus `unreachable`, and `stray` is a subset of
+`undeclared`, which also covers prefix links
+(`tests/test_linkmap.py#TopicGraphSubsumedTest`). Its two keep files were
+deleted with the owner's yes (TOOL-0301), so `links.tsv` is the one list of
+link exceptions, of any kind; `topic_collisions.py` skips every match it
+declares. `link-keep.tsv` (inverted marks) serves only the optional `links`
+diagnostic. `tools/edit/batch.py` shows each spoken line's rows
 in an extracted batch and holds `apply` to them (TOOL-0325).
 
 ## Maintaining links.tsv when you change dialogue
@@ -382,13 +387,9 @@ was corrected. `links.tsv` gained 14 `link` rows and lost 11 `en-drop`
 rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 2032 ok and 0 of every problem class.
 
-## Integration plan
+## The batch round trip
 
-Every step is done: 1 (TOOL-0301), 2 (TOOL-0321), 3 (TOOL-0323),
-4 (`tools/links/topic_collisions.py`, TOOL-0301) and 5 (`tools/edit/rename_topic.py`) of "the keep files retire" below,
-and the batch-extract and batch-apply work (TOOL-0325).
-
-**batch-extract** (done, TOOL-0325). The text of a spoken line (Topic,
+**batch-extract** (TOOL-0325). The text of a spoken line (Topic,
 Greeting, Persuasion; `linkmap.is_spoken`) gains a `links` object built
 from the manifest rows for (id, meta.topic), sibling rows included
 (`Spoken.rows`, which is `Manifest.for_line`):
@@ -406,7 +407,7 @@ same `protect` for one line (`protect.Vocabulary.guarded` holds the
 freely, and a new link is declared in the item (`links_new`), never
 silently added.
 
-**batch-apply** (done, TOOL-0325). `linkmap.check_rewrites` judges the
+**batch-apply** (TOOL-0325). `linkmap.check_rewrites` judges the
 whole batch at once. It walks every line that shares a row with a
 rewritten one (plugin copies, the speaker-sex sibling or copy, the other
 topic of a reused id) with the batch's text in place, against the rows
@@ -431,51 +432,10 @@ ordinary item: an accident needs nothing, an intentional link needs
 makes, or carrying an English link through a topic `topics.tsv` does not
 pair, is reported by `check` at commit.
 
-**The keep files retire into the sidecar.** Steps, all done:
-
-1. Done: `linkmap` and `linkmap-learnable` in `tools/checks/runner.py`
-   beside `topic-graph`, both required until step 3 retired `topic-graph`
-   from the check set. They are skippable in `--staged`
-   mode only when no Dialogue file, Script file, `topics.tsv`,
-   `links.tsv`, `tools/`, `tests/` or `justfile` is staged.
-2. Done (TOOL-0321): `topic-graph-keep.tsv` and
-   `topic-collisions-ok.tsv` were frozen. New exceptions went only into
-   `links.tsv`. A `keep-freeze` check failed on a row added to either file
-   and, since TOOL-0324, on a keep row no manifest row carried. It left
-   with the files in step 4.
-3. Done (TOOL-0323): `topic-graph` is retired as the gate. `check` is
-   strictly stronger: `missing` is a subset of `not-carried` plus
-   `unreachable`, and `stray` is a subset of `undeclared`, which also
-   covers prefix links. Two tests hold the claim.
-   `tests/test_linkmap.py#TopicGraphSubsumedTest` runs both checks
-   on one fixture: a dropped carried link and a whole-word stray fail both,
-   and a prefix stray fails `check` alone.
-   Until step 4, `keep-freeze` (TOOL-0324) held every keep row to a
-   manifest row with the same topic and id; on 2026-10-15 there were no
-   gaps (1390 and 693 rows). `topic-graph` stays as a diagnostic
-   (`just topic-graph`).
-4. Done (the owner's yes of 2026-10-16): the two keep files
-   are deleted, with `keep-freeze`, its script `keep_freeze.py`, their
-   `tools/tree/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
-   keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
-   now reports raw differences from the English. Done before it:
-   `topic_collisions.py` skips every match `links.tsv` declares (a `link`
-   row for the topic, or an `accident` row through the same word, on the
-   line or its speaker-sex sibling). With the manifest the ok file skipped
-   nothing more: the report had 241 hits with or without it (1728 with the
-   ok file alone), all of them self-echo lines, which the manifest never
-   declares. On the 2026-10-16 tree the report after the deletion is
-   byte-identical to the one before (241 hits on 113 topics). `link-keep.tsv` (inverted marks) stays: it
-   serves the optional `links` diagnostic, not the graph.
-5. Done: `rename_topic.py` rewrites the `topic` column of
-   `links.tsv` for the renamed id (Spanish rows) and leaves the `topic`
-   of `en-*` rows alone. The `dialogue` column names a Spanish topic on
-   every kind, so it follows the rename on every row.
-
 ## Open questions for the owner
 
 1. Settled: the three lost topics and the dead AddTopic (DEC-0300).
-2. Settled by step 5: `rename_topic.py` rewrites
+2. Settled: `rename_topic.py` rewrites
    `links.tsv`. It renames the `topic` of `link` and `accident` rows and
    the `dialogue` of every row, and leaves the English `topic` of `en-*`
    rows and every `word` alone. A rename that would give two rows one key

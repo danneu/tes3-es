@@ -62,7 +62,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # Alignment is shared by every table-backed checker. Keep it in the
         # receipt as an ordinary check, then call dependency-free leaf recipes;
         # the public `just lint`, `just links`, etc. still align themselves for
-        # standalone use.
+        # standalone use. Alignment is not cached by timestamps: its basis
+        # includes inputs outside the plugins, and a stale table would weaken
+        # the standalone checks. `just lint` keeps its checks as the aggregate
+        # a person runs.
         'align': ['just', 'align', layer],
         'lint': ['just', '_lint', layer, '--json'],
         # Every cell a filter or script names must still exist at runtime
@@ -93,10 +96,12 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # The declared hyperlink manifest (docs: docs/links.md, TOOL-0301):
         # every link of every spoken line declared, and every topic the
         # English makes learnable still learnable in Spanish. It is the link
-        # gate: `topic-graph` is no longer run here (TOOL-0323), because
+        # gate: `topic-graph` is no longer run here, because
         # every missing or stray link it reports is also a linkmap problem
         # (tests/test_linkmap.py#TopicGraphSubsumedTest). `just topic-graph`
-        # stays as a diagnostic.
+        # stays as a diagnostic; keeping it in the run as an ungated, recorded
+        # check was rejected: it costs a full keyword walk, and nothing acts
+        # on its report.
         'linkmap': ['python3', '-m', 'tools.links.linkmap', 'check', '--layer', layer],
         'linkmap-learnable': ['python3', '-m', 'tools.links.linkmap', 'learnable',
                               '--layer', layer],

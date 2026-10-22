@@ -195,8 +195,13 @@ def sign_names(records) -> set[str]:
     A sign names its cell verbatim, with the cell's capitals: the part after
     the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell
     "Vivec, <Cantón>, <Lugar>" gives its sign the natural order "<Lugar>
-    <Cantón>" (DEC-0014). An Activator whose name is one of these is
-    a sign and keeps its casing, so this pass cannot undo it.
+    <Cantón>" (DEC-0014). A DELETED cell names no sign. An Activator whose
+    name is one of these is a sign and keeps its casing, so this pass cannot
+    undo it. Only an Activator is exempt, so an item that shares a cell's
+    name still converts; exempting every Activator would also keep the
+    descriptive signs this pass converts. A sign that shortens its cell's
+    name cannot be derived and takes a `name` row in the case-exceptions
+    table.
     """
     names: set[str] = set()
     for rec in records:

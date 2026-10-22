@@ -1,4 +1,4 @@
-"""The batch round trip and links.tsv (docs/links.md "Integration plan").
+"""The batch round trip and links.tsv (docs/links.md "The batch round trip").
 
 `tools/edit/batch.py extract` shows a spoken line's declared rows as `links`;
 `apply` refuses a batch that loses a declared link or adds an undeclared

@@ -26,6 +26,21 @@ went on) stores nothing, and the check runs again next time. Entries are
 written only from rows that executed, never from a reused row, so
 `reused_from` always names a run where the check executed; every reuse
 re-checks the whole entry, so reuse may chain without a limit.
+
+Rejected: a hand-kept list of each check's inputs (it goes stale silently
+and serves a wrong pass); keying on the whole tree or the whole
+environment (any doc edit or terminal variable would miss everything);
+tracing in a separate study run (its inputs could differ from the run
+reused); trusting stored metrics (a parser change would keep stale
+numbers); an age limit on reuse (the key re-checks everything, so a limit
+would hide a missing input instead of finding it); reusing the unit tests
+(they run git in throwaway repositories and child processes no trace
+sees); comparing outputs by modified time (a replacement can keep its
+time; only content tells). Known gaps, left open because no commit relies
+on reuse: a key holds the runner's environment, not the one a recipe
+exports (sampling the exported one was rejected: the forked and the
+`just` paths export differently), and a declared input changed and
+restored while the check ran passes.
 """
 from __future__ import annotations
 
