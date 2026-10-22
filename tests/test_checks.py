@@ -304,7 +304,8 @@ class ChecksTests(unittest.TestCase):
         # the layout helpers for them; a new one must leave BESIDE_ALIGN.
         modules = {'variety': ['tools.checks.variety'], 'digest': ['tools.checks.digest_check'],
                    'doc-paths': ['tools.checks.doc_paths'],
-                   'build': ['tools.links.phrase_forms', 'tools.build.ini_text'],
+                   'build': ['tools.links.phrase_forms', 'tools.build.ini_text',
+                             'tools.build.corrections'],
                    'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
         for name in sorted(checks.BESIDE_ALIGN):
             command = checks.commands_for('core')[name]
@@ -388,6 +389,15 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(checks.metrics('phrase-forms', 'phrase-forms: 0 problems, 0 stale (2 kept)\n', ''),
                          ({'problems': 0, 'stale': 0}, True))
         self.assertFalse(checks.metrics('phrase-forms', 'phrase-forms: 0 problems, 1 stale (2 kept)', '')[1])
+
+    def test_corrections_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['corrections'],
+                         ['python3', '-m', 'tools.checks.corrections', '--layer', 'core'])
+        self.assertNotIn('corrections', checks.BESIDE_ALIGN)
+        self.assertEqual(checks.metrics('corrections', 'corrections: 0 problems, 3 rows, 6 lines\n',
+                                        ''), ({'problems': 0}, True))
+        self.assertFalse(checks.metrics('corrections', 'corrections: 1 problems, 3 rows, 4 lines',
+                                        '')[1])
 
     def test_player_sex_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['player-sex'],

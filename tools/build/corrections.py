@@ -1,0 +1,430 @@
+"""The base-game corrections plugin, generated from core and the log.
+
+DECISIONS 431: core stays a translation, and every correction of a vanilla
+mistake is a row of the layer's `corrections` log (tools/layout.py). This
+module reads the log, finds each row's record in the layer's Spanish
+plugins and writes a separate plugin, `tools/layout.py#CORRECTIONS_PLUGIN`,
+that loads after them. No copied record is kept in git: the plugin is
+rebuilt from core's current records on every build.
+
+How the engine merges it (references/openmw f4bec414):
+
+- An INFO of a later plugin replaces the whole record
+  (components/esm3/infoorder.hpp#InfoOrder::insertInfo), so the generated
+  record is the full record of the last core plugin that defines it, with
+  only the logged fields changed. Its prev_id stays core's, so the engine
+  leaves the line where core put it; next_id is ignored by ordering.
+- An INFO is read under the DIAL record before it
+  (apps/openmw/mwworld/esmstore.cpp#ESMStore::load), so each topic's DIAL,
+  copied from the same core plugin, comes first. Reloading a known DIAL
+  keeps its infos.
+- A line split by player sex (DECISIONS 388) is two records, the male line
+  and its twin `<id>F` right after it. A row names the male line and covers
+  both; the twin follows its male line in the file.
+
+The header masters are the English masters of the core plugins the records
+come from, then those plugins, so the engine refuses to load the plugin
+without them, in the wrong order or both.
+
+This module reads core and the log only, never the English dumps: `just
+build` runs beside `just align`. The `corrections` check
+(tools/checks/corrections.py) compares the rows with the English masters.
+
+Usage: python3 -m tools.build.corrections build [--layer <id>]
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+import re
+import subprocess
+import sys
+from typing import Any
+
+from tools.layout import tree
+from tools.tree import align
+from tools.tree.split import strip_private
+
+Record = dict[str, Any]
+Step = str | int
+
+COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong', 'evidence')
+# The record types the generator can copy; another type needs its own
+# placement rules first.
+TYPES: frozenset[str] = frozenset({'DialogueInfo'})
+# Fields no row may change: the record's identity and place, its flags and
+# its text (DECISIONS 431(6): a wrong English line is a translation matter).
+FORBIDDEN: frozenset[str] = frozenset({'type', 'id', 'prev_id', 'next_id', 'flags', 'text'})
+FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
+STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
+AUTHOR = 'danneu'
+DESCRIPTION = ('Correcciones de errores del juego original (tes3-es). Opcional: '
+               'se carga después de los plugins en español y se puede quitar. '
+               'https://github.com/danneu/tes3-es')
+
+
+class CorrectionsError(ValueError):
+    """A log the generator cannot read."""
+
+
+@dataclass(frozen=True)
+class Row:
+    line: int
+    type: str
+    id: str
+    topic: str
+    field: str
+    path: tuple[Step, ...]
+    was: Any
+    now: Any
+    wrong: str
+    evidence: str
+
+    def where(self) -> str:
+        return f'line {self.line} {self.type} {self.id} {self.field}'
+
+
+def parse_field(text: str) -> tuple[Step, ...]:
+    """`filters[0].value.data` -> ('filters', 0, 'value', 'data')."""
+    if not FIELD.fullmatch(text):
+        raise CorrectionsError(f'{text!r} is not a field path such as filters[0].value.data')
+    return tuple(int(m.group(2)) if m.group(2) is not None else m.group(1)
+                 for m in STEP.finditer(text))
+
+
+def field_text(path: tuple[Step, ...]) -> str:
+    out = ''
+    for step in path:
+        out += f'[{step}]' if isinstance(step, int) else ('.' if out else '') + step
+    return out
+
+
+class Missing:
+    """No value at a path."""
+
+    def __repr__(self) -> str:
+        return 'nothing'
+
+
+MISSING = Missing()
+
+
+def get_at(value: Any, path: tuple[Step, ...]) -> Any:
+    """The value at `path`, or MISSING."""
+    for step in path:
+        if isinstance(step, int):
+            if not isinstance(value, list) or step >= len(value):
+                return MISSING
+        elif not isinstance(value, dict) or step not in value:
+            return MISSING
+        value = value[step]
+    return value
+
+
+def set_at(value: Any, path: tuple[Step, ...], new: Any) -> None:
+    """Replace the existing value at `path` (the caller checked it exists)."""
+    for step in path[:-1]:
+        value = value[step]
+    value[path[-1]] = copy.deepcopy(new)
+
+
+def differences(a: Any, b: Any, prefix: tuple[Step, ...] = ()) -> list[tuple[Step, ...]]:
+    """The paths where `a` and `b` differ, as deep as both are containers."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        out: list[tuple[Step, ...]] = []
+        for key in list(a) + [k for k in b if k not in a]:
+            out += differences(a.get(key, MISSING), b.get(key, MISSING), prefix + (key,))
+        return out
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [p for i, (x, y) in enumerate(zip(a, b)) for p in differences(x, y, prefix + (i,))]
+    return [] if a == b else [prefix]
+
+
+def read(path: Path) -> list[Row]:
+    """The log's rows; a malformed line is an error naming it."""
+    rows: list[Row] = []
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) != len(COLUMNS):
+            raise CorrectionsError(f'{path} line {number}: {len(cells)} columns, '
+                                   f'not {len(COLUMNS)} ({", ".join(COLUMNS)})')
+        values = dict(zip(COLUMNS, cells))
+        for name in ('type', 'id', 'field', 'was', 'now', 'wrong', 'evidence'):
+            if not values[name].strip():
+                raise CorrectionsError(f'{path} line {number}: empty {name}')
+        parsed: dict[str, Any] = {}
+        for name in ('was', 'now'):
+            try:
+                parsed[name] = json.loads(values[name])
+            except ValueError as error:
+                raise CorrectionsError(f'{path} line {number}: {name} {values[name]!r} '
+                                       f'is not JSON ({error})') from error
+        try:
+            steps = parse_field(values['field'])
+        except CorrectionsError as error:
+            raise CorrectionsError(f'{path} line {number}: {error}') from error
+        rows.append(Row(number, values['type'], values['id'], values['topic'], values['field'],
+                        steps, parsed['was'], parsed['now'], values['wrong'],
+                        values['evidence']))
+    return rows
+
+
+# --- core ----------------------------------------------------------------------
+
+@dataclass
+class Hit:
+    """One live DialogueInfo of a core plugin directory, where it sits."""
+    plugin: int  # the plugin's place in the layer's load order
+    directory: Path
+    records: list[Record]
+    pos: int
+    topic: Record
+
+    @property
+    def rec(self) -> Record:
+        return self.records[self.pos]
+
+    def twin(self) -> Record | None:
+        """The female twin when the line is split by player sex (DECISIONS 388)."""
+        following = self.records[self.pos + 1] if self.pos + 1 < len(self.records) else None
+        return following if align.is_split_male(self.rec, following) else None
+
+
+def dialogue_files(directory: Path) -> list[Path]:
+    return [path for group in sorted(directory.iterdir())
+            if group.is_dir() and group.name.endswith('_Dialogue')
+            for path in sorted(group.glob('*.json'))]
+
+
+def find(dirs: list[Path], ids: set[str]) -> dict[str, list[Hit]]:
+    """Every live core DialogueInfo whose id is one of `ids`, by id, in load
+    order. A file is parsed only when its text names one of the ids."""
+    needles = {f'"id": {json.dumps(i, ensure_ascii=False)}' for i in ids}
+    found: dict[str, list[Hit]] = {i: [] for i in ids}
+    for plugin, directory in enumerate(dirs):
+        for path in dialogue_files(directory):
+            text = path.read_text(encoding='utf-8')
+            if not any(needle in text for needle in needles):
+                continue
+            records: list[Record] = json.loads(text)
+            topic: Record = {}
+            for pos, rec in enumerate(records):
+                if rec.get('type') == 'Dialogue':
+                    topic = rec
+                elif (rec.get('type') == 'DialogueInfo' and rec.get('id') in found
+                      and not align.deleted(rec)):
+                    found[rec['id']].append(Hit(plugin, directory, records, pos, topic))
+    return found
+
+
+@dataclass(frozen=True)
+class Problem:
+    kind: str
+    where: str
+    detail: str
+
+    def line(self) -> str:
+        return f'corrections: {self.kind} {self.where} -- {self.detail}'
+
+
+@dataclass
+class Override:
+    """One generated record: core's record with the rows' fields changed."""
+    hit: Hit
+    source: Record  # core's record, editor notes stripped
+    record: Record
+    rows: list[Row] = field(default_factory=list)
+
+
+@dataclass
+class Plan:
+    overrides: list[Override] = field(default_factory=list)
+    problems: list[Problem] = field(default_factory=list)
+    used: set[int] = field(default_factory=set)  # the lines of the rows applied
+
+    def records(self) -> list[Record]:
+        """The plugin's records after its header: each topic's DIAL, then its
+        lines in load order and file order."""
+        ordered = sorted(self.overrides, key=lambda o: (o.hit.plugin, str(o.hit.topic.get('id')),
+                                                        o.hit.pos))
+        out: list[Record] = []
+        topics: dict[str, int] = {}
+        groups: list[list[Record]] = []
+        for item in ordered:
+            name = str(item.hit.topic.get('id') or '').lower()
+            if name not in topics:
+                topics[name] = len(groups)
+                groups.append([strip_private(item.hit.topic)])
+            else:
+                # The DIAL of the last plugin that supplies a line.
+                groups[topics[name]][0] = strip_private(item.hit.topic)
+            groups[topics[name]].append(item.record)
+        for group in groups:
+            out.extend(group)
+        return out
+
+    def sources(self) -> list[Path]:
+        """The core plugin directories the records come from, in load order."""
+        seen = {o.hit.plugin: o.hit.directory for o in self.overrides}
+        return [seen[k] for k in sorted(seen)]
+
+
+def choose(row: Row, hits: list[Hit]) -> tuple[Hit | None, str]:
+    """The row's core line: the last plugin's definition, or why there is none."""
+    if row.topic:
+        hits = [h for h in hits if str(h.topic.get('id') or '').lower() == row.topic.lower()]
+    if not hits:
+        return None, 'no live line with this id' + (f' in {row.topic}' if row.topic else '') \
+            + ' in core'
+    last = [h for h in hits if h.plugin == hits[-1].plugin]
+    if len(last) > 1:
+        topics = ', '.join(sorted({str(h.topic.get('id')) for h in last}))
+        return None, f'the id sits in {topics}; name the topic in the topic column'
+    return last[0], ''
+
+
+def plan(rows: list[Row], dirs: list[Path]) -> Plan:
+    """Apply the rows to copies of core's records; every row that cannot
+    apply is a problem, and the plan holds only the rows that can."""
+    out = Plan()
+    hits = find(dirs, {row.id for row in rows})
+    by_record: dict[tuple[int, int, int], Override] = {}
+    seen: dict[tuple[str, str, str], int] = {}
+    for row in rows:
+        def problem(kind: str, detail: str, row: Row = row) -> None:
+            out.problems.append(Problem(kind, row.where(), detail))
+        key = (row.id, row.topic.lower(), row.field)
+        if key in seen:
+            problem('duplicate', f'line {seen[key]} logs the same field')
+            continue
+        seen[key] = row.line
+        if row.type not in TYPES:
+            problem('type', f'the generator copies only {", ".join(sorted(TYPES))}')
+            continue
+        if str(row.path[0]) in FORBIDDEN:
+            problem('field', f'{row.path[0]} is not a field a correction may change '
+                             '(DECISIONS 431(6))')
+            continue
+        if row.was == row.now:
+            problem('same', 'was and now are equal')
+            continue
+        hit, why = choose(row, hits[row.id])
+        if hit is None:
+            problem('missing', why)
+            continue
+        rec = hit.rec
+        if align.pc_sex(rec) == 1 and row.id.endswith(align.TWIN_SUFFIX):
+            problem('twin', 'a female twin; name its male line, whose row covers it')
+            continue
+        targets = [(hit.pos, rec)]
+        twin = hit.twin()
+        if twin is not None:
+            targets.append((hit.pos + 1, twin))
+        broken = False
+        for _pos, target in targets:
+            now = get_at(target, row.path)
+            if now is MISSING:
+                problem('field', f'{target.get("id")} has no {row.field}')
+                broken = True
+            elif now != row.was:
+                problem('core', f'{target.get("id")} holds {json.dumps(now)}, not the was '
+                                f'{json.dumps(row.was)} (core keeps the master, DECISIONS 348(3))')
+                broken = True
+        if broken:
+            continue
+        for pos, target in targets:
+            index = (hit.plugin, id(hit.records), pos)
+            if index not in by_record:
+                source = strip_private(target)
+                twin_hit = Hit(hit.plugin, hit.directory, hit.records, pos, hit.topic)
+                by_record[index] = Override(twin_hit, source, copy.deepcopy(source))
+                out.overrides.append(by_record[index])
+            override = by_record[index]
+            set_at(override.record, row.path, row.now)
+            override.rows.append(row)
+        out.used.add(row.line)
+    return out
+
+
+# --- the plugin ------------------------------------------------------------------
+
+def header(sources: list[Path], count: int, order: list[str], out: Path) -> Record:
+    """The plugin's header: the English masters of the core plugins the
+    records come from, then those plugins with the size of their built file
+    (0 before it is built; the engine compares names only,
+    components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices)."""
+    english: dict[str, Any] = {}
+    base: Record = {}
+    for directory in sources:
+        head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]
+        base = base or head
+        for name, size in head.get('masters') or []:
+            english.setdefault(name, size)
+    rank = {f'{m}.esm'.lower(): n for n, m in enumerate(order)}
+    masters: list[list[Any]] = [[name, english[name]]
+                                for name in sorted(english, key=lambda n: rank.get(n.lower(), 99))]
+    for directory in sources:
+        built = out / f'{directory.name}.esp'
+        masters.append([built.name, built.stat().st_size if built.is_file() else 0])
+    return {'type': 'Header', 'flags': '', 'version': base.get('version', 1.3),
+            'file_type': 'Esp', 'author': AUTHOR, 'description': DESCRIPTION,
+            'num_objects': count, 'masters': masters}
+
+
+def generate(layer: str | None) -> tuple[list[Record], Plan]:
+    """The plugin's records, header first, and the plan they come from."""
+    layout = tree()
+    rows = read(layout.path(layer, 'corrections'))
+    made = plan(rows, layout.plugin_dirs(layer))
+    body = made.records()
+    head = header(made.sources(), len(body), layout.masters(layer), layout.out(layer))
+    return [head] + body, made
+
+
+def build(layer: str | None) -> int:
+    """Write the layer's corrections plugin to its out folder with tes3conv."""
+    layout = tree()
+    name = layout.corrections_plugin(layer)
+    if name is None:
+        print(f'corrections: layer {layout.layer(layer).id} keeps no log')
+        return 0
+    try:
+        records, made = generate(layer)
+    except CorrectionsError as error:
+        print(f'corrections: {error}', file=sys.stderr)
+        return 1
+    for problem in made.problems:
+        print(problem.line(), file=sys.stderr)
+    if made.problems:
+        print(f'corrections: {len(made.problems)} problems; nothing built', file=sys.stderr)
+        return 1
+    out, tmp = layout.out(layer), layout.tmp(layer)
+    out.mkdir(parents=True, exist_ok=True)
+    tmp.mkdir(parents=True, exist_ok=True)
+    source = tmp / f'{name}.json'
+    source.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    target = out / f'{name}.esp'
+    # tes3conv keeps a numbered backup when it overwrites an output.
+    target.unlink(missing_ok=True)
+    subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)], check=True)
+    infos = sum(1 for r in records if r.get('type') == 'DialogueInfo')
+    print(f'build: {name} ({infos} lines from {len(made.used)} rows)')
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('command', choices=('build',))
+    parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    args = parser.parse_args(argv)
+    return build(tree().layer(args.layer).id)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -16,3 +16,9 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
 - `font-coverage.txt` -- the code points the default font's cmap maps, with
   the .ttf's sha256; written by `tools/build/font.py` (`just font`), read by
   `tools/checks/glyphs.py`. Do not edit it by hand.
+- `corrections.tsv` -- the base-game corrections log (DECISIONS 431): one
+  row per field of a vanilla record the game's own data shows is wrong.
+  `just build` generates the corrections plugin from it and core's records
+  (`tools/build/corrections.py`); the `corrections` check
+  (`tools/checks/corrections.py`) proves each row against the English
+  masters and core.

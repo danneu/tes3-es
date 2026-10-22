@@ -119,6 +119,11 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DECISIONS 388(2)).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
+        # Every row of the base-game corrections log holds the English
+        # master's value and core's, and the generated plugin differs from
+        # core only in the logged fields (tools/checks/corrections.py,
+        # DECISIONS 431). Reads the English dumps `align` writes.
+        'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
         # Every DECISIONS and TOOLING entry is cited in the digest, and every
         # cite names a real entry (tools/checks/digest_check.py).
         'digest': ['just', '_digest', '--json'],
@@ -543,6 +548,10 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$', text)
         unreviewed = one_count(r'^player-sex-scan: (\d+) unreviewed lines \(.*$', text)
         return {'candidates': count, 'unreviewed': unreviewed}, unreviewed == 0
+    if name == 'corrections':
+        count = one_count(r'^corrections: (\d+) problems, \d+ rows, \d+ lines$',
+                          stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

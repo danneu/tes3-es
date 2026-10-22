@@ -286,6 +286,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "build":
         written = build(layer, args.out or tree().out(layer))
         print(f"phrase-forms: {len(written)} .top files written")
+        # The last Python step of `just build` also writes the layer's
+        # corrections plugin (DECISIONS 431), until the recipe calls
+        # tools/build/corrections.py on a line of its own.
+        if args.out is None:
+            from tools.build import corrections
+            return corrections.build(layer)
         return 0
     rows = layer_rows(layer)
     problems, stale = check(rows, plugin_records(layer), live_topics(layer))

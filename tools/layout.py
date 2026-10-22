@@ -100,7 +100,15 @@ PARTS: dict[str, Part] = {
     # One verdict per spoken line a player-sex sweep judged
     # (tools/checks/player_sex_review.py).
     'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv'),
+    # The base-game corrections log: each row one field of a vanilla record
+    # the game's own data shows is wrong (DECISIONS 431). A layer that has
+    # it gets the generated corrections plugin (tools/build/corrections.py).
+    'corrections': Part('tables/corrections.tsv'),
 }
+
+# The stem of the generated plugin a layer's corrections log builds; it
+# loads after the layer's Spanish plugins (DECISIONS 431).
+CORRECTIONS_PLUGIN = 'Correcciones (es)'
 
 # The docs a tool reads or writes, relative to the repository root, and the
 # folder of the briefs a batch pass runs against (plan/261020-0900/D3).
@@ -325,6 +333,18 @@ class Tree:
         base = self.place(name, 'plugins')
         return [base / plugin.directory for plugin in self.layer(name).plugins]
 
+    def corrections_plugin(self, name: str | None = None) -> str | None:
+        """The stem of the layer's generated corrections plugin, or None
+        when the layer keeps no corrections log."""
+        return CORRECTIONS_PLUGIN if self.has(name, 'corrections') else None
+
+    def content(self, name: str | None = None) -> list[str]:
+        """The layer's content files in load order: its Spanish plugins,
+        then the corrections plugin when it has a log."""
+        files = [f'{plugin.directory}.esp' for plugin in self.layer(name).plugins]
+        extra = self.corrections_plugin(name)
+        return files + ([f'{extra}.esp'] if extra else [])
+
     def _plugin_owner(self, path: str | Path) -> tuple[str, Plugin]:
         if self._plugin_owners is None:
             self._plugin_owners = {
@@ -531,7 +551,7 @@ def main(argv: list[str] | None = None) -> int:
                 'english': lambda: [_relative(layout.english(m), root)
                                     for m in layout.masters(layer.id)],
                 'plugins': lambda: [_relative(p, root) for p in layout.plugin_dirs(layer.id)],
-                'content': lambda: [f'{p.directory}.esp' for p in layer.plugins],
+                'content': lambda: layout.content(layer.id),
                 'path': lambda: [_relative(layout.path(layer.id, args.part), root)],
                 'place': lambda: [_relative(layout.place(layer.id, args.part), root)],
                 'aligned': lambda: [_relative(layout.aligned(layer.id), root)],

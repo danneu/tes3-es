@@ -1,0 +1,193 @@
+"""The base-game corrections log: the generated plugin and its gate (DECISIONS 431)."""
+from __future__ import annotations
+
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+from fixture_layers import Declared, build, write
+
+from tools import layout
+from tools.build import corrections as gen
+from tools.checks import corrections as gate
+
+Record = dict[str, Any]
+HEAD = '# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\n'
+
+
+def race(value: int, comparison: str = 'Equal') -> Record:
+    return {'index': 0, 'filter_type': 'Global', 'function': 'VariableCompare',
+            'comparison': comparison, 'id': 'PCRace', 'value': {'type': 'Integer', 'data': value}}
+
+
+def sex(value: int) -> Record:
+    return {'index': 1, 'filter_type': 'Function', 'function': 'PcSex', 'comparison': 'Equal',
+            'id': '', 'value': {'type': 'Integer', 'data': value}}
+
+
+def info(iid: str, prev: str, filters: list[Record], text: str = 'Hola.') -> Record:
+    return {'type': 'DialogueInfo', 'flags': '', 'id': iid, 'prev_id': prev, 'next_id': '',
+            'data': {'dialogue_type': 'Voice'}, 'speaker_race': 'Khajiit', 'text': text,
+            'filters': filters, 'script_text': ';PCRace=1'}
+
+
+def topic(name: str = 'Hello') -> Record:
+    return {'type': 'Dialogue', 'flags': '', 'id': name, 'dialogue_type': 'Voice'}
+
+
+def header(*masters: str) -> list[Record]:
+    return [{'type': 'Header', 'flags': '', 'version': 1.3, 'file_type': 'Esp', 'author': 'a',
+             'description': 'd', 'num_objects': 0, 'masters': [[f'{m}.esm', 7] for m in masters]}]
+
+
+class Fixture(unittest.TestCase):
+    """A core layer of two plugins, the English dumps and a log."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.tree = build(self.root, Declared('core', masters=['Morrowind', 'Tribunal'],
+                                              plugins=[('Morrowind (es)', 'Morrowind'),
+                                                       ('Tribunal (es)', 'Tribunal')]))
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        male = info('1', '0F', [race(2), sex(0)], 'argoniano')
+        male['next_id'] = '1F'
+        male['_note'] = 'a translator note'
+        twin = info('1F', '1', [race(2), sex(1)], 'argoniana')
+        self.spanish: dict[str, list[Record]] = {
+            'Morrowind (es)': [topic(), info('0', '', [race(3)]), male, twin,
+                               info('2', '1F', [race(0, 'GreaterEqual')])],
+            'Tribunal (es)': [topic()]}
+        self.english: dict[str, list[Record]] = {
+            'Morrowind': [header()[0], topic(), info('0', '', [race(3)]),
+                          info('1', '0', [race(2)], 'Argonian'),
+                          info('2', '1', [race(0, 'GreaterEqual')])],
+            'Tribunal': [header('Morrowind')[0]]}
+        self.write()
+
+    def write(self) -> None:
+        for name, records in self.spanish.items():
+            base = self.tree.place('core', 'plugins') / name
+            master = name.removesuffix(' (es)')
+            masters = ['Morrowind'] + ([master] if master != 'Morrowind' else [])
+            write(base / '00_Header.json', json.dumps(header(*masters)))
+            write(base / '01_Dialogue' / '0000_Hello.json', json.dumps(records, indent=2))
+        for name, records in self.english.items():
+            write(self.tree.english(name), json.dumps(records))
+
+    def log(self, *rows: str) -> None:
+        write(self.tree.place('core', 'corrections'), HEAD + ''.join(r + '\n' for r in rows))
+
+    def problems(self) -> list[str]:
+        return [p.kind for p in gate.run('core')[0]]
+
+
+ROW = 'DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\twrong\tevidence'
+
+
+class GenerateTest(Fixture):
+    def test_a_split_line_is_overridden_whole_with_its_twin_after_its_dial(self) -> None:
+        self.log(ROW)
+        records, made = gen.generate('core')
+        self.assertEqual([r['type'] for r in records],
+                         ['Header', 'Dialogue', 'DialogueInfo', 'DialogueInfo'])
+        male, twin = records[2], records[3]
+        self.assertEqual((male['id'], male['prev_id'], twin['id'], twin['prev_id']),
+                         ('1', '0F', '1F', '1'))
+        self.assertEqual([f['value']['data'] for f in male['filters']], [1, 0])
+        self.assertEqual([f['value']['data'] for f in twin['filters']], [1, 1])
+        self.assertEqual(twin['text'], 'argoniana')
+        self.assertNotIn('_note', male)
+        self.assertEqual(records[0]['masters'], [['Morrowind.esm', 7], ['Morrowind (es).esp', 0]])
+        self.assertEqual(records[0]['num_objects'], 3)
+        self.assertEqual(made.used, {2})  # the row is the log's second line
+        self.assertEqual(self.problems(), [])
+
+    def test_the_last_core_plugin_that_defines_a_line_supplies_it(self) -> None:
+        self.spanish['Tribunal (es)'].append(info('2', '0', [race(0, 'GreaterEqual')]))
+        self.write()
+        self.log('DialogueInfo\t2\t\tfilters[0].comparison\t"GreaterEqual"\t"Equal"\tw\te')
+        records, _made = gen.generate('core')
+        self.assertEqual(records[0]['masters'], [['Morrowind.esm', 7], ['Tribunal.esm', 7],
+                                                 ['Tribunal (es).esp', 0]])
+        self.assertEqual(records[2]['prev_id'], '0')
+        self.assertEqual(records[2]['filters'][0]['comparison'], 'Equal')
+        self.assertEqual(self.problems(), [])
+
+    def test_content_lists_the_plugin_last_only_with_a_log(self) -> None:
+        self.assertEqual(self.tree.content('core')[-1], 'Tribunal (es).esp')
+        self.log(ROW)
+        self.assertEqual(self.tree.content('core'),
+                         ['Morrowind (es).esp', 'Tribunal (es).esp', 'Correcciones (es).esp'])
+
+    def test_a_malformed_log_is_a_read_problem(self) -> None:
+        self.log('DialogueInfo\t1\t\tfilters[0].value.data\ttwo\t1\tw\te')
+        self.assertEqual(self.problems(), ['read'])
+        self.log('DialogueInfo\t1\t\tfilters[0]..data\t2\t1\tw\te')
+        self.assertEqual(self.problems(), ['read'])
+        self.log('DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\tw')
+        self.assertEqual(self.problems(), ['read'])
+
+
+class GateTest(Fixture):
+    def test_each_defect_goes_red(self) -> None:
+        cases = {
+            'english': 'DialogueInfo\t0\t\tfilters[0].value.data\t3\t1\tw\te',
+            'core': 'DialogueInfo\t2\t\tfilters[0].value.data\t1\t2\tw\te',
+            'twin': 'DialogueInfo\t1F\t\tfilters[0].value.data\t2\t1\tw\te',
+            'field': 'DialogueInfo\t1\t\ttext\t"x"\t"y"\tw\te',
+            'same': 'DialogueInfo\t1\t\tfilters[0].value.data\t2\t2\tw\te',
+            'missing': 'DialogueInfo\t9\t\tfilters[0].value.data\t2\t1\tw\te',
+            'type': 'Npc\t1\t\tdata.level\t2\t1\tw\te',
+        }
+        self.english['Morrowind'][2]['filters'][0]['value']['data'] = 4
+        self.write()
+        for kind, row in cases.items():
+            with self.subTest(kind=kind):
+                self.log(row)
+                self.assertIn(kind, self.problems())
+        self.log(ROW, ROW)
+        self.assertIn('duplicate', self.problems())
+
+    def test_a_row_on_another_slot_than_the_english_is_refused(self) -> None:
+        self.english['Morrowind'][3]['filters'] = [sex(0) | {'index': 0}]
+        self.english['Morrowind'][3]['filters'][0]['value']['data'] = 2
+        self.write()
+        self.log(ROW)
+        self.assertEqual(self.problems(), ['slot'])
+
+    def test_a_field_no_row_logs_or_a_missing_twin_is_a_diff(self) -> None:
+        self.log(ROW)
+        records, made = gen.generate('core')
+        self.assertEqual(gate.check_plugin(records, made), [])
+        changed = copy.deepcopy(records)
+        records[2]['speaker_race'] = 'Nord'
+        self.assertEqual([p.detail for p in gate.check_plugin(records, made)],
+                         ['speaker_race changed, no row logs it'])
+        del changed[3]
+        self.assertEqual([p.detail for p in gate.check_plugin(changed, made)],
+                         ['a split line generated without its twin'])
+
+
+class PathTest(unittest.TestCase):
+    def test_paths_read_write_and_diff(self) -> None:
+        path = gen.parse_field('filters[0].value.data')
+        self.assertEqual(path, ('filters', 0, 'value', 'data'))
+        self.assertEqual(gen.field_text(path), 'filters[0].value.data')
+        rec = {'filters': [race(2)]}
+        self.assertEqual(gen.get_at(rec, path), 2)
+        self.assertIs(gen.get_at(rec, ('filters', 3)), gen.MISSING)
+        new = copy.deepcopy(rec)
+        gen.set_at(new, path, 1)
+        self.assertEqual(gen.differences(rec, new), [path])
+        self.assertEqual(gen.differences(rec, {'filters': []}), [('filters',)])
+
+
+if __name__ == '__main__':
+    unittest.main()

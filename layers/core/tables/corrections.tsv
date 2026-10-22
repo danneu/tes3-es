@@ -1,0 +1,23 @@
+# The base-game corrections log (DECISIONS 431). Each row is one field of a
+# vanilla record that the game's own data shows is wrong: a script comment, a
+# sibling record, a pattern every other line follows. Balance, taste and
+# design changes are out, and so is text: a wrong English line is a
+# translation matter. Core keeps the master's value (DECISIONS 348(3));
+# `just build` generates the corrections plugin from core's current records
+# and these rows (tools/build/corrections.py), and the `corrections` check
+# (tools/checks/corrections.py) proves each row.
+#
+# Columns, tab-separated:
+#   type      the record type; DialogueInfo is the only one supported yet
+#   id        the record id; for a line split by player sex, the male line,
+#             and the row covers its female twin too
+#   topic     the Spanish topic, only for an INFO id in two topics; else empty
+#   field     a path into the tes3conv JSON, such as filters[0].value.data
+#   was       the English master's value, as JSON (2, "GreaterEqual")
+#   now       the corrected value, as JSON
+#   wrong     what the master's value does wrong
+#   evidence  what in the game's own data shows the right value
+# type	id	topic	field	was	now	wrong	evidence
+DialogueInfo	20362222589916173		filters[0].value.data	2	1	The male Khajiit Attack line "I will feast well on you, Argonian." tests PCRace 2, a Breton player.	Its script comment is ";PCRace=1;[argonian]"; RaceCheck sets PCRace to 1 for an Argonian; the female Khajiit sibling 2911184013104517626 with the same text tests 1.
+DialogueInfo	47553651203113930		filters[0].value.data	0	1	The male Redguard Hello "Greetings, Argonian." (disposition 70) tests PCRace 0, a value RaceCheck never leaves, so the line never plays.	Its script comment is ";PCRace=1[Argonian]"; RaceCheck sets PCRace to 1 for an Argonian.
+DialogueInfo	1291961513532371		filters[0].comparison	"GreaterEqual"	"Equal"	The female Redguard Hello "I want nothing to do with you, Breton." (disposition 10) tests PCRace >= 2, so it greets players of other races as a Breton.	Its script comment is ";PCRace=2;[breton]"; RaceCheck sets PCRace to 2 for a Breton only.
