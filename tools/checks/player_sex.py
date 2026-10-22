@@ -883,8 +883,8 @@ def head_word(body: str) -> str:
 def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) -> list[str]:
     """The words the draft let through unchanged that a writer must look at,
     as "unchanged:<word>", each once and none a `left:` hit already names:
-    the word of each scan hit on the male text (a title whole) that the
-    draft keeps as often as the male line has it, though the hit itself no
+    the word of each scan hit on the male text (a title whole, a prophecy
+    title with its article, "el Nerevarine") that the draft keeps as often as the male line has it, though the hit itself no
     longer matches; and a lower-case word in -o/-os/-ón/-dor (-tor, -sor)
     set off by a comma after a swapped word, a race or other noun in
     apposition to the address ("Bienvenida, argoniano"), which no scan rule
@@ -895,7 +895,11 @@ def unchanged_words(male: str, proposal: str, used: list[str], left: list[str]) 
     found: list[str] = []
     for hit in hits_2p(plain):
         kind, body = hit.split(":", 1)
-        word = body if kind == "title" else head_word(body)
+        word = (body if kind == "title"
+                # A prophecy title keeps its word ("la Nerevarine"); the article
+                # is what agrees.
+                else " ".join(WORDS.findall(body)[-2:]) if kind == "prophecy"
+                else head_word(body))
         pattern = whole_word(word)
         if (len(pattern.findall(shown)) >= len(pattern.findall(plain)) > 0
                 and not {w.lower() for w in WORDS.findall(word)} <= named):

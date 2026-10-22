@@ -763,6 +763,35 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(player_sex.head_word("buen hombre"), "hombre")
         self.assertEqual(player_sex.head_word("mi señor"), "señor")
 
+    def test_the_layer_table_drafts_the_prophecy_title_and_the_third_person(self) -> None:
+        # STATUS A378: "la Nerevarine" (DECISIONS 390(1)) and the player as
+        # an outlander in the third person (393(2)).
+        from tools.layout import tree
+        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
+        for male, female in (
+                ("Si eres el Nerevarine, ¿por qué no lo demuestras?",
+                 "Si eres la Nerevarine, ¿por qué no lo demuestras?"),
+                ("¿Y tú eres el Nerevarine anunciado?", "¿Y tú eres la Nerevarine anunciada?"),
+                ("Te ha declarado el Encarnado.", "Te ha declarado la Encarnada."),
+                ("Siente curiosidad por este forastero que afirma ser el Nerevarine.",
+                 "Siente curiosidad por esta @forastera# que afirma ser la Nerevarine."),
+                ("Oigo rumores, invitado de honor. Oigo que el Forastero reclama ser "
+                 "nombrado \"Nerevarine\".",
+                 "Oigo rumores, invitada de honor. Oigo que la @Forastera# reclama ser "
+                 "nombrada \"Nerevarine\"."),
+                ("Busca cumplir las profecías y ser nombrado Nerevarine.",
+                 "Busca cumplir las profecías y ser nombrada Nerevarine.")):
+            self.assertEqual(player_sex.draft(male, swaps, linked=True)[0], female, male)
+
+    def test_a_prophecy_title_is_judged_by_its_article(self) -> None:
+        # "Nerevarine" never changes; "el" is the word that agrees (STATUS A378).
+        self.assertEqual(player_sex.unchanged_words(
+            "Eres el Nerevarine.", "Eres la Nerevarine.",
+            ["el Nerevarine>la Nerevarine"], []), [])
+        self.assertEqual(player_sex.unchanged_words(
+            "Te acepten como el Nerevarine.", "Te acepten como la Nerevarine.",
+            ["el Nerevarine>la Nerevarine"], []), [])
+
 
 if __name__ == "__main__":
     unittest.main()

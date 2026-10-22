@@ -141,6 +141,74 @@ class SoloAndTitleTest(unittest.TestCase):
                                       "cacharros."), [])
 
 
+class ProphecyAndThirdPersonTest(unittest.TestCase):
+    """The shapes the scan missed until STATUS A378: a prophecy title said of
+    the player ("la Nerevarine", DECISIONS 390(1)) and the player in the
+    third person (393(2))."""
+
+    def test_a_prophecy_title_said_of_the_player_hits(self) -> None:
+        for text, hit in (
+                ("Vaya. Eres el Nerevarine, ¿eh?", "prophecy:Eres el Nerevarine"),
+                ("Puede que seas el Nerevarine, pero...", "prophecy:seas el Nerevarine"),
+                ("¿Eres REALMENTE el Nerevarine profetizado?",
+                 "prophecy:Eres REALMENTE el Nerevarine"),
+                ("He oído que afirmas ser el Encarnado.", "prophecy:afirmas ser el Encarnado"),
+                ("¿Eres tú quien afirma ser el Nerevarine?",
+                 "prophecy:tú quien afirma ser el Nerevarine"),
+                ("Debes de ser el Nerevarine de verdad.", "prophecy:Debes de ser el Nerevarine"),
+                ("no hay ninguna posibilidad de que te consideren el Nerevarine",
+                 "prophecy:te consideren el Nerevarine"),
+                ("no hay forma de que esas tribus te acepten como el Nerevarine",
+                 "prophecy:te acepten como el Nerevarine"),
+                ("¿Eso te hará el Nerevarine?", "prophecy:te hará el Nerevarine"),
+                ("Llámate el Nerevarine si quieres.", "prophecy:Llámate el Nerevarine"),
+                ("Eres, en efecto, el Encarnado y Nerevarine de la profecía.",
+                 "prophecy:Eres, en efecto, el Encarnado"),
+                ("proclamar que %PCName es el Encarnado y el Nerevarine",
+                 "prophecy:%PCName es el Encarnado")):
+            self.assertIn(hit, scan.hits_2p(text), text)
+
+    def test_a_copula_hit_on_a_title_in_o_is_not_doubled(self) -> None:
+        self.assertEqual(scan.hits_2p("Ahora eres el Encarnado."), ["cop2:eres el Encarnado"])
+
+    def test_someone_elses_or_a_generic_title_does_not_hit(self) -> None:
+        for text in ("Elvil Vidron, en Suran, afirma ser el Nerevarine.",
+                     "El caso más reciente de una persona que afirma ser el Nerevarine.",
+                     "¿Cómo va a ser el Nerevarine si está muerta?",
+                     "Para ser el Nerevarine hay que pasar las pruebas.",
+                     "Los ashlanders dicen que el Nerevarine será inmune.",
+                     "La doctrina del Templo sobre el Nerevarine es clara.",
+                     "Si el verdadero Nerevarine viene, lo sabremos."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
+    def test_the_player_as_an_outlander_in_the_third_person_hits(self) -> None:
+        for text, hit in (
+                ("Siente curiosidad por este forastero que afirma ser el Nerevarine.",
+                 "third:este forastero"),
+                ("He oído hablar de un forastero que busca cumplir las profecías.",
+                 "third:un forastero que busca"),
+                ("Oigo que el Forastero se gana el honor de la tribu.", "third:el Forastero"),
+                ("Resulta que el Nerevarine es un forastero.",
+                 "third:el Nerevarine es un forastero"),
+                ("¿Eres tú ese forastero?", "cop2:Eres tú ese forastero"),
+                ("Quizás tú seas ese forastero.", "cop2:seas ese forastero")):
+            self.assertIn(hit, scan.hits_2p(text), text)
+
+    def test_a_generic_or_other_outlander_does_not_hit(self) -> None:
+        for text in ("Ningún forastero puede unirse al culto Nerevarine.",
+                     "Con servicio leal, un forastero puede ascender.",
+                     "Un forastero denunció que una mujer lo había amenazado.",
+                     "Va contra nuestras costumbres que un forastero hable con un ashkhan.",
+                     "Los forasteros no son bienvenidos.",
+                     "Recuerda: el forastero es siempre sospechoso."):
+            self.assertEqual(scan.hits_2p(text), [], text)
+
+    def test_the_players_own_claim_in_a_choice_hits(self) -> None:
+        self.assertEqual(scan.hits_1p("Soy el Nerevarine y voy a enfrentarme a Dagoth Ur."),
+                         ["pc1:Soy el Nerevarine"])
+        self.assertEqual(scan.hits_1p("Busco al Nerevarine."), [])
+
+
 class FixedPlayerSexTest(unittest.TestCase):
     NPCS = {"alven salas", "habasi"}
     FEMALE = {"habasi"}

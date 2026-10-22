@@ -33,9 +33,17 @@ layer layout; the hit rules are the same:
   title   a title the game gives the player, wherever the line names it
           ("campeón de los cacharros", PLAYER_TITLES): it is said of the
           player in the third person as often as to her;
-  pc1     the player's first person in a Choice label ("Sí, soy digno").
+  prophecy a prophecy title said of the player, which keeps its word and
+          changes its article ("eres el Nerevarine", "afirmas ser el
+          Encarnado", "te consideren el Nerevarine"; PROPHECY_RE);
+  third   the player in the third person as an outlander ("este forastero
+          que afirma ser el Nerevarine", "el Forastero"; THIRD_RE);
+  pc1     the player's first person in a Choice label ("Sí, soy digno",
+          "Soy el Nerevarine").
 The solo and title rules are this scan's, not T58's: the ps-p3 writers
-found their lines unflagged (STATUS A348).
+found their lines unflagged (STATUS A348); so are the prophecy and third
+rules, and a copula's demonstrative ("¿Eres tú ese forastero?"; STATUS
+A378).
 Two refinements over T58 drop hits that do not gender the player:
   - a bare predicate that is a whole faction rank name ("cuando seas
     consejero", "para ser hermano de la Casa"): the rank record serves
@@ -186,9 +194,44 @@ FIXED_NOUNS: frozenset[str] = frozenset({
     'insulto', 'desastre', 'gusanillo',
 })
 NEXT_WORD = re.compile(rf"\s+({W}+)")
+# The article of a copula's noun; a demonstrative and a "tú" before it
+# count too: "¿Eres tú ese forastero?" (STATUS A378).
 COP2_RE = re.compile(
-    rf"(?<!{W})(?P<verb>{COP2})\s+{DEGREE}(?P<art>un\s+|el\s+|uno\s+de\s+los\s+)?"
+    rf"(?<!{W})(?P<verb>{COP2})\s+{DEGREE}"
+    rf"(?P<art>(?:tú\s+)?(?:un|el|ese|este|aquel)\s+|uno\s+de\s+los\s+)?"
     rf"(?P<w>{W}+?(?:o|os))(?!{W})", re.IGNORECASE)
+# A prophecy title the player bears or claims: "la Nerevarine" (DECISIONS
+# 390(1)) and "la Encarnada" (388(4)) for her. "Nerevarine" does not end in
+# -o, so COP2_RE misses it, and so does a verb outside COP2 that names her
+# by the title: "afirmas ser", "¿Eres tú quien afirma ser", "te consideren",
+# "te acepten como", "te ha declarado", "convertirte en", "Llámate" and
+# "%PCName es". A short aside may sit between the verb and the title
+# ("Eres, en efecto, el Encarnado"). A third person's claim ("Elvil Vidron
+# afirma ser el Nerevarine") and a generic "para ser" do not hit.
+PROPHECY_TITLES = r"Nerevarine|Encarnado"
+TITLE_VERBS = (r"(?:afirmas|dices|aseguras|pretendes|reclamas|crees|optas\s+por|debes\s+de|"
+               r"debas|tú\s+quien\s+afirma)\s+ser|"
+               r"te\s+(?:hace|hará|haría|consideren|considere|considerarán|considerarían|"
+               r"acept(?:en|e|arán|arían)\s+como|ha\s+declarado|declaró|declarará|"
+               r"ha\s+reconocido\s+como|reconoció\s+como|reconoce\s+como)|"
+               r"considerarte|aceptarte\s+como|convertirte\s+en|llámate|%PCName\s+(?:es|era|será|sea)")
+PROPHECY_RE = re.compile(
+    rf"(?<!{W})(?P<verb>{COP2}|{TITLE_VERBS})(?:\s*,[^,.;:!?]{{1,20}},)?\s+{DEGREE}"
+    rf"(?:tú\s+)?(?:el|un)\s+(?P<w>{PROPHECY_TITLES})(?!{W})", re.IGNORECASE)
+# COP2 verbs that take a generic subject or an aside, not the player.
+NOT_PROPHECY_VERBS: tuple[str, ...] = ('para', 'antes de', 'sé')
+# The player in the third person, as the speaker calls her an outlander
+# (DECISIONS 393(2)): "este forastero que afirma ser el Nerevarine", "un
+# forastero que busca cumplir las profecías", "el Nerevarine es un
+# forastero", and the Ashlanders' name for her, "el Forastero", capitalized
+# (CAPITAL_OUTLANDER_RE). A generic outlander ("Ningún forastero puede",
+# "un forastero puede") does not hit.
+THIRD_RE = re.compile(
+    rf"(?<!{W})(?P<w>(?:este|ese|aquel)\s+forastero|"
+    rf"(?:un|el)\s+forastero\s+(?:que|quien)\s+(?:afirma|busca|viene|reclama|dice|pretende|asegura)|"
+    rf"(?:el|un)\s+(?:{PROPHECY_TITLES})\s+(?:es|era|fue)\s+un\s+forastero)(?!{W})",
+    re.IGNORECASE)
+CAPITAL_OUTLANDER_RE = re.compile(rf"(?<!{W})(?P<w>(?:[Ee]l|del|al)\s+Forastero)(?!{W})")
 RESULT_RE = re.compile(
     rf"(?<!{W})(?P<verb>{RESULT})\s+{DEGREE}(?P<art>un\s+|el\s+)?"
     rf"(?P<w>{W}+?[dts]or(?:es)?)(?!{W})", re.IGNORECASE)
@@ -273,6 +316,9 @@ PC1 = (r"soy|estoy|estaba|estuve|fui|he\s+sido|he\s+estado|seré|estaré|sería|
 PC1_RE = re.compile(
     rf"(?<!{W})(?P<verb>{PC1})\s+{DEGREE}(?P<art>un\s+|el\s+|uno\s+de\s+los\s+)?"
     rf"(?P<w>{W}+?(?:o|os))(?!{W})", re.IGNORECASE)
+# The player's own claim to a prophecy title: "Soy el Nerevarine".
+PC1_PROPHECY_RE = re.compile(
+    rf"(?<!{W})(?P<verb>{PC1})\s+{DEGREE}(?:el|un)\s+(?P<w>Nerevarine)(?!{W})", re.IGNORECASE)
 GERUND = re.compile(r"(?:ando|iendo|endo|yendo)$", re.IGNORECASE)
 CHOICE_RE = re.compile(r'"([^"]*)"')
 SPACES = re.compile(r"\s+")
@@ -308,10 +354,15 @@ def predicate(m: re.Match[str], text: str, ranks: frozenset[str], after_cop: boo
     return not is_rank(text, m.start('w'), ranks)
 
 
+def overlaps(span: tuple[int, int], spans: list[tuple[int, int]]) -> bool:
+    return any(span[0] < end and start < span[1] for start, end in spans)
+
+
 def hits_2p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
     """The hits of a line said to the player; `ranks` are the lowercased
     faction rank names."""
     out: list[str] = []
+    spans: list[tuple[int, int]] = []
     for m in COP2_RE.finditer(text):
         verb = SPACES.sub(' ', m.group('verb').lower())
         word = m.group('w').lower()
@@ -324,7 +375,21 @@ def hits_2p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
             continue  # "para ser honesto": the speaker's aside
         if predicate(m, text, ranks, True):
             out.append('cop2:' + SPACES.sub(' ', m.group(0)))
+            spans.append(m.span())
     low = text.lower()
+    # A substring test first, as below; a span a copula hit took ("eres el
+    # Encarnado", "eres tú ese forastero") is not counted twice.
+    if 'nerevarine' in low or 'encarnado' in low:
+        for m in PROPHECY_RE.finditer(text):
+            verb = SPACES.sub(' ', m.group('verb').lower())
+            if not verb.startswith(NOT_PROPHECY_VERBS) and not overlaps(m.span(), spans):
+                out.append('prophecy:' + SPACES.sub(' ', m.group(0)))
+                spans.append(m.span())
+    if 'forastero' in low:
+        for m in [*THIRD_RE.finditer(text), *CAPITAL_OUTLANDER_RE.finditer(text)]:
+            if not overlaps(m.span(), spans):
+                out.append('third:' + SPACES.sub(' ', m.group(0)))
+                spans.append(m.span())
     # A substring test first, as below: few lines hold either.
     if 'result' in low or 'se te ' in low:
         for m in RESULT_RE.finditer(text):
@@ -356,6 +421,9 @@ def hits_1p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
     out: list[str] = []
     for m in PC1_RE.finditer(text):
         if predicate(m, text, ranks, True):
+            out.append('pc1:' + SPACES.sub(' ', m.group(0)))
+    if 'nerevarine' in text.lower():
+        for m in PC1_PROPHECY_RE.finditer(text):
             out.append('pc1:' + SPACES.sub(' ', m.group(0)))
     return out
 
