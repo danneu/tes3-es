@@ -4393,3 +4393,45 @@ Consequences: the editor's three rulings of STATUS A381 went in through
 so nothing was timed.
 
 The sweep itself is the saved workflow `.claude/workflows/sweep-player-sex.js` (added by the editor in the same commit as this entry). It asks the scan for `--unreviewed-out`, gives each slice of at most 450 lines one reader and one refuter, and imports the confirmed lines as twin rows and the rest of each slice as none rows; a slice with no result is left out of the import and stays unreviewed. It commits nothing. It is the shape of the audit that seeded the table (TOOLING 424) without its filter, since a sweep reads only lines nobody has judged.
+
+## 426. One-off verdicts, a zero gate on unreviewed lines, and article agreement in twins (2026-10-22)
+
+Context: after run ps-p9, four spoken lines stayed unreviewed. In A382
+the editor had typed their none rows by hand and guessed the topic of
+ids that Bethesda reused in two topics. A384's apply agent built a slice
+by hand to give the undone pairs their none rows. The unreviewed count
+was ratcheted, so the limit rose to 4 and the error stayed hidden. And
+seven female twins read "a un asesina tan vil" until the verifiers
+caught it; no check did.
+
+Decision:
+
+1. `python3 -m tools.checks.player_sex_review none` writes a none row
+   for each line it names. It takes plugin, id, topic, type and hash
+   from the line as it stands (`tools/checks/player_sex_review.py#locate`,
+   `#none_items`). It refuses an id that names no line, an id the plugin
+   uses in two topics unless the topic is given, and a split line. A
+   twin id that names no line names its restored male line, so a run's
+   unsplit list serves after `player_sex unsplit`.
+2. A line's old row is replaced by topic whenever the plugin uses the id
+   in two topics (`#merge`, `#reused_ids`). Before, the one row of such
+   an id was taken for a renamed topic and replaced.
+3. `import` and `none` end by printing the lines the scan still finds
+   unreviewed, and any stale row (`#report_unreviewed`).
+4. An unreviewed line fails the check set
+   (`tools/checks/runner.py#metrics`), and its ratchet row is gone. The
+   scan names the lines and the commands that judge them
+   (`tools/checks/player_sex_scan.py#unreviewed_lines`). It still exits
+   0 for them, since a sweep runs it to list them.
+5. The `player-sex` gate's rule `article` compares a twin with its male
+   line word by word. It fails a masculine determiner that stays,
+   unchanged and directly before a word that differs from the male word
+   only by a feminine ending, except before a stressed-a noun
+   (`tools/checks/player_sex.py#article_agreement`, `#twin_articles`).
+   Batch-apply's dry-run fails a twin item by the same rule, against the
+   male line in src or in the batch (`tools/edit/batch.py#twin_article_fails`).
+
+Rejected: keeping a ratchet on the unreviewed count, which allows a
+rise. Making the scan exit 1, which would break the sweep and drop the
+scan's metrics. Giving `unsplit` its own flags to write rows, which
+would make two writers of none rows.
