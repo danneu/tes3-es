@@ -21,6 +21,11 @@ How the engine merges it (references/openmw f4bec414):
 - A line split by player sex (DECISIONS 388) is two records, the male line
   and its twin `<id>F` right after it. A row names the male line and covers
   both; the twin follows its male line in the file.
+- The engine reads a filter's slot from its SCVR rule's first byte and tests
+  every filter of a line, whatever their order
+  (components/esm3/dialoguecondition.cpp#DialogueCondition::load,
+  apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStructs). So a row
+  whose was is null may add a filter at the end of the list (`EMPTY`).
 
 The header masters are the English masters of the core plugins the records
 come from, then those plugins, so the engine refuses to load the plugin
@@ -112,6 +117,62 @@ class Missing:
 
 MISSING = Missing()
 
+# The slots a line's filters may use (SCVR index '0' to '5').
+SLOTS = 6
+FILTER_KEYS: frozenset[str] = frozenset({'index', 'filter_type', 'function', 'comparison', 'id',
+                                         'value'})
+
+
+def is_empty_slot(row: 'Row') -> bool:
+    """Whether the row fills an empty filter slot: was is null (EMPTY)."""
+    return row.was is None
+
+
+def filter_key(item: Any) -> tuple[str, str, str]:
+    """What a filter tests: its type, function and variable."""
+    if not isinstance(item, dict):
+        return ('', '', '')
+    return (str(item.get('filter_type') or ''), str(item.get('function') or ''),
+            str(item.get('id') or '').lower())
+
+
+def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
+    """Why `row` may not fill an empty filter slot of `records` (the line
+    and its twin as core holds them), or "".
+
+    EMPTY: the field is `filters[N]` where N is the number of filters the
+    line has, so the filter is added at the end; now is a whole filter whose
+    index is a slot (0 to SLOTS - 1) no filter of the line or its twin uses.
+    That the new filter tests what another filter of the corrected line
+    tests is checked once every row applies (`ladder_problem`)."""
+    if len(row.path) != 2 or row.path[0] != 'filters' or not isinstance(row.path[1], int):
+        return 'a null was fills an empty filter slot; name it as filters[N]'
+    now = row.now
+    if not isinstance(now, dict) or set(now) != FILTER_KEYS:
+        return f'now must be a whole filter ({", ".join(sorted(FILTER_KEYS))})'
+    slot = now.get('index')
+    if not isinstance(slot, int) or isinstance(slot, bool) or not 0 <= slot < SLOTS:
+        return f'the new filter\'s index {slot!r} is not a slot from 0 to {SLOTS - 1}'
+    for rec in records:
+        filters = rec.get('filters') or []
+        if row.path[1] != len(filters):
+            return (f'{rec.get("id")} has {len(filters)} filters; an empty-slot row adds '
+                    f'filters[{len(filters)}]')
+        if any(f.get('index') == slot for f in filters):
+            return f'{rec.get("id")} already uses slot {slot}'
+    return ''
+
+
+def ladder_problem(row: 'Row', record: Record) -> str:
+    """Why the filter `row` added to the corrected `record` tests nothing the
+    line already tests, or "": a cap bounds a variable the line tests."""
+    added = filter_key(row.now)
+    others = [f for n, f in enumerate(record.get('filters') or []) if n != row.path[1]]
+    if any(filter_key(f) == added for f in others):
+        return ''
+    return (f'the new filter tests {"/".join(k for k in added if k)}, which no other filter '
+            'of the corrected line tests')
+
 
 def get_at(value: Any, path: tuple[Step, ...]) -> Any:
     """The value at `path`, or MISSING."""
@@ -126,10 +187,14 @@ def get_at(value: Any, path: tuple[Step, ...]) -> Any:
 
 
 def set_at(value: Any, path: tuple[Step, ...], new: Any) -> None:
-    """Replace the existing value at `path` (the caller checked it exists)."""
+    """Replace the existing value at `path`, or append it when `path` names
+    the next index of a list (the caller checked one of them holds)."""
     for step in path[:-1]:
         value = value[step]
-    value[path[-1]] = copy.deepcopy(new)
+    if isinstance(value, list) and path[-1] == len(value):
+        value.append(copy.deepcopy(new))
+    else:
+        value[path[-1]] = copy.deepcopy(new)
 
 
 def differences(a: Any, b: Any, prefix: tuple[Step, ...] = ()) -> list[tuple[Step, ...]]:
@@ -139,8 +204,10 @@ def differences(a: Any, b: Any, prefix: tuple[Step, ...] = ()) -> list[tuple[Ste
         for key in list(a) + [k for k in b if k not in a]:
             out += differences(a.get(key, MISSING), b.get(key, MISSING), prefix + (key,))
         return out
-    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
-        return [p for i, (x, y) in enumerate(zip(a, b)) for p in differences(x, y, prefix + (i,))]
+    if isinstance(a, list) and isinstance(b, list):
+        common = min(len(a), len(b))
+        return ([p for i, (x, y) in enumerate(zip(a, b)) for p in differences(x, y, prefix + (i,))]
+                + [prefix + (i,) for i in range(common, max(len(a), len(b)))])
     return [] if a == b else [prefix]
 
 
@@ -327,7 +394,16 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
         if twin is not None:
             targets.append((hit.pos + 1, twin))
         broken = False
-        for _pos, target in targets:
+        if is_empty_slot(row):
+            # The line as the rows before this one left it.
+            current = [by_record[(hit.plugin, id(hit.records), pos)].record
+                       if (hit.plugin, id(hit.records), pos) in by_record else target
+                       for pos, target in targets]
+            why = empty_slot_problem(row, current)
+            if why:
+                problem('empty', why)
+                continue
+        for _pos, target in ([] if is_empty_slot(row) else targets):
             now = get_at(target, row.path)
             if now is MISSING:
                 problem('field', f'{target.get("id")} has no {row.field}')
@@ -349,6 +425,12 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
             set_at(override.record, row.path, row.now)
             override.rows.append(row)
         out.used.add(row.line)
+    for override in out.overrides:
+        for row in override.rows:
+            why = ladder_problem(row, override.record) if is_empty_slot(row) else ''
+            if why and row.line in out.used:  # once for a line and its twin
+                out.problems.append(Problem('empty', row.where(), why))
+                out.used.discard(row.line)
     return out
 
 

@@ -21,4 +21,6 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
   `just build` generates the corrections plugin from it and core's records
   (`tools/build/corrections.py`); the `corrections` check
   (`tools/checks/corrections.py`) proves each row against the English
-  masters and core.
+  masters and core. A row whose was is null adds a filter in an empty slot,
+  such as a cap on a ladder's mild rung
+  (`tools/build/corrections.py#empty_slot_problem`).

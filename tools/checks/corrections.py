@@ -10,8 +10,13 @@ check reports, one line each:
              text or the record's identity, was equal to now, no live core
              line, a row naming a female twin, or a core value (male line or
              twin) other than was, which DECISIONS 348(3) keeps;
+  empty      a row whose was is null and that does not fill an empty filter
+             slot as tools/build/corrections.py#empty_slot_problem and
+             #ladder_problem define it;
   english    the English master's value is not was, or the record is not in
              the masters (the last master that defines the record decides);
+             for an empty-slot row, the master has a filter at that place or
+             in that slot;
   slot       a row inside `filters[N]` whose slot tests another variable or
              function in core than in the English, so the row would change
              a different filter;
@@ -79,13 +84,19 @@ def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]
                                'the id sits in ' + ', '.join(str(r['_topic']) for r in recs)))
             continue
         value = gen.get_at(recs[0], row.path)
-        if value != row.was:
+        if gen.is_empty_slot(row):
+            slot = row.now.get('index') if isinstance(row.now, dict) else None
+            if value is not gen.MISSING or any(f.get('index') == slot
+                                               for f in recs[0].get('filters') or []):
+                out.append(Problem('english', row.where(),
+                                   f'the master has a filter at {row.field} or in slot {slot}'))
+        elif value != row.was:
             out.append(Problem('english', row.where(),
                                f'the master holds {json.dumps(value) if value is not gen.MISSING else "nothing"}, '
                                f'not the was {json.dumps(row.was)}'))
         core = cores.get(row.line)
         if row.path[0] == 'filters' and len(row.path) > 1 and isinstance(row.path[1], int) \
-                and core is not None:
+                and core is not None and not gen.is_empty_slot(row):
             slot = row.path[1]
             if slot_key(core, slot) != slot_key(recs[0], slot):
                 out.append(Problem('slot', row.where(),

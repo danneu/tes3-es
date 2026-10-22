@@ -175,6 +175,66 @@ class GateTest(Fixture):
                          ['a split line generated without its twin'])
 
 
+def cap(slot: int, value: int = 5, variable: str = 'PCRace') -> str:
+    """A filter that bounds a variable from above, as a log cell."""
+    return json.dumps(race(value, 'Less') | {'index': slot, 'id': variable})
+
+
+class EmptySlotTest(Fixture):
+    """A row whose was is null adds a filter in an empty slot (A395)."""
+
+    def test_a_cap_is_added_to_both_halves_of_a_split_line(self) -> None:
+        self.log(f'DialogueInfo\t1\t\tfilters[2]\tnull\t{cap(2)}\tw\te')
+        records, made = gen.generate('core')
+        male, twin = records[2], records[3]
+        for rec, sex_value in ((male, 0), (twin, 1)):
+            self.assertEqual([(f['index'], f['id'] or f['function'], f['value']['data'])
+                              for f in rec['filters']],
+                             [(0, 'PCRace', 2), (1, 'PcSex', sex_value), (2, 'PCRace', 5)])
+        self.assertEqual(made.used, {2})
+        self.assertEqual(self.problems(), [])
+
+    def test_a_cap_on_a_line_that_is_not_split(self) -> None:
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        records, _made = gen.generate('core')
+        self.assertEqual([r['id'] for r in records[2:]], ['0'])
+        self.assertEqual(len(records[2]['filters']), 2)
+        self.assertEqual(self.problems(), [])
+
+    def test_a_cap_may_test_the_variable_another_row_sets(self) -> None:
+        self.log('DialogueInfo\t0\t\tfilters[0].id\t"PCRace"\t"Random100"\tw\te',
+                 f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1, 40, "Random100")}\tw\te')
+        self.assertEqual(self.problems(), [])
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1, 40, "Random100")}\tw\te')
+        self.assertEqual(self.problems(), ['empty'])
+
+    def test_only_an_empty_slot_at_the_end_of_the_list(self) -> None:
+        cases = {
+            'not the end of the list': f'DialogueInfo\t1\t\tfilters[1]\tnull\t{cap(2)}\tw\te',
+            'past the end of the list': f'DialogueInfo\t1\t\tfilters[3]\tnull\t{cap(2)}\tw\te',
+            'a used slot': f'DialogueInfo\t1\t\tfilters[2]\tnull\t{cap(1)}\tw\te',
+            'no slot': f'DialogueInfo\t1\t\tfilters[2]\tnull\t{cap(6)}\tw\te',
+            'not a filter path': 'DialogueInfo\t1\t\tspeaker_class\tnull\t"Guard"\tw\te',
+            'not a whole filter': 'DialogueInfo\t1\t\tfilters[2]\tnull\t{"index": 2}\tw\te',
+            'another variable': f'DialogueInfo\t1\t\tfilters[2]\tnull\t{cap(2, 5, "Random100")}'
+                                '\tw\te',
+        }
+        for name, row in cases.items():
+            with self.subTest(name):
+                self.log(row)
+                self.assertEqual(self.problems(), ['empty'])
+                self.assertFalse(gen.generate('core')[1].used)
+
+    def test_the_english_must_have_the_slot_empty(self) -> None:
+        self.english['Morrowind'][3]['filters'].append(race(9) | {'index': 2})
+        self.write()
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        self.assertEqual(self.problems(), [])
+        self.english['Morrowind'][2]['filters'].append(race(9) | {'index': 1})
+        self.write()
+        self.assertEqual(self.problems(), ['english'])
+
+
 class PathTest(unittest.TestCase):
     def test_paths_read_write_and_diff(self) -> None:
         path = gen.parse_field('filters[0].value.data')
@@ -186,7 +246,11 @@ class PathTest(unittest.TestCase):
         new = copy.deepcopy(rec)
         gen.set_at(new, path, 1)
         self.assertEqual(gen.differences(rec, new), [path])
-        self.assertEqual(gen.differences(rec, {'filters': []}), [('filters',)])
+        self.assertEqual(gen.differences(rec, {'filters': []}), [('filters', 0)])
+        longer = copy.deepcopy(rec)
+        gen.set_at(longer, ('filters', 1), race(5))
+        self.assertEqual(len(longer['filters']), 2)
+        self.assertEqual(gen.differences(rec, longer), [('filters', 1)])
 
 
 if __name__ == '__main__':
