@@ -287,7 +287,7 @@ unit is where the old wording survives.
 
 ### Player and speaker gender
 
-- **The player** (DEC-0143(3), DEC-0243, DEC-0265(1)): a book that addresses or
+- **The player** (DEC-0143(3), DEC-0388, DEC-0265(1)): a book that addresses or
   describes the player prefers wording that leaves the player's gender
   unmarked ("Dices que sabes cazar", "¿Serás tú quien lo consiga?"). Only
   where no unmarked wording reads naturally does the masculine generic of

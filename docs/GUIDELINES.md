@@ -97,11 +97,11 @@ respect the batch's scope.
   señoría", "sera") does not switch the grammar to usted: "mi señoría,
   ¿quieres...?" is the pattern.
 - A word that addresses or describes the player is masculine, the Spanish
-  generic default (DEC-0243(1)). A line rewritten for another reason
+  generic default, where the line cannot be split (DEC-0388(7)). A line rewritten for another reason
   may take a wording with no gender ("criatura" for "my child", the item
   as subject instead of an adjective; DEC-0077(7), DEC-0265), but there is
-  no neutral-rewording pass. Splitting lines by player sex is deferred
-  (DEC-0243(2)); the design waits on the owner in STATUS.md "Open owner calls".
+  no neutral-rewording pass. Lines that gender the player are split by
+  player sex (DEC-0388).
 - Forms of address inside books follow the characters, not the player
   rule. Between characters: tú between equals, kin, friends and from a
   superior downward; usted upward where the English is deferential (a
@@ -176,7 +176,7 @@ respect the batch's scope.
   Dren" in what people say about him (the pass-6 rank sweep, `docs/briefs/rank-words.md`).
   Lord and Lady before a name stay titles, with no article, whether or not
   the English has "the": "Lord Vivec", "Lord Symmachus", "Lady Almalexia",
-  "Lady Barenziah" (DEC-0314(4), DEC-0317). The devotional "our Lady
+  "Lady Barenziah" (DEC-0317). The devotional "our Lady
   Almalexia" is "nuestra señora Almalexia", and a bare "the Lord and Lady"
   with no name is "el señor y la señora". A hyphenated byname capitalizes
   each content word and takes no article: "Fanar Barba-Partida", "Dumac

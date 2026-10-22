@@ -2072,7 +2072,7 @@ Status: applied.
 
 Context: DEC-0203 requires every DELETED interior to delete each
 vanilla reference of its cell, one by one. Nothing checked it. The drift
-review of DEC-0347(9) found 43 stubs short by 5674 references and
+review of DEC-0351 found 43 stubs short by 5674 references and
 four references that only a stub in an expansion plugin can delete. The
 verifier matched on refr_index alone. Indices from different masters
 collide, so it undercounted.
@@ -2105,7 +2105,7 @@ Context: TOOL-0212 gated only "reverts": a field of a record that two
 or more masters define, where ours equals an earlier master. The check
 skipped Cell, PathGrid, Landscape and Dialogue. So the upstream import's
 changes to records one master alone defines, to cells and path grids,
-and to dialogue survived until the drift review of DEC-0347(9).
+and to dialogue survived until the drift review of DEC-0351.
 DEC-0348(3) now requires every non-text value to equal the masters,
 outside three exceptions.
 
@@ -2191,7 +2191,7 @@ outer index.
 
 ## TOOL-0358. `original/`, `just unpack` and `just check` are retired (2026-10-19)
 
-Context: DEC-0348(5) retires `original/` and `just unpack`; `src/` is
+Context: `original/` and `just unpack` are retired; `src/` is
 the only source. `original/` held the three upstream plugins (`Espanol -
 Morrowind.esp`, `Espanol - Tribunal.esp`, `Espanol - Bloodmoon.esp`).
 Two justfile recipes read them. `just unpack` rebuilt `src/` from them and
@@ -2219,13 +2219,12 @@ against upstream.
 Consequences: `src/` cannot be regenerated from anything; git history is
 the only way back to the upstream plugins (`git show
 fc08b69d:"original/Espanol - Morrowind.esp"`). tes3cmd is an optional
-tool for ad hoc inspection only. DEC-0348's status line can mark
-(5) done.
+tool for ad hoc inspection only.
 
 ## TOOL-0362. `just ctx` glosses FactionRankDifference in the engine's order (2026-10-20)
 
 Context: `scripts/ctx.py#GLOSS` printed FactionRankDifference as
-"speaker rank minus player rank". In the voice review (DEC-0348(7), 359) the
+"speaker rank minus player rank". In the voice review (DEC-0359) the
 verifier checked Hello 3375291193212815445 ("Your bidding, sir?",
 FactionRankDifference > 1) against OpenMW. There
 (references/openmw f4bec414,
@@ -2757,7 +2756,7 @@ set in `tools/checks/runner.py#commands_for` and fails on:
 (1) marks: a "¿" or "¡" not closed in the same sentence (DEC-0049, DEC-0074,
 DEC-0194); (2) spaces: a double space the field's English lacks; (3) invisible:
 soft hyphens, no-break and zero-width spaces; (4) quotes: curly or angle
-quotes (DEC-0144, DEC-0313); (5) dashes: "--", except runs of three or more
+quotes (DEC-0144, DEC-0313(4)); (5) dashes: "--", except runs of three or more
 hyphens (DEC-0375); (6) magicka: "Magicka" capitalized mid-sentence
 (DEC-0164); (7) honorific: "muthsera", and "serjo" or "kena" with no
 name after, capitalized mid-sentence (DEC-0299, DEC-0303).
@@ -2815,7 +2814,7 @@ rule. (3) Gating line breaks; 25 books and GameSettings rewrap on purpose.
 
 Consequences: `LORD_BYNAMES` copies two proper-noun rows by hand and must
 follow that table. The ten "%faction" Service Refusal lines are keep rows
-(DEC-0347(3)).
+(DEC-0347(2)).
 
 ## TOOL-0381. The l10n files are checked at commit (2026-10-20, amends TOOL-0146 and TOOL-0376)
 
@@ -3952,7 +3951,7 @@ accepted Greeting twin carries the explicit link "@forastera#"; a Voice
 twin may carry no marker (TOOL-0238), so it says "forastera". The
 `twins` gate (`tools/checks/twin_drift.py#collect`) compared the raw
 Spanish, so no Voice wording could match, and the line was held. (2)
-DEC-0418 makes "snowman" "muñeco de nieve", and "muñeca de nieve"
+The term snowman.slur makes "snowman" "muñeco de nieve", and "muñeca de nieve"
 for her. The scan had no shape for an address noun that no word agrees
 with, so the six "snowman" lines had to be found by hand (RUN-A370, RUN-A371).
 

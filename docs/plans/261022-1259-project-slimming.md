@@ -68,10 +68,10 @@ history in tokens.
   > DEC-N spell these `## 417.`, `DECISIONS 417` and `A385`.
   <!-- /history-note -->
 
-- D3. One searchable token per entry and run: `DEC-0418`, `TOOL-0325`,
+- D3. One searchable token per entry and run: `DEC-0388`, `TOOL-0325`,
   `RUN-A392`; a sub-item is `DEC-0399(3)`. Four digits, zero padded. The
   shared number sequence and every existing number are kept, gaps
-  allowed. Headings read `## DEC-0418. Title (date)`.
+  allowed. Headings read `## DEC-0388. Title (date)`.
 - D4. A reason lives once, at the widest scope it is true for, and tools
   bring it to each record:
   - a rule over many records: a DECISIONS entry (an ADR);

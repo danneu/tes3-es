@@ -13,7 +13,7 @@ names the pain point it removes.
       run).
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
-      test (DEC-0067, DEC-0076), the prefix-id rule (DEC-0075) and
+      test (DEC-0067(1), DEC-0076), the prefix-id rule (DEC-0075) and
       dead-topic links into hard failures with a reason. Needed before TR,
       whose topics overlap Morrowind's ids; it can wait until TR's topic
       list is in hand. Status: partly. For a spoken line, `batch-apply`

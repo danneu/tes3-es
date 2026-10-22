@@ -93,7 +93,7 @@ earlier owner call go to the owner.
   such as "forastera" is a link that opens its topic.
 - **Licence and redistribution note** (no entry yet; owner). Write a
   licence and redistribution note before any public release, covering the
-  upstream Spanish plugins that `layers/core/plugins/` derives from (DEC-0348(5)), the upstream art
+  upstream Spanish plugins that `layers/core/plugins/` derives from (DEC-0348(2)), the upstream art
   in `layers/core/assets/Bookart` and `layers/core/assets/Textures`, the
   ElevenLabs clips in `layers/core/assets/Sound/Vo` (some with voices cloned
   from the English lines), and the Bethesda record data the plugins carry.
@@ -114,7 +114,7 @@ earlier owner call go to the owner.
   as files with no Spanish audio. Two lines that matched their shared clip
   lost it too: 138079613065014340 (a/m/Hlo_AM022) and 286181469480679397
   (n/m/Hlo_NM022). RUN-A371 deleted a/m/Atk_AM003 (24269295112880914218,
-  "¡Estás acabado, muñeco de nieve!"; DEC-0418). The voiced female twins sit next to their male lines
+  "¡Estás acabado, muñeco de nieve!"). The voiced female twins sit next to their male lines
   there; the twins of n/f/bIdl_NF007 say "tonta" and "boba", so voice-ui
   refuses one clip for them until their texts agree.
 - **Hit "Fetcher!" clips to hear** (DEC-0388; owner, from RUN-A375).
@@ -183,7 +183,7 @@ earlier owner call go to the owner.
   same plan).
 - **Replace the upstream art** in `layers/core/assets/` (`Bookart/` maps,
   `Textures/` menu and journal buttons) with the project's own. Long-term,
-  tied to no version (DEC-0348(6), DEC-0371).
+  tied to no version (DEC-0371).
 
 ## Conventions worth remembering
 
@@ -191,7 +191,7 @@ earlier owner call go to the owner.
   every hit (DEC-0055, the honey lesson). Replacing "el X" inside "del
   X" needs a word-boundary aware pattern (the "dla señora" slip of run 21).
 - `--force` on a batch apply is only for links the reviewer listed as
-  accidental (DEC-0054, DEC-0067); a topical link is never forced away.
+  accidental (DEC-0054, DEC-0067(1)); a topical link is never forced away.
 - Twins: identical English and filters get identical Spanish; a single
   out-of-batch twin is swept to the faithful reading rather than matched.
 - Two processes never write `layers/core/plugins/` at once: a review agent

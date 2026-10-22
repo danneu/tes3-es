@@ -22,7 +22,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              paste accident).
   quotes     curly or angle quotes; quotes are straight, single inside a
              script literal (DEC-0144, DEC-0292, DEC-0333; DIGEST "Typography").
-  dashes     "--": the raya is "—" (DEC-0049, DEC-0313) and an unpaired
+  dashes     "--": the raya is "—" (DEC-0049, DEC-0313(4)) and an unpaired
              English " -- " break is "..." (owner, 2026-10-20). A run of
              three or more hyphens (a separator) is not "--".
   magicka    "Magicka" with a capital where no sentence starts

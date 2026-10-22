@@ -91,7 +91,7 @@ with it:
 - nouns with a feminine form: amigo/amiga, hermano/hermana,
   hijo/hija, muchacho/muchacha, compañero/compañera, viajero/viajera,
   extranjero/extranjera, forastero/forastera, héroe/heroína;
-- "sir" and "brother" to a woman are "señora" and "hermana" (DEC-0243(3), DEC-0388(6)),
+- "sir" and "brother" to a woman are "señora" and "hermana" (DEC-0388(6)),
   even when the English says "sir";
 - the prophecy titles, where the line calls the player by them: "la
   Encarnada", "la Elegida" (DEC-0388(4)), and "la Nerevarine": the

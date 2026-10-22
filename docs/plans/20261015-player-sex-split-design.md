@@ -1,7 +1,7 @@
 # Splitting player-gendered lines by player sex: design
 
 Read-only research, 2026-10-15, for the ROADMAP Deferred item "Split lines
-that gender the player by player sex" (DEC-0243). It builds on the T58
+that gender the player by player sex" (DEC-0388). It builds on the T58
 research (`docs/evidence/243/20260923-t58-gender-research.md`), rechecks its engine facts,
 and adds one finding that removes 243's blocker.
 
@@ -33,7 +33,7 @@ T58 used). Line numbers refer to that commit.
 
 Spanish marks gender where English does not. A line that addresses or
 describes the player ("Bienvenido, forastero", "estás herido", "eres el
-Elegido") must pick one gender, and the line plays for both sexes. DEC-0243(1)
+Elegido") must pick one gender, and the line plays for both sexes. DEC-0388(7)
 set the masculine as the generic. 243(2) deferred the split until the
 lost-link problem is solved. 243(3) already ruled on "sir" and "brother": the
 female version says "señora" and "hermana". DEC-0265(1) allows unmarked
