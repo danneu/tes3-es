@@ -4351,3 +4351,45 @@ The `player-sex-scan` candidates row rises from 124 to 1016, and the new
 `unreviewed` row starts at 6111. No regex rule is removed; the keep file
 stays, though its rulings now also have none rows and it becomes
 redundant once the rules retire.
+
+## 425. The player-sex verdict table imports a sweep's verdicts (2026-10-22, extends 424)
+
+Context: TOOLING 424 seeded `layers/core/tables/player-sex-reviewed.tsv`
+with a one-off script, and `player_sex_scan --unreviewed-out` writes the
+next sweep's input, but nothing wrote that sweep's verdicts back. A
+second hand-made script per sweep would drift from the table's rules
+(the shape bucket the scan routes Choice labels by, the row order, how a
+line's old row is found).
+
+Decision: (1) `tools/checks/player_sex_review.py#main` gains `import`:
+`python3 -m tools.checks.player_sex_review import --slices '<glob>'
+--twins <json> --source <name> [--note <text>] [--layer <id>]`. Every
+line of the slices (the `--unreviewed-out` format, its hash included)
+becomes a row: `twin` where the twins list (`{id, plugin?, topic, words,
+shape, why}`) names it, `none` otherwise, with `--note` as its note. (2)
+`merge` replaces a line's old row, matched as `Reviewed.find` matches:
+by plugin and id, and by topic only where the table or the slices hold
+the id in two topics, so a row left behind by a topic rename goes too.
+(3) It refuses the whole import, writing nothing, on a twins entry that
+is in no slice, matches two plugins without naming one, is listed twice
+or lacks words, shape or why, and on a line two slices give two hashes.
+(4) A twin's shape goes through `shape_bucket`, the seed's bucket, so a
+Choice-label shape becomes `choice label`, which the scan routes to the
+labels; free text loses its tabs and line breaks (`one_line`). (5) Rows
+keep the seed's order (`order_key`), so an import's diff is only its
+rows. The seed script and its drop list are kept in
+`docs/evidence/A380/20261022-reviewed-seed/`.
+
+Rejected: (1) A slice field for a none row's note: the slices are the
+scan's output, and a reader's notes there would mix with the scan's own
+`notes`. (2) Keying the replacement by (plugin, id, topic) always: a
+topic renamed since the old row would leave a stale row that fails the
+scan. (3) Importing what a valid subset of the twins names and warning
+on the rest: a misspelled id would turn a confirmed twin into a none.
+
+Consequences: the editor's three rulings of STATUS A381 went in through
+`import` with `--source editor` and an empty twins list. The scan lists
+1016 lines; unreviewed falls from 6111 to 6108. The scan is untouched,
+so nothing was timed.
+
+The sweep itself is the saved workflow `.claude/workflows/sweep-player-sex.js` (added by the editor in the same commit as this entry). It asks the scan for `--unreviewed-out`, gives each slice of at most 450 lines one reader and one refuter, and imports the confirmed lines as twin rows and the rest of each slice as none rows; a slice with no result is left out of the import and stays unreviewed. It commits nothing. It is the shape of the audit that seeded the table (TOOLING 424) without its filter, since a sweep reads only lines nobody has judged.
