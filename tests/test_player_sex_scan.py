@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import re
+import tempfile
 import unittest
+from collections import Counter
+from pathlib import Path
+from unittest import mock
 
 from tools.checks import player_sex
 from tools.checks import player_sex_scan as scan
+from tools.tree import keeps
 
 
 class HitsTest(unittest.TestCase):
@@ -116,6 +123,88 @@ class LostLinksTest(unittest.TestCase):
         # "Bienvenido, amigo del clan": the hit is "Bienvenido" alone.
         self.assertEqual(scan.lost_links(["amigo del clan"], ["voc:Bienvenido"], {"amigo"}),
                          ["amigo del clan"])
+
+
+class PeakstarTest(unittest.TestCase):
+    """Regression (STATUS A364): Peakstar's 1561421557898423058 in
+    "Luna-y-Estrella" genders the player, but no rule flagged it."""
+
+    TEXT = ("Nadie puede negarlo; tú ERES Nerevar Renacido, el Encarnado profetizado. "
+            "El Templo te considerará un enemigo. Todos sabrán quién eres. "
+            "Debes prepararte y estar listo.")
+
+    def test_a_third_person_taking_the_player_for_something_hits(self) -> None:
+        hits = scan.hits_2p(self.TEXT)
+        self.assertIn("cop2:te considerará un enemigo", hits)
+        for text in ("Te consideran un enemigo.", "Todos te consideraban muerto."):
+            self.assertTrue(scan.hits_2p(text), text)
+
+    def test_a_copula_joined_to_its_modal_by_another_infinitive_hits(self) -> None:
+        self.assertIn("cop2:Debes prepararte y estar listo", scan.hits_2p(self.TEXT))
+        self.assertEqual(scan.hits_2p("Debes descansar y comer algo."), [])
+        # A third person's infinitive pair is not the player's.
+        self.assertEqual(scan.hits_2p("Él quiere comer y estar tranquilo."), [])
+
+
+class KeepListTest(unittest.TestCase):
+    """A ruled false hit or "unsplit:" line stays out of every scan; a row
+    whose line no rule flags is stale (STATUS A364)."""
+
+    def keep(self, text: str) -> keeps.Keeps:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(text)
+        self.addCleanup(Path(f.name).unlink)
+        return keeps.read(f.name, scan.KEEP_COLUMNS)
+
+    def test_a_listed_line_is_kept_out_and_its_row_used(self) -> None:
+        kept = self.keep("# id\tnote\n2646028729211589912\tUnsplit: mistaken identity.\n"
+                         "1\tFalse hit.\n")
+        used: set[keeps.Key] = set()
+        self.assertTrue(scan.keep_out(kept, used, "2646028729211589912"))
+        self.assertFalse(scan.keep_out(kept, used, "2646028729211589912F"))
+        self.assertEqual([row.shown() for row in kept.stale(used)], ["1"])
+
+    def test_the_layer_list_reads(self) -> None:
+        from tools.layout import tree
+        kept = keeps.read(str(tree().place("core", "player-sex-keep")), scan.KEEP_COLUMNS)
+        self.assertIn(("58802741427947025",), kept)
+
+    def run_main(self, found: scan.Scan) -> tuple[int, str]:
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(scan, "scan", return_value=found), \
+                contextlib.redirect_stdout(out):
+            code = scan.main(["--layer", "core", "--out", str(Path(folder) / "c.tsv")])
+        return code, out.getvalue()
+
+    def test_a_stale_row_fails_the_scan(self) -> None:
+        kept = self.keep("# id\tnote\n1\tFalse hit.\n")
+        code, out = self.run_main(scan.Scan([], Counter(), [], kept.stale(set())))
+        self.assertEqual(code, 1)
+        self.assertIn("player-sex-scan: stale", out)
+        self.assertIn("player-sex-scan: 0 candidates in 0 topics", out)
+        self.assertEqual(self.run_main(scan.Scan([], Counter(), [], []))[0], 0)
+
+
+class ProtectedTest(unittest.TestCase):
+    """A line the record lists name shows before `split` refuses it (STATUS A363)."""
+
+    LISTS = {"spell-nofix": {"dialogueinfo:1397925723839622925"},
+             "variety-keep": {"dialogueinfo:14148643117627102"}}
+
+    def test_the_column_names_the_list(self) -> None:
+        self.assertEqual(scan.protected_by("1397925723839622925", self.LISTS), "spell-nofix")
+        self.assertEqual(scan.protected_by("14148643117627102F", self.LISTS), "variety-keep")
+        self.assertEqual(scan.protected_by("5", self.LISTS), "")
+
+    def test_the_row_carries_it_after_speaker_sex(self) -> None:
+        cand = scan.Candidate("P", "1", "", "t", "Greeting", 1, "", "", "", [], ["voc:amigo"],
+                              [], [], "", "Hola, amigo.", "spell-nofix")
+        row = cand.row()
+        self.assertEqual(len(row), len(scan.COLUMNS))
+        self.assertEqual(row[scan.COLUMNS.index("protected")], "spell-nofix")
+        self.assertEqual(scan.COLUMNS[:3], ("plugin", "male_id", "dialogue"))
 
 
 class ReportTest(unittest.TestCase):

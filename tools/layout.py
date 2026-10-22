@@ -78,6 +78,9 @@ PARTS: dict[str, Part] = {
     # Voiced lines knowingly left saying other words than their Spanish clip
     # (tools/checks/voice_text.py).
     'voice-text-keep': Part('keep/voice-text-keep.tsv'),
+    # Lines the player-sex scan flags that a run ruled stay unsplit: false
+    # hits and "unsplit:" rulings (tools/checks/player_sex_scan.py).
+    'player-sex-keep': Part('keep/player-sex-keep.tsv'),
     'ratchet': Part('keep/ratchet.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),

@@ -109,6 +109,7 @@ Usage:
 
     python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
              [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]
+             [--skip <ids.txt>]... [--allow-protected <id>]...
 
         <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
         "links_new"?, "unprotect"?}.
@@ -150,6 +151,15 @@ Usage:
             item's "note" says the text "keeps" something.
 
         Unbalanced ¿? or ¡! in es_new that were balanced in es are a warning.
+
+        An item whose record the layer's `spell-nofix` or `variety-keep`
+        list names (or `--skip` lists), a female twin through its male
+        line's row (align.listed_key), refuses the whole batch, even with
+        --force: no script edits such a record. The owner approves one
+        record at a time with `--allow-protected <id>`, the item's id as
+        written (a twin's `<id>F`); an allowed id that no item edits as a
+        protected record refuses the batch too, so a stale permission does
+        not linger in a command (as `player_sex split` does, TOOLING 412).
 
         On success links.tsv is rewritten in the same run, through
         `linkmap.write_map`: the "links_new" rows are added, the removed
@@ -1031,6 +1041,13 @@ def apply(args: argparse.Namespace) -> int:
     fails, warns, noops, plan = [], [], [], []
     rewrites: list[linkmap.Rewrite] = []
     identity_failed = False
+    # No script edits a record the layer's record lists name, a twin
+    # included through its male line's row (align.listed_key), unless the
+    # owner approved that item's id (TOOLING 412, DECISIONS 413).
+    listed_rows = variety.read_skip(args.skip if args.skip
+                                    else variety.protected_lists(args.layer))
+    allowed = {str(i).lower() for i in args.allow_protected}
+    allowed_used: set[str] = set()
     for item in items:
         rtype = str(item.get("type", ""))
         rid = str(item.get("id", ""))
@@ -1043,6 +1060,15 @@ def apply(args: argparse.Namespace) -> int:
                           "non-core layer or scope cannot identify safe targets"))
             identity_failed = True
             continue
+        listed = align.listed_key(f"{rtype}:{rid}".lower(), listed_rows)
+        if listed is not None:
+            if rid.lower() not in allowed:
+                fails.append((where, f"a list of records no script rewrites (spell-nofix, "
+                                     f"variety-keep) names it as {listed}; apply it only with "
+                                     f"the owner's approval, --allow-protected {rid}"))
+                identity_failed = True
+                continue
+            allowed_used.add(rid.lower())
         copies, why = copies_of(index, rtype, rid, topic)
         if why:
             fails.append((where, why))
@@ -1084,6 +1110,10 @@ def apply(args: argparse.Namespace) -> int:
             noops.append(where)
         elif not item_fails or args.force:
             plan.append((item, es, copies))
+    for unused in sorted(allowed - allowed_used):
+        fails.append((f"--allow-protected {unused}",
+                      "no item of the batch edits a protected record of that id"))
+        identity_failed = True
 
     # The spoken lines' links, judged for the whole batch against links.tsv,
     # and the rows the batch leaves behind (linkmap.check_rewrites).
@@ -1219,6 +1249,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     a.add_argument("--map", help="the hyperlink manifest a spoken line is checked "
                    "against and rewritten in (default: the layer's)")
     a.add_argument("--aligned", help="for speaker-sex copies (default: the layer's)")
+    a.add_argument("--skip", action="append", metavar="FILE",
+                   help="the records no item may edit; repeatable "
+                        "(default: the layer's two record lists)")
+    a.add_argument("--allow-protected", action="append", default=[], metavar="ID",
+                   help="an item id the record lists name that the owner approved "
+                        "editing; repeatable")
     a.add_argument("--topics",
                    help="the topic registry, to retire an en-* row a new link "
                         "carries (default: the root layer's)")

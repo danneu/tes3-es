@@ -90,17 +90,27 @@ lines and "#" comments are skipped).
 `draft` proposes a female text for each male line of a TSV (plugin, male_id,
 dialogue, ...; extra columns are ignored) by the substitutions of the
 layer's `player-sex-words` table (masculine, feminine, note: whole words,
-case-insensitive, the first letter's case kept, longest first). It writes
-the TSV `split` reads, with the male text and the rules used beside the
-draft; the rules column also names, as "left:<hit>", each hit of the scan
+case-insensitive, the first letter's case kept, longest first). A
+determiner right before a swapped word agrees with it ("un hermano" ->
+"una hermana"), and a match that is not the player stays (`about_player`:
+after "tu" or "su", after the speaker's own "estoy" or "soy", before a
+name, and "señor" before another word). It writes the TSV `split` reads,
+with the male text and the rules used beside the draft; the rules column
+also names, as "left:<hit>", each hit of the scan
 (tools/checks/player_sex_scan.py#hits_2p) the draft still holds, a word the
-table has no row for. The draft is for a writer to correct; nothing applies
-it but `split`.
+table has no row for, and as "race:<words>" each agreement with %PCRace
+the draft holds (`race_agreement`), which `split` refuses. The draft is for
+a writer to correct; nothing applies it but `split`.
 
 `split` reads plugin, male_id, dialogue, text (the reviewed female text,
-escaped as aligned.tsv escapes it) and an optional note, makes each pair in
+escaped as aligned.tsv escapes it), an optional note, and an optional
+eighth column `script`, after `draft`'s male_text and rules (SPLIT_COLUMNS):
+the twin's result script, escaped the same way, when a Choice label
+changes; empty, the twin copies the male line's. A script that differs
+beyond its shown literals is refused. It makes each pair in
 the plugins (the male filter, the twin, the chain) and adds its table row
-with fresh hashes, as a draft. A line of the file whose prev_id is the
+with fresh hashes, as a draft. A twin text that agrees with %PCRace is
+refused, since the gate's `race` rule would fail it. A line of the file whose prev_id is the
 male line now follows the twin; when it is itself the male line of a pair
 whose recorded hash was current, `split` records the new hash, since only
 its place moved (`current_rows`); `unsplit` does the same for the lines it
@@ -116,6 +126,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import functools
 import hashlib
 import json
 import os
@@ -129,6 +140,7 @@ from typing import TYPE_CHECKING, Any
 
 from tools.layout import tree
 from tools.tree import align, keeps, markers
+from tools.tree.literals import sub_script_literals
 
 if TYPE_CHECKING:
     from tools.voice import clips
@@ -654,32 +666,98 @@ def read_words(paths: Iterable[Path]) -> list[Swap]:
     return sorted(swaps, key=lambda s: (-len(s.masculine), s.masculine.lower()))
 
 
+# A determiner right before a swapped noun agrees with it: "como a un
+# hermano" -> "como a una hermana" (STATUS A363).
+FEMININE_DETERMINERS: dict[str, str] = {
+    "un": "una", "el": "la", "del": "de la", "al": "a la", "este": "esta", "ese": "esa",
+    "aquel": "aquella", "otro": "otra", "algún": "alguna", "ningún": "ninguna",
+    "nuestro": "nuestra", "vuestro": "vuestra", "buen": "buena"}
+DETERMINER_BEFORE = re.compile(
+    r"(?<![\w@])(" + "|".join(FEMININE_DETERMINERS) + r")(\s+)$", re.IGNORECASE)
+# Someone else's: "tu hermano", "su amigo" name a third person.
+OTHERS_BEFORE = re.compile(r"(?<![\w@])(?:su|sus|tu|tus)\s+$", re.IGNORECASE)
+# A name right after the word: "mi buen amigo Caius" (STATUS A358).
+NAME_AFTER = re.compile(r"\s+[A-ZÁÉÍÓÚÜÑ]")
+# Words that gender the player only as an address, closed by punctuation or
+# a placeholder: before a word, "señor" is a title or a subject ("un señor
+# daedra", "mi señor te ve"; STATUS A363).
+ADDRESS_ONLY: frozenset[str] = frozenset({"señor"})
+WORD_AFTER = re.compile(r"\s+[^\W\d_]")
+
+
+@functools.cache
+def speaker_before() -> re.Pattern[str]:
+    """A first-person copula and its degree words right before a word: the
+    speaker's own state, "estoy demasiado cansado" (STATUS A363). The verbs
+    are the scan's (tools/checks/player_sex_scan.py#PC1)."""
+    from tools.checks.player_sex_scan import DEGREE, PC1
+    return re.compile(rf"(?<![\w@])(?:{PC1})\s+{DEGREE}$", re.IGNORECASE)
+
+
+def about_player(before: str, after: str, swap: Swap) -> bool:
+    """Whether a match of `swap` between `before` and `after` may be the
+    player: not someone else's ("tu hermano"), not the speaker ("estoy
+    cansado"), not before a name ("amigo Caius"), and an address-only word
+    not before another word ("señor daedra")."""
+    if OTHERS_BEFORE.search(before) or speaker_before().search(before):
+        return False
+    if NAME_AFTER.match(after) and not after.lstrip().startswith("%"):
+        return False
+    return not (swap.masculine.lower() in ADDRESS_ONLY and WORD_AFTER.match(after))
+
+
+def cased(word: str, like: str) -> str:
+    """`word` with the first letter's case of `like`, past a leading "@"."""
+    if not like[:1].isupper():
+        return word
+    at = 1 if word.startswith("@") else 0
+    return word[:at] + word[at:at + 1].upper() + word[at + 1:]
+
+
+def swap_plain(plain: str, swap: Swap, linked: bool) -> tuple[str, bool]:
+    """One row applied to text outside the markers; whether it changed any.
+
+    A match that `about_player` rules out stays; a determiner right before a
+    swapped word agrees with it (FEMININE_DETERMINERS).
+    """
+    word = swap.feminine if linked else markers.shown(swap.feminine)
+    pieces: list[str] = []
+    pos = 0
+    for m in swap.pattern.finditer(plain):
+        if not about_player(plain[:m.start()], plain[m.end():], swap):
+            continue
+        head = plain[pos:m.start()]
+        det = DETERMINER_BEFORE.search(head)
+        if det:
+            head = (head[:det.start()]
+                    + cased(FEMININE_DETERMINERS[det.group(1).lower()], det.group(1))
+                    + det.group(2))
+        pieces.append(head + cased(word, m.group(0)))
+        pos = m.end()
+    if not pieces:
+        return plain, False
+    pieces.append(plain[pos:])
+    return "".join(pieces), True
+
+
 def draft(text: str, swaps: list[Swap], linked: bool) -> tuple[str, list[str]]:
     """(the drafted female text, the rules applied).
 
     A feminine form may carry an explicit link (`@forastera#`); in a line
     the engine does not parse for links (`linked` false, a Voice bark) the
-    marks are dropped. A rule never applies inside a marker it wrote.
+    marks are dropped. A rule never applies inside a marker it wrote, nor
+    where `about_player` says the word is someone else.
     """
     used: list[str] = []
     out = text
     for swap in swaps:
-        def one(m: re.Match[str], swap: Swap = swap) -> str:
-            word = swap.feminine if linked else markers.shown(swap.feminine)
-            head = m.group(0)[:1]
-            if head.isupper():
-                # Keep the first letter's case, past a leading "@".
-                at = 1 if word.startswith("@") else 0
-                word = word[:at] + word[at:at + 1].upper() + word[at + 1:]
-            return word
         protected = markers.explicit(out)
         pieces: list[str] = []
         pos = 0
         hit = False
         for beg, end, _form in protected + [(len(out), len(out), "")]:
-            plain = out[pos:beg]
-            new = swap.pattern.sub(one, plain)
-            hit = hit or new != plain
+            new, changed_here = swap_plain(out[pos:beg], swap, linked)
+            hit = hit or changed_here
             pieces.append(new + out[beg:end])
             pos = end
         if hit:
@@ -699,8 +777,9 @@ def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap]) -> list[l
         male = found[0]
         text = str(male.rec.get("text") or "")
         proposal, used = draft(text, swaps, male.kind in markers.MARKED_KINDS)
+        race = ["race:" + found for found in race_agreement(markers.shown(proposal))]
         out.append([plugin, male_id, dialogue, align.esc(proposal), "",
-                    align.esc(text), ", ".join(used + left_hits(proposal))])
+                    align.esc(text), ", ".join(used + left_hits(proposal) + race), ""])
     return out
 
 
@@ -724,8 +803,9 @@ def pc_filter(index: int, value: int) -> Record:
             "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}}
 
 
-def make_pair(index: Index, male: Located, text: str) -> Record:
-    """Split one male line in place; the twin record it inserted.
+def make_pair(index: Index, male: Located, text: str, script: str | None = None) -> Record:
+    """Split one male line in place; the twin record it inserted. The twin
+    takes `script` as its result script when given, else the male line's.
 
     The lines of the file whose prev_id is the male line now follow the
     twin. A link to a line of another plugin is left alone: that plugin
@@ -756,6 +836,8 @@ def make_pair(index: Index, male: Located, text: str) -> Record:
     twin["prev_id"] = rec["id"]
     twin["next_id"] = rec.get("next_id") or ""
     twin["text"] = text
+    if script is not None:
+        twin["script_text"] = script
     rec["next_id"] = twin["id"]
     for other in led:
         other["prev_id"] = twin["id"]
@@ -782,42 +864,84 @@ def current_rows(table: Table, male: Located, recs: Iterable[Record]) -> list[tu
     return out
 
 
+# The columns of a `split` row, by position: the first four are required,
+# `note` defaults to "DECISIONS 388", `male_text` and `rules` are what
+# `draft` writes for the writer and are ignored, and `script` is optional.
+SPLIT_COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "text", "note",
+                                  "male_text", "rules", "script")
+
+
+def blank_literals(script: str) -> str:
+    """A result script with its shown literals blanked: what the halves of a
+    pair must share (align.player_sex_copy_of)."""
+    return sub_script_literals(script, lambda _s: "")
+
+
+def split_script(row: list[str], male: Record) -> str | None:
+    """The twin's result script a `split` row gives in its `script` column
+    (escaped as the text is), or None to copy the male line's. Refuses a
+    script that differs from the male line's beyond its shown literals."""
+    at = SPLIT_COLUMNS.index("script")
+    if len(row) <= at or not row[at].strip():
+        return None
+    script = unesc(row[at])
+    if blank_literals(script) != blank_literals(str(male.get("script_text") or "")):
+        raise ValueError(f"{row[1]}: the script column differs from the male line's result "
+                         "script beyond its shown literals (Choice labels, messages)")
+    return script
+
+
 def split(table: Table, index: Index, rows: list[list[str]],
           protected: Container[str] = frozenset(),
           allowed: Collection[str] = ()) -> list[str]:
     """Make each pair; the paths of the files changed.
 
+    `rows` follow SPLIT_COLUMNS. A row's `script`, when given, is the twin's
+    result script, so a Choice label can follow her sex at split time.
     `protected` holds the lower-cased `DialogueInfo:<id>` keys of the
     layer's lists of records no script rewrites (variety.protected_lists).
     A male line they name is refused unless `allowed` names its id, an
     edit the owner approved one id at a time; an allowed id that no row
     splits, or that no list names, is refused too, so a stale permission
-    does not linger in a command.
+    does not linger in a command. A twin text that agrees with %PCRace is
+    refused, since the gate's `race` rule would fail it (DECISIONS 398(1));
+    `draft` marks such a row "race:" in its rules column. Every row is
+    checked before any is split.
     """
-    changed_files: list[str] = []
     wanted = {i.lower() for i in allowed}
     unused = wanted - {row[1].lower() for row in rows
                        if len(row) > 1 and f"dialogueinfo:{row[1]}".lower() in protected}
     if unused:
         raise ValueError(f"--allow-protected {', '.join(sorted(unused))}: "
                          "no row splits a protected line of that id")
+    planned: list[tuple[list[str], str, str | None]] = []
     for row in rows:
         plugin, male_id, dialogue, text = (row + ["", "", "", ""])[:4]
-        note = row[4] if len(row) > 4 and row[4] else "DECISIONS 388"
         found = index.find(plugin, male_id, dialogue)
         if len(found) != 1:
             raise ValueError(f"{plugin} {male_id}: {len(found)} lines match")
-        male = found[0]
         if not text.strip():
             raise ValueError(f"{plugin} {male_id}: no female text")
-        if f"dialogueinfo:{male_id}".lower() in protected:
-            if male_id.lower() not in wanted:
-                raise ValueError(f"{male_id}: a list of records no script rewrites "
-                                 "(variety-keep, spell-nofix) names it; split it only "
-                                 f"with the owner's approval, --allow-protected {male_id}")
+        if f"dialogueinfo:{male_id}".lower() in protected and male_id.lower() not in wanted:
+            raise ValueError(f"{male_id}: a list of records no script rewrites "
+                             "(variety-keep, spell-nofix) names it; split it only "
+                             f"with the owner's approval, --allow-protected {male_id}")
+        race = race_agreement(markers.shown(unesc(text)))
+        if race:
+            raise ValueError(f"{male_id}: the twin text puts " + ", ".join(f'"{r}"' for r in race)
+                             + " on %PCRace, which prints one masculine name, so the gate's "
+                             "`race` rule fails it; reword it, as the race as a form of "
+                             "address (DECISIONS 398(1)); `draft` marks the row \"race:\" "
+                             "in its rules column")
+        planned.append((row, unesc(text), split_script(row, found[0].rec)))
+    changed_files: list[str] = []
+    for row, text, script in planned:
+        plugin, male_id, dialogue = row[:3]
+        note = row[4] if len(row) > 4 and row[4] else "DECISIONS 388"
+        male = index.find(plugin, male_id, dialogue)[0]
         moved = current_rows(table, male, led_by(male.records, male.pos,
                                                  str(male.rec.get("id") or "")))
-        twin = make_pair(index, male, unesc(text))
+        twin = make_pair(index, male, text, script)
         for other_row, other in moved:
             other_row.male = male_hash(other, male.topic)
         # The twin moved every later line of its file down one place.
@@ -1069,7 +1193,7 @@ def main(argv: list[str] | None = None) -> int:
         paths = [layout.place(item.id, "player-sex-words") for item in layout.ancestry(layer)
                  if layout.has(item.id, "player-sex-words")]
         out = draft_rows(read_tsv(args.args[0]), index, read_words(paths))
-        head = "# plugin\tmale_id\tdialogue\ttext\tnote\tmale_text\trules\n"
+        head = "# plugin\tmale_id\tdialogue\ttext\tnote\tmale_text\trules\tscript\n"
         Path(args.args[1]).write_text(head + "".join("\t".join(r) + "\n" for r in out),
                                       encoding="utf-8")
         print(f"player-sex: {len(out)} drafts -> {args.args[1]}")

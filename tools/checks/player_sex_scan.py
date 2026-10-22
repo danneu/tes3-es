@@ -13,7 +13,10 @@ docs/evidence/243/20260923-t58-gender-research.md section 3) ported to the
 layer layout; the hit rules are the same:
   cop2    a second-person copula or perception verb, optional degree
           words, then a word in -o/-os ("estás herido", "eres un
-          forastero", "procura ser curado");
+          forastero", "procura ser curado"); the verbs include a third
+          person who takes the player for something ("te considerará un
+          enemigo") and a copula joined to its modal by another infinitive
+          ("Debes prepararte y estar listo");
   usted   the same with "usted";
   voc     a masculine vocative set off by punctuation (", amigo.",
           "¡Bienvenido", "Sí, señor");
@@ -42,7 +45,12 @@ A line is left out when it already tests PcSex (a split male line and its
 twin included), when its English is the unfiltered half of a vanilla pair
 split by PcSex, or when a `SameSex` filter and the speaker's known sex fix
 the player's sex (fixed_player_sex). A line that fires for a female player
-only is fixed in place, not split; the summary lists those ids. The
+only is fixed in place, not split; the summary lists those ids. Last, a
+line the layer's `player-sex-keep` list (id, note; tools/tree/keeps.py)
+names is left out: a false hit or a twin a run undid as "unsplit:", which
+would otherwise come back in every scan. On a scan of every topic, a row
+that names no line the rules above still flag is stale: the scan prints it
+and exits 1. The
 heuristic is about 99% precise and misses about a
 tenth of the lines (third-person mentions, verbless "¿Listo?"), so a writer
 changes every word that genders the player, flagged or not.
@@ -60,6 +68,9 @@ The output is a TSV whose first three columns are what
               (the layer's voice provenance): its text waits for the clip
   speaker_sex "pair" when the line is a half of a speaker-sex pair
               (DECISIONS 274), which a split turns into a chain of four
+  protected   the record lists that name the line (spell-nofix,
+              variety-keep): `split` refuses it unless the owner approves
+              it with `--allow-protected <id>` (DECISIONS 413)
   lost_links  the topics the line links (links.tsv `link` rows) through a
               gendered hit word: the feminine word loses them, so the twin
               needs an explicit link `@form#` and a phrase-forms row
@@ -78,7 +89,8 @@ word the layer's player-sex-words table drafts ("word:amigo" for "gran
 amigo", which no rule takes), so the writer sees the twin's text too.
 
 Needs `just align` (the English dumps and the aligned table). Prints the
-counts by kind, voiced, clip, full filters, speaker-sex pairs and lost links.
+counts by kind, voiced, clip, full filters, speaker-sex pairs and lost links,
+and the protected lines.
 """
 
 from __future__ import annotations
@@ -95,7 +107,7 @@ from typing import Any
 
 from tools.layout import tree
 from tools.checks import player_sex
-from tools.tree import align, markers
+from tools.tree import align, keeps, markers
 from tools.voice.voice_stale import clip_key
 from tools.tree.english import load as load_english
 
@@ -117,7 +129,8 @@ COP2 = (r"eres|estás|estas|seas|estés|fuiste|fueras|fueses|eras|estabas|estuvi
         r"te\s+ves|te\s+veías|te\s+verás|quedas|quedaste|te\s+quedes|te\s+quedas|"
         r"te\s+quedaste|te\s+sientes|te\s+sentirás|te\s+has\s+vuelto|te\s+volviste|"
         r"te\s+hiciste|te\s+has\s+hecho|resultas|resultaste|te\s+consideras|"
-        r"te\s+crees|luces|andas|vas|vienes|llegaste|regresaste|vuelves|volviste|"
+        r"te\s+crees|te\s+consider(?:a|an|ará|arán|aría|arían|aba|aban)|"
+        r"luces|andas|vas|vienes|llegaste|regresaste|vuelves|volviste|"
         r"sigues|seguirás|te\s+mantienes|te\s+encuentras|te\s+hallas|"
         r"mantente|quédate|estate|sé|te\s+veo|te\s+vi|te\s+noto|te\s+encuentro|"
         r"te\s+quiero|te\s+queremos|te\s+dejo|te\s+dejaré|te\s+considero|"
@@ -125,6 +138,9 @@ COP2 = (r"eres|estás|estas|seas|estés|fuiste|fueras|fueses|eras|estabas|estuvi
         r"te\s+declaro|te\s+nombro|te\s+mantendré|te\s+tengo|"
         r"(?:puedes|podrías|podrás|debes|deberías|procura|quieres|querrás|vas\s+a|"
         r"tienes\s+que|tendrás\s+que|necesitas|intenta|trata\s+de|para|antes\s+de)\s+"
+        # A copula joined to the modal by another infinitive: "Debes
+        # prepararte y estar listo" (1561421557898423058).
+        r"(?:[a-záéíóúñ]+?[aeií]r(?:te)?\s+y\s+)?"
         r"(?:ser|estar|quedar|parecer|sentirte|verte|mostrarte|quedarte|mantenerte)")
 STOP: frozenset[str] = frozenset({
     'todo', 'todos', 'mucho', 'muchos', 'poco', 'pocos', 'algo', 'como', 'cuando',
@@ -492,7 +508,7 @@ def clean(text: str) -> str:
 
 COLUMNS: tuple[str, ...] = (
     'plugin', 'male_id', 'dialogue', 'topic', 'kind', 'filters', 'sound', 'clip',
-    'speaker_sex', 'lost_links', 'hits', 'choices', 'english', 'spanish')
+    'speaker_sex', 'protected', 'lost_links', 'hits', 'choices', 'english', 'spanish')
 
 
 @dataclass
@@ -512,18 +528,73 @@ class Candidate:
     choice_hits: list[str]
     english: str
     spanish: str
+    protected: str = ''
 
     def row(self) -> list[str]:
         return [self.plugin, self.male_id, self.dialogue, self.topic, self.kind,
-                str(self.filters), self.sound, self.clip, self.speaker_sex,
+                str(self.filters), self.sound, self.clip, self.speaker_sex, self.protected,
                 ', '.join(self.lost_links), '; '.join(self.hits + self.choice_hits),
                 ' | '.join(self.choices), clean(self.english), clean(self.spanish)]
 
 
-def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], list[str]]:
-    """The candidates, the counts of lines left out, and the ids of the
-    lines that fire for a female player only."""
+KEEP_COLUMNS: tuple[str, ...] = ('id', 'note')
+KEPT = 'ruled unsplit (player-sex-keep)'
+# The layer's lists of records no script rewrites, as `split` reads them
+# (tools/checks/variety.py#protected_lists).
+PROTECTED_LISTS: tuple[str, ...] = ('spell-nofix', 'variety-keep')
+
+
+def read_list(path: Path) -> set[str]:
+    """The lower-cased `Type:id` keys of a record list, as
+    tools/checks/variety.py#read_skip reads it (not imported: it would load
+    the spelling module into every scan)."""
+    if not path.is_file():
+        return set()
+    with path.open(encoding='utf-8') as stream:
+        return {line.split('#', 1)[0].strip().lower() for line in stream} - {''}
+
+
+def protected_by(iid: str, lists: dict[str, set[str]]) -> str:
+    """The record lists that name a line, comma-separated: `split` refuses
+    it without the owner's `--allow-protected`. A twin counts under its
+    male line's row (align.listed_key)."""
+    key = f'dialogueinfo:{iid}'.lower()
+    return ', '.join(name for name, listed in lists.items()
+                     if align.listed_key(key, listed) is not None)
+
+
+def keep_out(kept: keeps.Keeps, used: set[keeps.Key], iid: str) -> bool:
+    """Whether the `player-sex-keep` list names line `iid`; marks its row
+    used, so the rows no line used are stale (`Keeps.stale`)."""
+    key = (iid.lower(),)
+    if key not in kept:
+        return False
+    used.add(key)
+    return True
+
+
+@dataclass
+class Scan:
+    """What one scan found: the candidates, the counts of lines left out,
+    the ids of the lines that fire for a female player only, and the
+    player-sex-keep rows no line used (only on a scan of every topic)."""
+    candidates: list[Candidate]
+    skipped: Counter[str]
+    female_only: list[str]
+    stale: list[keeps.Row]
+
+
+def scan(layer: str, topics: set[str]) -> Scan:
+    """The lines still to split, and what the scan left out.
+
+    A line the layer's `player-sex-keep` list names is left out last, after
+    every other rule, so a row whose line no rule flags any more (split
+    meanwhile, or reworded) is stale."""
     layout = tree()
+    kept = keeps.read(str(layout.place(layer, 'player-sex-keep')), KEEP_COLUMNS)
+    used: set[keeps.Key] = set()
+    lists = {name: read_list(layout.place(layer, name)) for name in PROTECTED_LISTS
+             if layout.has(layer, name)}
     ancestry = [d for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
     ranks = read_ranks(ancestry)
     npcs, female_npcs = read_npcs(ancestry)
@@ -581,6 +652,9 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], l
             if english.is_paired(iid, en):
                 skipped['English half of a vanilla PcSex pair'] += 1
                 continue
+            if keep_out(kept, used, iid):
+                skipped[KEPT] += 1
+                continue
             prev = records[pos - 1] if pos else None
             nxt = records[pos + 1] if pos + 1 < len(records) else None
             speaker_pair = (align.speaker_sex_copy_of(rec, prev) is not None
@@ -594,8 +668,9 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], l
                 'es' if sound and clip_key(sound).lower() in clips else '',
                 'pair' if speaker_pair else '',
                 lost_links(line_links, hits, drafted) if kind != 'Voice' else [],
-                hits, labels if choice_hits else [], choice_hits, en, text))
-    return out, skipped, female_only
+                hits, labels if choice_hits else [], choice_hits, en, text,
+                protected_by(iid, lists)))
+    return Scan(out, skipped, female_only, [] if topics else kept.stale(used))
 
 
 def report_rows(cands: list[Candidate], swaps: list[player_sex.Swap]) -> list[list[str]]:
@@ -630,7 +705,8 @@ def main(argv: list[str] | None = None) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     topics = {t.strip().lower() for t in args.topics.split(',') if t.strip()}
-    cands, skipped, female_only = scan(layer, topics)
+    found = scan(layer, topics)
+    cands, skipped, female_only = found.candidates, found.skipped, found.female_only
     out = args.out or layout.tmp(layer) / 'player-sex-candidates.tsv'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('# ' + '\t'.join(COLUMNS) + '\n'
@@ -661,7 +737,13 @@ def main(argv: list[str] | None = None) -> int:
     print('  left out: ' + (', '.join(f'{k} {n}' for k, n in skipped.items()) or 'none'))
     if female_only:
         print('  female player only, to fix in place: ' + ', '.join(female_only))
-    return 0
+    protected = [c for c in cands if c.protected]
+    if protected:
+        print('  protected (split needs --allow-protected): '
+              + ', '.join(f'{c.male_id} ({c.protected})' for c in protected))
+    for row in found.stale:
+        print(row.stale_line('player-sex-scan'))
+    return 1 if found.stale else 0
 
 
 if __name__ == '__main__':

@@ -58,7 +58,7 @@ class BatchIdentityTests(unittest.TestCase):
     def apply(self, items: Sequence[Mapping[str, object]], *options: str) -> tuple[int, str]:
         self.output.write_text(json.dumps(items), encoding="utf-8")
         return self.run_batch("apply", self.output, self.source,
-                              "--lexicon", self.lexicon, *options)
+                              "--lexicon", self.lexicon, "--skip", self.skip, *options)
 
     @staticmethod
     def dialogue(topic: str, text: str, **extra: str) -> list[dict[str, str]]:
@@ -259,6 +259,46 @@ class BatchIdentityTests(unittest.TestCase):
         result, output = self.apply([{**base, "meta": {"topic": "First"}}, base], "--force")
         self.assertEqual(result, 1, output)
         self.assertIn("meta.topic", output)
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_a_listed_record_is_refused_even_with_force(self) -> None:
+        # Regression (STATUS A364): Beauchamp's Choice label went into a
+        # spell-nofix line through `batch-apply`, which read no list.
+        path = self.write_records("topics.json", self.dialogue("First", "Primero."))
+        before = path.read_bytes()
+        self.skip.write_text("DialogueInfo:reused  # deliberate stutter\n", encoding="utf-8")
+        item = {"type": "DialogueInfo", "id": "reused", "field": "text",
+                "es_new": "Nuevo.", "meta": {"topic": "First"}}
+        result, output = self.apply([item], "--force")
+        self.assertEqual(result, 1, output)
+        self.assertIn("--allow-protected reused", output)
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_a_twin_is_listed_through_its_male_line(self) -> None:
+        records: list[dict[str, str]] = [
+            {"type": "Dialogue", "id": "First", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "10F", "text": "Hola."}]
+        path = self.write_records("topics.json", records)
+        before = path.read_bytes()
+        self.skip.write_text("DialogueInfo:10  # the male line's row\n", encoding="utf-8")
+        item = {"type": "DialogueInfo", "id": "10F", "field": "text", "es_new": "Hola, amiga.",
+                "meta": {"topic": "First"}}
+        result, output = self.apply([item])
+        self.assertEqual(result, 1, output)
+        self.assertIn("dialogueinfo:10;", output)
+        self.assertEqual(path.read_bytes(), before)
+        result, output = self.apply([item], "--allow-protected", "10F")
+        self.assertEqual(result, 0, output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"], "Hola, amiga.")
+
+    def test_an_allowed_id_no_item_edits_as_protected_is_refused(self) -> None:
+        path = self.write_records("topics.json", self.dialogue("First", "Primero."))
+        before = path.read_bytes()
+        item = {"type": "DialogueInfo", "id": "reused", "field": "text",
+                "es_new": "Nuevo.", "meta": {"topic": "First"}}
+        result, output = self.apply([item], "--allow-protected", "reused", "--force")
+        self.assertEqual(result, 1, output)
+        self.assertIn("--allow-protected reused: no item of the batch edits", output)
         self.assertEqual(path.read_bytes(), before)
 
     def test_conflicting_english_copies_are_not_arbitrarily_selected(self) -> None:

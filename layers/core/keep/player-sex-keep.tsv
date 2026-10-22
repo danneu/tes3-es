@@ -1,0 +1,39 @@
+# Lines the player-sex scan flags (tools/checks/player_sex_scan.py) that a
+# run ruled stay unsplit: a false hit, or a twin a writer undid with an
+# "unsplit:" note. The scan leaves each one out and counts it; a row that
+# names no line the scan would flag is stale and fails the scan. One row per
+# INFO id; the note says why and cites the STATUS row of the ruling. Lines
+# held for structure (six filters, a speaker-sex pair, a Spanish clip) are
+# work still to do and have no row here.
+# id	note
+17028559651117987	False hit: "Mi amigo, Jobasha" is the speaker's friend, not an address (STATUS A358).
+101501956308714453	False hit: "Mi amigo, Jobasha" is the speaker's friend, not an address (STATUS A358).
+23033168883176524011	False hit: "Mi amigo, Jobasha" is the speaker's friend, not an address (STATUS A358).
+2061188022966727680	False hit: "Mi amigo, Jobasha" is the speaker's friend; "viajar juntos" stays, Huleeya is male (STATUS A358, A363).
+2338596852561320415	False hit: "Mi amigo, Edras Oril" is the speaker's friend (STATUS A358).
+30149342957665081	False hit: "Mi amigo, Senilias Cadiusus" is the speaker's friend (STATUS A358).
+2248149713753566	False hit: "Para ser orco" is said of Sharn gra-Muzgob, a third person (STATUS A358).
+2433414757728528522	False hit: "para ser argoniano" is said of Lagarto-en-la-Sombra-del-Árbol (STATUS A358).
+21316134482900131626	False hit: "Para ser bárbaro" is said of Briring (STATUS A358).
+135295188227826195	False hit: "para ser uno de esos magos" is said of Fevyn Ralen (STATUS A358).
+845416302168101471	False hit: "Es un buen tipo, para ser forastero" is said of Synnolian (STATUS A358).
+64305757521422726	False hit: "Es un buen tipo, para ser forastero" is said of Synnolian (STATUS A358).
+26624166663096021116	False hit: "no es bienvenido" is said of a third person (STATUS A358).
+2035517208163612262	False hit: "estúpido" is said of the speaker's husband (STATUS A358).
+2454723999293124932	False hit: "Durante eras" is the noun "eras", ages (STATUS A358).
+115679232096729505	False hit: "objetivo de ejecución" is a noun (STATUS A358).
+1557846653087023795	False hit: "Tú no eres uno" means a slaughterfish (STATUS A358).
+746166170099971	False hit: "No sé los detalles" is the speaker's "I don't know" (STATUS A358).
+10190134643227725723	False hit: "¿Necio?" is the speaker repeating a word about himself (STATUS A358).
+131538025407411938	False hit: Sigvatr's "Mi amigo... ¡ay, mi amigo!" is Gustav (STATUS A358).
+2063629758266821600	False hit: the Choice label "Me quedo los zapatos" genders no one (STATUS A358).
+1060215707914418359	False hit: the Choice label "Tymvaul estaba vivo" is about Tymvaul (STATUS A358).
+113622580206369781	Not the player: the Spanish makes the speaker "poderoso" where the English means those close to him, a meaning defect for a later pass, not a split (STATUS A358).
+7515207672663932667	False hit: Dagoth Gares's "Lord Nerevar" and "Mi señor, Dagoth Ur" address Nerevar and Dagoth Ur (STATUS A363).
+2785024398179993	False hit: "Querido, querido Thrud" addresses Thrud (STATUS A363).
+11397230202253620097	False hit: "Maldito Krish" curses Krish (STATUS A363).
+1608418038579720726	Unsplit: Tymvaul's father's "¿Eres tú, hijo?" takes the player for his son (STATUS A363).
+297951809428318105	False hit: "¡Maldito sea Ilnori Faustus!" curses Ilnori Faustus (STATUS A363).
+2646028729211589912	Unsplit: mistaken identity; Holmar takes her for the wood elf he threw out (STATUS A364).
+298158591472427873	Unsplit: only "el perro faldero", a fixed insult that stays masculine (STATUS A364).
+58802741427947025	Unsplit: a false hit; nothing in the line genders the player (STATUS A364).

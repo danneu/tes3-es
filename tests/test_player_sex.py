@@ -229,6 +229,38 @@ class PairGateTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in index.files[str(self.file)][1:]],
                          ["10", "10F", "20", "20F"])
 
+    def test_split_takes_the_twins_choice_labels_from_the_script_column(self) -> None:
+        # Regression (STATUS A364): Beauchamp's "No soy una mensajera" went in
+        # by a batch-apply, since split took text only.
+        rows = [[PLUGIN, "20", "", "Hola.", "", "Hola.", "", 'Choice "Sí, soy digna." 1']]
+        index = self.index()
+        player_sex.split(self.table, index, rows)
+        twin = index.files[str(self.file)][4]
+        self.assertEqual((twin["id"], twin["script_text"]), ("20F", 'Choice "Sí, soy digna." 1'))
+        self.assertEqual(index.files[str(self.file)][3]["script_text"], 'Choice "Sí, soy digno." 1')
+
+    def test_an_empty_script_column_copies_the_male_script(self) -> None:
+        index = self.index()
+        player_sex.split(self.table, index, [[PLUGIN, "20", "", "Hola, amiga.", "", "", "", ""]])
+        self.assertEqual(index.files[str(self.file)][4]["script_text"], 'Choice "Sí, soy digno." 1')
+
+    def test_a_script_that_differs_beyond_its_literals_is_refused(self) -> None:
+        rows = [[PLUGIN, "20", "", "Hola.", "", "", "", 'Choice "Sí, soy digna." 2']]
+        with self.assertRaisesRegex(ValueError, "beyond its shown literals"):
+            player_sex.split(self.table, self.index(), rows)
+        self.assertEqual(len(self.table.rows), 1)
+
+    def test_split_refuses_a_twin_that_agrees_with_the_race(self) -> None:
+        # Regression (STATUS A363): the draft's "¡Asqueroso %PCRace!" was split,
+        # failed the gate's race rule, and was undone and split again.
+        rows = [[PLUGIN, "20", "", "Hola, amiga.", ""],
+                [PLUGIN, "10F", "", "¡Asqueroso %PCRace!", ""]]
+        with self.assertRaisesRegex(ValueError, r'"Asqueroso %PCRace".*398\(1\).*race:'):
+            player_sex.split(self.table, self.index(), rows)
+        # Every row is checked first: the good row before it was not split.
+        self.assertEqual(len(self.table.rows), 1)
+        self.assertEqual([r["id"] for r in self.records()[1:]], ["10", "10F", "20"])
+
     def test_allow_protected_is_refused_outside_split(self) -> None:
         for command in ("check", "sync", "draft", "unsplit"):
             with self.subTest(command=command), self.assertRaises(SystemExit), \
@@ -590,6 +622,43 @@ class DraftTests(unittest.TestCase):
         swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
         text, _ = player_sex.draft("No estás bien, hijo mío. Tu hijo no.", swaps, linked=True)
         self.assertEqual(text, "No estás bien, hija mía. Tu hijo no.")
+
+    def test_a_determiner_agrees_with_the_swapped_noun(self) -> None:
+        # Regression (STATUS A363): "como a un hermana" (1122911765647629599).
+        swaps = self.swaps() + player_sex.read_words([self.table_of([("hermano", "hermana")])])
+        text, _ = player_sex.draft("Te recibiré como a un hermano. Un amigo, el amigo, "
+                                   "del forastero, al señor.", swaps, linked=False)
+        self.assertEqual(text, "Te recibiré como a una hermana. Una amiga, la amiga, "
+                               "de la forastera, a la señora.")
+
+    def test_words_that_are_not_the_player_stay(self) -> None:
+        # Regression (STATUS A358, A363): the reverted swaps of ps-p4 and ps-p5.
+        swaps = self.swaps() + player_sex.read_words(
+            [self.table_of([("cansado", "cansada"), ("hermano", "hermana")])])
+        for text in ("Con un señor daedra de aliado, ¿cómo podrías perder?",
+                     "Te veo, %PCName, y mi señor te ve.",
+                     "Lo haría yo mismo, pero estoy demasiado cansado para eso.",
+                     "Es mi buen amigo Caius.",
+                     "Saluda a tu hermano y a su amigo."):
+            self.assertEqual(player_sex.draft(text, swaps, linked=False)[0], text, text)
+        self.assertEqual(player_sex.draft("Sí, señor. Gracias, señor %PCName. Pareces cansado.",
+                                          swaps, linked=False)[0],
+                         "Sí, señora. Gracias, señora %PCName. Pareces cansada.")
+
+    def test_a_draft_flags_an_agreement_with_the_race(self) -> None:
+        index = PairGateTests("test_split_makes_the_p2_shape_and_passes")
+        index.setUp()
+        self.addCleanup(index.doCleanups)
+        index.edit("20", text="¡Asqueroso %PCRace! ¡Esa nota es de Ahnia!")
+        rows = player_sex.draft_rows([[PLUGIN, "20", ""]], index.index(), self.swaps())
+        self.assertIn("race:Asqueroso %PCRace", rows[0][6])
+        self.assertEqual(len(rows[0]), len(player_sex.SPLIT_COLUMNS))
+
+    def table_of(self, pairs: list[tuple[str, str]]) -> Path:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("# masculine\tfeminine\tnote\n" + "".join(f"{m}\t{w}\tn\n" for m, w in pairs))
+        self.addCleanup(Path(f.name).unlink)
+        return Path(f.name)
 
     def test_a_voice_draft_carries_no_marks(self) -> None:
         text, _ = player_sex.draft("¡Forastero!", self.swaps(), linked=False)
