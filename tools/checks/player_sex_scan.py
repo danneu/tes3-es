@@ -72,7 +72,8 @@ The output is a TSV whose first three columns are what
   clip        "es" when that sound file has a Spanish clip
               (the layer's voice provenance): its text waits for the clip
   speaker_sex "pair" when the line is a half of a speaker-sex pair
-              (DECISIONS 274), which a split turns into a chain of four
+              (DECISIONS 274; aligned.tsv matches the copy `sex-copy`),
+              which a split turns into a chain of four (DECISIONS 390(3))
   protected   the record lists that name the line (spell-nofix,
               variety-keep): `split` refuses it unless the owner approves
               it with `--allow-protected <id>` (DECISIONS 413)
@@ -480,15 +481,39 @@ def read_english(masters: list[Path]) -> English:
     return English(dict(by_id), paired)
 
 
-def read_aligned(path: Path) -> dict[tuple[str, str], str]:
-    """(lowercased id, lowercased Spanish topic) -> the English text."""
+def read_aligned(path: Path) -> tuple[dict[tuple[str, str], str], set[tuple[str, str]]]:
+    """(lowercased id, lowercased Spanish topic) -> the English text, and the
+    keys aligned as speaker-sex copies (`align.MATCH_SEX_COPY`)."""
     out: dict[tuple[str, str], str] = {}
+    sex_copies: set[tuple[str, str]] = set()
     csv.field_size_limit(sys.maxsize)
     with path.open(encoding='utf-8', newline='') as stream:
         for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
             if row['type'] == 'DialogueInfo' and row['field'] == 'text':
-                out[(row['id'].lower(), (row.get('topic') or '').lower())] = row['en']
-    return out
+                key = (row['id'].lower(), (row.get('topic') or '').lower())
+                out[key] = row['en']
+                if row.get('match') == align.MATCH_SEX_COPY:
+                    sex_copies.add(key)
+    return out, sex_copies
+
+
+def speaker_sex_pair(records: list[Record], pos: int, topic: str,
+                     sex_copies: set[tuple[str, str]]) -> bool:
+    """True when the line at `pos` is a half of a speaker-sex pair
+    (DECISIONS 274): it, or the line right after it, is aligned as a
+    speaker-sex copy and copies the line before it by place and filters
+    (`align.speaker_sex_copy_of`). Place and filters alone are not enough:
+    two vanilla lines that differ only by speaker sex, each with its own
+    English, match them too, and are no copy (Regression, STATUS A376:
+    5856306951826118985 and four more were held as pairs)."""
+    rec = records[pos]
+    prev = records[pos - 1] if pos else None
+    nxt = records[pos + 1] if pos + 1 < len(records) else None
+
+    def copied(copy: Record, of: Record | None) -> bool:
+        return ((str(copy.get('id') or '').lower(), topic.lower()) in sex_copies
+                and align.speaker_sex_copy_of(copy, of) is not None)
+    return copied(rec, prev) or (nxt is not None and copied(nxt, rec))
 
 
 def read_links(path: Path) -> dict[tuple[str, str], list[str]]:
@@ -653,7 +678,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
     npcs, female_npcs = read_npcs(ancestry)
     female_only: list[str] = []
     english = read_english([layout.english(m) for m in layout.layer(layer).masters])
-    aligned = read_aligned(layout.aligned(layer))
+    aligned, sex_copies = read_aligned(layout.aligned(layer))
     links = read_links(layout.place(layer, 'links'))
     clips = read_clips(layout.place(layer, 'voice-provenance'))
     drafted = drafted_words(layer)
@@ -708,10 +733,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
             if keep_out(kept, used, iid):
                 skipped[KEPT] += 1
                 continue
-            prev = records[pos - 1] if pos else None
-            nxt = records[pos + 1] if pos + 1 < len(records) else None
-            speaker_pair = (align.speaker_sex_copy_of(rec, prev) is not None
-                            or (nxt is not None and align.speaker_sex_copy_of(nxt, rec) is not None))
+            speaker_pair = speaker_sex_pair(records, pos, topic, sex_copies)
             reused = seen[iid.lower()] > 1
             line_links = links.get((iid.lower(), topic.lower() if reused else ''), [])
             sound = str(rec.get('sound_path') or '')

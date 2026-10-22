@@ -20,7 +20,10 @@ the workflow input as it is, plus a `run` block that only `finish` reads.
 - the proposed text's spelling; when spell-batch cannot run, `finish`
   says so on stderr, applies nothing and exits 1
 - the ids of the items whose note starts "unsplit:", written to
-  tmp/runs/<name>.unsplit.txt when there are any (the player-sex pass)
+  tmp/runs/<name>.unsplit.txt (the player-sex pass), empty when there are
+  none, so a list an earlier finish wrote never outlives its notes
+- one summary line: the dry-runs that passed and failed, the unknown
+  words, and the unsplit count, zeros included
 - a draft STATUS run-log row
 With `--apply` it also applies each verified file and runs the check set.
 It writes no state; running it twice gives the same report.
@@ -325,6 +328,18 @@ def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
             f'| {disputed} | this commit |')
 
 
+def summary(chunks: Sequence[Chunk], unknown: int | None, unsplit: int) -> str:
+    """What `finish` found, in one line with every count, zeros included:
+    the dry-runs (passed, and blocked for any reason), the unknown words
+    (None when spell-batch could not run) and the unsplit items."""
+    ready = [c for c in chunks if not c.problems]
+    spell = 'spelling unchecked' if unknown is None else f'{unknown} unknown words'
+    return (f'finish: {len(ready)} of {len(chunks)} dry-runs passed '
+            f'({sum(c.changed for c in ready)} would change, '
+            f'{sum(c.noops for c in ready)} already matching), '
+            f'{len(chunks) - len(ready)} blocked; {spell}; {unsplit} unsplit')
+
+
 # --- finish ---------------------------------------------------------------
 
 def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
@@ -374,17 +389,19 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     ready = [c for c in chunks if not c.problems]
 
     spell_failed = False
+    unknown: list[str] = []
     try:
-        for line in spell_report(ready, root, name, layer, runner):
+        unknown = spell_report(ready, root, name, layer, runner)
+        for line in unknown:
             print(f'spell: {line}')
     except SpellBatchError as exc:
         spell_failed = True
         print(f'run-loop: {exc}; the run\'s spelling is unchecked', file=sys.stderr)
     unsplit = unsplit_ids(root, chunks)
-    if unsplit:
-        listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
-        listed.write_text(''.join(i + '\n' for i in unsplit), encoding='utf-8')
-        print(f'unsplit: {len(unsplit)} pairs to undo -> {listed.relative_to(root)}')
+    listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
+    listed.write_text(''.join(i + '\n' for i in unsplit), encoding='utf-8')
+    print(f'unsplit: {len(unsplit)} pairs to undo -> {listed.relative_to(root)}')
+    print(summary(chunks, None if spell_failed else len(unknown), len(unsplit)))
     print('draft run-log row:')
     print(draft_row(args.run or name, workflow, chunks, len(unsplit)))
 

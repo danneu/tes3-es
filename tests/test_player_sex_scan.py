@@ -265,6 +265,33 @@ class ProtectedTest(unittest.TestCase):
         self.assertEqual(scan.COLUMNS[:3], ("plugin", "male_id", "dialogue"))
 
 
+class SpeakerSexPairTest(unittest.TestCase):
+    """A speaker-sex pair is a DECISIONS 274 copy, which aligned.tsv names."""
+
+    @staticmethod
+    def lines() -> list[scan.Record]:
+        def line(iid: str, prev: str, nxt: str, sex: str) -> scan.Record:
+            return {"type": "DialogueInfo", "id": iid, "prev_id": prev, "next_id": nxt,
+                    "data": {"dialogue_type": "Greeting", "speaker_sex": sex},
+                    "filters": [], "text": "Hola, forastero.", "script_text": ""}
+        return [{"type": "Dialogue", "id": "Greeting 6"},
+                line("m", "", "f", "Male"), line("f", "m", "x", "Female"),
+                line("x", "f", "", "Any")]
+
+    def test_a_copy_aligned_as_sex_copy_and_its_sibling_are_a_pair(self) -> None:
+        records = self.lines()
+        copies = {("f", "greeting 6")}
+        self.assertEqual([scan.speaker_sex_pair(records, pos, "Greeting 6", copies)
+                          for pos in (1, 2, 3)], [True, True, False])
+
+    def test_two_vanilla_lines_that_differ_by_speaker_sex_are_not(self) -> None:
+        # Regression (STATUS A376): place and filters alone held
+        # 5856306951826118985 and four more lines, each with its own English.
+        records = self.lines()
+        self.assertEqual([scan.speaker_sex_pair(records, pos, "Greeting 6", set())
+                          for pos in (1, 2, 3)], [False, False, False])
+
+
 class ReportTest(unittest.TestCase):
     def test_the_report_names_the_twin_of_each_candidate(self) -> None:
         cand = scan.Candidate("P", "123", "", "t", "Topic", 1, "", "", "", [],

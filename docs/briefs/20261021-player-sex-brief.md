@@ -361,9 +361,14 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    every column. Running it without `--topics` lists every line still to
    split, with the counts.
 2. Screen the list, and delete from both files the rows that stay out of
-   this run: `filters` 6 (no
-   slot for PcSex), `speaker_sex` "pair" (a four-way chain, held for a
-   ruling), a `protected` line (see step 3), and plain false hits. Give a
+   this run: `filters` 6 (no slot for PcSex; reword the line neutrally
+   by hand instead, DECISIONS 390(4)), a `protected` line (see step 3),
+   and plain false hits. A `speaker_sex` "pair" row (a DECISIONS 274
+   copy, which aligned.tsv matches as `sex-copy`, or its sibling) is
+   split like any other line, into the chain of four (DECISIONS 390(3)):
+   split both halves of the pair in the same run, and draft the female
+   speaker's twin from her own line, so it keeps what she says of
+   herself ("Soy plebeya"). Give a
    false hit a row in `layers/core/keep/player-sex-keep.tsv` (id, note
    with the reason and the STATUS row), so the next scan leaves it out;
    do the same for each pair step 9 undoes as "unsplit:". A row whose line
@@ -427,7 +432,9 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    collects the disputes, dry-runs each verified file, checks the spelling
    of the text and Choice items (it exits 1 when that check cannot run),
    and writes the ids of the items whose note starts "unsplit:" to
-   `tmp/runs/ps-<run>.unsplit.txt`. Decide the disputes and patch the
+   `tmp/runs/ps-<run>.unsplit.txt`, an empty file when there are none.
+   Its "finish:" line counts the dry-runs passed and blocked, the unknown
+   words and the unsplit items. Decide the disputes and patch the
    verified files.
 8. Apply each verified file with `just batch-apply <verified> --layer core`.
    Do not use `finish --apply`: its check set runs before the sync, so the

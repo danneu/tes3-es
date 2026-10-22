@@ -75,6 +75,7 @@ import os
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
@@ -141,7 +142,8 @@ def scan_src(dirs):
     lines:     [(id, topic id, speaker filters, Spanish text, sex-copy
                sibling)] for every spoken DialogueInfo, one entry per plugin
                copy. The sibling is `align.sex_copy_of` the previous live
-               info of the topic, "" when there is none.
+               info of the topic, "" when there is none: one step only;
+               `copy_owners` follows the chain to the line with the rows.
     es_topics: the same dialogue in align.scan's shape, so align's own
                topic pairing can name the English topic.
     dead:      the indices of es_topics the plugin deletes -- the rename
@@ -393,6 +395,38 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
             for topic, labels in origins.items()}
 
 
+def copy_owners(lines: Iterable[tuple[str, str, str]], copies: set[str]
+                ) -> dict[tuple[str, str], str]:
+    """(id lower, topic lower) -> the id whose links.tsv rows the line
+    shares, for each line aligned as a copy (TOOLING 276).
+
+    `lines` gives (id, topic, copy_of), copy_of being `align.sex_copy_of`
+    the line before it. A copy can copy a copy: in a line split by speaker
+    and by player sex (DECISIONS 390(3)) FmF copies Fm, which copies Mm, and
+    only Mm holds rows. So the walk follows copy_of while each line on the
+    way is aligned as a copy, and stops at the first line that is not
+    (Regression: 4177538260429124847F found only its sibling's sibling's
+    rows one step away and failed linkmap)."""
+    step: dict[tuple[str, str], str] = {}
+    for iid, topic, copy_of in lines:
+        if copy_of:
+            step.setdefault((iid.lower(), topic.lower()), copy_of)
+    owners: dict[tuple[str, str], str] = {}
+    for (iid, topic) in step:
+        if iid not in copies:
+            continue
+        owner, current, seen = "", iid, {iid}
+        while current in copies:
+            nxt = step.get((current, topic), "")
+            if not nxt or nxt.lower() in seen:
+                break
+            owner, current = nxt, nxt.lower()
+            seen.add(current)
+        if owner:
+            owners[(iid, topic)] = owner
+    return owners
+
+
 def read_english(aligned: str | os.PathLike[str],
                  copies: set[str] | None = None
                  ) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
@@ -493,8 +527,10 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     manifest = read_manifest(map_path)
     by_manifest: set[tuple[str, str, str]] = set()
     rows, seen = [], set()
-    for iid, topic, who, es, copy_of in lines:
-        sibling = copy_of if iid.lower() in copies else ""
+    owners = copy_owners(((iid, topic, copy_of) for iid, topic, _who, _es, copy_of in lines),
+                         copies)
+    for iid, topic, who, es, _copy_of in lines:
+        sibling = owners.get((iid.lower(), topic.lower()), "")
         # The engine model: a separator required before a match, nothing
         # required after it, longest match wins on overlap.
         matches = protect.hyperlinks(es, topic_trie)

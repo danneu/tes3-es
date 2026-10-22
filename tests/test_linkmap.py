@@ -360,6 +360,40 @@ class CheckTest(Fixture):
         self.rewrite("g1F", "Nada, señora.")
         self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
 
+    def four_way(self, fmf_text: str) -> None:
+        """g1 split by speaker sex (DECISIONS 274) and both halves by player
+        sex (390(3)): Mm, MmF, Fm, FmF, as "mi oficio" 15382100702495829733
+        and 4177538260429124847 are."""
+        en = "Smuggling here, friend, you know."
+        self.english.extend(topic("Greeting 1", "Greeting",
+                                  info("g1", "Greeting", en, "npc")))
+
+        def line(iid: str, prev: str, nxt: str, speaker: str, pc: int, text: str) -> Record:
+            return info(iid, "Greeting", text, "npc", prev_id=prev, next_id=nxt,
+                        data={"dialogue_type": "Greeting", "speaker_sex": speaker},
+                        filters=[{"index": 0, "filter_type": "Function",
+                                  "function": "PcSex", "comparison": "Equal", "id": "",
+                                  "value": {"type": "Integer", "data": pc}}])
+        self.spanish["Greeting 1"] = topic(
+            "Greeting 1", "Greeting",
+            line("g1", "", "g1F", "Male", 0, "El contrabando, amigo, ya vas viendo."),
+            line("g1F", "g1", "g1f", "Male", 1, "El contrabando, amiga, ya vas viendo."),
+            line("g1f", "g1F", "g1fF", "Female", 0, "El contrabando, amigo, ya vas viendo."),
+            line("g1fF", "g1f", "", "Female", 1, fmf_text))
+        self.rows += [("g1", "Greeting 1", en, "id"),
+                      ("g1F", "Greeting 1", en, "player-sex-copy"),
+                      ("g1f", "Greeting 1", en, "sex-copy"),
+                      ("g1fF", "Greeting 1", en, "player-sex-copy")]
+
+    def test_a_copy_of_a_copy_shares_the_rows_at_the_end_of_the_chain(self) -> None:
+        # Regression: linkmap followed copy_of one step, so 4177538260429124847F
+        # (FmF) looked for rows on its sibling Fm, which holds none, and failed.
+        self.four_way("El contrabando, amiga, ya vas viendo.")
+        self.assertEqual({r.id for r in self.seed()}, {"g1"})
+        self.assertEqual(self.check(), [])
+        self.rewrite("g1fF", "Nada, amiga.")
+        self.assertEqual(self.check(), [("unreachable", "g1fF", "contrabando", "")])
+
     def test_a_line_not_aligned_as_a_copy_needs_its_own_rows(self) -> None:
         self.split("id")
         self.assertEqual({r.id for r in self.seed()}, {"g1", "g1f"})
@@ -416,7 +450,13 @@ class CollisionsTest(Fixture):
         self.rows[-1] = ("g1f", "Greeting 1", self.rows[-1][2], "id")
         self.assertEqual(self.hits(), [("Vas", "g1f")])
 
+    def test_a_copy_of_a_copy_uses_the_rows_at_the_end_of_the_chain(self) -> None:
+        self.four_way("El contrabando, amiga, ya vas viendo.")
+        self.assertEqual({r.id for r in self.seed()}, {"g1"})
+        self.assertEqual(self.hits(), [])
+
     split = CheckTest.split
+    four_way = CheckTest.four_way
 
 
 class TopicGraphSubsumedTest(Fixture):

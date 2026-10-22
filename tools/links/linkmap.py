@@ -285,18 +285,29 @@ def reused_ids(lines: Iterable[topic_graph.Line]) -> set[str]:
     return {i for i, t in topics_of.items() if len(t) > 1}
 
 
-def sibling_of(line: topic_graph.Line, copies: set[str]) -> str:
-    """The id whose rows a speaker-sex copy shares, when aligned.tsv pairs
-    the line as `sex-copy`; empty otherwise (TOOLING 276)."""
-    return line.copy_of if line.id.lower() in copies else ""
+Owners = dict[tuple[str, str], str]
+
+
+def owners_of(lines: Iterable[topic_graph.Line], copies: set[str]) -> Owners:
+    """`topic_collisions.copy_owners` over the Spanish lines: for each line
+    aligned as a copy, the id whose rows it shares."""
+    return topic_collisions.copy_owners(
+        ((line.id, line.topic, line.copy_of) for line in lines), copies)
+
+
+def sibling_of(line: topic_graph.Line, owners: Owners) -> str:
+    """The id whose rows a sex copy shares, when aligned.tsv pairs the line
+    as a copy, followed down a chain of copies; empty otherwise (TOOLING
+    276; `topic_collisions.copy_owners`)."""
+    return owners.get((line.id.lower(), line.topic.lower()), "")
 
 
 def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
-                 reused: set[str], copies: set[str],
+                 reused: set[str], owners: Owners,
                  en_text: str | None = None) -> View:
     """The Spanish half of a View: the line's key and what links in it."""
     return View(line, line.topic if line.id.lower() in reused else "",
-                sibling_of(line, copies), en_text, spanish_links(line, spanish))
+                sibling_of(line, owners), en_text, spanish_links(line, spanish))
 
 
 def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
@@ -327,6 +338,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         for en_id in en_ids:
             es_of.setdefault(en_id.lower(), []).append(es_id)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
+    owners = owners_of(lines, copies)
     reused = reused_ids(lines)
 
     tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
@@ -338,7 +350,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         if raw is None:
             raw = by_id.get(line.id.lower())
         en_text = topic_graph.unescape(raw) if raw else None
-        view = spanish_view(line, spanish, reused, copies, en_text)
+        view = spanish_view(line, spanish, reused, owners, en_text)
         if en_text:
             view.en_ref, view.en_all = english.link_sets(en_text, line.who)
             if line.dialogue_type == "Topic":
@@ -542,7 +554,8 @@ class Spoken:
                  pairs: dict[str, set[str]] | None = None) -> None:
         self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish(
             src_dirs, structural=False)
-        _by_key, _by_id, self.copies = topic_graph.read_english_text(aligned)
+        _by_key, _by_id, copies = topic_graph.read_english_text(aligned)
+        self.owners: Owners = owners_of(self.lines, copies)
         self.reused = reused_ids(self.lines)
         # Spanish topic (lower) -> the English topics (lower) it translates,
         # from topics.tsv; used only to retire an en-* row a new link carries.
@@ -558,7 +571,7 @@ class Spoken:
     def rows(self, manifest: Manifest, iid: str, topic: str) -> list[Row]:
         """The rows that apply to the line, a sex copy's sibling rows included."""
         lines = self.find(iid, topic)
-        sibling = sibling_of(lines[0], self.copies) if lines else ""
+        sibling = sibling_of(lines[0], self.owners) if lines else ""
         return manifest.for_line(iid, topic, sibling)
 
 
@@ -631,7 +644,7 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
             continue
         texts[(rw.id.lower(), rw.topic.lower())] = rw.text
         touched.add(rw.id.lower())
-        sibling = sibling_of(lines[0], spoken.copies)
+        sibling = sibling_of(lines[0], spoken.owners)
         if sibling:
             touched.add(sibling.lower())
 
@@ -687,7 +700,7 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     manifest = Manifest(after)
     views: list[View] = []
     for line in spoken.lines:
-        sibling = sibling_of(line, spoken.copies).lower()
+        sibling = sibling_of(line, spoken.owners).lower()
         if line.id.lower() not in touched and sibling not in touched:
             continue
         text = texts.get((line.id.lower(), line.topic.lower()), line.text)
@@ -696,7 +709,7 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
         if text != line.text:
             line = copy.copy(line)
             line.text = text
-        views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.copies))
+        views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.owners))
     tree = Tree(topic_graph.Side(), spoken.spanish, [v.line for v in views], views,
                 {}, {}, [], [], set())
     new_ids = {id(r) for r in added}

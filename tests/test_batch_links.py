@@ -332,6 +332,36 @@ class ApplyTest(BatchFixture):
         self.assertEqual(result, 0, output)
         self.assertIn(("accident", "g1", "Vas", "vas", ""), self.manifest_rows())
 
+    def test_an_accident_a_copy_of_a_copy_still_uses_is_kept(self) -> None:
+        # A batch that rewrites Mm judges every line that shares its rows,
+        # FmF at the end of the chain included (Regression: one step of
+        # copy_of left FmF out, so its "vas" did not keep the row).
+        en = "Smuggling here, friend, you know."
+        self.english.extend(topic("Greeting 1", "Greeting",
+                                  info("g1", "Greeting", en, "npc")))
+
+        def line(iid: str, prev: str, nxt: str, speaker: str, pc: int, text: str
+                 ) -> dict[str, object]:
+            return info(iid, "Greeting", text, "npc", prev_id=prev, next_id=nxt,
+                        data={"dialogue_type": "Greeting", "speaker_sex": speaker},
+                        filters=[{"index": 0, "filter_type": "Function",
+                                  "function": "PcSex", "comparison": "Equal", "id": "",
+                                  "value": {"type": "Integer", "data": pc}}])
+        self.spanish["Greeting 1"] = topic(
+            "Greeting 1", "Greeting",
+            line("g1", "", "g1F", "Male", 0, "El contrabando, amigo, ya vas viendo."),
+            line("g1F", "g1", "g1f", "Male", 1, "El contrabando, amiga."),
+            line("g1f", "g1F", "g1fF", "Female", 0, "El contrabando, amigo."),
+            line("g1fF", "g1f", "", "Female", 1, "El contrabando, amiga, ya vas viendo."))
+        self.rows += [("g1", "Greeting 1", en, "id"),
+                      ("g1F", "Greeting 1", en, "player-sex-copy"),
+                      ("g1f", "Greeting 1", en, "sex-copy"),
+                      ("g1fF", "Greeting 1", en, "player-sex-copy")]
+        self.assertEqual({r.id for r in self.seed()}, {"g1"})
+        result, output = self.apply([self.item("g1", "El contrabando, amigo.")])
+        self.assertEqual(result, 0, output)
+        self.assertIn(("accident", "g1", "Vas", "vas", ""), self.manifest_rows())
+
     def test_a_new_link_retires_the_en_row_it_now_carries(self) -> None:
         self.seeded("Smuggling is everywhere.", "Está por todas partes.")
         self.edit_map(lambda r: True if r.kind != "en-drop" else False,

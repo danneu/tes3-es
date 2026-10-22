@@ -287,6 +287,27 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(),
                          '7F\n8F@unirte a la Casa Hlaalu\n')
 
+    def test_no_unsplit_note_writes_an_empty_list_and_says_0(self) -> None:
+        # Regression (STATUS A375): with no "unsplit:" note `finish` wrote no
+        # file and printed nothing, so a list an earlier finish wrote stood.
+        self.ready()
+        stale = self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt'
+        stale.parent.mkdir(parents=True, exist_ok=True)
+        stale.write_text('7F\n', encoding='utf-8')
+        _, out, _ = self.finish()
+        self.assertEqual(stale.read_text(encoding='utf-8'), '')
+        self.assertIn('unsplit: 0 pairs to undo', out)
+        self.assertIn('finish: 2 of 2 dry-runs passed (2 would change, 0 already matching), '
+                      '0 blocked; 0 unknown words; 0 unsplit', out)
+
+    def test_the_summary_counts_a_failed_dry_run_and_unchecked_spelling(self) -> None:
+        self.ready()
+        self.runner.dry[self.chunks[1].replace('.json', '.verified.json')] = rl.Proc(1, '', 'boom')
+        self.runner.spell = rl.Proc(2, '', 'spell-batch: cannot run\n')
+        _, out, _ = self.finish()
+        self.assertIn('finish: 1 of 2 dry-runs passed (1 would change, 0 already matching), '
+                      '1 blocked; spelling unchecked; 0 unsplit', out)
+
     def test_spell_gets_meta_from_the_chunk(self) -> None:
         self.ready()
         self.runner.spell = rl.Proc(1, json.dumps(dict(unknown=[dict(
