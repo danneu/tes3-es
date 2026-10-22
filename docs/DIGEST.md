@@ -201,8 +201,8 @@ here.
 
 - Quest titles: an English gerund or imperative is a Spanish infinitive ("Recoger jalea de scrib"); "Hortator" is "Adalid" in titles too; grace quests read "Templo: Gracia de X". (DEC-0133, DEC-0318)
 - Journal events take the preterite; the present perfect only for a current state. (DEC-0133)
-- The remaining journal index differences from vanilla are deliberate; two entries at one index never both fire (the engine takes the first). (DEC-0208)
-- Two DialogueInfo scripts keep their fixed journal index (TT_Compassion 100, TT_FalseIncarnate 55) with `esm-drift-keep.tsv` rows: a master write to a missing index is the one exception of its kind. (DEC-0350)
+- The journal flags that differ from vanilla are deliberate; never add a second entry at an index that has one (the engine takes the first). (DEC-0208)
+- Two DialogueInfo scripts keep a fixed journal index (TT_Compassion 100, TT_FalseIncarnate 55) with `esm-drift-keep.tsv` rows: a master write to a missing index is the only such exception. (DEC-0348, DEC-0350)
 
 ## UI and l10n
 

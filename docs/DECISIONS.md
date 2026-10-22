@@ -1033,15 +1033,14 @@ Why: a player with the expansions sees only the last master's text, so an older 
 
 Rejected: keeping a fuller older text that describes an effect wrongly (DetectAnimal). Keeping a blanked name as a courtesy tooltip.
 
-## DEC-0208. The folded journal flags reviewed against the English: four fixed, nine kept (2026-09-11)
+## DEC-0208. The journal flags that differ from vanilla are deliberate (2026-09-11)
 
-Context: entry DEC-0202 folded the upstream author's journal corrections into the plugins without judging the 69 that differ from vanilla. A replay of the load order against the last English master finds 14 live journal entries whose quest state or index differs (`scratch/archive/20260911-journal-flags-review.md`). The engine resolves a journal index to the first entry that carries it (`apps/openmw/mwdialogue/journalentry.cpp:87-99`, f4bec414), so a second entry at the same index never fires.
+Rule: The quest flags that differ from vanilla stay: they close a decline branch Bethesda left open, or reopen it with Restart (EB_Bone, EB_Invisible, EB_Unrequited, HH_EggMine, MV_BountyHunter), drop a redundant title (HR_Shurinbaal), or add the title VA_VampChild lacked. A1_6_AddhiranirrInformant 45 and 60 carry the Finished flag Bloodmoon.esm gives them in every plugin, the Tribunal one included. The quests with no title or two titles are vanilla's own state and stay as they are. Never add a second journal entry at an index that already has one.
 
-Decision: (1) The A1_6_AddhiranirrInformant twin at index 45 is deleted; it could never fire, so no save can name it, and its coverage-keep row goes with it. The vanilla entry at 45 and the Tribunal copy at 60 take the Finished flag Bloodmoon.esm gives them. (2) MV_AbusedHealer 75 loses the flag the author added on a side note (the quest resolves at 80 or 85). (3) MV_RichTrader 25 regains the flag the author dropped. (4) The nine remaining differences stay: they close a decline branch Bethesda left open (EB_Bone, EB_Invisible, EB_Unrequited, HH_EggMine, MV_BountyHunter), drop a redundant title (HR_Shurinbaal) or add the one VA_VampChild lacked. The 81 quests with no title and the two with two are vanilla's own state and are not touched.
+Why: The engine resolves a journal index to the first entry that carries it, so a second entry at that index never fires (references/openmw apps/openmw/mwdialogue/journalentry.cpp#JournalEntry::idFromIndex). The review is docs/evidence/208/20260911-journal-flags-review.md.
 
-Rejected: reverting all 69 to vanilla (most are real fixes); keeping the twin for save compatibility (it never fired).
-
-Consequences: 4 files, 5 records; 14 -> 9 differences, all listed as kept in the review; gates 0, 426 tests. STATUS run E07.
+Rejected: reverting every flag to vanilla, since most are real fixes.
+Rejected: keeping a duplicate entry at one index for save compatibility, since it never fired, so no save names it.
 
 ## DEC-0209. "honor" is honrar; glorificar only for glorify (2026-09-11)
 
@@ -1633,36 +1632,11 @@ stubs, 3 clone re-declarations; 0 stubs short of vanilla. Extends DEC-0203.
 
 ## DEC-0350. Two Bethesda journal slips stay fixed: 'compasión' and 'falso encarnado' (2026-10-19)
 
-Context: DEC-0348(3) restores every non-text value to the masters. Two
-DialogueInfo scripts in the upstream import differ from Morrowind.esm
-because the master writes a journal index that does not exist. OpenMW
-throws "unknown journal index" for such a write
-(apps/openmw/mwdialogue/journalentry.cpp#idFromIndex), so the entry is
-never written and the rest of the script does not run.
-- 'compasión' 613064632292223605 (Tuls Valen, "compassion"). The master
-  writes `Journal TT_Compassion 110`. TT_Compassion has 10, 50, 100 and
-  200. Ours writes 100, "Tuls Valen thanked me for curing Bulfim
-  gra-Shugharz". The same script grants the Temple reputation, which a
-  throw skips.
-- 'falso encarnado' 98417052332465 (Elvil Vidron, "false incarnate",
-  Choice 3 "Show him the Moon-and-Star ring"). The master writes
-  `Journal TT_Compassion 55`, which does not exist. Ours writes
-  `Journal TT_FalseIncarnate 55`, which exists in Morrowind.esm
-  (208813206730401638, "I showed Elvil Vidron the Moon-and-Star ring. He
-  recognized me as the true incarnate."). That is the event this line
-  closes. Phase 1 said that neither index exists. It looked only at the
-  last master, which re-saves TT_FalseIncarnate with 0, 10 and 100 only;
-  Morrowind.esm's 50, 55 and 60 stay live under it.
+Rule: Where a master's DialogueInfo script writes a journal index that does not exist, the plugin keeps a write to the index the line means, with an `esm-drift-keep.tsv` row, as an exception to DEC-0348(3). Two lines qualify: 'compasión' 613064632292223605 writes TT_Compassion 100 (the master writes 110), and 'falso encarnado' 98417052332465 writes TT_FalseIncarnate 55 (the master writes TT_Compassion 55). The owner confirmed both.
 
-Decision: both scripts keep the existing index, as an exception to
-DEC-0348(3) for a journal write that the masters make to a missing index.
-Each has a row in `esm-drift-keep.tsv` that cites this entry.
+Why: OpenMW throws "unknown journal index" on such a write (apps/openmw/mwdialogue/journalentry.cpp#idFromIndex), so the entry is never written and the rest of the script does not run; on 'compasión' that skips the Temple reputation too. TT_FalseIncarnate 55 is live in Morrowind.esm even though the last master re-saves the quest without it.
 
-Rejected: restoring the master's value. The journal entry would never be
-written, and on 'compasión' the reputation and disposition would be
-lost too.
-
-Consequences: 2 keep rows. The owner confirmed both (2026-10-19).
+Rejected: restoring the master's value, which loses the journal entry and, on 'compasión', the reputation and disposition.
 
 ## DEC-0351. How the non-text drift is restored to the masters (2026-10-19)
 
