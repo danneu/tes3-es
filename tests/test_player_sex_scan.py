@@ -57,6 +57,12 @@ class HitsTest(unittest.TestCase):
                          ["cop2:se te ve preparado"])
         self.assertEqual(scan.hits_2p("Me resultas muy trabajador."),
                          ["cop2:resultas muy trabajador"])
+        # A word in -o too: the plain "estás" must not take "resultando".
+        self.assertEqual(scan.hits_2p("No me estás resultando muy simpático."),
+                         ["cop2:estás resultando muy simpático"])
+        self.assertEqual(scan.hits_2p("Me estabas resultando pesado."),
+                         ["cop2:estabas resultando pesado"])
+        self.assertEqual(scan.hits_2p("Estás cansado."), ["cop2:Estás cansado"])
 
     def test_other_subjects_of_resultar_and_ver_do_not_hit(self) -> None:
         for text in ("No me resulta agradable.", "Resultas mejor así.",

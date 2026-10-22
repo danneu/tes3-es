@@ -129,16 +129,17 @@ DEGREE = (r"(?:(?:muy|tan|bastante|más|menos|demasiado|algo|un\s+poco|realmente
 # (-tor, -sor) agrees too ("resultando muy encantador"), RESULT_RE.
 RESULT = (r"result(?:as|aste|arás|arías|abas)|est(?:ás|abas|arás|arías)\s+resultando|"
           r"has\s+resultado|se\s+te\s+(?:ve|veía|verá|nota|notaba)")
-COP2 = (r"eres|estás|estas|seas|estés|fuiste|fueras|fueses|eras|estabas|estuviste|"
+COP2 = (  # "resultar" said of the player, and an impersonal "se te ve": "No me
+        # estás resultando muy simpático", "Se te ve indispuesto" (STATUS
+        # A367). First, so a plain "estás" does not take "resultando" and
+        # end the match; a bare "resulta" or "te ve" takes other subjects.
+        rf"{RESULT}|"
+        r"eres|estás|estas|seas|estés|fuiste|fueras|fueses|eras|estabas|estuviste|"
         r"serás|estarás|serías|estarías|has\s+sido|has\s+estado|hayas\s+sido|"
         r"hayas\s+estado|habrás\s+sido|habías\s+sido|pareces|parecías|pareciste|"
         r"te\s+ves|te\s+veías|te\s+verás|quedas|quedaste|te\s+quedes|te\s+quedas|"
         r"te\s+quedaste|te\s+sientes|te\s+sentirás|te\s+has\s+vuelto|te\s+volviste|"
         r"te\s+hiciste|te\s+has\s+hecho|te\s+consideras|"
-        # "resultar" said of the player, and an impersonal "se te ve": "No me
-        # estás resultando muy encantador", "Se te ve indispuesto" (STATUS
-        # A367). A bare "resulta" or "te ve" takes other subjects.
-        rf"{RESULT}|"
         r"te\s+crees|te\s+consider(?:a|an|ará|arán|aría|arían|aba|aban)|"
         r"luces|andas|vas|vienes|llegaste|regresaste|vuelves|volviste|"
         r"sigues|seguirás|te\s+mantienes|te\s+encuentras|te\s+hallas|"
