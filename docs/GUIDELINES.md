@@ -192,6 +192,10 @@ respect the batch's scope.
   are informative only. Where the English has a unique or playful word,
   coin one rather than borrowing a plain dictionary word from them
   (DECISIONS 38).
+- Whimsy is fine: Morrowind's own English is odd and playful, and a
+  coinage, a form or a turn of phrase may be too. It must land for a
+  Spanish speaker, who gets the joke or the flavor without stumbling over
+  it (DECISIONS 445(3)).
 - Proper nouns of people and places are kept as in English unless the
   upstream already translated them (for example "Sexta Casa" for Sixth
   House). Check `tmp/core/aligned.tsv` before translating a name that looks

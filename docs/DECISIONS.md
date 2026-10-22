@@ -6848,3 +6848,37 @@ Consequences: `docs/briefs/player-sex-verdict.md` lists the cases. Run
 ps-p13 splits the lines, rereads the bare ranks that earlier none rows
 kept under 390(6), and fixes the Ranis Athrys twin that still says "para
 un %PCRank".
+
+## 445. The female forms of the ranks, and whimsy that lands (2026-10-22, extends 444)
+
+Context: 444(1) gives a rank written out about the player her sex, and
+run ps-p13 and a greetings read of 162 lines use the female forms. Most
+are regular ("gran maestra", "consejera", "espadachina"), but a few have
+no settled feminine. 444's Context also says three twins "already say
+'maestra del Gremio'"; that was wrong: none did, and run ps-p13 fixes two
+of them (the third names the post, "el puesto de maestro del Gremio").
+
+Decision: (1) The ranks whose feminine was in doubt take these forms
+(owner 2026-10-22): Patriarch "matriarca" (the usual counterpart, and it
+fits a temple led by Almalexia, "Mother Morrowind"); Curate "clériga";
+Primate "primada"; Factor "factora"; "brujo" "bruja", read as a title,
+not an insult, in a Mages Guild greeting; "padre de la Casa" "madre de la
+Casa"; "caballero" "caballera" (277(1)). Every other rank takes its
+regular feminine. (2) With the rank agreeing, a twin restores what the
+old avoidance dropped: the article and adjectives of the male line ("te
+nombro nueva maestra del Gremio", "Eres la maestra del Gremio"). (3)
+Whimsy is fine, since Morrowind's own English is odd and playful: a
+coinage, a rank form or a turn of phrase may be playful too, as long as
+it lands for a Spanish speaker, who should get the joke or the flavor
+without stumbling over it (owner 2026-10-22).
+
+Rejected: (1) Dropping the address for the doubtful ranks: it loses the
+form of address the English has, and the feminines read fine in a world
+where women hold these offices. (2) "sacerdotisa" for Curate and "dama"
+for knight: other words, not the rank's own. (3) Sex-neutral rank
+records so the stats screen agrees: the records are one per rank for
+both sexes (390(6)), and renaming every rank is a far larger change than
+the mismatch costs.
+
+Consequences: GUIDELINES.md "Names" says whimsy must land. The
+player-sex verdict brief and the run addenda use the forms in (1).

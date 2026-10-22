@@ -1,13 +1,25 @@
 # tes3-es
 
-A Spanish translation of Morrowind, Tribunal and Bloodmoon for OpenMW. The
-plugins are kept unpacked as JSON, so the Spanish can be edited, diffed and
-versioned in git, then rebuilt into .esp files.
+A meticulous Spanish translation of Morrowind, Tribunal, Bloodmoon and a growing list of popular plugins.
 
 **OpenMW is required.** The plugins carry edited script source without
 recompiled bytecode. OpenMW compiles the source when it loads a plugin; the
 original engine runs only the embedded `SCDT` bytecode, which still holds the
 old strings and cell names.
+
+## Goal
+
+A Spanish-speaker should have a full, immersive, unbroken experience that
+remains entirely in Spanish without the usual bugs and incompleteness of human
+translations.
+
+## Features
+
+- Neutral Latin American Spanish (Mexican norms as a tie-breaker)
+- Gendered language: player gender determines their faction titles, honorifics,
+  adjectives, and more in NPC dialogue.
+- Voices redubbed into Spanish
+- Regular rounds of AI verification to catch new mistakes and corrections.
 
 ## Status
 

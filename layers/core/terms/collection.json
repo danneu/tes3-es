@@ -7928,7 +7928,9 @@
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Caballeros de la Guirnalda"
+          "Caballeros de la Guirnalda",
+          "Caballera de la Guirnalda",
+          "Caballeras de la Guirnalda"
         ]
       },
       "matching": {
@@ -7938,14 +7940,17 @@
         ],
         "forward_spanish_forms": [
           "Caballero de la Guirnalda",
-          "Caballeros de la Guirnalda"
+          "Caballeros de la Guirnalda",
+          "Caballera de la Guirnalda",
+          "Caballeras de la Guirnalda"
         ]
       },
       "rationale": "Imperial Legion rank 9, DECISIONS 72; the Garland is a named honor, so it keeps its capital.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        72
+        72,
+        445
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -7972,7 +7977,9 @@
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Caballeros del Dragón Imperial"
+          "Caballeros del Dragón Imperial",
+          "Caballera del Dragón Imperial",
+          "Caballeras del Dragón Imperial"
         ]
       },
       "matching": {
@@ -7982,14 +7989,17 @@
         ],
         "forward_spanish_forms": [
           "Caballero del Dragón Imperial",
-          "Caballeros del Dragón Imperial"
+          "Caballeros del Dragón Imperial",
+          "Caballera del Dragón Imperial",
+          "Caballeras del Dragón Imperial"
         ]
       },
       "rationale": "Imperial Legion rank 10, DECISIONS 72; the Imperial Dragon is the Emperor's own emblem, a proper name.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        72
+        72,
+        445
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -9599,7 +9609,9 @@
         "unclassified": [
           "Novato",
           "Novicios",
-          "Novatos"
+          "Novatos",
+          "Novata",
+          "Novatas"
         ]
       },
       "matching": {
@@ -9611,13 +9623,17 @@
           "Novicio",
           "Novato",
           "Novicios",
-          "Novatos"
+          "Novatos",
+          "Novata",
+          "Novatas"
         ]
       },
       "rationale": "Novicio for religious ranks, Novato for secular guild ranks.",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        444
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -11540,6 +11556,17 @@
           "field": "text",
           "topic": "",
           "reason": "a retainer of the Direnni clan, not a Great House rank (DECISIONS 71(8)): \"vasallo de los Direnni\".",
+          "status": "accepted"
+        },
+        {
+          "term_id": "retainer.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "2327160341901424594",
+          "field": "text",
+          "topic": "Servicios",
+          "reason": "six filters leave no PcSex slot, so the line is reworded neutrally (DECISIONS 390(4), STATUS ps-p13): \"Si sirves a la Casa Hlaalu\" keeps the sense without the rank.",
           "status": "accepted"
         }
       ],
@@ -14549,7 +14576,9 @@
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Brujos"
+          "Brujos",
+          "Bruja",
+          "Brujas"
         ]
       },
       "matching": {
@@ -14559,14 +14588,17 @@
         ],
         "forward_spanish_forms": [
           "Brujo",
-          "Brujos"
+          "Brujos",
+          "Bruja",
+          "Brujas"
         ]
       },
       "rationale": "Hechicero is already the Sorcerer class; plural tolerated.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
-        13
+        13,
+        445
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -14581,19 +14613,7 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "warlock.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3081607236926473335",
-          "field": "text",
-          "topic": "mi oficio",
-          "reason": "the Female copy of the Warlock class line (DECISIONS 274): a woman of the class says \"Soy una bruja\", the feminine of Brujo; the Male copy 2025920237158899747 keeps \"Soy un brujo\".",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Hechicero is already the Sorcerer class; plural tolerated.",
         "Hechicero is the Sorcerer class (DECISIONS 13)."
@@ -46915,7 +46935,9 @@
       "spanish": {
         "preferred": "archimaestro",
         "inflections": [
-          "archimaestros"
+          "archimaestros",
+          "archimaestra",
+          "archimaestras"
         ],
         "alternatives": [],
         "unclassified": []
@@ -46928,7 +46950,9 @@
         ],
         "forward_spanish_forms": [
           "archimaestro",
-          "archimaestros"
+          "archimaestros",
+          "archimaestra",
+          "archimaestras"
         ]
       },
       "rationale": "Every arch- title takes archi- (DECISIONS 233); refines 72(1), which had kept maestro supremo for Redoran.",
@@ -46940,7 +46964,8 @@
         }
       ],
       "decision_refs": [
-        233
+        233,
+        444
       ],
       "historical_decision_refs": [],
       "reservations": [],
