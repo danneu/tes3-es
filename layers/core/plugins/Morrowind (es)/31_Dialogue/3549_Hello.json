@@ -19268,7 +19268,7 @@
     "flags": "",
     "id": "43415714223371447",
     "prev_id": "23193251111863916186",
-    "next_id": "1249796152718521696",
+    "next_id": "43415714223371447F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 10,
@@ -19295,6 +19295,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "43415714223371447F",
+    "prev_id": "43415714223371447",
+    "next_id": "1249796152718521696",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Hlo_KF004.mp3",
+    "text": "Te derretirías en nuestros desiertos, muñeca de nieve.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -19303,7 +19361,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1249796152718521696",
-    "prev_id": "43415714223371447",
+    "prev_id": "43415714223371447F",
     "next_id": "159742469529149257",
     "data": {
       "dialogue_type": "Voice",
@@ -25034,7 +25092,7 @@
     "flags": "",
     "id": "57992216958612197",
     "prev_id": "1533513355464131359",
-    "next_id": "4140145881307121719",
+    "next_id": "57992216958612197F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 10,
@@ -25061,6 +25119,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "57992216958612197F",
+    "prev_id": "57992216958612197",
+    "next_id": "4140145881307121719",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Hlo_KM004.mp3",
+    "text": "Te derretirías en nuestros desiertos, muñeca de nieve.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCRace",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -25069,7 +25185,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4140145881307121719",
-    "prev_id": "57992216958612197",
+    "prev_id": "57992216958612197F",
     "next_id": "30787255681834215442",
     "data": {
       "dialogue_type": "Voice",
