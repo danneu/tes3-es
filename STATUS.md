@@ -44,12 +44,10 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 ### Remaining units
 
-Hand-kept: `layers/core/tables/prose-plan.tsv` minus the units of the runs
-done; update it in the same commit as the run. The unit partition is
-frozen in that file (written once by `just prose-report --write-plan`); do
-not regenerate it mid-pass, or unit membership shifts. Required units
-remaining: 0 (the books finished with run B24). Optional units remaining:
-189. The per-book notes are all done.
+Hand-kept from `layers/core/tables/prose-plan.tsv`, updated with each
+run. Its unit partition is frozen (written once by `just prose-report
+--write-plan`); regenerating it shifts units. Required units: 0.
+Optional: 189.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
@@ -62,12 +60,11 @@ remaining: 0 (the books finished with run B24). Optional units remaining:
 
 The one list of blocked or deferred work. ROADMAP.md "Deferred" and
 TODO.md "Owner" point here. Each item names its owning entry and who can
-unblock it. Close an item by doing the work and deleting it here; the
-commit names what closed it, and a ruling that outlives the item goes to
-its live owner (an entry, term row, note or docstring; DEC-0447).
+unblock it. Close an item by doing the work and deleting it here; a
+ruling that outlives the item goes to its live owner (an entry, term
+row, note or docstring; DEC-0447).
 
-Ask the owner one call at a time, with a recommendation and the option
-rejected (AGENTS.md). Wording and register calls are the editor's;
+Ask the owner one call at a time (AGENTS.md). Wording and register calls are the editor's;
 destructive steps, rows of the two protected lists and reversals of an
 earlier owner call go to the owner.
 
@@ -131,6 +128,12 @@ earlier owner call go to the owner.
 - **Project slimming** (DEC-0447, plan/261022-1259; brief
   `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
   notes hold one term-wide reason a term row should own (D4).
+- **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
+  bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
+  lesson paragraph opens with ' (now one ', ten ").
+- **Bark exemption** (DEC-0360). Measure `twin_drift` without
+  `tools/checks/twin_drift.py#is_bark`; keep it only for written sounds
+  that follow the clip (DEC-0331), not for stage directions.
 - **Majority-sweep leftovers** (DEC-0028; editor). Worn Key "Llave
   raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
   (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
@@ -171,20 +174,17 @@ earlier owner call go to the owner.
   Imperial male and Dark Elf male `>= 1000` pairs); the Random100 ladders
   still out of order (Redguard male d10, High Elf male d90, Dark Elf male
   d90, the Dark Elf caravaners); the Wood Elf female 5716288182357430080
-  on the speaker's Reputation. Left: an in-game test that the logged lines
-  fire as their rows intend.
-- **Patch for Purists layer** (owner, parked until the player-sex work is
-  finished and checked): the first mod layer and the test of the layer
-  system; research and owner decisions in
-  `docs/plans/20261022-pfp-layer-research.md`.
-- **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
-  after one release (TOOL-0369;
-  `docs/plans/impl/261020-0900-layer-first-layout.md`).
-- **FU2**: the build-failure test that passes vacuously (TOOL-0369; the
-  same plan).
-- **Replace the upstream art** in `layers/core/assets/` (`Bookart/` maps,
-  `Textures/` menu and journal buttons) with the project's own. Long-term,
-  tied to no version (DEC-0371).
+  on the speaker's Reputation. Left: an in-game test of the logged
+  lines.
+- **Patch for Purists layer** (owner; parked until the player-sex work is
+  checked): the first mod layer, which tests the layer system; research
+  and decisions in `docs/plans/20261022-pfp-layer-research.md`.
+- **FU1, FU2** (TOOL-0369;
+  `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
+  remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
+  build-failure test that passes vacuously.
+- **Own art** (DEC-0371; long-term, no version): replace the upstream
+  `Bookart/` maps and `Textures/` buttons in `layers/core/assets/`.
 
 ## Conventions worth remembering
 

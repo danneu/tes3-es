@@ -40171,12 +40171,12 @@
           "Libro de alcoba de Boethiah"
         ]
       },
-      "rationale": "A pillow book is erotica: the Thieves Guild quest wants it as \"dirt\" on a councilor's daughter (Aengoth lines). \"apoyo\" read \"pillow\" as a support. 14 dialogue lines cite the old name and must follow (DEC-0047(8)).",
+      "rationale": "A pillow book is erotica: the Thieves Guild quest wants it as \"dirt\" on a councilor's daughter (Aengoth lines). \"apoyo\" read \"pillow\" as a support.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Libro del apoyo de Boethiah",
-          "reason": "A pillow book is erotica: the Thieves Guild quest wants it as \"dirt\" on a councilor's daughter (Aengoth lines). \"apoyo\" read \"pillow\" as a support. 14 dialogue lines cite the old name and must follow (DEC-0047(8))."
+          "reason": "A pillow book is erotica: the Thieves Guild quest wants it as \"dirt\" on a councilor's daughter (Aengoth lines). \"apoyo\" read \"pillow\" as a support."
         }
       ],
       "decision_refs": [
@@ -41135,12 +41135,12 @@
           "Papeles antifantasmas"
         ]
       },
-      "rationale": "The text is a joke certificate that the Gateway Inn is free of ghosts; no exorcism happens (Uleni faked the haunting), and \"exorcización\" is not the Spanish word (exorcismo). 8 dialogue lines cite the old name and must follow (DEC-0047(8)).",
+      "rationale": "The text is a joke certificate that the Gateway Inn is free of ghosts; no exorcism happens (Uleni faked the haunting), and \"exorcización\" is not the Spanish word (exorcismo).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Certificado de exorcización",
-          "reason": "The text is a joke certificate that the Gateway Inn is free of ghosts; no exorcism happens (Uleni faked the haunting), and \"exorcización\" is not the Spanish word (exorcismo). 8 dialogue lines cite the old name and must follow (DEC-0047(8))."
+          "reason": "The text is a joke certificate that the Gateway Inn is free of ghosts; no exorcism happens (Uleni faked the haunting), and \"exorcización\" is not the Spanish word (exorcismo)."
         }
       ],
       "decision_refs": [
@@ -47285,7 +47285,7 @@
           "Glaciar Mortrag"
         ]
       },
-      "rationale": "The cell labels are the fixed reference (DEC-0108, DEC-0384(3)): prose and the topic id take the label verbatim, one place, one name.",
+      "rationale": "The cell labels are the fixed reference (DEC-0108, DEC-0384): prose and the topic id take the label verbatim, one place, one name.",
       "provenance": "documented",
       "rejected": [
         {
@@ -47565,9 +47565,14 @@
           "Culto Imperial"
         ]
       },
-      "rationale": "Capitals where it names the organization (DEC-0384(1), DEC-0026). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "rationale": "Capitals where it names the organization; a generic use (any imperial cult) stays lower case (DEC-0026). Consistent across the corpus at the 2026-10-20 consistency scan; recorded so lint keeps it one rendering.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "culto imperial",
+          "reason": "Lower case by majority: the majority came from drift, not a ruling, and it would split the faction from \"Legión Imperial\"."
+        }
+      ],
       "decision_refs": [
         "DEC-0026",
         "DEC-0384"
@@ -47797,7 +47802,7 @@
           "Grandes Casas"
         ]
       },
-      "rationale": "A decided name with capitals (DEC-0049(5)). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "rationale": "A decided name with capitals (DEC-0049). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
@@ -48481,7 +48486,7 @@
           "Nueve Divinos"
         ]
       },
-      "rationale": "A decided name with capitals (DEC-0049(5)). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "rationale": "A decided name with capitals (DEC-0049). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [
@@ -48885,7 +48890,12 @@
       },
       "rationale": "The noun first; the fronted 'honorable ejecución' was the calque (DEC-0040). The writ book names keep 'Mandato honorable de ejecución' (DEC-0157). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "honorable ejecución",
+          "reason": "The fronted adjective copies the English order; the journal majority that wrote it does not outweigh the calque."
+        }
+      ],
       "decision_refs": [
         "DEC-0040"
       ],

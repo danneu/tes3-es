@@ -381,7 +381,7 @@ def plan_rows(lines, target, minimum, maximum):
                  ["--plugin", plugin, "--unattached", "--type", kind], "--topic")
 
     # 6. Books, one unit per book: a book is far longer than a dialogue line,
-    # so the unit is the record, and Opus writes them (DEC-0040 note).
+    # so the unit is the record, and Opus writes them (DEC-0051).
     for ln in books:
         slug = re.sub(r"[^a-z0-9._-]+", "-", ln.id.lower()).strip("-")
         rows.append((f"book-{slug}", ["--books", ln.id], 1))

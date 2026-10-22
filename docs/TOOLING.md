@@ -1313,7 +1313,7 @@ Consequences: a new prose divergence fails the check set outright; test in tests
 
 Context: the cleanup audit found about 115 groups where one NPC says one English line two ways in Spanish, the regression DEC-0056 and DEC-0132(2) kept meeting.
 
-Decision: `scripts/twin_drift.py` counts groups of (speaker_id, English DialogueInfo text) whose Spanish twins differ; the speaker comes from the Spanish plugins, last one wins, and lines with no speaker id are not counted. Barks (at most 16 characters and 2 words, no `%`, DEC-0194(1)) and variants that differ only in gender endings or articles are excluded. A `twins` check in `checks.py` records `groups`, and `ratchet.tsv` pins it so it can only fall; it becomes a gate at 0 after the sweep.
+Decision: `scripts/twin_drift.py` counts groups of (speaker_id, English DialogueInfo text) whose Spanish twins differ; the speaker comes from the Spanish plugins, last one wins, and lines with no speaker id are not counted. Barks (at most 16 characters and 2 words, no `%`, DEC-0194) and variants that differ only in gender endings or articles are excluded. A `twins` check in `checks.py` records `groups`, and `ratchet.tsv` pins it so it can only fall; it becomes a gate at 0 after the sweep.
 
 Rejected: gating now; counting cross-speaker drift, which a player does not compare.
 
@@ -1343,7 +1343,7 @@ Consequences: `just spell` stays at 0. STATUS run RUN-A64.
 
 ## TOOL-0234. twin_drift.py: barks only in Voice topics, gender stems only o/a (2026-09-23)
 
-Context: R10 found two exemptions wider than DEC-0194(1) and the gender rule meant. `is_bark` excused any English line of at most 16 characters and two words, so a short answer in a spoken topic ("Very well.") said two ways was never counted. `stem` also stripped -e and -es, so "continúa" against "continúe" (tú against usted) passed as a gender variant.
+Context: R10 found two exemptions wider than DEC-0194 and the gender rule meant. `is_bark` excused any English line of at most 16 characters and two words, so a short answer in a spoken topic ("Very well.") said two ways was never counted. `stem` also stripped -e and -es, so "continúa" against "continúe" (tú against usted) passed as a gender variant.
 
 Decision: (1) A group is a bark group only when every one of its lines sits in a Dialogue record of type Voice (`voice_topics`); one spoken-topic line makes the whole group count. (2) A gender stem strips only o, a, os and as. "señores" against "señoras" now counts too; that pair is rare and is accepted as drift to read rather than a hole for tú/usted. Tests in tests/test_twin_drift.py.
 
@@ -1473,7 +1473,7 @@ Consequences: `twins groups 0`, 2 kept, 0 stale. Tests: tests/test_twin_drift.py
 
 Context: TOOL-0229 left out every line with no speaker id ("different NPCs saying one line a little differently is not drift a player compares"). Writer 19's recount (scratch/20260923-writer19-speakerless.py, -speakerless.tsv) found 475 such groups of one topic and one English line whose Spanish differs: 452 in Voice topics (Hello, Idle, Attack, Flee, Thief) and 23 in spoken topics. A speakerless line in a spoken topic is said by a population (a class, a faction, the guards of a cell), and a player who asks the same topic of two of its members does compare the answers: "¿Qué querías preguntar?" and "¿Qué quieres preguntar?" (Greeting 9), "patrono de carniceros" in one priest's list of lesser saints and not in the next. About nine of the 23 differ only in the article before %Faction ("del %Faction" for a Guild, "de la %Faction" for the Legión or a House), which follows the faction filter. Writer 20's task 9, 2026-09-23.
 
-Decision: (1) twin_drift.py also groups the lines with no speaker id by (Spanish topic id, English text). A group with a line outside a Voice topic is a `speakerless` group; a group said only in Voice topics is a `voice` group. (2) The exemptions of 229 and 234 apply to both (barks in Voice topics only; o/a gender variants), and one is added for every group, speaker groups included: the article before %Faction, contracted or not ("del", "de la", "al", "a la", "el", "la", "los", "las"), is read as agreement, since %Faction expands to the name of the faction the line's filter names. A dropped preposition ("del %Faction" against "%Faction") still counts. (3) twins-keep.tsv takes kind "topic" (who is the Spanish topic id) for a speakerless group that must differ. (4) The report is tmp/twin-drift-speakerless.tsv (kind spoken or voice, topic, en, variants, ids), and a second summary line, `twin-drift speakerless: N spoken groups, M records; V Voice groups, W records (not ratcheted) -> <out>`. checks.py records `speakerless` and `voice`; ratchet.tsv holds `twins speakerless`, and `voice` has no row. It is left to the Voice pass, where barks are varied across sibling records on purpose (DEC-0194(1)).
+Decision: (1) twin_drift.py also groups the lines with no speaker id by (Spanish topic id, English text). A group with a line outside a Voice topic is a `speakerless` group; a group said only in Voice topics is a `voice` group. (2) The exemptions of 229 and 234 apply to both (barks in Voice topics only; o/a gender variants), and one is added for every group, speaker groups included: the article before %Faction, contracted or not ("del", "de la", "al", "a la", "el", "la", "los", "las"), is read as agreement, since %Faction expands to the name of the faction the line's filter names. A dropped preposition ("del %Faction" against "%Faction") still counts. (3) twins-keep.tsv takes kind "topic" (who is the Spanish topic id) for a speakerless group that must differ. (4) The report is tmp/twin-drift-speakerless.tsv (kind spoken or voice, topic, en, variants, ids), and a second summary line, `twin-drift speakerless: N spoken groups, M records; V Voice groups, W records (not ratcheted) -> <out>`. checks.py records `speakerless` and `voice`; ratchet.tsv holds `twins speakerless`, and `voice` has no row. It is left to the Voice pass, where barks are varied across sibling records on purpose (DEC-0194).
 
 Rejected: grouping by the English topic (tmp/aligned.tsv carries the Spanish topic id, the name the player sees, and the report and keep file name the same thing). Ratcheting the Voice groups (most are bark wording varied on purpose, the optional Voice units are not planned, and a ratchet row would make every Voice edit that moves the count rewrite it). Exempting the %Faction article only in speakerless groups (a speaker line can carry a faction filter too; the rule is the same).
 
@@ -1499,7 +1499,7 @@ Consequences: STATUS run RUN-A141 (text) and RUN-A142 (the lexicon note).
 
 ## TOOL-0272. variety rows for "pinta", "de qué va" and "menudo" tightened; the %Faction article agrees only across factions; twins-keep.tsv counts variants (2026-09-23)
 
-Context: DEC-0268(3) asks for a variety-lexicon.tsv row for "pinta" meaning appearance. Review R24 found false positives in two rows of TOOL-0263: "de qu[eé] va" matches "Asegúrate de que van bien armados", and the "menudo" row matches the adjective ("un hombre menudo pero fuerte", "trozos menudos para") and "a  menudo" with two spaces (its guard was `(?<!a\s)`). R24 also found that twin_drift.py's %Faction rule (TOOL-0261(2)) excused any two copies whose article differed, even two copies for the same faction or a copy with no faction filter, where one article is simply wrong; and that a twins-keep.tsv row keeps excusing its group when a third wording drifts in beside the two accepted. Writer 23, 2026-09-23.
+Context: DEC-0268 asks for a variety-lexicon.tsv row for "pinta" meaning appearance. Review R24 found false positives in two rows of TOOL-0263: "de qu[eé] va" matches "Asegúrate de que van bien armados", and the "menudo" row matches the adjective ("un hombre menudo pero fuerte", "trozos menudos para") and "a  menudo" with two spaces (its guard was `(?<!a\s)`). R24 also found that twin_drift.py's %Faction rule (TOOL-0261(2)) excused any two copies whose article differed, even two copies for the same faction or a copy with no faction filter, where one article is simply wrong; and that a twins-keep.tsv row keeps excusing its group when a third wording drifts in beside the two accepted. Writer 23, 2026-09-23.
 
 Decision: (1) A "pinta" row: "pinta(s)" after buena/mala (not after "de" or "de muy", so "tipos de mala pinta" passes), la, tu, su, sus, mi, esa, esta, qué, a form of tener, or con; "yegua pinta" (the adjective) and the verb ("Ella pinta retratos") pass. Replacement "te ves (bien/mal), se ve (mal), aspecto, cara de, se ve que, parece". Known false positive: the verb after a pronoun ("la pinta de rojo"). (2) The "de qué va" row matches only the accented "qué". (3) The exclamative "menudo" row matches only clause-initial: line start, "¡", an opening quote or parenthesis, punctuation and a space, or "y"; that also covers "a menudo" with any spacing, "por lo menudo" and the adjective after a noun, so the "a" and "por lo" lookbehinds go; the "menudo y" guard stays. (4) `LEXICON_CANDIDATE` gains `pint`; the source hash is recomputed. (5) twin_drift.py reads each DialogueInfo's speaker_faction (`factions()`), and the article before %Faction counts as agreement only between two variants whose copies are all filtered on factions, none shared between the two. Otherwise the article is part of the wording, "el %Faction" against "la %Faction" included, which the o/a rule would otherwise pass. Variants are compared pairwise, not only against the first. (6) twins-keep.tsv gains a key column `variants`, the number of Spanish wordings a row accepts (Eno Hlaalu's row: 2). A group with another count is not excused: it is reported, and the row goes stale.
 
@@ -1592,7 +1592,7 @@ or the adjective. (3) "tener" in any form, now also "tuv-" (tuvo, tuve,
 tuvieron), optionally followed by "una" ("tiene una pinta horrible"). (4)
 "de pinta" followed by a word other than "de" ("gente de pinta rara"); the
 lookahead takes the singular only, so "una tela de pintas blancas" passes.
-"tipos de mala pinta" and "yegua pinta" still pass (DEC-0268(2)). (5)
+"tipos de mala pinta" and "yegua pinta" still pass (DEC-0268). (5)
 The prefilter stem "pint" is unchanged; LEXICON_CANDIDATE_SOURCE_SHA256 is
 updated. (6) tests/test_variety.py gains the five new hits and three
 passes ("El artista que pinta retratos", "con pintas rojas", "de pintas
@@ -2753,8 +2753,8 @@ live there.
 
 Decision: `tools/checks/typography.py` (`just typography`) joins the check
 set in `tools/checks/runner.py#commands_for` and fails on:
-(1) marks: a "¿" or "¡" not closed in the same sentence (DEC-0049, DEC-0074,
-DEC-0194); (2) spaces: a double space the field's English lacks; (3) invisible:
+(1) marks: a "¿" or "¡" not closed in the same sentence (DEC-0049);
+(2) spaces: a double space the field's English lacks; (3) invisible:
 soft hyphens, no-break and zero-width spaces; (4) quotes: curly or angle
 quotes (DEC-0144, DEC-0313(4)); (5) dashes: "--", except runs of three or more
 hyphens (DEC-0375); (6) magicka: "Magicka" capitalized mid-sentence
@@ -3225,7 +3225,7 @@ scan's count and rewrites its ratchet row.
 
 ## TOOL-0397. The `voice-text` gate holds a voiced line to its clip (2026-10-21)
 
-Context: DEC-0388(3) and DEC-0338 keep a voiced line's text until its
+Context: DEC-0388(3) keeps a voiced line's text until its
 Spanish clip is regenerated, but only `just voice-stale` compared them, by
 hand, and it skips female twins. A twin plays its male line's clip, so a
 feminized twin of a voiced line says other words than the player hears.

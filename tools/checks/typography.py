@@ -9,7 +9,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
 
   marks      every "?" and "!" closes a "¿" or "¡" opened in the same
              sentence, and every opener is closed before the sentence ends
-             (DEC-0049, DEC-0074, DEC-0194). A run of one mark counts once
+             (DEC-0049). A run of one mark counts once
              ("¡¡¡AAAH!!!"); "..." does not end a sentence, so an
              interrupted question still needs its "?" ("¿Puedes...?").
   spaces     a run of two or more spaces between two words where the
@@ -29,7 +29,7 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              (term magicka.attribute).
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
              no sentence starts, alone or before a name, and "Sera" so
-             before a name (DEC-0299, DEC-0378, DEC-0379: titles of address are
+             before a name (DEC-0299, DEC-0378: titles of address are
              lower case; a bare "Sera" may be another word). A line start, so a
              signature, keeps the capital.
   numbers    a numeral outside the tags written "1.000" or "1,000", five or

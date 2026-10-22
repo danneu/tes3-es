@@ -44,10 +44,11 @@ every other wording that must differ, such as the two DEC-0339 renderings of
 Two kinds of difference are deliberate and are not counted, following the
 audit's classification:
 
-  * barks (DEC-0194(1)): in a Voice topic only, an English line of at
-    most 16 characters and two words with no `%` variable, such as "Groan."
-    or "Hmph!". Sounds are varied across sibling records on purpose; a
-    short answer in a spoken topic ("Very well.") is not a bark.
+  * barks: in a Voice topic only, an English line of at most 16
+    characters and two words with no `%` variable, such as "Groan." or
+    "Hmph!". These are not counted: a voice line keeps its actor's
+    interjection (DEC-0331). A short answer in a spoken topic ("Very
+    well.") is not a bark.
   * gender agreement: variants that differ only in gendered endings or
     articles (o/a, os/as, el/la, un/una ...), which follow a sex or item
     filter rather than a choice of wording. Only o/a endings are stems, so
@@ -146,7 +147,7 @@ def fold(text: str) -> str:
 
 
 def is_bark(en: str, voice: bool) -> bool:
-    """A short sound line whose Spanish is varied on purpose (DEC-0194(1)).
+    """A short sound line of a Voice topic, not counted as drift (DEC-0331).
 
     Only a Voice topic has barks; a short line of a spoken topic ("Very
     well.") is an answer and must read the same every time.
