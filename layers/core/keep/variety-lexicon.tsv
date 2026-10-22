@@ -15,6 +15,8 @@
 # Deliberately NOT listed (they are neutral, or universal enough to keep):
 #   echar un vistazo, gafas, conducir, tontería, me da igual, fastidiar,
 #   recoger/escoger/acoger (only bare "coger" is the problem).
+#   mala leche (in Latin America it can also mean bad luck), colega (a
+#   colleague everywhere).
 pattern	note	replacement
 (?<![^\W\d_])cog[eií]\w*	coger in the indicative/infinitive; obscene in most of LatAm. recoger, escoger, acoger are not matched (a letter precedes "cog")	tomar, agarrar, atrapar
 (?<![^\W\d_])coj(?:a|as|an|amos|áis)(?![^\W\d_])	coger in the subjunctive/present 1sg (coja, cojan, cojo). cojo (lame) excluded; FP: "coja" the adjective "lame"	tome, agarre

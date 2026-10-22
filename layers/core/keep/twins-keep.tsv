@@ -7,7 +7,7 @@
 # kind "literal": who is "any" and en a script literal (MessageBox, Choice or
 # Say string), as tmp/core/twin-drift-literals.tsv prints it.
 # variants is the number of Spanish wordings accepted: a group with more (or
-# fewer) is reported, and the row goes stale (TOOL-0272).
+# fewer) is reported, and the row goes stale (tools/checks/twin_drift.py).
 # `#` comments allowed, note required; a row that excuses no group is stale
 # and fails the check (keeps.py).
 # kind	who	en	variants	note

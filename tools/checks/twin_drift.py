@@ -57,7 +57,10 @@ audit's classification:
     speaker_faction filters name different factions: "del %Faction" for
     the Gremio and "de la %Faction" for the Legión follow each faction's
     gender, while two copies for one faction, or a copy with no faction
-    filter, must say the same article.
+    filter, must say the same article. No table of faction genders is
+    kept: the check needs only to know that the copies' factions differ,
+    which their filters show, and a table would be one more file to keep
+    current.
   * a line split by speaker sex (DEC-0274): a Spanish-only copy that
     align.py pairs with the English of its sibling (match "sex-copy") may
     word the speaker as it must ("sacerdote" / "sacerdotisa" is not an o/a

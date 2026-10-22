@@ -217,6 +217,13 @@ def vosotros_hits(text):
 # A deliberately broad union of text every lexicon rule must consume. It is
 # only a rejection filter: candidate fields still run all authoritative rules
 # below. Keep stems broad so false positives cost time but never hide a hit.
+# LEXICON_CANDIDATE_SOURCE_SHA256 is the hash of the pattern column of the
+# word lists this union was checked against (read_lexicon). A pattern edit
+# that leaves it stale turns the prefilter off (correct, only slower), and
+# tests/test_variety.py#LexiconPrefilterTests fails. So a new or changed
+# row widens a stem here if it needs one, recomputes the hash, and adds a
+# hit of its own to that test's sample text, which carries one per row
+# family: a missing stem then fails the test too.
 LEXICON_CANDIDATE = re.compile(
     r"cog|coj|vale|venga|enfad|apete|chaval|ech|gilip|hostia|joder|capullo|"
     r"mol|guay|maj|chul|curr|pill|flip|cutre|coche|ordenador|vídeo|patata|"
