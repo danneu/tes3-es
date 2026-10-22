@@ -3154,7 +3154,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM116.mp3",
-    "text": "Bienvenida, viajero. Habla con libertad.",
+    "text": "Bienvenida, viajera. Habla con libertad.",
     "filters": [
       {
         "index": 0,
@@ -3714,7 +3714,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM103.mp3",
-    "text": "Deberías curarte. Pareces indispuesto.",
+    "text": "Deberías curarte. Pareces indispuesta.",
     "filters": [
       {
         "index": 0,
@@ -4407,7 +4407,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM085.mp3",
-    "text": "Que te vaya bien, viajero.",
+    "text": "Que te vaya bien, viajera.",
     "filters": [
       {
         "index": 0,
@@ -4764,7 +4764,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM078.mp3",
-    "text": "Deberías curarte. Pareces indispuesto.",
+    "text": "Deberías curarte. Pareces indispuesta.",
     "filters": [
       {
         "index": 0,
@@ -7240,7 +7240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM013.mp3",
-    "text": "Este está enfermizo, impuro.",
+    "text": "Esta está enfermiza, impura.",
     "filters": [
       {
         "index": 0,
@@ -9583,7 +9583,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF106.mp3",
-    "text": "Deberías considerar alguna profesión menos arriesgada, ladrón.",
+    "text": "Deberías considerar alguna profesión menos arriesgada, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -9713,7 +9713,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF104.mp3",
-    "text": "Deberías buscar quien te cure, amiga; estás malherido.",
+    "text": "Deberías buscar quien te cure, amiga; estás malherida.",
     "filters": [
       {
         "index": 0,
@@ -9781,53 +9781,6 @@
     "flags": "",
     "id": "580147567547660",
     "prev_id": "240391172854328160",
-    "next_id": "580147567547660F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 70,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Redguard",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\r\\f\\Hlo_RF102.mp3",
-    "text": "Te has hecho algunos rasguños. Estoy segura de que un sanador podría ayudar.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcHealthPercent",
-        "comparison": "LessEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 75
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCHealthPercent<=75"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "580147567547660F",
-    "prev_id": "580147567547660",
     "next_id": "23772487926620395",
     "data": {
       "dialogue_type": "Voice",
@@ -9855,17 +9808,6 @@
           "type": "Integer",
           "data": 75
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCHealthPercent<=75"
@@ -9874,7 +9816,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23772487926620395",
-    "prev_id": "580147567547660F",
+    "prev_id": "580147567547660",
     "next_id": "1741133268727121",
     "data": {
       "dialogue_type": "Voice",
@@ -11447,7 +11389,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF059.mp3",
-    "text": "Cuando estés listo. Pero no me tengas esperando.",
+    "text": "Cuando estés lista. Pero no me tengas esperando.",
     "filters": [
       {
         "index": 0,
@@ -11925,7 +11867,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF047.mp3",
-    "text": "Si valoras tu libertad, más te vale enmendarte, ladrón.",
+    "text": "Si valoras tu libertad, más te vale enmendarte, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -12091,7 +12033,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF043.mp3",
-    "text": "Te ves ridículo. Deja de molestarme.",
+    "text": "Te ves ridícula. Deja de molestarme.",
     "filters": [
       {
         "index": 1,
@@ -25346,7 +25288,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF058.mp3",
-    "text": "Oooh. Estás desnudo. Ahórrame el espectáculo.",
+    "text": "Oooh. Estás desnuda. Ahórrame el espectáculo.",
     "filters": [
       {
         "index": 0,
@@ -25999,7 +25941,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\f\\Hlo_IF172a.mp3",
-    "text": "Bienvenida, argoniano, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
+    "text": "Bienvenida, argoniana, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
     "filters": [
       {
         "index": 0,
@@ -26187,7 +26129,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF170.mp3",
-    "text": "Bienvenida, bretón, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
+    "text": "Bienvenida, bretona, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
     "filters": [
       {
         "index": 0,
@@ -26563,7 +26505,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF166.mp3",
-    "text": "Bienvenida, nórdico, sería un placer hablar contigo.",
+    "text": "Bienvenida, nórdica, sería un placer hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -26657,7 +26599,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF165.mp3",
-    "text": "Bienvenida, orco, sería un placer hablar contigo.",
+    "text": "Bienvenida, orca, sería un placer hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -26751,7 +26693,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF164.mp3",
-    "text": "Bienvenida, guardia rojo, sería un placer hablar contigo.",
+    "text": "Bienvenida, guardia roja, sería un placer hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -28837,7 +28779,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "vo\\i\\f\\Hlo_IF113.mp3",
-    "text": "¿Su petición, caballero?",
+    "text": "¿Su petición, caballera?",
     "filters": [
       {
         "index": 0,
@@ -29564,7 +29506,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF066.mp3",
-    "text": "Pareces destrozado. Tal vez deberías ver a un sanador.",
+    "text": "Pareces destrozada. Tal vez deberías ver a un sanador.",
     "filters": [
       {
         "index": 0,
@@ -31780,7 +31722,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF007.mp3",
-    "text": "¿Vienes a causar problemas o solo eres un estúpido?",
+    "text": "¿Vienes a causar problemas o solo eres una estúpida?",
     "filters": [
       {
         "index": 0,
@@ -34425,7 +34367,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM106.mp3",
-    "text": "Deberías considerar alguna profesión menos arriesgada, ladrón.",
+    "text": "Deberías considerar alguna profesión menos arriesgada, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -34555,7 +34497,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM104.mp3",
-    "text": "Deberías curarte, amiga. Estás malherido.",
+    "text": "Deberías curarte, amiga. Estás malherida.",
     "filters": [
       {
         "index": 0,
@@ -34623,53 +34565,6 @@
     "flags": "",
     "id": "981412013215926605",
     "prev_id": "21173303561552713983",
-    "next_id": "981412013215926605F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 70,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Redguard",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\r\\m\\Hlo_RM102.mp3",
-    "text": "Te has hecho algunos rasguños. Estoy seguro de que un sanador podría ayudar.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcHealthPercent",
-        "comparison": "LessEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 75
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCHealthPercent<=75"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "981412013215926605F",
-    "prev_id": "981412013215926605",
     "next_id": "47553651203113930",
     "data": {
       "dialogue_type": "Voice",
@@ -34697,17 +34592,6 @@
           "type": "Integer",
           "data": 75
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCHealthPercent<=75"
@@ -34716,7 +34600,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "47553651203113930",
-    "prev_id": "981412013215926605F",
+    "prev_id": "981412013215926605",
     "next_id": "12927203401706918513",
     "data": {
       "dialogue_type": "Voice",
@@ -36279,7 +36163,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM059.mp3",
-    "text": "Cuando estés listo. Pero no me hagas esperar.",
+    "text": "Cuando estés lista. Pero no me hagas esperar.",
     "filters": [
       {
         "index": 0,
@@ -36779,7 +36663,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM048.mp3",
-    "text": "¿Todavía estás vivo? Ve a buscar un sanador.",
+    "text": "¿Todavía estás viva? Ve a buscar un sanador.",
     "filters": [
       {
         "index": 0,
@@ -36873,7 +36757,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM047.mp3",
-    "text": "Si valoras tu libertad, enmendarás tu conducta, ladrón.",
+    "text": "Si valoras tu libertad, enmendarás tu conducta, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -38882,7 +38766,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM135.mp3",
-    "text": "Te doy mi más sincera bienvenida. Que seas bendecido por siempre.",
+    "text": "Te doy mi más sincera bienvenida. Que seas bendecida por siempre.",
     "filters": [
       {
         "index": 0,
@@ -40308,7 +40192,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM104.mp3",
-    "text": "Qué inquietante, estás malherido, amiga. Deberías buscar un sanador, rápido.",
+    "text": "Qué inquietante, estás malherida, amiga. Deberías buscar un sanador, rápido.",
     "filters": [
       {
         "index": 0,
@@ -41010,7 +40894,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM089.mp3",
-    "text": "Pareces digno de mi conocimiento. Puedes hablar.",
+    "text": "Pareces digna de mi conocimiento. Puedes hablar.",
     "filters": [
       {
         "index": 0,
@@ -42532,7 +42416,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM046.mp3",
-    "text": "Cortamos la mano que roba. Que lo sepas, ladrón.",
+    "text": "Cortamos la mano que roba. Que lo sepas, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -43574,7 +43458,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM018.mp3",
-    "text": "Cortamos la mano que roba. Que lo sepas, ladrón.",
+    "text": "Cortamos la mano que roba. Que lo sepas, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -44588,7 +44472,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF135.mp3",
-    "text": "Te doy mi más sincera bienvenida. Ojalá seas bendecido por siempre.",
+    "text": "Te doy mi más sincera bienvenida. Ojalá seas bendecida por siempre.",
     "filters": [
       {
         "index": 0,
@@ -46658,7 +46542,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF089.mp3",
-    "text": "Pareces digno de mi conocimiento. Puedes hablar.",
+    "text": "Pareces digna de mi conocimiento. Puedes hablar.",
     "filters": [
       {
         "index": 0,
@@ -48390,7 +48274,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF046.mp3",
-    "text": "Cortamos la mano que roba. Que lo sepas, ladrón.",
+    "text": "Cortamos la mano que roba. Que lo sepas, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -49432,7 +49316,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\o\\f\\Hlo_OF046.mp3",
-    "text": "Cortamos la mano que roba. Que lo sepas, ladrón.",
+    "text": "Cortamos la mano que roba. Que lo sepas, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -50341,7 +50225,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF051.mp3",
-    "text": "Pareces ridículo. ¡Tápate!",
+    "text": "Pareces ridícula. ¡Tápate!",
     "filters": [
       {
         "index": 0,
@@ -51002,7 +50886,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF127.mp3",
-    "text": "Bienvenida, argoniano. Por favor, habla libremente.",
+    "text": "Bienvenida, argoniana. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -51190,7 +51074,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF125.mp3",
-    "text": "Bienvenida, bretón. Por favor, habla libremente.",
+    "text": "Bienvenida, bretona. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -51660,7 +51544,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF120.mp3",
-    "text": "Bienvenida, orco. Por favor, habla libremente.",
+    "text": "Bienvenida, orca. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -51754,7 +51638,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF119.mp3",
-    "text": "Bienvenida, guardia rojo. Por favor, habla libremente.",
+    "text": "Bienvenida, guardia roja. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -52220,7 +52104,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF107.mp3",
-    "text": "Estás enfermo. Ve con un sanador, amiga, antes de que nos infectes a todos.",
+    "text": "Estás enferma. Ve con un sanador, amiga, antes de que nos infectes a todos.",
     "filters": [
       {
         "index": 0,
@@ -52386,7 +52270,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF104.mp3",
-    "text": "¡Agg! ¡Estás casi muerto! ¡Deberías curarte!",
+    "text": "¡Agg! ¡Estás casi muerta! ¡Deberías curarte!",
     "filters": [
       {
         "index": 0,
@@ -53306,7 +53190,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF081.mp3",
-    "text": "¿Estás casi muerto y quieres hablar? Cúrate y déjame tranquila.",
+    "text": "¿Estás casi muerta y quieres hablar? Cúrate y déjame tranquila.",
     "filters": [
       {
         "index": 0,
@@ -54419,7 +54303,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF050.mp3",
-    "text": "¿Estás casi muerto y quieres hablar? Cúrate y déjame tranquila.",
+    "text": "¿Estás casi muerta y quieres hablar? Cúrate y déjame tranquila.",
     "filters": [
       {
         "index": 0,
@@ -56835,7 +56719,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM130.mp3",
-    "text": "¡Agg! ¡Estás casi muerto! ¡Deberías curarte!",
+    "text": "¡Agg! ¡Estás casi muerta! ¡Deberías curarte!",
     "filters": [
       {
         "index": 0,
@@ -57117,7 +57001,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM127.mp3",
-    "text": "Bienvenida, argoniano. Por favor, habla libremente.",
+    "text": "Bienvenida, argoniana. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -57305,7 +57189,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM125.mp3",
-    "text": "Bienvenida, bretón. Por favor, habla libremente.",
+    "text": "Bienvenida, bretona. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -57775,7 +57659,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM120.mp3",
-    "text": "Bienvenida, orco. Por favor, habla libremente.",
+    "text": "Bienvenida, orca. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -57869,7 +57753,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM119.mp3",
-    "text": "Bienvenida, guardia rojo. Por favor, habla libremente.",
+    "text": "Bienvenida, guardia roja. Por favor, habla libremente.",
     "filters": [
       {
         "index": 0,
@@ -58335,7 +58219,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM107.mp3",
-    "text": "¡Agg! Estás enfermo. Ve con un sanador, amiga, antes de que nos infectes a todos.",
+    "text": "¡Agg! Estás enferma. Ve con un sanador, amiga, antes de que nos infectes a todos.",
     "filters": [
       {
         "index": 0,
@@ -58501,7 +58385,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM104.mp3",
-    "text": "¡Estás casi muerto! ¡Deberías curarte!",
+    "text": "¡Estás casi muerta! ¡Deberías curarte!",
     "filters": [
       {
         "index": 0,
@@ -59421,7 +59305,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM081.mp3",
-    "text": "¿Estás casi muerto y quieres hablar? Cúrate y déjame solo.",
+    "text": "¿Estás casi muerta y quieres hablar? Cúrate y déjame solo.",
     "filters": [
       {
         "index": 0,
@@ -60523,7 +60407,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM050.mp3",
-    "text": "¿Estás casi muerto y quieres hablar? Cúrate y déjame en paz.",
+    "text": "¿Estás casi muerta y quieres hablar? Cúrate y déjame en paz.",
     "filters": [
       {
         "index": 0,
@@ -62593,7 +62477,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM058.mp3",
-    "text": "Oooh. Estás desnudo. Ahórrame el espectáculo.",
+    "text": "Oooh. Estás desnuda. Ahórrame el espectáculo.",
     "filters": [
       {
         "index": 0,
@@ -62889,7 +62773,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "Vo\\i\\m\\Hlo_IM113.mp3",
-    "text": "¿Su petición, caballero?",
+    "text": "¿Su petición, caballera?",
     "filters": [
       {
         "index": 1,
@@ -62983,7 +62867,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "Vo\\i\\m\\Hlo_IM113.mp3",
-    "text": "¿Su petición, caballero?",
+    "text": "¿Su petición, caballera?",
     "filters": [
       {
         "index": 1,
@@ -63077,7 +62961,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "Vo\\i\\m\\Hlo_IM113.mp3",
-    "text": "¿Su petición, caballero?",
+    "text": "¿Su petición, caballera?",
     "filters": [
       {
         "index": 1,
@@ -63171,7 +63055,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "Vo\\i\\m\\Hlo_IM113.mp3",
-    "text": "¿Su petición, caballero?",
+    "text": "¿Su petición, caballera?",
     "filters": [
       {
         "index": 1,
@@ -63863,7 +63747,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM170.mp3",
-    "text": "Bienvenida, argoniano, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
+    "text": "Bienvenida, argoniana, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
     "filters": [
       {
         "index": 0,
@@ -64051,7 +63935,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM168.mp3",
-    "text": "Bienvenida, bretón, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
+    "text": "Bienvenida, bretona, dejemos a un lado nuestras diferencias y hablemos, ¿no?",
     "filters": [
       {
         "index": 0,
@@ -64333,7 +64217,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM165.mp3",
-    "text": "Bienvenida, nórdico, sería un placer hablar contigo.",
+    "text": "Bienvenida, nórdica, sería un placer hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -64427,7 +64311,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM164.mp3",
-    "text": "Bienvenida, orco, sería un placer hablar contigo.",
+    "text": "Bienvenida, orca, sería un placer hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -64521,7 +64405,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM163.mp3",
-    "text": "Bienvenida, guardia rojo, sería un placer hablar contigo.",
+    "text": "Bienvenida, guardia roja, sería un placer hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -66143,7 +66027,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM066.mp3",
-    "text": "Pareces destrozado. Tal vez deberías ver a un sanador.",
+    "text": "Pareces destrozada. Tal vez deberías ver a un sanador.",
     "filters": [
       {
         "index": 0,
@@ -67076,7 +66960,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\m\\Hlo_IM063.mp3",
-    "text": "Adelante, viajero.",
+    "text": "Adelante, viajera.",
     "filters": [
       {
         "index": 0,
@@ -67266,7 +67150,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\m\\Hlo_IM038.mp3",
-    "text": "¿Qué quieres, viajero?",
+    "text": "¿Qué quieres, viajera?",
     "filters": [
       {
         "index": 0,
@@ -68474,7 +68358,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM007.mp3",
-    "text": "¿Vienes a causar problemas o solo eres un estúpido?",
+    "text": "¿Vienes a causar problemas o solo eres una estúpida?",
     "filters": [
       {
         "index": 0,
@@ -69405,7 +69289,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\m\\Hlo_HM051.mp3",
-    "text": "Ponte algo encima. Pareces ridículo.",
+    "text": "Ponte algo encima. Pareces ridícula.",
     "filters": [
       {
         "index": 0,
@@ -73395,7 +73279,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\m\\Hlo_HM047.mp3",
-    "text": "Mantén esas manos donde pueda verlas, ladrón.",
+    "text": "Mantén esas manos donde pueda verlas, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -74677,7 +74561,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\m\\Hlo_HM016.mp3",
-    "text": "Me sorprende que siquiera sepas hablar. Pareces un primitivo.",
+    "text": "Me sorprende que siquiera sepas hablar. Pareces una primitiva.",
     "filters": [
       {
         "index": 1,
@@ -74879,7 +74763,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\m\\Hlo_HM012.mp3",
-    "text": "Pareces bastante magullado. ¿Quieres más?",
+    "text": "Pareces bastante magullada. ¿Quieres más?",
     "filters": [
       {
         "index": 0,
@@ -79164,7 +79048,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\f\\Hlo_HF051.mp3",
-    "text": "Ponte algo encima. Pareces ridículo.",
+    "text": "Ponte algo encima. Pareces ridícula.",
     "filters": [
       {
         "index": 0,
@@ -79366,7 +79250,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\f\\Hlo_HF047.mp3",
-    "text": "Mantén esas manos donde pueda verlas, ladrón.",
+    "text": "Mantén esas manos donde pueda verlas, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -80571,7 +80455,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\f\\Hlo_HF016.mp3",
-    "text": "Me sorprende que siquiera sepas hablar. Pareces un primitivo.",
+    "text": "Me sorprende que siquiera sepas hablar. Pareces una primitiva.",
     "filters": [
       {
         "index": 0,
@@ -80806,7 +80690,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\f\\Hlo_HF012.mp3",
-    "text": "Pareces bastante magullado. ¿Quieres más?",
+    "text": "Pareces bastante magullada. ¿Quieres más?",
     "filters": [
       {
         "index": 0,
@@ -81557,7 +81441,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF068.mp3",
-    "text": "Eres un tonto por andar así por ahí.",
+    "text": "Eres una tonta por andar así por ahí.",
     "filters": [
       {
         "index": 0,
@@ -84789,7 +84673,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF173.mp3",
-    "text": "Ojalá encuentres lo que buscas, viajero.",
+    "text": "Ojalá encuentres lo que buscas, viajera.",
     "filters": [
       {
         "index": 0,
@@ -92417,7 +92301,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF030.mp3",
-    "text": "¿Tienes que ser tan fastidioso? Márchate.",
+    "text": "¿Tienes que ser tan fastidiosa? Márchate.",
     "filters": [
       {
         "index": 0,
@@ -93816,7 +93700,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM068.mp3",
-    "text": "Eres un tonto por andar así por ahí.",
+    "text": "Eres una tonta por andar así por ahí.",
     "filters": [
       {
         "index": 0,
@@ -94102,7 +93986,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\ord\\Hlo_ORM020.mp3",
-    "text": "Bienvenida, ciudadano. ¿En qué puedo ayudarte?",
+    "text": "Bienvenida, ciudadana. ¿En qué puedo ayudarte?",
     "filters": [
       {
         "index": 0,
@@ -99089,7 +98973,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM173.mp3",
-    "text": "Ojalá encuentres todo lo que buscas, viajero.",
+    "text": "Ojalá encuentres todo lo que buscas, viajera.",
     "filters": [
       {
         "index": 0,
@@ -106999,7 +106883,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM030.mp3",
-    "text": "¿Tienes que ser tan fastidioso? Márchate.",
+    "text": "¿Tienes que ser tan fastidiosa? Márchate.",
     "filters": [
       {
         "index": 0,
@@ -107478,7 +107362,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\Srv_DM033.mp3",
-    "text": "Me pareces inmundo y repulsivo. Vete ya.",
+    "text": "Me pareces inmunda y repulsiva. Vete ya.",
     "filters": [
       {
         "index": 0,
@@ -109126,7 +109010,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF130.mp3",
-    "text": "Qué inquietante, estás malherido, amiga. Deberías buscar un sanador, rápido.",
+    "text": "Qué inquietante, estás malherida, amiga. Deberías buscar un sanador, rápido.",
     "filters": [
       {
         "index": 0,
@@ -110336,7 +110220,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF107.mp3",
-    "text": "Estás enfermo. Deberías buscar un sanador, antes de que infectes a otros.",
+    "text": "Estás enferma. Deberías buscar un sanador, antes de que infectes a otros.",
     "filters": [
       {
         "index": 0,
@@ -112630,7 +112514,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF050.mp3",
-    "text": "Sea cual sea el problema en que estés metido, no quiero tener nada que ver.",
+    "text": "Sea cual sea el problema en que estés metida, no quiero tener nada que ver.",
     "filters": [
       {
         "index": 0,
@@ -112724,7 +112608,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF049.mp3",
-    "text": "Oye, sea cual sea el problema en que estés metido, no quiero tener nada que ver.",
+    "text": "Oye, sea cual sea el problema en que estés metida, no quiero tener nada que ver.",
     "filters": [
       {
         "index": 0,
@@ -113526,7 +113410,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF028.mp3",
-    "text": "No me estás resultando muy encantador que digamos, amiga.",
+    "text": "No me estás resultando muy encantadora que digamos, amiga.",
     "filters": [
       {
         "index": 0,
@@ -114076,7 +113960,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF014.mp3",
-    "text": "Eres verdaderamente asqueroso.",
+    "text": "Eres verdaderamente asquerosa.",
     "filters": [
       {
         "index": 1,
@@ -115269,7 +115153,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM130.mp3",
-    "text": "Qué inquietante, estás malherido, amiga. Deberías buscar un sanador, rápido.",
+    "text": "Qué inquietante, estás malherida, amiga. Deberías buscar un sanador, rápido.",
     "filters": [
       {
         "index": 0,
@@ -116443,7 +116327,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM107.mp3",
-    "text": "Estás enfermo. Deberías buscar un sanador, antes de que infectes a otros.",
+    "text": "Estás enferma. Deberías buscar un sanador, antes de que infectes a otros.",
     "filters": [
       {
         "index": 0,
@@ -118879,7 +118763,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM050.mp3",
-    "text": "Sea cual sea el problema en que estés metido, no quiero tener nada que ver.",
+    "text": "Sea cual sea el problema en que estés metida, no quiero tener nada que ver.",
     "filters": [
       {
         "index": 0,
@@ -118973,7 +118857,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM049.mp3",
-    "text": "Sea cual sea el problema en que estés metido, no quiero tener nada que ver.",
+    "text": "Sea cual sea el problema en que estés metida, no quiero tener nada que ver.",
     "filters": [
       {
         "index": 0,
@@ -119067,7 +118951,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM048.mp3",
-    "text": "Sea cual sea el problema en que estés metido, no quiero tener nada que ver.",
+    "text": "Sea cual sea el problema en que estés metida, no quiero tener nada que ver.",
     "filters": [
       {
         "index": 0,
@@ -120373,7 +120257,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Hlo_BM014.mp3",
-    "text": "Eres verdaderamente asqueroso.",
+    "text": "Eres verdaderamente asquerosa.",
     "filters": [
       {
         "index": 1,
@@ -122423,7 +122307,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM110.mp3",
-    "text": "¿Sí, viajero?",
+    "text": "¿Sí, viajera?",
     "filters": [
       {
         "index": 0,
@@ -122589,7 +122473,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM107.mp3",
-    "text": "Estás infectado. Ve a buscar a un sanador.",
+    "text": "Estás infectada. Ve a buscar a un sanador.",
     "filters": [
       {
         "index": 0,
@@ -123617,7 +123501,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM081.mp3",
-    "text": "¿Qué te ocurrió? Estás casi muerto.",
+    "text": "¿Qué te ocurrió? Estás casi muerta.",
     "filters": [
       {
         "index": 0,
@@ -124395,7 +124279,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM060.mp3",
-    "text": "Lo siento, viajero, mi tiempo es corto, así que continúa.",
+    "text": "Lo siento, viajera, mi tiempo es corto, así que continúa.",
     "filters": [
       {
         "index": 0,
@@ -124585,7 +124469,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM056.mp3",
-    "text": "Realmente no puedo ayudarte, viajero.",
+    "text": "Realmente no puedo ayudarte, viajera.",
     "filters": [
       {
         "index": 0,
@@ -126008,7 +125892,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM018.mp3",
-    "text": "Evita a los guardias, ladrón, y puede que vivas hasta mañana.",
+    "text": "Evita a los guardias, ladrona, y puede que vivas hasta mañana.",
     "filters": [
       {
         "index": 0,
@@ -126138,7 +126022,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Hlo_WM016.mp3",
-    "text": "Te vestiste tú solo, por lo que veo.",
+    "text": "Te vestiste tú sola, por lo que veo.",
     "filters": [
       {
         "index": 1,
@@ -128224,7 +128108,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\f\\Hlo_WF107.mp3",
-    "text": "Estás infectado. Ve a buscar a un sanador.",
+    "text": "Estás infectada. Ve a buscar a un sanador.",
     "filters": [
       {
         "index": 0,
@@ -129310,7 +129194,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\f\\Hlo_WF081.mp3",
-    "text": "¿Qué te ocurrió? Estás casi muerto.",
+    "text": "¿Qué te ocurrió? Estás casi muerta.",
     "filters": [
       {
         "index": 0,
@@ -131609,7 +131493,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\f\\Hlo_WF018.mp3",
-    "text": "Evita a los guardias, ladrón, y puede que vivas hasta mañana.",
+    "text": "Evita a los guardias, ladrona, y puede que vivas hasta mañana.",
     "filters": [
       {
         "index": 0,
@@ -131703,7 +131587,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\f\\Hlo_WF016.mp3",
-    "text": "Te vestiste tú solo, por lo que veo.",
+    "text": "Te vestiste tú sola, por lo que veo.",
     "filters": [
       {
         "index": 1,
@@ -132805,7 +132689,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF131.mp3",
-    "text": "Se te ve indispuesto, amiga.",
+    "text": "Se te ve indispuesta, amiga.",
     "filters": [
       {
         "index": 0,
@@ -133985,7 +133869,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF103.mp3",
-    "text": "Deberías curarte. Pareces indispuesto.",
+    "text": "Deberías curarte. Pareces indispuesta.",
     "filters": [
       {
         "index": 0,
@@ -134557,7 +134441,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF089.mp3",
-    "text": "¿Qué ocurre, viajero? ¿Qué buscas?",
+    "text": "¿Qué ocurre, viajera? ¿Qué buscas?",
     "filters": [
       {
         "index": 0,
@@ -134806,7 +134690,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF085.mp3",
-    "text": "Que te vaya bien, viajero.",
+    "text": "Que te vaya bien, viajera.",
     "filters": [
       {
         "index": 0,
@@ -135163,7 +135047,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF078.mp3",
-    "text": "Deberías curarte. Pareces indispuesto.",
+    "text": "Deberías curarte. Pareces indispuesta.",
     "filters": [
       {
         "index": 0,
@@ -137710,7 +137594,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF013.mp3",
-    "text": "Este está enfermizo, impuro.",
+    "text": "Esta está enfermiza, impura.",
     "filters": [
       {
         "index": 0,
