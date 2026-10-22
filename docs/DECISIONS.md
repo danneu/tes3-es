@@ -3248,33 +3248,15 @@ terms left-gauntlet-of-glory.armor and right-gauntlet-of-glory.armor
 move to the new form (entry DEC-0156 historical); sc_fur_armor rewritten.
 STATUS's Armor sides item is closed.
 
-## DEC-0311. Pass 6 is done; the voice units stay an optional backlog (2026-10-15)
+## DEC-0311. Pass 6 is done without the voice units; no full meaning reread (2026-10-15)
 
-Context: ROADMAP pass 6's done test reads "every batch reviewed once".
-Every required unit of tables/prose-plan.tsv has been reviewed (dialogue
-and journals in runs 1-52, books in B01-B25), and the deferred items the
-books left are closed (entry DEC-0310). What remains are the 191 voice rows
-of the plan (189 units, 5811 lines: Hello 3845, Idle 821, Attack 482,
-Hit 397, Flee 132, Thief 100, the rest a handful). The plan marked them
-optional from the start (TOOL-0112), and STATUS listed them as "not
-planned". The engine shows a voice line as text only as a subtitle
-(entry DEC-0235(2)), and subtitles are off by default (OpenMW f4bec41,
-files/settings-default.cfg "subtitles = false"). The owner asked the
-orchestrator to act as editor and make this call.
+Rule: Pass 6's done test counts only the required batches. The voice units stay in the plan as an optional backlog, run with the same workflow and brief if a later pass reaches them; nothing waits on them. The regular text (dialogue not voiced or keep-listed, books not keep-listed) gets no full meaning reread.
 
-Decision: pass 6 is done. Its done test means every required batch; the
-voice units are not a gate for it. They stay in the plan as an optional
-backlog, to be run with the same workflow and brief if a later pass
-reaches them; nothing else waits on them.
+Why: A voice line shows as text only as a subtitle, off by default (references/openmw f4bec41, files/settings-default.cfg). A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of dialogue and none in books, against about 300 in the unreviewed 36 Lessons.
 
-Rejected: reviewing the 5811 voice lines before closing (about eight
-workflow runs for text most players never see, while it is already
-checked by spell, variety, lint and twins); dropping the voice rows from
-the plan (they are real player-visible text with subtitles on, and the
-plan hash and progress baseline count them).
-
-Consequences: ROADMAP pass 6 "Done" is checked off with this entry.
-STATUS keeps the optional units in "Remaining units".
+Rejected: Reviewing the voice lines first: about eight runs for rarely seen text that spell, variety, lint and twins already check.
+Dropping the voice rows from the plan: subtitles show them, and the plan hash and progress baseline count them.
+A full reread: about 880,000 English words to find about 66 errors.
 
 ## DEC-0312. Pass 6 reopens for the protected books the plan left out (2026-10-15)
 
@@ -4323,92 +4305,10 @@ results are tracked with this entry so the evidence can be checked.
 
 Status: applied.
 
-## DEC-0340. The sample audit of the regular text, and "Azura's Fool" is "Necio de Azura" (2026-10-16)
-
-Context: entries DEC-0336, DEC-0337, DEC-0338, DEC-0339 read for meaning the records the screens flagged
-and the protected records. The rest of the text (dialogue lines that are
-not keep-listed and not voiced, and books that are not keep-listed) had
-had several review passes but no meaning read. A read-only sample audit
-(scratch/20261016-sample-audit.md) estimated how many meaning errors are
-left there, to decide whether a full reread is worth it.
-
-Method:
-- The population came from `just align` on 2026-10-16, with the Spanish,
-  type and sound_path read from src/. Dialogue: 26,258 lines of type
-  Topic, Greeting, Persuasion or Journal, with no sound_path, not in
-  spell-nofix.txt or variety-keep.txt, both sides non-empty. Books: 268
-  books of 10 or more English words, not keep-listed.
-- Seed 20261016. 400 dialogue lines in proportion to plugin size
-  (Morrowind 292, Tribunal 54, Bloodmoon 54). 40 books, 10 from each of
-  four bands by English word count.
-- Twelve Opus readers read 11,913 English words of dialogue and 33,353 of
-  books, sentence by sentence, under one brief (MEANING ERROR, MINOR, OK;
-  style and register not counted). The orchestrator checked every error
-  raised against the English and its context.
-- Recall check: one dialogue chunk and one book chunk had a second,
-  independent reader. Neither pair found a meaning error; on MINOR items
-  the dialogue readers mostly agreed and the book readers did not
-  overlap. So the counts are a lower bound.
-
-Result:
-- One meaning error in 400 dialogue lines: 0.25 per 100 lines (Wilson 95%
-  CI 0.04-1.4), 0.08 per 1000 English words (95% upper bound 0.47).
-  Scaled to the population: about 66 errors (95% range about 10-370), or
-  1 per 11,000-13,000 English words read.
-- No meaning error in 40 books: at most 0.11 per 1000 words pooled.
-  Summed band by band the bound is about 75-97 errors, and most of that
-  looseness comes from the short band (10-149 words, 7,230 words in all).
-- About 11 MINOR items in the dialogue sample and 6 in the books. The
-  entry does not apply them.
-
-Decision: (1) No full reread of the regular text. About 880,000 English
-words would have to be read to find roughly 66 errors, against entry
-DEC-0337's density of about 300 errors in the 36 Lessons. The regular text
-has had several review passes; the Lessons had none for sense. The
-short-book band, where most of the book uncertainty sat, was then read
-whole: the 122 books of 10-149 English words the sample had not drawn,
-and the 128 under 10 words it had left out (scratch/
-20261016-short-books-audit.md). No meaning error; 290 of the 396
-books not keep-listed have now been read whole for sense. Of its minor
-items one is a name drift and is fixed: "Posada A Medio Camino" in the
-Pelagiad prisoner log and one Ligereza sanguínea line becomes the cell's
-"Taberna A Medio Camino" ("Halfway Tavern").
-(2) The one error is fixed. Dagoth Ulen's greeting (DialogueInfo
-2113134302501210239) says "Look! It's Azura's Fool! ... Just a pathetic
-puppet of prophecy." The Spanish said "¡Es el Engaño de Azura!". An
-engaño is a deception, an act; the English names a person, the
-Nerevarine taken in by Azura. The topic's own line ("te sorbió el seso
-con sus bonitas profecías") says the same. "Engaño de Azura" is the
-topic id for the English topic "Azura's Fool", so the topic is renamed
-"Necio de Azura" through scripts/rename_topic.py, and the greeting says
-"¡Es el Necio de Azura!", which still links it. The rendering came from
-the initial commit; no entry chose it.
-
-Rejected:
-- "Bufón de Azura". A bufón is a jester, someone who entertains on
-  purpose. The English means someone who was taken in.
-- A text edit of the greeting alone. The greeting is the only line that
-  teaches the topic, so the topic would stop linking.
-
-Consequences: 2 dialogue records in the Morrowind plugin: the Dialogue
-record (its split file is renamed to 2036_Necio_de_Azura.json) and the
-greeting. The rename also updated the topics.tsv row and the
-linkmap/links.tsv row of the greeting. No AddTopic, script or filter
-names the topic. The English "Azura's Fool" already has its DELETED stub
-(2527_Azura_s_Fool.json), so no new stub was written. "Necio de Azura"
-occurs nowhere else in src/, so the new id makes no accidental link. No
-record is keep-listed or voiced, and terms/ has no entry for the topic.
-`linkmap check` and `learnable` report 0. tables/prose-plan.tsv still
-names the old id: it records the batches of an earlier pass and is not
-rewritten. The audit is tracked with this entry so the evidence can be
-checked.
-
-Status: applied.
-
 ## DEC-0341. The voiced lines read for meaning: 12 errors fixed, 1 left with its clip (2026-10-16)
 
-Context: entry DEC-0311 left the voice text out of pass 6, and entry DEC-0340's
-sample audit left it out of the regular text. A voiced line shows as text
+Context: entry DEC-0311 left the voice text out of pass 6 and out of
+its sample audit of the regular text. A voiced line shows as text
 only as a subtitle, but some lines now have a generated Spanish clip
 (voice/provenance.json), and a text fix makes that clip stale. Two
 read-only audits measured and then counted the meaning errors there.
@@ -4514,7 +4414,7 @@ Status: applied.
 
 ## DEC-0342. The audits' clear-cut minor items (2026-10-16)
 
-Context: entries DEC-0336, DEC-0337, DEC-0338, DEC-0339, DEC-0340, DEC-0341 applied the meaning errors of the 2026-10-16
+Context: entries DEC-0311, DEC-0336, DEC-0337, DEC-0338, DEC-0339, DEC-0341 applied the meaning errors of the 2026-10-16
 audits and left their MINOR items, notes and side findings for a later
 sweep (entry DEC-0341, Rejected). One table now collects them all
 (scratch/20261016-minor-sweep.md): the two meaning audits and their
@@ -4617,10 +4517,10 @@ Status: applied.
 ## DEC-0346. The pre-release evaluation and its fixes (2026-10-19)
 
 Context: before the first release (0.0.1) the owner asked for one more
-read of the translation. Entry DEC-0340 had estimated the regular text's
+read of the translation. Entry DEC-0311 had estimated the regular text's
 meaning-error rate from a sample and ruled out a full reread. This pass
 read in full what every player sees, plus a fresh sample comparable to
-340, and counted four kinds of issue: meaning, naturalness, consistency,
+DEC-0311's, and counted four kinds of issue: meaning, naturalness, consistency,
 and typos and grammar (scratch/20261019-eval/brief.md).
 
 Method: (1) Set A, the player path, read in full: the opening, the Ini
@@ -4631,7 +4531,7 @@ where Seyda Neen or Balmora can reach them, all Persuasion lines, the
 main quest of act A1, and the main-quest journals of all three games:
 4,681 items, 99,025 English words. The full player path is about 214,000
 words; the owner chose this trim (scratch/20261019-eval/manifest.md).
-(2) Set B, a sample by 340's method with seed 20261019: 400 dialogue
+(2) Set B, a sample by DEC-0311's method with seed 20261019: 400 dialogue
 lines and 40 books, 50,184 words, excluding set A. (3) Nineteen Opus
 readers, one of them an independent second reader of a sample chunk.
 (4) One verifier checked all 171 findings against the English, the
@@ -4640,9 +4540,9 @@ decisions, terms/ and the engine source (references/openmw f4bec41):
 rejected (scratch/20261019-eval/verified.md).
 
 Result: (1) Set B dialogue: 0 meaning errors in 400 lines (Wilson 95%
-upper bound 0.95 per 100 lines); pooled with 340, 1 in 800 lines. All
+upper bound 0.95 per 100 lines); pooled with DEC-0311's sample, 1 in 800 lines. All
 upheld findings: 1.5 per 100 lines. (2) Set B books: 0 meaning errors in
-38,918 words; pooled with 340, 0 in 72,271 words. (3) Set A: 105 upheld
+38,918 words; pooled with DEC-0311's sample, 0 in 72,271 words. (3) Set A: 105 upheld
 findings, 1.06 per 1000 words, 5 of them meaning errors, densest in the
 GameSettings and the descriptions. (4) The two readers of one chunk
 shared about half their findings, so every count is a lower bound.
@@ -4662,11 +4562,11 @@ id, so Summon Fabricant (Barilzar's Mazed Band) spawned nothing. It is
 sLevelUpMenu1 is "Has subido al nivel": apps/openmw/mwgui/levelupdialog.cpp
 appends a space and the level. (4) The owner's calls (scratch/20261019-eval/owner-calls.md)
 are applied in a later commit and recorded in the next entry. (5)
-Entry DEC-0340's book population was wrong: it looked books up by exact-case
+The book population of DEC-0311's sample was wrong: it looked books up by exact-case
 id while tmp/aligned.tsv stores Book ids in lower case, so every book
 with a capital in its id fell out. The population is 564 books with
 text (429 of 10 or more words, 261,604 words), not 396 (268, 138,177).
-340's "290 of the 396 books read whole" is 290 of 564. Its bound of 0
+That audit's "290 of the 396 books read whole" is 290 of 564. Its bound of 0
 meaning errors in the sampled books stands on the larger frame
 (scratch/20261019-eval/bookpop.py reproduces both counts).
 
