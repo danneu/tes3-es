@@ -83,7 +83,7 @@ earlier owner call go to the owner.
   (DEC-0348(2)), the upstream art in `layers/core/assets/`, the
   ElevenLabs clips in `layers/core/assets/Sound/Vo` (some cloned from
   the English voices) and the Bethesda record data.
-- **No-op records** (DEC-0204; owner). 4574 records byte-identical to
+- **No-op records** (DEC-0202; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the end of the project.

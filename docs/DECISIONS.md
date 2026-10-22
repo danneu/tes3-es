@@ -49,12 +49,6 @@ Rejected:
 - Renumbering the Dialogue directories.
 - Deleting English infos one by one.
 
-## DEC-0005. Script text is authoritative; OpenMW compiles it (2026-09-03)
-Context: tes3conv preserves compiled script bytecode and never recompiles, so a text edit does not change what the vanilla engine runs. OpenMW compiles every script from source at load time.
-Decision: this project targets OpenMW; editing MessageBox/Choice literals and cell/topic names in `Script.text` is enough. Tools print a notice; `rename_cell.py --no-scripts` exists for vanilla targets.
-Consequences: GUIDELINES "What never changes".
-Status: applied (3f6155a).
-
 ## DEC-0006. A record's own reason lives in its "_note" (2026-09-03)
 
 Rule: A record key starting with "_" is editor-only text that `just build` strips. A choice local to one record goes in its `_note`, at most 300 characters, on the original line of its copy chain (tools/tree/notes.py), pinned by `_note_pin` to the text of every line that shows it. A note says only what the English and the rules do not show: a departure from the literal, a choice between senses, an owner call or an accepted weakness.
@@ -226,24 +220,12 @@ Why: The inventory showed "Un baile en el fuego, cap. 1" while the open book rea
 Rejected: Keeping the upstream Title Case inside the text: English capitalization, and it splits from the name field.
 
 ## DEC-0045. DialogueInfo records are keyed by topic; duplicated vanilla ids are real (2026-09-04)
-Context: the roadmap listed two DialogueInfo ids that exist twice with
-different content and asked whether to split them. Both are vanilla: Bethesda
-reused 98 INFO ids under a second topic in Morrowind.esm, and the engine and
-tes3conv key an INFO inside its DIAL group. Until now `align.py` collapsed
-each such id to one row, so for about 30 of them `just en` and `just ctx`
-showed the English of the other copy, and `batch apply` refused the id.
-Decision: the ids stay as the ESM has them. The record identity in the tools
-is (type, id, topic): `align.py` writes a `topic` column, `en.py` and
-`ctx.py` print every copy under its topic, `batch.py` matches on
-`meta.topic` and refuses an ambiguous item that lacks it. The one wrong copy
-found so far (Neminda's Ascenso line, which carried the Thieves Guild
-requirements text) is fixed; the other 97 ids are audited copy by copy
-against their own English before the prose pass starts.
-Consequences: commits 1c2310a and ac54a19; `scratch/20260904-duplicate-ids.md`
-holds the audit; earlier passes that judged one of the 30 mismatched pairs
-from `just en` may have judged against the wrong English, which the audit
-also catches.
-Status: applied; audit in progress.
+
+Rule: Vanilla reuses some INFO ids under a second topic, and those ids stay as the ESM has them. Every tool identifies a DialogueInfo by (type, id, topic): `tools/tree/align.py` writes a `topic` column, `just en` and `just ctx` print every copy under its topic, and `tools/edit/batch.py` matches on `meta.topic` and refuses an ambiguous item without it.
+
+Why: the engine and tes3conv key an INFO inside its DIAL group. Collapsing a reused id to one row showed one copy the other copy's English, and a line was mistranslated that way.
+
+Rejected: splitting or renumbering the reused ids (an override keeps its master's id, DEC-0202).
 
 ## DEC-0046. Ranks, offices and member nouns are lower case in prose (2026-09-04)
 
@@ -894,25 +876,15 @@ Why: An ESP loads after every ESM. A pre-expansion copy silently undid Tribunal 
 
 Rejected: dropping the reverted records (most carry a Spanish name); recompiling bytecode by hand; "correcting" Tribunal's duplicate `PCRaiseRank` in `treboniusScript` (vanilla runs it; faithfulness wins).
 
-## DEC-0202. Correccion Quests is folded into the three plugins and retired (2026-09-11)
+## DEC-0202. Which plugin overrides a record; journal ids and titles (2026-09-11)
 
-Context: the fourth plugin was not a quest-text mod. Morrowind.esm carries no journal metadata; Tribunal.esm and Bloodmoon.esm re-save the whole base-game journal to add quest titles and Finished flags, and `Espanol - Morrowind.esp`, loading after every ESM, overrode those journal entries in the flagless Morrowind.esm shape and wiped them. Correccion Quests put them back: 888 overrides restoring `quest_state` and the journal index, 558 deletions of the vanilla-id title record the Bloodmoon plugin carries plus 558 titles re-added under its own ids, and one new entry. All 559 topics are base-game quests. The two copies of each title had drifted 32 ways.
+Rule: Only the Morrowind plugin overrides a record that vanilla defines only in Morrowind.esm. It also keeps the expansion-only GameSettings, which need no master. A live journal or info id never changes, and quest titles sit on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin. Records byte-identical to their last English master stay until coverage is settled (STATUS "No-op records").
 
-Decision: (1) The overrides are applied to the record that already carries the id in the parent plugin (885 Morrowind, 1 Tribunal, 1 Bloodmoon; `DA_Mephala` 2039573792836428252, declared only by Bloodmoon.esm, is added to the Bloodmoon plugin). Every non-title info id that was live stays live under the same id: saved games look journal entries up by id (`apps/openmw/mwdialogue/quest.cpp:70-80`, `journalentry.cpp:42`, f4bec414). The A1_6_AddhiranirrInformant twin at index 45 moves to the Morrowind plugin as it is. (2) Titles go on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin, so an install with either expansion keeps them; a title is found by its flag, not its id (`quest.cpp:35-45`), so the 558 CQ ids are dropped with the 558 deletions. Where the copies disagreed the live (CQ) text wins, with one exception: `MV_MissingCompanion` keeps "sabuesos nix", the current `nix-hound` term, not CQ's pre-161 "sabuesos de la nada". `VA_VampChild`, whose title record is flagless even in the English masters, gets its Name flag back instead of a delete-and-re-add. (3) The plugin, its release content line, and every script path that existed only for its shape go: `align.rename_stubs` and `PATCH` (proven to change no aligned.tsv row), the patch-plugin branches in `topics.py`, the `cq-journal` units in `prose_report.py`.
+Why: a second copy translates nothing and drifts. Saved games find a journal entry by its id, and the engine finds a title by its Name flag (references/openmw f4bec414, `apps/openmw/mwdialogue/quest.cpp`). `just coverage` pairs records field by field, so a deleted copy reads as untranslated.
 
-Rejected: keeping the titles in Bloodmoon.esp only (a Tribunal-only install would lose them); parking the A1_6 twin in the Bloodmoon plugin to avoid a coverage-keep row (it is a Morrowind quest).
-
-Consequences: proof by replay, `scratch/archive/20260911-cq-fold-replay.py`: the per-topic live title text and every live non-title entry (id, state, index, filters, text) are identical before and after, diff empty. aligned.tsv 45533 -> 44971 (559 CQ-only keys gone, 33 rows changed text: the 32 titles and `VA_VampCountess`), topics.tsv unchanged, all gates 0, 421 tests. Three plugins ship. STATUS run E02.
-
-## DEC-0204. A base-game record lives in the Morrowind plugin only; the no-op copies stay until coverage is closed (2026-09-11)
-
-Context: the Tribunal plugin carried 42 records that vanilla defines only in Morrowind.esm (25 MiscItem, 7 Light, 6 Container, 4 Activator: bottles, goblets, candles, a pantry key) and the Bloodmoon plugin carried `sDefaultCellname`. Every one duplicated a byte-identical record in the Morrowind plugin, so they translated nothing and were one more copy that could drift (entry DEC-0202's 32 title divergences were that pattern). Separately, the research of 2026-09-09 counted 4574 records in the three plugins byte-identical to their last English master.
-
-Decision: (1) A record vanilla defines only in Morrowind.esm is overridden only by the Morrowind plugin; the 43 expansion copies are deleted. The 76 expansion-only GameSettings the Morrowind plugin carries (werewolf stats, companion share, summons) stay where they are: that plugin masters Morrowind.esm alone but a GameSetting needs no master, and moving them buys nothing. (2) The 4574 no-op records stay in place until the coverage pass (item 1 of the format review, "is everything translated") is closed. Deleting them fails `just coverage` with 2727 en-only fields because the gate pairs records field by field, and a gate that accepted absence would also stop seeing an untranslated name that happens to be absent. Revisit once coverage is settled on other evidence. Owner's call, 2026-09-11.
-
-Rejected: teaching `coverage.py` that a record identical to its last master needs no override (loses the gate's only view of untranslated proper names); a reviewed-identical list (thousands of rows to say what the copies already say).
-
-Consequences: 5 files, 43 records removed, no shadowed copy with differing text remains in the three plugins, `check_esm_reverts.py` 0, all gates 0, 421 tests. STATUS run E04. This closes the seven-step format review: 1 (entry DEC-0200), 2 (202), 3 (203), 4 (180), 6 (this entry), 7 (TOOL-0201) done; 5 deferred here.
+Rejected: titles in the Bloodmoon plugin only (a Tribunal-only install loses them).
+Teaching `coverage.py` that a record identical to its master needs no override (it would miss an absent untranslated name).
+A reviewed-identical list (thousands of rows restating the copies).
 
 ## DEC-0205. The last master is the source on the text side too (2026-09-11)
 

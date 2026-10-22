@@ -230,10 +230,9 @@ here.
 
 ## Build and tooling
 
-- OpenMW compiles scripts from source, so editing `Script.text` literals and names is enough; a script edit changes only `text`. (DEC-0005, DEC-0316)
+- OpenMW compiles scripts from source, so a script edit changes only `Script.text` literals and names (`docs/GUIDELINES.md#what-never-changes`). (DEC-0200, DEC-0316)
 - `layers/core/plugins/` is the only source. `original/`, `just unpack` and `just check` are retired; git history (fc08b69d) is the way back to the upstream plugins; parity is against the GOG masters. tes3cmd is optional. (TOOL-0358)
-- Every overridden record starts from the last master's version and changes only translatable text; bytecode is never touched. A base-game record is overridden only by the Morrowind plugin. Byte-identical records stay until coverage is settled. (DEC-0200, DEC-0204, TOOL-0212)
-- A live journal or info id never changes; journal titles live on the vanilla Name record in both expansion plugins. (DEC-0202)
+- Every overridden record starts from the last master's version and changes only translatable text; bytecode is never touched. Only the Morrowind plugin overrides a base-game record; byte-identical records stay until coverage is settled. A live journal or info id never changes; journal titles sit on the vanilla Name record in both expansion plugins. (DEC-0200, DEC-0202, TOOL-0212)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids under a second topic. (DEC-0045)
 - Layers: the Spanish plugins in `layers/core/layer.toml` are the core layer; a child layer declares one parent; a changed field takes the child's term scope. (TOOL-0079, TOOL-0369)
 - Source filenames keep Spanish letters, NFC, up to 60 characters. (TOOL-0094)
