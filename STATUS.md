@@ -38,11 +38,8 @@ brief `docs/briefs/20260924-books-brief-combined.md` (the books brief
     just run finish tmp/runs/book-<from>-<to>.args.json --apply --decided   # apply, then the check set
 
 A player-sex run takes `docs/briefs/20261021-player-sex-brief.md` plus an
-addendum with its rules and per-line notes; model the next on the last
-four: `docs/briefs/20261022-ps-p11-addendum.md`,
-`docs/briefs/20261022-ps-p12-addendum.md`,
-`docs/briefs/20261022-ps-p13-addendum.md` and
-`docs/briefs/20261022-ps-p14-addendum.md`.
+addendum with its rules and per-line notes; git log has earlier
+addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 Pass 7 set names with `docs/evidence/A256/20260911-pass7/apply_names.py`;
 DEC-0152, DEC-0153, DEC-0154, DEC-0155, DEC-0156, DEC-0157, DEC-0158, DEC-0159 cite it by its old path, tmp/pass7/apply_names.py.
