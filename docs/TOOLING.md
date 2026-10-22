@@ -4101,3 +4101,90 @@ the noise; `just align core`, old and fixed `copy_source` run in turn,
 best of 3: 15.9 s and 15.2 s, the same 47616 fields. Whole-command times on the loaded machine moved with the
 load (scan 3.5 s before, 4.9 s after; linkmap 3.5 s and 3.9 s;
 topic-collisions 4.6 s and 4.4 s), not with the change.
+
+## 422. The scan flags a prophecy title said of the player and her third-person mentions as an outlander (2026-10-21, extends 389 and 420)
+
+Context: with the last holds closed (STATUS A377) the scan listed 0
+lines, but a measure over the unsplit spoken lines found two shapes it
+could not see. (1) A prophecy title said of the player: "eres el
+Nerevarine", "afirmas ser el Encarnado". DECISIONS 390(1) makes her "la
+Nerevarine" and 388(4) "la Encarnada", but the `cop2` rule wants a word
+in -o, and "Nerevarine" has none; a claim verb ("afirmas ser") or a verb
+that names her by the title ("te consideren el Nerevarine", "te acepten
+como", "convertirte en") is outside COP2 even for "Encarnado". (2) The
+player in the third person, as DECISIONS 393(2) ruled for Kaushad: "este
+forastero que afirma ser el Nerevarine", "un forastero que busca cumplir
+las profecías", "¿Eres tú ese forastero?", the Ashlanders' "el
+Forastero". No rule took a demonstrative or a relative clause.
+
+Decision: (1) `tools/checks/player_sex_scan.py#PROPHECY_RE`, the
+`prophecy` rule: a COP2 verb, a claim ("afirmas", "dices", "crees",
+"optas por", "debes de", "debas", "tú quien afirma" + "ser") or a verb
+that names her by the title (TITLE_VERBS, "%PCName es" among them), an
+optional short aside between commas ("Eres, en efecto, el Encarnado"),
+the degree words, then "el" or "un" and "Nerevarine" or "Encarnado".
+The COP2 verbs "para", "antes de" and "sé" do not count: they take a
+generic subject or an aside. A span a `cop2` hit already took ("eres el
+Encarnado") is not counted twice. (2) `THIRD_RE` and
+`CAPITAL_OUTLANDER_RE`, the `third` rule: "este/ese/aquel forastero";
+"un/el forastero que" (or "quien") with a claim or a quest verb
+("afirma", "busca", "viene", "reclama", "dice"); "el Nerevarine es un
+forastero"; and a capitalized "el Forastero", the Ashlanders' name for
+her. (3) COP2_RE takes a demonstrative and a "tú" before its noun:
+"¿Eres tú ese forastero?", "Quizás tú seas ese forastero". (4) `pc1`
+takes "Soy el Nerevarine" in a Choice label (PC1_PROPHECY_RE). (5)
+`layers/core/tables/player-sex-words.tsv` gains "el Nerevarine" > "la
+Nerevarine", "ser nombrado Nerevarine" and "ser nombrado" > "ser
+nombrada", and "invitado de honor" > "invitada de honor". (6)
+`tools/checks/player_sex.py#unchanged_words` judges a `prophecy` hit by
+its article and title ("el Nerevarine"), not by its last word: the word
+"Nerevarine" never changes, so every correct twin was flagged
+"unchanged:Nerevarine", and "te acepten como" gave "unchanged:como".
+
+Rejected: (1) Making "Nerevarine" a PLAYER_TITLES word, flagged
+wherever it occurs: most lines name the Nerevarine of the prophecy or
+the doctrine, not the player ("la doctrina del Templo sobre el
+Nerevarine"). (2) Rows scoped by verb in the words table ("eres el
+Nerevarine", as "eres el Elegido" is): the hits use about fifteen verb
+shapes, and each missing row would be a `left:` warning. The bare row
+also swaps a doctrine's "el Nerevarine" in the same line; the draft run
+over all 96 lines found one clear case (212372527952679549, "la doctrina
+del Templo sobre el Nerevarine") and one arguable (3025523536158696475,
+"su maldición sobre el Nerevarine", after Vivec has acknowledged her),
+which the writer judges. (3) A rule for "un %PCRace" said of the player: about 15
+lines, a shape of its own that DECISIONS 398(1) rewords rather than
+agrees; it needs its own measure. (4) A one-line pattern for
+17735163812640212748 ("el forastero era un %PCRace que se parecía un
+montón a ti"): it has no anchor a general rule could share. (5) "ese
+tipo", "este extranjero" and other demonstratives: "tipo" names the
+bound armor's kind in four lines, and no other noun added a hit.
+
+Consequences: the scan lists 96 lines (Topic 71, Greeting 24, Voice 1):
+prophecy 80 (Nerevarine 68, Encarnado 12), third person 15 (of them 7
+through the copula's demonstrative), a Choice label 1. One has a Spanish
+clip (Hello 19689121492311620406, "Creo que este forastero habla
+demasiado"), none has six filters, a speaker-sex pair or a protected
+row, and 18 lose the topic "forastero". A hand check found every hit
+said of the player, including 183821252677021636 (Kausi's "un forastero
+que viene a reclamar el nombre de Nerevarine" after journal stage 50)
+and the Argonian Hello above, so no keep row is added. A third party's
+claim ("Elvil Vidron afirma ser el Nerevarine", "una persona que afirma
+ser") and a generic outlander ("Ningún forastero puede", "un forastero
+puede ascender") do not hit. `draft` over the 96 leaves `left:` on four
+"Eres el Nerevarine Erabenimsun/Ahemmusa" lines, since a capital after
+the title reads as a name, and `race:` on the two "no eras más que un
+%PCRace" lines; it also swaps "hechicero argoniano", a third party, in
+3025832412143820982, because an address noun is judged only by the word
+after it, and the older "forastero" row makes a generic rule feminine
+("Ninguna @forastera# puede unirse al culto", 26046267772728426298). The
+scan skips a line that tests PcSex, so the new rules were also run over
+every female line: three female twins in "quién eres tú"
+(548828339314879592F, 835328303897027160F, 21975313771929414701F) keep
+the Choice label "Soy el Nerevarine en una búsqueda...", which 390(1)
+makes "Soy la Nerevarine"; no female text hits. Still unflagged, measured: "eres el que"/"Eres al que" (7
+lines), "Bendito seas" (5), "Tú, bendecido" (1), "no seas lo bastante
+devoto" (1), the %PCRace article shape (about 15) and
+17735163812640212748. Timing, best of 5 in process on the real tree: the
+hit rules over 34938 texts take 1.735 s against 1.700 s before; the
+whole scan 3.435 s against 3.644 s, within the noise. The
+`player-sex-scan` ratchet row rises from 0 to 96.
