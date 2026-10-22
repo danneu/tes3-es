@@ -63,7 +63,7 @@ What the upstream changes look like: two kinds.
 1. **Data that matches no master and has no reason.** Examples: NPC classes,
    AI values, services, essential flags, a spell's type, light times,
    enchantments, ownership, locks, a path grid. Several of them break play.
-   Rule 200(1) settles these: RESTORE.
+   DEC-0200 settles these: RESTORE.
 2. **Changes that read as deliberate bug fixes from a third-party patch.**
    One script is named `PfP_umbraScript` (Patch for Purists). Others stop
    global scripts that run forever, fix the sealed-orders button, attach an
@@ -153,7 +153,7 @@ that produce them are `detail.py`, `origin.py`, `gmst.py`,
 
 ### 1.4 Scripts (logic with strings and comments masked): all DOUBT, owner call F1
 
-Bytecode is ignored, because OpenMW compiles the source (DEC-0200(4)).
+Bytecode is ignored, because OpenMW compiles the source (DEC-0200).
 All of these come from upstream. Diffs are in `scripts-only.txt`.
 
 | Script | Change | Reading |
@@ -264,7 +264,7 @@ The method:
 
 KEEP:
 - 74 `speaker_sex` splits and their 74 Female copies (DEC-0274, TOOL-0275, TOOL-0276, DEC-0277, TOOL-0278, TOOL-0281, DEC-0282).
-- 29 script rows whose only difference is a translated string (ShowMap cells, Choice labels, `addtopic`; DEC-0200(1)).
+- 29 script rows whose only difference is a translated string (ShowMap cells, Choice labels, `addtopic`; DEC-0200).
 - 10 journal flags (202, 208(4)).
 - The 'peregrinaje' filter (TOOL-0167).
 - 'Tumbas de Skaalara' (185(3)).

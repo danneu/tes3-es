@@ -15,7 +15,7 @@ What is compared:
              (name, description, text, rank_names, String GameSettings
              other than `*ID`) are skipped; Script logic is compared with
              comments dropped and literals masked, bytecode ignored
-             (200(4)); a travel or AI cell must be the master's cell or its
+             (DEC-0200); a travel or AI cell must be the master's cell or its
              Spanish clone; mesh and icon paths fold case and slashes; a
              record no master defines is a finding;
   cells      a reference naming a vanilla RefNum against that reference; a

@@ -2117,7 +2117,7 @@ passes only when `drift` and `stale` are 0 (`reverts` is a subset of
 skipped: name, description, text, rank_names, and String GameSettings
 whose id does not end in `ID`. Script logic is compared with comments
 dropped and literals masked; the ShowMap, AddTopic and Choice arguments
-count as text. Bytecode is ignored (DEC-0200(4)). Travel and AI
+count as text. Bytecode is ignored (DEC-0200). Travel and AI
 cells must be the master's cell or its Spanish clone. Paths fold case
 and slashes. A record that no master defines is a finding;
 (2) cells: references that name a vanilla RefNum; each renamed

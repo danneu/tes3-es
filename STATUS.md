@@ -17,7 +17,7 @@ in its `RUN-A###` token.
 ## Current position (2026-10-22)
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
-(`layers/core/assets/l10n`, DEC-0145, DEC-0147, DEC-0148; TOOL-0146).
+(`layers/core/assets/l10n`, DEC-0145, DEC-0147; TOOL-0146).
 Release 0.0.4 is built (`tes3-es-0.0.4.zip`), private, for testers.
 The check set fails on any unreviewed player-sex line (judge one with `player_sex_review none` or
 the sweep workflow). Everything blocked or deferred is in "Open owner

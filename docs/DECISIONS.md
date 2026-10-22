@@ -720,19 +720,13 @@ Rejected:
 - Engine terms in `layers/core/terms/`: engine vocabulary would compete with Morrowind's in `just term` lookups.
 - A separate `terms/ui` collection: more machinery than a few dozen terms justify.
 
-## DEC-0147. The engine UI is written: eight contexts, and what the writing pass settled (2026-09-09)
+## DEC-0147. What the engine UI files say (2026-09-09)
 
-Context: entry DEC-0145 settled the dialect and the terms; this is the writing of the files themselves. All eight l10n contexts are now in `data/l10n/<Context>/es.yaml` -- OMWEngine (177 keys), OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9), OMWMusic (5), 456 keys, of which 127 are covered by `files/data-mw/l10n/*/gmst.yaml` and 329 are written. The calls below are the ones that reach more than one key or more than one file.
-Decision: (1) A GMST-covered key copies the exact Spanish of the GameSetting it is mapped to, Title Case and all, so that flipping "Strings From ESM Files Have Priority" never changes a word on screen; the brief's sentence-case rule governs only the keys that are ours. Two keys cannot be byte-identical and are the only exceptions: `OMWEngine:AskLoadLastSave` takes `{save}` where `sLoadLastSaveMsg` has `%s`, which is what the mapping's `variables` list exists for. (2) Where one of our keys sits beside a GMST-covered sibling, it matches the sibling rather than the rule: `OMWEngine:InvertXAxis` reads "Invertir Eje X" because `InvertYAxis` is mapped to `sMouseFlip`, "Invertir Eje Y", and the two are one above the other. (3) OMWControls has no GMST mapping, but Morrowind's own key-binding menu names the same actions, so its `*_name` keys take that vocabulary sentence-cased: Correr, Saltar, Sigilo (`sCrouch_Sneak`), Arma preparada, Magia preparada, Cambiar vista (`sTogglePOVCmd`), Tecla rápida 1..9 (`sQuick1Cmd`..), Carga rápida, Guardado rápido, Acción (`sActivate`). The two lists are separate screens, so the casing does not clash. (4) The thirteen not-yet-dehardcoded triggers get human labels ("Magia anterior", "Arma siguiente", "Menú del juego"), not their identifiers; only Polish ships this block and does the same. Their descriptions keep `input.ACTIONS.<Name>` verbatim -- it is an API path, not prose. (5) Calendar: `monthInGenitive1..12` repeat the twelve Tamrielic month names of entry DEC-0143, because Spanish does not inflect them, and `dateFormat` frames them Spanish-fashion, "{day} de {monthInGenitive} de {year}". `weekday1..7` are the Tamrielic days -- Sundas, Morndas, Tirdas, Middas, Turdas, Fredas, Loredas -- not Sunday..Saturday: Morrowind has no weekday GameSetting for the mapping to reach, the books already use these names untranslated, and `openmw_aux/calendar` exposes them to scripts as in-world dates. (6) `Interface:NotAvailableShort` is "N/D"; the four duration abbreviations (`d`, `h`, `min`, `s`) stay as they are, because they are the same in Spanish, and so do "Shaders", "Bloom", "Gamma", "Simple", "Scripts" and the `r` key hint in OMWShaders. Those are the file's nine standing "identical to the English" warnings and all nine are correct. (7) `OMWEngine:Difficulty`, `DifficultyEasy` and `DifficultyHard` map to `sDifficulty`, `sEasy` and `sHard`, which the official patch added and the Spanish Morrowind.esm does not carry; OpenMW's `esmfallbacks.lua` then invents them in English and the GameSetting outranks `es.yaml`, so that row of the menu is English whatever we write. Fixing it needs three new records in `src/`, which is a change to what the ESP is, so it is an open owner call in STATUS, not a correction. (8) The release ships the tree: `data/l10n` joins `Bookart Sound Textures` in the `release` recipe's `git ls-files`.
-Consequences: seven new `es.yaml` files (OMWMusic was written with the tooling); `just l10n` reports 0 errors and 10 warnings, each accounted for above; the Language dropdown now offers "español", because `settingswindow.cpp` builds it by walking the VFS for `l10n/**/*.yaml`. Not done: nothing ships a `preferred locales = es,en`, so a player selects the language in Options once; and the Video tab's 200px combo boxes want one screenshot to confirm "Pantalla completa en ventana" fits.
-Status: applied.
+Rule: A GMST-mapped key copies its GameSetting's Spanish, Title Case included, save its placeholder (`{save}` for `%s`); other keys take sentence case but match a mapped sibling beside them ("Invertir Eje X"). OMWControls uses Morrowind's key-binding words, triggers not yet dehardcoded get human labels, and `input.ACTIONS.<Name>` stays verbatim; the calendar uses the Tamrielic months and weekdays; Windowed Fullscreen is "Ventana sin bordes"; "N/D" and the unit abbreviations stay. `sDifficulty`, `sEasy` and `sHard` are Morrowind-plugin GameSettings; the release ships the l10n tree.
 
-## DEC-0148. The two open calls of the l10n pass: the missing Difficulty GameSettings, and "Ventana sin bordes" (2026-09-09)
+Why: Flipping "Strings From ESM Files Have Priority" must change no word. Without those three GameSettings, `esmfallbacks.lua` invents English that outranks `es.yaml`.
 
-Context: entry DEC-0147 left two things for the owner. Both are now decided and the pass is closed.
-Decision: (1) `sDifficulty`, `sEasy` and `sHard` are added to `src/Espanol - Morrowind/01_GameSetting.json` as "Dificultad", "Fácil" and "Difícil", in their ASCII-sorted position. The official patch added these three and the Spanish Morrowind.esm does not carry them, so `files/data-mw/scripts/omw/esmfallbacks.lua` invented them in English and, because a GameSetting outranks `es.yaml`, the Difficulty row of the Options menu was English whatever `OMWEngine:Difficulty` said. Rejected: leaving them, to keep the plugin a record-for-record overlay of `original/`. The cost of adding is smaller than it first looked -- `just check` already reports differences against `original/` because changing text is the whole project, and `just unpack` destroys every edit in `src/` regardless, so the only real loss is that the plugin's record *set* now differs from upstream's by three. The three words are dialect-neutral, so pass 5 stays closed. (2) `OMWEngine:WindowModeWindowedFullscreen` is "Ventana sin bordes", not the literal "Pantalla completa en ventana" that entry DEC-0145(4) proposed, and `WindowModeHint` follows. The Video tab's combo boxes are a fixed 200px (`openmw_settings_window.layout` lines 283, 293); the literal rendering is 28 characters against a longest-shipped-upstream of 24 (German's "Fenster in Vollbildgröße"), while "Ventana sin bordes" is 18. The term table had rejected it for having no precedent, which was wrong: ru ships "Оконный без полей", the same construction. Measuring the five translations replaced the screenshot the brief asked for. The accepted cost is that "Ventana sin bordes" sits two rows from the "Borde de la ventana" toggle and could read as a duplicate of it; ru ships that same adjacency.
-Consequences: three GameSetting records added (1494 -> 1497); two OMWEngine values changed; the term table's "Windowed Fullscreen" row and its closing constraint section revised, and its "no precedent" claim corrected; the brief's screenshot step replaced by the character count, and its inaccurate note on `\n` escapes in double-quoted scalars fixed. `just l10n` still reports 0 errors, and the three Difficulty keys no longer warn, which confirms the new GameSettings resolve.
-Status: applied. The l10n pass is closed.
+Rejected: "Pantalla completa en ventana" (28 characters in a 200px box; sitting near "Borde de la ventana" is an accepted cost, as in ru); Sunday..Saturday (no GameSetting reaches them; the books use the Tamrielic days); omitting the Difficulty GameSettings to keep the plugin a pure overlay.
 
 ## DEC-0150. Topics an inverted mark blocks are reached by rewording (2026-09-09)
 
@@ -857,13 +851,11 @@ Rejected: exception rows for duplicated lines (a duplicate is a bug, not a note)
 
 ## DEC-0184. GameSetting string values take sentence case (2026-09-11)
 
-Context: pass 4 (entry DEC-0026) converted every `name` field from upstream Title Case to sentence case but never walked the GameSetting `value.data` strings, whose exception-table row said they needed their own review. Some 318 labels of menus, buttons, stat screens and magic effects still read "Clase de Armadura", "Correr Siempre", "Escudo de Hielo", beside the 21 settings translated on 2026-09-10 in sentence case and the spell names that entry DEC-0152 already lowercased.
+Rule: Interface labels in GameSettings follow the names rule: the first word of each sentence and proper nouns keep their capital, nothing else. Recasing never rewords. Two families keep their case (the `gmst` rows of `layers/core/tables/case-exceptions.tsv`): the `sKeyName_` key caps, and `sStartCell`/`sStartCellError`, which carry a cell name verbatim. `sDefaultCellname` "Tierra salvaje" is a common noun phrase.
 
-Decision: interface labels are ordinary Spanish and follow the names rule: the first word of each sentence and proper nouns keep their capital, nothing else. `scripts/gmst_case.py` runs them through pass 4's `convert` with the same proper-noun and exception tables, splitting a value into sentences and lines first so every sentence keeps its first word, lowercasing capitalized articles and prepositions mid-sentence, and casing hyphenated compounds part by part. Two families are kept by a new `gmst` exception kind (a regex over the setting id): the 142 `sKeyName_` key caps, which are what is printed on a key, and `sStartCell`/`sStartCellError`, which carry the cell name "Caverna del Encarnado" verbatim. `sDefaultCellname` "Tierra salvaje" is a common noun phrase, not a place name. Skill, attribute and effect names are recased, not reworded. Xbox and Warnings (the file name Warnings.txt) join the proper-noun table.
+Why: The labels are ordinary Spanish, like every other name (DEC-0026). A key cap is the text printed on a key, and a cell name is an id the engine matches.
 
-Rejected: rewording while recasing ("Fuerza de voluntad", "Editar nota" for the untranslated sEditNote, "Habilidades mayores/menores"): each is a separate wording call, listed in STATUS; recasing the five topic ids that quote a converted label (`Intervención Divina`, `Armadura Ligera sanguínea`, ...): a `rename_topic.py` decision, deferred with the 11 lines and one AddTopic that keep the old casing to keep the link alive.
-
-Consequences: 318 strings (314 Morrowind, 4 Bloodmoon); 13 prose quotations that pass 4 had left in Title Case fixed (6 skill descriptions, 6 book lines, 1 class description); the exception table's policy row flipped to convert; `tests/test_gmst_case.py` (17 tests, 406 in all); a second dry run reports 0; lint name rows 0, checks green.
+Rejected: rewording a label while recasing it, since each wording is its own call; recasing a topic id that quotes a label, which is a `rename_topic.py` decision and not a casing one.
 
 ## DEC-0185. Topic ids take sentence case (2026-09-11)
 
@@ -985,15 +977,13 @@ Rejected:
 - "¡Grrr!" for a Khajiit growl; the settled form is "Grrrr".
 - "Venga" for "Come on then", which is peninsular; "Vamos".
 
-## DEC-0200. The Morrowind layer carries every base-game record in its last expansion shape (2026-09-11)
+## DEC-0200. The plugins carry every base-game record in its last expansion shape (2026-09-11)
 
-Context: an ESP loads after every ESM. `Espanol - Morrowind.esp` re-declared 112 base-game records in their `Morrowind.esm` shape, and Tribunal.esm or Bloodmoon.esm had patched each of them since, so the plugin silently undid the patch: 39 silver weapons lost Bloodmoon's `SILVER` flag (they did not count as silver against werewolves), 17 summoned creatures lost their sound, six scripts lost expansion fixes (`CavernIncarnateDoor`'s journal gate, `CharGen_ring_keley`'s button wait, `VampireCheck`'s werewolf guards, `treboniusScript`'s rank, `Float`/`SignRotate`'s `SetAtStart`), 34 werewolf GameSettings, three female cuirass parts, NPC inventories, lights, containers, a door and a relic. The same mechanism wipes the journal titles and finished flags that Correccion Quests restores (research note of 2026-09-09, section 3).
+Rule: An overridden record starts from the last-loaded master's version and adds only the translation. A non-text field that matches an earlier master is a revert, and the drift check fails on it. Compiled bytecode is never touched. The GameSettings Bloodmoon and Tribunal fill in keep their engine values: `sMagicCreature01-03ID` and `sMagicFabricantID` hold creature ids. Their effect names follow the file's "Invocar"/"Llamar" style ("Llamar al lobo", "Invocar fabricado").
 
-Decision: (1) Every record the Morrowind layer overrides starts from the last-loaded master's version and carries only the translation on top: names, text, script strings, translated cell names in scripts. Non-text fields take the expansion value verbatim. (2) `scripts/check_esm_reverts.py` is the gate: it compares each non-Dialogue record against the last-loaded master and fails on any field that matches an earlier master instead; it skips Cell, PathGrid and Landscape, whose references merge additively. (3) The six placeholder GameSettings Bloodmoon fills in are settled with it: `sMagicCreature01-03ID` take the creature ids, `sEffectSummonCreature01-03` are translated in the file's `Invocar`/`Llamar` style, and `sEffectSummonFabricant`, the same placeholder shape from Tribunal, becomes "Invocar fabricado". (4) Compiled bytecode is not touched: tes3conv never recompiles and OpenMW compiles from the source text.
+Why: An ESP loads after every ESM. A pre-expansion copy silently undid Tribunal and Bloodmoon patches: silver flags, sounds, script fixes. OpenMW compiles scripts from source, and tes3conv never recompiles.
 
-Rejected: dropping the reverted records from the plugin (most carry a Spanish name and must stay); recompiling bytecode by hand; "correcting" Tribunal's duplicate `PCRaiseRank` in `treboniusScript` (vanilla with the expansions runs it, faithfulness wins).
-
-Consequences: 125 fields in 10 files of `src/Espanol - Morrowind/`, 0 reverts in all four plugins, silver dagger `IGNORES_NORMAL_WEAPON_RESISTANCE | SILVER`. Left as text divergences to judge separately: `DetectAnimal`'s long description (Bloodmoon shortens it), six Dwemer activators whose name Bloodmoon blanks and we keep, `sLoadingMessage2/3` ("Cargando interior/exterior" against "Loading Area"), and `LorkhanHeart`'s missing `CellChanged` wrappers, which no master explains. STATUS run E01.
+Rejected: dropping the reverted records (most carry a Spanish name); recompiling bytecode by hand; "correcting" Tribunal's duplicate `PCRaiseRank` in `treboniusScript` (vanilla runs it; faithfulness wins).
 
 ## DEC-0202. Correccion Quests is folded into the three plugins and retired (2026-09-11)
 
@@ -1102,13 +1092,11 @@ Rejected:
 
 ## DEC-0221. The Enchant skill is "Encantamiento" (2026-09-23)
 
-Context: GMST `sSkillEnchant` was the verb "Encantar" while every other skill name is a noun and six spells already said "encantamiento".
+Rule: The skill (`sSkillEnchant`) is "Encantamiento", and prose that names the skill follows. The Enchanting menu title (`sEnchanting`) stays "Encantar", an action. Two exceptions keep the verb: where "encantar" is the link to the topic `encantar` (the skill lists in "Requisitos" and "disciplinas de mago"), and the "tu habilidad de encantar" lines.
 
-Decision: the skill is "Encantamiento". The Enchanting menu title (`sEnchanting`) stays "Encantar", an action. Prose naming the skill follows, except where the verb is the hyperlink to the topic `encantar` (the skill lists in Requisitos and disciplinas de mago) and the four "tu habilidad de encantar" lines, where "encantamiento" would add a link the English lacks; the verb reads correctly there. Owner's call, 2026-09-23 (the exceptions are the orchestrator's, on topic-graph evidence).
+Why: Every other skill name is a noun, and spells already said "encantamiento". In the exceptions, the noun would add a topic link the English lacks or break one, and the verb reads correctly there.
 
-Rejected: the six spells to "encantar" ("Fortalecer hab. encantar").
-
-Consequences: 1 GMST, 1 topic line. STATUS run RUN-A36.
+Rejected: changing the spells to "encantar" ("Fortalecer hab. encantar").
 
 ## DEC-0222. Rally is "Envalentonar" (2026-09-23)
 
@@ -1674,26 +1662,6 @@ Rule: Where the English subtitle is a direction for the actor, the Spanish is th
 Why: vanilla's direction is what English players read; a subtitle can only guess at the sound the clip makes.
 
 Rejected: rendering directions as sounds varied across siblings; it guesses, and it splits identical twins ("Gemido." beside "¡Nnngh!" for one speaker).
-
-## DEC-0361. "Ratón" for the mouse (2026-10-20)
-
-Context: in the targeted review (DEC-0359) the gmst verifier disputed sMouse
-"Ratón". It argued for "mouse", the Mexican and es-MX software word,
-under the brief's Mexican tie-break. The writer kept "Ratón" because
-sControlsMenu2 "Sensibilidad del ratón", sMouseWheelUpShort/DownShort and
-the l10n keys Interface:Mouse and OMWEngine:MouseAndKeyboard all use it.
-No term or entry settled the word.
-
-Decision: "ratón" is the word for the pointing device in every control
-label and its data/l10n copy (owner). Term mouse.ui records it, so the
-question is not reopened.
-
-Rejected: "mouse". Readers everywhere understand "ratón", and the switch
-would move the whole controls family and its YAML copies at once for no
-gain in meaning.
-
-Consequences: no text changed. terms/core/collection.json gains
-mouse.ui. Its decision_refs cite this entry.
 
 ## DEC-0364. One English term, one Spanish term: "buscar un sanador", "clase de armadura" (2026-10-20)
 
