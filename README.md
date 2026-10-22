@@ -132,6 +132,18 @@ Set `MW_DATA` to the English game's `Data Files` directory (the masters and
 `Sound/Vo`). It has no default: `just align`, every check built on it and the
 voice recipes stop until it is set.
 
+The masters are those of GOG's offline installer for Morrowind GOTY,
+version 1.6.0.1820 GOG 0.1 (build 77582), the final official patch. Check
+yours with `md5`:
+
+    Morrowind.esm  8bb62fbd41ce4563fa7961f03a5f43ee
+    Tribunal.esm   a4af4712efd0a184c2a91305f5fde672
+    Bloodmoon.esm  13f1de00f34c4df2fce9253b0356f5c5
+
+On macOS or Linux, unpack the installer without running it:
+`nix run nixpkgs#innoextract -- -d <dir> <setup .exe>`, with its `.bin`
+beside it.
+
 For development, point openmw.cfg at the repository after the game's own
 data directory: `data="/path/to/tes3-es/layers/core/assets"`,
 `data="/path/to/tes3-es/out/core"`, then one `content=` line per name that
