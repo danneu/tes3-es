@@ -107,8 +107,6 @@ earlier owner call go to the owner.
   cold `just check`; same report.
 - **Twin gaps** (DEC-0360). Pair what
   `tools/checks/twin_drift.py#literal_pairs` skips.
-- **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
-  or close its `limitations`.
 - **Player-sex leftovers** (DEC-0388; editor). 23 groups of twins share
   their English but sit on different recordings and follow their male
   lines' different wording ("Que seas"/"Ojalá seas", "servirte"/"ser de
