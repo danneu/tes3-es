@@ -7,7 +7,8 @@
 #
 # Columns, tab-separated:
 #   version      the PfP version the lead was judged at, such as 5.0.7
-#   type         the record type; DialogueInfo only yet
+#   type         DialogueInfo, or Npc, Creature or Spell (DEC-0475; only
+#                the fields a corrections row may change count)
 #   topic        the English topic of an INFO; else empty
 #   id           the vanilla record id
 #   core_id      the core INFO the lead maps to when core regenerated the

@@ -8,14 +8,19 @@
 # (tools/checks/corrections.py) proves each row.
 #
 # Columns, tab-separated:
-#   type      the record type; DialogueInfo is the only one supported yet
-#   id        the record id; for a line split by player sex, the male line,
-#             and the row covers its female twin too
+#   type      DialogueInfo, or Npc, Creature or Spell (DEC-0475)
+#   id        the record id, as core spells it; for a line split by player
+#             sex, the male line, and the row covers its female twin too
 #   topic     the Spanish topic, only for an INFO id in two topics; else empty
 #   field     a path into the tes3conv JSON, such as filters[0].value.data;
 #             script_text only to close with " a string the master closes
 #             with ', which the build replays on core's Spanish script
-#             (tools/build/corrections.py#delimiter_fix)
+#             (tools/build/corrections.py#delimiter_fix). On an Npc,
+#             Creature or Spell only the fields of
+#             tools/build/objects.py#LEAVES, or one bit of a flags string
+#             (#BITS) named after it, such as flags.PERSISTENT or
+#             ai_data.services.OFFERS_SPELLS, with was and now true or
+#             false: the bit changes, every other bit stays
 #   was       the English master's value, as JSON (2, "GreaterEqual"); null
 #             adds a filter in an empty slot: the field is filters[N], N the
 #             core line's filter count, and the new filter tests what

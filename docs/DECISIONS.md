@@ -1557,3 +1557,11 @@ Rule: Fixed: (1) a line whose English a quest's end makes false, takes that ques
 Why: each follows the game's siblings.
 
 Rejected: capping lines with no fallback (a silent topic).
+
+## DEC-0475. Corrections reach NPC, creature and spell fields (2026-10-23, amends DEC-0431, DEC-0433)
+
+Rule: (1) A row may change a leaf field of an Npc (services, class, faction, rank, script, head, the PERSISTENT flag), a Creature (sound generator, soul, blood, type, script) or a Spell (cost, effects); the plugin carries core's whole record. Stats, AI values, autocalc, meshes, icons, prices, speeds and weights stay tuning. Item and spell lists, enchantments and travel wait. (2) An object's evidence is its own id, name or mesh; siblings of the same mesh or family; a dialogue line, script or quest naming it; or an engine rule cited from OpenMW's source. A change the engine ignores is no fix. DEC-0433(3) and (4) hold: a repeated pattern goes to the owner.
+
+Why: the survey of Patch for Purists' object changes found about forty slips the game's data proves.
+
+Rejected: dialogue only (leaves proven slips); sibling and dialogue evidence only (misses a spell whose effect contradicts its name).

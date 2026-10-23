@@ -5,8 +5,8 @@ one line each:
 
   read     the table or the log cannot be read: a malformed row (columns,
            verdict, reason, fingerprint) or a lead listed twice;
-  unled    a corrections row with lead pfp whose id no `log` row of the
-           table maps to (its core_id, else its id);
+  unled    a corrections row with lead pfp whose type and id no `log` row
+           of the table maps to (its core_id, else its id);
   unlogged a `log` row of the table with no lead-pfp corrections row;
   own      an `own` row whose id has a lead-pfp corrections row.
 
@@ -29,16 +29,17 @@ def check(entries: list[Entry], rows: list[gen.Row]) -> list[str]:
     """The problems between parsed table rows and the log's rows."""
     out: list[str] = []
     pfp = [row for row in rows if row.lead == 'pfp']
-    pfp_ids = {row.id for row in pfp}
-    logged = {e.target for e in entries if e.verdict == 'log'}
+    # A lead and a row match by type and id: an Npc may share an INFO's id.
+    pfp_ids = {(row.type, row.id) for row in pfp}
+    logged = {(e.type, e.target) for e in entries if e.verdict == 'log'}
     for row in pfp:
-        if row.id not in logged:
+        if (row.type, row.id) not in logged:
             out.append(f'unled corrections {row.where()}: no log row of the table maps to it')
     for entry in entries:
-        if entry.verdict == 'log' and entry.target not in pfp_ids:
+        if entry.verdict == 'log' and (entry.type, entry.target) not in pfp_ids:
             out.append(f'unlogged {entry.where()}: no corrections row on {entry.target} '
                        'has lead pfp')
-        if entry.verdict == 'own' and entry.target in pfp_ids:
+        if entry.verdict == 'own' and (entry.type, entry.target) in pfp_ids:
             out.append(f'own {entry.where()}: {entry.target} has a corrections row with '
                        'lead pfp')
     return out

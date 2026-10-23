@@ -33,6 +33,11 @@ How the engine merges it (references/openmw f4bec414):
   the entry has none (components/esm3/loadinfo.cpp#DialInfo::load). So a
   row whose was is null on `quest_state` adds the flag and one whose now
   is null removes it (`KEYS`).
+- An Npc, Creature or Spell of a later plugin replaces the whole record
+  too, so the generated record is core's whole record with the logged
+  fields changed; only the fields of tools/build/objects.py may change
+  (DEC-0475(1)), and a flag bit row sets or clears one bit. Object records
+  come before the topics; their order is free.
 - A string in a script ends only at `"`
   (components/compiler/scanner.cpp#Scanner::scanName), so a `"` string the
   master closes with `'` swallows the code after it. A `script_text` row
@@ -64,6 +69,8 @@ import subprocess
 import sys
 from typing import Any
 
+from tools.build import objects
+from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (re-exported)
 from tools.layout import tree
 from tools.tree import align
 from tools.tree import english as english_dumps
@@ -77,9 +84,11 @@ COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong
 # Where a row came from: '' for a slip the project found itself, `pfp` for
 # a lead of Patch for Purists (tools/pfp/leads.py).
 LEADS: frozenset[str] = frozenset({'', 'pfp'})
+DIALOGUE = 'DialogueInfo'
 # The record types the generator can copy; another type needs its own
-# placement rules first.
-TYPES: frozenset[str] = frozenset({'DialogueInfo'})
+# placement rules first. The object types take only the fields
+# tools/build/objects.py#LEAVES and #BITS list.
+TYPES: frozenset[str] = frozenset({DIALOGUE}) | objects.TYPES
 # Fields no row may change: the record's identity and place, its flags and
 # its text (DEC-0431(6): a wrong English line is a translation matter).
 # `script_text` holds strings too, so a row on it may fix only delimiters
@@ -129,15 +138,6 @@ def field_text(path: tuple[Step, ...]) -> str:
         out += f'[{step}]' if isinstance(step, int) else ('.' if out else '') + step
     return out
 
-
-class Missing:
-    """No value at a path."""
-
-    def __repr__(self) -> str:
-        return 'nothing'
-
-
-MISSING = Missing()
 
 # The slots a line's filters may use (SCVR index '0' to '5').
 SLOTS = 6
@@ -529,29 +529,6 @@ def replay_fix(fixes: list[Fix], now: str, core: Any) -> tuple[str, str]:
     return '\n'.join(lines), ''
 
 
-def get_at(value: Any, path: tuple[Step, ...]) -> Any:
-    """The value at `path`, or MISSING."""
-    for step in path:
-        if isinstance(step, int):
-            if not isinstance(value, list) or step >= len(value):
-                return MISSING
-        elif not isinstance(value, dict) or step not in value:
-            return MISSING
-        value = value[step]
-    return value
-
-
-def set_at(value: Any, path: tuple[Step, ...], new: Any) -> None:
-    """Replace the existing value at `path`, or append it when `path` names
-    the next index of a list (the caller checked one of them holds)."""
-    for step in path[:-1]:
-        value = value[step]
-    if isinstance(value, list) and path[-1] == len(value):
-        value.append(copy.deepcopy(new))
-    else:
-        value[path[-1]] = copy.deepcopy(new)
-
-
 def differences(a: Any, b: Any, prefix: tuple[Step, ...] = ()) -> list[tuple[Step, ...]]:
     """The paths where `a` and `b` differ, as deep as both are containers."""
     if isinstance(a, dict) and isinstance(b, dict):
@@ -627,15 +604,20 @@ def dialogue_files(directory: Path) -> list[Path]:
             for path in sorted(group.glob('*.json'))]
 
 
+# An `"id": "..."` pair as tes3conv and the split files write it.
+ID_PAIR = re.compile(r'"id": ("(?:[^"\\]|\\.)*")')
+
+
 def find(dirs: list[Path], ids: set[str]) -> dict[str, list[Hit]]:
     """Every live core DialogueInfo whose id is one of `ids`, by id, in load
-    order. A file is parsed only when its text names one of the ids."""
-    needles = {f'"id": {json.dumps(i, ensure_ascii=False)}' for i in ids}
+    order. A file is parsed only when its text names one of the ids: one
+    scan collects the file's ids, so the cost does not grow with the log."""
+    needles = {json.dumps(i, ensure_ascii=False) for i in ids}
     found: dict[str, list[Hit]] = {i: [] for i in ids}
     for plugin, directory in enumerate(dirs):
         for path in dialogue_files(directory):
             text = path.read_text(encoding='utf-8')
-            if not any(needle in text for needle in needles):
+            if needles.isdisjoint(ID_PAIR.findall(text)):
                 continue
             records: list[Record] = json.loads(text)
             topic: Record = {}
@@ -645,6 +627,31 @@ def find(dirs: list[Path], ids: set[str]) -> dict[str, list[Hit]]:
                 elif (rec.get('type') == 'DialogueInfo' and rec.get('id') in found
                       and not align.deleted(rec)):
                     found[rec['id']].append(Hit(plugin, directory, records, pos, topic))
+    return found
+
+
+def object_files(directory: Path, kind: str) -> list[Path]:
+    """A core plugin's files of one record type (`NN_<type>.json`)."""
+    return [path for path in sorted(directory.glob('*.json'))
+            if path.stem.partition('_')[2] == kind]
+
+
+def find_objects(dirs: list[Path], keys: set[tuple[str, str]]) -> dict[tuple[str, str], list[Hit]]:
+    """Every live core record of `keys` (type, id; the id as core spells
+    it), in load order."""
+    found: dict[tuple[str, str], list[Hit]] = {k: [] for k in keys}
+    for kind in sorted({k for k, _i in keys}):
+        needles = {json.dumps(i, ensure_ascii=False) for k, i in keys if k == kind}
+        for plugin, directory in enumerate(dirs):
+            for path in object_files(directory, kind):
+                text = path.read_text(encoding='utf-8')
+                if needles.isdisjoint(ID_PAIR.findall(text)):
+                    continue
+                records: list[Record] = json.loads(text)
+                for pos, rec in enumerate(records):
+                    key = (str(rec.get('type')), str(rec.get('id')))
+                    if key in found and not align.deleted(rec):
+                        found[key].append(Hit(plugin, directory, records, pos, {}))
     return found
 
 
@@ -674,11 +681,13 @@ class Plan:
     used: set[int] = field(default_factory=set)  # the lines of the rows applied
 
     def records(self) -> list[Record]:
-        """The plugin's records after its header: each topic's DIAL, then its
-        lines in load order and file order."""
-        ordered = sorted(self.overrides, key=lambda o: (o.hit.plugin, str(o.hit.topic.get('id')),
-                                                        o.hit.pos))
-        out: list[Record] = []
+        """The plugin's records after its header: the object records, then
+        each topic's DIAL and its lines, in load order and file order."""
+        things = sorted((o for o in self.overrides if o.source.get('type') != DIALOGUE),
+                        key=lambda o: (o.hit.plugin, str(o.source.get('type')), o.hit.pos))
+        ordered = sorted((o for o in self.overrides if o.source.get('type') == DIALOGUE),
+                         key=lambda o: (o.hit.plugin, str(o.hit.topic.get('id')), o.hit.pos))
+        out: list[Record] = [o.record for o in things]
         topics: dict[str, int] = {}
         groups: list[list[Record]] = []
         for item in ordered:
@@ -714,6 +723,62 @@ def choose(row: Row, hits: list[Hit]) -> tuple[Hit | None, str]:
     return last[0], ''
 
 
+def same(a: Any, b: Any) -> bool:
+    """Equal as JSON: 1 is not true."""
+    if isinstance(a, Missing) or isinstance(b, Missing):
+        return a is b
+    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def plan_object(row: Row, hits: list[Hit], by_record: dict[tuple[int, int, int], 'Override'],
+                out: Plan) -> None:
+    """Apply one Npc, Creature or Spell row to a copy of core's record
+    (DEC-0475(1)), or add the problem that stops it."""
+    def problem(kind: str, detail: str) -> None:
+        out.problems.append(Problem(kind, row.where(), detail))
+    if not objects.allowed(row.type, row.path):
+        problem('field', f'a row may not change {row.field} of a {row.type} (DEC-0475(1)); it '
+                         f'may change {objects.fields_text(row.type)}')
+        return
+    if row.topic:
+        problem('field', 'an object row leaves the topic column empty')
+        return
+    why = objects.value_problem(row.type, row.path, row.was, row.now)
+    if why:
+        problem('field', why)
+        return
+    if same(row.was, row.now):
+        problem('same', 'was and now are equal')
+        return
+    if not hits:
+        problem('missing', f'no live {row.type} with this id in core (as core spells it)')
+        return
+    hit = hits[-1]
+    held = objects.read(row.type, hit.rec, row.path)
+    if held is MISSING:
+        problem('field', f'{row.id} has no {row.field}')
+        return
+    if not same(held, row.was):
+        problem('core', f'{row.id} holds {json.dumps(held)}, not the was {json.dumps(row.was)} '
+                        '(core keeps the master, DEC-0348(3))')
+        return
+    bit = objects.bit_of(row.type, row.path)
+    if bit is not None:
+        why = objects.flag_problem(get_at(hit.rec, bit[0]), objects.BITS[row.type][bit[0]][1])
+        if why:
+            problem('core', f'{row.id} {objects.path_text(bit[0])}: {why}')
+            return
+    index = (hit.plugin, id(hit.records), hit.pos)
+    if index not in by_record:
+        source = strip_private(hit.rec)
+        by_record[index] = Override(hit, source, copy.deepcopy(source))
+        out.overrides.append(by_record[index])
+    override = by_record[index]
+    objects.write(row.type, override.record, row.path, row.now)
+    override.rows.append(row)
+    out.used.add(row.line)
+
+
 def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> Plan:
     """Apply the rows to copies of core's records; every row that cannot
     apply is a problem, and the plan holds only the rows that can. `dumps`
@@ -721,19 +786,23 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
     them (the build) no tie is checked."""
     out = Plan()
     ties = Ties(dirs, dumps) if dumps is not None else None
-    hits = find(dirs, {row.id for row in rows})
+    hits = find(dirs, {row.id for row in rows if row.type == DIALOGUE})
+    things = find_objects(dirs, {(row.type, row.id) for row in rows if row.type in objects.TYPES})
     by_record: dict[tuple[int, int, int], Override] = {}
-    seen: dict[tuple[str, str, str], int] = {}
+    seen: dict[tuple[str, str, str, str], int] = {}
     for row in rows:
         def problem(kind: str, detail: str, row: Row = row) -> None:
             out.problems.append(Problem(kind, row.where(), detail))
-        key = (row.id, row.topic.lower(), row.field)
+        key = (row.type, row.id, row.topic.lower(), row.field)
         if key in seen:
             problem('duplicate', f'line {seen[key]} logs the same field')
             continue
         seen[key] = row.line
         if row.type not in TYPES:
             problem('type', f'the generator copies only {", ".join(sorted(TYPES))}')
+            continue
+        if row.type in objects.TYPES:
+            plan_object(row, things[(row.type, row.id)], by_record, out)
             continue
         if str(row.path[0]) in FORBIDDEN:
             problem('field', f'{row.path[0]} is not a field a correction may change '
@@ -895,8 +964,9 @@ def build(layer: str | None) -> int:
     # tes3conv keeps a numbered backup when it overwrites an output.
     target.unlink(missing_ok=True)
     subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)], check=True)
-    infos = sum(1 for r in records if r.get('type') == 'DialogueInfo')
-    print(f'build: {name} ({infos} lines from {len(made.used)} rows)')
+    infos = sum(1 for r in records if r.get('type') == DIALOGUE)
+    things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
+    print(f'build: {name} ({infos} lines and {things} objects from {len(made.used)} rows)')
     return 0
 
 

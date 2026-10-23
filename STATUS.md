@@ -119,8 +119,11 @@ earlier owner call go to the owner.
   d90, the Dark Elf caravaners). Left: test the logged lines in game.
   The current focus. PfP 5.0.7's dialogue leads are all judged
   (`pfp-leads.tsv`); a few fixes need an unsupported row (an order
-  change, a removed filter), noted on their leads. Next: its NPC, weapon,
-  creature and spell fixes, which need the generator to take those types.
+  change, a removed filter), noted on their leads. Next: its NPC, creature
+  and spell leads (DEC-0475; 137 at 5.0.7): the generator takes those rows,
+  and `python3 -m tools.pfp.leads diff --object-chunks <dir>` writes the
+  chunks for docs/briefs/20261023-pfp-objects-brief.md. Weapon flags are
+  outside DEC-0475(1).
 - **Patch for Purists layer** (owner; deferred 2026-10-23 until after the
   first public release): the first mod layer, to test layers; research
   and decisions in `docs/plans/20261022-pfp-layer-research.md`.

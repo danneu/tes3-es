@@ -25,15 +25,26 @@ check reports, one line each:
              an id it holds in two topics must pass in each, `check_english`);
              for an empty-slot row, the master has a filter at that place or
              in that slot; for a row adding a KEYS field, the master has it;
+  ref        an Npc, Creature or Spell row whose record, as the rows leave
+             it, names an id the masters lack, which the engine would clear
+             without a word, a head of another race or sex, a rank its
+             faction lacks, an enum value or effect argument no master uses
+             that way (tools/build/objects.py#ref_problems);
+  inert      an object row the engine ignores, so it fixes nothing
+             (DEC-0475(2), tools/build/objects.py#inert);
   slot       a row inside `filters[N]` whose slot tests another variable
              (ignoring case) or function in core than in the English, so the
              row would change a different filter;
   diff       the generated plugin differs from core's record in a field no
-             row logs, a logged field does not hold its row's now, a split
-             line's twin is not generated with it, or a DIAL differs from
-             core's;
+             row logs, a logged field does not hold its row's now, a flag
+             bit row's flags string changed in another bit, a split line's
+             twin is not generated with it, or a DIAL differs from core's;
   unused     a row the plan did not apply.
 Summary: `corrections: N problems, R rows, L lines`. Exit 1 on any problem.
+
+An object row (Npc, Creature, Spell; DEC-0475) passes the same checks as
+a dialogue row against the last master that defines its id, plus `ref`
+and `inert`.
 
 It reads the English dumps `just align` writes, through the parse cache
 (tools/tree/english.py), align's id pairs (<aligned>.ids.tsv,
@@ -50,14 +61,17 @@ from pathlib import Path
 from typing import Any
 
 from tools.build import corrections as gen
+from tools.build import objects
 from tools.build.corrections import Problem, Record, Row
 from tools.layout import tree
 from tools.tree import align, english
 
 
-def english_records(dumps: list[Path], ids: set[str]) -> dict[str, list[Record]]:
+def english_records(dumps: list[Path], ids: set[str],
+                    index: objects.Masters | None = None) -> dict[str, list[Record]]:
     """The live English DialogueInfo of each id in the last master that
-    defines it (a master's own copies, if the id sits in two topics)."""
+    defines it (a master's own copies, if the id sits in two topics). With
+    `index`, the same pass indexes the masters' records for object rows."""
     found: dict[str, list[Record]] = {}
     for dump in dumps:
         here: dict[str, list[Record]] = {}
@@ -66,8 +80,11 @@ def english_records(dumps: list[Path], ids: set[str]) -> dict[str, list[Record]]
             kind = rec.get('type')
             if kind == 'Dialogue':
                 topic = rec
-            elif kind == 'DialogueInfo' and rec.get('id') in ids:
-                here.setdefault(rec['id'], []).append(dict(rec, _topic=topic.get('id')))
+            elif kind == 'DialogueInfo':
+                if rec.get('id') in ids:
+                    here.setdefault(rec['id'], []).append(dict(rec, _topic=topic.get('id')))
+            elif index is not None and kind in objects.INDEXED:
+                index.add(rec, dump.stem)
         for iid, recs in here.items():
             found[iid] = [r for r in recs if not align.deleted(r)]
     return found
@@ -149,6 +166,8 @@ def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]
     topics = {row.line: str(o.hit.topic.get('id') or '') for o in made.overrides
               for row in o.rows}
     for row in rows:
+        if row.type in objects.TYPES:
+            continue
         recs = english_of(row, row.topic or topics.get(row.line, ''), found, pairs or [])
         if not recs:
             out.append(Problem('english', row.where(), 'not in the English masters'))
@@ -161,6 +180,72 @@ def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]
                 if (kind, detail) not in seen:
                     seen.add((kind, detail))
                     out.append(Problem(kind, row.where(), detail))
+    return out
+
+
+def check_objects(rows: list[Row], made: gen.Plan, masters: objects.Masters) -> list[Problem]:
+    """Each object row against the last master defining its id (was is the
+    master's value), and the record the rows make against the masters
+    (`ref`) and the engine (`inert`)."""
+    out: list[Problem] = []
+    made_by = {row.line: o for o in made.overrides for row in o.rows
+               if o.source.get('type') in objects.TYPES}
+    seen: set[tuple[str, str, str]] = set()
+    for row in rows:
+        # A row the plan refuses for its field or values says nothing of
+        # the master.
+        if row.type not in objects.TYPES or not objects.allowed(row.type, row.path) \
+                or objects.value_problem(row.type, row.path, row.was, row.now):
+            continue
+        rec = masters.record(row.type, row.id)
+        if rec is None:
+            out.append(Problem('english', row.where(), 'not in the English masters'))
+            continue
+        held = objects.read(row.type, rec, row.path)
+        if not gen.same(held, row.was):
+            shown = json.dumps(held) if held is not gen.MISSING else 'nothing'
+            out.append(Problem('english', row.where(),
+                               f'the master holds {shown}, not the was {json.dumps(row.was)}'))
+        override = made_by.get(row.line)
+        if override is None:
+            continue
+        why = objects.inert(row.type, override.source, override.record, row.path, masters)
+        if why:
+            out.append(Problem('inert', row.where(), why))
+        for why in objects.ref_problems(row.type, override.record, [row.path], masters):
+            # A faction row and a rank row see the same rank once.
+            if (row.type, row.id, why) not in seen:
+                seen.add((row.type, row.id, why))
+                out.append(Problem('ref', row.where(), why))
+    return out
+
+
+def object_problems(rec: Record, made_by: gen.Override) -> list[str]:
+    """How a generated object record differs from core's beyond its rows."""
+    out: list[str] = []
+    kind = str(rec.get('type'))
+    flags: dict[tuple[gen.Step, ...], str] = {}
+    allowed: list[tuple[gen.Step, ...]] = []
+    for row in made_by.rows:
+        bit = objects.bit_of(kind, row.path)
+        if bit is None:
+            allowed.append(row.path)
+            continue
+        allowed.append(bit[0])
+        start = flags.get(bit[0], str(gen.get_at(made_by.source, bit[0])))
+        flags[bit[0]] = objects.with_bit(start, bit[1], bool(row.now),
+                                         objects.BITS[kind][bit[0]][1])
+    for path in gen.differences(made_by.source, rec):
+        if not any(path[:len(p)] == p for p in allowed):
+            out.append(f'{gen.field_text(path)} changed, no row logs it')
+    for path, want in flags.items():
+        if set(objects.tokens(gen.get_at(rec, path))) != set(objects.tokens(want)):
+            out.append(f'{gen.field_text(path)} holds {gen.get_at(rec, path)!r}, not '
+                       f'{want!r}: a bit no row logs changed')
+    for row in made_by.rows:
+        held = objects.read(kind, rec, row.path)
+        if not gen.same(held, row.now):
+            out.append(f'{row.field} holds {held!r}, not the now {row.now!r}')
     return out
 
 
@@ -177,10 +262,19 @@ def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
               for o in made.overrides}
     topics = {str(o.hit.topic.get('id')).lower(): gen.strip_private(o.hit.topic)
               for o in made.overrides}
+    things = {(str(o.source.get('type')), str(o.source.get('id'))): o for o in made.overrides
+              if o.source.get('type') in objects.TYPES}
     ids = {str(r.get('id')) for r in records if r.get('type') == 'DialogueInfo'}
     current = ''
     for rec in records[1:]:
         where = f'{rec.get("type")} {rec.get("id")}'
+        if rec.get('type') in objects.TYPES:
+            thing = things.get((str(rec.get('type')), str(rec.get('id'))))
+            if thing is None:
+                out.append(Problem('diff', where, 'a record no row made'))
+                continue
+            out += [Problem('diff', where, why) for why in object_problems(rec, thing)]
+            continue
         if rec.get('type') == 'Dialogue':
             current = str(rec.get('id')).lower()
             if rec != topics.get(current):
@@ -220,12 +314,17 @@ def run(layer: str | None) -> tuple[list[Problem], int, int]:
     except gen.CorrectionsError as error:
         return [Problem('read', str(layout.place(layer, 'corrections')), str(error))], 0, 0
     rows = gen.read(layout.path(layer, 'corrections'))
-    logged = {r.id for r in rows}
+    logged = {r.id for r in rows if r.type == gen.DIALOGUE}
     pairs = [p for p in align.read_id_pairs(ids) if p['id'] in logged]
+    # The masters' object index costs a pass over every record: only for
+    # a log with object rows.
+    index = objects.Masters() if any(r.type in objects.TYPES for r in rows) else None
     problems = list(made.problems)
     problems += check_english(rows, made,
-                              english_records(dumps, logged | {p['en_id'] for p in pairs}),
+                              english_records(dumps, logged | {p['en_id'] for p in pairs}, index),
                               pairs)
+    if index is not None:
+        problems += check_objects(rows, made, index)
     problems += check_plugin(records, made)
     problems += [Problem('unused', row.where(), 'the plan did not apply it')
                  for row in rows if row.line not in made.used

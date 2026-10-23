@@ -1,16 +1,29 @@
 """Patch for Purists leads, tracked across PfP versions.
 
-A lead is a vanilla DialogueInfo whose logic PfP changes: any field but
-the text, the result script, the flags, the line's order and its sound
-(`SKIP`). The layer's `pfp-leads` table (tools/layout.py) keeps our verdict
-on each lead and the fingerprint of PfP's change when we judged it, so a
-new PfP version shows only what moved:
+A lead is a vanilla record whose logic PfP changes:
+
+- a DialogueInfo: any field but the text, the result script, the flags,
+  the line's order and its sound (`SKIP`);
+- an Npc, Creature or Spell (DEC-0475): only the fields a corrections row
+  may change, tools/build/objects.py#LEAVES and #BITS, one diff per flag
+  bit. Stats, AI values, autocalc, meshes, inventories and the rest are
+  tuning or wait (DEC-0475(1)), so they are left out by design: a later
+  PfP version that changes only them asks nothing. A change the engine
+  ignores (tools/build/objects.py#inert: services of an autocalc NPC, the
+  cost of an autocalc spell, a creature sound the engine already borrows)
+  is no lead either. A review item still lists PfP's other changes to the
+  record, for context.
+
+The layer's `pfp-leads` table (tools/layout.py) keeps our verdict on each
+lead and the fingerprint of PfP's change when we judged it, so a new PfP
+version shows only what moved:
 
   diff    compares the current leads with the table: new (no row), changed
           (another fingerprint), dropped (PfP no longer changes the record)
           and unchanged. A changed or dropped lead whose verdict is log or
           own names its corrections rows, which need a second look. With
-          --chunks it writes review chunks of the new and changed leads.
+          --chunks it writes review chunks of the new and changed dialogue
+          leads, with --object-chunks those of the object leads.
   import  writes the table rows of a review's verified items, appends the
           rows of each `log` item to the corrections log with lead `pfp`,
           and marks `own` every lead the log already fixes on its own.
@@ -20,6 +33,7 @@ check tools/checks/pfp_leads.py ties the table to the log without the ESM.
 
 Usage:
   python3 -m tools.pfp.leads diff --esm <esm|json> [--version X] [--chunks DIR]
+      [--object-chunks DIR]
   python3 -m tools.pfp.leads import --esm <esm|json> --version X <verified.json ...>
 """
 from __future__ import annotations
@@ -36,6 +50,7 @@ import sys
 from typing import Any
 
 from tools.build import corrections as gen
+from tools.build import objects
 from tools.layout import tree
 
 Record = dict[str, Any]
@@ -43,6 +58,8 @@ Diff = tuple[str, Any, Any]  # (path, vanilla value, PfP value)
 Key = tuple[str, str, str]  # (type, topic lowercased, id)
 
 TYPE = 'DialogueInfo'
+# Every type a lead may be.
+LEAD_TYPES: frozenset[str] = frozenset({TYPE}) | objects.TYPES
 # The top-level fields whose change is no lead: text, the result script
 # (strings; a delimiter slip is found from the masters alone), flags, the
 # line's place in its topic and its sound file.
@@ -53,6 +70,19 @@ SHOWN: tuple[str, ...] = ('filters', 'speaker_id', 'speaker_race', 'speaker_clas
                           'speaker_faction', 'speaker_cell', 'player_faction', 'data',
                           'quest_state', 'sound_path', 'script_text')
 CHUNK = 25
+OBJECT_CHUNK = 15
+# The fields an object item shows of the vanilla record, for context.
+CONTEXT: dict[str, tuple[str, ...]] = {
+    'Npc': ('race', 'class', 'faction', 'data.rank', 'npc_flags', 'flags', 'script', 'head',
+            'ai_data.services', 'mesh'),
+    'Creature': ('mesh', 'sound', 'data.creature_type', 'data.soul', 'blood_type', 'script',
+                 'creature_flags', 'flags'),
+    'Spell': ('data.spell_type', 'data.flags', 'data.cost', 'effects'),
+}
+# The fields of an object record whose change is text, not logic.
+TEXT: frozenset[str] = frozenset({'name', 'description', 'text', 'script_text'})
+# How many of PfP's other changes an item lists.
+OTHERS = 12
 COLUMNS: tuple[str, ...] = ('version', 'type', 'topic', 'id', 'core_id', 'fingerprint',
                             'verdict', 'reason', 'note')
 REASONS: dict[str, tuple[str, ...]] = {
@@ -62,6 +92,7 @@ REASONS: dict[str, tuple[str, ...]] = {
     'out': ('design', 'tuning', 'text', 'pfp-only', 'no-evidence', 'not-a-bug', 'other'),
 }
 FINGERPRINT = re.compile(r'[0-9a-f]{12}')
+FIELD_PATH = gen.FIELD
 OWN_NOTE = 'the corrections log fixed it before PfP was mined'
 
 
@@ -104,15 +135,22 @@ def fingerprint(diffs: list[Diff]) -> str:
 
 @dataclass(frozen=True)
 class Lead:
-    topic: str  # the English topic
-    id: str
+    topic: str  # the English topic; "" for an object
+    id: str  # the master's id
     diffs: tuple[Diff, ...]
     vanilla: Record = field(compare=False, repr=False)
     pfp: Record = field(compare=False, repr=False)
+    type: str = TYPE
+    master: str = field(default='', compare=False)
+    # Ids PfP brings in that no master holds (DEC-0470(3)).
+    unknown: tuple[str, ...] = field(default=(), compare=False)
 
     @property
     def key(self) -> Key:
-        return (TYPE, self.topic.lower(), self.id)
+        return (self.type, self.topic.lower(), self.id)
+
+    def label(self) -> str:
+        return f'{self.topic}|{self.id}' if self.type == TYPE else f'{self.type} {self.id}'
 
     @property
     def fingerprint(self) -> str:
@@ -131,9 +169,87 @@ def infos(records: list[Record]) -> list[tuple[tuple[str, str], Record]]:
     return out
 
 
-def compute(masters: list[list[Record]], pfp: list[Record]) -> tuple[list[Lead], int]:
-    """The leads, in game order, and how many PfP INFOs are new records.
-    A later master's copy of a line replaces an earlier one's."""
+def plain(value: Any) -> Any:
+    return None if isinstance(value, objects.Missing) else value
+
+
+def object_diffs(kind: str, vanilla: Record, pfp: Record,
+                 masters: objects.Masters) -> list[Diff]:
+    """PfP's changes to the fields a row may change on an object record
+    (tools/build/objects.py#LEAVES, one diff per flag bit of #BITS),
+    sorted by path, without those the engine ignores (#inert). An effects
+    list of another length is one diff: no row adds or removes an effect,
+    but the reviewer sees it."""
+    out: list[Diff] = []
+    for path in objects.LEAVES[kind]:
+        if objects.INDEX not in path:
+            a, b = objects.get_at(vanilla, path), objects.get_at(pfp, path)
+            if a != b:
+                out.append((objects.path_text(path), plain(a), plain(b)))
+            continue
+        a_list, b_list = vanilla.get(path[0]) or [], pfp.get(path[0]) or []
+        if len(a_list) != len(b_list):
+            if (str(path[0]), a_list, b_list) not in out:
+                out.append((str(path[0]), a_list, b_list))
+            continue
+        for n, (x, y) in enumerate(zip(a_list, b_list)):
+            if x.get(path[2]) != y.get(path[2]):
+                out.append((f'{path[0]}[{n}].{path[2]}', x.get(path[2]), y.get(path[2])))
+    for flags_path, (bits, _order) in objects.BITS.get(kind, {}).items():
+        before = objects.tokens(objects.get_at(vanilla, flags_path))
+        after = objects.tokens(objects.get_at(pfp, flags_path))
+        for name in bits:
+            if (name in before) != (name in after):
+                out.append((f'{objects.path_text(flags_path)}.{name}', name in before,
+                            name in after))
+    kept: list[Diff] = []
+    for diff in out:
+        path = gen.parse_field(diff[0])
+        if diff[0] == 'effects':
+            kept.append(diff)
+            continue
+        changed = json.loads(json.dumps(vanilla))
+        objects.write(kind, changed, path, diff[2])
+        if not objects.inert(kind, vanilla, changed, path, masters):
+            kept.append(diff)
+    return sorted(kept, key=lambda d: d[0])
+
+
+def unknown_ids(kind: str, diffs: list[Diff], masters: objects.Masters) -> tuple[str, ...]:
+    """The ids PfP's diffs bring in that no master holds."""
+    out: list[str] = []
+    for path, _a, b in diffs:
+        target = objects.REFS.get((kind, objects.pattern(gen.parse_field(path))))
+        if target and isinstance(b, str) and b and not masters.has(target, b):
+            out.append(f'{path} {b} (no {target} of the masters)')
+    return tuple(out)
+
+
+def object_leads(masters: objects.Masters, pfp: list[Record]) -> list[Lead]:
+    """The object leads, by type and in load order."""
+    order = {key: n for n, key in enumerate(masters.records)}
+    leads: list[Lead] = []
+    for rec in pfp:
+        kind = str(rec.get('type'))
+        if kind not in objects.TYPES:
+            continue
+        key = (kind, str(rec.get('id') or '').lower())
+        base = masters.records.get(key)
+        if base is None:
+            continue
+        diffs = object_diffs(kind, base, rec, masters)
+        if diffs:
+            leads.append(Lead('', str(base.get('id')), tuple(diffs), base, rec, kind,
+                              masters.master.get(key, ''), unknown_ids(kind, diffs, masters)))
+    leads.sort(key=lambda lead: (lead.type, order[(lead.type, lead.id.lower())]))
+    return leads
+
+
+def compute(masters: list[list[Record]], pfp: list[Record],
+            names: list[str] | None = None) -> tuple[list[Lead], int]:
+    """The leads, dialogue in game order then objects, and how many PfP
+    INFOs are new records. A later master's copy of a record replaces an
+    earlier one's. `names` names the masters for the items."""
     vanilla: dict[tuple[str, str], Record] = {}
     order: dict[tuple[str, str], int] = {}
     for records in masters:
@@ -151,7 +267,8 @@ def compute(masters: list[list[Record]], pfp: list[Record]) -> tuple[list[Lead],
         if diffs:
             leads.append(Lead(key[0], key[1], tuple(diffs), base, rec))
     leads.sort(key=lambda lead: order[(lead.topic, lead.id)])
-    return leads, new
+    index = objects.build(list(zip(names or [''] * len(masters), masters)))
+    return leads + object_leads(index, pfp), new
 
 
 # --- the table -------------------------------------------------------------------
@@ -181,6 +298,9 @@ class Entry:
     def where(self) -> str:
         return f'line {self.line} {self.type} {self.topic}|{self.id}'
 
+    def label(self) -> str:
+        return f'{self.topic}|{self.id}' if self.type == TYPE else f'{self.type} {self.id}'
+
     def cells(self) -> list[str]:
         return [self.version, self.type, self.topic, self.id, self.core_id, self.fingerprint,
                 self.verdict, self.reason, self.note]
@@ -192,8 +312,12 @@ def entry_problems(entry: Entry) -> list[str]:
     for name in ('version', 'type', 'id', 'verdict'):
         if not getattr(entry, name):
             out.append(f'empty {name}')
+    if entry.type and entry.type not in LEAD_TYPES:
+        out.append(f'type {entry.type!r} is not {", ".join(sorted(LEAD_TYPES))}')
     if entry.type == TYPE and not entry.topic:
         out.append('an INFO row names its English topic')
+    if entry.type in objects.TYPES and (entry.topic or entry.core_id):
+        out.append('an object row leaves topic and core_id empty (ids are never renamed)')
     if not FINGERPRINT.fullmatch(entry.fingerprint):
         out.append(f'fingerprint {entry.fingerprint!r} is not 12 hex digits')
     if entry.verdict and entry.verdict not in REASONS:
@@ -273,7 +397,7 @@ def compare(leads: list[Lead], entries: list[Entry]) -> Comparison:
             out.changed.append((lead, entry))
         else:
             out.unchanged.append((lead, entry))
-    out.dropped = [e for e in entries if e.type == TYPE and e.key not in current]
+    out.dropped = [e for e in entries if e.type in LEAD_TYPES and e.key not in current]
     return out
 
 
@@ -281,7 +405,7 @@ def second_look(entry: Entry, rows: list[gen.Row]) -> list[gen.Row]:
     """The corrections rows of a log or own lead."""
     if entry.verdict not in ('log', 'own'):
         return []
-    return [row for row in rows if row.id == entry.target]
+    return [row for row in rows if (row.type, row.id) == (entry.type, entry.target)]
 
 
 # --- import ---------------------------------------------------------------------
@@ -324,13 +448,14 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
     errors: list[str] = []
     rows: list[str] = []
     kept = 0
-    taken: dict[tuple[str, str, str], gen.Row | None] = {
-        (r.id, r.topic.lower(), r.field): r for r in log}
+    taken: dict[tuple[str, str, str, str], gen.Row | None] = {
+        (r.type, r.id, r.topic.lower(), r.field): r for r in log}
     imported: set[Key] = set()
     for item in items:
+        kind = str(item.get('type') or TYPE)
         topic, iid = str(item.get('topic') or ''), str(item.get('id') or '')
-        where = f'{topic}|{iid}'
-        key: Key = (TYPE, topic.lower(), iid)
+        where = f'{topic}|{iid}' if kind == TYPE else f'{kind} {iid}'
+        key: Key = (kind, topic.lower() if kind == TYPE else '', iid)
         lead = by_lead.get(key)
         if lead is None:
             errors.append(f'{where}: not a lead of this PfP')
@@ -341,7 +466,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
         imported.add(key)
         verdict = str(item.get('verdict') or '')
         core_id = str(item.get('core_id') or '')
-        entry = Entry(version, TYPE, lead.topic, iid, '' if core_id == iid else core_id,
+        entry = Entry(version, kind, lead.topic, iid, '' if core_id == iid else core_id,
                       lead.fingerprint, verdict, reason_of(item),
                       one_line('; '.join(str(x) for x in (item.get('group'), item.get('note'))
                                          if x)))
@@ -353,7 +478,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
             continue
         if not item.get('rows'):
             errors.append(f'{where}: a log item without rows')
-        topics = core_topics.get(entry.target, [])
+        topics = core_topics.get(entry.target, []) if kind == TYPE else []
         for row in item.get('rows') or []:
             row_topic = ''
             if len(topics) > 1:
@@ -362,7 +487,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
                     errors.append(f'{where}: {entry.target} sits in core topics '
                                   f'{", ".join(topics)}; each row names one as its topic')
                     continue
-            cells = [TYPE, entry.target, row_topic, str(row.get('field') or ''),
+            cells = [kind, entry.target, row_topic, str(row.get('field') or ''),
                      json.dumps(row.get('was'), ensure_ascii=False),
                      json.dumps(row.get('now'), ensure_ascii=False),
                      one_line(row.get('wrong')), one_line(row.get('evidence')), 'pfp']
@@ -375,7 +500,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
             except gen.CorrectionsError as error:
                 errors.append(f'{label}: {error}')
                 continue
-            slot = (cells[1], row_topic.lower(), cells[3])
+            slot = (kind, cells[1], row_topic.lower(), cells[3])
             if slot in taken:
                 old = taken[slot]
                 if old is not None and old.lead == 'pfp' and old.was == row.get('was') \
@@ -388,11 +513,11 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
             taken[slot] = None
             rows.append('\t'.join(cells))
     own = 0
-    found = {r.id for r in log if r.lead != 'pfp'}
+    found = {(r.type, r.id) for r in log if r.lead != 'pfp'}
     for lead in leads:
-        if lead.key in table or lead.id not in found:
+        if lead.key in table or (lead.type, lead.id) not in found:
             continue
-        table[lead.key] = Entry(version, TYPE, lead.topic, lead.id, '', lead.fingerprint,
+        table[lead.key] = Entry(version, lead.type, lead.topic, lead.id, '', lead.fingerprint,
                                 'own', '', OWN_NOTE)
         order.append(lead.key)
         own += 1
@@ -426,7 +551,7 @@ def current_leads(esm: Path, layer: str | None) -> tuple[list[Lead], int]:
     missing = [str(d) for d in dumps if not d.is_file()]
     if missing:
         raise LeadsError(f'no English dump {", ".join(missing)}; run `just align`')
-    return compute([english.load(d) for d in dumps], load_pfp(esm))
+    return compute([english.load(d) for d in dumps], load_pfp(esm), layout.masters(layer))
 
 
 def log_rows(layer: str | None) -> list[gen.Row]:
@@ -470,31 +595,110 @@ def item(lead: Lead, places: list[tuple[str, str]], split: set[str]) -> Record:
     }
 
 
-def write_chunks(out: Path, leads: list[Lead], layer: str | None) -> int:
-    """Write review chunks of `leads`, CHUNK items each; the chunk count."""
-    places = core_places(layer, {lead.id for lead in leads})
-    split = twins(layer)
-    items = [item(lead, places.get(lead.id, []), split) for lead in leads]
+def short(value: Any, width: int = 160) -> Any:
+    """`value`, or its JSON cut to `width` characters when longer."""
+    text = json.dumps(value, ensure_ascii=False)
+    return value if len(text) <= width else text[:width - 3] + '...'
+
+
+# A record flag only the editor reads (references/openmw f4bec414: only
+# apps/opencs and apps/esmtool read it), so its change is noise.
+EDITOR_FLAGS: frozenset[str] = frozenset({'BLOCKED'})
+
+
+def others(lead: Lead) -> list[Diff]:
+    """PfP's other changes to an object record: every leaf change outside
+    the lead's fields, text and editor-only flags. A list that changed
+    as a whole (an inventory, a spell list) is one diff, of the items
+    only vanilla has and those only PfP has."""
+    covered = {d[0] for d in lead.diffs}
+    bits = {objects.path_text(p): set(b) for p, (b, _o) in objects.BITS.get(lead.type, {}).items()}
+    out: list[Diff] = []
+    raw: list[Diff] = []
+    leaves(lead.vanilla, lead.pfp, '', raw)
+    for path, a, b in raw:
+        if top(path) in TEXT or path in covered \
+                or any(path.startswith(c + '.') or path.startswith(c + '[') for c in covered):
+            continue
+        if isinstance(a, str) and isinstance(b, str) and (path in bits or path == 'flags'):
+            ignored = bits.get(path, set()) | (EDITOR_FLAGS if path == 'flags' else set())
+            a = ' | '.join(t for t in objects.tokens(a) if t not in ignored)
+            b = ' | '.join(t for t in objects.tokens(b) if t not in ignored)
+            if set(a.split(' | ')) == set(b.split(' | ')):
+                continue
+        elif FIELD_PATH.fullmatch(path) and objects.allowed(lead.type, gen.parse_field(path)):
+            continue  # a change the engine ignores (`object_diffs`)
+        if isinstance(a, list) and isinstance(b, list):
+            a, b = [x for x in a if x not in b], [x for x in b if x not in a]
+            path += ' (only in each)'
+        out.append((path, a, b))
+    return sorted(out, key=lambda d: d[0])
+
+
+def object_item(lead: Lead, core: tuple[str, str] | None) -> Record:
+    """One object review item, in the format of the objects brief
+    (docs/briefs/20261023-pfp-objects-brief.md)."""
+    rest = others(lead)
+    return {
+        'type': lead.type, 'id': lead.id, 'master': lead.master,
+        'english_name': lead.vanilla.get('name', ''),
+        'core_name': core[0] if core else None, 'core_plugin': core[1] if core else None,
+        'changed': [{'field': p, 'vanilla': a, 'pfp': b} for p, a, b in lead.diffs],
+        'unknown_ids': list(lead.unknown),
+        'record': {k: plain(objects.get_at(lead.vanilla, gen.parse_field(k)))
+                   for k in CONTEXT[lead.type]},
+        'other_pfp_changes': [{'field': p, 'vanilla': short(a), 'pfp': short(b)}
+                              for p, a, b in rest[:OTHERS]],
+        'other_pfp_changes_left_out': max(0, len(rest) - OTHERS),
+    }
+
+
+def save_chunks(out: Path, prefix: str, items: list[Record], size: int) -> int:
+    """Write `items` as chunks of `size`; the chunk count."""
     out.mkdir(parents=True, exist_ok=True)
     count = 0
-    for start in range(0, len(items), CHUNK):
-        (out / f'pfp.{count:03d}.json').write_text(
-            json.dumps(items[start:start + CHUNK], ensure_ascii=False, indent=1),
+    for start in range(0, len(items), size):
+        (out / f'{prefix}.{count:03d}.json').write_text(
+            json.dumps(items[start:start + size], ensure_ascii=False, indent=1),
             encoding='utf-8')
         count += 1
     return count
 
 
+def write_chunks(out: Path, leads: list[Lead], layer: str | None) -> int:
+    """Write review chunks of dialogue `leads`, CHUNK items each; the chunk
+    count."""
+    places = core_places(layer, {lead.id for lead in leads})
+    split = twins(layer)
+    return save_chunks(out, 'pfp', [item(lead, places.get(lead.id, []), split)
+                                     for lead in leads], CHUNK)
+
+
+def write_object_chunks(out: Path, leads: list[Lead], layer: str | None) -> int:
+    """Write review chunks of object `leads`, OBJECT_CHUNK items each,
+    with core's Spanish name of each record; the chunk count."""
+    found = gen.find_objects(tree().plugin_dirs(layer), {(lead.type, lead.id) for lead in leads})
+    items: list[Record] = []
+    for lead in leads:
+        hits = found.get((lead.type, lead.id)) or []
+        core = (str(hits[-1].rec.get('name') or ''), hits[-1].directory.name) if hits else None
+        items.append(object_item(lead, core))
+    return save_chunks(out, 'objects', items, OBJECT_CHUNK)
+
+
 # --- commands -------------------------------------------------------------------
 
-def diff(esm: Path, version: str, chunks: Path | None, layer: str | None) -> int:
+def diff(esm: Path, version: str, chunks: Path | None, layer: str | None,
+         object_chunks: Path | None = None) -> int:
     layout = tree()
     leads, new_records = current_leads(esm, layer)
     entries = read_table(layout.place(layer, 'pfp-leads'))
     rows = log_rows(layer)
     result = compare(leads, entries)
     label = f'PfP {version}' if version else 'PfP'
-    print(f'pfp-leads: {label}: {len(leads)} leads ({new_records} new INFOs skipped); '
+    counts = ', '.join(f'{sum(1 for lead in leads if lead.type == kind)} {kind}'
+                       for kind in sorted({lead.type for lead in leads}))
+    print(f'pfp-leads: {label}: {len(leads)} leads ({counts}; {new_records} new INFOs skipped); '
           f'{len(result.new)} new, {len(result.changed)} changed, {len(result.dropped)} dropped, '
           f'{len(result.unchanged)} unchanged')
 
@@ -505,25 +709,31 @@ def diff(esm: Path, version: str, chunks: Path | None, layer: str | None) -> int
     if result.new:
         print('new:')
         for lead in result.new:
-            print(f'  {lead.topic}|{lead.id} {lead.fingerprint}')
+            print(f'  {lead.label()} {lead.fingerprint}')
     if result.changed:
         print('changed:')
         for lead, entry in result.changed:
-            print(f'  {lead.topic}|{lead.id} {entry.fingerprint} -> {lead.fingerprint} '
+            print(f'  {lead.label()} {entry.fingerprint} -> {lead.fingerprint} '
                   f'({entry.verdict} at {entry.version})')
             look(entry)
     if result.dropped:
         print('dropped:')
         for entry in result.dropped:
-            print(f'  {entry.topic}|{entry.id} ({entry.verdict} at {entry.version})')
+            print(f'  {entry.label()} ({entry.verdict} at {entry.version})')
             look(entry)
-    if chunks is not None:
-        # A new lead the log fixes on its own is not reviewed: import marks it own.
-        found = {r.id for r in rows if r.lead != 'pfp'}
-        review = [lead for lead in result.new if lead.id not in found] \
-            + [lead for lead, _entry in result.changed]
-        count = write_chunks(chunks, review, layer)
-        print(f'pfp-leads: {len(review)} items in {count} chunks -> {chunks}')
+    # A new lead the log fixes on its own is not reviewed: import marks it own.
+    found = {(r.type, r.id) for r in rows if r.lead != 'pfp'}
+    review = [lead for lead in result.new if (lead.type, lead.id) not in found] \
+        + [lead for lead, _entry in result.changed]
+    for out, kinds, write in ((chunks, {TYPE}, write_chunks),
+                              (object_chunks, objects.TYPES, write_object_chunks)):
+        if out is None:
+            continue
+        picked = [lead for lead in review if lead.type in kinds]
+        count = write(out, picked, layer)
+        by_type = ', '.join(f'{sum(1 for lead in picked if lead.type == kind)} {kind}'
+                            for kind in sorted({lead.type for lead in picked}))
+        print(f'pfp-leads: {len(picked)} items ({by_type or "none"}) in {count} chunks -> {out}')
     return 0
 
 
@@ -537,7 +747,8 @@ def run_import(esm: Path, version: str, files: list[Path], layer: str | None) ->
     items: list[Record] = []
     for path in files:
         items += json.loads(path.read_text(encoding='utf-8'))
-    targets = {str(i.get('core_id') or i.get('id')) for i in items if i.get('verdict') == 'log'}
+    targets = {str(i.get('core_id') or i.get('id')) for i in items
+               if i.get('verdict') == 'log' and str(i.get('type') or TYPE) == TYPE}
     places = core_places(layer, targets)
     core_topics = {i: sorted({t for t, _p in p}) for i, p in places.items()}
     for target in sorted(targets):
@@ -567,7 +778,10 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser('diff', help='compare the current leads with the table')
     d.add_argument('--esm', type=Path, required=True, help='the PfP ESM or its tes3conv dump')
     d.add_argument('--version', default='', help='the PfP version, for the report')
-    d.add_argument('--chunks', type=Path, help='write review chunks of new and changed leads')
+    d.add_argument('--chunks', type=Path,
+                   help='write review chunks of new and changed dialogue leads')
+    d.add_argument('--object-chunks', type=Path,
+                   help='write review chunks of new and changed Npc, Creature and Spell leads')
     i = sub.add_parser('import', help='import verified review items')
     i.add_argument('--esm', type=Path, required=True, help='the PfP ESM or its tes3conv dump')
     i.add_argument('--version', required=True, help='the PfP version the items judged')
@@ -578,7 +792,7 @@ def main(argv: list[str] | None = None) -> int:
     layer = tree().layer(args.layer).id
     try:
         if args.command == 'diff':
-            return diff(args.esm, args.version, args.chunks, layer)
+            return diff(args.esm, args.version, args.chunks, layer, args.object_chunks)
         return run_import(args.esm, args.version, args.files, layer)
     except (LeadsError, gen.CorrectionsError) as error:
         print(f'pfp-leads: {error}', file=sys.stderr)

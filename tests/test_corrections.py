@@ -65,6 +65,8 @@ class Fixture(unittest.TestCase):
             'Morrowind (es)': [topic(), info('0', '', [race(3)]), male, twin,
                                info('2', '1F', [race(0, 'GreaterEqual')])],
             'Tribunal (es)': [topic()]}
+        # Object records by (plugin, file).
+        self.objects: dict[tuple[str, str], list[Record]] = {}
         # align's id pairs: (Spanish topic, core id, English topic, English id).
         self.pairs: list[tuple[str, str, str, str]] = []
         self.english: dict[str, list[Record]] = {
@@ -81,6 +83,8 @@ class Fixture(unittest.TestCase):
             masters = ['Morrowind'] + ([master] if master != 'Morrowind' else [])
             write(base / '00_Header.json', json.dumps(header(*masters)))
             write(base / '01_Dialogue' / '0000_Hello.json', json.dumps(records, indent=2))
+        for (name, file), records in self.objects.items():
+            write(self.tree.place('core', 'plugins') / name / file, json.dumps(records, indent=2))
         for name, records in self.english.items():
             write(self.tree.english(name), json.dumps(records))
         write(Path(align.id_pairs_path(str(self.tree.aligned('core')))),
@@ -166,7 +170,7 @@ class GateTest(Fixture):
             'field': 'DialogueInfo\t1\t\ttext\t"x"\t"y"\tw\te',
             'same': 'DialogueInfo\t1\t\tfilters[0].value.data\t2\t2\tw\te',
             'missing': 'DialogueInfo\t9\t\tfilters[0].value.data\t2\t1\tw\te',
-            'type': 'Npc\t1\t\tdata.level\t2\t1\tw\te',
+            'type': 'Weapon\t1\t\tdata.speed\t2\t1\tw\te',
         }
         self.english['Morrowind'][2]['filters'][0]['value']['data'] = 4
         self.write()
@@ -512,6 +516,211 @@ class ScriptTest(Fixture):
         self.scripts(FIXED, 'Choice "Dáselo.\' 1 "Quédatelo." 2')
         self.row(MASTER, FIXED)
         self.assertEqual(self.problems(), ['english'])
+
+
+def npc(iid: str, name: str, **extra: Any) -> Record:
+    rec: Record = {'type': 'Npc', 'flags': 'BLOCKED', 'id': iid, 'name': name, 'script': '',
+                   'mesh': '', 'inventory': [], 'spells': [],
+                   'ai_data': {'hello': 30, 'fight': 30, 'flee': 30, 'alarm': 0,
+                               'services': 'BARTERS_WEAPONS | 0xa00000'},
+                   'race': 'Wood Elf', 'class': 'Pauper', 'faction': '',
+                   'head': 'b_n_wood elf_m_head_01', 'hair': 'h', 'npc_flags': 'IS_BASE',
+                   'data': {'level': 2, 'disposition': 50, 'reputation': 0, 'rank': 0,
+                            'gold': 0, 'stats': {'health': 10}}}
+    rec.update(extra)
+    return rec
+
+
+def creature(iid: str, name: str, mesh: str, sound: str = '', **extra: Any) -> Record:
+    rec: Record = {'type': 'Creature', 'flags': '', 'id': iid, 'name': name, 'script': '',
+                   'mesh': mesh, 'sound': sound, 'blood_type': 0,
+                   'data': {'creature_type': 'Normal', 'level': 1, 'soul': 10}}
+    rec.update(extra)
+    return rec
+
+
+def effect(kind: str = 'AbsorbAttribute', attribute: str = 'Agility',
+           skill: str = 'None') -> Record:
+    return {'magic_effect': kind, 'skill': skill, 'attribute': attribute, 'range': 'OnTarget',
+            'area': 0, 'duration': 30, 'min_magnitude': 5, 'max_magnitude': 20}
+
+
+def spell(iid: str, name: str, flags: str = '', cost: int = 5, **extra: Any) -> Record:
+    rec: Record = {'type': 'Spell', 'flags': '', 'id': iid, 'name': name,
+                   'data': {'spell_type': 'Spell', 'cost': cost, 'flags': flags},
+                   'effects': [effect()]}
+    rec.update(extra)
+    return rec
+
+
+def gen_record(creature_id: str) -> Record:
+    return {'type': 'SoundGen', 'flags': '', 'id': f'{creature_id}0001',
+            'sound_gen_type': 'Roar', 'creature': creature_id, 'sound': 's'}
+
+
+def head(iid: str, race: str = 'Wood Elf', flags: str = '') -> Record:
+    return {'type': 'Bodypart', 'flags': '', 'id': iid, 'race': race, 'mesh': 'm',
+            'data': {'part': 'Head', 'vampire': False, 'flags': flags, 'bodypart_type': 'Skin'}}
+
+
+class ObjectFixture(Fixture):
+    """Npc, Creature and Spell records in core and the masters (DEC-0475)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        spanish = {
+            '19_Npc.json': [npc('fargoth', 'Fargoth el elfo'),
+                            npc('lazy', 'Perezoso', npc_flags='AUTO_CALCULATE | IS_BASE')],
+            '16_Creature.json': [creature('rat', 'Rata', 'r\\rat.nif'),
+                                 creature('rat_b', 'Rata B', 'r\\rat.nif'),
+                                 creature('bear', 'Oso', 'r\\bear.nif')],
+            '11_Spell.json': [spell('absorb luck', 'Absorber suerte'),
+                              spell('auto', 'Auto', 'AUTO_CALCULATE')],
+        }
+        self.objects = {('Morrowind (es)', name): recs for name, recs in spanish.items()}
+        english = [copy.deepcopy(r) for recs in spanish.values() for r in recs]
+        for rec in english:
+            rec['name'] = 'English ' + rec['name']
+        english += [{'type': 'Class', 'flags': '', 'id': c, 'name': c}
+                    for c in ('Pauper', 'Healer Service')]
+        english += [{'type': 'Faction', 'flags': '', 'id': 'Mages Guild', 'name': 'MG',
+                     'rank_names': ['A', 'B', 'C', '', '', '', '', '', '', '']},
+                    {'type': 'Script', 'flags': '', 'id': 'fargothScript', 'text': ''},
+                    head('b_n_wood elf_m_head_01'), head('b_n_wood elf_m_head_02'),
+                    head('b_n_wood elf_f_head_01', flags='FEMALE'),
+                    head('b_n_nord_m_head_01', race='Nord'),
+                    gen_record('rat'), gen_record('bear'),
+                    spell('fortify', 'F', effects=[effect('FortifySkill', 'None', 'Alchemy'),
+                                                   effect(attribute='Luck')])]
+        self.english['Morrowind'] += english
+        self.write()
+
+    def kinds(self, *rows: str) -> list[str]:
+        self.log(*rows)
+        return self.problems()
+
+
+NPC_CLASS = 'Npc\tfargoth\t\tclass\t"Pauper"\t"Healer Service"\tw\te'
+
+
+class ObjectTest(ObjectFixture):
+    def test_the_plugin_carries_cores_whole_record_with_the_field_changed(self) -> None:
+        self.log(NPC_CLASS, ROW)
+        records, made = gen.generate('core')
+        self.assertEqual([r['type'] for r in records],
+                         ['Header', 'Npc', 'Dialogue', 'DialogueInfo', 'DialogueInfo'])
+        expected = copy.deepcopy(self.objects[('Morrowind (es)', '19_Npc.json')][0])
+        expected['class'] = 'Healer Service'
+        self.assertEqual(records[1], expected)  # the Spanish name kept
+        self.assertEqual(made.used, {2, 3})
+        self.assertEqual(self.problems(), [])
+
+    def test_a_bit_row_changes_only_its_bit(self) -> None:
+        self.log('Npc\tfargoth\t\tflags.PERSISTENT\tfalse\ttrue\tw\te',
+                 'Npc\tfargoth\t\tai_data.services.BARTERS_WEAPONS\ttrue\tfalse\tw\te',
+                 'Npc\tfargoth\t\tai_data.services.OFFERS_SPELLS\tfalse\ttrue\tw\te')
+        records, made = gen.generate('core')
+        self.assertEqual(records[1]['flags'], 'PERSISTENT | BLOCKED')
+        self.assertEqual(records[1]['ai_data']['services'], 'OFFERS_SPELLS | 0xa00000')
+        self.assertEqual(self.problems(), [])
+        # A plugin that loses the unknown bit is a diff.
+        records[1]['ai_data']['services'] = 'OFFERS_SPELLS'
+        self.assertEqual([p.kind for p in gate.check_plugin(records, made)], ['diff'])
+
+    def test_only_the_listed_fields_and_shapes(self) -> None:
+        cases = {
+            'a tuning field': 'Npc\tfargoth\t\tdata.level\t2\t3\tw\te',
+            'the whole flags': 'Npc\tfargoth\t\tflags\t"BLOCKED"\t"PERSISTENT | BLOCKED"\tw\te',
+            'the whole services': 'Npc\tfargoth\t\tai_data.services\t"BARTERS_WEAPONS | 0xa00000"'
+                                  '\t"0xa00000"\tw\te',
+            'a bit no row may change': 'Npc\tfargoth\t\tflags.BLOCKED\ttrue\tfalse\tw\te',
+            'a bit row with strings': 'Npc\tfargoth\t\tflags.PERSISTENT\t"no"\t"yes"\tw\te',
+            'a topic': 'Npc\tfargoth\tHello\tclass\t"Pauper"\t"Healer Service"\tw\te',
+            'a null was': 'Npc\tfargoth\t\tclass\tnull\t"Healer Service"\tw\te',
+            'another type': 'Npc\tfargoth\t\tdata.rank\t0\t"1"\tw\te',
+            'a creature service': 'Creature\trat\t\tai_data.services.OFFERS_SPELLS\tfalse\ttrue\tw\te',
+            'a whole effect': f'Spell\tabsorb luck\t\teffects[0]\t{json.dumps(effect())}\t'
+                              f'{json.dumps(effect(attribute="Luck"))}\tw\te',
+        }
+        for name, row in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.kinds(row), ['field'])
+
+    def test_was_is_cores_and_the_masters_value(self) -> None:
+        self.assertEqual(self.kinds('Npc\tfargoth\t\tclass\t"Guard"\t"Pauper"\tw\te'),
+                         ['core', 'english'])
+        self.assertEqual(self.kinds('Npc\tnobody\t\tclass\t"Pauper"\t"Guard"\tw\te'),
+                         ['missing', 'english'])
+        next(r for r in self.english['Morrowind'] if r.get('id') == 'fargoth')['class'] = 'Guard'
+        self.write()
+        self.assertEqual(self.kinds(NPC_CLASS), ['english'])
+
+    def test_an_id_the_masters_lack_is_refused(self) -> None:
+        cases = {
+            'class': 'Npc\tfargoth\t\tclass\t"Pauper"\t"Nobody"\tw\te',
+            'script': 'Npc\tfargoth\t\tscript\t""\t"PfP_Script"\tw\te',
+            'faction': 'Npc\tfargoth\t\tfaction\t""\t"PfP Guild"\tw\te',
+            'head of no head': 'Npc\tfargoth\t\thead\t"b_n_wood elf_m_head_01"\t"x"\tw\te',
+            'head of a woman': 'Npc\tfargoth\t\thead\t"b_n_wood elf_m_head_01"\t'
+                               '"b_n_wood elf_f_head_01"\tw\te',
+            'head of a nord': 'Npc\tfargoth\t\thead\t"b_n_wood elf_m_head_01"\t'
+                              '"b_n_nord_m_head_01"\tw\te',
+            'sound creature': 'Creature\trat_b\t\tsound\t""\t"PfP_rat"\tw\te',
+            'creature type': 'Creature\trat\t\tdata.creature_type\t"Normal"\t"Robot"\tw\te',
+            'attribute on a skill effect': 'Spell\tabsorb luck\t\teffects[0].magic_effect\t'
+                                           '"AbsorbAttribute"\t"FortifySkill"\tw\te',
+        }
+        for name, row in cases.items():
+            with self.subTest(name):
+                # A sound creature the masters lack falls back as the
+                # blank one does, so it is inert too.
+                self.assertEqual(set(self.kinds(row)) - {'inert'}, {'ref'})
+        good = ['Npc\tfargoth\t\tscript\t""\t"fargothscript"\tw\te',
+                'Npc\tfargoth\t\thead\t"b_n_wood elf_m_head_01"\t"b_n_wood elf_m_head_02"\tw\te',
+                'Spell\tabsorb luck\t\teffects[0].attribute\t"Agility"\t"Luck"\tw\te']
+        for row in good:
+            with self.subTest(row):
+                self.assertEqual(self.kinds(row), [])
+
+    def test_a_rank_must_be_one_of_the_factions(self) -> None:
+        faction = 'Npc\tfargoth\t\tfaction\t""\t"Mages Guild"\tw\te'
+        self.assertEqual(self.kinds(faction, 'Npc\tfargoth\t\tdata.rank\t0\t2\tw\te'), [])
+        self.assertEqual(self.kinds(faction, 'Npc\tfargoth\t\tdata.rank\t0\t3\tw\te'), ['ref'])
+
+    def test_a_change_the_engine_ignores_is_refused(self) -> None:
+        cases = {
+            'services of an autocalc NPC':
+                'Npc\tlazy\t\tai_data.services.OFFERS_SPELLS\tfalse\ttrue\tw\te',
+            'cost of an autocalc spell': 'Spell\tauto\t\tdata.cost\t5\t9\tw\te',
+            # rat_b has no sound generators; the engine borrows rat's, the
+            # first creature with its mesh.
+            'a sound it already plays': 'Creature\trat_b\t\tsound\t""\t"rat"\tw\te',
+        }
+        for name, row in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.kinds(row), ['inert'])
+        self.assertEqual(self.kinds('Creature\trat_b\t\tsound\t""\t"bear"\tw\te'), [])
+        self.assertEqual(self.kinds('Spell\tabsorb luck\t\tdata.cost\t5\t9\tw\te'), [])
+
+    def test_a_field_no_row_logs_is_a_diff(self) -> None:
+        self.log(NPC_CLASS)
+        records, made = gen.generate('core')
+        records[1]['name'] = 'Fargoth'
+        self.assertEqual([p.detail for p in gate.check_plugin(records, made)],
+                         ['name changed, no row logs it'])
+
+
+class BitTest(unittest.TestCase):
+    def test_with_bit_keeps_every_other_part_in_tes3convs_order(self) -> None:
+        from tools.build import objects
+        self.assertEqual(objects.with_bit('BLOCKED', 'PERSISTENT', True, objects.RECORD_FLAGS),
+                         'PERSISTENT | BLOCKED')
+        self.assertEqual(objects.with_bit('PERSISTENT | BLOCKED', 'PERSISTENT', False,
+                                          objects.RECORD_FLAGS), 'BLOCKED')
+        self.assertEqual(objects.with_bit('0xa00000 | OFFERS_TRAINING', 'BARTERS_WEAPONS', True,
+                                          objects.SERVICES),
+                         'BARTERS_WEAPONS | OFFERS_TRAINING | 0xa00000')
+        self.assertEqual(objects.with_bit('', 'PERSISTENT', False, objects.RECORD_FLAGS), '')
 
 
 class PathTest(unittest.TestCase):

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -92,6 +93,164 @@ class LeadTest(unittest.TestCase):
         other = changed(patched()[1], filters=[race(3)])
         self.assertNotEqual(pfp.compute([VANILLA], [topic(), other])[0][0].fingerprint,
                             a.fingerprint)
+
+
+def npc(iid: str, **extra: Any) -> Record:
+    rec: Record = {'type': 'Npc', 'flags': 'BLOCKED', 'id': iid, 'name': 'Name', 'script': '',
+                   'mesh': '', 'inventory': [[1, 'a']], 'race': 'Orc', 'class': 'Pauper',
+                   'faction': '', 'head': 'h', 'npc_flags': 'IS_BASE',
+                   'ai_data': {'hello': 0, 'services': 'BARTERS_WEAPONS | 0xa00000'},
+                   'data': {'level': 1, 'rank': 0}}
+    rec.update(extra)
+    return rec
+
+
+def creature(iid: str, mesh: str, sound: str = '', **extra: Any) -> Record:
+    rec: Record = {'type': 'Creature', 'flags': '', 'id': iid, 'name': 'C', 'script': '',
+                   'mesh': mesh, 'sound': sound, 'blood_type': 0,
+                   'data': {'creature_type': 'Normal', 'soul': 10, 'level': 1}}
+    rec.update(extra)
+    return rec
+
+
+def spell(iid: str, flags: str = '', **extra: Any) -> Record:
+    rec: Record = {'type': 'Spell', 'flags': '', 'id': iid, 'name': 'S',
+                   'data': {'spell_type': 'Spell', 'cost': 5, 'flags': flags},
+                   'effects': [{'magic_effect': 'AbsorbAttribute', 'skill': 'None',
+                                'attribute': 'Agility', 'range': 'OnTarget', 'area': 0,
+                                'duration': 30, 'min_magnitude': 5, 'max_magnitude': 20}]}
+    rec.update(extra)
+    return rec
+
+
+OBJECTS = [npc('worker'), npc('lazy', npc_flags='AUTO_CALCULATE | IS_BASE'),
+           creature('rat', 'rat.nif'), creature('rat_b', 'rat.nif'), creature('bear', 'bear.nif'),
+           spell('absorb'), spell('auto', 'AUTO_CALCULATE'),
+           {'type': 'SoundGen', 'flags': '', 'id': 'g1', 'sound_gen_type': 'Roar',
+            'creature': 'rat', 'sound': 's'},
+           {'type': 'SoundGen', 'flags': '', 'id': 'g2', 'sound_gen_type': 'Roar',
+            'creature': 'bear', 'sound': 's'}]
+
+
+def objects_patched() -> list[Record]:
+    """PfP's changes to OBJECTS: some in DEC-0475's fields, some tuning,
+    some the engine ignores."""
+    out = copy.deepcopy(OBJECTS[:7])
+    worker, lazy, _rat, rat_b, _bear, absorb, auto = out
+    worker.update(flags='PERSISTENT', faction='Mages Guild', script='PfP_New',
+                  inventory=[[1, 'a'], [1, 'b']])
+    worker['ai_data'] = {'hello': 30, 'services': 'OFFERS_SPELLS | 0xa00000'}
+    worker['data'] = {'level': 9, 'rank': 0}
+    lazy['ai_data'] = {'hello': 0, 'services': 'OFFERS_SPELLS'}  # autocalc: inert
+    rat_b['sound'] = 'rat'  # the engine already borrows rat's sounds
+    absorb['effects'][0]['attribute'] = 'Luck'
+    auto['data']['cost'] = 9  # autocalc: inert
+    return out
+
+
+class ObjectLeadTest(unittest.TestCase):
+    def leads(self, patched: list[Record] | None = None) -> dict[str, pfp.Lead]:
+        leads, _new = pfp.compute([OBJECTS], objects_patched() if patched is None else patched,
+                                  ['Morrowind'])
+        return {lead.id: lead for lead in leads}
+
+    def test_only_dec_0475_fields_count_one_bit_at_a_time(self) -> None:
+        leads = self.leads()
+        self.assertEqual(sorted(leads), ['absorb', 'worker'])
+        self.assertEqual(leads['worker'].diffs, (
+            ('ai_data.services.BARTERS_WEAPONS', True, False),
+            ('ai_data.services.OFFERS_SPELLS', False, True),
+            ('faction', '', 'Mages Guild'),
+            ('flags.PERSISTENT', False, True),
+            ('script', '', 'PfP_New')))
+        self.assertEqual(leads['worker'].key, ('Npc', '', 'worker'))
+        self.assertEqual(leads['worker'].master, 'Morrowind')
+        self.assertEqual(leads['absorb'].diffs, (('effects[0].attribute', 'Agility', 'Luck'),))
+
+    def test_a_sound_the_engine_does_not_borrow_is_a_lead(self) -> None:
+        patched = objects_patched()
+        patched[3]['sound'] = 'bear'
+        self.assertEqual(self.leads(patched)['rat_b'].diffs, (('sound', '', 'bear'),))
+
+    def test_tuning_changes_leave_the_fingerprint(self) -> None:
+        before = self.leads()['worker'].fingerprint
+        patched = objects_patched()
+        patched[0]['data']['level'] = 50
+        patched[0]['mesh'] = 'other.nif'
+        self.assertEqual(self.leads(patched)['worker'].fingerprint, before)
+        patched[0]['class'] = 'Healer Service'
+        self.assertNotEqual(self.leads(patched)['worker'].fingerprint, before)
+
+    def test_an_id_no_master_holds_is_named(self) -> None:
+        self.assertEqual(self.leads()['worker'].unknown,
+                         ('faction Mages Guild (no Faction of the masters)',
+                          'script PfP_New (no Script of the masters)'))
+
+    def test_the_item_shows_the_core_name_and_the_other_changes(self) -> None:
+        item = pfp.object_item(self.leads()['worker'], ('Trabajador', 'Morrowind (es)'))
+        self.assertEqual((item['english_name'], item['core_name']), ('Name', 'Trabajador'))
+        self.assertEqual([c['field'] for c in item['changed']],
+                         ['ai_data.services.BARTERS_WEAPONS', 'ai_data.services.OFFERS_SPELLS',
+                          'faction', 'flags.PERSISTENT', 'script'])
+        # BLOCKED is editor-only and the bits are the lead's: not listed.
+        self.assertEqual(item['other_pfp_changes'], [
+            {'field': 'ai_data.hello', 'vanilla': 0, 'pfp': 30},
+            {'field': 'data.level', 'vanilla': 1, 'pfp': 9},
+            {'field': 'inventory (only in each)', 'vanilla': [], 'pfp': [[1, 'b']]}])
+
+    def test_objects_import_compare_and_check_by_type_and_id(self) -> None:
+        leads = list(self.leads().values())
+        rows = [{'field': 'flags.PERSISTENT', 'was': False, 'now': True, 'wrong': 'w',
+                 'evidence': 'e'}]
+        done = pfp.import_items([{'type': 'Npc', 'id': 'worker', 'verdict': 'log', 'rows': rows},
+                                 {'type': 'Spell', 'id': 'absorb', 'verdict': 'out',
+                                  'reason': 'not-a-bug'}],
+                                '5.0.7', leads, [], [], {})
+        self.assertEqual(done.errors, [])
+        self.assertEqual(done.rows, ['Npc\tworker\t\tflags.PERSISTENT\tfalse\ttrue\tw\te\tpfp'])
+        self.assertEqual([(e.type, e.topic, e.id) for e in done.entries],
+                         [('Npc', '', 'worker'), ('Spell', '', 'absorb')])
+        self.assertEqual(pfp.compare(leads, done.entries).new, [])
+        self.assertEqual([e.id for e in pfp.compare(leads[:1], done.entries).dropped],
+                         [leads[1].id])
+        logged = gen.Row(1, 'Npc', 'worker', '', 'flags.PERSISTENT',
+                         gen.parse_field('flags.PERSISTENT'), False, True, 'w', 'e', 'pfp')
+        self.assertEqual(gate.check(done.entries, [logged]), [])
+        # An INFO of the same id is another record.
+        info_row = row('worker', lead='pfp')
+        self.assertEqual(len(gate.check(done.entries, [info_row])), 2)
+        # An object item takes no core_id; an own lead is seeded by type and id.
+        bad = pfp.import_items([{'type': 'Npc', 'id': 'worker', 'core_id': 'x',
+                                 'verdict': 'out', 'reason': 'design'}],
+                               '5.0.7', leads, [], [], {})
+        self.assertEqual(len(bad.errors), 1)
+        own = pfp.import_items([], '5.0.7', leads, [], [logged.__class__(
+            2, 'Npc', 'worker', '', 'class', ('class',), 'Pauper', 'Guard', 'w', 'e', '')], {})
+        self.assertEqual([(e.id, e.verdict) for e in own.entries], [('worker', 'own')])
+
+    def test_object_chunks_are_their_own_files_with_cores_name(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        tree = build(Path(temporary.name), Declared('core', masters=['Morrowind'],
+                                                    plugins=[('Morrowind (es)', 'Morrowind')]))
+        override = layout.override(tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        core = [dict(OBJECTS[0], name='Trabajador')]
+        write(tree.place('core', 'plugins') / 'Morrowind (es)' / '19_Npc.json', json.dumps(core))
+        out = Path(temporary.name) / 'chunks'
+        leads = list(self.leads().values())
+        self.assertEqual(pfp.write_object_chunks(out, leads, 'core'), 1)
+        items = json.loads((out / 'objects.000.json').read_text())
+        self.assertEqual([(i['id'], i['core_name'], i['core_plugin']) for i in items],
+                         [('worker', 'Trabajador', 'Morrowind (es)'), ('absorb', None, None)])
+
+    def test_table_rows_of_objects(self) -> None:
+        good = pfp.Entry('5.0.7', 'Npc', '', 'worker', '', 'aaaaaaaaaaaa', 'out', 'design', '')
+        self.assertEqual(pfp.entry_problems(good), [])
+        for bad in (good.__class__(*good.cells()[:2], 'Hello', *good.cells()[3:]),
+                    good.__class__('5.0.7', 'Weapon', *good.cells()[2:])):
+            self.assertTrue(pfp.entry_problems(bad))
 
 
 class TableTest(unittest.TestCase):
