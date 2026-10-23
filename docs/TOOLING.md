@@ -589,3 +589,11 @@ Rule: (1) `tools/build/objects.py` lists the fields a row may change per type (D
 Why: OpenMW replaces a whole record and clears an unknown id without a word; a whole-string flag row could drop a hex bit.
 
 Rejected: whole-string flag rows; fingerprinting every field (a tuning change would ask again).
+
+## TOOL-0478. esm-reverts compares script ids (2026-10-23, extends esm-reverts)
+
+Rule: Once the masked logic matches, `esm-reverts` compares a script's or result script's non-visible quoted strings with the master's, in order: ids, exact-cell arguments, AddTopic arguments and Say sound paths, ignoring case and slash direction. Only a topics.tsv rename or a mapped cell rename (interior clone, named exterior grid, region name) passes. MessageBox, Choice and Say text is left out; GetPCCell and ShowMap arguments are cell-parity's.
+
+Why: the logic mask hid every literal, so `ModPCFacRep "Imperial Legión"` passed; OpenMW ignores an unknown faction id silently, so three BM_MoonSugar lines never moved the Legion reputation.
+
+Rejected: a separate check, which would repeat the pairing of re-created infos; pairing infos by id alone, which misses exactly those; `cell_parity.pair_cells` as the cell map (2.7 s against 0.02 s).

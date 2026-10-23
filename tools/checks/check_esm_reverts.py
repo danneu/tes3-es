@@ -15,7 +15,8 @@ What is compared:
              (name, description, text, rank_names, String GameSettings
              other than `*ID`) are skipped; Script logic is compared with
              comments dropped and literals masked, bytecode ignored
-             (DEC-0200); a travel or AI cell must be the master's cell or its
+             (DEC-0200), then its non-visible literals (ids, see
+             script_ids) one by one; a travel or AI cell must be the master's cell or its
              Spanish clone; mesh and icon paths fold case and slashes; a
              record no master defines is a finding;
   cells      a reference naming a vanilla RefNum against that reference; a
@@ -29,7 +30,8 @@ What is compared:
              cell_parity.refit_keys pairs a re-created info with; a female
              twin takes its male line's, whose PcSex slot is excused): speakers,
              data, sound path, filters other than Cell/NotCell, script logic
-             (the arguments of ShowMap, AddTopic and Choice are text), and
+             (the arguments of ShowMap, AddTopic and Choice are text) and
+             ids (an AddTopic id may be its topics.tsv rename), and
              quest_state on Topic infos; the merged order of each topic
              against the English order; an info with no English partner
              that is not a Female copy or a female twin (the `PcSex 0` a split
@@ -59,6 +61,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
+from tools.checks import cell_refs
 from tools.tree import align
 from tools.tree import shared
 from tools.tree.english import load as load_english
@@ -187,6 +190,104 @@ def logic(text: str) -> list[str]:
     return [n for n in (norm_line(r) for r in str(text or "").replace("\r", "").split("\n")) if n]
 
 
+# --- script ids ------------------------------------------------------------
+#
+# logic() masks every literal, so a translated id in a script ("Imperial
+# Legión" for the faction "Imperial Legion") left the logic equal and the
+# engine silently ignoring the call. script_ids() keeps the literals no
+# player sees, by role, and ids_diff() compares them with the master's.
+
+# A line that shows text: its strings are text, but for a `"id"->` target
+# and a Say line's sound file (tools/tree/literals.py reads the text).
+VISIBLE_HEAD = re.compile(
+    r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?(MessageBox|Choice|Say)\b', re.I)
+ADDTOPIC = re.compile(r"\baddtopic\b", re.I)
+ADDTOPIC_ARG = re.compile(r'[\s,]*(?:"([^"\r\n]*)"|([^\s,"()]+))')
+PREFIX_CALLS = frozenset(f.lower() for f in cell_refs.PREFIX_FUNCS)
+STRING = re.compile(r'"([^"\r\n]*)"')
+
+Id = tuple[str, str]   # (role, value): role "id", "topic", "cell" or "path"
+
+
+@dataclass(frozen=True)
+class Renames:
+    """The renames a script id may carry: Spanish topic id -> its English
+    ids (topics.tsv, registry_map), and (English, Spanish) cell names,
+    folded (cell_pairs). Empty, ids must be equal."""
+    topics: dict[str, set[str]] = field(default_factory=dict)
+    cells: frozenset[tuple[str, str]] = frozenset()
+
+
+NO_RENAMES = Renames()
+
+
+def line_ids(code: str) -> list[Id]:
+    """The non-visible literals of one code line (comment dropped), in order.
+
+    AddTopic's argument is a topic id, quoted or bare. A cell function's
+    quoted arguments are cell names, except GetPCCell's and ShowMap's, which
+    match cells by prefix and are cell_parity.py's to compare, so they are
+    left out. Every other quoted string is an id.
+    """
+    head = VISIBLE_HEAD.match(code)
+    if head:
+        out: list[Id] = [("id", s) for s in STRING.findall(code[:head.start(1)])]
+        if head.group(1).lower() == "say":
+            out += [("path", s) for s in STRING.findall(code[head.end():])[:1]]
+        return out
+    calls = sorted([(m.start(), m.end(), m.group(1).lower()) for m in cell_refs.FUNC_RE.finditer(code)]
+                   + [(m.start(), m.end(), "addtopic") for m in ADDTOPIC.finditer(code)])
+    if not calls:
+        return [("id", s) for s in STRING.findall(code)]
+    out = [("id", s) for s in STRING.findall(code[:calls[0][0]])]
+    for n, (_start, end, call) in enumerate(calls):
+        rest = code[end:calls[n + 1][0] if n + 1 < len(calls) else len(code)]
+        if call == "addtopic":
+            m = ADDTOPIC_ARG.match(rest)
+            if m:
+                out.append(("topic", m.group(1) if m.group(1) is not None else m.group(2)))
+                rest = rest[m.end():]
+            out += [("id", s) for s in STRING.findall(rest)]
+        elif call not in PREFIX_CALLS:
+            out += [("cell", s) for s in STRING.findall(rest)]
+    return out
+
+
+def script_ids(text: str) -> list[Id]:
+    """The non-visible literals of a script, in order (line_ids)."""
+    out: list[Id] = []
+    for raw in str(text or "").replace("\r", "").split("\n"):
+        if '"' in raw or ADDTOPIC.search(raw):
+            out += line_ids(cell_refs.code_part(raw))
+    return out
+
+
+def id_ok(ours: Id, theirs: Id, renames: Renames) -> bool:
+    if ours[0] != theirs[0]:
+        return False
+    a, b = ours[1].replace("/", "\\").lower(), theirs[1].replace("/", "\\").lower()
+    if a == b:
+        return True
+    if ours[0] == "topic":
+        return b in renames.topics.get(a, ())
+    return ours[0] == "cell" and (b, a) in renames.cells
+
+
+def ids_diff(ours_text: str, master_text: str, renames: Renames) -> tuple[str, str] | None:
+    """(ours, master) when the non-visible literals of a script differ
+    beyond a mapped rename, else None."""
+    ours, theirs = script_ids(ours_text), script_ids(master_text)
+    if ours == theirs:
+        return None
+    if len(ours) == len(theirs):
+        bad = [(a, b) for a, b in zip(ours, theirs) if not id_ok(a, b, renames)]
+        if not bad:
+            return None
+        return (", ".join(f"{r} {v!r}" for (r, v), _b in bad),
+                ", ".join(f"{r} {v!r}" for _a, (r, v) in bad))
+    return (", ".join(f"{r} {v!r}" for r, v in ours), ", ".join(f"{r} {v!r}" for r, v in theirs))
+
+
 JOURNAL = re.compile(r'^\s*(?:[\w"\-\' ]+->)?\s*(journal|setjournalindex)\s*,?\s*"?([\w\-]+)"?\s*,?\s*(-?\d+)', re.I)
 
 
@@ -230,7 +331,8 @@ def cell_ok(ours: str, master: str, clone: dict[str, str]) -> bool:
     return a == b or clone.get(b) == a
 
 
-def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, str]) -> list[Finding]:
+def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, str],
+                  renames: Renames = NO_RENAMES) -> list[Finding]:
     tables: list[dict[Key, Record]] = []
     for layer in masters:
         table: dict[Key, Record] = {}
@@ -258,6 +360,10 @@ def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, s
             if key[0] == "Script" and logic(rec.get("text", "")) != logic(last.get("text", "")):
                 revert = any(logic(rec.get("text", "")) == logic(e.get("text", "")) for e in earlier)
                 out.append(Finding(key[0], key[1], ".text(logic)", "", "", revert))
+            elif key[0] == "Script" and (bad := ids_diff(rec.get("text", ""), last.get("text", ""), renames)):
+                revert = any(ids_diff(rec.get("text", ""), e.get("text", ""), renames) is None
+                             for e in earlier)
+                out.append(Finding(key[0], key[1], ".text(ids)", bad[0], bad[1], revert))
             for listname in ("travel_destinations", "ai_packages"):
                 mine, theirs_l = rec.get(listname) or [], last.get(listname) or []
                 if len(mine) == len(theirs_l):
@@ -539,12 +645,14 @@ def norm_filters(fs: list[Record]) -> list[Any]:
 
 
 def info_diff(rec: Record, last: Record, sex_split: bool,
-              player_split: bool = False) -> list[tuple[str, Any, Any]]:
+              player_split: bool = False,
+              renames: Renames = NO_RENAMES) -> list[tuple[str, Any, Any]]:
     """The non-text fields where `rec` differs from the master's `last`.
 
     `sex_split` excuses the speaker sex of a line split by speaker sex
     (DEC-0274); `player_split` the `PcSex 0` a line split by player
-    sex adds in its last slot (DEC-0388, align.is_split_male).
+    sex adds in its last slot (DEC-0388, align.is_split_male); `renames`
+    the topic and cell renames a script id may carry (ids_diff).
     """
     if player_split:
         rec = dict(rec, filters=list(rec.get("filters") or [])[:-1])
@@ -563,6 +671,8 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
         out.append((".filters", rec.get("filters"), last.get("filters")))
     if logic(rec.get("script_text", "")) != logic(last.get("script_text", "")):
         out.append((".script_text(logic)", rec.get("script_text"), last.get("script_text")))
+    elif (bad := ids_diff(rec.get("script_text", ""), last.get("script_text", ""), renames)):
+        out.append((".script_text(ids)", bad[0], bad[1]))
     if rec.get("data", {}).get("dialogue_type") != "Journal" and rec.get("quest_state") != last.get("quest_state"):
         out.append((".quest_state", rec.get("quest_state"), last.get("quest_state")))
     return out
@@ -629,8 +739,10 @@ def split_order(infos: list[Record]) -> list[Finding]:
 
 
 def check_dialogue(masters: list[Layer], plugins: list[Layer],
-                   refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]]) -> list[Finding]:
+                   refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]],
+                   cells: frozenset[tuple[str, str]] = frozenset()) -> list[Finding]:
     out: list[Finding] = []
+    renames = Renames(es_to_en, cells)
     en_order, en_dials = merged_topics(masters)
     by_info_id: dict[str, list[tuple[str, Record]]] = collections.defaultdict(list)
     for topic, infos in en_order.items():
@@ -685,7 +797,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 cands = [(t, i) for t, i in by_info_id.get(en_id, []) if t == en_topic] or \
                         [(en_topic, i) for i in [x for _t, x in by_info_id.get(en_id, [])]]
             if cands:
-                partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True, split)))
+                partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True, split, renames)))
     # field comparison, with Female copies and their originals; every key is
     # (topic, id), since an INFO id is unique only inside its topic
     copy_ids: set[Key] = set()
@@ -729,7 +841,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 out.append(Finding("DialogueInfo", rec["id"], "<info>", topic, "no English partner"))
                 continue
             split = (topic, rec["id"]) in has_copy and rec.get("data", {}).get("speaker_sex") == "Male"
-            for path, a, b in info_diff(rec, p[1], split, (topic, rec["id"]) in player_split):
+            for path, a, b in info_diff(rec, p[1], split, (topic, rec["id"]) in player_split, renames):
                 out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
     # Script records' journal writes the master's script does not make
     master_scripts = {str(r.get("id", "")).lower(): r for layer in masters for r in layer.records
@@ -846,11 +958,34 @@ def registry_map(path: str) -> dict[str, set[str]]:
     return out
 
 
+def cell_pairs(masters: list[Layer], plugins: list[Layer], clone: dict[str, str]) -> frozenset[tuple[str, str]]:
+    """(English, Spanish) cell names, folded: a renamed interior and its
+    clone (clone_map), each named exterior grid's name and each region's
+    name (what an unnamed exterior shows) before and after the plugins."""
+    pairs = set(clone.items())
+    names: list[dict[Any, str]] = [{}, {}]
+    for n, layers in enumerate((masters, plugins)):
+        for layer in layers:
+            for rec in layer.records:
+                t = rec.get("type")
+                if t == "Cell" and rec.get("name") and not is_interior(rec):
+                    grid = rec.get("data", {}).get("grid", [0, 0])
+                    names[n][(int(grid[0]), int(grid[1]))] = str(rec["name"]).lower()
+                elif t == "Region" and rec.get("name"):
+                    names[n][str(rec.get("id", "")).lower()] = str(rec["name"]).lower()
+    for key, es in names[1].items():
+        if key in names[0]:
+            pairs.add((names[0][key], es))
+    return frozenset(pairs)
+
+
 def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str, str, str]],
           es_to_en: dict[str, set[str]]) -> list[Finding]:
     clone = clone_map(masters, plugins)
-    return (check_records(masters, plugins, clone) + check_cells(masters, plugins, clone)
-            + check_dialogue(masters, plugins, refit, es_to_en))
+    cells = cell_pairs(masters, plugins, clone)
+    return (check_records(masters, plugins, clone, Renames(es_to_en, cells))
+            + check_cells(masters, plugins, clone)
+            + check_dialogue(masters, plugins, refit, es_to_en, cells))
 
 
 def main(argv: list[str]) -> int:

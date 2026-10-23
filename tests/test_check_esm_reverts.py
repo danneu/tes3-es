@@ -356,6 +356,65 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(run_dialogue(en, es, {'futuros incentivos': {'future rewards'}}), [])
 
 
+class ScriptIdTests(unittest.TestCase):
+    RENAMES = drift.Renames({'escultor': {'sculptor'}},
+                            frozenset({('raven rock, bar', 'roca del cuervo, bar')}))
+
+    def test_line_ids_reads_roles_and_skips_visible_text(self) -> None:
+        text = ('"Falco"->MessageBox "Hola %s" "Sí"\n'
+                'Say "vo\\a.mp3" "Hola"\n'
+                'Player->AddTopic escultor\n'
+                'if ( GetPCCell "Vivec" == 1 ) ; "comentario"\n'
+                '"Gidar"->PositionCell 1 2 3 0 "Roca del Cuervo, Bar"\n'
+                'ModPCFacRep 5 "Imperial Legion"')
+        self.assertEqual(drift.script_ids(text), [
+            ('id', 'Falco'), ('path', 'vo\\a.mp3'), ('topic', 'escultor'),
+            ('id', 'Gidar'), ('cell', 'Roca del Cuervo, Bar'), ('id', 'Imperial Legion')])
+
+    def test_translated_id_in_a_script_is_flagged(self) -> None:
+        mw = master('Morrowind.esm', [script('ModPCFacRep 5 "Imperial Legion"')])
+        found = run_records([mw], [script('ModPCFacRep 5 "Imperial Legión"')])
+        self.assertEqual(fields(found), [('Script', 's', '.text(ids)')])
+        self.assertIn('Imperial Legión', found[0].ours)
+
+    def test_id_case_and_path_slashes_are_ignored(self) -> None:
+        mw = master('Morrowind.esm', [script('Say "Vo\\A.mp3" "Hi"\nPCJoinFaction "Imperial Legion"')])
+        ours = script('Say "vo/a.mp3" "Hola"\nPCJoinFaction "imperial legion"')
+        self.assertEqual(run_records([mw], [ours]), [])
+
+    def test_a_mapped_cell_or_topic_rename_passes_and_no_other(self) -> None:
+        mw = master('Morrowind.esm', [script('PositionCell 1 2 3 0 "Raven Rock, Bar"\nAddTopic "sculptor"')])
+        ours = script('PositionCell 1 2 3 0 "Roca del Cuervo, Bar"\nAddTopic "Escultor"')
+        self.assertEqual(drift.check_records([mw], [plugin([ours])], {}, self.RENAMES), [])
+        self.assertEqual(fields(run_records([mw], [ours])), [('Script', 's', '.text(ids)')])
+        # a cell name in a non-cell slot is an id: no cell rename excuses it
+        mw2 = master('Morrowind.esm', [script('ModPCFacRep 5 "Raven Rock, Bar"')])
+        ours2 = script('ModPCFacRep 5 "Roca del Cuervo, Bar"')
+        self.assertEqual(len(drift.check_records([mw2], [plugin([ours2])], {}, self.RENAMES)), 1)
+
+    def test_a_translated_id_in_a_result_script_is_flagged(self) -> None:
+        en = [topic('t'), info('1', script_text='Journal BM_MoonSugar 30\nModPCFacRep 5 "Imperial Legion"')]
+        es = [topic('t'), info('1', script_text='Journal BM_MoonSugar 30\nModPCFacRep 5 "Imperial Legión"')]
+        self.assertEqual(fields(run_dialogue(en, es)), [('DialogueInfo', '1', '.script_text(ids)')])
+
+    def test_a_bare_addtopic_pairs_with_its_quoted_rename(self) -> None:
+        en = [topic('t'), info('1', script_text='AddTopic sculptor')]
+        es = [topic('t'), info('1', script_text='AddTopic "escultor"')]
+        self.assertEqual(run_dialogue(en, es, {'escultor': {'sculptor'}}), [])
+        self.assertEqual(fields(run_dialogue(en, es)), [('DialogueInfo', '1', '.script_text(ids)')])
+
+    def test_cell_pairs_reads_clones_exteriors_and_regions(self) -> None:
+        def ext(name: str, grid: list[int]) -> Record:
+            return {'type': 'Cell', 'name': name, 'data': {'flags': '', 'grid': grid}}
+        en = [master('Bloodmoon.esm', [ext('Raven Rock', [1, 2]),
+                                       {'type': 'Region', 'id': 'Hirstaang', 'name': 'Solstheim, Hirstaang Forest'}])]
+        es = [plugin([ext('Roca del Cuervo', [1, 2]),
+                      {'type': 'Region', 'id': 'Hirstaang', 'name': 'Solstheim, Bosque Hirstaang'}])]
+        self.assertEqual(drift.cell_pairs(en, es, {'raven rock, bar': 'roca del cuervo, bar'}), {
+            ('raven rock, bar', 'roca del cuervo, bar'), ('raven rock', 'roca del cuervo'),
+            ('solstheim, hirstaang forest', 'solstheim, bosque hirstaang')})
+
+
 class OrderTests(unittest.TestCase):
     def test_infos_take_the_engines_order(self) -> None:
         def at(iid: str, prev: str = '', deleted: bool = False, tag: str = '') -> Record:
