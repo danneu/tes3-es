@@ -28,6 +28,11 @@ How the engine merges it (references/openmw f4bec414):
   (components/esm3/dialoguecondition.cpp#DialogueCondition::load,
   apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStructs). So a row
   whose was is null may add a filter at the end of the list (`EMPTY`).
+- A journal entry's quest flag is the INFO's QSTN, QSTF or QSTR
+  subrecord, which tes3conv writes as `quest_state` and leaves out when
+  the entry has none (components/esm3/loadinfo.cpp#DialInfo::load). So a
+  row whose was is null on `quest_state` adds the flag and one whose now
+  is null removes it (`KEYS`).
 - A string in a script ends only at `"`
   (components/compiler/scanner.cpp#Scanner::scanName), so a `"` string the
   master closes with `'` swallows the code after it. A `script_text` row
@@ -136,13 +141,44 @@ MISSING = Missing()
 
 # The slots a line's filters may use (SCVR index '0' to '5').
 SLOTS = 6
+# The top-level fields a row may add (was null) or remove (now null), with
+# the values each may hold: tes3conv leaves the key out when the record has
+# no such subrecord, and writes no null. Only the quest flag: the speaker
+# fields are written as "" when unset, so a leaf row changes them.
+KEYS: dict[str, frozenset[str]] = {'quest_state': frozenset({'Name', 'Finished', 'Restart'})}
 FILTER_KEYS: frozenset[str] = frozenset({'index', 'filter_type', 'function', 'comparison', 'id',
                                          'value'})
 
 
+def key_field(row: 'Row') -> str:
+    """The `KEYS` field the row names as a whole, or ""."""
+    return str(row.path[0]) if len(row.path) == 1 and row.path[0] in KEYS else ''
+
+
+def adds_key(row: 'Row') -> bool:
+    """Whether the row adds a `KEYS` field the record lacks: was is null."""
+    return row.was is None and bool(key_field(row))
+
+
+def removes_key(row: 'Row') -> bool:
+    """Whether the row removes a `KEYS` field: now is null."""
+    return row.now is None and bool(key_field(row))
+
+
+def key_problem(row: 'Row') -> str:
+    """Why a row on a `KEYS` field holds a value the field cannot take, or ""."""
+    allowed = KEYS[key_field(row)]
+    for name, value in (('was', row.was), ('now', row.now)):
+        if value is not None and value not in allowed:
+            return (f'{name} {json.dumps(value)} is not null or one of '
+                    f'{", ".join(sorted(allowed))}')
+    return ''
+
+
 def is_empty_slot(row: 'Row') -> bool:
-    """Whether the row fills an empty filter slot: was is null (EMPTY)."""
-    return row.was is None
+    """Whether the row fills an empty filter slot (EMPTY): was is null on
+    any field but a `KEYS` one, where a null was adds the field."""
+    return row.was is None and not adds_key(row)
 
 
 def filter_key(item: Any) -> tuple[str, str, str]:
@@ -172,7 +208,8 @@ def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
     then add a design condition instead of fixing a slip, DEC-0433, so the
     filter must be tied to the line, DEC-0472)."""
     if len(row.path) != 2 or row.path[0] != 'filters' or not isinstance(row.path[1], int):
-        return 'a null was fills an empty filter slot; name it as filters[N]'
+        return ('a null was fills an empty filter slot, named filters[N], or adds '
+                + ', '.join(sorted(KEYS)))
     now = row.now
     if not isinstance(now, dict) or set(now) != FILTER_KEYS:
         return f'now must be a whole filter ({", ".join(sorted(FILTER_KEYS))})'
@@ -290,11 +327,34 @@ def script_tie(variable: str, record: Record) -> bool:
     return names(str(record.get('script_text') or ''), variable)
 
 
-def topic_tie(kind: str, variable: str, own: set[str], topic: str, ties: Ties) -> bool:
-    """Another live line of the topic tests the same type and variable."""
-    return any((f.get('filter_type'), str(f.get('id') or '').lower()) == (kind, variable.lower())
-               for iid, rec in ties.topics().get(topic.lower(), {}).items() if iid not in own
-               for f in rec.get('filters') or [] if isinstance(f, dict))
+# The speaker fields a line tests its speaker with; a filter on the same
+# id (NotId, NotFaction, NotClass, NotRace, NotCell) tests the same thing.
+SPEAKER_FIELDS: tuple[str, ...] = ('speaker_id', 'speaker_race', 'speaker_class',
+                                   'speaker_faction', 'speaker_cell')
+
+
+def tests_variable(rec: Record, variable: str) -> bool:
+    """Whether the line tests `variable` (lower case) in any way: a filter
+    on it, whatever its type, or a speaker field naming it."""
+    return (any(isinstance(f, dict) and str(f.get('id') or '').lower() == variable
+                for f in rec.get('filters') or [])
+            or any(str(rec.get(k) or '').lower() == variable for k in SPEAKER_FIELDS))
+
+
+def tests_function(rec: Record, kind: str, function: str) -> bool:
+    """Whether the line has a filter of type `kind` on `function`."""
+    return any(isinstance(f, dict) and (f.get('filter_type'), f.get('function')) == (kind, function)
+               for f in rec.get('filters') or [])
+
+
+def topic_tie(added: Record, own: set[str], topic: str, ties: Ties) -> bool:
+    """Another live line of the topic tests what the `added` filter tests:
+    its variable in any way (`tests_variable`), or, for a filter with no
+    variable (a Function such as PcVampire), the same type and function."""
+    variable = str(added.get('id') or '').lower()
+    kind, function = str(added.get('filter_type') or ''), str(added.get('function') or '')
+    return any(tests_variable(rec, variable) if variable else tests_function(rec, kind, function)
+               for iid, rec in ties.topics().get(topic.lower(), {}).items() if iid not in own)
 
 
 def quest_tie(kind: str, variable: str, record: Record, ties: Ties) -> bool:
@@ -319,19 +379,29 @@ def tie_problem(row: 'Row', record: Record, topic: str, ties: Ties) -> str:
     so the row fixes a slip instead of adding a design condition (DEC-0433).
     Any one of these ties it: the line tests the same filter (a cap); its
     own result script names the filter's variable; another line of the
-    topic tests the same type and variable; for a journal, a line of the
-    same speaker sets or tests it; for an Npc's id, the line's English text
-    holds the Npc's name. A Function filter has no variable, so only a cap
-    ties it.
+    topic tests the variable in any way: a filter on it of any type (Local
+    or NotLocal NoLore, Dead or NotId of one NPC) or a speaker field naming
+    it (a speaker_faction for NotFaction, a speaker_id for NotId or Dead);
+    for a journal, a line of the same speaker sets or tests it; for an
+    Npc's id, the line's English text holds the Npc's name. A filter with no
+    variable (a Function such as PcVampire or Choice) is tied by a cap or by
+    another line of the topic testing the same function; the script, quest
+    and name rules read a variable, so they never tie it.
 
     Rejected: reporting the tie of a passing row (only a failure is
-    news); reading the English text from core, which holds it in Spanish."""
+    news); reading the English text from core, which holds it in Spanish;
+    matching the filter type too in the topic rule (it misses a sibling
+    testing the same NPC, faction or local another way); a function tie
+    through the speaker's other topics (a speaker's lines test PcSex,
+    Choice or PcLevel everywhere, so it would tie nearly any
+    function)."""
     if cap_tie(row, record):
         return ''
     kind, variable = str(row.now.get('filter_type') or ''), str(row.now.get('id') or '')
     own = {row.id, align.twin_id(row.id)}
+    if topic_tie(row.now, own, topic, ties):
+        return ''
     if variable and (script_tie(variable, record)
-                     or topic_tie(kind, variable, own, topic, ties)
                      or quest_tie(kind, variable, record, ties)
                      or name_tie(variable, row.id, ties)):
         return ''
@@ -672,6 +742,15 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
         if row.was == row.now:
             problem('same', 'was and now are equal')
             continue
+        if key_field(row) and key_problem(row):
+            problem('field', key_problem(row))
+            continue
+        if row.now is None and not key_field(row):
+            # tes3conv refuses a null filter or field, and dropping a filter
+            # would shift the list positions other rows name.
+            problem('field', 'a null now removes only ' + ', '.join(sorted(KEYS))
+                    + '; no row removes a filter or another field')
+            continue
         hit, why = choose(row, hits[row.id])
         if hit is None:
             problem('missing', why)
@@ -710,7 +789,13 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
             if why:
                 problem('empty', why)
                 continue
-        for _pos, target in ([] if is_empty_slot(row) or row.path == SCRIPT_FIELD else targets):
+        for _pos, target in targets:
+            if not adds_key(row) or row.path[0] not in target:
+                continue
+            problem('core', f'{target.get("id")} holds {row.field} '
+                            f'{json.dumps(target[row.path[0]])}; a null was adds it')
+            broken = True
+        for _pos, target in ([] if row.was is None or row.path == SCRIPT_FIELD else targets):
             now = get_at(target, row.path)
             if now is MISSING:
                 problem('field', f'{target.get("id")} has no {row.field}')
@@ -729,7 +814,10 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
                 by_record[index] = Override(twin_hit, source, copy.deepcopy(source))
                 out.overrides.append(by_record[index])
             override = by_record[index]
-            set_at(override.record, row.path, values[pos])
+            if removes_key(row):
+                del override.record[row.path[0]]
+            else:
+                set_at(override.record, row.path, values[pos])
             override.rows.append(row)
         out.used.add(row.line)
     for override in out.overrides:

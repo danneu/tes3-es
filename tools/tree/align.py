@@ -83,6 +83,11 @@ original are both invisible in it. Both are collected here while the records
 are in memory; `tools/checks/coverage.py` gates on them. See `Coverage`.
 An English Script that shows the player text is one more live field there,
 though it is never a row of the table (`script_coverage`).
+
+<out>.ids.tsv (topic, id, en_topic, en_id, layer) names, for each Spanish
+entry the fallback paired under another id, the English entry it pairs
+with (`IdPair`). The table keeps only the English text, so this is how
+tools/checks/corrections.py finds the master's record of a regenerated id.
 """
 
 from __future__ import annotations
@@ -124,6 +129,20 @@ class CandidateRow(TypedDict):
     en: str
     layer: str
     en_sources: list[str]
+
+
+class IdPair(TypedDict):
+    """A Spanish DialogueInfo whose English the fallback found under another
+    id: core regenerated the id, and this is the English record it pairs
+    with (written to <out>.ids.tsv, `id_pairs_path`)."""
+    topic: str      # the Spanish topic
+    id: str         # core's id
+    en_topic: str   # the English topic it pairs with
+    en_id: str      # the English master's id
+    layer: str
+
+
+IDS_COLUMNS = ("topic", "id", "en_topic", "en_id", "layer")
 
 
 class CoverageRow(TypedDict):
@@ -1230,14 +1249,16 @@ def copy_source(rec: dict[str, Any], ti: int,
 
 def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
                 parent_fields: FieldView, coverage: Coverage | None = None, *,
-                master: Callable[[str], str], registry: Registry
+                master: Callable[[str], str], registry: Registry,
+                pairs: list[IdPair] | None = None
                 ) -> tuple[list[AlignedRow], FieldView, list[CandidateRow]]:
     """Align one content layer without collapsing Spanish plugin copies.
 
     `master` names each file's declared master and `registry` is the layer's
     topic registry. `coverage`, when given, also collects the fields that
-    end up on neither side of a pair; see `Coverage`. It does not change a
-    single aligned row.
+    end up on neither side of a pair; see `Coverage`. `pairs`, when given,
+    collects each DialogueInfo the fallback paired under another id
+    (`IdPair`). Neither changes a single aligned row.
     """
     from tools.tree import provenance
 
@@ -1309,6 +1330,11 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 # last declared copy, regardless of which copy paired first.
                 en_key = (k[0], en_id, en_topics[j][0].lower())
                 en_fields, en_source = en_effective[en_key]
+                if pairs is not None and how == MATCH_FALLBACK:
+                    pair = IdPair(topic=es_topics[ti][0], id=k[1], en_topic=en_topics[j][0],
+                                  en_id=en_id, layer=layer)
+                    if pair not in pairs:
+                        pairs.append(pair)
                 sources = [en_source]
                 en_keys = [en_key]
             else:
@@ -1374,7 +1400,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
 
 
 def align_tree(layout: Tree, name: str | None
-               ) -> tuple[list[AlignedRow], list[CandidateRow], Coverage]:
+               ) -> tuple[list[AlignedRow], list[CandidateRow], Coverage, list[IdPair]]:
     """Align a layer with its ancestry, parents first (plan/261020-0900/D4).
 
     Each layer reads its parent's English masters plus its own and its own
@@ -1388,6 +1414,7 @@ def align_tree(layout: Tree, name: str | None
     rows: list[AlignedRow] = []
     candidates: list[CandidateRow] = []
     coverage = Coverage()
+    pairs: list[IdPair] = []
     for layer in layout.ancestry(name):
         parent = layer.parent
         en_paths = [layout.english(master) for master in layer.masters]
@@ -1404,11 +1431,11 @@ def align_tree(layout: Tree, name: str | None
         aligned, effective, spare = align_layer(
             layer.id, en_files, es_files, views[parent] if parent else {}, coverage,
             master=layout.file_master,
-            registry=read_topics(layout.place(layer.id, "topics")))
+            registry=read_topics(layout.place(layer.id, "topics")), pairs=pairs)
         views[layer.id], english_files[layer.id] = effective, en_files
         rows.extend(aligned)
         candidates.extend(spare)
-    return rows, candidates, coverage
+    return rows, candidates, coverage, pairs
 
 
 def main(argv: list[str], layout: Tree | None = None) -> None:
@@ -1420,7 +1447,7 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
                         "(default: the root layer)")
     args = parser.parse_args(argv[1:])
     try:
-        rows, candidates, coverage = align_tree(layout or tree(), args.layer)
+        rows, candidates, coverage, pairs = align_tree(layout or tree(), args.layer)
     except (ValueError, OSError, KeyError, LayoutError) as exc:
         parser.error(str(exc))
 
@@ -1460,6 +1487,12 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
             gaps.write("\t".join(esc(value) for value in (
                 gap["side"], gap["type"], gap["id"], gap["topic"], gap["field"],
                 gap["layer"], gap["source"], gap["text"])) + "\n")
+    # The fallback's id pairs, for tools/checks/corrections.py, which finds
+    # the English record of a line whose id core regenerated through them.
+    with atomic_text(id_pairs_path(args.out)) as ids:
+        ids.write("\t".join(IDS_COLUMNS) + "\n")
+        for pair in sorted(pairs, key=lambda p: (p["layer"], p["topic"].lower(), p["id"])):
+            ids.write("\t".join(esc(pair[c]) for c in IDS_COLUMNS) + "\n")
 
     fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
     print(f"align: {len(rows)} fields written to {args.out} "
@@ -1475,6 +1508,24 @@ def candidates_path(out_path: str) -> str:
 def coverage_path(out_path: str) -> str:
     """The sidecar next to <out.tsv> holding the fields that found no partner."""
     return sidecar_path(out_path, "coverage")
+
+
+def id_pairs_path(out_path: str) -> str:
+    """The sidecar next to <out.tsv> holding the fallback's id pairs."""
+    return sidecar_path(out_path, "ids")
+
+
+def read_id_pairs(path: str | os.PathLike[str]) -> list[IdPair]:
+    """The rows of <out>.ids.tsv; OSError when align has not written it."""
+    out: list[IdPair] = []
+    with open(path, encoding="utf-8") as f:
+        next(f, None)
+        for line in f:
+            cells = line.rstrip("\n").split("\t")
+            if len(cells) == len(IDS_COLUMNS):
+                out.append(IdPair(topic=cells[0], id=cells[1], en_topic=cells[2],
+                                  en_id=cells[3], layer=cells[4]))
+    return out
 
 
 def sidecar_path(out_path: str, name: str) -> str:

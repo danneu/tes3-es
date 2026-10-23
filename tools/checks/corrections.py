@@ -7,32 +7,37 @@ check reports, one line each:
   duplicate, type, field, same, missing, twin, core
              a row the generator cannot apply (tools/build/corrections.py#plan):
              two rows on one field, a type it cannot copy, a field that is
-             text or the record's identity, was equal to now, no live core
-             line, a row naming a female twin, or a core value (male line or
-             twin) other than was, which DEC-0348(3) keeps;
+             text or the record's identity, a KEYS value the field cannot
+             take or a null now on any other field, was equal to now, no live core line, a row naming a
+             female twin, or a core value (male line or twin) other than was,
+             which DEC-0348(3) keeps, or a KEYS field a null was would add;
   script     a script_text row that is not a delimiter fix
              (tools/build/corrections.py#delimiter_fix); a core script
              without the master's mis-closed string is a core problem
              (tools/build/corrections.py#replay_fix);
-  empty      a row whose was is null and that does not fill an empty filter
-             slot as tools/build/corrections.py#empty_slot_problem defines
-             it, or adds a filter the game's data does not tie to the line
+  empty      a row whose was is null and that neither adds a field of
+             tools/build/corrections.py#KEYS nor fills an empty filter slot
+             as tools/build/corrections.py#empty_slot_problem defines it, or
+             adds a filter the game's data does not tie to the line
              (tools/build/corrections.py#tie_problem, DEC-0472);
   english    the English master's value is not was, or the record is not in
-             the masters (the last master that defines the record decides);
+             the masters (the last master that defines the record decides;
+             an id it holds in two topics must pass in each, `check_english`);
              for an empty-slot row, the master has a filter at that place or
-             in that slot;
-  slot       a row inside `filters[N]` whose slot tests another variable or
-             function in core than in the English, so the row would change
-             a different filter;
+             in that slot; for a row adding a KEYS field, the master has it;
+  slot       a row inside `filters[N]` whose slot tests another variable
+             (ignoring case) or function in core than in the English, so the
+             row would change a different filter;
   diff       the generated plugin differs from core's record in a field no
-             row logs, a split line's twin is not generated with it, or a
-             DIAL differs from core's;
+             row logs, a logged field does not hold its row's now, a split
+             line's twin is not generated with it, or a DIAL differs from
+             core's;
   unused     a row the plan did not apply.
 Summary: `corrections: N problems, R rows, L lines`. Exit 1 on any problem.
 
 It reads the English dumps `just align` writes, through the parse cache
-(tools/tree/english.py), and the core files that name a logged id.
+(tools/tree/english.py), align's id pairs (<aligned>.ids.tsv,
+tools/tree/align.py#IdPair) and the core files that name a logged id.
 
 Usage: python3 -m tools.checks.corrections [--layer <id>]
 """
@@ -69,50 +74,104 @@ def english_records(dumps: list[Path], ids: set[str]) -> dict[str, list[Record]]
 
 
 def slot_key(rec: Record, slot: int) -> tuple[Any, ...] | None:
+    """What filter `slot` of `rec` tests: its slot, type, function and
+    variable, the variable in lower case as the engine compares it."""
     filters = rec.get('filters') or []
     if slot >= len(filters):
         return None
     item = filters[slot]
-    return tuple(item.get(k) for k in ('index', 'filter_type', 'function', 'id'))
+    return (item.get('index'), item.get('filter_type'), item.get('function'),
+            str(item.get('id') or '').lower())
 
 
-def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]]
-                  ) -> list[Problem]:
+def english_problems(row: Row, rec: Record, core: Record | None) -> list[tuple[str, str]]:
+    """(kind, detail) for each way the English record `rec` disagrees with
+    the row: it must hold was; for an empty-slot row, have neither a
+    filter at that place nor one in that slot; for a row adding a `KEYS`
+    field, lack the field; and for a row inside a filter, test in that
+    slot what `core` tests."""
+    out: list[tuple[str, str]] = []
+    value = gen.get_at(rec, row.path)
+    if gen.is_empty_slot(row):
+        slot = row.now.get('index') if isinstance(row.now, dict) else None
+        if value is not gen.MISSING or any(f.get('index') == slot
+                                           for f in rec.get('filters') or []):
+            out.append(('english', f'the master has a filter at {row.field} or in slot {slot}'))
+    elif gen.adds_key(row):
+        if value is not gen.MISSING:
+            out.append(('english', f'the master holds {row.field} {json.dumps(value)}; '
+                                   'a null was adds it'))
+    elif value != row.was:
+        held = json.dumps(value) if value is not gen.MISSING else 'nothing'
+        out.append(('english', f'the master holds {held}, not the was {json.dumps(row.was)}'))
+    if row.path[0] == 'filters' and len(row.path) > 1 and isinstance(row.path[1], int) \
+            and core is not None and not gen.is_empty_slot(row):
+        slot = row.path[1]
+        if slot_key(core, slot) != slot_key(rec, slot):
+            out.append(('slot', f'filters[{slot}] is {slot_key(core, slot)} in core but '
+                                f'{slot_key(rec, slot)} in the English'))
+    return out
+
+
+def english_of(row: Row, topic: str, found: dict[str, list[Record]],
+               pairs: list[align.IdPair]) -> list[Record]:
+    """The English records of the row's line: those of its id, or, when the
+    masters lack the id because core regenerated it, the record align's
+    fallback paired the core line with (`IdPair`) in core's topic `topic`
+    (the row's topic column, else the plan's line; empty: any)."""
+    if found.get(row.id):
+        return found[row.id]
+    out: list[Record] = []
+    for pair in pairs:
+        if pair['id'] == row.id and (not topic or pair['topic'].lower() == topic.lower()):
+            out += [r for r in found.get(pair['en_id']) or []
+                    if str(r['_topic']).lower() == pair['en_topic'].lower() and r not in out]
+    return out
+
+
+def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]],
+                  pairs: list[align.IdPair] | None = None) -> list[Problem]:
+    """Each row against its English record (`english_problems`).
+
+    Bethesda reused a few ids in two topics, and the last master may hold
+    both copies; then every copy must pass. The row's topic column names
+    core's Spanish topic, and which English copy pairs with it is the topic
+    pairing `just align` computes and does not save, so checking every copy
+    needs no pairing and is stricter: a row passes only when was is the
+    master's value whichever copy is the line's.
+
+    Rejected: picking the copy through the topic pairing (rebuilding it
+    costs seconds per run, and it can only pass rows this rule passes or
+    fails on a copy that differs, which then needs a look anyway)."""
     out: list[Problem] = []
     cores = {row.line: o.source for o in made.overrides for row in o.rows
              if o.source.get('id') == row.id}
+    topics = {row.line: str(o.hit.topic.get('id') or '') for o in made.overrides
+              for row in o.rows}
     for row in rows:
-        recs = found.get(row.id) or []
-        if len(recs) != 1:
-            out.append(Problem('english', row.where(),
-                               'not in the English masters' if not recs else
-                               'the id sits in ' + ', '.join(str(r['_topic']) for r in recs)))
+        recs = english_of(row, row.topic or topics.get(row.line, ''), found, pairs or [])
+        if not recs:
+            out.append(Problem('english', row.where(), 'not in the English masters'))
             continue
-        value = gen.get_at(recs[0], row.path)
-        if gen.is_empty_slot(row):
-            slot = row.now.get('index') if isinstance(row.now, dict) else None
-            if value is not gen.MISSING or any(f.get('index') == slot
-                                               for f in recs[0].get('filters') or []):
-                out.append(Problem('english', row.where(),
-                                   f'the master has a filter at {row.field} or in slot {slot}'))
-        elif value != row.was:
-            out.append(Problem('english', row.where(),
-                               f'the master holds {json.dumps(value) if value is not gen.MISSING else "nothing"}, '
-                               f'not the was {json.dumps(row.was)}'))
-        core = cores.get(row.line)
-        if row.path[0] == 'filters' and len(row.path) > 1 and isinstance(row.path[1], int) \
-                and core is not None and not gen.is_empty_slot(row):
-            slot = row.path[1]
-            if slot_key(core, slot) != slot_key(recs[0], slot):
-                out.append(Problem('slot', row.where(),
-                                   f'filters[{slot}] is {slot_key(core, slot)} in core but '
-                                   f'{slot_key(recs[0], slot)} in the English'))
+        seen: set[tuple[str, str]] = set()
+        for rec in recs:
+            for kind, detail in english_problems(row, rec, cores.get(row.line)):
+                if len(recs) > 1:
+                    detail += f' (in {rec["_topic"]})'
+                if (kind, detail) not in seen:
+                    seen.add((kind, detail))
+                    out.append(Problem(kind, row.where(), detail))
     return out
 
 
 def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
     """The generated records differ from core only in the logged fields,
-    and a split line comes with its twin."""
+    each logged field holds its row's now (a removed `KEYS` field is
+    absent), and a split line comes with its twin.
+
+    A split line is a male line whose twin follows it in core
+    (tools/tree/align.py#is_split_male), not any line testing PcSex 0: a
+    master's own PcSex 0 line has no twin to bring."""
     out: list[Problem] = []
     by_key = {(str(o.hit.topic.get('id')).lower(), str(o.source.get('id'))): o
               for o in made.overrides}
@@ -135,7 +194,13 @@ def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
         for path in gen.differences(made_by.source, rec):
             if not any(path[:len(p)] == p for p in allowed):
                 out.append(Problem('diff', where, f'{gen.field_text(path)} changed, no row logs it'))
-        if align.pc_sex(made_by.source) == 0 and align.twin_id(str(rec.get('id'))) not in ids:
+        for row in made_by.rows:
+            held = gen.get_at(rec, row.path)
+            want = gen.MISSING if gen.removes_key(row) else row.now
+            if row.path != gen.SCRIPT_FIELD and held != want:
+                out.append(Problem('diff', where, f'{row.field} holds '
+                                   f'{held!r}, not the now {want!r}'))
+        if made_by.hit.twin() is not None and align.twin_id(str(rec.get('id'))) not in ids:
             out.append(Problem('diff', where, 'a split line generated without its twin'))
     return out
 
@@ -146,16 +211,21 @@ def run(layer: str | None) -> tuple[list[Problem], int, int]:
     if layout.corrections_plugin(layer) is None:
         return [], 0, 0
     dumps = [layout.english(m) for m in layout.masters(layer)]
-    missing = [str(d) for d in dumps if not d.is_file()]
+    ids = Path(align.id_pairs_path(str(layout.aligned(layer))))
+    missing = [str(d) for d in dumps + [ids] if not d.is_file()]
     if missing:
-        raise SystemExit(f'corrections: no English dump {", ".join(missing)}; run `just align`')
+        raise SystemExit(f'corrections: no {", ".join(missing)}; run `just align`')
     try:
         records, made = gen.generate(layer, dumps)
     except gen.CorrectionsError as error:
         return [Problem('read', str(layout.place(layer, 'corrections')), str(error))], 0, 0
     rows = gen.read(layout.path(layer, 'corrections'))
+    logged = {r.id for r in rows}
+    pairs = [p for p in align.read_id_pairs(ids) if p['id'] in logged]
     problems = list(made.problems)
-    problems += check_english(rows, made, english_records(dumps, {r.id for r in rows}))
+    problems += check_english(rows, made,
+                              english_records(dumps, logged | {p['en_id'] for p in pairs}),
+                              pairs)
     problems += check_plugin(records, made)
     problems += [Problem('unused', row.where(), 'the plan did not apply it')
                  for row in rows if row.line not in made.used

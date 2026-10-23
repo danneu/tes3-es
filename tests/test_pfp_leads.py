@@ -178,9 +178,14 @@ class ImportTest(unittest.TestCase):
         done = self.run_import([item('1', 'log', rows=ROWS)], [row('1', lead='pfp')])
         self.assertEqual((done.errors, done.rows, done.kept), ([], [], 1))
 
-    def test_two_core_topics_need_a_person(self) -> None:
+    def test_two_core_topics_need_a_topic_on_each_row(self) -> None:
         done = self.run_import([item('1', 'log', rows=ROWS)], [], topics={'1': ['A', 'B']})
         self.assertEqual(len(done.errors), 1)
+        done = self.run_import([item('1', 'log', rows=[dict(ROWS[0], topic='A'),
+                                                       dict(ROWS[0], topic='B')])],
+                               [], topics={'1': ['A', 'B']})
+        self.assertEqual(done.errors, [])
+        self.assertEqual([r.split('\t')[2] for r in done.rows], ['A', 'B'])
 
     def test_a_record_that_is_no_lead_is_an_error(self) -> None:
         self.assertEqual(len(self.run_import([item('4', 'out', reason='design')], []).errors), 1)

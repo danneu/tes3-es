@@ -214,6 +214,18 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(rows["Second"]["en"], "Second English")
         self.assertEqual({r["match"] for r in rows.values()}, {"topic+filters"})
 
+    def test_the_fallbacks_id_pairs_are_written_beside_the_table(self) -> None:
+        english = self.dialogue("First", "First English", entry="original", speaker="one")
+        english += self.dialogue("Second", "Second English", entry="kept", speaker="two")
+        spanish = self.dialogue("First", "Primero", speaker="one")
+        spanish += self.dialogue("Second", "Segundo", entry="kept", speaker="two")
+        self.layer("core", None, spanish, english)
+        self.rows()
+        # Only the regenerated id is paired; one matched by id is not listed.
+        self.assertEqual(align.read_id_pairs(align.id_pairs_path(str(self.output))),
+                         [{"topic": "First", "id": "reused", "en_topic": "First",
+                           "en_id": "original", "layer": "core"}])
+
     def test_child_english_override_uses_child_text_and_source_for_dialogue(self) -> None:
         self.layer("core", None, self.dialogue("First", "Primero"),
                    self.dialogue("First", "First English"))

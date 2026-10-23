@@ -105,8 +105,8 @@ earlier owner call go to the owner.
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
-  "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
-  FactionRankDifference and PcExpelled); the Imperial female disposition-90
+  "You've betrayed the clan" male clip lines on FactionRankDifference (the
+  female 27144723304283456 now tests PcExpelled); the Imperial female disposition-90
   2528422419209697394 (SameFaction under a reaction comment); the Redguard
   female Attack `== 25` / `== 15` rungs (13267238411534410563,
   15580324002056016972), which shadow nothing, so `>=` is the fix to weigh;
@@ -116,12 +116,11 @@ earlier owner call go to the owner.
   cap can split (the `<= 0` clothing lines behind disposition-0 ones, the
   Imperial male and Dark Elf male `>= 1000` pairs); the Random100 ladders
   still out of order (Redguard male d10, High Elf male d90, Dark Elf male
-  d90, the Dark Elf caravaners); the Wood Elf female 5716288182357430080
-  on the speaker's Reputation. Left: test the logged lines in game.
-  The current focus. PfP's dialogue logic changes are being mined as
-  leads (`docs/briefs/20261023-pfp-mining-brief.md`, output in
-  `tmp/pfp-mine/`); next, its NPC, weapon, creature and spell fixes,
-  which need the generator to take those types.
+  d90, the Dark Elf caravaners). Left: test the logged lines in game.
+  The current focus. PfP 5.0.7's dialogue leads are all judged
+  (`pfp-leads.tsv`); a few fixes need an unsupported row (an order
+  change, a removed filter), noted on their leads. Next: its NPC, weapon,
+  creature and spell fixes, which need the generator to take those types.
 - **Patch for Purists layer** (owner; deferred 2026-10-23 until after the
   first public release): the first mod layer, to test layers; research
   and decisions in `docs/plans/20261022-pfp-layer-research.md`.

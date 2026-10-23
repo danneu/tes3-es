@@ -315,8 +315,8 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
     """The table and the corrections rows after importing verified items.
 
     `core_topics` holds, for an id the log must name, the Spanish topics
-    core holds it in; two of them need the topic column, which only a
-    person can choose. A row whose (id, topic, field) the log holds is
+    core holds it in; when there are two, each row must name one of them
+    as its `topic`, for the log's topic column. A row whose (id, topic, field) the log holds is
     refused, unless it is the same pfp row (a re-import)."""
     by_lead = {lead.key: lead for lead in leads}
     table = {e.key: e for e in entries}
@@ -354,12 +354,15 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
         if not item.get('rows'):
             errors.append(f'{where}: a log item without rows')
         topics = core_topics.get(entry.target, [])
-        if len(topics) > 1:
-            errors.append(f'{where}: {entry.target} sits in core topics {", ".join(topics)}; '
-                          'add its rows by hand with the topic column')
-            continue
         for row in item.get('rows') or []:
-            cells = [TYPE, entry.target, '', str(row.get('field') or ''),
+            row_topic = ''
+            if len(topics) > 1:
+                row_topic = str(row.get('topic') or '')
+                if row_topic not in topics:
+                    errors.append(f'{where}: {entry.target} sits in core topics '
+                                  f'{", ".join(topics)}; each row names one as its topic')
+                    continue
+            cells = [TYPE, entry.target, row_topic, str(row.get('field') or ''),
                      json.dumps(row.get('was'), ensure_ascii=False),
                      json.dumps(row.get('now'), ensure_ascii=False),
                      one_line(row.get('wrong')), one_line(row.get('evidence')), 'pfp']
@@ -372,7 +375,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
             except gen.CorrectionsError as error:
                 errors.append(f'{label}: {error}')
                 continue
-            slot = (cells[1], '', cells[3])
+            slot = (cells[1], row_topic.lower(), cells[3])
             if slot in taken:
                 old = taken[slot]
                 if old is not None and old.lead == 'pfp' and old.was == row.get('was') \

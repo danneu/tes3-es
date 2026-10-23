@@ -13,6 +13,7 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.build import corrections as gen
 from tools.checks import corrections as gate
+from tools.tree import align
 
 Record = dict[str, Any]
 HEAD = '# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\tlead\n'
@@ -64,6 +65,8 @@ class Fixture(unittest.TestCase):
             'Morrowind (es)': [topic(), info('0', '', [race(3)]), male, twin,
                                info('2', '1F', [race(0, 'GreaterEqual')])],
             'Tribunal (es)': [topic()]}
+        # align's id pairs: (Spanish topic, core id, English topic, English id).
+        self.pairs: list[tuple[str, str, str, str]] = []
         self.english: dict[str, list[Record]] = {
             'Morrowind': [header()[0], topic(), info('0', '', [race(3)]),
                           info('1', '0', [race(2)], 'Argonian'),
@@ -80,6 +83,9 @@ class Fixture(unittest.TestCase):
             write(base / '01_Dialogue' / '0000_Hello.json', json.dumps(records, indent=2))
         for name, records in self.english.items():
             write(self.tree.english(name), json.dumps(records))
+        write(Path(align.id_pairs_path(str(self.tree.aligned('core')))),
+              '\t'.join(align.IDS_COLUMNS) + '\n'
+              + ''.join('\t'.join(pair + ('core',)) + '\n' for pair in self.pairs))
 
     def log(self, *rows: str) -> None:
         write(self.tree.place('core', 'corrections'), HEAD + ''.join(r + '\t\n' for r in rows))
@@ -190,6 +196,67 @@ class GateTest(Fixture):
         self.assertEqual([p.detail for p in gate.check_plugin(changed, made)],
                          ['a split line generated without its twin'])
 
+    def test_a_logged_field_must_hold_its_now(self) -> None:
+        self.log(ROW)
+        records, made = gen.generate('core')
+        records[2]['filters'][0]['value']['data'] = 7
+        self.assertEqual([p.detail for p in gate.check_plugin(records, made)],
+                         ['filters[0].value.data holds 7, not the now 1'])
+
+    def test_a_masters_own_pcsex_line_needs_no_twin(self) -> None:
+        # Line 2 tests PcSex 0 in the master itself: core never split it,
+        # so no twin follows it and none is generated.
+        for records in (self.spanish['Morrowind (es)'], self.english['Morrowind']):
+            records[-1]['filters'].append(sex(0))
+        self.write()
+        self.log('DialogueInfo\t2\t\tfilters[0].comparison\t"GreaterEqual"\t"Equal"\tw\te')
+        records, _made = gen.generate('core')
+        self.assertEqual([r['id'] for r in records[2:]], ['2'])
+        self.assertEqual(self.problems(), [])
+
+    def test_the_slot_variable_is_compared_ignoring_case(self) -> None:
+        # The engine compares a variable's name ignoring case: core's NoLore
+        # and the English nolore are one filter.
+        self.spanish['Morrowind (es)'][1]['filters'][0]['id'] = 'NoLore'
+        self.english['Morrowind'][2]['filters'][0]['id'] = 'nolore'
+        self.write()
+        self.log('DialogueInfo\t0\t\tfilters[0].value.data\t3\t1\tw\te')
+        self.assertEqual(self.problems(), [])
+        self.english['Morrowind'][2]['filters'][0]['id'] = 'Random100'
+        self.write()
+        self.assertEqual(self.problems(), ['slot'])
+
+    def test_a_regenerated_id_finds_its_english_through_aligns_pairs(self) -> None:
+        self.spanish['Morrowind (es)'][1]['id'] = '0b'
+        self.english['Morrowind'] += [topic('Other'), info('0', '', [race(9)])]
+        self.write()
+        self.log('DialogueInfo\t0b\t\tfilters[0].value.data\t3\t1\tw\te')
+        self.assertEqual([p.detail for p in gate.run('core')[0]],
+                         ['not in the English masters'])
+        self.pairs = [('Hello', '0b', 'Hello', '0')]
+        self.write()
+        self.assertEqual(self.problems(), [])
+        # The pair names the English topic: the same id elsewhere is not it.
+        self.pairs = [('Hello', '0b', 'Other', '0')]
+        self.write()
+        self.assertEqual(self.problems(), ['english'])
+
+    def test_without_aligns_pairs_the_check_asks_for_align(self) -> None:
+        self.log(ROW)
+        Path(align.id_pairs_path(str(self.tree.aligned('core')))).unlink()
+        with self.assertRaisesRegex(SystemExit, 'run `just align`'):
+            gate.run('core')
+
+    def test_an_id_in_two_english_topics_must_hold_was_in_each(self) -> None:
+        self.english['Morrowind'] += [topic('Other'), info('0', '', [race(3)])]
+        self.write()
+        self.log('DialogueInfo\t0\t\tfilters[0].value.data\t3\t1\tw\te')
+        self.assertEqual(self.problems(), [])
+        self.english['Morrowind'][-1]['filters'][0]['value']['data'] = 4
+        self.write()
+        self.assertEqual([p.detail for p in gate.run('core')[0]],
+                         ['the master holds 4, not the was 3 (in Other)'])
+
 
 def cap(slot: int, value: int = 5, variable: str = 'PCRace') -> str:
     """A filter that bounds a variable from above, as a log cell."""
@@ -251,7 +318,53 @@ class EmptySlotTest(Fixture):
         self.assertEqual(self.problems(), ['english'])
 
 
-FUNCTIONS = {'Journal': 'JournalType', 'Global': 'VariableCompare', 'NotId': 'NotIdType'}
+class KeyTest(Fixture):
+    """A null was on quest_state adds the flag, a null now removes it."""
+
+    def flag(self, spanish: str | None, english: str | None) -> None:
+        for records, value in ((self.spanish['Morrowind (es)'], spanish),
+                               (self.english['Morrowind'], english)):
+            line = next(r for r in records if r.get('id') == '0')
+            line.pop('quest_state', None)
+            if value is not None:
+                line['quest_state'] = value
+        self.write()
+
+    def test_a_null_was_adds_the_flag(self) -> None:
+        self.log('DialogueInfo\t0\t\tquest_state\tnull\t"Finished"\tw\te')
+        records, _made = gen.generate('core')
+        self.assertEqual(records[2]['quest_state'], 'Finished')
+        self.assertEqual(self.problems(), [])
+        self.flag(None, 'Name')
+        self.assertEqual(self.problems(), ['english'])
+        self.flag('Name', 'Name')
+        self.assertEqual(self.problems(), ['core', 'english'])
+
+    def test_a_null_now_removes_the_flag(self) -> None:
+        self.flag('Finished', 'Finished')
+        self.log('DialogueInfo\t0\t\tquest_state\t"Finished"\tnull\tw\te')
+        records, made = gen.generate('core')
+        self.assertNotIn('quest_state', records[2])
+        self.assertEqual(gate.check_plugin(records, made), [])
+        self.assertEqual(self.problems(), [])
+        self.flag('Finished', 'Name')
+        self.assertEqual(self.problems(), ['english'])
+
+    def test_a_null_now_elsewhere_is_refused(self) -> None:
+        # tes3conv refuses a null filter: no row removes one.
+        self.log(f'DialogueInfo\t0\t\tfilters[0]\t{json.dumps(race(3))}\tnull\tw\te')
+        self.assertEqual(self.problems(), ['field'])
+        self.assertFalse(gen.generate('core')[1].used)
+
+    def test_the_flag_takes_only_its_values(self) -> None:
+        self.log('DialogueInfo\t0\t\tquest_state\tnull\t"Done"\tw\te')
+        self.assertEqual(self.problems(), ['field'])
+        self.log('DialogueInfo\t0\t\tquest_state\tnull\tnull\tw\te')
+        self.assertIn('same', self.problems())
+
+
+FUNCTIONS = {'Journal': 'JournalType', 'Global': 'VariableCompare', 'NotId': 'NotIdType',
+             'Function': 'PcVampire'}
 
 
 def probe(kind: str, variable: str, slot: int = 1) -> Record:
@@ -273,8 +386,33 @@ class TieTest(Fixture):
         self.spanish['Morrowind (es)'][4]['filters'].append(probe('Journal', 'a1_x'))
         self.write()
         self.assertEqual(self.add('Journal', 'A1_X'), [])
-        self.assertEqual(self.add('Global', 'A1_X'), ['empty'])  # another type
+        self.assertEqual(self.add('Global', 'A1_X'), [])  # another type, the same variable
+        self.assertEqual(self.add('Global', 'A1_Y'), ['empty'])  # another variable
         self.assertIn('empty', self.add('Journal', 'A1_X', 0))  # a used slot
+
+    def test_a_siblings_speaker_field_ties_a_filter_on_its_id(self) -> None:
+        self.assertEqual(self.add('NotId', 'Fargoth'), ['empty'])
+        self.spanish['Morrowind (es)'][4]['speaker_id'] = 'fargoth'
+        self.write()
+        self.assertEqual(self.add('NotId', 'Fargoth'), [])
+        # The line's own speaker field is no sibling.
+        self.spanish['Morrowind (es)'][4]['speaker_id'] = ''
+        self.spanish['Morrowind (es)'][1]['speaker_id'] = 'fargoth'
+        self.write()
+        self.assertEqual(self.add('NotId', 'Fargoth'), ['empty'])
+
+    def test_a_sibling_testing_the_same_function_ties_a_function(self) -> None:
+        # A Function filter has no variable: a line of the topic testing the
+        # same function ties it; the script, quest and name rules never do.
+        self.spanish['Morrowind (es)'][1]['script_text'] = 'if ( PcVampire )'
+        self.write()
+        self.assertEqual(self.add('Function', ''), ['empty'])
+        self.spanish['Morrowind (es)'][4]['filters'].append(probe('Function', ''))
+        self.write()
+        self.assertEqual(self.add('Function', ''), [])
+        self.spanish['Morrowind (es)'][4]['filters'][-1]['function'] = 'PcLevel'
+        self.write()
+        self.assertEqual(self.add('Function', ''), ['empty'])
 
     def test_the_lines_own_script_ties_it(self) -> None:
         self.spanish['Morrowind (es)'][1]['script_text'] = 'set myglobal to 1'
