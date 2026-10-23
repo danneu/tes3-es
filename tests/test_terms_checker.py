@@ -472,6 +472,31 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertIn('"form": "Bell"', errors.getvalue())
         self.assertIn("0 stale, 1 absent forms", errors.getvalue())
 
+    def test_the_l10n_values_are_held_to_the_terms(self) -> None:
+        """DEC-0145 frees the engine UI from the LatAm target, not the terms."""
+        ring = term()
+        ring["exceptions"] = [{"term_id": "ring", "direction": "forward", "status": "accepted",
+                               "scope": "core", "type": "L10n", "id": "Ctx:Kept",
+                               "field": "value", "topic": "", "reason": "Another sense."}]
+        self.collection("core", [ring])
+        directory = self.tree().place("core", "l10n") / "Ctx"
+        directory.mkdir(parents=True)
+        (directory / "es.yaml").write_text(
+            'Bad: "Aro {n}"\nGood: "Anillo"\nKept: "Aro"\n', encoding="utf-8")
+        reference = self.root / "reference"
+        (reference / "Ctx").mkdir(parents=True)
+        (reference / "Ctx" / "en.yaml").write_text(
+            'Bad: "Ring {n}"\nGood: "Ring"\nKept: "Ring"\n', encoding="utf-8")
+        rows = glossary.l10n_rows(self.tree(), ["core"], str(reference))
+        self.assertEqual([(row["id"], row["en"].strip()) for row in rows],
+                         [("Ctx:Bad", "Ring"), ("Ctx:Good", "Ring"), ("Ctx:Kept", "Ring")])
+        report = self.report(rows)
+        self.assertEqual([(item.row["id"], item.status) for item in report.findings],
+                         [("Ctx:Bad", "divergence"), ("Ctx:Kept", "allowed")])
+        self.assertEqual(report.stale_exceptions, [])
+        with self.assertRaisesRegex(ValueError, "no English l10n"):
+            glossary.l10n_rows(self.tree(), ["core"], str(self.root / "missing"))
+
     def test_invalid_sense_rules_are_refused_at_load(self) -> None:
         for matching, message in (
                 ({"excluded_english": [{"pattern": "(", "reason": "Broken."}]}, "invalid"),

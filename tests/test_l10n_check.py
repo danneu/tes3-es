@@ -7,6 +7,17 @@ import unittest
 from tools.checks import l10n_check
 
 
+class ShownTextTests(unittest.TestCase):
+    def test_only_the_readable_words_are_left(self) -> None:
+        shown = l10n_check.shown_text(
+            "Hace {n, plural, one{# día} other{{n} días}} en {cell}; {v, number, ::.00}")
+        self.assertEqual(shown.split(), ["Hace", "#", "día", "días", "en", ";"])
+
+    def test_nested_branches_are_read(self) -> None:
+        shown = l10n_check.shown_text("{a, select, x{uno {b, plural, other{dos}}} other{tres}}")
+        self.assertEqual(shown.split(), ["uno", "dos", "tres"])
+
+
 class L10nCheckTests(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()

@@ -105,8 +105,6 @@ earlier owner call go to the owner.
   one term-wide reason that a term row should own.
 - **DEC-0282** (DEC-0447). Delete it once DEC-0274 covers all
   self-descriptions.
-- **l10n spelling** (DEC-0145). Run spell and glossary on l10n
-  values; keep menu forms.
 - **Inverted marks** (DEC-0150): 2 `just links` lines.
 - **Spell canaries**. `just spell` skips `strict` (`spell.py#hunspell`),
   so an empty reply passes.

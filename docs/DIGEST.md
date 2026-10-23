@@ -205,7 +205,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 ## UI and l10n
 
 - Engine UI strings, in `layers/core/assets/l10n/<Context>/es.yaml`, take the forms common in Spanish software menus, exempt from the LatAm target that binds `layers/core/plugins/`; the line is drawn by file location. (DEC-0145)
-- A malformed l10n file silently drops its context to English. `just l10n` checks the files against the pinned en.yaml (`tools/checks/l10n_check.py`); spelling and terms are reviewed by eye. (DEC-0145)
+- A malformed l10n file silently drops its context to English. `just l10n` checks the files against the pinned en.yaml (`tools/checks/l10n_check.py`); `just spell` and `lint` read their values, ICU syntax blanked, `variety` does not. (DEC-0145)
 - A GMST-covered l10n key copies its GameSetting's Spanish; other keys are sentence case; the other renderings are DEC-0147's and `docs/evidence/145/20260909-l10n-term-table.md`'s. `sDifficulty`, `sEasy` and `sHard` must exist in the GameSettings, or OpenMW invents English values. (DEC-0145, DEC-0147)
 - GameSetting strings take sentence case; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` is "Tierra salvaje". (DEC-0184)
 - Persuasion and refusal titles ("s" + topic id) are translated. (DEC-0178)

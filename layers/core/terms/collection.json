@@ -8923,6 +8923,17 @@
           "topic": "",
           "reason": "the audio options' master volume label (OpenMW AudioMaster: \"sMaster\" in files/data-mw/l10n/OMWEngine/gmst.yaml, references/openmw f4bec41): \"General\" as in \"volumen general\", not the Maestro title.",
           "status": "accepted"
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "L10n",
+          "id": "OMWEngine:AudioMaster",
+          "field": "value",
+          "topic": "",
+          "reason": "The master volume slider of the audio settings, not a person: Spanish menus call it \"General\" (DEC-0145).",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [

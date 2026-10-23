@@ -536,6 +536,40 @@ def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
     return [absent[key] for key in sorted(absent)]
 
 
+L10N_TYPE = "L10n"
+
+
+def l10n_rows(layout: Tree, layers: Iterable[str],
+              reference: str | None = None) -> list[AlignedRow]:
+    """The engine UI strings of each layer's l10n files as table rows of
+    type `L10n`, id `<context>:<key>`, field `value`, paired by key with the
+    pinned English (`tools/checks/l10n_check.py`), both as their readable
+    text (`l10n_check.shown_text`). The terms hold there too; DEC-0145
+    frees these files from the LatAm target, which is `variety`'s, not
+    the glossary's. A term exception names such a row by its type and id.
+    A missing English file is an error: the `l10n` check needs it too."""
+    from tools.checks import l10n_check
+    reference = reference or l10n_check.DEF_REFERENCE
+    out: list[AlignedRow] = []
+    for layer in sorted(layers):
+        if not layout.has(layer, "l10n"):
+            continue
+        english: dict[str, dict[str, object]] = {}
+        for context, key, value in l10n_check.values(str(layout.path(layer, "l10n"))):
+            if context not in english:
+                path = Path(reference) / context / "en.yaml"
+                data, error = l10n_check.load_yaml(str(path))
+                if data is None:
+                    raise ValueError(f"no English l10n for {context}: {error}")
+                english[context] = data
+            source = english[context].get(key)
+            out.append({"type": L10N_TYPE, "id": f"{context}:{key}", "field": "value",
+                        "en": l10n_check.shown_text(source) if isinstance(source, str) else "",
+                        "es": l10n_check.shown_text(value), "match": "id", "topic": "",
+                        "layer": layer, "scope": layer, "en_sources": [], "es_sources": []})
+    return out
+
+
 def absent_line(store: Store, item: dict[str, str]) -> str:
     """One term form no English text matches, in the style of a stale row."""
     return (f"lint: absent {collection_path(store, item['layer'])} "
@@ -556,6 +590,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
     resolve = resolver()
     checked_provenance: set[tuple[str, str, bool, bool, tuple[str, ...], tuple[str, ...]]] = set()
     for row in rows:
+        if row["type"] == L10N_TYPE:
+            continue  # an asset, not a plugin record (`l10n_rows`)
         provenance = (row["layer"], row["scope"], row["type"] == "DialogueInfo", bool(row["topic"]),
                       tuple(row["en_sources"]), tuple(row["es_sources"]))
         if provenance not in checked_provenance:
@@ -700,7 +736,9 @@ def check(aligned: str, explain: bool = False,
     store = Store.load()
     rows = list(read_aligned(aligned))
     masters = master_texts(source for row in rows for source in row["en_sources"])
-    report = analyze(store, rows, load_widths(store.layout, rows), masters)
+    widths = load_widths(store.layout, rows)
+    rows += l10n_rows(store.layout, {row["layer"] for row in rows})
+    report = analyze(store, rows, widths, masters)
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
     else:

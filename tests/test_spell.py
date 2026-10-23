@@ -68,6 +68,31 @@ class ListsTests(unittest.TestCase):
             spell.main(['spell', str(report)])
         self.assertEqual(asked, [['Errata']])
 
+    def test_the_l10n_values_are_checked_and_skippable(self) -> None:
+        """DEC-0145's engine UI strings: their words, never ICU syntax or an
+        `input.ACTIONS` name, under `L10n:<context>:<key>`."""
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        tree = build(root, Declared('core', masters=['Base'], plugins=[('base-es', 'Base')]))
+        write(tree.plugin_dirs('core')[0] / '01_Npc.json', '[]')
+        write(tree.place('core', 'spell-allow'), 'palabra\n')
+        write(tree.place('core', 'l10n') / 'Ctx' / 'es.yaml',
+              'Days: "{days, plural, one{{days} dia} other{{days} dias}}"\n'
+              'Bind: "Reserva para input.ACTIONS.Activate"\n'
+              'Quoted: "Shield hit"\n')
+        write(tree.place('core', 'spell-skip'), 'L10n:Ctx:Quoted # an English name\n')
+        asked: list[list[str]] = []
+
+        def dictionary(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
+            asked.append(words)
+            return {}
+
+        with layout.override(tree), patch.object(spell, 'hunspell', side_effect=dictionary), \
+                contextlib.redirect_stderr(io.StringIO()):
+            spell.main(['spell', str(root / 'spell.tsv')])
+        self.assertEqual(asked, [['Reserva', 'dia', 'dias', 'para']])
+
 
 if __name__ == '__main__':
     unittest.main()

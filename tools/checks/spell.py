@@ -15,7 +15,11 @@ down the ancestry, so it holds words only.
 Checks every translatable field align.py knows about, plus Cell names,
 Topic/Greeting/Persuasion dialogue ids (the topic name shown to the player),
 and the player-visible string literals of scripts and dialogue result scripts
-(MessageBox/Choice arguments and Say subtitles).
+(MessageBox/Choice arguments and Say subtitles). With the default
+sources it also checks the values of the layer's l10n files (`l10n_texts`),
+each located as `L10n:<context>:<key>`; DEC-0145's menu forms are words
+the dictionary knows, and the English terms the engine keeps ("HUD",
+"shader") are rows of the word list.
 
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
@@ -68,6 +72,7 @@ PLACEHOLDER_RE = re.compile(r"%\w+")
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 APOSTROPHE_RE = re.compile(r"['’]")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
+ACTION_RE = re.compile(r"input\.ACTIONS\.\w+")
 
 
 def fold(s):
@@ -97,6 +102,16 @@ def record_texts(rec):
         if isinstance(v, str) and (t == "Script" or field == "script_text"):
             for m in script_literals(v):
                 yield f"{field}:script", m
+
+
+def l10n_texts(directory: str) -> list[tuple[str, str]]:
+    """(location, readable text) for every value of a layer's l10n files
+    (`tools/checks/l10n_check.py#shown_text`): an ICU argument name or
+    plural key is not a word. An `input.ACTIONS.<Name>` reference stays
+    verbatim (DEC-0147), so it is blanked too."""
+    from tools.checks import l10n_check
+    return [(f"L10n:{context}:{key}", ACTION_RE.sub(" ", l10n_check.shown_text(value)))
+            for context, key, value in l10n_check.values(directory)]
 
 
 def location(rec):
@@ -272,6 +287,19 @@ def main(argv: list[str]) -> None:
         if align.listed_key(loc.lower(), skip_ids) is not None:
             continue
         for _, text in record_texts(rec):
+            for tok in tokens(text):
+                if fold(tok) in allow:
+                    continue
+                counts[tok] += 1
+                if len(examples[tok]) < 3 and loc not in examples[tok]:
+                    examples[tok].append(loc)
+
+    # The engine UI strings (DEC-0145): their readable words, located as
+    # `L10n:<context>:<key>`, so a skip list can name one.
+    if not args.src_dirs and layout.has(layer, "l10n"):
+        for loc, text in l10n_texts(str(layout.path(layer, "l10n"))):
+            if align.listed_key(loc.lower(), skip_ids) is not None:
+                continue
             for tok in tokens(text):
                 if fold(tok) in allow:
                     continue

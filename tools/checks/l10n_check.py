@@ -8,10 +8,10 @@ Usage:
 With no files, checks every `<context>/es.yaml` of the layer's l10n assets;
 the GameSettings come from its ancestry's plugin directories (tools/layout.py).
 
-These files are outside the plugins, so `spell.py`, `glossary.py` and
-`variety.py` never see them (DEC-0145): their spelling and glossary
-terms are reviewed by eye. `typography` and `glyphs` read them; this
-check covers what breaks them. The failure that matters is silent:
+These files are outside the plugins. `spell.py` and `glossary.py` read
+their values as `shown_text` gives them (ICU syntax blanked); `variety.py`
+does not, since DEC-0145 frees them from the LatAm target. `typography`
+and `glyphs` read them too; this check covers what breaks them. The failure that matters is silent:
 OpenMW's `Manager::readLangData` catches a parse or format error, logs
 "Cannot load message bundles" and moves on, so one bad file drops its
 whole context back to English with nothing on screen to say why.
@@ -178,6 +178,43 @@ def placeholders(text: str) -> list[tuple[str, str]]:
         else:
             rest = parts[2].strip() if len(parts) > 2 else ""
             out.append((name, "|".join(p for p in (kind, rest) if p)))
+    return out
+
+
+def shown_text(text: str) -> str:
+    """The words of a value a player can read: the text outside its ICU
+    placeholders plus the text of every plural or select branch, with
+    argument names, formats and branch keys blanked. Spelling and the
+    glossary read this (`spell.py`, `glossary.py`)."""
+    pieces: list[str] = []
+    position = 0
+    for start, end in _spans(text):
+        pieces.append(text[position:start])
+        parts = _split_commas(text[start + 1:end - 1], 2)
+        kind = parts[1].strip() if len(parts) > 1 else ""
+        if kind in ("plural", "select", "selectordinal") and len(parts) > 2:
+            for body_start, body_end in _spans(parts[2]):
+                pieces.append(" " + shown_text(parts[2][body_start + 1:body_end - 1]) + " ")
+        else:
+            pieces.append(" ")
+        position = end
+    pieces.append(text[position:])
+    return "".join(pieces)
+
+
+def values(layer_dir: str) -> list[tuple[str, str, str]]:
+    """Every (context, key, value) of the `<context>/es.yaml` files under
+    `layer_dir`, in file order; a file that does not parse is this check's
+    error, so it is skipped here."""
+    out: list[tuple[str, str, str]] = []
+    for context in sorted(os.listdir(layer_dir)) if os.path.isdir(layer_dir) else []:
+        path = os.path.join(layer_dir, context, "es.yaml")
+        if not os.path.isfile(path):
+            continue
+        data, _error = load_yaml(path)
+        for key, value in (data or {}).items():
+            if isinstance(value, str):
+                out.append((context, key, value))
     return out
 
 
