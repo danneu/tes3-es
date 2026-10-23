@@ -522,6 +522,67 @@ class State:
         self.store.set_provenance(real_path, made)
         return self.file_json(entry)
 
+    # --- review (plan/261023-0940/D6, D11, D12) ---------------------------
+
+    def review_queue(self) -> list[dict[str, Any]]:
+        """The clips the owner has not heard, derived on every call: each clip
+        whose provenance says `auto`, and each stale clip whatever its review.
+        Suspects first, then by bank, tone and path. A voice mismatch is a flag
+        in the group view, not a reason to queue."""
+        spanish = self.spanish_paths()
+        provenance = self.store.provenance()
+        voices = self.store.voices()
+        overrides = self.tone_overrides()
+        queue: list[dict[str, Any]] = []
+        for entry in self.catalog().files:
+            path = entry["path"]
+            if path.casefold() not in spanish:
+                continue
+            made = provenance.get(path)
+            made = made if isinstance(made, dict) else {}
+            stale = voice_stale(True, entry["spanish"] or "",
+                                made.get("source_text", made.get("text")))
+            if made.get("review") != store.REVIEW_AUTO and not stale:
+                continue
+            tone = tones.resolve(path, voices.get(entry["group"]) or {}, overrides)
+            suspect = made.get("suspect")
+            queue.append({
+                "path": path,
+                "group": entry["group"],
+                "tone": tone.name,
+                "review": made.get("review"),
+                "stale": stale,
+                "suspect": list(suspect) if isinstance(suspect, list) else [],
+            })
+        queue.sort(key=lambda item: (not item["suspect"], item["group"],
+                                     tones.TONES.index(item["tone"]), item["path"]))
+        return queue
+
+    def approve(self, path: str) -> dict[str, Any]:
+        """Record that the owner heard a clip and keeps it; a stale clip also
+        takes the line's current text as its source, as keeping the text does."""
+        entry = self.entry(path)
+        real_path = entry["path"]
+        if not (self.spanish_root / real_path).is_file():
+            raise ApiError(f"no Spanish audio to approve for {real_path}", status=409)
+        made = self.store.provenance_for(real_path)
+        if made is None or made.get("tool") not in store.CLIP_TOOLS:
+            raise ApiError(f"no clip provenance for {real_path}", status=409)
+        made["review"] = store.REVIEW_APPROVED
+        if voice_stale(True, entry["spanish"] or "", made.get("source_text", made.get("text"))):
+            made["source_text"] = entry["spanish"] or ""
+        self.store.set_provenance(real_path, made)
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
+        """Replace a clip with a no-speech mark: the line keeps its English audio."""
+        entry = self.entry(path)
+        clips.drop(entry["path"], clips.voiced_lines(self.plugin_dirs), self.spanish_root,
+                   self.store, self.audio_cache)
+        self.audio_cache.save()
+        return self.mark_skip(entry["path"], reason)
+
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
         entry = self.entry(path)
@@ -769,6 +830,12 @@ class Handler(BaseHTTPRequestHandler):
         if len(raw) == 2 and raw[0] == "jobs":
             self.send_json(self.job(raw[1]).snapshot())
             return
+        if raw == ["review"]:
+            self.send_json({"queue": state.review_queue()})
+            return
+        if raw == ["file"]:
+            self.send_json(state.file_json(state.entry((query.get("path") or [""])[0])))
+            return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
     def route_put(self) -> None:
@@ -803,6 +870,16 @@ class Handler(BaseHTTPRequestHandler):
                 str(text) if text is not None else None,
                 str(direction) if direction is not None else None,
             ))
+            return
+        if raw == ["api", "approve"]:
+            body = self.body()
+            self.send_json(state.approve(str(body.get("path") or "")))
+            return
+        if raw == ["api", "no-speech"]:
+            body = self.body()
+            reason = body.get("reason")
+            self.send_json(state.clip_to_no_speech(str(body.get("path") or ""),
+                                                   str(reason) if reason is not None else None))
             return
         if raw == ["api", "accept-current-text"]:
             body = self.body()

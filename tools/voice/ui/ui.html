@@ -122,6 +122,7 @@ a { color: var(--accent); }
   background: var(--bg2);
 }
 #filters input[type=search] { width: 240px; }
+#filters[hidden] { display: none; }
 #rows { padding: 0 6px 200px; }
 .row { border-bottom: 1px solid var(--line); padding: 6px 8px; scroll-margin-top: calc(var(--top-h, 0px) + 4px); }
 .row.cursor { background: #1f2733; box-shadow: inset 3px 0 0 var(--accent); }
@@ -212,6 +213,13 @@ a { color: var(--accent); }
 }
 .modal .err { color: var(--bad); font-size: 11px; white-space: pre-wrap; margin-bottom: 8px; }
 .modal .buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.review { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+.review .meta { color: var(--fg2); font-size: 11px; }
+.review .suspect { color: var(--bad); }
+.review .lines { display: grid; grid-template-columns: 30px 1fr; gap: 6px 10px; align-items: baseline; }
+.review .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.review input.direction { width: 360px; }
+.grow.reviewrow .lbl span:first-child { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -277,7 +285,8 @@ var state = {
   selection: {},
   samples: [],
   building: false,
-  modal: null
+  modal: null,
+  review: null
 };
 
 /* ---------- small helpers ---------- */
@@ -474,6 +483,11 @@ async function loadGroups() {
     toast("could not load groups: " + errText(e));
     state.groups = [];
   }
+  try {
+    state.reviewCount = ((await api("GET", "/api/review")).queue || []).length;
+  } catch (e) {
+    state.reviewCount = undefined;
+  }
   renderGroups();
 }
 
@@ -496,6 +510,14 @@ function groupSections() {
 function renderGroups() {
   var list = document.getElementById("grouplist");
   list.textContent = "";
+  var rv = el("div", "grow reviewrow" + (state.review ? " sel" : ""));
+  var rl = el("div", "lbl");
+  rl.appendChild(el("span", null, "Review unheard clips"));
+  rl.appendChild(el("span", "n", state.reviewCount === undefined ? "" : String(state.reviewCount)));
+  rv.appendChild(rl);
+  rv.title = "Step through the clips nobody has heard yet, suspects first";
+  rv.addEventListener("click", function () { location.hash = "#/review"; });
+  list.appendChild(rv);
   var secs = groupSections();
   for (var s = 0; s < secs.length; s++) {
     var name = secs[s][0];
@@ -640,6 +662,8 @@ function groupExists(key) {
 }
 
 async function applyHash() {
+  if (location.hash === "#/review") { await openReview(); return; }
+  state.review = null;
   var p = parseHash(location.hash);
   if (!p || !groupExists(p.key)) {
     /* empty or unknown hash: the old behaviour, the first group */
@@ -665,6 +689,7 @@ async function applyHash() {
 async function selectGroup(key) {
   stopAudio();
   stopJobPolling();
+  state.review = null;
   state.selected = key;
   syncHash(true);
   state.job = null;
@@ -2092,6 +2117,7 @@ document.addEventListener("keydown", function (ev) {
   if (state.modal) { return; }   /* the modal handles its own keys */
   if (isTyping(ev.target)) { return; }
   if (ev.metaKey || ev.ctrlKey || ev.altKey) { return; }
+  if (state.review) { reviewKey(ev); return; }
   var k = ev.key;
   if (k === "j") { ev.preventDefault(); setCursor(state.cursor < 0 ? 0 : state.cursor + 1); return; }
   if (k === "k") { ev.preventDefault(); setCursor(state.cursor <= 0 ? 0 : state.cursor - 1); return; }
@@ -2144,6 +2170,232 @@ document.addEventListener("keydown", function (ev) {
     return;
   }
 });
+
+/* ---------- review mode (plan/261023-0940/D11) ----------
+   One clip at a time from the derived queue (GET /api/review), suspects
+   first. Approve writes provenance at once, so the owner can stop anywhere;
+   "later" only moves a clip to the end of this session's queue. */
+
+async function openReview() {
+  stopAudio();
+  stopJobPolling();
+  closeModal();
+  state.selected = null;
+  state.detail = null;
+  state.files = [];
+  state.directions = {};
+  document.getElementById("filters").hidden = true;
+  document.getElementById("sample").hidden = true;
+  var header = document.getElementById("header");
+  header.textContent = "";
+  header.appendChild(el("div", "sub", "Loading the review queue..."));
+  document.getElementById("rows").textContent = "";
+  try {
+    var r = await api("GET", "/api/review");
+    state.review = { queue: r.queue || [], file: null };
+  } catch (e) {
+    header.textContent = "";
+    header.appendChild(el("div", "sub", "could not load the review queue: " + errText(e)));
+    return;
+  }
+  state.reviewCount = state.review.queue.length;
+  renderGroups();
+  await showReviewItem();
+}
+
+async function showReviewItem() {
+  var rv = state.review;
+  if (!rv) { return; }
+  var header = document.getElementById("header");
+  var rows = document.getElementById("rows");
+  header.textContent = "";
+  rows.textContent = "";
+  header.appendChild(el("h1", null, "Review"));
+  header.appendChild(el("div", "sub", rv.queue.length + " clips left" +
+    "  --  keys: a approve, r retake, n no speech, l later, e EN, s ES, 1-9 candidate, p use last played"));
+  if (!rv.queue.length) {
+    rv.file = null;
+    rows.appendChild(el("div", "review", "Nothing left to review."));
+    return;
+  }
+  var item = rv.queue[0];
+  try {
+    rv.file = await api("GET", "/api/file?path=" + enc(item.path));
+  } catch (e) {
+    toast(errText(e));
+    return;
+  }
+  if (state.review !== rv || rv.queue[0] !== item) { return; }
+  renderReviewCard(item, rv.file);
+  /* browsers refuse sound before the first click or key, so the opening
+     clip waits for one */
+  if (rv.acted) { reviewPlay("/audio/es/" + enc(item.path) + "?v=" + Date.now()); }
+}
+
+function renderReviewCard(item, f) {
+  var rows = document.getElementById("rows");
+  rows.textContent = "";
+  var card = el("div", "review");
+  var bits = [f.path, f.group, "tone " + f.tone, item.review === "auto" ? "unheard" : "approved"];
+  if (item.stale) { bits.push("stale: made from " + (f.generated_text || "older text")); }
+  card.appendChild(el("div", "meta", bits.join("  --  ")));
+  if (item.suspect.length) {
+    card.appendChild(el("div", "suspect", "suspect: " + item.suspect.join("; ")));
+  }
+  var lines = el("div", "lines");
+  lines.appendChild(playBtn("EN", "/audio/en/" + enc(f.path)));
+  lines.appendChild(el("div", null, f.english || ""));
+  lines.appendChild(playBtn("ES", "/audio/es/" + enc(f.path) + "?v=" + Date.now()));
+  lines.appendChild(el("div", null, f.spanish || ""));
+  card.appendChild(lines);
+
+  var actions = el("div", "actions");
+  var ok = el("button", "primary", "Approve (a)");
+  ok.addEventListener("click", function () { reviewApprove(); });
+  actions.appendChild(ok);
+  var dir = el("input", "direction");
+  dir.type = "text";
+  dir.placeholder = f.tone_direction ? "tone direction " + f.tone_direction : "direction for a retake";
+  dir.value = state.directions[f.path] !== undefined ? state.directions[f.path] : (f.line_direction || "");
+  dir.addEventListener("input", function () { state.directions[f.path] = dir.value; });
+  actions.appendChild(dir);
+  var re = el("button", null, "Retake (r)");
+  re.addEventListener("click", function () { reviewRetake(re); });
+  actions.appendChild(re);
+  var ns = el("button", null, "No speech (n)");
+  ns.title = "Delete the clip and keep the English audio";
+  ns.addEventListener("click", function () { reviewNoSpeech(); });
+  actions.appendChild(ns);
+  var later = el("button", null, "Later (l)");
+  later.addEventListener("click", function () { reviewLater(); });
+  actions.appendChild(later);
+  card.appendChild(actions);
+
+  var cands = (f.candidates || []).filter(function (c) { return !isPromoted(f, c); });
+  if (cands.length) {
+    var strip = el("div", "cands");
+    for (var i = 0; i < cands.length; i++) {
+      (function (c, n) {
+        var b = playBtn(String(n + 1), candUrl(f, c), function () {
+          state.lastCandidate = { path: f.path, id: candId(c) };
+        });
+        strip.appendChild(b);
+        var use = el("button", "linkbtn", "use");
+        use.addEventListener("click", function () { reviewUse(candId(c)); });
+        strip.appendChild(use);
+      }(cands[i], i));
+    }
+    card.appendChild(strip);
+  }
+  rows.appendChild(card);
+}
+
+/* play() toggles a sound started from the same button; these have none */
+function reviewPlay(url) {
+  stopAudio();
+  play(url, null, "");
+}
+
+function reviewDone() {
+  var rv = state.review;
+  rv.acted = true;
+  rv.queue.shift();
+  state.reviewCount = rv.queue.length;
+  renderGroups();
+  showReviewItem();
+}
+
+async function reviewApprove() {
+  var rv = state.review;
+  if (!rv || !rv.file) { return; }
+  try {
+    await api("POST", "/api/approve", { path: rv.file.path });
+    reviewDone();
+  } catch (e) { toast(errText(e)); }
+}
+
+async function reviewRetake(btn) {
+  var rv = state.review;
+  if (!rv || !rv.file) { return; }
+  var f = rv.file;
+  var body = { path: f.path };
+  var d = state.directions[f.path];
+  if (d !== undefined) { body.direction = d.trim(); }
+  if (btn) { btn.disabled = true; btn.textContent = "..."; }
+  try {
+    var cand = await api("POST", "/api/generate", body);
+    delete state.directions[f.path];
+    rv.file = await api("GET", "/api/file?path=" + enc(f.path));
+    renderReviewCard(rv.queue[0], rv.file);
+    if (cand) {
+      state.lastCandidate = { path: f.path, id: candId(cand) };
+      reviewPlay(candUrl(rv.file, cand));
+    }
+  } catch (e) {
+    toast(errText(e));
+    if (btn) { btn.disabled = false; btn.textContent = "Retake (r)"; }
+  }
+}
+
+async function reviewUse(id) {
+  var rv = state.review;
+  if (!rv || !rv.file) { return; }
+  try {
+    /* a take the owner picked by ear is promoted as approved */
+    await api("POST", "/api/promote", { path: rv.file.path, candidate: id });
+    reviewDone();
+  } catch (e) { toast(errText(e)); }
+}
+
+async function reviewNoSpeech() {
+  var rv = state.review;
+  if (!rv || !rv.file) { return; }
+  try {
+    await api("POST", "/api/no-speech", { path: rv.file.path });
+    reviewDone();
+  } catch (e) { toast(errText(e)); }
+}
+
+function reviewLater() {
+  var rv = state.review;
+  if (!rv || rv.queue.length < 2) { return; }
+  rv.acted = true;
+  rv.queue.push(rv.queue.shift());
+  showReviewItem();
+}
+
+function reviewKey(ev) {
+  var rv = state.review;
+  var k = ev.key;
+  if (k === "Escape") { stopAudio(); return; }
+  if (!rv.file) { return; }
+  var f = rv.file;
+  if (k === "a") { ev.preventDefault(); reviewApprove(); return; }
+  if (k === "r") { ev.preventDefault(); reviewRetake(null); return; }
+  if (k === "n") { ev.preventDefault(); reviewNoSpeech(); return; }
+  if (k === "l") { ev.preventDefault(); reviewLater(); return; }
+  if (k === "e") { ev.preventDefault(); reviewPlay("/audio/en/" + enc(f.path)); return; }
+  if (k === "s") {
+    ev.preventDefault();
+    reviewPlay("/audio/es/" + enc(f.path) + "?v=" + Date.now());
+    return;
+  }
+  if (k >= "1" && k <= "9") {
+    ev.preventDefault();
+    var cands = (f.candidates || []).filter(function (c) { return !isPromoted(f, c); });
+    var c = cands[Number(k) - 1];
+    if (c) {
+      state.lastCandidate = { path: f.path, id: candId(c) };
+      reviewPlay(candUrl(f, c));
+    }
+    return;
+  }
+  if (k === "p") {
+    ev.preventDefault();
+    var lc = state.lastCandidate;
+    if (lc && lc.path === f.path) { reviewUse(lc.id); } else { toast("play a candidate first"); }
+  }
+}
 
 /* ---------- lazy rendering ---------- */
 

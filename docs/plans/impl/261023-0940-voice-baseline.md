@@ -239,7 +239,7 @@ DIGEST line (AGENTS.md "How work is organized").
   auditions a bank (D7)
 - [x] C12. feat(voice): `just voice-fill` fills banks under a credit
   floor, resumes, and flags suspects (D8–D10, D12, D14, I2, I3)
-- [ ] C13. feat(voice): review mode in voice-ui serving the derived
+- [x] C13. feat(voice): review mode in voice-ui serving the derived
   queue (D6, D11, D12)
 
 ## Implementation notes
@@ -279,6 +279,14 @@ DIGEST line (AGENTS.md "How work is organized").
   race.
 - C12: `--dry-run` needs neither a key nor a voice, so it can size a bank
   before it is cloned.
+- C13: "no speech" in review deletes the clip as `just voice-drop` does,
+  then marks the line, since a mark refuses a line that has a clip. A
+  retake is a candidate the owner picks by ear, so promoting it writes
+  `approved`, as any promote does. The UI waits for the first key or click
+  before it autoplays, since browsers refuse sound before one.
+- DIGEST.md stays at its size cap after C13; the voice lines were
+  shortened to fit each commit's cite, and the next voice entry will need
+  room made elsewhere or a higher cap.
 
 ## Follow Up
 

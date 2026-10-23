@@ -837,3 +837,11 @@ Rule: `just voice-fill <bank>...` takes each line with Spanish text, no clip and
 Why: 6,700 lines cannot be voiced by hand, and the counter lags (plan/261023-0940/E3), so trusting it alone could spend the reserve.
 
 Rejected: a queue or progress file, which a kill could leave disagreeing with the clips; driving the batch through the UI's HTTP API (plan/261023-0940/RI5).
+
+## TOOL-0476. Voice-ui reviews the unheard clips one at a time, suspects first (2026-10-23)
+
+Rule: voice-ui's Review mode serves a queue derived on every load, never stored: each clip whose provenance says `auto`, and each stale clip whatever its review (`tools/voice/ui/server.py#State.review_queue`). Suspects come first, then bank, tone and path. Approve writes `approved` at once (a stale clip also takes the line's current text as its source), a retake's chosen take is promoted as `approved`, no speech replaces the clip with a mark, and "later" only reorders the session. A voice mismatch stays a flag in the group view. plan/261023-0940/D6, D11, D12
+
+Why: after a batch fill, the owner's work is listening; one key per verdict lets them stop anywhere and resume where the clips say, with the likeliest failures heard first.
+
+Rejected: a stored queue or position, which could drift from the provenance (plan/261023-0940/I3).
