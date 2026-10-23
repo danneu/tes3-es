@@ -805,3 +805,11 @@ Rule: every clip's provenance entry carries `review`: `auto` for a take no one h
 Why: a batch will publish thousands of clips no one has heard; the owner needs to know which, and a release mid-review should show how many (plan/261023-0940/AR2). The existing clips were all picked by ear, so they became `approved`.
 
 Rejected: a separate review list or queue file, which could drift from the clips it names (plan/261023-0940/I3); keeping unheard clips out of git (plan/261023-0940/RI4).
+
+## TOOL-0472. Voice-ui proposes grunts; the owner marks them (2026-10-23)
+
+Rule: an unvoiced, unmarked line whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`) is a grunt candidate. Voice-ui counts and filters a bank's candidates and offers "Grunt: no speech", which marks one with the reason `tools/voice/ui/store.py#GRUNT_SKIP_REASON`. Nothing marks a candidate but the owner; an unmarked one is voiced like any line. plan/261023-0940/D4
+
+Why: a grunt keeps its English audio better than a synthetic one, and a bank's grunts should be marked before a batch fills it. But equal text is not proof: "¡No!" and "¿Muthsera?" read as their English and are words (plan/261023-0940/E5).
+
+Rejected: marking every equal line no-speech, which would leave those words in English.

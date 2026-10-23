@@ -231,7 +231,7 @@ DIGEST line (AGENTS.md "How work is organized").
   per-line override, used by generate and the UI (D1–D3, I4, I6)
 - [x] C8. feat(voice): review state in provenance, existing clips
   approved, its shape gate and three-way progress (D5, D13, I1)
-- [ ] C9. feat(voice): propose grunt candidates per bank for the owner
+- [x] C9. feat(voice): propose grunt candidates per bank for the owner
   to mark no-speech (D4)
 - [ ] C10. fix(voice): publish clips and rewrite plugins for twin moves
   atomically (D14)

@@ -73,6 +73,17 @@ def normalize_voice_text(text: str) -> str:
     return " ".join(collapsed.split())
 
 
+def grunt_candidate(entry: dict[str, Any]) -> bool:
+    """Report whether a line's Spanish reads as its English, as
+    `normalize_voice_text` compares them: most such lines are grunts that
+    could keep the English audio, but some are words ("¡No!"), so this only
+    proposes; the owner marks the grunts (plan/261023-0940/D4)."""
+    spanish = str(entry.get("spanish") or "")
+    if not spanish.strip():
+        return False
+    return normalize_voice_text(spanish) == normalize_voice_text(str(entry.get("english") or ""))
+
+
 def differing_texts(texts: Iterable[str]) -> list[str]:
     """The distinct texts of female twins whose male lines share one
     recording, compared by `normalize_voice_text`, when there is more than

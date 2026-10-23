@@ -234,6 +234,10 @@ class State:
             "has_spanish": has_spanish,
             "skipped": skip_reason is not None,
             "skip_reason": skip_reason,
+            # Unvoiced and unmarked, and its Spanish reads as its English: the
+            # owner hears it and marks it a grunt, or it is voiced (D4).
+            "grunt_candidate": (not has_spanish and skip_reason is None
+                                and catalog.grunt_candidate(entry)),
             "voice_id": made_voice_id,
             "voice_name": made_voice_name,
             "voice_stale": voice_stale(has_spanish, entry["spanish"] or "", source_text),
@@ -744,6 +748,7 @@ class Handler(BaseHTTPRequestHandler):
                     "catalog_built": state.catalog_built(),
                     "tones": list(tones.TONES),
                     "tone_directions": tones.DEFAULT_DIRECTIONS,
+                    "grunt_reason": store.GRUNT_SKIP_REASON,
                 }
             )
             return
@@ -1027,6 +1032,7 @@ class Handler(BaseHTTPRequestHandler):
             "skipped": sum(1 for entry in files if entry["skipped"]),
             "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
             "stale": sum(1 for entry in files if entry["voice_stale"]),
+            "grunt_candidates": sum(1 for entry in files if entry["grunt_candidate"]),
             "files": files,
         }
 

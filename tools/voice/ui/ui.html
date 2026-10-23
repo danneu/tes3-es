@@ -232,6 +232,7 @@ a { color: var(--accent); }
       <label class="fld"><input type="checkbox" id="fskipped"> skipped only</label>
       <label class="fld"><input type="checkbox" id="fmismatch"> voice mismatch only</label>
       <label class="fld"><input type="checkbox" id="fstale"> stale audio only</label>
+      <label class="fld" title="Unvoiced lines whose Spanish reads as their English: hear each, and mark the grunts"><input type="checkbox" id="fgrunts"> grunt candidates only</label>
       <span class="dur" id="fcount"></span>
       <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, x select, n no speech, 1-9 candidate, p promote last played, Esc stop</span>
     </div>
@@ -539,7 +540,7 @@ function refreshGroupsSoon() {
 /* ---------- hash router ---------- */
 
 /* The URL carries the selected group and the file-list filters:
-     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&stale=1]
+     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&stale=1&grunts=1]
    so a refresh or a shared link restores the view. pushState/replaceState do
    not fire hashchange, and applying a hash is done under hashGuard, so the
    router never writes a hash it is in the middle of reading. */
@@ -554,7 +555,8 @@ function currentFilters() {
     cands: document.getElementById("fcands").checked,
     skipped: document.getElementById("fskipped").checked,
     mismatch: document.getElementById("fmismatch").checked,
-    stale: document.getElementById("fstale").checked
+    stale: document.getElementById("fstale").checked,
+    grunts: document.getElementById("fgrunts").checked
   };
 }
 
@@ -566,6 +568,7 @@ function setFilterWidgets(f) {
   document.getElementById("fskipped").checked = !!f.skipped;
   document.getElementById("fmismatch").checked = !!f.mismatch;
   document.getElementById("fstale").checked = !!f.stale;
+  document.getElementById("fgrunts").checked = !!f.grunts;
 }
 
 function buildHash(key, f) {
@@ -579,6 +582,7 @@ function buildHash(key, f) {
   if (f.skipped) { parts.push("skipped=1"); }
   if (f.mismatch) { parts.push("mismatch=1"); }
   if (f.stale) { parts.push("stale=1"); }
+  if (f.grunts) { parts.push("grunts=1"); }
   if (parts.length) { h += "?" + parts.join("&"); }
   return h;
 }
@@ -600,7 +604,7 @@ function parseHash(raw) {
   var key = decodeOr(rest, null);
   if (!key) { return null; }
   var f = { q: "", missing: false, spanish: false, cands: false, skipped: false,
-            mismatch: false, stale: false };
+            mismatch: false, stale: false, grunts: false };
   var pairs = qs ? qs.split("&") : [];
   for (var i = 0; i < pairs.length; i++) {
     if (!pairs[i]) { continue; }
@@ -615,6 +619,7 @@ function parseHash(raw) {
     else if (name === "skipped") { f.skipped = on; }
     else if (name === "mismatch") { f.mismatch = on; }
     else if (name === "stale") { f.stale = on; }
+    else if (name === "grunts") { f.grunts = on; }
   }
   return { key: key, filters: f };
 }
@@ -736,7 +741,7 @@ function renderHeader() {
   var sub = el("div", "sub");
   header.appendChild(sub);
   state.updateCounts = function () {
-    var wt = 0, we = 0, wc = 0, sk = 0, mm = 0, stale = 0;
+    var wt = 0, we = 0, wc = 0, sk = 0, mm = 0, stale = 0, gr = 0;
     for (var j = 0; j < state.files.length; j++) {
       var f = state.files[j];
       if (f.spanish) { wt++; }
@@ -745,10 +750,11 @@ function renderHeader() {
       if (f.skipped) { sk++; }
       if (f.voice_mismatch) { mm++; }
       if (f.voice_stale) { stale++; }
+      if (f.grunt_candidate) { gr++; }
     }
     var counts = state.files.length + " files, " + wt + " with text, " +
       we + " with Spanish audio, " + sk + " skipped, " + wc + " with candidates, " +
-      mm + " mismatched, " + stale + " stale, done " +
+      mm + " mismatched, " + stale + " stale, " + gr + " grunt candidates, done " +
       (we + sk) + "/" + state.files.length;
     if (g && g.key) { counts += "  --  key " + g.key; }
     sub.textContent = counts;
@@ -1540,6 +1546,7 @@ function applyFilters() {
   var onlySkipped = document.getElementById("fskipped").checked;
   var onlyMismatch = document.getElementById("fmismatch").checked;
   var onlyStale = document.getElementById("fstale").checked;
+  var onlyGrunts = document.getElementById("fgrunts").checked;
   var out = [];
   for (var i = 0; i < state.files.length; i++) {
     var f = state.files[i];
@@ -1548,6 +1555,7 @@ function applyFilters() {
     if (onlySkipped && !f.skipped) { continue; }
     if (onlyMismatch && !f.voice_mismatch) { continue; }
     if (onlyStale && !f.voice_stale) { continue; }
+    if (onlyGrunts && !f.grunt_candidate) { continue; }
     if (cands && !(f.candidates && f.candidates.length)) { continue; }
     if (q) {
       var hay = ((f.path || "") + " " + (f.english || "") + " " + (f.spanish || "")).toLowerCase();
@@ -1763,6 +1771,14 @@ function buildRow(f, index) {
       var sk = el("button", f.spanish ? null : "primary", "No speech");
       sk.addEventListener("click", function () { markSkip(f, sk); });
       l3.appendChild(sk);
+      if (f.grunt_candidate) {
+        var gb = el("button", null, "Grunt: no speech");
+        gb.title = "Its Spanish reads as its English; if the English is a grunt, keep it";
+        gb.addEventListener("click", function () {
+          markSkip(f, gb, (state.status && state.status.grunt_reason) || null);
+        });
+        l3.appendChild(gb);
+      }
     }
   }
   if (l3.firstChild) { act.appendChild(l3); }
@@ -1974,10 +1990,12 @@ async function removeSpanish(f) {
   }
 }
 
-async function markSkip(f, btn) {
+async function markSkip(f, btn, reason) {
   if (btn) { btn.disabled = true; }
   try {
-    var entry = await api("POST", "/api/skip", { path: f.path });
+    var body = { path: f.path };
+    if (reason) { body.reason = reason; }
+    var entry = await api("POST", "/api/skip", body);
     replaceFile(f.path, entry);
     refreshRow(f.path);
     afterCountsChanged();
@@ -2159,6 +2177,7 @@ document.getElementById("fcands").addEventListener("change", onFilterChange);
 document.getElementById("fskipped").addEventListener("change", onFilterChange);
 document.getElementById("fmismatch").addEventListener("change", onFilterChange);
 document.getElementById("fstale").addEventListener("change", onFilterChange);
+document.getElementById("fgrunts").addEventListener("change", onFilterChange);
 
 window.addEventListener("hashchange", function () {
   applyHash().catch(function (e) { toast(errText(e)); });
