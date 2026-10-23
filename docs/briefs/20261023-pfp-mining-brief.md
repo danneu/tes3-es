@@ -67,6 +67,14 @@ Out of scope:
   line: PfP's new globals, INFOs, journal stages, scripts or topics;
 - text (DEC-0431(6)).
 
+## Owner rulings
+
+DEC-0473 settles the repeated patterns the first reviews found. Apply it:
+a lead it fixes is `log` (not `owner`) when the data holds, and one it
+leaves is `out` with reason `other` and a note naming the ruling. Only a
+pattern DEC-0473 does not cover goes to `owner`. A fix that makes another
+line unreachable is `out` (DEC-0433(3)).
+
 ## Verdicts
 
 One per item:
@@ -97,6 +105,12 @@ rows for the style). Also give `shape`:
   is core's filter count. The new filter must use a free slot index and
   test what another filter of the same line already tests (a ladder cap;
   `tools/build/corrections.py#empty_slot_problem`).
+- `new-filter` (DEC-0472): `was` is null and the row adds `filters[N]`
+  as above, testing something the line does not test yet. The game's
+  data must tie it to the line: a line of the same topic tests it, the
+  line's result script names it, the speaker's other lines set or test
+  that journal, or the line's English names the NPC it tests. Name the
+  tie in `evidence`.
 - `remove-filter` or `other`: no supported shape. Log it anyway, with
   the shape named; the orchestrator weighs extending the tool.
 

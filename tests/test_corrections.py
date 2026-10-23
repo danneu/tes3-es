@@ -87,6 +87,10 @@ class Fixture(unittest.TestCase):
     def problems(self) -> list[str]:
         return [p.kind for p in gate.run('core')[0]]
 
+    def checked(self) -> tuple[list[Record], gen.Plan]:
+        """The plan as the gate makes it: with the English dumps, ties checked."""
+        return gen.generate('core', [self.tree.english(m) for m in ('Morrowind', 'Tribunal')])
+
 
 ROW = 'DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\twrong\tevidence'
 
@@ -235,7 +239,7 @@ class EmptySlotTest(Fixture):
             with self.subTest(name):
                 self.log(row)
                 self.assertEqual(self.problems(), ['empty'])
-                self.assertFalse(gen.generate('core')[1].used)
+                self.assertFalse(self.checked()[1].used)
 
     def test_the_english_must_have_the_slot_empty(self) -> None:
         self.english['Morrowind'][3]['filters'].append(race(9) | {'index': 2})
@@ -245,6 +249,76 @@ class EmptySlotTest(Fixture):
         self.english['Morrowind'][2]['filters'].append(race(9) | {'index': 1})
         self.write()
         self.assertEqual(self.problems(), ['english'])
+
+
+FUNCTIONS = {'Journal': 'JournalType', 'Global': 'VariableCompare', 'NotId': 'NotIdType'}
+
+
+def probe(kind: str, variable: str, slot: int = 1) -> Record:
+    """A filter of `kind` on `variable` in `slot`."""
+    return {'index': slot, 'filter_type': kind, 'function': FUNCTIONS[kind],
+            'comparison': 'Equal', 'id': variable, 'value': {'type': 'Integer', 'data': 0}}
+
+
+class TieTest(Fixture):
+    """A row may add a filter the game's data ties to the line (DEC-0472).
+    Each case adds a filter to line 0, whose only filter tests PCRace."""
+
+    def add(self, kind: str, variable: str, slot: int = 1) -> list[str]:
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{json.dumps(probe(kind, variable, slot))}'
+                 '\tw\te')
+        return self.problems()
+
+    def test_a_sibling_of_the_topic_ties_it(self) -> None:
+        self.spanish['Morrowind (es)'][4]['filters'].append(probe('Journal', 'a1_x'))
+        self.write()
+        self.assertEqual(self.add('Journal', 'A1_X'), [])
+        self.assertEqual(self.add('Global', 'A1_X'), ['empty'])  # another type
+        self.assertIn('empty', self.add('Journal', 'A1_X', 0))  # a used slot
+
+    def test_the_lines_own_script_ties_it(self) -> None:
+        self.spanish['Morrowind (es)'][1]['script_text'] = 'set myglobal to 1'
+        self.write()
+        self.assertEqual(self.add('Global', 'MyGlobal'), [])
+        self.assertEqual(self.add('Global', 'My'), ['empty'])  # a whole word only
+
+    def test_a_quest_of_the_same_speaker_ties_a_journal(self) -> None:
+        self.spanish['Morrowind (es)'][1]['speaker_id'] = 'Fargoth'
+        other = info('7', '', [], 'Otra.') | {'speaker_id': 'fargoth',
+                                             'script_text': 'SetJournalIndex "A2_Q" 10'}
+        self.write()
+        write(self.tree.place('core', 'plugins') / 'Tribunal (es)' / '01_Dialogue'
+              / '0001_Other.json', json.dumps([topic('Other'), other]))
+        self.assertEqual(self.add('Journal', 'A2_Q'), [])
+        other['speaker_id'] = 'Hrisskar'
+        write(self.tree.place('core', 'plugins') / 'Tribunal (es)' / '01_Dialogue'
+              / '0001_Other.json', json.dumps([topic('Other'), other]))
+        self.assertEqual(self.add('Journal', 'A2_Q'), ['empty'])
+
+    def test_the_english_text_naming_the_npc_ties_it(self) -> None:
+        self.english['Morrowind'].append({'type': 'Npc', 'flags': '', 'id': 'fargoth_id',
+                                          'name': 'Fargoth'})
+        self.english['Morrowind'][2]['text'] = 'Fargoth hides his ring.'
+        self.write()
+        self.assertEqual(self.add('NotId', 'Fargoth_ID'), [])
+        self.english['Morrowind'][2]['text'] = 'Hello.'
+        self.write()
+        self.assertEqual(self.add('NotId', 'Fargoth_ID'), ['empty'])
+
+    def test_a_filter_with_no_tie_is_refused(self) -> None:
+        self.assertEqual(self.add('Journal', 'A9_Nothing'), ['empty'])
+        _records, made = self.checked()
+        self.assertEqual([p.detail for p in made.problems],
+                         ['the new filter Journal/JournalType/A9_Nothing: no tie found to the '
+                          'line (cap, script, topic, quest or name, DEC-0472)'])
+        self.assertFalse(made.used)
+
+    def test_the_build_checks_no_tie(self) -> None:
+        # `just build` runs beside `just align`, so it reads no English dump
+        # and leaves ties to the gate, which runs after align.
+        self.add('Journal', 'A9_Nothing')
+        _records, made = gen.generate('core')
+        self.assertEqual(made.problems, [])
 
 
 MASTER = 'Choice "Give it\' 1 "Keep it" 2'

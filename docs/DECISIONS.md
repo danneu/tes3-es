@@ -1541,3 +1541,19 @@ Rule: (1) The PfP layer waits until after the first public release; the release 
 Why: PfP finds slips our log misses; its licence forbids reuse, and its bar is wider than ours.
 
 Rejected: copying PfP's fixes wholesale; the PfP layer before release (a second build to check).
+
+## DEC-0472. A correction may add a filter the game's data ties to the line (2026-10-23, amends DEC-0433(2))
+
+Rule: (1) A row may add a filter in a free slot when the game's data ties it to the line: the line already tests that variable (a cap); a line of the same topic tests it; the line's result script names it; the speaker's other lines set or test that journal; or, for an NPC test, the line's English names that NPC. `tools/build/corrections.py#empty_slot_problem` checks the tie. (2) A tie admits a filter; DEC-0433's evidence still has to prove the slip, and DEC-0433(3) and (4) still hold.
+
+Why: most dialogue slips are a missing condition: a confession heard after the quest ends, a line about Ajira that Ajira can say. Caps alone fix few of them.
+
+Rejected: any new filter (a row could add a design condition); journal gates only (misses NPC and global tests the data shows).
+
+## DEC-0473. The owner's rulings on the slips Patch for Purists points to (2026-10-23)
+
+Rule: Fixed: (1) a line whose English a quest's end makes false, takes that quest's cap only when its speaker keeps another line on the topic or the topic a generic one; (2) a line that writes a journal stage or starts combat outside its quest takes the quest's bound; (3) Idle and Hit runs off their siblings' rungs are rewritten whole; (4) `Local NoLore = 0` becomes `NotLocal`, a lore line lacking its same-text sibling's NoLore test takes it, clan lore takes speaker rank 1; (5) a line naming its own possible speaker takes NotId; (6) a terminal journal stage nothing advances takes Finished, and a DEC-0208 decline that can still continue takes Restart. Left: the FFFF Imperial male greetings, Random100 caps on news rumors, and fixes that strand another line.
+
+Why: each follows the game's siblings.
+
+Rejected: capping lines with no fallback (a silent topic).

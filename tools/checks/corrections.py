@@ -15,8 +15,9 @@ check reports, one line each:
              without the master's mis-closed string is a core problem
              (tools/build/corrections.py#replay_fix);
   empty      a row whose was is null and that does not fill an empty filter
-             slot as tools/build/corrections.py#empty_slot_problem and
-             #ladder_problem define it;
+             slot as tools/build/corrections.py#empty_slot_problem defines
+             it, or adds a filter the game's data does not tie to the line
+             (tools/build/corrections.py#tie_problem, DEC-0472);
   english    the English master's value is not was, or the record is not in
              the masters (the last master that defines the record decides);
              for an empty-slot row, the master has a filter at that place or
@@ -144,15 +145,15 @@ def run(layer: str | None) -> tuple[list[Problem], int, int]:
     layout = tree()
     if layout.corrections_plugin(layer) is None:
         return [], 0, 0
-    try:
-        records, made = gen.generate(layer)
-    except gen.CorrectionsError as error:
-        return [Problem('read', str(layout.place(layer, 'corrections')), str(error))], 0, 0
-    rows = gen.read(layout.path(layer, 'corrections'))
     dumps = [layout.english(m) for m in layout.masters(layer)]
     missing = [str(d) for d in dumps if not d.is_file()]
     if missing:
         raise SystemExit(f'corrections: no English dump {", ".join(missing)}; run `just align`')
+    try:
+        records, made = gen.generate(layer, dumps)
+    except gen.CorrectionsError as error:
+        return [Problem('read', str(layout.place(layer, 'corrections')), str(error))], 0, 0
+    rows = gen.read(layout.path(layer, 'corrections'))
     problems = list(made.problems)
     problems += check_english(rows, made, english_records(dumps, {r.id for r in rows}))
     problems += check_plugin(records, made)

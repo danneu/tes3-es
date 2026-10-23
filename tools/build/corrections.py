@@ -38,9 +38,11 @@ The header masters are the English masters of the core plugins the records
 come from, then those plugins, so the engine refuses to load the plugin
 without them, in the wrong order or both.
 
-This module reads core and the log only, never the English dumps: `just
-build` runs beside `just align`. The `corrections` check
-(tools/checks/corrections.py) compares the rows with the English masters.
+This module reads core and the log. The build applies the rows and
+checks no tie, so `just build` reads no English dump and runs beside
+`just align`. The `corrections` check (tools/checks/corrections.py) runs
+after it: it passes the dumps, so the plan also checks each added filter's
+tie (`Ties`, DEC-0472), and compares the rows with the English masters.
 
 Usage: python3 -m tools.build.corrections build [--layer <id>]
 """
@@ -59,6 +61,7 @@ from typing import Any
 
 from tools.layout import tree
 from tools.tree import align
+from tools.tree import english as english_dumps
 from tools.tree.split import strip_private
 
 Record = dict[str, Any]
@@ -157,8 +160,8 @@ def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
     EMPTY: the field is `filters[N]` where N is the number of filters the
     line has, so the filter is added at the end; now is a whole filter whose
     index is a slot (0 to SLOTS - 1) no filter of the line or its twin uses.
-    That the new filter tests what another filter of the corrected line
-    tests is checked once every row applies (`ladder_problem`).
+    That the game's data ties the new filter to the corrected line is
+    checked once every row applies (`tie_problem`).
 
     N counts core's filters, so a later split or unsplit of a bounded line
     makes the check fail until the row is renumbered.
@@ -166,7 +169,8 @@ def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
     Rejected: renumbering PcSex to put the bound before it (an unlogged
     change to a field); letting a row name any list position or slot (it can
     collide with PcSex on a split line); allowing any new filter (a row could
-    then add a design condition instead of fixing a slip, DEC-0433)."""
+    then add a design condition instead of fixing a slip, DEC-0433, so the
+    filter must be tied to the line, DEC-0472)."""
     if len(row.path) != 2 or row.path[0] != 'filters' or not isinstance(row.path[1], int):
         return 'a null was fills an empty filter slot; name it as filters[N]'
     now = row.now
@@ -185,15 +189,156 @@ def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
     return ''
 
 
-def ladder_problem(row: 'Row', record: Record) -> str:
-    """Why the filter `row` added to the corrected `record` tests nothing the
-    line already tests, or "": a cap bounds a variable the line tests."""
+# --- ties: what lets a row add a filter (DEC-0472) ---------------------------------
+
+# A result script setting or testing a journal: `Journal X 10`,
+# `SetJournalIndex "X" 10`, `GetJournalIndex X >= 10`.
+JOURNAL_USE = re.compile(r'\b(?:Journal|SetJournalIndex|GetJournalIndex)\s*,?\s*'
+                         r'(?:"([^"]+)"|([^\s,"]+))', re.IGNORECASE)
+
+
+def names(text: str, name: str) -> bool:
+    """Whether `text` holds `name` as a whole word, ignoring case."""
+    return bool(name) and re.search(rf'(?<!\w){re.escape(name)}(?!\w)', text,
+                                    re.IGNORECASE) is not None
+
+
+def journals(rec: Record) -> set[str]:
+    """The journal ids a line tests in a filter or uses in its script, lower case."""
+    out = {str(f.get('id') or '').lower() for f in rec.get('filters') or []
+           if isinstance(f, dict) and f.get('filter_type') == 'Journal'}
+    out |= {(m.group(1) or m.group(2)).lower()
+            for m in JOURNAL_USE.finditer(str(rec.get('script_text') or ''))}
+    return out - {''}
+
+
+@dataclass
+class Ties:
+    """The game data that may tie a new filter to its line (DEC-0472).
+
+    Built lazily, so a log whose added filters are all caps reads nothing
+    more: core's dialogue across the layer's plugins (the topic and quest
+    rules) is read on the first row a cap does not tie, the English masters
+    (the name rule) on the first row nothing in core ties. Core holds the
+    text in Spanish, so the name rule reads the English line and the Npc
+    names from the masters."""
+    dirs: list[Path]
+    dumps: list[Path]
+    _topics: dict[str, dict[str, Record]] | None = None
+    _speakers: dict[str, set[str]] | None = None
+    _english: tuple[dict[str, str], dict[str, str]] | None = None
+
+    def topics(self) -> dict[str, dict[str, Record]]:
+        """Core's live lines by topic (lower case) and id, the last plugin's
+        definition of each."""
+        if self._topics is None:
+            self._topics = {}
+            for directory in self.dirs:
+                for path in dialogue_files(directory):
+                    name = ''
+                    for rec in json.loads(path.read_text(encoding='utf-8')):
+                        if rec.get('type') == 'Dialogue':
+                            name = str(rec.get('id') or '').lower()
+                        elif rec.get('type') == 'DialogueInfo':
+                            lines = self._topics.setdefault(name, {})
+                            lines.pop(str(rec.get('id')), None)
+                            if not align.deleted(rec):
+                                lines[str(rec.get('id'))] = rec
+        return self._topics
+
+    def speakers(self) -> dict[str, set[str]]:
+        """The journal ids each speaker's lines test or use, by speaker id
+        (lower case)."""
+        if self._speakers is None:
+            self._speakers = {}
+            for lines in self.topics().values():
+                for rec in lines.values():
+                    speaker = str(rec.get('speaker_id') or '').lower()
+                    if speaker:
+                        self._speakers.setdefault(speaker, set()).update(journals(rec))
+        return self._speakers
+
+    def masters_text(self) -> tuple[dict[str, str], dict[str, str]]:
+        """(the English name of each Npc by id, the English text of each
+        line by id), lower-case ids, the last master's record; empty without
+        the dumps (`just align` writes them)."""
+        if self._english is None:
+            npcs: dict[str, str] = {}
+            texts: dict[str, str] = {}
+            for dump in self.dumps:
+                if not dump.is_file():
+                    continue
+                for rec in english_dumps.load(dump):
+                    if rec.get('type') == 'Npc' and rec.get('name'):
+                        npcs[str(rec.get('id')).lower()] = str(rec['name'])
+                    elif rec.get('type') == 'DialogueInfo' and not align.deleted(rec):
+                        texts[str(rec.get('id'))] = str(rec.get('text') or '')
+            self._english = npcs, texts
+        return self._english
+
+
+def cap_tie(row: 'Row', record: Record) -> bool:
+    """The line already tests what the new filter tests: a cap bounds it
+    (DEC-0433)."""
     added = filter_key(row.now)
-    others = [f for n, f in enumerate(record.get('filters') or []) if n != row.path[1]]
-    if any(filter_key(f) == added for f in others):
+    return any(filter_key(f) == added
+               for n, f in enumerate(record.get('filters') or []) if n != row.path[1])
+
+
+def script_tie(variable: str, record: Record) -> bool:
+    """The line's own result script names the variable."""
+    return names(str(record.get('script_text') or ''), variable)
+
+
+def topic_tie(kind: str, variable: str, own: set[str], topic: str, ties: Ties) -> bool:
+    """Another live line of the topic tests the same type and variable."""
+    return any((f.get('filter_type'), str(f.get('id') or '').lower()) == (kind, variable.lower())
+               for iid, rec in ties.topics().get(topic.lower(), {}).items() if iid not in own
+               for f in rec.get('filters') or [] if isinstance(f, dict))
+
+
+def quest_tie(kind: str, variable: str, record: Record, ties: Ties) -> bool:
+    """For a journal: a line of the same speaker sets or tests it."""
+    speaker = str(record.get('speaker_id') or '').lower()
+    return (kind == 'Journal' and bool(speaker)
+            and variable.lower() in ties.speakers().get(speaker, set()))
+
+
+def name_tie(variable: str, iid: str, ties: Ties) -> bool:
+    """For an Npc's id: the line's English text holds the Npc's English name."""
+    npcs, texts = ties.masters_text()
+    name = npcs.get(variable.lower(), '')
+    return bool(name) and names(texts.get(iid, ''), name)
+
+
+def tie_problem(row: 'Row', record: Record, topic: str, ties: Ties) -> str:
+    """Why the filter `row` added to the corrected `record` (a line of
+    `topic`) is not tied to the line by the game's data, or "".
+
+    DEC-0472: a row may add a filter only when the data ties it to the line,
+    so the row fixes a slip instead of adding a design condition (DEC-0433).
+    Any one of these ties it: the line tests the same filter (a cap); its
+    own result script names the filter's variable; another line of the
+    topic tests the same type and variable; for a journal, a line of the
+    same speaker sets or tests it; for an Npc's id, the line's English text
+    holds the Npc's name. A Function filter has no variable, so only a cap
+    ties it.
+
+    Rejected: reporting the tie of a passing row (only a failure is
+    news); reading the English text from core, which holds it in Spanish."""
+    if cap_tie(row, record):
         return ''
-    return (f'the new filter tests {"/".join(k for k in added if k)}, which no other filter '
-            'of the corrected line tests')
+    kind, variable = str(row.now.get('filter_type') or ''), str(row.now.get('id') or '')
+    own = {row.id, align.twin_id(row.id)}
+    if variable and (script_tie(variable, record)
+                     or topic_tie(kind, variable, own, topic, ties)
+                     or quest_tie(kind, variable, record, ties)
+                     or name_tie(variable, row.id, ties)):
+        return ''
+    added = '/'.join(str(row.now.get(k)) for k in ('filter_type', 'function', 'id')
+                     if row.now.get(k))
+    return (f'the new filter {added}: no tie found to the line (cap, script, topic, quest or '
+            'name, DEC-0472)')
 
 
 # --- script delimiter fixes --------------------------------------------------------
@@ -499,10 +644,13 @@ def choose(row: Row, hits: list[Hit]) -> tuple[Hit | None, str]:
     return last[0], ''
 
 
-def plan(rows: list[Row], dirs: list[Path]) -> Plan:
+def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> Plan:
     """Apply the rows to copies of core's records; every row that cannot
-    apply is a problem, and the plan holds only the rows that can."""
+    apply is a problem, and the plan holds only the rows that can. `dumps`
+    are the English masters' dumps, read only for a tie (`Ties`); without
+    them (the build) no tie is checked."""
     out = Plan()
+    ties = Ties(dirs, dumps) if dumps is not None else None
     hits = find(dirs, {row.id for row in rows})
     by_record: dict[tuple[int, int, int], Override] = {}
     seen: dict[tuple[str, str, str], int] = {}
@@ -586,8 +734,11 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
         out.used.add(row.line)
     for override in out.overrides:
         for row in override.rows:
-            why = ladder_problem(row, override.record) if is_empty_slot(row) else ''
-            if why and row.line in out.used:  # once for a line and its twin
+            # Once for a line and its twin: a refused row leaves `used`.
+            if ties is None or not is_empty_slot(row) or row.line not in out.used:
+                continue
+            why = tie_problem(row, override.record, str(override.hit.topic.get('id') or ''), ties)
+            if why:
                 out.problems.append(Problem('empty', row.where(), why))
                 out.used.discard(row.line)
     return out
@@ -618,11 +769,13 @@ def header(sources: list[Path], count: int, order: list[str], out: Path) -> Reco
             'num_objects': count, 'masters': masters}
 
 
-def generate(layer: str | None) -> tuple[list[Record], Plan]:
-    """The plugin's records, header first, and the plan they come from."""
+def generate(layer: str | None,
+             dumps: list[Path] | None = None) -> tuple[list[Record], Plan]:
+    """The plugin's records, header first, and the plan they come from;
+    with the English `dumps`, the plan also checks ties (`plan`)."""
     layout = tree()
     rows = read(layout.path(layer, 'corrections'))
-    made = plan(rows, layout.plugin_dirs(layer))
+    made = plan(rows, layout.plugin_dirs(layer), dumps)
     body = made.records()
     head = header(made.sources(), len(body), layout.masters(layer), layout.out(layer))
     return [head] + body, made
