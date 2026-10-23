@@ -101,8 +101,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Spell canaries**. `just spell` skips `strict` (`spell.py#hunspell`),
-  so an empty reply passes.
 - **Variety speed**. Speed up `just variety`, the longest check of a
   cold `just check`; same report.
 - **Player-sex leftovers** (DEC-0388; editor). 23 groups of twins share

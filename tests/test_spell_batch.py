@@ -58,7 +58,7 @@ class SpellBatchTests(unittest.TestCase):
         self.write([book])
         with patch.object(sb.spell, 'hunspell', return_value={}) as dictionary:
             sb.inspect(self.allow, self.skip, [self.batch])
-        dictionary.assert_called_once_with(['ambito', 'hola', 'mundo'], strict=True)
+        dictionary.assert_called_once_with(['ambito', 'hola', 'mundo'])
 
     def test_every_record_list_excludes_its_records(self) -> None:
         skips = self.root / 'spell-skip.txt'
@@ -67,7 +67,7 @@ class SpellBatchTests(unittest.TestCase):
         self.write([self.item(), self.item(identifier='2'), self.item(identifier='3', text='hola')])
         with patch.object(sb.spell, 'hunspell', return_value={}) as dictionary:
             report = sb.inspect(self.allow, [*self.skip, skips], [self.batch])
-        dictionary.assert_called_once_with(['hola'], strict=True)
+        dictionary.assert_called_once_with(['hola'])
         self.assertEqual(len(report['skipped']), 2)
 
     def test_a_script_item_is_checked_by_its_shown_strings(self) -> None:
@@ -79,7 +79,7 @@ class SpellBatchTests(unittest.TestCase):
         self.write([self.item(text='hola'), script])
         with patch.object(sb.spell, 'hunspell', return_value={'segurra': ['segura']}) as dictionary:
             report = sb.inspect(self.allow, self.skip, [self.batch])
-        dictionary.assert_called_once_with(['No', 'estoy', 'hola', 'segurra'], strict=True)
+        dictionary.assert_called_once_with(['No', 'estoy', 'hola', 'segurra'])
         self.assertEqual(report['items'], 2)
         target, = report['unknown'][0]['targets']
         self.assertEqual(target['target']['field'], 'script_text')
@@ -121,7 +121,7 @@ class SpellBatchTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 path = self.root / filename
                 before = path.read_bytes()
-                def drift(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
+                def drift(words: list[str]) -> dict[str, list[str]]:
                     path.write_bytes(before + b'\n')
                     return {}
                 with patch.object(sb.spell, 'hunspell', side_effect=drift):
@@ -173,17 +173,6 @@ class SpellBatchTests(unittest.TestCase):
                                  for p in self.root.rglob('*') if p.is_file()}
         self.assertEqual(before, after)
 
-    def test_strict_dictionary_rejects_a_dictionary_that_did_not_load(self) -> None:
-        """`-l` prints only rejects, so silence must not read as "all correct"."""
-        for response in ('',                                   # answered nothing
-                         f'{sb.spell.CANARY_GOOD}\n',          # rejects a real word
-                         f'{sb.spell.CANARY_GOOD}\nhola\n',
-                         'errata\n'):                          # lost the canary
-            process = subprocess.CompletedProcess(['hunspell'], 0, stdout=response, stderr='')
-            with patch.object(sb.spell.subprocess, 'run', return_value=process):
-                with self.assertRaises(ValueError):
-                    sb.spell.hunspell(['errata'], strict=True)
-
     def test_dictionary_verdicts_and_accent_reconstruction(self) -> None:
         known = {'hola', 'corazón', 'años', 'pequeño'}
 
@@ -205,7 +194,7 @@ class SpellBatchTests(unittest.TestCase):
         ]
         for words, expected in cases:
             with patch.object(sb.spell.subprocess, 'run', side_effect=fake):
-                self.assertEqual(sb.spell.hunspell(words, strict=True), expected)
+                self.assertEqual(sb.spell.hunspell(words), expected)
                 self.assertEqual({w: sb.spell.kind(w, s) for w, s in expected.items()},
                                  {w: ('accent' if s else '') for w, s in expected.items()})
 
@@ -227,7 +216,7 @@ class SpellBatchTests(unittest.TestCase):
         with patch.object(sb.spell.subprocess, 'run', side_effect=whole):
             # "aren" alone is unknown here, and must not condemn "aren't".
             self.assertEqual(
-                sb.spell.ask(["aren't", 'aren', 'hello'], 'en_US', strict=True),
+                sb.spell.ask(["aren't", 'aren', 'hello'], 'en_US'),
                 {'aren'})
 
 

@@ -92,7 +92,7 @@ class RecordListTests(unittest.TestCase):
         report = self.root / "spell.tsv"
         rejected = {"compartisteis"}
 
-        def hunspell(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
+        def hunspell(words: list[str]) -> dict[str, list[str]]:
             return {w: [] for w in words if w in rejected}
 
         with mock.patch.object(spell, "hunspell", hunspell), \

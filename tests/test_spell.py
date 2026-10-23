@@ -1,6 +1,7 @@
 """Tokenizing of the text `tools/checks/spell.py` checks, and its lists."""
 import contextlib
 import io
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,6 +23,50 @@ class TokensTests(unittest.TestCase):
         words = [tok for lit in spell.script_literals(script)
                  for tok in spell.tokens(lit)]
         self.assertEqual(words, ['Encadenados', 'El', 'Templo', 'seguro', 'Aceptar'])
+
+
+class CanaryTests(unittest.TestCase):
+    """`-l` prints only rejects, so a silent or cut-short reply must not read
+    as "every word is spelled right": `just spell` would pass with 0 unknown."""
+
+    def test_a_wrong_reply_raises(self) -> None:
+        bad, end, good = spell.CANARY_BAD, spell.CANARY_END, spell.CANARY_GOOD['es_ES']
+        for response in ('',                              # answered nothing
+                         f'{bad}\n',                      # stopped before the end
+                         f'{end}\n',                      # lost the first canary
+                         f'{bad}\n{good}\n{end}\n'):      # rejects a real word
+            process = subprocess.CompletedProcess(['hunspell'], 0, stdout=response, stderr='')
+            with self.subTest(response=response), \
+                    patch.object(spell.subprocess, 'run', return_value=process), \
+                    self.assertRaisesRegex(ValueError, 'invalid hunspell response'):
+                spell.ask(['errata'])
+
+    def test_a_right_reply_passes(self) -> None:
+        reply = f'{spell.CANARY_BAD}\nerrata\n{spell.CANARY_END}\n'
+        process = subprocess.CompletedProcess(['hunspell'], 0, stdout=reply, stderr='')
+        with patch.object(spell.subprocess, 'run', return_value=process):
+            self.assertEqual(spell.ask(['errata', 'hola']), {'errata'})
+
+    def test_main_fails_loudly(self) -> None:
+        """A missing binary or a wrong reply exits nonzero, with no report."""
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        tree = build(root, Declared('core', masters=['Base'], plugins=[('base-es', 'Base')]))
+        write(tree.plugin_dirs('core')[0] / '01_Npc.json',
+              '[{"type": "Npc", "id": "visto", "name": "Errata"}]')
+        write(tree.place('core', 'spell-allow'), 'palabra\n')
+        report = root / 'spell.tsv'
+        silent = subprocess.CompletedProcess(['hunspell'], 0, stdout='', stderr='')
+        for effect in (FileNotFoundError('hunspell'), [silent]):
+            errors = io.StringIO()
+            with self.subTest(effect=effect), layout.override(tree), \
+                    patch.object(spell.subprocess, 'run', side_effect=effect), \
+                    contextlib.redirect_stderr(errors), self.assertRaises(SystemExit) as exited:
+                spell.main(['spell', str(report)])
+            self.assertEqual(exited.exception.code, 2)
+            self.assertIn('spell: hunspell failed', errors.getvalue())
+            self.assertFalse(report.exists())
 
 
 
@@ -59,7 +104,7 @@ class ListsTests(unittest.TestCase):
         report = root / 'spell.tsv'
         asked: list[list[str]] = []
 
-        def dictionary(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
+        def dictionary(words: list[str]) -> dict[str, list[str]]:
             asked.append(words)
             return {}
 
@@ -84,7 +129,7 @@ class ListsTests(unittest.TestCase):
         write(tree.place('core', 'spell-skip'), 'L10n:Ctx:Quoted # an English name\n')
         asked: list[list[str]] = []
 
-        def dictionary(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
+        def dictionary(words: list[str]) -> dict[str, list[str]]:
             asked.append(words)
             return {}
 

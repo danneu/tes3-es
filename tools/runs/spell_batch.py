@@ -105,7 +105,7 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
                 entry: JsonObject = locations.setdefault(word, {}).setdefault(
                     key, dict(target=ref, occurrences=0))
                 entry['occurrences'] += 1
-    bad: dict[str, list[str]] = spell.hunspell(sorted(counts), strict=True)
+    bad: dict[str, list[str]] = spell.hunspell(sorted(counts))
     rows: list[JsonObject] = [dict(word=word, occurrences=counts[word],
                                  kind=spell.kind(word, suggestions), suggestions=suggestions,
                                  targets=list(locations[word].values()))

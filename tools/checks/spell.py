@@ -163,12 +163,15 @@ def record_lists(layout: Tree, layer: str) -> list[Path]:
             if layout.has(layer, part)]
 
 
-# A word the dictionary must reject and one it must accept, sent with every
-# batch. `-l` prints only the words it rejects, so a run that dies after
-# printing nothing is indistinguishable from "everything is spelled fine" --
-# which would report 0 unknown words and pass the gate. The pair turns that
-# silence into an error. Neither is a word `tokens` can yield from the plugins.
+# Words the dictionary must reject and one it must accept, sent with every
+# batch: one rejected word first, the accepted one next, another rejected word
+# last. `-l` prints only the words it rejects, so a reply that is empty, cut
+# short or from a dictionary that did not load would otherwise read as
+# "everything is spelled fine" and pass the gate with 0 unknown words. The
+# last word coming back proves hunspell read the whole input. None is a word
+# `tokens` can yield from the plugins.
 CANARY_BAD = "zzqxwvj"
+CANARY_END = "qxzzvwj"
 CANARY_GOOD = {"es_ES": "hola", "en_US": "hello"}
 # Whether a dictionary counts an apostrophe as a word character is declared
 # per dictionary (en_US does, es_ES does not), and it decides how `-l` reads
@@ -190,28 +193,27 @@ ACCENTS = {"a": "a\u00e1", "e": "e\u00e9", "i": "i\u00ed", "o": "o\u00f3",
 MAX_ACCENTABLE = 8
 
 
-def ask(words: list[str], dictionary: str = "es_ES", *,
-        strict: bool = False) -> set[str]:
+def ask(words: list[str], dictionary: str = "es_ES") -> set[str]:
     """Return the subset of `words` that `dictionary` rejects, via `hunspell -l`.
 
     Never `-a`: it builds correction suggestions for every rejected word, an
     n-gram search over the dictionary whose cost grows with the number of
     unknown words. So `hunspell` asks for a word's accented forms directly
     (`accent_variants`) instead of reading them from suggestions. Every call
-    sends the canaries; with `strict`, the pair must come back right, or the
-    call raises.
+    sends the canaries and raises ValueError unless they come back right.
     """
     if not words:
         return set()
     good = CANARY_GOOD[dictionary]
-    probe = [CANARY_BAD, good, CANARY_APOSTROPHE, *words]
+    probe = [CANARY_BAD, good, CANARY_APOSTROPHE, *words, CANARY_END]
     p = subprocess.run(["hunspell", "-d", dictionary, "-l", "-i", "UTF-8"],
                        input="\n".join(probe) + "\n",
                        capture_output=True, text=True, check=True)
     out = {line.strip() for line in p.stdout.splitlines() if line.strip()}
-    if strict and (CANARY_BAD not in out or good in out):
-        raise ValueError("invalid hunspell response: the canary words came back "
-                         f"wrong (rejected: {sorted(out & {CANARY_BAD, good})})")
+    if CANARY_BAD not in out or CANARY_END not in out or good in out:
+        raise ValueError("invalid hunspell response: the canary words came back wrong "
+                         f"(rejected: {sorted(out & {CANARY_BAD, good, CANARY_END})}; "
+                         f"stderr: {p.stderr.strip()!r})")
     if CANARY_APOSTROPHE in out:  # judged whole, so the reply names the word
         return {w for w in words if w in out}
     return {w for w in words                      # judged in pieces
@@ -232,7 +234,7 @@ def accent_variants(word: str) -> list[str]:
     return [v for v in map("".join, itertools.product(*slots)) if v != word.lower()]
 
 
-def hunspell(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
+def hunspell(words: list[str]) -> dict[str, list[str]]:
     """Return {word: accented forms} for the words hunspell rejects.
 
     The value is empty unless the word is a known word with its accents
@@ -240,9 +242,9 @@ def hunspell(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
     accented form it accepts is cheaper and more exact than inferring one
     from a suggestion list.
     """
-    bad = ask(words, strict=strict)
+    bad = ask(words)
     variants: dict[str, list[str]] = {w: accent_variants(w) for w in sorted(bad)}
-    rejected = ask(sorted({v for vs in variants.values() for v in vs}), strict=strict)
+    rejected = ask(sorted({v for vs in variants.values() for v in vs}))
     return {w: [v for v in variants[w] if v not in rejected] for w in sorted(bad)}
 
 
@@ -308,7 +310,11 @@ def main(argv: list[str]) -> None:
                     examples[tok].append(loc)
 
     words = sorted(counts)
-    bad = hunspell(words)
+    try:
+        bad = hunspell(words)
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        print(f"spell: hunspell failed, so nothing was checked: {error}", file=sys.stderr)
+        sys.exit(2)
     rows = []
     for w, sugg in bad.items():
         rows.append((counts[w], w, kind(w, sugg), sugg))
