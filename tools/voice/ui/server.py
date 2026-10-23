@@ -19,7 +19,7 @@ import urllib.parse
 import uuid
 
 from tools.layout import tree
-from tools.voice import clips
+from tools.voice import clips, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -127,6 +127,7 @@ class State:
         self.cache_path = work / "voice-catalog.json"
         self.store = store.Store(work, layout.place(self.layer, "voices"),
                                  layout.place(self.layer, "voice-provenance"))
+        self.tones_path = layout.place(self.layer, "voice-tones")
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
         self.audio_cache = audio.AudioCache(work / "voice-audio-cache.json")
         self.jobs: dict[str, Job] = {}
@@ -195,6 +196,7 @@ class State:
         spanish: set[str] | None = None,
         with_duration: bool = True,
         voices: dict[str, dict[str, Any]] | None = None,
+        overrides: dict[str, tones.Override] | None = None,
     ) -> dict[str, Any]:
         """Return the API shape of one file entry."""
         path = entry["path"]
@@ -202,6 +204,8 @@ class State:
         has_spanish = folded in (spanish if spanish is not None else self.spanish_paths())
         skip_reason = self.store.skip_reason(path)
         config = (voices if voices is not None else self.store.voices()).get(entry["group"]) or {}
+        tone = tones.resolve(path, config,
+                             overrides if overrides is not None else self.tone_overrides())
         made = self.store.provenance_for(path) or {}
         made_voice_id = made.get("voice_id") or None
         made_voice_name = made.get("voice_name") or None
@@ -235,10 +239,39 @@ class State:
             "voice_stale": voice_stale(has_spanish, entry["spanish"] or "", source_text),
             "generated_text": generated_text if isinstance(generated_text, str) else None,
             "voice_mismatch": voice_mismatch(
-                has_spanish, made_voice_id, config.get("voice_id") or None
+                has_spanish, made_voice_id, tone.voice.get("voice_id") or None
             ),
             "candidates": self.store.candidates(path),
+            "tone": tone.name,
+            "tone_source": tone.source,
+            "rule_tone": tones.prefix_tone(path),
+            "direction": tone.direction,
+            "line_direction": tone.line_direction,
+            "tone_direction": tone.tone_direction,
         }
+
+    # --- tones --------------------------------------------------------------
+
+    def tone_overrides(self) -> dict[str, tones.Override]:
+        """Return the layer's per-line tone and direction overrides."""
+        try:
+            return tones.read_overrides(self.tones_path)
+        except ValueError as error:
+            raise ApiError(str(error), status=500) from error
+
+    def line_tone(self, entry: dict[str, Any]) -> tones.Tone:
+        """Return the tone a catalog entry is generated with (plan/261023-0940/I4)."""
+        config = self.store.voice_for(entry["group"]) or {}
+        return tones.resolve(entry["path"], config, self.tone_overrides())
+
+    def set_tone(self, path: str, tone: str) -> dict[str, Any]:
+        """Override a line's tone; an empty tone goes back to the prefix rule."""
+        entry = self.entry(path)
+        try:
+            tones.set_override(self.tones_path, entry["path"], tone=tone)
+        except ValueError as error:
+            raise ApiError(str(error)) from error
+        return self.file_json(entry)
 
     # --- generation -------------------------------------------------------
 
@@ -247,25 +280,41 @@ class State:
     ) -> dict[str, Any]:
         """Synthesize one candidate for a voice file and normalize it.
 
-        `direction` holds audio tags sent ahead of the line; the metadata keeps
-        it apart from `text`, so staleness still compares the words alone.
+        The line's tone (tools/voice/tones.py) picks the voice, model and
+        settings. `direction` is the line's own direction (audio tags sent
+        ahead of it): None keeps the saved one, "" or the tone's own clears
+        it, and the tone's direction is sent when the line has none. A changed
+        one is saved as the line's override, so a retake and the next batch
+        agree (plan/261023-0940/D3). The metadata keeps the direction apart
+        from `text`, so staleness still compares the words alone.
         """
         entry = self.entry(path)
         real_path = entry["path"]
-        config = self.store.voice_for(entry["group"])
-        if config is None or not config.get("voice_id"):
+        if self.store.voice_for(entry["group"]) is None:
             raise ApiError(f"no voice configured for group {entry['group']}", status=400)
+        tone = self.line_tone(entry)
+        config = tone.voice
+        if not config.get("voice_id"):
+            raise ApiError(f"no voice for tone {tone.name} of group {entry['group']}",
+                           status=400)
         spoken = (text if text is not None else entry["spanish"]) or ""
         spoken = spoken.strip()
         if not spoken:
             raise ApiError(f"no Spanish text for {real_path}", status=400)
         settings: dict[str, Any] = {**store.DEFAULT_SETTINGS, **dict(config.get("settings") or {})}
         model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
-        direction = (direction or "").strip()
+        line_direction = tone.line_direction
+        if direction is not None:
+            line_direction = direction.strip()
+            if line_direction == tone.tone_direction:
+                line_direction = ""
+        direction = line_direction or tone.tone_direction
         try:
             sent = eleven.directed_text(direction, spoken, model_id)
         except ValueError as error:
             raise ApiError(str(error), status=400) from error
+        if line_direction != tone.line_direction:
+            tones.set_override(self.tones_path, real_path, direction=line_direction)
         seed = random.randint(0, 2**31 - 1)
         payload = self.client.text_to_speech(
             str(config["voice_id"]), sent, model_id, settings, seed
@@ -277,6 +326,7 @@ class State:
             "voice_name": config.get("voice_name", ""),
             "model_id": model_id,
             "settings": settings,
+            "tone": tone.name,
             "text": spoken,
             "source_text": entry["spanish"] or "",
             "seed": seed,
@@ -690,6 +740,8 @@ class Handler(BaseHTTPRequestHandler):
                     "has_key": state.client.has_key,
                     "subscription": subscription,
                     "catalog_built": state.catalog_built(),
+                    "tones": list(tones.TONES),
+                    "tone_directions": tones.DEFAULT_DIRECTIONS,
                 }
             )
             return
@@ -718,7 +770,15 @@ class Handler(BaseHTTPRequestHandler):
         if len(raw) == 4 and raw[:2] == ["api", "groups"] and raw[3] == "voice":
             key = urllib.parse.unquote(raw[2])
             self.known_group(key)
-            self.send_json(self.state.store.set_voice(key, self.body()))
+            try:
+                self.send_json(self.state.store.set_voice(key, self.body()))
+            except ValueError as error:
+                raise ApiError(str(error)) from error
+            return
+        if raw == ["api", "tone"]:
+            body = self.body()
+            self.send_json(self.state.set_tone(str(body.get("path") or ""),
+                                               str(body.get("tone") or "")))
             return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
@@ -953,7 +1013,9 @@ class Handler(BaseHTTPRequestHandler):
         )
         spanish = state.spanish_paths()
         voices = state.store.voices()
-        files = [state.file_json(entry, spanish=spanish, voices=voices) for entry in entries]
+        overrides = state.tone_overrides()
+        files = [state.file_json(entry, spanish=spanish, voices=voices, overrides=overrides)
+                 for entry in entries]
         state.audio_cache.save()
         return {
             "key": key,

@@ -227,7 +227,7 @@ through the clips they have not heard yet.
 Each commit passes `just check` and carries its TOOLING entry and
 DIGEST line (AGENTS.md "How work is organized").
 
-- [ ] C7. feat(voice): tones per bank, resolved by prefix rule and
+- [x] C7. feat(voice): tones per bank, resolved by prefix rule and
   per-line override, used by generate and the UI (D1–D3, I4, I6)
 - [ ] C8. feat(voice): review state in provenance, existing clips
   approved, its shape gate and three-way progress (D5, D13, I1)
@@ -241,6 +241,21 @@ DIGEST line (AGENTS.md "How work is organized").
   floor, resumes, and flags suspects (D8–D10, D12, D14, I2, I3)
 - [ ] C13. feat(voice): review mode in voice-ui serving the derived
   queue (D6, D11, D12)
+
+## Implementation notes
+
+- C7: a bank keeps its base voice at the top level and its `tones` map
+  holds only what a tone changes (direction, or its own voice, model or
+  settings); `tools/voice/tones.py#tone_config` lays a tone over the
+  base. The UI's voice editor and the Misc groups keep working unchanged.
+  A bank with no `tones` map speaks every tone with the base voice and no
+  direction, so the existing banks sound as before until the owner sets
+  directions; voice-clone (D7) writes `DEFAULT_DIRECTIONS`.
+- C7: the line's direction box holds its override; an empty box sends the
+  tone's direction, so one line cannot ask for no direction while its
+  tone has one.
+- C7: DIGEST.md sits 2 bytes under its size cap after C7; C8–C13 each
+  owe a line, so they must fold into existing lines or something must give.
 
 ## Follow Up
 

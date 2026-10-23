@@ -789,3 +789,11 @@ Rule: `just variety` counts a kept record's archaic-register hits as kept, vosot
 Why: a row hid every hit in its record, so "nadie me echará de menos" and "algún que otro" sat in kept books, against DEC-0506.
 
 Rejected: a per-word list of kept forms per row (129 forms over 56 records, churned by every rewrite, and a new column for every reader of the shared list format); a row per kept word, where the lexicon rule's register says it once.
+
+## TOOL-0470. A voiced line takes its tone's voice and direction (2026-10-23)
+
+Rule: each spoken line has a tone (`calm`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). A model that cannot read audio tags refuses any bracket, typed or in the line (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
+
+Why: one voice per bank made calm lines from an aggro clone sound aggressive, and on v4 the direction tag changes delivery far more than seed or stability. Tones let a batch fill every line in a fitting delivery (plan/261023-0940/E8, E9).
+
+Rejected: a cloned voice per bank and tone (more voices than the plan's slots); a model judging each line's tone (6,700 judgments that drift between like lines).

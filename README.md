@@ -157,8 +157,10 @@ candidates through ElevenLabs and promotes the chosen take. In it, a bank's
 voice can be cloned from the bank's own English lines, and a file with no
 spoken words (a grunt, a scream) can be marked "no speech": it gets no Spanish
 override, the game plays the English audio, and the mark counts as done.
-`layers/core/voice/voices.json` names each bank's voice and
-`layers/core/voice/provenance.json` records how each file was made.
+`layers/core/voice/voices.json` names each bank's voice and each tone's
+direction, `layers/core/voice/tones.tsv` overrides one line's tone or
+direction, and `layers/core/voice/provenance.json` records how each file was
+made.
 
 ## Contributing
 

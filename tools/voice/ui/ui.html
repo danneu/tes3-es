@@ -151,7 +151,8 @@ a { color: var(--accent); }
 .cpath .src { color: var(--fg2); display: block; margin-top: 2px; word-break: normal; overflow-wrap: anywhere; }
 .cen { color: var(--fg2); white-space: pre-wrap; }
 .ces textarea { width: 100%; min-height: 40px; resize: vertical; }
-.ces input.direction { width: 100%; margin-top: 4px; }
+.ces .tonerow { display: flex; gap: 4px; margin-top: 4px; }
+.ces input.direction { flex: 1; }
 .cact { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .cact .line { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .dur { color: var(--fg2); font-size: 11px; }
@@ -710,7 +711,8 @@ function currentVoiceForm() {
         ? DEFAULT_SETTINGS.use_speaker_boost : !!st.use_speaker_boost
     },
     note: v.note || "",
-    cloned_from: v.cloned_from || null
+    cloned_from: v.cloned_from || null,
+    tones: JSON.parse(JSON.stringify(v.tones || {}))
   };
 }
 
@@ -806,6 +808,31 @@ function renderHeader() {
   sb.appendChild(el("span", null, "speaker boost"));
   r2.appendChild(sb);
   panel.appendChild(r2);
+
+  /* each tone's direction (tools/voice/tones.py); a tone without one speaks plainly */
+  var rt = el("div", "frow");
+  var names = (state.status && state.status.tones) || [];
+  var defaults = (state.status && state.status.tone_directions) || {};
+  names.forEach(function (name) {
+    var tf = el("div", "fld");
+    tf.appendChild(el("label", null, name));
+    var ti = el("input");
+    ti.type = "text";
+    ti.style.width = "150px";
+    ti.placeholder = defaults[name] ? "e.g. " + defaults[name] : "no direction";
+    var own = form.tones[name] || {};
+    ti.value = own.direction || "";
+    if (own.voice_id) {
+      ti.title = "this tone speaks with its own voice: " + (own.voice_name || own.voice_id);
+    }
+    ti.addEventListener("input", function () {
+      if (!state.form.tones[name]) { state.form.tones[name] = {}; }
+      state.form.tones[name].direction = ti.value;
+    });
+    tf.appendChild(ti);
+    rt.appendChild(tf);
+  });
+  panel.appendChild(rt);
 
   var r3 = el("div", "frow");
   var note = el("input");
@@ -927,7 +954,8 @@ async function saveVoice(btn) {
         use_speaker_boost: !!f.settings.use_speaker_boost,
         speed: f.settings.speed
       },
-      note: f.note
+      note: f.note,
+      tones: f.tones
     };
     /* keep the clone record of a voice this tool created for the group */
     if (f.cloned_from) { body.cloned_from = f.cloned_from; }
@@ -1653,13 +1681,20 @@ function buildRow(f, index) {
       if (state.updateEst) { state.updateEst(); }
     });
     ces.appendChild(ta);
+    var trow = el("div", "tonerow");
+    trow.appendChild(toneSelect(f));
     var dir = el("input", "direction");
     dir.type = "text";
-    dir.placeholder = "direction, e.g. [sneering] or [furious, shouting]";
-    dir.title = "Audio tags sent ahead of the line (v3/v4 models); never part of the source line";
-    dir.value = state.directions[f.path] || "";
+    dir.placeholder = f.tone_direction
+      ? "tone direction " + f.tone_direction + "; type to override"
+      : "direction, e.g. [sneering] or [furious, shouting]";
+    dir.title = "This line's audio tags, sent ahead of it (v3/v4 models) instead of its " +
+      "tone's; saved on Generate. Empty uses the tone's. Never part of the source line";
+    dir.value = state.directions[f.path] !== undefined
+      ? state.directions[f.path] : (f.line_direction || "");
     dir.addEventListener("input", function () { state.directions[f.path] = dir.value; });
-    ces.appendChild(dir);
+    trow.appendChild(dir);
+    ces.appendChild(trow);
   } else {
     ces.appendChild(el("div", "notextlbl", "no text"));
   }
@@ -1810,12 +1845,18 @@ async function generateOne(f, btn) {
   var body = { path: f.path };
   var t = textFor(f);
   if (t !== (f.spanish || "")) { body.text = t; }
-  var d = (state.directions[f.path] || "").trim();
-  if (d) { body.direction = d; }
+  /* a touched direction box replaces the line's saved direction ("" clears it) */
+  var d = state.directions[f.path];
+  if (d !== undefined) { body.direction = d.trim(); }
   if (!t) { toast("no text to synthesize"); return; }
   if (btn) { btn.disabled = true; btn.textContent = "..."; }
   try {
     var cand = await api("POST", "/api/generate", body);
+    if (d !== undefined) {
+      f.line_direction = body.direction === f.tone_direction ? "" : body.direction;
+      f.direction = f.line_direction || f.tone_direction;
+      delete state.directions[f.path];
+    }
     if (!f.candidates) { f.candidates = []; }
     if (cand) { f.candidates.push(cand); }
     refreshRow(f.path);
@@ -1825,6 +1866,34 @@ async function generateOne(f, btn) {
     toast(errText(e));
     if (btn) { btn.disabled = false; btn.textContent = "Generate"; }
   }
+}
+
+function toneSelect(f) {
+  var sel = el("select", "tonesel");
+  sel.title = "The line's tone: its voice and direction come from the group's tone";
+  var auto = el("option", null, "auto: " + f.rule_tone);
+  auto.value = "";
+  sel.appendChild(auto);
+  var names = (state.status && state.status.tones) || [];
+  for (var i = 0; i < names.length; i++) {
+    var o = el("option", null, names[i]);
+    o.value = names[i];
+    sel.appendChild(o);
+  }
+  sel.value = f.tone_source === "override" ? f.tone : "";
+  sel.addEventListener("change", async function () {
+    sel.disabled = true;
+    try {
+      var entry = await api("PUT", "/api/tone", { path: f.path, tone: sel.value });
+      replaceFile(f.path, entry);
+      refreshRow(f.path);
+    } catch (e) {
+      toast(errText(e));
+      sel.value = f.tone_source === "override" ? f.tone : "";
+    }
+    sel.disabled = false;
+  });
+  return sel;
 }
 
 async function acceptCurrentText(f, btn) {

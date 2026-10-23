@@ -1,0 +1,173 @@
+"""A line's tone: prefix rule, per-line override, and the bank's tone voices
+(plan/261023-0940/D1-D3, I4, I6)."""
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
+from tools.voice import tones
+from tools.voice.ui import catalog, eleven, server, store
+
+BANK: dict[str, Any] = {
+    "voice_id": "base", "voice_name": "Base", "model_id": "eleven_v4",
+    "settings": dict(store.DEFAULT_SETTINGS),
+    "tones": {
+        "aggressive": {"direction": "[angry]"},
+        "fear": {"direction": "[scared]", "voice_id": "afraid", "voice_name": "Afraid",
+                 "settings": {"stability": 0.2}},
+    },
+}
+
+
+class PrefixRuleTests(unittest.TestCase):
+    def test_the_file_prefix_names_the_tone(self) -> None:
+        self.assertEqual(tones.prefix_tone("d/m/Atk_DM001.mp3"), "aggressive")
+        self.assertEqual(tones.prefix_tone("d/m/CrAtk_DM001.mp3"), "aggressive")
+        self.assertEqual(tones.prefix_tone("d/m/int_DM001.mp3"), "aggressive")
+        self.assertEqual(tones.prefix_tone("d/m/bFle_DM001.mp3"), "fear")
+        self.assertEqual(tones.prefix_tone("d/m/Hit_DM001.mp3"), "pain")
+        self.assertEqual(tones.prefix_tone("d/m/Hlo_DM001.mp3"), "calm")
+
+    def test_an_unmapped_or_missing_prefix_is_calm(self) -> None:
+        self.assertEqual(tones.prefix_tone("d/m/uni_DM001.mp3"), "calm")
+        self.assertEqual(tones.prefix_tone("Misc/moan.mp3"), "calm")
+
+    def test_a_twin_path_keeps_its_male_lines_tone(self) -> None:
+        self.assertEqual(tones.prefix_tone("a/f/Atk_AF001F.mp3"), "aggressive")
+
+
+class ResolveTests(unittest.TestCase):
+    def test_a_tone_lays_its_voice_and_settings_over_the_base(self) -> None:
+        fear = tones.resolve("d/m/Fle_DM001.mp3", BANK, {})
+        self.assertEqual((fear.name, fear.source), ("fear", "rule"))
+        self.assertEqual(fear.voice["voice_id"], "afraid")
+        self.assertEqual(fear.voice["model_id"], "eleven_v4")
+        self.assertEqual(fear.voice["settings"]["stability"], 0.2)
+        self.assertEqual(fear.voice["settings"]["similarity_boost"], 0.75)
+        self.assertEqual(fear.direction, "[scared]")
+
+    def test_a_tone_the_bank_leaves_out_speaks_plainly_with_the_base_voice(self) -> None:
+        pain = tones.resolve("d/m/Hit_DM001.mp3", BANK, {})
+        self.assertEqual(pain.voice["voice_id"], "base")
+        self.assertEqual(pain.direction, "")
+        bare = tones.resolve("d/m/Atk_DM001.mp3", {"voice_id": "base"}, {})
+        self.assertEqual((bare.name, bare.direction), ("aggressive", ""))
+
+    def test_an_override_beats_the_prefix_rule(self) -> None:
+        overrides = {"d/m/hlo_dm001.mp3": tones.Override("aggressive", "")}
+        line = tones.resolve("d/m/Hlo_DM001.mp3", BANK, overrides)
+        self.assertEqual((line.name, line.source, line.direction),
+                         ("aggressive", "override", "[angry]"))
+
+    def test_a_line_direction_beats_the_tones(self) -> None:
+        overrides = {"d/m/atk_dm001.mp3": tones.Override("", "[sneering]")}
+        line = tones.resolve("d/m/Atk_DM001.mp3", BANK, overrides)
+        self.assertEqual((line.name, line.source), ("aggressive", "rule"))
+        self.assertEqual((line.direction, line.line_direction, line.tone_direction),
+                         ("[sneering]", "[sneering]", "[angry]"))
+
+
+class OverrideTableTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.table = Path(self.enterContext(tempfile.TemporaryDirectory())) / "tones.tsv"
+
+    def test_a_missing_table_overrides_nothing(self) -> None:
+        self.assertEqual(tones.read_overrides(self.table), {})
+
+    def test_columns_are_set_apart_and_an_empty_row_is_dropped(self) -> None:
+        tones.set_override(self.table, "d/m/Hlo_DM002.mp3", tone="fear")
+        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", direction="[whispering]")
+        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", tone="pain")
+        self.assertEqual(tones.read_overrides(self.table), {
+            "d/m/hlo_dm001.mp3": tones.Override("pain", "[whispering]"),
+            "d/m/hlo_dm002.mp3": tones.Override("fear", ""),
+        })
+        self.assertEqual(self.table.read_text(encoding="utf-8").splitlines(), [
+            "path\ttone\tdirection",
+            "d/m/Hlo_DM001.mp3\tpain\t[whispering]",
+            "d/m/Hlo_DM002.mp3\tfear\t",
+        ])
+        tones.set_override(self.table, "d/m/Hlo_DM002.mp3", tone="")
+        self.assertNotIn("d/m/hlo_dm002.mp3", tones.read_overrides(self.table))
+
+    def test_an_unknown_tone_is_refused(self) -> None:
+        with self.assertRaises(ValueError):
+            tones.set_override(self.table, "d/m/Hlo_DM001.mp3", tone="sad")
+        self.table.write_text("path\ttone\tdirection\nd/m/Hlo_DM001.mp3\tsad\t\n",
+                              encoding="utf-8")
+        with self.assertRaises(ValueError):
+            tones.read_overrides(self.table)
+
+
+class StoreToneTests(unittest.TestCase):
+    def test_saving_the_base_voice_keeps_the_banks_tones(self) -> None:
+        voices = store.Store(Path(self.enterContext(tempfile.TemporaryDirectory())))
+        voices.set_voice("d/m", BANK)
+        saved = voices.set_voice("d/m", {"voice_id": "new", "voice_name": "New"})
+        self.assertEqual(saved["tones"], BANK["tones"])
+        cleared = voices.set_voice("d/m", {"voice_id": "new",
+                                           "tones": {"aggressive": {"direction": " "}}})
+        self.assertNotIn("tones", cleared)
+        with self.assertRaises(ValueError):
+            voices.set_voice("d/m", {"voice_id": "new", "tones": {"sad": {}}})
+
+
+class BracketTests(unittest.TestCase):
+    def test_a_model_that_speaks_tags_refuses_brackets_in_the_line(self) -> None:
+        with self.assertRaises(ValueError):
+            eleven.directed_text("", "[Gran bostezo.] Qué sueño.", "eleven_multilingual_v2")
+        self.assertEqual(eleven.directed_text("", "[Gran bostezo.] Qué sueño.", "eleven_v4"),
+                         "[Gran bostezo.] Qué sueño.")
+
+
+class GenerateTests(unittest.TestCase):
+    """State.generate takes the line's tone; the API and the audio tools are stubbed."""
+
+    def setUp(self) -> None:
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        entry = {"path": "d/m/Atk_DM001.mp3", "key": "d/m/atk_dm001", "group": "d/m",
+                 "english": "Die!", "spanish": "¡Muere!", "sources": []}
+        state = object.__new__(server.State)
+        state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
+        state.store.set_voice("d/m", BANK)
+        state.tones_path = root / "tones.tsv"
+        state.vo_root = root / "vo"
+        state.audio_cache = mock.MagicMock()
+        state.audio_cache.loudness.return_value = -20.0
+        state.client = mock.MagicMock()
+        state.client.text_to_speech.return_value = b"mp3"
+        state._catalog = catalog.Catalog(files=[entry], groups=[])
+        state._by_path = {entry["path"]: entry}
+        state._by_folded = {entry["path"].casefold(): entry["path"]}
+        state._catalog_lock = mock.MagicMock()
+        self.state = state
+        self.enterContext(mock.patch.object(server.audio, "normalize"))
+        self.enterContext(mock.patch.object(server.audio, "probe_duration", return_value=1.0))
+
+    def sent(self) -> str:
+        return str(self.state.client.text_to_speech.call_args.args[1])
+
+    def test_the_line_is_generated_with_its_tone(self) -> None:
+        meta = self.state.generate("d/m/Atk_DM001.mp3")
+        self.assertEqual(self.sent(), "[angry] ¡Muere!")
+        self.assertEqual((meta["tone"], meta["direction"]), ("aggressive", "[angry]"))
+        self.assertEqual(tones.read_overrides(self.state.tones_path), {})
+
+    def test_a_typed_direction_is_saved_for_the_next_take(self) -> None:
+        self.state.generate("d/m/Atk_DM001.mp3", direction="[sneering]")
+        self.state.generate("d/m/Atk_DM001.mp3")
+        self.assertEqual(self.sent(), "[sneering] ¡Muere!")
+        self.state.generate("d/m/Atk_DM001.mp3", direction="")
+        self.assertEqual(self.sent(), "[angry] ¡Muere!")
+        self.assertEqual(tones.read_overrides(self.state.tones_path), {})
+
+    def test_an_overridden_tone_picks_its_voice(self) -> None:
+        tones.set_override(self.state.tones_path, "d/m/Atk_DM001.mp3", tone="fear")
+        self.state.generate("d/m/Atk_DM001.mp3")
+        self.assertEqual(self.state.client.text_to_speech.call_args.args[0], "afraid")
+        self.assertEqual(self.sent(), "[scared] ¡Muere!")
+
+
+if __name__ == "__main__":
+    unittest.main()

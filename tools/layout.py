@@ -69,6 +69,8 @@ PARTS: dict[str, Part] = {
     'voices': Part('voice/voices.json'),
     'voice-provenance': Part('voice/provenance.json'),
     'voice-progress': Part('voice/progress.svg'),
+    # Per-line tone and direction overrides (tools/voice/tones.py).
+    'voice-tones': Part('voice/tones.tsv'),
     'leeme': Part('dist/LEEME.txt'),
     'coverage-keep': Part('keep/coverage-keep.tsv'),
     'dupes-keep': Part('keep/dupes-keep.tsv'),
@@ -166,7 +168,7 @@ DOCS: dict[str, str] = {
 # audio holds (tools/mods/renames.py#Maps.spanish_clips), and its checks are
 # never reused (tools/checks/runner.py#mod_commands), so audio stays here.
 UNCHECKED: frozenset[str] = frozenset({
-    'assets', 'ini-built', 'audio', 'voices',
+    'assets', 'ini-built', 'audio', 'voices', 'voice-tones',
     'voice-progress', 'leeme', 'term-ledger', 'migration-report'})
 
 # The files of a directory part the checks read: the plugin and ini JSON and

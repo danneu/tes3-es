@@ -249,6 +249,7 @@ class ServerTest(unittest.TestCase):
     def state(self, fixture: Fixture, built: catalog.Catalog) -> server.State:
         state = object.__new__(server.State)
         state.store = fixture.store
+        state.tones_path = fixture.plugin.parent / "tones.tsv"
         state.spanish_root = fixture.audio
         state.audio_cache = fixture.cache
         state.plugin_dirs = [fixture.plugin]

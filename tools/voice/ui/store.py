@@ -14,6 +14,7 @@ import time
 from typing import Any
 import uuid
 
+from tools.voice import tones
 from tools.voice.ui import eleven
 
 
@@ -96,6 +97,29 @@ def read_json(path: Path, fallback: dict[str, Any]) -> dict[str, Any]:
     return loaded if isinstance(loaded, dict) else dict(fallback)
 
 
+def prepare_tones(given: object) -> dict[str, dict[str, Any]]:
+    """Return a bank's `tones` map as stored: known tones only, each keeping
+    a non-empty direction and the voice fields it replaces."""
+    if not isinstance(given, dict):
+        return {}
+    prepared: dict[str, dict[str, Any]] = {}
+    for name, own in given.items():
+        if name not in tones.TONES:
+            raise ValueError(f"unknown tone {name!r}; use one of {tones.TONES}")
+        if not isinstance(own, dict):
+            continue
+        kept: dict[str, Any] = {}
+        direction = str(own.get("direction") or "").strip()
+        if direction:
+            kept["direction"] = direction
+        for field in tones.VOICE_FIELDS:
+            if own.get(field):
+                kept[field] = own[field]
+        if kept:
+            prepared[name] = kept
+    return prepared
+
+
 class SkipConflict(Exception):
     """Raised when a file that already has Spanish audio is marked as no speech."""
 
@@ -128,7 +152,10 @@ class Store:
         return config if isinstance(config, dict) else None
 
     def set_voice(self, group_key: str, config: dict[str, Any]) -> dict[str, Any]:
-        """Store a group's voice config and return the normalized form written."""
+        """Store a group's voice config and return the normalized form written.
+
+        A config without `tones` keeps the group's saved ones, so saving or
+        re-cloning the base voice never drops them (tools/voice/tones.py)."""
         prepared: dict[str, Any] = {
             "voice_id": str(config.get("voice_id") or ""),
             "voice_name": str(config.get("voice_name") or ""),
@@ -146,6 +173,13 @@ class Store:
             groups = data.get("groups")
             if not isinstance(groups, dict):
                 groups = {}
+            previous = groups.get(group_key)
+            given = config.get("tones")
+            if given is None and isinstance(previous, dict):
+                given = previous.get("tones")
+            prepared_tones = prepare_tones(given)
+            if prepared_tones:
+                prepared["tones"] = prepared_tones
             groups[group_key] = prepared
             write_json(self.voices_path, {"groups": groups})
         return prepared
