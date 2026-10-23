@@ -149,7 +149,7 @@ class ChecksTests(unittest.TestCase):
         # The group count is the ratchet's to hold; a stale keep row fails.
         self.outputs['twins'] = 'ok'
         loose = ('twin-drift speakerless: 3 spoken groups, 9 records; '
-                 '40 Voice groups, 99 records (not ratcheted) -> loose.tsv\n'
+                 '40 Voice groups, 99 records -> loose.tsv\n'
                  'twin-drift literals: 4 groups, 11 records -> literals.tsv')
         self.errors['twins'] = ('twin-drift: 7 groups, 20 records, 0 stale (2 kept) -> out.tsv\n'
                                 + loose)
@@ -169,6 +169,25 @@ class ChecksTests(unittest.TestCase):
         self.out = self.root / 'no-summary'
         self.errors['twins'] = ''
         self.assertFalse(self.run_checks()[1]['passed'])
+
+    def test_a_drifting_voice_group_fails_the_core_ratchet(self) -> None:
+        # DEC-0455: the twins rule holds in Voice topics, so the Voice count
+        # is held at 0 like the other twins counts, and one group fails.
+        out = ('twin-drift: 0 groups, 0 records, 0 stale (0 kept) -> out.tsv\n'
+               'twin-drift speakerless: 0 spoken groups, 0 records; '
+               '1 Voice groups, 2 records -> loose.tsv\n'
+               'twin-drift literals: 0 groups, 0 records -> literals.tsv')
+        counts, passed = checks.metrics('twins', '', out)
+        self.assertTrue(passed)
+        self.assertEqual(counts['voice'], 1)
+        path = layout.tree().place('core', 'ratchet')
+        rows = {b.metric: b.value for b in checks.read_ratchet(path) if b.check == 'twins'}
+        self.assertEqual(rows, {'groups': 0, 'speakerless': 0, 'voice': 0, 'literals': 0})
+        receipt = {'checks': [{'name': 'twins', 'metrics': counts}]}
+        result = checks.ratchet(path, receipt, only={'twins'})
+        self.assertEqual(result['problems'], ['ratchet: twins.voice 1 > 0'])
+        counts['voice'] = 0
+        self.assertTrue(checks.ratchet(path, receipt, only={'twins'})['passed'])
 
     def test_cell_parity_problems_and_stale_rows_block(self) -> None:
         self.assertEqual(checks.metrics('cell-parity', 'cell-parity: 0 problems, 0 stale (3 kept)', ''),

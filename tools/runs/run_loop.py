@@ -46,9 +46,10 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
 With `--apply` it also applies each verified file, writes the verdicts into
 player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
 applied; a twin verdict makes its line a candidate of the next player-sex
-run), accepts the run's draft player-sex pairs (`edited_ids`, `player_sex
-sync --drafts`), so the `player-sex` gate does not report the twins the
-writers changed, and runs the check set. When the run has pairs to undo
+run), accepts the run's draft player-sex pairs and the accepted pairs
+whose two halves it edited (`edited_ids`, `player_sex sync --drafts`), so
+the `player-sex` gate does not report the twins the writers changed, and
+runs the check set. When the run has pairs to undo
 ("unsplit:" notes), it stops before the check set and prints the steps
 left: the undo follows the editor's ruling on each note.
 It writes no state; running it twice gives the same report, so the
@@ -345,7 +346,8 @@ def edited_ids(root: Path, chunks: Sequence[Chunk], unsplit: Sequence[str]) -> l
     """The DialogueInfo lines the run's verified files edit, as `sync` ids
     (`<id>@<topic>` when the item's meta names its topic), less the pairs
     `unsplit` names: a pair to undo is not accepted first. `player_sex
-    sync --drafts` accepts the draft pairs among them and skips the rest."""
+    sync --drafts` accepts the draft pairs among them, and the accepted
+    pairs both of whose halves moved and are listed, and skips the rest."""
     # An unsplit entry is a twin id, `<id>@<topic>` only for a reused id;
     # one with no topic undoes its id's pair in any topic.
     undone = [(iid.lower(), topic.lower()) for iid, _at, topic in
@@ -667,7 +669,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         proc = runner(command)
         print((proc.out + proc.err).rstrip())
         if proc.code != 0:
-            print('run-loop: the batches are applied but a draft pair was refused; fix it, '
+            print('run-loop: the batches are applied but a player-sex pair was refused; fix it, '
                   f'then rerun: {" ".join(command)}', file=sys.stderr)
             return 1
     if unsplit:

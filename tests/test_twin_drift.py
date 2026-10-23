@@ -451,7 +451,45 @@ class KeepTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err.getvalue())
         self.assertIn("twin-drift speakerless: 0 spoken groups, 0 records; "
-                      "0 Voice groups, 0 records (not ratcheted)", err.getvalue())
+                      "0 Voice groups, 0 records ->", err.getvalue())
+
+    def voice_main(self, keep_rows: str) -> str:
+        """main over a Voice topic "Hello" that says one line two ways and
+        one sound two ways; the summary it prints."""
+        with tempfile.TemporaryDirectory() as tmp:
+            aligned = os.path.join(tmp, "aligned.tsv")
+            with open(aligned, "w", encoding="utf-8") as f:
+                f.write(HEADER
+                        + row("1", "Go ahead.", "Continúa.", "Hello")
+                        + row("2", "Go ahead.", "Adelante.", "Hello")
+                        + row("3", "Hmph!", "¡Hmpf!", "Hello")
+                        + row("4", "Hmph!", "¡Bah!", "Hello"))
+            keep = os.path.join(tmp, "keep.tsv")
+            with open(keep, "w", encoding="utf-8") as f:
+                f.write(KEEP_HEADER + keep_rows)
+            err = io.StringIO()
+            with patch.object(twin_drift, "speakers", lambda _src: {}), \
+                    patch.object(twin_drift, "voice_topics", lambda _src: {"hello"}), \
+                    patch.object(twin_drift, "literal_pairs", lambda *_a: []), \
+                    contextlib.redirect_stderr(err):
+                twin_drift.main(["twin_drift.py", aligned, tmp,
+                                 "--out", os.path.join(tmp, "out.tsv"),
+                                 "--out-speakerless", os.path.join(tmp, "loose.tsv"),
+                                 "--out-literals", os.path.join(tmp, "literals.tsv"),
+                                 "--keep", keep,
+                                 "--sex-words", os.path.join(tmp, "none.tsv")])
+        return err.getvalue()
+
+    def test_a_drifting_voice_group_counts_and_a_sound_does_not(self) -> None:
+        # DEC-0455: a Voice line takes one wording, so its group is counted
+        # for the ratchet; the sound is a bark (`is_bark`), excused.
+        self.assertIn("0 spoken groups, 0 records; 1 Voice groups, 2 records ->",
+                      self.voice_main(""))
+
+    def test_a_topic_row_excuses_a_voice_group(self) -> None:
+        err = self.voice_main("topic\tHello\tGo ahead.\t2\tmust differ\n")
+        self.assertIn("0 stale (1 kept)", err)
+        self.assertIn("0 spoken groups, 0 records; 0 Voice groups, 0 records ->", err)
 
     def test_a_row_that_excuses_nothing_is_stale(self) -> None:
         code, err = self.run_main(

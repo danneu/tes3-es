@@ -31,11 +31,12 @@ asks the same topic of two of them compares the answers. The topic is the
 Spanish id, the name the player sees and the name the report and the keep
 file use, not the English one. Those groups are
 split by where they are said. A group with a line in a spoken topic
-(Topic, Greeting, Persuasion) is a `speakerless` group, ratcheted like the
-speaker groups. A group said only in Voice topics (Hello, Idle, Attack,
-Flee, Thief...) is printed with its count and not ratcheted: barks are
-varied across sibling records on purpose, a Voice pass reviews them, and
-a ratchet row would make every Voice edit that moves the count rewrite it.
+(Topic, Greeting, Persuasion) is a `speakerless` group. A group said only
+in Voice topics (Hello, Idle, Attack, Flee, Thief...) is a `voice` group,
+and only its short written sounds are excused (`is_bark`). Both counts are
+ratcheted at 0 like the speaker groups: the twins rule holds in Voice
+topics too (DEC-0455), since the English of a Voice line never varies and
+two wordings of it are an accident of separate passes, not flavor.
 
 A third count covers the player-visible literals of scripts (MessageBox
 and its buttons, Choice buttons, Say subtitles; tools/tree/literals.py),
@@ -113,7 +114,7 @@ Output (TSV, --out): speaker, en, variants (" || "-joined), ids;
 Summary on stderr, so the check runner can ratchet it:
     twin-drift: N groups, M records, S stale (K kept) -> <out>
     twin-drift speakerless: N spoken groups, M records; V Voice groups,
-        W records (not ratcheted) -> <out>
+        W records -> <out>
     twin-drift literals: N groups, M records -> <out>
 
 K counts the groups a keep row excused; S counts the stale rows of both
@@ -723,7 +724,7 @@ def main(argv: list[str]) -> int:
     print(f"twin-drift literals: {len(literals)} groups, {records(literals)} records "
           f"-> {args.out_literals}", file=sys.stderr)
     print(f"twin-drift speakerless: {len(said)} spoken groups, {records(said)} records; "
-          f"{len(voiced)} Voice groups, {records(voiced)} records (not ratcheted) "
+          f"{len(voiced)} Voice groups, {records(voiced)} records "
           f"-> {args.out_speakerless}", file=sys.stderr)
     return 1 if stale else 0
 

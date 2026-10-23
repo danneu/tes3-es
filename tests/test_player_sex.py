@@ -217,6 +217,23 @@ class PairGateTests(PairFixture):
         self.assertEqual(player_sex.sync(self.table, self.index(), set(), drafts=True), [])
         self.assertEqual(self.kinds(), [])
 
+    def test_sync_drafts_accepts_a_pair_the_run_edited_whole(self) -> None:
+        """Regression (RUN-A415): a run that edits both halves of an accepted
+        pair names both ids, and `run finish --apply` must accept the pair;
+        `--drafts` skipped it, leaving 103 pairs "both halves changed"."""
+        player_sex.sync(self.table, self.index(), set())
+        self.edit("10", text="Bienvenido, forastero. Pasa.")
+        self.edit("10F", text="Bienvenida, @forastera#. Pasa.")
+        self.assertEqual(player_sex.sync(self.table, self.index(), {"10", "10F@Greeting 1"},
+                                         drafts=True), [])
+        self.assertEqual(self.kinds(), [])
+        # Both named but only the male line moved: the twin did not follow,
+        # so the gate still reports it.
+        self.edit("10", text="Bienvenido, forastero. Entra.")
+        self.assertEqual(player_sex.sync(self.table, self.index(), {"10", "10F"},
+                                         drafts=True), [])
+        self.assertEqual(self.kinds(), ["changed"])
+
     def test_a_dry_run_sync_writes_nothing(self) -> None:
         # Regression (ps-p3 prep): `sync --dry-run` wrote the table anyway.
         player_sex.write_table(self.table)

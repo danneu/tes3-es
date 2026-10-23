@@ -462,3 +462,34 @@ with literals, and 37 drifting buttons with them.
 Rejected: pairing by position in the topic, which regenerated ids do not
 keep; one group for a twin and its male line, which reports every button
 a female player says in the feminine.
+
+## TOOL-0456. Voice twin drift is ratcheted at 0 (2026-10-23, extends DEC-0455)
+
+Rule: `tools/checks/twin_drift.py` counts a speakerless group said only in
+Voice topics as it counts one of a spoken topic, and the layer's ratchet
+holds that `voice` count at 0, so any drifting Voice group fails `just
+check`. Written sounds stay excused (`#is_bark`), and a `twins-keep.tsv`
+row of kind topic excuses a group that must differ.
+
+Why: DEC-0455 holds the twins rule in Voice topics, and RUN-A415 left 0
+Voice groups. A count no check holds drifts again with the next pass.
+
+Rejected: folding the Voice groups into the `speakerless` count, which
+would hide where a new group sits; a gate in the check runner, which a
+ratchet at 0 already gives.
+
+## TOOL-0457. `run finish` accepts the pairs a run edited whole (2026-10-23, extends TOOL-0429)
+
+Rule: `player_sex sync --drafts`, which `just run finish --apply` runs over
+the lines a run edited, accepts the draft pairs and also each accepted pair
+whose two halves both moved and are both listed
+(`tools/checks/player_sex.py#sync`). A pair the run moved on one side
+stays `changed` for the gate.
+
+Why: `--drafts` took only drafts, so in RUN-A415 the 103 pairs whose halves
+the run unified together still failed "both halves changed" until a hand
+sync. The verifier checked both halves side by side; that is the agreement
+the gate asks for.
+
+Rejected: syncing every edited pair, which would hide a twin that did not
+follow its male line; leaving the hand sync as a step of the run.

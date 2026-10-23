@@ -561,11 +561,10 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('twin-drift summary line not found')
         stale = int(found.group(2))
         # Lines with no speaker id, per topic and English
-        # (tools/checks/twin_drift.py#speakerless_groups): the
-        # spoken-topic count is ratcheted, the Voice-topic count is recorded
-        # for the Voice pass and has no ratchet row.
+        # (tools/checks/twin_drift.py#speakerless_groups): the spoken-topic
+        # and the Voice-topic counts are both held by the ratchet (DEC-0455).
         loose = re.search(r'^twin-drift speakerless: (\d+) spoken groups, \d+ records; '
-                          r'(\d+) Voice groups, \d+ records \(not ratcheted\) -> .+$',
+                          r'(\d+) Voice groups, \d+ records -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if loose is None:
             raise ValueError('twin-drift speakerless summary line not found')

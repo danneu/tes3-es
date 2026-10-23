@@ -103,9 +103,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Voice drift ratchet** (DEC-0455; orchestrator). The Voice-drift run
-  left 0 Voice groups drifting; `tools/checks/twin_drift.py` still reports
-  them unratcheted. Make it hold them at 0 like speakerless groups.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90

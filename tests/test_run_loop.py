@@ -446,7 +446,7 @@ class RunLoopTests(unittest.TestCase):
         self.runner.sync = rl.Proc(1, 'player-sex: identical 7\n', '')
         code, _, err = self.finish('--apply')
         self.assertEqual(code, 1)
-        self.assertIn('a draft pair was refused; fix it, then rerun: python3 -m '
+        self.assertIn('a player-sex pair was refused; fix it, then rerun: python3 -m '
                       'tools.checks.player_sex sync --drafts', err)
         self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
 

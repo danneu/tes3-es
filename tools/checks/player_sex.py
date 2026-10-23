@@ -80,10 +80,11 @@ twin's free wording.
 `sync` accepts the pairs as they stand: it rewrites the hashes of every row
 (or of the rows the ids given name) whose pair has no problem but `changed`,
 marks it accepted, and refuses the others and any id given that names no
-row. `--drafts` takes only the draft rows among them and skips an id that
-names none: `just run finish --apply` syncs a run's drafts so before its
-check set (tools/runs/run_loop.py). `--dry-run` reports the same and
-writes nothing.
+row. `--drafts` takes only the draft rows among them, and the accepted
+rows whose two halves both moved and are both named, and skips an id that
+names none: `just run finish --apply` syncs a run's drafts and the pairs
+it edited whole so before its check set (tools/runs/run_loop.py).
+`--dry-run` reports the same and writes nothing.
 
 The chain is the prev_id links, not the order of the file, and a prev_id may
 name a line of another plugin; `split` and `unsplit` change only the links
@@ -577,19 +578,24 @@ def resolve(row: PairRow, index: Index) -> tuple[Located | None, str]:
     return found[0], ""
 
 
-def changed(row: PairRow, male: Located) -> str:
-    """Which half moved since the row was accepted, or ""."""
+def moved(row: PairRow, male: Located) -> list[str]:
+    """The halves ("male", "female") that moved since the row was accepted."""
     twin = male.after()
     assert twin is not None
-    moved = [name for name, recorded, current in
-             (("male", row.male, male_hash(male.rec, male.topic)),
-              ("female", row.female, female_hash(twin)))
-             if recorded != current]
-    if moved == ["male"]:
+    return [name for name, recorded, current in
+            (("male", row.male, male_hash(male.rec, male.topic)),
+             ("female", row.female, female_hash(twin)))
+            if recorded != current]
+
+
+def changed(row: PairRow, male: Located) -> str:
+    """Which half moved since the row was accepted, or ""."""
+    moved_halves = moved(row, male)
+    if moved_halves == ["male"]:
         return "the male line changed alone; make the twin follow, then sync"
-    if moved == ["female"]:
+    if moved_halves == ["female"]:
         return "the female twin changed alone; check it against the male line, then sync"
-    if moved:
+    if moved_halves:
         return "both halves changed; sync once they agree"
     return ""
 
@@ -800,26 +806,39 @@ def sync(table: Table, index: Index, specs: Iterable[str],
     """Accept the pairs as they stand (every row, or the rows `specs` name,
     see `select`), marking them accepted; the problems that refused a row.
 
-    With `drafts`, only the draft rows among them, and an id that names no
-    draft row is skipped, not refused: `just run finish --apply` gives the
+    With `drafts`, only the draft rows among them, plus the accepted rows
+    whose two halves both moved and are both named; an id that names no
+    such row is skipped, not refused. `just run finish --apply` gives the
     ids of every line a run edited, most of them unsplit or of accepted
-    pairs, whose edit the gate must still see as `changed`."""
+    pairs. An accepted pair the run moved on one side only must still fail
+    as `changed`, since its other half did not follow; a pair whose halves
+    the run edited together was verified together, so it is accepted
+    (RUN-A415 left 103 such pairs failing, TOOL-0457)."""
     refused: list[Problem] = []
     named = sorted(set(specs))
     chosen: set[int] = set()
+    halves: dict[int, set[str]] = defaultdict(set)
     for spec in named:
         rows = select(table, spec)
-        if drafts:
-            rows = [row for row in rows if row.state == DRAFT]
-        elif not rows:
+        if not drafts and not rows:
             refused.append(Problem("missing", spec, "no row names this id"))
+        want = spec.partition("@")[0].strip().lower()
+        for row in rows:
+            halves[id(row)].add("male" if want == row.male_id.lower() else "female")
         chosen.update(id(row) for row in rows)
     for row in table.rows:
-        if drafts and row.state != DRAFT:
+        both_named = halves.get(id(row)) == {"male", "female"}
+        if drafts and row.state != DRAFT and not both_named:
             continue
         if named and id(row) not in chosen:
             continue
         male, why = resolve(row, index)
+        if drafts and row.state != DRAFT:
+            # An accepted pair: only when both halves moved, else the gate
+            # keeps reporting the half that moved alone. One it cannot
+            # resolve is the gate's to report too.
+            if male is None or male.after() is None or len(moved(row, male)) != 2:
+                continue
         if male is None:
             refused.append(Problem("missing", f"{row.where()} {row.shown()}", why))
             continue
