@@ -71,6 +71,15 @@ class ServerFlagTests(unittest.TestCase):
         self.assertIsNone(self.state.store.skip_reason(self.entry["path"]))
         self.assertIsNone(self.state.store.skip_reason(self.words["path"]))
 
+    def test_a_line_names_the_voice_its_tone_speaks_with(self) -> None:
+        # Voice-ui checks a take against this voice, not the bank's base voice.
+        self.state.store.set_voice("h/f", {"voice_id": "BASE",
+                                           "tones": {"fear": {"voice_id": "FEAR"}}})
+        shown = self.state.file_json(self.entry, with_duration=False)
+        self.assertEqual(shown["tone_voice_id"], "FEAR")
+        shown = self.state.file_json(self.groan, with_duration=False)
+        self.assertEqual(shown["tone_voice_id"], "BASE")
+
     def test_a_voiced_line_is_no_candidate(self) -> None:
         clip = self.state.spanish_root / self.entry["path"]
         clip.parent.mkdir(parents=True)

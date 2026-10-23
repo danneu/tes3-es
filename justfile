@@ -140,7 +140,7 @@ voice-ui layer="":
 
 # Clone a voice bank's voice from its longest neutral lines, save its tones and
 # generate one test line per tone to audition in voice-ui.
-# `just voice-clone <bank> [--layer ID] [--dry-run]`
+# `just voice-clone <bank> [--layer ID] [--tone TONE] [--dry-run]`
 voice-clone bank *args: _need-mw-data
     python3 -m tools.voice.baseline clone "{{bank}}" {{args}}
 

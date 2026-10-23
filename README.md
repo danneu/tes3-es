@@ -161,7 +161,8 @@ override, the game plays the English audio, and the mark counts as done.
 Lines whose Spanish reads as their English are listed as grunt candidates
 to hear and mark.
 `just voice-clone <bank>` clones a bank's voice from its longest neutral lines
-and generates one test line per tone to audition in voice-ui.
+and generates one test line per tone to audition in voice-ui;
+`--tone aggressive` clones that tone its own voice from its own lines.
 `just voice-fill <bank>...` then gives each unvoiced line of the banks a
 clip nobody has heard yet, stopping before the month's credits run low.
 Voice-ui's "Review unheard clips" steps through those clips, suspects

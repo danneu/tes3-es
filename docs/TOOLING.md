@@ -853,3 +853,11 @@ Rule: voice-ui's "Training audio" button plays the selected voice's training aud
 Why: judging a clone means hearing what it was cloned from. The bank's newest built sample is not that: it changes with the next build, lives in a throwaway folder, and hand-made voices from older samples have none.
 
 Rejected: playing the local sample named by the voice's `cloned_from`, which voices cloned before that field, or whose sample was deleted, lack.
+
+## TOOL-0478. A tone may have its own cloned voice (2026-10-23)
+
+Rule: `just voice-clone <bank> --tone <tone>` clones one tone its own voice from the bank's lines of that tone, for a bank that has its base voice, saves it in the tone's entry of the bank's `tones` map, keeps the tone's direction, and makes one test take (`tools/voice/baseline.py#clone`). Voice-ui shows each tone voice with its own Preview and Training audio buttons, and checks a take against the voice its line's tone speaks with.
+
+Why: on d/m, a clone of the aggressive lines beat the neutral base voice tagged `[angry]` on 3 of 4 lines and tied on the fourth. ElevenLabs advises cloning one speaking style per voice.
+
+Rejected: a clone per tone for every bank (30 slots cannot hold them; fear has about 10 lines a bank, and pain lines keep their English); one clone from all of a bank's lines (a mixed style clones less predictably).

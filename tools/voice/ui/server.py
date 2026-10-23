@@ -247,6 +247,7 @@ class State:
             ),
             "candidates": self.store.candidates(path),
             "tone": tone.name,
+            "tone_voice_id": tone.voice.get("voice_id") or None,
             "tone_source": tone.source,
             "rule_tone": tones.prefix_tone(path),
             "direction": tone.direction,

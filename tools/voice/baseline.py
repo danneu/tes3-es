@@ -43,7 +43,7 @@ Both commands run the voice UI's own code in-process
 (`tools/voice/ui/server.py#State`), so `just voice-ui` need not be running.
 
 Usage:
-    python3 -m tools.voice.baseline clone <bank> [--layer ID] [--dry-run]
+    python3 -m tools.voice.baseline clone <bank> [--layer ID] [--tone TONE] [--dry-run]
     python3 -m tools.voice.baseline fill <bank>... [--layer ID] [--floor PCT]
         [--rate CREDITS] [--dry-run]
 """
@@ -156,16 +156,30 @@ def audition_line(entries: list[dict[str, Any]], tone: str) -> dict[str, Any] | 
     return lines[len(lines) // 2] if lines else None
 
 
-def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Audition]:
-    """Clone a bank's voice, save its tones and make one test take per tone."""
+def clone(state: server.State, bank: str, dry_run: bool = False,
+          tone: str = tones.DEFAULT_TONE) -> list[Audition]:
+    """Clone a bank's voice, save its tones and make one test take per tone.
+
+    With another tone than the default, clone that tone its own voice from
+    the bank's lines of that tone, for a bank that has its base voice: the
+    tone's lines then speak with it, still with the tone's direction, and
+    one test take of the tone is made."""
+    if tone not in tones.TONES:
+        raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
     entries = bank_entries(state, bank)
-    if (state.store.voice_for(bank) or {}).get("voice_id"):
+    base = state.store.voice_for(bank) or {}
+    own = tone != tones.DEFAULT_TONE
+    if not own and base.get("voice_id"):
         raise BaselineError(f"{bank} already has a voice; re-clone it by hand in voice-ui")
-    picked = pick_sample(state, entries)
+    if own and not base.get("voice_id"):
+        raise BaselineError(f"{bank} has no voice yet; clone its {tones.DEFAULT_TONE} voice first")
+    if own and ((base.get("tones") or {}).get(tone) or {}).get("voice_id"):
+        raise BaselineError(f"{bank}'s {tone} tone already has its own voice")
+    picked = pick_sample(state, entries, tone)
     seconds = sum(state.audio_cache.duration(entry["key"],
                                              state.vo_root / catalog.english_path(entry)) or 0.0
                   for entry in picked)
-    print(f"{bank}: sample of {len(picked)} neutral lines, {seconds:.1f} s")
+    print(f"{bank}: sample of {len(picked)} {tone} lines, {seconds:.1f} s")
     for entry in picked:
         print(f"  {catalog.english_path(entry)}  {entry['english']}")
     if dry_run:
@@ -176,7 +190,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Auditio
         raise BaselineError("the ElevenLabs account has no free voice slot; free one by "
                             "hand (the tools never delete a voice) and run this again")
     label = next(group["label"] for group in state.catalog().groups if group["key"] == bank)
-    name = f"{label} (auto, neutral)"
+    name = f"{label} (auto, {tone})"
     # A run killed between cloning and saving leaves a voice in the account
     # that no bank names; cloning again would hold a second slot.
     orphans = [voice["voice_id"] for voice in state.client.voices(refresh=True)
@@ -186,16 +200,34 @@ def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Auditio
                             f"likely from an interrupted clone; delete it by hand or "
                             f"assign it to {bank} in voice-ui, then run this again")
     sample = state.build_sample(bank, [entry["path"] for entry in picked])
-    made = state.create_voice(bank, sample["sample"], name)
-    voice = dict(made["group"])
-    voice["tones"] = {name: {"direction": direction}
-                      for name, direction in tones.DEFAULT_DIRECTIONS.items() if direction}
-    state.store.set_voice(bank, voice)
-    print(f"{bank}: voice {made['voice_id']} saved with tones "
-          + ", ".join(f"{name} {direction or '(none)'}"
-                      for name, direction in tones.DEFAULT_DIRECTIONS.items()))
+    if own:
+        mp3, _meta = state.store.sample_files(bank, sample["sample"])
+        made = state.client.add_voice(
+            name=name, sample_name=f"{bank.replace('/', '_')}-{sample['sample']}.mp3",
+            sample=mp3.read_bytes(), description="",
+            labels={"project": "tes3-es", "group": bank}, remove_background_noise=False)
+        voice = dict(base)
+        voice["tones"] = dict(voice.get("tones") or {})
+        own_tone = dict(voice["tones"].get(tone) or {})
+        own_tone.update(voice_id=made["voice_id"], voice_name=name)
+        if "direction" not in own_tone and tones.DEFAULT_DIRECTIONS[tone]:
+            own_tone["direction"] = tones.DEFAULT_DIRECTIONS[tone]
+        voice["tones"][tone] = own_tone
+        state.store.set_voice(bank, voice)
+        print(f"{bank}: {tone} voice {made['voice_id']} saved")
+        names: tuple[str, ...] = (tone,)
+    else:
+        made = state.create_voice(bank, sample["sample"], name)
+        voice = dict(made["group"])
+        voice["tones"] = {name: {"direction": direction}
+                          for name, direction in tones.DEFAULT_DIRECTIONS.items() if direction}
+        state.store.set_voice(bank, voice)
+        print(f"{bank}: voice {made['voice_id']} saved with tones "
+              + ", ".join(f"{name} {direction or '(none)'}"
+                          for name, direction in tones.DEFAULT_DIRECTIONS.items()))
+        names = tones.TONES
     takes: list[Audition] = []
-    for name in tones.TONES:
+    for name in names:
         entry = audition_line(entries, name)
         if entry is None:
             print(f"  {name}: no line with Spanish text to test")
@@ -446,6 +478,9 @@ def main(argv: list[str] | None = None) -> int:
     cloning = commands.add_parser("clone", help="clone a bank's voice and audition its tones")
     cloning.add_argument("bank", help="a voice bank key, e.g. d/m")
     cloning.add_argument("--layer", help="the layer (default: the root layer)")
+    cloning.add_argument("--tone", default=tones.DEFAULT_TONE, choices=tones.TONES,
+                         help="clone this tone its own voice, for a bank that has its "
+                              "base voice (default: the base voice)")
     cloning.add_argument("--dry-run", action="store_true",
                          help="print the sample it would clone, and stop")
     filling = commands.add_parser("fill", help="give every line of the banks one clip")
@@ -461,7 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer)
     try:
         if args.command == "clone":
-            clone(state, args.bank, args.dry_run)
+            clone(state, args.bank, args.dry_run, args.tone)
         else:
             report = fill(state, args.banks, args.floor, args.rate, args.dry_run)
             if report.failed or report.stopped:

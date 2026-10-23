@@ -88,6 +88,7 @@ a { color: var(--accent); }
 .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
 .fld { display: flex; align-items: center; gap: 5px; }
 .fld > label { color: var(--fg2); font-size: 11px; }
+.tonevoice { margin-right: 4px; }
 .slider { display: flex; align-items: center; gap: 4px; }
 .slider input[type=range] { width: 110px; }
 .slider .val { width: 30px; text-align: right; color: var(--fg2); font-size: 11px; }
@@ -763,6 +764,29 @@ function currentVoiceForm() {
   };
 }
 
+/* Preview and training-audio buttons for the voice voiceId() names when clicked. */
+function voiceButtons(voiceId, previewLabel, trainingLabel) {
+  var prev = el("button", null, previewLabel);
+  prev.addEventListener("click", async function () {
+    var v = findVoice(voiceId());
+    if (!v || !v.preview_url) {
+      /* a freshly cloned voice gets its preview a little after creation; refetch once */
+      try { await loadVoices(true); } catch (e) { toast(errText(e)); return; }
+      v = findVoice(voiceId());
+    }
+    if (!v || !v.preview_url) { toast("no preview for this voice"); return; }
+    play(v.preview_url, prev, previewLabel);
+  });
+  /* the audio the voice was cloned from, to judge the clone by */
+  var train = el("button", null, trainingLabel);
+  train.title = "Play the audio ElevenLabs cloned this voice from";
+  train.addEventListener("click", function () {
+    if (!voiceId()) { toast("pick a voice first"); return; }
+    play("/audio/training/" + enc(voiceId()), train, trainingLabel);
+  });
+  return [prev, train];
+}
+
 function num(v, dflt) {
   var n = Number(v);
   return (v === undefined || v === null || isNaN(n)) ? dflt : n;
@@ -810,27 +834,8 @@ function renderHeader() {
   var pick = buildPicker(form);
   r1.appendChild(pick);
 
-  var prev = el("button", null, "Preview voice");
-  prev.addEventListener("click", async function () {
-    var v = findVoice(state.form.voice_id);
-    if (!v || !v.preview_url) {
-      /* a freshly cloned voice gets its preview a little after creation; refetch once */
-      try { await loadVoices(true); } catch (e) { toast(errText(e)); return; }
-      v = findVoice(state.form.voice_id);
-    }
-    if (!v || !v.preview_url) { toast("no preview for this voice"); return; }
-    play(v.preview_url, prev, "Preview voice");
-  });
-  r1.appendChild(prev);
-
-  /* the audio the selected voice was cloned from, to judge the clone by */
-  var train = el("button", null, "Training audio");
-  train.title = "Play the audio ElevenLabs cloned this voice from";
-  train.addEventListener("click", function () {
-    if (!state.form.voice_id) { toast("pick a voice first"); return; }
-    play("/audio/training/" + enc(state.form.voice_id), train, "Training audio");
-  });
-  r1.appendChild(train);
+  voiceButtons(function () { return state.form.voice_id; }, "Preview voice", "Training audio")
+    .forEach(function (b) { r1.appendChild(b); });
 
   var msel = el("select");
   for (var m = 0; m < MODELS.length; m++) {
@@ -870,9 +875,20 @@ function renderHeader() {
   var rt = el("div", "frow");
   var names = (state.status && state.status.tones) || [];
   var defaults = (state.status && state.status.tone_directions) || {};
+  var rv = el("div", "frow tonevoices");
   names.forEach(function (name) {
     var tf = el("div", "fld");
     tf.appendChild(el("label", null, name));
+    var tv = form.tones[name] || {};
+    if (tv.voice_id) {
+      /* a tone with its own voice gets a row to judge that voice by */
+      var vf = el("div", "fld");
+      vf.appendChild(el("label", null, name + " voice"));
+      vf.appendChild(el("span", "tonevoice", tv.voice_name || tv.voice_id));
+      voiceButtons(function () { return tv.voice_id; }, "Preview", "Training audio")
+        .forEach(function (b) { vf.appendChild(b); });
+      rv.appendChild(vf);
+    }
     var ti = el("input");
     ti.type = "text";
     ti.style.width = "150px";
@@ -890,6 +906,7 @@ function renderHeader() {
     rt.appendChild(tf);
   });
   panel.appendChild(rt);
+  if (rv.childNodes.length) { panel.appendChild(rv); }
 
   var r3 = el("div", "frow");
   var note = el("input");
@@ -1823,7 +1840,7 @@ function buildRow(f, index) {
   if (f.has_spanish) {
     var made = el("div", "prov" + (f.voice_mismatch ? " warn" : ""),
       "made with " + (f.voice_name || "an unrecorded voice") +
-      (f.voice_mismatch ? " -- not this group's voice" : ""));
+      (f.voice_mismatch ? " -- not the voice its tone uses" : ""));
     act.appendChild(made);
   }
 
@@ -1883,8 +1900,8 @@ function esDuration(f) {
 function buildChip(f, c, index) {
   var id = candId(c);
   var promoted = isPromoted(f, c);
-  var groupVoice = (state.detail && state.detail.voice && state.detail.voice.voice_id) || "";
-  var mismatch = (c.voice_id || "") !== groupVoice;
+  /* a take is checked against the voice the line's tone speaks with */
+  var mismatch = (c.voice_id || "") !== (f.tone_voice_id || "");
   var chip = el("div", "chip" + (promoted ? " promoted" : "") + (mismatch ? " mismatch" : ""));
   chip.appendChild(el("span", "num", "#" + (index + 1)));
   if (promoted) { chip.appendChild(el("span", "chk", "[x]")); }

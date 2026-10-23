@@ -102,6 +102,27 @@ class CloneTests(unittest.TestCase):
             ("neutral", "d/m/Hlo_DM002.mp3"), ("aggressive", "d/m/Atk_DM001.mp3"),
             ("fear", "d/m/Fle_DM001.mp3")])
 
+    def test_a_tone_clone_gives_that_tone_its_own_voice(self) -> None:
+        self.state.store.set_voice("d/m", {"voice_id": "BASE", "voice_name": "base",
+                                           "tones": {"aggressive": {"direction": "[gruff]"}}})
+        takes = baseline.clone(self.state, "d/m", tone="aggressive")
+        saved = self.state.store.voice_for("d/m") or {}
+        self.assertEqual(saved["voice_id"], "BASE")
+        self.assertEqual(saved["tones"]["aggressive"], {
+            "direction": "[gruff]", "voice_id": "V1",
+            "voice_name": "Dark Elf, male (auto, aggressive)"})
+        self.assertEqual([(take.tone, take.path) for take in takes],
+                         [("aggressive", "d/m/Atk_DM001.mp3")])
+
+    def test_a_tone_clone_needs_a_base_voice_and_no_voice_of_its_own(self) -> None:
+        with self.assertRaisesRegex(baseline.BaselineError, "no voice yet"):
+            baseline.clone(self.state, "d/m", tone="fear")
+        self.state.store.set_voice("d/m", {"voice_id": "BASE",
+                                           "tones": {"fear": {"voice_id": "FEAR"}}})
+        with self.assertRaisesRegex(baseline.BaselineError, "already has its own voice"):
+            baseline.clone(self.state, "d/m", tone="fear")
+        self.state.client.add_voice.assert_not_called()
+
     def test_a_dry_run_clones_nothing(self) -> None:
         self.assertEqual(baseline.clone(self.state, "d/m", dry_run=True), [])
         self.state.client.add_voice.assert_not_called()
