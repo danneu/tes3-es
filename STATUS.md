@@ -101,10 +101,10 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Player-sex leftovers** (DEC-0388; editor). 23 groups of twins share
-  their English but sit on different recordings and follow their male
-  lines' different wording ("Que seas"/"Ojalá seas", "servirte"/"ser de
-  utilidad"); both halves were left to a later pass (RUN-A367).
+- **Voice drift** (DEC-0455; orchestrator). `twin_drift` reports about
+  300 Voice groups whose copies of one English line differ, female twins
+  included. One reviewed pass unifies both halves; then `twin_drift`
+  ratchets Voice groups at 0.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90

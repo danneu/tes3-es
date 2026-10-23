@@ -158,7 +158,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## Dialogue
 
-- A twin with the same English matches its siblings whole. Every copy of a drifting line takes one wording chosen against the English, terms and required topic ids, never by majority; copies that must differ get a `twins-keep.tsv` row. (DEC-0056, DEC-0258, DEC-0364)
+- A twin with the same English matches its siblings whole. Every copy of a drifting line takes one wording chosen against the English, terms and required topic ids, never by majority; copies that must differ get a `twins-keep.tsv` row. Voice lines too, sounds apart. (DEC-0056, DEC-0258, DEC-0364, DEC-0455)
 - Fillers that track English tokens (realmente, por supuesto, "Así que", "Oh,") are thinned to one per paragraph, never two in a row; a fussy speaker keeps the tic; a repeated emphatic is parallelism. (DEC-0049, DEC-0052)
 - Keep what the English promises even if the script does it differently; add no specifics it does not state. A hedge stays a hedge; an agentless passive stays agentless. (DEC-0109, DEC-0128)
 - "el Nerevarine" takes the article in third person, none in the vocative. Sotha Sil is male. (DEC-0049, DEC-0331)

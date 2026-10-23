@@ -1513,3 +1513,13 @@ Why: the owner, 2026-10-22. Copies of one button had drifted only by a final per
 Rejected:
 - A period on every sentence button: about 70 scripts would change for no reason the English gives.
 - Restoring "de tierras" in the two short deed names.
+
+## DEC-0455. Voice twins take one wording too (2026-10-22)
+
+Rule: The twins rule (DEC-0258) holds in Voice topics: every copy of a Voice line with the same English takes one wording, chosen against the English, male and female halves together. Only a speaker's own gender and the player-sex words (`twins-sex-words.tsv`) differ between copies. Short sounds stay excused (`tools/checks/twin_drift.py#is_bark`).
+
+Why: the owner, 2026-10-22. About 300 Voice groups had drifted ("Continúa"/"Adelante" for one "Go ahead"), and the female twins followed their male lines' drift. The English never varies, so the variety was an accident of separate passes, not flavor.
+
+Rejected:
+- Keeping sibling greetings varied on purpose: the English gives no such variety.
+- Fixing only the female twins: their male lines would keep drifting.
