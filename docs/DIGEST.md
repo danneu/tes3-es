@@ -265,6 +265,9 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `esm-reverts` checks every non-text value against the masters (drift and stale 0, rows in `esm-drift-keep.tsv`); `cell-stubs` requires 0 missing and 0 orphan deleted RefNums (`tools/checks/check_esm_reverts.py`, `tools/checks/check_cell_stubs.py`).
 - `cell_refs.py` checks that every cell argument names a live cell, a bare multi-word argument read by its first word only where the engine compiles it, English records left running included; `rename_cell.py --repair` fixes dead names. `cell_parity.py` compares each Spanish cell value with its English per role, every live copy of a key, keyed through `topics.tsv` (`tools/checks/`).
 - `twin_drift.py` holds one English line said two ways at 0 (per speaker, per topic if speakerless, Voice apart, script literals by English), excusing gender agreement, Voice sounds (`#is_bark`), the %Faction article across factions, `twins-keep.tsv` rows (a variant count), `twins-sex-words.tsv` words between sex-split halves; on shown text, female twins apart. (DEC-0258, TOOL-0453, TOOL-0456)
+- A script literal also matches the Journal entry, GameSetting or Book that repeats its English, whole, as a line or as a quote (`tools/checks/twin_drift.py#record_pairs`). (TOOL-0460)
+- `lint` also fails a word of a multi-word Npc name lowered in another record's name, where the English capitalizes it; a `proper-nouns.tsv` row fixes it (`tools/terms/glossary.py#lowered_names`). (TOOL-0459)
+- `speaker-sex` gates at 0 a spoken line a woman can say that describes its speaker in the masculine, speakers resolved from the line's filters against the Npc records; exceptions in `speaker-sex-keep.tsv` (`tools/checks/speaker_sex.py`). (TOOL-0461)
 
 ## Release
 

@@ -493,3 +493,27 @@ the gate asks for.
 
 Rejected: syncing every edited pair, which would hide a twin that did not
 follow its male line; leaving the hand sync as a step of the run.
+
+## TOOL-0459. Lint fails a person's name lowered in a name (2026-10-23)
+
+Rule: `lint` reports `name-shape.lowered-name` for a lower-case word in a name field (not an Npc) whose capitalized form is a word of a Spanish Npc name of two or more words, and which the English name capitalizes (`tools/terms/glossary.py#lowered_names`). The fix is a `proper-nouns.tsv` row and the capital.
+
+Why: sentence case lowers any word the proper-noun table lacks; the release audit found "Llave de dura gra-Bol" and "Cadáver de pop je", and the check found "Cofre de Ervis verano".
+
+Rejected: one-word Npc names as sources ("Berserker", "Kanet" are a class and a plant); splitting hyphenated names ("Zelma-Alit" lends "Alit"); a keep table, which no hit needs.
+
+## TOOL-0460. Twin drift holds a script literal to the record that repeats it (2026-10-23, extends TOOL-0453)
+
+Rule: a literal group also takes each Journal entry, GameSetting value or Book text whose English, one of its lines (past a play's "NAME:" label) or one quoted passage equals the literal's English, end punctuation and quote marks aside, at 20 characters or more (`tools/checks/twin_drift.py#record_pairs`). The record's Spanish must hold the literal's Spanish as such a span.
+
+Why: literals were compared only with literals; the stone scripts, bolvynScript and playScript drifted from the journal, GameSetting and book that print the same words.
+
+Rejected: plain substring matching (short buttons match any book); comparing spans by index (books rewrap lines); a separate count, since a `twins-keep.tsv` row of kind literal covers a group that must differ.
+
+## TOOL-0461. A spoken line a woman says takes no masculine word about its speaker (2026-10-23)
+
+Rule: `speaker-sex` (`tools/checks/speaker_sex.py`) reports a Topic, Greeting, Persuasion or Voice line a female Npc can say (her speaker id, or no id and some woman passing its sex, race, class, faction, rank, cell and Not- filters) whose Spanish describes the speaker in the masculine: a first-person verb before an "-o" word whose "-a" form the plugins write, "soy un/uno", "Encantado", "yo mismo". A `speaker-sex-keep.tsv` row excuses a line; the ratchet holds the count at 0.
+
+Why: DEC-0274's split pass missed 56 lines, and no check covered the speaker.
+
+Rejected: a fixed word list, which goes stale.

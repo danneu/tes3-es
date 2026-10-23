@@ -52,6 +52,14 @@ DEC-0339 renderings of "Nevermind" or a button that names a slave's sex,
 takes a keep row of kind "literal" with "any" (or "any [PcSex 1]") as its
 who.
 
+A literal group also holds the records that repeat its English
+(`record_pairs`): a journal entry that quotes it, a GameSetting that
+holds it, a book that prints it as a line (a play's line past its "ANARA:"
+label). The English matches the whole record, one of its lines or one
+quoted passage, end punctuation and quote marks aside (`span_key`), and
+the record's Spanish must have the literal's Spanish as one of its spans.
+A record that does not adds its own wording to the group.
+
 These differences are deliberate and are not counted, following the
 audit's classification:
 
@@ -491,6 +499,97 @@ def speakerless_groups(aligned: str, who: dict[str, str],
     return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words)
 
 
+# A record whose text a script literal may repeat: a journal entry that
+# quotes it, the GameSetting a script shows instead, a book that prints a
+# play's lines. (type, field); a DialogueInfo only under a Journal topic.
+RECORD_FIELDS: frozenset[tuple[str, str]] = frozenset({
+    ("DialogueInfo", "text"), ("GameSetting", "value"), ("Book", "text")})
+# Where a record's text breaks into lines: a book tag or a line break.
+LINE_BREAKS = re.compile(r"<[^>]*>|\r?\n")
+# A play's speaker label at the start of a line ("ANARA: ").
+SPEAKER_LABEL = re.compile(r"^[A-Z][A-Z'-]*(?: [A-Z][A-Z'-]*)*:\s+")
+QUOTED = re.compile(r'"([^"]+)"|“([^”]+)”')
+EDGES = "\"'“”‘’ \t.!?…"
+
+
+def span_key(text: str) -> str:
+    """A text as a span is compared: spaces collapsed, and the quote marks
+    and end punctuation at either edge dropped, since a journal that quotes
+    a message closes its period outside the quote ("...sufrimiento".)."""
+    return " ".join(text.split()).strip(EDGES)
+
+
+def spans(text: str) -> list[tuple[str, int, str]]:
+    """(kind, index, key) of each span of a record's text a literal may
+    repeat: the whole text, each line (and each line past a speaker label),
+    and each quoted passage. The kind and index pair an English span with
+    the Spanish one at the same place, for the report."""
+    out = [("whole", 0, span_key(text))]
+    for i, line in enumerate(part for part in LINE_BREAKS.split(text) if part.strip()):
+        out.append(("line", i, span_key(line)))
+        out.append(("label", i, span_key(SPEAKER_LABEL.sub("", line.strip()))))
+    for i, match in enumerate(QUOTED.finditer(text)):
+        out.append(("quote", i, span_key(match.group(1) or match.group(2))))
+    return [(kind, i, key) for kind, i, key in out if key]
+
+
+# The shortest literal key compared with a record: a shorter one ("Yes",
+# "Done") repeats a line of some book by chance.
+MIN_RECORD_SPAN = 20
+
+
+@dataclass(frozen=True)
+class RecordText:
+    """The English and Spanish text of one record a literal may repeat."""
+    where: str  # Type:id
+    en: str
+    es: str
+
+
+def record_pairs(pairs: list[tuple[str, str, str]], texts: list[RecordText],
+                 twins: set[str] | None = None) -> list[tuple[str, str, str]]:
+    """More (English literal, Spanish, "Type:id") pairs for `literal_groups`:
+    one per record whose English, a line of it or a quoted passage equals a
+    literal's English (`span_key`). Its Spanish is the literal's own Spanish
+    when the record's Spanish has it as a span, so the two agree; else the
+    record's Spanish span at the same place (or its whole text), so the
+    group shows two wordings. A female twin's literal is left out: its
+    record pairs with the male line's."""
+    twins = twins or set()
+    index: dict[str, list[tuple[RecordText, str, int]]] = defaultdict(list)
+    for text in texts:
+        for kind, i, key in spans(text.en):
+            if len(key) >= MIN_RECORD_SPAN:
+                index[key].append((text, kind, i))
+    out: list[tuple[str, str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for en, es, where in pairs:
+        if where.lower() in twins:
+            continue
+        for text, kind, i in index.get(span_key(en), []):
+            spanish = spans(text.es)
+            if span_key(es) in {key for _k, _i, key in spanish}:
+                shown_es = es
+            else:
+                shown_es = next((key for k, j, key in spanish if (k, j) == (kind, i)),
+                                text.es)
+            pair = (en, shown_es, text.where)
+            if pair not in seen:
+                seen.add(pair)
+                out.append(pair)
+    return out
+
+
+def journal_topics(files: Files) -> set[str]:
+    """Lower-cased ids of the Dialogue records of type Journal."""
+    out: set[str] = set()
+    for records in files:
+        for rec in records:
+            if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Journal":
+                out.add(str(rec.get("id") or "").lower())
+    return out
+
+
 EnglishKey = tuple[str, str, str]
 # (English topic, English text) -> each literal list its lines' scripts show.
 ByText = dict[tuple[str, str], set[tuple[str, ...]]]
@@ -529,21 +628,31 @@ def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], B
     return by_id, by_text
 
 
-def aligned_lines(aligned: str) -> tuple[dict[tuple[str, str], str], set[str]]:
+def aligned_lines(aligned: str, journals: set[str] | None = None
+                  ) -> tuple[dict[tuple[str, str], str], set[str], list[RecordText]]:
     """From one read of the aligned table: (Spanish topic, id) -> the English
-    text align gave each DialogueInfo line, for `literal_pairs`; and the
-    lower "dialogueinfo:id" keys of the female twins, for `literal_groups`."""
+    text align gave each DialogueInfo line, for `literal_pairs`; the lower
+    "dialogueinfo:id" keys of the female twins, for `literal_groups`; and
+    the records of `RECORD_FIELDS`, a DialogueInfo only under a topic of
+    `journals` (lower Spanish ids), for `record_pairs`."""
     english: dict[tuple[str, str], str] = {}
     twins: set[str] = set()
+    texts: list[RecordText] = []
+    journals = journals or set()
     for row in read_aligned(aligned, core_only=True):
-        if row["type"] != "DialogueInfo" or row["field"] != "text":
+        kind = row["type"]
+        if ((kind, row["field"]) in RECORD_FIELDS and row["en"] and row["es"]
+                and (kind != "DialogueInfo" or row["topic"].lower() in journals)):
+            texts.append(RecordText(f"{kind}:{row['id']}", typography.unescape(row["en"]),
+                                    typography.unescape(row["es"])))
+        if kind != "DialogueInfo" or row["field"] != "text":
             continue
         rid = row["id"].lower()
         if row["en"] and row["topic"]:
             english[(row["topic"].lower(), rid)] = typography.unescape(row["en"])
         if row["match"] == align.MATCH_PLAYER_SEX_COPY:
             twins.add(f"dialogueinfo:{rid}")
-    return english, twins
+    return english, twins, texts
 
 
 def literal_pairs(masters: list[Path], registry: Path, files: Files,
@@ -705,9 +814,10 @@ def main(argv: list[str]) -> int:
     said, voiced = speakerless_groups(args.aligned, who, voices, faction, sex, words)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
-    english_text, twins = aligned_lines(args.aligned)
+    english_text, twins, texts = aligned_lines(args.aligned, journal_topics(files))
     pairs = literal_pairs([layout.english(m) for m in layout.masters(layer)],
                           layout.place(layer, "topics"), files, english_text)
+    pairs += record_pairs(pairs, texts, twins)
     literals = literal_groups(pairs, twins)
     literals, kept_literals = excuse(literals, "literal", keep, used)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])

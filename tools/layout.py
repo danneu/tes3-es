@@ -76,6 +76,9 @@ PARTS: dict[str, Part] = {
     'esm-drift-keep': Part('keep/esm-drift-keep.tsv'),
     'twins-keep': Part('keep/twins-keep.tsv'),
     'typography-keep': Part('keep/typography-keep.tsv'),
+    # Spoken lines whose masculine words are not about their speaker
+    # (tools/checks/speaker_sex.py).
+    'speaker-sex-keep': Part('keep/speaker-sex-keep.tsv'),
     # Voiced lines knowingly left saying other words than their Spanish clip
     # (tools/checks/voice_text.py).
     'voice-text-keep': Part('keep/voice-text-keep.tsv'),

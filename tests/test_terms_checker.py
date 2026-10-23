@@ -241,6 +241,33 @@ class TermsCheckerTest(unittest.TestCase):
                 self.assertEqual([hit.term_id for hit in report.findings],
                                  [glossary.ONE_LETTER_ID] * issues)
 
+    def test_a_name_keeps_a_persons_name_word_capitalized(self) -> None:
+        # Sentence case lowers a name word the proper-noun table lacks
+        # ("Llave de dura gra-Bol"); the person words come from the Npc
+        # names of two or more words, and the English must capitalize it.
+        self.collection("core", [])
+        people = [self.row("Dura gra-Bol", "Dura gra-Bol", kind="Npc", identifier="dura",
+                           field="name"),
+                  self.row("Ervis Verano", "Ervis Verano", kind="Npc", identifier="ervis",
+                           field="name"),
+                  self.row("Hemus Zelma-Alit", "Hemus Zelma-Alit", kind="Npc",
+                           identifier="hemus", field="name"),
+                  self.row("Berserker", "Berserker", kind="Npc", identifier="berserker",
+                           field="name")]
+        for english, spanish, issues in (
+                ("Dura gra-Bol's Key", "Llave de dura gra-Bol", ["dura"]),
+                ("Dura gra-Bol's Key", "Llave de Dura gra-Bol", []),
+                ("Ervis Verano's Chest", "Cofre de Ervis verano", ["verano"]),
+                ("Summer Hat", "Sombrero de verano", []),
+                ("Alit Hide", "Piel de alit", []),
+                ("Berserker Silver Axe", "Hacha de plata berserker", [])):
+            with self.subTest(spanish=spanish):
+                row = self.row(english, spanish, kind="MiscItem", identifier="key",
+                               field="name")
+                report = self.report([*people, row])
+                self.assertEqual([(hit.term_id, hit.term) for hit in report.findings],
+                                 [(glossary.LOWERED_NAME_ID, word) for word in issues])
+
     def test_enabled_alias_enforces_the_same_definition(self) -> None:
         helmet = term("helmet", "Helm", "Casco")
         helmet["english"]["aliases"] = ["Helmet"]

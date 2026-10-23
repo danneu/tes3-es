@@ -1771,12 +1771,12 @@
     "flags": "",
     "id": "2459744711613417630",
     "prev_id": "22456302552493218521",
-    "next_id": "7531100241144824737",
+    "next_id": "3039406428784094304",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1816,14 +1816,61 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "7531100241144824737",
+    "id": "3039406428784094304",
     "prev_id": "2459744711613417630",
-    "next_id": "13915160073220112677",
+    "next_id": "7531100241144824737",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído la enfermedad de corprus. Soy apotecaria, pero no conozco ninguna cura para el corprus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Corprus Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7531100241144824737",
+    "prev_id": "3039406428784094304",
+    "next_id": "4646043837984294084",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -1852,14 +1899,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "13915160073220112677",
+    "id": "4646043837984294084",
     "prev_id": "7531100241144824737",
-    "next_id": "6701191921002325565",
+    "next_id": "13915160073220112677",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad de plaga. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango también pueden recibir gratis la bendición de una cura en un santuario del Templo. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13915160073220112677",
+    "prev_id": "4646043837984294084",
+    "next_id": "7714698162298377165",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -1888,8 +1971,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "6701191921002325565",
+    "id": "7714698162298377165",
     "prev_id": "13915160073220112677",
+    "next_id": "6701191921002325565",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad de plaga. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango también pueden recibir la bendición de una cura en un santuario del Templo, a cambio de una pequeña ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6701191921002325565",
+    "prev_id": "7714698162298377165",
     "next_id": "24146191323437274",
     "data": {
       "dialogue_type": "Greeting",
@@ -1962,12 +2081,12 @@
     "flags": "",
     "id": "312922368971024951",
     "prev_id": "24146191323437274",
-    "next_id": "290118519200021387",
+    "next_id": "5047863840469752179",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1996,8 +2115,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "290118519200021387",
+    "id": "5047863840469752179",
     "prev_id": "312922368971024951",
+    "next_id": "290118519200021387",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído una enfermedad de plaga. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura en un santuario del Templo, a cambio de una ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290118519200021387",
+    "prev_id": "5047863840469752179",
     "next_id": "49734503507420911",
     "data": {
       "dialogue_type": "Greeting",
@@ -2034,12 +2189,12 @@
     "flags": "",
     "id": "49734503507420911",
     "prev_id": "290118519200021387",
-    "next_id": "2128511363297627400",
+    "next_id": "2807608648006004775",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2068,14 +2223,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2128511363297627400",
+    "id": "2807608648006004775",
     "prev_id": "49734503507420911",
-    "next_id": "14028250301090511542",
+    "next_id": "2128511363297627400",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído una enfermedad de plaga. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura en un altar del Culto Imperial o en un santuario del Templo, a cambio de una ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2128511363297627400",
+    "prev_id": "2807608648006004775",
+    "next_id": "1790956916399775811",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -2104,14 +2295,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "14028250301090511542",
+    "id": "1790956916399775811",
     "prev_id": "2128511363297627400",
-    "next_id": "31590270231942330837",
+    "next_id": "14028250301090511542",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad común. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir gratis la bendición de una cura en un santuario del Templo. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14028250301090511542",
+    "prev_id": "1790956916399775811",
+    "next_id": "4961475613736632335",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -2140,8 +2367,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "31590270231942330837",
+    "id": "4961475613736632335",
     "prev_id": "14028250301090511542",
+    "next_id": "31590270231942330837",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad común. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir la bendición de una cura en un santuario del Templo, a cambio de una pequeña ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31590270231942330837",
+    "prev_id": "4961475613736632335",
     "next_id": "31228303481550421525",
     "data": {
       "dialogue_type": "Greeting",
@@ -2214,12 +2477,12 @@
     "flags": "",
     "id": "223051946166527637",
     "prev_id": "31228303481550421525",
-    "next_id": "71114458359018021",
+    "next_id": "2658103782252009416",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2248,8 +2511,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "71114458359018021",
+    "id": "2658103782252009416",
     "prev_id": "223051946166527637",
+    "next_id": "71114458359018021",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído una enfermedad común. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura en un santuario del Templo, a cambio de una ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "71114458359018021",
+    "prev_id": "2658103782252009416",
     "next_id": "1337845111378521595",
     "data": {
       "dialogue_type": "Greeting",
@@ -2286,12 +2585,12 @@
     "flags": "",
     "id": "1337845111378521595",
     "prev_id": "71114458359018021",
-    "next_id": "2012434781607710901",
+    "next_id": "8611486135762323463",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2320,8 +2619,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2012434781607710901",
+    "id": "8611486135762323463",
     "prev_id": "1337845111378521595",
+    "next_id": "2012434781607710901",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído una enfermedad común. Soy apotecaria. Entre mis servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura en un altar del Culto Imperial o en un santuario del Templo, a cambio de una ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default apothecary service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2012434781607710901",
+    "prev_id": "8611486135762323463",
     "next_id": "228105485143419921",
     "data": {
       "dialogue_type": "Greeting",
@@ -7111,7 +7446,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te conozco. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y no pienso con claridad cuando estoy asustado.",
+    "text": "Te conozco. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón asustado no pienso con claridad.",
     "filters": [
       {
         "index": 0,
@@ -7169,7 +7504,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te conozco. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y no pienso con claridad cuando estoy asustado.",
+    "text": "Te conozco. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón asustado no pienso con claridad.",
     "filters": [
       {
         "index": 0,
@@ -7227,7 +7562,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te conozco. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y no pienso con claridad cuando estoy asustado.",
+    "text": "Te conozco. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón asustado no pienso con claridad.",
     "filters": [
       {
         "index": 0,
@@ -7285,7 +7620,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te conozco. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y no pienso con claridad cuando estoy asustado.",
+    "text": "Te conozco. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón asustado no pienso con claridad.",
     "filters": [
       {
         "index": 0,

@@ -84,6 +84,15 @@ NAME_WIDTH_ID = "name-shape.width"
 # is a person's initial, not an abbreviation.
 ONE_LETTER = re.compile(r"(?<![\w.])(\w)\.")
 ONE_LETTER_ID = "name-shape.one-letter"
+# A word of a person's name that sentence case lowered because the
+# proper-noun table lacks it ("Llave de dura gra-Bol"). The person words are
+# the capitalized words of the Spanish Npc names of two or more words; a
+# one-word Npc name is as often a class or a plant ("Berserker", "Kanet")
+# as a person. A hyphenated word counts whole, so "Zelma-Alit" lends no
+# "Alit". The English name must write the word with its capital, so a
+# Spanish common noun that happens to spell a name passes.
+NAME_WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*")
+LOWERED_NAME_ID = "name-shape.lowered-name"
 UNESCAPE = re.compile(r"\\[nrt]")
 ExceptionKey = tuple[str, str, str, str, str, str, str]
 # A sense rule: (defining layer, term id, rule kind, pattern or "").
@@ -188,6 +197,32 @@ def one_letter_abbreviations(english: str, spanish: str) -> list[str]:
     initials = {match.group(0) for match in ONE_LETTER.finditer(english)}
     return [match.group(0) for match in ONE_LETTER.finditer(spanish)
             if match.group(0) not in initials]
+
+
+def person_words(rows: Iterable[AlignedRow]) -> frozenset[str]:
+    """The capitalized words of the Spanish Npc names of two or more words."""
+    words: set[str] = set()
+    for row in rows:
+        if row["type"] != "Npc" or row["field"] != "name":
+            continue
+        tokens = NAME_WORD.findall(unescape(row["es"]))
+        if len(tokens) > 1:
+            words.update(token for token in tokens if token[:1].isupper())
+    return frozenset(words)
+
+
+def lowered_names(english: str, spanish: str, people: frozenset[str]) -> list[str]:
+    """Words of a Spanish name that are a person's name word in lower case
+    where the English name writes that word with its capital."""
+    found: list[str] = []
+    for token in NAME_WORD.findall(spanish):
+        if not token[:1].islower():
+            continue
+        capital = token[:1].upper() + token[1:]
+        if capital in people and re.search(
+                r"(?<![\w'’-])" + re.escape(capital) + r"(?![\w-])", english):
+            found.append(token)
+    return found
 
 
 def exception_key(term_id: str, direction: str, scope: str, record_type: str,
@@ -702,6 +737,7 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                         emit(row, term, "reverse", reservation["spanish_forms"][0],
                              reservation["required_english_forms"][0],
                              reservation["required_english_forms"], ambiguous)
+    people = person_words(rows)
     for row in rows:
         if not is_name(row["field"]):
             continue
@@ -714,6 +750,14 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                 "divergence", "shape", ELIDED_DE_ID, "d", "de", row, "",
                 'A name shortened to fit its length limit drops a preposition '
                 'or article; it never writes "d" for "de".', [25]))
+        if row["type"] != "Npc":
+            for word in lowered_names(unescape(row["en"]), spanish, people):
+                report.findings.append(Diagnostic(
+                    "divergence", "shape", LOWERED_NAME_ID, word,
+                    word[:1].upper() + word[1:], row, "",
+                    "A person's name keeps its capitals in a name; sentence "
+                    "case lowers a word the proper-noun table lacks, so the "
+                    "word needs a row there.", [30]))
         if row["type"] in ID_NAMED:
             # A cell name is an identifier too (DEC-0025 leaves it alone).
             continue
@@ -796,7 +840,8 @@ def check(aligned: str, explain: bool = False,
     print(f'check: {shapes[ELIDED_DE_ID]} names with "d" for "de", '
           f"{shapes[NAME_LENGTH_ID]} over the length limit, "
           f"{shapes[NAME_WIDTH_ID]} wider than their list, "
-          f"{shapes[ONE_LETTER_ID]} with a one-letter abbreviation", file=sys.stderr)
+          f"{shapes[ONE_LETTER_ID]} with a one-letter abbreviation, "
+          f"{shapes[LOWERED_NAME_ID]} with a person's name lowered", file=sys.stderr)
     return report
 
 

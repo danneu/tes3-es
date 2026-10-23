@@ -125,6 +125,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # TOOL-0424); the count is ratcheted, so it may only fall. It fails
         # on any spoken line no current verdict covers (`metrics`).
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
+        # The spoken lines a woman can say that describe their speaker as a
+        # man (tools/checks/speaker_sex.py, DEC-0274); the count is
+        # ratcheted, a stale row of the layer's speaker-sex keep file fails.
+        'speaker-sex': ['python3', '-m', 'tools.checks.speaker_sex', '--layer', layer],
         # Every voiced line says the text of the Spanish clip it owns; a
         # female twin on its male line's path owns none (DEC-0415), and
         # twins of one recording read the same (tools/checks/voice_text.py);
@@ -174,7 +178,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
-    'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
+    'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans', 'speaker-sex'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -523,6 +527,15 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError(f'{name} summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
+    if name == 'speaker-sex':
+        # The count is held by the ratchet until the lines left are split
+        # (tools/checks/speaker_sex.py); a stale keep row fails here.
+        found = re.search(r'^speaker-sex: (\d+) problems, (\d+) stale \(\d+ kept\)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('speaker-sex summary line not found')
+        problems, stale = int(found.group(1)), int(found.group(2))
+        return {'problems': problems, 'stale': stale}, stale == 0
     if name == 'topics':
         found = re.search(r'^topics: (\d+) problems \(rows \d+\) -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)

@@ -1005,12 +1005,12 @@
     "flags": "",
     "id": "14236281672144830895",
     "prev_id": "143916797306665308",
-    "next_id": "2210121278655515631",
+    "next_id": "9382156492522942719",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1027,8 +1027,32 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2210121278655515631",
+    "id": "9382156492522942719",
     "prev_id": "14236281672144830895",
+    "next_id": "2210121278655515631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Solo soy una minera de huevos.",
+    "filters": [],
+    "script_text": "ClearInfoActor"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2210121278655515631",
+    "prev_id": "9382156492522942719",
     "next_id": "9491183171690632220",
     "data": {
       "dialogue_type": "Topic",

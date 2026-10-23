@@ -255,10 +255,21 @@ class PlayerSexTwinTests(unittest.TestCase):
         return f.name
 
     def test_the_aligned_lines_give_each_line_its_english_and_the_twins(self) -> None:
-        english, twins = twin_drift.aligned_lines(self.aligned([
+        english, twins, texts = twin_drift.aligned_lines(self.aligned([
             row("1", "Rats!\\n", "¡Ratas!", "Rats"), self.twin("1F", "¡Ratas!")]))
         self.assertEqual(english, {("rats", "1"): "Rats!\n", ("t", "1f"): self.EN})
         self.assertEqual(twins, {"dialogueinfo:1f"})
+        self.assertEqual(texts, [])
+
+    def test_the_aligned_lines_keep_journal_gmst_and_book_texts(self) -> None:
+        texts = twin_drift.aligned_lines(self.aligned([
+            row("1", "I read: \"Go.\"", "Leí: \"Ve.\"", "BM_Stones"),
+            row("2", "Go.", "Ve.", "rumores"),
+            "GameSetting\tsDead\tvalue\tYou died.\tHas muerto.\tid\t\tcore\tcore\t\t\n",
+            "Book\tbk_a\ttext\tA<BR>B\tA<BR>B\tid\t\tcore\tcore\t\t\n",
+            "Book\tbk_a\tname\tA\tA\tid\t\tcore\tcore\t\t\n"]), {"bm_stones"})[2]
+        self.assertEqual([text.where for text in texts],
+                         ["DialogueInfo:1", "GameSetting:sDead", "Book:bk_a"])
 
 
 class SexCopyTests(unittest.TestCase):
@@ -579,6 +590,52 @@ class LiteralTests(unittest.TestCase):
         found = twin_drift.literal_groups([("Ok", "Aceptar", "Script:a"),
                                            ("Ok", "De acuerdo", "Script:b")])
         self.assertEqual([g[1] for g in found], ["Ok"])
+
+    def test_a_literal_quoted_by_a_record_must_read_as_the_record(self) -> None:
+        """Intent: a script literal whose English a journal quotes, a
+        GameSetting holds or a book prints as a line reads in Spanish as that
+        record does, end punctuation and quote marks aside.
+        Why it exists: the stone scripts of Bloodmoon drifted from the
+        journal entries that quote them ("Viaja hacia el sur" against "Viaja
+        al sur"), and the play script from the book of the same play."""
+        stone = "Travel south. Find the Good Beast and ease its suffering."
+        journal = twin_drift.RecordText(
+            "DialogueInfo:9", f'It read: "{stone}" Then it faded.',
+            'Decía: "Viaja al sur. Encuentra a la Buena Bestia y alivia su sufrimiento". Luego se borró.')
+        play = twin_drift.RecordText(
+            "Book:bk_play", "Act one<BR>\r\nANARA: Not at all, serjo. Please.<BR>",
+            "Acto uno<BR>\r\nANARA: Para nada, serjo. Pase, por favor.<BR>")
+        death = twin_drift.RecordText("GameSetting:sKilledEssential",
+                                      "With this death, the thread is severed.",
+                                      "Con esta muerte, el hilo se ha roto.")
+        texts = [journal, play, death]
+        agree = [(stone, "Viaja al sur. Encuentra a la Buena Bestia y alivia su sufrimiento.",
+                  "Script:stone"),
+                 ("Not at all, serjo. Please.", "Para nada, serjo. Pase, por favor.",
+                  "Script:play"),
+                 ("With this death, the thread is severed.",
+                  "Con esta muerte, el hilo se ha roto.", "Script:death")]
+        self.assertEqual(twin_drift.literal_groups(
+            agree + twin_drift.record_pairs(agree, texts)), [])
+        drift = [(stone, "Viaja hacia el sur. Encuentra a la Buena Bestia y alivia su sufrimiento",
+                  "Script:stone"),
+                 ("Not at all, serjo. Please.", "Claro que no, serjo. Por favor.", "Script:play"),
+                 ("With this death, the thread is severed.",
+                  "Con esta muerte, el hilo se rompió.", "Script:death")]
+        found = twin_drift.literal_groups(drift + twin_drift.record_pairs(drift, texts))
+        self.assertEqual([(g[1], {ids[0] for ids in g[2].values()}) for g in found], [
+            ("Not at all, serjo. Please.", {"Script:play", "Book:bk_play"}),
+            (stone, {"Script:stone", "DialogueInfo:9"}),
+            ("With this death, the thread is severed.",
+             {"Script:death", "GameSetting:sKilledEssential"})])
+        self.assertIn("Para nada, serjo. Pase, por favor", found[0][2])
+
+    def test_a_short_literal_or_a_female_twin_pairs_with_no_record(self) -> None:
+        texts = [twin_drift.RecordText("Book:bk_a", "Yes<BR>I am a hero of the realm.",
+                                       "Sí<BR>Soy un héroe del reino.")]
+        pairs = [("Yes", "Vale", "Script:a"),
+                 ("I am a hero of the realm.", "Soy una heroína del reino.", "DialogueInfo:1F")]
+        self.assertEqual(twin_drift.record_pairs(pairs, texts, {"dialogueinfo:1f"}), [])
 
     def pairs(self, english: list[dict[str, object]],
               spanish: list[dict[str, object]],
