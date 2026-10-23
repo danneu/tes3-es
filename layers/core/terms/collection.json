@@ -41425,7 +41425,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Homilías de la Bendita Almalexia",
+        "preferred": "Homilías de Bendita Almalexia",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -41436,15 +41436,19 @@
           "Homilies of Blessed Almalexia"
         ],
         "forward_spanish_forms": [
-          "Homilías de la Bendita Almalexia"
+          "Homilías de Bendita Almalexia"
         ]
       },
-      "rationale": "'Bendita' is Almalexia's devotional title: capital, and a title drops the article (DEC-0253). The Temple lines use the same title (DialogueInfo 1765249281546322643; the Almalexia topic, DialogueInfo 1007510872923210445, has it with the article in prose, 'La Bendita Almalexia la Guardiana'). Fixes the forbidden 'd' for 'de'. The text heading reads 'Las homilías de Bendita Almalexia' (English 'The Homilies of Blessed Almalexia').",
+      "rationale": "'Bendita' is Almalexia's devotional title: capital, and a book title drops the article (DEC-0253). The text heading reads 'Las homilías de Bendita Almalexia' (English 'The Homilies of Blessed Almalexia'). The Temple lines use the same title (DialogueInfo 1765249281546322643); prose keeps the article ('La Bendita Almalexia la Guardiana', DialogueInfo 1007510872923210445).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Homilías d la bendita Almalexia",
           "reason": "The upstream form: the forbidden 'd' for 'de', and lower-case 'bendita' reads as a plain adjective, not her title (DEC-0253)."
+        },
+        {
+          "form": "Homilías de la Bendita Almalexia",
+          "reason": "a title drops the article before Bendita (DEC-0253)."
         }
       ],
       "decision_refs": [
@@ -44430,7 +44434,7 @@
         "sense": "Book name."
       },
       "spanish": {
-        "preferred": "Palabras de la madre del clan Ahnissi",
+        "preferred": "Palabras de la madre de clan Ahnissi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -44441,22 +44445,23 @@
           "Words of Clan Mother Ahnissi"
         ],
         "forward_spanish_forms": [
-          "Palabras de la madre del clan Ahnissi"
-        ],
-        "names_only": {
-          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form; the book's own title line keeps \"madre del clan\" (DEC-0157 and DEC-0214)."
-        }
+          "Palabras de la madre de clan Ahnissi"
+        ]
       },
-      "rationale": "FLAG for owner. 'Palabras madre clan Ahnissi' dropped both prepositions. The full title is 'Palabras de la madre del clan Ahnissi' (37 characters; the corpus prose writes 'madre del clan Ahnissi'), and no rung of DEC-0025 reaches 31 without losing either the clan or the name -- 'Palabras de madre del clan Ahnissi' is still 34. This drops 'del clan'; the title line inside the book keeps the full form. DEC-0025 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
+      "rationale": "'Clan Mother' is the Khajiit title, so 'madre de clan', as the corpus prose writes it ('una madre de clan paciente', DialogueInfo 8710119412041621762) and as the book's own title line reads. The name has no length limit (DEC-0025), so it carries the full title.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Palabras madre clan Ahnissi",
-          "reason": "FLAG for owner. 'Palabras madre clan Ahnissi' dropped both prepositions. The full title is 'Palabras de la madre del clan Ahnissi' (37 characters; the corpus prose writes 'madre del clan Ahnissi'), and no rung of DEC-0025 reaches 31 without losing either the clan or the name -- 'Palabras de madre del clan Ahnissi' is still 34. This drops 'del clan'; the title line inside the book keeps the full form."
+          "reason": "dropped both prepositions."
         },
         {
           "form": "Palabras de la madre Ahnissi",
-          "reason": "the short form the old 31-character cap forced; DEC-0025 lifts the cap to 38"
+          "reason": "the short form a 31-character cap forced; DEC-0025 sets no limit on a book name."
+        },
+        {
+          "form": "Palabras de la madre del clan Ahnissi",
+          "reason": "'del clan' reads as the mother of one clan; 'Clan Mother' is a title, 'madre de clan'."
         }
       ],
       "decision_refs": [
@@ -49388,6 +49393,47 @@
         }
       ],
       "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "weapon-eater.spell",
+      "english": {
+        "canonical": "Weapon Eater",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Spell name."
+      },
+      "spanish": {
+        "preferred": "Comearmas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Weapon Eater"
+        ],
+        "forward_spanish_forms": [
+          "Comearmas"
+        ]
+      },
+      "rationale": "Sibling of armor-eater.spell ('Comearmaduras'): the same verb+noun coinage (DEC-0031), so the two disintegration spells read as a pair, in the spell list and in the desintegración lines that name both. DisintegrateWeapon, so the sense is exact.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Devorador de armas",
+          "reason": "an 'X de Y' gloss beside its sibling's coinage 'Comearmaduras'; it also linked the topic 'devorador' (hunger) by accident."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0152"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

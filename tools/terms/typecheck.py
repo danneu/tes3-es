@@ -81,12 +81,6 @@ KINDS = [
 CONTAINER_KINDS = {"chest", "crate", "barrel", "sack", "urn"}
 WEARABLE_TYPES = {"Armor", "Clothing"}
 
-# Alchemy names graded by quality drop "Poción" for a whole family when its
-# longest member would pass the name limit with it (DEC-0015, DEC-0025:
-# "Bargain Fortify Intelligence" is "Fortalecer inteligencia asequible", and
-# "Poción de" would take it to 43).
-GRADES = re.compile(r"^(bargain|cheap|standard|quality|exclusive|fresh)\b")
-
 # Records where the English name itself is wrong, so the Spanish rightly
 # names another kind. Each carries a "_note" in its plugin saying so.
 EXEMPT = {
@@ -123,8 +117,6 @@ def exempt(kind, row):
         return True
     if kind in CONTAINER_KINDS and row["type"] in WEARABLE_TYPES:
         return True
-    if kind == "potion" and row["type"] == "Alchemy":
-        return bool(GRADES.match(fold(row["en"])))
     return False
 
 

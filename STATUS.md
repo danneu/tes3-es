@@ -119,9 +119,6 @@ earlier owner call go to the owner.
 - **Voice leftovers** (editor). Term row "pudding" "pudin"; "Día de
   Santa Abundancia" in all five Bloodmoon Idle lines (three say "día")
   and a proper-nouns row; variety rows for "cansino", "ojo avizor"?
-- **Majority-sweep leftovers** (DEC-0028; editor). Worn Key "Llave
-  raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
-  (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
 - **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
   or close its `limitations`.
 - **Player-sex leftovers** (DEC-0388; editor). The twin
@@ -165,15 +162,10 @@ earlier owner call go to the owner.
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
-- **Names leftovers** (editor). Restore "Poción de" in
-  p_lightning shield_* and p_spell_absorption_* (DEC-0015) and fix the
-  `typecheck.py#GRADES` example; align "Devorador de armas" with
-  "Comearmaduras"; decide if the two "espada corta" (topic, skill) differ;
-  rename bk_wordsclanmother "Palabras de la madre de clan Ahnissi"
-  (DEC-0342) and bk_HomiliesOfBlessedAlmalexia "Homilías de Bendita
-  Almalexia" (DEC-0253), with their term rows; settle periodical and
-  scripture title case (DEC-0356); DEC-0342's term calls ("magos de
-  batalla", "Velothianos", "casa no llorada", Legion usted).
+- **Names leftovers** (editor). Decide if the two "espada corta" (topic,
+  skill) differ; settle periodical and scripture title case (DEC-0356);
+  DEC-0342's term calls ("magos de batalla", "Velothianos", "casa no
+  llorada", Legion usted).
 - **Name-cap narration** (DEC-0025). Rewrite term reasons that narrate
   the 31/38-character caps; drop the dead "Ministerio de la Verdad"
   `name` rows (case-exceptions.tsv) and check that rows match a name.
