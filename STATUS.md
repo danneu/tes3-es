@@ -127,8 +127,6 @@ earlier owner call go to the owner.
   stops applying by hand.
 - **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
   or close its `limitations`.
-- **Term English guard**. Check that a term row's English occurs in the
-  English; `tools/edit/rename_cites.py` broke five.
 - **Player-sex leftovers** (DEC-0388; editor). The twin
   2743228013242411209F says "Querida amiga, no seas prestatario ni
   comerciante honrado", a proverb said to her; it needs a ruling (from

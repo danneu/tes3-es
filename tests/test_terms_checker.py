@@ -82,6 +82,14 @@ class TermsCheckerTest(unittest.TestCase):
             lines.append("\t".join(json.dumps(values[key]) if key.endswith("_sources")
                                    else str(values[key]) for key in keys))
         self.tsv.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        # `check` reads the English dumps the rows cite (glossary.master_texts).
+        for path in {Path(source) for row in rows for source in row["en_sources"]}:
+            if not path.exists():
+                self.dump([], path)
+
+    def dump(self, records: list[dict[str, Any]], path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(records), encoding="utf-8")
 
     def source(self, records: list[dict[str, Any]], layer: str = "core",
                name: str = "records.json") -> Path:
@@ -395,6 +403,74 @@ class TermsCheckerTest(unittest.TestCase):
         self.collection("core", [outlander])
         report = self.report([self.row("outlander-hating wizards", "magos que odian al forastero")])
         self.assertEqual(report.count("divergence", "reverse"), 1)
+
+    def absent(self, rows: list[AlignedRow],
+               masters: list[tuple[str, str]] | None = None) -> list[tuple[str, str]]:
+        report = glossary.analyze(Store.load(self.tree()), rows, masters=masters or [])
+        return [(item["kind"], item["form"]) for item in report.absent]
+
+    def test_a_form_no_english_matches_is_absent(self) -> None:
+        """A mangled form (a cite rename once wrote a cite token for the 1
+        of "Entry 1") or a plural the English never says enforces nothing."""
+        entry = term("entry", "Beram Journal Entry 1", "Diario de Beram, entrada 1")
+        ring = term()
+        ring["english"]["inflections"] = ["Rings"]
+        ring["matching"]["forward_english_forms"] = ["Ring", "Rings"]
+        self.collection("core", [entry, ring])
+        self.assertEqual(self.absent([self.row("A RING, with accénts", "Anillo")]),
+                         [("forward", "Beram Journal Entry 1"), ("forward", "Rings")])
+        self.assertEqual(self.absent([self.row("Beram Journal Entry 1", "x"),
+                                      self.row("two rings", "dos anillos")]), [("forward", "Ring")])
+        self.assertEqual(self.absent([self.row("Ringing", "Anillo")]),
+                         [("forward", "Beram Journal Entry 1"), ("forward", "Ring"),
+                          ("forward", "Rings")])
+
+    def test_english_outside_the_table_counts(self) -> None:
+        """Cell names, topic ids and script source come from the dumps."""
+        hall = term("hall", "Onyx Hall", "Salón de Ónice")
+        topic = term("topic", "little secret", "pequeño secreto")
+        script = term("script", "Cliff Racer", "Riscazor")
+        self.collection("core", [hall, topic, script])
+        row = self.row("nothing", "nada")
+        self.dump([{"type": "Cell", "name": "Tel Fyr, Onyx Hall"},
+                   {"type": "Dialogue", "id": "little secret"},
+                   {"type": "Script", "text": 'MessageBox "A Cliff Racer!"'},
+                   {"type": "Npc", "id": "x", "name": "ignored"}], Path(row["en_sources"][0]))
+        masters = glossary.master_texts(row["en_sources"])
+        self.assertEqual(self.absent([row], masters), [])
+        self.assertEqual(len(self.absent([row])), 3)
+
+    def test_sense_rules_decide_what_occurs(self) -> None:
+        label = term()
+        label["matching"]["names_only"] = {"reason": "Inventory label."}
+        verb = term("bell", "Bell", "Campana")
+        verb["matching"]["excluded_english"] = [{"pattern": r"\bBell\b", "reason": "A name."}]
+        self.collection("core", [label, verb])
+        self.assertEqual(self.absent([self.row("Ring the Bell", "x")]),
+                         [("forward", "Bell"), ("forward", "Ring")])
+        self.assertEqual(self.absent([self.row("Ring", "Anillo", kind="Clothing", field="name"),
+                                      self.row("a bell", "x")]), [])
+
+    def test_a_reservation_s_required_english_must_occur(self) -> None:
+        outlander = term("outlander", "Outlander", "Forastero")
+        outlander["reservations"] = [{"spanish_forms": ["forastero"],
+                                      "required_english_forms": ["outlander", "outlandr"],
+                                      "reason": "Reserved."}]
+        self.collection("core", [outlander])
+        self.assertEqual(self.absent([self.row("an outlander", "un forastero")]),
+                         [("required", "outlandr")])
+
+    def test_an_absent_form_fails_the_check(self) -> None:
+        self.collection("core", [term(), term("bell", "Bell", "Campana")])
+        self.table([self.row(spanish="Anillo")])
+        errors = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(errors), layout.override(self.tree()):
+            code = glossary.main(["glossary.py", "check", str(self.tsv)])
+        self.assertEqual(code, 1)
+        self.assertIn('lint: absent', errors.getvalue())
+        self.assertIn('"form": "Bell"', errors.getvalue())
+        self.assertIn("0 stale, 1 absent forms", errors.getvalue())
 
     def test_invalid_sense_rules_are_refused_at_load(self) -> None:
         for matching, message in (

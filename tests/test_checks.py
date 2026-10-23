@@ -51,7 +51,7 @@ class ChecksTests(unittest.TestCase):
         self.errors = {
             'lint': 'check: 0 divergences, 0 reserved-word misuses, '
                     '0 allowed by term exceptions, 0 allowed by sense rules, '
-                    '0 stale, 0 non-enforcement',
+                    '0 stale, 0 absent forms, 0 non-enforcement',
         }
 
     def commands(self, exit_codes: dict[str, int] | None = None,

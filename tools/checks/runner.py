@@ -458,14 +458,21 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # The stale count comes from the summary line on stderr, as it does
         # for every other exception file: a term exception that excuses
         # nothing is a decision that no longer describes the tree.
-        stale = one_count(r'^check: \d+ divergences, \d+ reserved-word misuses, '
-                          r'\d+ allowed by term exceptions, '
-                          r'\d+ allowed by sense rules, (\d+) stale, '
-                          r'\d+ non-enforcement$', stdout + '\n' + stderr)
+        # An absent form is a term form no English matches
+        # (tools/terms/glossary.py#absent_forms): it enforces nothing.
+        found = re.findall(r'^check: \d+ divergences, \d+ reserved-word misuses, '
+                           r'\d+ allowed by term exceptions, '
+                           r'\d+ allowed by sense rules, (\d+) stale, '
+                           r'(\d+) absent forms, \d+ non-enforcement$',
+                           stdout + '\n' + stderr, re.MULTILINE)
+        if len(found) != 1:
+            raise ValueError('missing or ambiguous checker summary')
+        stale, absent = (int(value) for value in found[0])
         # Prose findings are a gate like the name rows since L02 closed the
         # last of them; the ratchet row that held them down is gone.
-        return ({'name_issues': names, 'prose_issues': prose, 'stale': stale},
-                names == 0 and prose == 0 and stale == 0)
+        return ({'name_issues': names, 'prose_issues': prose, 'stale': stale,
+                 'absent': absent},
+                names == 0 and prose == 0 and stale == 0 and absent == 0)
     if name == 'linkmap':
         found = re.search(r'^linkmap: (\d+) unreachable, (\d+) undeclared, '
                           r'(\d+) new-accident, (\d+) not-carried, (\d+) unnoted, '

@@ -24,6 +24,17 @@ follow the exception stale policy: a rule that excuses no finding is
 printed and fails the check. When a rule and an exception cover one row,
 the rule takes the credit and the exception goes stale.
 
+Every English form a term matches on (`forward_english_forms` and each
+reservation's `required_english_forms`) must occur in the English, under
+the checker's own matching: folded, as a whole word, past the term's
+sense rules. A form that never matches enforces nothing, the way a stale
+exception excuses nothing, so `check` prints it as `lint: absent` and
+exits 1. That catches an edit that mangles a term's English, as a cite
+rename once turned the 1 of "Beram Journal Entry 1" into a cite token, and a
+plural or variant spelling the English never uses. The English is the
+aligned table plus what it does not pair (`master_texts`): cell names,
+topic ids and script source of the English dumps the rows cite.
+
 Rejected designs:
 - A term-wide case flag. Lower case is often still the term's own sense
   ("guar hide", "the Odai river"); a case-sensitive pattern names exactly
@@ -294,6 +305,9 @@ class CheckReport:
     used_exceptions: int = 0
     stale_rules: list[dict[str, str]] = field(default_factory=list)
     rule_allowances: int = 0
+    # Forms no English text matches (`absent_forms`); filled only when
+    # `analyze` is given the master texts.
+    absent: list[dict[str, str]] = field(default_factory=list)
 
     def stale(self) -> int:
         return len(self.stale_exceptions) + len(self.stale_rules)
@@ -443,12 +457,100 @@ def term_reasons(english: str, field_name: str, scope: str) -> list[dict[str, An
     return out
 
 
+SeenForm = tuple[str, str, str, str]  # (defining layer, term id, kind, form)
+
+
+def form_key(term: CompiledTerm, kind: str, form: str) -> SeenForm:
+    return (term.resolved.ancestry[-1].layer, term.resolved.definition["id"], kind, form)
+
+
+def seen_forms(term: CompiledTerm, hits: set[str], original: str, field_name: str,
+               folded: str) -> tuple[list[str], str, list[dict[str, str]]]:
+    """The forward forms of `hits` that `term` still sees in one field once
+    its sense rules have narrowed it, with the narrowed text it sees and
+    the rules that narrowed it (`CompiledTerm.narrowed`)."""
+    matched = [form for form, _ in term.english if form in hits]
+    if not (term.exclusions or term.names_only is not None):
+        return matched, folded, []
+    narrowed, credited = term.narrowed(original, field_name)
+    if credited:
+        matched = [form for form, pattern in term.english
+                   if form in hits and pattern.search(narrowed)]
+    return matched, narrowed, credited
+
+
+def master_texts(paths: Iterable[str | Path]) -> list[tuple[str, str]]:
+    """The English the aligned table does not pair, as (field, text): cell
+    names, topic ids and script source, from the English dumps at `paths`
+    (tools/tree/align.py says why the table leaves them out). A missing
+    dump is an error: the rows cite it, so `align` has not run."""
+    from tools.tree import english as dumps
+    texts: list[tuple[str, str]] = []
+    for path in sorted({str(path) for path in paths}):
+        for record in dumps.load(path):
+            kind = record.get("type")
+            if kind == "Cell" and record.get("name"):
+                texts.append(("name", str(record["name"])))
+            elif kind == "Dialogue" and record.get("id"):
+                texts.append(("id", str(record["id"])))
+            elif kind == "Script" and record.get("text"):
+                texts.append(("text", str(record["text"])))
+    return texts
+
+
+def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
+                 masters: Iterable[tuple[str, str]]) -> list[dict[str, str]]:
+    """The forms of every compiled term that neither `seen` (the aligned
+    rows' matches) nor any of the `masters` texts matches, one entry per
+    defining layer, term and form."""
+    seen = set(seen)
+    texts = [(field_name, unescape(text)) for field_name, text in masters]
+    for scope in compiled.values():
+        for field_name, original in texts:
+            folded = fold(original)
+            matches = english_matches(scope, folded)
+            for position in matches.keys() | set(scope.reserved):
+                term = scope.terms[position]
+                matched, narrowed, _ = seen_forms(term, matches.get(position, set()),
+                                                  original, field_name, folded)
+                seen.update(form_key(term, "forward", form) for form in matched)
+                if term.names_only is not None and not is_name(field_name):
+                    continue
+                for reservation, (_, en_patterns) in zip(
+                        term.resolved.definition["reservations"], term.reservations):
+                    seen.update(form_key(term, "required", form) for form, pattern in
+                                zip(reservation["required_english_forms"], en_patterns)
+                                if pattern.search(narrowed))
+    absent: dict[SeenForm, dict[str, str]] = {}
+    for scope in compiled.values():
+        for term in scope.terms:
+            wanted = [("forward", form) for form in
+                      term.resolved.definition["matching"]["forward_english_forms"]]
+            wanted += [("required", form) for reservation in term.resolved.definition["reservations"]
+                       for form in reservation["required_english_forms"]]
+            for kind, form in wanted:
+                folded = fold(form) if kind == "forward" else form
+                key = form_key(term, kind, folded)
+                if key not in seen and key not in absent:
+                    absent[key] = {"term_id": key[1], "layer": key[0], "kind": kind, "form": form}
+    return [absent[key] for key in sorted(absent)]
+
+
+def absent_line(store: Store, item: dict[str, str]) -> str:
+    """One term form no English text matches, in the style of a stale row."""
+    return (f"lint: absent {collection_path(store, item['layer'])} "
+            + json.dumps(item, ensure_ascii=False))
+
+
 def analyze(store: Store, rows: Iterable[AlignedRow],
-            widths: NameWidths | None = None) -> CheckReport:
+            widths: NameWidths | None = None,
+            masters: Iterable[tuple[str, str]] | None = None) -> CheckReport:
     """Pure check result, including allowances and unresolved enforcement.
 
     `widths` measures the names that reach a clipping list (`load_widths`);
-    without it every name is held to its character limit.
+    without it every name is held to its character limit. With `masters`,
+    the English texts outside the rows (`master_texts`), the report also
+    lists the term forms no English matches (`absent_forms`).
     """
     rows = list(rows)
     resolve = resolver()
@@ -478,6 +580,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
         for layer, collection in store.collections.items()
         for definition in collection["terms"] for rule in sense_rules(layer, definition)}
     used_rules: set[RuleKey] = set()
+    # The term forms some row's English matches, for `absent_forms`.
+    seen: set[SeenForm] = set()
     report = CheckReport()
 
     def emit(row: AlignedRow, term: CompiledTerm, direction: str,
@@ -533,6 +637,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                              definition["spanish"]["preferred"],
                              definition["matching"]["forward_spanish_forms"], credited=credited)
                 matched = narrowed
+            if masters is not None:
+                seen.update(form_key(term, "forward", form) for form in matched)
             if matched:
                 ambiguous = all(form in ambiguous_forms for form in matched)
                 if ambiguous or not any(pattern.search(spanish) for pattern in term.spanish):
@@ -543,6 +649,10 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                 continue
             for reservation, (es_patterns, en_patterns) in zip(
                     definition["reservations"], term.reservations):
+                if masters is not None:
+                    seen.update(form_key(term, "required", form) for form, pattern in
+                                zip(reservation["required_english_forms"], en_patterns)
+                                if pattern.search(term_english))
                 if any(pattern.search(spanish) for pattern in es_patterns):
                     # An English spelling shared by senses cannot authorize a
                     # reverse semantic claim either. Unique aliases can select.
@@ -580,6 +690,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
     report.used_exceptions = len(used)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
     report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]
+    if masters is not None:
+        report.absent = absent_forms(compiled, seen, masters)
     return report
 
 
@@ -587,7 +699,8 @@ def check(aligned: str, explain: bool = False,
           machine: bool = False) -> CheckReport:
     store = Store.load()
     rows = list(read_aligned(aligned))
-    report = analyze(store, rows, load_widths(store.layout, rows))
+    masters = master_texts(source for row in rows for source in row["en_sources"])
+    report = analyze(store, rows, load_widths(store.layout, rows), masters)
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
     else:
@@ -609,11 +722,13 @@ def check(aligned: str, explain: bool = False,
         print(stale_line(store, exception), file=sys.stderr)
     for rule in report.stale_rules:
         print(stale_rule_line(store, rule), file=sys.stderr)
+    for item in report.absent:
+        print(absent_line(store, item), file=sys.stderr)
     print(f"check: {report.count('divergence', 'forward')} divergences, "
           f"{report.count('divergence', 'reverse')} reserved-word misuses, "
           f"{report.used_exceptions} allowed by term exceptions, "
           f"{report.rule_allowances} allowed by sense rules, "
-          f"{report.stale()} stale, "
+          f"{report.stale()} stale, {len(report.absent)} absent forms, "
           f"{report.count('non-enforcement')} non-enforcement", file=sys.stderr)
     shapes = collections.Counter(item.term_id for item in report.findings
                                  if item.direction == "shape")
@@ -785,7 +900,8 @@ def fix(aligned: str, src_dirs: list[str], dry: bool = False,
 
 
 def main(argv: list[str]) -> int:
-    """The exit status: 1 on a stale term exception, 0 otherwise."""
+    """The exit status: 1 on a stale term exception or rule or an absent
+    form, 0 otherwise."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     candidate = commands.add_parser("candidates")
@@ -806,7 +922,7 @@ def main(argv: list[str]) -> int:
             candidates(args.aligned, args.min_count)
         elif args.command == "check":
             report = check(args.aligned, args.explain, args.machine)
-            if report.stale():
+            if report.stale() or report.absent:
                 return 1
         else:
             from tools.layout import tree
