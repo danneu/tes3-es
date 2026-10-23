@@ -229,7 +229,7 @@ DIGEST line (AGENTS.md "How work is organized").
 
 - [x] C7. feat(voice): tones per bank, resolved by prefix rule and
   per-line override, used by generate and the UI (D1–D3, I4, I6)
-- [ ] C8. feat(voice): review state in provenance, existing clips
+- [x] C8. feat(voice): review state in provenance, existing clips
   approved, its shape gate and three-way progress (D5, D13, I1)
 - [ ] C9. feat(voice): propose grunt candidates per bank for the owner
   to mark no-speech (D4)
@@ -256,6 +256,10 @@ DIGEST line (AGENTS.md "How work is organized").
   tone has one.
 - C7: DIGEST.md sits 2 bytes under its size cap after C7; C8–C13 each
   owe a line, so they must fold into existing lines or something must give.
+- C8: the I1 shape rule lives in the `voice-text` gate, which already
+  reads the provenance and is in the check set, rather than a new check.
+  The 243 existing clips became `approved` by a one-time rewrite of
+  provenance.json, not a migration in code.
 
 ## Follow Up
 

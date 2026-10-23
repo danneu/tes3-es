@@ -797,3 +797,11 @@ Rule: each spoken line has a tone (`calm`, `aggressive`, `fear`, `pain`) from it
 Why: one voice per bank made calm lines from an aggro clone sound aggressive, and on v4 the direction tag changes delivery far more than seed or stability. Tones let a batch fill every line in a fitting delivery (plan/261023-0940/E8, E9).
 
 Rejected: a cloned voice per bank and tone (more voices than the plan's slots); a model judging each line's tone (6,700 judgments that drift between like lines).
+
+## TOOL-0471. A clip records whether the owner has heard it (2026-10-23)
+
+Rule: every clip's provenance entry carries `review`: `auto` for a take no one has heard, `approved` once the owner has; a promote in voice-ui writes `approved`. The `voice-text` gate fails any entry that is neither a no-speech mark nor a clip with a known review (`tools/checks/voice_text.py#shape_problems`). `just voice-progress` counts the vanilla files approved, auto and missing, and the README bar shows the auto share in a paler green (`tools/voice/voice_progress.py#counts`). plan/261023-0940/D5, D13, I1
+
+Why: a batch will publish thousands of clips no one has heard; the owner needs to know which, and a release mid-review should show how many (plan/261023-0940/AR2). The existing clips were all picked by ear, so they became `approved`.
+
+Rejected: a separate review list or queue file, which could drift from the clips it names (plan/261023-0940/I3); keeping unheard clips out of git (plan/261023-0940/RI4).

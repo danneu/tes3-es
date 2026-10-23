@@ -24,6 +24,12 @@ CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
 
 SKIP_TOOL: str = "none"
 DEFAULT_SKIP_REASON: str = "no speech"
+# A clip's provenance tool, and whether the owner has heard it: `auto` for
+# a batch take, `approved` once heard (plan/261023-0940/D5, I1).
+CLIP_TOOLS: frozenset[str] = frozenset({"elevenlabs", "manual"})
+REVIEW_AUTO: str = "auto"
+REVIEW_APPROVED: str = "approved"
+REVIEWS: frozenset[str] = frozenset({REVIEW_AUTO, REVIEW_APPROVED})
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "stability": 0.5,

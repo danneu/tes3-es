@@ -61,5 +61,28 @@ class VoiceTextTest(unittest.TestCase):
         self.assertEqual(self.found(records, provenance), [])
 
 
+class ShapeTest(unittest.TestCase):
+    """plan/261023-0940/I1: a provenance entry is a no-speech mark or a
+    reviewed clip."""
+
+    def test_marks_and_reviewed_clips_pass(self) -> None:
+        self.assertEqual(voice_text.shape_problems({
+            "a/m/Hit_1.mp3": {"tool": "none", "reason": "grunt"},
+            "a/m/Hlo_1.mp3": {"tool": "elevenlabs", "review": "auto", "text": "Hola."},
+            "a/m/Hlo_2.mp3": {"tool": "manual", "review": "approved"},
+        }), [])
+
+    def test_a_clip_with_no_review_fails(self) -> None:
+        found = voice_text.shape_problems({"a/m/Hlo_1.mp3": {"tool": "elevenlabs"}})
+        self.assertEqual(len(found), 1)
+        self.assertIn("a/m/Hlo_1.mp3", found[0])
+
+    def test_an_unknown_tool_or_review_fails(self) -> None:
+        self.assertEqual(len(voice_text.shape_problems({
+            "a/m/Hlo_1.mp3": {"tool": "tts", "review": "approved"},
+            "a/m/Hlo_2.mp3": {"tool": "manual", "review": "heard"},
+        })), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

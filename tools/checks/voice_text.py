@@ -31,6 +31,12 @@ owner voices it again. Each problem prints the command that does it
 (tools/voice/clips.py). The command it prints is the module, which works
 with or without a recipe (`just voice-drop` wraps it).
 
+Every provenance entry has one shape (plan/261023-0940/I1): a no-speech
+mark (tool "none") or a clip (tool `tools/voice/ui/store.py#CLIP_TOOLS`)
+whose `review` says whether the owner has heard it
+(`tools/voice/ui/store.py#REVIEWS`). Any other entry is a problem, which
+no keep row excuses.
+
 Rejected: making `voice-stale` the gate (it lists clips to regenerate,
 one row per clip), and comparing with the synthesis `text` alone (a
 respelled word would read as a mismatch).
@@ -54,6 +60,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.tree import align, keeps
+from tools.voice.ui import store
 from tools.voice.ui.catalog import differing_texts, normalize_voice_text
 from tools.voice.voice_stale import clip_key, recorded_texts
 
@@ -162,6 +169,26 @@ def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[M
     return problems(dirs, recorded)[0]
 
 
+def shape_problems(provenance: dict[str, Any]) -> list[str]:
+    """One line per provenance entry that is neither a no-speech mark nor a
+    clip with a known review state (plan/261023-0940/I1)."""
+    out: list[str] = []
+    for path, entry in sorted(provenance.items()):
+        if not isinstance(entry, dict):
+            out.append(f"voice-text: {path}\n  provenance entry is not an object")
+            continue
+        tool = entry.get("tool")
+        if tool == store.SKIP_TOOL:
+            continue
+        if tool not in store.CLIP_TOOLS:
+            out.append(f"voice-text: {path}\n  provenance tool {tool!r} is neither "
+                       f"{store.SKIP_TOOL!r} nor one of {sorted(store.CLIP_TOOLS)}")
+        elif entry.get("review") not in store.REVIEWS:
+            out.append(f"voice-text: {path}\n  clip review {entry.get('review')!r} is not "
+                       f"one of {sorted(store.REVIEWS)}")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     from tools.layout import tree
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
@@ -171,9 +198,12 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     provenance = layout.place(layer, "voice-provenance")
     recorded: dict[str, tuple[str, str]] = {}
+    shapes: list[str] = []
     if provenance.is_file():
         with provenance.open(encoding="utf-8") as stream:
-            recorded = recorded_texts(json.load(stream))
+            data = json.load(stream)
+        recorded = recorded_texts(data)
+        shapes = shape_problems(data)
     kept = keeps.read(str(layout.place(layer, "voice-text-keep")), KEEP_COLUMNS)
     used: set[keeps.Key] = set()
     left: list[Mismatch] = []
@@ -191,9 +221,11 @@ def main(argv: list[str] | None = None) -> int:
         print(group.line())
     for row in stale:
         print(row.stale_line("voice-text"))
-    print(f"voice-text: {len(left) + len(split)} problems, "
+    for shape in shapes:
+        print(shape)
+    print(f"voice-text: {len(left) + len(split) + len(shapes)} problems, "
           f"{keeps.summary(len(stale), len(kept))}")
-    return 1 if left or split or stale else 0
+    return 1 if left or split or stale or shapes else 0
 
 
 if __name__ == "__main__":

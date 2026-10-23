@@ -72,6 +72,36 @@ class VoiceProgressTests(unittest.TestCase):
 
         self.assertIn('width="160.00"', svg)
         self.assertIn("1 / 4 (25.00%)", svg)
+        self.assertNotIn("unheard", svg)
+
+    def test_svg_marks_the_unheard_share(self) -> None:
+        svg = voice_progress.progress_svg(2, 4, auto=1)
+
+        self.assertIn('width="320.00"', svg)
+        self.assertIn('width="160.00"', svg)
+        self.assertIn("2 / 4 (50.00%), 1 unheard", svg)
+
+    def test_files_count_as_approved_auto_or_missing(self) -> None:
+        # plan/261023-0940/D13: a mark and a heard clip are approved, an
+        # unheard batch clip is auto, and a clip without review is approved.
+        english = {"a/hit_1.mp3", "a/hlo_1.mp3", "a/hlo_2.mp3", "a/hlo_3.mp3", "a/hlo_4.mp3"}
+        spanish = {"a/hlo_1.mp3", "a/hlo_2.mp3", "a/hlo_3.mp3"}
+        provenance = {
+            "a/hit_1.mp3": {"tool": "none"},
+            "a/hlo_1.mp3": {"tool": "elevenlabs", "review": "approved"},
+            "a/hlo_2.mp3": {"tool": "elevenlabs", "review": "auto"},
+            "a/hlo_3.mp3": {"tool": "manual"},
+        }
+        found = voice_progress.counts(english, spanish, provenance)
+        self.assertEqual(found, voice_progress.Counts(approved=3, auto=1, missing=1))
+        self.assertEqual(found.total, 5)
+
+    def test_provenance_paths_are_folded(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "provenance.json"
+            path.write_text('{"A\\\\M\\\\Hlo_1.mp3": {"tool": "none"}}', encoding="utf-8")
+            self.assertEqual(voice_progress.read_provenance(path),
+                             {"a/m/hlo_1.mp3": {"tool": "none"}})
 
 
 if __name__ == "__main__":

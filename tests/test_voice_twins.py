@@ -279,7 +279,7 @@ class ServerTest(unittest.TestCase):
     def test_promoting_a_twins_clip_moves_it_to_its_own_path(self) -> None:
         fixture, state = self.run_promote(pair())
         self.assertTrue((fixture.audio / "n/m/Hlo_1F.mp3").is_file())
-        self.assertIn("n/m/Hlo_1F.mp3", fixture.store.provenance())
+        self.assertEqual(fixture.store.provenance()["n/m/Hlo_1F.mp3"]["review"], "approved")
         self.assertEqual(fixture.records()[2]["sound_path"], OWN)
         self.assertEqual(fixture.records()[1]["sound_path"], MALE)
         with mock.patch.object(server.State, "run_voice_progress"), \

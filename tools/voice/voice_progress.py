@@ -1,4 +1,10 @@
-"""Generate the README progress block for Spanish voice files."""
+"""Generate the README progress block for Spanish voice files.
+
+A vanilla voice file is approved (its clip was heard, or it is marked no
+speech), auto (a batch clip nobody has heard yet) or missing
+(plan/261023-0940/D13). The bar counts approved and auto files as ported
+and marks the auto share apart.
+"""
 
 from __future__ import annotations
 
@@ -7,8 +13,10 @@ from html import escape
 import json
 import os
 from pathlib import Path
+from typing import Any, NamedTuple
 
 from tools.tree.align import twin_sound_path
+from tools.voice.ui.store import REVIEW_AUTO, SKIP_TOOL
 
 
 START = "<!-- voice-progress:start -->"
@@ -35,19 +43,43 @@ def unmatched_paths(english: set[str], spanish: set[str]) -> set[str]:
     return spanish - english - twins
 
 
-def no_speech_paths(provenance: Path | None) -> set[str]:
-    """Return the case-insensitive paths marked as needing no translation."""
+class Counts(NamedTuple):
+    """The vanilla voice files by review state."""
+    approved: int
+    auto: int
+    missing: int
+
+    @property
+    def total(self) -> int:
+        return self.approved + self.auto + self.missing
+
+
+def read_provenance(provenance: Path | None) -> dict[str, Any]:
+    """Return the provenance entries keyed by case-insensitive path."""
     if provenance is None or not provenance.is_file():
-        return set()
+        return {}
     with provenance.open(encoding="utf-8") as stream:
         data = json.load(stream)
     if not isinstance(data, dict):
-        return set()
-    return {
-        str(path).replace("\\", "/").casefold()
-        for path, entry in data.items()
-        if isinstance(entry, dict) and entry.get("tool") == "none"
-    }
+        return {}
+    return {str(path).replace("\\", "/").casefold(): entry
+            for path, entry in data.items() if isinstance(entry, dict)}
+
+
+def counts(english: set[str], spanish: set[str], provenance: dict[str, Any]) -> Counts:
+    """Count the English files approved, auto and missing. A no-speech mark
+    is approved; a clip is auto only while its provenance says so."""
+    approved = auto = 0
+    for path in english:
+        entry = provenance.get(path, {})
+        if path in spanish:
+            if entry.get("review") == REVIEW_AUTO:
+                auto += 1
+            else:
+                approved += 1
+        elif entry.get("tool") == SKIP_TOOL:
+            approved += 1
+    return Counts(approved, auto, len(english) - approved - auto)
 
 
 def progress_line(image: str) -> str:
@@ -55,15 +87,24 @@ def progress_line(image: str) -> str:
     return f"![Voice acting progress]({image})"
 
 
-def progress_svg(ported: int, total: int) -> str:
-    """Render a GitHub-compatible progress bar as SVG."""
+def progress_svg(ported: int, total: int, auto: int = 0) -> str:
+    """Render a GitHub-compatible progress bar as SVG. `auto` of the
+    `ported` files are unheard: they fill the bar's tail in a paler green,
+    and the label counts them."""
     percent = ported / total * 100 if total else 0.0
     width = percent * 6.4
-    label = escape(f"{ported:,} / {total:,} ({percent:.2f}%)")
+    heard = (ported - auto) / total * 640 if total else 0.0
+    text = f"{ported:,} / {total:,} ({percent:.2f}%)"
+    if auto:
+        text += f", {auto:,} unheard"
+    label = escape(text)
+    fills = f'  <rect width="{width:.2f}" height="32" rx="6" fill="#2da44e"/>\n'
+    if auto:
+        fills = (f'  <rect width="{width:.2f}" height="32" rx="6" fill="#7ee2a8"/>\n'
+                 f'  <rect width="{heard:.2f}" height="32" rx="6" fill="#2da44e"/>\n')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="640" height="32" role="img" aria-label="Voice acting progress: {label}">
   <rect width="640" height="32" rx="6" fill="#30363d"/>
-  <rect width="{width:.2f}" height="32" rx="6" fill="#2da44e"/>
-  <text x="320" y="21" text-anchor="middle" font-family="Verdana, sans-serif" font-size="14" fill="#ffffff">{label}</text>
+{fills}  <text x="320" y="21" text-anchor="middle" font-family="Verdana, sans-serif" font-size="14" fill="#ffffff">{label}</text>
 </svg>
 """
 
@@ -125,14 +166,14 @@ def main() -> None:
 
     english = audio_paths(args.english)
     spanish = audio_paths(args.spanish)
-    no_speech = no_speech_paths(args.provenance)
-    ported = len(english & (spanish | no_speech))
+    found = counts(english, spanish, read_provenance(args.provenance))
+    ported = found.approved + found.auto
     unmatched = unmatched_paths(english, spanish)
     if unmatched:
         names = ", ".join(sorted(unmatched))
         raise ValueError(f"Spanish voice files without an English counterpart: {names}")
     args.svg.parent.mkdir(parents=True, exist_ok=True)
-    svg = progress_svg(ported, len(english))
+    svg = progress_svg(ported, len(english), found.auto)
     svg_changed = not args.svg.exists() or args.svg.read_text(encoding="utf-8") != svg
     if svg_changed:
         args.svg.write_text(svg, encoding="utf-8")
@@ -140,7 +181,8 @@ def main() -> None:
     changed = update_readme(args.readme, progress_line(image))
     changed = changed or svg_changed
     state = "updated" if changed else "already current"
-    print(f"voice progress: {ported}/{len(english)} ({state})")
+    print(f"voice progress: {ported}/{len(english)} ({state}); approved {found.approved}, "
+          f"auto {found.auto}, missing {found.missing}")
 
 
 if __name__ == "__main__":

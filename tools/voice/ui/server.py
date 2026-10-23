@@ -494,6 +494,8 @@ class State:
         record.setdefault("source_text", entry["spanish"] or "")
         record["candidate"] = candidate_id
         record["promoted"] = store.now_stamp()
+        # The owner picked this take by ear (plan/261023-0940/D5).
+        record["review"] = store.REVIEW_APPROVED
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
         if twin_of:
