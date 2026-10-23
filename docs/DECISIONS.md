@@ -465,13 +465,13 @@ Rejected: "un buen rato" for mourning; capitalizing "el Museo".
 
 ## DEC-0086. Restore a dropped placeholder by a checked edit; Louis Beauchamp's voice (2026-09-08)
 
-Rule: A dropped placeholder such as %PCName is restored by a separately checked direct edit, never by forcing the placeholder guard. Louis Beauchamp's lines keep his hesitations and false starts and say "barco volador", like his topic "mi barco volador"; that is not a global term for airship.
+Rule: A dropped placeholder such as %PCName is restored by a separately checked direct edit, never by forcing the placeholder guard. Louis Beauchamp's lines keep his hesitations and false starts and say "barco volador", like his topic "mi barco volador". Everyone else says "aeronave" for airship, the quest included ("La aeronave de retazos"); a line whose English says "flying ship" keeps "barco volador" (term row `airship.vehicle`).
 
-Why: forcing the guard would let any other dropped token through unseen. Louis stammers throughout the English; the stammer is his character.
+Why: forcing the guard would let any other dropped token through unseen. Louis stammers throughout the English; the stammer is his character. One English word gets one Spanish word everywhere else (the owner, 2026-10-22).
 
 Rejected:
 - Smoothing Louis's false starts into fluent Spanish: it loses the character the English draws.
-- Taking his "barco volador" as the corpus term for airship: the corpus uses three words, and no quest title was decided here.
+- Taking his "barco volador" as the corpus term for airship: it is his own phrase.
 
 ## DEC-0109. A line keeps what its English promises, not what its script does (2026-09-08)
 
@@ -1309,7 +1309,7 @@ Rejected: resetting prev_id and next_id from the masters wholesale: it detaches 
 
 ## DEC-0356. Cited work titles: sentence case in straight double quotes (2026-10-19)
 
-Rule: A cited book, poem, song, sermon, prophecy verse or foreign title is sentence case in straight double quotes, a needed article outside (`las "Crónicas de Nchuleft"`). A thing in the world keeps its capitals ("las Siete Visiones"); laws and charters keep theirs, unquoted ("Ley de Gremios"); a label (a Book's name, quest name, title line) takes no quotes, and a name's own quote marks stay as in the English ("'Diez-Lenguas' Weerhat"; spoken lines write the topic id). A title's words used as a description are plain ("las siete maldiciones"). A title topic id is sentence case (DEC-0185).
+Rule: A cited book, periodical, poem, song, sermon, scripture, prophecy verse or foreign title is sentence case in straight double quotes, a needed article outside (`las "Crónicas de Nchuleft"`). A thing in the world keeps its capitals ("las Siete Visiones"); laws and charters keep theirs, unquoted ("Ley de Gremios"); a label (a Book's name, quest name, title line) takes no quotes, and a name's own quote marks stay as in the English ("'Diez-Lenguas' Weerhat"; spoken lines write the topic id). Title words used descriptively are plain ("las siete maldiciones"). A title topic id is sentence case (DEC-0185).
 
 Why: A bare sentence-case title reads as prose. Curly quotes and « are not separators in OpenMW's keyword search and break links.
 
@@ -1330,7 +1330,7 @@ Rejected:
 
 ## DEC-0360. Stage directions stay directions, as in vanilla (2026-10-20)
 
-Rule: Where the English subtitle is a direction for the actor, the Spanish is the same direction, one form per English form, with the English punctuation: Groan "Gemido.", Grunt and Growl "Gruñido.", Growls "Gruñe", Cough "Tos.", Whistle and Whistles "Silbido.", Whistling "Silbando.", Sniff "Olfateo.", Clears or Clearing throat "Se aclara la garganta.", Gasp "Jadeo.", Sigh "Suspiro.", Scream "Grito.", Humm, Humming and Humms "Canturreo.", Hiss "Siseo", Hisses "Sisea", Roar "Rugido", Wheeze "Resuello", Purr "Ronroneo.", Purrs "Ronronea.", Squeak "Chillido". Another direction of that kind follows the pattern. A subtitle that writes a sound keeps its sound (DEC-0194, DEC-0331), and a line with a Spanish clip is listed, not changed.
+Rule: Where the English subtitle is a direction for the actor, the Spanish is the same direction, one form per English form, with the English punctuation: Groan "Gemido.", Grunt and Growl "Gruñido.", Growls "Gruñe", Cough "Tos", Yell "Alarido.", Whistle and Whistles "Silbido.", Whistling "Silbando.", Sniff "Olfateo.", Clears or Clearing throat "Se aclara la garganta.", Gasp "Jadeo.", Sigh "Suspiro.", Scream "Grito.", Humm, Humming and Humms "Canturreo.", Hiss "Siseo", Hisses "Sisea", Roar "Rugido", Wheeze "Resuello", Purr "Ronroneo.", Purrs "Ronronea.", Squeak "Chillido". Another direction of that kind follows the pattern. A subtitle that writes a sound keeps its sound (DEC-0194, DEC-0331), and a line with a Spanish clip is listed, not changed.
 
 Why: vanilla's direction is what English players read; a subtitle can only guess at the sound the clip makes.
 

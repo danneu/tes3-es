@@ -51,7 +51,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - A title or sense decision needs the whole relevant quest or book read first, mechanics checked where they decide it, to keep a rendering or change it; notes and disputes cite the decisive evidence. A sweep on an English word checks each hit's speaker and sense. (DEC-0055)
 - Opus writes and verifies every prose batch; Sonnet writes only flag-driven passes. Extract chunks right before their run; no two units of a run carry one record. The Codex CLI is not a writer. (DEC-0051, DEC-0068)
 - A fix routed to a twin outside its batch goes in the batch's commit, by a script with an expected-before check that refuses any line with a Spanish clip. (DEC-0359)
-- Restore a dropped placeholder such as %PCName by a checked direct edit, never by forcing the placeholder guard. Louis Beauchamp keeps his false starts and "barco volador", not a global term. (DEC-0086)
+- Restore a dropped placeholder such as %PCName by a checked direct edit, never by forcing the placeholder guard. Louis Beauchamp keeps his false starts and "barco volador"; everyone else says "aeronave". (DEC-0086)
 - Each layer keeps every part under `layers/<id>/`, declared by `layer.toml`; `tools/layout.py` owns every path. `scratch/` is untracked and never cited: briefs go in `docs/briefs/`, committed before a run, plans in `docs/plans/`, an entry's files in `docs/evidence/<entry>/`. (TOOL-0369)
 - `just doc-paths` fails when a live doc cites a path git does not track, DECISIONS and TOOLING entries included. Record skips of `just spell` live in the layer's own `spell-skip.txt`; the inherited word list holds words only. (TOOL-0369)
 
