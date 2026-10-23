@@ -166,12 +166,14 @@ class ElevenClient:
         return found
 
     def subscription(self) -> dict[str, Any]:
-        """Return the character usage counters for the account."""
+        """Return the character and voice-slot counters for the account."""
         payload = self._json("GET", "/v1/user/subscription")
         return {
             "character_count": payload.get("character_count"),
             "character_limit": payload.get("character_limit"),
             "next_character_count_reset_unix": payload.get("next_character_count_reset_unix"),
+            "voice_limit": payload.get("voice_limit"),
+            "voice_slots_used": payload.get("voice_slots_used"),
         }
 
     def text_to_speech(

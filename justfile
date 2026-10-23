@@ -138,6 +138,12 @@ voice-drop layer="" *targets:
 voice-ui layer="":
     python3 -m tools.voice.ui.server {{layer}}
 
+# Clone a voice bank's voice from its longest calm lines, save its tones and
+# generate one test line per tone to audition in voice-ui.
+# `just voice-clone <bank> [--layer ID] [--dry-run]`
+voice-clone bank *args: _need-mw-data
+    python3 -m tools.voice.baseline clone "{{bank}}" {{args}}
+
 # Build the layer's aligned table: English vs Spanish text, one row per field.
 # Dumps each English master the layer sees with tes3conv first.
 align layer="": _need-mw-data

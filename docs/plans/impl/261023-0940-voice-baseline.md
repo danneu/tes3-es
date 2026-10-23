@@ -235,7 +235,7 @@ DIGEST line (AGENTS.md "How work is organized").
   to mark no-speech (D4)
 - [x] C10. fix(voice): publish clips and rewrite plugins for twin moves
   atomically (D14)
-- [ ] C11. feat(voice): `just voice-clone` auto-samples, clones and
+- [x] C11. feat(voice): `just voice-clone` auto-samples, clones and
   auditions a bank (D7)
 - [ ] C12. feat(voice): `just voice-fill` fills banks under a credit
   floor, resumes, and flags suspects (D8–D10, D12, D14, I2, I3)
@@ -260,6 +260,10 @@ DIGEST line (AGENTS.md "How work is organized").
   reads the provenance and is in the check set, rather than a new check.
   The 243 existing clips became `approved` by a one-time rewrite of
   provenance.json, not a migration in code.
+- C11: `voice-clone` refuses a bank that already has a voice (re-cloning
+  is by hand in voice-ui, as D7 says), and its test take per tone is the
+  bank's median-length line of that tone. `tools/voice/baseline.py` will
+  also hold `fill` (C12).
 
 ## Follow Up
 
