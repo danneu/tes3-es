@@ -14710,53 +14710,6 @@
     "flags": "",
     "id": "369531015604998",
     "prev_id": "288934533283322255",
-    "next_id": "369531015604998F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Dark Elf",
-    "speaker_class": "Guard",
-    "speaker_faction": "Temple",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "Vo\\ord\\Atk_ORM002.mp3",
-    "text": "¡Zopenco!",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "GreaterEqual",
-        "id": "Random100",
-        "value": {
-          "type": "Integer",
-          "data": 60
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "369531015604998F",
-    "prev_id": "369531015604998",
     "next_id": "51199960224937735",
     "data": {
       "dialogue_type": "Voice",
@@ -14772,7 +14725,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\ord\\Atk_ORM002.mp3",
-    "text": "¡Zopenca!",
+    "text": "¡Imbécil!",
     "filters": [
       {
         "index": 0,
@@ -14784,17 +14737,6 @@
           "type": "Integer",
           "data": 60
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -14803,7 +14745,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "51199960224937735",
-    "prev_id": "369531015604998F",
+    "prev_id": "369531015604998",
     "next_id": "15102261471744128868",
     "data": {
       "dialogue_type": "Voice",
