@@ -344,8 +344,8 @@ lists asks `tools/tree/align.py#listed_key` instead of testing membership.
 (2) No script edits a record the `variety-keep` or `spell-nofix` list names,
 a twin through its male line included: `player_sex split` and `reslot`
 refuse it, and `batch-apply` even with `--force`, unless `--allow-protected
-<id>` names that record. In `split` and `batch-apply` an allowed id that
-nothing edits refuses the command.
+<id>` names that record. In all three an allowed id that nothing edits
+refuses the command.
 
 Why: the owner approves an edit of a protected record one at a time
 (DEC-0003), and a twin needs the exemptions of the line it copies.

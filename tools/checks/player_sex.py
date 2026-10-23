@@ -1031,7 +1031,8 @@ def reslot(table: Table, index: Index, specs: Iterable[str],
     still reports it. Refuses the whole list (nothing changed) for an id
     no row names, a pair that is not PcSex 0 and 1 in its last filters, a
     line whose other filters share a slot, and a male line `protected`
-    names unless `allowed` names its id (as `split`)."""
+    names unless `allowed` names its id (as `split`); an allowed id that
+    names no protected pair this call moves is refused too."""
     wanted = {i.lower() for i in allowed}
     named = sorted(set(specs))
     chosen: set[int] = set()
@@ -1066,6 +1067,11 @@ def reslot(table: Table, index: Index, specs: Iterable[str],
                              "(variety-keep, spell-nofix) names it; reslot it only with "
                              f"the owner's approval, --allow-protected {row.male_id}")
         planned.append((row, male, free))
+    unused = wanted - {row.male_id.lower() for row, _male, _free in planned
+                       if f"dialogueinfo:{row.male_id}".lower() in protected}
+    if unused:
+        raise ValueError(f"--allow-protected {', '.join(sorted(unused))}: "
+                         "no pair reslotted here is a protected line of that id")
     changed_files: list[str] = []
     for row, male, free in planned:
         twin = male.after()

@@ -402,6 +402,23 @@ class SlotTests(PairFixture):
         self.reslot(protected=protected, allowed=("10",))
         self.assertEqual(self.slots(), [[0, 5], [0, 5]])
 
+    def test_reslot_refuses_a_permission_nothing_uses(self) -> None:
+        """As `split` and `batch-apply`: a stale --allow-protected must not
+        linger in a command (TOOL-0412)."""
+        self.plant(0)
+        protected = frozenset({"dialogueinfo:10"})
+        for allowed in (("10", "20"), ("10",)):
+            with self.subTest(allowed=allowed), \
+                    self.assertRaisesRegex(ValueError, "--allow-protected "):
+                # 20 is no pair; 10 is listed but not protected here.
+                self.reslot(protected=protected if len(allowed) > 1 else frozenset(),
+                            allowed=allowed)
+        self.assertEqual(self.slots(), [[0, 0], [0, 0]])
+        # A sound pair moves nothing, so its permission is unused too.
+        self.reslot(protected=protected, allowed=("10",))
+        with self.assertRaisesRegex(ValueError, "--allow-protected 10"):
+            self.reslot(protected=protected, allowed=("10",))
+
 
 class UnsplitTests(unittest.TestCase):
     """`unsplit` is the inverse of `split`: the male line comes back byte for byte."""
