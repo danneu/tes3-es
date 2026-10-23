@@ -99,17 +99,20 @@ def bank_entries(state: server.State, bank: str) -> list[dict[str, Any]]:
     return [entry for entry in built.files if entry["group"] == bank]
 
 
-def pick_sample(state: server.State, entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Return the bank's longest neutral lines that fit the cloning limits,
-    longest first. Twins are left out: they replay their male line's audio.
-    A line whose English another picked line already says is left out too:
-    a repeat adds no new speech to the sample."""
-    neutral = [entry for entry in entries
-            if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == "neutral"]
-    sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in neutral]
+def pick_sample(state: server.State, entries: list[dict[str, Any]],
+                tone: str = tones.DEFAULT_TONE) -> list[dict[str, Any]]:
+    """Return the bank's longest lines of one tone that fit the cloning
+    limits, longest first. Twins are left out: they replay their male line's
+    audio. A line whose English another picked line already says is left out
+    too: a repeat adds no new speech to the sample, and so is a grunt
+    candidate or a line with no English text."""
+    toned = [entry for entry in entries
+             if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == tone
+             and (entry["english"] or "").strip() and not catalog.grunt_candidate(entry)]
+    sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in toned]
     state.audio_cache.warm_durations([item for item in sources if item[1].is_file()])
     timed: list[tuple[float, dict[str, Any]]] = []
-    for entry, (key, path) in zip(neutral, sources):
+    for entry, (key, path) in zip(toned, sources):
         if path.is_file():
             seconds = state.audio_cache.duration(key, path)
             if seconds:
@@ -128,7 +131,7 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]]) -> list[dict
         picked.append(entry)
         total += seconds
     if not picked:
-        raise BaselineError("the bank has no neutral English line to sample")
+        raise BaselineError(f"the bank has no {tone} English line to sample")
     return picked
 
 

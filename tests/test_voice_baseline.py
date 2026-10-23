@@ -78,6 +78,18 @@ class CloneTests(unittest.TestCase):
         self.assertEqual([entry["path"] for entry in picked],
                          ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
 
+    def test_a_sample_of_another_tone_takes_that_tones_lines(self) -> None:
+        entries = baseline.bank_entries(self.state, "d/m")
+        picked = baseline.pick_sample(self.state, entries, "aggressive")
+        self.assertEqual([entry["path"] for entry in picked], ["d/m/Atk_DM001.mp3"])
+
+    def test_the_sample_leaves_out_grunts(self) -> None:
+        # A Spanish line that reads as its English is a grunt candidate.
+        self.files[3]["english"] = self.files[3]["spanish"]
+        with self.assertRaisesRegex(baseline.BaselineError, "no aggressive"):
+            baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"),
+                                 "aggressive")
+
     def test_a_clone_saves_the_tones_and_auditions_one_line_each(self) -> None:
         takes = baseline.clone(self.state, "d/m")
         saved = self.state.store.voice_for("d/m") or {}
