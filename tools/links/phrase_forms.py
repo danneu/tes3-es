@@ -31,8 +31,9 @@ without the `.top` sees a marked word as plain text, with no link.
               script, a Script, a book or any other record. Only the
               dialogue window parses hypertext; a subtitle or a book would
               show the marks;
-  not-twin    a marker in a line that is not a female twin (`<id>F`,
-              DEC-0388(2): only those lines carry markers);
+  not-twin    a marker in a line only a male player may hear: not a
+              female twin (`<id>F`) nor a line testing PcSex == 1
+              (DEC-0388(2): only lines she alone hears carry markers);
   unmapped    a marker whose shown form has no row;
   dead        a row whose topic is no live Spanish Topic id;
   bad-row     a row the engine cannot read as written: a form or topic with
@@ -201,27 +202,37 @@ class Problem:
         return f"phrase-forms: {self.kind} {self.where} -- {self.detail}"
 
 
-def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str, bool]]:
-    """(where, text, info id, parsed) for every text of the records that
-    holds a marker. `parsed` is whether the engine parses it as hypertext:
-    only a Topic, Greeting or Persuasion line's text is."""
+def female_only(rec: Record) -> bool:
+    """Whether a line fires only for a female player: a female twin, or a
+    line whose filters test PcSex == 1."""
+    if str(rec.get("id") or "").endswith(TWIN_SUFFIX):
+        return True
+    return any(f.get("function") == "PcSex" and f.get("comparison") == "Equal"
+               and (f.get("value") or {}).get("data") == 1
+               for f in rec.get("filters") or [])
+
+
+def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, bool, bool]]:
+    """(where, text, female only, parsed) for every text of the records
+    that holds a marker. `parsed` is whether the engine parses it as
+    hypertext: only a Topic, Greeting or Persuasion line's text is."""
     for rec in records:
         rtype = str(rec.get("type") or "")
         if rtype == "Script":
             for literal in script_literals(str(rec.get("text") or "")):
                 if markers.has_marker(literal):
-                    yield f"Script {rec.get('id')}", literal, "", False
+                    yield f"Script {rec.get('id')}", literal, False, False
             continue
         for field, text in align.texts(rec):
             if markers.has_marker(text):
                 kind = str((rec.get("data") or {}).get("dialogue_type") or "")
                 parsed = rtype == "DialogueInfo" and kind in markers.MARKED_KINDS
                 where = f"{rtype} {rec.get('id')}" + ("" if field == "text" else f" {field}")
-                yield where, text, str(rec.get("id") or "") if parsed else "", parsed
+                yield where, text, parsed and female_only(rec), parsed
         if rtype == "DialogueInfo":
             for literal in script_literals(str(rec.get("script_text") or "")):
                 if markers.has_marker(literal):
-                    yield f"DialogueInfo {rec.get('id')} script_text", literal, "", False
+                    yield f"DialogueInfo {rec.get('id')} script_text", literal, False, False
 
 
 def check(rows: list[Row], records: Iterable[Record], live: set[str]
@@ -246,15 +257,15 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
         if row.topic.lower() not in live:
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
-    for where, text, iid, parsed in marked_texts(records):
+    for where, text, hers, parsed in marked_texts(records):
         for _beg, _end, form in markers.explicit(text):
             if not parsed:
                 problems.append(Problem("misplaced", where,
                                         f"@{form}# where the engine shows the marks"))
                 continue
-            if not iid.endswith(TWIN_SUFFIX):
+            if not hers:
                 problems.append(Problem("not-twin", where,
-                                        f"@{form}# outside a female twin (DEC-0388(2))"))
+                                        f"@{form}# in a line a male player hears (DEC-0388(2))"))
             if form in by_phrase:
                 used.add(form)
             else:

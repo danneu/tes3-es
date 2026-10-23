@@ -28,6 +28,11 @@ How the engine merges it (references/openmw f4bec414):
   (components/esm3/dialoguecondition.cpp#DialogueCondition::load,
   apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStructs). So a row
   whose was is null may add a filter at the end of the list (`EMPTY`).
+- A string in a script ends only at `"`
+  (components/compiler/scanner.cpp#Scanner::scanName), so a `"` string the
+  master closes with `'` swallows the code after it. A `script_text` row
+  may fix only such delimiters (`delimiter_fix`); core holds the script in
+  Spanish, so the build replays the fix on core's script (`replay_fix`).
 
 The header masters are the English masters of the core plugins the records
 come from, then those plugins, so the engine refuses to load the plugin
@@ -65,6 +70,8 @@ COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong
 TYPES: frozenset[str] = frozenset({'DialogueInfo'})
 # Fields no row may change: the record's identity and place, its flags and
 # its text (DEC-0431(6): a wrong English line is a translation matter).
+# `script_text` holds strings too, so a row on it may fix only delimiters
+# (`delimiter_fix`).
 FORBIDDEN: frozenset[str] = frozenset({'type', 'id', 'prev_id', 'next_id', 'flags', 'text'})
 FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
 STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
@@ -182,6 +189,124 @@ def ladder_problem(row: 'Row', record: Record) -> str:
         return ''
     return (f'the new filter tests {"/".join(k for k in added if k)}, which no other filter '
             'of the corrected line tests')
+
+
+# --- script delimiter fixes --------------------------------------------------------
+
+# The one script field a row may change, and only its string delimiters
+# (`delimiter_fix`): core holds it in Spanish, so the fix is replayed there.
+SCRIPT_FIELD: tuple[Step, ...] = ('script_text',)
+
+
+def literals(line: str) -> list[tuple[int, int]]:
+    """Each string literal of one script line as the engine scans it, as
+    (opening quote, closing quote) indexes: a string opens at a `"` outside
+    a comment and ends only at the next `"`
+    (references/openmw f4bec414,
+    components/compiler/scanner.cpp#Scanner::scanName). An unclosed string
+    ends at the line's end, len(line)."""
+    out: list[tuple[int, int]] = []
+    start = -1
+    for pos, char in enumerate(line):
+        if start < 0:
+            if char == ';':
+                break
+            if char == '"':
+                start = pos
+        elif char == '"':
+            out.append((start, pos))
+            start = -1
+    if start >= 0:
+        out.append((start, len(line)))
+    return out
+
+
+def skeleton(line: str) -> str:
+    """The line's code: each string emptied, the comment dropped."""
+    out, last = '', 0
+    spans = literals(line)
+    for start, end in spans:
+        out += line[last:start + 1] + '"'
+        last = end + 1
+    rest = line[last:] if not spans or spans[-1][1] < len(line) else ''
+    return out + rest.split(';', 1)[0]
+
+
+@dataclass(frozen=True)
+class Fix:
+    """One `'` that closes a `"` string in the master's script."""
+    line: int  # the script line
+    literal: int  # the engine's literal of that line that swallows the `'`
+    swallowed: str  # that literal from the `'` to its end: the code it ate
+
+
+def delimiter_fix(was: Any, now: Any) -> tuple[list[Fix], str]:
+    """The fixes that turn `was` into `now`, or why `now` is not a
+    delimiter fix of `was`.
+
+    A delimiter fix changes only `'` into `"`, each at a place where `was`
+    has the `'` inside one engine literal and `now` closes the string
+    opened by that literal's `"` with it. Every other character is kept,
+    so each string of `now` holds exactly the words `was` meant it to hold:
+    the fix changes no text (DEC-0431(6)).
+
+    Rejected: a free-form script row, which could change text or code;
+    matching the Spanish by its words, which differ from the English."""
+    if not isinstance(was, str) or not isinstance(now, str):
+        return [], 'a script_text row holds strings'
+    old_lines, new_lines = was.split('\n'), now.split('\n')
+    if len(was) != len(now) or [len(x) for x in old_lines] != [len(x) for x in new_lines]:
+        return [], 'now must differ from was only in string delimiters (\' to ")'
+    fixes: list[Fix] = []
+    for number, (old, new) in enumerate(zip(old_lines, new_lines)):
+        changed = [p for p, (a, b) in enumerate(zip(old, new)) if a != b]
+        if any(old[p] != "'" or new[p] != '"' for p in changed):
+            return [], 'now must differ from was only in string delimiters (\' to ")'
+        if not changed:
+            continue
+        old_spans, new_spans = literals(old), literals(new)
+        for pos in changed:
+            inside = [n for n, (s, e) in enumerate(old_spans) if s < pos < e]
+            closes = [(s, e) for s, e in new_spans if e == pos]
+            if not inside or not closes or closes[0][0] != old_spans[inside[0]][0]:
+                return [], (f'script line {number + 1}: the \' at {pos + 1} does not close the '
+                            'string its " opens')
+            start, end = old_spans[inside[0]]
+            if any(pos < p <= end for p in changed):
+                return [], f'script line {number + 1}: two fixes in one engine string'
+            fixes.append(Fix(number, inside[0], old[pos:end + 1]))
+        if any(e == len(new) for _s, e in new_spans):
+            return [], f'script line {number + 1}: now leaves a string unclosed'
+    return fixes, ''
+
+
+def replay_fix(fixes: list[Fix], now: str, core: Any) -> tuple[str, str]:
+    """Core's script with the fixes applied, or why core lacks the master's
+    error: each fixed line of core must have, in the same engine literal,
+    the same swallowed code ending it, and the repaired line must have the
+    code of `now`'s line with only its strings' words different."""
+    if not isinstance(core, str):
+        return '', 'core holds no script'
+    lines, wanted = core.split('\n'), now.split('\n')
+    if len(lines) != len(wanted):
+        return '', f'core\'s script has {len(lines)} lines, the master\'s {len(wanted)}'
+    for fix in fixes:
+        line = lines[fix.line]
+        spans = literals(line)
+        if fix.literal >= len(spans):
+            return '', f'script line {fix.line + 1}: core has no string {fix.literal + 1}'
+        _start, end = spans[fix.literal]
+        pos = end + 1 - len(fix.swallowed)
+        if line[pos:end + 1] != fix.swallowed or pos <= spans[fix.literal][0]:
+            return '', (f'script line {fix.line + 1}: core\'s string {fix.literal + 1} does not '
+                        f'end in the master\'s mis-closed {fix.swallowed!r}')
+        lines[fix.line] = line[:pos] + '"' + line[pos + 1:]
+    for number in {fix.line for fix in fixes}:
+        if skeleton(lines[number]) != skeleton(wanted[number]):
+            return '', (f'script line {number + 1}: core\'s repaired code '
+                        f'{skeleton(lines[number])!r} is not the master\'s '
+                        f'{skeleton(wanted[number])!r}')
+    return '\n'.join(lines), ''
 
 
 def get_at(value: Any, path: tuple[Step, ...]) -> Any:
@@ -404,7 +529,23 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
         if twin is not None:
             targets.append((hit.pos + 1, twin))
         broken = False
-        if is_empty_slot(row):
+        # What each target gets: now, or for a script row core's own
+        # script with the same delimiters fixed.
+        values: dict[int, Any] = {pos: row.now for pos, _target in targets}
+        if row.path == SCRIPT_FIELD:
+            fixes, why = delimiter_fix(row.was, row.now)
+            if why:
+                problem('script', why)
+                continue
+            for pos, target in targets:
+                fixed, why = replay_fix(fixes, row.now, get_at(target, row.path))
+                if why:
+                    problem('core', f'{target.get("id")}: {why}')
+                    broken = True
+                values[pos] = fixed
+            if broken:
+                continue
+        elif is_empty_slot(row):
             # The line as the rows before this one left it.
             current = [by_record[(hit.plugin, id(hit.records), pos)].record
                        if (hit.plugin, id(hit.records), pos) in by_record else target
@@ -413,7 +554,7 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
             if why:
                 problem('empty', why)
                 continue
-        for _pos, target in ([] if is_empty_slot(row) else targets):
+        for _pos, target in ([] if is_empty_slot(row) or row.path == SCRIPT_FIELD else targets):
             now = get_at(target, row.path)
             if now is MISSING:
                 problem('field', f'{target.get("id")} has no {row.field}')
@@ -432,7 +573,7 @@ def plan(rows: list[Row], dirs: list[Path]) -> Plan:
                 by_record[index] = Override(twin_hit, source, copy.deepcopy(source))
                 out.overrides.append(by_record[index])
             override = by_record[index]
-            set_at(override.record, row.path, row.now)
+            set_at(override.record, row.path, values[pos])
             override.rows.append(row)
         out.used.add(row.line)
     for override in out.overrides:

@@ -235,6 +235,61 @@ class EmptySlotTest(Fixture):
         self.assertEqual(self.problems(), ['english'])
 
 
+MASTER = 'Choice "Give it\' 1 "Keep it" 2'
+FIXED = 'Choice "Give it" 1 "Keep it" 2'
+
+
+class ScriptTest(Fixture):
+    """A script_text row fixes only a mis-closed string, replayed on core."""
+
+    def scripts(self, english: str, spanish: str) -> None:
+        self.english['Morrowind'][2]['script_text'] = english
+        self.spanish['Morrowind (es)'][1]['script_text'] = spanish
+        self.write()
+
+    def row(self, was: str, now: str) -> None:
+        self.log(f'DialogueInfo\t0\t\tscript_text\t{json.dumps(was)}\t{json.dumps(now)}\tw\te')
+
+    def test_the_quote_fix_is_replayed_on_the_spanish_script(self) -> None:
+        self.scripts(f'; a comment\r\n{MASTER}', '; un comentario\r\nChoice "Dáselo.\' 1 "Quédatelo." 2')
+        self.row(f'; a comment\r\n{MASTER}', f'; a comment\r\n{FIXED}')
+        records, made = gen.generate('core')
+        self.assertEqual(made.problems, [])
+        self.assertEqual(records[2]['script_text'],
+                         '; un comentario\r\nChoice "Dáselo." 1 "Quédatelo." 2')
+        self.assertEqual(self.problems(), [])
+
+    def test_any_other_change_is_refused(self) -> None:
+        self.scripts(MASTER, 'Choice "Dáselo.\' 1 "Quédatelo." 2')
+        for now in ('Choice "Give iT" 1 "Keep it" 2',   # a word
+                    'Choice "Give it" 2 "Keep it" 2',   # code
+                    'Choice "Give it\' 1 "Keep it\' 2',  # a " made '
+                    'Choice "Give it" 1 "Keep it" 2 '):  # the length
+            with self.subTest(now=now):
+                self.row(MASTER, now)
+                self.assertEqual(self.problems(), ['script'])
+        # A ' inside a closed string is an apostrophe: the fix leaves a
+        # string open.
+        self.scripts('MessageBox "It\'s here"', 'MessageBox "Está aquí"')
+        self.row('MessageBox "It\'s here"', 'MessageBox "It"s here"')
+        self.assertEqual(self.problems(), ['script'])
+
+    def test_a_core_script_without_the_same_error_is_refused(self) -> None:
+        self.row(MASTER, FIXED)
+        for spanish in ('Choice "Dáselo." 1 "Quédatelo." 2',  # already right
+                        'Choice "Dáselo.\' 2 "Quédatelo." 2',  # other swallowed code
+                        'Choice "Dáselo.\' 1 "Quédatelo" 2 3',  # other code after it
+                        f'{MASTER}\r\n; dos líneas'):
+            with self.subTest(spanish=spanish):
+                self.scripts(MASTER, spanish)
+                self.assertEqual(self.problems(), ['core'])
+
+    def test_the_english_must_hold_the_was(self) -> None:
+        self.scripts(FIXED, 'Choice "Dáselo.\' 1 "Quédatelo." 2')
+        self.row(MASTER, FIXED)
+        self.assertEqual(self.problems(), ['english'])
+
+
 class PathTest(unittest.TestCase):
     def test_paths_read_write_and_diff(self) -> None:
         path = gen.parse_field('filters[0].value.data')

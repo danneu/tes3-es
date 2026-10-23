@@ -549,3 +549,11 @@ Rule: `batch-apply`, dry run included, refuses an item on either half of a playe
 Why: an audit batch made a pair identical with no note; the dry run passed it and only the `player-sex` gate after `run finish` found it.
 
 Rejected: a warning, which a run reads past; reading only the edited half, which misses a male line rewritten into its twin's words.
+
+## TOOL-0467. A corrections row may fix a script's mis-closed string (2026-10-23, extends TOOL-0370)
+
+Rule: a `script_text` row may change only `'` into `"` where the master's `'` sits inside an engine string and, fixed, closes the string its `"` opened (`tools/build/corrections.py#delimiter_fix`). Was is the master's script; `just build` replays the fix on core's Spanish script and refuses a core script that lacks the same swallowed code in the same string, or whose repaired code differs from the master's fixed code (`tools/build/corrections.py#replay_fix`).
+
+Why: the engine ends a string only at `"` (references/openmw f4bec414, `components/compiler/scanner.cpp#Scanner::scanName`), so the forged deed Choice mis-parses; core keeps the master (DEC-0348(3)), and a fix that keeps every character but a delimiter changes no text (DEC-0431(6)).
+
+Rejected: fixing core. A free-form script row: it could change text or code. Matching the Spanish by its words.

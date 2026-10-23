@@ -10,6 +10,10 @@ check reports, one line each:
              text or the record's identity, was equal to now, no live core
              line, a row naming a female twin, or a core value (male line or
              twin) other than was, which DEC-0348(3) keeps;
+  script     a script_text row that is not a delimiter fix
+             (tools/build/corrections.py#delimiter_fix); a core script
+             without the master's mis-closed string is a core problem
+             (tools/build/corrections.py#replay_fix);
   empty      a row whose was is null and that does not fill an empty filter
              slot as tools/build/corrections.py#empty_slot_problem and
              #ladder_problem define it;

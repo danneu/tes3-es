@@ -65,7 +65,9 @@ earlier owner call go to the owner.
   forms (RUN-A320) and those within 8 px of their budget
   (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique`,
   `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
-  con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Shorten
+  con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Check
+  that Velanda Omani's forged-deed Choice (2535878202473527910) shows
+  both buttons with `Correcciones (es).esp` loaded (TOOL-0467). Shorten
   a clipped name by the rungs of DEC-0025. Once a split ships, check
   that `Morrowind (es).top` links "forastera" (TOOL-0389).
 - **Licence and redistribution note** (owner). Before any
@@ -97,16 +99,6 @@ earlier owner call go to the owner.
   unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's clip until the owner makes it its own.
-- **Release audit leftovers** (owner, 2026-10-23). (1) Daric Bielle's
-  drunk slur "a frigment of my imagilation" (15470315913196615548, and
-  "jusht" in 17556321133049020413) reads plain: a slurred Spanish needs
-  `spell-nofix.txt` rows. (2) The Choice of 2535878202473527910
-  (escritura falsificada) closes its first label with `'`, as the master
-  does, which may break the choice in OpenMW; core keeps the master's
-  value (DEC-0348(3)), and `corrections.tsv` takes no script field yet.
-  (3) A vanilla female-only line (5395205471775528352, PcSex == 1) cannot
-  carry `@forastera#`, which DEC-0388(2) allows only on twins; it has an
-  en-drop row instead.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if

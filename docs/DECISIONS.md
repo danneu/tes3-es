@@ -1388,11 +1388,11 @@ Rejected:
 
 ## DEC-0388. Lines that gender the player are split by player sex (2026-10-21)
 
-Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, the twin carries `@word#`, mapped to the topic by a built `.top` file; never in Voice, journals, scripts or books. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
+Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, a line only she hears (a twin or a PcSex == 1 line) carries `@word#`, mapped by a built `.top` file; never in Voice, journals, scripts or books. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
 
-Why: Spanish marks the gender English leaves open; `.top` links keep the feminine linked.
+Why: Spanish marks the gender English leaves open.
 
-Rejected: a silent AddTopic: no link for her. Masculine Voice. A fixed "el Elegido". Build-time swaps: they miss agreement.
+Rejected: a silent AddTopic: no link for her. Masculine Voice. Build-time swaps: they miss agreement.
 
 ## DEC-0390. Rulings from the player-sex pilot (2026-10-21, extends DEC-0388)
 

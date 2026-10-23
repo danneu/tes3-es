@@ -11361,6 +11361,7 @@ link	50401422765730119		forastero
 link	5106166163114618710		forastero		
 link	5163206891718830094		forastero		
 link	518019333166316223		forastero		
+link	5395205471775528352		forastero		
 link	54333005743313409		forastero		
 link	548828339314879592		forastero		
 link	5492675653064323		forastero		
@@ -32775,7 +32776,6 @@ en-drop	3123917090226584833		Orc		keeps: two rows. "fuerza orca" is the Spell re
 en-drop	3251759921593423704		Orc		keeps: two rows. "fuerza orca" is the Spell record "orc's strength", named "Fuerza orca" (src/Espanol - Morrowind/11_Spell.json), so the missing Orco row is an inflection, adjective; "fortaleza" is the Spell record "fortitude", named "Fortaleza" in the same file, so dropping it would desync this list from the spellbook. The collision with the topic fortaleza (English "stronghold") is a term-level rename of the spell, not a line rewrite.
 en-drop	70456088203228809		Orc		keeps: two rows. "fuerza orca" is the Spell record "orc's strength", named "Fuerza orca" (src/Espanol - Morrowind/11_Spell.json), so the missing Orco row is an inflection, adjective; "fortaleza" is the Spell record "fortitude", named "Fortaleza" in the same file, so dropping it would desync this list from the spellbook. The collision with the topic fortaleza (English "stronghold") is a term-level rename of the spell, not a line rewrite.
 en-drop	89051981737381826		Orc		keeps: two rows. "fuerza orca" is the Spell record "orc's strength", named "Fuerza orca" (src/Espanol - Morrowind/11_Spell.json), so the missing Orco row is an inflection, adjective; "fortaleza" is the Spell record "fortitude", named "Fortaleza" in the same file, so dropping it would desync this list from the spellbook. The collision with the topic fortaleza (English "stronghold") is a term-level rename of the spell, not a line rewrite.
-en-drop	5395205471775528352		outlander		keeps: gender: the line tests PcSex == 1 (a vanilla female-only Ashlander greeting, no twin), so it says "forastera", which does not start with the id "forastero"; an @forastera# marker is only for female twins (DEC-0388(2)).
 en-drop	12071943948709601		patron		keeps: inflection, feminine -- the line says "patrona" (Dratha), which the id "patrón" does not match. Same sense as the topic (Dialogue 'patron', aryon: "I am your patron."), but "patrón" for a woman is a gender error; the fix is a topic-level decision, not a line rewrite.
 en-drop	1259110749494026569		patron		keeps: inflection, feminine -- the line says "patrona" (Dratha), which the id "patrón" does not match. Same sense as the topic (Dialogue 'patron', aryon: "I am your patron."), but "patrón" for a woman is a gender error; the fix is a topic-level decision, not a line rewrite.
 en-drop	1905967622562132464		patron		keeps: inflection, feminine -- the line says "patrona" (Dratha), which the id "patrón" does not match. Same sense as the topic (Dialogue 'patron', aryon: "I am your patron."), but "patrón" for a woman is a gender error; the fix is a topic-level decision, not a line rewrite.

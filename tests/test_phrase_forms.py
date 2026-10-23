@@ -73,6 +73,14 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.problems([row("forastera", "forastero")],
                                        [line("10F", "Bienvenida, @forastera#.")]), [])
 
+    def test_a_marker_in_a_line_that_tests_pcsex_1_passes(self) -> None:
+        # A vanilla female-only line has no twin, but only she hears it.
+        her = dict(line("10", "¿Andas perdida, @forastera#?"),
+                   filters=[{"function": "PcSex", "comparison": "Equal", "value": {"data": 1}}])
+        him = dict(her, filters=[{"function": "PcSex", "comparison": "Equal", "value": {"data": 0}}])
+        self.assertEqual(self.problems([row("forastera", "forastero")], [her]), [])
+        self.assertEqual(self.problems([row("forastera", "forastero")], [him]), ["not-twin"])
+
     def test_each_planted_defect_fails(self) -> None:
         good = row("forastera", "forastero")
         cases: dict[str, tuple[list[pf.Row], list[Record], list[str]]] = {
