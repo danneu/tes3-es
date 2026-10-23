@@ -1,6 +1,6 @@
 """The typography check: marks, spaces, invisible characters, quotes, dashes,
-"Magicka" and the Dunmer honorifics, with the cases the 2026-10-20 sweep
-fixed as fixtures."""
+"Magicka", member nouns and the Dunmer honorifics, with the cases the
+2026-10-20 sweep fixed as fixtures."""
 from __future__ import annotations
 
 import json
@@ -77,6 +77,11 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('impide al objetivo regenerar Magicka al dormir.'), ['magicka'])
         self.assertEqual(rules('Magicka al dormir. ¿Magicka? "Magicka"'), [])
         self.assertEqual(rules('regenerar magicka al dormir.'), [])
+
+    def test_member_nouns_mid_sentence(self) -> None:
+        self.assertEqual(rules('acabar con un cubil de Nigromantes conocido'), ['member'])
+        self.assertEqual(rules('Templo: Nigromante en Mawia. Nigromante, no.'), [])
+        self.assertEqual(rules('sacar a los nigromantes de las ruinas'), [])
 
     def test_honorifics(self) -> None:
         self.assertEqual(rules('¿Qué pasa, Muthsera?'), ['honorific'])

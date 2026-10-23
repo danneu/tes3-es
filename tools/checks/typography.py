@@ -27,6 +27,8 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              three or more hyphens (a separator) is not "--".
   magicka    "Magicka" with a capital where no sentence starts
              (term magicka.attribute).
+  member     "Nigromante" or "Nigromantes" with a capital where no sentence
+             starts: a member noun is lower case (DEC-0296).
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
              no sentence starts, alone or before a name, and "Sera" so
              before a name (DEC-0299, DEC-0378: titles of address are
@@ -99,7 +101,7 @@ from tools.tree.english import load as load_english
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
-                          'magicka', 'honorific', 'numbers', 'gold', 'months', 'lord',
+                          'magicka', 'member', 'honorific', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'markup')
 
 
@@ -210,6 +212,7 @@ DASHES = re.compile(r'(?<!-)--(?!-)')
 # end, an opening mark, quote, raya or bracket, a colon, a tag or a break.
 STARTS = re.compile(r'(?:^|[.?!¿¡:"\'(\[—>*]|\\n|\n)\s*$')
 MAGICKA = re.compile(r'\bMagicka\b')
+MEMBER = re.compile(r'\bNigromantes?\b')
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
@@ -298,6 +301,8 @@ def problems_of(text: Text) -> list[Problem]:
         add('dashes', m.start())
     for at in mid_sentence(MAGICKA, text.es):
         add('magicka', at)
+    for at in mid_sentence(MEMBER, text.es):
+        add('member', at)
     for at in mid_sentence(HONORIFIC, text.es):
         add('honorific', at)
     bare = untagged(text.es)
