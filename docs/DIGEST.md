@@ -35,6 +35,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `split` and `unsplit` follow the engine's prev_id order, relinking only the male line's own file outside a renamed topic, and `split` refuses a shape a later plugin or the file order would break. (TOOL-0395)
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless `--allow-protected <id>` names it. (TOOL-0412)
 - `player-sex-reviewed.tsv` holds one verdict per spoken line of a split kind, the scan's only source; an unreviewed line fails the check set, and only `player_sex_review` writes rows. (TOOL-0424)
+- A none verdict with no note on a line holding a comma-set phrase a split twin makes feminine is unreviewed; a `none --note` ruling clears it (`tools/checks/player_sex_scan.py#doubted_address`). (TOOL-0463)
 - A pass that edits dialogue judges its spoken lines: its verifiers, like the sweep (`.claude/workflows/sweep-player-sex.js`), judge by `docs/briefs/player-sex-verdict.md`, and `just run finish` writes the verdicts after apply and names the run's lines still unreviewed. (TOOL-0429)
 - Pass 6's done test counts only the required batches; the voice units are an optional backlog, and the regular text gets no full meaning reread. (DEC-0311)
 
@@ -267,7 +268,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `twin_drift.py` holds one English line said two ways at 0 (per speaker, per topic if speakerless, Voice apart, script literals by English), excusing gender agreement, Voice sounds (`#is_bark`), the %Faction article across factions, `twins-keep.tsv` rows (a variant count), `twins-sex-words.tsv` words between sex-split halves; on shown text, female twins apart. (DEC-0258, TOOL-0453, TOOL-0456)
 - A script literal also matches the Journal entry, GameSetting or Book that repeats its English, whole, as a line or as a quote (`tools/checks/twin_drift.py#record_pairs`). (TOOL-0460)
 - `lint` also fails a word of a multi-word Npc name lowered in another record's name, where the English capitalizes it; a `proper-nouns.tsv` row fixes it (`tools/terms/glossary.py#lowered_names`). (TOOL-0459)
-- `speaker-sex` gates at 0 a spoken line a woman can say that describes its speaker in the masculine, speakers resolved from the line's filters against the Npc records; exceptions in `speaker-sex-keep.tsv` (`tools/checks/speaker_sex.py`). (TOOL-0461)
+- `speaker-sex` gates at 0 a spoken line a woman can say and reach that describes its speaker in the masculine ("-o", "-or", "-ón", "-án" words whose feminine the plugins write, "soy el", "soy %Name, el"), speakers resolved from the filters and placed by the English masters where no Spanish cell holds them; exceptions in `speaker-sex-keep.tsv` (`tools/checks/speaker_sex.py`). (TOOL-0462)
 
 ## Release
 

@@ -5363,12 +5363,12 @@
     "flags": "",
     "id": "17544129772771618037",
     "prev_id": "264426772322449180",
-    "next_id": "16032260275024476",
+    "next_id": "7624772637656440033",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5385,8 +5385,32 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "16032260275024476",
+    "id": "7624772637656440033",
     "prev_id": "17544129772771618037",
+    "next_id": "16032260275024476",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Gondolier",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy %Name, la gondolera. ¿Cuál es tu destino? También te puedo dar información local. ¿Necesitas servicios? ¿Buscas algún lugar específico? ¿O a alguien en particular?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16032260275024476",
+    "prev_id": "7624772637656440033",
     "next_id": "16032260275024476F",
     "data": {
       "dialogue_type": "Greeting",

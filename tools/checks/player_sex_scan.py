@@ -26,8 +26,12 @@ exactly one class (`classify`), in this order:
                a female player: fixed in place, not split; the summary
                lists those ids;
   none         a current none verdict;
-  unreviewed   anything else: no row, or a row whose hash is for another
-               text (a twin row too). The scan prints their count ("N
+  unreviewed   anything else: no row, a row whose hash is for another
+               text (a twin row too), or a none row with no note on a line
+               that addresses the player as some split twin makes
+               feminine ("Amigo de Sangre", `doubted_address`): the note
+               is the ruling that the address is no one's or not hers
+               (`player_sex_review none --note`). The scan prints their count ("N
                unreviewed lines"), names them as plugin|id|topic (the first
                few, `unreviewed_lines`) and how to judge them, and
                `--unreviewed-out` writes them as JSON Lines, the next
@@ -100,7 +104,7 @@ from typing import Any
 
 from tools.layout import tree
 from tools.checks import player_sex, player_sex_review as review
-from tools.tree import align
+from tools.tree import align, markers
 from tools.voice.voice_stale import clip_key
 from tools.tree.english import load as load_english
 
@@ -175,11 +179,13 @@ def fixed_player_sex(rec: Record, female_npcs: set[str], npcs: set[str]) -> int 
 
 
 def classify(rec: Record, fixed: int | None, paired: bool, row: review.Row | None,
-             current_hash: str) -> str:
+             current_hash: str, doubted: bool = False) -> str:
     """The one class of CLASSES a spoken line of a split kind falls in; the
     module docstring gives the order. `fixed` is `fixed_player_sex`,
     `paired` whether its English is a vanilla pair's unfiltered half, `row`
-    its verdict row and `current_hash` the line's `review_hash` now."""
+    its verdict row, `current_hash` the line's `review_hash` now, and
+    `doubted` whether it addresses the player as a split twin does
+    (`doubted_address`): such a none verdict counts only with a note."""
     if tests_pc_sex(rec):
         return SPLIT
     if fixed == 0:
@@ -190,7 +196,66 @@ def classify(rec: Record, fixed: int | None, paired: bool, row: review.Row | Non
         return UNREVIEWED
     if row.verdict == review.TWIN:
         return FEMALE_ONLY if fixed == 1 else CANDIDATE
+    if doubted and not row.note.strip():
+        return UNREVIEWED
     return NONE
+
+
+# --- addresses a split twin makes feminine -----------------------------------
+
+ADDRESS_WORD = r"[^\W\d_][\w'-]*"
+ADDRESS_PHRASE = rf"{ADDRESS_WORD}(?:\s+{ADDRESS_WORD}){{0,2}}"
+# A form of address, loosely: up to three words set off by a comma at the end
+# of a sentence ("¿Qué puedo hacer por ti, Amigo de Sangre?"), or opening the
+# line or a "¡"/"¿" clause ("¡Amigo, ven!", "Estás perdido, ..."). A phrase
+# matters only when a split twin changes it (`twin_addresses`), so a clause
+# that is no address costs nothing. Not before a semicolon or a colon, which
+# end list items ("rango dos, novicio;").
+ADDRESS_END = re.compile(rf",\s*({ADDRESS_PHRASE})\s*[.!?…]")
+ADDRESS_START = re.compile(rf"[¡¿]\s*({ADDRESS_PHRASE})\s*,")
+ADDRESS_OPENING = re.compile(rf"\s*({ADDRESS_PHRASE})\s*,")
+# A masculine ending and its feminine: "amigo" -> "amiga", "señor" ->
+# "señora", "campeón" -> "campeona", "bretón" -> "bretona", "francés" -> "francesa".
+FEMININE_ENDINGS: tuple[tuple[str, str], ...] = (
+    ('o', 'a'), ('or', 'ora'), ('ón', 'ona'), ('és', 'esa'), ('án', 'ana'))
+TEXT_WORDS = re.compile(r"[^\W\d_]+")
+
+
+def addresses(text: str) -> set[str]:
+    """The forms of address of a text, lowercased, words single-spaced."""
+    if ',' not in text:
+        return set()
+    shown = markers.shown(text) if '@' in text else text
+    found = [m.group(1) for m in ADDRESS_END.finditer(shown)]
+    opening = ADDRESS_OPENING.match(shown)
+    found += [opening.group(1)] if opening else []
+    if '¡' in shown or '¿' in shown:
+        found += [m.group(1) for m in ADDRESS_START.finditer(shown)]
+    return {' '.join(TEXT_WORDS.findall(a.lower())) for a in found} - {''}
+
+
+def made_feminine(word: str, twin_words: set[str]) -> bool:
+    """Whether a twin writes the feminine of `word` and not `word` itself."""
+    return word not in twin_words and any(
+        word.endswith(male) and word[:-len(male)] + female in twin_words
+        for male, female in FEMININE_ENDINGS)
+
+
+def twin_addresses(male: str, twin: str) -> set[str]:
+    """The forms of address of a split male line that its twin makes
+    feminine: an address of the male line the twin lacks, one of whose
+    words the twin writes only in the feminine ("amigo de sangre")."""
+    twin_words = set(TEXT_WORDS.findall(markers.shown(twin).lower()))
+    return {a for a in addresses(male) - addresses(twin)
+            if any(made_feminine(w, twin_words) for w in a.split())}
+
+
+def doubted_address(text: str, feminized: set[str]) -> list[str]:
+    """The forms of address of a line that some split twin makes feminine:
+    a none verdict on it contradicts that split unless its note says why
+    (RUN-A380's audit marked Lord Irarak's "¿Qué puedo hacer por ti, Amigo
+    de Sangre?" none though Greeting 2 splits the same address)."""
+    return sorted(addresses(text) & feminized)
 
 
 def twin_labels_unchanged(male: Record, twin: Record, row: review.Row | None) -> bool:
@@ -448,8 +513,9 @@ def scan(layer: str, topics: set[str]) -> Scan:
     clips = read_clips(layout.place(layer, 'voice-provenance'))
     reviewed = review.read(str(layout.place(layer, 'player-sex-reviewed')))
     found = Scan([], Counter())
+    plugins: list[tuple[str, list[tuple[str, list[Record], int]], Counter[str]]] = []
+    feminized: set[str] = set()
     for directory in layout.plugin_dirs(layer):
-        plugin = directory.name
         lines: list[tuple[str, list[Record], int]] = []
         seen: Counter[str] = Counter()
         for path in sorted(directory.glob('*_Dialogue/*.json')):
@@ -461,6 +527,13 @@ def scan(layer: str, topics: set[str]) -> Scan:
                 elif rec.get('type') == 'DialogueInfo' and not align.deleted(rec):
                     lines.append((topic, records, pos))
                     seen[str(rec.get('id') or '').lower()] += 1
+                    iid = str(rec.get('id') or '')
+                    if pos and for_female_player(rec) and iid.endswith(align.TWIN_SUFFIX) \
+                            and records[pos - 1].get('id') == iid[:-len(align.TWIN_SUFFIX)]:
+                        feminized |= twin_addresses(str(records[pos - 1].get('text') or ''),
+                                                    str(rec.get('text') or ''))
+        plugins.append((directory.name, lines, seen))
+    for plugin, lines, seen in plugins:
         for topic, records, pos in lines:
             rec = records[pos]
             kind = str((rec.get('data') or {}).get('dialogue_type') or '')
@@ -487,12 +560,19 @@ def scan(layer: str, topics: set[str]) -> Scan:
             en = aligned.get((iid.lower(), topic.lower()), '')
             paired = fixed != 0 and english.is_paired(iid, en)
             current = review.review_hash(text, labels)
-            cls = classify(rec, fixed, paired, row, current)
+            # Only an unnoted none verdict can be doubted; the rest skip the regexes.
+            doubted = (doubted_address(text, feminized)
+                       if row is not None and row.verdict == review.NONE
+                       and not row.note.strip() else [])
+            cls = classify(rec, fixed, paired, row, current, bool(doubted))
             found.classes[cls] += 1
             if cls == UNREVIEWED:
                 notes = ['SameSex fixes player sex: female'] if fixed == 1 else []
-                if row is not None:
+                if row is not None and row.hash != current:
                     notes.append(f'its {row.verdict} verdict was for another text')
+                elif row is not None:
+                    notes.append('its none verdict has no note, but a split twin makes '
+                                 'its address feminine: ' + '; '.join(doubted))
                 found.unreviewed.append(Unreviewed(plugin, topic, kind, rec, en, labels, notes))
             elif cls == FEMALE_ONLY:
                 found.female_only.append(f'{plugin} {iid}')

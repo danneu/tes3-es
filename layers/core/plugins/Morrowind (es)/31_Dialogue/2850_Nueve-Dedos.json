@@ -197,12 +197,12 @@
     "flags": "",
     "id": "32675258632609228156",
     "prev_id": "2656437593039216886",
-    "next_id": "17562211124617985",
+    "next_id": "6995954224846721338",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -253,8 +253,66 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "17562211124617985",
+    "id": "6995954224846721338",
     "prev_id": "32675258632609228156",
+    "next_id": "17562211124617985",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy segura de que no es el asesino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "HH_Retaliation",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HH_Retaliation",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17562211124617985",
+    "prev_id": "6995954224846721338",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

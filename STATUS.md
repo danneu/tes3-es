@@ -105,9 +105,11 @@ earlier owner call go to the owner.
 
 - **Release audit fixes** (2026-10-23). A full read of every spoken line
   and player-visible script (`tmp/audit/full/`, verified per chunk) left
-  724 findings. Twenty need splits and two checks widened (speaker-sex
-  agent nouns, the player-sex scan); the rest go through a batch run
-  against `docs/briefs/20261023-release-audit-brief.md`.
+  724 findings. The splits are done (the "Soy sanador" healers, the
+  gondolier, Nueve-Dedos, Lord Irarak; the three Hello lines were already
+  male-only) and both checks widened; their TOOLING and DIGEST drafts wait
+  in `tmp/audit/split-drafts.md`. The rest
+  go through a batch run against `docs/briefs/20261023-release-audit-brief.md`.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90

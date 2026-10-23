@@ -16,12 +16,21 @@ Greeting, Persuasion or Voice line that
     filters; and
   * describes its speaker with a masculine word (`masculine_self`): a
     first-person verb ("soy", "estoy", "me siento", "por ser"...) and up to
-    three degree words before a word ending in "-o" whose "-a" form the
-    Spanish text also writes ("orgulloso", "apotecario"); "soy un" or
-    "soy uno" (not "un poco"); "Encantado" or "Agradecido" opening a
+    three degree words before a masculine word whose regular feminine the
+    Spanish text also writes (`feminine`: "orgulloso", "apotecario",
+    "sanador", "campeón"); "soy el" and such a word ("soy el maestro");
+    "soy %Name, el" and such a word ("Soy %Name, el gondolero"); "soy un"
+    or "soy uno" (not "un poco"); "Encantado" or "Agradecido" opening a
     sentence; "yo mismo"; "estoy solo".
 
-The speaker test reads the Spanish records only. A speaker_cell or Cell
+A woman never reaches a line that follows, in its topic, a Female line
+firing under exactly its other conditions: the engine takes the first line
+that fires (`shadowed`; "Soy la maestra %Name" before "Soy el maestro
+%Name").
+
+The speaker test reads the Spanish records, and places an NPC no Spanish
+cell holds by the English masters' cells, which a plugin leaves out when it
+does not change them (`place_from_masters`). A speaker_cell or Cell
 filter matches a cell whose name starts with it, case aside, as the engine
 reads it (tools/checks/cell_parity.py cites the OpenMW source); an
 unnamed exterior goes by its region. A Local filter needs the variable in
@@ -43,6 +52,7 @@ Output, one line per finding, then the summary the check runner reads:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from collections.abc import Iterable
@@ -52,6 +62,7 @@ from typing import Any
 
 from tools.layout import tree
 from tools.tree import align, keeps
+from tools.tree.english import load as load_english
 
 Record = dict[str, Any]
 
@@ -77,23 +88,51 @@ NOT_GENDERED: frozenset[str] = frozenset({
     "como", "solo", "algo", "todo", "nuevo", "medio", "cuanto", "tanto", "mucho", "poco",
     "demasiado", "bastante", "otro", "claro", "cierto", "pronto", "luego", "dentro",
     "afuera", "abajo", "arriba", "encima", "debajo", "menos", "acaso", "pero", "tampoco",
-    "eso", "esto", "aquello", "lo", "yo"})
+    "eso", "esto", "aquello", "lo", "yo",
+    # Comparatives in "-or", whose "-a" forms are other words ("mejora").
+    "mejor", "peor", "mayor", "menor", "superior", "inferior", "interior", "exterior",
+    "anterior", "posterior", "ulterior"})
 GERUND = re.compile(r"(?:ando|endo)$")
 WORDS = re.compile(r"[^\W\d_]+")
+# The endings whose feminine adds or swaps a letter: "-o" -> "-a"
+# ("apotecario"), "-or" -> "-ora" ("sanador"), "-ón" -> "-ona" ("campeón"),
+# "-án" -> "-ana" ("capitán"). "-és" -> "-esa" is left out: the plugins'
+# only such pair is "interés"/"interesa", a verb.
+FEMININE: tuple[tuple[str, str], ...] = (
+    ("o", "a"), ("or", "ora"), ("ón", "ona"), ("án", "ana"))
+# A name the speaker gives, then an article and a word about them, set off by
+# a comma: "Soy %Name, el gondolero".
+APPOSITION = re.compile(r"\b(?i:soy|me llamo)\s+(?:%Name|[A-ZÁÉÍÓÚÑ][\w'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\w'-]*)*)"
+                        r"\s*,\s+(?:el|un)\s+(\w+)\b")
+# "soy el" and the word the article puts on the speaker: "soy el gondolero".
+DEFINITE = re.compile(rf"\b(?:soy|fui|seré|he sido|yo era)\s+{DEGREE}el\s+(?:más\s+|menos\s+)?(\w+)\b",
+                      re.IGNORECASE)
+
+
+def feminine(word: str) -> str:
+    """The regular feminine of a masculine word ("sanador" -> "sanadora"),
+    or "" for a word with no gendered ending."""
+    for male, female in FEMININE:
+        if word.endswith(male):
+            return word[:-len(male)] + female
+    return ""
 
 
 def masculine(word: str, vocabulary: set[str]) -> bool:
     """Whether a word is the masculine of a word the Spanish also writes
-    in "-a": an adjective or noun that would agree with a woman."""
+    (`feminine`): an adjective or noun that would agree with a woman."""
     word = word.lower()
-    return (len(word) >= 4 and word.endswith("o") and word not in NOT_GENDERED
-            and not GERUND.search(word) and word[:-1] + "a" in vocabulary)
+    female = feminine(word)
+    return (len(word) >= 4 and bool(female) and word not in NOT_GENDERED
+            and not GERUND.search(word) and female in vocabulary)
 
 
 def masculine_self(text: str, vocabulary: set[str]) -> list[str]:
     """The words of a line that describe its speaker as a man."""
     found = [m.group(0) for m in ADJECTIVE.finditer(text) if masculine(m.group(1), vocabulary)]
     found += [m.group(0) for m in ARTICLE.finditer(text)]
+    found += [m.group(0) for m in DEFINITE.finditer(text) if masculine(m.group(1), vocabulary)]
+    found += [m.group(0) for m in APPOSITION.finditer(text) if masculine(m.group(1), vocabulary)]
     found += [m.group(0).lstrip('.!?¡¿" ') for m in FIXED.finditer(text)]
     return found
 
@@ -116,6 +155,31 @@ class World:
     npcs: dict[str, Npc] = field(default_factory=dict)
     locals: dict[str, set[str]] = field(default_factory=dict)
     vocabulary: set[str] = field(default_factory=set)
+    # The lines a woman never reaches (`shadowed`), by Python id.
+    shadowed: set[int] = field(default_factory=set)
+
+
+def conditions(rec: Record) -> str:
+    """When a line fires, its speaker sex aside."""
+    data = {k: v for k, v in (rec.get("data") or {}).items() if k != "speaker_sex"}
+    return json.dumps([str(rec.get(f) or "").lower() for f in align.SIG_FIELDS]
+                      + [data, rec.get("filters") or []], sort_keys=True)
+
+
+def shadowed(records: Iterable[Record]) -> list[Record]:
+    """The lines of one topic, in file order, that follow a Female line
+    firing under exactly their other conditions: the engine takes the first
+    line that fires, so a woman always gets the Female line ("Soy la
+    maestra %Name" before "Soy el maestro %Name")."""
+    female: set[str] = set()
+    out: list[Record] = []
+    for rec in records:
+        sex = str((rec.get("data") or {}).get("speaker_sex") or "Any")
+        if sex == "Female":
+            female.add(conditions(rec))
+        elif sex != "Male" and female and conditions(rec) in female:
+            out.append(rec)
+    return out
 
 
 DECLARATION = re.compile(r"^\s*(?:short|long|float)\s+(\w+)", re.IGNORECASE | re.MULTILINE)
@@ -133,15 +197,19 @@ def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]
     lines: list[Line] = []
     for plugin, records in files:
         topic, kind = "", ""
+        infos: list[Record] = []
         for rec in records:
             what = rec.get("type")
             if what == "Dialogue":
+                out.shadowed.update(id(r) for r in shadowed(infos))
                 topic, kind = str(rec.get("id") or ""), str(rec.get("dialogue_type") or "")
+                infos = []
             elif what == "DialogueInfo":
                 text = str(rec.get("text") or "")
                 out.vocabulary.update(w.lower() for w in WORDS.findall(text))
                 if kind in SPOKEN and not align.deleted(rec):
                     lines.append((plugin, rec, topic))
+                    infos.append(rec)
             elif what == "Npc":
                 data = rec.get("data") or {}
                 out.npcs[str(rec.get("id") or "").lower()] = Npc(
@@ -155,13 +223,35 @@ def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]
                 cells.append(rec)
             if isinstance(rec.get("name"), str):
                 out.vocabulary.update(w.lower() for w in WORDS.findall(rec["name"]))
+        out.shadowed.update(id(r) for r in shadowed(infos))
+    place(out, cells)
+    return out, lines
+
+
+def place(people: World, cells: Iterable[Record], only: set[str] | None = None) -> None:
+    """Add to each NPC the cells that hold a reference to it, by the name a
+    cell filter reads: the cell's name, or an unnamed exterior's region.
+    `only`, when given, limits it to those lower NPC ids."""
     for cell in cells:
         name = str(cell.get("name") or cell.get("region") or "").lower()
         for ref in cell.get("references") or []:
-            npc = out.npcs.get(str(ref.get("id") or "").lower())
-            if npc is not None:
+            nid = str(ref.get("id") or "").lower()
+            npc = people.npcs.get(nid)
+            if npc is not None and (only is None or nid in only):
                 npc.cells.add(name)
-    return out, lines
+
+
+def place_from_masters(people: World, masters: Iterable[list[Record]]) -> None:
+    """Place the NPCs no Spanish cell holds by the English masters' cells.
+
+    A plugin carries only the cells it changes, so an NPC in an unchanged
+    cell (Vivec's gondoliers, in its exterior canals) has no Spanish
+    placement, and a speaker_cell filter would wrongly exclude her. Such a
+    cell keeps its English name in game, the name a filter matches."""
+    unplaced = {nid for nid, npc in people.npcs.items() if not npc.cells}
+    if unplaced:
+        for records in masters:
+            place(people, (r for r in records if r.get("type") == "Cell"), unplaced)
 
 
 def compare(actual: int, comparison: str, value: Any) -> bool:
@@ -209,7 +299,9 @@ def passes(rec: Record, nid: str, npc: Npc, scripts: dict[str, set[str]]) -> boo
 
 
 def female_speaker(rec: Record, people: World) -> bool:
-    """Whether a female NPC can say the line."""
+    """Whether a female NPC can say the line, and reach it."""
+    if id(rec) in people.shadowed:
+        return False
     sex = str((rec.get("data") or {}).get("speaker_sex") or "Any")
     speaker = str(rec.get("speaker_id") or "").lower()
     if speaker:
@@ -235,11 +327,13 @@ class Finding:
                 f'"{"; ".join(self.words)}": {snippet}')
 
 
-def findings(dirs: list[Path]) -> list[Finding]:
+def findings(dirs: list[Path], masters: Iterable[Path] = ()) -> list[Finding]:
     """Every spoken line a woman can say that describes its speaker as a
-    man, plugin by plugin (a later plugin's copy of a line wins)."""
+    man, plugin by plugin (a later plugin's copy of a line wins). The
+    English `masters` place the NPCs no Spanish cell holds."""
     people, lines = world((d.name, records) for d in dirs
                           for records in align.src_files([str(d)]))
+    place_from_masters(people, (load_english(path) for path in masters))
     out: list[Finding] = []
     for plugin, rec, topic in lines:
         text = str(rec.get("text") or "")
@@ -281,7 +375,8 @@ def main(argv: list[str]) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     keep = read_keep(args.keep or str(layout.path(layer, "speaker-sex-keep")))
-    lines, _problems, stale = report(findings(layout.plugin_dirs(layer)), keep)
+    masters = [layout.english(m) for m in layout.masters(layer)]
+    lines, _problems, stale = report(findings(layout.plugin_dirs(layer), masters), keep)
     print("\n".join(lines))
     return 1 if stale else 0
 

@@ -1724,12 +1724,12 @@
     "flags": "",
     "id": "22456302552493218521",
     "prev_id": "1580118447388516444",
-    "next_id": "2459744711613417630",
+    "next_id": "4977299875273847518",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1769,8 +1769,55 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2459744711613417630",
+    "id": "4977299875273847518",
     "prev_id": "22456302552493218521",
+    "next_id": "2459744711613417630",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído la enfermedad de corprus. Soy sanadora, pero no conozco ninguna cura para el corprus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCorprus",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Corprus Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2459744711613417630",
+    "prev_id": "4977299875273847518",
     "next_id": "3039406428784094304",
     "data": {
       "dialogue_type": "Greeting",
@@ -2657,12 +2704,12 @@
     "flags": "",
     "id": "2012434781607710901",
     "prev_id": "8611486135762323463",
-    "next_id": "228105485143419921",
+    "next_id": "3827735551292564707",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -2691,14 +2738,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "228105485143419921",
+    "id": "3827735551292564707",
     "prev_id": "2012434781607710901",
-    "next_id": "3073327866173429610",
+    "next_id": "228105485143419921",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad de plaga. Soy sanadora. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango también pueden recibir gratis la bendición de una cura en un santuario del Templo. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "228105485143419921",
+    "prev_id": "3827735551292564707",
+    "next_id": "6607664784821727611",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -2727,14 +2810,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "3073327866173429610",
+    "id": "6607664784821727611",
     "prev_id": "228105485143419921",
-    "next_id": "457219252593129716",
+    "next_id": "3073327866173429610",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad de plaga. Soy sanadora. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango también pueden recibir la bendición de una cura en un santuario del Templo, a cambio de una pequeña ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3073327866173429610",
+    "prev_id": "6607664784821727611",
+    "next_id": "522312818553098069",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -2763,14 +2882,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "457219252593129716",
+    "id": "522312818553098069",
     "prev_id": "3073327866173429610",
-    "next_id": "31531682028724505",
+    "next_id": "457219252593129716",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad de plaga. Soy sanadora. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango también pueden recibir gratis la bendición de una cura en un altar del Culto Imperial. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "457219252593129716",
+    "prev_id": "522312818553098069",
+    "next_id": "1518998943705958729",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -2799,14 +2954,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "31531682028724505",
+    "id": "1518998943705958729",
     "prev_id": "457219252593129716",
-    "next_id": "2000227951272714484",
+    "next_id": "31531682028724505",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero has contraído una enfermedad de plaga. Soy sanadora. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. Los miembros de tu rango también pueden recibir la bendición de una cura en un altar del Culto Imperial, a cambio de una pequeña ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31531682028724505",
+    "prev_id": "1518998943705958729",
+    "next_id": "7450026328228794547",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2835,14 +3026,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2000227951272714484",
+    "id": "7450026328228794547",
     "prev_id": "31531682028724505",
-    "next_id": "288658069398110221",
+    "next_id": "2000227951272714484",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído una enfermedad de plaga. Soy sanadora. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura en un santuario del Templo, a cambio de una ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2000227951272714484",
+    "prev_id": "7450026328228794547",
+    "next_id": "3868060204722282431",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2871,14 +3098,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "288658069398110221",
+    "id": "3868060204722282431",
     "prev_id": "2000227951272714484",
+    "next_id": "288658069398110221",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has contraído una enfermedad de plaga. Soy sanadora. Entre mis servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura en un altar del Culto Imperial, a cambio de una ofrenda. La bendición cuesta menos que la poción, pero la poción puedes llevarla contigo y usarla cuando te haga falta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "288658069398110221",
+    "prev_id": "3868060204722282431",
     "next_id": "288658069398110221F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2920,12 +3183,12 @@
     "flags": "",
     "id": "288658069398110221F",
     "prev_id": "288658069398110221",
-    "next_id": "20071113263051313270",
+    "next_id": "6489687959303383061",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2965,14 +3228,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "20071113263051313270",
+    "id": "6489687959303383061",
     "prev_id": "288658069398110221F",
+    "next_id": "6489687959303383061F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad de plaga. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura si visitas un altar del Culto Imperial o un santuario del Templo y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6489687959303383061F",
+    "prev_id": "6489687959303383061",
+    "next_id": "20071113263051313270",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejada de una enfermedad de plaga. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades de plaga. También puedes recibir la bendición de una cura si visitas un altar del Culto Imperial o un santuario del Templo y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcBlightDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20071113263051313270",
+    "prev_id": "6489687959303383061F",
     "next_id": "20071113263051313270F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -3014,12 +3371,12 @@
     "flags": "",
     "id": "20071113263051313270F",
     "prev_id": "20071113263051313270",
-    "next_id": "128683582877710433",
+    "next_id": "4887187051917257131",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -3059,14 +3416,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "128683582877710433",
+    "id": "4887187051917257131",
     "prev_id": "20071113263051313270F",
+    "next_id": "4887187051917257131F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir gratis la bendición de una cura si visitan un santuario del Templo. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4887187051917257131F",
+    "prev_id": "4887187051917257131",
+    "next_id": "128683582877710433",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir gratis la bendición de una cura si visitan un santuario del Templo. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "128683582877710433",
+    "prev_id": "4887187051917257131F",
     "next_id": "128683582877710433F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -3108,12 +3559,12 @@
     "flags": "",
     "id": "128683582877710433F",
     "prev_id": "128683582877710433",
-    "next_id": "2262117700375825669",
+    "next_id": "6650507385710487091",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -3153,14 +3604,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2262117700375825669",
+    "id": "6650507385710487091",
     "prev_id": "128683582877710433F",
+    "next_id": "6650507385710487091F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir la bendición de una cura si visitan un santuario del Templo y hacen una pequeña ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6650507385710487091F",
+    "prev_id": "6650507385710487091",
+    "next_id": "2262117700375825669",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir la bendición de una cura si visitan un santuario del Templo y hacen una pequeña ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2262117700375825669",
+    "prev_id": "6650507385710487091F",
     "next_id": "2262117700375825669F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -3202,12 +3747,12 @@
     "flags": "",
     "id": "2262117700375825669F",
     "prev_id": "2262117700375825669",
-    "next_id": "94511731628056774",
+    "next_id": "465550681248730254",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 3
     },
     "speaker_id": "",
@@ -3247,14 +3792,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "94511731628056774",
+    "id": "465550681248730254",
     "prev_id": "2262117700375825669F",
+    "next_id": "465550681248730254F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir gratis la bendición de una cura si visitan un altar del Culto Imperial. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "465550681248730254F",
+    "prev_id": "465550681248730254",
+    "next_id": "94511731628056774",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 3
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir gratis la bendición de una cura si visitan un altar del Culto Imperial. La bendición no te cuesta nada, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "94511731628056774",
+    "prev_id": "465550681248730254F",
     "next_id": "94511731628056774F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -3296,12 +3935,12 @@
     "flags": "",
     "id": "94511731628056774F",
     "prev_id": "94511731628056774",
-    "next_id": "249722919855815363",
+    "next_id": "8515878401543755842",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": 0
     },
     "speaker_id": "",
@@ -3341,14 +3980,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "249722919855815363",
+    "id": "8515878401543755842",
     "prev_id": "94511731628056774F",
+    "next_id": "8515878401543755842F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir la bendición de una cura si visitan un altar del Culto Imperial y hacen una pequeña ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8515878401543755842F",
+    "prev_id": "8515878401543755842",
+    "next_id": "249722919855815363",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Lo siento, %PCRank %PCName, pero estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. Los miembros de tu rango también pueden recibir la bendición de una cura si visitan un altar del Culto Imperial y hacen una pequeña ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "249722919855815363",
+    "prev_id": "8515878401543755842F",
     "next_id": "249722919855815363F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -3390,12 +4123,12 @@
     "flags": "",
     "id": "249722919855815363F",
     "prev_id": "249722919855815363",
-    "next_id": "18758287621369452",
+    "next_id": "2827317935521981431",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -3435,14 +4168,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "18758287621369452",
+    "id": "2827317935521981431",
     "prev_id": "249722919855815363F",
+    "next_id": "2827317935521981431F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura si visitas un santuario del Templo y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2827317935521981431F",
+    "prev_id": "2827317935521981431",
+    "next_id": "18758287621369452",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura si visitas un santuario del Templo y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18758287621369452",
+    "prev_id": "2827317935521981431F",
     "next_id": "18758287621369452F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -3484,12 +4311,12 @@
     "flags": "",
     "id": "18758287621369452F",
     "prev_id": "18758287621369452",
-    "next_id": "1288517901243824856",
+    "next_id": "1099396253450735452",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -3529,14 +4356,108 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1288517901243824856",
+    "id": "1099396253450735452",
     "prev_id": "18758287621369452F",
+    "next_id": "1099396253450735452F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura si visitas un altar del Culto Imperial y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1099396253450735452F",
+    "prev_id": "1099396253450735452",
+    "next_id": "1288517901243824856",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura si visitas un altar del Culto Imperial y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1288517901243824856",
+    "prev_id": "1099396253450735452F",
     "next_id": "1288517901243824856F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -3578,12 +4499,12 @@
     "flags": "",
     "id": "1288517901243824856F",
     "prev_id": "1288517901243824856",
-    "next_id": "10308520230675868",
+    "next_id": "4253388910106060809",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -3623,8 +4544,102 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "10308520230675868",
+    "id": "4253388910106060809",
     "prev_id": "1288517901243824856F",
+    "next_id": "4253388910106060809F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejado de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura si visitas un altar del Culto Imperial o un santuario del Templo y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4253388910106060809F",
+    "prev_id": "4253388910106060809",
+    "next_id": "10308520230675868",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás aquejada de una enfermedad común. Soy sanadora. Entre otros servicios, vendo una poción que cura todas las enfermedades comunes. También puedes recibir la bendición de una cura si visitas un altar del Culto Imperial o un santuario del Templo y haces una ofrenda. Una bendición cuesta menos que una poción, pero la poción puedes llevarla contigo y usarla cuando te convenga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCommonDisease",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ";default healer service; ;PC Common Disease;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10308520230675868",
+    "prev_id": "4253388910106060809F",
     "next_id": "10308520230675868F",
     "data": {
       "dialogue_type": "Greeting",

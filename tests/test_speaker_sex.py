@@ -10,7 +10,8 @@ from typing import Any
 from tools.checks import speaker_sex
 from tools.tree import keeps
 
-VOCABULARY = {"apotecaria", "orgullosa", "ocupada", "lenta", "hacienda", "lista"}
+VOCABULARY = {"apotecaria", "orgullosa", "ocupada", "lenta", "hacienda", "lista",
+              "sanadora", "gondolera", "campeona", "maestra", "mejora"}
 
 
 def npc(nid: str, female: bool, klass: str = "Miner", faction: str = "",
@@ -49,7 +50,17 @@ class WordsTest(unittest.TestCase):
                 ("Soy un poco torpe.", []),
                 ("Es un placer conocerte.", []),
                 ("Soy oráculo del Culto Imperial.", []),
-                ("Estoy libre.", [])):
+                ("Estoy libre.", []),
+                # Agent nouns in "-or" and "-ón" (the release audit's "Soy sanador").
+                ("Soy sanador, pero no conozco la cura.", ["Soy sanador"]),
+                ("Soy campeón del clan.", ["Soy campeón"]),
+                ("Soy mejor que tú.", []),
+                # "soy el" and a name set off by a comma before "el".
+                ("Soy el maestro %Name.", ["Soy el maestro"]),
+                ("Soy el que manda.", []),
+                ("Soy %Name, el gondolero.", ["Soy %Name, el gondolero"]),
+                ("Me llamo Dalse Adren, el gondolero.", ["Me llamo Dalse Adren, el gondolero"]),
+                ("Soy %Name, el de siempre.", [])):
             with self.subTest(text=text):
                 self.assertEqual(speaker_sex.masculine_self(text, VOCABULARY), found)
 
@@ -88,6 +99,30 @@ class SpeakerTest(unittest.TestCase):
                 (info("15", "x", filters=[not_filter("Local", "other", 1)]), False)):
             with self.subTest(id=rec["id"]):
                 self.assertEqual(speaker_sex.female_speaker(rec, people), female)
+
+
+class ShadowTest(unittest.TestCase):
+    def test_a_line_after_a_female_line_under_its_conditions_is_hers_never(self) -> None:
+        female = info("1", "Soy la maestra.", sex="Female", speaker_faction="Telvanni")
+        same = info("2", "Soy el maestro.", speaker_faction="Telvanni")
+        other = info("3", "Soy el maestro.", speaker_faction="Redoran")
+        before = info("4", "Soy el maestro.", speaker_faction="Hlaalu")
+        later = info("5", "Soy la maestra.", sex="Female", speaker_faction="Hlaalu")
+        self.assertEqual(speaker_sex.shadowed([before, female, same, other, later]), [same])
+
+
+class PlacementTest(unittest.TestCase):
+    def test_an_npc_no_spanish_cell_holds_is_placed_by_the_masters(self) -> None:
+        people, _lines = speaker_sex.world([("P", [
+            npc("Dalse", True, klass="Gondolier"), npc("Ann", True),
+            {"type": "Cell", "name": "Balmora", "references": [{"id": "Ann"}]}])])
+        speaker_sex.place_from_masters(people, [[
+            {"type": "Cell", "name": "Vivec", "references": [{"id": "Dalse"}, {"id": "Ann"}]}]])
+        self.assertEqual(people.npcs["dalse"].cells, {"vivec"})
+        self.assertEqual(people.npcs["ann"].cells, {"balmora"})
+        line = info("1", "Soy %Name, el gondolero.", speaker_class="Gondolier",
+                    speaker_cell="Vivec")
+        self.assertTrue(speaker_sex.female_speaker(line, people))
 
 
 class FindingsTest(unittest.TestCase):

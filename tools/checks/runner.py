@@ -178,7 +178,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
-    'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans', 'speaker-sex'})
+    'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.

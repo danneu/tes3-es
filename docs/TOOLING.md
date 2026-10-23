@@ -510,10 +510,18 @@ Why: literals were compared only with literals; the stone scripts, bolvynScript 
 
 Rejected: plain substring matching (short buttons match any book); comparing spans by index (books rewrap lines); a separate count, since a `twins-keep.tsv` row of kind literal covers a group that must differ.
 
-## TOOL-0461. A spoken line a woman says takes no masculine word about its speaker (2026-10-23)
+## TOOL-0462. A spoken line a woman says takes no masculine word about its speaker (2026-10-23)
 
-Rule: `speaker-sex` (`tools/checks/speaker_sex.py`) reports a Topic, Greeting, Persuasion or Voice line a female Npc can say (her speaker id, or no id and some woman passing its sex, race, class, faction, rank, cell and Not- filters) whose Spanish describes the speaker in the masculine: a first-person verb before an "-o" word whose "-a" form the plugins write, "soy un/uno", "Encantado", "yo mismo". A `speaker-sex-keep.tsv` row excuses a line; the ratchet holds the count at 0.
+Rule: `speaker-sex` (`tools/checks/speaker_sex.py`) reports a Topic, Greeting, Persuasion or Voice line a female Npc can say and reach whose Spanish describes its speaker in the masculine: a first-person verb before a word whose regular feminine the plugins write ("-o", "-or", "-ón", "-án"), "soy el" or "soy %Name, el" before one, "soy un/uno", "Encantado", "yo mismo". A line after a Female line under its exact conditions is not hers; an NPC no Spanish cell holds is placed by the English masters, so the check runs after `align`. A `speaker-sex-keep.tsv` row excuses a line; the ratchet holds 0.
 
-Why: DEC-0274's split pass missed 56 lines, and no check covered the speaker.
+Why: the release audit found 15 "Soy sanador" lines and "Soy %Name, el gondolero", which the "-o" rule missed; Vivec's gondoliers stand in cells the plugin leaves out.
 
-Rejected: a fixed word list, which goes stale.
+Rejected: "-és", whose only pair is the verb "interesa"; a fixed word list.
+
+## TOOL-0463. A none verdict that a split twin contradicts needs a note (2026-10-23)
+
+Rule: `player-sex-scan` counts a line unreviewed when its none row has no note and the line holds a short comma-set phrase ("¿Qué puedo hacer por ti, Amigo de Sangre?") that some split twin makes feminine (`tools/checks/player_sex_scan.py#doubted_address`). A `player_sex_review none --note` ruling clears it.
+
+Why: an audit row marked Lord Irarak's "Amigo de Sangre" none, while Greeting 2 splits it; the verdict table, the scan's only source (TOOL-0424), had no cross-check.
+
+Rejected: matching the twins' changed words anywhere in a line (427 to 1427 hits); English vocatives, which do not say which words a twin changes.

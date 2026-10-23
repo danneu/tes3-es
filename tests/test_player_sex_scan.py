@@ -67,6 +67,13 @@ class ClassifyTest(unittest.TestCase):
             row = verdict(v, "Hola, amiga.")
             self.assertEqual(self.cls({}, None, False, row), scan.UNREVIEWED, v)
 
+    def test_a_doubted_none_counts_only_with_a_note(self) -> None:
+        none = verdict(review.NONE)
+        self.assertEqual(scan.classify({}, None, False, none, self.HASH, True), scan.UNREVIEWED)
+        noted = review.Row(*none.fields()[:9], "The address is the killer's.")
+        self.assertEqual(scan.classify({}, None, False, noted, self.HASH, True), scan.NONE)
+        self.assertEqual(scan.classify({}, None, False, none, self.HASH, False), scan.NONE)
+
     def test_the_classes_are_exactly_these(self) -> None:
         # A new class is a new way past the verdicts: add it here on purpose.
         self.assertEqual(scan.CLASSES, (scan.SPLIT, scan.MALE_ONLY, scan.VANILLA_PAIR,
@@ -251,3 +258,36 @@ class ReportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AddressTest(unittest.TestCase):
+    """A none verdict a split twin contradicts (Lord Irarak, RUN-A380)."""
+
+    def test_addresses_end_a_sentence_or_open_one(self) -> None:
+        self.assertEqual(scan.addresses("¿Qué puedo hacer por ti, Amigo de Sangre?"),
+                         {"amigo de sangre"})
+        self.assertEqual(scan.addresses("Amigo, escucha lo que te digo. ¡Forastero, ten mucho cuidado ahora!"),
+                         {"amigo", "forastero"})
+        # A short opening clause counts as well: only a twin's change makes it matter.
+        self.assertEqual(scan.addresses("Mantén la distancia, @forastero#."),
+                         {"mantén la distancia", "forastero"})
+        self.assertEqual(scan.addresses("Diez rangos: rango dos, novicio; rango tres, iniciado;"),
+                         set())
+        self.assertEqual(scan.addresses("Sin comas no hay nada."), set())
+
+    def test_a_twin_makes_an_address_feminine(self) -> None:
+        self.assertEqual(scan.twin_addresses("¿Qué pasa, Amigo de Sangre?",
+                                             "¿Qué pasa, Amiga de Sangre?"),
+                         {"amigo de sangre"})
+        self.assertEqual(scan.twin_addresses("Un placer, señor.", "Un placer, señora."),
+                         {"señor"})
+        # A twin that changes another word leaves the address alone.
+        self.assertEqual(scan.twin_addresses("Hola, amigo. Estás perdido.",
+                                             "Hola, amigo. Estás perdida."), set())
+
+    def test_a_line_with_such_an_address_is_doubted(self) -> None:
+        feminized = {"amigo de sangre"}
+        self.assertEqual(scan.doubted_address(
+            "Sí, soy Lord Irarak. ¿Qué puedo hacer por ti, Amigo de Sangre?", feminized),
+            ["amigo de sangre"])
+        self.assertEqual(scan.doubted_address("Mi amigo de sangre llega hoy.", feminized), [])
