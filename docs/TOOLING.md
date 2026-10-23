@@ -792,9 +792,9 @@ Rejected: a per-word list of kept forms per row (129 forms over 56 records, chur
 
 ## TOOL-0470. A voiced line takes its tone's voice and direction (2026-10-23)
 
-Rule: each spoken line has a tone (`calm`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). A model that cannot read audio tags refuses any bracket, typed or in the line (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
+Rule: each spoken line has a tone (`neutral`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). A model that cannot read audio tags refuses any bracket, typed or in the line (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
 
-Why: one voice per bank made calm lines from an aggro clone sound aggressive, and on v4 the direction tag changes delivery far more than seed or stability. Tones let a batch fill every line in a fitting delivery (plan/261023-0940/E8, E9).
+Why: one voice per bank made neutral lines from an aggro clone sound aggressive, and on v4 the direction tag changes delivery far more than seed or stability. Tones let a batch fill every line in a fitting delivery (plan/261023-0940/E8, E9).
 
 Rejected: a cloned voice per bank and tone (more voices than the plan's slots); a model judging each line's tone (6,700 judgments that drift between like lines).
 
@@ -822,11 +822,11 @@ Why: a batch will publish thousands of clips and move their twins; a kill mid-wr
 
 Rejected: a check that finds partial files after the fact.
 
-## TOOL-0474. `just voice-clone` clones a bank from its calm lines and auditions its tones (2026-10-23)
+## TOOL-0474. `just voice-clone` clones a bank from its neutral lines and auditions its tones (2026-10-23)
 
-Rule: `just voice-clone <bank>` samples the bank's longest calm English lines within the cloning limits, each text once, clones them, saves the voice with each tone's default direction, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice or whose voice name the account already holds (an interrupted clone's orphan), and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
+Rule: `just voice-clone <bank>` samples the bank's longest neutral English lines within the cloning limits, each text once, clones them, saves the voice with each tone's default direction, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice or whose voice name the account already holds (an interrupted clone's orphan), and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
 
-Why: the owner's manual flow, picking lines, joining them, cloning and generating, does not scale to 17 banks. A calm base voice with tags for the other tones needs one slot per bank (plan/261023-0940/E2, E8).
+Why: the owner's manual flow, picking lines, joining them, cloning and generating, does not scale to 17 banks. A neutral base voice with tags for the other tones needs one slot per bank (plan/261023-0940/E2, E8).
 
 Rejected: deleting an old voice to free a slot (the owner's call each time); re-cloning a bank that has a voice (done by hand in voice-ui).
 

@@ -62,7 +62,7 @@ class CloneTests(unittest.TestCase):
         self.state = state
         self.enterContext(mock.patch("builtins.print"))
 
-    def test_the_sample_is_the_longest_calm_lines_that_fit(self) -> None:
+    def test_the_sample_is_the_longest_neutral_lines_that_fit(self) -> None:
         with mock.patch.object(server, "MAX_SAMPLE_SECONDS", 8.0):
             picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
         # Hlo_DM002 (5 s), then DM003 (4 s) would pass 8 s, so DM001 (3 s);
@@ -82,12 +82,12 @@ class CloneTests(unittest.TestCase):
         takes = baseline.clone(self.state, "d/m")
         saved = self.state.store.voice_for("d/m") or {}
         self.assertEqual(saved["voice_id"], "V1")
-        self.assertEqual(saved["voice_name"], "Dark Elf, male (auto, calm)")
+        self.assertEqual(saved["voice_name"], "Dark Elf, male (auto, neutral)")
         self.assertEqual(saved["tones"], {name: {"direction": direction} for name, direction
                                           in tones.DEFAULT_DIRECTIONS.items() if direction})
         # Pain lines are grunt candidates, which keep their English: no pain take.
         self.assertEqual([(take.tone, take.path) for take in takes], [
-            ("calm", "d/m/Hlo_DM002.mp3"), ("aggressive", "d/m/Atk_DM001.mp3"),
+            ("neutral", "d/m/Hlo_DM002.mp3"), ("aggressive", "d/m/Atk_DM001.mp3"),
             ("fear", "d/m/Fle_DM001.mp3")])
 
     def test_a_dry_run_clones_nothing(self) -> None:
@@ -104,7 +104,7 @@ class CloneTests(unittest.TestCase):
 
     def test_a_voice_left_by_an_interrupted_clone_stops_a_second_clone(self) -> None:
         self.state.client.voices.return_value = [
-            {"voice_id": "ORPHAN", "name": "Dark Elf, male (auto, calm)"}]
+            {"voice_id": "ORPHAN", "name": "Dark Elf, male (auto, neutral)"}]
         with self.assertRaisesRegex(baseline.BaselineError, "ORPHAN"):
             baseline.clone(self.state, "d/m")
         self.state.client.add_voice.assert_not_called()

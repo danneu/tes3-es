@@ -8,7 +8,7 @@ or settings. A tone the map leaves out speaks with the base voice and no
 direction, so a bank without tones sounds as it did before tones existed.
 
 A line's tone comes from its file prefix (`PREFIX_TONES`; an unmapped
-prefix is `calm`), unless the layer's `voice-tones` table overrides it.
+prefix is `neutral`), unless the layer's `voice-tones` table overrides it.
 That table also holds per-line directions, which win over the tone's.
 `resolve` is the one place a line's tone is decided (plan/261023-0940/I4):
 generation, the voice UI and the provenance all read it.
@@ -22,8 +22,8 @@ from pathlib import Path
 import re
 from typing import Any
 
-TONES: tuple[str, ...] = ("calm", "aggressive", "fear", "pain")
-DEFAULT_TONE: str = "calm"
+TONES: tuple[str, ...] = ("neutral", "aggressive", "fear", "pain")
+DEFAULT_TONE: str = "neutral"
 
 # The file prefix -> tone rule, casefolded (plan/261023-0940/E4).
 PREFIX_TONES: dict[str, str] = {
@@ -35,7 +35,7 @@ PREFIX_TONES: dict[str, str] = {
 # The directions a freshly cloned bank starts with (plan/261023-0940/D7);
 # the owner tunes them per bank in voice-ui.
 DEFAULT_DIRECTIONS: dict[str, str] = {
-    "calm": "",
+    "neutral": "",
     "aggressive": "[angry]",
     "fear": "[scared]",
     "pain": "[in pain]",
@@ -66,7 +66,7 @@ class Tone:
 
 
 def prefix_tone(path: str) -> str:
-    """Return the tone the file prefix of a voice path gives, `calm` if unmapped."""
+    """Return the tone the file prefix of a voice path gives, `neutral` if unmapped."""
     name = path.replace("\\", "/").rsplit("/", 1)[-1]
     match = _PREFIX.match(name)
     if match is None:

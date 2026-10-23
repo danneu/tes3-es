@@ -2,7 +2,7 @@
 """The voice baseline: clone a bank's voice, then fill its lines (plan/261023-0940).
 
 `clone` gives a bank with no voice one (plan/261023-0940/D7). It samples the
-bank's longest calm English lines within ElevenLabs' instant-cloning limits
+bank's longest neutral English lines within ElevenLabs' instant-cloning limits
 (`tools/voice/ui/server.py#check_sample_limits`), clones the sample, saves
 the voice with each tone's default direction
 (`tools/voice/tones.py#DEFAULT_DIRECTIONS`), and generates one test line per
@@ -100,16 +100,16 @@ def bank_entries(state: server.State, bank: str) -> list[dict[str, Any]]:
 
 
 def pick_sample(state: server.State, entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Return the bank's longest calm lines that fit the cloning limits,
+    """Return the bank's longest neutral lines that fit the cloning limits,
     longest first. Twins are left out: they replay their male line's audio.
     A line whose English another picked line already says is left out too:
     a repeat adds no new speech to the sample."""
-    calm = [entry for entry in entries
-            if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == "calm"]
-    sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in calm]
+    neutral = [entry for entry in entries
+            if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == "neutral"]
+    sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in neutral]
     state.audio_cache.warm_durations([item for item in sources if item[1].is_file()])
     timed: list[tuple[float, dict[str, Any]]] = []
-    for entry, (key, path) in zip(calm, sources):
+    for entry, (key, path) in zip(neutral, sources):
         if path.is_file():
             seconds = state.audio_cache.duration(key, path)
             if seconds:
@@ -128,7 +128,7 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]]) -> list[dict
         picked.append(entry)
         total += seconds
     if not picked:
-        raise BaselineError("the bank has no calm English line to sample")
+        raise BaselineError("the bank has no neutral English line to sample")
     return picked
 
 
@@ -162,7 +162,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Auditio
     seconds = sum(state.audio_cache.duration(entry["key"],
                                              state.vo_root / catalog.english_path(entry)) or 0.0
                   for entry in picked)
-    print(f"{bank}: sample of {len(picked)} calm lines, {seconds:.1f} s")
+    print(f"{bank}: sample of {len(picked)} neutral lines, {seconds:.1f} s")
     for entry in picked:
         print(f"  {catalog.english_path(entry)}  {entry['english']}")
     if dry_run:
@@ -173,7 +173,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Auditio
         raise BaselineError("the ElevenLabs account has no free voice slot; free one by "
                             "hand (the tools never delete a voice) and run this again")
     label = next(group["label"] for group in state.catalog().groups if group["key"] == bank)
-    name = f"{label} (auto, calm)"
+    name = f"{label} (auto, neutral)"
     # A run killed between cloning and saving leaves a voice in the account
     # that no bank names; cloning again would hold a second slot.
     orphans = [voice["voice_id"] for voice in state.client.voices(refresh=True)

@@ -160,7 +160,7 @@ spoken words (a grunt, a scream) can be marked "no speech": it gets no Spanish
 override, the game plays the English audio, and the mark counts as done.
 Lines whose Spanish reads as their English are listed as grunt candidates
 to hear and mark.
-`just voice-clone <bank>` clones a bank's voice from its longest calm lines
+`just voice-clone <bank>` clones a bank's voice from its longest neutral lines
 and generates one test line per tone to audition in voice-ui.
 `just voice-fill <bank>...` then gives each unvoiced line of the banks a
 clip nobody has heard yet, stopping before the month's credits run low.

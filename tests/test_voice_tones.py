@@ -27,11 +27,11 @@ class PrefixRuleTests(unittest.TestCase):
         self.assertEqual(tones.prefix_tone("d/m/int_DM001.mp3"), "aggressive")
         self.assertEqual(tones.prefix_tone("d/m/bFle_DM001.mp3"), "fear")
         self.assertEqual(tones.prefix_tone("d/m/Hit_DM001.mp3"), "pain")
-        self.assertEqual(tones.prefix_tone("d/m/Hlo_DM001.mp3"), "calm")
+        self.assertEqual(tones.prefix_tone("d/m/Hlo_DM001.mp3"), "neutral")
 
-    def test_an_unmapped_or_missing_prefix_is_calm(self) -> None:
-        self.assertEqual(tones.prefix_tone("d/m/uni_DM001.mp3"), "calm")
-        self.assertEqual(tones.prefix_tone("Misc/moan.mp3"), "calm")
+    def test_an_unmapped_or_missing_prefix_is_neutral(self) -> None:
+        self.assertEqual(tones.prefix_tone("d/m/uni_DM001.mp3"), "neutral")
+        self.assertEqual(tones.prefix_tone("Misc/moan.mp3"), "neutral")
 
     def test_a_twin_path_keeps_its_male_lines_tone(self) -> None:
         self.assertEqual(tones.prefix_tone("a/f/Atk_AF001F.mp3"), "aggressive")
