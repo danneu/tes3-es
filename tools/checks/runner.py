@@ -50,6 +50,7 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Any, TypeAlias
 
 from tools.checks import cache, zygote
+from tools.checks.sizes import over_caps
 from tools.layout import LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
@@ -153,9 +154,8 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # naming a live entry, and no retired spelling is left
         # (tools/checks/cites.py, plan/261022-1259/I1).
         'cites': ['just', '_cites'],
-        # The size budgets of the docs a session reads; the ratchet holds
-        # them until the caps of tools/checks/sizes.py become the gate
-        # (plan/261022-1259/D12).
+        # The size budgets of the docs a session reads; a gate on the fixed
+        # caps of tools/checks/sizes.py#over_caps (plan/261022-1259/D12).
         'sizes': ['just', '_sizes'],
         # Every tracked evidence file, brief and plan is cited or belongs to
         # an open plan; a gate (tools/checks/orphans.py, plan/261022-1259/I5).
@@ -605,8 +605,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('sizes summary line not found')
         keys = ('status_bytes', 'digest_bytes', 'digest_long_lines', 'long_decisions',
                 'long_tooling')
-        # Ratcheted, not gated, until the compaction ends (plan/261022-1259/D12).
-        return {key: int(found.group(n)) for n, key in enumerate(keys, 1)}, True
+        counts = {key: int(found.group(n)) for n, key in enumerate(keys, 1)}
+        return counts, not over_caps(counts)
     if name == 'orphans':
         found = re.search(r'^orphans: (\d+) evidence, (\d+) briefs, (\d+) plans$',
                           stdout + '\n' + stderr, re.MULTILINE)

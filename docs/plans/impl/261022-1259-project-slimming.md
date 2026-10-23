@@ -251,4 +251,4 @@ history in tokens.
   fixed (AR5). Orphans need no sweep: `just orphans` is a gate from C3 on,
   so each commit that orphans a file deletes it in the same commit (I5,
   D1, D14).
-- [ ] Cn+3. Fixed caps replace the size ratchet (D12).
+- [x] Cn+3. Fixed caps replace the size ratchet (D12).

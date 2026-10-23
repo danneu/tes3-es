@@ -267,8 +267,8 @@ rules, `ROADMAP.md` the passes, `DECISIONS.md` and `TOOLING.md` the
 logs, and `DIGEST.md` their live rules by topic. `just digest`
 fails when the digest misses an entry. `just doc-paths` fails when a live doc
 cites a path git does not track. `just cites` fails a cite that is not one
-live token (`DEC-0447`, `TOOL-0325`, `RUN-A392`). `just sizes` holds
-STATUS, DIGEST and each log entry to their size budgets (TOOL-0448), and
+live token (`DEC-0447`, `TOOL-0325`, `RUN-A392`). `just sizes` fails
+when STATUS, DIGEST or a log entry is over its fixed size cap (TOOL-0448), and
 `just orphans` fails a file in `docs/evidence/`, `docs/briefs/` or
 `docs/plans/` that no live file cites and no open plan owns. Git keeps
 everything these docs delete (DEC-0447).

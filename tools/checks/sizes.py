@@ -11,14 +11,14 @@ Five metrics:
   title and its supersedes list are the entry's name, not its text. A word
   is a run of characters between whitespace.
 
-The caps are the plan's final budgets. Until the compaction ends, the
-layer's ratchet file (tools/checks/runner.py#ratchet) holds each metric at
-its current value and the check itself never fails; the plan's last commit
-makes the caps the gate (`over_caps`).
+Each metric has a fixed cap (`over_caps`), and the check fails past any
+of them: a cap, not a ratchet, so a doc may grow back up to its budget.
 
-Prints `sizes: <file>:<line> ...` per long line or entry, then the summary
-line `sizes: status <n> bytes, digest <n> bytes, <n> long digest lines,
-<n> long decisions, <n> long tooling entries`.
+Prints `sizes: <file>:<line> ...` per long line or entry, `sizes: <metric>
+<n> over its cap of <cap>` per metric past its cap, then the summary line
+`sizes: status <n> bytes, digest <n> bytes, <n> long digest lines, <n>
+long decisions, <n> long tooling entries`. Exits 1 when a metric is over
+its cap.
 """
 from __future__ import annotations
 
@@ -93,12 +93,13 @@ def measure(layout: Tree) -> tuple[dict[str, int], list[str]]:
     return counts, lines
 
 
+CAPS: dict[str, int] = {'status_bytes': STATUS_CAP, 'digest_bytes': DIGEST_CAP,
+                        'digest_long_lines': 0, 'long_decisions': 0, 'long_tooling': 0}
+
+
 def over_caps(counts: dict[str, int]) -> list[str]:
-    """The metrics past their final cap: the gate the plan's last commit
-    turns on in place of the ratchet rows."""
-    caps = {'status_bytes': STATUS_CAP, 'digest_bytes': DIGEST_CAP, 'digest_long_lines': 0,
-            'long_decisions': 0, 'long_tooling': 0}
-    return [name for name, cap in caps.items() if counts[name] > cap]
+    """The metrics past their cap, in CAPS order: the gate."""
+    return [name for name, cap in CAPS.items() if counts[name] > cap]
 
 
 def summary(counts: dict[str, int]) -> str:
@@ -114,8 +115,11 @@ def main(argv: list[str] | None = None) -> int:
     counts, lines = measure(tree())
     for line in lines:
         print(line)
+    over = over_caps(counts)
+    for name in over:
+        print(f'sizes: {name} {counts[name]} over its cap of {CAPS[name]}')
     print(summary(counts))
-    return 0
+    return 1 if over else 0
 
 
 if __name__ == '__main__':

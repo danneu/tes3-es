@@ -315,7 +315,7 @@ _cites:
     python3 -m tools.checks.cites
 
 # The size budgets of STATUS.md, DIGEST.md and the log entries
-# (tools/checks/sizes.py, plan/261022-1259/D12); ratcheted until the caps land
+# (tools/checks/sizes.py, plan/261022-1259/D12); fails over a cap
 sizes:
     just _sizes
 

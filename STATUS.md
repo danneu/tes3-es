@@ -101,10 +101,10 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Project slimming** (DEC-0447, plan/261022-1259; brief
-  `docs/briefs/20261022-compaction-brief.md`). Open: the five "encantación"
-  notes hold one term-wide reason a term row should own (D4). DEC-0282
-  goes once DEC-0274 covers all self-descriptions.
+- **"Encantación" notes** (DEC-0447, plan/261022-1259/D4). The five "encantación" notes hold
+  one term-wide reason that a term row should own.
+- **DEC-0282** (DEC-0447). Delete it once DEC-0274 covers all
+  self-descriptions.
 - **l10n spelling** (DEC-0145). Run spell and glossary on l10n
   values; keep menu forms.
 - **Inverted marks** (DEC-0150): 2 `just links` lines.

@@ -418,7 +418,7 @@ Rejected:
 Rule: Each doc rule of DEC-0447 is a check in the check set, not a later
 sweep: `just cites` fails a cite that is not one live token, `just digest`
 an entry the digest misses, `just orphans` an evidence file, brief or plan
-nothing live cites, and `just sizes` holds the docs to their size budgets.
+nothing live cites, and `just sizes` a doc over its fixed size cap.
 A commit that deletes or moves an entry, plan, brief or evidence file
 therefore rewrites every inbound cite and deletes what it orphans. A
 check that parses a format fails when it finds nothing.
