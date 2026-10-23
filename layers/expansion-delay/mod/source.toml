@@ -1,0 +1,25 @@
+# The pinned English source of this mod layer (tools/mods/source.py).
+# Put the file in place with `python3 -m tools.mods.source fetch`;
+# `records` holds one fingerprint per record, by record key.
+
+file = "Expansion Delay.ESP"
+page = "https://www.nexusmods.com/morrowind/mods/47588"
+version = "1.3"
+sha256 = "b9a72e1c5413815ad658240969a7819335630cb5f2e05de544817a545b0ef5f5"
+size = 10547
+readme = "Expansion Delay ReadMe.txt"
+
+[records]
+"Header" = "f5f430d6f76bf061"
+"Script:dbattackScript" = "a9defd20efec074b"
+"Script:h11_Beauchamp" = "259393b6e2b2e2f9"
+"Npc:louis beauchamp" = "04277ebcb2e64b31"
+"Dialogue:latest rumors" = "fc3c3aec9612101b"
+"DialogueInfo:latest rumors:6923112947019593" = "44f3be278ba1a407"
+"DialogueInfo:latest rumors:3103210864206706477" = "c640c1e25d731ce7"
+"DialogueInfo:latest rumors:29678150921094025770" = "cf4f9c7310dcc099"
+"Dialogue:Solstheim" = "5229f2cda70b90d3"
+"DialogueInfo:Solstheim:2278720479126556737" = "868eec39cde2e295"
+"DialogueInfo:Solstheim:2798917491184915920" = "446f0b25d1a22196"
+"DialogueInfo:Solstheim:1169922125955110917" = "59a4a609274fa8b7"
+"DialogueInfo:Solstheim:3095424884419930413" = "653807a046a50135"

@@ -297,6 +297,8 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(jobs[0].name, 'align')
         self.assertEqual(jobs[1].name, checks.UNIT)
         for job in jobs[1:]:
+            if checks.SEP in job.name:
+                continue  # a mod layer's check: tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
                              else ('align',), job.name)
         self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))

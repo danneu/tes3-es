@@ -1,0 +1,184 @@
+"""A fixture tree with a core layer and a mod layer, written as the real one is.
+
+Core translates one master `M` in the plugin directory `M (es)`: it renames
+the topic `rumors` to `rumores` (a DELETED stub, then the Spanish topic,
+with the first line's id regenerated as `A2`), keeps the topic `kept`, and
+renames the interiors `Hall` and `Hallway` to `Sala` and `Pasillo`. The mod
+layer `ed` (plugin `Mod.ESP`) changes the logic of the script `scr`, adds a
+script `new` to the NPC `bob`, and changes lines of both topics. Its source
+file is never converted: its dump is written where tools/mods/source.py
+looks for it, under its sha256.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from fixture_layers import Declared, build, write
+from tools import layout
+from tools.mods import source as mod_source, table
+
+Record = dict[str, Any]
+
+MASTER = 'M'
+PLUGIN_DIR = 'M (es)'
+MOD = 'Mod.ESP'
+CORE_SIZE = 1234
+
+
+def topic(tid: str, deleted: bool = False) -> Record:
+    return {'type': 'Dialogue', 'flags': 'DELETED' if deleted else '', 'id': tid,
+            'dialogue_type': 'Topic'}
+
+
+def info(iid: str, prev: str, text: str, nxt: str = '', **extra: Any) -> Record:
+    rec: Record = {'type': 'DialogueInfo', 'flags': '', 'id': iid, 'prev_id': prev,
+                   'next_id': nxt,
+                   'data': {'dialogue_type': 'Topic', 'disposition': 0, 'speaker_rank': -1,
+                            'speaker_sex': 'Any', 'player_rank': -1},
+                   'speaker_id': '', 'speaker_race': '', 'speaker_class': '',
+                   'speaker_faction': '', 'speaker_cell': '', 'player_faction': '',
+                   'sound_path': '', 'text': text, 'filters': [], 'script_text': ''}
+    rec.update(extra)
+    return rec
+
+
+def not_cell(value: str, index: int = 0) -> Record:
+    return {'index': index, 'filter_type': 'NotCell', 'function': 'NotCell',
+            'comparison': 'Equal', 'id': value, 'value': {'type': 'Integer', 'data': 1}}
+
+
+def pc_sex(value: int, index: int = 5) -> Record:
+    return {'index': index, 'filter_type': 'Function', 'function': 'PcSex',
+            'comparison': 'Equal', 'id': '', 'value': {'type': 'Integer', 'data': value}}
+
+
+def interior(name: str, objects: list[str], deleted: bool = False) -> Record:
+    return {'type': 'Cell', 'flags': 'DELETED' if deleted else '', 'name': name,
+            'data': {'flags': 'IS_INTERIOR', 'grid': [0, 0]},
+            'references': [{'id': o, 'refr_index': n, 'translation': [float(n), 0.0, 0.0]}
+                           for n, o in enumerate(objects)]}
+
+
+def script(sid: str, *lines: str) -> Record:
+    return {'type': 'Script', 'flags': '', 'id': sid,
+            'header': {'num_shorts': 0}, 'bytecode': '', 'text': '\r\n'.join(
+                [f'Begin {sid}', *lines, 'End'])}
+
+
+def npc(nid: str, name: str, **extra: Any) -> Record:
+    rec: Record = {'type': 'Npc', 'flags': '', 'id': nid, 'name': name, 'script': '',
+                   'race': 'Breton'}
+    rec.update(extra)
+    return rec
+
+
+def header(masters: list[list[Any]], **extra: Any) -> Record:
+    rec: Record = {'type': 'Header', 'flags': '', 'version': 1.3, 'file_type': 'Esp',
+                   'author': '', 'description': '', 'num_objects': 0, 'masters': masters}
+    rec.update(extra)
+    return rec
+
+
+def english() -> list[Record]:
+    return [header([], file_type='Esm'),
+            script('scr', 'MessageBox "Hello there."', 'PlaceAtPC "thing" 1 1 1'),
+            npc('bob', 'Bob'),
+            interior('Hall', ['a', 'b']), interior('Hallway', ['c']),
+            topic('rumors'),
+            info('a', '', 'Rumor A.', 'b'), info('b', 'a', 'Rumor B.', 'c'),
+            info('c', 'b', 'Rumor C.'),
+            topic('kept'), info('k1', '', 'Kept one.', 'k2'), info('k2', 'k1', 'Kept two.')]
+
+
+def core() -> dict[str, list[Record]]:
+    """The core plugin directory's files, by path inside it."""
+    return {
+        '00_Header.json': [header([[f'{MASTER}.esm', 100]])],
+        '01_Script.json': [script('scr', 'MessageBox "Hola."', 'PlaceAtPC "thing" 1 1 1')],
+        '02_Npc.json': [npc('bob', 'Bob')],
+        '03_Cell/0000_Hall.json': [interior('Hall', [], deleted=True)],
+        '03_Cell/0001_Hallway.json': [interior('Hallway', [], deleted=True)],
+        '03_Cell/0002_Sala.json': [interior('Sala', ['a', 'b'])],
+        '03_Cell/0003_Pasillo.json': [interior('Pasillo', ['c'])],
+        '04_Dialogue/0000_rumors.json': [topic('rumors', deleted=True)],
+        '04_Dialogue/0001_rumores.json': [
+            topic('rumores'), info('A2', '', 'Rumor A es.', 'b'),
+            info('b', 'A2', 'Rumor B es.', 'c'), info('c', 'b', 'Rumor C es.')],
+        '04_Dialogue/0002_kept.json': [
+            topic('kept'), info('k1', '', 'Uno.', 'k2'), info('k2', 'k1', 'Dos.')],
+    }
+
+
+def source() -> list[Record]:
+    """The English mod: the records it changes, in file order."""
+    return [header([[f'{MASTER}.esm', 100]], author='Ann', description='A mod.'),
+            script('scr', 'short x', 'MessageBox "Hello there."', 'PlaceAtPC "thing" 1 1 1'),
+            script('new', 'short y'),
+            npc('bob', 'Bob', script='new'),
+            topic('rumors'),
+            info('a', '', 'Rumor A.', 'b', filters=[not_cell('Hallway')]),
+            info('b', 'a', 'Rumor B.', 'c', speaker_race='Imperial'),
+            topic('kept'), info('k2', 'k1', 'Kept two.', speaker_class='Scout')]
+
+
+def rows(records: list[Record]) -> list[tuple[str, str, str, str, str]]:
+    """A `core` row for every visible string, the header description ours."""
+    out: list[tuple[str, str, str, str, str]] = []
+    for string in table.strings(records):
+        if string.record == 'Header':
+            out.append((string.record, string.field, string.key[2], 'Un mod.', 'ours'))
+        else:
+            out.append((string.record, string.field, string.key[2], table.CORE, ''))
+    return out
+
+
+def write_rows(path: Path, found: list[tuple[str, str, str, str, str]]) -> None:
+    write(path, '# ' + '\t'.join(table.COLUMNS) + '\n'
+          + ''.join('\t'.join(row) + '\n' for row in found))
+
+
+def write_source(tree: layout.Tree, layer: str, records: list[Record],
+                 pin: bool = True) -> Path:
+    """Put a source in place: its bytes, its dump under their sha256 and,
+    with `pin`, a pin that matches it."""
+    data = json.dumps(records, sort_keys=True).encode('utf-8')
+    sha = hashlib.sha256(data).hexdigest()
+    path = tree.source(layer) / MOD
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    dump = mod_source.dump_path(tree, layer, sha)
+    write(dump, json.dumps(records))
+    if pin:
+        mod_source.write_pin(tree.place(layer, 'mod-source'), mod_source.Pin(
+            MOD, 'https://example.org/mod', '1.0', sha, len(data), '',
+            mod_source.fingerprints(records)))
+    return path
+
+
+def make(root: Path, records: list[Record] | None = None,
+         core_files: dict[str, list[Record]] | None = None,
+         found: list[tuple[str, str, str, str, str]] | None = None,
+         extra: list[Declared] | None = None) -> layout.Tree:
+    """The fixture tree under `root`."""
+    tree = build(root, Declared('core', masters=[MASTER], plugins=[(PLUGIN_DIR, MASTER)]),
+                 Declared('ed', parent='core', mod=MOD), *(extra or []))
+    write(tree.english(MASTER), json.dumps(english()))
+    for inside, recs in (core_files or core()).items():
+        write(tree.plugin_dirs('core')[0] / inside, json.dumps(recs, ensure_ascii=False))
+    write(tree.place('core', 'topics'),
+          '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+          f'{MASTER}\tTopic\tkept\tkept\t\n{MASTER}\tTopic\trumors\trumores\t\n')
+    write(tree.aligned('core').with_name('aligned.ids.tsv'),
+          'topic\tid\ten_topic\ten_id\tlayer\nrumores\tA2\trumors\ta\tcore\n')
+    out = tree.out('core') / f'{PLUGIN_DIR}.esp'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(b'x' * CORE_SIZE)
+    records = copy.deepcopy(records if records is not None else source())
+    write_source(tree, 'ed', records)
+    write_rows(tree.place('ed', 'mod-text'), found if found is not None else rows(records))
+    write(tree.place('ed', 'leeme'), 'Mod en español @VERSION@\n')
+    return tree

@@ -597,3 +597,11 @@ Rule: Once the masked logic matches, `esm-reverts` compares a script's or result
 Why: the logic mask hid every literal, so `ModPCFacRep "Imperial Legión"` passed; OpenMW ignores an unknown faction id silently, so three BM_MoonSugar lines never moved the Legion reputation.
 
 Rejected: a separate check, which would repeat the pairing of re-created infos; pairing infos by id alone, which misses exactly those; `cell_parity.pair_cells` as the cell map (2.7 s against 0.02 s).
+
+## TOOL-0480. Mod layer tooling and checks (2026-10-23)
+
+Rule: `tools/mods/` pins, fetches, generates and releases a mod layer (`just mod-fetch`, `just mod-pin`). `just check` runs each mod layer's set after core's under one receipt, as `<layer>:<check>`: `mod-source` (the pin, naming changed records), build, `mod-coverage` (every visible string is its row's Spanish; the exact record set), `esm-reverts` and `cell-parity` against masters plus the mod, `load-order` (OpenMW's merge of the release order: no resurrected topic, no English left live), `layer-clash`, spell and typography. A missing source fails. The fingerprint holds each source's hash; check-quick never reuses these checks.
+
+Why: a core change can break a layer unseen, and the source sits outside git.
+
+Rejected: a receipt per layer, which the gate would pass with core's alone; skipping a missing source.

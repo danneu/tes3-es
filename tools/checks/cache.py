@@ -68,6 +68,19 @@ NEVER: dict[str, str] = {
     'build': 'tes3conv, rsync and the archive tool read and write out of sight, '
              'and its out/ files are the product, not a report',
 }
+
+
+def never(name: str) -> str | None:
+    """Why a check is never reused, or None. A mod layer's checks
+    (tools/checks/runner.py#mod_commands) run tes3conv on its English
+    source out of every trace's sight, and they are fast."""
+    if name in NEVER:
+        return NEVER[name]
+    if ':' in name:
+        return "a mod layer's check, which tes3conv and its source outside git feed"
+    return None
+
+
 # The programs other than Python a check's Python code may start and still
 # be reused; each one's inputs are declared in `declared`. Python children
 # are traced themselves. A program started from a recipe's shell is
@@ -484,7 +497,7 @@ def lookup(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
            env: dict[str, str], root: Path, hashes: Hashes) -> tuple[JsonObject | None, str]:
     """(the entry that still holds, or None; why it missed). A damaged
     entry, or a declared input that cannot be read, is a miss."""
-    if name in NEVER:
+    if never(name) is not None:
         return None, 'never reused'
     why = blocked(env)
     if why is not None:

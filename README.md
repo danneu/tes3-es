@@ -75,6 +75,17 @@ every data directory, so a loose file overrides the same path in any BSA
 folder needs no `fallback-archive=` line. `just bsa` still builds the archive,
 for the custom engine only, which loads Morrowind-style layered archives.
 
+### Mod layers
+
+A mod layer (`layers/expansion-delay/`) translates one English mod. Its
+`layer.toml` names the mod's plugin under `[mod]`; `mod/source.toml` pins the
+English file by sha256, kept Git-ignored in `references/mods/<layer>/` and
+placed by `just mod-fetch`; `mod/text.tsv` gives each visible string's
+Spanish, `core` or our own. `just build <layer>` generates a plugin under the
+mod's own file name from the mod and core's build (`tools/mods/`), and
+`just release <layer>` zips it with its own `pegar-en-openmw.cfg` block,
+pasted after tes3-es's (DEC-0479, TOOL-0480).
+
 ## Credits
 
 Upstream is "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The

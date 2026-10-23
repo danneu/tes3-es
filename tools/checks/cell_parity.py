@@ -96,6 +96,9 @@ Not done, and why:
     cell_refs.py: that check reads names, not what a function can
     reach, and the covers are computed here.
 
+A mod layer (tools/layout.py) compares its generated plugin with its
+pinned English source instead (`mod_check`).
+
 Usage:
     cell_parity.py --en <master.json>... --src <plugin_dir>... [--registry topics.tsv]
 Prints one block per problem, then
@@ -685,6 +688,52 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
     return lines
 
 
+def mod_check(layer: str, kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
+    """A mod layer's record findings (plan D7): each record of its plugin
+    against the pinned source record it maps from
+    (tools/mods/generate.py#mapped_key), each role's values compared as a
+    multiset of the cells they cover, with the parent's pairing and cover
+    (tools/mods/renames.py#Maps.cover). Only the layer's records are read
+    (plan I6)."""
+    from tools.layout import tree
+    from tools.mods import generate, source as mod_source
+    from tools.mods.renames import Maps
+    layout = tree()
+    maps = Maps(layout, layer)
+    src = mod_source.load(layout, layer)
+    built = generate.read_built(layout, layer)
+    partners = {generate.mapped_key(maps, rec, dial): rec
+                for rec, dial in generate.with_dialogue(src.records)}
+    plugin = str(layout.layer(layer).mod)
+    lines: list[str] = []
+    for rec, dial in generate.with_dialogue(built):
+        if rec.get("type") not in ("DialogueInfo", "Script"):
+            continue
+        partner = partners.get(generate.emitted_key(rec, dial))
+        ours = record_values(plugin, rec, english=False)
+        theirs = record_values(src.pin.file, partner, english=True) if partner else []
+        if not ours and not theirs:
+            continue
+        cover = maps.cover
+        got = Counter((rl, value[0], cover.runtime(value)) for rl, value in ours)
+        want = Counter((rl, value[0], cover.english(value)) for rl, value in theirs)
+        if got == want:
+            continue
+        rid = f"{rec.get('type')} {rec.get('id')}"
+        hit = kept.match(("record", rid.lower()))
+        if hit is not None:
+            used.add(hit)
+            continue
+        block = [f"cell-parity: record {rid!r}: covers other cells than its source record "
+                 f"({plugin})"]
+        for (rl, _m, cells), n in (want - got).items():
+            block += [f"  LOST   {rl} {s}" for s in cover.shown(cells)] or [f"  LOST   {rl}"]
+        for (rl, _m, cells), n in (got - want).items():
+            block += [f"  GAINED {rl} {s}" for s in cover.shown(cells)] or [f"  GAINED {rl}"]
+        lines.append("\n".join(block))
+    return lines
+
+
 def load_json(path: str) -> list[Record]:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -706,6 +755,18 @@ def main(argv: list[str]) -> int:
     from tools.layout import tree
     layout = tree()
     layer = layout.layer(args.layer).id
+    if layout.layer(layer).mod is not None:
+        kept = keeps.read(args.keep or str(layout.place(layer, "cell-parity-keep")),
+                          KEEP_COLUMNS, choices={"kind": KINDS})
+        used: set[keeps.Key] = set()
+        lines = mod_check(layer, kept, used)
+        for line in lines:
+            print(line)
+        stale = kept.stale(used)
+        for row in stale:
+            print(row.stale_line("cell-parity"))
+        print(f"cell-parity: {len(lines)} problems, {keeps.summary(len(stale), len(kept))}")
+        return 0 if not lines and not stale else 1
     en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
     src = args.src or [str(d) for item in layout.ancestry(layer)
                        for d in layout.plugin_dirs(item.id)]
@@ -722,7 +783,7 @@ def main(argv: list[str]) -> int:
         corpus.update(part)
         file_master.update(dict.fromkeys(part, layout.plugin_master(directory)))
     kept = keeps.read(keep, KEEP_COLUMNS, choices={"kind": KINDS})
-    used: set[keeps.Key] = set()
+    used = set()
     lines = check(masters, corpus, kept, used, topics.read_registry(registry),
                   file_master)
     for line in lines:

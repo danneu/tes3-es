@@ -43,6 +43,9 @@ receipt row. A String GameSetting is text unless its id ends in `ID`;
 there is no wider guess, since "Acrobat" is both a class id and an
 English label.
 
+A mod layer (tools/layout.py) compares its generated plugin with its
+pinned English source instead (`mod_findings`).
+
 Usage: python3 -m tools.checks.check_esm_reverts [--json] [--layer ID] [--keep FILE] [plugin-dir ...]
 The layer (default: the root layer, tools/layout.py) names the English
 masters, their dumps, the plugin directories (its ancestry's, in load order),
@@ -988,6 +991,66 @@ def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str
             + check_dialogue(masters, plugins, refit, es_to_en, cells))
 
 
+class LazyPairs:
+    """A set of cell pairs computed on the first membership test: a mod
+    layer's scripts rarely name a cell, and its parent's pairing loads every
+    cell (tools/mods/renames.py#Maps.cell_pairs)."""
+
+    def __init__(self, compute: Any) -> None:
+        self.compute = compute
+        self.found: frozenset[tuple[str, str]] | None = None
+
+    def __contains__(self, pair: object) -> bool:
+        if self.found is None:
+            self.found = self.compute()
+        return pair in self.found
+
+
+def mod_findings(layer: str) -> list[Finding]:
+    """A mod layer's findings (plan D7, I2): the English side is the
+    masters plus the pinned source, the Spanish side the layer's plugin, and
+    each emitted record is compared with the source record it maps from
+    (tools/mods/generate.py#mapped_key). Only the mapped classes may differ:
+    topic and INFO ids, prev_id and next_id (the `load-order` check's), cell
+    values (cell-parity's), and hidden script ids by a mapped rename. Only
+    the layer's records are read, so the parent's findings and keep rows
+    stay the parent's (plan I6)."""
+    from typing import cast  # noqa: E402
+    from tools.layout import tree  # noqa: E402
+    from tools.mods import generate, source as mod_source  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = tree()
+    maps = Maps(layout, layer)
+    src = mod_source.load(layout, layer)
+    built = generate.read_built(layout, layer)
+    plain = ("Header", "TES3")
+    masters = [Layer(f.name, f.masters, f.records) for f in maps.english_files]
+    masters.append(Layer(src.pin.file, header_masters(src.records),
+                         [r for r in src.records if r.get("type") not in plain]))
+    plugin = Layer(str(layout.layer(layer).mod), header_masters(built),
+                   [r for r in built if r.get("type") not in plain])
+    renames = Renames(maps.es_to_en, cast(frozenset[tuple[str, str]],
+                                          LazyPairs(lambda: maps.cell_pairs)))
+    out = check_records(masters, [plugin], {}, renames)
+    partners = {generate.mapped_key(maps, rec, dial): rec
+                for rec, dial in generate.with_dialogue(src.records)}
+    for rec, dial in generate.with_dialogue(built):
+        kind = str(rec.get("type"))
+        if kind in plain:
+            continue
+        partner = partners.get(generate.emitted_key(rec, dial))
+        if partner is None:
+            out.append(Finding(kind, str(rec.get("id")), "<record>", "defined",
+                               "no source record maps to it"))
+        elif kind == "Dialogue" and rec.get("dialogue_type") != partner.get("dialogue_type"):
+            out.append(Finding(kind, str(rec.get("id")), ".dialogue_type",
+                               show(rec.get("dialogue_type")), show(partner.get("dialogue_type"))))
+        elif kind == "DialogueInfo":
+            for path, ours, theirs in info_diff(rec, partner, False, renames=renames):
+                out.append(Finding(kind, str(rec.get("id")), path, show(ours), show(theirs)))
+    return out
+
+
 def main(argv: list[str]) -> int:
     from tools.layout import tree  # noqa: E402
     from tools.tree import keeps  # noqa: E402
@@ -999,15 +1062,19 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
-    dumps = [(m, str(layout.english(m))) for m in layout.masters(layer)]
-    roots = args.roots or [str(d) for item in layout.ancestry(layer)
-                           for d in layout.plugin_dirs(item.id)]
-    keep = args.keep or str(layout.path(layer, "esm-drift-keep"))
-    registry = str(layout.place(layer, "topics"))
-    masters = load_masters(dumps)
-    plugins = [load_plugin(r) for r in roots]
-    findings = check(masters, plugins, refit_pairs(masters, plugins, roots, registry),
-                     registry_map(registry))
+    if layout.layer(layer).mod is not None:
+        findings = mod_findings(layer)
+        keep = args.keep or str(layout.place(layer, "esm-drift-keep"))
+    else:
+        dumps = [(m, str(layout.english(m))) for m in layout.masters(layer)]
+        roots = args.roots or [str(d) for item in layout.ancestry(layer)
+                               for d in layout.plugin_dirs(item.id)]
+        keep = args.keep or str(layout.path(layer, "esm-drift-keep"))
+        registry = str(layout.place(layer, "topics"))
+        masters = load_masters(dumps)
+        plugins = [load_plugin(r) for r in roots]
+        findings = check(masters, plugins, refit_pairs(masters, plugins, roots, registry),
+                         registry_map(registry))
     kept = keeps.read(keep, KEEP_COLUMNS, wildcard=("field",))
     used: set[keeps.Key] = set()
     left: list[Finding] = []

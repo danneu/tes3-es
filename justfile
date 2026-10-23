@@ -41,6 +41,7 @@ bsa layer="":
     set -euo pipefail
     command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
     L=$({{layout}} layer "{{layer}}")
+    [ -z "$({{layout}} mod "$L")" ] || exit 0   # a mod layer ships no assets
     art=$({{layout}} path "$L" assets)
     out=$({{layout}} out "$L")
     tmp=$({{layout}} tmp "$L")
@@ -63,6 +64,15 @@ build layer="": (bsa layer)
     #!/usr/bin/env bash
     set -euo pipefail
     L=$({{layout}} layer "{{layer}}")
+    # A mod layer's plugin is generated onto its parent's build (tools/mods/generate.py).
+    if [ -n "$({{layout}} mod "$L")" ]; then
+        parent=$({{layout}} ancestry "$L" | tail -n 2 | head -n 1)
+        just align "$parent"
+        just build "$parent"
+        python3 -m tools.checks.mod_source --layer "$L"
+        python3 -m tools.mods.generate build --layer "$L"
+        exit 0
+    fi
     out=$({{layout}} out "$L")
     tmp=$({{layout}} tmp "$L")
     mkdir -p "$tmp" "$out"
@@ -478,6 +488,7 @@ release layer="": (check layer) (build layer)
     #!/usr/bin/env bash
     set -euo pipefail
     L=$({{layout}} layer "{{layer}}")
+    if [ -n "$({{layout}} mod "$L")" ]; then python3 -m tools.mods.release --layer "$L"; exit 0; fi
     name=$({{layout}} release "$L")
     version=$({{layout}} version "$L")
     out=$({{layout}} out "$L")
@@ -511,3 +522,11 @@ release layer="": (check layer) (build layer)
     } > "$folder/pegar-en-openmw.cfg"
     (cd release && zip -qr "$name-$version.zip" "$name")
     ls -la "release/$name-$version.zip"
+
+# Place a mod layer's English source (and its readme) where its pin expects it
+mod-fetch layer file readme="":
+    python3 -m tools.mods.source fetch --layer {{layer}} "{{file}}" {{ if readme == "" { "" } else { quote(readme) } }}
+
+# Pin a placed source: its hash, size and record fingerprints
+mod-pin layer file *args:
+    python3 -m tools.mods.source pin --layer {{layer}} "{{file}}" {{args}}

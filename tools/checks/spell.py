@@ -284,6 +284,20 @@ def main(argv: list[str]) -> None:
 
     counts = collections.Counter()
     examples = collections.defaultdict(list)
+    # A mod layer's own Spanish is its text table's own rows
+    # (tools/mods/table.py); its `core` rows are core's text, checked there.
+    if not args.src_dirs and layout.layer(layer).mod is not None:
+        from tools.mods import table
+        for row in table.read(layout.path(layer, "mod-text")):
+            if row.spanish == table.CORE:
+                continue
+            loc = f"{row.record}:{row.field}"
+            for tok in tokens(row.spanish):
+                if fold(tok) in allow:
+                    continue
+                counts[tok] += 1
+                if len(examples[tok]) < 3 and loc not in examples[tok]:
+                    examples[tok].append(loc)
     for rec in align.load_src_dirs(src_dirs):
         loc = location(rec)
         if align.listed_key(loc.lower(), skip_ids) is not None:

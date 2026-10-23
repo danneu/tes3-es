@@ -50,6 +50,7 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Any, TypeAlias
 
 from tools.checks import cache, zygote
+from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
 from tools.layout import LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
@@ -57,8 +58,77 @@ from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-01
 JsonObject: TypeAlias = dict[str, Any]
 
 
+# Joins a mod layer's id and one of its checks in a check name
+# (`expansion-delay:build`): the root's run holds every mod layer's set
+# beside its own, under one receipt the commit gate verifies (plan D7).
+SEP = ':'
+
+
 def commands_for(layer: str) -> dict[str, list[str]]:
-    """The check set of one layer, in run order."""
+    """The check set of one layer, in run order: a translation layer's own
+    set, then the set of each mod layer below it (`mod_commands`); a mod
+    layer's set alone runs its parent's `align` and `build` first, which it
+    reads."""
+    layout = tree()
+    item = layout.layer(layer)
+    if item.mod is not None:
+        assert item.parent is not None
+        base = layer_commands(item.parent)
+        return {'align': base['align'], 'build': base['build'], **mod_commands(item.id)}
+    out = layer_commands(item.id)
+    for child in layout.descendants(item.id):
+        if child.mod is not None:
+            out.update(mod_commands(child.id))
+    return out
+
+
+def mod_commands(layer: str) -> dict[str, list[str]]:
+    """A mod layer's check set (plan D7), each name prefixed with the layer
+    (`SEP`). `mod-source` checks the pinned English source and dumps it;
+    the build generates the plugin from it and the parent; the rest read
+    the plugin, the source and the parent's maps (tools/mods/)."""
+    checks: dict[str, list[str]] = {
+        'mod-source': ['python3', '-m', 'tools.checks.mod_source', '--layer', layer],
+        'build': ['python3', '-m', 'tools.mods.generate', 'build', '--layer', layer],
+        'mod-coverage': ['python3', '-m', 'tools.checks.mod_coverage', '--layer', layer],
+        'esm-reverts': ['python3', '-m', 'tools.checks.check_esm_reverts', '--layer', layer,
+                        '--json'],
+        'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
+        'load-order': ['python3', '-m', 'tools.checks.load_order', '--layer', layer],
+        'layer-clash': ['python3', '-m', 'tools.checks.layer_clash', '--layer', layer],
+        # The layer's own Spanish rows, as core's text is checked.
+        'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
+        'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
+    }
+    return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
+
+
+def base_name(name: str) -> str:
+    """A check's name without its mod layer's prefix."""
+    return name.rpartition(SEP)[2]
+
+
+def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
+    """The jobs a check waits for. A translation layer's check waits for
+    `align` unless it is in BESIDE_ALIGN. A mod layer's `mod-source` waits
+    for nothing; its build for `align`, the parent's build (whose plugins'
+    sizes its header lists) and `mod-source` (which writes the dump); every
+    other check of it for `align` and its build. Only the jobs of this run
+    count."""
+    layer, sep, base = name.rpartition(SEP)
+    if not sep:
+        wanted: tuple[str, ...] = () if name in BESIDE_ALIGN else ('align',)
+    elif base == 'mod-source':
+        wanted = ()
+    elif base == 'build':
+        wanted = ('align', 'build', f'{layer}{SEP}mod-source')
+    else:
+        wanted = ('align', f'{layer}{SEP}build')
+    return tuple(job for job in wanted if job in active and job != name)
+
+
+def layer_commands(layer: str) -> dict[str, list[str]]:
+    """A translation layer's own check set, in run order."""
     return {
         # Alignment is shared by every table-backed checker. Keep it in the
         # receipt as an ordinary check, then call dependency-free leaf recipes;
@@ -291,8 +361,9 @@ def file_sha(path: Path) -> str:
 
 def fingerprint(layout: Tree) -> JsonObject:
     """What a run reads from outside the repository: the English masters
-    under MW_DATA, the executables the commands resolve, the Python and
-    just versions and the pinned OpenMW reference checkout. A receipt
+    under MW_DATA, each mod layer's English source, the executables the
+    commands resolve, the Python and just versions and the pinned OpenMW
+    reference checkout. A receipt
     vouches for a commit only while this is unchanged."""
     def output(command: list[str], cwd: Path) -> str | None:
         try:
@@ -309,7 +380,17 @@ def fingerprint(layout: Tree) -> JsonObject:
             masters[master] = file_sha(path) if path.is_file() else None
     found = {name: shutil.which(name) for name in TOOLS}
     openmw = layout.root / 'references' / 'openmw'
+    # Each mod layer's English source, which sits outside git (plan D3, I5).
+    sources: dict[str, str | None] = {}
+    for item in layout.mods():
+        try:
+            pin = mod_source.pin_of(layout, item.id)
+            path = layout.source(item.id) / pin.file
+            sources[item.id] = file_sha(path) if path.is_file() else None
+        except (OSError, ValueError):
+            sources[item.id] = None
     return {'mw_data': os.path.realpath(data) if data else None, 'masters': masters,
+            'sources': sources,
             'tools': {name: os.path.realpath(path) if path else None
                       for name, path in found.items()},
             'python': output(['python3', '--version'], layout.root),
@@ -419,6 +500,9 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     is stale."""
     root = layout.root
     paths: set[Path] = set(layout.inputs(layer))
+    for child in layout.descendants(layer):  # their checks run in this one's set
+        if child.mod is not None:
+            paths.update(layout.inputs(child.id))
     for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('scripts', '*.sh'),
                                ('tests', '*.py')]:
         paths.update((root / directory).rglob(pattern))
@@ -448,6 +532,23 @@ def one_count(pattern: str, text: str) -> int:
 
 
 def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
+    name = base_name(name)
+    if name == 'mod-source':
+        count = one_count(r'^mod-source: (\d+) problems, \d+ records$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'mod-coverage':
+        count = one_count(r'^mod-coverage: (\d+) problems, \d+ rows$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'load-order':
+        count = one_count(r'^load-order: (\d+) problems, \d+ files$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'layer-clash':
+        found = re.search(r'^layer-clash: (\d+) clashes, (\d+) stale \(\d+ kept\)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('layer-clash summary line not found')
+        clashes, stale = int(found.group(1)), int(found.group(2))
+        return {'clashes': clashes, 'stale': stale}, clashes == 0 and stale == 0
     if name == 'lint':
         report = json.loads(stdout)
         findings = report['findings']
@@ -845,7 +946,7 @@ class Job:
     def traced(self) -> bool:
         """Whether the job's Python processes record what they read
         (tools/checks/trace.py): every check the cache may reuse."""
-        return self.name != UNIT and self.name not in cache.NEVER
+        return self.name != UNIT and cache.never(self.name) is None
 
 
 # The job name of the unit tests; no check is named so.
@@ -1095,7 +1196,7 @@ def jobs_for(active: dict[str, list[str]], tests: list[str] | None,
         for name in (NO_GC, cache.TRACE):
             tested.pop(name, None)
         jobs.append(Job(UNIT, tests, tested, ()))
-    jobs += [Job(name, command, checks, () if name in BESIDE_ALIGN else tuple(first))
+    jobs += [Job(name, command, checks, after_of(name, active))
              for name, command in active.items() if name != 'align']
     if times is not None:
         head, rest = jobs[:len(first)], jobs[len(first):]
@@ -1314,7 +1415,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
                 written[name] = {str(root / p) for p in entry['outputs']}
             except (OSError, ValueError, KeyError):
                 return  # an entry gone since its lookup: save nothing this run
-        elif name in pool.started and name not in cache.NEVER:
+        elif name in pool.started and cache.never(name) is None:
             found[name] = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
                                          set(basis_now), declared_outputs(layout, layer, name),
                                          pool.outputs.get(name), hashes.file)
@@ -1324,7 +1425,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
     for name, row in rows.items():
         if row['reused_from'] is not None or not row['passed'] or name not in pool.started:
             continue
-        if name in cache.NEVER:
+        if cache.never(name) is not None:
             row['stored'] = False
             continue
         manifest = found[name]

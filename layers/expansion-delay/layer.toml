@@ -1,0 +1,24 @@
+# Expansion Delay (es): the first mod layer
+# (docs/plans/20261023-expansion-delay-layer.md). It ships a Spanish
+# replacement of Half11's Expansion Delay, generated at build time from the
+# pinned English mod and core's Spanish (tools/mods/generate.py); git holds
+# only the pin, the text table and the player notes. tools/layout.py reads
+# this file and owns every path.
+#
+# parent   the layer this one builds on: its plugins load after core's.
+# version  the release version of our translation (not the mod's).
+# release  the name of the release folder and zip.
+# masters  none: a mod layer adds no English master.
+# plugins  none: the build generates the one plugin [mod] names.
+# [mod]    plugin: the generated plugin, the English mod's own file name,
+#          so it replaces the English file and its dependents still load.
+
+id = "expansion-delay"
+parent = "core"
+version = "0.1.0"
+release = "expansion-delay-es"
+masters = []
+plugins = []
+
+[mod]
+plugin = "Expansion Delay.ESP"

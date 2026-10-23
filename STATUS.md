@@ -104,10 +104,10 @@ earlier owner call go to the owner.
 - **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
-- **Expansion Delay layer** (the current focus). The first mod layer: a
-  Spanish `Expansion Delay.ESP` generated from the pinned English 1.3 and
-  core; plan and owner calls in
-  `docs/plans/20261023-expansion-delay-layer.md`.
+- **Expansion Delay layer** (the current focus; DEC-0479). Built and
+  checked (`just build expansion-delay`); left: the in-game smoke test of
+  `docs/plans/20261023-expansion-delay-layer.md#5-done-test`, then the first
+  release. A fresh clone needs `just mod-fetch expansion-delay <ESP>`.
 - **Patch for Purists layer** (DEC-0477; paused for Expansion Delay). A Spanish
   PfP layer is the first mod layer and the fix path; research and earlier
   decisions in `docs/plans/20261022-pfp-layer-research.md`. Credit PfP's

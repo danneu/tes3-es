@@ -111,6 +111,15 @@ PARTS: dict[str, Part] = {
     # Our verdict on each Patch for Purists lead, so a new PfP version shows
     # what changed (tools/pfp/leads.py, tools/checks/pfp_leads.py).
     'pfp-leads': Part('tables/pfp-leads.tsv'),
+    # A mod layer's pin of its English source: file, page, version, sha256,
+    # size and one fingerprint per record (tools/mods/source.py).
+    'mod-source': Part('mod/source.toml'),
+    # A mod layer's text table: one row per player-visible string of its
+    # source, `core` or our own Spanish (tools/mods/table.py).
+    'mod-text': Part('mod/text.tsv'),
+    # Records two mod layers both emit, which the later one accepts
+    # (tools/checks/layer_clash.py).
+    'clash-keep': Part('keep/clash-keep.tsv'),
 }
 
 # The stem of the generated plugin a layer's corrections log builds; it
@@ -161,6 +170,9 @@ def is_directory(part: str) -> bool:
 TMP = 'tmp'
 OUT = 'out'
 ENGLISH = 'tmp/en'
+# Where a mod layer's English source sits, one folder per layer: it is not
+# ours to commit, so the folder is Git-ignored (tools/mods/source.py).
+MOD_SOURCES = 'references/mods'
 
 
 class LayoutError(ValueError):
@@ -184,6 +196,10 @@ class Layer:
     masters: tuple[str, ...]
     plugins: tuple[Plugin, ...]
     home: Path = field(compare=False)
+    # A mod layer's generated plugin, the English mod's own file name; None
+    # for a translation layer. A mod layer declares no master and no plugin
+    # directory: the build generates its one plugin (tools/mods/generate.py).
+    mod: str | None = None
 
 
 def _strings(value: object, where: str) -> list[str]:
@@ -199,9 +215,18 @@ def parse(path: Path) -> Layer:
     except (OSError, tomllib.TOMLDecodeError) as error:
         raise LayoutError(f'{path}: {error}') from error
     keys = {'id', 'parent', 'version', 'release', 'masters', 'plugins'}
-    if set(data) != keys:
-        raise LayoutError(f'{path}: keys must be exactly {sorted(keys)}, '
+    if set(data) - {'mod'} != keys:
+        raise LayoutError(f'{path}: keys must be exactly {sorted(keys)} (and an optional mod), '
                           f'not {sorted(data)}')
+    mod: str | None = None
+    if 'mod' in data:
+        table = data['mod']
+        if not isinstance(table, dict) or set(table) != {'plugin'} or not isinstance(
+                table['plugin'], str) or not table['plugin']:
+            raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin')
+        mod = table['plugin']
+        if '/' in mod or mod in ('.', '..'):
+            raise LayoutError(f'{path}: mod plugin {mod!r} is not a file name')
     for key in ('id', 'parent', 'version', 'release'):
         if not isinstance(data[key], str):
             raise LayoutError(f'{path}: {key} must be a string')
@@ -222,9 +247,12 @@ def parse(path: Path) -> Layer:
         if '/' in item['directory'] or item['directory'] in ('.', '..'):
             raise LayoutError(f'{path}: plugin directory {item["directory"]!r} is not a name')
         plugins.append(Plugin(item['directory'], item['master']))
+    if mod is not None and (not data['parent'] or masters or plugins):
+        raise LayoutError(f'{path}: a mod layer needs a parent and declares no master '
+                          'and no plugin')
     return Layer(id=name, parent=data['parent'] or None, version=data['version'],
                  release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
-                 home=path.parent)
+                 home=path.parent, mod=mod)
 
 
 class Tree:
@@ -361,10 +389,32 @@ class Tree:
 
     def content(self, name: str | None = None) -> list[str]:
         """The layer's content files in load order: its Spanish plugins,
-        then the corrections plugin when it ships."""
-        files = [f'{plugin.directory}.esp' for plugin in self.layer(name).plugins]
+        then the corrections plugin when it ships; a mod layer's is its one
+        generated plugin."""
+        layer = self.layer(name)
+        if layer.mod is not None:
+            return [layer.mod]
+        files = [f'{plugin.directory}.esp' for plugin in layer.plugins]
         extra = self.shipped_corrections(name)
         return files + ([f'{extra}.esp'] if extra else [])
+
+    def mods(self) -> list[Layer]:
+        """Every mod layer, in tree order (parents first, then by id)."""
+        return [layer for layer in self.ordered() if layer.mod is not None]
+
+    def descendants(self, name: str | None = None) -> list[Layer]:
+        """Every layer below `name`, in tree order."""
+        top = self.layer(name).id
+        return [layer for layer in self.ordered()
+                if layer.id != top and top in (a.id for a in self.ancestry(layer.id))]
+
+    def source(self, name: str | None = None) -> Path:
+        """Where a mod layer's English source file sits (Git-ignored); the
+        file name is the one its pin names."""
+        layer = self.layer(name)
+        if layer.mod is None:
+            raise LayoutError(f'layer {layer.id} is no mod layer')
+        return self.root / MOD_SOURCES / layer.id
 
     def _plugin_owner(self, path: str | Path) -> tuple[str, Plugin]:
         if self._plugin_owners is None:
@@ -513,10 +563,11 @@ def override(fixture: Tree) -> Iterator[Tree]:
 
 def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 plugins: list[tuple[str, str]], version: str = '0.0.0',
-                release: str | None = None) -> Path:
+                release: str | None = None, mod: str | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
-    `plugins` is (directory, master) in load order. Nothing else is created:
+    `plugins` is (directory, master) in load order; `mod` makes it a mod
+    layer generating that plugin. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
     """
     path = root / LAYERS_DIR / name / DECLARATION
@@ -531,6 +582,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
     for directory, master in plugins:
         lines += ['', '[[plugins]]', f'directory = {json.dumps(directory, ensure_ascii=False)}',
                   f'master = {json.dumps(master, ensure_ascii=False)}']
+    if mod is not None:
+        lines += ['', '[mod]', f'plugin = {json.dumps(mod, ensure_ascii=False)}']
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 
@@ -548,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
                     'paths print relative to the repository root, one per line.')
     parser.add_argument('query', choices=[
         'layer', 'layers', 'ancestry', 'version', 'release', 'masters', 'english',
-        'plugins', 'content', 'path', 'place', 'chain', 'tmp', 'out', 'aligned', 'doc'])
+        'plugins', 'content', 'path', 'place', 'chain', 'tmp', 'out', 'aligned', 'doc', 'mod'])
     parser.add_argument('layer', nargs='?', default='',
                         help='layer id (default: the root layer); the doc name for `doc`')
     parser.add_argument('part', nargs='?', help='the part, for `path`, `place` and `chain`')
@@ -581,6 +634,8 @@ def main(argv: list[str] | None = None) -> int:
                 'chain': lambda: [_relative(p, root) for p in layout.chain(layer.id, args.part)],
                 'tmp': lambda: [_relative(layout.tmp(layer.id), root)],
                 'out': lambda: [_relative(layout.out(layer.id), root)],
+                # A mod layer's generated plugin; nothing for any other layer.
+                'mod': lambda: [layer.mod] if layer.mod else [],
             }[args.query]()
     except LayoutError as error:
         print(f'layout: {error}', file=sys.stderr)

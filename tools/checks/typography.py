@@ -442,8 +442,24 @@ def json_records(path: Path) -> list[dict[str, Any]]:
     return [r for r in (data if isinstance(data, list) else [data]) if isinstance(r, dict)]
 
 
+def mod_texts(layer: str) -> Iterator[Text]:
+    """A mod layer's own Spanish, its text table's own rows, each with the
+    English of its source string (tools/mods/table.py); a `core` row is
+    core's text, checked there."""
+    from tools.mods import source as mod_source, table
+    layout = tree()
+    english = {s.key: s.english
+               for s in table.strings(mod_source.load(layout, layer).records)}
+    for row in table.read(layout.path(layer, 'mod-text')):
+        if row.spanish != table.CORE:
+            yield Text(row.record, row.field, row.spanish, english.get(row.key))
+
+
 def texts(layer: str) -> Iterator[Text]:
     layout = tree()
+    if layout.layer(layer).mod is not None:
+        yield from mod_texts(layer)
+        return
     english = english_fields(layout.aligned(layer))
     literals = english_literals([layout.english(m) for m in layout.masters(layer)])
     to_english = english_topics(layout.place(layer, 'topics'))

@@ -1,0 +1,344 @@
+"""A mod layer's English source: the pin, the file in place and its dump.
+
+The English mod is not ours to commit (plan D3), so it sits Git-ignored
+under `tools/layout.py#Tree.source` and the layer tracks only its pin
+(the `mod-source` part): the file name, the Nexus page, the version, the
+sha256 and size, and one fingerprint per record. Every reader goes through
+`load`, which hashes the file against the pin before it reads a record,
+so the build and every check see only the pinned bytes (plan I5). The
+tes3conv dump is named by the file's sha256, so a dump can only ever hold
+what those bytes convert to.
+
+Usage:
+    python3 -m tools.mods.source fetch --layer ID <downloaded file> [<readme>]
+    python3 -m tools.mods.source pin --layer ID <file> [--page URL] [--version V]
+
+`fetch` checks a file the person downloaded against the pin, puts it (and
+the readme, when given) in place and dumps it; on a mismatch it names the
+records added, removed or changed. `pin` rewrites the pin from a file, for
+a new mod version; the text table then shows what went stale.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass, field
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+from typing import Any
+
+from tools.layout import Tree, tree
+
+Record = dict[str, Any]
+
+# The pin's keys besides the record table; `readme` may be empty.
+PIN_KEYS: tuple[str, ...] = ('file', 'page', 'version', 'sha256', 'size', 'readme')
+# Hex digits kept of a record's or a string's sha256: enough to tell two
+# versions of one record apart, short enough to read in a table.
+FINGERPRINT = 16
+
+
+class SourceError(ValueError):
+    """The source is missing, does not match its pin, or cannot be read."""
+
+
+@dataclass(frozen=True)
+class Pin:
+    """One mod layer's pin (the `mod-source` part)."""
+    file: str
+    page: str
+    version: str
+    sha256: str
+    size: int
+    readme: str
+    records: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Source:
+    """The pinned English mod, read: its records in file order, the header
+    first."""
+    pin: Pin
+    path: Path
+    records: list[Record]
+
+
+def fingerprint(value: Any) -> str:
+    """A short, stable digest of a JSON value (a record or a string)."""
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()[:FINGERPRINT]
+
+
+def record_key(rec: Record, topic: str) -> str:
+    """How the pin and the text table name a source record: `Header`,
+    `<Type>:<id>`, and an INFO under its topic, `DialogueInfo:<topic>:<id>`
+    (INFO ids are unique only inside a topic)."""
+    kind = str(rec.get('type'))
+    if kind in ('Header', 'TES3'):
+        return 'Header'
+    if kind == 'DialogueInfo':
+        return f'DialogueInfo:{topic}:{rec.get("id")}'
+    rid = rec.get('id') or rec.get('effect_id') or rec.get('skill_id') or rec.get('name')
+    return f'{kind}:{rid}'
+
+
+def keyed(records: list[Record]) -> list[tuple[str, Record]]:
+    """Each record with its `record_key`, in file order."""
+    out: list[tuple[str, Record]] = []
+    topic = ''
+    for rec in records:
+        if rec.get('type') == 'Dialogue':
+            topic = str(rec.get('id'))
+        out.append((record_key(rec, topic), rec))
+    return out
+
+
+def fingerprints(records: list[Record]) -> dict[str, str]:
+    """`record_key` -> `fingerprint` of every record; a repeated key is an error."""
+    out: dict[str, str] = {}
+    for key, rec in keyed(records):
+        if key in out:
+            raise SourceError(f'two records share the key {key!r}')
+        out[key] = fingerprint(rec)
+    return out
+
+
+def file_sha(path: Path) -> str:
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+# --- the pin ---------------------------------------------------------------
+
+def read_pin(path: Path) -> Pin:
+    try:
+        data = tomllib.loads(path.read_text(encoding='utf-8'))
+    except (OSError, tomllib.TOMLDecodeError) as error:
+        raise SourceError(f'{path}: {error}') from error
+    if set(data) != set(PIN_KEYS) | {'records'}:
+        raise SourceError(f'{path}: keys must be exactly {sorted(PIN_KEYS)} and [records]')
+    for key in PIN_KEYS:
+        wanted = int if key == 'size' else str
+        if not isinstance(data[key], wanted) or (key != 'readme' and not data[key]):
+            raise SourceError(f'{path}: {key} must be a nonempty {wanted.__name__}')
+    records = data['records']
+    if not isinstance(records, dict) or not all(isinstance(v, str) for v in records.values()):
+        raise SourceError(f'{path}: [records] maps record keys to fingerprints')
+    if '/' in data['file'] or '/' in data['readme']:
+        raise SourceError(f'{path}: file and readme are file names')
+    return Pin(data['file'], data['page'], data['version'], data['sha256'], data['size'],
+               data['readme'], dict(records))
+
+
+def toml_string(value: str) -> str:
+    # A JSON string is a TOML basic string for every character JSON escapes.
+    return json.dumps(value, ensure_ascii=False)
+
+
+def write_pin(path: Path, pin: Pin) -> None:
+    lines = ['# The pinned English source of this mod layer (tools/mods/source.py).',
+             '# Put the file in place with `python3 -m tools.mods.source fetch`;',
+             '# `records` holds one fingerprint per record, by record key.', '']
+    for key in PIN_KEYS:
+        value = getattr(pin, key)
+        lines.append(f'{key} = {value if isinstance(value, int) else toml_string(value)}')
+    lines += ['', '[records]']
+    lines += [f'{toml_string(key)} = {toml_string(value)}' for key, value in pin.records.items()]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def pin_of(layout: Tree, layer: str) -> Pin:
+    return read_pin(layout.path(layer, 'mod-source'))
+
+
+# --- the file in place -----------------------------------------------------
+
+def fetch_text(layout: Tree, layer: str, pin: Pin) -> str:
+    """What to do when the source is not in place."""
+    return (f'download {pin.file} version {pin.version} from {pin.page} and run '
+            f'`python3 -m tools.mods.source fetch --layer {layer} <downloaded file>'
+            + (' <readme>' if pin.readme else '') + '`; it is checked against '
+            f'{layout.place(layer, "mod-source").relative_to(layout.root)} and placed in '
+            f'{layout.source(layer).relative_to(layout.root)}/')
+
+
+def located(layout: Tree, layer: str) -> tuple[Pin, Path]:
+    """The pin and the source file, checked against it: a missing file or
+    another sha256 is a SourceError that says how to fetch the pinned one."""
+    pin = pin_of(layout, layer)
+    path = layout.source(layer) / pin.file
+    if not path.is_file():
+        raise SourceError(f'{path.relative_to(layout.root)} is missing; '
+                          + fetch_text(layout, layer, pin))
+    sha = file_sha(path)
+    if sha != pin.sha256:
+        raise SourceError(f'{path.relative_to(layout.root)} has sha256 {sha}, the pin '
+                          f'{pin.sha256}; ' + fetch_text(layout, layer, pin))
+    return pin, path
+
+
+def tes3conv(source: Path, target: Path) -> None:
+    """Convert a plugin to tes3conv JSON (or back), atomically."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
+        part = Path(scratch) / target.name
+        try:
+            subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(part)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        except (OSError, subprocess.CalledProcessError) as error:
+            raise SourceError(f'tes3conv {source}: {error}') from error
+        os.replace(part, target)
+
+
+def dump_path(layout: Tree, layer: str, sha: str) -> Path:
+    """The tes3conv dump of the source whose sha256 is `sha`."""
+    return layout.tmp(layer) / 'source' / f'{sha[:FINGERPRINT]}.json'
+
+
+def read_dump(path: Path) -> list[Record]:
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
+        raise SourceError(f'{path}: not a tes3conv record list')
+    return data
+
+
+def dumped(layout: Tree, layer: str, path: Path, sha: str) -> list[Record]:
+    """The records of the file at `path` (sha256 `sha`), dumped once."""
+    dump = dump_path(layout, layer, sha)
+    if not dump.is_file():
+        tes3conv(path, dump)
+    return read_dump(dump)
+
+
+def load(layout: Tree | None = None, layer: str | None = None) -> Source:
+    """The pinned source of a mod layer, its bytes checked against the pin;
+    a record whose fingerprint the pin does not list is an error too, since
+    the pin then no longer describes the file."""
+    layout = layout or tree()
+    name = layout.layer(layer).id
+    pin, path = located(layout, name)
+    records = dumped(layout, name, path, pin.sha256)
+    if fingerprints(records) != pin.records:
+        raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
+                          'rewrite the pin with `python3 -m tools.mods.source pin`')
+    return Source(pin, path, records)
+
+
+# --- comparing two versions -------------------------------------------------
+
+@dataclass(frozen=True)
+class Changes:
+    """How a file's records differ from the pin's, by record key."""
+    added: list[str]
+    removed: list[str]
+    changed: list[str]
+
+    def __bool__(self) -> bool:
+        return bool(self.added or self.removed or self.changed)
+
+    def lines(self) -> list[str]:
+        return ([f'added {key}' for key in self.added] + [f'removed {key}' for key in self.removed]
+                + [f'changed {key}' for key in self.changed])
+
+
+def changes(pinned: dict[str, str], found: dict[str, str]) -> Changes:
+    return Changes(added=[k for k in found if k not in pinned],
+                   removed=[k for k in pinned if k not in found],
+                   changed=[k for k in pinned if k in found and pinned[k] != found[k]])
+
+
+def candidate(layout: Tree, layer: str, path: Path) -> tuple[str, dict[str, str]]:
+    """The sha256 of a file and its records' fingerprints, dumped beside
+    the source's dumps under its own sha256."""
+    sha = file_sha(path)
+    return sha, fingerprints(dumped(layout, layer, path, sha))
+
+
+# --- commands ----------------------------------------------------------------
+
+def fetch(layout: Tree, layer: str, path: Path, readme: Path | None) -> int:
+    pin = pin_of(layout, layer)
+    sha = file_sha(path)
+    if sha != pin.sha256:
+        print(f'fetch: {path} has sha256 {sha}, the pin {pin.sha256} '
+              f'({pin.file} version {pin.version})', file=sys.stderr)
+        try:
+            _sha, found = candidate(layout, layer, path)
+            for line in changes(pin.records, found).lines():
+                print(f'fetch: {line}', file=sys.stderr)
+        except SourceError as error:
+            print(f'fetch: {error}', file=sys.stderr)
+        print('fetch: nothing placed; a new version needs a new pin '
+              '(`python3 -m tools.mods.source pin`)', file=sys.stderr)
+        return 1
+    home = layout.source(layer)
+    home.mkdir(parents=True, exist_ok=True)
+    target = home / pin.file
+    if path.resolve() != target.resolve():
+        shutil.copyfile(path, target)
+    if readme is not None:
+        if not pin.readme:
+            print('fetch: the pin names no readme', file=sys.stderr)
+            return 1
+        if readme.resolve() != (home / pin.readme).resolve():
+            shutil.copyfile(readme, home / pin.readme)
+    records = load(layout, layer).records
+    print(f'fetch: {target.relative_to(layout.root)} matches the pin ({len(records)} records)')
+    return 0
+
+
+def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str | None,
+          readme: str | None) -> int:
+    place = layout.place(layer, 'mod-source')
+    old = read_pin(place) if place.is_file() else None
+    sha, found = candidate(layout, layer, path)
+    new = Pin(file=path.name, page=page or (old.page if old else ''),
+              version=version or (old.version if old else ''), sha256=sha,
+              size=path.stat().st_size,
+              readme=readme if readme is not None else (old.readme if old else ''),
+              records=found)
+    if not new.page or not new.version:
+        print('pin: give --page and --version for a new pin', file=sys.stderr)
+        return 1
+    write_pin(place, new)
+    if old is not None:
+        for line in changes(old.records, found).lines():
+            print(f'pin: {line}')
+    print(f'pin: {place.relative_to(layout.root)} pins {new.file} ({len(found)} records)')
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = parser.add_subparsers(dest='command', required=True)
+    get = sub.add_parser('fetch', help='check a downloaded file against the pin and place it')
+    get.add_argument('--layer', required=True)
+    get.add_argument('file', type=Path)
+    get.add_argument('readme', type=Path, nargs='?')
+    put = sub.add_parser('pin', help="rewrite the layer's pin from a file")
+    put.add_argument('--layer', required=True)
+    put.add_argument('file', type=Path)
+    put.add_argument('--page')
+    put.add_argument('--version')
+    put.add_argument('--readme')
+    args = parser.parse_args(argv)
+    layout = tree()
+    try:
+        layer = layout.layer(args.layer).id
+        if args.command == 'fetch':
+            return fetch(layout, layer, args.file, args.readme)
+        return repin(layout, layer, args.file, args.page, args.version, args.readme)
+    except (SourceError, ValueError, OSError) as error:
+        print(f'{args.command}: {error}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
