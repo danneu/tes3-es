@@ -24,11 +24,14 @@ class FakeRunner:
 
     def __init__(self) -> None:
         self.calls: list[list[str]] = []
+        self.root = Path('.')
         self.dry: dict[str, rl.Proc] = {}
         self.apply_code: dict[str, int] = {}
         self.spell = rl.Proc(0, json.dumps(dict(unknown=[])), '')
         self.units = rl.Proc(0, '', '')
         self.review: dict[bool, rl.Proc] = {}
+        self.sync = rl.Proc(0, 'player-sex: synced, 0 refused\n', '')
+        self.synced: list[str] = []
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
@@ -38,6 +41,10 @@ class FakeRunner:
             return self.units
         if cmd[0] == 'nix':
             return self.spell
+        if cmd[:4] == ['python3', '-m', 'tools.checks.player_sex', 'sync']:
+            self.synced = Path(self.root / cmd[cmd.index('--ids-file') + 1]).read_text(
+                encoding='utf-8').splitlines()
+            return self.sync
         if cmd[:4] == ['python3', '-m', 'tools.checks.player_sex_review', 'run']:
             dry = '--dry-run' in cmd
             return self.review.get(dry, rl.Proc(0, f'player-sex-review: dry={dry}\n', ''))
@@ -68,6 +75,7 @@ class RunLoopTests(unittest.TestCase):
         for d in ('tmp/batches', 'tmp/runs', 'journals'):
             (self.root / d).mkdir(parents=True)
         self.runner = FakeRunner()
+        self.runner.root = self.root
         self.chunks = ['tmp/batches/mw-mq-04.000.json', 'tmp/batches/mw-mq-05.000.json']
         for chunk in self.chunks:
             self.write(chunk, [dict(type='DialogueInfo', id='7', field='text', es='viejo',
@@ -417,6 +425,46 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual([k for k in kinds if k], ['review', 'apply', 'apply', 'review', 'check'])
         self.assertNotIn('--dry-run', self.runner.reviews()[-1])
         self.assertIn('player-sex-review: dry=False', out)
+
+    def test_apply_syncs_the_run_s_draft_pairs_before_the_checks(self) -> None:
+        """Step 8 of the player-sex brief no longer applies by hand: the
+        twins the writers changed are accepted before the gate runs."""
+        self.judged()
+        code, out, _ = self.finish('--apply')
+        self.assertEqual(code, 0, out)
+        kinds = [c[3] if c[:3] == ['python3', '-m', 'tools.checks.player_sex']
+                 else 'check' if c[:2] == ['just', 'check'] else None
+                 for c in self.runner.calls]
+        self.assertEqual([k for k in kinds if k], ['sync', 'check'])
+        sync = next(c for c in self.runner.calls if c[3:4] == ['sync'])
+        self.assertIn('--drafts', sync)
+        self.assertEqual(self.runner.synced, ['7@Tema', '8@Otro', '9@Otro'])
+        self.assertIn('player-sex: synced, 0 refused', out)
+
+    def test_a_refused_draft_stops_before_the_checks(self) -> None:
+        self.judged()
+        self.runner.sync = rl.Proc(1, 'player-sex: identical 7\n', '')
+        code, _, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn('a draft pair was refused; fix it, then rerun: python3 -m '
+                      'tools.checks.player_sex sync --drafts', err)
+        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
+
+    def test_pairs_to_undo_are_not_synced_and_the_checks_wait(self) -> None:
+        self.ready()
+        self.write(self.chunks[0].replace('.json', '.verified.json'), [
+            dict(type='DialogueInfo', id='7', field='text', es_new='viejo', note=''),
+            dict(type='DialogueInfo', id='7F', field='text', es_new='vieja',
+                 note='unsplit: not the player'),
+            dict(type='DialogueInfo', id='8F', field='text', es_new='nueva', note='')])
+        code, out, _ = self.finish('--apply')
+        self.assertEqual(code, 0, out)
+        # The male line 7 and its twin 7F are one pair to undo.
+        self.assertEqual(self.runner.synced, ['8F'])
+        self.assertIn('1 pairs to undo before the check set: python3 -m '
+                      'tools.checks.player_sex unsplit --ids-file tmp/runs/mw-mq-4-5.unsplit.txt',
+                      out)
+        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
 
     def test_a_verdict_on_a_decided_dispute_with_another_text_is_set_aside(self) -> None:
         self.judged()

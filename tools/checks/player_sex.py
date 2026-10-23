@@ -4,6 +4,7 @@
 Usage:
     python3 -m tools.checks.player_sex check [--layer <id>]
     python3 -m tools.checks.player_sex sync  [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
+                                             [--drafts]
     python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
     python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
                                              [--allow-protected <id>]...
@@ -79,7 +80,10 @@ twin's free wording.
 `sync` accepts the pairs as they stand: it rewrites the hashes of every row
 (or of the rows the ids given name) whose pair has no problem but `changed`,
 marks it accepted, and refuses the others and any id given that names no
-row. `--dry-run` reports the same and writes nothing.
+row. `--drafts` takes only the draft rows among them and skips an id that
+names none: `just run finish --apply` syncs a run's drafts so before its
+check set (tools/runs/run_loop.py). `--dry-run` reports the same and
+writes nothing.
 
 The chain is the prev_id links, not the order of the file, and a prev_id may
 name a line of another plugin; `split` and `unsplit` change only the links
@@ -791,18 +795,28 @@ def select(table: Table, spec: str) -> list[PairRow]:
     return rows
 
 
-def sync(table: Table, index: Index, specs: Iterable[str]) -> list[Problem]:
+def sync(table: Table, index: Index, specs: Iterable[str],
+         drafts: bool = False) -> list[Problem]:
     """Accept the pairs as they stand (every row, or the rows `specs` name,
-    see `select`), marking them accepted; the problems that refused a row."""
+    see `select`), marking them accepted; the problems that refused a row.
+
+    With `drafts`, only the draft rows among them, and an id that names no
+    draft row is skipped, not refused: `just run finish --apply` gives the
+    ids of every line a run edited, most of them unsplit or of accepted
+    pairs, whose edit the gate must still see as `changed`."""
     refused: list[Problem] = []
     named = sorted(set(specs))
     chosen: set[int] = set()
     for spec in named:
         rows = select(table, spec)
-        if not rows:
+        if drafts:
+            rows = [row for row in rows if row.state == DRAFT]
+        elif not rows:
             refused.append(Problem("missing", spec, "no row names this id"))
         chosen.update(id(row) for row in rows)
     for row in table.rows:
+        if drafts and row.state != DRAFT:
+            continue
         if named and id(row) not in chosen:
             continue
         male, why = resolve(row, index)
@@ -1267,10 +1281,11 @@ def report_twin_clips(undone: list[Undone], index: Index, layer: str, dry_run: b
         cache.save()
 
 
-def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool) -> int:
+def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool,
+             drafts: bool = False) -> int:
     """The `sync` command: accept, report, and write the table unless
     `dry_run`; the exit status."""
-    refused = sync(table, index, ids)
+    refused = sync(table, index, ids, drafts)
     for problem in refused:
         print(problem.line())
     if not dry_run:
@@ -1287,6 +1302,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true",
                         help="sync, split, unsplit, reslot: report, change nothing")
     parser.add_argument("--ids-file", help="sync, unsplit, reslot: also the ids of this file")
+    parser.add_argument("--drafts", action="store_true",
+                        help="sync: only the draft rows; an id naming none is skipped")
     parser.add_argument("--allow-protected", action="append", default=[], metavar="ID",
                         help="split, reslot: a male line a protected list names that the "
                              "owner approved editing; repeatable")
@@ -1296,7 +1313,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command not in ("sync", "unsplit", "reslot"):
             parser.error("--ids-file is for sync, unsplit and reslot")
         ids += read_ids(args.ids_file)
-        if not ids:
+        if not ids and not args.drafts:
             parser.error(f"{args.ids_file} names no id")
     if args.allow_protected and args.command not in ("split", "reslot"):
         parser.error("--allow-protected is for split and reslot")
@@ -1310,8 +1327,13 @@ def main(argv: list[str] | None = None) -> int:
             print(problem.line())
         print(f"player-sex: {len(problems)} problems, {len(table.rows)} pairs")
         return 1 if problems else 0
+    if args.drafts and args.command != "sync":
+        parser.error("--drafts is for sync")
     if args.command == "sync":
-        return run_sync(table, index, ids, args.dry_run)
+        if args.drafts and args.ids_file and not ids:
+            print("player-sex: no id to sync")
+            return 0
+        return run_sync(table, index, ids, args.dry_run, args.drafts)
     if args.command == "unsplit":
         if not ids:
             parser.error("unsplit needs ids")

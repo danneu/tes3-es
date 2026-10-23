@@ -445,10 +445,15 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    note (the twin stays) means removing its id from
    `tmp/runs/ps-<run>.unsplit.txt` by hand, and a ruling that undoes a pair
    no writer marked means adding it there; step 9 reads that file.
-8. Apply each verified file with `just batch-apply <verified> --layer core`.
-   Do not use `finish --apply`: its check set runs before the sync, so the
-   `player-sex` gate reports every edited twin as changed.
-9. Undo the "unsplit:" pairs:
+8. `just run finish tmp/runs/ps-<run>.args.json --apply --decided`. It
+   applies each verified file, writes the verifiers' verdicts, accepts
+   the run's draft pairs (`player_sex sync --drafts` over the lines the
+   run edited, less the pairs to undo) and runs the check set. With
+   pairs to undo it stops before the check set and says so; go on with
+   step 9. A refused draft (a twin that still says what its male line
+   says, with no "identical:" note) stops it too: fix the twin, then rerun
+   the `sync` command it prints.
+9. Undo the "unsplit:" pairs, if any:
    `python3 -m tools.checks.player_sex unsplit --ids-file tmp/runs/ps-<run>.unsplit.txt`
    (it takes a male id or its twin's, and `<id>@<topic>` for an INFO id
    two rows name). It deletes each twin, the male line's PcSex slot and
@@ -460,14 +465,10 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    its restored male line; never type a row by hand), and replaces the
    line's twin verdict, so it is no longer a candidate. The command ends
    by printing the lines still unreviewed; there must be none.
-   Then accept the rest: `python3 -m tools.checks.player_sex sync
-   --ids-file <the run's male ids, minus the undone ones>`; an id that
-   names no row is refused, and so is a bare id two rows name, so the
-   male-ids file writes `<id>@<topic>` for such an id, also when an earlier
-   run split it in another topic. `split` marks each row `draft` and `sync`
-   marks it `accepted`; it refuses a twin that still says what its male
+   Step 8 accepted the rest: `split` marks each row `draft` and `sync`
+   marks it `accepted`, refusing a twin that still says what its male
    line says (text and result script) unless the row's note starts
-   "identical:" and says why, and the gate holds every accepted pair to
-   that rule. `--dry-run` reports without writing. Remove the phrase-forms rows `phrase_forms
-   check` reports unused. Then `just check core`, a STATUS run row, and
-   one commit.
+   "identical:" and says why; the gate holds every accepted pair to that
+   rule. Remove the phrase-forms rows `phrase_forms check` reports unused.
+   Then `just check core` (step 8 ran it when nothing was undone) and one
+   commit.

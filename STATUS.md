@@ -120,9 +120,6 @@ earlier owner call go to the owner.
 - **Majority-sweep leftovers** (DEC-0028; editor). Worn Key "Llave
   raída" (raído: cloth); keys mix "bodega", "despensa", "almacén"
   (`git show 7a3e535c^:scratch/archive/20260904-majority-sweep.md`).
-- **Player-sex `finish --apply`** (TOOL-0389). Sync a run's draft pairs
-  before the checks, so step 8 of `docs/briefs/20261021-player-sex-brief.md`
-  stops applying by hand.
 - **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
   or close its `limitations`.
 - **Player-sex leftovers** (DEC-0388; editor). The twin

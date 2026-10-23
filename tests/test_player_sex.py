@@ -201,6 +201,22 @@ class PairGateTests(PairFixture):
         row.state = "accepted"
         self.assertIn("identical", self.kinds())
 
+    def test_sync_drafts_takes_only_drafts_and_skips_other_ids(self) -> None:
+        """`run finish --apply` names every line a run edited: an accepted
+        pair it moved must still fail as `changed`, and an unsplit line or
+        an id no row names is no error."""
+        self.assertEqual(player_sex.sync(self.table, self.index(), {"10F", "20", "99"},
+                                         drafts=True), [])
+        self.assertEqual(self.table.rows[0].state, "accepted")
+        self.edit("10", text="Bienvenido, forastero. Pasa.")
+        self.edit("10F", text="Bienvenida, @forastera#. Pasa.")
+        self.assertEqual(player_sex.sync(self.table, self.index(), {"10"}, drafts=True), [])
+        self.assertEqual(self.kinds(), ["changed"])
+        # No id at all: every draft, as plain sync takes every row.
+        self.table.rows[0].state = "draft"
+        self.assertEqual(player_sex.sync(self.table, self.index(), set(), drafts=True), [])
+        self.assertEqual(self.kinds(), [])
+
     def test_a_dry_run_sync_writes_nothing(self) -> None:
         # Regression (ps-p3 prep): `sync --dry-run` wrote the table anyway.
         player_sex.write_table(self.table)

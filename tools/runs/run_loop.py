@@ -46,7 +46,11 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
 With `--apply` it also applies each verified file, writes the verdicts into
 player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
 applied; a twin verdict makes its line a candidate of the next player-sex
-run) and runs the check set.
+run), accepts the run's draft player-sex pairs (`edited_ids`, `player_sex
+sync --drafts`), so the `player-sex` gate does not report the twins the
+writers changed, and runs the check set. When the run has pairs to undo
+("unsplit:" notes), it stops before the check set and prints the steps
+left: the undo follows the editor's ruling on each note.
 It writes no state; running it twice gives the same report, so the
 dispute list needs no subcommand of its own. When a chunk's journal is
 lost, `--journal <path>` names it; failing that, a hand `batch apply
@@ -337,6 +341,40 @@ def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
     return ids
 
 
+def edited_ids(root: Path, chunks: Sequence[Chunk], unsplit: Sequence[str]) -> list[str]:
+    """The DialogueInfo lines the run's verified files edit, as `sync` ids
+    (`<id>@<topic>` when the item's meta names its topic), less the pairs
+    `unsplit` names: a pair to undo is not accepted first. `player_sex
+    sync --drafts` accepts the draft pairs among them and skips the rest."""
+    # An unsplit entry is a twin id, `<id>@<topic>` only for a reused id;
+    # one with no topic undoes its id's pair in any topic.
+    undone = [(iid.lower(), topic.lower()) for iid, _at, topic in
+              (spec.partition('@') for spec in unsplit)]
+    ids: list[str] = []
+    for c in chunks:
+        path = root / c.verified
+        if not path.is_file():
+            continue
+        for i in with_meta(root / c.chunk, path):
+            if i.get('type') != 'DialogueInfo':
+                continue
+            iid = str(i.get('id') or '')
+            topic = str((i.get('meta') or {}).get('topic') or '')
+            spec = iid + (f'@{topic}' if topic else '')
+            if spec in ids or any(
+                    iid.lower() in (twin, twin.removesuffix('f'))
+                    and (not where or where == topic.lower()) for twin, where in undone):
+                continue
+            ids.append(spec)
+    return ids
+
+
+def sync_cmd(listed: str, layer: str) -> list[str]:
+    """`player_sex sync --drafts` over the list `edited_ids` made."""
+    return ['python3', '-m', 'tools.checks.player_sex', 'sync', '--drafts', '--ids-file', listed,
+            '--layer', layer]
+
+
 PLAYER_SEX_FIELDS: tuple[str, ...] = ('text', 'script_text')
 
 
@@ -621,6 +659,23 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
                   f'written; rerun: {" ".join(review_cmd(str(judged.relative_to(root)), name, layer, False))}',
                   file=sys.stderr)
             return 1
+    edited = edited_ids(root, ready, unsplit)
+    if edited:
+        synced = root / 'tmp/runs' / f'{name}.sync.txt'
+        synced.write_text(''.join(i + '\n' for i in edited), encoding='utf-8')
+        command = sync_cmd(str(synced.relative_to(root)), layer)
+        proc = runner(command)
+        print((proc.out + proc.err).rstrip())
+        if proc.code != 0:
+            print('run-loop: the batches are applied but a draft pair was refused; fix it, '
+                  f'then rerun: {" ".join(command)}', file=sys.stderr)
+            return 1
+    if unsplit:
+        print(f'run-loop: {len(unsplit)} pairs to undo before the check set: '
+              f'python3 -m tools.checks.player_sex unsplit --ids-file '
+              f'{listed.relative_to(root)} --layer {layer}, a none verdict for each '
+              f'(player_sex_review none), then just check {layer}')
+        return 0
     if args.no_checks:
         return 0
     receipt = (layout.tmp(layer) / 'checks' / name).relative_to(layout.root)
