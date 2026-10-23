@@ -34,7 +34,11 @@ button:hover:not(:disabled) { background: #2e343c; }
 button:disabled { opacity: 0.4; cursor: default; }
 button.confirming { background: #5a2b2b; border-color: var(--bad); color: #ffd9d9; }
 button.primary { background: var(--accent2); border-color: #40587f; }
-button.playing { background: #3a4a2e; border-color: #5d7a45; }
+/* the playing button fills left to right with the share already heard */
+button.playing, button.playing:hover:not(:disabled) {
+  background: linear-gradient(to right, #5d7a45 var(--played, 0%), #3a4a2e var(--played, 0%));
+  border-color: #5d7a45;
+}
 input[type=text], input[type=search], textarea, select {
   background: var(--bg); border: 1px solid var(--line); border-radius: 3px;
   padding: 3px 6px;
@@ -391,9 +395,21 @@ function stopAudio() {
   audio.removeAttribute("src");
   if (current && current.btn) {
     current.btn.classList.remove("playing");
+    current.btn.style.removeProperty("--played");
     current.btn.textContent = current.label;
   }
   current = null;
+}
+
+/* Paint the playing button's fill each frame until the clip stops. */
+function trackProgress(token) {
+  if (current !== token || !token.btn) { return; }
+  var d = audio.duration;
+  if (d && isFinite(d)) {
+    var share = Math.min(100, (audio.currentTime / d) * 100);
+    token.btn.style.setProperty("--played", share.toFixed(1) + "%");
+  }
+  requestAnimationFrame(function () { trackProgress(token); });
 }
 
 function play(url, btn, label) {
@@ -406,6 +422,7 @@ function play(url, btn, label) {
   }
   audio.src = url;
   var token = current;
+  trackProgress(token);
   var p = audio.play();
   if (p && p.catch) {
     p.catch(function (e) {
