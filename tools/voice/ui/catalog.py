@@ -23,6 +23,7 @@ import re
 from typing import Any
 
 from tools.tree import align
+from tools.voice import tones
 
 # The inputs come from tools/layout.py: (master, English dump) pairs and
 # (master, plugin directory) pairs, in load order.
@@ -74,13 +75,17 @@ def normalize_voice_text(text: str) -> str:
 
 
 def grunt_candidate(entry: dict[str, Any]) -> bool:
-    """Report whether a line's Spanish reads as its English, as
-    `normalize_voice_text` compares them: most such lines are grunts that
-    could keep the English audio, but some are words ("¡No!"), so this only
+    """Report whether a line with Spanish text is likely a grunt that keeps
+    its English audio: a pain line, since those are grunts, groans and
+    screams whose text often names the sound ("Grunt." / "Gruñido."), or a
+    line whose Spanish reads as its English, as `normalize_voice_text`
+    compares them. A few are words ("¡No!", "Fetcher!"), so this only
     proposes; the owner marks the grunts (plan/261023-0940/D4)."""
     spanish = str(entry.get("spanish") or "")
     if not spanish.strip():
         return False
+    if tones.prefix_tone(str(entry.get("path") or "")) == "pain":
+        return True
     return normalize_voice_text(spanish) == normalize_voice_text(str(entry.get("english") or ""))
 
 

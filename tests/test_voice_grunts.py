@@ -19,6 +19,9 @@ class GruntCandidateTests(unittest.TestCase):
         # A word, not a grunt: proposed all the same; the owner tells them apart.
         self.assertTrue(catalog.grunt_candidate(line("h/f/Fle_HF005.mp3", "No!", "¡No!")))
 
+    def test_every_pain_line_is_proposed_even_when_its_text_names_the_sound(self) -> None:
+        self.assertTrue(catalog.grunt_candidate(line("h/f/Hit_HF003.mp3", "Grunt.", "Gruñido.")))
+
     def test_a_translated_or_empty_line_is_not(self) -> None:
         self.assertFalse(catalog.grunt_candidate(line("h/f/Fle_HF001.mp3", "Help!", "¡Socorro!")))
         self.assertFalse(catalog.grunt_candidate(line("h/f/Hit_HF002.mp3", "", "")))
@@ -30,6 +33,9 @@ class ServerFlagTests(unittest.TestCase):
     def setUp(self) -> None:
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.entry = line("h/f/Fle_HF005.mp3", "No!", "¡No!")
+        self.groan = line("h/f/Hit_HF003.mp3", "Groan.", "Gemido.")
+        self.words = line("h/f/Fle_HF001.mp3", "Help!", "¡Socorro!")
+        files = [self.entry, self.groan, self.words]
         state = object.__new__(server.State)
         state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
         state.tones_path = root / "tones.tsv"
@@ -37,9 +43,9 @@ class ServerFlagTests(unittest.TestCase):
         state.run_voice_progress = mock.MagicMock()
         state.audio_cache = mock.MagicMock()
         state.vo_root = root / "vo"
-        state._catalog = catalog.Catalog(files=[self.entry], groups=[])
-        state._by_path = {self.entry["path"]: self.entry}
-        state._by_folded = {self.entry["path"].casefold(): self.entry["path"]}
+        state._catalog = catalog.Catalog(files=files, groups=[])
+        state._by_path = {entry["path"]: entry for entry in files}
+        state._by_folded = {entry["path"].casefold(): entry["path"] for entry in files}
         state._catalog_lock = mock.MagicMock()
         self.state = state
 
@@ -53,6 +59,17 @@ class ServerFlagTests(unittest.TestCase):
         self.assertFalse(self.flag())
         self.assertEqual(self.state.store.skip_reason(self.entry["path"]),
                          store.GRUNT_SKIP_REASON)
+
+    def test_the_bank_click_marks_every_candidate_and_no_other_line(self) -> None:
+        clip = self.state.spanish_root / self.entry["path"]
+        clip.parent.mkdir(parents=True)
+        clip.write_bytes(b"mp3")
+        self.assertEqual(self.state.skip_group("h/f", None, grunts=True), 1)
+        self.assertEqual(self.state.store.skip_reason(self.groan["path"]),
+                         store.GRUNT_SKIP_REASON)
+        # A voiced candidate keeps its clip; a translated line is no candidate.
+        self.assertIsNone(self.state.store.skip_reason(self.entry["path"]))
+        self.assertIsNone(self.state.store.skip_reason(self.words["path"]))
 
     def test_a_voiced_line_is_no_candidate(self) -> None:
         clip = self.state.spanish_root / self.entry["path"]

@@ -928,7 +928,7 @@ function renderHeader() {
     }
     return out;
   }
-  function updateMark() {
+  function updateTextless() {
     var n2 = textlessFiles().length;
     markCount.textContent = n2 + " files would be marked";
     mark.disabled = n2 === 0;
@@ -936,6 +936,26 @@ function renderHeader() {
   confirmClick(mark, "Mark all textless as no speech", function () { skipGroup(mark); });
   r5.appendChild(mark);
   r5.appendChild(markCount);
+  /* the bank's grunt candidates keep their English audio in one click;
+     a word among them ("Fetcher!") is unmarked by hand afterwards */
+  var gmark = el("button", null);
+  var gCount = el("span", "dur");
+  function gruntFiles() {
+    return state.files.filter(function (f4) {
+      return f4.grunt_candidate && !f4.has_spanish && !f4.skipped;
+    });
+  }
+  confirmClick(gmark, "Mark all grunt candidates as no speech", function () {
+    skipGroup(gmark, true);
+  });
+  r5.appendChild(gmark);
+  r5.appendChild(gCount);
+  function updateMark() {
+    updateTextless();
+    var n5 = gruntFiles().length;
+    gCount.textContent = n5 + " grunt candidates would keep their English audio";
+    gmark.disabled = n5 === 0;
+  }
   updateMark();
   state.updateMark = updateMark;
   panel.appendChild(r5);
@@ -2041,10 +2061,10 @@ async function unmarkSkip(f) {
   }
 }
 
-async function skipGroup(btn) {
+async function skipGroup(btn, grunts) {
   if (btn) { btn.disabled = true; }
   try {
-    var r = await api("POST", "/api/skip-group", { key: state.selected });
+    var r = await api("POST", "/api/skip-group", { key: state.selected, grunts: !!grunts });
     toast("marked " + ((r && r.marked) || 0) + " files as no speech", "info");
     await refreshChangedRows();
     afterCountsChanged();

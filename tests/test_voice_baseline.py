@@ -85,9 +85,10 @@ class CloneTests(unittest.TestCase):
         self.assertEqual(saved["voice_name"], "Dark Elf, male (auto, calm)")
         self.assertEqual(saved["tones"], {name: {"direction": direction} for name, direction
                                           in tones.DEFAULT_DIRECTIONS.items() if direction})
+        # Pain lines are grunt candidates, which keep their English: no pain take.
         self.assertEqual([(take.tone, take.path) for take in takes], [
             ("calm", "d/m/Hlo_DM002.mp3"), ("aggressive", "d/m/Atk_DM001.mp3"),
-            ("fear", "d/m/Fle_DM001.mp3"), ("pain", "d/m/Hit_DM001.mp3")])
+            ("fear", "d/m/Fle_DM001.mp3")])
 
     def test_a_dry_run_clones_nothing(self) -> None:
         self.assertEqual(baseline.clone(self.state, "d/m", dry_run=True), [])

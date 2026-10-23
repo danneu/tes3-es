@@ -143,9 +143,11 @@ def free_slots(client: eleven.ElevenClient) -> int:
 
 def audition_line(entries: list[dict[str, Any]], tone: str) -> dict[str, Any] | None:
     """Return a typical line of one tone to test it on: of the lines with
-    Spanish text, the one of median length."""
+    Spanish text, the one of median length. Grunt candidates are left out:
+    a grunt likely keeps its English audio and says little about a tone."""
     lines = sorted((entry for entry in entries
                     if (entry["spanish"] or "").strip() and not entry.get("twin_of")
+                    and not catalog.grunt_candidate(entry)
                     and tones.prefix_tone(entry["path"]) == tone),
                    key=lambda entry: (len(entry["spanish"]), entry["path"]))
     return lines[len(lines) // 2] if lines else None

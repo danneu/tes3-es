@@ -612,19 +612,25 @@ class State:
         self.run_voice_progress()
         return self.file_json(entry)
 
-    def skip_group(self, group_key: str, reason: str | None) -> int:
-        """Mark every textless file of a group that has no Spanish audio; return the count."""
+    def skip_group(self, group_key: str, reason: str | None, grunts: bool = False) -> int:
+        """Mark every textless file of a group that has no Spanish audio, or
+        with `grunts` every grunt candidate (the owner's one click for a
+        bank, plan/261023-0940/D4); return the count."""
         spanish = self.spanish_paths()
         marked = 0
         for entry in self.catalog().files:
             if entry["group"] != group_key:
                 continue
-            if (entry["english"] or "").strip() or (entry["spanish"] or "").strip():
+            if grunts:
+                if not catalog.grunt_candidate(entry):
+                    continue
+            elif (entry["english"] or "").strip() or (entry["spanish"] or "").strip():
                 continue
             path = entry["path"]
             if path.casefold() in spanish or self.store.is_skipped(path):
                 continue
-            self.store.mark_skip(path, reason or store.DEFAULT_SKIP_REASON, self.spanish_root)
+            default = store.GRUNT_SKIP_REASON if grunts else store.DEFAULT_SKIP_REASON
+            self.store.mark_skip(path, reason or default, self.spanish_root)
             marked += 1
         if marked:
             self.run_voice_progress()
@@ -911,7 +917,8 @@ class Handler(BaseHTTPRequestHandler):
             key = str(body.get("key") or "")
             self.known_group(key)
             reason = body.get("reason")
-            marked = state.skip_group(key, str(reason) if reason is not None else None)
+            marked = state.skip_group(key, str(reason) if reason is not None else None,
+                                      grunts=bool(body.get("grunts")))
             self.send_json({"marked": marked})
             return
         if raw == ["api", "samples"]:
