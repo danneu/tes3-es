@@ -559,7 +559,7 @@ Why: A graphics menu is not game prose, and OpenMW ships no Spanish for its own 
 Rejected:
 - Exempting UI strings wherever they live: GameSettings mix menu labels with prose and carry no marker.
 - Engine terms in `layers/core/terms/`: engine vocabulary would compete with Morrowind's in `just term` lookups.
-- A separate `terms/ui` collection: more machinery than a few dozen terms justify.
+- A separate UI term collection: more machinery than a few dozen terms justify.
 
 ## DEC-0147. What the engine UI files say (2026-09-09)
 

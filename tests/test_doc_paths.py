@@ -24,9 +24,6 @@ class DocPathsTest(unittest.TestCase):
                                  self.rel(self.tree.place('core', 'links'))]
         for name in list(self.files):
             write(self.root / name, '')
-        # The paths the fixture's history once tracked (`once_tracked`).
-        self.history: set[str] = set()
-        self.asked: list[list[str]] = []
 
     def rel(self, path: Path) -> str:
         return path.relative_to(self.root).as_posix()
@@ -37,10 +34,7 @@ class DocPathsTest(unittest.TestCase):
         self.files.append(name)
 
     def problems(self) -> list[str]:
-        def history(paths: list[str]) -> set[str]:
-            self.asked.append(paths)
-            return self.history & set(paths)
-        return doc_paths.check(self.tree, doc_paths.Index(self.files), history)
+        return doc_paths.check(self.tree, doc_paths.Index(self.files))
 
     def test_a_live_doc_citing_an_untracked_file_fails(self) -> None:
         self.doc('README.md', 'See `tools/tool.py` and `tools/gone.py`.\n')
@@ -77,30 +71,12 @@ class DocPathsTest(unittest.TestCase):
         self.doc('docs/a.md', '[ok](guide.md) and [bad](tools/tool.py) and [up](../README.md)\n')
         self.assertEqual(self.problems(), ['doc-paths: docs/a.md:1 tools/tool.py'])
 
-    def test_log_entries_up_to_the_cutover_keep_their_paths(self) -> None:
-        cutover = doc_paths.CUTOVER
-        self.doc(self.tree.doc('tooling'),
-                 f'# Tooling\n\n## TOOL-{cutover:04d}. The move\n\nWas `scripts/old.py`.\n\n'
-                 f'## TOOL-{cutover + 1:04d}. Later\n\nNow `scripts/old.py`.\n')
+    def test_a_log_entry_citing_a_deleted_file_fails(self) -> None:
+        # The logs hold only live rules (DEC-0447): an old entry is no exemption.
+        self.doc(self.tree.doc('tooling'), '# Tooling\n\n## TOOL-0001. Old\n\n'
+                                           'Reads `scripts/old.py` and `tools/tool.py`.\n')
         log = self.rel(self.tree.doc('tooling'))
-        self.assertEqual(self.problems(), [f'doc-paths: {log}:9 scripts/old.py'])
-
-    def test_a_log_entry_may_cite_a_file_the_history_once_tracked(self) -> None:
-        # RUN-A389 deleted two tables that live TOOLING entries name.
-        self.history = {'tools/deleted.tsv'}
-        cutover = doc_paths.CUTOVER
-        self.doc(self.tree.doc('tooling'), f'# Tooling\n\n## TOOL-{cutover + 1:04d}. Later\n\n'
-                                           'Reads `tools/deleted.tsv` and `tools/never.tsv`.\n')
-        self.doc('README.md', 'Reads `tools/deleted.tsv`.\n')
-        log = self.rel(self.tree.doc('tooling'))
-        self.assertEqual(self.problems(), ['doc-paths: README.md:1 tools/deleted.tsv',
-                                           f'doc-paths: {log}:5 tools/never.tsv'])
-        self.assertEqual(self.asked, [['tools/deleted.tsv', 'tools/never.tsv']])
-
-    def test_the_history_is_not_asked_without_a_log_miss(self) -> None:
-        self.doc('README.md', 'See `tools/gone.py`.\n')
-        self.problems()
-        self.assertEqual(self.asked, [])
+        self.assertEqual(self.problems(), [f'doc-paths: {log}:5 scripts/old.py'])
 
     def test_frozen_folders_are_not_read(self) -> None:
         self.doc(self.tree.doc('evidence') / '12' / 'notes.md', 'scratch/x.md\n')

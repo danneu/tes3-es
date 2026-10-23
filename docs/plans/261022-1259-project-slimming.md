@@ -247,7 +247,7 @@ history in tokens.
   workflow (Opus writer, Opus verifier, owner review per diff; D4, D5,
   D14, PO1).
 - [x] Cn+1. TOOLING to principles (D8, D14).
-- [ ] Cn+2. `doc_paths`' log exemption removed with any path it still hid
+- [x] Cn+2. `doc_paths`' log exemption removed with any path it still hid
   fixed (AR5). Orphans need no sweep: `just orphans` is a gate from C3 on,
   so each commit that orphans a file deletes it in the same commit (I5,
   D1, D14).

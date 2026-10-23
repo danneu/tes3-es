@@ -57,7 +57,7 @@ here.
 - A fix routed to a twin outside its batch goes in the batch's commit, by a script with an expected-before check that refuses any line with a Spanish clip. (DEC-0359)
 - Restore a dropped placeholder such as %PCName by a separately checked direct edit, never by forcing the placeholder guard; `typography` checks placeholders and book tags against the English at every commit (`tools/checks/typography.py`). Louis Beauchamp keeps his false starts and says "barco volador", not a global airship term. (DEC-0086)
 - Each layer keeps every part under `layers/<id>/`, declared by its `layer.toml`, and `tools/layout.py` is the one owner of every path; tools take a layer. `scratch/` is untracked and never cited: briefs go in `docs/briefs/`, committed before a run (`just run prepare` refuses an untracked one), plans in `docs/plans/`, and files an entry relies on in `docs/evidence/<entry>/`. (TOOL-0369)
-- `just doc-paths` fails when a live doc cites a path git does not track; a live DECISIONS or TOOLING entry may cite a file git once tracked (`tools/checks/doc_paths.py#once_tracked`). Record skips of `just spell` live in the layer's own `spell-skip.txt`; the inherited word list holds words only. (TOOL-0369)
+- `just doc-paths` fails when a live doc cites a path git does not track, DECISIONS and TOOLING entries included. Record skips of `just spell` live in the layer's own `spell-skip.txt`; the inherited word list holds words only. (TOOL-0369)
 
 ## Terms
 

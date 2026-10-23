@@ -523,10 +523,6 @@ class DeclaredInputTests(unittest.TestCase):
             self.assertEqual(cache.declared('doc-paths', root, env), before)
             subprocess.run(['git', 'add', 'b.md'], cwd=root, env=env, check=True)
             self.assertNotEqual(cache.declared('doc-paths', root, env), before)
-            # The history doc_paths.py#once_tracked reads: a commit misses.
-            staged = cache.declared('doc-paths', root, env)
-            subprocess.run(['git', 'commit', '-q', '-m', 'x'], cwd=root, env=env, check=True)
-            self.assertNotEqual(cache.declared('doc-paths', root, env), staged)
 
     def test_spell_keys_on_dictionaries_outside_the_store(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

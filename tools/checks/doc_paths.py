@@ -1,9 +1,7 @@
 """No live doc cites a repository path that git does not track (plan/261020-0900/I5).
 
-A live doc is every tracked `*.md` except the frozen ones: the decision and
-tooling log entries up to and including CUTOVER (the entry of the
-layer-first layout; later entries are live), the evidence folder, each layer's plugins and
-frozen term ledger, and a finished plan: a file in the plans folder whose
+A live doc is every tracked `*.md` except the frozen ones: the evidence
+folder, each layer's plugins and frozen term ledger, and a finished plan: a file in the plans folder whose
 "## Commit progress" section has no open `- [ ]` box. A plan is history
 once its last commit lands; an open box makes it live again. Where those
 live is asked of tools/layout.py.
@@ -19,11 +17,9 @@ so does an OpenMW source path, which names no top-level entry here.
 
 A claimed path passes when git tracks it as a file or a folder. A `<name>`
 placeholder or a `*` matches any one segment. A `#anchor`, `:line` suffix
-or trailing punctuation is not part of the path. In a live entry of an
-append-only log, a path no longer tracked also passes when a commit of the
-history once touched it (`once_tracked`): the entry cites the tree of its
-day, and a later commit may delete the file (RUN-A389 deleted two
-tables that TOOLING entries name). Everywhere else a deleted path fails.
+or trailing punctuation is not part of the path. A deleted path fails
+everywhere, the DECISIONS and TOOLING entries included: they hold only
+live rules (DEC-0447), and git keeps the file they once named.
 
 Prints `doc-paths: <file>:<line> <path>` per problem, then
 `doc-paths: N problems`; exits 1 when N > 0.
@@ -31,9 +27,8 @@ Prints `doc-paths: <file>:<line> <path>` per problem, then
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 import fnmatch
-import os
 import posixpath
 import re
 import subprocess
@@ -41,9 +36,6 @@ import sys
 
 from tools.layout import Tree, tree
 
-# The TOOLING entry that recorded this layout; entries up to it keep the
-# paths of their day (plan/261020-0900/D8).
-CUTOVER = 369
 # Top-level entries the layer-first layout retired. A cite of one is a
 # claim on a path that no longer exists, so it is checked like a live root.
 RETIRED: frozenset[str] = frozenset({
@@ -51,8 +43,6 @@ RETIRED: frozenset[str] = frozenset({
     'ini', 'linkmap', 'dist'})
 # Generated or ignored roots: a path under one names an output, not a file.
 OUTPUTS: frozenset[str] = frozenset({'tmp', 'out', 'release', 'references'})
-LOGS: tuple[str, ...] = ('decisions', 'tooling')
-ENTRY = re.compile(r'^## (?:DEC|TOOL)-(\d{4})\. ')
 PROGRESS = re.compile(r'^## Commit progress\s*$(.*?)(?=^## |\Z)', re.MULTILINE | re.DOTALL)
 OPEN_BOX = re.compile(r'^\s*- \[ \]', re.MULTILINE)
 LINK = re.compile(r'\]\(([^)\s]+)\)')
@@ -66,17 +56,6 @@ def tracked(root: str) -> list[str]:
     out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root,
                          capture_output=True, check=True).stdout.decode()
     return [p for p in out.split('\0') if p]
-
-
-def once_tracked(root: str, paths: list[str]) -> set[str]:
-    """The `paths` some commit of the history touched, by one `git log`
-    limited to them (literal pathspecs)."""
-    if not paths:
-        return set()
-    out = subprocess.run(['git', '-c', 'core.quotepath=false', 'log', '--format=', '--name-only',
-                          '--', *paths], cwd=root, capture_output=True, check=True,
-                         env=dict(os.environ, GIT_LITERAL_PATHSPECS='1')).stdout.decode()
-    return {line for line in out.splitlines() if line}
 
 
 class Index:
@@ -166,33 +145,16 @@ def claims(line: str, doc: str, index: Index) -> list[tuple[str, str]]:
     return found
 
 
-def check(layout: Tree, index: Index,
-          history: Callable[[list[str]], set[str]] | None = None) -> list[str]:
-    """The problem lines. `history` gives the paths a commit once touched
-    (default `once_tracked` on the checkout); it is asked once, and only for
-    the misses of the logs' live entries."""
+def check(layout: Tree, index: Index) -> list[str]:
+    """The problem lines."""
     root = layout.root
-    logs = {str(layout.doc(name).relative_to(root)) for name in LOGS}
-    misses: list[tuple[str, bool, str]] = []  # (problem, in a log entry, path)
+    problems: list[str] = []
     for doc in live_docs(layout, index.files):
-        entry = 0
         for number, line in enumerate((root / doc).read_text(encoding='utf-8').splitlines(), 1):
-            if doc in logs:
-                m = ENTRY.match(line)
-                if m:
-                    entry = int(m.group(1))
-                if entry <= CUTOVER:
-                    continue
             for raw, path in claims(line, doc, index):
                 if not index.has(PLACEHOLDER.sub('*', path)):
-                    misses.append((f'doc-paths: {doc}:{number} {raw}', doc in logs, path))
-    logged = sorted({path for _, in_log, path in misses
-                     if in_log and not PLACEHOLDER.search(path) and '*' not in path})
-    if history is None:
-        def history(paths: list[str]) -> set[str]:
-            return once_tracked(str(root), paths)
-    once = history(logged) if logged else set()
-    return [problem for problem, in_log, path in misses if not (in_log and path in once)]
+                    problems.append(f'doc-paths: {doc}:{number} {raw}')
+    return problems
 
 
 def main(argv: list[str] | None = None) -> int:

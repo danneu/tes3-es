@@ -260,20 +260,10 @@ class Hashes:
 
 def declared(name: str, root: Path, env: dict[str, str]) -> dict[str, Any]:
     """The inputs of the programs a check starts that no trace sees."""
-    if name == 'doc-paths':
-        # tools/checks/doc_paths.py#tracked reads the index through git,
-        # and `doc_paths.py#once_tracked` the history HEAD names.
-        out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root,
-                             env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                             check=True).stdout
-        head = subprocess.run(['git', 'rev-parse', '--verify', '-q', 'HEAD'], cwd=root, env=env,
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
-        return {'git ls-files': hashlib.sha256(out).hexdigest(),
-                'git HEAD': head.decode().strip()}
-    if name in ('cites', 'orphans'):
-        # tools/checks/cites.py#check and tools/checks/orphans.py#main list
-        # the tracked files through `git ls-files`
-        # (tools/checks/doc_paths.py#tracked).
+    if name in ('doc-paths', 'cites', 'orphans'):
+        # tools/checks/doc_paths.py#tracked, tools/checks/cites.py#check and
+        # tools/checks/orphans.py#main list the tracked files through
+        # `git ls-files`.
         out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root,
                              env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                              check=True).stdout

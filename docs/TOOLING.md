@@ -19,7 +19,7 @@ cites` fails any other spelling.
 
 ## TOOL-0080. One validated term store serves every term tool (2026-09-08)
 
-Rule: Each layer's `terms/collection.json` is the one source for lookup, lint, name fixes and casing; concept ids survive a rendering change, and `just term-index` writes an untracked index under `tmp/`. A documented term has a nonempty `rationale` and any other lists `limitations`; each decision ref names a live entry; a child layer's new term needs a rationale, and an inherited one changes only by an override with a reason and a ref. A sense rule excuses a class of lines and an exception one line; neither excuses a name, and either fails as stale when it excuses nothing.
+Rule: Each layer's `layers/<id>/terms/collection.json` is the one source for lookup, lint, name fixes and casing; concept ids survive a rendering change, and `just term-index` writes an untracked index under `tmp/`. A documented term has a nonempty `rationale` and any other lists `limitations`; each decision ref names a live entry; a child layer's new term needs a rationale, and an inherited one changes only by an override with a reason and a ref. A sense rule excuses a class of lines and an exception one line; neither excuses a name, and either fails as stale when it excuses nothing.
 
 Why: a verifier needs one answer before disputing a term; an exception per record misses the next line in that sense.
 
@@ -186,8 +186,8 @@ Rejected:
 
 Rule: `layers/core/plugins/` is the only source of the Spanish plugins.
 Nothing regenerates it, and no copy of the upstream plugins is tracked.
-Git history is the way back to them
-(`git show fc08b69d:"original/Espanol - Morrowind.esp"`). Parity is
+Git history is the way back to them: commit `fc08b69d` still
+holds them in the retired `original` folder. Parity is
 checked against the GOG masters (`tools/checks/check_esm_reverts.py`,
 `tools/checks/check_cell_stubs.py`), never against upstream. tes3cmd is
 optional, for ad hoc inspection.
