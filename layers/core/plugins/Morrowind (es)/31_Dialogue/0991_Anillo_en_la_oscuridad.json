@@ -660,7 +660,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He visto un anillo en la oscuridad. He visto el anillo del viento, un tesoro legendario de Elsweyr, consagrado a Kynareth. He visto el viento sobre la mano de un elfo oscuro. He visto el brillo del fuego en la cara de un enano. He visto la oscuridad en un anillo de agua. No he oído ningún nombre susurrado en la boca de piedra. Busca el anillo en la oscuridad y tráemelo. Habla con un sabio dunmer y un explorador dunmer para descubrir el significado de esta visión. Toma estos regalos. Que te hagan el viaje más llevadero.",
+    "text": "He visto un anillo en la oscuridad. He visto el anillo del viento, un tesoro legendario de Elsweyr, consagrado a Kynareth. He visto el viento sobre la mano de un elfo oscuro. He visto el brillo del fuego en la cara de un enano. He visto la oscuridad en un anillo de agua. He oído susurrar \"sin nombre\" en la boca de piedra. Busca el anillo en la oscuridad y tráemelo. Habla con un sabio dunmer y un explorador dunmer para descubrir el significado de esta visión. Toma estos regalos. Que te hagan el viaje más llevadero.",
     "filters": [
       {
         "index": 0,
@@ -674,6 +674,8 @@
         }
       }
     ],
-    "script_text": "player->additem sc_divineintervention 2\r\nplayer->additem sc_vigor 2\r\nplayer->additem sc_vitality 2\r\nJournal IC25_JonHawker 1"
+    "script_text": "player->additem sc_divineintervention 2\r\nplayer->additem sc_vigor 2\r\nplayer->additem sc_vitality 2\r\nJournal IC25_JonHawker 1",
+    "_note": "\"heard no name whispered\" puns on Nammu, which the savant and scout lines gloss as \"sin nombre\" (Anillo del viento 10182158002968612972, IC25_JonHawker 9711234452870121134); the clue is quoted so the word survives.",
+    "_note_pin": "481168e619d2"
   }
 ]

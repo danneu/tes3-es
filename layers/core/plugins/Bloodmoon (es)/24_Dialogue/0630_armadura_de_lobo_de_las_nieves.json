@@ -2376,7 +2376,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es sencillo. Me traes las pieles de lobo de las nieves y el oro, y yo te forjo a tu medida una pieza ligera de armadura de lobo de las nieves. Hasta tengo un método especial para tratar el pelaje que realza sus propiedades protectoras naturales contra la escarcha. Lo que encargues estará listo en veinticuatro horas. Toma este pergamino: ahí vienen mis precios y los requisitos de cada pieza. Si te interesa y te alcanzan las pieles y el oro, vuelve a hablar conmigo. Enciendo la forja y en un día tienes tu armadura nueva.",
+    "text": "Es sencillo. Me traes las pieles de lobo de las nieves y el oro, y yo te forjo a tu medida una pieza ligera de armadura de lobo de las nieves. Hasta tengo un método especial para tratar el pelaje que realza sus propiedades protectoras naturales contra el hielo. Lo que encargues estará listo en veinticuatro horas. Toma este pergamino: ahí vienen mis precios y los requisitos de cada pieza. Si te interesa y te alcanzan las pieles y el oro, vuelve a hablar conmigo. Enciendo la forja y en un día tienes tu armadura nueva.",
     "filters": [],
     "script_text": "player->additem \"sc_fur_armor\" 1\r\nJournal BM_FurArmor 10\r\nGoodbye"
   }

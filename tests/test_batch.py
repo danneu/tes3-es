@@ -326,6 +326,35 @@ class BatchIdentityTests(unittest.TestCase):
                                     "--dry-run")
         self.assertEqual(result, 0, output)
 
+    def test_a_batch_that_makes_a_pair_identical_is_refused(self) -> None:
+        # The release audit (2026-10-23): a dry run passed such a pair and
+        # only `just run finish` found it.
+        self.write_records("topics.json", [
+            {"type": "Dialogue", "id": "First", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "10", "text": "Eres un héroe."},
+            {"type": "DialogueInfo", "id": "10F", "text": "Eres una heroína."}])
+        pairs = ("--pairs", str(self.pairs))
+        twin = {"type": "DialogueInfo", "id": "10F", "field": "text",
+                "es_new": "Eres un héroe.", "meta": {"topic": "First"}}
+        male = {"type": "DialogueInfo", "id": "10", "field": "text",
+                "es_new": "Eres una heroína.", "meta": {"topic": "First"}}
+        for items in ([twin], [male], [{**male, "es_new": "Te admiro."},
+                                       {**twin, "es_new": "Te admiro."}]):
+            result, output = self.apply(items, "--dry-run", *pairs)
+            self.assertEqual(result, 1, (items, output))
+            self.assertIn("saying what its male line says", output)
+        for note in ("unsplit: the line does not gender her", "identical: no word genders her"):
+            result, output = self.apply([{**twin, "note": note}], "--dry-run", *pairs)
+            self.assertEqual(result, 0, (note, output))
+        result, output = self.apply([{**twin, "es_new": "Eres toda una heroína."}],
+                                    "--dry-run", *pairs)
+        self.assertEqual(result, 0, output)
+        self.pairs.write_text("# plugin\tmale_id\tdialogue\tmale\tfemale\tstate\tnote\n"
+                              "core\t10\t\taaaaaaaaaaaa\tbbbbbbbbbbbb\taccepted\t"
+                              "identical: no word genders her\n", encoding="utf-8")
+        result, output = self.apply([twin], "--dry-run", *pairs)
+        self.assertEqual(result, 0, output)
+
     def test_an_allowed_id_no_item_edits_as_protected_is_refused(self) -> None:
         path = self.write_records("topics.json", self.dialogue("First", "Primero."))
         before = path.read_bytes()
@@ -384,6 +413,39 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertEqual(result, 1, output)
         self.assertIn("placeholders changed", output)
         self.assertEqual((first.read_bytes(), second.read_bytes()), before)
+
+    def test_only_the_archaic_register_note_keeps_variety_hits(self) -> None:
+        self.write_records("topic.json", self.dialogue("First", "Venid aquí."))
+        for note, result_wanted in (("keeps the male line's wording", 1),
+                                    ("keeps: a twin of 1234", 1),
+                                    ("the prayer keeps vosotros", 1),
+                                    ("keeps archaic register: a quoted prayer", 0),
+                                    ("Two fixes. Keeps archaic register: a quoted prayer", 0)):
+            item = {"type": "DialogueInfo", "id": "reused", "field": "text",
+                    "es_new": "Vosotros, venid aquí.", "note": note, "meta": {"topic": "first"}}
+            result, output = self.apply([item], "--dry-run")
+            self.assertEqual(result, result_wanted, (note, output))
+            if result_wanted:
+                self.assertIn("variety hits remain", output)
+
+    def test_ungluing_a_placeholder_plural_needs_no_force(self) -> None:
+        # The engine reads "%PCRaces" as %PCRace and a letter "s".
+        path = self.write_records("topic.json", self.dialogue("First", "Más %PCRaces como tú."))
+        item = {"type": "DialogueInfo", "id": "reused", "field": "text",
+                "es_new": "Más gente como tú, %PCRace.", "meta": {"topic": "first"}}
+        result, output = self.apply([item])
+        self.assertEqual(result, 0, output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"], "Más gente como tú, %PCRace.")
+
+    def test_a_new_glued_placeholder_fails(self) -> None:
+        path = self.write_records("topic.json", self.dialogue("First", "Más gente, %PCRace."))
+        before = path.read_bytes()
+        item = {"type": "DialogueInfo", "id": "reused", "field": "text",
+                "es_new": "Más %PCRaces.", "meta": {"topic": "first"}}
+        result, output = self.apply([item])
+        self.assertEqual(result, 1, output)
+        self.assertIn("letters glued to a placeholder: %PCRaces", output)
+        self.assertEqual(path.read_bytes(), before)
 
     def test_missing_topic_alignment_never_borrows_another_topic(self) -> None:
         self.write_records("topic.json", self.dialogue("First", "Primero."))

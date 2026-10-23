@@ -2376,7 +2376,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es sencillo. Tú me traes las pieles de oso de las nieves y el oro, y yo te hago a medida una pieza ligera de armadura de oso de las nieves. Hasta tengo un método especial para curtir el pelaje que refuerza su protección natural contra la escarcha y la nieve. Lo que pidas estará listo en veinticuatro horas. Toma este pergamino: ahí vienen mis precios y los requisitos de cada pieza. Si te interesa y tienes suficientes pieles y oro, vuelve a hablar conmigo. Enciendo la forja y en un día tienes tu armadura nueva.",
+    "text": "Es sencillo. Tú me traes las pieles de oso de las nieves y el oro, y yo te hago a medida una pieza ligera de armadura de oso de las nieves. Hasta tengo un método especial para curtir el pelaje que refuerza su protección natural contra el frío. Lo que pidas estará listo en veinticuatro horas. Toma este pergamino: ahí vienen mis precios y los requisitos de cada pieza. Si te interesa y tienes suficientes pieles y oro, vuelve a hablar conmigo. Enciendo la forja y en un día tienes tu armadura nueva.",
     "filters": [],
     "script_text": "player->additem \"sc_fur_armor\" 1\r\nJournal BM_FurArmor 10\r\nGoodbye"
   }

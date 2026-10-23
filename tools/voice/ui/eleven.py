@@ -16,8 +16,10 @@ import urllib.request
 BASE_URL: str = "https://api.elevenlabs.io"
 KEY_NAME: str = "ELEVENLABS_API_KEY"
 OUTPUT_FORMAT: str = "mp3_44100_64"
-DEFAULT_MODEL: str = "eleven_multilingual_v2"
+DEFAULT_MODEL: str = "eleven_v4"
 MODELS: tuple[str, ...] = (
+    "eleven_v4",
+    "eleven_v4_turbo",
     "eleven_multilingual_v2",
     "eleven_v3",
     "eleven_flash_v2_5",

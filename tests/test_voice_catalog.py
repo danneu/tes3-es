@@ -206,7 +206,7 @@ class StoreTests(unittest.TestCase):
 
     def test_voice_configs_round_trip_with_defaults_filled_in(self) -> None:
         written = self.store.set_voice("d/m", {"voice_id": "v1", "voice_name": "Someone"})
-        self.assertEqual(written["model_id"], "eleven_multilingual_v2")
+        self.assertEqual(written["model_id"], eleven.DEFAULT_MODEL)
         self.assertEqual(written["settings"], store.DEFAULT_SETTINGS)
         self.assertNotIn("note", written)
         self.store.set_voice("Misc/chargen cap", {"voice_id": "v2", "note": "by hand"})

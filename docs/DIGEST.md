@@ -35,7 +35,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `split` and `unsplit` follow the engine's prev_id order, relinking only the male line's own file outside a renamed topic, and `split` refuses a shape a later plugin or the file order would break. (TOOL-0395)
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless `--allow-protected <id>` names it. (TOOL-0412)
 - `player-sex-reviewed.tsv` holds one verdict per spoken line of a split kind, the scan's only source; an unreviewed line fails the check set, and only `player_sex_review` writes rows. (TOOL-0424)
-- A none verdict with no note on a line holding a comma-set phrase a split twin makes feminine is unreviewed; a `none --note` ruling clears it (`tools/checks/player_sex_scan.py#doubted_address`). (TOOL-0463)
+- A noteless none verdict on a line with a comma-set phrase a split twin feminizes is unreviewed (`tools/checks/player_sex_scan.py#doubted_address`). (TOOL-0463)
 - A pass that edits dialogue judges its spoken lines: its verifiers, like the sweep (`.claude/workflows/sweep-player-sex.js`), judge by `docs/briefs/player-sex-verdict.md`, and `just run finish` writes the verdicts after apply and names the run's lines still unreviewed. (TOOL-0429)
 - Pass 6's done test counts only the required batches; the voice units are an optional backlog, and the regular text gets no full meaning reread. (DEC-0311)
 
@@ -249,12 +249,13 @@ the check set) fails when an entry has no cite here or a cite names none.
 - Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
 - A variety lexicon row needs no code change: `tools/checks/variety.py#any_of` builds the prefilter from the rules themselves. "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`, and lint fails a `name` row no Spanish name equals. (DEC-0333, TOOL-0181)
+- `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>", and refuses a pair left alike unless a note starts "unsplit:" or "identical:" (`tools/edit/batch.py`). (TOOL-0465, TOOL-0466)
 
 ## Checks
 
 - A check passes on its exit code and its summary counts at the runner's thresholds, and a later success does not erase a failure; `ratchet.tsv` pins counts not yet 0, failing above or below, and `just ratchet` writes them back. (TOOL-0087)
 - Gates at 0: the thresholds of `tools/checks/runner.py#metrics`. `lint` also fails a lone "d" in a name and a name wider than its list's pixel budget in `layers/core/tables/font-widths.txt`, pinned to the shipped TTF's hash; `glyphs` a character missing from the shipped font. (TOOL-0087, TOOL-0301, TOOL-0374)
-- `typography` (`tools/checks/typography.py`) gates marks, spaces, invisible characters, quotes, "--", lowered capitals, numbers, gold, months, "Lord", placeholders and book tags. `topic-graph` (links both ways against the English), `topic-collisions` (accidental Spanish links, minus what links.tsv declares) and `links` are diagnostics. (TOOL-0301)
+- `typography` (`tools/checks/typography.py`) gates marks, spaces, invisible characters, quotes, "--", lowered capitals, numbers, gold, months, "Lord", placeholders (letters glued to one fail) and book tags. `topic-graph` (links both ways against the English), `topic-collisions` (accidental Spanish links, minus what links.tsv declares) and `links` are diagnostics. (TOOL-0301, TOOL-0464)
 - `tools/tree/keeps.py` reads every TSV exception file; a stale row fails, and a row is for a finding that is no fault, never for unfinished work. The stale rows of `variety-keep.txt` and `spell-nofix.txt` do not fail. (TOOL-0181)
 - The pre-commit hook runs no check: `tools/checks/runner.py#commit_gate` accepts a commit only with the tree equal to the index and a passing full receipt of it; `SKIP_CHECKS=1` bypasses. (TOOL-0369, TOOL-0391, TOOL-0440)
 - `just check` aligns once and runs each check once (`tools/checks/runner.py#commands_for`; the public recipes still align alone): `align` and the unit tests first, the `BESIDE_ALIGN` checks beside them, the rest after, longest first, capped by cores and memory (`tools/checks/runner.py#jobs_for`); a new check waits for `align` by default.
@@ -266,9 +267,9 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `esm-reverts` checks every non-text value against the masters (drift and stale 0, rows in `esm-drift-keep.tsv`); `cell-stubs` requires 0 missing and 0 orphan deleted RefNums (`tools/checks/check_esm_reverts.py`, `tools/checks/check_cell_stubs.py`).
 - `cell_refs.py` checks that every cell argument names a live cell, a bare multi-word argument read by its first word only where the engine compiles it, English records left running included; `rename_cell.py --repair` fixes dead names. `cell_parity.py` compares each Spanish cell value with its English per role, every live copy of a key, keyed through `topics.tsv` (`tools/checks/`).
 - `twin_drift.py` holds one English line said two ways at 0 (per speaker, per topic if speakerless, Voice apart, script literals by English), excusing gender agreement, Voice sounds (`#is_bark`), the %Faction article across factions, `twins-keep.tsv` rows (a variant count), `twins-sex-words.tsv` words between sex-split halves; on shown text, female twins apart. (DEC-0258, TOOL-0453, TOOL-0456)
-- A script literal also matches the Journal entry, GameSetting or Book that repeats its English, whole, as a line or as a quote (`tools/checks/twin_drift.py#record_pairs`). (TOOL-0460)
-- `lint` also fails a word of a multi-word Npc name lowered in another record's name, where the English capitalizes it; a `proper-nouns.tsv` row fixes it (`tools/terms/glossary.py#lowered_names`). (TOOL-0459)
-- `speaker-sex` gates at 0 a spoken line a woman can say and reach that describes its speaker in the masculine ("-o", "-or", "-ón", "-án" words whose feminine the plugins write, "soy el", "soy %Name, el"), speakers resolved from the filters and placed by the English masters where no Spanish cell holds them; exceptions in `speaker-sex-keep.tsv` (`tools/checks/speaker_sex.py`). (TOOL-0462)
+- A script literal also matches a Journal, GameSetting or Book that repeats its English as a line or quote (`tools/checks/twin_drift.py#record_pairs`). (TOOL-0460)
+- `lint` fails a word of a multi-word Npc name lowered in a name the English capitalizes; a `proper-nouns.tsv` row fixes it (`tools/terms/glossary.py#lowered_names`). (TOOL-0459)
+- `speaker-sex` gates at 0 a spoken line a woman can say and reach that describes its speaker in the masculine ("-o", "-or", "-ón", "-án" words with a written feminine, "soy el", "soy %Name, el"); exceptions in `speaker-sex-keep.tsv` (`tools/checks/speaker_sex.py`). (TOOL-0462)
 
 ## Release
 

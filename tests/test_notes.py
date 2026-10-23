@@ -316,12 +316,14 @@ class NoteBatchTests(unittest.TestCase):
 
     def test_an_untouched_note_keeps_its_pin_and_control_notes_still_work(self) -> None:
         pin = self.owner()[notes.PIN]
-        # "keeps" still excuses a variety hit; the note stays unwritten.
+        # "keeps archaic register:" still excuses a variety hit; the note
+        # stays unwritten.
         self.lexicon.write_text("pattern\tnote\treplacement\nvale\tvale\tbueno\n",
                                 encoding="utf-8")
         result, output = self.apply({"id": "m", "es_new": "Hola, amigo.", "note": "keeps"},
                                     {"id": "mF", "es_new": "Hola, amiga. Vale.",
-                                     "note": "keeps vale", "rationale": "A reason."})
+                                     "note": "keeps archaic register: vale",
+                                     "rationale": "A reason."})
         self.assertEqual(result, 0, output)
         self.assertNotEqual(self.owner()[notes.PIN], pin)
         self.assertEqual(self.gate(), [])

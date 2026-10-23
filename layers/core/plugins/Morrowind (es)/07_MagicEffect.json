@@ -1958,7 +1958,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto permite al lanzador absorber el poder de un hechizo atacante como un incremento de su reserva de magicka. La magnitud es el porcentaje de posibilidad de que un hechizo atacante sea absorbido. Si tiene éxito, el lanzador absorbe el costo del hechizo atacante en puntos de hechizo como magicka incrementada. (La magicka del lanzador no puede aumentar por encima de los puntos de magicka máximos del mismo.) Si falla, el hechizo atacante tiene efecto normalmente.",
+    "description": "Este efecto permite al lanzador absorber el poder de un hechizo atacante como un incremento de su reserva de magicka. La magnitud es el porcentaje de posibilidad de que un hechizo atacante sea absorbido. Si tiene éxito, el lanzador gana tantos puntos de magicka como cueste el hechizo atacante. (La magicka del lanzador no puede aumentar por encima de los puntos de magicka máximos del mismo.) Si falla, el hechizo atacante tiene efecto normalmente.",
     "data": {
       "school": "Mysticism",
       "base_cost": 10.0,

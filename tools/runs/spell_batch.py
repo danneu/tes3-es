@@ -1,9 +1,11 @@
 """Read-only proposed-text spelling diagnostic; never application evidence.
 
-An item is a DialogueInfo or Book text, or a DialogueInfo result script
-(`script_text`, a Choice label of the player-sex pass), whose shown strings
-are checked as `spell` reads them (tools/checks/spell.py#record_texts,
-`script_literals`), so a command or an id in the script is not a word.
+An item is a DialogueInfo text, a DialogueInfo result script
+(`script_text`, a Choice label of the player-sex pass), a Script's text,
+or any field of another record type (a book, a name, a GameSetting).
+A script's shown strings are checked as `spell` reads them
+(tools/checks/spell.py#record_texts, `script_literals`), so a command or
+an id in the script is not a word.
 
 `just run finish` runs it on a run's verified files before apply and
 prints the unknown words (tools/runs/run_loop.py#spell_report). An
@@ -28,15 +30,16 @@ from tools.checks import spell
 from tools.layout import tree
 
 JsonObject = dict[str, Any]
-# (type, field) of the items a batch may hold.
-TARGETS: tuple[tuple[str, str], ...] = (
-    ('DialogueInfo', 'text'), ('Book', 'text'), ('DialogueInfo', 'script_text'))
+# (type, field) of the script items, read by their string literals.
+SCRIPTS: tuple[tuple[str, str], ...] = (('DialogueInfo', 'script_text'), ('Script', 'text'))
+# The DialogueInfo fields a batch may hold; another type may bring any field.
+DIALOGUE_FIELDS: tuple[str, ...] = ('text', 'script_text')
 
 
 def shown(ref: dict[str, str], text: str) -> list[str]:
     """What the player reads of an item's proposed text: a script's string
     literals, or the whole text."""
-    return list(spell.script_literals(text)) if ref['field'] == 'script_text' else [text]
+    return list(spell.script_literals(text)) if (ref['type'], ref['field']) in SCRIPTS else [text]
 
 
 def target(item: Any) -> dict[str, str]:
@@ -46,8 +49,10 @@ def target(item: Any) -> dict[str, str]:
     if any(value != 'core' for value in (item.get('scope', 'core'),
                                         meta.get('scope', 'core'))):
         raise ValueError('batch target must have core scope')
-    if (item.get('type'), item.get('field')) not in TARGETS:
-        raise ValueError('batch target must be ' + ', '.join(f'{t}.{f}' for t, f in TARGETS))
+    if not isinstance(item.get('type'), str) or not isinstance(item.get('field'), str):
+        raise ValueError('batch target requires a string type and field')
+    if item['type'] == 'DialogueInfo' and item['field'] not in DIALOGUE_FIELDS:
+        raise ValueError('a DialogueInfo target must be ' + ' or '.join(DIALOGUE_FIELDS))
     if not isinstance(item.get('id'), str) or not item['id'].strip():
         raise ValueError('batch target requires a nonblank string id')
     if not isinstance(item.get('es_new'), str):

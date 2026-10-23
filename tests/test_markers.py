@@ -54,7 +54,7 @@ class ShownTextTest(unittest.TestCase):
 class BatchApplyTest(unittest.TestCase):
     def check(self, iid: str, kind: str) -> list[str]:
         item = {"type": "DialogueInfo", "id": iid, "field": "text",
-                "es_new": "Bienvenida, @forastera#.", "note": "keeps",
+                "es_new": "Bienvenida, @forastera#.", "note": "keeps archaic register: none",
                 "meta": {"dialogue_type": kind}}
         rec = {"type": "DialogueInfo", "id": iid, "data": {"dialogue_type": kind}}
         fails, _warns, _noop = batch.check_item(item, "Bienvenida, forastera.",

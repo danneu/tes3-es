@@ -14,6 +14,8 @@ import time
 from typing import Any
 import uuid
 
+from tools.voice.ui import eleven
+
 
 CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -130,7 +132,7 @@ class Store:
         prepared: dict[str, Any] = {
             "voice_id": str(config.get("voice_id") or ""),
             "voice_name": str(config.get("voice_name") or ""),
-            "model_id": str(config.get("model_id") or "eleven_multilingual_v2"),
+            "model_id": str(config.get("model_id") or eleven.DEFAULT_MODEL),
             "settings": {**DEFAULT_SETTINGS, **dict(config.get("settings") or {})},
         }
         note = config.get("note")

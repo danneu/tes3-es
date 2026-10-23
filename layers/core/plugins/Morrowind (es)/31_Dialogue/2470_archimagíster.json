@@ -193,7 +193,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Muy bien. Has sido ascendido al título de maestro, y así deberás permanecer para siempre.",
+    "text": "Muy bien. Te asciendo al rango de maestro y en él permanecerás para siempre.",
     "filters": [
       {
         "index": 0,
@@ -240,7 +240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Muy bien. Has sido ascendida al título de maestra, y así deberás permanecer para siempre.",
+    "text": "Muy bien. Te asciendo al rango de maestra y en él permanecerás para siempre.",
     "filters": [
       {
         "index": 0,
@@ -323,7 +323,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien. He esperado mucho tiempo para ver quién sería el siguiente archimagíster. No puedo pensar en ningún candidato mejor cualificado. Tienes mi apoyo y el de los consejeros supervivientes. Ahora debes deshacerte del archimagíster Gothren. Lo encontrarás en su torre en Tel Aruhn.",
+    "text": "Bien. He esperado mucho tiempo para ver quién sería el siguiente archimagíster. No se me ocurre nadie mejor calificado. Tienes mi apoyo y el de los consejeros supervivientes. Ahora debes deshacerte del archimagíster Gothren. Lo encontrarás en su torre en Tel Aruhn.",
     "filters": [
       {
         "index": 0,
@@ -628,6 +628,42 @@
     "flags": "",
     "id": "161989636323058544",
     "prev_id": "28413373290119565F",
+    "next_id": "161989636323058544F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Puedo concederte el rango de maestro ahora. Eso te dará un lugar entre iguales en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de archimagíster más que Gothren, que actualmente ostenta ese rango. ¿Cuál quieres?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame magíster.\" 2 \"Necesito pensarlo.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161989636323058544F",
+    "prev_id": "161989636323058544",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -643,8 +679,20 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Puedo concederte el rango de maestro ahora. Eso te dará una posición equitativa en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de archimagíster más que Gothren que actualmente ostenta ese rango. ¿Cuál quieres?",
-    "filters": [],
-    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame magíster.\" 2 \"Necesito pensarlo.\" 3"
+    "text": "Puedo concederte el rango de maestra ahora. Eso te dará un lugar entre iguales en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de archimagíster más que Gothren, que actualmente ostenta ese rango. ¿Cuál quieres?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Concédeme el título de maestra. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame magíster.\" 2 \"Necesito pensarlo.\" 3"
   }
 ]

@@ -143,6 +143,21 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Hola, %PCName.', None), [])
         self.assertEqual(rules('El 50% de nada.', '50% of nothing.'), [])
 
+    def test_letters_after_a_builtin_name_are_no_part_of_the_token(self) -> None:
+        # The engine prints "%PCRaces" as the race and a letter "s".
+        self.assertEqual(typography.token_parts('%PCRaces'), ('%pcrace', 's'))
+        self.assertEqual(typography.token_parts('%PCNames'), ('%pcname', 's'))
+        self.assertEqual(typography.token_parts('%Names'), ('%name', 's'))
+        self.assertEqual(typography.token_parts('%PCRank'), ('%pcrank', ''))
+        self.assertEqual(typography.token_parts('%CrimeGoldDiscount'), ('%crimegolddiscount', ''))
+        self.assertEqual(typography.token_parts('%.0f'), ('%.0f', ''))
+        self.assertEqual(rules('Más gente como tú, %PCRace.', 'More %PCRaces like you.'), [])
+
+    def test_a_spanish_line_may_not_glue_letters_to_a_placeholder(self) -> None:
+        self.assertEqual(rules('Más %PCRaces como tú.', 'More %PCRaces like you.'), ['glued'])
+        self.assertEqual(rules('Más %PCRaces como tú.'), ['glued'])
+        self.assertEqual(rules('%PCName, %PCRank. %CrimeGoldDiscount de oro.'), [])
+
     def test_book_tags_match_the_english(self) -> None:
         en = '<DIV ALIGN="CENTER"><FONT SIZE="3">Title<BR>\r\n<IMG SRC="x.tga"><P>Body</FONT>'
         self.assertEqual(rules('<DIV ALIGN="LEFT"><FONT SIZE="3">Título<BR>'

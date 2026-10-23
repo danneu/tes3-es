@@ -738,7 +738,7 @@
         }
       }
     ],
-    "script_text": "Journal TT_Compassion 99\r\nPlayer->AddItem BookSkill_Restoration3 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10\r\nChoice \"Sí, la tengo aquí mismo.\", 1, \"No. tuve que usarla.\", 2"
+    "script_text": "Journal TT_Compassion 99\r\nPlayer->AddItem BookSkill_Restoration3 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10\r\nChoice \"Sí, la tengo aquí mismo.\", 1, \"No, tuve que usarla.\", 2"
   },
   {
     "type": "DialogueInfo",

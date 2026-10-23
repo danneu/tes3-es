@@ -525,3 +525,27 @@ Rule: `player-sex-scan` counts a line unreviewed when its none row has no note a
 Why: an audit row marked Lord Irarak's "Amigo de Sangre" none, while Greeting 2 splits it; the verdict table, the scan's only source (TOOL-0424), had no cross-check.
 
 Rejected: matching the twins' changed words anywhere in a line (427 to 1427 hits); English vocatives, which do not say which words a twin changes.
+
+## TOOL-0464. A placeholder is the engine's built-in name; letters glued after it are text (2026-10-23)
+
+Rule: `typography` and `batch-apply` read a %token as OpenMW does: the first built-in name the text after "%" starts with, any letters after it plain text (`tools/checks/typography.py#token_parts`). So the English "%PCRaces" is %PCRace and "s". The new `glued` rule fails a Spanish line that glues letters to a built-in token, and apply refuses an item that adds one.
+
+Why: the audit unglued "%PCRaces" (it printed "Elfo oscuros"); both gates read it as its own token, so the fix needed `--force`, and no check flagged the two lines still glued.
+
+Rejected: a keep row per fixed line; a fixed list of plural tokens, which misses "%PCNames" and the next one.
+
+## TOOL-0465. Only "keeps archaic register:" turns off the batch variety gate (2026-10-23)
+
+Rule: `batch-apply` skips the variety gate for an item only when its note starts "keeps archaic register:", at its start or a sentence's (`tools/edit/batch.py#VARIETY_KEEP`), the form the variety brief sets.
+
+Why: apply skipped the gate for any note holding "keeps", and the workflow tells writers to start a note "keeps" whenever something stays: a twin's wording or a link silenced the gate.
+
+Rejected: a note that merely starts "keeps", which most player-sex and link notes do; a new keep field on the item, which no brief asks for.
+
+## TOOL-0466. A batch that leaves a pair's halves alike is refused (2026-10-23)
+
+Rule: `batch-apply`, dry run included, refuses an item on either half of a player-sex pair when the batch leaves the twin saying what its male line says (`tools/checks/player_sex.py#identical`), unless either half's note starts "unsplit:" or "identical:", or the pair row's note starts "identical:" (`tools/edit/batch.py#twin_identical_fails`).
+
+Why: an audit batch made a pair identical with no note; the dry run passed it and only the `player-sex` gate after `run finish` found it.
+
+Rejected: a warning, which a run reads past; reading only the edited half, which misses a male line rewritten into its twin's words.

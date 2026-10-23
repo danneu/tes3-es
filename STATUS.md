@@ -83,7 +83,8 @@ earlier owner call go to the owner.
   bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
   a/m/Atk_AM003 (24269295112880914218); the Voice-drift run deleted
   b/m/Atk_BM008, a/m/Hlo_AM011, Hlo_AM016, Hlo_AM027, a/f/Hlo_AF011,
-  Hlo_AF012 (DEC-0455). Their lines, and 138079613065014340
+  Hlo_AF012 (DEC-0455); the release audit deleted a/m/Atk_AM002
+  (17319245691500610508: the English hisses, the clip growled). Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.
@@ -96,6 +97,16 @@ earlier owner call go to the owner.
   unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's clip until the owner makes it its own.
+- **Release audit leftovers** (owner, 2026-10-23). (1) Daric Bielle's
+  drunk slur "a frigment of my imagilation" (15470315913196615548, and
+  "jusht" in 17556321133049020413) reads plain: a slurred Spanish needs
+  `spell-nofix.txt` rows. (2) The Choice of 2535878202473527910
+  (escritura falsificada) closes its first label with `'`, as the master
+  does, which may break the choice in OpenMW; core keeps the master's
+  value (DEC-0348(3)), and `corrections.tsv` takes no script field yet.
+  (3) A vanilla female-only line (5395205471775528352, PcSex == 1) cannot
+  carry `@forastera#`, which DEC-0388(2) allows only on twins; it has an
+  en-drop row instead.
 - **Preferred locale** (owner; not a call). No release file sets
   `preferred locales` (OpenMW reads no data-directory `settings.cfg`), so
   a player picks "español" under Language (LEEME.txt). Raise it if
@@ -103,13 +114,12 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Release audit fixes** (2026-10-23). A full read of every spoken line
-  and player-visible script (`tmp/audit/full/`, verified per chunk) left
-  724 findings. The splits are done (the "Soy sanador" healers, the
-  gondolier, Nueve-Dedos, Lord Irarak; the three Hello lines were already
-  male-only) and both checks widened; their TOOLING and DIGEST drafts wait
-  in `tmp/audit/split-drafts.md`. The rest
-  go through a batch run against `docs/briefs/20261023-release-audit-brief.md`.
+- **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
+  line and player-visible script fixed 724 verified findings; a fix to a
+  finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
+  Open: `rename_topic.py` leaves `player-sex-pairs.tsv` male hashes stale
+  (the hash holds the topic), so a rename needs `player_sex sync` until it
+  re-syncs them itself.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90

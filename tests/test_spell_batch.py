@@ -84,6 +84,18 @@ class SpellBatchTests(unittest.TestCase):
         target, = report['unknown'][0]['targets']
         self.assertEqual(target['target']['field'], 'script_text')
 
+    def test_a_mixed_batch_checks_scripts_and_other_records(self) -> None:
+        # Regression (release audit run): a batch holding Script, GameSetting
+        # and name items was refused whole, so `run finish` applied nothing.
+        script = dict(type='Script', id='aScript', field='text',
+                      es_new='MessageBox "Hola mundoo" "Aceptar"')
+        setting = dict(type='GameSetting', id='sAttack', field='value', es_new='Ataquee')
+        self.write([self.item(text='hola'), script, setting])
+        with patch.object(sb.spell, 'hunspell', return_value={}) as dictionary:
+            report = sb.inspect(self.allow, self.skip, [self.batch])
+        dictionary.assert_called_once_with(['Aceptar', 'Ataquee', 'Hola', 'hola', 'mundoo'])
+        self.assertEqual(report['items'], 3)
+
     def test_a_record_row_in_a_word_list_is_refused(self) -> None:
         (self.root / 'spell-allow.txt').write_text('id:DialogueInfo:1\n', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'record row in a word list'):

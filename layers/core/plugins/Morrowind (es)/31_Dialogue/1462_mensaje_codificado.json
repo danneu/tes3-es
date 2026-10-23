@@ -323,7 +323,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias, %PCName. Le entregaré este mensaje a mi patrón, el maestro Aryon. Toma, por favor, esta propina de mensajero de 500 draques.",
+    "text": "Gracias, %PCName. Le entregaré este mensaje a mi patrón, el maestro Aryon. Por favor, toma estos 500 draques como pago por llevar el mensaje.",
     "filters": [
       {
         "index": 0,
@@ -478,7 +478,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mi patrón, el maestro Aryon, quiere que le entregues este mensaje codificado a Divayth Fyr. Vive en Tel Fyr. Quizá tengas necesidad de ayuda para llegar. ¿Por qué no llevas estas pociones de caminar sobre el agua? Y estas pociones de curación. Y unas cuantas pociones de nado veloz, también. Si Divayth Fyr contesta este mensaje, por favor tráeme su respuesta.",
+    "text": "Mi patrón, el maestro Aryon, quiere que le entregues este mensaje codificado a Divayth Fyr. Vive en Tel Fyr. Quizá necesites ayuda para llegar. ¿Por qué no llevas estas pociones de caminar sobre el agua? Y estas pociones de curación. Y unas cuantas pociones de nado veloz, también. Si Divayth Fyr contesta este mensaje, por favor tráeme su respuesta.",
     "filters": [],
     "script_text": "Journal HT_FyrMessage 10\r\nPlayer->AddItem \"bk_MessageFromMasterAryon\" 1\r\nPlayer->AddItem \"p_water_walking_s\" 4\r\nPlayer->AddItem \"p_swift_swim_q\" 4\r\nPlayer->AddItem \"p_restore_health_q\" 7\r\nShowMap \"Tel Fyr\""
   }

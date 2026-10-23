@@ -121,6 +121,26 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
             with self.subTest(text=text):
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 
+    def test_probar_a_before_an_infinitive_is_peninsular(self) -> None:
+        lexicon = variety.read_lexicon(variety.default_lexicon())
+        for text in ("Prueba a forzar la cerradura del cofre.",
+                     "Si no, prueba a preguntar a los libreros.",
+                     "Prueba a preguntarles a otros altos elfos.",
+                     "Ya probé a abrirla y no pude.",
+                     "He probado a hablar con él."):
+            with self.subTest(text=text):
+                self.assertEqual([w.split()[0].lower() for _a, _b, w
+                                  in variety.lexicon_hits(text, lexicon)],
+                                 [text.split(" a ")[0].split()[-1].lower()])
+        for text in ("Si logras probar a las tribus Urshilaku, serás adalid.",
+                     "Pone a prueba a los dunmer en busca de debilidad.",
+                     "Tiene que haber pruebas a la vista.",
+                     "No le veo fundamento ni pruebas a lo que especula.",
+                     "Es probablemente a causa del clima.",
+                     "Intenta forzar la cerradura."):
+            with self.subTest(text=text):
+                self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
+
     def test_a_field_with_no_usage_has_no_hit(self) -> None:
         root = ROOT
         lexicon = variety.read_lexicon(variety.default_lexicon())

@@ -117,7 +117,8 @@ Usage:
 
     python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
              [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]
-             [--skip <ids.txt>]... [--allow-protected <id>]... [--from-finish]
+             [--skip <ids.txt>]... [--allow-protected <id>]... [--pairs <tsv>]
+             [--from-finish]
 
         <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
         "rationale"?, "links_new"?, "unprotect"?, "player_sex"?}.
@@ -171,7 +172,14 @@ Usage:
             Dialogue topic id that occurs in es whole-word still occurs in
             es_new -- except the ids the item's "unprotect" list names;
           * tools/checks/variety.py finds no hit left in es_new, unless the
-            item's "note" says the text "keeps" something.
+            item's "note" keeps the hits in the variety brief's form,
+            "keeps archaic register: <why>" (`VARIETY_KEEP`);
+          * no player-sex pair is left with its twin saying what its male
+            line says, unless a half's note starts "unsplit:" or
+            "identical:" or the pair row (`--pairs`) is excused
+            (`twin_identical_fails`);
+          * es_new glues no new letters to a placeholder ("%PCRaces",
+            tools/checks/typography.py#glued).
 
         Unbalanced ¿? or ¡! in es_new that were balanced in es are a warning.
 
@@ -233,6 +241,11 @@ MARKUP = {
     "\\r\\n": re.compile(r"\r\n|\\r\\n"),
 }
 MARKUP_SLACK = 2  # tag-count difference still reported as a warning
+# The one note form that keeps variety hits in es_new
+# (docs/briefs/20260904-variety-brief.md): "keeps archaic register: <why>",
+# at the note's start or a sentence's. Any other "keeps" note (a twin's
+# wording, a link) keeps something else and leaves the gate on.
+VARIETY_KEEP = re.compile(r"(?:^|[.;]\s+)keeps archaic register:", re.IGNORECASE)
 
 FIELD_RE = re.compile(r"^([A-Za-z_]+)(?:\[(\d+)\])?$")
 
@@ -935,6 +948,11 @@ def check_item(item, es, vocab, lexicon, rec=None):
         fails.append("placeholders changed"
                      + (f", lost {' '.join(lost)}" if lost else "")
                      + (f", added {' '.join(gained)}" if gained else ""))
+    stuck = collections.Counter(token for _at, token in typography.glued(es_new))
+    stuck.subtract(collections.Counter(token for _at, token in typography.glued(es)))
+    if +stuck:
+        fails.append("letters glued to a placeholder: " + " ".join(sorted((+stuck).elements()))
+                     + " (the engine prints them as they stand; reword)")
 
     a, b = counts(es, MARKUP), counts(es_new, MARKUP)
     diffs = [f"{k} {a[k]}->{b[k]}" for k in MARKUP if a[k] != b[k]]
@@ -976,7 +994,7 @@ def check_item(item, es, vocab, lexicon, rec=None):
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
 
-    if "keeps" not in (item.get("note") or "").lower():
+    if not VARIETY_KEEP.search(str(item.get("note") or "")):
         left = []
         for piece in scan_texts(str(item.get("type", "")), field, es_new):
             for _, _, word, cat in variety.hits(piece, lexicon):
@@ -1087,6 +1105,61 @@ def twin_article_fails(item: Mapping[str, Any], index: Mapping[Any, Any],
     return [f"\"{found}\": the word follows her sex but the masculine determiner before "
             "it does not; make it agree (the player-sex gate's `article` rule)"
             for found in player_sex.article_agreement(male, str(item.get("es_new") or ""))]
+
+
+# A note that lets the batch leave a pair's halves saying the same thing:
+# "unsplit:" (`just run finish` undoes the pair, tools/runs/run_loop.py#UNSPLIT)
+# or "identical:" (the pair stays, and its row says why).
+SAME_PAIR_NOTES: tuple[str, ...] = ("unsplit:", player_sex.IDENTICAL_NOTE)
+
+
+def identical_excuses(path: str) -> set[tuple[str, str]]:
+    """(lowercased male id, lowercased dialogue) of every pair-table row
+    whose note starts "identical:"; a missing table has none."""
+    return {(row.male_id.lower(), row.dialogue.lower())
+            for row in player_sex.read_table(path).rows
+            if row.note.lower().startswith(player_sex.IDENTICAL_NOTE)}
+
+
+def twin_identical_fails(item: Mapping[str, Any], index: Mapping[Any, Any],
+                         batch_texts: Mapping[tuple[str, str, str], Any],
+                         batch_notes: Mapping[tuple[str, str], str],
+                         excused: set[tuple[str, str]]) -> list[str]:
+    """The pair an item edits, when the batch leaves its female twin saying
+    what its male line says (tools/checks/player_sex.py#identical), which
+    the `player-sex` gate fails once the run is applied. Each half is read
+    as the batch leaves it, else from src. A note on either half's item
+    that starts "unsplit:" or "identical:", or a pair row that starts
+    "identical:", excuses it."""
+    rtype, rid = str(item.get("type", "")), str(item.get("id", ""))
+    field = base_field(str(item.get("field", "")))
+    if rtype != "DialogueInfo" or field not in ("text", "script_text"):
+        return []
+    topic = str((item.get("meta") or {}).get("topic") or "").lower()
+    suffix = align.TWIN_SUFFIX
+    male_id, twin_id = ((rid[:-len(suffix)], rid) if rid.lower().endswith(suffix.lower())
+                        else (rid, rid + suffix))
+    if any(batch_notes.get((i.lower(), topic), "").lstrip().lower().startswith(SAME_PAIR_NOTES)
+           for i in (male_id, twin_id)):
+        return []
+    if (male_id.lower(), topic) in excused or (male_id.lower(), "") in excused:
+        return []
+    halves = []
+    for half in (male_id, twin_id):
+        copies, why = copies_of(index, rtype, half, topic)
+        if why:
+            return []
+        rec = dict(copies[0][1])
+        for name in ("text", "script_text"):
+            new = batch_texts.get((half.lower(), topic, name))
+            if isinstance(new, str):
+                rec[name] = new
+        halves.append(rec)
+    if not player_sex.identical(halves[0], halves[1]):
+        return []
+    return [f"the batch leaves the twin {twin_id} saying what its male line says; make "
+            "her line follow her sex, or start the note with \"unsplit:\" (undo the "
+            "pair) or \"identical:\" (say why; the pair row needs it too)"]
 
 
 RATIONALE = "rationale"
@@ -1211,10 +1284,17 @@ def apply(args: argparse.Namespace) -> int:
     # A female twin's male line, which its articles are checked against.
     wanted |= {(rtype, rid[:-len(align.TWIN_SUFFIX)]) for rtype, rid in wanted
                if rtype == "DialogueInfo" and rid.endswith(align.TWIN_SUFFIX.lower())}
+    # A male line's twin, which the batch may leave saying the same thing.
+    wanted |= {(rtype, rid + align.TWIN_SUFFIX.lower()) for rtype, rid in wanted
+               if rtype == "DialogueInfo" and not rid.endswith(align.TWIN_SUFFIX.lower())}
     # A male line the batch edits as well is compared as the batch leaves it.
     batch_texts = {(str(i.get("id", "")).lower(),
                     str((i.get("meta") or {}).get("topic") or "").lower(),
                     str(i.get("field", ""))): i.get("es_new") for i in items}
+    batch_notes = {(str(i.get("id", "")).lower(),
+                    str((i.get("meta") or {}).get("topic") or "").lower()): str(i.get("note") or "")
+                   for i in items}
+    excused = identical_excuses(args.pairs)
     vocab, index = protect.Vocabulary(), collections.defaultdict(list)
     topic_as_written: dict[tuple[str, str, str], str] = {}
     for path, topic, rec in load_src(args.src_dirs):
@@ -1286,6 +1366,8 @@ def apply(args: argparse.Namespace) -> int:
                                                   rec)
         if not noop:
             item_fails.extend(twin_article_fails(item, index, batch_texts))
+            item_fails.extend(twin_identical_fails(item, index, batch_texts, batch_notes,
+                                                   excused))
         line = is_line(rtype, field, rec)
         if not noop:
             rewrite, why = rewrite_of(item, rec, line, topic_as_written[
@@ -1467,6 +1549,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     a.add_argument("--english", action="append", metavar="JSON",
                    help="an English master dump, for the English script a note's pin "
                         "covers; repeatable, in load order (default: the layer's masters)")
+    a.add_argument("--pairs", help="the player-sex pair table, whose \"identical:\" rows "
+                   "may leave a pair's halves alike (default: the layer's)")
     a.add_argument("--from-finish", action="store_true",
                    help="`just run finish` applies the file and writes its "
                         "player-sex verdicts itself")
@@ -1483,7 +1567,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.map = args.map or linkmap.default_map(args.layer)
         if args.english is None:
             args.english = [str(layout.english(m)) for m in layout.masters(args.layer)]
-        if args.mode == "extract" and args.pairs is None:
+        if args.pairs is None:
             args.pairs = str(layout.place(args.layer, "player-sex-pairs"))
         if args.mode == "apply" and args.topics is None:
             args.topics = str(layout.place(args.layer, "topics"))

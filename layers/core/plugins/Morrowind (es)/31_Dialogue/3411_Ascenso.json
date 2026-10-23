@@ -666,7 +666,7 @@
     "speaker_cell": "",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "Has hecho todo lo necesario para alcanzar el rango de %NextPCRank, bomboncito... Excepto construir una fortaleza. Ve a hablar con Dondos Driler al Feudo del Consejo Hlaalu, en Balmora. Te dirá todo lo que necesitas... ¿Qué? ¿Qué dijiste? ¿Mataste a Dondos Driler? Sin él nunca terminarás tu fortaleza ni ascenderás en la Casa Hlaalu. Pobre criatura. Vas a tener que conformarte con tu rango actual... Y con mi eterno amor y afecto.",
+    "text": "Has hecho todo lo necesario para alcanzar el rango de %NextPCRank, bomboncito... Excepto construir una fortaleza. Ve a hablar con Dondos Driler en el Feudo del Consejo Hlaalu, en Balmora. Te dirá todo lo que necesitas... ¿Qué? ¿Qué dijiste? ¿Mataste a Dondos Driler? Sin él nunca terminarás tu fortaleza ni ascenderás en la Casa Hlaalu. Pobre criatura. Vas a tener que conformarte con tu rango actual... Y con mi eterno amor y afecto.",
     "filters": [
       {
         "index": 0,
@@ -724,7 +724,7 @@
     "speaker_cell": "",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "Has hecho todo lo necesario para alcanzar el rango de %NextPCRank, bomboncito... Excepto construir una fortaleza. Ve a hablar con Dondos Driler al Feudo del Consejo Hlaalu, en Balmora. Te dirá todo lo que necesitas saber.",
+    "text": "Has hecho todo lo necesario para alcanzar el rango de %NextPCRank, bomboncito... Excepto construir una fortaleza. Ve a hablar con Dondos Driler en el Feudo del Consejo Hlaalu, en Balmora. Te dirá todo lo que necesitas saber.",
     "filters": [
       {
         "index": 0,
@@ -3835,7 +3835,7 @@
         }
       }
     ],
-    "script_text": "Journal MG_Advancement 10\r\nChoice \"Pagas las cuotas.\" 1 \"No pagas.\" 2"
+    "script_text": "Journal MG_Advancement 10\r\nChoice \"Pagar las cuotas\" 1 \"No pagar\" 2"
   },
   {
     "type": "DialogueInfo",

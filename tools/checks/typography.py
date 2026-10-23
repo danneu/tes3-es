@@ -60,7 +60,13 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              from the English of the field in kind or count, case aside
              (DEC-0086: a dropped placeholder is restored, never
              forced). Text with no English (l10n, whose ICU placeholders
-             `just l10n` checks) is not compared.
+             `just l10n` checks) is not compared. The engine reads a
+             built-in name and prints any letters after it as text, so the
+             English "%PCRaces" is %PCRace (`#token_parts`).
+  glued      letters glued after a built-in placeholder ("%PCRaces"): the
+             engine prints them as they stand, so a Spanish line that
+             keeps the English plural shows "Elfo oscuros". Reword, or make
+             the token a form of address (DEC-0398).
   markup     the book tags (<BR>, <P>, <DIV ...>, <FONT ...>, <IMG ...> and
              their closing tags) differ from the English of the field in
              count of a kind. Line breaks are not counted: books and
@@ -102,7 +108,7 @@ from tools.tree.english import load as load_english
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
                           'magicka', 'member', 'honorific', 'numbers', 'gold', 'months', 'lord',
-                          'placeholders', 'markup')
+                          'placeholders', 'glued', 'markup')
 
 
 @dataclass(frozen=True)
@@ -259,9 +265,43 @@ MARKUP: dict[str, re.Pattern[str]] = {
 }
 
 
+# The engine's built-in names, in the order it tries them: it takes the
+# first one the text after "%" starts with, case aside, and prints the rest
+# as plain text, so "%PCRaces" is %PCRace and a letter "s"
+# (references/openmw f4bec41, components/interpreter/defines.cpp,
+# sActionBindings, "pccrimelevel", sContextMethods). A name no built-in
+# starts is a global variable or a printf format and is read whole.
+ENGINE_NAMES: tuple[str, ...] = (
+    'actionslideright', 'actionreadymagic', 'actionprevweapon', 'actionnextweapon',
+    'actiontogglerun', 'actionslideleft', 'actionreadyitem', 'actionprevspell',
+    'actionnextspell', 'actionrestmenu', 'actionmenumode', 'actionactivate',
+    'actionjournal', 'actionforward', 'actioncrouch', 'actionjump', 'actionback',
+    'actionuse', 'actionrun', 'pccrimelevel', 'nextpcrank', 'pcnextrank', 'faction',
+    'pcclass', 'pcname', 'pcrace', 'pcrank', 'class', 'cell', 'race', 'rank', 'name')
+
+
+def token_parts(token: str) -> tuple[str, str]:
+    """A placeholder token as the engine reads it: (the token, lower case,
+    the letters glued after it). "%PCRaces" -> ("%pcrace", "s")."""
+    body = token[1:].lower()
+    for name in ENGINE_NAMES:
+        if body.startswith(name):
+            return '%' + name, token[1 + len(name):]
+    return token.lower(), ''
+
+
 def placeholders(text: str) -> Counter[str]:
-    """The text's placeholder tokens, lower case, with their counts."""
-    return Counter(token.lower() for token in TOKEN.findall(text))
+    """The text's placeholder tokens as the engine reads them, lower case,
+    with their counts; letters glued after a built-in name are no part of it."""
+    return Counter(token_parts(token)[0] for token in TOKEN.findall(text))
+
+
+def glued(text: str) -> list[tuple[int, str]]:
+    """(offset, token) of each built-in placeholder with letters glued after
+    it ("%PCRaces"): the engine prints them as they stand, so a Spanish
+    plural or ending glued there is wrong ("Elfo oscuros")."""
+    return [(m.start(), m.group(0)) for m in TOKEN.finditer(text)
+            if token_parts(m.group(0))[1]]
 
 
 def markup(text: str, patterns: dict[str, re.Pattern[str]] = MARKUP) -> dict[str, int]:
@@ -317,6 +357,8 @@ def problems_of(text: Text) -> list[Problem]:
     lords = LORD_BYNAMES.sub(lambda m: ' ' * len(m.group(0)), bare)
     for at in mid_sentence(LORD, lords):
         add('lord', at)
+    for at, token in glued(text.es):
+        add('glued', at, token)
     if text.en:
         old, new = placeholders(text.en), placeholders(text.es)
         if old != new:
