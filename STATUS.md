@@ -149,9 +149,6 @@ earlier owner call go to the owner.
 - **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
   says "Los necesito a todos cerca de mí para ser poderoso"; the English
   wants them powerful, not him.
-- **Karstaag is "amo"** (owner ruled). Rename topic "maestro se ha ido"
-  (`rename_topic.py`); fix Dulk's horker line and Krish's "El
-  Maestro... digooo"; add the sense to the `master` term row.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90
