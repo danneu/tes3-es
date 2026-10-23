@@ -1503,3 +1503,13 @@ Rejected:
 - Freezing the logs as archives: grep keeps hitting them.
 - Renumbering: it breaks every cite in old commits.
 - Bare or one-letter ids: they collide with record ids and prose.
+
+## DEC-0454. A Choice button ends as its English ends (2026-10-22)
+
+Rule: A Choice button takes a final period only where its English has one ("No, not yet" is "No, aún no", like the shrines' "Sí" and "No"); identical English buttons share one text (TOOL-0453). "Olvídalo." keeps its period (DEC-0339). Deeds keep the short shape "Escritura de X", without "de tierras".
+
+Why: the owner, 2026-10-22. Copies of one button had drifted only by a final period, and the English punctuation settles each one.
+
+Rejected:
+- A period on every sentence button: about 70 scripts would change for no reason the English gives.
+- Restoring "de tierras" in the two short deed names.

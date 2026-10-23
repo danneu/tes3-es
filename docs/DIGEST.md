@@ -167,7 +167,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - A Voice line whose filter fixes the player's sex follows it ("¿Sí, señora?"). (DEC-0359)
 - A %Faction line with no faction filter reads "la facción %Faction"; filtered copies keep "del/de la %Faction". (DEC-0347)
 - A Spanish line overriding a master info reuses the English info id, or it adds a second line; a live twin beside a DELETED stub keeps its ids. A Tribunal info that Bloodmoon re-saves carries one id in both plugins. (DEC-0178, DEC-0351)
-- A Choice button granting a spell carries its name in sentence case, save shrine cures; a title inside a Choice literal takes single quotes; "Nevermind" is "Olvídalo." (or "No me interesa." where the quest uses it). (DEC-0333, DEC-0339)
+- A Choice button granting a spell carries its name in sentence case, save shrine cures; a title inside a Choice literal takes single quotes; "Nevermind" is "Olvídalo." (or "No me interesa." where the quest uses it). Otherwise a button ends with a period only where its English does. (DEC-0333, DEC-0339, DEC-0454)
 - Blessings take the subjunctive ("Que los Nueve te concedan sabiduría"); "¿Dónde vas?" is accepted. (DEC-0342)
 - Fixed formulas ("No sé de qué me hablas", "La Sexta Casa se ha alzado", "Te expulsaron, pero quizá puedas volver a unirte a...", "¡A muerte!", ...) live in their entries and hold in every copy. (DEC-0056, DEC-0062, DEC-0063, DEC-0066, DEC-0073, DEC-0074, DEC-0078)
 - Idiom rulings: "sino que" for "but rather", "rumbo a" not "camino de", no Rioplatense "igual" or "te hablo"; "me agradeció que" and "me dio las gracias por" are both fine. (DEC-0128, DEC-0139, DEC-0141)
