@@ -67,7 +67,7 @@ earlier owner call go to the owner.
   `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
   con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Check
   that Velanda Omani's forged-deed Choice (2535878202473527910) shows
-  both buttons with `Correcciones (es).esp` loaded (TOOL-0467). Shorten
+  both buttons (TOOL-0467). Shorten
   a clipped name by the rungs of DEC-0025. Once a split ships, check
   that `Morrowind (es).top` links "forastera" (TOOL-0389).
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
@@ -104,29 +104,21 @@ earlier owner call go to the owner.
 - **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
-- **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
-  "You've betrayed the clan" male clip lines on FactionRankDifference (the
-  female 27144723304283456 now tests PcExpelled); the Imperial female disposition-90
-  2528422419209697394 (SameFaction under a reaction comment); the Redguard
-  female Attack `== 25` / `== 15` rungs (13267238411534410563,
-  15580324002056016972), which shadow nothing, so `>=` is the fix to weigh;
-  the Dark Elf female and Breton female disposition-30 clothing ladders on
-  `>=` whose text mocks poor clothes; the Dark Elf crime runs whose values
-  disagree with their comments and text; the same-threshold duplicates no
-  cap can split (the `<= 0` clothing lines behind disposition-0 ones, the
-  Imperial male and Dark Elf male `>= 1000` pairs); the Random100 ladders
-  still out of order (Redguard male d10, High Elf male d90, Dark Elf male
-  d90, the Dark Elf caravaners). Left: test the logged lines in game.
-  The current focus. PfP 5.0.7's dialogue leads are all judged
-  (`pfp-leads.tsv`); a few fixes need an unsupported row (an order
-  change, a removed filter), noted on their leads. Next: its NPC, creature
-  and spell leads (DEC-0475; 137 at 5.0.7): the generator takes those rows,
-  and `python3 -m tools.pfp.leads diff --object-chunks <dir>` writes the
-  chunks for docs/briefs/20261023-pfp-objects-brief.md. Weapon flags are
-  outside DEC-0475(1).
-- **Patch for Purists layer** (owner; deferred 2026-10-23 until after the
-  first public release): the first mod layer, to test layers; research
-  and decisions in `docs/plans/20261022-pfp-layer-research.md`.
+- **Patch for Purists layer** (DEC-0477; the current focus). A Spanish
+  PfP layer is the first mod layer and the fix path; research and earlier
+  decisions in `docs/plans/20261022-pfp-layer-research.md`. Record the
+  scope of the owner's permission and credit PfP's authors when it ships.
+- **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
+  not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
+  leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell
+  leads were reviewed and verified (`tmp/pfp-mine/objects/out/`, 33 log,
+  44 owner, not imported; brief docs/briefs/20261023-pfp-objects-brief.md).
+  Open, not logged (RUN-A395): the Dark Elf "You've betrayed the clan"
+  male clip lines on FactionRankDifference; the Imperial female
+  disposition-90 2528422419209697394; the Redguard female Attack `== 25`
+  / `== 15` rungs; the Dark Elf and Breton female disposition-30 clothing
+  ladders; the Dark Elf crime runs; the same-threshold duplicates no cap
+  can split; the Random100 ladders still out of order.
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

@@ -1534,14 +1534,6 @@ Why: the upstream maintainers cannot be reached for permission, so their art doe
 Rejected: all rights reserved (nobody could continue the translation); CC BY-SA (commercial reuse Bethesda forbids anyway).
 
 
-## DEC-0470. Patch for Purists is a source of leads, not of corrections (2026-10-23, amends DEC-0433)
-
-Rule: (1) The PfP layer waits until after the first public release; the release notice says the English PfP does not work with core. (2) A PfP change is a lead: a row from one meets DEC-0433 on the game's own data and never cites PfP. (3) A lead relying on a record only PfP adds or changes is out. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
-
-Why: PfP finds slips our log misses; its licence forbids reuse, and its bar is wider than ours.
-
-Rejected: copying PfP's fixes wholesale; the PfP layer before release (a second build to check).
-
 ## DEC-0472. A correction may add a filter the game's data ties to the line (2026-10-23, amends DEC-0433(2))
 
 Rule: (1) A row may add a filter in a free slot when the game's data ties it to the line: the line already tests that variable (a cap); a line of the same topic tests it; the line's result script names it; the speaker's other lines set or test that journal; or, for an NPC test, the line's English names that NPC. `tools/build/corrections.py#empty_slot_problem` checks the tie. (2) A tie admits a filter; DEC-0433's evidence still has to prove the slip, and DEC-0433(3) and (4) still hold.
@@ -1565,3 +1557,11 @@ Rule: (1) A row may change a leaf field of an Npc (services, class, faction, ran
 Why: the survey of Patch for Purists' object changes found about forty slips the game's data proves.
 
 Rejected: dialogue only (leaves proven slips); sibling and dialogue evidence only (misses a spell whose effect contradicts its name).
+
+## DEC-0477. Patch for Purists becomes the first layer; the corrections plugin waits (2026-10-23, amends DEC-0431, DEC-0433)
+
+Rule: (1) The owner holds permission to translate Patch for Purists; a Spanish PfP layer is the first mod layer and the fix path, investigated now. (2) The corrections plugin is not shipped (`tools/layout.py#CORRECTIONS_SHIPPED`); its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
+
+Why: with permission, PfP's fixes can ship in Spanish whole; two plugins replacing the same records cannot both load.
+
+Rejected: shipping both and asking players to pick one; keeping our plugin as the fix path and PfP after release.

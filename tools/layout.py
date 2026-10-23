@@ -120,6 +120,11 @@ PARTS: dict[str, Part] = {
 # TOOL-0370(1).
 CORRECTIONS_PLUGIN = 'Correcciones (es)'
 
+# Whether the build writes the corrections plugin and `content` lists it.
+# Off while the Patch for Purists layer is the fix path (DEC-0477); the log
+# and its check stay live, so the plugin can come back by flipping this.
+CORRECTIONS_SHIPPED = False
+
 # The docs a tool reads or writes, relative to the repository root, and the
 # folder of the briefs a batch pass runs against (plan/261020-0900/D3).
 DOCS: dict[str, str] = {
@@ -348,11 +353,17 @@ class Tree:
         when the layer keeps no corrections log."""
         return CORRECTIONS_PLUGIN if self.has(name, 'corrections') else None
 
+    def shipped_corrections(self, name: str | None = None) -> str | None:
+        """The stem of the corrections plugin the build writes, or None when
+        the layer keeps no log or the plugin is not shipped
+        (CORRECTIONS_SHIPPED)."""
+        return self.corrections_plugin(name) if CORRECTIONS_SHIPPED else None
+
     def content(self, name: str | None = None) -> list[str]:
         """The layer's content files in load order: its Spanish plugins,
-        then the corrections plugin when it has a log."""
+        then the corrections plugin when it ships."""
         files = [f'{plugin.directory}.esp' for plugin in self.layer(name).plugins]
-        extra = self.corrections_plugin(name)
+        extra = self.shipped_corrections(name)
         return files + ([f'{extra}.esp'] if extra else [])
 
     def _plugin_owner(self, path: str | Path) -> tuple[str, Plugin]:

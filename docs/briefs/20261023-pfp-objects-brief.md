@@ -94,7 +94,7 @@ Out of scope:
   (tuning), and item lists, spell lists, enchantments and travel (they
   wait, DEC-0475(1));
 - a fix that needs a record only PfP adds, such as a `PfP_*` script or
-  faction (`pfp-only`, DEC-0470(3));
+  faction (`pfp-only`, DEC-0477(3));
 - a name change: that is text (DEC-0431(6)).
 
 ## Known patterns

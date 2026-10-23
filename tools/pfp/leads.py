@@ -142,7 +142,7 @@ class Lead:
     pfp: Record = field(compare=False, repr=False)
     type: str = TYPE
     master: str = field(default='', compare=False)
-    # Ids PfP brings in that no master holds (DEC-0470(3)).
+    # Ids PfP brings in that no master holds (DEC-0477(3)).
     unknown: tuple[str, ...] = field(default=(), compare=False)
 
     @property

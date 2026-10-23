@@ -41,11 +41,11 @@ between two marker comments: a `data=` line with a placeholder path, one
 character-creation questions and level-up messages, and last
 `fallback=Fonts_Font_0,TES3ES_Cards`. That line makes the layer's own
 TrueType font, in `Fonts/`, the default font: the game's bitmap fonts cannot
-draw "¿", "¡", "Ñ" or accented capitals (TOOL-0374). The last `content=`
-line, `Correcciones (es).esp`, is the base-game corrections plugin
-(DEC-0431): fixes of vanilla mistakes that the game's own data shows,
-generated from `layers/core/tables/corrections.tsv`. It changes no text,
-and a player may delete its line.
+draw "¿", "¡", "Ñ" or accented capitals (TOOL-0374). The base-game
+corrections plugin, `Correcciones (es).esp`, generated from
+`layers/core/tables/corrections.tsv` (DEC-0431), is not shipped for now
+(DEC-0477); `tools/layout.py#CORRECTIONS_SHIPPED` brings it back as the
+last `content=` line.
 
 The player pastes the block at the end of their own openmw.cfg and puts the
 folder's full path in its `data=` line. At the end it comes after the game's

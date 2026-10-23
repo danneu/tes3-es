@@ -5,6 +5,7 @@ import copy
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from typing import Any
 
@@ -134,11 +135,15 @@ class GenerateTest(Fixture):
         self.assertEqual(records[2]['filters'][0]['comparison'], 'Equal')
         self.assertEqual(self.problems(), [])
 
-    def test_content_lists_the_plugin_last_only_with_a_log(self) -> None:
+    def test_content_lists_the_plugin_last_only_with_a_log_when_shipped(self) -> None:
         self.assertEqual(self.tree.content('core')[-1], 'Tribunal (es).esp')
         self.log(ROW)
-        self.assertEqual(self.tree.content('core'),
-                         ['Morrowind (es).esp', 'Tribunal (es).esp', 'Correcciones (es).esp'])
+        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', True):
+            self.assertEqual(self.tree.content('core'),
+                             ['Morrowind (es).esp', 'Tribunal (es).esp', 'Correcciones (es).esp'])
+        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', False):
+            self.assertEqual(self.tree.content('core')[-1], 'Tribunal (es).esp')
+            self.assertEqual(self.tree.corrections_plugin('core'), 'Correcciones (es)')
 
     def test_a_malformed_log_is_a_read_problem(self) -> None:
         self.log('DialogueInfo\t1\t\tfilters[0].value.data\ttwo\t1\tw\te')

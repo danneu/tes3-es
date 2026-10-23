@@ -71,7 +71,7 @@ from typing import Any
 
 from tools.build import objects
 from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (re-exported)
-from tools.layout import tree
+from tools.layout import CORRECTIONS_PLUGIN, tree
 from tools.tree import align
 from tools.tree import english as english_dumps
 from tools.tree.split import strip_private
@@ -941,9 +941,12 @@ def generate(layer: str | None,
 def build(layer: str | None) -> int:
     """Write the layer's corrections plugin to its out folder with tes3conv."""
     layout = tree()
-    name = layout.corrections_plugin(layer)
+    name = layout.shipped_corrections(layer)
     if name is None:
-        print(f'corrections: layer {layout.layer(layer).id} keeps no log')
+        stale = layout.out(layer) / f'{CORRECTIONS_PLUGIN}.esp'
+        if stale.is_file():
+            stale.unlink()
+        print(f'corrections: layer {layout.layer(layer).id} ships no corrections plugin')
         return 0
     try:
         records, made = generate(layer)
