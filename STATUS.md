@@ -111,14 +111,10 @@ earlier owner call go to the owner.
 - **Variety speed**. Speed up `just variety`, the longest check of a
   cold `just check`; same report.
 - **Twin gaps** (DEC-0360). Pair what
-  `tools/checks/twin_drift.py#literal_pairs` skips. Unify the Bloodmoon
-  Idle "Ummm... pudding!" ("Ummm..."/"Mmm...", one English clip), then
-  lower the `twins.groups` ratchet to 0. The narrowed bark rule left 11
-  more Voice groups reported (stage directions such as "Yell." and words
-  such as "Fool!"; `tmp/core/twin-drift-speakerless.tsv`).
-- **Voice leftovers** (editor). Term row "pudding" "pudin"; "Día de
-  Santa Abundancia" in all five Bloodmoon Idle lines (three say "día")
-  and a proper-nouns row; variety rows for "cansino", "ojo avizor"?
+  `tools/checks/twin_drift.py#literal_pairs` skips. The Voice group
+  "Fool!" stays two texts: the Ordinator's 369531015604998 is split
+  "¡Zopenco!"/"¡Zopenca!", the Nords say the voiced "¡Imbécil!".
+  Unsplitting the Ordinator to "¡Imbécil!" would unify it (owner).
 - **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
   or close its `limitations`.
 - **Player-sex leftovers** (DEC-0388; editor). The twin

@@ -49483,6 +49483,55 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "pudding.food",
+      "english": {
+        "canonical": "pudding",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The dish: the Bloodmoon Idle \"Ummm... pudding!\" and the \"ballom pudding\" of bookskill_heavy armor4."
+      },
+      "spanish": {
+        "preferred": "pudin",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "pudding"
+        ],
+        "forward_spanish_forms": [
+          "pudin"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bpudding pie\\b|,\\s*pudding\\b|\\bpudding,",
+            "reason": "Crassius Curio's endearment 'pudding' or 'pudding pie' for the player, which is 'pastelito', not the dish."
+          }
+        ]
+      },
+      "rationale": "The dictionary form 'pudin' (RAE also has 'pudín'; the voice review of 2026-09-11 chose the plain one), in both the Idle bark and the book's menu.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "budín",
+          "reason": "a regional synonym; one word for one dish."
+        },
+        {
+          "form": "pudín",
+          "reason": "also correct, but the project writes the plain form."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

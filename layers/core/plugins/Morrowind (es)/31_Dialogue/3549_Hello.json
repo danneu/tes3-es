@@ -90175,7 +90175,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\m\\Hlo_IM028.mp3",
-    "text": "Márchate.",
+    "text": "Vete.",
     "filters": [],
     "script_text": ""
   },
@@ -121282,7 +121282,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF001.mp3",
-    "text": "Márchate.",
+    "text": "Vete.",
     "filters": [],
     "script_text": ""
   },
@@ -122467,7 +122467,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\ord\\Hlo_ORM011.mp3",
-    "text": "Muévete.",
+    "text": "Circula.",
     "filters": [
       {
         "index": 0,
@@ -138852,7 +138852,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM001.mp3",
-    "text": "Márchate.",
+    "text": "Vete.",
     "filters": [],
     "script_text": ""
   },
@@ -164482,6 +164482,53 @@
     "flags": "",
     "id": "244042190678717428",
     "prev_id": "510231827306222912",
+    "next_id": "244042190678717428F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hlo_WF110.mp3",
+    "text": "¿Sí, viajero?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "244042190678717428F",
+    "prev_id": "244042190678717428",
     "next_id": "2974311890100747070",
     "data": {
       "dialogue_type": "Voice",
@@ -164497,7 +164544,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\f\\Hlo_WF110.mp3",
-    "text": "¿Sí, caminante?",
+    "text": "¿Sí, viajera?",
     "filters": [
       {
         "index": 0,
@@ -164509,6 +164556,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=60"
@@ -164517,7 +164575,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2974311890100747070",
-    "prev_id": "244042190678717428",
+    "prev_id": "244042190678717428F",
     "next_id": "2165614813537622015",
     "data": {
       "dialogue_type": "Voice",
@@ -175782,7 +175840,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF057.mp3",
-    "text": "Presa fresca.",
+    "text": "Caza fresca.",
     "filters": [
       {
         "index": 0,
