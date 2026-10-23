@@ -143,6 +143,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # core only in the logged fields (tools/checks/corrections.py,
         # DEC-0431). Reads the English dumps `align` writes.
         'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
+        # Every corrections row from a Patch for Purists lead has a `log`
+        # row in the layer's pfp-leads table, and back (tools/checks/
+        # pfp_leads.py). Reads the two tables only.
+        'pfp-leads': ['python3', '-m', 'tools.checks.pfp_leads', '--layer', layer],
         # Every record note is pinned to the English and Spanish of the
         # lines that show it, sits on its chain's original line, and stays
         # short and off the keep rows' reasons (tools/checks/notes.py,
@@ -178,7 +182,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
-    'phrase-forms', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
+    'phrase-forms', 'pfp-leads', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -656,6 +660,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == 'corrections':
         count = one_count(r'^corrections: (\d+) problems, \d+ rows, \d+ lines$',
                           stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'pfp-leads':
+        count = one_count(r'^pfp-leads: (\d+) problems, \d+ leads$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)

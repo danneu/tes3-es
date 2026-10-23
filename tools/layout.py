@@ -108,6 +108,9 @@ PARTS: dict[str, Part] = {
     # the game's own data shows is wrong (DEC-0431). A layer that has
     # it gets the generated corrections plugin (tools/build/corrections.py).
     'corrections': Part('tables/corrections.tsv'),
+    # Our verdict on each Patch for Purists lead, so a new PfP version shows
+    # what changed (tools/pfp/leads.py, tools/checks/pfp_leads.py).
+    'pfp-leads': Part('tables/pfp-leads.tsv'),
 }
 
 # The stem of the generated plugin a layer's corrections log builds; it

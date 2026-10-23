@@ -118,9 +118,13 @@ earlier owner call go to the owner.
   still out of order (Redguard male d10, High Elf male d90, Dark Elf male
   d90, the Dark Elf caravaners); the Wood Elf female 5716288182357430080
   on the speaker's Reputation. Left: test the logged lines in game.
-- **Patch for Purists layer** (owner; parked until the player-sex work is
-  checked): the first mod layer, to test layers; research and
-  decisions in `docs/plans/20261022-pfp-layer-research.md`.
+  The current focus. PfP's dialogue logic changes are being mined as
+  leads (`docs/briefs/20261023-pfp-mining-brief.md`, output in
+  `tmp/pfp-mine/`); next, its NPC, weapon, creature and spell fixes,
+  which need the generator to take those types.
+- **Patch for Purists layer** (owner; deferred 2026-10-23 until after the
+  first public release): the first mod layer, to test layers; research
+  and decisions in `docs/plans/20261022-pfp-layer-research.md`.
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

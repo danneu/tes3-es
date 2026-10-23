@@ -1,0 +1,25 @@
+# Patch for Purists leads (tools/pfp/leads.py), checked by
+# tools/checks/pfp_leads.py. A lead is a vanilla record whose logic PfP
+# changes; each row is our verdict on one lead at one PfP version. PfP is
+# never evidence: a log row's evidence is the game's own data (DEC-0433).
+# `python3 -m tools.pfp.leads diff` compares a newer PfP with this table
+# and names the leads that are new, changed or dropped.
+#
+# Columns, tab-separated:
+#   version      the PfP version the lead was judged at, such as 5.0.7
+#   type         the record type; DialogueInfo only yet
+#   topic        the English topic of an INFO; else empty
+#   id           the vanilla record id
+#   core_id      the core INFO the lead maps to when core regenerated the
+#                id; else empty (the same id)
+#   fingerprint  PfP's logic change to the record when judged
+#                (tools/pfp/leads.py#fingerprint); a new one means PfP
+#                changed its fix
+#   verdict      log: corrections.tsv holds the fix, rows with lead pfp;
+#                owner: a slip waiting for the owner; out: not a slip we
+#                correct; own: the log fixed it before we mined PfP
+#   reason       out: design, tuning, text, pfp-only, no-evidence,
+#                not-a-bug or other; owner: unreachable or pattern; else
+#                empty
+#   note         one line; required for reason other
+# version	type	topic	id	core_id	fingerprint	verdict	reason	note

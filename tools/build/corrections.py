@@ -64,7 +64,11 @@ from tools.tree.split import strip_private
 Record = dict[str, Any]
 Step = str | int
 
-COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong', 'evidence')
+COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong', 'evidence',
+                           'lead')
+# Where a row came from: '' for a slip the project found itself, `pfp` for
+# a lead of Patch for Purists (tools/pfp/leads.py).
+LEADS: frozenset[str] = frozenset({'', 'pfp'})
 # The record types the generator can copy; another type needs its own
 # placement rules first.
 TYPES: frozenset[str] = frozenset({'DialogueInfo'})
@@ -97,6 +101,7 @@ class Row:
     now: Any
     wrong: str
     evidence: str
+    lead: str = ''
 
     def where(self) -> str:
         return f'line {self.line} {self.type} {self.id} {self.field}'
@@ -367,13 +372,16 @@ def read(path: Path) -> list[Row]:
             except ValueError as error:
                 raise CorrectionsError(f'{path} line {number}: {name} {values[name]!r} '
                                        f'is not JSON ({error})') from error
+        if values['lead'] not in LEADS:
+            raise CorrectionsError(f'{path} line {number}: lead {values["lead"]!r} is not '
+                                   'empty or pfp')
         try:
             steps = parse_field(values['field'])
         except CorrectionsError as error:
             raise CorrectionsError(f'{path} line {number}: {error}') from error
         rows.append(Row(number, values['type'], values['id'], values['topic'], values['field'],
                         steps, parsed['was'], parsed['now'], values['wrong'],
-                        values['evidence']))
+                        values['evidence'], values['lead']))
     return rows
 
 

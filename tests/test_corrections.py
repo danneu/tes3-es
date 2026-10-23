@@ -15,7 +15,7 @@ from tools.build import corrections as gen
 from tools.checks import corrections as gate
 
 Record = dict[str, Any]
-HEAD = '# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\n'
+HEAD = '# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\tlead\n'
 
 
 def race(value: int, comparison: str = 'Equal') -> Record:
@@ -82,7 +82,7 @@ class Fixture(unittest.TestCase):
             write(self.tree.english(name), json.dumps(records))
 
     def log(self, *rows: str) -> None:
-        write(self.tree.place('core', 'corrections'), HEAD + ''.join(r + '\n' for r in rows))
+        write(self.tree.place('core', 'corrections'), HEAD + ''.join(r + '\t\n' for r in rows))
 
     def problems(self) -> list[str]:
         return [p.kind for p in gate.run('core')[0]]
@@ -133,6 +133,18 @@ class GenerateTest(Fixture):
         self.assertEqual(self.problems(), ['read'])
         self.log('DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\tw')
         self.assertEqual(self.problems(), ['read'])
+
+    def test_the_lead_column_is_empty_or_pfp(self) -> None:
+        place = self.tree.place('core', 'corrections')
+        for lead in ('', 'pfp'):
+            write(place, HEAD + ROW + f'\t{lead}\n')
+            self.assertEqual([r.lead for r in gen.read(place)], [lead])
+        write(place, HEAD + ROW + '\tPfP\n')
+        with self.assertRaisesRegex(gen.CorrectionsError, 'lead'):
+            gen.read(place)
+        write(place, HEAD + ROW + '\n')  # eight columns
+        with self.assertRaisesRegex(gen.CorrectionsError, '8 columns'):
+            gen.read(place)
 
 
 class GateTest(Fixture):

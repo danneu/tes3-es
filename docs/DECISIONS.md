@@ -1533,3 +1533,11 @@ Why: the upstream maintainers cannot be reached for permission, so their art doe
 
 Rejected: all rights reserved (nobody could continue the translation); CC BY-SA (commercial reuse Bethesda forbids anyway).
 
+
+## DEC-0470. Patch for Purists is a source of leads, not of corrections (2026-10-23, amends DEC-0433)
+
+Rule: (1) The PfP layer waits until after the first public release; the release notice says the English PfP does not work with core. (2) A PfP change is a lead: a row from one meets DEC-0433 on the game's own data and never cites PfP. (3) A lead relying on a record only PfP adds or changes is out. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
+
+Why: PfP finds slips our log misses; its licence forbids reuse, and its bar is wider than ours.
+
+Rejected: copying PfP's fixes wholesale; the PfP layer before release (a second build to check).

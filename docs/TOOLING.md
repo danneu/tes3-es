@@ -565,3 +565,11 @@ Rule: `rename_topic.py` re-hashes, under the new id, the male half of each playe
 Why: `male_hash` holds the topic, so renaming "sigue tu camino" left its pair failing the gate with nothing changed.
 
 Rejected: a topic-free male hash, which would miss a line moved to another topic; syncing every pair of the topic, which would accept a half that moved before the rename.
+
+## TOOL-0471. PfP leads are tracked by version and fingerprint (2026-10-23)
+
+Rule: `corrections.tsv` has a last column `lead`, empty or `pfp`. `layers/core/tables/pfp-leads.tsv` holds each judged PfP lead: version, record, `core_id` when core regenerated the id, a fingerprint of PfP's logic changes (`tools/pfp/leads.py#fingerprint`; text, order and sound fields left out), verdict and reason. `tools/pfp/leads.py diff` sorts a PfP version's leads into new, changed, dropped and unchanged, and with `--chunks` writes review chunks for the first two; `import` writes the verdicts and appends the `log` rows, all or nothing. The `pfp-leads` check ties each `pfp` row to a `log` lead and back, without PfP's files.
+
+Why: DEC-0470(4); a new PfP version should cost a review of what changed, not of every lead.
+
+Rejected: citing the PfP version in each row's evidence (rows never cite PfP); keeping only accepted leads (every out verdict would be reviewed again).
