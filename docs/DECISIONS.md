@@ -1523,3 +1523,13 @@ Why: the owner, 2026-10-22. About 300 Voice groups had drifted ("Continúa"/"Ade
 Rejected:
 - Keeping sibling greetings varied on purpose: the English gives no such variety.
 - Fixing only the female twins: their male lines would keep drifting.
+
+## DEC-0458. A Slave Key is "Llave de esclavos de X" (2026-10-23)
+
+Rule: An "X Slave Key" item is "Llave de esclavos de X", and a bare "Slave key" is "Llave de esclavos". In prose, "their slave key" is "la llave de los esclavos". Keys named otherwise in English ("Savile's Slavepod Key", "Slave Cell Key", cage and jail keys) keep their own wordings.
+
+Why: one key opens the bracers of every slave at a place. The release-audit pilot found 27 "Llave del esclavo de X", which reads as one slave's key, beside 4 "Llave de esclavo de X".
+
+Rejected:
+- "Llave del esclavo de X": the majority, but it names one slave.
+- "Llave de esclavo de X": reads as a key that belongs to a slave.

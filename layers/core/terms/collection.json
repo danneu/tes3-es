@@ -5714,10 +5714,10 @@
         "canonical": "Gateway Inn Slave Key",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Follows Gateway Inn, \"Posada del Portal\", in full."
+        "sense": "Follows Gateway Inn, \"Posada del Portal\", in full, and the Slave Key pattern of DEC-0458."
       },
       "spanish": {
-        "preferred": "Llave de esclavo de la Posada del Portal",
+        "preferred": "Llave de esclavos de la Posada del Portal",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -5728,10 +5728,10 @@
           "Gateway Inn Slave Key"
         ],
         "forward_spanish_forms": [
-          "Llave de esclavo de la Posada del Portal"
+          "Llave de esclavos de la Posada del Portal"
         ]
       },
-      "rationale": "Follows Gateway Inn, \"Posada del Portal\", in full.",
+      "rationale": "Follows Gateway Inn, \"Posada del Portal\", in full, and the Slave Key pattern of DEC-0458.",
       "provenance": "documented",
       "rejected": [
         {
@@ -5744,7 +5744,8 @@
         }
       ],
       "decision_refs": [
-        "DEC-0025"
+        "DEC-0025",
+        "DEC-0458"
       ],
       "reservations": [],
       "replacements": [],
@@ -6359,7 +6360,7 @@
         "canonical": "Growl",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Prose interjection: \"Growl!\" -> \"¡Grrrr!\", \"Growl.\" -> \"Gruñido.\""
+        "sense": "A stage direction (DEC-0360): \"Growl!\" is \"¡Gruñido!\" with the English punctuation; \"¡Grrrr!\" is an old form no line uses."
       },
       "spanish": {
         "preferred": "Gruñido",
@@ -6379,16 +6380,19 @@
           "Grrrr"
         ]
       },
-      "rationale": "Prose interjection: \"Growl!\" -> \"¡Grrrr!\", \"Growl.\" -> \"Gruñido.\"",
+      "rationale": "A stage direction (DEC-0360): \"Growl!\" is \"¡Gruñido!\" with the English punctuation; \"¡Grrrr!\" is an old form no line uses.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        "DEC-0360"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [],
       "legacy_notes": [
-        "Prose interjection: \"Growl!\" -> \"¡Grrrr!\", \"Growl.\" -> \"Gruñido.\""
+        "Prose interjection: \"Growl!\" -> \"¡Grrrr!\", \"Growl.\" -> \"Gruñido.\"",
+        "A stage direction (DEC-0360): \"Growl!\" is \"¡Gruñido!\" with the English punctuation; \"¡Grrrr!\" is an old form no line uses."
       ],
       "limitations": [
         "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
@@ -19120,7 +19124,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Bendiciones del canal puzle",
+        "preferred": "Bendiciones del Canal Puzle",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -19131,15 +19135,19 @@
           "Puzzle Canal Blessings"
         ],
         "forward_spanish_forms": [
-          "Bendiciones del canal puzle"
+          "Bendiciones del Canal Puzle"
         ]
       },
-      "rationale": "Missing preposition (English noun-stacking); the Activator 'Shrine of the Puzzle Canal' is 'Santuario del canal puzle' and the shrine family says 'Bendiciones de X' (Maar Gan, palacio).",
+      "rationale": "Missing preposition (English noun-stacking); the shrine family says 'Bendiciones de X' (Maar Gan, palacio), and the canal keeps its capitals as its cells and topic write it (puzzle-canal.legacy).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Bendiciones canal puzle",
-          "reason": "Missing preposition (English noun-stacking); the Activator 'Shrine of the Puzzle Canal' is 'Santuario del canal puzle' and the shrine family says 'Bendiciones de X' (Maar Gan, palacio)."
+          "reason": "Missing preposition (English noun-stacking)."
+        },
+        {
+          "form": "Bendiciones del canal puzle",
+          "reason": "the canal is a place name with capitals (puzzle-canal.legacy, DEC-0333)"
         }
       ],
       "decision_refs": [
