@@ -134,6 +134,27 @@ class TermsCheckerTest(unittest.TestCase):
             with self.subTest(english=english):
                 self.assertEqual(self.report([self.row(english, "incorrecto")]).findings, [])
 
+    def test_a_case_exception_name_row_must_match_a_name(self) -> None:
+        """Intent: a `name` row of case-exceptions that no Spanish name equals is stale.
+        Why it exists: the "Ministerio de la Verdad" key rows outlived the names they kept.
+        Scenario: one row matches a Book name, one matches only an Npc name (a type
+        sentence case never touches), one matches nothing."""
+        self.collection("core", [term()])
+        table = self.tree().place("core", "case-exceptions")
+        table.parent.mkdir(parents=True, exist_ok=True)
+        table.write_text("# kind\tvalue\taction\treason\n"
+                         "name\tLibro Vivo\tkeep\ta title\n"
+                         "name\tSeñor Npc\tkeep\ta person\n"
+                         "name\tLlave muerta\tkeep\tgone\n"
+                         "regex\t^Nada$\tkeep\tnot a name row\n", encoding="utf-8")
+        report = self.report([
+            self.row("Live Book", "Libro Vivo", kind="Book", field="name"),
+            self.row("Mr Npc", "Señor Npc", kind="Npc", field="name"),
+        ])
+        self.assertEqual([(row.line, row.value) for row in report.stale_case_rows],
+                         [(3, "Señor Npc"), (4, "Llave muerta")])
+        self.assertEqual(report.stale(), 2)
+
     def test_a_name_never_writes_d_for_de(self) -> None:
         # DECISIONS 25: a long name drops a preposition or article,
         # never elides "de" to "d". Prose and a proper name's "d'" are free.

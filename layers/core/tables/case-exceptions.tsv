@@ -58,23 +58,15 @@ regex	_	keep	Any name with an underscore is an id leaked into the name field, no
 #
 gmst	^sKeyName_	keep	Keyboard key caps, not Spanish prose: the family mixes English hardware labels ("Web Fwd", "Num Lock", "Scroll Lock") with Spanish ones and each is the name printed on a key, so every word keeps the case the key carries.
 gmst	^sStartCell(Error)?$	keep	Both settings carry the interior cell name "Caverna del Encarnado" verbatim (sStartCell is the name, sStartCellError quotes it in a message); cell names are ids the engine matches on (GUIDELINES, "What never changes") and are renamed only through tools/edit/rename_cell.py.
-name	Karstaag Resists1	keep	Scripted marker spell, not a player-visible name.
-name	Karstaag Resists2	keep	Scripted marker spell, not a player-visible name.
-name	Karstaag Resists3	keep	Scripted marker spell, not a player-visible name.
-name	Karstaag Resists4	keep	Scripted marker spell, not a player-visible name.
-name	Lucan Scriptholder	keep	Internal Activator marker, not a player-visible name.
-name	Nels Llendo Scriptholder	keep	Internal Activator marker, not a player-visible name.
-name	Caída del Príncipe de las Nieves	keep	The Snow Prince is a character; prose writes "Príncipe de las Nieves" 13 times out of 13.
-name	Entrada del Censo e Impuestos	keep	The institution "Oficina del Censo e Impuestos" abbreviated; the full phrase does not fit in 31 characters.
-name	Llave celda Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DEC-0025).
-name	Llave sector Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DEC-0025).
+name	Caída del Príncipe de las Nieves	keep	The Snow Prince is a character; prose always writes "Príncipe de las Nieves" with capitals.
+name	Entrada del Censo e Impuestos	keep	Like its English ("Census and Excise Gate"), it names the institution "Oficina del Censo e Impuestos" without "Oficina"; the institution keeps its capitals.
 name	Vari: Encantador	keep	A sign for the cell "Ald-ruhn, Llether Vari: Encantador" that, like its English, shortens the owner's name, so sentence_case.py#sign_names cannot match it; it keeps the cell's capitals (DEC-0333).
 name	Sala del Vidriero	keep	The banner of the cell "Vivec, San Delyn, Sala del Vidriero"; it names its cell with the cell's capitals (DEC-0333), and the cell's three-part shape keeps sentence_case.py#sign_names from matching it.
 name	Santuario Sagrado	keep	The Sanctus Shrine and its blessing spell name the place "Santuario Sagrado", the cell and the topic, with its capitals.
 name	Canal Puzle	keep	The Vivec canal "Canal Puzle", as its cells and topic write it (term puzzle-canal.legacy).
 name	Aparición del Portal	keep	"Portal" names the Sadrith Mora inn, "Posada del Portal" (term gateway.legacy); the creature keeps the capital its topic "aparición del Portal" and prose have (term gateway-haunt.legacy).
 name	Escritura del Feudo Rethan	keep	"Feudo Rethan" is the place's cell label and keeps its capitals inside the title (term rethan-manor-land-deed.book).
-name	La Abadía de San Delyn el Sabio	keep"el Sabio" is an epithet of the saint, capitalized as in "Alfonso X el Sabio".
+name	La Abadía de San Delyn el Sabio	keep	"el Sabio" is an epithet of the saint, capitalized as in "Alfonso X el Sabio".
 #
 # ---------------------------------------------------------- named artifacts
 #

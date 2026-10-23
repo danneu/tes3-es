@@ -60,6 +60,7 @@ from typing import Any
 import unicodedata
 
 from tools.checks.name_width import NameWidths
+from tools.edit import sentence_case
 from tools.layout import Tree
 from tools.tree import markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique
@@ -308,9 +309,11 @@ class CheckReport:
     # Forms no English text matches (`absent_forms`); filled only when
     # `analyze` is given the master texts.
     absent: list[dict[str, str]] = field(default_factory=list)
+    # Case-exceptions `name` rows no Spanish name equals (`stale_case_rows`).
+    stale_case_rows: list[sentence_case.NameRow] = field(default_factory=list)
 
     def stale(self) -> int:
-        return len(self.stale_exceptions) + len(self.stale_rules)
+        return len(self.stale_exceptions) + len(self.stale_rules) + len(self.stale_case_rows)
 
     def count(self, status: str, direction: str | None = None) -> int:
         return sum(item.status == status and (direction is None or item.direction == direction)
@@ -726,9 +729,26 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
     report.used_exceptions = len(used)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
     report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]
+    report.stale_case_rows = stale_case_rows(store.layout, rows)
     if masters is not None:
         report.absent = absent_forms(compiled, seen, masters)
     return report
+
+
+def stale_case_rows(layout: Tree, rows: Iterable[AlignedRow]) -> list[sentence_case.NameRow]:
+    """Each layer's case-exceptions `name` rows that no Spanish name of the layer equals.
+
+    Only names sentence case reads count (`sentence_case.SKIP_TYPES` leaves
+    Npc and id-like names alone), so a row kept for a name that changed or
+    left fails as stale rather than waiting for the next record to match it.
+    """
+    names: dict[str, set[str]] = collections.defaultdict(set)
+    for row in rows:
+        if is_name(row["field"]) and row["type"] not in sentence_case.SKIP_TYPES:
+            names[row["layer"]].add(unescape(row["es"]))
+    return [entry for layer in sorted(names) if layout.has(layer, "case-exceptions")
+            for entry in sentence_case.name_rows(str(layout.path(layer, "case-exceptions")))
+            if entry.value not in names[layer]]
 
 
 def check(aligned: str, explain: bool = False,
@@ -762,6 +782,9 @@ def check(aligned: str, explain: bool = False,
         print(stale_rule_line(store, rule), file=sys.stderr)
     for item in report.absent:
         print(absent_line(store, item), file=sys.stderr)
+    for entry in report.stale_case_rows:
+        print(f"lint: stale {entry.path}:{entry.line} name {entry.value}: "
+              "no Spanish name equals it", file=sys.stderr)
     print(f"check: {report.count('divergence', 'forward')} divergences, "
           f"{report.count('divergence', 'reverse')} reserved-word misuses, "
           f"{report.used_exceptions} allowed by term exceptions, "

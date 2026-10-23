@@ -51,6 +51,7 @@ trailing newline), so an untouched record produces no diff and editor-only
 
 import collections
 import copy
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
@@ -118,6 +119,35 @@ def read_exceptions(path):
         elif kind == "regex":
             regexes.append(re.compile(value))
     return types, names, regexes
+
+
+@dataclass(frozen=True)
+class NameRow:
+    """A `name keep` row of a case-exceptions table, where it sits."""
+    path: str
+    line: int
+    value: str
+
+
+def name_rows(path: str) -> list[NameRow]:
+    """The table's `name keep` rows, for the check that each still names a record.
+
+    A `name` row is kind, value, action, reason; one with another shape (a
+    tab lost before the reason) is an error, since `read_exceptions` would
+    skip it silently.
+    """
+    found: list[NameRow] = []
+    with open(path, encoding="utf-8") as f:
+        for number, line in enumerate(f, 1):
+            row = line.rstrip("\n").split("\t")
+            if line.startswith("#") or row[0] != "name":
+                continue
+            if len(row) != 4 or row[2] not in ("keep", "convert"):
+                raise ValueError(f"{path}:{number}: a name row is kind, value, "
+                                 "action (keep or convert), reason")
+            if row[2] == "keep":
+                found.append(NameRow(path, number, row[1]))
+    return found
 
 
 def json_files(dirs):

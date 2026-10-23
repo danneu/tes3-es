@@ -58,5 +58,28 @@ class RunTest(unittest.TestCase):
         self.assertIn("plate\tname\tOcho Platos\tOcho platos", report)
 
 
+class NameRowsTest(unittest.TestCase):
+    def table(self, text: str) -> str:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name, "case-exceptions.tsv")
+        path.write_text(text, encoding="utf-8")
+        return str(path)
+
+    def test_keep_rows_with_their_lines(self) -> None:
+        path = self.table("# comment\nname\tTizona Dorada\tkeep\tGoldbrand\n"
+                          "name\tOtra\tconvert\tadvice\ntype\tFaction\tkeep\tnames\n")
+        self.assertEqual([(row.line, row.value) for row in sentence_case.name_rows(path)],
+                         [(2, "Tizona Dorada")])
+
+    def test_a_row_missing_its_action_tab_is_an_error(self) -> None:
+        """Intent: a `name` row whose action is not its own column fails loudly.
+        Why it exists: "La Abadía de San Delyn el Sabio" read `keep"el Sabio"...` as
+        its action, so sentence case silently ignored the row."""
+        path = self.table('name\tLa Abadía\tkeep"el Sabio" is an epithet\n')
+        with self.assertRaisesRegex(ValueError, "case-exceptions.tsv:1"):
+            sentence_case.name_rows(path)
+
+
 if __name__ == "__main__":
     unittest.main()

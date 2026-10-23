@@ -66,8 +66,9 @@ Rejected:
 ## TOOL-0181. Exception files: one reader, and a stale row fails (2026-09-11)
 
 Rule: Every TSV exception file is read through `tools/tree/keeps.py`;
-the term exceptions and `links.tsv` keep the same policy with their own
-readers. A row names a reviewed finding and its reason, and a row that
+the term exceptions, `links.tsv` and the `case-exceptions` name rows
+(`tools/terms/glossary.py#stale_case_rows`) keep the same policy with their
+own readers. A row names a reviewed finding and its reason, and a row that
 excuses nothing is stale and fails its check. A row is for a finding that
 is not a fault, never for unfinished work (an untranslated line, an
 unfixed duplicate). `variety-keep.txt` and `spell-nofix.txt` also list

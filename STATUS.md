@@ -132,9 +132,6 @@ earlier owner call go to the owner.
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
-- **Name-cap narration** (DEC-0025). Rewrite term reasons that narrate
-  the 31/38-character caps; drop the dead "Ministerio de la Verdad"
-  `name` rows (case-exceptions.tsv) and check that rows match a name.
 - **Own art** (DEC-0371; long-term, no version): replace the upstream
   `Bookart/` maps and `Textures/` buttons in `layers/core/assets/`.
 
