@@ -808,7 +808,7 @@ Rejected: a separate review list or queue file, which could drift from the clips
 
 ## TOOL-0472. Voice-ui proposes grunts; the owner marks them (2026-10-23)
 
-Rule: an unvoiced, unmarked line whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`) is a grunt candidate. Voice-ui counts and filters a bank's candidates and offers "Grunt: no speech", which marks one with the reason `tools/voice/ui/store.py#GRUNT_SKIP_REASON`. Nothing marks a candidate but the owner; an unmarked one is voiced like any line. plan/261023-0940/D4
+Rule: an unvoiced, unmarked line whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`) is a grunt candidate. Voice-ui counts and filters a bank's candidates, and its one "No speech" button marks one with the reason `tools/voice/ui/store.py#GRUNT_SKIP_REASON`. Nothing marks a candidate but the owner; an unmarked one is voiced like any line. plan/261023-0940/D4
 
 Why: a grunt keeps its English audio better than a synthetic one, and a bank's grunts should be marked before a batch fills it. But equal text is not proof: "¡No!" and "¿Muthsera?" read as their English and are words (plan/261023-0940/E5).
 

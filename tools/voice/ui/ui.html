@@ -1794,16 +1794,11 @@ function buildRow(f, index) {
       l3.appendChild(un);
     } else {
       var sk = el("button", f.spanish ? null : "primary", "No speech");
-      sk.addEventListener("click", function () { markSkip(f, sk); });
-      l3.appendChild(sk);
       if (f.grunt_candidate) {
-        var gb = el("button", null, "Grunt: no speech");
-        gb.title = "Its Spanish reads as its English; if the English is a grunt, keep it";
-        gb.addEventListener("click", function () {
-          markSkip(f, gb, (state.status && state.status.grunt_reason) || null);
-        });
-        l3.appendChild(gb);
+        sk.title = "Its Spanish reads as its English; if the English is a grunt, keep it";
       }
+      sk.addEventListener("click", function () { markSkip(f, sk, skipReason(f)); });
+      l3.appendChild(sk);
     }
   }
   if (l3.firstChild) { act.appendChild(l3); }
@@ -2015,6 +2010,11 @@ async function removeSpanish(f) {
   }
 }
 
+/* A grunt candidate marked no-speech records the grunt reason (plan/261023-0940/D4). */
+function skipReason(f) {
+  return f.grunt_candidate ? ((state.status && state.status.grunt_reason) || null) : null;
+}
+
 async function markSkip(f, btn, reason) {
   if (btn) { btn.disabled = true; }
   try {
@@ -2148,7 +2148,7 @@ document.addEventListener("keydown", function (ev) {
   if (k === "n") {
     ev.preventDefault();
     if (f.has_spanish) { toast("remove the Spanish audio before marking it no speech"); return; }
-    if (f.skipped) { unmarkSkip(f); } else { markSkip(f, null); }
+    if (f.skipped) { unmarkSkip(f); } else { markSkip(f, null, skipReason(f)); }
     return;
   }
   if (k >= "1" && k <= "9") {
