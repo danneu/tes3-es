@@ -14,6 +14,7 @@ import time
 from typing import Any
 import uuid
 
+from tools.tree.atomic import atomic_binary
 from tools.voice import tones
 from tools.voice.ui import eleven
 
@@ -387,13 +388,16 @@ class Store:
                 write_json(self.provenance_path, data)
 
     def promote(self, path: str, candidate_id: str, spanish_root: Path) -> Path:
-        """Copy a normalized candidate over the Spanish voice file and return it."""
+        """Copy a normalized candidate over the Spanish voice file and return it.
+        The copy is published whole: a kill mid-write leaves the old clip, or
+        none, never part of one (plan/261023-0940/D14)."""
         _raw, normalized, _meta = self.candidate_files(path, candidate_id)
         if not normalized.is_file():
             raise FileNotFoundError(normalized)
         destination = spanish_root / path
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(normalized, destination)
+        with normalized.open("rb") as source, atomic_binary(destination) as target:
+            shutil.copyfileobj(source, target)
         return destination
 
     # --- voice samples ----------------------------------------------------

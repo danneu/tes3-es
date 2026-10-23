@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.tree import align
+from tools.tree.atomic import atomic_text
 from tools.voice.ui import audio, catalog, store
 from tools.voice.voice_stale import clip_key
 
@@ -90,8 +91,9 @@ def voiced_lines(dirs: Iterable[Path]) -> list[Line]:
 
 
 def write_records(path: Path, records: list[Record]) -> None:
-    """A plugin file in the tree's own format (tools/checks/player_sex.py#write_json)."""
-    with path.open("w", encoding="utf-8") as stream:
+    """A plugin file in the tree's own format (tools/checks/player_sex.py#write_json),
+    published whole: a kill mid-write leaves the old file (plan/261023-0940/D14)."""
+    with atomic_text(path) as stream:
         json.dump(records, stream, indent=2, ensure_ascii=False)
         stream.write("\n")
 

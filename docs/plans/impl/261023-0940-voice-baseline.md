@@ -233,7 +233,7 @@ DIGEST line (AGENTS.md "How work is organized").
   approved, its shape gate and three-way progress (D5, D13, I1)
 - [x] C9. feat(voice): propose grunt candidates per bank for the owner
   to mark no-speech (D4)
-- [ ] C10. fix(voice): publish clips and rewrite plugins for twin moves
+- [x] C10. fix(voice): publish clips and rewrite plugins for twin moves
   atomically (D14)
 - [ ] C11. feat(voice): `just voice-clone` auto-samples, clones and
   auditions a bank (D7)

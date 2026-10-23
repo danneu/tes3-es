@@ -813,3 +813,11 @@ Rule: an unvoiced, unmarked line whose Spanish reads as its English (`tools/voic
 Why: a grunt keeps its English audio better than a synthetic one, and a bank's grunts should be marked before a batch fills it. But equal text is not proof: "¡No!" and "¿Muthsera?" read as their English and are words (plan/261023-0940/E5).
 
 Rejected: marking every equal line no-speech, which would leave those words in English.
+
+## TOOL-0473. A clip and a twin move's plugin files are published whole (2026-10-23)
+
+Rule: a promoted clip and each plugin file a twin move rewrites are written to a temporary sibling and renamed into place (`tools/tree/atomic.py`, `tools/voice/ui/store.py#Store.promote`, `tools/voice/clips.py#write_records`). plan/261023-0940/D14
+
+Why: a batch will publish thousands of clips and move their twins; a kill mid-write used to leave a truncated mp3 or a plugin file cut off mid-JSON, and nothing would notice the first, while the second breaks the build.
+
+Rejected: a check that finds partial files after the fact.

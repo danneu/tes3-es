@@ -1,4 +1,4 @@
-"""Publish complete UTF-8 files by replacing temporary siblings."""
+"""Publish complete files by replacing temporary siblings."""
 
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -6,17 +6,17 @@ import os
 from pathlib import Path
 import stat
 import tempfile
-from typing import TextIO
+from typing import IO, Any, BinaryIO, TextIO, cast
 
 
 @contextmanager
-def atomic_text(path: str | os.PathLike[str]) -> Iterator[TextIO]:
+def _atomic(path: str | os.PathLike[str], mode: str, **options: Any) -> Iterator[IO[Any]]:
     """Keep the old destination on write/flush failure; clean temporary files."""
     destination = Path(path)
     fd, temporary = tempfile.mkstemp(prefix='.' + destination.name + '.',
                                      dir=destination.parent)
     try:
-        with os.fdopen(fd, 'w', encoding='utf-8', newline='') as stream:
+        with os.fdopen(fd, mode, **options) as stream:
             yield stream
             stream.flush()
             os.fsync(stream.fileno())
@@ -26,3 +26,17 @@ def atomic_text(path: str | os.PathLike[str]) -> Iterator[TextIO]:
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
+
+
+@contextmanager
+def atomic_text(path: str | os.PathLike[str]) -> Iterator[TextIO]:
+    """A UTF-8 text file published whole or not at all."""
+    with _atomic(path, 'w', encoding='utf-8', newline='') as stream:
+        yield cast(TextIO, stream)
+
+
+@contextmanager
+def atomic_binary(path: str | os.PathLike[str]) -> Iterator[BinaryIO]:
+    """A binary file published whole or not at all."""
+    with _atomic(path, 'wb') as stream:
+        yield cast(BinaryIO, stream)
