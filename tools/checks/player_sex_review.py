@@ -7,8 +7,9 @@ whether it genders the player and so needs a female twin:
 
     plugin   the plugin directory
     id       the INFO id
-    topic    the topic it sits in; it decides only for an INFO id the plugin
-             uses in two topics (as the pair table's `dialogue` column)
+    topic    the topic it sits in, always the line's own (`Reviewed.find`):
+             a row left under a renamed topic is stale, so
+             `tools/edit/rename_topic.py` moves it
     type     Topic, Greeting, Persuasion or Voice
     hash     `review_hash` of what the reader judged: the Spanish text and
              its result script's Choice labels
@@ -179,11 +180,12 @@ class Reviewed:
         self.used: set[int] = set()
 
     def find(self, plugin: str, iid: str, topic: str, reused: bool) -> Row | None:
-        """The row of a line, marked used; `reused` when the plugin has the
-        id in two topics, so the topic decides."""
-        found = self.by_id.get((plugin.lower(), iid.lower()), [])
-        if reused or len(found) > 1:
-            found = [r for r in found if r.topic.lower() == topic.lower()]
+        """The row of a line, marked used. Its topic must be the line's,
+        even for an id the plugin uses once (`reused` is kept for the
+        callers): a row left under a renamed topic names no line, so it is
+        stale and the line is unreviewed until `rename_topic.py` moves it."""
+        found = [r for r in self.by_id.get((plugin.lower(), iid.lower()), [])
+                 if r.topic.lower() == topic.lower()]
         if not found:
             return None
         self.used.add(id(found[0]))
@@ -228,6 +230,33 @@ def read(path: str) -> Reviewed:
     if not header:
         raise ValueError(f"{path}: no `# " + "<TAB>".join(COLUMNS) + "` header line")
     return Reviewed(path, rows)
+
+
+def renamed_topic(path: str, plugins: set[str], old: str, new: str, column: int,
+                  dry_run: bool = False) -> int:
+    """Rename the topic `old` to `new` in one column of a table whose
+    first column is the plugin directory, on the rows of `plugins`; how
+    many rows changed. `tools/edit/rename_topic.py` runs it on this table
+    (`topic`) and on the pair table (`dialogue`,
+    tools/checks/player_sex.py), so a renamed topic's verdicts and pairs
+    move with it. Every other line stays as written."""
+    if not path or not os.path.exists(path):
+        return 0
+    wanted = {plugin.lower() for plugin in plugins}
+    lines = Path(path).read_text(encoding='utf-8').split('\n')
+    changed = 0
+    for n, body in enumerate(lines):
+        if not body.strip() or body.lstrip().startswith('#'):
+            continue
+        parts = body.split('\t')
+        if (len(parts) > column and parts[0].strip().lower() in wanted
+                and parts[column].strip().lower() == old.lower()):
+            parts[column] = new
+            lines[n] = '\t'.join(parts)
+            changed += 1
+    if changed and not dry_run:
+        Path(path).write_text('\n'.join(lines), encoding='utf-8')
+    return changed
 
 
 def write(path: str, rows: list[Row]) -> None:

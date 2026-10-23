@@ -144,6 +144,17 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(self.found.classes[scan.CANDIDATE], len(self.found.candidates))
         self.assertEqual(self.found.classes[scan.UNREVIEWED], len(self.found.unreviewed))
 
+    def test_a_row_under_a_topic_that_no_longer_holds_its_line_is_stale(self) -> None:
+        """Regression (1f627ff9): a topic rename left a verdict under the
+        old id; an id used once still needs its own topic."""
+        reviewed = review.Reviewed('', [
+            row('211949291302148744', 'maestro se ha ido', review.NONE, 'x')])
+        self.assertIsNone(reviewed.find(PLUGIN, '211949291302148744', 'amo se ha ido', False))
+        self.assertEqual([r.topic for r in reviewed.stale()], ['maestro se ha ido'])
+        self.assertIsNotNone(reviewed.find(PLUGIN, '211949291302148744', 'Maestro se ha ido',
+                                           False))
+        self.assertEqual(reviewed.stale(), [])
+
     def test_a_split_twin_row_is_no_candidate_and_not_stale(self) -> None:
         self.assertEqual([r.id for r in self.found.stale_reviewed], ['99'])
 

@@ -60,6 +60,13 @@ makes as stale. A rename that would give two rows one key stops before any
 file is touched, and the file is written only when a Dialogue record was
 renamed. It is written in its sorted order (`linkmap.write_map`).
 
+The player-sex tables follow it too, on the rows of the plugins whose
+Dialogue record was renamed: the `topic` column of
+`player-sex-reviewed.tsv` and the `dialogue` column of
+`player-sex-pairs.tsv` (`player_sex_review.renamed_topic`). A verdict row
+left under the old id names no line, so the scan would fail it as stale
+and its line as unreviewed.
+
 A new id that itself equals a live English Topic id (of any master) is
 refused, unless --force: this is the same trap in reverse, and letting it
 through would just relocate the bug to the next rename of that topic.
@@ -92,6 +99,7 @@ from tools.layout import tree
 from tools.tree import split
 from tools.links import topics
 
+from tools.checks import player_sex_review
 from tools.links import linkmap  # noqa: E402
 from tools.links import phrase_forms
 
@@ -394,6 +402,11 @@ LINKMAP: str | None = None
 # a test points it elsewhere.
 PHRASE_FORMS: str | None = None
 
+# The player-sex verdict and pair tables this script keeps in step
+# (default: the layer's); a test points them elsewhere.
+REVIEWED: str | None = None
+PAIRS: str | None = None
+
 # The manifest kinds whose `topic` column is a Spanish topic id.
 SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
 
@@ -484,12 +497,14 @@ def main(argv: list[str]) -> None:
     check_masters(dirs, registry_path)
     manifest, manifest_rows = renamed_manifest(old, new, manifest_path)
     masters: set[str] = set()
+    renamed_plugins: set[str] = set()
     master_dialogue_dirs: dict[str, list[str]] = {}
     for d in dirs:
         counts, dialogue_dirs = rename_in_dir(old, new, d, dry_run)
         if counts["dialogue"]:
             master = master_of_dir(d)
             masters.add(master)
+            renamed_plugins.add(os.path.basename(os.path.normpath(d)))
             master_dialogue_dirs.setdefault(master, []).extend(dialogue_dirs)
         for k, v in counts.items():
             total[k] += v
@@ -510,6 +525,16 @@ def main(argv: list[str]) -> None:
             PHRASE_FORMS or str(layout.place(layer, "phrase-forms")), old, new, dry_run)
         print(f"  phrase-forms.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{forms_rows}")
+        # The verdict rows and the pairs of the renamed topic's lines move
+        # with it, or each verdict is stale and its line unreviewed.
+        for name, path, column in (
+                ("player-sex-reviewed.tsv",
+                 REVIEWED or str(layout.place(layer, "player-sex-reviewed")), 2),
+                ("player-sex-pairs.tsv",
+                 PAIRS or str(layout.place(layer, "player-sex-pairs")), 2)):
+            moved = player_sex_review.renamed_topic(path, renamed_plugins, old, new, column,
+                                                    dry_run)
+            print(f"  {name} rows {'to update' if dry_run else 'updated'}: {moved}")
 
     for master in sorted(masters):
         if case_only:

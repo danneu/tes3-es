@@ -23,8 +23,8 @@ same in both, and so is the result script but for its shown literals
 
 The layer's `player-sex-pairs` table (tools/layout.py) lists every pair:
 plugin (the plugin directory), male_id, dialogue (the topic, only for an
-INFO id Bethesda reused in two topics; empty otherwise, so a topic rename
-leaves the row alone), male and female (the hashes each half was accepted
+INFO id Bethesda reused in two topics; empty otherwise; `rename_topic.py`
+renames it), male and female (the hashes each half was accepted
 with, `male_hash`, `female_hash`), state, note. Its own reader: the dialogue
 column may be empty. The state is `draft` from `split` until `sync` accepts
 the pair, then `accepted`: a run commits its draft twins before the writers

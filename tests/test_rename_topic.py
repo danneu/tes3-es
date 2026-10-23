@@ -137,6 +137,40 @@ class PhraseFormsTests(RenameTopicTest):
                          '# phrase\ttopic\tnote\nmi plana\tmi plan\tn\notra\totro\tn\n')
 
 
+class PlayerSexTablesTests(RenameTopicTest):
+    def test_the_verdicts_and_pairs_follow_their_topic(self) -> None:
+        """Regression (1f627ff9): renaming "maestro se ha ido" left the
+        verdict of 211949291302148744 under the old id, moved by hand."""
+        head = ('# plugin\tid\ttopic\ttype\thash\tverdict\tsource\twords\tshape\tnote\n')
+        reviewed = self.tree.layout.place('core', 'player-sex-reviewed')
+        reviewed.parent.mkdir(parents=True, exist_ok=True)
+        reviewed.write_text(
+            head
+            + 'Morrowind (es)\t211949291302148744\tmaestro se ha ido\tTopic\t0d9427213fcc'
+              '\tnone\tsweep-1\t\t\t\n'
+            + 'Morrowind (es)\t1\totro\tTopic\t0d9427213fcc\tnone\tsweep-1\t\t\t\n'
+            + 'Bloodmoon (es)\t2\tmaestro se ha ido\tTopic\t0d9427213fcc\tnone\tsweep-1\t\t\t\n',
+            encoding='utf-8')
+        pairs = self.tree.layout.place('core', 'player-sex-pairs')
+        pairs.write_text('# plugin\tmale_id\tdialogue\tmale\tfemale\tstate\tnote\n'
+                         'Morrowind (es)\t3\tmaestro se ha ido\ta\tb\taccepted\tn\n'
+                         'Morrowind (es)\t4\t\ta\tb\taccepted\tn\n', encoding='utf-8')
+        self.tree.en_master('Morrowind', [dial('master is gone', deleted=True)])
+        self.tree.es_file('0699_maestro_se_ha_ido.json', [dial('maestro se ha ido')])
+        code, out = self.run_main('maestro se ha ido', 'amo se ha ido',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertIn('player-sex-reviewed.tsv rows updated: 1', out)
+        self.assertIn('player-sex-pairs.tsv rows updated: 1', out)
+        rows = [line.split('\t')[:3] for line in
+                reviewed.read_text(encoding='utf-8').splitlines()[1:]]
+        # Only the renamed plugin's rows move.
+        self.assertEqual(rows, [['Morrowind (es)', '211949291302148744', 'amo se ha ido'],
+                                ['Morrowind (es)', '1', 'otro'],
+                                ['Bloodmoon (es)', '2', 'maestro se ha ido']])
+        self.assertIn('Morrowind (es)\t3\tamo se ha ido\t', pairs.read_text(encoding='utf-8'))
+
+
 class StubNoopTests(RenameTopicTest):
     def test_no_new_stub_when_one_already_exists(self) -> None:
         self.tree.en_master('Morrowind', [dial('plan')])
