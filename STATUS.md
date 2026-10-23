@@ -112,9 +112,6 @@ earlier owner call go to the owner.
   so an empty reply passes.
 - **Variety speed**. Speed up `just variety`, the longest check of a
   cold `just check`; same report.
-- **Sermon 11** (DEC-0158; editor, owner ruled). One hand edit of
-  bookskill_unarmored3: the Hortator gets tú, not vosotros, and each
-  lesson paragraph opens with ' (now one ', ten ").
 - **Twin gaps** (DEC-0360). Measure `twin_drift` without
   `tools/checks/twin_drift.py#is_bark`; keep it only for written sounds
   that follow the clip (DEC-0331), not for stage directions. Pair what
