@@ -170,9 +170,18 @@ def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Auditio
     if free_slots(state.client) <= 0:
         raise BaselineError("the ElevenLabs account has no free voice slot; free one by "
                             "hand (the tools never delete a voice) and run this again")
-    sample = state.build_sample(bank, [entry["path"] for entry in picked])
     label = next(group["label"] for group in state.catalog().groups if group["key"] == bank)
-    made = state.create_voice(bank, sample["sample"], f"{label} (auto, calm)")
+    name = f"{label} (auto, calm)"
+    # A run killed between cloning and saving leaves a voice in the account
+    # that no bank names; cloning again would hold a second slot.
+    orphans = [voice["voice_id"] for voice in state.client.voices(refresh=True)
+               if voice["name"] == name]
+    if orphans:
+        raise BaselineError(f"the account already has {name!r} ({', '.join(orphans)}), "
+                            f"likely from an interrupted clone; delete it by hand or "
+                            f"assign it to {bank} in voice-ui, then run this again")
+    sample = state.build_sample(bank, [entry["path"] for entry in picked])
+    made = state.create_voice(bank, sample["sample"], name)
     voice = dict(made["group"])
     voice["tones"] = {name: {"direction": direction}
                       for name, direction in tones.DEFAULT_DIRECTIONS.items() if direction}

@@ -101,6 +101,14 @@ class CloneTests(unittest.TestCase):
         self.state.client.add_voice.assert_not_called()
         self.assertIsNone(self.state.store.voice_for("d/m"))
 
+    def test_a_voice_left_by_an_interrupted_clone_stops_a_second_clone(self) -> None:
+        self.state.client.voices.return_value = [
+            {"voice_id": "ORPHAN", "name": "Dark Elf, male (auto, calm)"}]
+        with self.assertRaisesRegex(baseline.BaselineError, "ORPHAN"):
+            baseline.clone(self.state, "d/m")
+        self.state.client.add_voice.assert_not_called()
+        self.assertIsNone(self.state.store.voice_for("d/m"))
+
     def test_a_bank_with_a_voice_or_a_misc_group_is_refused(self) -> None:
         self.state.store.set_voice("d/m", {"voice_id": "OLD"})
         with self.assertRaises(baseline.BaselineError):

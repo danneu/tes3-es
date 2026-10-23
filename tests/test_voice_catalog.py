@@ -234,6 +234,17 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(self.store.voice_for("d/m"), written)
         self.assertIsNone(self.store.voice_for("a/f"))
 
+    def test_provenance_reads_see_other_writers_and_hand_out_copies(self) -> None:
+        path = "b/m/Hlo_BM001.mp3"
+        self.store.set_provenance(path, {"tool": "elevenlabs", "review": "auto"})
+        mine = self.store.provenance_for(path) or {}
+        mine["review"] = "approved"
+        self.store.provenance()[path]["review"] = "approved"
+        self.assertEqual((self.store.provenance_for(path) or {})["review"], "auto")
+        # Another process (the fill, voice-drop) writes the same file.
+        store.Store(self.root).set_provenance(path, {"tool": "elevenlabs", "review": "approved"})
+        self.assertEqual((self.store.provenance_for(path) or {})["review"], "approved")
+
     def test_candidate_ids_are_unique_and_in_creation_order(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
         self.assertEqual(self.store.candidate_ids(path), [])

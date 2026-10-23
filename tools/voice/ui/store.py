@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from datetime import datetime, timezone
 import json
 import os
@@ -145,6 +146,10 @@ class Store:
         self.candidate_root = work_root / "voice-candidates"
         self.sample_root = work_root / "voice-samples"
         self._lock = threading.Lock()
+        # provenance.json parsed, keyed by the file's stat: a group view asks
+        # for several entries per line, and parsing the file each time made
+        # opening a large bank take seconds.
+        self._provenance_cache: tuple[tuple[int, int, int], dict[str, Any]] | None = None
 
     # --- voices.json ------------------------------------------------------
 
@@ -194,14 +199,30 @@ class Store:
 
     # --- provenance.json --------------------------------------------------
 
+    def _provenance_shared(self) -> dict[str, Any]:
+        """Return the parsed provenance.json, re-read only when the file's
+        stat changes (every write replaces it). Callers must not mutate it."""
+        try:
+            found = self.provenance_path.stat()
+        except OSError:
+            return {}
+        stamp = (found.st_mtime_ns, found.st_size, found.st_ino)
+        cached = self._provenance_cache
+        if cached is not None and cached[0] == stamp:
+            return cached[1]
+        data = read_json(self.provenance_path, {})
+        self._provenance_cache = (stamp, data)
+        return data
+
     def provenance(self) -> dict[str, Any]:
-        """Return the promoted file -> how it was made mapping."""
-        return read_json(self.provenance_path, {})
+        """Return the promoted file -> how it was made mapping; the caller's
+        own copy."""
+        return copy.deepcopy(self._provenance_shared())
 
     def provenance_for(self, path: str) -> dict[str, Any] | None:
-        """Return the provenance entry for a relative voice path, or None."""
-        entry = self.provenance().get(path)
-        return entry if isinstance(entry, dict) else None
+        """Return a copy of the provenance entry for a relative voice path, or None."""
+        entry = self._provenance_shared().get(path)
+        return copy.deepcopy(entry) if isinstance(entry, dict) else None
 
     def set_provenance(self, path: str, entry: dict[str, Any]) -> None:
         """Record how one promoted file was made."""
