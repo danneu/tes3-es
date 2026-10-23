@@ -70,11 +70,6 @@ earlier owner call go to the owner.
   both buttons with `Correcciones (es).esp` loaded (TOOL-0467). Shorten
   a clipped name by the rungs of DEC-0025. Once a split ships, check
   that `Morrowind (es).top` links "forastera" (TOOL-0389).
-- **Licence and redistribution note** (owner). Before any
-  public release, write one covering the upstream Spanish plugins
-  (DEC-0348(2)), the upstream art in `layers/core/assets/`, the
-  ElevenLabs clips in `layers/core/assets/Sound/Vo` (some cloned from
-  the English voices) and the Bethesda record data.
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
@@ -130,8 +125,9 @@ earlier owner call go to the owner.
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
-- **Own art** (DEC-0371; long-term, no version): replace the upstream
-  `Bookart/` maps and `Textures/` buttons in `layers/core/assets/`.
+- **Own art** (DEC-0469; blocks the public release): replace
+  the upstream `Bookart/` maps and `Textures/` buttons in
+  `layers/core/assets/`. The release notice already reads as if it were done.
 
 ## Conventions worth remembering
 

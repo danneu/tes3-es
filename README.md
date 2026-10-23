@@ -85,6 +85,14 @@ Their plugins were a starting point only: `layers/core/plugins/` was unpacked
 from them once and is now the only source (DEC-0348). Git history keeps
 the upstream plugins under `original/` (last in fc08b69d).
 
+## Licence
+
+The Spanish text this project wrote is under CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/); the code is under MIT
+(`LICENSE`). Bethesda's game data in the plugins stays Bethesda's, and the
+font ships under the SIL Open Font License. The player notice is the
+"CRÉDITOS Y LICENCIA" section of `layers/core/dist/LEEME.txt` (DEC-0469).
+
 ## Spanish voice acting
 
 <!-- voice-progress:start -->

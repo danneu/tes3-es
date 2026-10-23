@@ -1339,15 +1339,6 @@ Rejected:
 - copying the verified voice chunks as they stand: it keeps the calque where verifiers missed it.
 - changing only the flagged word of a twin.
 
-## DEC-0371. The upstream art stays until a far-future replacement (2026-10-20)
-
-Rule: the upstream art in `layers/core/assets/` (`Bookart/` maps, `Textures/` menu and journal buttons) ships in every build, credited. Replacing it with the project's own art is a far-future goal, tied to no version; it stays on STATUS.md as a long-term item. Whether the art may ship in a public release is decided by the licence item, not here.
-
-Why: the owner wants the art replaced eventually, but not on a release schedule. The old rule tied the swap to "after 0.0.1", and the plugin rename (TOOL-0370) skipped that build, so a version number marks nothing.
-
-Rejected: keeping the art through the 0.0.x test builds and replacing it before the first public release (the owner: a far-future goal, not tied to a release).
-Rejected: replacing it now.
-
 ## DEC-0373. Case by uniqueness: "el señor despertado", "un soñador" (2026-10-20)
 
 Rule: A word that names one unique thing, or a byname standing for a name, is capitalized ("el Lord Loco", "Imsin la Soñadora", "el Falso Encarnado"). A member of a group, a rank or a description is lower case ("un soñador", "los durmientes", "el señor de la Sexta Casa"). A one-word topic id keeps the English capital. So "the Awakened Lord of the Sixth House" is "el señor despertado de la Sexta Casa", and "Dreamer" is "soñador" in prose; the Class "Soñador" and a label's first word keep the capital. Owner, 2026-10-20.
@@ -1533,3 +1524,12 @@ Why: one key opens the bracers of every slave at a place. The release-audit pilo
 Rejected:
 - "Llave del esclavo de X": the majority, but it names one slave.
 - "Llave de esclavo de X": reads as a key that belongs to a slave.
+
+## DEC-0469. Release licence and credits (2026-10-23)
+
+Rule: (1) The project's own Spanish text is CC BY-NC-SA 4.0 and its code MIT (`LICENSE`); Bethesda's data and the font keep their terms. (2) The player notice (`layers/core/dist/LEEME.txt`, "CRÉDITOS Y LICENCIA") names Bethesda's ownership and no affiliation, credits the upstream text (Josseh and Eiduk; Clan DLAN), and says the voices are AI-generated (ElevenLabs). (3) Test builds keep the upstream art in `layers/core/assets/`; the public release, on Nexus Mods and GitHub, ships only the project's own art, so it waits for the replacement.
+
+Why: the upstream maintainers cannot be reached for permission, so their art does not ship; the text is reworked enough to credit them as its origin. NC matches Bethesda's ban on selling mods; MIT lets other translation projects reuse the tools. The owner holds ElevenLabs' rights to the cloned voices.
+
+Rejected: all rights reserved (nobody could continue the translation); CC BY-SA (commercial reuse Bethesda forbids anyway).
+

@@ -273,10 +273,10 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## Release
 
-- `just release` ships loose files, no BSA, no `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked block of a `data=` placeholder for the folder's path, the `content=` and the `fallback=` lines, which the player pastes at the end of openmw.cfg; no `config=` chaining (README.md#players).
+- `just release` ships loose files, no BSA, no `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked block of a `data=` placeholder for the folder's path, the `content=` and the `fallback=` lines, pasted at the end of openmw.cfg; no `config=` chaining (README.md#players).
 - `tools/build/fallback.py#TEXT_KEYS`: `fallback=` lines for the ini text keys only; a missing key fails the build.
 - The release's default font is `layers/core/assets/Fonts/TES3ES_Cards.*` (`fallback=Fonts_Font_0,TES3ES_Cards`, last in the paste block), rebuilt byte for byte by `just font`; `just glyphs` requires every character of the text, Daedric-face spans aside, in its cmap and Codes. Never drop "¿" or "¡". (TOOL-0374)
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, whose folder carries no version. (TOOL-0369)
 - `just bsa` packs the tracked asset overrides for the custom engine only (`justfile#bsa`).
 - A Spanish plugin is its English plugin's name plus " (es)" (`Morrowind (es).esp`), as are its directory and companions; `content=` lines are unquoted. (TOOL-0370)
-- The release ships `layers/core/assets/l10n`. The upstream art in `layers/core/assets/` ships, credited; replacing it is a far-future goal tied to no version. (DEC-0147, DEC-0371)
+- The release ships `layers/core/assets/l10n` (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` credits the upstream text and AI voices; a public release ships only own art. (DEC-0469)
