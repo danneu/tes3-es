@@ -128,11 +128,6 @@ earlier owner call go to the owner.
   recordings and follow their male lines' different wording ("Que
   seas"/"Ojalá seas", "servirte"/"ser de utilidad"); both halves were left
   to a later pass (RUN-A367).
-- **Two book fixes** (editor; books run B15). Align "Tantán de la
-  Perdición", "Tantán Maldito" (BookSkill_Athletics5) and "Tambor de la
-  Perdición" (3093529840607520818) for Doom Drum. Rename
-  bookskill_conjuration5's "La carga del guerrero" and its title line:
-  the charge is the Warrior's wards, not a burden.
 - **"Nigromantes"** (DEC-0296; editor). Two Morrowind lines capitalize
   it mid-sentence ("un cubil de", "sacar a los"): lowercase them by the
   English and add a lint row.
@@ -164,8 +159,8 @@ earlier owner call go to the owner.
   build-failure test that passes vacuously.
 - **Names leftovers** (editor). Decide if the two "espada corta" (topic,
   skill) differ; settle periodical and scripture title case (DEC-0356);
-  DEC-0342's term calls ("magos de batalla", "Velothianos", "casa no
-  llorada", Legion usted).
+  DEC-0342's term calls ("Velothianos", "casa no llorada", Legion
+  usted).
 - **Name-cap narration** (DEC-0025). Rewrite term reasons that narrate
   the 31/38-character caps; drop the dead "Ministerio de la Verdad"
   `name` rows (case-exceptions.tsv) and check that rows match a name.

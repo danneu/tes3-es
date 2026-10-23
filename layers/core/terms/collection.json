@@ -49440,6 +49440,49 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "doom-drum.lore",
+      "english": {
+        "canonical": "Doom Drum",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Lorkhan's byname, the Aldmeri 'Doom Drum'."
+      },
+      "spanish": {
+        "preferred": "Tambor de la Perdición",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Doom Drum"
+        ],
+        "forward_spanish_forms": [
+          "Tambor de la Perdición"
+        ]
+      },
+      "rationale": "One byname for one god: the dialogue (DialogueInfo 3093529840607520818) and the books bk_fivesongsofkingwulfharth, bk_manyfacesmissinggod, bk_varietiesoffaithintheempire and BookSkill_Athletics5 all name Lorkhan so. A drum is 'tambor'; 'Perdición' keeps the doom.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Tantán de la Perdición",
+          "reason": "a tantán is a gong, not a drum."
+        },
+        {
+          "form": "Tantán Maldito",
+          "reason": "a second name for the same god, and 'maldito' is cursed, not doom."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
