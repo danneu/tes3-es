@@ -144,6 +144,12 @@ voice-ui layer="":
 voice-clone bank *args: _need-mw-data
     python3 -m tools.voice.baseline clone "{{bank}}" {{args}}
 
+# Give every line of the banks, in order, one unheard clip in its tone, and
+# stop before the month's credits fall below the floor; rerun to go on.
+# `just voice-fill <bank>... [--layer ID] [--floor PCT] [--rate N] [--dry-run]`
+voice-fill +args: _need-mw-data
+    python3 -m tools.voice.baseline fill {{args}}
+
 # Build the layer's aligned table: English vs Spanish text, one row per field.
 # Dumps each English master the layer sees with tes3conv first.
 align layer="": _need-mw-data

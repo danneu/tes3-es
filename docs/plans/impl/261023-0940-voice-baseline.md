@@ -237,7 +237,7 @@ DIGEST line (AGENTS.md "How work is organized").
   atomically (D14)
 - [x] C11. feat(voice): `just voice-clone` auto-samples, clones and
   auditions a bank (D7)
-- [ ] C12. feat(voice): `just voice-fill` fills banks under a credit
+- [x] C12. feat(voice): `just voice-fill` fills banks under a credit
   floor, resumes, and flags suspects (D8–D10, D12, D14, I2, I3)
 - [ ] C13. feat(voice): review mode in voice-ui serving the derived
   queue (D6, D11, D12)
@@ -264,6 +264,21 @@ DIGEST line (AGENTS.md "How work is organized").
   is by hand in voice-ui, as D7 says), and its test take per tone is the
   bank's median-length line of that tone. `tools/voice/baseline.py` will
   also hold `fill` (C12).
+- C12: takes run three at a time, as the UI's job does; each line's
+  credits are reserved before its take is sent, so the floor holds with
+  takes in flight. A take that fails still counts as spent. Five failures
+  in a row stop the run.
+- C12: the suspect checks use `tools/voice/ui/audio.py#silence_profile`
+  (ffmpeg silencedetect and volumedetect). The ratio norm is the median of
+  the bank's recorded ratios once it has ten, else 1.2, and English lines
+  under a second are not judged by ratio. The thresholds are constants in
+  `tools/voice/baseline.py` for PO3 to tune.
+- C12: concurrent takes exposed a race in
+  `tools/voice/ui/audio.py#AudioCache.save` (every thread wrote one
+  temporary file); saves are now serialized. The UI's own job had the same
+  race.
+- C12: `--dry-run` needs neither a key nor a voice, so it can size a bank
+  before it is cloned.
 
 ## Follow Up
 

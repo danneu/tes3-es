@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
+import test_voice_twins
 from tools.voice import baseline, tones
-from tools.voice.ui import catalog, server, store
+from tools.voice.ui import audio, catalog, server, store
 
 DURATIONS: dict[str, float] = {
     "d/m/hlo_dm001": 3.0, "d/m/hlo_dm002": 5.0, "d/m/hlo_dm003": 4.0,
@@ -97,6 +98,131 @@ class CloneTests(unittest.TestCase):
             baseline.clone(self.state, "Misc/x")
         self.assertEqual((self.state.store.voice_for("d/m") or {})["voice_id"], "OLD")
         self.state.client.add_voice.assert_not_called()
+
+
+
+class FillTests(unittest.TestCase):
+    """`just voice-fill` on a plugin with a male line, its female twin and a
+    second line; the API, ffmpeg and the progress refresh are stubbed."""
+
+    def setUp(self) -> None:
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        records = test_voice_twins.pair() + [
+            test_voice_twins.info("2", "¿Qué quieres?", "1F", None,
+                                  sound="Vo\\n\\m\\Hlo_2.mp3")]
+        self.fixture = test_voice_twins.Fixture(self.root, records)
+        vo = self.root / "vo"
+        (vo / "n" / "m").mkdir(parents=True)
+        for name in ("Hlo_1.mp3", "Hlo_2.mp3"):
+            (vo / "n" / "m" / name).write_bytes(b"")
+        built = catalog.build(vo, [], [("Morrowind", self.fixture.plugin)])
+        state = object.__new__(server.State)
+        state.store = self.fixture.store
+        state.store.set_voice("n/m", {"voice_id": "V1", "voice_name": "Nord"})
+        state.tones_path = self.root / "tones.tsv"
+        state.spanish_root = self.fixture.audio
+        state.vo_root = vo
+        state.plugin_dirs = [self.fixture.plugin]
+        state.audio_cache = self.fixture.cache
+        for entry in built.files:
+            self.fixture.cache.put(entry["key"], duration=2.0, loudness=-20.0)
+        state.client = mock.MagicMock()
+        state.client.has_key = True
+        state.client.subscription.return_value = {"character_count": 0,
+                                                  "character_limit": 1000}
+        state.client.text_to_speech.return_value = b"mp3"
+        state._catalog = built
+        state._by_path = built.by_path()
+        state._by_folded = {path.casefold(): path for path in state._by_path}
+        state._catalog_lock = mock.MagicMock()
+        state.run_voice_progress = mock.MagicMock()
+        self.state = state
+        self.enterContext(mock.patch.object(audio, "normalize",
+                                            side_effect=lambda raw, out, target:
+                                            out.write_bytes(raw.read_bytes())))
+        self.enterContext(mock.patch.object(audio, "probe_duration", return_value=2.4))
+        self.silence = self.enterContext(mock.patch.object(audio, "silence_profile",
+                                                           return_value=(0.0, -20.0)))
+        self.enterContext(mock.patch("builtins.print"))
+
+    def sent(self) -> list[str]:
+        return [str(call.args[1]) for call in self.state.client.text_to_speech.call_args_list]
+
+    def test_a_fill_voices_every_line_male_lines_first_and_moves_the_twin(self) -> None:
+        report = baseline.fill(self.state, ["n/m"])
+        self.assertEqual(report.filled, {"n/m": 3})
+        self.assertEqual(self.sent()[-1], "¡Fuera, forastera!")
+        made = self.state.store.provenance()
+        self.assertEqual({made[path]["review"] for path in made}, {"auto"})
+        self.assertEqual(made["n/m/Hlo_1.mp3"]["checks"]["ratio"], 1.2)
+        self.assertTrue((self.fixture.audio / "n/m/Hlo_1F.mp3").is_file())
+        self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.OWN)
+        self.state.run_voice_progress.assert_called_once()
+
+    def test_an_entry_without_its_file_is_generated_again(self) -> None:
+        # A run killed after the entry, before the file (D14).
+        self.state.store.set_provenance("n/m/Hlo_2.mp3", {"tool": "elevenlabs",
+                                                          "review": "auto", "text": "x"})
+        baseline.fill(self.state, ["n/m"])
+        self.assertTrue((self.fixture.audio / "n/m/Hlo_2.mp3").is_file())
+        self.assertEqual(self.state.store.provenance()["n/m/Hlo_2.mp3"]["text"],
+                         "¿Qué quieres?")
+
+    def test_a_rerun_with_nothing_to_generate_finishes_the_twin_moves(self) -> None:
+        # A run killed after its clips, before the twin moves (D9, I3).
+        with mock.patch.object(baseline, "move_bank_twins", return_value=0):
+            baseline.fill(self.state, ["n/m"])
+        self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.MALE)
+        calls = len(self.sent())
+        baseline.fill(self.state, ["n/m"])
+        self.assertEqual(len(self.sent()), calls)
+        self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.OWN)
+
+    def test_a_fill_never_overwrites_a_clip_a_mark_or_a_voice(self) -> None:
+        self.fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
+        self.state.store.mark_skip("n/m/Hlo_2.mp3", "grunt", self.fixture.audio)
+        before = self.state.store.provenance()
+        voice = self.state.store.voice_for("n/m")
+        baseline.fill(self.state, ["n/m"])
+        self.assertEqual(self.sent(), ["¡Fuera, forastera!"])
+        after = self.state.store.provenance()
+        self.assertEqual({path: after[path] for path in before}, before)
+        self.assertEqual((self.fixture.audio / "n/m/Hlo_1.mp3").read_bytes(), b"mp3")
+        self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
+        self.assertEqual(self.state.store.voice_for("n/m"), voice)
+
+    def test_the_run_stops_before_the_floor_when_the_counter_has_not_moved(self) -> None:
+        # 1000 credits, 10% kept: 900 to spend. The counter never moves, so
+        # only the run's own count can stop it.
+        self.state.client.subscription.return_value = {"character_count": 870,
+                                                       "character_limit": 1000}
+        report = baseline.fill(self.state, ["n/m"])
+        self.assertEqual(self.sent(), ["¡Fuera, forastero!"])
+        self.assertEqual(report.stopped, "the next line would cross the credit floor")
+
+    def test_a_take_with_a_long_pause_is_a_suspect(self) -> None:
+        self.silence.return_value = (1.8, -20.0)
+        baseline.fill(self.state, ["n/m"])
+        self.assertEqual(self.state.store.provenance()["n/m/Hlo_2.mp3"]["suspect"],
+                         ["a 1.8 s pause"])
+
+    def test_a_bank_without_a_voice_stops_before_spending(self) -> None:
+        self.state.store.set_voice("n/m", {"voice_id": ""})
+        with self.assertRaises(baseline.BaselineError):
+            baseline.fill(self.state, ["n/m"])
+        self.state.client.text_to_speech.assert_not_called()
+
+
+class SuspectTests(unittest.TestCase):
+    def test_a_ratio_far_from_the_norm_is_suspect_on_longer_lines_only(self) -> None:
+        self.assertEqual(baseline.suspicions({"ratio": 3.1, "english": 2.0}, 1.2),
+                         ["length ratio 3.1 against the bank's 1.20"])
+        self.assertEqual(baseline.suspicions({"ratio": 3.1, "english": 0.5}, 1.2), [])
+        self.assertEqual(baseline.suspicions({"ratio": 1.5, "english": 2.0}, 1.2), [])
+
+    def test_a_near_silent_take_is_suspect(self) -> None:
+        self.assertEqual(baseline.suspicions({"mean_volume": -55.0}, 1.2),
+                         ["near silent (-55.0 dB)"])
 
 
 if __name__ == "__main__":

@@ -19,6 +19,11 @@ BITRATE: str = "64k"
 GAP_SECONDS: float = 0.25
 
 _LOUDNORM_JSON = re.compile(r"\{[^{}]*\"input_i\"[^{}]*\}", re.DOTALL)
+_SILENCE_START = re.compile(r"silence_start: (-?[0-9.]+)")
+_SILENCE_END = re.compile(r"silence_end: (-?[0-9.]+)")
+_MEAN_VOLUME = re.compile(r"mean_volume: (-?[0-9.]+|-inf) dB")
+# A pause shorter than this at the edges is the take's own padding.
+EDGE_SECONDS: float = 0.05
 
 
 def probe_duration(path: Path) -> float | None:
@@ -69,6 +74,33 @@ def measure_loudness(path: Path) -> float:
         return round(float(measured["input_i"]), 2)
     except (ValueError, KeyError, TypeError):
         return DEFAULT_LOUDNESS
+
+
+def silence_profile(path: Path, duration: float, noise_db: float = -40.0,
+                    min_seconds: float = 0.3) -> tuple[float, float | None]:
+    """Return a take's longest pause between words, in seconds, and its mean
+    volume in dB (None when ffmpeg cannot read it). A pause touching the start
+    or the end is padding, not a pause."""
+    command = [
+        "ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+        "-af", f"silencedetect=noise={noise_db}dB:d={min_seconds},volumedetect",
+        "-f", "null", "-",
+    ]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+    except OSError:
+        return 0.0, None
+    starts = [float(found) for found in _SILENCE_START.findall(result.stderr)]
+    ends = [float(found) for found in _SILENCE_END.findall(result.stderr)]
+    longest = 0.0
+    for start, end in zip(starts, ends + [duration] * (len(starts) - len(ends))):
+        if start > EDGE_SECONDS and end < duration - EDGE_SECONDS:
+            longest = max(longest, end - start)
+    volume = _MEAN_VOLUME.search(result.stderr)
+    if volume is None:
+        return round(longest, 3), None
+    mean = float("-inf") if volume.group(1) == "-inf" else float(volume.group(1))
+    return round(longest, 3), mean
 
 
 def normalize(source: Path, destination: Path, target_loudness: float) -> None:
@@ -174,6 +206,8 @@ class AudioCache:
     def __init__(self, path: Path) -> None:
         self.path = path
         self._lock = threading.Lock()
+        # One writer at a time: concurrent generations share the temporary file.
+        self._save_lock = threading.Lock()
         self._dirty = False
         self._entries: dict[str, dict[str, float]] = {}
         if path.is_file():
@@ -243,14 +277,15 @@ class AudioCache:
 
     def save(self) -> None:
         """Write the cache back to disk when it changed."""
-        with self._lock:
-            if not self._dirty:
-                return
-            snapshot = {key: dict(value) for key, value in sorted(self._entries.items())}
-            self._dirty = False
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.path.with_name(self.path.name + ".tmp")
-        with temporary.open("w", encoding="utf-8") as stream:
-            json.dump(snapshot, stream, ensure_ascii=False, indent=1)
-            stream.write("\n")
-        os.replace(temporary, self.path)
+        with self._save_lock:
+            with self._lock:
+                if not self._dirty:
+                    return
+                snapshot = {key: dict(value) for key, value in sorted(self._entries.items())}
+                self._dirty = False
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = self.path.with_name(self.path.name + ".tmp")
+            with temporary.open("w", encoding="utf-8") as stream:
+                json.dump(snapshot, stream, ensure_ascii=False, indent=1)
+                stream.write("\n")
+            os.replace(temporary, self.path)

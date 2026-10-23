@@ -162,6 +162,8 @@ Lines whose Spanish reads as their English are listed as grunt candidates
 to hear and mark.
 `just voice-clone <bank>` clones a bank's voice from its longest calm lines
 and generates one test line per tone to audition in voice-ui.
+`just voice-fill <bank>...` then gives each unvoiced line of the banks a
+clip nobody has heard yet, stopping before the month's credits run low.
 `layers/core/voice/voices.json` names each bank's voice and each tone's
 direction, `layers/core/voice/tones.tsv` overrides one line's tone or
 direction, and `layers/core/voice/provenance.json` records how each file was

@@ -10,24 +10,70 @@ tone as a voice-ui candidate for the owner to audition. A tone the owner
 dislikes is re-cloned or re-directed by hand in voice-ui before the bank is
 filled.
 
-It runs the voice UI's own code in-process (`tools/voice/ui/server.py#State`),
-so `just voice-ui` need not be running. It stops when the bank already has
-a voice or the account has no free voice slot: the tools never delete an
-ElevenLabs voice, and freeing a slot is the owner's call
-(plan/261023-0940/I5).
+It stops when the bank already has a voice or the account has no free voice
+slot: the tools never delete an ElevenLabs voice, and freeing a slot is the
+owner's call (plan/261023-0940/I5).
+
+`fill` gives every line of the named banks, in the order given, one clip
+(plan/261023-0940/D8-D10, D12, D14). A line is filled when it has Spanish
+text, no clip file and no no-speech mark; a bank's male lines go first, then
+its female twins, and twins whose texts differ are skipped and reported.
+Each take is the line's tone (`tools/voice/tones.py#resolve`), published
+with `review: auto`. It never overwrites a clip, a no-speech mark or a voice
+(I2).
+
+Publication is ordered so a kill loses at most the takes in flight (I3,
+D14): the provenance entry is written first, then the clip file, whole; an
+entry whose file is missing counts as unfilled, so the next run generates it
+again. The twin moves and the progress refresh run once per bank, derived
+from the clips on disk, so a rerun with nothing left to generate still
+finishes a killed run's moves (D9).
+
+Credits: the usage counter is read once at the start. It lags, so the run
+then counts what it sends itself, at `--rate` credits per character, and
+stops before the next line would take the month below `--floor`. At the end
+it prints the credits per character the counter has shown so far.
+
+Each clip gets free checks stored in its provenance (`checks`, and
+`suspect` when one fails): a Spanish-to-English length ratio far from the
+bank's norm, a long pause between words, a near-silent take. Voice-ui's
+review queue puts suspects first.
+
+Both commands run the voice UI's own code in-process
+(`tools/voice/ui/server.py#State`), so `just voice-ui` need not be running.
 
 Usage:
     python3 -m tools.voice.baseline clone <bank> [--layer ID] [--dry-run]
+    python3 -m tools.voice.baseline fill <bank>... [--layer ID] [--floor PCT]
+        [--rate CREDITS] [--dry-run]
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import Future, ThreadPoolExecutor
+from dataclasses import dataclass, field
+import math
+import statistics
 import sys
-from dataclasses import dataclass
 from typing import Any
 
-from tools.voice import tones
-from tools.voice.ui import catalog, eleven, server
+from tools.voice import clips, tones
+from tools.voice.ui import audio, catalog, eleven, server, store
+
+# Credits charged per character sent until PO2 measures v4
+# (plan/261023-0940/PO2), and the share of the month a fill leaves unspent.
+BOUND_RATE: float = 1.0
+FLOOR_PERCENT: float = 10.0
+# Consecutive failed takes after which a fill stops.
+MAX_FAILURES: int = 5
+
+# The suspect checks (plan/261023-0940/D12); PO3 tunes them on the first bank.
+RATIO_SPREAD: float = 2.0  # how far a take's Spanish/English ratio may stray from the norm
+DEFAULT_RATIO: float = 1.2  # the norm until a bank has NORM_MIN ratios
+NORM_MIN: int = 10
+RATIO_MIN_ENGLISH: float = 1.0  # shorter English lines vary too much to judge
+MAX_PAUSE: float = 1.0
+SILENT_DB: float = -40.0
 
 
 class BaselineError(RuntimeError):
@@ -143,6 +189,238 @@ def clone(state: server.State, bank: str, dry_run: bool = False) -> list[Auditio
     return takes
 
 
+# --- fill -------------------------------------------------------------------
+
+
+@dataclass
+class Budget:
+    """Credits a fill may still spend: counted locally from the start."""
+    available: float
+    rate: float
+    spent: float = 0.0
+    characters: int = 0
+
+    def take(self, characters: int) -> bool:
+        """Reserve one line's credits; False when it would cross the floor."""
+        cost = math.ceil(characters * self.rate)
+        if self.spent + cost > self.available:
+            return False
+        self.spent += cost
+        self.characters += characters
+        return True
+
+
+@dataclass
+class Report:
+    """What one fill did, per bank."""
+    filled: dict[str, int] = field(default_factory=dict)
+    suspects: dict[str, int] = field(default_factory=dict)
+    split_twins: list[str] = field(default_factory=list)
+    failed: list[tuple[str, str]] = field(default_factory=list)
+    stopped: str = ""
+
+
+def unfilled(state: server.State, entries: list[dict[str, Any]],
+             report: Report) -> list[dict[str, Any]]:
+    """The bank's lines to generate, male lines first, then the female twins:
+    Spanish text, no clip file, no no-speech mark. Twins whose texts differ
+    are left out and reported."""
+    spanish = state.spanish_paths()
+    skipped = {path.casefold() for path in state.store.skipped_paths()}
+    out: list[dict[str, Any]] = []
+    for entry in sorted(entries, key=lambda entry: bool(entry.get("twin_of"))):
+        folded = entry["path"].casefold()
+        if not (entry["spanish"] or "").strip() or folded in spanish or folded in skipped:
+            continue
+        if entry.get("twin_of") and catalog.differing_texts(entry.get("twin_texts") or []):
+            report.split_twins.append(entry["path"])
+            continue
+        out.append(entry)
+    return out
+
+
+def sent_text(state: server.State, entry: dict[str, Any]) -> str:
+    """The text a take of this line sends, direction included."""
+    tone = state.line_tone(entry)
+    model = str(tone.voice.get("model_id") or eleven.DEFAULT_MODEL)
+    return eleven.directed_text(tone.direction, (entry["spanish"] or "").strip(), model)
+
+
+def take(state: server.State, entry: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Generate one take and measure it: (candidate metadata, checks)."""
+    meta = state.generate(entry["path"])
+    _raw, normalized, _meta = state.store.candidate_files(entry["path"], meta["candidate"])
+    spanish = float(meta.get("duration") or 0.0)
+    english = state.audio_cache.duration(entry["key"],
+                                         state.vo_root / catalog.english_path(entry)) or 0.0
+    pause, volume = audio.silence_profile(normalized, spanish)
+    checks: dict[str, Any] = {"pause": pause, "mean_volume": volume}
+    if english:
+        checks["ratio"] = round(spanish / english, 3)
+        checks["english"] = english
+    return meta, checks
+
+
+def suspicions(checks: dict[str, Any], norm: float) -> list[str]:
+    """The checks a take fails (plan/261023-0940/D12)."""
+    found: list[str] = []
+    ratio = checks.get("ratio")
+    if (isinstance(ratio, float) and checks.get("english", 0.0) >= RATIO_MIN_ENGLISH
+            and not norm / RATIO_SPREAD <= ratio <= norm * RATIO_SPREAD):
+        found.append(f"length ratio {ratio} against the bank's {norm:.2f}")
+    if checks.get("pause", 0.0) > MAX_PAUSE:
+        found.append(f"a {checks['pause']} s pause")
+    volume = checks.get("mean_volume")
+    if isinstance(volume, float) and volume < SILENT_DB:
+        found.append(f"near silent ({volume} dB)")
+    return found
+
+
+def bank_ratios(state: server.State, bank: str) -> list[float]:
+    """The length ratios already recorded for a bank's clips."""
+    prefix = bank.casefold() + "/"
+    return [float(entry["checks"]["ratio"]) for path, entry in state.store.provenance().items()
+            if path.casefold().startswith(prefix) and isinstance(entry, dict)
+            and isinstance(entry.get("checks"), dict)
+            and isinstance(entry["checks"].get("ratio"), (int, float))]
+
+
+def publish(state: server.State, entry: dict[str, Any], meta: dict[str, Any],
+            checks: dict[str, Any], suspect: list[str]) -> None:
+    """Publish a take as the line's clip: its provenance entry first, then the
+    file, whole (plan/261023-0940/D14)."""
+    record = {key: value for key, value in meta.items()
+              if key not in ("created", "exists", "promoted", "path")}
+    record.setdefault("source_text", entry["spanish"] or "")
+    record["promoted"] = store.now_stamp()
+    record["review"] = store.REVIEW_AUTO
+    record["checks"] = checks
+    if suspect:
+        record["suspect"] = suspect
+    state.store.set_provenance(entry["path"], record)
+    state.store.promote(entry["path"], str(meta["candidate"]), state.spanish_root)
+    state.audio_cache.put(f"es:{entry['key']}", duration=float(meta.get("duration") or 0.0))
+
+
+def move_bank_twins(state: server.State, entries: list[dict[str, Any]]) -> int:
+    """Put every twin of the bank that has a clip of its own on its own path;
+    derived from the clips on disk, so it also finishes a killed run's moves."""
+    spanish = state.spanish_paths()
+    owners = [entry["twin_of"] for entry in entries
+              if entry.get("twin_of") and entry["path"].casefold() in spanish]
+    if not owners:
+        return 0
+    lines = clips.voiced_lines(state.plugin_dirs)
+    return sum(len(clips.move_twins(lines, male, own=True)) for male in owners)
+
+
+def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
+              dry_run: bool) -> bool:
+    """Fill one bank; return False when the run must stop."""
+    entries = bank_entries(state, bank)
+    todo = unfilled(state, entries, report)
+    start = budget.characters
+    ratios = bank_ratios(state, bank)
+    filled = suspects = failures = 0
+    going = True
+    pending: list[tuple[dict[str, Any], Future[tuple[dict[str, Any], dict[str, Any]]]]] = []
+
+    def settle(entry: dict[str, Any],
+               done: Future[tuple[dict[str, Any], dict[str, Any]]]) -> None:
+        nonlocal filled, suspects, failures, going
+        try:
+            meta, checks = done.result()
+        except (server.ApiError, eleven.ElevenError, RuntimeError, OSError) as error:
+            report.failed.append((entry["path"], str(error)))
+            failures += 1
+            if failures >= MAX_FAILURES:
+                report.stopped = f"{failures} takes failed in a row"
+                going = False
+            return
+        failures = 0
+        norm = statistics.median(ratios) if len(ratios) >= NORM_MIN else DEFAULT_RATIO
+        suspect = suspicions(checks, norm)
+        publish(state, entry, meta, checks, suspect)
+        if isinstance(checks.get("ratio"), float):
+            ratios.append(checks["ratio"])
+        filled += 1
+        suspects += bool(suspect)
+        if filled % 50 == 0:
+            print(f"{bank}: {filled} filled, {budget.characters} characters sent", flush=True)
+
+    with ThreadPoolExecutor(max_workers=server.JOB_WORKERS) as pool:
+        for entry in todo:
+            if not going:
+                break
+            try:
+                characters = len(sent_text(state, entry))
+            except ValueError as error:
+                report.failed.append((entry["path"], str(error)))
+                continue
+            if not budget.take(characters):
+                report.stopped = "the next line would cross the credit floor"
+                going = False
+                break
+            if dry_run:
+                continue
+            pending.append((entry, pool.submit(take, state, entry)))
+            while len(pending) > server.JOB_WORKERS:
+                settle(*pending.pop(0))
+        for entry, done in pending:
+            settle(entry, done)
+    if dry_run:
+        print(f"{bank}: {len(todo)} lines to fill, {budget.characters - start} characters")
+        return going
+    state.audio_cache.save()
+    moved = move_bank_twins(state, entries)
+    state.run_voice_progress()
+    report.filled[bank] = filled
+    report.suspects[bank] = suspects
+    print(f"{bank}: {filled} filled, {suspects} suspect, {moved} twins moved, "
+          f"{len(todo) - filled} left", flush=True)
+    return going
+
+
+def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
+         rate: float = BOUND_RATE, dry_run: bool = False) -> Report:
+    """Fill the named banks in order under the credit floor."""
+    for bank in banks:
+        bank_entries(state, bank)
+        if not dry_run and not (state.store.voice_for(bank) or {}).get("voice_id"):
+            raise BaselineError(f"{bank} has no voice; run `just voice-clone {bank}` first")
+    if not state.client.has_key:
+        if not dry_run:
+            raise BaselineError(f"{eleven.KEY_NAME} is not set")
+        report = Report()
+        for bank in banks:
+            fill_bank(state, bank, Budget(available=math.inf, rate=rate), report, dry_run)
+        return report
+    counter = state.client.subscription()
+    used, limit = counter.get("character_count"), counter.get("character_limit")
+    if not isinstance(used, int) or not isinstance(limit, int):
+        raise BaselineError("ElevenLabs did not report the character counter")
+    budget = Budget(available=limit - used - limit * floor / 100, rate=rate)
+    print(f"credits: {used} of {limit} used; this run may spend {max(budget.available, 0):.0f} "
+          f"at {rate} per character, keeping {floor}% of the month", flush=True)
+    report = Report()
+    for bank in banks:
+        if not fill_bank(state, bank, budget, report, dry_run):
+            break
+    if report.split_twins:
+        print(f"skipped {len(report.split_twins)} female twins whose texts differ: "
+              + ", ".join(report.split_twins))
+    for path, error in report.failed:
+        print(f"failed {path}: {error}")
+    if report.stopped:
+        print(f"stopped: {report.stopped}; run again to go on")
+    if not dry_run and budget.characters:
+        moved = state.client.subscription().get("character_count")
+        if isinstance(moved, int):
+            print(f"the counter moved {moved - used} for {budget.characters} characters sent "
+                  f"({(moved - used) / budget.characters:.2f} per character; it may still lag)")
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -151,12 +429,26 @@ def main(argv: list[str] | None = None) -> int:
     cloning.add_argument("--layer", help="the layer (default: the root layer)")
     cloning.add_argument("--dry-run", action="store_true",
                          help="print the sample it would clone, and stop")
+    filling = commands.add_parser("fill", help="give every line of the banks one clip")
+    filling.add_argument("banks", nargs="+", help="voice bank keys, filled in this order")
+    filling.add_argument("--layer", help="the layer (default: the root layer)")
+    filling.add_argument("--floor", type=float, default=FLOOR_PERCENT,
+                         help="the percent of the month's credits to leave unspent")
+    filling.add_argument("--rate", type=float, default=BOUND_RATE,
+                         help="credits counted per character sent")
+    filling.add_argument("--dry-run", action="store_true",
+                         help="count the lines and characters, and spend nothing")
     args = parser.parse_args(argv)
     state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer)
     try:
-        clone(state, args.bank, args.dry_run)
+        if args.command == "clone":
+            clone(state, args.bank, args.dry_run)
+        else:
+            report = fill(state, args.banks, args.floor, args.rate, args.dry_run)
+            if report.failed or report.stopped:
+                return 1
     except (BaselineError, server.ApiError, eleven.ElevenError) as error:
-        print(f"voice-clone: {error}", file=sys.stderr)
+        print(f"voice-{args.command}: {error}", file=sys.stderr)
         return 1
     return 0
 

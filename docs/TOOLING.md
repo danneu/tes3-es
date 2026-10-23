@@ -829,3 +829,11 @@ Rule: `just voice-clone <bank>` samples the bank's longest calm English lines wi
 Why: the owner's manual flow, picking lines, joining them, cloning and generating, does not scale to 17 banks. A calm base voice with tags for the other tones needs one slot per bank (plan/261023-0940/E2, E8).
 
 Rejected: deleting an old voice to free a slot (the owner's call each time); re-cloning a bank that has a voice (done by hand in voice-ui).
+
+## TOOL-0475. `just voice-fill` gives every line of a bank one unheard clip (2026-10-23)
+
+Rule: `just voice-fill <bank>...` takes each line with Spanish text, no clip and no no-speech mark, male lines before twins, and publishes one take in its tone as `review: auto`, provenance entry before file. Twin moves are derived from the clips on disk once per bank, so a rerun finishes a killed run. It reads the usage counter once, counts what it sends at `--rate`, and stops before `--floor`. Failed free checks mark a clip `suspect` (`tools/voice/baseline.py#fill`). plan/261023-0940/D8-D10, D12, D14, I2, I3
+
+Why: 6,700 lines cannot be voiced by hand, and the counter lags (plan/261023-0940/E3), so trusting it alone could spend the reserve.
+
+Rejected: a queue or progress file, which a kill could leave disagreeing with the clips; driving the batch through the UI's HTTP API (plan/261023-0940/RI5).
