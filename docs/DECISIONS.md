@@ -965,11 +965,14 @@ Rejected:
 
 ## DEC-0274. A line that describes its speaker is split into Male and Female copies (2026-09-24)
 
-Rule: A line with no speaker-sex filter whose words describe the speaker ("Soy herrero", "orgulloso"), said by speakers who include women, becomes two infos: the original filtered Male, and a Spanish-only Female copy right after it, with the same filters otherwise, that changes only the words about the speaker. Both copies keep every topic id the line carries; where the feminine would drop one, the Female copy is reworded (DEC-0277). A line already narrowed by sex, or whose speakers include no woman, is not split.
+Rule: A line in any topic with no speaker-sex filter, whose words describe the speaker ("Soy herrero", "orgulloso") and which women say, becomes two infos: the original filtered Male, and right after it a Spanish-only Female copy, otherwise filtered the same, changing only the words about the speaker. Both keep every topic id; where the feminine would drop one, the Female copy is reworded (DEC-0277). A pair `gender_only` does not read as agreement ("este"/"esta") gets a `twins-sex-words.tsv` row.
 
-Why: owner, 2026-09-24: the ideal rendering, with no workaround; a masculine label on a woman reads as an error in Spanish.
+Why: owner, 2026-09-24: the ideal rendering; a masculine label on a woman reads as an error in Spanish.
 
-Rejected: wording without gender, including the priests' "Pertenezco al clero..." (roundabout next to "Soy herrero", and some classes have no neutral form); the masculine as a generic label; a mix of the two; leaving a line unsplit because its feminine drops a topic id.
+Rejected:
+- Wording without gender ("Pertenezco al clero..."): roundabout, and some classes have no neutral form.
+- The masculine as a generic label, or a mix.
+- Leaving a line unsplit because its feminine drops a topic id or its link is nearly unreachable: the speakers decide it.
 
 ## DEC-0277. Wording of the Female copies of a speaker-sex split (2026-09-24)
 
@@ -978,16 +981,6 @@ Rule: A Female copy changes only the words about the speaker; words about the pl
 Why: the regular feminines read naturally in context ("Soy barda" cannot be the Mexican wall there); the rewordings keep the link without a masculine noun for a woman.
 
 Rejected: "ropera" (a wardrobe); "mercadera" (rare); "dama caballero" (archaic, a title); "guardiana" for the priestess (links "guardia"); "yo misma hago de armero" (masculine for her); "el trabajo de armero lo hago yo misma" ("trabajo" links the topic "work").
-
-## DEC-0282. Self-descriptions in any topic are split by speaker sex (2026-09-24)
-
-Rule: A sex-Any line in any topic, not only "mi oficio", where the speaker describes themselves and women say it is split as DEC-0274 splits the class lines: the Male original, and a Female copy right after it that changes only the words about the speaker ("go free", "Twin Lamps", the Caldera Mine slave line). A word pair that `gender_only` does not read as agreement ("este"/"esta", "al pobre"/"a la pobre") gets a `twins-sex-words.tsv` row.
-
-Why: the women who say such a line would describe themselves in the masculine, and the split keeps every word the English says of the speaker.
-
-Rejected:
-- Neutral wordings ("%Name lo siente muchísimo", "%Name creía que sí..."): each drops a word the English says of the speaker, "poor" or "sure".
-- Leaving a line masculine because its link is nearly unreachable: the speakers decide it, not the link.
 
 ## DEC-0283. 2920 datelines read as Spanish dates (2026-09-24)
 

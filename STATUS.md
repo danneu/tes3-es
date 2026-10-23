@@ -103,8 +103,6 @@ earlier owner call go to the owner.
 
 - **"Encantación" notes** (DEC-0447, plan/261022-1259/D4). The five "encantación" notes hold
   one term-wide reason that a term row should own.
-- **DEC-0282** (DEC-0447). Delete it once DEC-0274 covers all
-  self-descriptions.
 - **Inverted marks** (DEC-0150): 2 `just links` lines.
 - **Spell canaries**. `just spell` skips `strict` (`spell.py#hunspell`),
   so an empty reply passes.
@@ -118,12 +116,6 @@ earlier owner call go to the owner.
   their English but sit on different recordings and follow their male
   lines' different wording ("Que seas"/"Ojalá seas", "servirte"/"ser de
   utilidad"); both halves were left to a later pass (RUN-A367).
-- **"Nigromantes"** (DEC-0296; editor). Two Morrowind lines capitalize
-  it mid-sentence ("un cubil de", "sacar a los"): lowercase them by the
-  English and add a lint row.
-- **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
-  says "Los necesito a todos cerca de mí para ser poderoso"; the English
-  wants them powerful, not him.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90
