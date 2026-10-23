@@ -721,7 +721,7 @@
         }
       }
     ],
-    "script_text": "Journal BM_BrodirGrove 40\r\nplayer->removeitem \"bk_sovngarde\" 1\r\nadditem \"bk_sovngarde\" 1\r\nChoice \"Lo siento, Ulfgar, no puedo ayudarte.\" 2 \"Te ayudaré, Ulfgar. Haré todo lo que esté en mi mano para derrotarte en un combate armado.\" 3"
+    "script_text": "Journal BM_BrodirGrove 40\r\nplayer->removeitem \"bk_sovngarde\" 1\r\nadditem \"bk_sovngarde\" 1\r\nChoice \"Lo siento, Ulfgar, no puedo ayudarte.\" 2 \"Te ayudaré, Ulfgar. Haré todo lo que esté en mi mano para derrotarte en combate armado.\" 3"
   },
   {
     "type": "DialogueInfo",
@@ -1199,7 +1199,7 @@
         }
       }
     ],
-    "script_text": "Choice \"Lo siento, Ulfgar, no puedo ayudarte.\" 2 \"Te ayudaré, Ulfgar. Haré todo lo que esté en mi mano para derrotarte en un combate armado.\" 3"
+    "script_text": "Choice \"Lo siento, Ulfgar, no puedo ayudarte.\" 2 \"Te ayudaré, Ulfgar. Haré todo lo que esté en mi mano para derrotarte en combate armado.\" 3"
   },
   {
     "type": "DialogueInfo",

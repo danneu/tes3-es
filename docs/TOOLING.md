@@ -447,3 +447,18 @@ keep in step.
 
 Rejected: a commit-msg hook that demands the token (plan/261022-1259/RI6);
 a separate counter file, a second copy of what git log holds.
+
+## TOOL-0453. Every script literal pairs with its English, a twin's apart (2026-10-22, extends DEC-0258)
+
+Rule: `tools/checks/twin_drift.py#literal_pairs` pairs a DialogueInfo whose
+id is no English id (a female twin, a regenerated id) through the English
+text align gave it: the English lines of its topic that say that text,
+when their scripts show one list of literals. A female twin's literals
+group apart, under "any [PcSex 1]", as its text does (DEC-0388).
+
+Why: the id lookup alone left out about a third of the result scripts
+with literals, and 37 drifting buttons with them.
+
+Rejected: pairing by position in the topic, which regenerated ids do not
+keep; one group for a twin and its male line, which reports every button
+a female player says in the feminine.

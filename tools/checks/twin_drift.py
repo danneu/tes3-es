@@ -42,10 +42,14 @@ and its buttons, Choice buttons, Say subtitles; tools/tree/literals.py),
 in Scripts and in DialogueInfo result scripts. A literal group is one
 English literal, whoever says it: a button reads one way across the game.
 Each Spanish literal pairs with the English one at its position in the
-English record (`literal_pairs`). Only gender agreement is excused here;
-every other wording that must differ, such as the two DEC-0339 renderings of
-"Nevermind" or a button that names a slave's sex, takes a keep row of kind
-"literal" with "any" as its who.
+English record (`literal_pairs`); a line whose id is no English id (a
+female twin, a regenerated id) finds its English record through the English
+text align gave it. A female twin's literals form their own groups, as its
+text does (DEC-0388), with " [PcSex 1]" after "any". Only gender agreement
+is excused here; every other wording that must differ, such as the two
+DEC-0339 renderings of "Nevermind" or a button that names a slave's sex,
+takes a keep row of kind "literal" with "any" (or "any [PcSex 1]") as its
+who.
 
 These differences are deliberate and are not counted, following the
 audit's classification:
@@ -134,6 +138,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
+from tools.tree.english import load as load_english  # noqa: E402
 from tools.tree.literals import script_literals  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
@@ -485,7 +490,63 @@ def speakerless_groups(aligned: str, who: dict[str, str],
     return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words)
 
 
-def literal_pairs(masters: list[Path], registry: Path, files: Files
+EnglishKey = tuple[str, str, str]
+# (English topic, English text) -> each literal list its lines' scripts show.
+ByText = dict[tuple[str, str], set[tuple[str, ...]]]
+
+
+def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], ByText]:
+    """The English masters' player-visible literals, by record and by line text.
+
+    By record as `typography.english_literals` keys them: (type, id, English
+    topic), a Script and the fallback of a DialogueInfo under the topic "".
+    By text: a DialogueInfo's (English topic, text), for a Spanish line
+    whose id is not the English one. One pass over the masters builds both.
+    """
+    by_id: dict[EnglishKey, list[str]] = {}
+    by_text: ByText = defaultdict(set)
+    for path in masters:
+        if not path.is_file():
+            continue
+        topic = ""
+        for rec in load_english(path):
+            kind = rec.get("type")
+            if kind == "Dialogue":
+                topic = str(rec.get("id", "")).lower()
+            field = "text" if kind == "Script" else "script_text" if kind == "DialogueInfo" else ""
+            if not field:
+                continue
+            script = rec.get(field)
+            found = script_literals(script) if isinstance(script, str) else []
+            if kind == "DialogueInfo":
+                by_text[(topic, str(rec.get("text") or "").strip())].add(tuple(found))
+            if isinstance(script, str):
+                rid = str(rec["id"]).lower()
+                if kind == "DialogueInfo":
+                    by_id[(kind, rid, topic)] = found
+                by_id.setdefault((kind, rid, ""), found)
+    return by_id, by_text
+
+
+def aligned_lines(aligned: str) -> tuple[dict[tuple[str, str], str], set[str]]:
+    """From one read of the aligned table: (Spanish topic, id) -> the English
+    text align gave each DialogueInfo line, for `literal_pairs`; and the
+    lower "dialogueinfo:id" keys of the female twins, for `literal_groups`."""
+    english: dict[tuple[str, str], str] = {}
+    twins: set[str] = set()
+    for row in read_aligned(aligned, core_only=True):
+        if row["type"] != "DialogueInfo" or row["field"] != "text":
+            continue
+        rid = row["id"].lower()
+        if row["en"] and row["topic"]:
+            english[(row["topic"].lower(), rid)] = typography.unescape(row["en"])
+        if row["match"] == align.MATCH_PLAYER_SEX_COPY:
+            twins.add(f"dialogueinfo:{rid}")
+    return english, twins
+
+
+def literal_pairs(masters: list[Path], registry: Path, files: Files,
+                  english_text: dict[tuple[str, str], str] | None = None
                   ) -> list[tuple[str, str, str]]:
     """(English literal, Spanish literal, "Type:id") for every player-visible
     literal (MessageBox, Choice, Say; tools/tree/literals.py) of a live
@@ -495,10 +556,13 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files
     record (a DialogueInfo through its topic, as typography reads it), and
     only when both records show the same number of literals: a Spanish
     script that adds a line has no safe pairing, so it is left out. A
-    DialogueInfo whose Spanish id is not the English one has no English
-    record to pair with and is left out too; pairing it would need
-    tools/tree/align.py to export the English id it matched."""
-    english = typography.english_literals(masters)
+    DialogueInfo whose id is no English id (a female twin, a speaker-sex
+    copy, a regenerated id) takes the English record through `english_text`,
+    the English text align gave it (`aligned_lines`): the English lines of
+    its English topic that say that text, when their scripts show one list
+    of literals. Lines of one text with two script shapes are left out, as
+    there is no telling which one the Spanish translates."""
+    english, by_text = english_scripts(masters)
     to_english = typography.english_topics(registry)
     out: list[tuple[str, str, str]] = []
     for records in files:
@@ -515,8 +579,13 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files
                 continue
             rid = str(rec.get("id") or "").lower()
             here = topic if kind == "DialogueInfo" else ""
-            found = english.get((str(kind), rid, to_english.get(here, here)),
-                                english.get((str(kind), rid, "")))
+            en_topic = to_english.get(here, here)
+            found = english.get((str(kind), rid, en_topic), english.get((str(kind), rid, "")))
+            if found is None and kind == "DialogueInfo" and english_text:
+                text = english_text.get((topic, rid))
+                shapes = by_text.get((en_topic, text.strip())) if text else None
+                if shapes and len(shapes) == 1:
+                    found = list(next(iter(shapes)))
             if found is None or len(found) != len(shown):
                 continue
             where = f"{kind}:{rec.get('id')}"
@@ -525,22 +594,29 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files
     return out
 
 
-def literal_groups(pairs: list[tuple[str, str, str]]) -> list[Group]:
-    """("", English, {Spanish: [records]}) for every English literal whose
+def literal_groups(pairs: list[tuple[str, str, str]],
+                   twins: set[str] | None = None) -> list[Group]:
+    """(who, English, {Spanish: [records]}) for every English literal whose
     Spanish differs other than in gender agreement. The group is the English
-    string alone, whoever says it: a button or a message reads one way.
+    string alone, whoever says it: a button or a message reads one way; who
+    is ANY_SPEAKER. `twins` holds the lower "dialogueinfo:id" keys of the
+    female twins: as in `collect` (DEC-0388), their literals are compared
+    only with each other, under ANY_SPEAKER + FEMALE_PLAYER, since a female
+    player's button may agree with her where the male line's does not.
 
     Grouping per speaker or topic was rejected: it split infos reused across
     topics into separate groups. No literal is a bark: `deliberate` is told
     no literal is voiced."""
-    table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    twins = twins or set()
+    table: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for en, es, where in pairs:
-        ids = table[en][es]
+        who = ANY_SPEAKER + (FEMALE_PLAYER if where.lower() in twins else "")
+        ids = table[(who, en)][es]
         if where not in ids:
             ids.append(where)
-    found = [("", en, dict(variants)) for en, variants in table.items()
+    found = [(who, en, dict(variants)) for (who, en), variants in table.items()
              if len(variants) > 1 and not deliberate(en, variants, False)]
-    return sorted(found, key=lambda g: g[1])
+    return sorted(found, key=lambda g: (g[1], g[0]))
 
 
 def read_keep(path: str) -> keeps.Keeps:
@@ -628,9 +704,10 @@ def main(argv: list[str]) -> int:
     said, voiced = speakerless_groups(args.aligned, who, voices, faction, sex, words)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
+    english_text, twins = aligned_lines(args.aligned)
     pairs = literal_pairs([layout.english(m) for m in layout.masters(layer)],
-                          layout.place(layer, "topics"), files)
-    literals = [(ANY_SPEAKER, en, variants) for _w, en, variants in literal_groups(pairs)]
+                          layout.place(layer, "topics"), files, english_text)
+    literals = literal_groups(pairs, twins)
     literals, kept_literals = excuse(literals, "literal", keep, used)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
     write(args.out_speakerless, "kind\ttopic\ten\tvariants\tids",

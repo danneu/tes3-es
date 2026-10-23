@@ -254,6 +254,12 @@ class PlayerSexTwinTests(unittest.TestCase):
         self.addCleanup(os.unlink, f.name)
         return f.name
 
+    def test_the_aligned_lines_give_each_line_its_english_and_the_twins(self) -> None:
+        english, twins = twin_drift.aligned_lines(self.aligned([
+            row("1", "Rats!\\n", "¡Ratas!", "Rats"), self.twin("1F", "¡Ratas!")]))
+        self.assertEqual(english, {("rats", "1"): "Rats!\n", ("t", "1f"): self.EN})
+        self.assertEqual(twins, {"dialogueinfo:1f"})
+
 
 class SexCopyTests(unittest.TestCase):
     """The Male and Female halves of a line split by speaker sex (DECISIONS
@@ -502,7 +508,7 @@ class LiteralTests(unittest.TestCase):
             ("Yes, here it is.", "Sí, aquí lo tienes.", "DialogueInfo:2"),
             ("Yes, here it is.", "Sí, aquí está.", "DialogueInfo:3"),
             ("No", "No", "Script:a"), ("No", "No", "Script:b")])
-        self.assertEqual(found, [("", "Yes, here it is.", {
+        self.assertEqual(found, [("any", "Yes, here it is.", {
             "Sí, aquí está.": ["DialogueInfo:1", "DialogueInfo:3"],
             "Sí, aquí lo tienes.": ["DialogueInfo:2"]})])
 
@@ -512,8 +518,24 @@ class LiteralTests(unittest.TestCase):
             ("Free the slave.", "Liberas a la esclava.", "DialogueInfo:2"),
             ("Thank him.", "Le das las gracias, agradecido.", "DialogueInfo:3"),
             ("Thank him.", "Le das las gracias, agradecida.", "DialogueInfo:4")]),
-            [("", "Free the slave.", {"Liberas al esclavo.": ["DialogueInfo:1"],
+            [("any", "Free the slave.", {"Liberas al esclavo.": ["DialogueInfo:1"],
                                       "Liberas a la esclava.": ["DialogueInfo:2"]})])
+
+    def test_a_female_twin_is_compared_only_with_female_twins(self) -> None:
+        """Intent: a female twin's literal may differ from its male line's
+        and must agree with the other female twins of its English (DEC-0388).
+        Why it exists: once literal_pairs paired the twins, the buttons a
+        female player says ("Soy una heroína obstinada") drifted from the male
+        lines' in one group."""
+        found = twin_drift.literal_groups([
+            ("I am a hero.", "Soy un héroe.", "DialogueInfo:1"),
+            ("I am a hero.", "Soy una heroína.", "DialogueInfo:1F"),
+            ("I am a hero.", "Soy un héroe.", "DialogueInfo:2"),
+            ("I am a hero.", "Soy toda una heroína.", "DialogueInfo:2F")],
+            {"dialogueinfo:1f", "dialogueinfo:2f"})
+        self.assertEqual(found, [("any [PcSex 1]", "I am a hero.", {
+            "Soy una heroína.": ["DialogueInfo:1F"],
+            "Soy toda una heroína.": ["DialogueInfo:2F"]})])
 
     def test_a_short_button_is_not_a_bark(self) -> None:
         found = twin_drift.literal_groups([("Ok", "Aceptar", "Script:a"),
@@ -521,7 +543,8 @@ class LiteralTests(unittest.TestCase):
         self.assertEqual([g[1] for g in found], ["Ok"])
 
     def pairs(self, english: list[dict[str, object]],
-              spanish: list[dict[str, object]]) -> list[tuple[str, str, str]]:
+              spanish: list[dict[str, object]],
+              aligned: dict[tuple[str, str], str] | None = None) -> list[tuple[str, str, str]]:
         with tempfile.TemporaryDirectory() as tmp:
             master = os.path.join(tmp, "master.json")
             with open(master, "w", encoding="utf-8") as f:
@@ -531,7 +554,7 @@ class LiteralTests(unittest.TestCase):
             with open(os.path.join(plugins, "records.json"), "w", encoding="utf-8") as f:
                 json.dump(spanish, f)
             return twin_drift.literal_pairs([Path(master)], Path(tmp) / "none.tsv",
-                                            list(align.src_files([plugins])))
+                                            list(align.src_files([plugins])), aligned)
 
     def test_literals_pair_by_position_and_a_say_path_is_not_text(self) -> None:
         en = 'MessageBox "Pick one" "Yes" "No"\r\nSay "Vo\\a.wav" "Hello"'
@@ -561,6 +584,34 @@ class LiteralTests(unittest.TestCase):
               "script_text": 'Choice "Nada." 1'}])
         self.assertEqual(found, [("I can get rid of them.", "Puedo librarte de ellas.",
                                   "DialogueInfo:1")])
+
+    def test_a_line_with_another_id_pairs_through_its_aligned_english(self) -> None:
+        """Intent: a Spanish line whose id is no English id (a female twin, a
+        regenerated id) pairs with the English line of its topic that says
+        the English align gave it, when that English names one script shape.
+        Why it exists: literal_pairs left out every such line, about a third
+        of the result scripts with literals (DEC-0360's twin gaps)."""
+        english = [
+            {"type": "Dialogue", "id": "rats", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "1", "text": "Rats!",
+             "script_text": 'Choice "I can get rid of them." 1'},
+            {"type": "DialogueInfo", "id": "2", "text": "Mice!",
+             "script_text": 'Choice "Cats." 1'},
+            {"type": "DialogueInfo", "id": "3", "text": "Mice!",
+             "script_text": 'Choice "Traps." 1'}]
+        spanish = [
+            {"type": "Dialogue", "id": "rats", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "1F", "text": "¡Ratas!",
+             "script_text": 'Choice "Puedo librarte de ellas." 1'},
+            {"type": "DialogueInfo", "id": "77", "text": "¡Ratas!",
+             "script_text": 'Choice "Yo me encargo." 1'},
+            {"type": "DialogueInfo", "id": "78", "text": "¡Ratones!",
+             "script_text": 'Choice "Gatos." 1'}]
+        aligned = {("rats", "1f"): "Rats!", ("rats", "77"): "Rats! ",
+                   ("rats", "78"): "Mice!"}
+        self.assertEqual(self.pairs(english, spanish, aligned), [
+            ("I can get rid of them.", "Puedo librarte de ellas.", "DialogueInfo:1F"),
+            ("I can get rid of them.", "Yo me encargo.", "DialogueInfo:77")])
 
 
 if __name__ == "__main__":
