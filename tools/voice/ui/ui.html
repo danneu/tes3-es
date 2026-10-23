@@ -806,6 +806,15 @@ function renderHeader() {
   });
   r1.appendChild(prev);
 
+  /* the audio the selected voice was cloned from, to judge the clone by */
+  var train = el("button", null, "Training audio");
+  train.title = "Play the audio ElevenLabs cloned this voice from";
+  train.addEventListener("click", function () {
+    if (!state.form.voice_id) { toast("pick a voice first"); return; }
+    play("/audio/training/" + enc(state.form.voice_id), train, "Training audio");
+  });
+  r1.appendChild(train);
+
   var msel = el("select");
   for (var m = 0; m < MODELS.length; m++) {
     var o = el("option", null, MODELS[m]);

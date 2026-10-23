@@ -202,6 +202,22 @@ class ElevenClient:
             )
         return payload
 
+    def training_audio(self, voice_id: str) -> bytes:
+        """Return the audio a cloned voice was trained on, its samples joined
+        in order (mp3 frames play back to back)."""
+        quoted = urllib.parse.quote(voice_id)
+        samples = self._json("GET", f"/v1/voices/{quoted}").get("samples") or []
+        if not samples:
+            raise ElevenError(f"voice {voice_id} has no training audio "
+                              f"(only cloned voices keep one)", status=404)
+        joined = bytearray()
+        for sample in samples:
+            sample_id = urllib.parse.quote(str(sample.get("sample_id") or ""))
+            payload, _content_type = self._request(
+                "GET", f"/v1/voices/{quoted}/samples/{sample_id}/audio")
+            joined += payload
+        return bytes(joined)
+
     def add_voice(
         self,
         name: str,

@@ -12,7 +12,7 @@ import secrets
 import shutil
 import threading
 import time
-from typing import Any
+from typing import Any, Callable
 import uuid
 
 from tools.tree.atomic import atomic_binary
@@ -27,6 +27,7 @@ CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
 SKIP_TOOL: str = "none"
 DEFAULT_SKIP_REASON: str = "no speech"
 GRUNT_SKIP_REASON: str = "grunt; keeps the English"
+VOICE_ID: re.Pattern[str] = re.compile(r"[A-Za-z0-9]{1,64}")
 # A clip's provenance tool, and whether the owner has heard it: `auto` for
 # a batch take, `approved` once heard (plan/261023-0940/D5, I1).
 CLIP_TOOLS: frozenset[str] = frozenset({"elevenlabs", "manual"})
@@ -426,6 +427,19 @@ class Store:
     def sample_dir(self, group_key: str) -> Path:
         """Return the directory holding one group's voice-clone samples."""
         return self.sample_root / group_key.replace("/", "_")
+
+    def training_audio(self, voice_id: str, fetch: Callable[[str], bytes]) -> Path:
+        """Return the local copy of a voice's training audio, fetching it once:
+        a voice's training audio never changes."""
+        if not VOICE_ID.fullmatch(voice_id):
+            raise ValueError(f"not an ElevenLabs voice id: {voice_id!r}")
+        path = self.sample_root / "elevenlabs" / f"{voice_id}.mp3"
+        if not path.is_file():
+            payload = fetch(voice_id)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with atomic_binary(path) as target:
+                target.write(payload)
+        return path
 
     def sample_files(self, group_key: str, sample_id: str) -> tuple[Path, Path]:
         """Return the (mp3, metadata) paths of one sample."""

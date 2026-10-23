@@ -845,3 +845,11 @@ Rule: voice-ui's Review mode serves a queue derived on every load, never stored:
 Why: after a batch fill, the owner's work is listening; one key per verdict lets them stop anywhere and resume where the clips say, with the likeliest failures heard first.
 
 Rejected: a stored queue or position, which could drift from the provenance (plan/261023-0940/I3).
+
+## TOOL-0477. Voice-ui plays the audio a voice was cloned from (2026-10-23)
+
+Rule: voice-ui's "Training audio" button plays the selected voice's training audio as ElevenLabs keeps it, fetched once into the layer's tmp folder (`tools/voice/ui/store.py#Store.training_audio`). It works for any cloned voice, hand-made or auto.
+
+Why: judging a clone means hearing what it was cloned from. The bank's newest built sample is not that: it changes with the next build, lives in a throwaway folder, and hand-made voices from older samples have none.
+
+Rejected: playing the local sample named by the voice's `cloned_from`, which voices cloned before that field, or whose sample was deleted, lack.

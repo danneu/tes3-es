@@ -1006,6 +1006,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ApiError(str(error), status=400) from error
             self.send_file(mp3, "audio/mpeg")
             return
+        if kind == "training" and len(raw) == 2:
+            # The audio a voice was cloned from, as ElevenLabs keeps it, so
+            # the owner can judge a clone against its source.
+            try:
+                mp3 = state.store.training_audio(urllib.parse.unquote(raw[1]),
+                                                 state.client.training_audio)
+            except ValueError as error:
+                raise ApiError(str(error), status=400) from error
+            self.send_file(mp3, "audio/mpeg")
+            return
         if kind == "cand" and len(raw) >= 3:
             candidate_id = urllib.parse.unquote(raw[-1])
             entry = state.entry(urllib.parse.unquote("/".join(raw[1:-1])))

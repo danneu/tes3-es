@@ -245,6 +245,19 @@ class StoreTests(unittest.TestCase):
         store.Store(self.root).set_provenance(path, {"tool": "elevenlabs", "review": "approved"})
         self.assertEqual((self.store.provenance_for(path) or {})["review"], "approved")
 
+    def test_training_audio_is_fetched_once_and_ids_are_checked(self) -> None:
+        fetched: list[str] = []
+
+        def fetch(voice_id: str) -> bytes:
+            fetched.append(voice_id)
+            return b"mp3"
+
+        first = self.store.training_audio("wpSB3l133nxlFgRqjb9C", fetch)
+        again = self.store.training_audio("wpSB3l133nxlFgRqjb9C", fetch)
+        self.assertEqual((first, first.read_bytes(), fetched), (again, b"mp3", ["wpSB3l133nxlFgRqjb9C"]))
+        with self.assertRaises(ValueError):
+            self.store.training_audio("../voices", fetch)
+
     def test_candidate_ids_are_unique_and_in_creation_order(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
         self.assertEqual(self.store.candidate_ids(path), [])
