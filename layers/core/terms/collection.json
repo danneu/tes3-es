@@ -34285,7 +34285,7 @@
         "sense": "Armor name."
       },
       "spanish": {
-        "preferred": "Escudo velothi",
+        "preferred": "Escudo de los velothianos",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -34296,15 +34296,19 @@
           "Velothi's Shield"
         ],
         "forward_spanish_forms": [
-          "Escudo velothi"
+          "Escudo de los velothianos"
         ]
       },
-      "rationale": "Two different English names ('Velothi's Shield', 'Velothian Shield') must not share one Spanish name (brief 8). The possessive keeps the loanword as an invariable adjective, lower case with the demonyms; the -an form goes to Velothian Shield.",
+      "rationale": "Two different English names ('Velothi's Shield', 'Velothian Shield') must not share one Spanish name. The owner ruling of 2026-10-22 makes the people 'velothianos' everywhere (velothi.people), so the possessive reads 'de los velothianos', and the adjective 'velothiano' stays with Velothian Shield.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Escudo velothiano",
-          "reason": "Two different English names ('Velothi's Shield', 'Velothian Shield') must not share one Spanish name (brief 8). The possessive keeps the loanword as an invariable adjective, lower case with the demonyms; the -an form goes to Velothian Shield."
+          "reason": "the name of the Velothian Shield; two English names must not share one Spanish name."
+        },
+        {
+          "form": "Escudo velothi",
+          "reason": "the English noun as an invariable adjective; the owner ruled 'velothiano' for the people everywhere (velothi.people)."
         }
       ],
       "decision_refs": [
@@ -49526,6 +49530,118 @@
         }
       ],
       "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "airship.vehicle",
+      "english": {
+        "canonical": "airship",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Louis Beauchamp's patched-together Dwemer flying ship (quest BM_Airship)."
+      },
+      "spanish": {
+        "preferred": "aeronave",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "barco volador",
+            "reason": "Louis Beauchamp's own word for his ship (DEC-0086), and the Frostmoth rumor's 'flying ship'; not a default for anyone else."
+          }
+        ],
+        "unclassified": [
+          "aeronaves"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "airship"
+        ],
+        "forward_spanish_forms": [
+          "aeronave",
+          "aeronaves",
+          "barco volador"
+        ]
+      },
+      "rationale": "Owner ruling (2026-10-22): everything but Louis Beauchamp's own speech says 'aeronave': the journal, its quest name 'La aeronave de retazos', the player's Choice lines and the captain's journal. A 'dirigible' is a steerable balloon, which this ship is not; the captain's journal compares it to a sea ship. Louis himself says 'barco volador' (DEC-0086), the alternative form; the Frostmoth rumor's English says 'flying ship' and keeps it too.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "dirigible",
+          "reason": "a steerable balloon, not the ship the captain compares to a sea ship."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0086"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "velothi.people",
+      "english": {
+        "canonical": "Velothi",
+        "aliases": [
+          "Velothian"
+        ],
+        "inflections": [],
+        "sense": "The ancestral Chimer people and their culture, noun and adjective; the town Ald Velothi keeps its name."
+      },
+      "spanish": {
+        "preferred": "velothiano",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "Ald Velothi",
+            "reason": "the town's name, kept as it is. A name field takes no sense rule or exception, and two Ald Velothi activator names carry it, so the place name is an accepted form rather than an excluded sense."
+          }
+        ],
+        "unclassified": [
+          "velothiana",
+          "velothianos",
+          "velothianas"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Velothi",
+          "Velothian"
+        ],
+        "forward_spanish_forms": [
+          "velothiano",
+          "velothiana",
+          "velothianos",
+          "velothianas",
+          "Ald Velothi"
+        ]
+      },
+      "rationale": "Owner ruling (2026-10-22): the people and the adjective are 'velothiano/a/os/as' everywhere, lower case. Spanish forms a demonym with a suffix, not by keeping the English noun (DEC-0031), demonyms are lower case (DEC-0030), and the armor already said 'Casco velothiano' and 'Escudo velothiano'. Velothi's Shield is 'Escudo de los velothianos', so it stays apart from the Velothian Shield. The place Ald Velothi keeps its name.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "los Velothi",
+          "reason": "the English noun kept as a capitalized plural; Spanish builds the demonym."
+        },
+        {
+          "form": "velothi",
+          "reason": "an invariable English adjective."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0030",
+        "DEC-0031"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

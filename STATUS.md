@@ -117,18 +117,13 @@ earlier owner call go to the owner.
   Unsplitting the Ordinator to "¡Imbécil!" would unify it (owner).
 - **Partial terms** (TOOL-0080). Give each `partial` term a `rationale`
   or close its `limitations`.
-- **Player-sex leftovers** (DEC-0388; editor). The twin
-  2743228013242411209F says "Querida amiga, no seas prestatario ni
-  comerciante honrado", a proverb said to her; it needs a ruling (from
-  RUN-A379). 23 groups of twins share their English but sit on different
-  recordings and follow their male lines' different wording ("Que
-  seas"/"Ojalá seas", "servirte"/"ser de utilidad"); both halves were left
-  to a later pass (RUN-A367).
+- **Player-sex leftovers** (DEC-0388; editor). 23 groups of twins share
+  their English but sit on different recordings and follow their male
+  lines' different wording ("Que seas"/"Ojalá seas", "servirte"/"ser de
+  utilidad"); both halves were left to a later pass (RUN-A367).
 - **"Nigromantes"** (DEC-0296; editor). Two Morrowind lines capitalize
   it mid-sentence ("un cubil de", "sacar a los"): lowercase them by the
   English and add a lint row.
-- **Airship word** (DEC-0336; editor). Louis Beauchamp's Greeting_1 lines
-  say "aeronave", the BM_Airship journal "dirigible": pick one.
 - **Helseth's "poderoso"** (editor; from RUN-A358). 113622580206369781
   says "Los necesito a todos cerca de mí para ser poderoso"; the English
   wants them powerful, not him.
@@ -153,10 +148,6 @@ earlier owner call go to the owner.
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
-- **Names leftovers** (editor). Decide if the two "espada corta" (topic,
-  skill) differ; settle periodical and scripture title case (DEC-0356);
-  DEC-0342's term calls ("Velothianos", "casa no llorada", Legion
-  usted).
 - **Name-cap narration** (DEC-0025). Rewrite term reasons that narrate
   the 31/38-character caps; drop the dead "Ministerio de la Verdad"
   `name` rows (case-exceptions.tsv) and check that rows match a name.
