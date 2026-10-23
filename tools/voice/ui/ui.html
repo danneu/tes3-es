@@ -151,6 +151,7 @@ a { color: var(--accent); }
 .cpath .src { color: var(--fg2); display: block; margin-top: 2px; word-break: normal; overflow-wrap: anywhere; }
 .cen { color: var(--fg2); white-space: pre-wrap; }
 .ces textarea { width: 100%; min-height: 40px; resize: vertical; }
+.ces input.direction { width: 100%; margin-top: 4px; }
 .cact { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .cact .line { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .dur { color: var(--fg2); font-size: 11px; }
@@ -265,6 +266,7 @@ var state = {
   voices: [],
   voicesLoaded: false,
   edits: {},
+  directions: {},
   form: null,
   job: null,
   jobTimer: null,
@@ -662,6 +664,7 @@ async function selectGroup(key) {
   state.job = null;
   state.cursor = -1;
   state.edits = {};
+  state.directions = {};
   state.selection = {};
   state.samples = [];
   state.building = false;
@@ -1650,6 +1653,13 @@ function buildRow(f, index) {
       if (state.updateEst) { state.updateEst(); }
     });
     ces.appendChild(ta);
+    var dir = el("input", "direction");
+    dir.type = "text";
+    dir.placeholder = "direction, e.g. [sneering] or [furious, shouting]";
+    dir.title = "Audio tags sent ahead of the line (v3/v4 models); never part of the source line";
+    dir.value = state.directions[f.path] || "";
+    dir.addEventListener("input", function () { state.directions[f.path] = dir.value; });
+    ces.appendChild(dir);
   } else {
     ces.appendChild(el("div", "notextlbl", "no text"));
   }
@@ -1773,8 +1783,8 @@ function buildChip(f, c, index) {
   var del = el("button", "linkbtn");
   confirmClick(del, "Delete", function () { deleteCandidate(f, id); });
   chip.appendChild(del);
-  chip.title = [id, c.voice_name, c.model_id, c.seed !== undefined ? "seed " + c.seed : "",
-    c.created || ""].filter(Boolean).join(" / ");
+  chip.title = [id, c.voice_name, c.model_id, c.direction || "",
+    c.seed !== undefined ? "seed " + c.seed : "", c.created || ""].filter(Boolean).join(" / ");
   return chip;
 }
 
@@ -1800,6 +1810,8 @@ async function generateOne(f, btn) {
   var body = { path: f.path };
   var t = textFor(f);
   if (t !== (f.spanish || "")) { body.text = t; }
+  var d = (state.directions[f.path] || "").trim();
+  if (d) { body.direction = d; }
   if (!t) { toast("no text to synthesize"); return; }
   if (btn) { btn.disabled = true; btn.textContent = "..."; }
   try {

@@ -242,8 +242,14 @@ class State:
 
     # --- generation -------------------------------------------------------
 
-    def generate(self, path: str, text: str | None = None) -> dict[str, Any]:
-        """Synthesize one candidate for a voice file and normalize it."""
+    def generate(
+        self, path: str, text: str | None = None, direction: str | None = None
+    ) -> dict[str, Any]:
+        """Synthesize one candidate for a voice file and normalize it.
+
+        `direction` holds audio tags sent ahead of the line; the metadata keeps
+        it apart from `text`, so staleness still compares the words alone.
+        """
         entry = self.entry(path)
         real_path = entry["path"]
         config = self.store.voice_for(entry["group"])
@@ -255,9 +261,14 @@ class State:
             raise ApiError(f"no Spanish text for {real_path}", status=400)
         settings: dict[str, Any] = {**store.DEFAULT_SETTINGS, **dict(config.get("settings") or {})}
         model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
+        direction = (direction or "").strip()
+        try:
+            sent = eleven.directed_text(direction, spoken, model_id)
+        except ValueError as error:
+            raise ApiError(str(error), status=400) from error
         seed = random.randint(0, 2**31 - 1)
         payload = self.client.text_to_speech(
-            str(config["voice_id"]), spoken, model_id, settings, seed
+            str(config["voice_id"]), sent, model_id, settings, seed
         )
         candidate_id = store.uuid7()
         meta: dict[str, Any] = {
@@ -272,6 +283,8 @@ class State:
             "created": store.now_stamp(),
             "candidate": candidate_id,
         }
+        if direction:
+            meta["direction"] = direction
         self.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
         target = self.audio_cache.loudness(
@@ -717,7 +730,12 @@ class Handler(BaseHTTPRequestHandler):
             body = self.body()
             path = str(body.get("path") or "")
             text = body.get("text")
-            self.send_json(state.generate(path, str(text) if text is not None else None))
+            direction = body.get("direction")
+            self.send_json(state.generate(
+                path,
+                str(text) if text is not None else None,
+                str(direction) if direction is not None else None,
+            ))
             return
         if raw == ["api", "accept-current-text"]:
             body = self.body()

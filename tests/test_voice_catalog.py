@@ -197,6 +197,26 @@ class VoiceSettingsTests(unittest.TestCase):
         self.assertEqual(prepared["speed"], 0.9)
 
 
+class DirectedTextTests(unittest.TestCase):
+    """A direction leads the line as audio tags, only on models that read them."""
+
+    def test_no_direction_sends_the_line_unchanged(self) -> None:
+        self.assertEqual(eleven.directed_text("  ", "Esstúpido.", "eleven_multilingual_v2"),
+                         "Esstúpido.")
+
+    def test_bracketed_tags_lead_the_line(self) -> None:
+        self.assertEqual(eleven.directed_text("[furious] [shouting]", "¡Muere!", "eleven_v4"),
+                         "[furious] [shouting] ¡Muere!")
+
+    def test_a_bare_direction_becomes_one_tag(self) -> None:
+        self.assertEqual(eleven.directed_text(" sneering ", "Esstúpido.", "eleven_v4"),
+                         "[sneering] Esstúpido.")
+
+    def test_a_model_that_speaks_tags_refuses_a_direction(self) -> None:
+        with self.assertRaises(ValueError):
+            eleven.directed_text("[sneering]", "Esstúpido.", "eleven_multilingual_v2")
+
+
 class StoreTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()

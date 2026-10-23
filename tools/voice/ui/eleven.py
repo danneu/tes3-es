@@ -25,6 +25,9 @@ MODELS: tuple[str, ...] = (
     "eleven_flash_v2_5",
     "eleven_turbo_v2_5",
 )
+# Models that read [bracketed] audio tags as delivery directions; the others
+# would speak them aloud.
+TAG_MODELS: frozenset[str] = frozenset({"eleven_v3", "eleven_v4", "eleven_v4_turbo"})
 
 _ENVRC_LINE = re.compile(
     r"^\s*(?:export\s+)?" + KEY_NAME + r"\s*=\s*[\"']?([^\"'\s#]+)[\"']?\s*$"
@@ -234,6 +237,23 @@ class ElevenClient:
             "voice_id": voice_id,
             "requires_verification": bool(decoded.get("requires_verification")),
         }
+
+
+def directed_text(direction: str, text: str, model_id: str) -> str:
+    """Return the text to synthesize: the line led by its audio-tag direction.
+
+    A direction with no brackets is one tag, so "sneering" becomes
+    "[sneering]" and is never read aloud. Raises ValueError for a direction on
+    a model outside TAG_MODELS.
+    """
+    direction = direction.strip()
+    if not direction:
+        return text
+    if model_id not in TAG_MODELS:
+        raise ValueError(f"{model_id} speaks audio tags aloud; use one of {sorted(TAG_MODELS)}")
+    if "[" not in direction:
+        direction = f"[{direction}]"
+    return f"{direction} {text}"
 
 
 def voice_settings(settings: dict[str, Any]) -> dict[str, Any]:
