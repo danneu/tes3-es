@@ -31,6 +31,9 @@ class CloneTests(unittest.TestCase):
                  line("d/m/Hlo_DM003.mp3", "¿Qué quieres?"), line("d/m/Atk_DM001.mp3", "¡Muere!"),
                  line("d/m/Hit_DM001.mp3", "¡Ay!"), line("d/m/Fle_DM001.mp3", "¡Socorro!"),
                  line("d/m/Hlo_DM001F.mp3", "Hola.", twin_of="d/m/Hlo_DM001.mp3")]
+        for entry in files:
+            entry["english"] = f"English of {entry['path']}."
+        self.files = files
         state = object.__new__(server.State)
         state.vo_root = root / "vo"
         for entry in files:
@@ -64,6 +67,14 @@ class CloneTests(unittest.TestCase):
             picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
         # Hlo_DM002 (5 s), then DM003 (4 s) would pass 8 s, so DM001 (3 s);
         # the twin and the aggressive, pain and fear lines are left out.
+        self.assertEqual([entry["path"] for entry in picked],
+                         ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
+
+    def test_the_sample_takes_a_repeated_english_line_once(self) -> None:
+        # Hlo_DM003 says the same as the longer Hlo_DM002, give or take case and spaces.
+        self.files[1]["english"] = "Your actions bring a price on your head."
+        self.files[2]["english"] = " your actions bring a price on your head. "
+        picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
         self.assertEqual([entry["path"] for entry in picked],
                          ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
 
@@ -149,9 +160,13 @@ class FillTests(unittest.TestCase):
         return [str(call.args[1]) for call in self.state.client.text_to_speech.call_args_list]
 
     def test_a_fill_voices_every_line_male_lines_first_and_moves_the_twin(self) -> None:
+        # The queue puts the twin last; the pool may send its takes in any order.
+        queued = baseline.unfilled(self.state, baseline.bank_entries(self.state, "n/m"),
+                                   baseline.Report())
+        self.assertEqual(queued[-1]["spanish"], "¡Fuera, forastera!")
         report = baseline.fill(self.state, ["n/m"])
         self.assertEqual(report.filled, {"n/m": 3})
-        self.assertEqual(self.sent()[-1], "¡Fuera, forastera!")
+        self.assertIn("¡Fuera, forastera!", self.sent())
         made = self.state.store.provenance()
         self.assertEqual({made[path]["review"] for path in made}, {"auto"})
         self.assertEqual(made["n/m/Hlo_1.mp3"]["checks"]["ratio"], 1.2)

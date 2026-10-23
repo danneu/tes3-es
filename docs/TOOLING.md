@@ -824,7 +824,7 @@ Rejected: a check that finds partial files after the fact.
 
 ## TOOL-0474. `just voice-clone` clones a bank from its calm lines and auditions its tones (2026-10-23)
 
-Rule: `just voice-clone <bank>` samples the bank's longest calm English lines within the cloning limits, clones them, saves the voice with each tone's default direction, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
+Rule: `just voice-clone <bank>` samples the bank's longest calm English lines within the cloning limits, each text once, clones them, saves the voice with each tone's default direction, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
 
 Why: the owner's manual flow, picking lines, joining them, cloning and generating, does not scale to 17 banks. A calm base voice with tags for the other tones needs one slot per bank (plan/261023-0940/E2, E8).
 

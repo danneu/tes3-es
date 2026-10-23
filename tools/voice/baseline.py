@@ -101,7 +101,9 @@ def bank_entries(state: server.State, bank: str) -> list[dict[str, Any]]:
 
 def pick_sample(state: server.State, entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Return the bank's longest calm lines that fit the cloning limits,
-    longest first. Twins are left out: they replay their male line's audio."""
+    longest first. Twins are left out: they replay their male line's audio.
+    A line whose English another picked line already says is left out too:
+    a repeat adds no new speech to the sample."""
     calm = [entry for entry in entries
             if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == "calm"]
     sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in calm]
@@ -114,12 +116,15 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]]) -> list[dict
                 timed.append((seconds, entry))
     state.audio_cache.save()
     picked: list[dict[str, Any]] = []
+    said: set[str] = set()
     total = 0.0
     for seconds, entry in sorted(timed, key=lambda item: (-item[0], item[1]["path"])):
         if len(picked) == server.MAX_SAMPLE_FILES:
             break
-        if total + seconds > server.MAX_SAMPLE_SECONDS:
+        english = " ".join((entry["english"] or "").split()).casefold()
+        if english in said or total + seconds > server.MAX_SAMPLE_SECONDS:
             continue
+        said.add(english)
         picked.append(entry)
         total += seconds
     if not picked:
