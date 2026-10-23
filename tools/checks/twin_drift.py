@@ -51,10 +51,12 @@ These differences are deliberate and are not counted, following the
 audit's classification:
 
   * barks: in a Voice topic only, an English line of at most 16
-    characters and two words with no `%` variable, such as "Groan." or
-    "Hmph!". These are not counted: a voice line keeps its actor's
-    interjection (DEC-0331). A short answer in a spoken topic ("Very
-    well.") is not a bark.
+    characters and two words with no `%` variable that only writes
+    sounds (`is_sound`), such as "Hmph!" or "AAAIIEE.". These are not
+    counted: a subtitle writes the sound its own clip makes (DEC-0331).
+    A stage direction ("Groan.", "Cough") takes one form per English form
+    (DEC-0360), and a word ("Fool!") reads the same in every copy, so
+    both count; so does a short answer in a spoken topic ("Very well.").
   * gender agreement: variants that differ only in gendered endings or
     articles (o/a, os/as, el/la, un/una ...), which follow a sex or item
     filter rather than a choice of wording. Only o/a endings are stems, so
@@ -158,13 +160,36 @@ def fold(text: str) -> str:
     return re.sub(r"[^\w]+", " ", text.casefold()).strip()
 
 
-def is_bark(en: str, voice: bool) -> bool:
-    """A short sound line of a Voice topic, not counted as drift (DEC-0331).
+# A written sound, one word of it: vowels and h only ("AAAIIEE", "Ahh"); a
+# run with no vowel ("Hmm", "Grr", "Shh"); one vowel letter, repeated or
+# not, closed by "ph" ("Hmph", "Humph", "Oomph"); a word that opens on its
+# one vowel and closes on "gh" ("Ugh", "Ungh", "Arrgh"; "Sigh" and "Cough"
+# are words, "Fresh" ends in "sh"); or any word with a letter three times
+# running ("Ummm").
+SOUND = re.compile(r"[aeiouh]+|[^aeiouy]+|[^aeiou]*(?:([aeiou])\1*)?[^aeiou]*ph"
+                   r"|([aeiou])\2*[^aeiou]*gh|\w*(\w)\3\3\w*", re.IGNORECASE)
+LETTERS = re.compile(r"[^\W\d_]+")
 
-    Only a Voice topic has barks; a short line of a spoken topic ("Very
-    well.") is an answer and must read the same every time.
+
+def is_sound(en: str) -> bool:
+    """Whether an English line only writes sounds (`SOUND`), not words or
+    a stage direction ("Groan.", "Cough", "Yell.")."""
+    words = LETTERS.findall(en)
+    return bool(words) and all(SOUND.fullmatch(word) for word in words)
+
+
+def is_bark(en: str, voice: bool) -> bool:
+    """A short written sound of a Voice topic, not counted as drift.
+
+    Its Spanish subtitle writes the sound its own clip makes (DEC-0331), so
+    sibling records may differ. A stage direction ("Groan.") is not one: it
+    takes one Spanish form per English form (DEC-0360). Nor is a word
+    ("Fool!", "Go away."), which reads the same in every copy, and only a
+    Voice topic has barks: a short line of a spoken topic ("Very well.")
+    is an answer.
     """
-    return voice and len(en) <= 16 and len(en.split()) <= 2 and "%" not in en
+    return (voice and len(en) <= 16 and len(en.split()) <= 2 and "%" not in en
+            and is_sound(en))
 
 
 def stem(word: str) -> str:

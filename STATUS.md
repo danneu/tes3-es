@@ -110,10 +110,12 @@ earlier owner call go to the owner.
   so an empty reply passes.
 - **Variety speed**. Speed up `just variety`, the longest check of a
   cold `just check`; same report.
-- **Twin gaps** (DEC-0360). Measure `twin_drift` without
-  `tools/checks/twin_drift.py#is_bark`; keep it only for written sounds
-  that follow the clip (DEC-0331), not for stage directions. Pair what
-  `#literal_pairs` skips.
+- **Twin gaps** (DEC-0360). Pair what
+  `tools/checks/twin_drift.py#literal_pairs` skips. Unify the Bloodmoon
+  Idle "Ummm... pudding!" ("Ummm..."/"Mmm...", one English clip), then
+  lower the `twins.groups` ratchet to 0. The narrowed bark rule left 11
+  more Voice groups reported (stage directions such as "Yell." and words
+  such as "Fool!"; `tmp/core/twin-drift-speakerless.tsv`).
 - **Voice leftovers** (editor). Term row "pudding" "pudin"; "Día de
   Santa Abundancia" in all five Bloodmoon Idle lines (three say "día")
   and a proper-nouns row; variety rows for "cansino", "ojo avizor"?

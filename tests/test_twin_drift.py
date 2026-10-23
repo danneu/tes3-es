@@ -43,10 +43,28 @@ class TwinDriftTests(unittest.TestCase):
         ], {"1": "a", "2": "b", "3": ""})
         self.assertEqual(found, [])
 
+    def test_only_written_sounds_are_barks(self) -> None:
+        """DEC-0331: a subtitle follows its own clip's sound; DEC-0360: a
+        stage direction takes one form; a word reads the same in each copy."""
+        for sound in ("Hmph!", "Humph.", "Oomph!", "Ungh!", "Arrgh!", "AAAIIEE.", "Hmm.",
+                      "Ummm..."):
+            with self.subTest(sound=sound):
+                self.assertTrue(twin_drift.is_bark(sound, True))
+                self.assertFalse(twin_drift.is_bark(sound, False))
+        for line in ("Groan.", "Cough", "Yell.", "Sigh.", "Fool!", "Go away.", "Right.",
+                     "Fresh game.", "Hey!", "Ummm... pudding!"):
+            with self.subTest(line=line):
+                self.assertFalse(twin_drift.is_bark(line, True))
+        found = self.groups([
+            row("1", "Groan.", "Gemido.", "Hit"),
+            row("2", "Groan.", "¡Ugh!", "Hit"),
+        ], {"1": "x", "2": "x"})
+        self.assertEqual([g[1] for g in found], ["Groan."])
+
     def test_barks_and_gender_variants_are_deliberate(self) -> None:
         found = self.groups([
-            row("1", "Groan.", "¡Nnngh!", "Hit"),
-            row("2", "Groan.", "¡Ugh!", "Hello"),
+            row("1", "Hmph!", "¡Bah!", "Hit"),
+            row("2", "Hmph!", "¡Hmph!", "Hello"),
             row("3", "You look tired, friend.", "Pareces cansado, amigo."),
             row("4", "You look tired, friend.", "Pareces cansada, amiga."),
         ], {"1": "x", "2": "x", "3": "x", "4": "x"})
