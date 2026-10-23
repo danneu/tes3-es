@@ -557,3 +557,11 @@ Rule: a `script_text` row may change only `'` into `"` where the master's `'` si
 Why: the engine ends a string only at `"` (references/openmw f4bec414, `components/compiler/scanner.cpp#Scanner::scanName`), so the forged deed Choice mis-parses; core keeps the master (DEC-0348(3)), and a fix that keeps every character but a delimiter changes no text (DEC-0431(6)).
 
 Rejected: fixing core. A free-form script row: it could change text or code. Matching the Spanish by its words.
+
+## TOOL-0468. A topic rename re-hashes the pairs it moves (2026-10-23)
+
+Rule: `rename_topic.py` re-hashes, under the new id, the male half of each player-sex pair in the renamed topic whose hash matched the old id (`tools/checks/player_sex.py#rehash_renamed`). A pair that had already moved keeps its hash and still fails.
+
+Why: `male_hash` holds the topic, so renaming "sigue tu camino" left its pair failing the gate with nothing changed.
+
+Rejected: a topic-free male hash, which would miss a line moved to another topic; syncing every pair of the topic, which would accept a half that moved before the rename.

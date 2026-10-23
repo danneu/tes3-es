@@ -109,9 +109,6 @@ earlier owner call go to the owner.
 - **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
-  Open: `rename_topic.py` leaves `player-sex-pairs.tsv` male hashes stale
-  (the hash holds the topic), so a rename needs `player_sex sync` until it
-  re-syncs them itself.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90

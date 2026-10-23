@@ -65,7 +65,9 @@ Dialogue record was renamed: the `topic` column of
 `player-sex-reviewed.tsv` and the `dialogue` column of
 `player-sex-pairs.tsv` (`player_sex_review.renamed_topic`). A verdict row
 left under the old id names no line, so the scan would fail it as stale
-and its line as unreviewed.
+and its line as unreviewed. A pair's male hash holds the topic, so each
+pair that was in sync is re-hashed under the new id
+(`player_sex.rehash_renamed`).
 
 A new id that itself equals a live English Topic id (of any master) is
 refused, unless --force: this is the same trap in reverse, and letting it
@@ -99,7 +101,7 @@ from tools.layout import tree
 from tools.tree import split
 from tools.links import topics
 
-from tools.checks import player_sex_review
+from tools.checks import player_sex, player_sex_review
 from tools.links import linkmap  # noqa: E402
 from tools.links import phrase_forms
 
@@ -535,6 +537,10 @@ def main(argv: list[str]) -> None:
             moved = player_sex_review.renamed_topic(path, renamed_plugins, old, new, column,
                                                     dry_run)
             print(f"  {name} rows {'to update' if dry_run else 'updated'}: {moved}")
+        rehashed = player_sex.rehash_renamed(
+            PAIRS or str(layout.place(layer, "player-sex-pairs")), dirs, old, new, dry_run)
+        print(f"  player-sex-pairs.tsv male hashes {'to update' if dry_run else 'updated'}: "
+              f"{rehashed}")
 
     for master in sorted(masters):
         if case_only:

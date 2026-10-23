@@ -578,6 +578,33 @@ def resolve(row: PairRow, index: Index) -> tuple[Located | None, str]:
     return found[0], ""
 
 
+def rehash_renamed(path: str, dirs: Iterable[str], old: str, new: str,
+                   dry_run: bool = False) -> int:
+    """Re-hash the male half of each pair in the renamed topic that was in
+    sync under `old`, since `male_hash` holds the topic; how many rows.
+    `tools/edit/rename_topic.py` runs it after the rename, so a rename alone
+    leaves no pair failing. A pair that had already moved keeps its old hash
+    and still fails."""
+    if not path or not os.path.exists(path):
+        return 0
+    table = read_table(path)
+    index = index_dirs(Path(d) for d in dirs)
+    changed_rows = 0
+    for row in table.rows:
+        male, _why = resolve(row, index)
+        if male is None or male.topic.lower() not in (old.lower(), new.lower()):
+            continue
+        if row.male != male_hash(male.rec, old):
+            continue
+        fresh = male_hash(male.rec, new)
+        if fresh != row.male:
+            row.male = fresh
+            changed_rows += 1
+    if changed_rows and not dry_run:
+        write_table(table)
+    return changed_rows
+
+
 def moved(row: PairRow, male: Located) -> list[str]:
     """The halves ("male", "female") that moved since the row was accepted."""
     twin = male.after()

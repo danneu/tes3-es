@@ -25,6 +25,12 @@ def dial(topic: str, deleted: bool = False, kind: str = 'Topic') -> Record:
             'id': topic, 'dialogue_type': kind}
 
 
+def info(iid: str) -> Record:
+    return {'type': 'DialogueInfo', 'flags': '', 'id': iid, 'prev_id': '', 'next_id': '',
+            'data': {'dialogue_type': 'Topic', 'speaker_sex': 'Any'},
+            'text': '', 'filters': [], 'script_text': ''}
+
+
 class Repo:
     """A throwaway repository: one layer with an English master and one
     Spanish plugin translating it."""
@@ -169,6 +175,35 @@ class PlayerSexTablesTests(RenameTopicTest):
                                 ['Morrowind (es)', '1', 'otro'],
                                 ['Bloodmoon (es)', '2', 'maestro se ha ido']])
         self.assertIn('Morrowind (es)\t3\tamo se ha ido\t', pairs.read_text(encoding='utf-8'))
+
+
+    def test_a_pair_in_sync_stays_in_sync(self) -> None:
+        """Regression (release audit): renaming "sigue tu camino" left the
+        pair of 106411591944909590 failing, its male hash holding the old
+        topic. A pair that had already moved keeps failing."""
+        from tools.checks import player_sex as ps
+        male = dict(info('5'), text='Hola, amigo.', next_id='5F')
+        twin = dict(info('5F'), text='Hola, amiga.', prev_id='5')
+        drifted = dict(info('6'), text='Otro.', prev_id='5F', next_id='6F')
+        twin6 = dict(info('6F'), text='Otra.', prev_id='6')
+        self.tree.en_master('Morrowind', [dial('master is gone', deleted=True)])
+        self.tree.es_file('0699_maestro_se_ha_ido.json',
+                          [dial('maestro se ha ido'), male, twin, drifted, twin6])
+        pairs = self.tree.layout.place('core', 'player-sex-pairs')
+        pairs.parent.mkdir(parents=True, exist_ok=True)
+        pairs.write_text(
+            '# plugin\tmale_id\tdialogue\tmale\tfemale\tstate\tnote\n'
+            f'Morrowind (es)\t5\t\t{ps.male_hash(male, "maestro se ha ido")}'
+            f'\t{ps.female_hash(twin)}\taccepted\tn\n'
+            f'Morrowind (es)\t6\t\tstale\t{ps.female_hash(twin6)}\taccepted\tn\n',
+            encoding='utf-8')
+        code, out = self.run_main('maestro se ha ido', 'amo se ha ido',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertIn('player-sex-pairs.tsv male hashes updated: 1', out)
+        text = pairs.read_text(encoding='utf-8')
+        self.assertIn(f'\t5\t\t{ps.male_hash(male, "amo se ha ido")}\t', text)
+        self.assertIn('\t6\t\tstale\t', text)
 
 
 class StubNoopTests(RenameTopicTest):
