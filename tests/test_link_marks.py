@@ -73,6 +73,18 @@ class LinkMarksTest(unittest.TestCase):
         self.assertEqual(stale[0].stale_line("links"),
                          "links: stale link-keep.tsv:4 zz vivec stale")
 
+    def test_female_twin_takes_its_male_lines_keep_row(self) -> None:
+        self.write("lanza", topic("lanza"))
+        self.write("Greeting 1", topic("Greeting 1",
+            ("g1", "Greeting", "¡Lanza tu hechizo, forastero!"),
+            ("g1F", "Greeting", "¡Lanza tu hechizo, forastera!"),
+            ("g2F", "Greeting", "¡Lanza tu hechizo, forastera!")))
+        with open(self.keep, "w", encoding="utf-8") as f:
+            f.write("# " + "\t".join(link_marks.KEEP_COLUMNS) + "\n"
+                    + "g1\tlanza\thomonym: the verb\n")
+        findings, kept, stale = link_marks.check([self.src], None, self.out, self.keep)
+        self.assertEqual(([f["id"] for f in findings], kept, stale), (["g2F"], 2, []))
+
     def test_report_escapes_newlines(self) -> None:
         self.write("Vivec", topic("Vivec"))
         self.write("Greeting 1", topic("Greeting 1",

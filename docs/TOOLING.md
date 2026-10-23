@@ -339,8 +339,9 @@ Rejected: `gc.disable()` in each check (every new check must repeat it).
 ## TOOL-0412. A twin carries its male line's keep rows; a protected line moves only by name (2026-10-21)
 
 Rule: (1) A female twin is covered by its male line's row in the
-`variety-keep`, `spell-nofix` and `spell-skip` lists; every reader of those
-lists asks `tools/tree/align.py#listed_key` instead of testing membership.
+`variety-keep`, `spell-nofix`, `spell-skip` and `link-keep` lists; readers
+ask `tools/tree/align.py#listed_key` (`link-keep`:
+`tools/links/link_marks.py#keep_row`), never membership.
 (2) No script edits a record the `variety-keep` or `spell-nofix` list names,
 a twin through its male line included: `player_sex split` and `reslot`
 refuse it, and `batch-apply` even with `--force`, unless `--allow-protected

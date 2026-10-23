@@ -38,7 +38,7 @@ of the tree keeps (see its docstring); default the layer's `link-keep` file:
     id<TAB>topic<TAB>note
 One row per reviewed line the owner accepted (the topic is granted by
 another line, or the mark is the natural wording and the link does not
-matter). A row that excuses nothing is stale: it is printed one line per
+matter). A female twin is covered by its male line's row (`keep_row`). A row that excuses nothing is stale: it is printed one line per
 row and the check exits 1, as it does for every exception file.
 
 Summary on stderr, so stdout carries only the report:
@@ -109,6 +109,19 @@ def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS)
 
 
+def keep_row(keep: keeps.Keeps, rid: str, topic: str) -> keeps.Key | None:
+    """The row excusing `topic` in line `rid`, a female twin's own row first.
+
+    A twin keeps its male line's wording around the topic, so the male
+    line's row covers it, as `align.listed_key` does for the record lists.
+    """
+    own = keep.match((rid.lower(), topic))
+    suffix = align.TWIN_SUFFIX.lower()
+    if own is None and rid.lower().endswith(suffix):
+        return keep.match((rid.lower()[:-len(suffix)], topic))
+    return own
+
+
 def read_english(path: str) -> dict[str, str]:
     """DialogueInfo id (lower) -> English text; ambiguous ids are dropped."""
     by_id: dict[str, str] = {}
@@ -153,7 +166,7 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
             for topic in lost_links(text, trie):
                 if topic == own and dialogue_type == "Topic":
                     continue  # the player clicked this topic to hear the line
-                excuse = keep.match((rid.lower(), topic))
+                excuse = keep_row(keep, rid, topic)
                 if excuse is not None:
                     used.add(excuse)
                     kept += 1
