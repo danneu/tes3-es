@@ -101,8 +101,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **"Encantación" notes** (DEC-0447, plan/261022-1259/D4). The five "encantación" notes hold
-  one term-wide reason that a term row should own.
 - **Spell canaries**. `just spell` skips `strict` (`spell.py#hunspell`),
   so an empty reply passes.
 - **Variety speed**. Speed up `just variety`, the longest check of a
