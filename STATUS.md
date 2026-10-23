@@ -108,10 +108,10 @@ earlier owner call go to the owner.
   checked (`just build expansion-delay`); left: the in-game smoke test of
   `docs/plans/20261023-expansion-delay-layer.md#5-done-test`, then the first
   release. A fresh clone needs `just mod-fetch expansion-delay <ESP>`.
-- **Patch for Purists layer** (DEC-0477; paused for Expansion Delay). A Spanish
-  PfP layer is the first mod layer and the fix path; research and earlier
-  decisions in `docs/plans/20261022-pfp-layer-research.md`. Credit PfP's
-  authors when it ships.
+- **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
+  replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
+  calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
+  (P0 next). Credit PfP's authors when it ships.
 - **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
   not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
   leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell
