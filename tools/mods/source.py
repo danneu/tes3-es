@@ -75,15 +75,31 @@ def fingerprint(value: Any) -> str:
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:FINGERPRINT]
 
 
+def grid_of(rec: Record) -> str:
+    """An exterior cell's or path grid's grid as a key part, `x,y`."""
+    grid = (rec.get('data') or {}).get('grid') or [0, 0]
+    return f'{grid[0]},{grid[1]}'
+
+
 def record_key(rec: Record, topic: str) -> str:
     """How the pin and the text table name a source record: `Header`,
     `<Type>:<id>`, and an INFO under its topic, `DialogueInfo:<topic>:<id>`
-    (INFO ids are unique only inside a topic)."""
+    (INFO ids are unique only inside a topic). An interior cell is keyed by
+    its name and an exterior one by its grid, `Cell:x,y`, since exteriors
+    may share a name or have none. A path grid is keyed by its cell the
+    same way: by name when its grid is 0,0, which is an interior's, as
+    OpenMW reads it (`apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load`),
+    else by grid."""
     kind = str(rec.get('type'))
     if kind in ('Header', 'TES3'):
         return 'Header'
     if kind == 'DialogueInfo':
         return f'DialogueInfo:{topic}:{rec.get("id")}'
+    if kind == 'Cell' and 'IS_INTERIOR' not in str((rec.get('data') or {}).get('flags', '')):
+        return f'Cell:{grid_of(rec)}'
+    if kind == 'PathGrid':
+        grid = grid_of(rec)
+        return f'PathGrid:{rec.get("cell") if grid == "0,0" else grid}'
     rid = rec.get('id') or rec.get('effect_id') or rec.get('skill_id') or rec.get('name')
     return f'{kind}:{rid}'
 

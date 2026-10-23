@@ -605,3 +605,11 @@ Rule: `tools/mods/` pins, fetches, generates and releases a mod layer (`just mod
 Why: a core change can break a layer unseen, and the source sits outside git.
 
 Rejected: a receipt per layer, which the gate would pass with core's alone; skipping a missing source.
+
+## TOOL-0481. Draft mod layers and implicit core text (2026-10-23)
+
+Rule: a mod layer's `[mod] draft = true` makes its build emit every record it can and write the rest, each with a named reason, to `tmp/<layer>/<plugin>.refused.tsv`; without it any refusal fails the build. A draft's `<layer>:<check>` rows print their counts as `draft` and gate nothing, but a crash or a failed build still fails the run; `just release` refuses a draft. A visible string with no text row takes the parent partner's Spanish while their English is equal. The pin keys exterior cells and path grids by grid. Amends TOOL-0480.
+
+Why: Patch for Purists is built in phases (`docs/plans/20261023-pfp-replacement-layer.md`), and a partial plugin must not hide what it leaves out; a row per string core already translates is noise.
+
+Rejected: gating only the supported kinds; a branch; a `core` row per string.

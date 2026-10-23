@@ -6,16 +6,20 @@ import contextlib
 import copy
 import io
 import json
+import os
 from pathlib import Path
+import shutil
+import sys
 import tempfile
 import unittest
 from typing import Any
+from unittest.mock import patch
 
 import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source, runner
-from tools.mods import generate, merge, source as mod_source_lib, table
+from tools.mods import generate, merge, release, source as mod_source_lib, table
 from tools.mods.renames import Maps
 
 Record = dict[str, Any]
@@ -70,6 +74,17 @@ class LayoutTests(Fixture):
                 layout.write_layer(Path(temp), name, parent, masters, [], mod='A.esp')
                 with self.assertRaises(layout.LayoutError):
                     layout.Tree(Path(temp))
+
+
+    def test_draft_is_an_optional_boolean_of_mod(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            layout.write_layer(Path(temp), 'core', None, ['M'], [])
+            path = layout.write_layer(Path(temp), 'a', 'core', [], [], mod='A.esp', draft=True)
+            self.assertTrue(layout.Tree(Path(temp)).layer('a').draft)
+            path.write_text(path.read_text().replace('draft = true', 'draft = "yes"'))
+            with self.assertRaises(layout.LayoutError):
+                layout.Tree(Path(temp))
+        self.assertFalse(self.make().layer('ed').draft)
 
 
 class GeneratorTests(Fixture):
@@ -145,10 +160,27 @@ class GeneratorTests(Fixture):
         self.make(core_files=core)
         self.assertIn('splits its line k2', self.error())
 
-    def test_an_unknown_class_stops_the_build(self) -> None:
-        records = fx.source() + [{'type': 'Static', 'flags': '', 'id': 'rock', 'mesh': 'r.nif'}]
+    def test_an_unsupported_class_stops_the_build(self) -> None:
+        records = fx.source() + [fx.interior('Hall', ['a', 'b', 'z'])]
         self.make(records=records)
-        self.assertIn('Static:rock: Static records are not supported', self.error())
+        self.assertIn('Cell:Hall: Cell records are not supported', self.error())
+
+    def test_a_textless_record_the_parent_lacks_is_copied_through(self) -> None:
+        sound = {'type': 'SoundGen', 'flags': '', 'id': 'bob0001', 'sound_gen_type': 'Moan',
+                 'creature': 'bob', 'sound': 'moan'}
+        rock = {'type': 'Static', 'flags': '', 'id': 'rock', 'mesh': 'r.nif'}
+        self.make(records=fx.source() + [sound, rock])
+        out = self.by_id(self.generate())
+        self.assertEqual((out['bob0001'], out['rock']), (sound, rock))
+
+    def test_a_new_object_with_a_name_needs_our_own_row(self) -> None:
+        records = fx.source() + [fx.npc('ann', 'Ann')]
+        self.make(records=records, found=[row for row in fx.rows(records) if row[0] != 'Npc:ann'])
+        self.assertIn("Npc:ann: name: no row of the text table for 'Ann'", self.error())
+        own = [(*row[:3], 'Ana', 'ours') if row[0] == 'Npc:ann' else row
+               for row in fx.rows(records)]
+        fx.write_rows(self.tree.place('ed', 'mod-text'), own)
+        self.assertEqual(self.by_id(self.generate())['ann']['name'], 'Ana')
 
     def test_a_cell_value_with_no_spanish_cover_stops_the_build(self) -> None:
         records = fx.source()
@@ -175,6 +207,185 @@ class GeneratorTests(Fixture):
         self.assertIn('names a string the source lacks', self.error())
         fx.write_rows(self.tree.place('ed', 'mod-text'), fx.rows(records))
         self.assertIn('AddTopic "rumores"', self.by_id(self.generate())['new']['text'])
+
+
+class ImplicitTextTests(Fixture):
+    """A string with no row takes the parent partner's Spanish while their
+    English is equal; a row is needed only for our own Spanish."""
+
+    def header_only(self, records: list[Record]) -> list[tuple[str, str, str, str, str]]:
+        return [row for row in fx.rows(records) if row[0] == 'Header']
+
+    def test_equal_english_resolves_without_a_row(self) -> None:
+        self.make()
+        with_rows = self.generate()
+        fx.write_rows(self.tree.place('ed', 'mod-text'), self.header_only(fx.source()))
+        self.assertEqual(self.generate(), with_rows)
+
+    def test_changed_english_without_a_row_is_refused(self) -> None:
+        records = fx.source()
+        records[5]['text'] = 'Rumor A, changed.'
+        self.make(records=records, found=self.header_only(records))
+        error = self.error()
+        self.assertIn("DialogueInfo:rumors:a: text: no row of the text table for "
+                      "'Rumor A, changed.'", error)
+        self.assertIn("the parent partner's English is 'Rumor A.'", error)
+
+    def test_our_own_row_overrides_the_parent(self) -> None:
+        records = fx.source()
+        own = [(*row[:3], 'Dos, a nuestro modo.', 'ours') if row[0] == 'DialogueInfo:kept:k2'
+               else row for row in self.header_only(records) + [
+                   r for r in fx.rows(records) if r[0] == 'DialogueInfo:kept:k2']]
+        self.make(records=records, found=own)
+        self.assertEqual(self.by_id(self.generate())['k2']['text'], 'Dos, a nuestro modo.')
+
+    def test_a_layer_with_no_text_table_has_no_rows(self) -> None:
+        self.make()
+        self.tree.place('ed', 'mod-text').unlink()
+        self.assertEqual(table.layer_rows(self.tree, 'ed'), [])
+        self.assertIn("Header: description: no row of the text table for 'A mod.'",
+                      self.error())
+
+
+class PinKeyTests(Fixture):
+    """Plan G0: every source record has its own pin key."""
+
+    def test_exteriors_key_by_grid_and_path_grids_by_their_cell(self) -> None:
+        key = mod_source_lib.record_key
+        self.assertEqual(key(fx.exterior('', (1, -2)), ''), 'Cell:1,-2')
+        self.assertEqual(key(fx.exterior('Balmora', (-3, -2)), ''), 'Cell:-3,-2')
+        self.assertEqual(key(fx.interior('Hall', []), ''), 'Cell:Hall')
+        self.assertEqual(key(fx.path_grid('Hall', (0, 0)), ''), 'PathGrid:Hall')
+        self.assertEqual(key(fx.path_grid('Sadrith Mora', (17, 4)), ''), 'PathGrid:17,4')
+        found = mod_source_lib.fingerprints([fx.exterior('', (1, 2)), fx.exterior('', (2, 1))])
+        self.assertEqual(set(found), {'Cell:1,2', 'Cell:2,1'})
+
+    def test_a_duplicate_key_is_refused(self) -> None:
+        self.make()
+        records = fx.source() + [fx.exterior('', (1, 2)), fx.exterior('Here', (1, 2))]
+        path = fx.write_source(self.tree, 'ed', records, pin=False)
+        with self.assertRaises(mod_source_lib.SourceError) as raised:
+            mod_source.problems(self.tree, 'ed')
+        self.assertIn("two records share the key 'Cell:1,2'", str(raised.exception))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(mod_source.main(['--layer', 'ed']), 1)
+        self.assertIn('mod-source: 1 problems', out.getvalue())
+        with self.assertRaises(mod_source_lib.SourceError):
+            mod_source_lib.repin(self.tree, 'ed', path, None, None, None)
+
+
+class DraftTests(Fixture):
+    """Plan D6: a draft layer emits what it can, reports the rest, gates
+    nothing and is not released."""
+
+    def records(self) -> list[Record]:
+        """The fixture source with a cell (an unsupported kind) and a line
+        the parent lacks (a new INFO)."""
+        source = fx.source()
+        return (source[:4] + [fx.interior('Hall', ['a', 'b', 'z'])] + source[4:]
+                + [fx.info('k3', 'k2', 'Kept three.')])
+
+    def build(self) -> tuple[int, str]:
+        err = io.StringIO()
+        with patch.dict(os.environ, {'TES3CONV': 'cp'}), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = generate.build(self.tree, 'ed')
+        return code, err.getvalue()
+
+    def test_a_draft_build_emits_what_it_can_and_reports_the_rest(self) -> None:
+        self.make(records=self.records(), draft=True)
+        self.assertEqual(self.build()[0], 0)
+        self.assertTrue((self.tree.out('ed') / fx.MOD).is_file())
+        built = generate.read_built(self.tree, 'ed')
+        ids = [r.get('id', r.get('name')) for r in built]
+        self.assertNotIn('Hall', ids)
+        self.assertNotIn('k3', ids)
+        self.assertIn('k2', ids)
+        self.assertEqual(built[0]['num_objects'], len(built) - 1)
+        report = generate.refusal_report(self.tree, 'ed').read_text()
+        self.assertIn('2 of 10.', report)
+        self.assertIn('# kind not supported: Cell\t1\n', report)
+        self.assertIn('# new INFO\t1\n', report)
+        self.assertIn('\nDialogueInfo:kept:k3\tnew INFO\tthe parent has no line k3', report)
+        self.assertEqual(generate.read_refused(self.tree, 'ed'),
+                         {'Cell:Hall': 'kind not supported: Cell',
+                          'DialogueInfo:kept:k3': 'new INFO'})
+
+    def test_a_layer_that_is_not_a_draft_still_fails_on_a_refusal(self) -> None:
+        self.make(records=self.records())
+        code, err = self.build()
+        self.assertEqual(code, 1)
+        self.assertIn('generate: Cell:Hall: Cell records are not supported', err)
+        self.assertIn('generate: nothing built', err)
+        self.assertFalse(generate.refusal_report(self.tree, 'ed').exists())
+
+    def test_the_checks_read_a_partial_plugin(self) -> None:
+        self.make(records=self.records(), draft=True)
+        self.build()
+        self.assertEqual(sorted(mod_coverage.problems(self.tree, 'ed')[0]),
+                         ['refused Cell:Hall: kind not supported: Cell',
+                          'refused DialogueInfo:kept:k3: new INFO'])
+        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
+        self.assertEqual(check_esm_reverts.mod_findings('ed'), [])
+        self.assertNotIn(('DialogueInfo', 'kept', 'k3'), layer_clash.emitted(self.tree, 'ed'))
+        # A stale report is a problem: the checks read it.
+        generate.refusal_report(self.tree, 'ed').write_text('# nothing refused\n')
+        self.assertIn('the refusal report differs from what the generator refuses; '
+                      'run the build', mod_coverage.problems(self.tree, 'ed')[0])
+
+    def test_release_refuses_a_draft(self) -> None:
+        self.make(records=self.records(), draft=True)
+        self.build()
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(release.release(self.tree, 'ed'), 1)
+        self.assertIn('release: layer ed is a draft', err.getvalue())
+        self.assertFalse((self.root / 'release').exists())
+
+    def run_checks(self, commands: dict[str, list[str]]) -> tuple[Any, Any]:
+        for name, value in (('worktree_tree', None), ('fingerprint', {})):
+            patcher = patch.object(runner, name, lambda *_a, v=value: v)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        out = self.root / 'receipt'
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            receipt = runner.execute(self.tree, 'core', out, commands)
+            status = runner.inspect(self.tree, out, commands)
+        self.printed = printed.getvalue()
+        return receipt, status
+
+    def command(self, text: str, code: int) -> list[str]:
+        return [sys.executable, '-c', f'import sys; print({text!r}); sys.exit({code})']
+
+    def test_a_draft_layers_checks_count_but_do_not_gate(self) -> None:
+        self.make(draft=True)
+        commands = {'ed:mod-coverage': self.command('mod-coverage: 3 problems, 0 rows', 1)}
+        receipt, status = self.run_checks(commands)
+        row = receipt['checks'][0]
+        self.assertEqual((row['status'], row['metrics'], row['draft']),
+                         ('draft', {'problems': 3}, True))
+        self.assertTrue(receipt['passed'])
+        self.assertTrue(status['passed'])
+        self.assertIn("ed:mod-coverage: draft {'problems': 3}", self.printed)
+
+    def test_a_draft_check_that_crashes_or_a_failed_draft_build_fails(self) -> None:
+        self.make(draft=True)
+        for name, command in (('ed:mod-coverage', self.command('Traceback', 1)),
+                              ('ed:build', self.command('generate: nothing built', 1))):
+            with self.subTest(name=name):
+                shutil.rmtree(self.root / 'receipt', ignore_errors=True)
+                receipt, status = self.run_checks({name: command})
+                self.assertEqual(receipt['checks'][0]['status'], 'failed')
+                self.assertFalse(receipt['passed'])
+                self.assertFalse(status['passed'])
+
+    def test_the_same_counts_fail_a_layer_that_is_not_a_draft(self) -> None:
+        self.make()
+        receipt, status = self.run_checks(
+            {'ed:mod-coverage': self.command('mod-coverage: 3 problems, 0 rows', 1)})
+        self.assertEqual(receipt['checks'][0]['status'], 'failed')
+        self.assertFalse(receipt['passed'])
 
 
 class MergeTests(unittest.TestCase):
@@ -353,13 +564,15 @@ class CoverageTests(Fixture):
         self.write_built(self.generate())
         self.assertEqual(self.run_check(), [])
 
-    def test_a_string_with_no_row_and_a_row_with_no_string_fail(self) -> None:
+    def test_a_string_with_neither_row_nor_partner_and_a_row_with_no_string_fail(
+            self) -> None:
         found = fx.rows(fx.source())
         self.make(found=found[1:] + [('Npc:bob', 'name', '0' * 16, 'Bob', 'ours')])
         self.write_built([])
         problems = self.run_check()
-        self.assertIn("no row for Header description 'A mod.' (english "
-                      f"{table.String('', '', 'A mod.').key[2]})", problems)
+        self.assertIn("Header: description: no row of the text table for 'A mod.' (english "
+                      f"{table.String('', '', 'A mod.').key[2]}) and the parent has no partner",
+                      problems)
         self.assertIn(f'line {len(found) + 1} names a string the source lacks: Npc:bob name '
                       '(english 0000000000000000)', problems)
 

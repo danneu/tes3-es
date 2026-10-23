@@ -200,6 +200,11 @@ class Layer:
     # for a translation layer. A mod layer declares no master and no plugin
     # directory: the build generates its one plugin (tools/mods/generate.py).
     mod: str | None = None
+    # A mod layer still being built (plan D6 of
+    # docs/plans/20261023-pfp-replacement-layer.md): its build emits what it
+    # can and reports the rest, its checks print counts without gating, and
+    # its release is refused.
+    draft: bool = False
 
 
 def _strings(value: object, where: str) -> list[str]:
@@ -219,12 +224,17 @@ def parse(path: Path) -> Layer:
         raise LayoutError(f'{path}: keys must be exactly {sorted(keys)} (and an optional mod), '
                           f'not {sorted(data)}')
     mod: str | None = None
+    draft = False
     if 'mod' in data:
         table = data['mod']
-        if not isinstance(table, dict) or set(table) != {'plugin'} or not isinstance(
+        if not isinstance(table, dict) or set(table) - {'draft'} != {'plugin'} or not isinstance(
                 table['plugin'], str) or not table['plugin']:
-            raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin')
+            raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
+                              'draft')
         mod = table['plugin']
+        draft = table.get('draft', False)
+        if not isinstance(draft, bool):
+            raise LayoutError(f'{path}: [mod] draft must be true or false')
         if '/' in mod or mod in ('.', '..'):
             raise LayoutError(f'{path}: mod plugin {mod!r} is not a file name')
     for key in ('id', 'parent', 'version', 'release'):
@@ -252,7 +262,7 @@ def parse(path: Path) -> Layer:
                           'and no plugin')
     return Layer(id=name, parent=data['parent'] or None, version=data['version'],
                  release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
-                 home=path.parent, mod=mod)
+                 home=path.parent, mod=mod, draft=draft)
 
 
 class Tree:
@@ -563,11 +573,12 @@ def override(fixture: Tree) -> Iterator[Tree]:
 
 def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 plugins: list[tuple[str, str]], version: str = '0.0.0',
-                release: str | None = None, mod: str | None = None) -> Path:
+                release: str | None = None, mod: str | None = None,
+                draft: bool = False) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
-    layer generating that plugin. Nothing else is created:
+    layer generating that plugin, a draft one with `draft`. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
     """
     path = root / LAYERS_DIR / name / DECLARATION
@@ -584,6 +595,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                   f'master = {json.dumps(master, ensure_ascii=False)}']
     if mod is not None:
         lines += ['', '[mod]', f'plugin = {json.dumps(mod, ensure_ascii=False)}']
+        if draft:
+            lines.append('draft = true')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

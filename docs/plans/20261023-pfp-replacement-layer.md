@@ -137,8 +137,10 @@ Each comes with its check, or a sharper existing one.
 
 - G0. Pin keys for unnamed exterior cells (by grid) and path grids.
   Check: `mod-source` pins every record on a unique key.
-- G1. Copy through text-less records core does not carry, and emit the
-  16 new objects with own names. Check: `mod-coverage` counts them.
+- G1. Copy through text-less records core does not carry. The 16 new
+  named objects are emitted once they have own Spanish (P1). Check:
+  `mod-coverage` counts them. A string with no own row takes core's
+  Spanish while the English matches (TOOL-0481).
 - G2. The own-records store of D2, and the format-only rule of D3.
   Check: `mod-coverage` resolves each string to core, own or reused.
 - G3. New and moved INFOs: prev_id mapped from the merged English order
@@ -181,6 +183,8 @@ Each comes with its check, or a sharper existing one.
 - NotCell "Holamayan" in `Morrowind lore` 250417798244615144 (P2).
 - Spanish names of the 2 new topics (P2).
 - The HR_Shurinbaal 10 Name flag (P2).
+- The header author: PfP's author plus " (traducción: danneu)" is 50
+  bytes, over the header's 32 (P5).
 - The 2 asset collisions, BookArt `MagicStoneMap4.dds` and Textures
   `tx_menubook_next_over.dds` (P5).
 

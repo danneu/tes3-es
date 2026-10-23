@@ -448,11 +448,13 @@ def mod_texts(layer: str) -> Iterator[Text]:
     core's text, checked there."""
     from tools.mods import source as mod_source, table
     layout = tree()
+    own = [row for row in table.layer_rows(layout, layer) if row.spanish != table.CORE]
+    if not own:
+        return
     english = {s.key: s.english
                for s in table.strings(mod_source.load(layout, layer).records)}
-    for row in table.read(layout.path(layer, 'mod-text')):
-        if row.spanish != table.CORE:
-            yield Text(row.record, row.field, row.spanish, english.get(row.key))
+    for row in own:
+        yield Text(row.record, row.field, row.spanish, english.get(row.key))
 
 
 def texts(layer: str) -> Iterator[Text]:

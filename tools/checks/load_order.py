@@ -7,7 +7,8 @@ content, then the layer's plugin. The final state must hold:
   - no refused file, no INFO with no dialogue, no INFO after a DELETED DIAL;
   - no live topic whose English id the parent erases (a renamed topic);
   - every record the source defines live from the layer's plugin, by
-    mapped key, with the plugin's text;
+    mapped key, with the plugin's text (a draft's refused records aside,
+    tools/mods/generate.py#read_refused);
   - each topic the plugin touches in the parent's order, the plugin's lines
     in place.
 
@@ -94,7 +95,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
     built = generate.read_built(layout, layer)
     keys = [generate.mapped_key(maps, rec, dial)
-            for rec, dial in generate.with_dialogue(source.records)]
+            for rec, dial in generate.emitted_source(layout, layer, source.records)]
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
     files = maps.english_files + maps.parent_files + [plugin_file(name, built)]

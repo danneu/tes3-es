@@ -1,9 +1,10 @@
-# The text table of Expansion Delay (es) (tools/mods/table.py): one row per
-# player-visible string of the pinned English mod. `record` is the pin's
-# record key, `english` a fingerprint of the English, and `spanish` either
-# `core` (the text of core's partner record, valid while its English equals
-# the mod's) or our own Spanish, which needs a note. `mod-coverage` checks
-# that every visible string has exactly one row.
+# The text table of Expansion Delay (es) (tools/mods/table.py): at most one
+# row per player-visible string of the pinned English mod. `record` is the
+# pin's record key, `english` a fingerprint of the English, and `spanish`
+# either `core` (the text of core's partner record, valid while its English
+# equals the mod's) or our own Spanish, which needs a note. A string with no
+# row takes core's text on the same terms. `mod-coverage` checks that every
+# visible string resolves and that every row names one.
 #
 # record	field	english	spanish	note
 Header	description	721f3ed42dd1215f	Este mod modera la prisa con que las expansiones de Bethesda irrumpen en la partida: retrasa los ataques de la Hermandad Oscura (Tribunal) y reserva a unos pocos personajes los temas de conversación invasivos de Bloodmoon.\r\n\r\nv1.3	ours: the English description would show in the launcher (plan Q6)

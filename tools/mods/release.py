@@ -6,7 +6,8 @@ layer's player notes, `@VERSION@` filled in), `VERSION` and
 `content=` line that the player pastes after the tes3-es block, since the
 plugin's masters make OpenMW refuse it before core's plugins. It ships no
 ini text, font or assets: those are core's. Run after the build (`just
-release <layer>` builds first).
+release <layer>` builds first). A draft layer is refused (plan D6 of
+docs/plans/20261023-pfp-replacement-layer.md).
 
 Usage: python3 -m tools.mods.release --layer ID
 """
@@ -37,6 +38,11 @@ def release(layout: Tree, layer: str) -> int:
     item = layout.layer(layer)
     if item.mod is None or item.parent is None:
         print(f'release: layer {item.id} is no mod layer', file=sys.stderr)
+        return 1
+    if item.draft:
+        print(f'release: layer {item.id} is a draft ([mod] draft = true in its layer.toml): '
+              'its plugin leaves records out and its checks do not gate; finish it and '
+              'remove the flag first', file=sys.stderr)
         return 1
     built = layout.out(item.id) / item.mod
     if not built.is_file():

@@ -111,7 +111,11 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0 next). Credit PfP's authors when it ships.
+  (P0 done: `layers/pfp/` is a draft layer; P1 next). `just build pfp`
+  writes the draft plugin and `tmp/pfp/Patch for Purists.refused.tsv`, the
+  refusals by reason. A fresh clone needs `just mod-fetch pfp <ESM>`. Open
+  for the owner: PfP's author plus " (traducción: danneu)" is 50 bytes, over
+  the header's 32 (refused in the draft). Credit PfP's authors when it ships.
 - **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
   not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
   leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell

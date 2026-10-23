@@ -42,7 +42,19 @@ Record = dict[str, Any]
 
 
 class MapError(ValueError):
-    """A lookup the parent's maps cannot answer: the generator stops."""
+    """A lookup the parent's maps cannot answer: the generator refuses the
+    record. `reason` names the class of refusal for a draft build's report
+    (tools/mods/generate.py#Refusal); empty for a missing input, which
+    no record is to blame for."""
+
+    def __init__(self, message: str, reason: str = '') -> None:
+        super().__init__(message)
+        self.reason = reason
+
+
+# Refusal reasons more than one lookup gives.
+CELL_VALUE = 'cell value with no Spanish value'
+LITERALS = "literals core's script pairs by position do not match"
 
 
 def fold(value: Any) -> str:
@@ -59,6 +71,7 @@ class Maps:
             raise MapError(f'layer {self.layer.id} has no parent')
         self.parent = self.layer.parent
         self.masters: list[str] = layout.masters(self.parent)
+        self._orders: dict[str, tuple[list[merge.Line], dict[str, int]]] = {}
 
     # --- light maps ---------------------------------------------------------
 
@@ -95,7 +108,8 @@ class Maps:
         if len(found) != 1:
             raise MapError(f'topic {english!r}: topics.tsv gives '
                            + (f'{len(found)} Spanish ids ({", ".join(sorted(found.values()))})'
-                              if found else 'no Spanish id'))
+                              if found else 'no Spanish id'),
+                           'topic core renames per master' if found else 'new topic')
         return next(iter(found.values()))
 
     @cached_property
@@ -128,7 +142,7 @@ class Maps:
         found = self.info_pairs.get((fold(topic), fold(rid)), [])
         if len(found) > 1:
             raise MapError(f'INFO {topic}/{rid}: align pairs it with '
-                           + ', '.join(f'{t}/{i}' for t, i in found))
+                           + ', '.join(f'{t}/{i}' for t, i in found), 'INFO paired twice')
         if found:
             return found[0]
         return self.topic(topic, kind), rid
@@ -166,6 +180,18 @@ class Maps:
     @cached_property
     def parent_state(self) -> merge.State:
         return merge.load(self.english_files + self.parent_files)
+
+    def parent_order(self, topic: str) -> tuple[list[merge.Line], dict[str, int]]:
+        """A topic's live lines in the parent's merged order and each one's
+        place by folded id, computed once per topic: the generator asks for
+        every INFO, and a topic can hold thousands."""
+        key = fold(topic)
+        found = self._orders.get(key)
+        if found is None:
+            lines = self.parent_state.order(topic)
+            found = self._orders[key] = (
+                lines, {fold(line.record.get('id')): n for n, line in enumerate(lines)})
+        return found
 
     @cached_property
     def erased_topics(self) -> set[str]:
@@ -215,7 +241,7 @@ class Maps:
         lost = cover.lost((showmap, value))
         if lost:
             raise MapError(f'cell value {value!r} covers English cells core pairs with '
-                           f'no Spanish cell: {", ".join(lost)}')
+                           f'no Spanish cell: {", ".join(lost)}', CELL_VALUE)
         if cover.runtime((showmap, value)) == target:
             return value
         shown = cover.shown(target)
@@ -225,13 +251,14 @@ class Maps:
             if candidate and cover.runtime((showmap, candidate)) == target:
                 return candidate
         raise MapError(f'cell value {value!r}: no Spanish value covers the same '
-                       f'{len(target)} cells')
+                       f'{len(target)} cells', CELL_VALUE)
 
     def exact_cell(self, value: str) -> str:
         """The Spanish name of the cell an exact cell argument names."""
         found = {p.spanish for p in self.cover.pairs if p.english == fold(value)}
         if len(found) != 1:
-            raise MapError(f'cell {value!r}: core pairs it with {len(found)} Spanish cells')
+            raise MapError(f'cell {value!r}: core pairs it with {len(found)} Spanish cells',
+                           CELL_VALUE)
         spanish = next(iter(found))
         return self.cover.shown_as.get(spanish, spanish)
 
@@ -246,15 +273,16 @@ class Maps:
         if english is None or spanish is None:
             raise MapError(f'script {script!r}: '
                            + ('no master' if english is None else 'no core plugin')
-                           + ' defines it')
+                           + ' defines it', 'script with no core partner')
         en = script_literals(str(english[0].get('text') or ''))
         es = script_literals(str(spanish[0].get('text') or ''))
         if len(en) != len(es):
-            raise MapError(f'script {script!r}: {len(en)} English literals, {len(es)} Spanish')
+            raise MapError(f'script {script!r}: {len(en)} English literals, {len(es)} Spanish',
+                           LITERALS)
         out: dict[str, str] = {}
         for a, b in zip(en, es):
             if out.setdefault(a, b) != b:
-                raise MapError(f'script {script!r}: {a!r} has two Spanish forms')
+                raise MapError(f'script {script!r}: {a!r} has two Spanish forms', LITERALS)
         return out
 
 

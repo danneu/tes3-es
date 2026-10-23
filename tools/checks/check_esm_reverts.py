@@ -1033,7 +1033,7 @@ def mod_findings(layer: str) -> list[Finding]:
                                           LazyPairs(lambda: maps.cell_pairs)))
     out = check_records(masters, [plugin], {}, renames)
     partners = {generate.mapped_key(maps, rec, dial): rec
-                for rec, dial in generate.with_dialogue(src.records)}
+                for rec, dial in generate.emitted_source(layout, layer, src.records)}
     for rec, dial in generate.with_dialogue(built):
         kind = str(rec.get("type"))
         if kind in plain:

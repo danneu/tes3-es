@@ -23,6 +23,7 @@ class Declared:
     plugins: list[tuple[str, str]] = field(default_factory=list)
     version: str = '0.0.0'
     mod: str | None = None
+    draft: bool = False
 
 
 def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout.Tree:
@@ -30,7 +31,8 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
     where the layout places the decision log."""
     for layer in layers:
         layout.write_layer(root, layer.id, layer.parent, layer.masters, layer.plugins,
-                           version=layer.version, mod=layer.mod)
+                           version=layer.version, mod=layer.mod,
+                           draft=layer.draft)
     tree = layout.Tree(root)
     if decisions is not None:
         path = tree.doc('decisions')

@@ -33,7 +33,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     out += changes.lines()
     gone = set(changes.removed) | set(changes.changed)
     try:
-        rows = table.read(layout.path(layer, 'mod-text'))
+        rows = table.layer_rows(layout, layer)
     except (table.TableError, OSError) as error:
         return out + [f'text table: {error}'], len(pin.records)
     out += [f'stale row {row.record} {row.field} (line {row.line}): its record changed'

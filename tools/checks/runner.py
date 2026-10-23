@@ -108,6 +108,19 @@ def base_name(name: str) -> str:
     return name.rpartition(SEP)[2]
 
 
+def is_draft(layout: Tree, name: str) -> bool:
+    """Whether a check belongs to a draft mod layer (tools/layout.py#Layer.draft),
+    whose checks print their counts but gate nothing (plan D6 of
+    docs/plans/20261023-pfp-replacement-layer.md). Its build and every check
+    must still end and print its summary: a crash fails the run."""
+    layer, sep, _base = name.rpartition(SEP)
+    return bool(sep) and layer in layout.layers and layout.layer(layer).draft
+
+
+# A draft layer's checks whose exit code is their only result.
+EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
+
+
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
     `align` unless it is in BESIDE_ALIGN. A mod layer's `mod-source` waits
@@ -986,7 +999,9 @@ class Pool:
     every live one when the run is interrupted (`stop`). With `forks`, a
     check it can fork runs in the loader process, sharing the parsed
     plugin tree; one that exits non-zero there runs again as a
-    subprocess, so a failure's logs are the ones the command writes."""
+    subprocess, so a failure's logs are the ones the command writes, unless
+    it is a draft layer's (`drafts`), whose non-zero exit is its usual
+    result and whose counts gate nothing."""
 
     def __init__(self, root: Path, out: Path,
                  reuse: Callable[[Job], bool] | None = None,
@@ -1014,6 +1029,8 @@ class Pool:
         # holds each executed job's.
         self.complete: Callable[[Job], dict[str, str | None]] | None = None
         self.outputs: dict[str, dict[str, str | None]] = {}
+        # The jobs of a draft mod layer (`is_draft`), never run twice.
+        self.drafts: frozenset[str] = frozenset()
 
     def seconds(self, name: str) -> float | None:
         """An executed job's wall time, for the next run's order."""
@@ -1098,8 +1115,8 @@ class Pool:
             steps, exported = planned
             env = self.trace(job, job.env)
             code = self.fork(job, steps, dict(os.environ if env is None else env, **exported))
-            if code <= 0:
-                return code  # passed, or ended by a signal: never run again
+            if code <= 0 or job.name in self.drafts:
+                return code  # passed, ended by a signal or a draft's: never run again
         stdout_path, stderr_path = logs(self.out, job.name)
         env = self.trace(job, job.env)
         with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
@@ -1327,19 +1344,24 @@ def execute(layout: Tree, layer: str, out: Path,
             row['exit_code'] = code
             if job.name in looked:
                 row['reused_from'], row['cache'] = looked[job.name]
+            draft = is_draft(layout, job.name)
             try:
                 if error is not None:
                     row['error'] = error
-                elif code != 0:
+                elif code != 0 and (not draft or base_name(job.name) in EXIT_ONLY):
                     row['error'] = f'command exited {code}'
                 else:
                     row['metrics'], row['passed'] = metrics(
                         job.name, stdout_path.read_text(), stderr_path.read_text())
-                    if not row['passed']:
+                    if draft:
+                        # Counted, not gated: the summary parsed, so the check ran.
+                        row['draft'] = row['passed'] = True
+                    elif not row['passed']:
                         row['error'] = 'required threshold exceeded'
             except (OSError, ValueError, KeyError, TypeError) as failure:
                 row['error'] = str(failure)
-            row['status'] = 'passed' if row['passed'] else 'failed'
+            row['status'] = ('draft' if row.get('draft') else 'passed') if row['passed'] \
+                else 'failed'
             if row['reused_from'] is None:
                 row['seconds'] = pool.seconds(job.name)
             row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
@@ -1357,6 +1379,7 @@ def execute(layout: Tree, layer: str, out: Path,
         checks_env = next((job.env for job in jobs if job.name != UNIT and job.env), None)
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
+        pool.drafts = frozenset(name for name in active if is_draft(layout, name))
         pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name])
         pool.complete = lambda job: cache.completed(
             out / 'trace' / job.name, declared_outputs(layout, layer, job.name), hashes.file)
@@ -1473,7 +1496,9 @@ def inspect(layout: Tree, out: Path,
                        and not set(expected) & set(selection.get('skipped', [])))
     complete = (valid_selection and [r['name'] for r in checks] == expected
                 and all(r['command'] == every[r['name']] and r['passed']
-                        and r['exit_code'] == 0 and r['status'] == 'passed' for r in checks))
+                        and (r['exit_code'] == 0 and r['status'] == 'passed'
+                             or r['status'] == 'draft' and is_draft(layout, r['name']))
+                        for r in checks))
     current = basis(layout, layer)
     stale = sorted(p for p in receipt['basis'].keys() | current.keys()
                    if receipt['basis'].get(p) != current.get(p))

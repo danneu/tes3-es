@@ -1,8 +1,12 @@
-"""A mod layer's text table: the Spanish of every visible string of its source.
+"""A mod layer's text table: the Spanish of the visible strings of its source.
 
-One row per player-visible string of the pinned English mod (plan D4):
-an INFO text, an object's text field, the header description, or one
-distinct visible literal of a script or a result script. A row names the
+At most one row per player-visible string of the pinned English mod (plan
+D4): an INFO text, an object's text field, the header description, or one
+distinct visible literal of a script or a result script. A string with no
+row takes its parent partner's Spanish while their English is equal, as a
+`core` row does, so a row is needed only for our own Spanish (plan P0 of
+docs/plans/20261023-pfp-replacement-layer.md); the table may be absent
+(`layer_rows`). A row names the
 source record by its pin key (tools/mods/source.py#record_key), the field
 (`text:literal` and `script_text:literal` for literals), a fingerprint of
 the English, and either `core`, which takes the text of the parent's
@@ -22,6 +26,7 @@ from pathlib import Path
 import re
 from typing import Any
 
+from tools.layout import Tree
 from tools.mods.source import fingerprint, keyed
 from tools.tree import align
 from tools.tree.literals import script_literals
@@ -111,6 +116,13 @@ def read(path: Path) -> list[Row]:
     if not header:
         raise TableError(f'{path.name}: no `# ' + '<TAB>'.join(COLUMNS) + '` header line')
     return rows
+
+
+def layer_rows(layout: Tree, layer: str) -> list[Row]:
+    """A mod layer's rows; a layer with no table has none, so every string
+    takes its parent's Spanish or is refused (tools/mods/generate.py#Texts)."""
+    place = layout.place(layer, 'mod-text')
+    return read(place) if place.is_file() else []
 
 
 def record_strings(rec: Record, key: str) -> list[String]:

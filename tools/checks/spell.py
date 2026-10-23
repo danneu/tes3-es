@@ -288,7 +288,7 @@ def main(argv: list[str]) -> None:
     # (tools/mods/table.py); its `core` rows are core's text, checked there.
     if not args.src_dirs and layout.layer(layer).mod is not None:
         from tools.mods import table
-        for row in table.read(layout.path(layer, "mod-text")):
+        for row in table.layer_rows(layout, layer):
             if row.spanish == table.CORE:
                 continue
             loc = f"{row.record}:{row.field}"

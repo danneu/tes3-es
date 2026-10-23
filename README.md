@@ -80,11 +80,14 @@ for the custom engine only, which loads Morrowind-style layered archives.
 A mod layer (`layers/expansion-delay/`) translates one English mod. Its
 `layer.toml` names the mod's plugin under `[mod]`; `mod/source.toml` pins the
 English file by sha256, kept Git-ignored in `references/mods/<layer>/` and
-placed by `just mod-fetch`; `mod/text.tsv` gives each visible string's
-Spanish, `core` or our own. `just build <layer>` generates a plugin under the
+placed by `just mod-fetch`; `mod/text.tsv` gives our own Spanish where
+core's does not fit (a string with no row takes core's when the English
+matches). `just build <layer>` generates a plugin under the
 mod's own file name from the mod and core's build (`tools/mods/`), and
 `just release <layer>` zips it with its own `pegar-en-openmw.cfg` block,
-pasted after tes3-es's (DEC-0479, TOOL-0480).
+pasted after tes3-es's (DEC-0479, TOOL-0480). A draft layer
+(`layers/pfp/`, `[mod] draft = true`) builds what it can, lists the rest in
+`tmp/<layer>/<plugin>.refused.tsv` and is not released (TOOL-0481).
 
 ## Credits
 

@@ -25,11 +25,11 @@ KEEP_COLUMNS: tuple[str, ...] = ('layer', 'record', 'note')
 
 
 def emitted(layout: Tree, layer: str) -> set[generate.Key]:
-    """The mapped keys of a mod layer's source records, header and
-    dialogue headers aside."""
+    """The mapped keys of the source records a mod layer's build emits,
+    header and dialogue headers aside."""
     maps = Maps(layout, layer)
     records = mod_source.load(layout, layer).records
-    return {key for rec, dial in generate.with_dialogue(records)
+    return {key for rec, dial in generate.emitted_source(layout, layer, records)
             if (key := generate.mapped_key(maps, rec, dial))[0] not in ('Header', 'Dialogue')}
 
 
@@ -54,7 +54,8 @@ def main(argv: list[str] | None = None) -> int:
         name = layout.layer(args.layer).id
         kept = keeps.read(str(layout.place(name, 'clash-keep')), KEEP_COLUMNS)
         found = clashes(layout, name)
-    except (mod_source.SourceError, MapError, OSError, ValueError) as error:
+    except (mod_source.SourceError, generate.GenerateError, MapError, OSError,
+            ValueError) as error:
         print(f'layer-clash: {error}')
         print('layer-clash: 1 clashes, 0 stale (0 kept)')
         return 1
