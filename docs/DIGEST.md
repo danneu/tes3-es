@@ -182,7 +182,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## Books
 
-- Dialogue inside books uses the raya with Spanish punctuation, tag outside; quoted speech in NPC lines takes straight double quotes, never single; a speech at the tail of a narrative paragraph takes double quotes. (DEC-0049, DEC-0144)
+- Dialogue inside books uses the raya with Spanish punctuation, tag outside; quoted speech in NPC lines takes straight double quotes, never single; a speech after narration in one book paragraph takes the raya or double quotes, both right. (DEC-0049, DEC-0144)
 - Heading lines follow names' sentence case; bylines, datelines and ALL-CAPS headings stay. A title line repeats its name field in full, unless it is a different English heading; Spanish titles drop the English article. (DEC-0044, DEC-0049, DEC-0143, DEC-0291, DEC-0294, DEC-0296, DEC-0298, DEC-0303)
 - Book names: sentence case, sense from the book, one shape per document kind, a series with a comma and "vol."/"cap."; a name over its width budget shortens by DEC-0157's rungs, per name; a Spell scroll carries the spell's name. Never "Per." or a mangled spell name. (DEC-0025, DEC-0157)
 - A cited work title is sentence case in straight double quotes, needed article outside, never curly quotes or «»; a thing in the world keeps its capitals, laws and charters take capitals unquoted ("Ley de Gremios"), and labels take no quotes. (DEC-0049, DEC-0356)

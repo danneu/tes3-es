@@ -544,11 +544,11 @@ Rejected: "Deshielo" for Frostfall (a thaw, the opposite season). "penoso" for t
 
 ## DEC-0144. Incantations, speech in narration, the sermon closing (2026-09-09)
 
-Rule: A vocative epithet in an incantation fronts its adjective ("¡TEMIDO LOBO, FUERA!"). In books the raya opens a speech line; a speech at the tail of a narrative paragraph takes straight double quotes when no paragraph break can be added. The sermons close "El final de las palabras es ALMSIVI" in every volume. "la Morag Tong" is feminine; "AETHER" is "ÉTER"; "gilled" is "branquias".
+Rule: A vocative epithet in an incantation fronts its adjective ("¡TEMIDO LOBO, FUERA!"). In books the raya opens a speech, at a paragraph's start or after narration inside it ("Gyna suspiró: —Debes..."); straight double quotes there are also right, and neither is swept to the other. The sermons close "El final de las palabras es ALMSIVI" in every volume. "la Morag Tong" is feminine; "AETHER" is "ÉTER"; "gilled" is "branquias".
 
-Why: the fronted adjective is the evaluative reading the prose brief exempts; one series takes one closing formula.
+Why: the fronted adjective is the evaluative reading the prose brief exempts; one series takes one closing formula. A raya after narration is ordinary Spanish fiction, books add no paragraph break, and the books mix both forms.
 
-Rejected: "agallas" for gilled.
+Rejected: "agallas" for gilled; quotes only after narration (a sweep of about 230 book lines to no better Spanish).
 
 ## DEC-0145. The engine UI is not bound to the neutral LatAm target; the line is drawn by file location (2026-09-09)
 
