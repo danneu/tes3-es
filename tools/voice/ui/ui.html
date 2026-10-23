@@ -88,7 +88,10 @@ a { color: var(--accent); }
 .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
 .fld { display: flex; align-items: center; gap: 5px; }
 .fld > label { color: var(--fg2); font-size: 11px; }
+.tonevoices .frow { margin-bottom: 4px; }
+.tonevoices .fld > label { width: 100px; }
 .tonevoice { margin-right: 4px; }
+.tonevoice.none { color: var(--fg2); font-size: 11px; }
 .slider { display: flex; align-items: center; gap: 4px; }
 .slider input[type=range] { width: 110px; }
 .slider .val { width: 30px; text-align: right; color: var(--fg2); font-size: 11px; }
@@ -875,20 +878,23 @@ function renderHeader() {
   var rt = el("div", "frow");
   var names = (state.status && state.status.tones) || [];
   var defaults = (state.status && state.status.tone_directions) || {};
-  var rv = el("div", "frow tonevoices");
+  /* one row per tone: its own voice to judge it by, or that it has none */
+  var rv = el("div", "tonevoices");
   names.forEach(function (name) {
     var tf = el("div", "fld");
     tf.appendChild(el("label", null, name));
     var tv = form.tones[name] || {};
+    var vf = el("div", "frow fld");
+    vf.appendChild(el("label", null, name + " voice"));
     if (tv.voice_id) {
-      /* a tone with its own voice gets a row to judge that voice by */
-      var vf = el("div", "fld");
-      vf.appendChild(el("label", null, name + " voice"));
       vf.appendChild(el("span", "tonevoice", tv.voice_name || tv.voice_id));
       voiceButtons(function () { return tv.voice_id; }, "Preview", "Training audio")
         .forEach(function (b) { vf.appendChild(b); });
-      rv.appendChild(vf);
+    } else {
+      vf.appendChild(el("span", "tonevoice none",
+        "no voice of its own; speaks with the base voice"));
     }
+    rv.appendChild(vf);
     var ti = el("input");
     ti.type = "text";
     ti.style.width = "150px";
@@ -906,7 +912,7 @@ function renderHeader() {
     rt.appendChild(tf);
   });
   panel.appendChild(rt);
-  if (rv.childNodes.length) { panel.appendChild(rv); }
+  panel.appendChild(rv);
 
   var r3 = el("div", "frow");
   var note = el("input");
