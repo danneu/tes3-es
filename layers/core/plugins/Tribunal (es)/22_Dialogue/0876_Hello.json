@@ -6575,7 +6575,7 @@
     "speaker_cell": "Mournhold, Gran Bazar",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\tHlo_DF053.mp3",
-    "text": "Haz honor a esta ciudad, viajero.",
+    "text": "Honra a nuestra ciudad, viajero.",
     "filters": [
       {
         "index": 0,
@@ -6622,7 +6622,7 @@
     "speaker_cell": "Mournhold, Gran Bazar",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\tHlo_DF053.mp3",
-    "text": "Haz honor a esta ciudad, viajera.",
+    "text": "Honra a nuestra ciudad, viajera.",
     "filters": [
       {
         "index": 0,
@@ -8237,7 +8237,7 @@
     "speaker_cell": "Mournhold, Gran Bazar",
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM105.mp3",
-    "text": "Haz honor a nuestra ciudad, viajero.",
+    "text": "Honra a nuestra ciudad, viajero.",
     "filters": [
       {
         "index": 0,
@@ -8284,7 +8284,7 @@
     "speaker_cell": "Mournhold, Gran Bazar",
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM105.mp3",
-    "text": "Haz honor a nuestra ciudad, viajera.",
+    "text": "Honra a nuestra ciudad, viajera.",
     "filters": [
       {
         "index": 0,
@@ -8758,6 +8758,42 @@
     "flags": "",
     "id": "16986229602547212120",
     "prev_id": "14690203271107723837",
+    "next_id": "16986229602547212120F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Barrio Paraíso",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\tHlo_DF085.mp3",
+    "text": "Cuídate, viajero.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16986229602547212120F",
+    "prev_id": "16986229602547212120",
     "next_id": "26234122302263019409",
     "data": {
       "dialogue_type": "Voice",
@@ -8773,15 +8809,27 @@
     "speaker_cell": "Mournhold, Barrio Paraíso",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\tHlo_DF085.mp3",
-    "text": "Cuídate, caminante.",
-    "filters": [],
+    "text": "Cuídate, viajera.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "26234122302263019409",
-    "prev_id": "16986229602547212120",
+    "prev_id": "16986229602547212120F",
     "next_id": "5726243452800419252",
     "data": {
       "dialogue_type": "Voice",
@@ -8833,7 +8881,7 @@
     "speaker_cell": "Mournhold, Gran Bazar",
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM044.mp3",
-    "text": "Cuida tu lengua, sera.",
+    "text": "Mide tus palabras, sera.",
     "filters": [
       {
         "index": 0,
@@ -24579,7 +24627,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "Telvanni",
     "sound_path": "vo\\i\\f\\tHlo_IF053.mp3",
-    "text": "Secuaz de la Casa Telvanni, ¿en qué te puedo ayudar?",
+    "text": "Secuaz de la Casa Telvanni, ¿en qué puedo servirte?",
     "filters": [
       {
         "index": 0,
@@ -24615,7 +24663,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "Telvanni",
     "sound_path": "Vo\\d\\m\\tHlo_DM167.mp3",
-    "text": "Secuaz de la Casa Telvanni, ¿en qué te puedo ayudar?",
+    "text": "Secuaz de la Casa Telvanni, ¿en qué puedo servirte?",
     "filters": [
       {
         "index": 0,
@@ -24651,7 +24699,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "Telvanni",
     "sound_path": "vo\\d\\f\\tHlo_DF139.mp3",
-    "text": "Secuaz de la Casa Telvanni, ¿en qué te puedo ayudar?",
+    "text": "Secuaz de la Casa Telvanni, ¿en qué puedo servirte?",
     "filters": [
       {
         "index": 0,
@@ -32069,7 +32117,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "",
     "sound_path": "Vo\\d\\m\\tHlo_DM189.mp3",
-    "text": "Disculpa. ¿Has dicho algo?",
+    "text": "Disculpa. ¿Dijiste algo?",
     "filters": [
       {
         "index": 0,
@@ -32465,7 +32513,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\tHlo_DF151.mp3",
-    "text": "No tengo el día ocupado. ¿Qué necesitas?",
+    "text": "Ahora no estoy ocupada. ¿Qué necesitas?",
     "filters": [
       {
         "index": 0,
@@ -33389,7 +33437,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\tHlo_IM094.mp3",
-    "text": "Si unas palabras pueden ayudar, hablaré encantado.",
+    "text": "Si unas palabras pueden ayudar, con gusto hablamos.",
     "filters": [
       {
         "index": 0,
@@ -34285,7 +34333,7 @@
     "speaker_cell": "Mournhold",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\tHlo_IF085.mp3",
-    "text": "No tengo el día ocupado. ¿Qué necesitas?",
+    "text": "Ahora no estoy ocupada. ¿Qué necesitas?",
     "filters": [
       {
         "index": 0,

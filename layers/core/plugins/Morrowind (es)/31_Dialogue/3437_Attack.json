@@ -4725,7 +4725,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Atk_DM001.mp3",
-    "text": "Ahora mueres.",
+    "text": "Ahora muere.",
     "filters": [
       {
         "index": 0,
@@ -10712,7 +10712,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Atk_NF006.mp3",
-    "text": "¡Debiste elegir un adversario más fácil!",
+    "text": "¡Debiste elegir un adversario más sencillo!",
     "filters": [
       {
         "index": 0,
@@ -15573,7 +15573,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Atk_BF009.mp3",
-    "text": "¡Pronto te convertirás en polvo!",
+    "text": "¡Pronto solo serás polvo!",
     "filters": [
       {
         "index": 0,
@@ -15738,6 +15738,53 @@
     "flags": "",
     "id": "24099320896926559",
     "prev_id": "2116920153508124189",
+    "next_id": "24099320896926559F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Atk_BF004.mp3",
+    "text": "¡Pronto estarás muerto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=7[Nord]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24099320896926559F",
+    "prev_id": "24099320896926559",
     "next_id": "1523226001774428292",
     "data": {
       "dialogue_type": "Voice",
@@ -15753,7 +15800,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Atk_BF004.mp3",
-    "text": "¡Morirás pronto!",
+    "text": "¡Pronto estarás muerta!",
     "filters": [
       {
         "index": 0,
@@ -15765,6 +15812,17 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=7[Nord]"
@@ -15773,7 +15831,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1523226001774428292",
-    "prev_id": "24099320896926559",
+    "prev_id": "24099320896926559F",
     "next_id": "432920942628606",
     "data": {
       "dialogue_type": "Voice",
@@ -16101,7 +16159,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\m\\Atk_BM008.mp3",
-    "text": "¡Debiste correr mientras tuviste la oportunidad!",
+    "text": "¡Debiste huir mientras tenías la oportunidad!",
     "filters": [
       {
         "index": 0,
@@ -16637,7 +16695,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\m\\Atk_WM010.mp3",
-    "text": "Esto es demasiado sencillo.",
+    "text": "Esto es demasiado fácil.",
     "filters": [
       {
         "index": 0,

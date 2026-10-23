@@ -81,7 +81,9 @@ earlier owner call go to the owner.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted 7 clips
   that did not say their text: a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
   bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
-  a/m/Atk_AM003 (24269295112880914218). Their lines, and 138079613065014340
+  a/m/Atk_AM003 (24269295112880914218); the Voice-drift run deleted
+  b/m/Atk_BM008, a/m/Hlo_AM011, Hlo_AM016, Hlo_AM027, a/f/Hlo_AF011,
+  Hlo_AF012 (DEC-0455). Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.
@@ -101,14 +103,9 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Voice drift** (DEC-0455; orchestrator). `twin_drift` reports 294
-  Voice groups whose copies of one English line differ, female twins
-  included: 220 English lines, 790 records with both halves of each
-  pair. One reviewed pass unifies both halves, brief
-  `docs/briefs/20261022-voice-drift-brief.md`, 23 chunks
-  `tmp/batches/voice-drift.000-022.json`, args
-  `tmp/runs/voice-drift.args.json`; then `twin_drift` ratchets Voice
-  groups at 0.
+- **Voice drift ratchet** (DEC-0455; orchestrator). The Voice-drift run
+  left 0 Voice groups drifting; `tools/checks/twin_drift.py` still reports
+  them unratcheted. Make it hold them at 0 like speakerless groups.
 - **Base-game corrections** (DEC-0431; owner). Open, not logged (RUN-A395): the Dark Elf
   "You've betrayed the clan" lines (27144723304283456 and its male clip lines on
   FactionRankDifference and PcExpelled); the Imperial female disposition-90
