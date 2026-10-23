@@ -8,7 +8,7 @@ from tools.checks import variety
 
 
 def reference_lexicon_hits(text: str, lexicon: variety.Lexicon) -> list[tuple[int, int, str]]:
-    """The exact matcher without the candidate prefilter."""
+    """The exact matcher without the gate."""
     seen: set[tuple[int, int]] = set()
     found: list[tuple[int, int, str]] = []
     for regex, _, _ in lexicon:
@@ -21,8 +21,39 @@ def reference_lexicon_hits(text: str, lexicon: variety.Lexicon) -> list[tuple[in
     return sorted(found)
 
 
-class LexiconPrefilterTests(unittest.TestCase):
-    def test_prefilter_preserves_every_lexicon_family(self) -> None:
+class GateTests(unittest.TestCase):
+    """`variety.any_of` is a filter: wherever a rule matches, the gate must."""
+
+    def test_a_top_level_branch_keeps_its_own_start(self) -> None:
+        # Factoring the word start out of "BEG foo|bar" must not bind it to "bar".
+        gate = variety.any_of([variety.BEG + "foo|bar", variety.BEG + "baz"], 0)
+        for text in ("xbar", "foo", "baz"):
+            with self.subTest(text=text):
+                self.assertIsNotNone(gate.search(text))
+        self.assertIsNone(gate.search("xfoo"))
+
+    def test_named_groups_join_and_backreferences_refuse(self) -> None:
+        gate = variety.any_of(["(?P<w>uno)", variety.BEG + "(?P<w>dos)"], 0)
+        self.assertIsNotNone(gate.search("dos"))
+        for pattern in (r"(a)\1", "(?P<w>a)(?P=w)"):
+            with self.subTest(pattern=pattern), self.assertRaises(ValueError):
+                variety.any_of([pattern], 0)
+        self.assertIsNone(variety.any_of([], 0).search("anything"))
+
+    def test_the_vosotros_gate_passes_every_rule_and_word(self) -> None:
+        samples = ("Vosotros sabéis", "vuestra casa", "os digo", "llegasteis", "hablabais",
+                   "si hablarais", "decidme", "sentaos", "vais", "Id con cuidado",
+                   *sorted(variety.BARE_IMP | variety.IMP_REFLEX))
+        for text in samples:
+            with self.subTest(text=text):
+                self.assertTrue(list(variety.scan_vosotros(text)))
+                self.assertEqual(list(variety.vosotros_hits(text)),
+                                 list(variety.scan_vosotros(text)))
+        self.assertEqual(list(variety.vosotros_hits("Una espada antigua.")), [])
+
+
+class LexiconGateTests(unittest.TestCase):
+    def test_gate_preserves_every_lexicon_family(self) -> None:
         root = ROOT
         lexicon = variety.read_lexicon(variety.default_lexicon())
         text = """Cojo una patata. Vale. Venga, chaval. Estoy enfadado y me apetece.
@@ -34,7 +65,6 @@ Vete a tomar por culo. El coste del camarero junto a la cuneta. Ve a por él.
 Espera hasta que no quede nada. Has de marcharte. Llevas razón. Va por libre.
 Enhorabuena. Algún que otro vendrá. Cuanto antes llegues, antes saldrás.
 Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta."""
-        self.assertTrue(lexicon.candidate_safe)
         self.assertEqual(sorted(variety.lexicon_hits(text, lexicon)),
                          reference_lexicon_hits(text, lexicon))
 
@@ -91,22 +121,20 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
             with self.subTest(text=text):
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 
-    def test_non_candidate_field_skips_the_exact_rules(self) -> None:
+    def test_a_field_with_no_usage_has_no_hit(self) -> None:
         root = ROOT
         lexicon = variety.read_lexicon(variety.default_lexicon())
         text = "Una espada antigua descansa sobre la mesa."
         self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
         self.assertEqual(reference_lexicon_hits(text, lexicon), [])
 
-    def test_changed_lexicon_disables_the_checked_in_prefilter(self) -> None:
+    def test_a_new_row_needs_no_code_change(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "lexicon.tsv"
             path.write_text("pattern\tnote\treplacement\nxyzzy\ttest\treplace\n")
             lexicon = variety.read_lexicon(str(path))
-        self.assertFalse(lexicon.candidate_safe)
         self.assertEqual(list(variety.lexicon_hits("xyzzy", lexicon)),
                          [(0, 5, "xyzzy")])
-
 
 if __name__ == "__main__":
     unittest.main()

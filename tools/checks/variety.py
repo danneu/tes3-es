@@ -55,7 +55,6 @@ records touched. This is a report, not a gate: the exit status is always 0.
 
 import argparse
 import collections
-import hashlib
 import os
 import re
 import sys
@@ -88,6 +87,62 @@ def default_keep(layer: str | None = None) -> str | None:
 # Word edges that count accented letters as word characters, unlike \b.
 BEG = r"(?<![^\W\d_])"
 END = r"(?![^\W\d_])"
+
+
+# --- the gate ---------------------------------------------------------------
+
+BACKREFERENCE = re.compile(r"(?<!\\)\\[1-9]|\(\?P=")
+GROUP_NAME = re.compile(r"(?<!\\)\(\?P<\w+>")
+
+
+def top_level_branch(pattern: str) -> bool:
+    """Whether `pattern` has a `|` outside every group and class, so that a
+    prefix of its first branch does not bind the others ("BEG x|y")."""
+    depth, i = 0, 0
+    while i < len(pattern):
+        c = pattern[i]
+        if c == "\\":
+            i += 1
+        elif c == "[":
+            # The class runs to the first `]` that is not its first member.
+            i += 2 if pattern[i + 1:i + 2] == "^" else 1
+            i += 1 if pattern[i:i + 1] == "]" else 0
+            while i < len(pattern) and pattern[i] != "]":
+                i += 2 if pattern[i] == "\\" else 1
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+        elif c == "|" and depth == 0:
+            return True
+        i += 1
+    return False
+
+
+def any_of(patterns: list[str], flags: int) -> Pattern[str]:
+    """One regex that matches a text wherever any of `patterns` does.
+
+    A filter, never the report: a text it misses has no hit, and a text it
+    matches is scanned by every rule as before. Hits are rare, so almost
+    every text is rejected by this one pass. The patterns that open with BEG
+    share it: one alternation of them all is no faster than the separate
+    rules, since the engine tries each branch at every position, but behind
+    one BEG only word starts try them. Raises ValueError for a
+    backreference, which the joined groups would renumber.
+    """
+    led: list[str] = []
+    rest: list[str] = []
+    for pattern in patterns:
+        if BACKREFERENCE.search(pattern):
+            raise ValueError(f"a backreference cannot join the variety gate: {pattern}")
+        pattern = GROUP_NAME.sub("(?:", pattern)
+        if pattern.startswith(BEG) and not top_level_branch(pattern):
+            led.append(f"(?:{pattern[len(BEG):]})")
+        else:
+            rest.append(f"(?:{pattern})")
+    branches = ([BEG + "(?:" + "|".join(led) + ")"] if led else []) + rest
+    return re.compile("|".join(branches) or "(?!)", flags)
+
 
 # --- vosotros ---------------------------------------------------------------
 
@@ -182,8 +237,23 @@ def hyphenated(text, a, b):
     return text[a - 1:a] == "-" or text[b:b + 1] == "-"
 
 
+# Every text any vosotros rule could match: the regex rules, plus the word
+# lists `scan_vosotros` checks by hand. A new check there adds its pattern.
+VOSOTROS_ANY = any_of(
+    [rx.pattern for _, rx in VOSOTROS_RULES]
+    + [BEG + "(?:" + "|".join(map(re.escape, sorted(BARE_IMP | IMP_REFLEX | BARE_IMP_AMBIG)))
+       + ")" + END],
+    re.I)
+
+
 def vosotros_hits(text):
     """Yield (start, end, form) for every second-person-plural usage."""
+    if VOSOTROS_ANY.search(text) is not None:
+        yield from scan_vosotros(text)
+
+
+def scan_vosotros(text):
+    """`vosotros_hits` without the gate: every rule over the whole text."""
     seen = set()
 
     def take(a, b, word):
@@ -215,54 +285,31 @@ def vosotros_hits(text):
 
 # --- lexicon ----------------------------------------------------------------
 
-# A deliberately broad union of text every lexicon rule must consume. It is
-# only a rejection filter: candidate fields still run all authoritative rules
-# below. Keep stems broad so false positives cost time but never hide a hit.
-# LEXICON_CANDIDATE_SOURCE_SHA256 is the hash of the pattern column of the
-# word lists this union was checked against (read_lexicon). A pattern edit
-# that leaves it stale turns the prefilter off (correct, only slower), and
-# tests/test_variety.py#LexiconPrefilterTests fails. So a new or changed
-# row widens a stem here if it needs one, recomputes the hash, and adds a
-# hit of its own to that test's sample text, which carries one per row
-# family: a missing stem then fails the test too. Rejected: one alternation
-# of all the rules (regex backtracking made the run slower than separate
-# rules).
-LEXICON_CANDIDATE = re.compile(
-    r"cog|coj|vale|venga|enfad|apete|chaval|ech|gilip|hostia|joder|capullo|"
-    r"mol|guay|maj|chul|curr|pill|flip|cutre|coche|ordenador|vídeo|patata|"
-    r"zumo|cerilla|melocot|jud[ií]a|alubia|aparc|foll|cabre|mosque|chorrada|"
-    r"narices|tomar\s+por\s+culo|coste|camarer|cuneta|a\s+por|"
-    r"hasta\s+que\s+no|(?:he|has|ha|hemos|han|había|habías|habían|habré|"
-    r"habrás|habrá|habrán|habría|habrían)\s+de|raz[oó]n|por\s+libre|"
-    r"enhorabuena|alg[uú]n|cuanto\s+antes|cotill|t[ií][oa]|qu[eé]\s+(?:va|iba)|menud|pint",
-    re.I)
-LEXICON_CANDIDATE_SOURCE_SHA256 = \
-    "359553c2d215fd79967a52fc4ee19ecf82d6218e17e56829def3813338474a73"
-
+# Rejected for the gate: a hand-kept union of stems with a hash of the rules
+# it was checked against. Every row edit had to update both, and its broad
+# stems let a sixth of the texts through to every rule.
 LexiconRule = tuple[Pattern[str], str, str]
 
 
 class Lexicon(list[LexiconRule]):
-    """Compiled rules plus whether the checked-in prefilter covers them."""
+    """Compiled rules plus their gate (`any_of`)."""
 
-    def __init__(self, rules: list[LexiconRule], candidate_safe: bool) -> None:
+    def __init__(self, rules: list[LexiconRule]) -> None:
         super().__init__(rules)
-        self.candidate_safe = candidate_safe
+        self.any = any_of([rx.pattern for rx, _, _ in rules], re.I | re.M)
 
 
 def read_lexicon(paths: str | list[str]) -> Lexicon:
     """-> [(compiled regex, note, replacement)] from one or more word lists,
     in order (a layer's ancestry, parents first)."""
     out: list[LexiconRule] = []
-    sources: list[str] = []
     for path in [paths] if isinstance(paths, str) else paths:
-        read_lexicon_file(path, out, sources)
-    source_sha = hashlib.sha256("\n".join(sources).encode()).hexdigest()
-    return Lexicon(out, source_sha == LEXICON_CANDIDATE_SOURCE_SHA256)
+        read_lexicon_file(path, out)
+    return Lexicon(out)
 
 
-def read_lexicon_file(path: str, out: list[LexiconRule], sources: list[str]) -> None:
-    """Append one word list's rules and their source patterns."""
+def read_lexicon_file(path: str, out: list[LexiconRule]) -> None:
+    """Append one word list's rules."""
     with open(path, encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
             line = line.rstrip("\n")
@@ -278,11 +325,10 @@ def read_lexicon_file(path: str, out: list[LexiconRule], sources: list[str]) -> 
             except re.error as e:
                 sys.exit(f"{path}:{lineno}: bad regex: {e}")
             out.append((rx, row[1], row[2] if len(row) > 2 else ""))
-            sources.append(row[0])
 
 
 def lexicon_hits(text: str, lexicon: Lexicon):
-    if lexicon.candidate_safe and LEXICON_CANDIDATE.search(text) is None:
+    if lexicon.any.search(text) is None:
         return
     seen = set()
     for rx, _, _ in lexicon:

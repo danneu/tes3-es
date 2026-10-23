@@ -101,8 +101,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Variety speed**. Speed up `just variety`, the longest check of a
-  cold `just check`; same report.
 - **Player-sex leftovers** (DEC-0388; editor). 23 groups of twins share
   their English but sit on different recordings and follow their male
   lines' different wording ("Que seas"/"Ojalá seas", "servirte"/"ser de

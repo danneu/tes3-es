@@ -245,7 +245,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - Every link tool matches topic ids as OpenMW's KeywordSearch does (`tools/tree/protect.py#trie_matches`); a reference text counts only its whole-word links. (TOOL-0142)
 - A pass 6 run goes `just run prepare`, the workflow, `finish`, then `finish --apply`, which refuses while a chunk is blocked, a dispute is open or verdicts cannot be written. `finish` writes no state, is the only apply for a file with verdicts, and drafts the `(RUN-A###)` commit subject. (TOOL-0345, TOOL-0429, TOOL-0452)
 - Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
-- `tools/checks/variety.py#LEXICON_CANDIDATE` prefilters the lexicon rules only while its source hash matches the lexicon, so a lexicon edit updates the stems and the hash together or tests/test_variety.py fails. "achís" is on the vosotros stop list. (DEC-0194)
+- A variety lexicon row needs no code change: `tools/checks/variety.py#any_of` builds the prefilter from the rules themselves. "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`, and lint fails a `name` row no Spanish name equals. (DEC-0333, TOOL-0181)
 
 ## Checks
