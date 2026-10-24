@@ -760,8 +760,8 @@ Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding th
 
 ## TOOL-0502. `rename_topic` carries a rename into mod layers; `rename_cell` takes a case-only change (2026-10-24)
 
-Rule: A topic rename in a layer also renames the topic in each mod layer below it: the store's Dialogue record and its lines, and the layer's links.tsv (`drop` rows too), player-sex-reviewed.tsv and format-reviewed.tsv keys. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, and renames the file of a renamed cell as `split` names it.
+Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`); under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, and renames the file of a renamed cell as `split` names it.
 
-Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6): the tool refused PfP's store and the case-only cell.
+Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6).
 
 Rejected: keying a mod layer's store and tables by the mod's English topic, which no rename touches, since every reader would map it back to the Spanish id the plugin emits; a separate command per mod layer after a core rename, a step the caller can forget.

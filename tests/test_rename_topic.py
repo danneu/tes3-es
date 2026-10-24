@@ -471,6 +471,58 @@ class CaseOnlyTests(RenameTopicTest):
         self.assertIn('R', status.split('0002_plan.json')[0])
 
 
+class KeepRowsTests(RenameTopicTest):
+    """The keep rows that name a Spanish topic follow it, or they go stale
+    and fail their check."""
+
+    KEEPS = {
+        'twins-keep': 'topic\tplan\tHello.\t2\tn\nspeaker\tplan\tHello.\t2\tn\n',
+        'link-keep': '1\tplan\tn\n',
+        'speaker-sex-keep': '7\tplan\tn\n8\tplan\tn\n',
+        'dupes-keep': 'line\tplan\t8\tn\ntopic\tscheme\tplan\tn\ntopic\tplan\tplan\tn\n',
+    }
+
+    def setUp(self) -> None:
+        super().setUp()
+        for part, rows in self.KEEPS.items():
+            path = self.tree.layout.place('core', part)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('# a comment naming plan\n' + rows, encoding='utf-8')
+
+    def keep(self, part: str) -> str:
+        text = self.tree.layout.place('core', part).read_text(encoding='utf-8')
+        return text.removeprefix('# a comment naming plan\n')
+
+    def test_every_row_naming_the_topic_follows_it(self) -> None:
+        self.tree.en_master('Morrowind', [dial('plan', deleted=True)])
+        self.tree.es_file('0002_plan.json', [dial('plan'), info('7'), info('8')])
+        code, out = self.run_main('plan', 'mi plan', str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        # A speaker row's `who` is an NPC, never a topic.
+        self.assertEqual(self.keep('twins-keep'),
+                         'topic\tmi plan\tHello.\t2\tn\nspeaker\tplan\tHello.\t2\tn\n')
+        self.assertEqual(self.keep('link-keep'), '1\tmi plan\tn\n')
+        self.assertEqual(self.keep('speaker-sex-keep'), '7\tmi plan\tn\n8\tmi plan\tn\n')
+        # A topic row's second column is the English topic.
+        self.assertEqual(self.keep('dupes-keep'), 'line\tmi plan\t8\tn\n'
+                         'topic\tscheme\tmi plan\tn\ntopic\tplan\tmi plan\tn\n')
+        self.assertIn('keep rows updated: 7', out)
+
+    def test_with_english_only_the_rows_of_its_lines_move(self) -> None:
+        self.tree.en_master('Morrowind', [dial('plan'), info('7'), dial('scheme'), info('8')])
+        self.tree.es_file('0002_plan.json', [dial('plan'), info('7')])
+        self.tree.es_file('0003_plan.json', [dial('plan'), info('8')])
+        code, out = self.run_main('--english', 'scheme', 'plan', 'mi plan',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        # Rows naming only the shared id cannot say which topic they mean.
+        self.assertEqual(self.keep('twins-keep'), self.KEEPS['twins-keep'])
+        self.assertEqual(self.keep('link-keep'), self.KEEPS['link-keep'])
+        self.assertEqual(self.keep('speaker-sex-keep'), '7\tplan\tn\n8\tmi plan\tn\n')
+        self.assertEqual(self.keep('dupes-keep'), 'line\tmi plan\t8\tn\n'
+                         'topic\tscheme\tmi plan\tn\ntopic\tplan\tplan\tn\n')
+
+
 def store_topic(topic: str) -> Record:
     return {'type': 'Dialogue', 'id': topic, 'dialogue_type': 'Topic'}
 

@@ -69,11 +69,16 @@ and its line as unreviewed. A pair's male hash holds the topic, so each
 pair that was in sync is re-hashed under the new id
 (`player_sex.rehash_renamed`).
 
+The keep rows that name a Spanish topic (KEEP_TOPICS) follow it too, or
+each would go stale and fail its check; under `--english`, only the rows
+of the chosen lines or of that English topic.
+
 A mod layer (tools/mods/store.py) names its parent's topics by their
 Spanish id, after the renames: its store's Dialogue records and the topic
 of their INFOs, the `topic` and `dialogue` columns of its links.tsv (and
 of its `drop` rows), the `topic` column of its player-sex-reviewed.tsv and
-the `DialogueInfo:<topic>:<id>` keys of its format-reviewed part. A rename
+the `DialogueInfo:<topic>:<id>` keys of its format-reviewed part, and its
+keep rows. A rename
 in a layer carries into every mod layer below it, so no copy is left
 naming the old id. A topic the mod layer adds itself, which its own
 topics.tsv names, is renamed by giving its store folder as the one
@@ -117,6 +122,7 @@ Usage:
     rename_topic.py <old> <new> <mod store folder>   a topic the mod adds
 """
 
+from dataclasses import dataclass
 import os
 import re
 import sys
@@ -553,6 +559,71 @@ def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None,
     return rows, changed
 
 
+@dataclass(frozen=True)
+class KeepTopic:
+    """A keep file's column that holds a Spanish topic id. `kind`, when
+    set, limits it to the rows whose first column is that kind. Under
+    --english a row moves only when its line does (`id_column`) or its
+    English topic is the one chosen (`english_column`); a row with neither
+    names only the shared id and stays, as links.tsv's `topic` column does."""
+    part: str
+    column: int
+    kind: str | None = None
+    id_column: int | None = None
+    english_column: int | None = None
+
+
+# Each keep file's columns that name a Spanish topic id (the headers of
+# the files say what each column holds).
+KEEP_TOPICS: tuple[KeepTopic, ...] = (
+    KeepTopic('twins-keep', 1, kind='topic'),
+    KeepTopic('link-keep', 1),
+    KeepTopic('speaker-sex-keep', 1, id_column=0),
+    KeepTopic('dupes-keep', 1, kind='line', id_column=2),
+    KeepTopic('dupes-keep', 2, kind='topic', english_column=1),
+)
+
+
+def renamed_keeps(layer: str, old: str, new: str, ids: set[str] | None,
+                  english: str | None, dry_run: bool) -> int:
+    """Rename the topic in the layer's keep rows that name it (KEEP_TOPICS),
+    or each would go stale and fail its check; how many rows. Comments and
+    every other row stay as written."""
+    layout = tree()
+    total = 0
+    for part in dict.fromkeys(spec.part for spec in KEEP_TOPICS):
+        path = layout.place(layer, part)
+        if not path.exists():
+            continue
+        specs = [spec for spec in KEEP_TOPICS if spec.part == part]
+        lines = path.read_text(encoding='utf-8').split('\n')
+        changed = 0
+        for n, body in enumerate(lines):
+            if not body.strip() or body.lstrip().startswith('#'):
+                continue
+            parts = body.split('\t')
+            for spec in specs:
+                if (len(parts) <= spec.column or parts[spec.column].strip().lower() != old.lower()
+                        or (spec.kind is not None and parts[0].strip() != spec.kind)):
+                    continue
+                if ids is not None:
+                    line_moves = (spec.id_column is not None and len(parts) > spec.id_column
+                                  and parts[spec.id_column].strip() in ids)
+                    topic_moves = (spec.english_column is not None and english is not None
+                                   and len(parts) > spec.english_column
+                                   and parts[spec.english_column].strip().lower()
+                                   == english.lower())
+                    if not (line_moves or topic_moves):
+                        continue
+                parts[spec.column] = new
+                lines[n] = '\t'.join(parts)
+                changed += 1
+        if changed and not dry_run:
+            path.write_text('\n'.join(lines), encoding='utf-8')
+        total += changed
+    return total
+
+
 def store_layer(dirs: list[str]) -> str | None:
     """The mod layer whose store folder is the one directory given, or None."""
     layout = tree()
@@ -638,10 +709,11 @@ def mod_manifests(layer: str, old: str, new: str, ids: set[str] | None
 
 
 def follow_mods(manifests: list[tuple[str, list[linkmap.Row], int]], old: str, new: str,
-                ids: set[str] | None, dry_run: bool) -> None:
+                ids: set[str] | None, english: str | None, dry_run: bool) -> None:
     """Carry the rename into each mod layer of `manifests`: its store, its
-    links.tsv, its player-sex verdicts and the keys of its format-reviewed
-    rows all name core's topics by their Spanish id (tools/mods/store.py)."""
+    links.tsv, its player-sex verdicts, the keys of its format-reviewed
+    rows and its keep rows all name core's topics by their Spanish id
+    (tools/mods/store.py)."""
     layout = tree()
     verb = 'to update' if dry_run else 'updated'
     for layer, rows, changed in manifests:
@@ -653,8 +725,10 @@ def follow_mods(manifests: list[tuple[str, list[linkmap.Row], int]], old: str, n
             old, new, 2, dry_run, ids)
         reviews = renamed_reviews(str(layout.place(layer, 'format-reviewed')), old, new, ids,
                                   dry_run)
+        kept = renamed_keeps(layer, old, new, ids, english, dry_run)
         print(f"  {layer}: store lines {verb}: {lines}, links.tsv rows: {changed}, "
-              f"player-sex-reviewed.tsv rows: {verdicts}, format-reviewed rows: {reviews}")
+              f"player-sex-reviewed.tsv rows: {verdicts}, format-reviewed rows: {reviews}, "
+              f"keep rows: {kept}")
 
 
 def rename_own_topic(layer: str, old: str, new: str, dry_run: bool) -> None:
@@ -672,7 +746,7 @@ def rename_own_topic(layer: str, old: str, new: str, dry_run: bool) -> None:
     manifests = mod_manifests(layer, old, new, None)
     rows = update_registry(old, new, masters, path=registry_path, dry_run=dry_run)
     print(f"  topics.tsv rows {'to update' if dry_run else 'updated'}: {rows}")
-    follow_mods(manifests, old, new, None, dry_run)
+    follow_mods(manifests, old, new, None, None, dry_run)
 
 
 def take_english(argv: list[str]) -> tuple[list[str], str | None]:
@@ -810,7 +884,9 @@ def main(argv: list[str]) -> None:
             ids)
         print(f"  player-sex-pairs.tsv male hashes {'to update' if dry_run else 'updated'}: "
               f"{rehashed}")
-        follow_mods(mod_maps, old, new, ids, dry_run)
+        kept = renamed_keeps(layer, old, new, ids, english, dry_run)
+        print(f"  keep rows {'to update' if dry_run else 'updated'}: {kept}")
+        follow_mods(mod_maps, old, new, ids, english, dry_run)
 
     for master in sorted(masters):
         if case_only:
