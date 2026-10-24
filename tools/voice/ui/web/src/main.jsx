@@ -4,13 +4,16 @@ import { render } from "solid-js/web";
 import { Match, Switch } from "solid-js";
 import { Sidebar } from "./Sidebar.jsx";
 import { Bank } from "./Bank.jsx";
+import { Review } from "./Review.jsx";
 import { Toasts, toast } from "./controls.jsx";
 import { applyHash, loadGroups, loadStatus, opener, view } from "./state.js";
 import { bankKey, loadBank, modal } from "./bank.js";
+import { openReview, reviewKey } from "./review.js";
 import { errText } from "./api.js";
 import "./base.css";
 
 opener.group = (key) => { loadBank(key); };
+opener.review = () => { openReview(); };
 
 function App() {
   return (
@@ -19,9 +22,7 @@ function App() {
       <div class="app-main">
         <Switch fallback={<div class="app-empty">Loading groups...</div>}>
           <Match when={view() === "bank"}><Bank /></Match>
-          <Match when={view() === "review"}>
-            <div class="app-empty">Review</div>
-          </Match>
+          <Match when={view() === "review"}><Review /></Match>
         </Switch>
       </div>
       <Toasts />
@@ -40,7 +41,8 @@ document.addEventListener("keydown", (ev) => {
   if (modal()) return; /* the dialog handles its own keys */
   if (isTyping(ev.target)) return;
   if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-  if (view() === "bank") bankKey(ev);
+  if (view() === "review") reviewKey(ev);
+  else if (view() === "bank") bankKey(ev);
 });
 
 window.addEventListener("hashchange", () => {

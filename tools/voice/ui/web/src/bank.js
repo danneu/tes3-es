@@ -245,7 +245,7 @@ export async function startJob(onlyWithout) {
   }
 }
 
-function stopJobPolling() {
+export function stopJobPolling() {
   if (jobTimer) { clearInterval(jobTimer); jobTimer = null; }
 }
 

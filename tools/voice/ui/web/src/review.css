@@ -1,0 +1,12 @@
+.rev-header { padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+.rev-header h1 { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
+.rev-sub { color: var(--fg2); font-size: 11px; }
+.rev { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+.rev-meta { color: var(--fg2); font-size: 11px; }
+.rev-suspect { color: var(--bad); }
+.rev-lines { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline; }
+.rev-lines button { white-space: nowrap; }
+.rev-lang { color: var(--fg2); font-size: 11px; text-align: center; }
+.rev-spoken { width: 100%; font: inherit; resize: vertical; }
+.rev-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rev-direction { width: 360px; }
