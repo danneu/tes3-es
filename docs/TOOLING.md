@@ -790,7 +790,7 @@ Why: a row hid every hit in its record, so "nadie me echar√° de menos" and "alg√
 
 Rejected: a per-word list of kept forms per row (129 forms over 56 records, churned by every rewrite, and a new column for every reader of the shared list format); a row per kept word, where the lexicon rule's register says it once.
 
-## TOOL-0470. A voiced line takes its tone's voice and direction (2026-10-23)
+## TOOL-0506. A voiced line takes its tone's voice and direction (2026-10-23)
 
 Rule: each spoken line has a tone (`neutral`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). Directions carry no brackets until sent (`tools/voice/tones.py#plain_direction`); a model without audio tags refuses them (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
 
@@ -798,7 +798,7 @@ Why: one voice per bank made neutral lines from an aggro clone sound aggressive,
 
 Rejected: a cloned voice per bank and tone (more voices than the plan's slots); a model judging each line's tone (6,700 judgments that drift between like lines).
 
-## TOOL-0471. A clip records whether the owner has heard it (2026-10-23)
+## TOOL-0507. A clip records whether the owner has heard it (2026-10-23)
 
 Rule: every clip's provenance entry carries `review`: `auto` for a take no one has heard, `approved` once the owner has; a promote in voice-ui writes `approved`. The `voice-text` gate fails any entry that is neither a no-speech mark nor a clip with a known review (`tools/checks/voice_text.py#shape_problems`). `just voice-progress` counts the vanilla files approved, auto and missing, and the README bar shows the auto share in a paler green (`tools/voice/voice_progress.py#counts`). plan/261023-0940/D5, D13, I1
 
@@ -806,7 +806,7 @@ Why: a batch will publish thousands of clips no one has heard; the owner needs t
 
 Rejected: a separate review list or queue file, which could drift from the clips it names (plan/261023-0940/I3); keeping unheard clips out of git (plan/261023-0940/RI4).
 
-## TOOL-0473. A clip and a twin move's plugin files are published whole (2026-10-23)
+## TOOL-0508. A clip and a twin move's plugin files are published whole (2026-10-23)
 
 Rule: a promoted clip and each plugin file a twin move rewrites are written to a temporary sibling and renamed into place (`tools/tree/atomic.py`, `tools/voice/ui/store.py#Store.promote`, `tools/voice/clips.py#write_records`). plan/261023-0940/D14
 
@@ -814,7 +814,7 @@ Why: a batch will publish thousands of clips and move their twins; a kill mid-wr
 
 Rejected: a check that finds partial files after the fact.
 
-## TOOL-0474. `just voice-clone` clones a bank from its neutral lines and auditions its tones (2026-10-23)
+## TOOL-0509. `just voice-clone` clones a bank from its neutral lines and auditions its tones (2026-10-23)
 
 Rule: `just voice-clone <bank>` samples the bank's longest neutral English lines within the cloning limits, each text once and no grunts, clones them, saves the voice with each tone's default direction, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice or whose voice name the account already holds (an interrupted clone's orphan), and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
 
@@ -822,7 +822,7 @@ Why: the owner's manual flow, picking lines, joining them, cloning and generatin
 
 Rejected: deleting an old voice to free a slot (the owner's call each time); re-cloning a bank that has a voice (done by hand in voice-ui).
 
-## TOOL-0475. `just voice-fill` gives every line of a bank one unheard clip (2026-10-23)
+## TOOL-0510. `just voice-fill` gives every line of a bank one unheard clip (2026-10-23)
 
 Rule: `just voice-fill <bank>...` takes each line with Spanish text, no clip and no no-speech mark, male lines before twins, and publishes one take in its tone as `review: auto`, provenance entry before file. Twin moves are derived from the clips on disk once per bank, so a rerun finishes a killed run. It reads the usage counter once, counts what it sends at `--rate`, and stops before `--floor`. Failed free checks mark a clip `suspect` (`tools/voice/baseline.py#fill`). plan/261023-0940/D8-D10, D12, D14, I2, I3
 
@@ -830,7 +830,7 @@ Why: 6,700 lines cannot be voiced by hand, and the counter lags (plan/261023-094
 
 Rejected: a queue or progress file, which a kill could leave disagreeing with the clips; driving the batch through the UI's HTTP API (plan/261023-0940/RI5).
 
-## TOOL-0476. Voice-ui reviews the unheard clips one at a time, suspects first (2026-10-23)
+## TOOL-0511. Voice-ui reviews the unheard clips one at a time, suspects first (2026-10-23)
 
 Rule: voice-ui's Review mode serves a queue derived on every load, never stored: each clip whose provenance says `auto`, and each stale clip whatever its review (`tools/voice/ui/server.py#State.review_queue`). Suspects come first, then bank, tone and path. Approve writes `approved` at once (a stale clip also takes the line's current text as its source), a retake's chosen take is promoted as `approved`, no speech replaces the clip with a mark, and "later" only reorders the session. A voice mismatch stays a flag in the group view. plan/261023-0940/D6, D11, D12
 
@@ -838,7 +838,7 @@ Why: after a batch fill, the owner's work is listening; one key per verdict lets
 
 Rejected: a stored queue or position, which could drift from the provenance (plan/261023-0940/I3).
 
-## TOOL-0477. Voice-ui plays the audio a voice was cloned from (2026-10-23)
+## TOOL-0512. Voice-ui plays the audio a voice was cloned from (2026-10-23)
 
 Rule: voice-ui's "Training audio" button plays the selected voice's training audio as ElevenLabs keeps it, fetched once into the layer's tmp folder (`tools/voice/ui/store.py#Store.training_audio`). It works for any cloned voice, hand-made or auto.
 
@@ -846,7 +846,7 @@ Why: judging a clone means hearing what it was cloned from. The bank's newest bu
 
 Rejected: playing the local sample named by the voice's `cloned_from`, which voices cloned before that field, or whose sample was deleted, lack.
 
-## TOOL-0478. A tone may have its own cloned voice (2026-10-23)
+## TOOL-0513. A tone may have its own cloned voice (2026-10-23)
 
 Rule: `just voice-clone <bank> --tone <tone>` clones one tone its own voice from the bank's lines of that tone, for a bank that has its base voice, saves it in the tone's entry of the bank's `tones` map, keeps the tone's direction, and makes one test take (`tools/voice/baseline.py#clone`). Voice-ui shows each tone voice with its own Preview and Training audio buttons, and checks a take against the voice its line's tone speaks with.
 
@@ -854,7 +854,7 @@ Why: on d/m, a clone of the aggressive lines beat the neutral base voice tagged 
 
 Rejected: a clone per tone for every bank (30 slots cannot hold them; fear has about 10 lines a bank, and pain lines keep their English); one clone from all of a bank's lines (a mixed style clones less predictably).
 
-## TOOL-0479. Fill marks likely nonspeech; the owner confirms in review (2026-10-24)
+## TOOL-0514. Fill marks likely nonspeech; the owner confirms in review (2026-10-24)
 
 Rule: an unvoiced, unmarked pain line, or one whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`), is a grunt candidate, and a file no text describes is likely nonspeech too. `just voice-fill` marks each such line no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review queues those marks with the English audio: keep the English confirms the mark; voice it drops the mark and publishes an unheard take, which queues as a clip, and a voiced line is never marked again. Voice-ui still marks candidates by hand.
 
