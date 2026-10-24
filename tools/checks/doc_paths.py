@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Iterable
 import fnmatch
+import os
 import posixpath
 import re
 import subprocess
@@ -53,9 +54,14 @@ PLACEHOLDER = re.compile(r'<[^<>/\s]+>')
 
 
 def tracked(root: str) -> list[str]:
-    out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z'], cwd=root,
+    """The files the next commit holds: tracked or new and not ignored, less
+    the tracked ones the working tree deleted. A commit stages the whole
+    working tree (AGENTS.md), so this is what a gate on that commit sees."""
+    out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z', '--cached',
+                          '--others', '--exclude-standard'], cwd=root,
                          capture_output=True, check=True).stdout.decode()
-    return [p for p in out.split('\0') if p]
+    return [p for p in dict.fromkeys(out.split('\0'))
+            if p and os.path.lexists(os.path.join(root, p))]
 
 
 class Index:

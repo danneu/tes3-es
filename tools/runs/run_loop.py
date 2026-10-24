@@ -13,7 +13,10 @@
 `prepare` refuses a brief git does not track, so the commit of a run
 never cites a file that is gone (plan/261020-0900/I6). It runs
 make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
-workflow's args to tmp/runs/<name>.args.json. That file is
+workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
+`tools.mods.strings units` instead: the strings `--kinds`, `--types` and
+`--reasons` select, chunks first..last (1-based, 40 strings each), named
+after the prefix; the run's units are its chunks. That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 
 `finish` reads that file, or the chunk paths it is given in its place, and
@@ -34,7 +37,8 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   tmp/runs/<name>.unsplit.txt (the player-sex pass), empty when there are
   none, so a list an earlier finish wrote never outlives its notes
 - the DialogueInfo lines the verified files edit, with each one's
-  player-sex verdict from the verifier (RUN-A390), written to
+  player-sex verdict from the verifier (RUN-A390; not for a mod layer,
+  which has no player-sex tables yet), written to
   tmp/runs/<name>.player-sex.json; `player_sex_review run --dry-run` then
   says which rows apply would write and which edited lines lack a verdict
 - one summary line: the dry-runs that passed and failed, the unknown
@@ -125,7 +129,14 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
               'commit it under the briefs folder first', file=sys.stderr)
         return 1
     layer = tree().layer(args.layer).id
-    if args.prefix == 'book':
+    mod = tree().layer(layer).mod is not None
+    if mod:
+        cmd = ['python3', '-m', 'tools.mods.strings', 'units', '--layer', layer,
+               '--prefix', args.prefix, '--first', str(args.first), '--last', str(args.last)]
+        for name in ('kinds', 'types', 'reasons'):
+            if getattr(args, name):
+                cmd += [f'--{name}', getattr(args, name)]
+    elif args.prefix == 'book':
         cmd = ['sh', 'tools/runs/make_book_units.sh', str(args.first), str(args.last), layer]
     else:
         cmd = ['sh', 'tools/runs/make_units.sh', args.prefix,
@@ -137,7 +148,8 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         return 1
     chunks = parse_chunks(proc.out)
     name = run_name(args.prefix, args.first, args.last)
-    units = plan_units(root / 'tmp/prose-plan-run.tsv')
+    units = (sorted({unit_of(c) for c in chunks}) if mod
+             else plan_units(root / 'tmp/prose-plan-run.tsv'))
     workflow: JsonObject = dict(
         chunks=chunks, brief=args.brief, what=args.what, writer=args.writer, layer=layer,
         run=dict(name=name, units=units,
@@ -606,7 +618,9 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
     listed.write_text(''.join(i + '\n' for i in unsplit), encoding='utf-8')
     print(f'unsplit: {len(unsplit)} pairs to undo -> {listed.relative_to(root)}')
-    verdicts = verdict_lines(root, ready, disputes)
+    # A mod layer has no player-sex tables yet (plan P3).
+    mod = layout.layer(layer).mod is not None
+    verdicts = [] if mod else verdict_lines(root, ready, disputes)
     judged = root / 'tmp/runs' / f'{name}.player-sex.json'
     judged.write_text(json.dumps(verdicts, ensure_ascii=False, indent=1) + '\n',
                       encoding='utf-8')
@@ -661,7 +675,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
                   f'written; rerun: {" ".join(review_cmd(str(judged.relative_to(root)), name, layer, False))}',
                   file=sys.stderr)
             return 1
-    edited = edited_ids(root, ready, unsplit)
+    edited = [] if mod else edited_ids(root, ready, unsplit)
     if edited:
         synced = root / 'tmp/runs' / f'{name}.sync.txt'
         synced.write_text(''.join(i + '\n' for i in edited), encoding='utf-8')
@@ -703,6 +717,10 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--writer', default='opus', choices=('opus', 'sonnet'),
                    help='opus for every prose-pass batch (DEC-0051)')
     p.add_argument('--layer', help='the layer the run edits (default: the root layer)')
+    for name, what in (('kinds', 'string kinds, e.g. name,literal'),
+                       ('types', 'record types'), ('reasons', 'reasons, e.g. new,changed')):
+        p.add_argument(f'--{name}', help=f'a mod layer: the comma-separated {what} to '
+                       'select (tools/mods/strings.py)')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, commit draft; apply and check',
                        allow_abbrev=False)
     f.add_argument('sources', nargs='+', metavar='ARGS_OR_CHUNK',

@@ -431,6 +431,17 @@ def main(argv=None):
     rows = []
     skipped = 0
     used = set()
+    if layout.layer(layer).mod is not None and not args.src_dirs:
+        # A mod layer's own Spanish (tools/mods/store.py, plan I5).
+        from tools.mods import store
+        for own in store.own_texts(layout, layer):
+            if listed(own.location.lower(), skip) is not None:
+                skipped += 1
+                continue
+            rtype, _, rid = own.location.partition(":")
+            for a, b, word, category in hits(own.spanish, lexicon, args.category):
+                rows.append((rtype, rid, own.field, category, word,
+                             snippet(own.spanish, a, b)))
     for rec in spell.align.load_src_dirs(args.src_dirs):
         loc = spell.location(rec)
         low = loc.lower()

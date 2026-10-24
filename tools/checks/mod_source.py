@@ -3,8 +3,9 @@
 Plan D3, I5: the build and every check read only a source whose sha256
 equals the pin (tools/mods/source.py). A missing file fails with the text
 that says how to fetch it. A file with another sha256 fails with the
-records it adds, removes or changes against the pin's fingerprints, and the
-text table rows those changes make stale. Prints one line per problem, then
+records it adds, removes or changes against the pin's fingerprints; once
+the pin is rewritten, `mod-coverage` names the own strings those changes
+make stale (tools/mods/store.py). Prints one line per problem, then
 `mod-source: N problems, R records`.
 
 Usage: python3 -m tools.checks.mod_source --layer ID
@@ -15,7 +16,7 @@ import argparse
 import sys
 
 from tools.layout import Tree, tree
-from tools.mods import source as mod_source, table
+from tools.mods import source as mod_source
 
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
@@ -29,15 +30,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     out: list[str] = []
     if sha != pin.sha256:
         out.append(f'{pin.file} has sha256 {sha}, the pin {pin.sha256} (version {pin.version})')
-    changes = mod_source.changes(pin.records, found)
-    out += changes.lines()
-    gone = set(changes.removed) | set(changes.changed)
-    try:
-        rows = table.layer_rows(layout, layer)
-    except (table.TableError, OSError) as error:
-        return out + [f'text table: {error}'], len(pin.records)
-    out += [f'stale row {row.record} {row.field} (line {row.line}): its record changed'
-            for row in rows if row.record in gone]
+    out += mod_source.changes(pin.records, found).lines()
     return out, len(pin.records)
 
 

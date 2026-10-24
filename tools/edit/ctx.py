@@ -61,7 +61,9 @@ The English-text index the twins need is cached in ctx-twins.json beside
 aligned.tsv and rebuilt whenever aligned.tsv changes.
 
 Reads the plugins directly, so it always shows what is on disk; the English
-comes from aligned.tsv, which `just align` writes.
+comes from aligned.tsv, which `just align` writes. A mod layer's record is
+shown by tools/mods/ctx.py instead: the mod's English and our own or
+core's Spanish of each string.
 
 The speaker, topic, filters, script, journal, neighbours and candidates
 sections are computed by `dialogue_context` and printed from it;
@@ -444,6 +446,10 @@ def main(argv: list[str] | None = None) -> int:
         want_type, want_id = args.what[0].lower(), args.what[1]
     else:
         p.error("give an id, optionally preceded by a record type")
+    if layout.layer(layer).mod is not None:
+        # A mod layer's records are the mod's, its strings ours or core's.
+        from tools.mods import ctx as mod_ctx
+        return mod_ctx.show(layer, want_type, want_id, args.full)
     dirs = args.src or [str(d) for item in layout.ancestry(layer)
                          for d in layout.plugin_dirs(item.id)]
     if not dirs:

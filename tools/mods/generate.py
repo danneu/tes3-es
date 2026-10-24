@@ -2,10 +2,11 @@
 
 Plan D1, D2 and D6: the build writes one plugin under the English mod's own
 file name. Every record is the pinned source's record (tools/mods/source.py)
-with its visible strings from the text table (tools/mods/table.py) and its
-ids mapped through the parent's renames (tools/mods/renames.py); nothing is
-stored, so a later parent edit reaches the plugin on the next build, and no
-non-text field can drift from the mod. The rules, per record class:
+with its visible strings from the layer's own records (tools/mods/store.py)
+or the parent's, and its ids mapped through the parent's renames
+(tools/mods/renames.py); no record is stored whole, so a later parent edit
+reaches the plugin on the next build, and no non-text field can drift from
+the mod. The rules, per record class:
 
   INFO        under the parent's topic (`Maps.topic`), with the parent's
               paired id (`Maps.info`); prev_id and next_id are the lines
@@ -15,11 +16,11 @@ non-text field can drift from the mod. The rules, per record class:
               player or speaker sex is an error until a mod needs it.
   Dialogue    the parent's record for the mapped id; a topic the parent
               does not carry is an error.
-  Script      the mod's text, each visible literal from the table, each
-              hidden topic or cell id through the renames; the engine
+  Script      the mod's text, each visible literal ours or the parent's,
+              each hidden topic or cell id through the renames; the engine
               compiles the text, so header and bytecode stay the mod's.
   object      an align.FIELDS type: the mod's record with each text field
-              from the table or the parent's partner (`Texts`).
+              ours or the parent's partner's (`Texts`).
   flat        any other record a later file replaces whole
               (`merge.flat_key`) with no visible text: the mod's record,
               unchanged (plan G1 of docs/plans/20261023-pfp-replacement-layer.md).
@@ -27,15 +28,19 @@ non-text field can drift from the mod. The rules, per record class:
               masters: the mod's, then each parent plugin a record comes
               from, in load order, so the engine refuses a wrong order.
 
-A visible string takes its table row's Spanish, or with no row the parent
-partner's Spanish while the partner's English equals the mod's (`Texts`).
+A visible string takes our own Spanish, else the parent partner's while the
+partner's English equals the mod's, or differs only in format and the
+layer's format-reviewed file clears it (`Texts`, plan D3).
 
-Any other class, a missed lookup, a string with neither, a stale row and a
-row the source does not need all stop the build with the record named:
-nothing falls back to English or to a guess (plan I4). A draft layer
-(tools/layout.py#Layer.draft) instead emits every record it can and refuses
-the rest, each with a named reason (`Refusal`), in a report beside the
-built JSON (`refusal_report`): nothing is dropped silently (plan I1).
+Any other class, a missed lookup, a string with neither, a stale own string
+and an own string or review row the source does not need all stop the
+build with the record named: nothing falls back to English or to a guess
+(plan I4). A draft layer (tools/layout.py#Layer.draft) instead emits every
+record it can and refuses the rest, each with a named reason (`Refusal`),
+in a report beside the built JSON (`refusal_report`), and lists the
+store's problems there too: nothing is dropped silently (plan I1). Every
+visible string the build resolves or refuses is written beside it as well
+(`strings_report`), which the text gates, `just ctx` and batch-extract read.
 
 Usage: python3 -m tools.mods.generate build --layer ID
 """
@@ -55,9 +60,9 @@ from typing import Any
 from tools.checks import cell_refs
 from tools.checks.check_esm_reverts import ADDTOPIC, line_ids
 from tools.layout import Tree, tree
-from tools.mods import merge, source as mod_source, table
+from tools.mods import merge, source as mod_source, store as mod_store
 from tools.mods.renames import LITERALS, MapError, Maps, fold, parent_size
-from tools.tree import align
+from tools.tree import align, keeps
 from tools.tree.literals import script_literals, sub_script_literals
 
 Record = dict[str, Any]
@@ -80,8 +85,16 @@ class GenerateError(ValueError):
 # written where they are raised (renames.py gives the lookups' own).
 NEW_STRING = 'own Spanish needed: no core partner'
 CHANGED_STRING = "own Spanish needed: English differs from core's"
-STALE_ROW = 'stale core row'
+FORMAT_ONLY = 'format-only, unreviewed'
+STALE_OWN = 'stale own string'
 UNSUPPORTED = 'kind not supported'
+# The refusals of one string: the record's other strings still resolve, so
+# every string that needs our Spanish is listed (`Texts.strings`).
+STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN})
+# How a string that resolves got its Spanish.
+OWN = 'own'
+CORE = 'core'
+REVIEWED = 'core, format reviewed'
 
 
 @dataclass(frozen=True)
@@ -151,70 +164,154 @@ def with_dialogue(records: list[Record]) -> list[tuple[Record, Record | None]]:
 Partner = Callable[[], tuple[str, str]]
 
 
+@dataclass(frozen=True)
+class Where:
+    """The record a string belongs to: its pin key, the key the plugin emits
+    it under, and its type, id and topic as the plugin spells them."""
+    record: str
+    key: Key
+    type: str
+    id: str
+    topic: str = ''
+    dialogue_type: str = ''
+
+    @property
+    def shown(self) -> str:
+        """The emitted key as the plugin spells it: `Header`, `Type:id`,
+        `DialogueInfo:topic:id` (the store and the keep files name it so)."""
+        return ':'.join(part for part in (self.type if self.type != 'Header' else 'Header',
+                                          self.topic, self.id) if part)
+
+
+@dataclass(frozen=True)
+class Resolved:
+    """One visible string and how the build resolved it: `status` is OWN,
+    CORE, REVIEWED or the refusal reason; `spanish` is empty when refused."""
+    where: Where
+    field: str
+    english: str
+    status: str
+    spanish: str
+    core_en: str | None
+    core_es: str | None
+
+    @property
+    def refused(self) -> bool:
+        return self.status not in (OWN, CORE, REVIEWED)
+
+    def row(self) -> dict[str, Any]:
+        return {'record': self.where.record, 'key': mod_store.show_key(self.where.key),
+                'type': self.where.type, 'id': self.where.id, 'topic': self.where.topic,
+                'dialogue_type': self.where.dialogue_type, 'field': self.field,
+                'english': self.english, 'status': self.status, 'spanish': self.spanish,
+                'core_en': self.core_en, 'core_es': self.core_es}
+
+
 class Texts:
-    """The Spanish of each visible string: our own row's, else the parent
-    partner's, which holds only while the partner's English equals the
-    source's. A `core` row asks for the partner's explicitly; a string with
-    no row takes it implicitly, so a row is needed only for our own Spanish.
-    A `partner` raises a MapError with the reason NEW_STRING when the parent
-    has no text for the string."""
+    """The Spanish of each visible string, in this order: our own entry
+    (tools/mods/store.py) whose English is the mod's, a stale one refused;
+    the parent partner's while its English equals the mod's; the partner's
+    when the two differ only in format (`store.format_only`) and the
+    format-reviewed file lists the string; else a refusal. A `partner`
+    raises a MapError with the reason NEW_STRING when the parent has no
+    text for the string. Every string is recorded in `strings`."""
 
-    def __init__(self, rows: list[table.Row]) -> None:
-        self.rows = {row.key: row for row in rows}
-        self.used: set[tuple[str, str, str]] = set()
+    def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps) -> None:
+        self.store = store
+        self.reviewed = reviewed
+        self.used: set[tuple[Key, str, str]] = set()
+        self.used_reviews: set[keeps.Key] = set()
+        self.strings: list[Resolved] = []
 
-    def spanish(self, string: table.String, partner: Partner | None) -> str:
-        row = self.rows.get(string.key)
-        if row is not None:
-            self.used.add(row.key)
-            if row.spanish != table.CORE:
-                return row.spanish
-        missing = (f'{string.field}: no row of the text table for {string.english!r} '
-                   f'(english {string.key[2]})')
-        if partner is None:
-            if row is not None:
-                raise MapError(f'{string.field}: a `core` row (line {row.line}) but the parent '
-                               'has no partner for it', STALE_ROW)
-            raise MapError(f'{missing} and the parent has no partner', NEW_STRING)
+    def spanish(self, at: Where, name: str, english: str, partner: Partner | None) -> str:
+        literal = name.endswith(mod_store.LITERAL)
+        own = (self.store.literal(at.key, name.removesuffix(mod_store.LITERAL), english)
+               if literal else self.store.field(at.key, name))
+        core_en: str | None = None
+        core_es: str | None = None
+
+        def done(status: str, spanish: str = '') -> str:
+            self.strings.append(Resolved(at, name, english, status, spanish, core_en, core_es))
+            return spanish
+
+        def refuse(message: str, reason: str) -> MapError:
+            done(reason)
+            return MapError(f'{name}: {message}', reason)
+
+        failed: MapError | None = None
+        if partner is not None:
+            try:
+                core_en, core_es = partner()
+            except MapError as error:
+                failed = error
+        digest = mod_store.fingerprint(english)
+        if own is not None:
+            self.used.add((at.key, name, own.english))
+            if literal or own.english == digest:
+                return done(OWN, own.spanish)
+            raise refuse(f'stale own string ({own.where}): its English {own.english}, the '
+                         f"mod's {digest} {english!r}", STALE_OWN)
+        if failed is not None and failed.reason != NEW_STRING:
+            raise failed
+        missing = f'no Spanish of ours for {english!r} (english {digest})'
+        if core_en is None or core_es is None:
+            raise refuse(f'{missing} and the parent has no partner', NEW_STRING)
+        if core_en == english:
+            return done(CORE, core_es)
+        if mod_store.format_only(core_en, english):
+            found = self.reviewed.match(mod_store.review_key(at.key, name, english))
+            if found is not None:
+                self.used_reviews.add(found)
+                return done(REVIEWED, core_es)
+            raise refuse(f"{missing}; it differs from the parent partner's {core_en!r} only "
+                         'in format, and the format-reviewed file does not list it',
+                         FORMAT_ONLY)
+        raise refuse(f"{missing}, and the parent partner's English is {core_en!r}",
+                     CHANGED_STRING)
+
+    def unused(self, excused: set[Key]) -> list[str]:
+        """The store's entries and review rows that name no string the build
+        resolved, less those of a record refused for another reason."""
+        out: list[str] = []
+        for own in self.store.owned():
+            if own.key in excused or (own.key, own.field, own.english) in self.used:
+                continue
+            out.append(f'{own.where}: {own.field} names no string of the source'
+                       + (f' (English literal {own.english!r})'
+                          if own.field.endswith(mod_store.LITERAL) else
+                          f' (english {own.english})'))
+        shown = {mod_store.show_key(key).lower() for key in excused}
+        for row in self.reviewed.stale(self.used_reviews):
+            if row.key[0] not in shown:
+                out.append(f'{row.where()}: names no format-only string of the source '
+                           f'({row.shown()})')
+        return out
+
+
+class Pending:
+    """The first string refusal of one record. Its other strings still
+    resolve, so each one that needs our Spanish is recorded; any other
+    MapError stops the record at once."""
+
+    def __init__(self) -> None:
+        self.error: MapError | None = None
+
+    def take(self, resolve: Callable[[], str], fallback: str) -> str:
         try:
-            english, spanish = partner()
+            return resolve()
         except MapError as error:
-            if error.reason != NEW_STRING:
+            if error.reason not in STRING_REASONS:
                 raise
-            raise MapError(f'{missing}: {error}', NEW_STRING) from error
-        if english != string.english:
-            if row is not None:
-                raise MapError(f'{string.field}: stale `core` row (line {row.line}): the parent '
-                               f"partner's English is {english!r}", STALE_ROW)
-            raise MapError(f"{missing}, and the parent partner's English is {english!r}",
-                           CHANGED_STRING)
-        return spanish
+            self.error = self.error or error
+            return fallback
 
-    def unused(self) -> list[table.Row]:
-        return [row for key, row in self.rows.items() if key not in self.used]
+    def done(self) -> None:
+        if self.error is not None:
+            raise self.error
 
 
-def get_field(rec: Record, name: str) -> str:
-    """A text field as align names it: `name` or `rank_names[3]`."""
-    found = re.fullmatch(r'(\w+)\[(\d+)\]', name)
-    if found:
-        items = rec.get(found.group(1)) or []
-        index = int(found.group(2))
-        return str(items[index]) if index < len(items) else ''
-    value = rec.get(name)
-    if isinstance(value, dict):  # a GameSetting's value
-        return str(value.get('data') or '')
-    return str(value or '')
-
-
-def set_field(rec: Record, name: str, text: str) -> None:
-    found = re.fullmatch(r'(\w+)\[(\d+)\]', name)
-    if found:
-        rec[found.group(1)][int(found.group(2))] = text
-    elif isinstance(rec.get(name), dict):
-        rec[name]['data'] = text
-    else:
-        rec[name] = text
+get_field = mod_store.get_field
+set_field = mod_store.set_field
 
 
 def literal_pairs(english: str, spanish: str) -> dict[str, str]:
@@ -261,14 +358,14 @@ def hidden_ids(maps: Maps, text: str) -> str:
     return '\n'.join(lines)
 
 
-def script_text(texts: Texts, maps: Maps, key: str, field_name: str, text: str,
-                partner: Callable[[], dict[str, str]] | None) -> str:
-    """A script's or result script's text with its visible literals from the
-    table and its hidden ids through the renames."""
+def script_text(texts: Texts, maps: Maps, at: Where, field_name: str, text: str,
+                partner: Callable[[], dict[str, str]] | None, pending: Pending) -> str:
+    """A script's or result script's text with its visible literals ours or
+    the parent's and its hidden ids through the renames. A literal that
+    needs our Spanish is left English and recorded in `pending`."""
     def literal(english: str) -> str:
         if not english:
             return english
-        string = table.String(key, field_name + table.LITERAL, english)
 
         def core() -> tuple[str, str]:
             assert partner is not None
@@ -276,7 +373,9 @@ def script_text(texts: Texts, maps: Maps, key: str, field_name: str, text: str,
             if english not in found:
                 raise MapError(f'the parent has no literal {english!r}', NEW_STRING)
             return english, found[english]
-        return texts.spanish(string, core if partner is not None else None)
+        return pending.take(lambda: texts.spanish(at, field_name + mod_store.LITERAL, english,
+                                                  core if partner is not None else None),
+                            english)
     return hidden_ids(maps, sub_script_literals(text, literal))
 
 
@@ -285,22 +384,38 @@ def script_text(texts: Texts, maps: Maps, key: str, field_name: str, text: str,
 @dataclass
 class Generated:
     """The plugin's records, header first, the parent files they come from,
-    and the source records a draft build refused (empty otherwise)."""
+    the source records a draft build refused and the store's problems
+    (both empty otherwise), and every visible string it resolved or
+    refused, each once."""
     records: list[Record]
     sources: set[str] = field(default_factory=set)
     refused: list[Refusal] = field(default_factory=list)
+    problems: list[str] = field(default_factory=list)
+    strings: list[Resolved] = field(default_factory=list)
+
+
+def unique(strings: list[Resolved]) -> list[Resolved]:
+    """Each string once, by record, field and English, first kept."""
+    seen: set[tuple[Key, str, str]] = set()
+    out: list[Resolved] = []
+    for item in strings:
+        mark = (item.where.key, item.field, item.english)
+        if mark not in seen:
+            seen.add(mark)
+            out.append(item)
+    return out
 
 
 class Generator:
     def __init__(self, layout: Tree, layer: str, maps: Maps | None = None,
                  source: mod_source.Source | None = None,
-                 rows: list[table.Row] | None = None) -> None:
+                 store: mod_store.Store | None = None) -> None:
         self.layout = layout
         self.layer = layout.layer(layer)
         self.maps = maps or Maps(layout, self.layer.id)
         self.source = source or mod_source.load(layout, self.layer.id)
-        self.texts = Texts(rows if rows is not None
-                           else table.layer_rows(layout, self.layer.id))
+        self.texts = Texts(store if store is not None else mod_store.read(layout, self.layer.id),
+                           mod_store.reviewed(layout, self.layer.id))
         self.sources: set[str] = set()
 
     def run(self) -> Generated:
@@ -308,6 +423,7 @@ class Generator:
         (GenerateError, one line per record), and a draft's header error
         always does."""
         refused: list[Refusal] = []
+        excused: set[Key] = set()
         body: list[Record] = []
         head: Record | None = None
         # The refused dialogue the INFOs that follow it belong to: an INFO
@@ -317,8 +433,10 @@ class Generator:
             topic = str(dial.get('id')) if dial is not None else ''
             key = mod_source.record_key(rec, topic)
             kind = rec.get('type')
-            # A refused record names no parent plugin as a master.
+            # A refused record names no parent plugin as a master, and
+            # lists its strings only when one of them is why.
             sources = set(self.sources)
+            mark = len(self.texts.strings)
             try:
                 if kind in ('Header', 'TES3'):
                     head = rec
@@ -339,6 +457,12 @@ class Generator:
             except MapError as error:
                 self.sources = sources
                 refused.append(Refusal(key, error.reason or str(error), str(error)))
+                if error.reason not in STRING_REASONS:
+                    del self.texts.strings[mark:]
+                    try:
+                        excused.add(mapped_key(self.maps, rec, dial))
+                    except MapError:
+                        pass
                 if kind == 'Dialogue':
                     lost = key
         errors: list[str] = []
@@ -349,16 +473,13 @@ class Generator:
         except MapError as error:
             errors.append(f'Header: {error}')
             header = {}
-        gone = {item.record for item in refused}
-        for row in self.texts.unused():
-            if row.record not in gone:
-                errors.append(f'{row.record}: line {row.line} of the text table names a '
-                              f'string the source lacks ({row.field}, english {row.english})')
+        problems = self.texts.unused(excused)
         if not self.layer.draft:
-            errors = [f'{item.record}: {item.detail}' for item in refused] + errors
+            errors = [f'{item.record}: {item.detail}' for item in refused] + problems + errors
         if errors:
             raise GenerateError('\n'.join(errors))
-        return Generated([header] + body, self.sources, refused)
+        return Generated([header] + body, self.sources, refused, problems,
+                         unique(self.texts.strings))
 
     # -- classes ---------------------------------------------------------------
 
@@ -410,6 +531,9 @@ class Generator:
                    if english is not None and fold(english[0]) in maps.english_state.topics
                    else None)
         self.sources.add(line.file)
+        at = Where(key, ('DialogueInfo', fold(topic), fold(line.record['id'])), 'DialogueInfo',
+                   str(line.record['id']), topic, kind)
+        pending = Pending()
         out = copy.deepcopy(rec)
         out['id'] = str(line.record['id'])
         out['prev_id'] = str(before['id']) if before is not None else ''
@@ -424,8 +548,8 @@ class Generator:
                                    'not supported until a mod needs it',
                                    'explicit link marker in core')
                 return str(en_line.record.get('text') or ''), spanish
-            out['text'] = self.texts.spanish(table.String(key, 'text', str(rec['text'])),
-                                             partner)
+            out['text'] = pending.take(
+                lambda: self.texts.spanish(at, 'text', str(rec['text']), partner), '')
         if out.get('speaker_cell'):
             out['speaker_cell'] = maps.cell(str(out['speaker_cell']))
         for item in out.get('filters') or []:
@@ -437,8 +561,9 @@ class Generator:
                     raise MapError('the parent line has no English partner', NEW_STRING)
                 return literal_pairs(str(en_line.record.get('script_text') or ''),
                                      str(line.record.get('script_text') or ''))
-            out['script_text'] = script_text(self.texts, maps, key, 'script_text',
-                                             str(rec['script_text']), literals)
+            out['script_text'] = script_text(self.texts, maps, at, 'script_text',
+                                             str(rec['script_text']), literals, pending)
+        pending.done()
         return out
 
     def script(self, rec: Record, key: str) -> Record:
@@ -448,10 +573,18 @@ class Generator:
         if carried is not None:
             self.sources.add(carried[1])
         out = copy.deepcopy(rec)
+        pending = Pending()
         out['text'] = script_text(
-            self.texts, self.maps, key, 'text', str(rec.get('text') or ''),
-            (lambda: self.maps.literals(str(rec['id']))) if carried is not None else None)
+            self.texts, self.maps, self.where(rec, key, flat), 'text', str(rec.get('text') or ''),
+            (lambda: self.maps.literals(str(rec['id']))) if carried is not None else None,
+            pending)
+        pending.done()
         return out
+
+    @staticmethod
+    def where(rec: Record, key: str, flat: Key) -> Where:
+        rid = rec.get('id') or rec.get('effect_id') or rec.get('skill_id') or ''
+        return Where(key, flat, str(rec.get('type')), str(rid))
 
     def flat(self, rec: Record, key: str) -> Record:
         """A record a later file replaces whole: an object with its text
@@ -467,7 +600,7 @@ class Generator:
                            'DELETED record')
         if kind in align.FIELDS:
             return self.object(rec, key)
-        if table.record_strings(rec, key):
+        if mod_store.record_strings(rec, key):
             raise MapError(f'{kind} records with visible text are not supported',
                            f'{UNSUPPORTED}: {kind}')
         carried = self.maps.parent_state.flat.get(flat)
@@ -476,9 +609,9 @@ class Generator:
         return copy.deepcopy(rec)
 
     def object(self, rec: Record, key: str) -> Record:
-        """The mod's object with each text field from the table or the
-        parent's partner; an object the masters lack has no partner, so its
-        text needs our own rows."""
+        """The mod's object with each text field ours or the parent
+        partner's; an object the masters lack has no partner, so its text
+        needs our own Spanish."""
         flat = merge.flat_key(rec)
         assert flat is not None
         carried = self.maps.parent_state.flat.get(flat)
@@ -486,6 +619,8 @@ class Generator:
         if carried is not None:
             self.sources.add(carried[1])
         out = copy.deepcopy(rec)
+        at = self.where(rec, key, flat)
+        pending = Pending()
         for name, text in align.texts(rec):
             if not text:
                 continue
@@ -494,7 +629,10 @@ class Generator:
                 def partner(name: str = name) -> tuple[str, str]:
                     assert english is not None and carried is not None
                     return get_field(english[0], name), get_field(carried[0], name)
-            set_field(out, name, self.texts.spanish(table.String(key, name, text), partner))
+            set_field(out, name, pending.take(
+                lambda name=name, text=text, partner=partner: self.texts.spanish(
+                    at, name, text, partner), text))
+        pending.done()
         return out
 
     def header(self, rec: Record, count: int, refused: list[Refusal] | None = None) -> Record:
@@ -514,8 +652,9 @@ class Generator:
         author = str(rec.get('author') or '') + AUTHOR_SUFFIX
         english = str(rec.get('description') or '')
         try:
-            description = (self.texts.spanish(table.String('Header', 'description', english),
-                                              None) if english else '')
+            description = (self.texts.spanish(Where('Header', ('Header',), 'Header', ''),
+                                              'description', english, None)
+                           if english else '')
         except MapError as error:
             if refused is None:
                 raise
@@ -547,7 +686,7 @@ class Generator:
 def generate(layout: Tree, layer: str) -> Generated:
     try:
         return Generator(layout, layer).run()
-    except (MapError, table.TableError, mod_source.SourceError) as error:
+    except (MapError, mod_store.StoreError, mod_source.SourceError) as error:
         raise GenerateError(str(error)) from error
 
 
@@ -585,12 +724,18 @@ def one_line(text: str) -> str:
     return ' '.join(text.split())
 
 
-def report_text(plugin: str, total: int, refused: list[Refusal]) -> str:
+def report_text(plugin: str, total: int, refused: list[Refusal],
+                problems: list[str] | None = None) -> str:
+    """The report: the count of each reason, the store's problems (an own
+    string or review row that names nothing), then one line per record."""
     counts = Counter(one_line(item.reason) for item in refused)
     lines = [f'# The source records of {plugin} the draft build refuses '
              '(tools/mods/generate.py): '
              f'{len(refused)} of {total}.', '#', '# reason\trecords']
     lines += [f'# {reason}\t{count}' for reason, count in counts.most_common()]
+    if problems:
+        lines += ['#', f'# {len(problems)} store problems (tools/mods/store.py):']
+        lines += [f'# {one_line(problem)}' for problem in problems]
     lines += ['#', '# ' + '\t'.join(REPORT_COLUMNS)]
     lines += ['\t'.join((item.record, one_line(item.reason), one_line(item.detail)))
               for item in refused]
@@ -613,6 +758,26 @@ def read_refused(layout: Tree, layer: str) -> dict[str, str]:
     return out
 
 
+def strings_report(layout: Tree, layer: str) -> Path:
+    """Every visible string the last build resolved or refused, beside the
+    built JSON (`Resolved.row`), for the text gates and the batch tools."""
+    return built_json(layout, layer).with_suffix('.strings.json')
+
+
+def read_strings(layout: Tree, layer: str) -> list[dict[str, Any]]:
+    path = strings_report(layout, layer)
+    if not path.is_file():
+        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(data, list):
+        raise GenerateError(f'{path}: not a list')
+    return data
+
+
+def strings_text(strings: list[Resolved]) -> str:
+    return json.dumps([item.row() for item in strings], indent=1, ensure_ascii=False) + '\n'
+
+
 def emitted_source(layout: Tree, layer: str,
                    records: list[Record]) -> list[tuple[Record, Record | None]]:
     """`with_dialogue` over the source records the last build emitted: all
@@ -632,6 +797,8 @@ def build(layout: Tree, layer: str) -> int:
         return 1
     report = refusal_report(layout, name)
     report.unlink(missing_ok=True)
+    listed = strings_report(layout, name)
+    listed.unlink(missing_ok=True)
     try:
         made = generate(layout, name)
     except GenerateError as error:
@@ -647,14 +814,16 @@ def build(layout: Tree, layer: str) -> int:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.unlink(missing_ok=True)
     mod_source.tes3conv(source, target)
+    listed.write_text(strings_text(made.strings), encoding='utf-8')
     print(f'build: {plugin} ({len(made.records) - 1} records, masters '
           + ', '.join(str(m[0]) for m in made.records[0]['masters']) + ')')
     if layout.layer(name).draft:
         total = sum(1 for rec in mod_source.load(layout, name).records
                     if rec.get('type') not in ('Header', 'TES3'))
-        report.write_text(report_text(plugin, total, made.refused), encoding='utf-8')
-        print(f'build: draft, {len(made.refused)} refusals; '
-              f'see {report.relative_to(layout.root)}')
+        report.write_text(report_text(plugin, total, made.refused, made.problems),
+                          encoding='utf-8')
+        print(f'build: draft, {len(made.refused)} refusals, {len(made.problems)} store '
+              f'problems; see {report.relative_to(layout.root)}')
     return 0
 
 

@@ -157,6 +157,28 @@ def check(dirs: list[str], aligned: str, reasons: Reasons,
     return problems, count
 
 
+def mod_problems(layout: Tree, layer: str) -> tuple[list[str], int]:
+    """A mod layer's store notes (tools/mods/store.py): not long and not
+    empty. A store note needs no pin: each owned string's `_english`
+    fingerprint already says when the English it was written for moved."""
+    from tools.mods import store
+    found = store.read(layout, layer)
+    problems: list[str] = []
+    for key, note in found.notes.items():
+        problem = notes.text_problem(note)
+        if problem:
+            problems.append(f"notes: {store.show_key(key)}: long: {problem}")
+    return problems, len(found.notes)
+
+
+def mod_main(layout: Tree, layer: str) -> int:
+    problems, count = mod_problems(layout, layer)
+    for line in problems:
+        print(line)
+    print(f"notes: {len(problems)} problems, {count} notes")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--layer", help="the layer (default: the root layer)")
@@ -164,6 +186,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
+    if layout.layer(layer).mod is not None:
+        return mod_main(layout, layer)
     aligned = args.aligned or str(layout.aligned(layer))
     if not os.path.exists(aligned):
         print(f"notes: {aligned} is missing; run `just align` first", file=sys.stderr)

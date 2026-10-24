@@ -87,6 +87,13 @@ def texts(layer: str) -> Iterator[tuple[str, str]]:
     """(where, text) for everything the default font may draw."""
     layout = tree()
     root = layout.root
+    if layout.layer(layer).mod is not None:
+        # A mod layer's own Spanish (tools/mods/store.py, plan I5); what it
+        # takes from core is core's text, checked there.
+        from tools.mods import store
+        for own in store.own_texts(layout, layer):
+            yield f'{own.location} {own.field}', default_face(own.spanish)
+        return
     files: list[Path] = []
     for directory in layout.plugin_dirs(layer):
         files += sorted(directory.rglob('*.json'))
@@ -147,8 +154,12 @@ def read_codes(omwfont: Path) -> set[int]:
 
 def check(layer: str) -> list[str]:
     layout = tree()
-    omwfont = layout.path(layer, 'font')
-    cmap, problems = read_coverage(layout.path(layer, 'font-coverage'), omwfont.parent)
+    # The font of the nearest layer that ships one: a mod layer draws with
+    # its parent's.
+    home = next((item.id for item in reversed(layout.ancestry(layer))
+                 if layout.has(item.id, 'font')), layer)
+    omwfont = layout.path(home, 'font')
+    cmap, problems = read_coverage(layout.path(home, 'font-coverage'), omwfont.parent)
     covered = cmap & read_codes(omwfont)
     seen: set[tuple[str, str]] = set()
     for where, text in texts(layer):

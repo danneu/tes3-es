@@ -97,6 +97,10 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
             ref: dict[str, str] = target(item)
             key: tuple[str, ...] = tuple(ref.get(name, '').lower()
                                         for name in ('scope', 'type', 'id', 'field', 'topic'))
+            if ref['field'].endswith(':literal'):
+                # A mod layer's literal items share a field; the English
+                # literal tells them apart (tools/mods/batch.py).
+                key += (str(item.get('meta', {}).get('english', '')),)
             if key in seen:
                 raise ValueError(f'duplicate batch target: {ref}')
             seen.add(key)

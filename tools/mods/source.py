@@ -16,7 +16,7 @@ Usage:
 `fetch` checks a file the person downloaded against the pin, puts it (and
 the readme, when given) in place and dumps it; on a mismatch it names the
 records added, removed or changed. `pin` rewrites the pin from a file, for
-a new mod version; the text table then shows what went stale.
+a new mod version; `mod-coverage` then names the own strings it made stale.
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def grid_of(rec: Record) -> str:
 
 
 def record_key(rec: Record, topic: str) -> str:
-    """How the pin and the text table name a source record: `Header`,
+    """How the pin and the build's reports name a source record: `Header`,
     `<Type>:<id>`, and an INFO under its topic, `DialogueInfo:<topic>:<id>`
     (INFO ids are unique only inside a topic). An interior cell is keyed by
     its name and an exterior one by its grid, `Cell:x,y`, since exteriors

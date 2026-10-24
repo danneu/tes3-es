@@ -96,9 +96,13 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'load-order': ['python3', '-m', 'tools.checks.load_order', '--layer', layer],
         'layer-clash': ['python3', '-m', 'tools.checks.layer_clash', '--layer', layer],
-        # The layer's own Spanish rows, as core's text is checked.
+        # The layer's own Spanish (tools/mods/store.py), as core's text is
+        # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
         'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
+        'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
+        'variety': ['just', 'variety', layer],
+        'notes': ['python3', '-m', 'tools.checks.notes', '--layer', layer],
     }
     return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
 
@@ -550,7 +554,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         count = one_count(r'^mod-source: (\d+) problems, \d+ records$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'mod-coverage':
-        count = one_count(r'^mod-coverage: (\d+) problems, \d+ rows$', stdout + '\n' + stderr)
+        count = one_count(r'^mod-coverage: (\d+) problems, \d+ own strings$',
+                          stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'load-order':
         count = one_count(r'^load-order: (\d+) problems, \d+ files$', stdout + '\n' + stderr)

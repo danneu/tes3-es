@@ -1,0 +1,260 @@
+"""A mod layer's own records: the store, its batches, ctx, runs and text gates
+(plan D2, D3, I5 of docs/plans/20261023-pfp-replacement-layer.md)."""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from typing import Any
+from unittest.mock import patch
+
+import mod_fixture as fx
+from fixture_layers import write
+from tools import layout
+from tools.checks import glyphs, notes, runner, typography, variety
+from tools.edit import batch as core_batch, ctx as core_ctx
+from tools.mods import batch as mod_batch, generate, store as mod_store, strings as mod_strings
+from tools.runs import run_loop, spell_batch
+
+Record = dict[str, Any]
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        # The fixture has no term store; ctx and extract ask it for reasons.
+        patcher = patch('tools.terms.glossary.term_reasons', lambda *_a: [])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def make(self, records: list[Record] | None = None, **kwargs: Any) -> layout.Tree:
+        self.tree = fx.make(self.root, records=records, draft=True, **kwargs)
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        return self.tree
+
+    def records(self) -> list[Record]:
+        """The fixture source with a new named object, a new literal and a
+        changed line."""
+        records = fx.source() + [fx.npc('ann', 'Ann')]
+        records[1] = fx.script('scr', 'MessageBox "Hello there."', 'MessageBox "Wake up."')
+        records[8]['text'] = 'Kept two, fixed.'
+        return records
+
+    def run_quiet(self, call: Any, *args: Any) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = call(*args)
+        return code, out.getvalue(), err.getvalue()
+
+
+class StoreTests(Fixture):
+    def test_a_bad_store_record_is_refused(self) -> None:
+        self.make()
+        home = mod_store.home(self.tree, 'ed')
+        cases = {
+            'Npc.json': ([{'type': 'Npc', 'id': 'bob', 'name': 'Bob'}], 'owns nothing'),
+            'Script.json': ([{'type': 'Npc', 'id': 'bob', 'name': 'B',
+                              '_english': {'name': '0' * 16}}], 'belongs in Npc.json'),
+            'Book.json': ([{'type': 'Book', 'id': 'b', 'name': 'L', 'weight': 1,
+                            '_english': {'name': '0' * 16}}], 'unowned keys'),
+        }
+        for name, (records, message) in cases.items():
+            with self.subTest(name=name):
+                for path in home.glob('*.json'):
+                    path.unlink()
+                write(home / name, json.dumps(records))
+                with self.assertRaises(mod_store.StoreError) as raised:
+                    mod_store.read(self.tree, 'ed')
+                self.assertIn(message, str(raised.exception))
+
+    def test_the_strings_report_lists_how_each_string_resolves(self) -> None:
+        self.make(self.records())
+        found = {(r.where.shown, r.field, r.english): r.status
+                 for r in mod_strings.resolve(self.tree, 'ed')}
+        self.assertEqual(found[('Npc:ann', 'name', 'Ann')], generate.NEW_STRING)
+        self.assertEqual(found[('Script:scr', 'text:literal', 'Wake up.')], generate.NEW_STRING)
+        self.assertEqual(found[('Script:scr', 'text:literal', 'Hello there.')], generate.CORE)
+        self.assertEqual(found[('DialogueInfo:kept:k2', 'text', 'Kept two, fixed.')],
+                         generate.CHANGED_STRING)
+        self.assertEqual(found[('Header', 'description', 'A mod.')], generate.OWN)
+        counts = mod_strings.counts(mod_strings.resolve(self.tree, 'ed'))
+        self.assertIn('flat+scripts\tname\tnew\t1', counts)
+        self.assertIn('flat+scripts\tliteral\tnew\t1', counts)
+
+
+class BatchTests(Fixture):
+    def extract(self, kinds: str, reasons: str = 'new,changed') -> list[Record]:
+        selection = mod_strings.selection_of(argparse.Namespace(
+            kinds=kinds, types=None, reasons=reasons))
+        report = self.root / 'strings.tsv'
+        report.write_text(mod_strings.tsv(mod_strings.selected(self.tree, 'ed', selection)))
+        out = self.root / 'batch.json'
+        code, _out, _err = self.run_quiet(core_batch.main, [
+            'extract', str(report), str(out), '--layer', 'ed', '--chunk', '40'])
+        self.assertEqual(code, 0)
+        return json.loads(out.read_text())
+
+    def apply(self, items: list[Record], dry: bool = False) -> tuple[int, str, str]:
+        path = self.root / 'batch.out.json'
+        path.write_text(json.dumps(items, ensure_ascii=False))
+        return self.run_quiet(core_batch.main, ['apply', str(path), '--layer', 'ed']
+                              + (['--dry-run'] if dry else []))
+
+    def answer(self, item: Record, es: str, **extra: Any) -> Record:
+        return {'type': item['type'], 'id': item['id'], 'field': item['field'],
+                'es_new': es, 'note': '', 'meta': item['meta'], **extra}
+
+    def test_an_item_carries_the_mods_english_and_cores_spanish(self) -> None:
+        self.make(self.records())
+        items = {(i['id'], i['field']): i for i in self.extract('name,line,literal')}
+        ann, line = items[('ann', 'name')], items[('k2', 'text')]
+        self.assertEqual((ann['en'], ann['es'], ann['flags']), ('Ann', '', ['new']))
+        self.assertEqual(ann['context']['source']['race'], 'Breton')
+        self.assertEqual((line['en'], line['es'], line['meta']['core_en'], line['meta']['topic']),
+                         ('Kept two, fixed.', 'Dos.', 'Kept two.', 'kept'))
+        literal = items[('scr', 'text:literal')]
+        self.assertEqual((literal['en'], literal['meta']['english']), ('Wake up.', 'Wake up.'))
+        self.assertIn('Wake up.', literal['context']['source']['text'])
+
+    def test_apply_writes_the_store_and_the_build_takes_it(self) -> None:
+        self.make(self.records())
+        items = self.extract('name,line,literal')
+        answers = [self.answer(i, {'name': 'Ana', 'text': 'Dos, arreglado.'}.get(
+            i['field'], '¡Despierta!'), rationale='Ann is Ana in core.' if i['id'] == 'ann'
+            else None) for i in items]
+        for item in answers:
+            if item['rationale'] is None:
+                del item['rationale']
+        code, out, _err = self.apply(answers, dry=True)
+        self.assertEqual(code, 0)
+        self.assertIn('batch apply: 3 items would change, 0 no-ops, 0 warnings, '
+                      'links.tsv -0 +0 rows (dry run)', out)
+        self.assertEqual(list(mod_store.read(self.tree, 'ed').owned())[1:], [])
+        self.assertEqual(self.apply(answers)[0], 0)
+        store = mod_store.read(self.tree, 'ed')
+        own = store.field(('Npc', 'ann'), 'name')
+        assert own is not None
+        self.assertEqual((own.spanish, own.english), ('Ana', mod_store.fingerprint('Ann')))
+        self.assertEqual(store.notes[('Npc', 'ann')], 'Ann is Ana in core.')
+        made = {str(r.get('id')): r for r in generate.Generator(self.tree, 'ed').run().records}
+        self.assertEqual(made['ann']['name'], 'Ana')
+        self.assertEqual(made['k2']['text'], 'Dos, arreglado.')
+        self.assertIn('MessageBox "¡Despierta!"', made['scr']['text'])
+        self.assertIn('MessageBox "Hola."', made['scr']['text'])
+        # The dialogue file holds the topic record before its line.
+        dialogue = json.loads((mod_store.home(self.tree, 'ed') / 'Dialogue.json').read_text())
+        self.assertEqual([r['type'] for r in dialogue], ['Dialogue', 'DialogueInfo'])
+        self.assertEqual(self.apply(answers, dry=True)[1].splitlines()[-1],
+                         'batch apply: 0 items would change, 3 no-ops, 0 warnings, '
+                         'links.tsv -0 +0 rows (dry run)')
+
+    def test_a_bad_item_fails_and_nothing_is_written(self) -> None:
+        self.make(self.records())
+        items = {i['field']: i for i in self.extract('name,literal')}
+        stale = dict(items['name'], meta=dict(items['name']['meta'], english='Anne'))
+        cases = [(self.answer(items['text:literal'], 'Di "hola"'), 'no double quote'),
+                 (self.answer(items['name'], 'Ana ă'), 'Windows-1252'),
+                 (self.answer(items['name'], 'Ana “la”'), 'typography: quotes'),
+                 (self.answer(stale, 'Ana'), 'names no visible string')]
+        for item, message in cases:
+            with self.subTest(message=message):
+                code, _out, err = self.apply([item])
+                self.assertEqual(code, 1)
+                self.assertIn(message, err)
+        self.assertEqual(len(list(mod_store.read(self.tree, 'ed').owned())), 1)
+
+
+class CtxTests(Fixture):
+    def test_ctx_shows_the_mods_english_and_cores_line(self) -> None:
+        self.make(self.records())
+        code, out, _err = self.run_quiet(core_ctx.main, ['DialogueInfo', 'k2', '--layer', 'ed'])
+        self.assertEqual(code, 0)
+        self.assertIn('== DialogueInfo:kept:k2', out)
+        self.assertIn("status: own Spanish needed: English differs from core's", out)
+        self.assertIn('en (mod): Kept two, fixed.', out)
+        self.assertIn('en (core): Kept two.', out)
+        self.assertIn('es (core): Dos.', out)
+        self.assertIn('core: just ctx DialogueInfo k2', out)
+
+
+class RunTests(Fixture):
+    def test_prepare_on_a_mod_layer_extracts_the_selected_strings(self) -> None:
+        self.make(self.records())
+        seen: list[list[str]] = []
+
+        def runner_(cmd: list[str]) -> run_loop.Proc:
+            seen.append(cmd)
+            return run_loop.Proc(0, '"tmp/batches/p1.000.json",\n', '')
+        with patch.object(run_loop, 'tracked', lambda *_a: True):
+            code, out, _err = self.run_quiet(run_loop.main, [
+                'prepare', 'p1', '1', '2', '--brief', 'b.md', '--what', 'names',
+                '--layer', 'ed', '--kinds', 'name,literal'], runner_, self.root)
+        self.assertEqual(code, 0)
+        self.assertEqual(seen[0][:4], ['python3', '-m', 'tools.mods.strings', 'units'])
+        self.assertIn('name,literal', seen[0])
+        args = json.loads((self.root / 'tmp/runs/p1-1-2.args.json').read_text())
+        self.assertEqual((args['layer'], args['chunks'], args['run']['units']),
+                         ('ed', ['tmp/batches/p1.000.json'], ['p1']))
+
+    def test_units_writes_chunks_of_the_selection(self) -> None:
+        self.make(self.records())
+        with patch.object(self.tree, 'root', self.root):
+            code, out, _err = self.run_quiet(mod_strings.main, [
+                'units', '--layer', 'ed', '--prefix', 'p1', '--kinds', 'name,literal'])
+        self.assertEqual(code, 0)
+        self.assertEqual(out.splitlines()[-1], '"tmp/batches/p1.000.json",')
+        items = json.loads((self.root / 'tmp/batches/p1.000.json').read_text())
+        self.assertEqual(sorted(i['field'] for i in items), ['name', 'text:literal'])
+
+    def test_spell_batch_tells_two_literals_of_one_script_apart(self) -> None:
+        items = [{'type': 'Script', 'id': 's', 'field': 'text:literal', 'es_new': es,
+                  'meta': {'english': en}} for en, es in (('A.', 'Uno.'), ('B.', 'Dos.'))]
+        path = self.root / 'b.json'
+        path.write_text(json.dumps(items))
+        with patch.object(spell_batch.spell, 'hunspell', lambda words: {}):
+            self.assertEqual(spell_batch.inspect([], [], [path])['items'], 2)
+
+
+class GateTests(Fixture):
+    """Plan I5: core's text gates read the layer's own strings."""
+
+    def own(self) -> None:
+        fx.write_store(self.tree, 'ed', [fx.header_own(fx.source()), fx.own(
+            'Npc', 'bob', {'name': 'Bob'}, name='Coged  “Bob”',
+            note='x' * 400)])
+
+    def test_the_gates_read_own_strings(self) -> None:
+        self.make()
+        self.own()
+        self.assertIn(('Npc:bob name', 'Coged  “Bob”'), list(glyphs.texts('ed')))
+        problems, count = notes.mod_problems(self.tree, 'ed')
+        self.assertEqual(count, 1)
+        self.assertEqual(len(problems), 1)
+        self.assertIn('notes: Npc:bob: long', problems[0])
+        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(
+            generate.Generator(self.tree, 'ed').run().strings))
+        found = {(t.record, t.field): t for t in typography.mod_texts('ed')}
+        self.assertEqual(found[('Npc:bob', 'name')].en, 'Bob')
+        rules = {p.rule for p in typography.problems_of(found[('Npc:bob', 'name')])}
+        self.assertIn('quotes', rules)
+        report = self.root / 'variety.tsv'
+        write(self.tree.place('core', 'variety-lexicon'), '# peninsular\tneutral\tnote\n')
+        code, out, _err = self.run_quiet(variety.main, [str(report), '--layer', 'ed'])
+        self.assertIn('Npc\tbob\tname\tvosotros', report.read_text())
+
+    def test_the_mod_set_runs_the_text_gates(self) -> None:
+        self.make()
+        names = {runner.base_name(n) for n in runner.mod_commands('ed')}
+        self.assertTrue({'spell', 'typography', 'glyphs', 'variety', 'notes'} <= names)
+
+
+if __name__ == '__main__':
+    unittest.main()

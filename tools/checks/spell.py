@@ -284,15 +284,15 @@ def main(argv: list[str]) -> None:
 
     counts = collections.Counter()
     examples = collections.defaultdict(list)
-    # A mod layer's own Spanish is its text table's own rows
-    # (tools/mods/table.py); its `core` rows are core's text, checked there.
+    # A mod layer's own Spanish is its store's owned strings
+    # (tools/mods/store.py); a string it takes from core is checked in core.
     if not args.src_dirs and layout.layer(layer).mod is not None:
-        from tools.mods import table
-        for row in table.layer_rows(layout, layer):
-            if row.spanish == table.CORE:
+        from tools.mods import store
+        for own in store.own_texts(layout, layer):
+            loc = f"{own.location}:{own.field}"
+            if align.listed_key(own.location.lower(), skip_ids) is not None:
                 continue
-            loc = f"{row.record}:{row.field}"
-            for tok in tokens(row.spanish):
+            for tok in tokens(own.spanish):
                 if fold(tok) in allow:
                     continue
                 counts[tok] += 1

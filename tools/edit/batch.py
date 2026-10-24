@@ -84,9 +84,12 @@ Usage:
         that both halves can tell a quest name, whose text the engine never
         hyperlinks (protect.links_text), from a journal entry body.
 
-        Batches currently support core only. Extraction refuses non-core
-        alignment rows and marks items with core layer and scope. Apply
-        refuses non-core item metadata; legacy items default to core.
+        A translation layer's batches support core only. Extraction refuses
+        non-core alignment rows and marks items with core layer and scope.
+        Apply refuses non-core item metadata; legacy items default to core.
+        With a mod layer's --layer, extract and apply are
+        tools/mods/batch.py's: <report.tsv> is a strings list
+        (tools/mods/strings.py) and apply writes the layer's store.
 
         Script literals are reported by variety.py as "<field>:script"
         (DialogueInfo result scripts as "script_text:script", Script records
@@ -1559,6 +1562,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         layout = tree()
         args.layer = layout.layer(args.layer).id
+        if layout.layer(args.layer).mod is not None:
+            # A mod layer's own Spanish is its store (tools/mods/batch.py).
+            from tools.mods import batch as mod_batch
+            return mod_batch.extract(args) if args.mode == "extract" else mod_batch.apply(args)
         if not args.src_dirs:
             args.src_dirs = [str(d) for d in layout.plugin_dirs(args.layer)] + (
                 [str(layout.path(args.layer, "ini"))] if layout.has(args.layer, "ini") else [])

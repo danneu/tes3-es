@@ -19,7 +19,7 @@ from typing import Any
 
 from fixture_layers import Declared, build, write
 from tools import layout
-from tools.mods import source as mod_source, table
+from tools.mods import source as mod_source, store as mod_store
 
 Record = dict[str, Any]
 
@@ -136,20 +136,46 @@ def source() -> list[Record]:
             topic('kept'), info('k2', 'k1', 'Kept two.', speaker_class='Scout')]
 
 
-def rows(records: list[Record]) -> list[tuple[str, str, str, str, str]]:
-    """A `core` row for every visible string, the header description ours."""
-    out: list[tuple[str, str, str, str, str]] = []
-    for string in table.strings(records):
-        if string.record == 'Header':
-            out.append((string.record, string.field, string.key[2], 'Un mod.', 'ours'))
-        else:
-            out.append((string.record, string.field, string.key[2], table.CORE, ''))
-    return out
+def own(rtype: str, rid: str, english: dict[str, str] | None = None, *,
+        literals: dict[str, dict[str, str]] | None = None, note: str = '',
+        **fields: Any) -> Record:
+    """One store record (tools/mods/store.py): `fields` are the owned
+    Spanish fields and `english` the mod's English each translates."""
+    rec: Record = {'type': rtype} if rtype == 'Header' else {'type': rtype, 'id': rid}
+    rec.update(fields)
+    if english:
+        rec[mod_store.ENGLISH] = {k: mod_store.fingerprint(v) for k, v in english.items()}
+    if literals:
+        rec[mod_store.LITERALS] = literals
+    if note:
+        rec[mod_store.NOTE] = note
+    return rec
 
 
-def write_rows(path: Path, found: list[tuple[str, str, str, str, str]]) -> None:
-    write(path, '# ' + '\t'.join(table.COLUMNS) + '\n'
-          + ''.join('\t'.join(row) + '\n' for row in found))
+def header_own(records: list[Record]) -> Record:
+    """The header description ours, as a mod layer needs it."""
+    return own('Header', '', {'description': str(records[0]['description'])},
+               description='Un mod.')
+
+
+def write_store(tree: layout.Tree, layer: str, records: list[Record],
+                topics: dict[str, str] | None = None) -> None:
+    """Write a store: `records` by file; an INFO record names its topic in a
+    `_topic` key, which is dropped (`topics` gives each topic's type)."""
+    home = mod_store.home(tree, layer)
+    for path in home.glob('*.json'):
+        path.unlink()
+    files: dict[str, list[tuple[str, Record]]] = {}
+    for rec in records:
+        rec = dict(rec)
+        topic = str(rec.pop('_topic', ''))
+        files.setdefault(mod_store.file_for(rec['type']), []).append((topic, rec))
+        if topic:
+            files[mod_store.file_for('Dialogue')].append(
+                (topic, mod_store.topic_record(topic, (topics or {}).get(topic, 'Topic'))))
+    for name, part in files.items():
+        unique = {(t, json.dumps(r, sort_keys=True)): (t, r) for t, r in part}
+        mod_store.write_file(home / name, list(unique.values()))
 
 
 def write_source(tree: layout.Tree, layer: str, records: list[Record],
@@ -172,7 +198,7 @@ def write_source(tree: layout.Tree, layer: str, records: list[Record],
 
 def make(root: Path, records: list[Record] | None = None,
          core_files: dict[str, list[Record]] | None = None,
-         found: list[tuple[str, str, str, str, str]] | None = None,
+         store: list[Record] | None = None,
          extra: list[Declared] | None = None, draft: bool = False) -> layout.Tree:
     """The fixture tree under `root`; `draft` makes `ed` a draft layer."""
     tree = build(root, Declared('core', masters=[MASTER], plugins=[(PLUGIN_DIR, MASTER)]),
@@ -190,6 +216,6 @@ def make(root: Path, records: list[Record] | None = None,
     out.write_bytes(b'x' * CORE_SIZE)
     records = copy.deepcopy(records if records is not None else source())
     write_source(tree, 'ed', records)
-    write_rows(tree.place('ed', 'mod-text'), found if found is not None else rows(records))
+    write_store(tree, 'ed', store if store is not None else [header_own(records)])
     write(tree.place('ed', 'leeme'), 'Mod en español @VERSION@\n')
     return tree

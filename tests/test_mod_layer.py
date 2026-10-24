@@ -19,7 +19,7 @@ import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source, runner
-from tools.mods import generate, merge, release, source as mod_source_lib, table
+from tools.mods import generate, merge, release, source as mod_source_lib, store as mod_store
 from tools.mods.renames import Maps
 
 Record = dict[str, Any]
@@ -44,7 +44,14 @@ class Fixture(unittest.TestCase):
         return generate.Generator(self.tree, 'ed').run().records
 
     def write_built(self, records: list[Record]) -> None:
+        """The plugin's JSON as given, and the strings report a build of the
+        current store writes beside it."""
         write(generate.built_json(self.tree, 'ed'), json.dumps(records, ensure_ascii=False))
+        try:
+            made = generate.Generator(self.tree, 'ed').run().strings
+        except generate.GenerateError:
+            made = []
+        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(made))
 
     def by_id(self, records: list[Record]) -> dict[str, Record]:
         return {str(r.get('id', r['type'])): r for r in records}
@@ -118,17 +125,16 @@ class GeneratorTests(Fixture):
                          'PlaceAtPC "thing" 1 1 1\r\nEnd')
         self.assertEqual(out['new'], fx.script('new', 'short y'))  # a new script, whole
 
-    def test_a_new_literal_needs_a_row_and_takes_our_own(self) -> None:
+    def test_a_new_literal_needs_our_own_spanish_and_takes_it(self) -> None:
         records = fx.source()
         records[1] = fx.script('scr', 'MessageBox "Hello there."', 'MessageBox "Wake up."')
-        found = fx.rows(records)
-        self.make(records=records, found=[row for row in found if 'Wake' not in row[2]
-                                          and row[2] != table.String('', '', 'Wake up.').key[2]])
-        self.assertIn('no row of the text table for \'Wake up.\'', self.error())
-        own = [row if row[2] != table.String('', '', 'Wake up.').key[2]
-               else (*row[:3], '¡Despierta!', 'ours') for row in found]
-        fx.write_rows(self.tree.place('ed', 'mod-text'), own)
-        self.assertIn('MessageBox "¡Despierta!"', self.by_id(self.generate())['scr']['text'])
+        self.make(records=records)
+        self.assertIn("Script:scr: text:literal: no Spanish of ours for 'Wake up.'", self.error())
+        fx.write_store(self.tree, 'ed', [fx.header_own(records), fx.own(
+            'Script', 'scr', literals={'text': {'Wake up.': '¡Despierta!'}})])
+        text = self.by_id(self.generate())['scr']['text']
+        self.assertIn('MessageBox "¡Despierta!"', text)
+        self.assertIn('MessageBox "Hola."', text)  # the other literal is still core's
 
     def test_an_object_takes_the_mod_fields_and_the_parent_name(self) -> None:
         core = fx.core()
@@ -145,11 +151,12 @@ class GeneratorTests(Fixture):
         self.assertEqual((head['author'], head['description'], head['num_objects']),
                          ('Ann' + generate.AUTHOR_SUFFIX, 'Un mod.', 8))
 
-    def test_a_stale_core_row_stops_the_build(self) -> None:
+    def test_an_own_string_whose_english_moved_is_stale(self) -> None:
         records = fx.source()
-        records[5]['text'] = 'Rumor A, changed.'
-        self.make(records=records)
-        self.assertIn('stale `core` row', self.error())
+        self.make(records=records, store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'k2', {'text': 'Kept two, as an older pin read it.'},
+            text='Dos.', _topic='kept')])
+        self.assertIn('DialogueInfo:kept:k2: text: stale own string', self.error())
 
     def test_a_line_the_parent_splits_by_sex_stops_the_build(self) -> None:
         core = fx.core()
@@ -173,13 +180,12 @@ class GeneratorTests(Fixture):
         out = self.by_id(self.generate())
         self.assertEqual((out['bob0001'], out['rock']), (sound, rock))
 
-    def test_a_new_object_with_a_name_needs_our_own_row(self) -> None:
+    def test_a_new_object_with_a_name_needs_our_own_spanish(self) -> None:
         records = fx.source() + [fx.npc('ann', 'Ann')]
-        self.make(records=records, found=[row for row in fx.rows(records) if row[0] != 'Npc:ann'])
-        self.assertIn("Npc:ann: name: no row of the text table for 'Ann'", self.error())
-        own = [(*row[:3], 'Ana', 'ours') if row[0] == 'Npc:ann' else row
-               for row in fx.rows(records)]
-        fx.write_rows(self.tree.place('ed', 'mod-text'), own)
+        self.make(records=records)
+        self.assertIn("Npc:ann: name: no Spanish of ours for 'Ann'", self.error())
+        fx.write_store(self.tree, 'ed', [fx.header_own(records),
+                                         fx.own('Npc', 'ann', {'name': 'Ann'}, name='Ana')])
         self.assertEqual(self.by_id(self.generate())['ann']['name'], 'Ana')
 
     def test_a_cell_value_with_no_spanish_cover_stops_the_build(self) -> None:
@@ -199,52 +205,96 @@ class GeneratorTests(Fixture):
         self.make(records=records)
         self.assertIn('a mod that reorders lines is not supported', self.error())
 
-    def test_a_hidden_topic_id_maps_and_a_row_the_source_lacks_fails(self) -> None:
+    def test_a_hidden_topic_id_maps_and_an_own_record_the_source_lacks_fails(self) -> None:
         records = fx.source()
         records[2] = fx.script('new', 'AddTopic "rumors"')
-        found = fx.rows(records) + [('Npc:bob', 'name', '0' * 16, 'Bob', 'ours')]
-        self.make(records=records, found=found)
-        self.assertIn('names a string the source lacks', self.error())
-        fx.write_rows(self.tree.place('ed', 'mod-text'), fx.rows(records))
+        self.make(records=records, store=[fx.header_own(records),
+                                          fx.own('Npc', 'ghost', {'name': 'Ghost'}, name='Fantasma')])
+        self.assertIn('Npc.json record 1 (Npc ghost): name names no string of the source',
+                      self.error())
+        fx.write_store(self.tree, 'ed', [fx.header_own(records)])
         self.assertIn('AddTopic "rumores"', self.by_id(self.generate())['new']['text'])
 
-
 class ImplicitTextTests(Fixture):
-    """A string with no row takes the parent partner's Spanish while their
-    English is equal; a row is needed only for our own Spanish."""
+    """A string with no own Spanish takes the parent partner's while their
+    English is equal; own Spanish is needed only where it differs."""
 
-    def header_only(self, records: list[Record]) -> list[tuple[str, str, str, str, str]]:
-        return [row for row in fx.rows(records) if row[0] == 'Header']
-
-    def test_equal_english_resolves_without_a_row(self) -> None:
-        self.make()
-        with_rows = self.generate()
-        fx.write_rows(self.tree.place('ed', 'mod-text'), self.header_only(fx.source()))
-        self.assertEqual(self.generate(), with_rows)
-
-    def test_changed_english_without_a_row_is_refused(self) -> None:
+    def test_changed_english_without_own_spanish_is_refused(self) -> None:
         records = fx.source()
         records[5]['text'] = 'Rumor A, changed.'
-        self.make(records=records, found=self.header_only(records))
+        self.make(records=records)
         error = self.error()
-        self.assertIn("DialogueInfo:rumors:a: text: no row of the text table for "
+        self.assertIn("DialogueInfo:rumors:a: text: no Spanish of ours for "
                       "'Rumor A, changed.'", error)
         self.assertIn("the parent partner's English is 'Rumor A.'", error)
 
-    def test_our_own_row_overrides_the_parent(self) -> None:
+    def test_our_own_spanish_overrides_the_parent(self) -> None:
         records = fx.source()
-        own = [(*row[:3], 'Dos, a nuestro modo.', 'ours') if row[0] == 'DialogueInfo:kept:k2'
-               else row for row in self.header_only(records) + [
-                   r for r in fx.rows(records) if r[0] == 'DialogueInfo:kept:k2']]
-        self.make(records=records, found=own)
+        self.make(records=records, store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos, a nuestro modo.',
+            _topic='kept')])
         self.assertEqual(self.by_id(self.generate())['k2']['text'], 'Dos, a nuestro modo.')
 
-    def test_a_layer_with_no_text_table_has_no_rows(self) -> None:
-        self.make()
-        self.tree.place('ed', 'mod-text').unlink()
-        self.assertEqual(table.layer_rows(self.tree, 'ed'), [])
-        self.assertIn("Header: description: no row of the text table for 'A mod.'",
+    def test_an_info_is_owned_under_the_parent_topic_and_id(self) -> None:
+        records = fx.source()
+        records[5]['text'] = 'Rumor A, changed.'
+        self.make(records=records, store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'A2', {'text': 'Rumor A, changed.'}, text='Rumor A, cambiado.',
+            _topic='rumores')])
+        self.assertEqual(self.by_id(self.generate())['A2']['text'], 'Rumor A, cambiado.')
+
+    def test_an_empty_store_has_no_own_spanish(self) -> None:
+        self.make(store=[])
+        self.assertEqual(list(mod_store.read(self.tree, 'ed').owned()), [])
+        self.assertIn("Header: description: no Spanish of ours for 'A mod.'", self.error())
+
+
+class FormatOnlyTests(Fixture):
+    """Plan D3: a format-only change takes core's Spanish once reviewed."""
+
+    def records(self) -> list[Record]:
+        records = fx.source()
+        records[6]['text'] = 'Rumor  B'           # spaces and punctuation only
+        return records
+
+    def review(self, english: str, note: str = 'the period is only format') -> None:
+        write(self.tree.place('ed', 'format-reviewed'),
+              '# record\tfield\tenglish\tnote\n'
+              f'DialogueInfo:rumores:b\ttext\t{mod_store.fingerprint(english)}\t{note}\n')
+
+    def test_the_normalization(self) -> None:
+        self.assertTrue(mod_store.format_only('Rumor B.', 'Rumor  B'))
+        self.assertTrue(mod_store.format_only("I dont know", "I don't know."))
+        self.assertTrue(mod_store.format_only('well-known', 'well known'))
+        self.assertTrue(mod_store.format_only('Come Again', 'come again'))    # case aside
+        self.assertFalse(mod_store.format_only('to heavy', 'too heavy'))
+        self.assertFalse(mod_store.format_only('Same.', 'Same.'))
+
+    def test_an_unreviewed_format_change_is_refused(self) -> None:
+        self.make(records=self.records())
+        self.assertIn('DialogueInfo:rumors:b: text:', self.error())
+        self.assertIn('only in format, and the format-reviewed file does not list it',
                       self.error())
+
+    def test_a_reviewed_format_change_takes_core(self) -> None:
+        self.make(records=self.records())
+        self.review('Rumor  B')
+        self.assertEqual(self.by_id(self.generate())['b']['text'], 'Rumor B es.')
+
+    def test_a_review_row_whose_english_changed_is_stale(self) -> None:
+        self.make(records=self.records())
+        self.review('Rumor B!')
+        error = self.error()
+        self.assertIn('format-reviewed.tsv:2: names no format-only string of the source', error)
+
+    def test_the_review_list_shows_both_englishes_and_core_spanish(self) -> None:
+        from tools.mods import strings as mod_strings
+        self.make(records=self.records(), draft=True)
+        found = mod_strings.review_items(mod_strings.resolve(self.tree, 'ed'))
+        self.assertEqual(len(found), 1)
+        self.assertEqual((found[0]['core_en'], found[0]['english'], found[0]['core_es']),
+                         ('Rumor B.', 'Rumor  B', 'Rumor B es.'))
+        self.assertTrue(found[0]['keep_row'].startswith('DialogueInfo:rumores:b\ttext\t'))
 
 
 class PinKeyTests(Fixture):
@@ -360,7 +410,7 @@ class DraftTests(Fixture):
 
     def test_a_draft_layers_checks_count_but_do_not_gate(self) -> None:
         self.make(draft=True)
-        commands = {'ed:mod-coverage': self.command('mod-coverage: 3 problems, 0 rows', 1)}
+        commands = {'ed:mod-coverage': self.command('mod-coverage: 3 problems, 0 own strings', 1)}
         receipt, status = self.run_checks(commands)
         row = receipt['checks'][0]
         self.assertEqual((row['status'], row['metrics'], row['draft']),
@@ -383,7 +433,7 @@ class DraftTests(Fixture):
     def test_the_same_counts_fail_a_layer_that_is_not_a_draft(self) -> None:
         self.make()
         receipt, status = self.run_checks(
-            {'ed:mod-coverage': self.command('mod-coverage: 3 problems, 0 rows', 1)})
+            {'ed:mod-coverage': self.command('mod-coverage: 3 problems, 0 own strings', 1)})
         self.assertEqual(receipt['checks'][0]['status'], 'failed')
         self.assertFalse(receipt['passed'])
 
@@ -546,8 +596,6 @@ class SourceTests(Fixture):
         self.assertIn('added Script:extra', found)
         self.assertIn('removed Script:new', found)
         self.assertIn('changed Script:scr', found)
-        self.assertTrue(any(line.startswith('stale row Script:scr text:literal')
-                            for line in found), found)
         self.assertTrue(found[0].startswith('Mod.ESP has sha256'))
         with self.assertRaises(mod_source_lib.SourceError):
             mod_source_lib.load(self.tree, 'ed')
@@ -564,17 +612,24 @@ class CoverageTests(Fixture):
         self.write_built(self.generate())
         self.assertEqual(self.run_check(), [])
 
-    def test_a_string_with_neither_row_nor_partner_and_a_row_with_no_string_fail(
+    def test_a_string_with_neither_own_nor_partner_and_an_own_with_no_string_fail(
             self) -> None:
-        found = fx.rows(fx.source())
-        self.make(found=found[1:] + [('Npc:bob', 'name', '0' * 16, 'Bob', 'ours')])
+        self.make(store=[fx.own('Npc', 'ghost', {'name': 'Ghost'}, name='Fantasma')])
         self.write_built([])
         problems = self.run_check()
-        self.assertIn("Header: description: no row of the text table for 'A mod.' (english "
-                      f"{table.String('', '', 'A mod.').key[2]}) and the parent has no partner",
+        self.assertIn("Header: description: no Spanish of ours for 'A mod.' (english "
+                      f"{mod_store.fingerprint('A mod.')}) and the parent has no partner",
                       problems)
-        self.assertIn(f'line {len(found) + 1} names a string the source lacks: Npc:bob name '
-                      '(english 0000000000000000)', problems)
+        self.assertIn('Npc.json record 1 (Npc ghost): name names no string of the source '
+                      f"(english {mod_store.fingerprint('Ghost')})", problems)
+
+    def test_a_repin_that_changes_an_owned_english_makes_it_stale(self) -> None:
+        self.make(draft=True, store=[fx.header_own(fx.source()), fx.own(
+            'DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos.', _topic='kept')])
+        records = fx.source()
+        records[8]['text'] = 'Kept two, fixed.'
+        fx.write_source(self.tree, 'ed', records)
+        self.assertIn('refused DialogueInfo:kept:k2: stale own string', self.run_check())
 
     def test_a_core_row_whose_english_moved_fails(self) -> None:
         self.make()
@@ -582,7 +637,8 @@ class CoverageTests(Fixture):
         english = fx.english()
         english[7]['text'] = 'Rumor B, as core now reads it.'
         write(self.tree.english(fx.MASTER), json.dumps(english))
-        self.assertTrue(any('DialogueInfo:rumors:b: text: stale `core` row' in line
+        self.assertTrue(any("DialogueInfo:rumors:b: text: no Spanish of ours" in line
+                            and 'Rumor B, as core now reads it.' in line
                             for line in self.run_check()))
 
     def test_an_extra_record_in_the_plugin_fails(self) -> None:

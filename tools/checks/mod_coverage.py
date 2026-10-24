@@ -1,25 +1,27 @@
-"""The `mod-coverage` check: a mod layer's text table and plugin are complete.
+"""The `mod-coverage` check: a mod layer's own records and plugin are complete.
 
-Plan D7, I1, I3. Over the pinned source, the text table and the built
-plugin's JSON (tools/mods/generate.py#built_json):
+Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
+(tools/mods/store.py) and the built plugin's JSON
+(tools/mods/generate.py#built_json):
 
-  rows     no row names a string the source lacks (tools/mods/table.py);
-  texts    every visible string resolves, through its row or implicitly to
-           the parent partner's Spanish, either only while the partner's
-           English equals the source's, and every map lookup the generator
-           makes succeeds (tools/mods/generate.py#Texts);
+  store    no own string and no format-reviewed row names a string the
+           source lacks, and no own string's English fingerprint is stale;
+  texts    every visible string resolves: ours, the parent partner's while
+           its English equals the source's, or the partner's for a
+           format-only change the review cleared; every map lookup the
+           generator makes succeeds (tools/mods/generate.py#Texts);
   records  the plugin holds one record per source record, by mapped key,
            and nothing else: no DELETED record and no English id of a topic
            the parent erases;
-  current  the plugin and the refusal report are exactly what the
-           generator makes now, so each visible string it holds is the
-           Spanish it resolves to.
+  current  the plugin, the refusal report and the strings report are
+           exactly what the generator makes now, so each visible string it
+           holds is the Spanish it resolves to.
 
 A draft layer's build refuses records instead of failing: each refusal is
 one problem here, and the record is not expected in the plugin (plan I1 of
 docs/plans/20261023-pfp-replacement-layer.md).
 
-Prints one line per problem, then `mod-coverage: N problems, R rows`.
+Prints one line per problem, then `mod-coverage: N problems, R own strings`.
 
 Usage: python3 -m tools.checks.mod_coverage --layer ID
 """
@@ -31,18 +33,10 @@ import sys
 from typing import Any
 
 from tools.layout import Tree, tree
-from tools.mods import generate, merge, source as mod_source, table
+from tools.mods import generate, merge, source as mod_source, store as mod_store
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
-
-
-def row_problems(strings: list[table.String], rows: list[table.Row]) -> list[str]:
-    """The rows with no string. A string with no row is the generator's to
-    resolve (`problems`); the table refuses a repeated row."""
-    wanted = {s.key for s in strings}
-    return [f'line {row.line} names a string the source lacks: {row.record} {row.field} '
-            f'(english {row.english})' for row in rows if row.key not in wanted]
 
 
 def record_problems(maps: Maps, source: list[Record], built: list[Record],
@@ -87,12 +81,13 @@ def current_problems(made: list[Record], built: list[Record]) -> list[str]:
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
-    rows = table.layer_rows(layout, layer)
-    out = row_problems(table.strings(source.records), rows)
+    store = mod_store.read(layout, layer)
+    owned = sum(1 for _own in store.owned())
+    out: list[str] = []
     maps = Maps(layout, layer)
     try:
         made: generate.Generated | None = generate.Generator(layout, layer, maps, source,
-                                                             rows).run()
+                                                             store).run()
     except generate.GenerateError as error:
         out += str(error).splitlines()
         made = None
@@ -101,19 +96,24 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
         made = None
     refused = frozenset(item.record for item in made.refused) if made is not None else frozenset()
     if made is not None:
+        out += made.problems
         out += [f'refused {item.record}: {item.reason}' for item in made.refused]
     try:
         built = generate.read_built(layout, layer)
         report = generate.read_refused(layout, layer)
+        listed = generate.read_strings(layout, layer)
     except generate.GenerateError as error:
-        return out + [str(error)], len(rows)
+        return out + [str(error)], owned
     out += record_problems(maps, source.records, built, refused)
     if made is not None:
         out += current_problems(made.records, built)
         if report != {item.record: generate.one_line(item.reason) for item in made.refused}:
             out.append('the refusal report differs from what the generator refuses; '
                        'run the build')
-    return out, len(rows)
+        if listed != [item.row() for item in made.strings]:
+            out.append('the strings report differs from what the generator resolves; '
+                       'run the build')
+    return out, owned
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -123,11 +123,11 @@ def main(argv: list[str] | None = None) -> int:
     layout = tree()
     try:
         found, count = problems(layout, layout.layer(args.layer).id)
-    except (mod_source.SourceError, table.TableError, MapError, OSError, ValueError) as error:
+    except (mod_source.SourceError, mod_store.StoreError, MapError, OSError, ValueError) as error:
         found, count = [str(error)], 0
     for line in found:
         print(f'mod-coverage: {line}')
-    print(f'mod-coverage: {len(found)} problems, {count} rows')
+    print(f'mod-coverage: {len(found)} problems, {count} own strings')
     return 1 if found else 0
 
 

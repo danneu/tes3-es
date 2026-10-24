@@ -114,9 +114,10 @@ PARTS: dict[str, Part] = {
     # A mod layer's pin of its English source: file, page, version, sha256,
     # size and one fingerprint per record (tools/mods/source.py).
     'mod-source': Part('mod/source.toml'),
-    # A mod layer's text table: one row per player-visible string of its
-    # source, `core` or our own Spanish (tools/mods/table.py).
-    'mod-text': Part('mod/text.tsv'),
+    # A mod layer's format-only strings an Opus review cleared to take core's
+    # Spanish (tools/mods/store.py#reviewed). A mod layer's own Spanish is
+    # its `plugins` part, sparse records (tools/mods/store.py).
+    'format-reviewed': Part('keep/format-reviewed.tsv'),
     # Records two mod layers both emit, which the later one accepts
     # (tools/checks/layer_clash.py).
     'clash-keep': Part('keep/clash-keep.tsv'),

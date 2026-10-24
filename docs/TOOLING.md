@@ -613,3 +613,11 @@ Rule: a mod layer's `[mod] draft = true` makes its build emit every record it ca
 Why: Patch for Purists is built in phases (`docs/plans/20261023-pfp-replacement-layer.md`), and a partial plugin must not hide what it leaves out; a row per string core already translates is noise.
 
 Rejected: gating only the supported kinds; a branch; a `core` row per string.
+
+## TOOL-0482. A mod layer's own records (2026-10-24)
+
+Rule: a mod layer's own Spanish is sparse tes3conv records in its `plugins` part, one file per type (`tools/mods/store.py`): the emitted identity, the owned fields, an `_english` fingerprint per field, script `literals` (English to Spanish; the code stays the pin's) and `_note`. A changed English makes a string stale. A change of only spacing, punctuation or case takes core's Spanish once `keep/format-reviewed.tsv` lists it. `just ctx`, batch-extract and batch-apply and `just run` take the layer; `tools/mods/strings.py` lists strings by kind and reason. Spell, typography, glyphs, variety and notes read own strings. Amends TOOL-0480, TOOL-0481.
+
+Why: the batch tools and core's gates then work on a layer's text (`docs/plans/20261023-pfp-replacement-layer.md`, D2, D3, I5).
+
+Rejected: a TSV text table, which needs its own tooling; storing whole Spanish scripts, which drift from the pin.

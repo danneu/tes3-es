@@ -54,11 +54,16 @@ def matches(paths: tuple[str, ...], spellings: set[str]) -> list[str]:
     root = layout.checkout().root
     pattern = re.compile(r'(?<![\w./-])(' + '|'.join(
         re.escape(token) for token in sorted(spellings, key=len, reverse=True)) + ')')
-    listed = subprocess.run(['git', 'ls-files', '-z', '--', *paths], cwd=root,
+    # The tracked files and the new ones a commit would add; a tracked file
+    # the working tree deleted is not scanned.
+    listed = subprocess.run(['git', 'ls-files', '-z', '--cached', '--others',
+                             '--exclude-standard', '--', *paths], cwd=root,
                             capture_output=True, check=True).stdout.decode().split('\0')
     found: list[str] = []
     for name in listed:
         if not name or name in EXEMPT or name.startswith(layout.LAYERS_DIR + '/'):
+            continue
+        if not (root / name).is_file():
             continue
         try:
             text = (root / name).read_text(encoding='utf-8')

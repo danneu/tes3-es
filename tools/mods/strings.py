@@ -1,0 +1,229 @@
+"""A mod layer's visible strings by how they resolve, for translation and review.
+
+The generator (tools/mods/generate.py#Texts) resolves every visible string
+of the pinned source: our own Spanish (tools/mods/store.py), core's, core's
+after a format review, or a refusal. This module runs it fresh and lists
+the strings, so a list is never older than the store:
+
+  list     the strings of chosen kinds (tools/mods/store.py#kind_of: name,
+           description, book, literal, setting, rank, line, ...), record
+           types and reasons, as a TSV that `batch extract` reads
+           (`--layer <mod layer>`), or with --counts their counts. The
+           reasons are short names: new (no core partner), changed (the
+           English words differ from core's), format (format-only,
+           unreviewed), stale (a stale own string), own, core.
+  review   the format-only strings no review has cleared, as JSON with
+           core's English, the mod's English and core's Spanish: the input
+           of the Opus review of plan D3. A cleared string becomes a row of
+           the layer's format-reviewed keep file (record, field, english,
+           note); one whose punctuation changes the meaning becomes own
+           Spanish through a batch instead.
+  units    the strings `list` selects, extracted as batch chunks of 40 for
+           `just run prepare` (tools/runs/run_loop.py), chunks first..last
+           (1-based) of the selection; prints the chunk paths last.
+
+Usage:
+    python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
+        [--types Npc,Script] [--reasons new,changed] [--out FILE] [--counts]
+    python3 -m tools.mods.strings review --layer ID [--out FILE]
+    python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
+        [--kinds ...] [--types ...] [--reasons ...]
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+from tools.layout import Tree, tree
+from tools.mods import generate, source as mod_source, store as mod_store
+from tools.mods.renames import MapError
+from tools.tree import align
+
+# The short name of each status, for selection and counts.
+REASONS: dict[str, str] = {
+    generate.NEW_STRING: 'new', generate.CHANGED_STRING: 'changed',
+    generate.FORMAT_ONLY: 'format', generate.STALE_OWN: 'stale',
+    generate.OWN: 'own', generate.CORE: 'core', generate.REVIEWED: 'reviewed'}
+# The reasons a list selects by default: the strings that need our Spanish.
+NEEDED: tuple[str, ...] = ('new', 'changed', 'stale')
+COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',
+                            'english', 'core_en', 'core_es')
+CHUNK = 40
+
+
+@dataclass(frozen=True)
+class Selection:
+    kinds: frozenset[str]     # empty: every kind
+    types: frozenset[str]     # empty: every type, lower case
+    reasons: frozenset[str]
+
+    def keeps(self, item: generate.Resolved) -> bool:
+        return ((not self.kinds or kind(item) in self.kinds)
+                and (not self.types or item.where.type.lower() in self.types)
+                and REASONS.get(item.status, item.status) in self.reasons)
+
+
+def kind(item: generate.Resolved) -> str:
+    return mod_store.kind_of(item.where.type, item.field)
+
+
+def resolve(layout: Tree, layer: str) -> list[generate.Resolved]:
+    """Every visible string, fresh from the generator."""
+    name = layout.layer(layer).id
+    if layout.layer(name).mod is None:
+        raise ValueError(f'layer {name} is no mod layer')
+    try:
+        return generate.Generator(layout, name).run().strings
+    except (MapError, mod_store.StoreError, mod_source.SourceError) as error:
+        raise generate.GenerateError(str(error)) from error
+
+
+def selected(layout: Tree, layer: str, selection: Selection) -> list[generate.Resolved]:
+    return [item for item in resolve(layout, layer) if selection.keeps(item)]
+
+
+def tsv(items: list[generate.Resolved]) -> str:
+    lines = ['# The visible strings of a mod layer (tools/mods/strings.py)',
+             '# ' + '\t'.join(COLUMNS)]
+    for item in items:
+        row = item.row()
+        values = [row['record'], row['key'], row['type'], row['id'], row['topic'], row['field'],
+                  kind(item), REASONS.get(item.status, item.status), row['english'],
+                  row['core_en'] or '', row['core_es'] or '']
+        lines.append('\t'.join(align.esc(str(v)) for v in values))
+    return '\n'.join(lines) + '\n'
+
+
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    """The rows of a `list` TSV, unescaped; the header names the columns."""
+    from tools.edit.batch import unesc
+    rows: list[dict[str, str]] = []
+    columns: list[str] | None = None
+    for line in path.read_text(encoding='utf-8').splitlines():
+        if line.startswith('#'):
+            named = [p.strip() for p in line.lstrip('#').split('\t')]
+            if 'key' in named and 'field' in named and 'english' in named:
+                columns = named
+            continue
+        if not line.strip():
+            continue
+        if columns is None:
+            raise ValueError(f'{path}: no `# ' + '\t'.join(COLUMNS) + '` header')
+        parts = line.split('\t')
+        if len(parts) != len(columns):
+            raise ValueError(f'{path}: a row needs {len(columns)} columns: {line[:80]}')
+        rows.append({c: unesc(v) for c, v in zip(columns, parts)})
+    return rows
+
+
+def counts(items: list[generate.Resolved]) -> list[str]:
+    """`kind<TAB>reason<TAB>strings` lines, flat records and scripts apart
+    from dialogue."""
+    found: Counter[tuple[str, str, str]] = Counter()
+    for item in items:
+        group = 'dialogue' if item.where.type in ('Dialogue', 'DialogueInfo') else 'flat+scripts'
+        found[(group, kind(item), REASONS.get(item.status, item.status))] += 1
+    return [f'{g}\t{k}\t{r}\t{n}' for (g, k, r), n in sorted(found.items())]
+
+
+def review_items(items: list[generate.Resolved]) -> list[dict[str, Any]]:
+    """The format-only strings no review cleared, with what a reviewer
+    compares, and the row a cleared one takes in the keep file."""
+    out: list[dict[str, Any]] = []
+    for item in items:
+        if item.status != generate.FORMAT_ONLY:
+            continue
+        key = mod_store.review_key(item.where.key, item.field, item.english)
+        out.append({'record': item.where.record, 'key': mod_store.show_key(item.where.key),
+                    'type': item.where.type, 'id': item.where.id, 'topic': item.where.topic,
+                    'field': item.field, 'kind': kind(item), 'core_en': item.core_en,
+                    'english': item.english, 'core_es': item.core_es,
+                    'keep_row': '\t'.join((item.where.shown, item.field, key[2], ''))})
+    return out
+
+
+def selection_of(args: argparse.Namespace) -> Selection:
+    def split(value: str | None) -> frozenset[str]:
+        return frozenset(v.strip().lower() for v in (value or '').split(',') if v.strip())
+    reasons = split(args.reasons) or frozenset(NEEDED)
+    unknown = reasons - set(REASONS.values())
+    if unknown:
+        raise ValueError(f'unknown reasons {sorted(unknown)}; known: '
+                         + ', '.join(REASONS.values()))
+    return Selection(split(args.kinds), split(args.types), reasons)
+
+
+def units(layout: Tree, args: argparse.Namespace) -> int:
+    """Extract chunks first..last of the selection as batches named
+    `<prefix>`, and print their paths as tools/runs/make_units.sh does."""
+    from tools.mods import batch as mod_batch
+    items = selected(layout, args.layer, selection_of(args))
+    report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
+    report.parent.mkdir(parents=True, exist_ok=True)
+    pieces = [items[n:n + CHUNK] for n in range(0, len(items), CHUNK)]
+    chosen = [item for piece in pieces[args.first - 1:args.last] for item in piece]
+    report.write_text(tsv(chosen), encoding='utf-8')
+    out = layout.root / 'tmp' / 'batches' / f'{args.prefix}.json'
+    for old in out.parent.glob(f'{args.prefix}.[0-9][0-9][0-9].json'):
+        old.unlink()
+    chunks = mod_batch.extract_items(layout, args.layer, read_tsv(report), out, CHUNK,
+                                     context=True)
+    print(f'strings: {len(items)} selected, {len(chosen)} in chunks {args.first}..{args.last}')
+    if not chunks:
+        print('no chunks: nothing selected')
+        return 0
+    print(''.join(f'"{path.relative_to(layout.root)}",' for path in chunks))
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = parser.add_subparsers(dest='command', required=True)
+    for name in ('list', 'review', 'units'):
+        command = sub.add_parser(name)
+        command.add_argument('--layer', required=True)
+        if name != 'review':
+            command.add_argument('--kinds', help='comma-separated kinds (default: all)')
+            command.add_argument('--types', help='comma-separated record types (default: all)')
+            command.add_argument('--reasons', help='comma-separated reasons (default: '
+                                 + ','.join(NEEDED) + ')')
+        if name != 'units':
+            command.add_argument('--out', type=Path, help='the file to write (default: stdout)')
+        if name == 'list':
+            command.add_argument('--counts', action='store_true', help='print counts only')
+        if name == 'units':
+            command.add_argument('--prefix', required=True)
+            command.add_argument('--first', type=int, default=1)
+            command.add_argument('--last', type=int, default=1)
+    args = parser.parse_args(argv)
+    layout = tree()
+    try:
+        args.layer = layout.layer(args.layer).id
+        if args.command == 'units':
+            return units(layout, args)
+        if args.command == 'review':
+            text = json.dumps(review_items(resolve(layout, args.layer)), indent=1,
+                              ensure_ascii=False) + '\n'
+        elif args.counts:
+            text = '\n'.join(counts(selected(layout, args.layer, selection_of(args)))) + '\n'
+        else:
+            text = tsv(selected(layout, args.layer, selection_of(args)))
+    except (ValueError, OSError) as error:
+        print(f'strings: {error}', file=sys.stderr)
+        return 1
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text, encoding='utf-8')
+        print(f'strings: wrote {args.out}', file=sys.stderr)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
