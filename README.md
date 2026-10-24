@@ -23,7 +23,7 @@ translations.
 
 ## Status
 
-Every translation pass is done, and 0.0.3 is a private build for testers.
+Every translation pass is done, and 0.0.5 is a private build for testers.
 A public release waits on a licence, listed in STATUS.md. The working
 board is
 [STATUS.md](STATUS.md); the passes are in [docs/ROADMAP.md](docs/ROADMAP.md).

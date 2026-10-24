@@ -15,7 +15,9 @@ commit subject ends in its `RUN-A###` token.
 
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147).
-Release 0.0.4 (`tes3-es-0.0.4.zip`) is private, for testers.
+Release 0.0.5 (`tes3-es-0.0.5.zip`) is private, for testers. It adds the
+sharp buttons in our own font (TOOL-0516), the chained plugin headers
+(TOOL-0504) and the text fixes since (TOOL-0503, TOOL-0505).
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
