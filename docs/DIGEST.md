@@ -244,7 +244,7 @@ cite (DEC-0447). `just digest` checks the cites.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips a female twin whose pair is accepted when only scan rows name it; `spell-batch` checks a Choice item's shown strings, and `just run finish` fails and applies nothing when it cannot run (`tools/runs/run_loop.py#spell_report`).
 - Every link tool matches topic ids as OpenMW's KeywordSearch does (`tools/tree/protect.py#trie_matches`); a reference text counts only its whole-word links. (TOOL-0142)
 - A run goes `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts the draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
-- `just play` runs all fresh builds in a separate OpenMW profile; book buttons are drawn at 4x (`tools/build/`). (TOOL-0515, TOOL-0516)
+- `just play` runs all fresh builds in a separate OpenMW profile; buttons are drawn at 4x (`tools/build/`). (TOOL-0515, TOOL-0516)
 - Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
 - A variety lexicon row needs no code change: `tools/checks/variety.py#any_of` builds the prefilter from the rules themselves. "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`, and lint fails a `name` row no Spanish name equals. (DEC-0333, TOOL-0181)

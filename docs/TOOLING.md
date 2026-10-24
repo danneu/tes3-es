@@ -870,10 +870,10 @@ Why: an in-game test of core with Expansion Delay and PfP meant pasting three bl
 
 Rejected: installing into `OPENMW_DATA`, which overwrites the player's files; a profile that drops the player's own lines, which would test without their other mods.
 
-## TOOL-0516. `tools/build/buttons.py` draws the book and journal buttons (2026-10-24)
+## TOOL-0516. `tools/build/buttons.py` draws the book, journal and main-menu buttons (2026-10-24)
 
-Rule: every `tx_menubook_*` button is drawn from `layers/core/tables/buttons.tsv` (texture, Spanish word, width in 64 px slots) in the layer's own font, at four times the original size, in three states; `--check` fails on a word that does not fit or a texture with no row. A button's word is the game's GMST where one exists, so Take reads "Recoger" (`sTake`, DEC-0041).
+Rule: every `tx_menubook_*` and `menu_*` button is drawn from `layers/core/tables/buttons.tsv` (texture, Spanish word, width, style: book ink or main-menu gold) in the layer's own font, at four times the design size, in three states; `--check` fails on a word that does not fit or a texture with no row. A button's word is the game's GMST where one exists, so Take reads "Recoger" (`sTake`, DEC-0041).
 
-Why: the shipped buttons were upstream art at 64x32, blurry on any modern screen, and Tribunal's Options and Quests buttons were missing, so they showed English. OpenMW scales a button's image to its layout height (`apps/openmw/mwgui/windowbase.cpp#BookWindowBase::adjustButton`), so a larger image is sharper at the same size.
+Why: the shipped buttons were upstream art, the book ones 64x32 and blurry on any modern screen, and Tribunal's Options and Quests buttons were missing, so they showed English. OpenMW scales a button's image to its design height (`apps/openmw/mwgui/windowbase.cpp#BookWindowBase::adjustButton`, `apps/openmw/mwgui/mainmenu.cpp#MainMenu::updateMenu`), so a larger image is sharper at the same size.
 
 Rejected: upscaling the old images, which stays blurry and upstream; drawing by hand, which no one can redo for a new word.

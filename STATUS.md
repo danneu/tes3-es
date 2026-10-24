@@ -142,9 +142,8 @@ earlier owner call go to the owner.
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
 - **Own art** (DEC-0469; blocks the public release): replace
-  the upstream `Bookart/` maps and the main-menu `Textures/menu_*`
-  buttons in `layers/core/assets/`. The book and journal buttons are drawn
-  by `tools/build/buttons.py` (TOOL-0516). The release notice already reads
+  the upstream `Bookart/` maps in `layers/core/assets/`. Every button is
+  drawn by `tools/build/buttons.py` (TOOL-0516). The release notice already reads
   as if it were done.
 
 ## Conventions worth remembering

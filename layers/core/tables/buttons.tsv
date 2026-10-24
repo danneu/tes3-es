@@ -1,23 +1,33 @@
-# The book and journal buttons, drawn by tools/build/buttons.py into
-# layers/core/assets/Textures/ as <texture>_idle, _over and _pressed .dds.
-# OpenMW keeps each button at its layout height and scales the image to fit
-# (apps/openmw/mwgui/windowbase.cpp#BookWindowBase::adjustButton), so the
-# images are drawn at four times the original 64x32 for a sharp result.
+# The book, journal and main-menu buttons, drawn by tools/build/buttons.py
+# into layers/core/assets/Textures/ in three states each. OpenMW draws a
+# button at its design height and scales the image to fit
+# (apps/openmw/mwgui/windowbase.cpp#BookWindowBase::adjustButton,
+# apps/openmw/mwgui/mainmenu.cpp#MainMenu::updateMenu), so the images are
+# drawn at four times the design size for a sharp result.
 #
-# Columns: texture<TAB>word<TAB>slots
+# Columns: texture<TAB>word<TAB>slots<TAB>style
 #   texture  the button's texture stem, as OpenMW names it
 #   word     the Spanish shown; the game's own GMST where one exists
 #            (sCancel, sClose, sJournal, sTake, sTopics)
-#   slots    the original width in 64 px slots: 1, or 2 for a wide button
-# texture	word	slots
-tx_menubook_cancel	Cancelar	1
-tx_menubook_close	Cerrar	1
-tx_menubook_journal	Diario	1
-tx_menubook_next	Sig	1
-tx_menubook_prev	Ant	1
-tx_menubook_options	Opciones	1
-tx_menubook_quests	Misiones	1
-tx_menubook_quests_active	Ver activas	2
-tx_menubook_quests_all	Ver todas	2
-tx_menubook_take	Recoger	1
-tx_menubook_topics	Temas	1
+#   slots    the design width in slots of the style: 1, or 2 for a wide button
+#   style    book (dark ink on the page, 64x32 slots) or menu (gold on the
+#            main menu, 128x64 slots)
+# texture	word	slots	style
+tx_menubook_cancel	Cancelar	1	book
+tx_menubook_close	Cerrar	1	book
+tx_menubook_journal	Diario	1	book
+tx_menubook_next	Sig	1	book
+tx_menubook_prev	Ant	1	book
+tx_menubook_options	Opciones	1	book
+tx_menubook_quests	Misiones	1	book
+tx_menubook_quests_active	Ver activas	2	book
+tx_menubook_quests_all	Ver todas	2	book
+tx_menubook_take	Recoger	1	book
+tx_menubook_topics	Temas	1	book
+menu_newgame	Nuevo	1	menu
+menu_loadgame	Cargar	1	menu
+menu_savegame	Guardar	1	menu
+menu_options	Opciones	1	menu
+menu_credits	Créditos	1	menu
+menu_return	Volver	1	menu
+menu_exitgame	Salir	1	menu
