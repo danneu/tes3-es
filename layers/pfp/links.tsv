@@ -11,8 +11,403 @@
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
 # line. `#` starts a comment line only; the note is free prose.
+# A mod layer's file also holds
+#   drop         the parent's `link` row of this id and topic does not hold
+#                here: the mod's English no longer makes the link. Note required
+# A parent's rows follow a text the mod moves to another INFO id
+# (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
 # kind	id	dialogue	topic	word	note
+link	2154129085322021846		Abolicionistas		
+link	377729379119625775		Adusamsi		
+link	29901477152808146		Ald'ruhn		
+link	4946198561330522126		Ald'ruhn		
+link	6313250402784718549		Ald'ruhn		
+link	843215059274174023		Ald'ruhn		
+link	25674417484153562		almas fuertes		
+link	112031566131150043856		Animunculi dwemer		
+link	26438107953019421419		archimago		
+link	53254245230021937		armadura media		
+link	13350199963104627693		Ashlands		
+link	24913246582699210348		Ashlands		
+link	2788139791519519848		Ashlands		
+link	3921184082667829299		Ashlands		
+link	2930717461225830735		asuntos delicados		
+link	30596207802665423297		asuntos delicados		
 link	30258310671584713696		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
 link	3093529840607520818		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
 link	669713939781825880		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
+link	82213225131910383		Bal Ur		
+link	11514224612669130081		Balmora		
+link	27252016817948736		Balmora		
+link	6313250402784718549		Balmora		
+link	945750591841726635		Balmora		
+link	60919344291211276		bendición		as twin 2583309461794315092
+link	148126172836425435		Bolvyn Venim		
+link	153123244639525053		Bolvyn Venim		
+link	2537455472820516094		Bolvyn Venim		
+link	70535789172733352		Bolvyn Venim		
+link	23499284311320161		Boyantes Armiger		
+link	30513273241457424703		Boyantes Armiger		
+link	1390212061230821433		Brara Morvayn		
+link	719213862036229886		Bribón		
+link	377729379119625775		Búsquedas del oráculo		
+link	8891132161241910516		Caldera		
+link	1024210555310178532		Camonna Tong		
+link	17050314003122724181		Camonna Tong		
+link	1186726566312631675		Casa Redoran		
+link	1390212061230821433		Casa Redoran		
+link	148126172836425435		Casa Redoran		
+link	153123244639525053		Casa Redoran		
+link	24913246582699210348		Casa Redoran		
+link	2537455472820516094		Casa Redoran		
+link	28460133062031812785		Casa Redoran		
+link	3921184082667829299		Casa Redoran		
+link	5012704235861343		Casa Redoran		
+link	70535789172733352		Casa Redoran		
+link	1059214530172806975		claudicar		
+link	144095954868317682		claudicar		
+link	14758128351573522280		claudicar		
+link	1692354592182029497		claudicar		
+link	17951536675432351		claudicar		
+link	18413288801470232394		claudicar		
+link	190422982326359113		claudicar		
+link	19251121291978917082		claudicar		
+link	19825317932094421487		claudicar		
+link	2144420703235786713		claudicar		
+link	23996274512500413865		claudicar		
+link	2639225711683225994		claudicar		
+link	28142179192587022091		claudicar		
+link	29578271692140027066		claudicar		
+link	30591185792767627257		claudicar		
+link	69531918297626718		claudicar		
+link	1024210555310178532		Club del Consejo		
+link	945750591841726635		Club del Consejo		
+link	20677197091615514495		compasión		
+link	1710594191127211411		Compañía del Imperio del Este		
+link	22177255061131127667F		consejeros Telvanni		
+link	29257297663145916153		Contrabando		
+link	30829156862813426540		Copa Amarga		
+link	2583531905794816626		corazón de madre		as core's twin 94063232412134166
+link	32043143222863424022		criaturas nativas		
+link	3580010270228126708		criaturas nativas		
+link	16311225162855929838		Cuarta prueba		
+link	113033264784513703		Cuartel Extranjero		
+link	183046666343215		Cuartel Extranjero		
+link	13350199963104627693		Cuchilla del Oeste		
+link	15139131412919526908		Cuchilla del Oeste		
+link	16360239411201131952		Cuchilla del Oeste		
+link	178152368319721367		Cuchilla del Oeste		
+link	2788139791519519848		Cuchilla del Oeste		
+link	2885931855103729252		Cuchilla del Oeste		
+link	31411165042710830913		Cuchilla del Oeste		
+link	897828908230022683		Cuchilla del Oeste		
+link	285451106629759446		cuento triste del Bárbaro		
+link	2412450771798721660		Culto Imperial		
+link	377729379119625775		Culto Imperial		
+link	11893322452717231786		Dagoth Ur		
+link	129162852524816056		Dagoth Ur		
+link	1328121452248622447		Dagoth Ur		
+link	14818594524049386		Dagoth Ur		
+link	19918296361577830403		Dagoth Ur		
+link	2166220532921930222		Dagoth Ur		
+link	22763259961760011484		Dagoth Ur		
+link	26289274022370321773		Dagoth Ur		
+link	2698517486242505694		Dagoth Ur		
+link	2833722074163894087		Dagoth Ur		
+link	28795277161795831568		Dagoth Ur		
+link	2966162992934731534		Dagoth Ur		
+link	3004028762772527000		Dagoth Ur		
+link	3156772302517613479		Dagoth Ur		
+link	694717505446725606		Dagoth Ur		
+link	999815752564627326		Dagoth Ur		
+link	148126172836425435		duelo		
+link	2537455472820516094		duelo		
+link	17274269591258612133		Dunmer		
+link	2154129085322021846		Dunmer		
+link	22177255061131127667F		Dunmer		
+link	2412450771798721660		Dunmer		
+link	2741066531984117339		Dunmer		
+link	31458114771997315450		Dunmer		
+link	28795277161795831568		Dwemer		
+link	29257297663145916153		Ebonheart		
+link	59948890198318861		Ebonheart		the English names Ebonheart and the result script shows it on the map
+link	815250781683625503		Ebonheart		the English names Ebonheart and the result script shows it on the map
+link	965313328189167595		Entrenamiento		
+link	2154129085322021846		esclavitud		
+link	2575182967808655		esclavitud		
+link	2575182967808655		esclavos		
+link	247052906047432616		esqueleto		
+link	22177255061131127667F		extranjeros		
+link	1024210555310178532		forastero		
+link	19394179902552622736		Foyada Mamaea		
+link	199571424632005493		Foyada Mamaea		
+link	30257107281490218387		Foyada Mamaea		
+link	4648219183092420215		Foyada Mamaea		
+link	785317362024314446		Foyada Mamaea		
+link	1390212061230821433		Garisa Llethri		
+link	6544108722961513000		Gnaar Mok		
+link	2850088431265210407		gran maestro		PfP names the rank Grandmaster, which links the English topic Grandmaster
+link	208682063216401535		Grandes Casas		
+link	22177255061131127667F		Grandes Casas		
+link	28795277161795831568		Grandes Casas		
+link	264296633274217702		Graring		
+link	30829156862813426540		Gremio de Ladrones		
+link	945750591841726635		Gremio de Ladrones		
+link	2412450771798721660		Gremio de Magos		
+link	24740318182703231593		guardia		
+link	3803796190497330		guardia		as core's twin 1540613049217281628
+link	26385119612660631901		Guardia Imperial		
+link	247052906047432616		Harina de hueso		
+link	483845758923229		hechizos de mago		
+link	1000918581198066760		hermano caído		
+link	121629696187517672		hermano caído		
+link	123345479953630414		hermano caído		
+link	1676912830122376288		hermano caído		
+link	18474274482415531911		hermano caído		
+link	27668326281192932361		hermano caído		
+link	27815243762494414809		hermano caído		
+link	278306068101227820		hermano caído		
+link	3139228311050127806		hermano caído		
+link	31584183863148413767		hermano caído		
+link	453414035160349217		hermano caído		
+link	610923986774715949		hermano caído		
+link	705613829271851075		hermano caído		
+link	9609235742292231122		hermano caído		
+link	987925379160502188		hermano caído		
+link	1390212061230821433		Hlaren Ramoran		
+link	232964653957129642		Ilmeni Dren		PfP's name fix makes the English name link her topic too
+link	17050314003122724181		Imperial		
+link	1723151581613119773		Imperial		
+link	17274269591258612133		Imperial		
+link	1894538181487717493		Imperial		
+link	31458114771997315450		Imperial		
+link	17050314003122724181		Imperio		
+link	208682063216401535		Imperio		
+link	2154129085322021846		Imperio		
+link	1475766503070330006		infectado		
+link	247052906047432616		ingredientes		
+link	3272716985284196334		ingredientes		
+link	5624121551538607868		ingredientes		
+link	105551432248822453		Islas Ascadian		
+link	8237287811732916219		Islas Ascadian		
+link	17274269591258612133		la Maldición de los elfos oscuros		the topic the English names in quotes; brief requires the declaration
+link	31458114771997315450		la Maldición de los elfos oscuros		the topic the English names in quotes; brief requires the declaration
+link	2154129085322021846		ley		
+link	2575182967808655		ley		
+link	2575182967808655		ley imperial		
+link	3159687041617427450		Lord Irarak		
+link	28029214682771030601		Lugrub gro-Ogdum		
+link	498385191267819249		Lugrub gro-Ogdum		PfP spells the orc's name right, as his NPC record does, so the topic links
+link	12340184953006119507		magicka		
+link	14244641218337271		magicka		
+link	1772814022251132687		magicka		
+link	189562236611077547		magicka		
+link	19418230893253012817		magicka		PfP's English now says magicka, which links its topic like the other attributes in the list
+link	19850632425732915		magicka		
+link	198777838937113130		magicka		
+link	2051192453096929045		magicka		
+link	214361216110149065		magicka		
+link	224891991146239		magicka		PfP's English now says magicka, which links its topic like the other attributes in the list
+link	2270572163667479		magicka		
+link	231473180713455935		magicka		
+link	258291189453055914		magicka		
+link	2730732183483411704		magicka		
+link	2857520032356929682		magicka		PfP's English now says magicka, which links its topic like the other attributes in the list
+link	2921012004189507884		magicka		PfP's English now says magicka, which links its topic like the other attributes in the list
+link	3011525594147132329		magicka		
+link	3194030349623911952		magicka		
+link	944945281596112884		magicka		PfP's English now says magicka, which links its topic like the other attributes in the list
+link	1195627007450223432		Marena Gilnith		
+link	2808978551167315979		Marena Gilnith		
+link	33353192427716171		Marena Gilnith		
+link	215701612648988709		mazte		PfP spells the drink right, so the English links mazte too
+link	22177255061131127667F		mercenarios		
+link	24913246582699210348		mercenarios		
+link	3921184082667829299		mercenarios		
+link	1390212061230821433		Miner Arobar		
+link	21564238712829313073		Miner Arobar		
+link	10517133522490326447		Molag Amur		
+link	24913246582699210348		Molag Amur		
+link	3921184082667829299		Molag Amur		
+link	1228113341154996662		Molag Mar		
+link	1261411244476611407		Molag Mar		
+link	18271123811149321082		Molag Mar		
+link	1971923390306591834		Molag Mar		
+link	32348105661899616090		Molag Mar		
+link	10243221833259917638		Montaña Roja		
+link	116061854640417013		Montaña Roja		
+link	11694203152213418963		Montaña Roja		
+link	145337209215893140		Montaña Roja		
+link	1525918198200122678		Montaña Roja		
+link	16460324231573716293		Montaña Roja		
+link	2056423614509323653		Montaña Roja		
+link	21248291293127511385		Montaña Roja		
+link	22578619979220476		Montaña Roja		
+link	24437252731362220495		Montaña Roja		
+link	28129203131388432672		Montaña Roja		
+link	3174726179141553613		Montaña Roja		
+link	3274056803144411324		Montaña Roja		
+link	79281089978759193		Montaña Roja		
+link	815524463155015236		Montaña Roja		
+link	17050314003122724181		Morrowind		
+link	2154129085322021846		Morrowind		
+link	2841823885169347183		Morrowind		as core's twin 103402350204808451
+link	28795277161795831568		Morrowind		
+link	945750591841726635		Morrowind		
+link	11817181141395430906		Mournhold		
+link	185649903810118615		Mournhold		
+link	24885123542752828477		Mournhold		
+link	2497625171292925447		Mournhold		
+link	3049712135151894272		Mournhold		
+link	465170372761719236		Mournhold		
+link	584664143255829773		Mournhold		
+link	17905262503039229735		multas		PfP's English now says outstanding fines, which links the topic fines
+link	1024210555310178532		Muro Sur		
+link	247052906047432616		necesidad		
+link	10243221833259917638		Nerevar		
+link	116061854640417013		Nerevar		
+link	11694203152213418963		Nerevar		
+link	145337209215893140		Nerevar		
+link	1525918198200122678		Nerevar		
+link	16460324231573716293		Nerevar		
+link	2056423614509323653		Nerevar		
+link	21248291293127511385		Nerevar		
+link	22578619979220476		Nerevar		
+link	24437252731362220495		Nerevar		
+link	28129203131388432672		Nerevar		
+link	28795277161795831568		Nerevar		
+link	3174726179141553613		Nerevar		
+link	3274056803144411324		Nerevar		
+link	79281089978759193		Nerevar		
+link	815524463155015236		Nerevar		
+link	2230524714313368508		Nerevarine		
+link	1406332280248247342		nuevo amigo		as core's twin 1571273972288228365 declares
+link	1133626077240411192		Odai		
+link	50025038185357445		Odai		
+link	2412450771798721660		oportunidades		
+link	27252016817948736		Orco		
+link	208682063216401535		ordenanzas		
+link	17050314003122724181		Orvas Dren		
+link	10959198361053430143		Pelagiad		
+link	25863112601509613324		Pelagiad		
+link	296717430262844568		Pelagiad		
+link	30686315042945932084		Pelagiad		
+link	12402127203145320644		peregrinaje		the line asks about the pilgrimage; core's twin lines 183079412314917486 and 1899412737145098819 link it
+link	17198140892923219804		peregrinaje		
+link	3272716985284196334		pociones		
+link	5624121551538607868		pociones		
+link	5996315081541010637		pociones		
+link	60919344291211276		pociones		as twin 2583309461794315092
+link	965313328189167595		precio a tu cabeza		same concept: "get gold on your head" is the bounty the topic explains, as twin 121251574853022655
 link	17339189141133213639		Pueblo Maldito		core's Dunmer line "el Pueblo Oscuro, o el Pueblo Maldito" teaches PfP's topic Cursed People, as the English does
+link	2885321312737420969		pétalos de fuego		
+link	72341115168462882		pétalos de fuego		
+link	311752829175724360		quiero ser ashkhan		Han-Ammu's topic for the B4 persuasion; the English misses it only by the stray article "a ashkhan"; his other greetings 2491126694294169065 and 28025251212784320756 link it
+link	15866309532730625261		razas		
+link	1710594191127211411		Roca del Cuervo		
+link	23535180583179918107		Roca del Cuervo		
+link	377729379119625775		Rotheran		
+link	1894538181487717493		Sadrith Mora		
+link	6313250402784718549		Sadrith Mora		
+link	654304522443428863		Sadrith Mora		
+link	12402127203145320644		Santuario Sagrado		
+link	1675880182723518987		Servicios		
+link	965313328189167595		Servicios		
+link	11514224612669130081		Seyda Neen		
+link	2575219857184827958		Sheogorad		
+link	31411165042710830913		Sheogorad		
+link	6528262189054533		Sheogorad		
+link	897828908230022683		Sheogorad		
+link	42482119487863166		Sovor Trandel		
+link	710422438173878002		Sovor Trandel		
+link	19187219632275020554		Stendarr		
+link	2267528022103868317		Stendarr		
+link	24913246582699210348		suerte		
+link	3921184082667829299		suerte		
+link	5996315081541010637		suerte		
+link	2230524714313368508		Suran		
+link	361558762767131281		Suran		
+link	18689138841671325055		Tel Vos		
+link	24913246582699210348		Telvanni renegados		
+link	3921184082667829299		Telvanni renegados		
+link	1753739862994920015		Templo		
+link	208682063216401535		Templo		
+link	2412450771798721660		Templo		
+link	21793135872319597		terminemos con esto		as core's twin 4453224052109529889
+link	719213862036229886		todo culpa mía		
+link	24913246582699210348		torre Telvanni		
+link	3921184082667829299		torre Telvanni		
+link	2412450771798721660		trabajo		
+link	2841823885169347183		Trasfondo		as core's twin 103402350204808451
+link	6313250402784718549		Trebonius		
+link	28460133062031812785		Tribunal		
+link	28795277161795831568		Tribunal		
+link	1406332280248247342		un favor		as core's twin 1571273972288228365 declares
+link	965313328189167595		un favor		
+link	20900164932097518628		Uryn Maren		
+link	19651266562534313346		Varus Vantinius		PfP spells the Knight of the Imperial Dragon's name right and teaches his topic
+link	19651266562534313346F		Varus Vantinius		PfP spells the Knight of the Imperial Dragon's name right and teaches his topic
+link	243872450548217434		Varus Vantinius		PfP spells the Knight of the Imperial Dragon's name right and teaches his topic
+link	31167212471997124948		Varus Vantinius		PfP spells the Knight of the Imperial Dragon's name right and teaches his topic
+link	31228123011781867		Varus Vantinius		
+link	2492547921215315		Vivec		
+link	252869918238779866		Vivec		
+link	256041812384511341		Vivec		
+link	22177255061131127667F		Vvardenfell		
+link	98057901253811951		Vvardenfell		
+accident	945750591841726635		guar	guarida	
+accident	17274269591258612133		ley	leyendas	
+accident	20677197091615514495		sanador	sanadora	
+accident	31680167861960029215		Órdenes	órdenes	Lorbumol's own orders, not the faction-orders topic (Caius Cosades, the Legion)
+drop	252869918238779866		Ald'ruhn		PfP's English puts Endryn Llethan in Vivec, where he is
+drop	11817181141395430906		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	16166129550895167		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	16403466167527813		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	185649903810118615		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	24885123542752828477		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	2497625171292925447		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	3049712135151894272		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	465170372761719236		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	584664143255829773		Almalexia		PfP's English names Mournhold, not Almalexia
+drop	2741066531984117339		Altmer		PfP's English makes Angaredhel a Dunmer, as his record is
+drop	53254245230021937		armadura pesada		PfP's English says medium armor, as the indoril cuirass is
+drop	377729379119625775		Ashalmimilkala		PfP gives this id Lalatia Varian's reward line, which does not name it
+drop	1670368481923929803		Balmora		PfP's English drops the walk north from Balmora
+drop	30726217001556620724		Balmora		PfP's English drops the walk north from Balmora
+drop	11940141231877526804	Requisitos	bloqueo		PfP's English drops blocking and marksmanship from the list
+drop	22352670919175723		bloqueo		PfP's English drops blocking and marksmanship from the list
+drop	377729379119625775		Carecalmo		PfP gives this id Lalatia Varian's reward line, which does not name it
+drop	31411165042710830913		Costa de Azura		PfP's English moves green lichen to the West Gash and Sheogorad
+drop	897828908230022683		Costa de Azura		PfP's English moves green lichen to the West Gash and Sheogorad
+drop	57785304475526395		Crassius Curio		PfP's English names only two Hlaalu lords in St. Olms, not Crassius Curio
+drop	1130113111152019012		Entrenamiento		PfP's English drops the training offer
+drop	15648313093151222157		Entrenamiento		PfP's English drops the training offer
+drop	19394179902552622736		foyada		PfP's English names Foyada Mamaea, whose topic covers the foyada link
+drop	199571424632005493		foyada		PfP's English names Foyada Mamaea, whose topic covers the foyada link
+drop	30257107281490218387		foyada		PfP's English names Foyada Mamaea, whose topic covers the foyada link
+drop	4648219183092420215		foyada		PfP's English names Foyada Mamaea, whose topic covers the foyada link
+drop	207417064473517776		gran maestro		PfP makes Nevena Ules a Councilor of House Hlaalu, not the Grandmaster
+drop	16360239411201131952		Grazelands		PfP's English says the West Gash, not the Grazelands
+drop	178152368319721367		Grazelands		PfP's English says the West Gash, not the Grazelands
+drop	311752829175724360		gulakhan		PfP's English says ashkhan, fixing vanilla's gulakhan: Han-Ammu is already gulakhan (B4_KillWarLovers)
+drop	6544108722961513000		Hla Oad		PfP's English says Gnaar Mok, not Hla Oad
+drop	15139131412919526908		Islas Ascadian		PfP's English says the West Gash, not the Ascadian Isles
+drop	2885931855103729252		Islas Ascadian		PfP's English says the West Gash, not the Ascadian Isles
+drop	31411165042710830913		Islas Ascadian		PfP's English moves green lichen to the West Gash and Sheogorad
+drop	897828908230022683		Islas Ascadian		PfP's English moves green lichen to the West Gash and Sheogorad
+drop	16885212043000523346		lanza		PfP's English drops the teaching sentences
+drop	10517133522490326447		Molag Mar		PfP's English says Molag Amur, not Molag Mar
+drop	98057901253811951		Morrowind		PfP's English says on Vvardenfell, not in Morrowind
+drop	23846159481541418193		Odai		PfP's English says the River Samsi, not the Odai
+drop	29811176652328127737		Odai		PfP's English gives the full name Odaishah Yasalmibaal, whose topic covers the Odai link
+drop	23499284311320161		ordenanzas		PfP's English makes the rivals the Buoyant Armigers, not the Ordinators
+drop	30513273241457424703		ordenanzas		PfP's English makes the rivals the Buoyant Armigers, not the Ordinators
+drop	16311225162855929838		Quinta prueba		PfP's English calls this the Fourth Trial and names no Fifth
+drop	377729379119625775		sanador		PfP gives this id Lalatia Varian's reward line, which does not name it
+drop	2805217144658163		Templo		PfP's English means the Imperial Cult, the speaker's faith
+drop	29489307592027640		Templo		PfP's English means the Imperial Cult, the speaker's faith
+drop	4568106683157828169		Templo		PfP's English means the Imperial Cult, the speaker's faith
+drop	996115245710614507		Templo		PfP's English means the Imperial Cult, the speaker's faith
+drop	11940141231877526804	Requisitos	tirador		PfP's English drops blocking and marksmanship from the list
+drop	22352670919175723		tirador		PfP's English drops blocking and marksmanship from the list
+drop	377729379119625775		Urjorad		PfP gives this id Lalatia Varian's reward line, which does not name it
