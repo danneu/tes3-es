@@ -1,7 +1,8 @@
 """Local tooling for generating Spanish voice files with ElevenLabs (`just voice-ui`).
 
 server.py joins the English voice files to their records (catalog.py),
-one group per voice bank or Misc family, and serves one page (ui.html):
+one group per voice bank or Misc family, and serves one page (a Solid app
+in web/, which `just voice-ui` builds with Vite):
 one ElevenLabs voice per group, candidates per file or per group,
 playback, and promotion into the layer's audio part. A candidate is
 normalized to its English file's loudness and re-encoded to the game's

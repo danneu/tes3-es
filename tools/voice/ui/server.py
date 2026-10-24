@@ -30,7 +30,6 @@ MAX_SAMPLE_FILES: int = 25
 MAX_SAMPLE_SECONDS: float = 600.0
 
 REPO_ROOT: Path = ROOT
-UI_FILE: Path = Path(__file__).resolve().parent / "ui.html"
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
 WEB_DIR: Path = Path(__file__).resolve().parent / "web" / "dist"
 # A browser refuses a module script served with any but a JavaScript type, so
@@ -862,11 +861,6 @@ class Handler(BaseHTTPRequestHandler):
         """Dispatch a GET."""
         raw, query = self.segments()
         if not raw:
-            if not UI_FILE.is_file():
-                raise ApiError("ui.html has not been written yet", status=503)
-            self.send_file(UI_FILE, "text/html; charset=utf-8")
-            return
-        if raw == ["next"]:
             if not (WEB_DIR / "index.html").is_file():
                 raise ApiError("the UI is not built: run `just voice-ui`", status=503)
             self.send_file(*web_file(["index.html"]))

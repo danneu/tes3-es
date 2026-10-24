@@ -43,8 +43,8 @@ class StaticRouteTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(content_type.startswith("text/javascript"), content_type)
 
-    def test_the_page_is_served_at_next(self) -> None:
-        status, content_type = self.get("/next")
+    def test_the_page_is_served_at_the_root(self) -> None:
+        status, content_type = self.get("/")
         self.assertEqual(status, 200)
         self.assertTrue(content_type.startswith("text/html"), content_type)
 
