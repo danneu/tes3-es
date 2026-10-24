@@ -99,16 +99,25 @@ sex stays split: each half takes the mod's logic and core's sex filter, and
 check the halves (TOOL-0484). A mod's cells take core's names: a renamed interior's
 record goes onto core's clone, each vanilla reference onto the clone's
 RefNum, and `load-order` replays the cells to prove no reference comes
-back under an English name (TOOL-0489).
+back under an English name (TOOL-0489). A line on one of core's Spanish
+clips keeps the clip's text, and the layer's `DEVIATIONS.md` lists those
+lines; an entry keeps core's journal flags (TOOL-0490). A layer that must
+load after another names it in `[mod] after` (Expansion Delay after PfP);
+`load-order` then replays the layers together, and `layer-clash` keep rows
+record the records the later layer holds on purpose (TOOL-0491).
+`player-sex-scan` and `twins` run on a mod layer's built lines too
+(TOOL-0492), and its batches judge their topic links into the layer's
+`links.tsv` (TOOL-0493).
 
 Every layer keeps a `DEVIATIONS.md`: one `DEV-<TAG>-N` entry, tagged by
 its `layer.toml`, for each place its plugin behaves or reads differently
 from its source beyond the translation, with a `Cost:` line when it is a
 concession. `just check` checks their shape (`tools/checks/deviations.py`)
 and `just cites` resolves every `DEV-` cite. A mod layer changes the mod's
-logic only by a row of its `overrides.tsv`: drop a filter slot, or keep a
+logic only by a row of its `overrides.tsv`: drop a filter slot, write a
+Spanish cell value where no one value covers the English cells, or keep a
 split line whole. Each row names its entry with a brief why and the
-fingerprint of the mod's filters, so a new pin that changes them stops the build (TOOL-0485).
+fingerprint of the mod's filters, so a new pin that changes them stops the build (TOOL-0485, TOOL-0490).
 
 ## Credits
 

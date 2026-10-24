@@ -12,7 +12,11 @@ the strings, so a list is never older than the store:
            reasons are short names: new (no core partner), changed (the
            English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
-           layer keeps whole, tools/mods/overrides.py), own, core.
+           layer keeps whole, tools/mods/overrides.py), voice (a line on a
+           Spanish clip whose owners disagree), own, core, reviewed, and
+           voiced (a line on a Spanish clip that keeps the clip's text
+           though the mod's English differs, plan D4: the layer's
+           DEVIATIONS.md names them by this reason).
   review   the format-only strings no review has cleared, as JSON with
            core's English, the mod's English and core's Spanish: the input
            of the Opus review of plan D3. A cleared string becomes a row of
@@ -42,17 +46,18 @@ from typing import Any
 
 from tools.layout import Tree, tree
 from tools.mods import generate, source as mod_source, store as mod_store
-from tools.mods.renames import MapError
+from tools.mods.renames import MapError, Maps
 from tools.tree import align
 
 # The short name of each status, for selection and counts.
 REASONS: dict[str, str] = {
     generate.NEW_STRING: 'new', generate.CHANGED_STRING: 'changed',
     generate.FORMAT_ONLY: 'format', generate.STALE_OWN: 'stale',
-    generate.UNSPLIT_STRING: 'unsplit',
-    generate.OWN: 'own', generate.CORE: 'core', generate.REVIEWED: 'reviewed'}
+    generate.UNSPLIT_STRING: 'unsplit', generate.VOICE_OWNERS: 'voice',
+    generate.OWN: 'own', generate.CORE: 'core', generate.REVIEWED: 'reviewed',
+    generate.VOICED: 'voiced'}
 # The reasons a list selects by default: the strings that need our Spanish.
-NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit')
+NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit', 'voice')
 COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',
                             'english', 'core_en', 'core_es')
 CHUNK = 40
@@ -74,15 +79,20 @@ def kind(item: generate.Resolved) -> str:
     return mod_store.kind_of(item.where.type, item.field)
 
 
-def resolve(layout: Tree, layer: str) -> list[generate.Resolved]:
-    """Every visible string, fresh from the generator."""
+def generated(layout: Tree, layer: str, maps: Maps | None = None) -> generate.Generated:
+    """The generator's run, fresh: the strings and the placed plugin."""
     name = layout.layer(layer).id
     if layout.layer(name).mod is None:
         raise ValueError(f'layer {name} is no mod layer')
     try:
-        return generate.Generator(layout, name).run().strings
+        return generate.Generator(layout, name, maps).run()
     except (MapError, mod_store.StoreError, mod_source.SourceError) as error:
         raise generate.GenerateError(str(error)) from error
+
+
+def resolve(layout: Tree, layer: str) -> list[generate.Resolved]:
+    """Every visible string, fresh from the generator."""
+    return generated(layout, layer).strings
 
 
 def selected(layout: Tree, layer: str, selection: Selection) -> list[generate.Resolved]:

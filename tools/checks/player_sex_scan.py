@@ -502,8 +502,11 @@ class Scan:
 
 
 def scan(layer: str, topics: set[str]) -> Scan:
-    """Sort every spoken line of a split kind into its class (`classify`)."""
+    """Sort every spoken line of a split kind into its class (`classify`);
+    a mod layer's are the lines its plugin writes (`mod_scan`)."""
     layout = tree()
+    if layout.layer(layer).mod is not None:
+        return mod_scan(layer, topics)
     lists = {name: read_list(layout.place(layer, name)) for name in PROTECTED_LISTS
              if layout.has(layer, name)}
     ancestry = [d for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
@@ -587,6 +590,119 @@ def scan(layer: str, topics: set[str]) -> Scan:
                     row, labels, en, text, protected_by(iid, lists)))
     if not topics:
         found.stale_reviewed = reviewed.stale()
+    return found
+
+
+def mod_scan(layer: str, topics: set[str]) -> Scan:
+    """A mod layer's scan: the spoken lines its plugin writes, as the
+    engine holds them after core (tools/checks/load_order.py#live_dialogue),
+    each sorted as `scan` sorts core's. A line's verdict is the layer's own
+    row (its plugin's file name as `plugin`), else a row of the parent's
+    table for the same id and topic whose hash is the line's: a line that
+    keeps core's text and Choice labels keeps core's verdict. Only the
+    layer's rows can be stale. The English is the mod's: the masters with
+    the mod merged over them, so a pair the mod makes or keeps counts."""
+    from tools.checks import load_order  # noqa: E402
+    from tools.mods import merge, source as mod_source  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = tree()
+    name = layout.layer(layer).id
+    parent = layout.layer(name).parent
+    assert parent is not None
+    maps = Maps(layout, name)
+    live = load_order.live_dialogue(layout, name, maps)
+    lists = {item: read_list(layout.place(parent, item)) for item in PROTECTED_LISTS
+             if layout.has(parent, item)}
+    own = review.read(str(layout.place(name, 'player-sex-reviewed')))
+    core = review.read(str(layout.place(parent, 'player-sex-reviewed')))
+    core_plugins = [d.name for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    npcs, female_npcs = read_npcs(dirs)
+    from tools.mods import generate  # noqa: E402
+    for rec in generate.read_built(layout, name):
+        if rec.get('type') == 'Npc':
+            iid = str(rec.get('id') or '').lower()
+            npcs.add(iid)
+            female_npcs.discard(iid)
+            if 'FEMALE' in str(rec.get('npc_flags') or ''):
+                female_npcs.add(iid)
+    source = mod_source.load(layout, name)
+    english = merge.load(maps.english_files + [merge.File(
+        str(layout.layer(name).mod), [], [r for r in source.records
+                                          if r.get('type') not in ('Header', 'TES3')])])
+    paired: set[str] = set()
+    english_text: dict[str, str] = {}
+    for found_topic in english.topics.values():
+        recs = [line.record for line in found_topic.order.final()]
+        paired.update(str(r.get('id') or '').lower() for r in sex_paired(recs))
+        english_text.update((str(r.get('id') or '').lower(), str(r.get('text') or ''))
+                            for r in recs)
+    feminized: set[str] = set()
+    for records in [item.records for item in maps.parent_files] + [live.records]:
+        for pos, rec in enumerate(records):
+            iid = str(rec.get('id') or '')
+            if pos and rec.get('type') == 'DialogueInfo' and for_female_player(rec) \
+                    and iid.endswith(align.TWIN_SUFFIX) \
+                    and records[pos - 1].get('id') == iid[:-len(align.TWIN_SUFFIX)]:
+                feminized |= twin_addresses(str(records[pos - 1].get('text') or ''),
+                                            str(rec.get('text') or ''))
+    found = Scan([], Counter())
+    plugin = live.plugin
+    seen: Counter[str] = Counter(str(r.get('id') or '').lower() for r in live.records
+                                 if id(r) in live.ours)
+    topic = ''
+    for pos, rec in enumerate(live.records):
+        if rec.get('type') == 'Dialogue':
+            topic = str(rec.get('id') or '')
+            continue
+        kind = str((rec.get('data') or {}).get('dialogue_type') or '')
+        if id(rec) not in live.ours or kind not in SPLIT_KINDS \
+                or (topics and topic.lower() not in topics):
+            continue
+        text = str(rec.get('text') or '')
+        labels = choices(str(rec.get('script_text') or ''))
+        iid = str(rec.get('id') or '')
+        reused = seen[iid.lower()] > 1
+        current = review.review_hash(text, labels)
+        row = own.find(plugin, iid, topic, reused)
+        if row is None or row.hash != current:
+            inherited = next((r for p in core_plugins
+                              if (r := core.find(p, iid, topic, reused)) is not None
+                              and r.hash == current), None)
+            row = inherited or row
+        if tests_pc_sex(rec):
+            found.classes[SPLIT] += 1
+            continue
+        fixed = fixed_player_sex(rec, female_npcs, npcs)
+        back = maps.english_of(topic, iid)
+        en_id = (back[1] if back is not None else iid).lower()
+        en = english_text.get(en_id, '')
+        is_paired = fixed != 0 and en_id in paired
+        doubted = (doubted_address(text, feminized)
+                   if row is not None and row.verdict == review.NONE
+                   and not row.note.strip() else [])
+        cls = classify(rec, fixed, is_paired, row, current, bool(doubted))
+        found.classes[cls] += 1
+        if cls == UNREVIEWED:
+            notes = ['SameSex fixes player sex: female'] if fixed == 1 else []
+            if row is not None and row.hash != current:
+                notes.append(f'its {row.verdict} verdict was for another text')
+            elif row is not None:
+                notes.append('its none verdict has no note, but a split twin makes '
+                             'its address feminine: ' + '; '.join(doubted))
+            found.unreviewed.append(Unreviewed(plugin, topic, kind, rec, en, labels, notes))
+        elif cls == FEMALE_ONLY:
+            found.female_only.append(f'{plugin} {iid}')
+        elif cls == CANDIDATE:
+            assert row is not None
+            sound = str(rec.get('sound_path') or '')
+            clip = maps.spanish_clip(sound) if sound else None
+            found.candidates.append(Candidate(
+                plugin, iid, topic if reused else '', topic, kind,
+                len(rec.get('filters') or []), 'voiced' if sound else '',
+                'es' if clip else '', '', row, labels, en, text, protected_by(iid, lists)))
+    if not topics:
+        found.stale_reviewed = own.stale()
     return found
 
 

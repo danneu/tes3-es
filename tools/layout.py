@@ -162,7 +162,9 @@ DOCS: dict[str, str] = {
 # ship or document the layer; the frozen ledger is historical. The l10n
 # files are an asset the checks do read (`l10n`, `typography`, `glyphs`), so
 # they are not here; nor is the voice provenance, which `voice-text` and
-# `player-sex-scan` read.
+# `player-sex-scan` read. A mod layer's build reads only which clips the
+# audio holds (tools/mods/renames.py#Maps.spanish_clips), and its checks are
+# never reused (tools/checks/runner.py#mod_commands), so audio stays here.
 UNCHECKED: frozenset[str] = frozenset({
     'assets', 'ini-built', 'audio', 'voices',
     'voice-progress', 'leeme', 'term-ledger', 'migration-report'})
@@ -218,6 +220,10 @@ class Layer:
     # The tag of the layer's DEV entries (`DEV-<tag>-N`, tools/checks/deviations.py);
     # None only in a fixture, since the deviations check requires one.
     deviations: str | None = None
+    # The mod layers of the same parent this mod layer loads after (plan D7
+    # of docs/plans/20261023-pfp-replacement-layer.md): the tree orders
+    # them first, so `mods`, the check sets and the release blocks follow.
+    after: tuple[str, ...] = ()
 
 
 def _strings(value: object, where: str) -> list[str]:
@@ -241,16 +247,19 @@ def parse(path: Path) -> Layer:
         raise LayoutError(f'{path}: deviations must be a tag of capital letters and digits')
     mod: str | None = None
     draft = False
+    after: list[str] = []
     if 'mod' in data:
         table = data['mod']
-        if not isinstance(table, dict) or set(table) - {'draft'} != {'plugin'} or not isinstance(
-                table['plugin'], str) or not table['plugin']:
+        if not isinstance(table, dict) or set(table) - {'draft', 'after'} != {'plugin'} \
+                or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft')
+                              'draft and after')
         mod = table['plugin']
         draft = table.get('draft', False)
         if not isinstance(draft, bool):
             raise LayoutError(f'{path}: [mod] draft must be true or false')
+        if 'after' in table:
+            after = _strings(table['after'], f'{path}: [mod] after')
         if '/' in mod or mod in ('.', '..'):
             raise LayoutError(f'{path}: mod plugin {mod!r} is not a file name')
     for key in ('id', 'parent', 'version', 'release'):
@@ -278,7 +287,8 @@ def parse(path: Path) -> Layer:
                           'and no plugin')
     return Layer(id=name, parent=data['parent'] or None, version=data['version'],
                  release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
-                 home=path.parent, mod=mod, draft=draft, deviations=tag)
+                 home=path.parent, mod=mod, draft=draft, deviations=tag,
+                 after=tuple(after))
 
 
 class Tree:
@@ -312,9 +322,15 @@ class Tree:
             if name not in self.layers:
                 raise LayoutError(f'missing parent layer: {name}')
             visiting.add(name)
-            parent = self.layers[name].parent
-            if parent is not None:
-                visit(parent)
+            layer = self.layers[name]
+            if layer.parent is not None:
+                visit(layer.parent)
+            for before in layer.after:
+                other = self.layers.get(before)
+                if other is None or other.mod is None or other.parent != layer.parent:
+                    raise LayoutError(f'layer {name}: after names {before!r}, no mod layer of '
+                                      f'its parent {layer.parent!r}')
+                visit(before)
             visiting.remove(name)
             self.order.append(name)
 
@@ -425,8 +441,21 @@ class Tree:
         return files + ([f'{extra}.esp'] if extra else [])
 
     def mods(self) -> list[Layer]:
-        """Every mod layer, in tree order (parents first, then by id)."""
+        """Every mod layer, in tree order (parents first, a layer after those
+        its `after` names, then by id)."""
         return [layer for layer in self.ordered() if layer.mod is not None]
+
+    def loads_after(self, name: str | None = None) -> list[Layer]:
+        """The mod layers a mod layer loads after: those its `after` names
+        and theirs, in tree order (plan D7); none for any other layer."""
+        wanted: set[str] = set()
+        todo = list(self.layer(name).after)
+        while todo:
+            item = todo.pop()
+            if item not in wanted:
+                wanted.add(item)
+                todo += self.layers[item].after
+        return [layer for layer in self.ordered() if layer.id in wanted]
 
     def descendants(self, name: str | None = None) -> list[Layer]:
         """Every layer below `name`, in tree order."""
@@ -590,7 +619,8 @@ def override(fixture: Tree) -> Iterator[Tree]:
 def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 plugins: list[tuple[str, str]], version: str = '0.0.0',
                 release: str | None = None, mod: str | None = None,
-                draft: bool = False, deviations: str | None = None) -> Path:
+                draft: bool = False, deviations: str | None = None,
+                after: list[str] | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
@@ -616,6 +646,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
         lines += ['', '[mod]', f'plugin = {json.dumps(mod, ensure_ascii=False)}']
         if draft:
             lines.append('draft = true')
+        if after:
+            lines.append(f'after = {json.dumps(after)}')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

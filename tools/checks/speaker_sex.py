@@ -258,25 +258,17 @@ def place_from_masters(people: World, masters: Iterable[list[Record]]) -> None:
             place(people, (r for r in records if r.get("type") == "Cell"), unplaced)
 
 
-def compare(actual: int, comparison: str, value: Any) -> bool:
-    data = value.get("data") if isinstance(value, dict) else value
-    try:
-        want = float(data)
-    except (TypeError, ValueError):
-        return True
-    return {"Equal": actual == want, "NotEqual": actual != want,
-            "Greater": actual > want, "GreaterEqual": actual >= want,
-            "Less": actual < want, "LessEqual": actual <= want}.get(comparison, True)
-
-
 def in_cell(npc: Npc, name: str) -> bool:
     return any(cell.startswith(name) for cell in npc.cells)
 
 
 def passes(rec: Record, nid: str, npc: Npc, scripts: dict[str, set[str]]) -> bool:
     """Whether the NPC `nid` passes the speaker filters of a line (its
-    speaker id aside). A Not- function is 1 when the NPC differs from its
-    argument, compared as the filter says."""
+    speaker id aside). A Not- function passes when the NPC differs from its
+    argument, whatever value and comparison the filter holds: OpenMW never
+    compares an inverted function's value (references/openmw f4bec41
+    apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStruct,
+    apps/openmw/mwdialogue/selectwrapper.cpp#SelectWrapper::getType)."""
     race = str(rec.get("speaker_race") or "").lower()
     klass = str(rec.get("speaker_class") or "").lower()
     faction = str(rec.get("speaker_faction") or "").lower()
@@ -295,7 +287,7 @@ def passes(rec: Record, nid: str, npc: Npc, scripts: dict[str, set[str]]) -> boo
                    "NotClass": npc.klass != name, "NotRace": npc.race != name,
                    "NotCell": not in_cell(npc, name)}
         if kind in differs:
-            if not compare(int(differs[kind]), str(rule.get("comparison")), rule.get("value")):
+            if not differs[kind]:
                 return False
         elif kind == "Local" and name not in scripts.get(npc.script, set()):
             return False

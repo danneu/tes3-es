@@ -408,6 +408,12 @@ class CompiledScope:
     by_first_word: EnglishIndex
     # Positions of terms whose reservations must be checked on every row.
     reserved: list[int]
+    # For each reserved position, each reservation's (Spanish forms, required
+    # English forms) by first word: the same anchor that makes
+    # `by_first_word` safe lets a row's word sets skip a reservation none of
+    # whose patterns could match.
+    reservation_words: dict[int, list[tuple[frozenset[str], frozenset[str]]]] = field(
+        default_factory=dict)
 
 
 WORD = re.compile(r"\w+")
@@ -450,7 +456,12 @@ def compile_scope(store: Store, scope: str) -> CompiledScope:
         for form, pattern in term.english:
             index[first_word(form)].append((position, form, pattern))
     reserved = [position for position, term in enumerate(terms) if term.reservations]
-    return CompiledScope(terms, dict(index), reserved)
+    words = {position: [(frozenset(first_word(fold(form)) for form in reservation["spanish_forms"]),
+                         frozenset(first_word(fold(form))
+                                   for form in reservation["required_english_forms"]))
+                        for reservation in terms[position].resolved.definition["reservations"]]
+             for position in reserved}
+    return CompiledScope(terms, dict(index), reserved, words)
 
 
 def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
@@ -688,6 +699,14 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
         original = unescape(row["en"])
         # An explicit link `@form#` reads as its form (tools/tree/markers.py).
         english, spanish = fold(original), fold(markers.shown(unescape(row["es"])))
+        word_sets: dict[str, set[str]] = {}
+
+        def words_of(text: str) -> set[str]:
+            """The text's words, and "" (`english_matches`), once per row."""
+            found = word_sets.get(text)
+            if found is None:
+                found = word_sets[text] = set(WORD.findall(text)) | {""}
+            return found
         ambiguous_forms = ambiguities[row["scope"]]
         scope = compiled[row["scope"]]
         matches = english_matches(scope, english)
@@ -721,13 +740,15 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                          definition["matching"]["forward_spanish_forms"], ambiguous)
             if term.names_only is not None and not is_name(row["field"]):
                 continue
-            for reservation, (es_patterns, en_patterns) in zip(
-                    definition["reservations"], term.reservations):
-                if masters is not None:
+            for reservation, (es_patterns, en_patterns), (es_first, en_first) in zip(
+                    definition["reservations"], term.reservations,
+                    scope.reservation_words.get(position, ())):
+                if masters is not None and not en_first.isdisjoint(words_of(term_english)):
                     seen.update(form_key(term, "required", form) for form, pattern in
                                 zip(reservation["required_english_forms"], en_patterns)
                                 if pattern.search(term_english))
-                if any(pattern.search(spanish) for pattern in es_patterns):
+                if not es_first.isdisjoint(words_of(spanish)) \
+                        and any(pattern.search(spanish) for pattern in es_patterns):
                     # An English spelling shared by senses cannot authorize a
                     # reverse semantic claim either. Unique aliases can select.
                     # An excluded English sense does not authorize it either.

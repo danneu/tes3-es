@@ -70,11 +70,48 @@ class GlyphsTest(unittest.TestCase):
                       'text': '<FONT FACE="Daedric">x<FONT FACE="Magic Cards">º'})
         self.assertEqual(len(self.problems()), 1)
 
+    def test_a_character_behind_a_json_escape_is_reported(self) -> None:
+        # The raw text holds only ASCII; the walk still names the record.
+        write(self.plugin / '01_Book.json',
+              json.dumps([{'type': 'Book', 'id': 'b', 'text': 'a\u2014b\x0c'}]))
+        where = (self.plugin / '01_Book.json').relative_to(self.root).as_posix()
+        self.assertEqual(sorted(self.problems()),
+                         [f"glyphs: {where} Book b U+000C '\\x0c'",
+                          f"glyphs: {where} Book b U+2014 '—'"])
+
     def test_a_changed_ttf_makes_the_table_stale(self) -> None:
         self.records({'type': 'Book', 'id': 'b', 'text': 'bien'})
         self.ttf.write_bytes(b'other')
         self.assertEqual(len(self.problems()), 1)
         self.assertIn('stale', self.problems()[0])
+
+
+class DrawableTest(unittest.TestCase):
+    """The raw-bytes fast path: a file it passes is never walked."""
+
+    def setUp(self) -> None:
+        self.drawable = glyphs.Drawable(set(range(33, 127)) | set(range(191, 256)))
+
+    def raw(self, value: object, ascii_only: bool = False) -> bytes:
+        return json.dumps(value, ensure_ascii=ascii_only).encode('utf-8')
+
+    def test_covered_text_passes(self) -> None:
+        self.assertTrue(self.drawable(self.raw([{'text': '¿Qué?\r\n\tSí, "ÁÉÑ" \\ /'}])))
+
+    def test_an_uncovered_character_fails(self) -> None:
+        self.assertFalse(self.drawable(self.raw([{'text': 'a — b'}])))
+        self.assertFalse(self.drawable(self.raw([{'_note': 'ª'}])))  # a superset
+
+    def test_a_hidden_escape_fails(self) -> None:
+        self.assertFalse(self.drawable(self.raw([{'text': 'Sí'}], ascii_only=True)))
+        self.assertFalse(self.drawable(self.raw([{'text': 'a\bb'}])))
+        self.assertFalse(self.drawable(self.raw([{'text': 'a\fb'}])))
+        self.assertFalse(self.drawable(b'["\\\\\\u00aa"]'))  # \\\u00aa
+
+    def test_an_escaped_backslash_before_u_passes(self) -> None:
+        raw = self.raw([{'icon': 'w\\bm\\ufo.dds'}])
+        self.assertIn(b'\\\\b', raw)
+        self.assertTrue(self.drawable(raw))
 
 
 class ShippedFontTest(unittest.TestCase):

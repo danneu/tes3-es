@@ -1,4 +1,7 @@
 """The phrase-forms table: its .top file, and its gate going red on each defect."""
+import contextlib
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -100,6 +103,33 @@ class GateTest(unittest.TestCase):
         for name, (rows, records, want) in cases.items():
             with self.subTest(name):
                 self.assertEqual(self.problems(rows, records), want)
+
+
+class MainTest(unittest.TestCase):
+    def test_main_reads_each_plugin_file_once_for_both_passes(self) -> None:
+        # The topics and the marked lines come from one read of the tree.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tree = build(root, Declared("core", masters=["Morrowind"],
+                                        plugins=[("Morrowind (es)", "Morrowind")]))
+            write(tree.place("core", "phrase-forms"),
+                  "# phrase\ttopic\tnote\nforastera\tforastero\tn\namiga\tamigo\tn\n")
+            plugin = tree.plugin_dirs("core")[0]
+            dialogue = [{"type": "Dialogue", "id": "forastero", "dialogue_type": "Topic"},
+                        {"type": "Dialogue", "id": "Greeting 1", "dialogue_type": "Greeting"},
+                        line("10F", "Bienvenida, @forastera#.")]
+            write(plugin / "10_Dialogue" / "a.json", json.dumps(dialogue))
+            write(plugin / "01_Book.json",
+                  json.dumps([{"type": "Book", "id": "b", "text": "@forastera#"}]))
+            out = io.StringIO()
+            with layout.override(tree), contextlib.redirect_stdout(out):
+                code = pf.main(["check"])
+        self.assertEqual(code, 1)
+        self.assertEqual(out.getvalue().splitlines(), [
+            "phrase-forms: dead phrase-forms.tsv:3 -- amiga -> amigo: no live Spanish topic",
+            "phrase-forms: misplaced Book b -- @forastera# where the engine shows the marks",
+            "phrase-forms: stale phrase-forms.tsv:3 amiga -> amigo n",
+            "phrase-forms: 2 problems, 1 stale (1 kept)"])
 
 
 class MarkerTest(unittest.TestCase):

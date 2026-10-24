@@ -1,5 +1,9 @@
 """Behavioral tests for the variety matcher."""
+import contextlib
+import io
+import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -39,6 +43,20 @@ class GateTests(unittest.TestCase):
             with self.subTest(pattern=pattern), self.assertRaises(ValueError):
                 variety.any_of([pattern], 0)
         self.assertIsNone(variety.any_of([], 0).search("anything"))
+
+    def test_beg_moves_to_the_front_of_its_lookbehinds(self) -> None:
+        beg = variety.BEG
+        moved = variety.beg_first(r"(?<!lo que )(?<![(\])])" + beg + "vale")
+        self.assertEqual(moved, beg + r"(?<!lo que )(?<![(\])])vale")
+        for pattern in (beg + "(?<!x)vale", "(?<!x)vale", "vale" + beg, "(?<!x)" + beg + "*"):
+            with self.subTest(pattern=pattern):
+                self.assertEqual(variety.beg_first(pattern), pattern)
+        rule = r"(?<!lo que )" + beg + r"(?P<w>vale)(?=\s*[.,?!])"
+        gate = variety.any_of([rule], re.I)
+        self.assertTrue(gate.pattern.startswith(beg))
+        for text in ("Vale.", "¿vale?", "lo que vale.", "Esto vale!", "avale.", "vale la pena"):
+            with self.subTest(text=text):
+                self.assertEqual(gate.search(text) is None, re.search(rule, text, re.I) is None)
 
     def test_the_vosotros_gate_passes_every_rule_and_word(self) -> None:
         samples = ("Vosotros sabéis", "vuestra casa", "os digo", "llegasteis", "hablabais",
@@ -155,6 +173,29 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
             lexicon = variety.read_lexicon(str(path))
         self.assertEqual(list(variety.lexicon_hits("xyzzy", lexicon)),
                          [(0, 5, "xyzzy")])
+
+    def test_a_repeated_text_is_reported_in_every_record(self) -> None:
+        # main scans each distinct text once and reports it everywhere.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plugin = root / "plugin"
+            plugin.mkdir()
+            line = "Coged la espada, os lo ruego."
+            records = [{"type": "Book", "id": f"b{n}", "name": name, "text": line}
+                       for n, name in enumerate(("Uno", "Dos"))]
+            (plugin / "01_Book.json").write_text(json.dumps(records), encoding="utf-8")
+            lexicon = root / "lexicon.tsv"
+            lexicon.write_text("pattern\tnote\treplacement\ncog\\w+\tcoger\ttomar\n")
+            report = root / "variety.tsv"
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                variety.main([str(report), str(plugin), "--lexicon", str(lexicon),
+                              "--skip", str(root / "none"), "--keep", str(root / "none")])
+            rows = [row.split("\t")[:5] for row in report.read_text().splitlines()[1:]]
+        self.assertEqual(rows, [
+            ["Book", "b0", "text", "lexicon", "Coged"], ["Book", "b1", "text", "lexicon", "Coged"],
+            ["Book", "b0", "text", "vosotros", "Coged"], ["Book", "b1", "text", "vosotros", "Coged"],
+            ["Book", "b0", "text", "vosotros", "os"], ["Book", "b1", "text", "vosotros", "os"]])
 
 if __name__ == "__main__":
     unittest.main()

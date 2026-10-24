@@ -15,6 +15,10 @@ reports every character outside both sets, with the record that holds it:
   too; that only makes the check stricter.
 - every non-comment line of the layer's l10n files.
 
+A plugin or ini file whose raw bytes show that none of its strings can
+hold such a character is not walked (`Drawable`); only a file that may
+hold one is read string by string, to name the record.
+
 The cmap comes from the layer's `font-coverage` table, which
 `tools/build/font.py` writes with the .ttf's sha256, so the check needs
 neither fontTools nor references/. A .ttf that no longer matches that hash
@@ -33,7 +37,7 @@ import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -76,15 +80,47 @@ def strings(value: Any) -> Iterator[str]:
                 yield from strings(item)
 
 
-def record_name(record: Any, path: Path, root: Path) -> str:
-    where = path.relative_to(root).as_posix()
+def record_name(record: Any, where: str) -> str:
+    """`where` (the file, relative to the root) and the record's type and id."""
     if isinstance(record, dict):
         return f"{where} {record.get('type', '?')} {record.get('id', '?')}"
     return where
 
 
-def texts(layer: str) -> Iterator[tuple[str, str]]:
-    """(where, text) for everything the default font may draw."""
+# A JSON escape whose character the file's raw text need not hold:
+# \uXXXX, \b and \f, after an even run of backslashes (each pair is one
+# escaped backslash). Every other escape stands for a character the raw
+# text holds itself (" \ /) or for exempt whitespace (\n \r \t).
+# `ESCAPE_LEAD` is its cheap superset, searched first.
+HIDDEN_ESCAPE = re.compile(rb'(?<!\\)(?:\\\\)*\\[bfu]')
+ESCAPE_LEAD = re.compile(rb'\\[bfu]')
+
+
+class Drawable:
+    """Whether a JSON file's raw bytes show that no string in it holds a
+    character outside the font. The raw text's characters are a superset
+    of every string's (keys, notes and Daedric spans only add to them),
+    once no escape hides a character, so only a file this rejects needs
+    the walk that names the record. Deleting the allowed ASCII bytes
+    leaves whole UTF-8 sequences, since no byte of a multibyte one is
+    ASCII; what is left is short."""
+
+    def __init__(self, covered: set[int]) -> None:
+        self.allowed = covered | {ord(char) for char in EXEMPT}
+        self.ascii = bytes(point for point in sorted(self.allowed) if point < 128)
+
+    def __call__(self, raw: bytes) -> bool:
+        if ESCAPE_LEAD.search(raw) and HIDDEN_ESCAPE.search(raw):
+            return False
+        rest = raw.translate(None, self.ascii)
+        return not rest or set(map(ord, rest.decode('utf-8'))) <= self.allowed
+
+
+def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
+          ) -> Iterator[tuple[str, str]]:
+    """(where, text) for everything the default font may draw. A plugin or
+    ini file whose raw bytes pass `drawable` (`Drawable`) is skipped: none
+    of its texts could be a problem."""
     layout = tree()
     root = layout.root
     if layout.layer(layer).mod is not None:
@@ -100,9 +136,12 @@ def texts(layer: str) -> Iterator[tuple[str, str]]:
     if layout.has(layer, 'ini-source'):
         files.append(layout.path(layer, 'ini-source'))
     for path in files:
+        if drawable is not None and drawable(path.read_bytes()):
+            continue
         data = shared.parsed(path)  # the loader's parse in a forked check
+        where = path.relative_to(root).as_posix()
         for record in data if isinstance(data, list) else [data]:
-            name = record_name(record, path, root)
+            name = record_name(record, where)
             if isinstance(record, dict) and record.get('type') == 'DialogueInfo' \
                     and isinstance(record.get('text'), str):
                 # The marks of an explicit link `@form#` are never drawn.
@@ -162,7 +201,7 @@ def check(layer: str) -> list[str]:
     cmap, problems = read_coverage(layout.path(home, 'font-coverage'), omwfont.parent)
     covered = cmap & read_codes(omwfont)
     seen: set[tuple[str, str]] = set()
-    for where, text in texts(layer):
+    for where, text in texts(layer, Drawable(covered)):
         source = where.split(' ', 1)[0].split(':', 1)[0]
         for char in set(text) - EXEMPT:
             if ord(char) in covered or (source, char) in seen:

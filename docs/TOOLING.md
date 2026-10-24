@@ -669,3 +669,43 @@ Rule: the generator writes a mod's Cell and PathGrid records under the parent's 
 Why: OpenMW never erases a DELETED cell and lets a later reference undelete one by RefNum, so the mod's English records resurrect core's stubs (plan G7, I3).
 
 Rejected: copying the mod's cells; new RefNums for changed references, which drop save state.
+
+## TOOL-0490. A mod's plugin keeps more of core: voiced text, journal flags, cell values (2026-10-24)
+
+Rule: a mod's changed or new line on a Spanish clip of the parent's takes the text of the parent's line on that clip (its own line's, else the clip owners' one text, else refused `voice`; tools/mods/generate.py#Generator.voice); its status is `voiced`, and an own entry for it is a store problem. A female twin's format-only change takes its male line's review row. A journal entry keeping the masters' quest flag takes the parent's (`carry_quest_state`). An `overrides.tsv` change `cell <slot> <value>` writes a Spanish cell value that covers part of the English value's cells and no other (tools/mods/renames.py#Maps.cell_within).
+
+Why: plan D4 (voice-text); DEV-CORE-9's flag fixes; core's renames can split one English prefix in two ("Holamayan", "Monasterio Holamayan").
+
+Rejected: the mod's words on a Spanish clip; a review row per twin; an override row per flag; dropping the cell filter.
+
+## TOOL-0491. Mod layers declare their load order (2026-10-24)
+
+Rule: `[mod] after` in a mod layer's `layer.toml` names the mod layers of the same parent it loads after (tools/layout.py#Tree.loads_after); the tree visits them first. `load-order` also replays the parent, each earlier layer's placed plugin and the layer's in that order (tools/checks/load_order.py#combined): every record is live from the last plugin that emits it, and each layer's line order holds. A layer's check set builds the layers it loads after, and its `load-order` and `layer-clash` wait for their builds (tools/checks/runner.py#after_of). Expansion Delay loads after PfP.
+
+Why: plan D7, G8 and I6: two replacement plugins change the same records, and the release order decides which wins.
+
+Rejected: ED mastering PfP, which would require PfP; two ED builds.
+
+## TOOL-0492. The spoken-line checks run on a mod layer as the engine reads it (2026-10-24)
+
+Rule: on a mod layer, `player-sex-scan` reads the built plugin's spoken lines of a split kind (tools/checks/player_sex_scan.py#mod_scan): a line's verdict is the layer's own row, else the parent's whose hash matches its text, and only the layer's rows can be stale. `twins` runs over the parent's aligned rows with the plugin's lines in place (tools/checks/twin_drift.py#mod_rows) and gates every count at 0. `just run finish` writes a mod run's verifier verdicts into the layer's table. In every layer, `speaker-sex` lets a Not- filter bar only a speaker it matches, never comparing its value (tools/checks/speaker_sex.py#passes; references/openmw f4bec41 apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStruct).
+
+Why: the layer gains its own spoken Spanish in P5; the value comparison reversed the engine on PfP's Khuul lines.
+
+Rejected: copying the parent's verdicts into the layer; keep rows for misjudged lines.
+
+## TOOL-0493. A mod layer's batches judge their links (2026-10-24)
+
+Rule: a mod layer's batch item for a Topic, Greeting or Persuasion line carries `links`, its rows in the parent's `links.tsv` and the layer's own (tools/links/linkmap.py#mod_spoken, over the masters, the parent and the layer's placed plugin from a fresh run). `apply` judges `links_new` and `unprotect` as core's does (`linkmap.check_rewrites`) and writes the rows it adds or drops into the layer's `links.tsv`; a parent `link` row it would drop fails the item (tools/mods/batch.py#links_of).
+
+Why: P5's new lines must teach PfP's topics (`pfp:linkmap-learnable` lists them lost), and an undeclared link would pass unseen.
+
+Rejected: hand rows after the run; writing into the parent's manifest.
+
+## TOOL-0494. A check skips work only behind an exact test (2026-10-24, extends TOOL-0405)
+
+Rule: A check skips a walk only behind a test that is a superset by construction, and a unit test still names a problem through the slow path: `glyphs` walks only a file whose raw bytes hold a character outside the font, or a JSON escape that could hide one (`tools/checks/glyphs.py#Drawable`). Work repeated inside one run is done once: `variety` scans each distinct text once, `phrase-forms` reads the plugin tree once for both passes, `esm-reverts` builds the vanilla world once. `spell_env` runs a plain `just spell` recipe in its own process (`tools/checks/zygote.py#plan`), so spell keeps the loader's parse.
+
+Why: these walks and re-parses cost about 8 CPU seconds per `just check`, with no change to any output.
+
+Rejected: caching results across runs, which can go stale; a literal prefilter for the variety gate (the rules it cannot filter cost as much as the gate).

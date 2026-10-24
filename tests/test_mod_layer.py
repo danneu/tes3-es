@@ -876,6 +876,28 @@ class OverrideTests(Fixture):
                 self.declare('drop-filter 5', self.SIX[:4], **kwargs)
                 self.assertIn(wanted, self.error())
 
+    def test_a_cell_row_writes_a_spanish_value_that_covers_part_of_the_english(self) -> None:
+        """"Hall" covers Hall and Hallway, which core calls Sala and Pasillo:
+        no one Spanish value covers both, so a row picks the part that
+        matters; the build refuses a value that covers no cell or another
+        one."""
+        records = fx.source()
+        records[5]['filters'] = [fx.not_cell('Hall')]
+        record = 'DialogueInfo:rumors:a'
+        self.make(records=records)
+        self.declare('cell 0 Sala', records[5]['filters'], record=record)
+        lines = self.by_id(self.passes())
+        self.assertEqual(lines['A2']['filters'], [fx.not_cell('Sala')], sorted(lines))
+        self.declare('cell 0 Pasillo x', records[5]['filters'], record=record)
+        self.assertIn('covers no cell', self.error())
+        hallway = [fx.not_cell('Hallway')]
+        records[5]['filters'] = hallway
+        self.make(records=records)
+        self.declare('cell 0 Sala', hallway, record=record)
+        self.assertIn('cells the English does not: Sala', self.error())
+        self.declare('cell 1 Sala', records[5]['filters'], record=record)
+        self.assertIn('no Cell or NotCell filter in slot 1', self.error())
+
     def test_an_unsplit_line_is_one_line_with_our_text_and_its_twin_deleted(self) -> None:
         records = fx.source()
         records[8]['filters'] = copy.deepcopy(self.SIX)
@@ -1200,3 +1222,23 @@ class ClashTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class QuestStateTests(unittest.TestCase):
+    """tools/mods/generate.py#carry_quest_state: a journal flag the parent
+    fixed carries over where the mod keeps the masters' flag."""
+
+    def carried(self, mod: str | None, english: str | None, parent: str | None) -> str | None:
+        def rec(value: str | None) -> Record:
+            return {'id': 'j'} if value is None else {'id': 'j', 'quest_state': value}
+        out = rec(mod)
+        generate.carry_quest_state(out, rec(mod), rec(english), rec(parent))
+        return out.get('quest_state')
+
+    def test_the_parents_fix_carries_over_the_masters_flag(self) -> None:
+        self.assertIsNone(self.carried('Name', 'Name', None))
+        self.assertEqual(self.carried(None, None, 'Finished'), 'Finished')
+
+    def test_the_mods_own_flag_stays(self) -> None:
+        self.assertEqual(self.carried('Finished', None, None), 'Finished')
+        self.assertEqual(self.carried('Restart', 'Name', None), 'Restart')

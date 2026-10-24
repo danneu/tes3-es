@@ -194,6 +194,25 @@ class CellTests(unittest.TestCase):
         found = drift.check_cells([mw], [es], {'eggmine': 'mina'})
         self.assertEqual(fields(found), [('PathGrid', 'int:eggmine -> mina', '<grid>')])
 
+    def test_ref_diff_reads_past_its_equal_fast_path(self) -> None:
+        # The fast path returns no leaf only where the walk finds none.
+        van = {'id': 'door', 'refr_index': 5, 'mast_index': 1, 'translation': [1, 2, 3],
+               'destination': {'cell': 'Hall', 'translation': [0, 0, 0]}}
+        same = dict(van, id='DOOR', mast_index=0, object_count=1, _note='x')
+        self.assertEqual(drift.ref_diff(same, van), [])
+        renamed = dict(van, destination={'cell': 'Sala', 'translation': [0, 0, 0]})
+        self.assertEqual(drift.ref_diff(renamed, van), [])
+        moved = dict(van, translation=[1, 2, 4], destination={'cell': 'Sala',
+                                                              'translation': [0, 0, 1]})
+        self.assertEqual(drift.ref_diff(moved, van),
+                         [('.destination.translation', [0, 0, 1], [0, 0, 0]),
+                          ('.translation', [1, 2, 4], [1, 2, 3])])
+        self.assertEqual(drift.ref_diff(dict(van, object_count=2), van),
+                         [('.object_count', 2, '<missing>')])
+        # Not equal, yet the walk's own rules find no leaf.
+        self.assertEqual(drift.ref_diff(van, dict(van, _flag=1)), [])
+        self.assertEqual(drift.ref_diff(dict(van, translation=[1, 2, 3.0001]), van), [])
+
     def test_interior_grid_is_ignored(self) -> None:
         mw = master('Morrowind.esm', [interior('Hall', [], data={'flags': 'IS_INTERIOR', 'grid': [123, 456]})])
         es = plugin([interior('Hall', [])])

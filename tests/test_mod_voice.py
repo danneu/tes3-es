@@ -1,0 +1,140 @@
+"""Plan D4 of docs/plans/20261023-pfp-replacement-layer.md: a mod's line on
+a Spanish clip of core's keeps the clip's text; and a female twin's
+format-only change is cleared by its male line's review."""
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+import mod_fixture as fx
+from fixture_layers import write
+from tools import layout
+from tools.mods import generate, store as mod_store, strings as mod_strings
+from tools.mods.renames import Maps, clip_key
+
+Record = dict[str, Any]
+CLIP = 'Vo\\a\\m\\X1.mp3'
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def make(self, records: list[Record], core: dict[str, list[Record]],
+             store: list[Record] | None = None, clips: tuple[str, ...] = ('a/m/X1.mp3',)
+             ) -> layout.Tree:
+        tree = fx.make(self.root, records=records, core_files=core, store=store, draft=True)
+        override = layout.override(tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        for clip in clips:
+            path = tree.place('core', 'audio') / clip
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'mp3')
+        self.tree = tree
+        return tree
+
+    def run_build(self) -> generate.Generated:
+        return generate.Generator(self.tree, 'ed').run()
+
+    @staticmethod
+    def strings(made: generate.Generated, topic: str = 'kept') -> dict[str, tuple[str, str]]:
+        return {s.where.id: (s.status, s.spanish) for s in made.strings
+                if s.where.type == 'DialogueInfo' and s.where.topic == topic}
+
+
+class VoiceTests(Fixture):
+    @staticmethod
+    def core(second: str = 'Uno.') -> dict[str, list[Record]]:
+        """Core's k1 says its Spanish clip; with `second`, k2 shares it."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2', sound_path=CLIP),
+            fx.info('k2', 'k1', 'Dos.', sound_path=CLIP if second != 'Uno.' else '')]
+        if second != 'Uno.':
+            core['04_Dialogue/0002_kept.json'][2]['text'] = second
+        return core
+
+    @staticmethod
+    def source(k1: str = 'Kept one, fixed.', new: str | None = None) -> list[Record]:
+        records = fx.source()
+        out = records[:8] + [fx.info('k1', '', k1, 'k2', sound_path=CLIP)] + records[8:]
+        if new is not None:
+            out.append(fx.info('n1', 'k2', new, sound_path='vo/a/m/x1.MP3'))
+        return out
+
+    def test_the_clip_key_folds_the_path(self) -> None:
+        self.assertEqual(clip_key('Vo\\A\\m\\X1.mp3'), 'a/m/x1.mp3')
+        self.assertEqual(clip_key('vo/a/m/x1.mp3'), 'a/m/x1.mp3')
+
+    def test_a_changed_or_new_line_on_a_spanish_clip_keeps_the_clip_text(self) -> None:
+        self.make(self.source(new='Something new.'), self.core())
+        self.assertEqual(Maps(self.tree, 'ed').spanish_clip(CLIP), 'a/m/x1.mp3')
+        made = self.run_build()
+        found = self.strings(made)
+        self.assertEqual(found['k1'], (generate.VOICED, 'Uno.'))
+        self.assertEqual(found['n1'], (generate.VOICED, 'Uno.'))
+        lines = {r.get('id'): r for r in made.records}
+        self.assertEqual((lines['k1']['text'], lines['n1']['text']), ('Uno.', 'Uno.'))
+        self.assertNotIn('DialogueInfo:kept:k1', {r.record for r in made.refused})
+
+    def test_an_unchanged_line_on_a_clip_takes_core_as_ever(self) -> None:
+        self.make(self.source(k1='Kept one.'), self.core())
+        self.assertEqual(self.strings(self.run_build())['k1'], (generate.CORE, 'Uno.'))
+
+    def test_a_line_on_no_spanish_clip_still_needs_our_text(self) -> None:
+        self.make(self.source(), self.core(), clips=())
+        self.assertEqual(self.strings(self.run_build())['k1'][0], generate.CHANGED_STRING)
+
+    def test_owners_that_disagree_refuse_a_new_line(self) -> None:
+        self.make(self.source(new='Something new.'), self.core(second='Dos.'))
+        made = self.run_build()
+        self.assertEqual(self.strings(made)['n1'][0], generate.VOICE_OWNERS)
+        self.assertIn(('DialogueInfo:kept:n1', generate.VOICE_OWNERS),
+                      {(r.record, r.reason) for r in made.refused})
+
+    def test_our_own_text_for_a_voiced_line_is_a_problem(self) -> None:
+        records = self.source()
+        self.make(records, self.core(), store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'k1', {'text': 'Kept one, fixed.'}, text='Uno, arreglado.',
+            _topic='kept')])
+        made = self.run_build()
+        self.assertEqual(self.strings(made)['k1'], (generate.VOICED, 'Uno.'))
+        self.assertEqual(len(made.problems), 1)
+        self.assertIn("keeps the clip's text (plan D4)", made.problems[0])
+
+    def test_the_strings_list_names_the_voiced_lines(self) -> None:
+        self.make(self.source(), self.core())
+        listed = mod_strings.selected(self.tree, 'ed', mod_strings.Selection(
+            frozenset(), frozenset(), frozenset({'voiced'})))
+        self.assertEqual([(s.where.id, s.english) for s in listed], [('k1', 'Kept one, fixed.')])
+
+
+class TwinReviewTests(Fixture):
+    def test_a_twin_takes_core_once_its_male_lines_format_change_is_reviewed(self) -> None:
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
+            fx.info('k2', 'k1', 'Dos.', 'k2F', filters=[fx.pc_sex(0)]),
+            fx.info('k2F', 'k2', 'Dos, ella.', filters=[fx.pc_sex(1)])]
+        records = fx.source()
+        records[8]['text'] = 'Kept  two'
+        self.make(records, core, clips=())
+        found = self.strings(self.run_build())
+        self.assertEqual((found['k2'][0], found['k2F'][0]),
+                         (generate.FORMAT_ONLY, generate.FORMAT_ONLY))
+        write(self.tree.place('ed', 'format-reviewed'),
+              '# record\tfield\tenglish\tnote\n'
+              f'DialogueInfo:kept:k2\ttext\t{mod_store.fingerprint("Kept  two")}\tspacing\n')
+        made = self.run_build()
+        self.assertEqual(self.strings(made)['k2'], (generate.REVIEWED, 'Dos.'))
+        self.assertEqual(self.strings(made)['k2F'], (generate.REVIEWED, 'Dos, ella.'))
+        self.assertEqual(made.problems, [])
+
+
+if __name__ == '__main__':
+    unittest.main()

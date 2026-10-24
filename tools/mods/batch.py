@@ -28,7 +28,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          mod's pin key), `reason`, `core_en` and `core_es`; the workflow
          copies it into its output. `context.source` is the mod's record
          without its text fields (a Script's whole English text instead), so
-         the writer sees what the string belongs to.
+         the writer sees what the string belongs to. A Topic, Greeting or
+         Persuasion line's text carries `links`, its declared rows in the
+         parent's manifest and the layer's own links.tsv
+         (tools/links/linkmap.py#mod_spoken), as core's items do.
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -37,7 +40,10 @@ apply    writes each item's `es_new` into the layer's store
          has, an empty text, a character Windows-1252 lacks (the plugin's
          encoding), a quote or a line break in a literal, a header text the
          header cannot hold, or a `typography` problem fails the item;
-         --force writes it anyway. The dry run prints the diffs and the
+         --force writes it anyway. The spoken lines' links are judged as
+         core's apply judges them (`links_new`, `unprotect`; TOOL-0325) over
+         the layer's placed plugin, and the rows they add go into the
+         layer's own links.tsv; a parent `link` row stays (`links_of`). The dry run prints the diffs and the
          summary line `just run finish` reads.
 """
 from __future__ import annotations
@@ -50,9 +56,14 @@ from pathlib import Path
 import sys
 from typing import Any
 
+from dataclasses import dataclass
+
 from tools.checks import typography
+from tools.edit import batch as edit_batch
+from tools.links import linkmap
 from tools.layout import Tree, tree
 from tools.mods import generate, source as mod_source, store as mod_store, strings as mod_strings
+from tools.mods.renames import Maps
 from tools.tree import notes as tree_notes
 
 Record = dict[str, Any]
@@ -194,13 +205,16 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     """Items for the strings the rows name, fresh; returns the chunk paths."""
     name = layout.layer(layer).id
     parent = layout.layer(name).parent or ''
-    resolved = mod_strings.resolve(layout, name)
+    maps = Maps(layout, name)
+    made = mod_strings.generated(layout, name, maps)
+    resolved = made.strings
     current = {(mod_store.show_key(s.where.key).lower(), s.field, s.english): s
                for s in resolved}
     halves = halves_of(resolved)
     source = {key: rec for key, rec in mod_source.keyed(mod_source.load(layout, name).records)}
     store = mod_store.read(layout, name)
     twins = core_twins(layout, parent)
+    spoken: Any = None
     items: list[dict[str, Any]] = []
     missing = 0
     for row in rows:
@@ -214,6 +228,12 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
             continue
         item = item_of(found, source.get(found.where.record), store, twins, name, parent,
                        context, pair_of(found, current, halves))
+        if is_spoken(found):
+            if spoken is None:
+                spoken = linkmap.mod_spoken(name, made.placed, maps)
+                manifest = spoken.manifest()
+            item['links'] = linkmap.links_object(
+                spoken.spoken.rows(manifest, found.where.id, found.where.topic))
         if not context:
             item.pop('context')
         items.append(item)
@@ -235,7 +255,49 @@ def extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def is_spoken(found: generate.Resolved) -> bool:
+    """A Topic, Greeting or Persuasion line's text, whose links the
+    manifest declares (tools/links/linkmap.py#is_spoken)."""
+    return found.field == 'text' and linkmap.is_spoken(found.where.type,
+                                                       found.where.dialogue_type)
+
+
 # --- apply --------------------------------------------------------------------------
+
+@dataclass
+class Links:
+    """What a batch does to the layer's own manifest: the failures, and the
+    rows it adds and drops (`linkmap.check_rewrites` over `mod_spoken`)."""
+    failures: list[tuple[str, str]]
+    added: list[linkmap.Row]
+    dropped: list[linkmap.Row]
+    rows: list[linkmap.Row]
+    path: str
+
+
+def links_of(layer: str, placed: list[Record], rewrites: list[linkmap.Rewrite],
+             maps: Maps | None = None) -> Links:
+    """Judge the batch's spoken lines against the parent's rows and the
+    layer's own, as core's apply does. The parent's rows are read-only: a
+    `link` row of the parent the batch would remove fails (its line keeps
+    the link, or the owner decides), and a parent `accident` row no line
+    uses any more is left to the parent. Only the layer's own rows change."""
+    game = linkmap.mod_spoken(layer, placed, maps)
+    result = linkmap.check_rewrites(game.spoken, game.parent_rows + game.own_rows, rewrites)
+    failures = list(result.failures)
+    parent = {row.key() for row in game.parent_rows}
+    dropped: list[linkmap.Row] = []
+    for row in result.dropped:
+        if row.key() not in parent:
+            dropped.append(row)
+        elif row.kind == linkmap.LINK:
+            failures.append((row.id, f'the link row {row.shown()} is the parent\'s '
+                             'manifest\'s; a mod layer cannot remove it, so the line '
+                             'keeps the link'))
+    gone = {row.key() for row in dropped}
+    rows = [row for row in game.own_rows if row.key() not in gone] + result.added
+    return Links(failures, result.added, dropped, rows, game.own_path)
+
 
 def problems_of(item: dict[str, Any], found: generate.Resolved | None) -> list[str]:
     """Why an item cannot be written."""
@@ -335,11 +397,14 @@ def apply(args: argparse.Namespace) -> int:
     if not isinstance(items, list):
         print(f'batch: {args.batch}: not a list of items', file=sys.stderr)
         return 1
+    maps = Maps(layout, layer)
+    made = mod_strings.generated(layout, layer, maps)
     current = {(mod_store.show_key(s.where.key).lower(), s.field, s.english): s
-               for s in mod_strings.resolve(layout, layer)}
+               for s in made.strings}
     source = dict(mod_source.keyed(mod_source.load(layout, layer).records))
     store = mod_store.read(layout, layer)
     plan: list[tuple[dict[str, Any], generate.Resolved, Record | None]] = []
+    rewrites: list[linkmap.Rewrite] = []
     noops = 0
     failed = 0
     for item in items:
@@ -350,6 +415,13 @@ def apply(args: argparse.Namespace) -> int:
                                  str(meta.get('english', ''))))
         where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
         problems = problems_of(item, found)
+        if found is not None and isinstance(item.get('es_new'), str):
+            rewrite, message = edit_batch.rewrite_of(
+                item, {'id': found.where.id}, is_spoken(found), found.where.topic)
+            if message:
+                problems.append(message)
+            elif rewrite is not None:
+                rewrites.append(rewrite)
         if problems:
             failed += 1
             for problem in problems:
@@ -371,14 +443,25 @@ def apply(args: argparse.Namespace) -> int:
                                              lineterm='', n=1):
                 if not line.startswith(('---', '+++')):
                     print(line)
+    links = links_of(layer, made.placed, rewrites, maps) if rewrites else None
+    for line, message in links.failures if links else ():
+        failed += 1
+        print(f'batch: FAIL DialogueInfo:{line} links: {message}', file=sys.stderr)
     if failed and not args.force:
         print(f'batch apply: {failed} items fail; nothing written', file=sys.stderr)
         return 1
+    added, dropped = (links.added, links.dropped) if links else ([], [])
+    for sign, rows in zip('-+', (dropped, added)):
+        for row in rows:
+            print(f'links.tsv: {sign} {row.shown()}' + (f' -- {row.note}' if row.note else ''))
+    counts = f'links.tsv -{len(dropped)} +{len(added)} rows'
     if args.dry_run:
         print(f'batch apply: {len(plan)} items would change, {noops} no-ops, {failed} '
-              'warnings, links.tsv -0 +0 rows (dry run)')
+              f'warnings, {counts} (dry run)')
         return 0
     changed = write(layout, layer, store, plan)
+    if links and (added or dropped):
+        linkmap.write_map(links.path, links.rows)
     print(f'batch apply: {changed} records in the store of {layer}, {noops} no-ops, '
-          f'{failed} warnings, links.tsv -0 +0 rows')
+          f'{failed} warnings, {counts}')
     return 0

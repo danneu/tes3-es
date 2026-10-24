@@ -504,6 +504,8 @@ def owner(layer: Layer, ref: Record) -> str:
 
 
 REF_SKIP = frozenset({".mast_index", ".refr_index", ".destination.cell", ".id"})
+# The top-level fields REF_SKIP names, as keys.
+REF_TOP_SKIP = frozenset(p[1:] for p in REF_SKIP if p.count(".") == 1)
 CELL_DATA_SKIP = frozenset({".references", ".type", ".name", ".flags"})
 
 
@@ -512,6 +514,11 @@ def ref_diff(ours: Record, van: Record) -> list[tuple[str, Any, Any]]:
     for d in (a, b):   # explicit tes3conv defaults equal absence
         if d.get("object_count") == 1:
             d.pop("object_count")
+    # Most references are untouched copies: when every field `walk` would
+    # visit is skipped or equal, it would find no leaf.
+    if all(k in REF_TOP_SKIP or a.get(k, "<missing>") == b.get(k, "<missing>")
+           for keys in ((k for k in a if not k.startswith("_")), b) for k in keys):
+        return []
     leaves: list[tuple[str, Any, Any]] = []
     walk("", a, b, REF_SKIP, leaves)
     return leaves
@@ -612,10 +619,13 @@ def clone_refs(vanilla: dict[RefNum, Record],
 
 
 def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str],
-                tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+                tally: "collections.Counter[str] | None" = None,
+                world: tuple[dict[str, dict[RefNum, Record]], dict[str, Record],
+                             dict[str, Record]] | None = None) -> list[Finding]:
     """The findings of every cell and path grid; `tally` counts each
-    DELETED cell, which only a rename makes (DEV-CORE-4)."""
-    van_refs, van_cell, van_grid = vanilla_world(masters)
+    DELETED cell, which only a rename makes (DEV-CORE-4). `world` is
+    vanilla_world's, when the caller has it."""
+    van_refs, van_cell, van_grid = world if world is not None else vanilla_world(masters)
     out: list[Finding] = []
     live: dict[str, list[tuple[Layer, Record]]] = collections.defaultdict(list)
     grids: dict[str, list[Record]] = collections.defaultdict(list)
@@ -964,7 +974,9 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 cands = [(t, i) for t, i in by_info_id.get(en_id, []) if t == en_topic] or \
                         [(en_topic, i) for i in [x for _t, x in by_info_id.get(en_id, [])]]
                 count(tally, "topic-rename", 1 if cands else 0)
-            if cands:
+            if len(cands) == 1:
+                partner[id(rec)] = cands[0]
+            elif cands:
                 partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True, split, renames)))
     # field comparison, with Female copies and their originals; every key is
     # (topic, id), since an INFO id is unique only inside its topic
@@ -1118,9 +1130,10 @@ def refit_pairs(masters: list[Layer], plugins: list[Layer], roots: list[str],
         for path, rec in zip(layer.paths, layer.records):
             by_path[path].append(rec)
         # refit_keys keys on id(record), so it must see these very objects
+        master = tree().plugin_master(root) if by_path else ""
         for path, recs in by_path.items():
             corpus[path] = recs
-            file_master[path] = tree().plugin_master(root)
+            file_master[path] = master
     return cell_parity.refit_keys(dumps, corpus, topics.read_registry(registry), file_master)
 
 
@@ -1160,11 +1173,12 @@ def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str
           tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """Every finding of the plugins against the masters; `tally` counts the
     excuses made, each plugin's Header among them (DEVS)."""
-    clone = clone_map(masters, plugins)
+    world = vanilla_world(masters)
+    clone = clone_map(masters, plugins, world[0])
     cells = cell_pairs(masters, plugins, clone)
     count(tally, "header", len(plugins))
     return (check_records(masters, plugins, clone, Renames(es_to_en, cells), tally)
-            + check_cells(masters, plugins, clone, tally)
+            + check_cells(masters, plugins, clone, tally, world)
             + check_dialogue(masters, plugins, refit, es_to_en, cells, tally))
 
 

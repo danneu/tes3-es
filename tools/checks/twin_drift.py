@@ -146,7 +146,7 @@ from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
-from tools.tree.aligned import read_aligned  # noqa: E402
+from tools.tree.aligned import AlignedRow, read_aligned  # noqa: E402
 from tools.tree.english import load as load_english  # noqa: E402
 from tools.tree.literals import script_literals  # noqa: E402
 
@@ -406,7 +406,7 @@ Group = tuple[str, str, dict[str, list[str]]]
 Table = dict[tuple[str, str], dict[str, list[str]]]
 
 
-def collect(aligned: str, who: dict[str, str], voices: set[str],
+def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
             speakerless: bool) -> tuple[Table, set[tuple[str, str]], set[str]]:
     """The Spanish variants of each group, the groups with a line outside a
     Voice topic, and the lower ids aligned as sex copies. A speaker group
@@ -422,7 +422,8 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
     spoken: set[tuple[str, str]] = set()
     copies: set[str] = set()
     twins: set[str] = set()
-    for row in read_aligned(aligned, core_only=True):
+    rows = read_aligned(aligned, core_only=True) if isinstance(aligned, str) else aligned
+    for row in rows:
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
         en, es = row["en"].strip(), row["es"].strip()
@@ -470,7 +471,7 @@ def drifting(table: Table, spoken: set[tuple[str, str]], copies: set[str],
     return said, voiced
 
 
-def groups(aligned: str, who: dict[str, str],
+def groups(aligned: str | list[AlignedRow], who: dict[str, str],
            voices: set[str] | None = None,
            faction: dict[str, str] | None = None,
            sex: dict[str, str] | None = None,
@@ -488,7 +489,7 @@ def groups(aligned: str, who: dict[str, str],
     return sorted(said + voiced, key=lambda g: (g[0], g[1]))
 
 
-def speakerless_groups(aligned: str, who: dict[str, str],
+def speakerless_groups(aligned: str | list[AlignedRow], who: dict[str, str],
                        voices: set[str] | None = None,
                        faction: dict[str, str] | None = None,
                        sex: dict[str, str] | None = None,
@@ -772,6 +773,148 @@ def records(found: list[Group]) -> int:
     return sum(len(ids) for _w, _e, v in found for ids in v.values())
 
 
+def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[str, str, str]]]:
+    """A mod layer's game as the twins check reads it (plan I5 of
+    docs/plans/20261023-pfp-replacement-layer.md): the parent's aligned
+    DialogueInfo text rows with each line the plugin writes put in its
+    place (the mod's English, the line's Spanish as the engine holds it,
+    tools/checks/load_order.py#live_dialogue) and each line of a topic it
+    writes that is no longer live left out; the files the speakers, factions
+    and sexes come from (the parent's, then the plugin's lines); the lower
+    ids of the plugin's lines; and the visible script literals of the
+    parent and the plugin (tools/mods/generate.py#strings_report), the
+    plugin's replacing the parent's of a record it writes. Literals that
+    records quote (`record_pairs`) are left to the parent's own check."""
+    from tools.checks import load_order  # noqa: E402
+    from tools.mods import generate, merge, source as mod_source  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = tree()
+    name = layout.layer(layer).id
+    parent = layout.layer(name).parent
+    assert parent is not None
+    maps = Maps(layout, name)
+    live = load_order.live_dialogue(layout, name, maps)
+    source = mod_source.load(layout, name)
+    english = merge.load(maps.english_files + [merge.File(
+        str(layout.layer(name).mod), [], [r for r in source.records
+                                          if r.get("type") not in ("Header", "TES3")])])
+    # By English topic and id, and by id alone for a line the mod adds,
+    # which has no English topic of the parent's to look it up by.
+    english_text: dict[tuple[str, str], str] = {}
+    for found in english.topics.values():
+        for line in found.order.final():
+            text = str(line.record.get("text") or "")
+            rid = str(line.record.get("id") or "").lower()
+            english_text[(str(found.record.get("id") or "").lower(), rid)] = text
+            english_text.setdefault(("", rid), text)
+    aligned = str(layout.aligned(parent))
+    rows = {(row["topic"].lower(), row["id"].lower()): row
+            for row in read_aligned(aligned, core_only=True)
+            if row["type"] == "DialogueInfo" and row["field"] == "text"}
+    ours: set[str] = set()
+    written: set[str] = set()
+    alive: set[tuple[str, str]] = set()
+    topic = ""
+    prev: dict[str, Any] | None = None
+    for rec in live.records:
+        if rec.get("type") == "Dialogue":
+            topic, prev = str(rec.get("id") or ""), None
+            written.add(topic.lower())
+            continue
+        iid = str(rec.get("id") or "")
+        key = (topic.lower(), iid.lower())
+        alive.add(key)
+        before, prev = prev, rec
+        if id(rec) not in live.ours:
+            continue
+        ours.add(iid.lower())
+        twin = before is not None and align.player_sex_copy_of(rec, before) is not None
+        back = maps.english_of(topic, str(before.get("id")) if twin and before else iid)
+        if back is None and before is not None and (twin or align.sex_copy_of(rec, before)):
+            back = maps.english_of(topic, str(before.get("id")))
+        en = (english_text.get((back[0].lower(), back[1].lower()), "") if back else
+              english_text.get(("", iid.lower()), ""))
+        old = rows.get(key)
+        match = (align.MATCH_PLAYER_SEX_COPY if twin else
+                 old["match"] if old is not None else "")
+        row: AlignedRow = dict(old) if old is not None else {  # type: ignore[assignment]
+            "type": "DialogueInfo", "id": iid, "field": "text", "layer": "core",
+            "scope": "core", "en_sources": [], "es_sources": []}
+        row.update(en=en, es=str(rec.get("text") or ""), match=match, topic=topic)
+        rows[key] = row
+    table = [row for key, row in rows.items() if key[0] not in written or key in alive]
+    files: Files = [item.records for item in maps.parent_files] + [live.records]
+    built = generate.read_built(layout, name)
+    emitted = {f"{rec.get('type')}:{rec.get('id')}".lower() for rec in built
+               if rec.get("type") in ("Script", "DialogueInfo")}
+    english_by_line, _twins, _texts = aligned_lines(aligned)
+    pairs = [pair for pair in literal_pairs([layout.english(m) for m in layout.masters(parent)],
+                                            layout.place(parent, "topics"),
+                                            [item.records for item in maps.parent_files],
+                                            english_by_line)
+             if pair[2].lower() not in emitted]
+    for item in generate.read_strings(layout, name):
+        if str(item["field"]).endswith(":literal") and item["spanish"] \
+                and f"{item['type']}:{item['id']}".lower() in emitted:
+            pairs.append((str(item["english"]).strip(), str(item["spanish"]).strip(),
+                          f"{item['type']}:{item['id']}"))
+            ours.add(f"{item['type']}:{item['id']}".lower())
+    return table, files, ours, pairs
+
+
+def mine(found: list[Group], ours: set[str]) -> list[Group]:
+    """The groups that hold a line or record the mod layer's plugin writes."""
+    return [g for g in found if any(i.lower() in ours for ids in g[2].values() for i in ids)]
+
+
+def mod_main(layer: str, args: argparse.Namespace) -> int:
+    """`main` for a mod layer: the groups of `mod_rows` that hold one of its
+    lines or literals. The parent's keep rows and sex words excuse them too;
+    only the layer's own rows can be stale."""
+    layout = tree()
+    parent = layout.layer(layer).parent
+    assert parent is not None
+    table, files, ours, pairs = mod_rows(layer)
+    parent_keep = read_keep(str(layout.place(parent, "twins-keep")))
+    keep = read_keep(args.keep or str(layout.place(layer, "twins-keep")))
+    words = read_sex_words(args.sex_words or str(layout.place(parent, "twins-sex-words")))
+    who, voices, faction, sex = speakers(files), voice_topics(files), factions(files), sexes(files)
+    unused: set[keeps.Key] = set()
+    used: set[keeps.Key] = set()
+
+    def left(found: list[Group], kind: str) -> tuple[list[Group], int]:
+        rest, kept = excuse(mine(found, ours), kind, parent_keep, unused)
+        rest, more = excuse(rest, kind, keep, used)
+        return rest, kept + more
+    found, kept = left(groups(table, who, voices, faction, sex, words), "speaker")
+    said, voiced = speakerless_groups(table, who, voices, faction, sex, words)
+    said, kept_said = left(said, "topic")
+    voiced, kept_voiced = left(voiced, "topic")
+    twins = {f"dialogueinfo:{row['id'].lower()}" for row in table
+             if row["match"] == align.MATCH_PLAYER_SEX_COPY}
+    literals, kept_literals = left(literal_groups(pairs, twins), "literal")
+    out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")
+    write(out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
+    write(args.out_speakerless or str(layout.tmp(layer) / "twin-drift-speakerless.tsv"),
+          "kind\ttopic\ten\tvariants\tids",
+          [["spoken"] + shown(g) for g in said] + [["voice"] + shown(g) for g in voiced])
+    out_literals = args.out_literals or str(layout.tmp(layer) / "twin-drift-literals.tsv")
+    write(out_literals, "who\ten\tvariants\tids", [shown(g) for g in literals])
+    stale = keep.stale(used)
+    for row in stale:
+        print(row.stale_line("twin-drift"), file=sys.stderr)
+    print(f"twin-drift: {len(found)} groups, {records(found)} records, "
+          f"{keeps.summary(len(stale), kept + kept_said + kept_voiced + kept_literals)} "
+          f"-> {out}", file=sys.stderr)
+    print(f"twin-drift literals: {len(literals)} groups, {records(literals)} records "
+          f"-> {out_literals}", file=sys.stderr)
+    print(f"twin-drift speakerless: {len(said)} spoken groups, {records(said)} records; "
+          f"{len(voiced)} Voice groups, {records(voiced)} records "
+          f"-> {args.out_speakerless or layout.tmp(layer) / 'twin-drift-speakerless.tsv'}",
+          file=sys.stderr)
+    return 1 if stale else 0
+
+
 def main(argv: list[str]) -> int:
     # No abbreviations: `--out` is a prefix of the other outputs (RUN-A389).
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
@@ -790,6 +933,8 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
+    if layout.layer(layer).mod is not None:
+        return mod_main(layer, args)
     args.aligned = args.aligned or str(layout.aligned(layer))
     args.src = args.src or [str(d) for d in layout.plugin_dirs(layer)]
     args.out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")

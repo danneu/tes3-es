@@ -1,0 +1,18 @@
+# The hyperlink manifest (docs/links.md). One row per declared link of a
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+#   link         the Spanish links `topic` on purpose; any wording that links
+#                it will do, so `word` is empty
+#   accident     the Spanish links `topic` by accident through `word` (the
+#                lowercased word the engine's match sits in)
+#   en-accident  the English links `topic` (an English id) by accident; the
+#                Spanish need not carry it. Note required
+#   en-drop      the English links `topic` on purpose and the Spanish cannot
+#                carry it (gender, number...). Note required
+# `dialogue` names the line's own topic only for an INFO id Bethesda reused in
+# two topics; it is empty otherwise. `*` as the id of an en-* row covers every
+# line. `#` starts a comment line only; the note is free prose.
+# kind	id	dialogue	topic	word	note
+link	30258310671584713696		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
+link	3093529840607520818		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
+link	669713939781825880		Bal Ur		core's line names Bal Ur, which PfP's English topic Bal Ur makes a link
+link	17339189141133213639		Pueblo Maldito		core's Dunmer line "el Pueblo Oscuro, o el Pueblo Maldito" teaches PfP's topic Cursed People, as the English does

@@ -74,7 +74,13 @@ def commands_for(layer: str) -> dict[str, list[str]]:
     if item.mod is not None:
         assert item.parent is not None
         base = layer_commands(item.parent)
-        return {'align': base['align'], 'build': base['build'], **mod_commands(item.id)}
+        # The layers it loads after are built too: its combined replay and
+        # its clash check read their plugins (`after_of`).
+        earlier = {name: command for other in layout.loads_after(item.id)
+                   for name, command in mod_commands(other.id).items()
+                   if base_name(name) in ('mod-source', 'build')}
+        return {'align': base['align'], 'build': base['build'], **earlier,
+                **mod_commands(item.id)}
     out = layer_commands(item.id)
     for child in layout.descendants(item.id):
         if child.mod is not None:
@@ -114,6 +120,14 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         'speaker-sex': ['python3', '-m', 'tools.checks.speaker_sex', '--layer', layer],
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
+        # Every spoken line the plugin writes has a current player-sex
+        # verdict: the layer's own, or the parent's while the line keeps its
+        # text (tools/checks/player_sex_scan.py#mod_scan); and identical
+        # English said by one speaker reads the same once the plugin loads
+        # (tools/checks/twin_drift.py#mod_main). A mod layer has no ratchet,
+        # so both gate at 0 (`metrics`).
+        'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
+        'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
         # The layer's own Spanish (tools/mods/store.py), as core's text is
         # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -148,8 +162,10 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     `align` unless it is in BESIDE_ALIGN. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
-    other check of it for `align` and its build. Only the jobs of this run
-    count."""
+    other check of it for `align` and its build, and its `load-order` and
+    `layer-clash` also for the builds of the mod layers before it in tree
+    order (tools/layout.py#Tree.mods), whose plugins they read. Only the
+    jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
     if not sep:
         wanted: tuple[str, ...] = () if name in BESIDE_ALIGN else ('align',)
@@ -159,6 +175,10 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = ('align', 'build', f'{layer}{SEP}mod-source')
     else:
         wanted = ('align', f'{layer}{SEP}build')
+        if base in ('load-order', 'layer-clash'):
+            mods = [item.id for item in tree().mods()]
+            earlier = mods[:mods.index(layer)] if layer in mods else []
+            wanted += tuple(f'{other}{SEP}build' for other in earlier)
     return tuple(job for job in wanted if job in active and job != name)
 
 
@@ -737,10 +757,11 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                             stdout + '\n' + stderr, re.MULTILINE)
         if literal is None:
             raise ValueError('twin-drift literals summary line not found')
-        return ({'groups': int(found.group(1)), 'stale': stale,
-                 'speakerless': int(loose.group(1)), 'voice': int(loose.group(2)),
-                 'literals': int(literal.group(1))},
-                stale == 0)
+        counts = {'groups': int(found.group(1)), 'stale': stale,
+                  'speakerless': int(loose.group(1)), 'voice': int(loose.group(2)),
+                  'literals': int(literal.group(1))}
+        # A mod layer has no ratchet of its own: every count gates at 0.
+        return counts, stale == 0 and (not layered or not any(counts.values()))
     if name == 'esm-reverts':
         report = json.loads(stdout)
         counts = {key: report[key] for key in ('reverts', 'drift', 'stale', 'undeclared')}

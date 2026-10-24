@@ -126,6 +126,26 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertEqual(self.report([self.row("Outlander", "Forasteros")]).count("divergence", "forward"), 1)
         self.assertEqual(self.report([self.row("stranger", "Forasteros")]).count("divergence", "reverse"), 1)
 
+    def test_a_reservation_s_phrases_are_found_by_their_first_word(self) -> None:
+        # The reservation loop skips a row whose words hold no form's first
+        # word; a phrase, accents, case and edge marks must still reach it.
+        lord = term("lord", "Lord", "Señor")
+        lord["reservations"] = [{"spanish_forms": ["señor feudal", "-alto señor"],
+                                 "required_english_forms": ["liege lord", "high-lord"],
+                                 "reason": "Reserved."}]
+        self.collection("core", [lord])
+        for english, spanish, misuses in (
+                ("a knight", "¡SEÑOR FEUDAL!", 1), ("a knight", "el -Alto señor", 1),
+                ("my liege lord", "el señor feudal", 0), ("the High-Lord", "el -alto señor", 0),
+                ("a knight", "señores feudales", 0), ("a knight", "elseñor feudal", 0)):
+            with self.subTest(english=english, spanish=spanish):
+                self.assertEqual(self.report([self.row(english, spanish)])
+                                 .count("divergence", "reverse"), misuses)
+        self.assertEqual(self.absent([self.row("my liege lord", "x"),
+                                      self.row("the high-lord", "x")]), [])
+        self.assertEqual(self.absent([self.row("my liege lord", "x")]),
+                         [("required", "high-lord")])
+
     def test_construct_is_a_whole_word_not_a_stem(self) -> None:
         self.collection("core", [term("construct", "Construct", "Autómata")])
         self.assertEqual(self.report([self.row("A Construct", "incorrecto")]).count("divergence"), 1)

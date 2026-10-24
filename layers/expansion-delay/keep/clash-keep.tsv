@@ -1,0 +1,11 @@
+# Records Expansion Delay emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). Expansion Delay loads after Patch for
+# Purists (`after` in layer.toml, plan D7 and E7 of
+# docs/plans/20261023-pfp-replacement-layer.md), so its record is the live
+# one; each row says why that loses none of the earlier layer's change.
+# layer	record	note
+pfp	DialogueInfo:solstheim:1169922125955110917	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	DialogueInfo:solstheim:2278720479126556737	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	DialogueInfo:solstheim:2798917491184915920	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	DialogueInfo:solstheim:3095424884419930413	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	Npc:louis beauchamp	PfP gives him the script nolore; Expansion Delay's h11_Beauchamp declares NoLore too

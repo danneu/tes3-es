@@ -25,6 +25,7 @@ class Declared:
     mod: str | None = None
     draft: bool = False
     deviations: str | None = None
+    after: list[str] = field(default_factory=list)
 
 
 def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout.Tree:
@@ -33,7 +34,8 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
     for layer in layers:
         layout.write_layer(root, layer.id, layer.parent, layer.masters, layer.plugins,
                            version=layer.version, mod=layer.mod,
-                           draft=layer.draft, deviations=layer.deviations)
+                           draft=layer.draft, deviations=layer.deviations,
+                           after=layer.after)
     tree = layout.Tree(root)
     if decisions is not None:
         path = tree.doc('decisions')

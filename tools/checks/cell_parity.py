@@ -144,16 +144,15 @@ def label(value: Value) -> str:
     return f"ShowMap {value[1]}" if value[0] else value[1]
 
 
+ORIGIN = (0.0, 0.0, 0.0)
+
+
 def ref_keys(rec: Record) -> Counter[RefKey]:
     """The references of a cell as (object id, rounded position)."""
-    out: Counter[RefKey] = Counter()
-    for ref in rec.get("references") or []:
-        if ref.get("deleted"):
-            continue
-        pos = ref.get("translation") or [0.0, 0.0, 0.0]
-        out[(str(ref.get("id", "")).lower(),
-             round(float(pos[0])), round(float(pos[1])), round(float(pos[2])))] += 1
-    return out
+    return Counter((str(ref.get("id", "")).lower(),
+                    round(float(pos[0])), round(float(pos[1])), round(float(pos[2])))
+                   for ref in rec.get("references") or [] if not ref.get("deleted")
+                   for pos in (ref.get("translation") or ORIGIN,))
 
 
 @dataclass

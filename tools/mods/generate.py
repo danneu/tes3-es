@@ -81,7 +81,8 @@ from tools.checks.check_esm_reverts import ADDTOPIC, header_masters, line_ids
 from tools.layout import Tree, tree
 from tools.mods import (cells, merge, overrides, source as mod_source, store as mod_store,
                         topic_order)
-from tools.mods.renames import LITERALS, NEW_TOPIC, MapError, Maps, fold, parent_size
+from tools.mods.renames import (LITERALS, NEW_TOPIC, MapError, Maps, clip_key as renames_clip_key,
+                                fold, parent_size)
 from tools.tree import align, keeps
 from tools.tree.literals import script_literals, sub_script_literals
 
@@ -109,11 +110,14 @@ FORMAT_ONLY = 'format-only, unreviewed'
 STALE_OWN = 'stale own string'
 HALF_OWNED = 'own Spanish needed: another half of the split is ours'
 UNSPLIT_STRING = 'own Spanish needed: the layer keeps the split line whole'
+# A line that plays a Spanish clip of the parent's keeps the clip's text
+# (plan D4), and refuses when the parent's lines on that clip disagree.
+VOICE_OWNERS = "the parent's lines on its Spanish clip say different things"
 UNSUPPORTED = 'kind not supported'
 # The refusals of one string: the record's other strings still resolve, so
 # every string that needs our Spanish is listed (`Texts.strings`).
 STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN,
-                                            HALF_OWNED, UNSPLIT_STRING})
+                                            HALF_OWNED, UNSPLIT_STRING, VOICE_OWNERS})
 # The refusals of a line the parent splits by sex (`Generator.split`).
 SPLIT_FULL = 'no filter slot for the sex split'
 SPLIT_CLASH = 'the mod sets the sex the parent splits the line by'
@@ -123,6 +127,10 @@ SPLIT_UNPAIRED = "the parent's split line has no English partner"
 OWN = 'own'
 CORE = 'core'
 REVIEWED = 'core, format reviewed'
+# A line on a Spanish clip whose English the mod changes or adds: the text
+# of the parent's line that owns the clip (plan D4), not the mod's words.
+VOICED = 'core, voiced'
+RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED})
 
 
 @dataclass(frozen=True)
@@ -265,7 +273,7 @@ class Resolved:
 
     @property
     def refused(self) -> bool:
-        return self.status not in (OWN, CORE, REVIEWED)
+        return self.status not in RESOLVED
 
     def row(self) -> dict[str, Any]:
         return {'record': self.where.record, 'key': mod_store.show_key(self.where.key),
@@ -281,9 +289,12 @@ class Texts:
     (tools/mods/store.py) whose English is the mod's, a stale one refused;
     the parent partner's while its English equals the mod's; the partner's
     when the two differ only in format (`store.format_only`) and the
-    format-reviewed file lists the string; else a refusal. A `partner`
-    raises a MapError with the reason NEW_STRING when the parent has no
-    text for the string. Every string is recorded in `strings`."""
+    format-reviewed file lists the string, or lists the male line a female
+    twin copies; else a refusal. A `partner` raises a MapError with the
+    reason NEW_STRING when the parent has no text for the string. A line on
+    a Spanish clip (`voice`) never takes our own entry, which stays unused,
+    and takes the clip's text (VOICED) where it would need ours (plan D4).
+    Every string is recorded in `strings`."""
 
     def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps) -> None:
         self.store = store
@@ -291,8 +302,11 @@ class Texts:
         self.used: set[tuple[Key, str, str]] = set()
         self.used_reviews: set[keeps.Key] = set()
         self.strings: list[Resolved] = []
+        # (key, field) of each voiced string, whose own entry is unused.
+        self.voiced: set[tuple[Key, str]] = set()
 
-    def spanish(self, at: Where, name: str, english: str, partner: Partner | None) -> str:
+    def spanish(self, at: Where, name: str, english: str, partner: Partner | None,
+                voice: Callable[[], str] | None = None) -> str:
         literal = name.endswith(mod_store.LITERAL)
         own = (self.store.literal(at.key, name.removesuffix(mod_store.LITERAL), english)
                if literal else self.store.field(at.key, name))
@@ -314,6 +328,16 @@ class Texts:
             except MapError as error:
                 failed = error
         digest = mod_store.fingerprint(english)
+        if voice is not None:
+            self.voiced.add((at.key, name))
+            own = None
+
+        def voiced() -> str:
+            assert voice is not None
+            try:
+                return done(VOICED, voice())
+            except MapError as error:
+                raise refuse(str(error), error.reason or VOICE_OWNERS) from error
         if own is not None:
             self.used.add((at.key, name, own.english))
             if literal or own.english == digest:
@@ -327,17 +351,26 @@ class Texts:
             raise refuse(f'{missing}; the layer keeps the split line whole ({at.unsplit}), so '
                          "neither half's Spanish fits", UNSPLIT_STRING)
         if core_en is None or core_es is None:
+            if voice is not None:
+                return voiced()
             raise refuse(f'{missing} and the parent has no partner', NEW_STRING)
         if core_en == english:
             return done(CORE, core_es)
         if mod_store.format_only(core_en, english):
             found = self.reviewed.match(mod_store.review_key(at.key, name, english))
+            if found is None and at.twin_of:
+                # A twin's Spanish is its male line's in the other form, so
+                # the male line's review clears it too.
+                found = self.reviewed.match(mod_store.review_key(
+                    (at.key[0], at.key[1], fold(at.twin_of)), name, english))
             if found is not None:
                 self.used_reviews.add(found)
                 return done(REVIEWED, core_es)
             raise refuse(f"{missing}; it differs from the parent partner's {core_en!r} only "
                          'in format, and the format-reviewed file does not list it',
                          FORMAT_ONLY)
+        if voice is not None:
+            return voiced()
         raise refuse(f"{missing}, and the parent partner's English is {core_en!r}",
                      CHANGED_STRING)
 
@@ -347,6 +380,10 @@ class Texts:
         out: list[str] = []
         for own in self.store.owned():
             if own.key in excused or (own.key, own.field, own.english) in self.used:
+                continue
+            if (own.key, own.field) in self.voiced:
+                out.append(f'{own.where}: {own.field} is a line on a Spanish clip, which keeps '
+                           "the clip's text (plan D4); delete the entry")
                 continue
             out.append(f'{own.where}: {own.field} names no string of the source'
                        + (f' (English literal {own.english!r})'
@@ -565,6 +602,20 @@ def unique(strings: list[Resolved]) -> list[Resolved]:
             seen.add(mark)
             out.append(item)
     return out
+
+
+def carry_quest_state(out: Record, rec: Record, english: Record, parent: Record) -> None:
+    """Give `out` the parent's journal flag (Name, Finished, Restart) where
+    the mod's line `rec` keeps the masters' flag (`english`, the merged
+    English line) and the parent changed it: a fix of the parent's
+    (the parent's DEVIATIONS.md, DEV-CORE-9) that the mod never touched."""
+    mine = rec.get('quest_state')
+    theirs = parent.get('quest_state')
+    if mine == english.get('quest_state') and theirs != mine:
+        if theirs is None:
+            out.pop('quest_state', None)
+        else:
+            out['quest_state'] = theirs
 
 
 class Generator:
@@ -855,7 +906,11 @@ class Generator:
         if out.get('speaker_cell'):
             out['speaker_cell'] = self.maps.cell(str(out['speaker_cell']))
         for item in out.get('filters') or []:
-            if item.get('filter_type') in ('Cell', 'NotCell') and item.get('id'):
+            english = item.pop(overrides.CELL_ENGLISH, None)
+            if english is not None:
+                # A `cell` override row's Spanish value (tools/mods/overrides.py).
+                self.maps.cell_within(english, str(item['id']))
+            elif item.get('filter_type') in ('Cell', 'NotCell') and item.get('id'):
                 item['id'] = self.maps.cell(str(item['id']))
         return out
 
@@ -946,7 +1001,11 @@ class Generator:
         is its split line's (align.copy_source)."""
         out = copy.deepcopy(rec)
         out['id'] = at.id
+        if parent is not None and en_line is not None:
+            carry_quest_state(out, rec, en_line.record, parent)
         if rec.get('text'):
+            voice = self.voice(rec, at, parent)
+
             def partner() -> tuple[str, str]:
                 if parent is None:
                     raise MapError('a new line: the parent has no partner', NEW_STRING)
@@ -958,7 +1017,7 @@ class Generator:
                 # and `<layer>:phrase-forms` checks the plugin's markers.
                 return str(en_line.record.get('text') or ''), str(parent.get('text') or '')
             out['text'] = pending.take(
-                lambda: self.texts.spanish(at, 'text', str(rec['text']), partner), '')
+                lambda: self.texts.spanish(at, 'text', str(rec['text']), partner, voice), '')
         self.mapped_fields(out)
         if rec.get('script_text'):
             def literals() -> dict[str, str]:
@@ -969,6 +1028,34 @@ class Generator:
             out['script_text'] = script_text(self.texts, self.maps, at, 'script_text',
                                              str(rec['script_text']), literals, pending)
         return out
+
+    def voice(self, rec: Record, at: Where, parent: Record | None) -> Callable[[], str] | None:
+        """How a line on a Spanish clip of the parent's finds its text
+        (plan D4), or None for a line on no such clip: the text of `parent`,
+        the parent's record of the half, while the parent's line plays that
+        clip; else that of the parent's lines that own the clip
+        (renames.py#Maps.clip_owners), which must agree. A twin of a line
+        that moved onto another line's clip has no such text."""
+        clip = self.maps.spanish_clip(str(rec.get('sound_path') or ''))
+        if clip is None:
+            return None
+        line = self.parent_line(at.topic, at.twin_of or at.id) if at.topic else None
+        here = line.record if line is not None else None
+
+        def text() -> str:
+            if parent is not None and here is not None and renames_clip_key(
+                    str(here.get('sound_path') or '')) == clip:
+                return str(parent.get('text') or '')
+            if at.twin_of:
+                raise MapError(f'its male line plays the clip {clip}, which the parent\'s line '
+                               'does not, so no twin text says it', VOICE_OWNERS)
+            texts = list(dict.fromkeys(str(owner.get('text') or '')
+                                       for owner in self.maps.clip_owners.get(clip, [])))
+            if len(texts) != 1:
+                raise MapError(f'the parent\'s lines on {clip} say {len(texts)} texts: '
+                               + ' | '.join(texts), VOICE_OWNERS)
+            return texts[0]
+        return text
 
     def halves_agree(self, mark: int, pending: Pending) -> None:
         """The halves of a split take one string from one source: when one

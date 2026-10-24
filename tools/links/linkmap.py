@@ -53,6 +53,7 @@ from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
 
 if TYPE_CHECKING:
+    from tools.mods.renames import Maps
     from tools.links.topics import Registry
     from tools.mods import merge
 
@@ -551,10 +552,19 @@ class Spoken:
     """
 
     def __init__(self, src_dirs: list[str], aligned: str,
-                 pairs: dict[str, set[str]] | None = None) -> None:
-        self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish(
-            src_dirs, structural=False)
-        _by_key, _by_id, copies = topic_graph.read_english_text(aligned)
+                 pairs: dict[str, set[str]] | None = None,
+                 es_files: Iterable[list[Record]] | None = None) -> None:
+        # `es_files` replaces the Dialogue files of `src_dirs` (a mod
+        # layer's game, `mod_spoken`); the phrase forms stay those of the dirs.
+        if es_files is None:
+            self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish(
+                src_dirs, structural=False)
+        else:
+            self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish_files(
+                es_files, phrase_forms.forms_for_dirs(src_dirs), structural=False)
+        # A mod layer's parent may have no aligned table yet: no copies then.
+        copies = (topic_graph.read_english_text(aligned)[2]
+                  if es_files is None or os.path.exists(aligned) else set())
         self.owners: Owners = owners_of(self.lines, copies)
         self.reused = reused_ids(self.lines)
         # Spanish topic (lower) -> the English topics (lower) it translates,
@@ -1122,6 +1132,47 @@ def mod_game(layer: str) -> ModGame:
                    [str(layout.english(m)) for m in maps.masters],
                    Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
                             maps.registry.path), Manifest(links))
+
+
+@dataclass
+class ModSpoken:
+    """A mod layer's spoken lines for a batch (tools/mods/batch.py): `spoken`
+    over the masters, the parent's plugins and the layer's placed plugin
+    (tools/mods/generate.py#Generated.placed: every line it places, one
+    still without Spanish with an empty text), the parent's manifest rows and the
+    layer's own, and where the layer's own manifest lives."""
+    spoken: Spoken
+    parent_rows: list[Row]
+    own_rows: list[Row]
+    own_path: str
+
+    def manifest(self) -> Manifest:
+        return Manifest(self.parent_rows + self.own_rows)
+
+
+def mod_spoken(layer: str, placed: list[Record], maps: "Maps | None" = None) -> ModSpoken:
+    """`ModSpoken` of a mod layer whose placed plugin is `placed`
+    (tools/mods/generate.py#Generated.placed, from a fresh run); `maps` is
+    that run's, shared to skip a second build of them."""
+    from tools.checks.load_order import plugin_file  # noqa: E402
+    from tools.links.topics import Registry  # noqa: E402
+    from tools.mods import merge  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = layout_tree()
+    maps = maps or Maps(layout, layer)
+    parent = maps.parent
+    name = str(layout.layer(layer).mod)
+    spanish = merge.load(maps.english_files + maps.parent_files
+                         + [plugin_file(name, placed)])
+    es = game_records(spanish, [maps.english_state.topics[t].record
+                                for t in sorted(maps.erased_topics)])
+    registry = Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
+                        maps.registry.path)
+    src = [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    own = str(layout.place(layer, "links"))
+    return ModSpoken(Spoken(src, str(layout.aligned(parent)), registry_pairs(registry),
+                            es_files=[es]),
+                     read_map(default_map(parent)), read_map(own), own)
 
 
 def mod_learnable(layer: str) -> list[Learn]:

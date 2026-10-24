@@ -509,7 +509,20 @@ def renamed_topics(registry: str | os.PathLike[str]) -> set[str]:
 
 
 def layer_index(layer: str | None) -> Index:
+    """The lines a layer's verdicts and pairs name: its plugin directories,
+    or for a mod layer the lines its plugin places as the engine holds them
+    (tools/checks/load_order.py#live_dialogue), a draft's lines that wait
+    for their Spanish included, under the plugin's name."""
     layout = tree()
+    item = layout.layer(layer)
+    if item.mod is not None:
+        from tools.checks import load_order  # noqa: E402
+        assert item.parent is not None
+        live = load_order.live_dialogue(layout, item.id)
+        index = Index(plugins=[live.plugin])
+        index_file(index, live.plugin, live.plugin, live.records, live.placed)
+        index.renamed = renamed_topics(layout.place(item.parent, "topics"))
+        return index
     index = index_dirs(layout.plugin_dirs(layer))
     index.renamed = renamed_topics(layout.place(layout.layer(layer).id, "topics"))
     return index

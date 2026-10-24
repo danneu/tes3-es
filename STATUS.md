@@ -109,37 +109,41 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0-P4 done: a draft layer with its own records store, brief
-  `docs/briefs/20261024-pfp-p1-brief.md`, the format review in
-  `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483),
-  core's sex splits (TOOL-0484), and PfP's cells on core's renamed cells
-  (DEV-PFP-7, tools/mods/cells.py); P5 is next). Open for the owner before
-  cells ship: the in-game test of plan AR2 (a PfP fix in a renamed interior
-  shows in the clone, and the English cell stays empty). Each layer lists where its plugin leaves its source in its
-  `DEVIATIONS.md` (`DEV-<TAG>-N`, tools/checks/deviations.py); a change to
-  the mod's logic is a row of the layer's `overrides.tsv` naming its entry
-  (tools/mods/overrides.py): DEV-PFP-1 and DEV-PFP-2 settle the four
-  six-filter split lines; core lists its own in `layers/core/DEVIATIONS.md`. When P5 lands D4's
-  voiced lines, each gets a DEV entry. For P5: `pfp:speaker-sex` finds the Khuul
+  (P0-P4 done; P1 brief `docs/briefs/20261024-pfp-p1-brief.md`). P5 is
+  ready to run: brief
+  `docs/briefs/20261024-pfp-p5-brief.md` (commit it before `just run
+  prepare`), and `python3 -m tools.mods.strings units --layer pfp` cuts
+  the batches by `--kinds`: lines (2575 strings), literal (527),
+  name,description,rank,setting (425), book (311) and `--reasons format`
+  (17, the review's 9 flagged lines and their twins), plus 40 strings
+  of the `pfp:twins` groups, extracted by hand. Done for P5:
+  voiced lines keep the clip (DEV-PFP-8, 18 strings), Expansion Delay
+  loads after PfP (`[mod] after`), the Holamayan cell filter (DEV-PFP-9)
+  and HR_Shurinbaal's flag (DEV-PFP-10), mod modes of `player-sex-scan`
+  and `twins`, `speaker-sex` reading Not- filters as OpenMW, and batches
+  that judge links into `layers/pfp/links.tsv` (which declares the Bal Ur
+  and Pueblo Maldito rows on core's lines). Open for the owner: the Khuul
   shipmaster greetings (`Greeting 9` 301282770163852570,
-  19535169871985317815 and twins), which PfP gives to Talmeni Drethan.
-  Also for P5: `player-sex-scan` and `twins` need a mod mode once the
-  layer has its own spoken Spanish. A core gap: `speaker_sex.py#passes`
-  compares a Not- filter's value, which OpenMW ignores.
-  Open for the layer: `pfp:linkmap-learnable` lists 5 lost
-  topics until P5: `Bal Ur` and `Cursed People` need their lines' Spanish
-  and link rows in a layer `links.tsv`, and `fire petals`, `the Dark Elven Curse`
-  and `Varus Vantinius` are taught only by PfP's changed lines. Core keeps
-  vanilla typos PfP fixes and core spells right elsewhere ("de Rilm", "San
-  Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn", `%PCCLass`), names
-  left in lowercase, settings with no final period, and a singular "el
-  cangrejo de fango" for "mudcrabs": check each in core.
-  `just build pfp` writes the
-  draft plugin and `tmp/pfp/Patch for Purists.refused.tsv`, the refusals by
-  reason; `python3 -m tools.mods.strings list --layer pfp --counts` counts
-  the strings by kind and reason. A fresh clone needs `just mod-fetch pfp <ESM>`. Open
-  for the owner: PfP's author plus " (traducción: danneu)" is 50 bytes, over
-  the header's 32 (refused in the draft). Credit PfP's authors when it ships.
+  19535169871985317815, 2081356453141816051 and twins), which PfP gives to
+  Talmeni Drethan and core's text calls "el capitán"; the header author,
+  PfP's plus " (traducción: danneu)", 50 bytes over the header's 32; the
+  in-game test of plan AR2 before cells ship. To voice again once the
+  layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's 3023545325833791
+  plays as "Hold still, coward!". Open for the layer: PfP's new
+  645617832834929435 "Master?" (Argonian Slave) repeats core's split
+  "¿Amo?"/"¿Ama?", and no tool splits a new mod line yet; the release's
+  LEEME must load PfP's English data folder before tes3-es's, so core's
+  Spanish `tx_menubook_next_over.dds` and `MagicStoneMap4.dds` win. Core
+  keeps vanilla typos PfP fixes and core spells right elsewhere ("de
+  Rilm", "San Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn",
+  `%PCCLass`, "Varus Vatinius"), names left in lowercase, settings with no
+  final period, and a singular "el cangrejo de fango" for "mudcrabs":
+  check each in core. Each layer lists where its plugin leaves its source
+  in its `DEVIATIONS.md`, and a change to the mod's logic is a row of its
+  `overrides.tsv` (tools/mods/overrides.py). `just build pfp` writes
+  `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
+  list --layer pfp --counts` counts the strings. A fresh clone needs `just
+  mod-fetch pfp <ESM>`. Credit PfP's authors when it ships.
 - **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
   not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
   leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell

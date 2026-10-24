@@ -66,6 +66,8 @@ CELL_VALUE = 'cell value with no Spanish value'
 PER_MASTER = 'topic core renames per master'
 NEW_TOPIC = 'new topic'
 LITERALS = "literals core's script pairs by position do not match"
+# The audio files a Spanish clip is (tools/voice/voice_progress.py#AUDIO_SUFFIXES).
+AUDIO_SUFFIXES: frozenset[str] = frozenset({'.mp3', '.wav'})
 
 
 def fold(value: Any) -> str:
@@ -83,6 +85,25 @@ class Maps:
         self.parent = self.layer.parent
         self.masters: list[str] = layout.masters(self.parent)
         self._orders: dict[str, tuple[list[merge.Line], dict[str, int]]] = {}
+
+    # The caches that read only the parent, which `sibling` shares.
+    PARENT_ONLY: tuple[str, ...] = (
+        'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
+        'english_files', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
+        'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners')
+
+    def sibling(self, layer: str) -> Maps:
+        """The maps of another layer of the same parent, sharing every cache
+        of the parent this one has filled, so a check that reads two mod
+        layers loads the parent once."""
+        other = Maps(self.layout, layer)
+        if other.parent != self.parent:
+            raise MapError(f'layer {layer} has another parent than {self.layer.id}')
+        for name in self.PARENT_ONLY:
+            if name in self.__dict__:
+                other.__dict__[name] = self.__dict__[name]
+        other._orders = self._orders
+        return other
 
     # --- light maps ---------------------------------------------------------
 
@@ -433,6 +454,18 @@ class Maps:
         raise MapError(f'cell value {value!r}: no Spanish value covers the same '
                        f'{len(target)} cells', CELL_VALUE)
 
+    def cell_within(self, english: str, spanish: str) -> None:
+        """Refuse a Spanish cell value a `cell` override row writes for the
+        English `english` (tools/mods/overrides.py) unless it covers some
+        of the English value's cells and no other."""
+        target = self.cover.english((False, english))
+        got = self.cover.runtime((False, spanish))
+        if not got or not got <= target:
+            extra = self.cover.shown(got - target)
+            raise MapError(f'cell value {spanish!r} for {english!r} covers '
+                           + (f'cells the English does not: {", ".join(extra)}' if got
+                              else 'no cell'), CELL_VALUE)
+
     def exact_cell(self, value: str) -> str:
         """The Spanish name of the cell an exact cell argument names."""
         found = {p.spanish for p in self.cover.pairs if p.english == fold(value)}
@@ -464,6 +497,60 @@ class Maps:
             if out.setdefault(a, b) != b:
                 raise MapError(f'script {script!r}: {a!r} has two Spanish forms', LITERALS)
         return out
+
+
+    # --- voice ----------------------------------------------------------------
+
+    @cached_property
+    def spanish_clips(self) -> frozenset[str]:
+        """The folded clip keys (`clip_key`) of the Spanish clips the
+        parent's ancestry ships under its `audio` part: a line on one of
+        those paths plays Spanish."""
+        out: set[str] = set()
+        for item in self.layout.ancestry(self.parent):
+            if not self.layout.has(item.id, 'audio'):
+                continue
+            base = self.layout.place(item.id, 'audio')
+            if base.is_dir():
+                out.update(path.relative_to(base).as_posix().lower() for path in base.rglob('*')
+                           if path.is_file() and path.suffix.lower() in AUDIO_SUFFIXES)
+        return frozenset(out)
+
+    def spanish_clip(self, sound_path: str) -> str | None:
+        """The folded clip key a sound path plays when it is a Spanish clip
+        of the parent's, else None."""
+        key = clip_key(sound_path)
+        return key if key and key in self.spanish_clips else None
+
+    @cached_property
+    def clip_owners(self) -> dict[str, list[Record]]:
+        """Folded clip key -> the parent's lines that own that Spanish clip,
+        in load order: each live line on its path, less a female twin that
+        plays its male line's clip, which owns none (DEC-0415)."""
+        out: dict[str, list[Record]] = defaultdict(list)
+        clips = self.spanish_clips
+        for content in self.parent_files:
+            before: Record | None = None
+            for rec in content.records:
+                prev, before = before, (rec if rec.get('type') == 'DialogueInfo' else None)
+                key = clip_key(str(rec.get('sound_path') or '')) \
+                    if rec.get('type') == 'DialogueInfo' else ''
+                if not key or key not in clips or merge.deleted(rec):
+                    continue
+                if prev is not None and align.player_sex_copy_of(rec, prev) is not None \
+                        and align.twin_sound(rec, prev) == 'male':
+                    continue
+                out[key].append(rec)
+        return dict(out)
+
+
+def clip_key(sound_path: str) -> str:
+    """A sound path as the audio tree keys it: forward slashes, no leading
+    `Vo/`, folded (tools/voice/voice_stale.py#clip_key, folded)."""
+    parts = [part for part in sound_path.replace('\\', '/').split('/') if part]
+    if parts and parts[0].lower() == 'vo':
+        parts = parts[1:]
+    return '/'.join(parts).lower()
 
 
 def parent_size(layout: Tree, parent: str, name: str) -> int:

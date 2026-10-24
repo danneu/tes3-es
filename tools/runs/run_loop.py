@@ -37,8 +37,8 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   tmp/runs/<name>.unsplit.txt (the player-sex pass), empty when there are
   none, so a list an earlier finish wrote never outlives its notes
 - the DialogueInfo lines the verified files edit, with each one's
-  player-sex verdict from the verifier (RUN-A390; not for a mod layer,
-  which has no player-sex tables yet), written to
+  player-sex verdict from the verifier (RUN-A390; a mod layer's go to its
+  own table, on the lines its plugin places), written to
   tmp/runs/<name>.player-sex.json; `player_sex_review run --dry-run` then
   says which rows apply would write and which edited lines lack a verdict
 - one summary line: the dry-runs that passed and failed, the unknown
@@ -618,9 +618,10 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
     listed.write_text(''.join(i + '\n' for i in unsplit), encoding='utf-8')
     print(f'unsplit: {len(unsplit)} pairs to undo -> {listed.relative_to(root)}')
-    # A mod layer has no player-sex tables yet (plan P3).
+    # A mod layer's verdicts go to its own table, on the lines its plugin
+    # places (tools/checks/player_sex.py#layer_index); it has no pair table.
     mod = layout.layer(layer).mod is not None
-    verdicts = [] if mod else verdict_lines(root, ready, disputes)
+    verdicts = verdict_lines(root, ready, disputes)
     judged = root / 'tmp/runs' / f'{name}.player-sex.json'
     judged.write_text(json.dumps(verdicts, ensure_ascii=False, indent=1) + '\n',
                       encoding='utf-8')

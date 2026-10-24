@@ -95,6 +95,11 @@ class SpeakerTest(unittest.TestCase):
                 (info("12", "x", filters=[not_filter("NotClass", "Guard", 0)]), True),
                 (info("13", "x", filters=[not_filter("NotId", "Ann", 1),
                                           not_filter("NotId", "Dee", 1)]), False),
+                # OpenMW never compares a Not- function's value: NotId Dee
+                # keeps Dee out whatever the value, so no woman is left.
+                (info("16", "x", speaker_class="Guard",
+                      filters=[not_filter("NotId", "Dee", 0)]), False),
+                (info("17", "x", filters=[not_filter("NotClass", "Miner", 0)]), True),
                 (info("14", "x", filters=[not_filter("Local", "talked", 1)]), True),
                 (info("15", "x", filters=[not_filter("Local", "other", 1)]), False)):
             with self.subTest(id=rec["id"]):

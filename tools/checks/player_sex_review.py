@@ -768,7 +768,10 @@ def main(argv: list[str] | None = None) -> int:
         index = player_sex.layer_index(layer)
         if args.command == 'run':
             reviewed = read(path)
-            plan = run_plan(index, reviewed, read_run(args.file), not args.dry_run)
+            # A mod layer's plugin is rebuilt after the apply, so its lines
+            # still hold the old text: the run's edits are laid over them.
+            mod = layout.layer(layer).mod is not None
+            plan = run_plan(index, reviewed, read_run(args.file), not args.dry_run and not mod)
             rows, counts = merge(reviewed.rows, plan.lines, plan.twins, args.source,
                                  RUN_NOTE, reused_ids(index))
             what = f"{len(plan.lines)} lines of the run ({plan.current} keep a current row)"

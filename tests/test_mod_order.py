@@ -1,0 +1,98 @@
+"""Plan D7, G8 and I6 of docs/plans/20261023-pfp-replacement-layer.md:
+mod layers declare their order, and a layer that loads after another is
+replayed after it."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+import mod_fixture as fx
+from fixture_layers import Declared, write
+from tools import layout
+from tools.checks import load_order, runner
+from tools.mods import generate
+
+Record = dict[str, Any]
+TWO = 'Two.esp'
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def make(self, after: list[str]) -> layout.Tree:
+        """`ed` and `ed2`, which both change the line k2; `ed2` loads after
+        the layers `after` names."""
+        tree = fx.make(self.root, extra=[Declared('ed2', parent='core', mod=TWO, after=after)])
+        override = layout.override(tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        records = [fx.header([[f'{fx.MASTER}.esm', 100]], description=''), fx.topic('kept'),
+                   fx.info('k2', 'k1', 'Kept two.', speaker_class='Smith')]
+        fx.write_source(tree, 'ed2', records)
+        fx.write_store(tree, 'ed2', [])
+        self.tree = tree
+        return tree
+
+    def build(self, layer: str) -> list[Record]:
+        built = generate.Generator(self.tree, layer).run().records
+        write(generate.built_json(self.tree, layer), json.dumps(built, ensure_ascii=False))
+        return built
+
+
+class OrderTests(Fixture):
+    def test_after_puts_a_layer_after_the_ones_it_names(self) -> None:
+        self.make(after=[])
+        self.assertEqual([item.id for item in self.tree.mods()], ['ed', 'ed2'])
+        self.assertEqual(self.tree.loads_after('ed2'), [])
+        tree = fx.make(Path(tempfile.mkdtemp(dir=self.root)),
+                       extra=[Declared('aa', parent='core', mod=TWO)])
+        self.assertEqual([item.id for item in tree.mods()], ['aa', 'ed'])
+        layout.write_layer(tree.root, 'aa', 'core', [], [], mod=TWO, after=['ed'])
+        tree = layout.Tree(tree.root)
+        self.assertEqual([item.id for item in tree.mods()], ['ed', 'aa'])
+        self.assertEqual([item.id for item in tree.loads_after('aa')], ['ed'])
+
+    def test_after_must_name_a_mod_layer_of_the_same_parent(self) -> None:
+        self.make(after=[])
+        layout.write_layer(self.root, 'ed2', 'core', [], [], mod=TWO, after=['core'])
+        with self.assertRaises(layout.LayoutError):
+            layout.Tree(self.root)
+
+    def test_a_later_layer_waits_for_the_earlier_build(self) -> None:
+        self.make(after=['ed'])
+        active = runner.commands_for('core')
+        self.assertIn('ed:build', runner.after_of('ed2:load-order', active))
+        self.assertIn('ed:build', runner.after_of('ed2:layer-clash', active))
+        self.assertNotIn('ed:build', runner.after_of('ed2:spell', active))
+        self.assertEqual([name for name in runner.commands_for('ed2') if name.startswith('ed:')],
+                         ['ed:mod-source', 'ed:build'])
+
+
+class CombinedTests(Fixture):
+    def test_the_later_layer_wins_the_record_both_emit(self) -> None:
+        self.make(after=['ed'])
+        self.build('ed')
+        self.build('ed2')
+        self.assertEqual(load_order.combined(self.tree, 'ed'), [])
+        self.assertEqual(load_order.combined(self.tree, 'ed2'), [])
+        self.assertEqual(load_order.problems(self.tree, 'ed2')[0], [])
+
+    def test_a_record_the_later_plugin_lacks_is_reported(self) -> None:
+        self.make(after=['ed'])
+        self.build('ed')
+        built = self.build('ed2')
+        write(generate.built_json(self.tree, 'ed2'),
+              json.dumps([r for r in built if r.get('id') != 'k2']))
+        found = load_order.combined(self.tree, 'ed2')
+        self.assertEqual(found, ['core + ed + ed2: DialogueInfo:kept:k2 is live from '
+                                 f'{fx.MOD}, not {TWO}'])
+
+
+if __name__ == '__main__':
+    unittest.main()

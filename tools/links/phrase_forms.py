@@ -49,7 +49,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -281,12 +281,29 @@ def plugin_records(layer: str | None) -> Iterator[Record]:
     return align.load_src_dirs(dirs)
 
 
-def live_topics(layer: str | None) -> set[str]:
+def live_topics(layer: str | None,
+                parsed: Mapping[str, list[Record]] | None = None) -> set[str]:
+    """The lowercased live Spanish Topic ids of the layer's ancestry. A
+    dialogue file `parsed` holds (path -> records, `layer_records`) is not
+    read again."""
     from tools.links import topic_graph  # topic_graph reads this module's table
     layout = tree()
     dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
-    side, _lines, _topics, _dead = topic_graph.scan_spanish(dirs, structural=False)
+    held = parsed or {}
+    files = (held[path] if path in held else align.read_json(path)
+             for path in topic_graph.spanish_dialogue_files(dirs))
+    side, _lines, _topics, _dead = topic_graph.scan_spanish_files(
+        files, forms_for_dirs(dirs), structural=False)
     return set(side.names)
+
+
+def layer_records(layer: str | None) -> dict[str, list[Record]]:
+    """path -> records of every file `plugin_records` reads, in its order:
+    read once for both `check` and `live_topics`, since a second read of a
+    file parses it again (tools/tree/shared.py)."""
+    layout = tree()
+    dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
+    return {path: align.read_json(path) for path in align.src_paths(dirs)}
 
 
 def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
@@ -321,7 +338,9 @@ def main(argv: list[str] | None = None) -> int:
     if tree().layer(layer).mod is not None:
         problems, stale = mod_check(layer, rows)
     else:
-        problems, stale = check(rows, plugin_records(layer), live_topics(layer))
+        parsed = layer_records(layer)
+        records = [rec for recs in parsed.values() for rec in recs]
+        problems, stale = check(rows, records, live_topics(layer, parsed))
     for problem in problems:
         print(problem.line())
     for row in stale:

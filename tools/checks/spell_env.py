@@ -11,6 +11,12 @@ files that define the shell (flake.nix, flake.lock, nix/); when the current
 shell resolves both to the same store paths, spell runs directly. Any
 difference, or a cache that does not match the flake files, takes the dev
 shell, as before.
+
+In the current shell, the `just spell` recipe runs in this process, the way
+the check runner's loader runs a plain recipe (tools/checks/zygote.py#plan):
+a forked check then reads the loader's parse of the plugins instead of a new
+interpreter parsing them again. A recipe that is not plain runs through
+`just`, as before.
 """
 import hashlib
 import json
@@ -60,6 +66,19 @@ def pinned(root: Path, cache: Path) -> dict[str, str | None]:
     return shell
 
 
+def in_process(root: Path, layer: str) -> int | None:
+    """`just spell layer` run here, echoing its lines as `just` would; None
+    when the recipe is not one the loader may run itself."""
+    from tools.checks import zygote
+    recipes, exported = zygote.recipes(root)
+    steps = zygote.plan(['just', 'spell', layer], root, recipes)
+    if steps is None:
+        return None
+    os.chdir(root)
+    os.environ.update(exported)
+    return zygote.perform(steps)
+
+
 def main(argv: list[str]) -> int:
     layout = tree()
     layer = layout.layer(argv[1] if len(argv) > 1 and argv[1] else None).id
@@ -69,6 +88,10 @@ def main(argv: list[str]) -> int:
                                                          'spell', layer]
     print(f"spell-env: {'the current shell' if direct else 'nix develop'}", file=sys.stderr,
           flush=True)
+    if direct:
+        code = in_process(layout.root, layer)
+        if code is not None:
+            return code
     return subprocess.run(command, cwd=layout.root).returncode
 
 

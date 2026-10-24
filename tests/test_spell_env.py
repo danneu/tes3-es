@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from fixture_layers import Declared, build, write
 from tools import layout
-from tools.checks import spell_env
+from tools.checks import spell_env, zygote
 
 DICT = '/nix/store/aaa-hunspell-dict-es-es/share/hunspell'
 
@@ -38,6 +38,7 @@ class SpellEnvTest(unittest.TestCase):
                 patch.object(spell_env.subprocess, 'run', self.fake_run), \
                 patch.object(spell_env.shutil, 'which', lambda _name: str(hunspell)), \
                 patch.dict(spell_env.os.environ, {'DICPATH': dicpath}), \
+                patch.object(zygote, 'recipes', lambda _root: (None, {})), \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(spell_env.main(['spell_env', 'core']), 0)
         return self.calls[-1]
@@ -61,6 +62,30 @@ class SpellEnvTest(unittest.TestCase):
         self.assertEqual(self.run_spell(self.hunspell, DICT)[:2], ['nix', 'develop'])
         probes = [c for c in self.calls if c[:3] == ['nix', 'develop', '-c'] and 'sh' in c]
         self.assertEqual(len(probes), 2)
+
+    def test_a_plain_recipe_runs_in_this_process(self) -> None:
+        # A forked check keeps the loader's parse: no `just` subprocess.
+        steps = zygote.Plan(('python3 -m tools.checks.spell x.tsv --layer "core"',), (), True)
+        ran: list[zygote.Plan] = []
+
+        def perform(plan: zygote.Plan) -> int:
+            ran.append(plan)
+            self.assertEqual(spell_env.os.environ.get('EXPORTED'), 'yes')
+            return 3
+
+        with layout.override(self.tree), \
+                patch.object(spell_env.subprocess, 'run', self.fake_run), \
+                patch.object(spell_env.shutil, 'which', lambda _name: str(self.hunspell)), \
+                patch.dict(spell_env.os.environ, {'DICPATH': DICT}), \
+                patch.object(spell_env.os, 'chdir', lambda _path: None), \
+                patch.object(zygote, 'recipes', lambda _root: ({}, {'EXPORTED': 'yes'})), \
+                patch.object(zygote, 'plan', lambda command, _root, _recipes:
+                             steps if command == ['just', 'spell', 'core'] else None), \
+                patch.object(zygote, 'perform', perform), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(spell_env.main(['spell_env', 'core']), 3)
+        self.assertEqual(ran, [steps])
+        self.assertNotIn(['just', 'spell', 'core'], self.calls)
 
 
 if __name__ == '__main__':

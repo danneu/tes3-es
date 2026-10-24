@@ -294,17 +294,23 @@ def json_files(paths):
         yield read_json(p)
 
 
-def src_files(dirs):
-    """One list of records per file under the plugin directories."""
+def src_paths(dirs):
+    """Each plugin file under the directories, in the order `src_files` reads them."""
     for d in dirs:
         for entry in sorted(os.listdir(d)):
             p = os.path.join(d, entry)
             if os.path.isdir(p):
                 for topic in sorted(os.listdir(p)):
                     if topic.endswith(".json"):
-                        yield read_json(os.path.join(p, topic))
+                        yield os.path.join(p, topic)
             elif entry.endswith(".json"):
-                yield read_json(p)
+                yield p
+
+
+def src_files(dirs):
+    """One list of records per file under the plugin directories."""
+    for p in src_paths(dirs):
+        yield read_json(p)
 
 
 def load_json_files(paths):
@@ -337,19 +343,24 @@ SIG_FIELDS = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction",
 MIN_TOPIC_OVERLAP = 0.5  # share of signatures a fuzzy topic match must cover
 
 
+# `json.dumps(value, sort_keys=True)`, without building an encoder per call:
+# the signatures below are made once per dialogue line, by several checks.
+sorted_json = json.JSONEncoder(sort_keys=True).encode
+
+
 def info_sig(rec):
     """The structural signature of a DialogueInfo, as a hashable string."""
-    return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
-                      + [rec.get("data"), rec.get("filters")], sort_keys=True)
+    return sorted_json([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+                       + [rec.get("data"), rec.get("filters")])
 
 
 def _without_sex(rec: dict[str, Any]) -> str:
     """Everything that decides when and how an entry fires, but its speaker sex."""
     data = dict(rec.get("data") or {})
     data.pop("speaker_sex", None)
-    return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
-                      + [data, rec.get("filters"), rec.get("script_text") or "",
-                         rec.get("sound_path") or ""], sort_keys=True)
+    return sorted_json([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+                       + [data, rec.get("filters"), rec.get("script_text") or "",
+                          rec.get("sound_path") or ""])
 
 
 # A line split by player sex (DEC-0388): the male half M keeps its id
@@ -460,9 +471,9 @@ def _shared_with_twin(rec: dict[str, Any]) -> str:
     decides when and how the line fires but its PcSex value, and its result
     script with the shown literals (Choice labels, messages) blanked."""
     script = sub_script_literals(str(rec.get("script_text") or ""), lambda _s: "")
-    return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
-                      + [rec.get("data"), (rec.get("filters") or [])[:-1], script,
-                         rec.get("sound_path") or ""], sort_keys=True)
+    return sorted_json([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+                       + [rec.get("data"), (rec.get("filters") or [])[:-1], script,
+                          rec.get("sound_path") or ""])
 
 
 def twin_sound_path(male_path: str) -> str:
@@ -644,13 +655,13 @@ def entry_shape(rec) -> str:
     and are the strongest untranslated evidence a topic carries.
     """
     data = rec.get("data") or {}
-    return json.dumps([
+    return sorted_json([
         [str(rec.get(f) or "").lower() for f in PAIR_FIELDS],
         bool(str(rec.get("speaker_cell") or "").strip()),
         str(data.get("speaker_sex") or "").lower(),
         data.get("speaker_rank"), data.get("player_rank"),
         data.get("disposition"), [cell_blind(f) for f in rec.get("filters") or []],
-    ], sort_keys=True)
+    ])
 
 
 def cell_blind(flt):
@@ -691,7 +702,9 @@ def topic_meta(files: Iterable[SourceFile],
                 out.append((master_name, shapes, tokens))  # tuples are fixed below
             elif rtype == "DialogueInfo" and shapes is not None and not deleted(rec):
                 shapes.append(entry_shape(rec))
-                tokens.update(hard_tokens(str(rec.get("text") or "")))
+                # hard_tokens, counted straight into the topic's tally
+                tokens.update(t for t in HARD_TOKEN.findall(str(rec.get("text") or ""))
+                              if t not in HARD_STOP)
     return [(master, tuple(shapes), tokens) for master, shapes, tokens in out]
 
 
@@ -1344,7 +1357,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_fields = None
                 if loose is not None:
                     unpaired_copies = en_copies[loose]
-                    if len({json.dumps(v, sort_keys=True) for v, _ in unpaired_copies}) == 1:
+                    if len({sorted_json(v) for v, _ in unpaired_copies}) == 1:
                         en_fields = unpaired_copies[0][0]
                         sources = sorted({s for _, s in unpaired_copies})
                         en_keys = list(en_identities[loose])

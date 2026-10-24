@@ -95,6 +95,16 @@ BACKREFERENCE = re.compile(r"(?<!\\)\\[1-9]|\(\?P=")
 GROUP_NAME = re.compile(r"(?<!\\)\(\?P<\w+>")
 
 
+def class_end(pattern: str, i: int) -> int:
+    """The index of the `]` that closes the class opening at `i`: the first
+    `]` that is not its first member."""
+    i += 2 if pattern[i + 1:i + 2] == "^" else 1
+    i += 1 if pattern[i:i + 1] == "]" else 0
+    while i < len(pattern) and pattern[i] != "]":
+        i += 2 if pattern[i] == "\\" else 1
+    return i
+
+
 def top_level_branch(pattern: str) -> bool:
     """Whether `pattern` has a `|` outside every group and class, so that a
     prefix of its first branch does not bind the others ("BEG x|y")."""
@@ -104,11 +114,7 @@ def top_level_branch(pattern: str) -> bool:
         if c == "\\":
             i += 1
         elif c == "[":
-            # The class runs to the first `]` that is not its first member.
-            i += 2 if pattern[i + 1:i + 2] == "^" else 1
-            i += 1 if pattern[i:i + 1] == "]" else 0
-            while i < len(pattern) and pattern[i] != "]":
-                i += 2 if pattern[i] == "\\" else 1
+            i = class_end(pattern, i)
         elif c == "(":
             depth += 1
         elif c == ")":
@@ -117,6 +123,42 @@ def top_level_branch(pattern: str) -> bool:
             return True
         i += 1
     return False
+
+
+def lookbehind_end(pattern: str, start: int) -> int | None:
+    """The end of the lookbehind group that opens at `start`, else None."""
+    if not pattern.startswith(("(?<!", "(?<="), start):
+        return None
+    depth, i = 0, start
+    while i < len(pattern):
+        c = pattern[i]
+        if c == "\\":
+            i += 1
+        elif c == "[":
+            i = class_end(pattern, i)
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return None
+
+
+def beg_first(pattern: str) -> str:
+    """`pattern` with BEG moved to its front when it opens with lookbehinds,
+    one of them BEG ("(?<!lo que )BEG vale"): lookbehinds at one position
+    commute, and a BEG-led rule shares the gate's word start."""
+    groups: list[str] = []
+    at = 0
+    while (end := lookbehind_end(pattern, at)) is not None:
+        groups.append(pattern[at:end])
+        at = end
+    if BEG not in groups or groups[0] == BEG or pattern[at:at + 1] in ("*", "+", "?", "{"):
+        return pattern
+    groups.remove(BEG)
+    return BEG + "".join(groups) + pattern[at:]
 
 
 def any_of(patterns: list[str], flags: int) -> Pattern[str]:
@@ -135,7 +177,7 @@ def any_of(patterns: list[str], flags: int) -> Pattern[str]:
     for pattern in patterns:
         if BACKREFERENCE.search(pattern):
             raise ValueError(f"a backreference cannot join the variety gate: {pattern}")
-        pattern = GROUP_NAME.sub("(?:", pattern)
+        pattern = beg_first(GROUP_NAME.sub("(?:", pattern))
         if pattern.startswith(BEG) and not top_level_branch(pattern):
             led.append(f"(?:{pattern[len(BEG):]})")
         else:
@@ -431,6 +473,15 @@ def main(argv=None):
     rows = []
     skipped = 0
     used = set()
+    # `hits` depends on the text alone, and a sixth of the text is repeated
+    # (shared names, copied lines): each distinct text is scanned once.
+    scanned = {}
+
+    def text_hits(text):
+        found = scanned.get(text)
+        if found is None:
+            found = scanned[text] = list(hits(text, lexicon, args.category))
+        return found
     if layout.layer(layer).mod is not None and not args.src_dirs:
         # A mod layer's own Spanish (tools/mods/store.py, plan I5).
         from tools.mods import store
@@ -452,7 +503,7 @@ def main(argv=None):
         kept_by = listed(low, keep)
         if skipped_by is None or kept_by is not None:
             for field, text in spell.record_texts(rec):
-                for a, b, word, category in hits(text, lexicon, args.category):
+                for a, b, word, category in text_hits(text):
                     found.append((rtype, rid, field, category, word,
                                   snippet(text, a, b)))
         if kept_by is not None and found:

@@ -22,6 +22,14 @@ content, then the layer's plugin. The final state must hold:
     reference registry holds one object per RefNum (plan AR2). Only the
     cells the plugin can change are modeled.
 
+A mod layer that loads after others (tools/layout.py#Tree.loads_after,
+plan D7 and I6) is replayed a second time after them, each with its built
+plugin (a draft's placed one, as below), in tree order (`combined`): no refused file, no topic the parent
+erases live again, every record of each layer live from the last layer
+that emits it (or gone, where that one deletes it), and every touched topic
+holding each layer's target order among its own lines that are live. Its
+cells are left to the replay of each layer alone.
+
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
 proven before P5 translates them. The plugin's header masters list the
@@ -34,7 +42,7 @@ Usage: python3 -m tools.checks.load_order --layer ID
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import sys
 from typing import Any
 
@@ -242,18 +250,22 @@ class Live:
     plugin writes as its Dialogue record and then its live lines in the
     merged order, each line's prev_id and next_id set to its neighbours
     there (the engine keeps only the order), and the Python ids of the
-    lines the plugin wrote (`ours`). The text checks of a mod layer read
-    it, so they judge what the player sees, whatever the plugin's chain."""
+    lines the plugin wrote (`ours`) and of those a draft places too, which
+    wait for their Spanish (`placed`, a superset). The text checks of a mod
+    layer read it, so they judge what the player sees, whatever the
+    plugin's chain; the verdict tables name the placed lines."""
     plugin: str
     records: list[Record]
     ours: set[int]
+    placed: set[int] = field(default_factory=set)
 
 
-def live_dialogue(layout: Tree, layer: str) -> Live:
+def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
     """A draft is merged with its placed plugin, as `problems` proves its
     order, so a line placed after one that waits for its Spanish sits where
-    it will; only the lines the built plugin holds are `ours`."""
-    maps = Maps(layout, layer)
+    it will; only the lines the built plugin holds are `ours`. `maps` is
+    the layer's, when the caller has loaded them."""
+    maps = maps or Maps(layout, layer)
     name = layout.layer(layer).mod
     assert name is not None
     built = {generate.emitted_key(rec, dial)
@@ -276,10 +288,69 @@ def live_dialogue(layout: Tree, layer: str) -> Live:
                         next_id=str(lines[n + 1].record.get('id')) if n + 1 < len(lines)
                         else '')
             out.records.append(here)
-            if merge.fold(line.file) == merge.fold(name) and generate.emitted_key(
-                    here, topic.record) in built:
-                out.ours.add(id(here))
+            if merge.fold(line.file) == merge.fold(name):
+                out.placed.add(id(here))
+                if generate.emitted_key(here, topic.record) in built:
+                    out.ours.add(id(here))
     return out
+
+
+def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
+    """The problems of the layer's plugin loaded after the mod layers it
+    loads after (see the module docstring), each prefixed with the order;
+    none for a layer that loads after none. Every layer's build must be
+    current: the check set runs it first (tools/checks/runner.py#after_of)."""
+    chain = layout.loads_after(layer) + [layout.layer(layer)]
+    if len(chain) < 2:
+        return []
+    maps = maps or Maps(layout, layer)
+    shown = ' + '.join([str(maps.parent)] + [item.id for item in chain])
+    files = maps.english_files + maps.parent_files
+    keys: dict[Key, tuple[str, bool]] = {}
+    targets: list[dict[str, list[str]]] = []
+    out: list[str] = []
+    for item in chain:
+        assert item.mod is not None
+        built = generate.read_placed(layout, item.id)
+        files = files + [plugin_file(item.mod, built)]
+        mine = maps if item.id == layout.layer(layer).id else maps.sibling(item.id)
+        source = mod_source.load(layout, item.id)
+        for rec, dial in generate.emitted_source(layout, item.id, source.records):
+            for key, gone in generate.mapped_states(mine, rec, dial):
+                if key[0] != 'Header' and key[0] not in WORLD:
+                    keys[key] = (item.mod, gone)  # a later layer's record wins
+        found, missed = target_orders(mine, source.records,
+                                      generate.read_refused(layout, item.id))
+        out += missed
+        targets.append(found)
+    state = merge.load(files)
+    out += list(state.problems)
+    for topic in sorted(maps.erased_topics & set(state.topics)):
+        out.append(f'the topic {state.topics[topic].record.get("id")!r}, which the parent '
+                   f'erases, is live again from {state.topics[topic].file}')
+    for key, (plugin, gone) in keys.items():
+        found_live = live_file(state, key)
+        if gone:
+            if found_live is not None:
+                out.append(f'{generate.show_key(key)} is live from {found_live[1]}; {plugin} '
+                           'deletes it')
+        elif found_live is None:
+            out.append(f'{generate.show_key(key)} is not live')
+        elif merge.fold(found_live[1]) != merge.fold(plugin):
+            out.append(f'{generate.show_key(key)} is live from {found_live[1]}, not {plugin}')
+    for item, target in zip(chain, targets):
+        for topic, order in sorted(target.items()):
+            now = [merge.fold(line.record.get('id')) for line in state.order(topic)]
+            wanted = {merge.fold(rid) for rid in order}
+            held = [rid for rid in now if rid in wanted]
+            live = set(now)
+            want = [merge.fold(rid) for rid in order if merge.fold(rid) in live]
+            if held != want:
+                moved = [f'{rid} at {n}' for n, (rid, other) in enumerate(zip(held, want))
+                         if rid != other][:3]
+                out.append(f'the topic {topic!r} does not hold {item.id}\'s target order among '
+                           'its lines: ' + ', '.join(moved))
+    return [f'{shown}: {line}' for line in out]
 
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
@@ -298,7 +369,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     files = maps.english_files + maps.parent_files + [plugin_file(name, placed)]
     renamed = {'int:' + english for english in maps.world.clones}
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
-                          targets, renamed), len(files))
+                          targets, renamed) + combined(layout, layer, maps), len(files))
 
 
 def main(argv: list[str] | None = None) -> int:

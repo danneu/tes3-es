@@ -113,3 +113,46 @@ cell, and a later file's reference replaces a deleted one by RefNum, so
 PfP's record under the English name would bring them back there
 (references/openmw f4bec41 apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load,
 apps/openmw/mwworld/cellstore.cpp#CellStore::loadRef); TOOL-0489.
+
+## DEV-PFP-8. A line on a Spanish clip says the clip, not PfP's new words (2026-10-24)
+Source: PfP changes the words of vanilla lines that core has voiced in
+Spanish, or adds lines that reuse such a clip; its text follows its own
+English.
+Ours: a line whose sound path is a Spanish clip of core's keeps the text of
+the core line that owns the clip, so text and voice agree (voice-text):
+core's own line where it plays that clip, else the one text of core's lines
+on it (tools/mods/generate.py#Generator.voice). A punctuation-only change
+goes through the format review instead.
+Records: the strings of status `voiced`
+(`python3 -m tools.mods.strings list --layer pfp --reasons voiced`).
+Why: plan D4 of docs/plans/20261023-pfp-replacement-layer.md (owner,
+2026-10-23); following PfP's text breaks voice-text until the clip is
+recorded again.
+Cost: where PfP's fix changes the meaning, the player hears and reads
+core's older line until the owner records it again (STATUS, PfP item).
+
+## DEV-PFP-9. One NotCell names Holamayan's monastery alone (2026-10-24)
+Source: `Morrowind lore` 250417798244615144, a Dark Elf line praising the
+Tribunal over the Daedra, has NotCell "Holamayan", which in English covers
+the exterior cell Holamayan and the interior Holamayan Monastery.
+Ours: core calls the interior "Monasterio Holamayan", so no one Spanish
+value covers both cells; the filter reads "Monasterio Holamayan"
+(`layers/pfp/overrides.tsv`, tools/mods/overrides.py `cell`).
+Records: `Morrowind lore` 250417798244615144.
+Why: the filter keeps the Dissident Priests from saying the line. All nine
+NPCs of the two cells stand in the monastery and none in the exterior
+(Morrowind.esm), so the line fires for the same NPCs as PfP's. Core did
+the same for vanilla's NotCell "Holamayan Monastery" (`Holamayan`
+19590300433089114560).
+Cost: an NPC another mod puts in the exterior cell would say the line.
+
+## DEV-PFP-10. Core's journal flag fixes carry over to PfP's entries (2026-10-24)
+Source: PfP rewrites journal entries whose quest flag it copies from
+Tribunal and Bloodmoon; HR_Shurinbaal 10 keeps their second Name flag,
+which makes the entry's text the quest's title.
+Ours: where PfP's flag is the masters' and core's differs (DEV-CORE-9),
+the entry takes core's flag (tools/mods/generate.py#carry_quest_state).
+Records: the entries whose flag differs from PfP's in the built plugin;
+at PfP 5.0.7, HR_Shurinbaal 3194027223008328872.
+Why: PfP's change there is the text ("Daroder Helni"), not the flag; the
+quest keeps core's title "Casa Redoran: Shurinbaal" (DEC-0208).

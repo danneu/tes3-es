@@ -17,6 +17,7 @@ from fixture_layers import write
 from tools import layout
 from tools.checks import glyphs, notes, runner, typography, variety
 from tools.edit import batch as core_batch, ctx as core_ctx
+from tools.links import linkmap
 from tools.mods import batch as mod_batch, generate, store as mod_store, strings as mod_strings
 from tools.runs import run_loop, spell_batch
 
@@ -155,6 +156,45 @@ class BatchTests(Fixture):
         self.assertEqual(self.apply(answers, dry=True)[1].splitlines()[-1],
                          'batch apply: 0 items would change, 3 no-ops, 0 warnings, '
                          'links.tsv -0 +0 rows (dry run)')
+
+    def test_a_lines_links_are_judged_and_its_new_rows_go_to_the_layers_manifest(self) -> None:
+        """tools/mods/batch.py#links_of: a new link needs `links_new`, its row
+        goes into the layer's own links.tsv, and a parent `link` row stays."""
+        self.make(self.records())
+        manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+        write(self.tree.place('core', 'links'), manifest + 'link\tk1\t\trumores\t\t\n')
+        items = {i['id']: i for i in self.extract('line')}
+        self.assertEqual(items['k2']['links'], {'link': [], 'accident': [], 'en': []})
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.')], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn('undeclared k2 rumores', err)
+        declared = self.answer(items['k2'], 'Dos, y rumores.',
+                               links_new={'link': [['rumores', 'the line names them']]})
+        code, out, _err = self.apply([declared])
+        self.assertEqual(code, 0)
+        self.assertIn('links.tsv -0 +1 rows', out)
+        own = linkmap.read_map(str(self.tree.place('ed', 'links')))
+        self.assertEqual([r.shown() for r in own], ['link k2 rumores'])
+        self.assertEqual(len(linkmap.read_map(str(self.tree.place('core', 'links')))), 1)
+        items = {i['id']: i for i in self.extract('line', 'own')}
+        self.assertEqual(items['k2']['links']['link'], ['rumores'])
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos.',
+                                                  unprotect=['rumores'])], dry=True)
+        self.assertEqual(code, 0, err)
+
+    def test_a_mod_line_cannot_drop_a_parent_link_row(self) -> None:
+        self.make(self.records())
+        manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+        write(self.tree.place('core', 'links'), manifest + 'link\tk2\t\trumores\t\t\n')
+        items = {i['id']: i for i in self.extract('line')}
+        self.assertEqual(items['k2']['links']['link'], ['rumores'])
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.')], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn('unreachable', err)
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.',
+                                                  unprotect=['rumores'])], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn("a mod layer cannot remove it", err)
 
     def test_both_halves_of_a_split_line_are_items_and_apply_writes_both(self) -> None:
         core = fx.core()
