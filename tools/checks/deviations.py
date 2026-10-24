@@ -30,7 +30,10 @@ A problem is:
   at most one `Cost:`, each with text.
 tools/checks/cites.py#check resolves every `DEV-` cite against
 `live_ids`, and tools/mods/overrides.py refuses an override whose entry is
-not live.
+not live. A row that sanctions a logic change (an override, an
+esm-drift-keep or cell-parity-keep row) reads `<DEV id>: <why>` with a
+live id (`note_problem`), and tools/checks/check_esm_reverts.py#DEVS ties
+each excuse it makes in code to its entries.
 
 Prints `deviations: <file>:<line> <problem>` per problem, then
 `deviations: N problems, M entries`; exits 1 when N > 0.
@@ -54,6 +57,9 @@ HEADING = re.compile(r'^## DEV-([A-Z][A-Z0-9]*)-([1-9]\d*)\. (\S.*) \((\d{4}-\d{
 LABEL = re.compile(r'^(' + '|'.join(LABELS + OPTIONAL) + r'): ?(.*)$')
 # History-note blocks are exempt, as in the logs (tools/checks/cites.py#exempt).
 MARKED = re.compile(r'<!-- history-note -->.*?<!-- /history-note -->', re.DOTALL)
+# The note of a row that sanctions a logic change (note_problem).
+NOTE = re.compile(r'(DEV-[A-Z][A-Z0-9]*-[1-9]\d*): (\S.*)')
+LOG_CITE = re.compile(r'\b(?:DEC|TOOL)-\d{4}\b')
 
 
 @dataclass(frozen=True)
@@ -153,6 +159,23 @@ def live_ids(layout: Tree, layer: str | None = None) -> frozenset[str]:
     """The live DEV ids of one layer, or of every layer."""
     layers = [layout.layer(layer)] if layer is not None else layout.ordered()
     return frozenset(entry.id for item in layers for entry in read(layout, item.id)[0])
+
+
+def note_problem(note: str, live: frozenset[str], cite: bool = False) -> str | None:
+    """Why a row that sanctions a logic change has a bad note, or None.
+
+    The note reads `<DEV id>: <why>` (as tools/mods/overrides.py's rows do),
+    the id live in `live`; with `cite`, the why also cites the DEC- or
+    TOOL- entry that holds the reason.
+    """
+    m = NOTE.fullmatch(note)
+    if m is None:
+        return f'the note must be `<DEV id>: <why>`, not {note[:60]!r}'
+    if m.group(1) not in live:
+        return f'{m.group(1)} is no live entry of the layer\'s DEVIATIONS.md'
+    if cite and LOG_CITE.search(m.group(2)) is None:
+        return 'the why must cite its DEC- or TOOL- entry'
+    return None
 
 
 def check(layout: Tree) -> tuple[list[str], int]:

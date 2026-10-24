@@ -138,6 +138,16 @@ earlier owner call go to the owner.
   the strings by kind and reason. A fresh clone needs `just mod-fetch pfp <ESM>`. Open
   for the owner: PfP's author plus " (traducción: danneu)" is 50 bytes, over
   the header's 32 (refused in the draft). Credit PfP's authors when it ships.
+- **Core deviations no entry states** (`just esm-reverts` counts each
+  excuse by its DEV entry, tools/checks/check_esm_reverts.py#DEVS). Open:
+  the `topic-merge` excuse has none: two English topics under one Spanish
+  one ("Advancement" and Bloodmoon's "promotion" as "Ascenso", "making a
+  deal" and "make a deal" as "hacer un trato", "Empire" and "the Empire" as
+  "Imperio"); DEV-CORE-6 covers only "peregrinaje". Write the entry (or
+  entries) and set its id in DEVS. Also, DEV-CORE-4 names only renamed
+  interiors, but `cell-rename` also excuses 13 script arguments that name
+  a renamed exterior or region ("Roca del Cuervo", "Solstheim, Glaciar
+  Mortrag"); widen its text or split the category.
 - **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
   not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
   leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell

@@ -645,3 +645,11 @@ Rule: each layer.toml names a `deviations` tag, and the layer's `DEVIATIONS.md` 
 Why: the owner (2026-10-24): every deviation is declared and found by `rg 'DEV-'`, never hand-patched.
 
 Rejected: DECISIONS entries per record; hand-edited records; digest or orphan coverage of DEV entries.
+
+## TOOL-0486. Every excuse esm-reverts makes names its deviation (2026-10-24)
+
+Rule: `esm-reverts` counts each excuse it makes in code by category, and tools/checks/check_esm_reverts.py#DEVS names, per layer tag, the DEV entries that state each category; a category that excuses anything with no live entry behind it fails the check (`undeclared`), and the report lists each category's count and entries. What a layer ships beside its records (`.top` files, the font line) is a fixed list whose entries must be live. A row of `esm-drift-keep` or `cell-parity-keep` reads `<DEV id>: <why>`, the why citing its DEC or TOOL entry (tools/checks/deviations.py#note_problem, shared with `overrides.tsv`). Amends TOOL-0485.
+
+Why: a logic change must not land without a DEV entry, and the survey of a layer's deviations becomes the tool's, not a scratch script.
+
+Rejected: a DEV cite per excused record; the categories are what the entries state.

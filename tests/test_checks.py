@@ -376,9 +376,11 @@ class ChecksTests(unittest.TestCase):
                 self.assertFalse(other.exists())
 
     def test_esm_reverts_metric_parses_json_receipt(self) -> None:
-        clean = {'reverts': 0, 'drift': 0, 'stale': 0}
+        clean = {'reverts': 0, 'drift': 0, 'stale': 0, 'undeclared': 0}
         self.assertEqual(checks.metrics('esm-reverts', json.dumps(clean), ''), (clean, True))
-        for bad in ({'reverts': 0, 'drift': 2, 'stale': 0}, {'reverts': 0, 'drift': 0, 'stale': 1}):
+        for bad in ({'reverts': 0, 'drift': 2, 'stale': 0, 'undeclared': 0},
+                    {'reverts': 0, 'drift': 0, 'stale': 1, 'undeclared': 0},
+                    {'reverts': 0, 'drift': 0, 'stale': 0, 'undeclared': 1}):
             self.assertEqual(checks.metrics('esm-reverts', json.dumps(bad), ''), (bad, False))
 
     def test_cell_stubs_metric_parses_json_receipt(self) -> None:

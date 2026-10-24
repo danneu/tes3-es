@@ -1,9 +1,10 @@
 # Exceptions to `just esm-reverts` (tools/checks/check_esm_reverts.py): non-text
-# values that differ from the GOG masters on purpose. The three structural
-# exceptions of DEC-0348(3) (renamed topics and cells with their
-# stubs, speaker-sex splits, journal flags), and the new ids of infos
-# re-created in renamed topics, need no row. Every row cites
-# the DECISIONS entry that keeps it; a row that excuses nothing fails.
+# values that differ from the GOG masters on purpose. The excuses the check
+# makes in code (renamed topics and cells with their stubs, sex splits,
+# journal flags and the rest) need no row; each names its DEVIATIONS.md entry
+# in tools/checks/check_esm_reverts.py#DEVS. A row's note reads `<DEV id>: <why>`: the
+# layer's live entry that states the change, then why, citing the DECISIONS
+# entry that keeps it. A row that excuses nothing fails.
 # type	id	field	note
-DialogueInfo	613064632292223605	.script_text(logic)	DEC-0350: 'compasión' writes TT_Compassion 100, which exists; Morrowind.esm writes 110, which does not
-DialogueInfo	98417052332465	.script_text(logic)	DEC-0350: 'falso encarnado' writes TT_FalseIncarnate 55, which exists; Morrowind.esm writes TT_Compassion 55, which does not
+DialogueInfo	613064632292223605	.script_text(logic)	DEV-CORE-10: 'compasión' writes TT_Compassion 100, which exists; Morrowind.esm writes 110, which does not (DEC-0350)
+DialogueInfo	98417052332465	.script_text(logic)	DEV-CORE-10: 'falso encarnado' writes TT_FalseIncarnate 55, which exists; Morrowind.esm writes TT_Compassion 55, which does not (DEC-0350)

@@ -1,4 +1,5 @@
 """The drift check: every non-text value of the plugins equals the masters."""
+import collections
 from pathlib import Path
 import tempfile
 import unittest
@@ -433,6 +434,68 @@ class OrderTests(unittest.TestCase):
                          [('c', 'new'), ('d', ''), ('a', '')])
         order.insert(at('e', 'b'))              # a deleted info still anchors
         self.assertEqual([i['id'] for i in order.final()], ['e', 'c', 'd', 'a'])
+
+
+
+class DeclaredTests(unittest.TestCase):
+    """Each excuse the check makes is counted under a category that names
+    its DEVIATIONS.md entries (DEVS)."""
+
+    def test_records_count_expansion_values_and_bytecode(self) -> None:
+        tally: collections.Counter[str] = collections.Counter()
+        mw = master('Morrowind.esm', [npc(), script('set x to 1')])
+        tr = master('Tribunal.esm', [npc(ai_data={'fight': 30})], ['Morrowind.esm'])
+        ours = [npc(ai_data={'fight': 30}), script('set x to 1', bytecode='BBBB')]
+        found = drift.check_records([mw, tr], [plugin(ours)], {}, drift.NO_RENAMES, tally)
+        self.assertEqual(found, [])
+        self.assertEqual(tally, {'expansion': 1, 'bytecode': 1})
+        tally.clear()
+        named = Layer('Tribunal (es).esp', ['Morrowind.esm', 'Tribunal.esm'], ours[:1])
+        drift.check_records([mw, tr], [named], {}, drift.NO_RENAMES, tally)
+        self.assertEqual(tally, {})
+
+    def test_dialogue_counts_each_excuse(self) -> None:
+        data = info('1')['data']
+        pc = DialogueTests.pc
+        journal = info('j10', data=dict(data, dialogue_type='Journal', disposition=10))
+        en = [topic('Q', 'Journal'), journal, topic('t'),
+              info('1', next_id='2', sound_path='vo\\a.mp3'), info('2', '1'),
+              topic('old')]
+        es = [topic('Q', 'Journal'), dict(journal, quest_state='Finished'), topic('t'),
+              info('1', filters=[pc(0)], next_id='1F', sound_path='vo\\a.mp3'),
+              info('1F', '1', filters=[pc(1)], text='Hola, @forastera#.', sound_path='vo\\a.mp3'),
+              info('2', '1F', data=dict(data, speaker_sex='Male')),
+              info('2f', '2', data=dict(data, speaker_sex='Female'), text='Hola, señora.'),
+              dict(topic('old'), flags='DELETED')]
+        tally: collections.Counter[str] = collections.Counter()
+        found = drift.check_dialogue([master('Morrowind.esm', en)], [plugin(es)], {}, {}, frozenset(), tally)
+        self.assertEqual(found, [])
+        self.assertEqual(tally, {'journal-flags': 1, 'player-sex': 1, 'voiced-twin': 1,
+                                 'markers': 1, 'speaker-sex': 1, 'topic-rename': 1})
+
+    def test_a_category_excuses_only_under_live_entries(self) -> None:
+        tally = collections.Counter({'header': 3, 'topic-merge': 2, 'new-excuse': 1,
+                                     'override DEV-CORE-99': 1})
+        live = frozenset({'DEV-CORE-1', 'DEV-CORE-14', 'DEV-CORE-15'})
+        self.assertEqual(drift.undeclared('CORE', tally, live), [
+            'esm-reverts: new-excuse excuses 1 and names no DEV entry (DEVS)',
+            'esm-reverts: override DEV-CORE-99 excuses 1 under DEV-CORE-99, no live entry'])
+        self.assertIn('esm-reverts: header excuses 3 under DEV-CORE-1, no live entry',
+                      drift.undeclared('CORE', tally, frozenset({'DEV-CORE-14', 'DEV-CORE-15'})))
+        self.assertIn('esm-reverts: the font line (DEV-CORE-15) is no live entry',
+                      drift.undeclared('CORE', collections.Counter(), frozenset({'DEV-CORE-14'})))
+        self.assertEqual(drift.survey('ED', collections.Counter({'header': 1, 'keep DEV-ED-3': 2})),
+                         ['excused: header 1 (DEV-ED-1, DEV-ED-2)', 'excused: keep DEV-ED-3 2 (DEV-ED-3)'])
+
+    def test_every_declared_entry_is_live(self) -> None:
+        from tools.checks import deviations
+        from tools.layout import tree
+        live = deviations.live_ids(tree())
+        for tag, table in drift.DEVS.items():
+            for category, ids in table.items():
+                for dev in ids:
+                    with self.subTest(tag=tag, category=category):
+                        self.assertIn(dev, live)
 
 
 if __name__ == '__main__':

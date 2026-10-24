@@ -119,7 +119,11 @@ class CellParityTest(unittest.TestCase):
             root = Path(tmp)
             plugins = [(name, masters[name]) for name in es]
             names = list(en) + [m for _, m in plugins if m not in en]
-            tree = build(root, Declared('core', masters=names, plugins=plugins))
+            tree = build(root, Declared('core', masters=names, plugins=plugins,
+                                        deviations='CORE'))
+            write(tree.place('core', 'deviations'),
+                  '## DEV-CORE-1. A cell value (2026-10-24)\nSource: a.\nOurs: b.\n'
+                  'Records: c.\nWhy: DEC-0001.\n')
             argv = ['cell_parity', '--en']
             for master, records in en.items():
                 argv.append(str(write(tree.english(master), json.dumps(records))))
@@ -269,9 +273,10 @@ class CellParityTest(unittest.TestCase):
                       "with no Spanish cell", out)
 
     def test_keep_rows_excuse_a_finding_and_go_stale(self) -> None:
-        keep = ('spanish\tRoca del Cuervo, Mina\ttest\n'
-                'english\tRaven Rock, Mine\ttest\n'
-                'record\tScript Running\ttest\n')
+        note = 'DEV-CORE-1: test (DEC-0001)'
+        keep = (f'spanish\tRoca del Cuervo, Mina\t{note}\n'
+                f'english\tRaven Rock, Mine\t{note}\n'
+                f'record\tScript Running\t{note}\n')
         code, out = self.run_gate(ambiguous(), spanish(BROKEN, OVERRIDE), keep)
         self.assertEqual(code, 0, out)
         self.assertIn('cell-parity: 0 problems, 0 stale (3 kept)', out)
@@ -570,6 +575,29 @@ class PrefixIndexTest(unittest.TestCase):
                     and (p.mapped or not value[0])))
                 self.assertEqual(cover.runtime(value), frozenset(
                     s for s in (cover.map if value[0] else cover.all) if s.startswith(low)))
+
+
+
+class KeepNoteTests(unittest.TestCase):
+    def test_a_keep_row_names_a_live_entry_and_its_cite(self) -> None:
+        from tools.tree import keeps
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tree = build(root, Declared('core', masters=['Morrowind'],
+                                        plugins=[('Morrowind (es)', 'Morrowind')],
+                                        deviations='CORE'))
+            write(tree.place('core', 'deviations'),
+                  '## DEV-CORE-1. A cell value (2026-10-24)\nSource: a.\nOurs: b.\n'
+                  'Records: c.\nWhy: DEC-0001.\n')
+            keep = write(root / 'keep.tsv', '# kind\tvalue\tnote\n'
+                         'record\tA\tDEV-CORE-1: why (DEC-0001)\n'
+                         'record\tB\tDEC-0001: why\n'
+                         'record\tC\tDEV-CORE-2: why (DEC-0001)\n')
+            kept = keeps.read(str(keep), cell_parity.KEEP_COLUMNS, choices={'kind': cell_parity.KINDS})
+            found = cell_parity.keep_notes(tree, 'core', kept)
+        self.assertEqual(len(found), 2)
+        self.assertIn('the note must be', found[0])
+        self.assertIn('DEV-CORE-2 is no live entry', found[1])
 
 
 if __name__ == '__main__':

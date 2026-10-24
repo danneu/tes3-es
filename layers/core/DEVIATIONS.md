@@ -49,17 +49,17 @@ Records: every Script record the plugins override.
 Why: DEC-0200, DEC-0316.
 Cost: the plugins run only on OpenMW (README.md#tes3-es).
 
-## DEV-CORE-3. The Morrowind plugin carries the expansions' last values (2026-10-24)
+## DEV-CORE-3. A plugin carries the later expansions' last values (2026-10-24)
 Source: Morrowind.esm alone; Tribunal.esm and Bloodmoon.esm re-save some
 of its records with fixes (silver flags, sounds, scripts, journal flags)
-and add GameSettings it lacks.
-Ours: Morrowind (es) takes each record it overrides from the last master
-that defines it, so it carries the expansions' values even where it
-names only Morrowind.esm as master; it also holds the GameSettings only
-the expansions define.
-Records: every record of Morrowind (es) whose last master is Tribunal.esm
-or Bloodmoon.esm (tools/checks/check_esm_reverts.py#check_records
-compares each with that master).
+and add GameSettings it lacks; Bloodmoon.esm re-saves some of Tribunal's.
+Ours: each plugin takes each record it overrides from the last master
+that defines it, so Morrowind (es) and Tribunal (es) carry a later
+expansion's values even where they do not name it as master; Morrowind
+(es) also holds the GameSettings only the expansions define.
+Records: every record whose last master is one its plugin does not name
+(the `expansion` count of `just esm-reverts`,
+tools/checks/check_esm_reverts.py#DEVS).
 Why: DEC-0200, DEC-0202.
 
 ## DEV-CORE-4. Renamed interiors are new cells (2026-10-24)

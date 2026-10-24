@@ -5,8 +5,12 @@ DEC-0348(3): the plugins carry only the translation. Every non-text
 value equals the last master that defines it (Morrowind.esm, Tribunal.esm,
 Bloodmoon.esm load in that order and every ESP loads after them), except
 what translating requires: renamed topics and cells with their DELETED
-stubs, speaker-sex and player-sex splits, and journal flags. Those three are structural
-excuses below; anything else needs a row in the layer's `esm-drift-keep` file citing its
+stubs, speaker-sex and player-sex splits, and journal flags. Those and the
+other excuses the code makes are counted by category, and each category
+names the layer's DEVIATIONS.md entries that state it (DEVS); one that
+excuses anything with no live entry behind it fails (TOOL-0485). Anything
+else needs a row in the layer's `esm-drift-keep` file whose note reads
+`<DEV id>: <why>`, the id a live entry of the layer and the why citing its
 DECISIONS entry. A finding that equals an earlier master's value is also
 counted as a "revert", the class DEC-0200 first gated.
 
@@ -49,8 +53,11 @@ pinned English source instead (`mod_findings`).
 Usage: python3 -m tools.checks.check_esm_reverts [--json] [--layer ID] [--keep FILE] [plugin-dir ...]
 The layer (default: the root layer, tools/layout.py) names the English
 masters, their dumps, the plugin directories (its ancestry's, in load order),
-the topic registry and the keep file. --json prints {"reverts": N, "drift": M, "stale": K}. Exit status 1 if any
-finding is left or any keep row is stale.
+the topic registry and the keep file. Prints the findings, the stale rows,
+the undeclared problems, then `excused: <category> <count> (<DEV ids>)` per
+category and `not read: <what> (<DEV id>)` per NOT_READ item. --json prints
+{"reverts": N, "drift": M, "stale": K, "undeclared": U}. Exit status 1 if
+any finding is left, any keep row is stale or any problem is undeclared.
 """
 from __future__ import annotations
 
@@ -65,7 +72,7 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 from tools.checks import cell_refs
-from tools.tree import align
+from tools.tree import align, markers
 from tools.tree import shared
 from tools.tree.english import load as load_english
 
@@ -81,6 +88,81 @@ TEXT_FIELDS = frozenset({"name", "description", "text", "rank_names"})
 PATH_FIELDS = frozenset({"mesh", "icon", "model", "texture", "sound", "sound_path"})
 CELL_FILTERS = frozenset({"Cell", "NotCell"})
 INFO_IDS = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction", "player_faction")
+
+# The DEVIATIONS.md entries (tools/checks/deviations.py) that state each
+# excuse this check makes, by the layer's `deviations` tag: a category that
+# excuses anything must name only live entries, so a logic change cannot
+# land on an excuse no entry declares. A category missing here fails the
+# same way. An empty tuple is an excuse no entry states yet: the survey
+# shows it, and STATUS.md holds it open. A mod layer's override rows
+# (tools/mods/overrides.py) and a keep row carry their own entry, counted as
+# `override <DEV id>` and `keep <DEV id>`.
+DEVS: dict[str, dict[str, tuple[str, ...]]] = {
+    "CORE": {
+        "header": ("DEV-CORE-1",),          # each plugin's Header, not compared
+        "bytecode": ("DEV-CORE-2",),        # a Script's bytecode is not its source's
+        "expansion": ("DEV-CORE-3",),       # last defined by a master the plugin does not name
+        "cell-rename": ("DEV-CORE-4",),     # DELETED cells, clones, cell arguments
+        "topic-rename": ("DEV-CORE-5",),    # DELETED topics, AddTopic ids, re-created infos
+        "topic-merge": (),                  # two English topics under one Spanish one
+        "speaker-sex": ("DEV-CORE-7",),     # Female copies
+        "player-sex": ("DEV-CORE-8",),      # female twins and their male lines' PcSex 0
+        "journal-flags": ("DEV-CORE-9",),   # a Journal entry's quest_state
+        "voiced-twin": ("DEV-CORE-11",),    # a female twin of a voiced line
+        "markers": ("DEV-CORE-14",),        # explicit link markers in her lines
+    },
+    "PFP": {
+        "header": ("DEV-PFP-4",),
+        "sex-split": ("DEV-PFP-3",),        # core's PcSex, speaker sex and F clip on PfP's lines
+        "cell-rename": ("DEV-CORE-4",),     # core's renames carried to the mod
+        "topic-rename": ("DEV-CORE-5",),
+    },
+    "ED": {
+        "header": ("DEV-ED-1", "DEV-ED-2"),
+        "cell-rename": ("DEV-CORE-4",),
+        "topic-rename": ("DEV-CORE-5",),
+    },
+}
+# What the plugins ship beside their records, which this check never reads,
+# by the entry that states it; each entry must be live.
+NOT_READ: dict[str, tuple[tuple[str, str], ...]] = {
+    "CORE": (("the .top files", "DEV-CORE-14"), ("the font line", "DEV-CORE-15")),
+}
+
+
+def count(tally: "collections.Counter[str] | None", category: str, n: int = 1) -> None:
+    if tally is not None and n:
+        tally[category] += n
+
+
+def dev_ids(tag: str, category: str) -> tuple[str, ...] | None:
+    """The entries that state a category's excuses; None when none is declared."""
+    kind, _, dev = category.partition(" ")
+    if kind in ("override", "keep") and dev:
+        return (dev,)
+    return DEVS.get(tag, {}).get(category)
+
+
+def undeclared(tag: str, tally: "collections.Counter[str]", live: frozenset[str]) -> list[str]:
+    """A problem per category that excused something with no live entry
+    behind it, and per NOT_READ entry that is not live."""
+    out: list[str] = []
+    for category, n in sorted(tally.items()):
+        ids = dev_ids(tag, category)
+        if ids is None:
+            out.append(f"esm-reverts: {category} excuses {n} and names no DEV entry (DEVS)")
+        out += [f"esm-reverts: {category} excuses {n} under {d}, no live entry"
+                for d in ids or () if d not in live]
+    out += [f"esm-reverts: {what} ({d}) is no live entry" for what, d in NOT_READ.get(tag, ())
+            if d not in live]
+    return out
+
+
+def survey(tag: str, tally: "collections.Counter[str]") -> list[str]:
+    """The count of each category's excuses, with its entries."""
+    out = [f"excused: {category} {n} ({', '.join(dev_ids(tag, category) or ()) or 'no DEV entry'})"
+           for category, n in sorted(tally.items())]
+    return out + [f"not read: {what} ({d})" for what, d in NOT_READ.get(tag, ())]
 
 
 @dataclass(frozen=True)
@@ -276,15 +358,19 @@ def id_ok(ours: Id, theirs: Id, renames: Renames) -> bool:
     return ours[0] == "cell" and (b, a) in renames.cells
 
 
-def ids_diff(ours_text: str, master_text: str, renames: Renames) -> tuple[str, str] | None:
+def ids_diff(ours_text: str, master_text: str, renames: Renames,
+             tally: "collections.Counter[str] | None" = None) -> tuple[str, str] | None:
     """(ours, master) when the non-visible literals of a script differ
-    beyond a mapped rename, else None."""
+    beyond a mapped rename, else None; `tally` counts the renames passed."""
     ours, theirs = script_ids(ours_text), script_ids(master_text)
     if ours == theirs:
         return None
     if len(ours) == len(theirs):
         bad = [(a, b) for a, b in zip(ours, theirs) if not id_ok(a, b, renames)]
         if not bad:
+            for (role, a), (_r, b) in zip(ours, theirs):
+                if role in ("topic", "cell") and a.lower() != b.lower():
+                    count(tally, role + "-rename")
             return None
         return (", ".join(f"{r} {v!r}" for (r, v), _b in bad),
                 ", ".join(f"{r} {v!r}" for _a, (r, v) in bad))
@@ -335,7 +421,10 @@ def cell_ok(ours: str, master: str, clone: dict[str, str]) -> bool:
 
 
 def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, str],
-                  renames: Renames = NO_RENAMES) -> list[Finding]:
+                  renames: Renames = NO_RENAMES,
+                  tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+    """The findings of every record that is not world or dialogue; `tally`
+    counts the excuses made (DEVS)."""
     tables: list[dict[Key, Record]] = []
     for layer in masters:
         table: dict[Key, Record] = {}
@@ -345,7 +434,9 @@ def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, s
                 table[key] = rec
         tables.append(table)
     out: list[Finding] = []
+    names = [m.name.lower() for m in masters]
     for layer in plugins:
+        own = {m.lower() for m in layer.masters}
         for rec in layer.records:
             key = record_key(rec)
             if key is None or is_deleted(rec):
@@ -355,6 +446,12 @@ def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, s
                 out.append(Finding(key[0], key[1], "<record>", "defined", "no master defines it"))
                 continue
             last, earlier = found[-1], found[:-1]
+            if tally is not None:
+                source = next(n for n, t in zip(reversed(names), reversed(tables)) if key in t)
+                if source not in own:
+                    count(tally, "expansion")
+                if key[0] == "Script" and rec.get("bytecode") != last.get("bytecode"):
+                    count(tally, "bytecode")
             leaves: list[tuple[str, Any, Any]] = []
             walk("", rec, last, record_skip(rec), leaves)
             for path, ours, theirs in leaves:
@@ -363,7 +460,8 @@ def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, s
             if key[0] == "Script" and logic(rec.get("text", "")) != logic(last.get("text", "")):
                 revert = any(logic(rec.get("text", "")) == logic(e.get("text", "")) for e in earlier)
                 out.append(Finding(key[0], key[1], ".text(logic)", "", "", revert))
-            elif key[0] == "Script" and (bad := ids_diff(rec.get("text", ""), last.get("text", ""), renames)):
+            elif key[0] == "Script" and (bad := ids_diff(rec.get("text", ""), last.get("text", ""),
+                                                         renames, tally)):
                 revert = any(ids_diff(rec.get("text", ""), e.get("text", ""), renames) is None
                              for e in earlier)
                 out.append(Finding(key[0], key[1], ".text(ids)", bad[0], bad[1], revert))
@@ -371,10 +469,14 @@ def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, s
                 mine, theirs_l = rec.get(listname) or [], last.get(listname) or []
                 if len(mine) == len(theirs_l):
                     for a, b in zip(mine, theirs_l):
-                        if isinstance(a, dict) and isinstance(b, dict) and ("cell" in a or "cell" in b) \
-                                and not cell_ok(str(a.get("cell", "")), str(b.get("cell", "")), clone):
+                        if not (isinstance(a, dict) and isinstance(b, dict) and ("cell" in a or "cell" in b)):
+                            continue
+                        mine_c, theirs_c = str(a.get("cell", "")), str(b.get("cell", ""))
+                        if not cell_ok(mine_c, theirs_c, clone):
                             out.append(Finding(key[0], key[1], f".{listname}[].cell",
                                                show(a.get("cell")), show(b.get("cell"))))
+                        elif mine_c.lower() != theirs_c.lower():
+                            count(tally, "cell-rename")
     return out
 
 
@@ -459,7 +561,10 @@ def clone_map(masters: list[Layer], plugins: list[Layer]) -> dict[str, str]:
     return out
 
 
-def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str]) -> list[Finding]:
+def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str],
+                tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+    """The findings of every cell and path grid; `tally` counts each
+    DELETED cell, which only a rename makes (DEV-CORE-4)."""
     van_refs, van_cell, van_grid = vanilla_world(masters)
     out: list[Finding] = []
     live: dict[str, list[tuple[Layer, Record]]] = collections.defaultdict(list)
@@ -471,6 +576,8 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
                 grids["int:" + cell.lower() if cell else "ext:%d,%d" % tuple(rec["data"]["grid"])].append(rec)
             elif rec.get("type") == "Cell" and not is_deleted(rec):
                 live[cell_key(rec)].append((layer, rec))
+            elif rec.get("type") == "Cell":
+                count(tally, "cell-rename")
     cell_skip = CELL_DATA_SKIP
 
     def data_diff(k: str, rec: Record, van: Record, label: str) -> None:
@@ -649,13 +756,15 @@ def norm_filters(fs: list[Record]) -> list[Any]:
 
 def info_diff(rec: Record, last: Record, sex_split: bool,
               player_split: bool = False,
-              renames: Renames = NO_RENAMES) -> list[tuple[str, Any, Any]]:
+              renames: Renames = NO_RENAMES,
+              tally: "collections.Counter[str] | None" = None) -> list[tuple[str, Any, Any]]:
     """The non-text fields where `rec` differs from the master's `last`.
 
     `sex_split` excuses the speaker sex of a line split by speaker sex
     (DEC-0274); `player_split` the `PcSex 0` a line split by player
     sex adds in its last slot (DEC-0388, align.is_split_male); `renames`
-    the topic and cell renames a script id may carry (ids_diff).
+    the topic and cell renames a script id may carry (ids_diff). `tally`
+    counts the renames and a Journal entry's changed quest_state.
     """
     if player_split:
         rec = dict(rec, filters=list(rec.get("filters") or [])[:-1])
@@ -674,10 +783,13 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
         out.append((".filters", rec.get("filters"), last.get("filters")))
     if logic(rec.get("script_text", "")) != logic(last.get("script_text", "")):
         out.append((".script_text(logic)", rec.get("script_text"), last.get("script_text")))
-    elif (bad := ids_diff(rec.get("script_text", ""), last.get("script_text", ""), renames)):
+    elif (bad := ids_diff(rec.get("script_text", ""), last.get("script_text", ""), renames, tally)):
         out.append((".script_text(ids)", bad[0], bad[1]))
-    if rec.get("data", {}).get("dialogue_type") != "Journal" and rec.get("quest_state") != last.get("quest_state"):
-        out.append((".quest_state", rec.get("quest_state"), last.get("quest_state")))
+    if rec.get("quest_state") != last.get("quest_state"):
+        if rec.get("data", {}).get("dialogue_type") != "Journal":
+            out.append((".quest_state", rec.get("quest_state"), last.get("quest_state")))
+        else:
+            count(tally, "journal-flags")
     return out
 
 
@@ -743,7 +855,10 @@ def split_order(infos: list[Record]) -> list[Finding]:
 
 def check_dialogue(masters: list[Layer], plugins: list[Layer],
                    refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]],
-                   cells: frozenset[tuple[str, str]] = frozenset()) -> list[Finding]:
+                   cells: frozenset[tuple[str, str]] = frozenset(),
+                   tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+    """The findings of every topic and info; `tally` counts the excuses made
+    (DEVS)."""
     out: list[Finding] = []
     renames = Renames(es_to_en, cells)
     en_order, en_dials = merged_topics(masters)
@@ -778,7 +893,11 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
             prev, before = before, (rec if rec.get("type") == "DialogueInfo" else None)
             if rec.get("type") == "Dialogue":
                 topic = str(rec["id"]).lower()
-                if not is_deleted(rec):
+                if is_deleted(rec):
+                    count(tally, "topic-rename")
+                else:
+                    if len(es_to_en.get(topic, ())) > 1:
+                        count(tally, "topic-merge")
                     mine = rec.get("dialogue_type")
                     for en in sorted(es_to_en.get(topic, set()) | {topic}):
                         if en in en_dials and en_dials[en].get("dialogue_type") != mine:
@@ -799,6 +918,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 _t, en_topic, en_id = refit[id(rec)]
                 cands = [(t, i) for t, i in by_info_id.get(en_id, []) if t == en_topic] or \
                         [(en_topic, i) for i in [x for _t, x in by_info_id.get(en_id, [])]]
+                count(tally, "topic-rename", 1 if cands else 0)
             if cands:
                 partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True, split, renames)))
     # field comparison, with Female copies and their originals; every key is
@@ -823,6 +943,10 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 if orig is not None:
                     if align.player_sex_copy_of(rec, orig) is None:
                         has_copy.add((topic, orig["id"]))
+                        count(tally, "speaker-sex")
+                    else:
+                        count(tally, "player-sex")
+                        count(tally, "voiced-twin", 1 if orig.get("sound_path") else 0)
                     copies[(topic, rec["id"])] = orig
         copy_ids |= set(copies)
         topic = ""
@@ -838,13 +962,17 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 if (name, index) not in theirs and name in journal_index and index not in journal_index[name]:
                     out.append(Finding("DialogueInfo", rec["id"], ".script_text(journal)",
                                        f"{name} {index}", "no such journal index"))
+            if tally is not None and "@" in str(rec.get("text") or "") \
+                    and markers.has_marker(str(rec["text"])):
+                count(tally, "markers")
             if (topic, rec["id"]) in copies:
                 continue
             if p is None:
                 out.append(Finding("DialogueInfo", rec["id"], "<info>", topic, "no English partner"))
                 continue
             split = (topic, rec["id"]) in has_copy and rec.get("data", {}).get("speaker_sex") == "Male"
-            for path, a, b in info_diff(rec, p[1], split, (topic, rec["id"]) in player_split, renames):
+            for path, a, b in info_diff(rec, p[1], split, (topic, rec["id"]) in player_split,
+                                        renames, tally):
                 out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
     # Script records' journal writes the master's script does not make
     master_scripts = {str(r.get("id", "")).lower(): r for layer in masters for r in layer.records
@@ -983,12 +1111,16 @@ def cell_pairs(masters: list[Layer], plugins: list[Layer], clone: dict[str, str]
 
 
 def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str, str, str]],
-          es_to_en: dict[str, set[str]]) -> list[Finding]:
+          es_to_en: dict[str, set[str]],
+          tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+    """Every finding of the plugins against the masters; `tally` counts the
+    excuses made, each plugin's Header among them (DEVS)."""
     clone = clone_map(masters, plugins)
     cells = cell_pairs(masters, plugins, clone)
-    return (check_records(masters, plugins, clone, Renames(es_to_en, cells))
-            + check_cells(masters, plugins, clone)
-            + check_dialogue(masters, plugins, refit, es_to_en, cells))
+    count(tally, "header", len(plugins))
+    return (check_records(masters, plugins, clone, Renames(es_to_en, cells), tally)
+            + check_cells(masters, plugins, clone, tally)
+            + check_dialogue(masters, plugins, refit, es_to_en, cells, tally))
 
 
 class LazyPairs:
@@ -1006,7 +1138,7 @@ class LazyPairs:
         return pair in self.found
 
 
-def mod_findings(layer: str) -> list[Finding]:
+def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """A mod layer's findings (plan D7, I2): the English side is the
     masters plus the pinned source, the Spanish side the layer's plugin, and
     each emitted record is compared with the source record it maps from
@@ -1019,7 +1151,8 @@ def mod_findings(layer: str) -> list[Finding]:
     are the source's logic for it: its dropped filter slots, and the copies
     it deletes to keep a line whole are not compared. Only
     the layer's records are read, so the parent's findings and keep rows
-    stay the parent's (plan I6)."""
+    stay the parent's (plan I6). `tally` counts the excuses made (DEVS):
+    the header, each half's split excuse, and each override by its entry."""
     from typing import cast  # noqa: E402
     from tools.layout import tree  # noqa: E402
     from tools.mods import generate, merge, source as mod_source  # noqa: E402
@@ -1032,11 +1165,13 @@ def mod_findings(layer: str) -> list[Finding]:
     masters = [Layer(f.name, f.masters, f.records) for f in maps.english_files]
     masters.append(Layer(src.pin.file, header_masters(src.records),
                          [r for r in src.records if r.get("type") not in plain]))
-    plugin = Layer(str(layout.layer(layer).mod), header_masters(built),
+    # The pinned source counts as a master the plugin names: it replaces it.
+    plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])
     renames = Renames(maps.es_to_en, cast(frozenset[tuple[str, str]],
                                           LazyPairs(lambda: maps.cell_pairs)))
-    out = check_records(masters, [plugin], {}, renames)
+    count(tally, "header")
+    out = check_records(masters, [plugin], {}, renames, tally)
     partners: dict[tuple[str, ...], Record] = {}
     # The halves of the lines the parent splits by sex (generate.mapped_keys):
     # each may add the split's PcSex filter in its last slot and its speaker sex.
@@ -1053,6 +1188,8 @@ def mod_findings(layer: str) -> list[Finding]:
             pin = mod_source.record_key(rec, str(dial.get("id")))
             if maps.overrides.of(pin):
                 rec = dict(rec, filters=maps.overrides.filters(pin, rec))
+                for row in maps.overrides.of(pin):
+                    count(tally, f"override {row.dev}")
             if not merge.deleted(rec):
                 dropped.update(key for key, gone in states if gone)
         partners.update((key, rec) for key in keys)
@@ -1079,26 +1216,34 @@ def mod_findings(layer: str) -> list[Finding]:
                 speaker = str(partner.get("data", {}).get("speaker_sex") or "Any") == "Any"
                 # A twin on its own clip plays the male path plus F (DEC-0399(3)).
                 sound = str(partner.get("sound_path") or "")
-                if sound and str(rec.get("sound_path") or "") == align.twin_sound_path(sound):
+                clip = bool(sound) and str(rec.get("sound_path") or "") == align.twin_sound_path(sound)
+                if clip:
                     rec = dict(rec, sound_path=partner.get("sound_path"))
-            for path, ours, theirs in info_diff(rec, partner, speaker, player, renames):
+                ours_sex = rec.get("data", {}).get("speaker_sex")
+                count(tally, "sex-split", player + clip
+                      + (speaker and ours_sex != partner.get("data", {}).get("speaker_sex")))
+            for path, ours, theirs in info_diff(rec, partner, speaker, player, renames, tally):
                 out.append(Finding(kind, str(rec.get("id")), path, show(ours), show(theirs)))
     return out
 
 
 def main(argv: list[str]) -> int:
+    from tools.checks import deviations  # noqa: E402
     from tools.layout import tree  # noqa: E402
     from tools.tree import keeps  # noqa: E402
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    ap.add_argument("--json", action="store_true", help='print {"reverts": N, "drift": M, "stale": K}')
+    ap.add_argument("--json", action="store_true",
+                    help='print {"reverts": N, "drift": M, "stale": K, "undeclared": U}')
     ap.add_argument("--layer", help="the layer (default: the root layer)")
     ap.add_argument("--keep")
     ap.add_argument("roots", nargs="*")
     args = ap.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
+    tag = str(layout.layer(layer).deviations)
+    tally: collections.Counter[str] = collections.Counter()
     if layout.layer(layer).mod is not None:
-        findings = mod_findings(layer)
+        findings = mod_findings(layer, tally)
         keep = args.keep or str(layout.place(layer, "esm-drift-keep"))
     else:
         dumps = [(m, str(layout.english(m))) for m in layout.masters(layer)]
@@ -1109,8 +1254,19 @@ def main(argv: list[str]) -> int:
         masters = load_masters(dumps)
         plugins = [load_plugin(r) for r in roots]
         findings = check(masters, plugins, refit_pairs(masters, plugins, roots, registry),
-                         registry_map(registry))
+                         registry_map(registry), tally)
     kept = keeps.read(keep, KEEP_COLUMNS, wildcard=("field",))
+    # A keep row sanctions a logic change, so it names the layer's live entry
+    # that states it, and the DEC or TOOL entry that holds the reason.
+    live = deviations.live_ids(layout)
+    own = frozenset(d for d in live if d.startswith(f"DEV-{tag}-"))
+    problems = undeclared(tag, tally, live)
+    for row in kept.rows.values():
+        problem = deviations.note_problem(row.note, own, cite=True)
+        if problem is not None:
+            problems.append(f"esm-reverts: {row.where()} {problem}")
+        else:
+            count(tally, "keep " + row.note.split(":", 1)[0])
     used: set[keeps.Key] = set()
     left: list[Finding] = []
     for f in findings:
@@ -1122,14 +1278,18 @@ def main(argv: list[str]) -> int:
     stale = kept.stale(used)
     reverts = sum(1 for f in left if f.revert)
     if args.json:
-        print(json.dumps({"reverts": reverts, "drift": len(left), "stale": len(stale)}))
+        print(json.dumps({"reverts": reverts, "drift": len(left), "stale": len(stale),
+                          "undeclared": len(problems)}))
     else:
         for f in left:
             print(f.line())
         for row in stale:
             print(row.stale_line("esm-reverts"))
-        print(f"esm-reverts: {len(left)} drift ({reverts} reverts), {keeps.summary(len(stale), len(kept))}")
-    return 1 if left or stale else 0
+        for line in problems + survey(tag, tally):
+            print(line)
+        print(f"esm-reverts: {len(left)} drift ({reverts} reverts), {keeps.summary(len(stale), len(kept))}, "
+              f"{len(problems)} undeclared")
+    return 1 if left or stale or problems else 0
 
 
 if __name__ == "__main__":

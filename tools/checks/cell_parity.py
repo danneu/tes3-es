@@ -68,7 +68,9 @@ covers cells against a Spanish one that covers none is a loss (a Spanish
 ShowMap naming only an interior covers nothing, and cell_refs.py accepts
 it). Exceptions: the layer's `cell-parity-keep` file (kind, value, note), with
 the kind and the value as the report prints them ("ShowMap <value>" for a
-ShowMap literal; "<Type> <id>" for a record finding).
+ShowMap literal; "<Type> <id>" for a record finding), and the note
+`<DEV id>: <why>` naming the layer's live entry and citing its DEC or TOOL
+entry (keep_notes).
 
 Not done, and why:
   - one Spanish -> English topic map across masters: the same English
@@ -115,7 +117,7 @@ import os
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import TYPE_CHECKING, Any, Iterable
 
 from tools.tree import align  # noqa: E402
 from tools.checks import cell_refs  # noqa: E402
@@ -123,6 +125,9 @@ from tools.tree import keeps  # noqa: E402
 from tools.edit import rename_cell  # noqa: E402
 from tools.links import topics  # noqa: E402
 from tools.tree.english import load as load_english
+
+if TYPE_CHECKING:
+    from tools.layout import Tree
 
 Record = dict[str, Any]
 RefKey = tuple[str, int, int, int]
@@ -741,6 +746,18 @@ def load_json(path: str) -> list[Record]:
     return data if isinstance(data, list) else []
 
 
+def keep_notes(layout: Tree, layer: str, kept: keeps.Keeps) -> list[str]:
+    """A problem per keep row whose note does not read `<DEV id>: <why>`
+    with a live entry of the layer and a DEC or TOOL cite: a row sanctions a
+    cell value that covers other cells than the English, a logic change."""
+    if not kept.rows:
+        return []
+    from tools.checks import deviations  # noqa: E402
+    live = deviations.live_ids(layout, layer)
+    return [f"cell-parity: {row.where()} {problem}" for row in kept.rows.values()
+            if (problem := deviations.note_problem(row.note, live, cite=True)) is not None]
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--layer", help="the layer (default: the root layer)")
@@ -760,7 +777,7 @@ def main(argv: list[str]) -> int:
         kept = keeps.read(args.keep or str(layout.place(layer, "cell-parity-keep")),
                           KEEP_COLUMNS, choices={"kind": KINDS})
         used: set[keeps.Key] = set()
-        lines = mod_check(layer, kept, used)
+        lines = keep_notes(layout, layer, kept) + mod_check(layer, kept, used)
         for line in lines:
             print(line)
         stale = kept.stale(used)
@@ -785,8 +802,8 @@ def main(argv: list[str]) -> int:
         file_master.update(dict.fromkeys(part, layout.plugin_master(directory)))
     kept = keeps.read(keep, KEEP_COLUMNS, choices={"kind": KINDS})
     used = set()
-    lines = check(masters, corpus, kept, used, topics.read_registry(registry),
-                  file_master)
+    lines = keep_notes(layout, layer, kept) + check(masters, corpus, kept, used,
+                                                    topics.read_registry(registry), file_master)
     for line in lines:
         print(line)
     stale = kept.stale(used)

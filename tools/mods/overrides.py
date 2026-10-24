@@ -39,7 +39,6 @@ Record = dict[str, Any]
 COLUMNS: tuple[str, ...] = ('record', 'change', 'filters', 'note')
 DROP = re.compile(r'drop-filter ([0-5])')
 UNSPLIT = 'unsplit'
-NOTE = re.compile(r'(DEV-[A-Z][A-Z0-9]*-[1-9]\d*): (\S.*)')
 
 
 class OverrideError(ValueError):
@@ -137,13 +136,12 @@ def read(layout: Tree, layer: str) -> Overrides:
         if change != UNSPLIT and not DROP.fullmatch(change):
             raise OverrideError(f'{where}: change must be `drop-filter <slot>` or `unsplit`, '
                                 f'not {change!r}')
-        note = NOTE.fullmatch(row.note)
-        if note is None:
-            raise OverrideError(f'{where}: the note must be `<DEV id>: <why>`, not {row.note!r}')
+        problem = deviations.note_problem(row.note, live)
+        if problem is not None:
+            raise OverrideError(f'{where}: {problem}')
+        note = deviations.NOTE.fullmatch(row.note)
+        assert note is not None
         dev = note.group(1)
-        if dev not in live:
-            raise OverrideError(f'{where}: {dev} is no live entry of the layer\'s '
-                                'DEVIATIONS.md')
         if not record.startswith('DialogueInfo:'):
             raise OverrideError(f'{where}: only an INFO can be overridden, not {record!r}')
         rows.append(Override(record, change, digest, dev, where))

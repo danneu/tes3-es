@@ -22,6 +22,18 @@ HEAD = ('# Deviations\n\n<!-- history-note -->\n> ## not a heading DEV-OLD-9\n'
         '<!-- /history-note -->\n\nTemplate:\n\n    ## DEV-TAG-N. Title (YYYY-MM-DD)\n\n')
 
 
+class NoteTest(unittest.TestCase):
+    def test_a_row_that_sanctions_a_logic_change_names_a_live_entry(self) -> None:
+        live = frozenset({'DEV-CORE-10'})
+        self.assertIsNone(deviations.note_problem('DEV-CORE-10: a reason (DEC-0350)', live, cite=True))
+        self.assertIsNone(deviations.note_problem('DEV-CORE-10: a reason', live))
+        for note, wanted in (('DEC-0350: a reason', 'the note must be'),
+                             ('DEV-CORE-9: a reason (DEC-0350)', 'DEV-CORE-9 is no live entry'),
+                             ('DEV-CORE-10: a reason', 'must cite')):
+            with self.subTest(note):
+                self.assertIn(wanted, deviations.note_problem(note, live, cite=True) or '')
+
+
 class ParseTest(unittest.TestCase):
     def test_a_well_formed_file_has_no_problem(self) -> None:
         found, problems = deviations.parse(HEAD + entry('PFP', 1) + entry('PFP', 3), 'PFP')
