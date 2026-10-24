@@ -113,7 +113,8 @@ earlier owner call go to the owner.
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
   (P0 done: `layers/pfp/` is a draft layer; P1's mechanism done: the own
   records store, the format-only rule, ctx, batches and runs on the layer;
-  P1's translation run and format review next). `just build pfp` writes the
+  P1's translation run, brief `docs/briefs/20261024-pfp-p1-brief.md`,
+  and format review next). `just build pfp` writes the
   draft plugin and `tmp/pfp/Patch for Purists.refused.tsv`, the refusals by
   reason; `python3 -m tools.mods.strings list --layer pfp --counts` counts
   the strings by kind and reason. A fresh clone needs `just mod-fetch pfp <ESM>`. Open
