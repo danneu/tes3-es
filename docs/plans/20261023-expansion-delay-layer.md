@@ -369,6 +369,7 @@ Each step leaves `just check` green.
 - Q6. Header. Decided (owner, 2026-10-23): author "Half11 (traducción: danneu)" (27 of the field's 32 bytes) and a
   Spanish description written as an own table row. Rejected: keeping the
   English description, which leaks English into the launcher.
-- Q7. Version. Decided (owner, 2026-10-23): the layer's own version, starting at 0.1.0,
+- Q7. Version. Decided (owner, 2026-10-23; start corrected 2026-10-24): the layer's own
+  version, starting at 0.0.1 and bumped 0.0.n per release, as tes3-es does,
   with the LEEME naming ED 1.3. Rejected: reusing "1.3", which leaves no
   room for our own fixes.
