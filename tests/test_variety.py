@@ -218,5 +218,28 @@ class OwnHitsTests(unittest.TestCase):
         self.assertEqual([row[1] for row in rows], ["open"])
         self.assertEqual((skipped, used), (2, {"book:kept"}))
 
+
+class KeptRowsTests(unittest.TestCase):
+    """A `variety-keep` row keeps only the vosotros register: a peninsular
+    word in a kept record is reported like any other (variety.kept_rows)."""
+
+    VOS = ("Book", "kept", "text", "vosotros", "Escuchad", "[Escuchad]")
+    LEX = ("Book", "kept", "text", "lexicon", "echará de menos", "[echará de menos]")
+
+    def test_a_kept_record_reports_its_lexicon_hits_only(self) -> None:
+        used: set[str] = set()
+        self.assertEqual(variety.kept_rows([self.VOS, self.LEX], "book:kept", used), [self.LEX])
+        self.assertEqual(used, {"book:kept"})
+
+    def test_a_row_with_no_vosotros_left_is_not_used(self) -> None:
+        used: set[str] = set()
+        self.assertEqual(variety.kept_rows([self.LEX], "book:kept", used), [self.LEX])
+        self.assertEqual(used, set())
+
+    def test_an_unkept_record_reports_everything(self) -> None:
+        used: set[str] = set()
+        self.assertEqual(variety.kept_rows([self.VOS, self.LEX], None, used),
+                         [self.VOS, self.LEX])
+
 if __name__ == "__main__":
     unittest.main()

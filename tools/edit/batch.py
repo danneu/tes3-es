@@ -176,7 +176,8 @@ Usage:
             es_new -- except the ids the item's "unprotect" list names;
           * tools/checks/variety.py finds no hit left in es_new, unless the
             item's "note" keeps the hits in the variety brief's form,
-            "keeps archaic register: <why>" (`VARIETY_KEEP`);
+            "keeps archaic register: <why>" (`VARIETY_KEEP`); a record the
+            layer's `variety-keep` list names keeps its vosotros hits;
           * no player-sex pair is left with its twin saying what its male
             line says, unless a half's note starts "unsplit:" or
             "identical:" or the pair row (`--pairs`) is excused
@@ -921,8 +922,10 @@ def link_kind(item: Mapping[str, Any],
     return (rec.get("data") or {}).get("dialogue_type"), rec.get("quest_state")
 
 
-def check_item(item, es, vocab, lexicon, rec=None):
-    """-> (failures, warnings, noop) for one batch item."""
+def check_item(item, es, vocab, lexicon, rec=None, kept=False):
+    """-> (failures, warnings, noop) for one batch item. `kept`: the
+    layer's `variety-keep` list names the record, so its vosotros stays
+    (tools/checks/variety.py#kept_rows)."""
     fails, warns = [], []
     es_new = item.get("es_new")
     if not isinstance(es_new, str) or not es_new.strip():
@@ -1002,7 +1005,8 @@ def check_item(item, es, vocab, lexicon, rec=None):
         left = []
         for piece in scan_texts(str(item.get("type", "")), field, es_new):
             for _, _, word, cat in variety.hits(piece, lexicon):
-                left.append(f"{cat}:{word}")
+                if not (kept and cat == "vosotros"):
+                    left.append(f"{cat}:{word}")
         if left:
             fails.append("variety hits remain: " + ", ".join(sorted(set(left))))
 
@@ -1329,6 +1333,8 @@ def apply(args: argparse.Namespace) -> int:
     # owner approved that item's id (TOOL-0412, DEC-0003).
     listed_rows = variety.read_skip(args.skip if args.skip
                                     else variety.protected_lists(args.layer))
+    keep_path = variety.default_keep(args.layer)
+    kept_rows = variety.read_skip([keep_path] if keep_path else [])
     allowed = {str(i).lower() for i in args.allow_protected}
     allowed_used: set[str] = set()
     for item in items:
@@ -1377,8 +1383,9 @@ def apply(args: argparse.Namespace) -> int:
         # The record carries the quest state and the dialogue kind the
         # link check needs; the item's meta may be absent (see link_kind).
         rec = next((r for r, t in held if t == es), held[0][0])
+        kept = align.listed_key(f"{rtype}:{rid}".lower(), kept_rows) is not None
         item_fails, item_warns, noop = check_item(item, es, vocab, lexicon,
-                                                  rec)
+                                                  rec, kept)
         if not noop:
             item_fails.extend(twin_article_fails(item, index, batch_texts))
             item_fails.extend(twin_identical_fails(item, index, batch_texts, batch_notes,

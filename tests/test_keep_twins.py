@@ -70,7 +70,8 @@ class RecordListTests(unittest.TestCase):
     def test_variety_keeps_the_twin_under_its_male_lines_row(self) -> None:
         report, out, err = self.variety(self.listing("keep.txt", "DialogueInfo:10"))
         self.assertEqual(report.splitlines()[1:], [])
-        self.assertIn("0 hits in 0 records (2 records skipped), 0 stale (1 kept)", out)
+        # A kept record is scanned, not skipped: only its vosotros is kept.
+        self.assertIn("0 hits in 0 records (0 records skipped), 0 stale (1 kept)", out)
         self.assertNotIn("stale", err)
 
     def test_the_twins_hits_alone_keep_the_male_row_used(self) -> None:

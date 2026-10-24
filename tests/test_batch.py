@@ -428,6 +428,22 @@ class BatchIdentityTests(unittest.TestCase):
             if result_wanted:
                 self.assertIn("variety hits remain", output)
 
+    def test_a_kept_record_keeps_vosotros_but_not_a_peninsular_word(self) -> None:
+        from tools.checks import variety
+        self.lexicon.write_text("pattern\tnote\treplacement\n"
+                                "(?<![^\\W\\d_])ech\\w+\\s+de\\s+menos\techar de menos\textrañar\n",
+                                encoding="utf-8")
+        lexicon = variety.read_lexicon([str(self.lexicon)])
+        item = {"type": "Book", "id": "kept", "field": "text", "es_new": "Escuchad: nadie me extrañará."}
+        fails, _warns, _noop = batch.check_item(item, "Escuchad.", None, lexicon, kept=True)
+        self.assertEqual(fails, [])
+        item["es_new"] = "Escuchad: nadie me echará de menos."
+        fails, _warns, _noop = batch.check_item(item, "Escuchad.", None, lexicon, kept=True)
+        self.assertEqual(fails, ["variety hits remain: lexicon:echará de menos"])
+        item["es_new"] = "Escuchad: nadie me extrañará."
+        fails, _warns, _noop = batch.check_item(item, "Escuchad.", None, lexicon)
+        self.assertEqual(fails, ["variety hits remain: vosotros:Escuchad"])
+
     def test_ungluing_a_placeholder_plural_needs_no_force(self) -> None:
         # The engine reads "%PCRaces" as %PCRace and a letter "s".
         path = self.write_records("topic.json", self.dialogue("First", "Más %PCRaces como tú."))

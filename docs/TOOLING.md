@@ -781,3 +781,11 @@ Rule: a translation layer's plugin header lists its English masters, then every 
 Why: the core plugins restate hundreds of the same lines with different Spanish, and the last loaded wins, so a wrong `content=` order silently played stale copies. OpenMW refuses a plugin whose master is missing or loads later, so the error now shows at startup. The Spanish masters follow the English ones so the cell references' master indices stay put.
 
 Rejected: a warning in LEEME alone, which nothing enforces; the built file sizes, which change on every build while the engine compares names only.
+
+## TOOL-0505. A `variety-keep` row keeps only vosotros (2026-10-24)
+
+Rule: `just variety` reports a kept record's lexicon hits like any other, and counts only its vosotros hits as kept (`tools/checks/variety.py#kept_rows`); a row with no vosotros left is stale. `batch-apply`'s variety gate takes the same rule for a record the layer's `variety-keep` names. The list still names the records no script edits (DEC-0003).
+
+Why: a row hid every hit in its record, so 11 peninsular words sat in kept books ("nadie me echará de menos", "algún que otro", "haber de"), though DEC-0039 keeps only the archaic register there. All 11 were reworded in core and PfP.
+
+Rejected: a per-word list of kept forms per row (129 forms over 56 records, churned by every rewrite, and a new column for every reader of the shared list format); word rows for a deliberate lexicon archaism, which no hit needs.

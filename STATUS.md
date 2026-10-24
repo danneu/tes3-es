@@ -134,10 +134,6 @@ earlier owner call go to the owner.
   / `== 15` rungs; the Dark Elf and Breton female disposition-30 clothing
   ladders; the Dark Elf crime runs; the same-threshold duplicates no cap
   can split; the Random100 ladders still out of order.
-- **Variety keep by word** (owner idea, 2026-10-24): `variety-keep.txt`
-  protects a whole record; a per-book list of the kept words would keep
-  the rule from hiding new hits in the same book. PfP copies 28 of core's
-  rows for now (`layers/pfp/keep/variety-keep.txt`).
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

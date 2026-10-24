@@ -25,17 +25,17 @@ plus Cell names, Topic/Greeting/Persuasion ids, and the player-visible string
 literals in scripts.
 
 Records named in the layer's `spell-nofix` list (deliberate misspellings)
-and its `variety-keep` list (deliberate archaic vosotros: 36 Lessons,
-Tribunal and Daedric speech, prophecies) are not reported (`--skip`, both by
-default). Both files are `Type:id<TAB># reason`, one record per line. A
-player-sex female twin `<id>F` is listed when its male line is
-(`tools/tree/align.py#listed_key`), so its hits count toward that row.
+are not reported (`--skip`). The `variety-keep` list (deliberate archaic
+vosotros: 36 Lessons, Tribunal and Daedric speech, prophecies; `--keep`)
+keeps only that register: a kept record's vosotros hits are counted as
+kept, and its lexicon hits are reported like any other, since a peninsular
+word is no part of the register the row keeps. Both files are
+`Type:id<TAB># reason`, one record per line. A player-sex female twin
+`<id>F` is listed when its male line is (`tools/tree/align.py#listed_key`),
+so its hits count toward that row.
 
-The `variety-keep` list is this report's own exception file, so `--keep`
-reads it a second time: a skipped record it names is still scanned, its hits
-are counted as kept, and a row whose record has no peninsular usage left --
-or names a record that is no longer in the tree -- is reported as stale, one
-line per row:
+A `variety-keep` row whose record has no vosotros left -- or names a record
+that is no longer in the tree -- is reported as stale, one line per row:
 
     variety: stale <file>:<line> <Type:id> <reason>
 
@@ -441,12 +441,22 @@ def read_keep(path):
 Row = tuple[str, str, str, str, str, str]
 
 
+def kept_rows(found: list[Row], kept_by: str | None, used: set[str]) -> list[Row]:
+    """The rows a record reports: under a `variety-keep` row, all but its
+    vosotros hits, which mark the row used."""
+    if kept_by is None:
+        return found
+    if any(row[3] == "vosotros" for row in found):
+        used.add(kept_by)
+    return [row for row in found if row[3] != "vosotros"]
+
+
 def own_hits(owns: Iterable[Any], skip: Collection[str], keep: Mapping[str, Any],
              text_hits: Callable[[str], list[tuple[int, int, str, str]]],
              used: set[str]) -> tuple[list[Row], int]:
     """A mod layer's own texts (`location`, `field`, `spanish`) as report
-    rows, and the number of records skipped. A record is skipped, or kept
-    and its row in `keep` added to `used`, as main's plugin loop does."""
+    rows, and the number of records skipped, each record as main's plugin
+    loop takes it (`kept_rows`)."""
     rows: list[Row] = []
     skipped: set[str] = set()
     for own in owns:
@@ -458,12 +468,11 @@ def own_hits(owns: Iterable[Any], skip: Collection[str], keep: Mapping[str, Any]
         rtype, _, rid = own.location.partition(":")
         found = [(rtype, rid, own.field, category, word, snippet(own.spanish, a, b))
                  for a, b, word, category in text_hits(own.spanish)]
-        if kept_by is not None and found:
-            used.add(kept_by)
         if skipped_by is not None:
+            kept_rows(found, kept_by, used)
             skipped.add(low)
             continue
-        rows.extend(found)
+        rows.extend(kept_rows(found, kept_by, used))
     return rows, len(skipped)
 
 
@@ -496,7 +505,10 @@ def main(argv=None):
         args.keep = default_keep(layer)
 
     lexicon = read_lexicon(args.lexicon or default_lexicon(layer))
-    skip = read_skip(args.skip if args.skip else protected_lists(layer))
+    # The keep list is not a skip list: it excuses only vosotros (`kept_rows`).
+    keep_path = os.path.realpath(args.keep) if args.keep else None
+    skip = read_skip([path for path in (args.skip or protected_lists(layer))
+                      if os.path.realpath(path) != keep_path])
     keep = read_keep(args.keep)
 
     rows = []
@@ -531,12 +543,11 @@ def main(argv=None):
                 for a, b, word, category in text_hits(text):
                     found.append((rtype, rid, field, category, word,
                                   snippet(text, a, b)))
-        if kept_by is not None and found:
-            used.add(kept_by)
         if skipped_by is not None:
+            kept_rows(found, kept_by, used)
             skipped += 1
             continue
-        rows.extend(found)
+        rows.extend(kept_rows(found, kept_by, used))
 
     stale = [keep[key] for key in keep if key not in used]
 
