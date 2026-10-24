@@ -79,7 +79,8 @@ a { color: var(--accent); }
 .bar { height: 3px; background: var(--bg3); border-radius: 2px; margin-top: 3px; overflow: hidden; }
 .bar { display: flex; }
 .bar > i { display: block; height: 100%; background: var(--good); }
-.bar > i.review { background: var(--warn); }
+.bar > i.silent { background: var(--fg2); }
+.bar > i.wait { background: var(--warn); }
 
 /* Main */
 #main { flex: 1; height: 100%; overflow-y: auto; }
@@ -577,16 +578,19 @@ function groupRow(g) {
   var done = withEs + skipped;
   lbl.appendChild(el("span", "n", done + "/" + files + (stale ? " / " + stale + " stale" : "")));
   row.appendChild(lbl);
-  /* green: heard and kept; yellow: waiting in the review queue */
-  var review = Math.min(g.to_review || 0, done);
+  /* green: heard clips; grey: heard no-speech marks (nothing to voice);
+     yellow: clips and marks waiting in the review queue */
+  var clipsWait = Math.min(g.clips_to_review || 0, withEs);
+  var marksWait = Math.min(g.marks_to_review || 0, skipped);
+  var review = clipsWait + marksWait;
   var share = function (n) { return (files ? Math.min(100, (n / files) * 100) : 0) + "%"; };
   var bar = el("div", "bar");
-  var ok = el("i");
-  ok.style.width = share(done - review);
-  bar.appendChild(ok);
-  var wait = el("i", "review");
-  wait.style.width = share(review);
-  bar.appendChild(wait);
+  var parts = [["heard", withEs - clipsWait], ["silent", skipped - marksWait], ["wait", review]];
+  for (var p = 0; p < parts.length; p++) {
+    var seg = el("i", parts[p][0]);
+    seg.style.width = share(parts[p][1]);
+    bar.appendChild(seg);
+  }
   row.appendChild(bar);
   row.title = g.key + " -- " + files + " files, " + withText + " with text, " +
     withEs + " with Spanish audio, " + skipped + " skipped, " + review + " to review, " +
@@ -1954,9 +1958,11 @@ function buildChip(f, c, index) {
   confirmClick(del, "Delete", function () { deleteCandidate(f, id); });
   chip.appendChild(del);
   chip.appendChild(el("span", "inputs", candInputs(c)));
-  var pr = el("button", "pick", "Promote");
-  pr.addEventListener("click", function () { promote(f, id, pr); });
-  chip.appendChild(pr);
+  if (!promoted) {
+    var pr = el("button", "pick", "Promote");
+    pr.addEventListener("click", function () { promote(f, id, pr); });
+    chip.appendChild(pr);
+  }
   chip.title = [id, c.seed !== undefined ? "seed " + c.seed : "", c.created || ""]
     .filter(Boolean).join(" / ");
   return chip;
@@ -2469,9 +2475,13 @@ function renderReviewCard(item, f) {
         confirmClick(del, "Delete", function () { reviewDeleteCandidate(candId(c)); });
         chip.appendChild(del);
         chip.appendChild(el("span", "inputs", candInputs(c)));
-        var use = el("button", "pick", "Use");
-        use.addEventListener("click", function () { reviewUse(candId(c)); });
-        chip.appendChild(use);
+        if (isPromoted(f, c)) {
+          chip.appendChild(el("span", "chk pick", "in use"));
+        } else {
+          var use = el("button", "pick", "Use");
+          use.addEventListener("click", function () { reviewUse(candId(c)); });
+          chip.appendChild(use);
+        }
         strip.appendChild(chip);
       }(cands[i], i));
     }

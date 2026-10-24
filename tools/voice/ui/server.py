@@ -1129,7 +1129,8 @@ class Handler(BaseHTTPRequestHandler):
                 "with_candidates": 0,
                 "skipped": 0,
                 "stale": 0,
-                "to_review": 0,
+                "clips_to_review": 0,
+                "marks_to_review": 0,
             }
             for group in built.groups
         }
@@ -1152,9 +1153,11 @@ class Handler(BaseHTTPRequestHandler):
                 row["stale"] += 1
             # What the review queue holds (State.review_queue): an unheard
             # clip or mark, or a stale clip.
-            if ((folded in spanish or folded in skipped)
-                    and (made.get("review") == store.REVIEW_AUTO or stale)):
-                row["to_review"] += 1
+            unheard = made.get("review") == store.REVIEW_AUTO
+            if folded in spanish and (unheard or stale):
+                row["clips_to_review"] += 1
+            elif folded in skipped and unheard:
+                row["marks_to_review"] += 1
         return [
             {
                 "key": group["key"],
