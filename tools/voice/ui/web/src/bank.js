@@ -1,9 +1,9 @@
 // One bank's state and every action on it. A view shows this state and calls
 // these actions; a shortcut calls the same actions (plan/261024-1212/D4).
-// Every change to a line goes through putFile or loadFiles, which also
-// refresh the sidebar (plan/261024-1212/I3).
+// Every change to a line goes through loadBank, loadFiles or putFile, which
+// bump the revision and refresh the sidebar (plan/261024-1212/I3).
 import { batch, createEffect, createMemo, createRoot, createSelector, createSignal, on } from "solid-js";
-import { createStore, reconcile } from "solid-js/store";
+import { createStore, reconcile, unwrap } from "solid-js/store";
 import { api, enc, errText, fmtClock } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
 import { app, filters, refreshGroups, selected } from "./state.js";
@@ -20,6 +20,7 @@ export const [bank, setBank] = createStore({
   key: null,
   detail: null, // GET /api/groups/<key>, files left out
   files: [],
+  revision: 0, // bumped by every change to the lines
   error: null,
   samples: [], // newest first
   building: false,
@@ -38,26 +39,44 @@ export const [modal, setModal] = createSignal(null); // the sample the clone dia
 /* The rows the filters show, as paths. It is worked out again when the
    filters change and after bulk actions, but not when one line changes, so
    a row an action takes out of the filter stays in place until then. */
-const [viewPaths, setViewPaths] = createSignal([]);
+export const [viewPaths, setViewPaths] = createSignal([]);
 export const [shown, setShown] = createSignal(CHUNK);
 export const [cursor, setCursorIndex] = createSignal(-1);
 
+/* The lines as plain objects, for a loop over the whole bank. Read through
+   the store, every line of a 795-line bank would be wrapped in a proxy and
+   every field read tracked, which made a bank open twice as slow as the old
+   page (plan/261024-1212/I5). Only the shown rows read lines through the
+   store; a loop over all of them depends on the revision instead. */
+export function rawFiles() {
+  void bank.revision;
+  return unwrap(bank).files;
+}
+
+function bump() {
+  setBank("revision", (r) => r + 1);
+}
+
 const roots = createRoot(() => {
-  const byPath = createMemo(() => new Map(bank.files.map((f) => [f.path, f])));
-  const viewFiles = createMemo(() => viewPaths().map((p) => byPath().get(p)).filter(Boolean));
-  const shownFiles = createMemo(() => viewFiles().slice(0, shown()));
+  const indexByPath = createMemo(() => new Map(rawFiles().map((f, i) => [f.path, i])));
+  const shownFiles = createMemo(() => viewPaths().slice(0, shown()).map(fileByPath).filter(Boolean));
   const isCursor = createSelector(cursor);
   createEffect(on(() => [filters.q, filters.missing, filters.spanish, filters.cands,
     filters.skipped, filters.mismatch, filters.stale, filters.grunts], refilter, { defer: true }));
-  return { byPath, viewFiles, shownFiles, isCursor };
+  return { indexByPath, shownFiles, isCursor };
 });
-export const { viewFiles, shownFiles, isCursor } = roots;
-export const fileByPath = (path) => roots.byPath().get(path) || null;
+export const { shownFiles, isCursor } = roots;
+
+/* A line as the store holds it, so a view of it follows its changes. */
+export function fileByPath(path) {
+  const i = roots.indexByPath().get(path);
+  return i === undefined ? null : bank.files[i];
+}
 
 export function refilter() {
   const q = filters.q.trim().toLowerCase();
   const out = [];
-  for (const f of bank.files) {
+  for (const f of unwrap(bank).files) {
     if (filters.missing && f.has_spanish) continue;
     if (filters.spanish && !f.has_spanish) continue;
     if (filters.skipped && !f.skipped) continue;
@@ -133,6 +152,7 @@ export async function loadBank(key) {
   const { files, ...detail } = d;
   batch(() => {
     setBank({ detail, files: files || [] });
+    bump();
     resetForm();
     refilter();
   });
@@ -156,6 +176,7 @@ export async function loadFiles() {
   batch(() => {
     setBank("detail", detail);
     setBank("files", reconcile(files || [], { key: "path" }));
+    bump();
   });
   refreshGroups();
 }
@@ -163,7 +184,12 @@ export async function loadFiles() {
 /* Put the server's new state of one line in the store. */
 export function putFile(entry) {
   if (!entry || !entry.path) return;
-  setBank("files", (f) => f.path === entry.path, reconcile(entry));
+  const i = roots.indexByPath().get(entry.path);
+  if (i === undefined) return;
+  batch(() => {
+    setBank("files", i, reconcile(entry));
+    bump();
+  });
   refreshGroups();
 }
 
@@ -279,11 +305,11 @@ export async function cancelJob() {
 
 /* ---------- bulk no-speech marks ---------- */
 
-export const textlessFiles = () => bank.files.filter((f) =>
+export const textlessFiles = () => rawFiles().filter((f) =>
   !f.english && !f.spanish && !f.has_spanish && !f.skipped);
 /* the bank's grunt candidates keep their English audio in one click; a word
    among them ("Fetcher!") is unmarked by hand afterwards */
-export const gruntFiles = () => bank.files.filter((f) =>
+export const gruntFiles = () => rawFiles().filter((f) =>
   f.grunt_candidate && !f.has_spanish && !f.skipped);
 
 export async function skipGroup(grunts) {
@@ -299,14 +325,17 @@ export async function skipGroup(grunts) {
 
 /* ---------- the voice sample ---------- */
 
-export const selectedFiles = () => bank.files.filter((f) => selection[f.path]);
+export function selectedFiles() {
+  const chosen = new Set(Object.keys(selection));
+  return rawFiles().filter((f) => chosen.has(f.path));
+}
 
 export function setSelected(path, on) {
   setSelection(path, on ? true : undefined);
 }
 
 export function selectShown() {
-  batch(() => { for (const f of viewFiles()) setSelection(f.path, true); });
+  batch(() => { for (const path of viewPaths()) setSelection(path, true); });
 }
 
 export function clearSelection() {
@@ -460,21 +489,21 @@ export const unmarkSkip = (f) => onLine(f, "mark", async () => {
 export const rowEls = new Map();
 
 export function moveCursor(index) {
-  const total = viewFiles().length;
+  const total = viewPaths().length;
   if (index === undefined || index < 0 || index >= total) return;
   if (shown() <= index) setShown(Math.ceil((index + 1) / CHUNK) * CHUNK);
   setCursorIndex(index);
-  const f = viewFiles()[index];
-  const node = f && rowEls.get(f.path);
+  const node = rowEls.get(viewPaths()[index]);
   if (node) node.scrollIntoView({ block: "nearest" });
 }
 
 export function cursorFile() {
-  return viewFiles()[cursor()] || null;
+  const path = viewPaths()[cursor()];
+  return path ? fileByPath(path) : null;
 }
 
 export function showMore() {
-  if (shown() < viewFiles().length) setShown(shown() + CHUNK);
+  if (shown() < viewPaths().length) setShown(shown() + CHUNK);
 }
 
 /* ---------- shortcuts ---------- */

@@ -134,6 +134,12 @@ The owner wants no UI tests. The JS is verified by hand in Chrome on
   filter stays until then, as before.
 - In review, `e`, `s` and the card's autoplay restart a sound; a play
   button toggles it, as in the bank view.
-- PO3 is still open. A first try measured the server, not the page: the
-  status call waits on ElevenLabs. Measure from the `responseEnd` of
-  `/api/groups/d%2Fm` to the first row instead, on an idle machine.
+- PO3, measured 2026-10-24 on the owner's machine: switching from d/f to
+  d/m in the sidebar, from the `responseEnd` of `/api/groups/d%2Fm` to
+  two frames after the first d/m row. Old page 47 to 59 ms (3 runs); the
+  first port 102 to 173 ms, because every loop over the bank read all 795
+  lines through the store, wrapping each in a proxy and tracking each
+  field. With those loops on the plain lines (`bank.js#rawFiles`), 63 to
+  108 ms (6 runs), of which the 50 rows take about 25 ms. The machine was
+  noisy (single runs of 1 to 2.6 s), so the rest of the gap was not
+  chased; the owner accepted the port at this speed.

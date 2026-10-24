@@ -11,7 +11,7 @@ import {
   deleteCandidate, deleteOtherCandidates, deleteSample, directions, edits, generateOne,
   isCursor, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
   selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
-  setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewFiles,
+  rawFiles, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
 } from "./bank.js";
 import { app } from "./state.js";
 import "./bank.css";
@@ -19,7 +19,7 @@ import "./bank.css";
 function Counts() {
   const text = createMemo(() => {
     let wt = 0, we = 0, wc = 0, sk = 0, mm = 0, stale = 0, gr = 0;
-    for (const f of bank.files) {
+    for (const f of rawFiles()) {
       if (f.spanish) wt++;
       if (f.has_spanish) we++;
       if (f.candidates && f.candidates.length) wc++;
@@ -28,7 +28,7 @@ function Counts() {
       if (f.voice_stale) stale++;
       if (f.grunt_candidate) gr++;
     }
-    const n = bank.files.length;
+    const n = rawFiles().length;
     return n + " files, " + wt + " with text, " + we + " with Spanish audio, " + sk + " skipped, " +
       wc + " with candidates, " + mm + " mismatched, " + stale + " stale, " + gr +
       " grunt candidates, done " + (we + sk) + "/" + n + "  --  key " + bank.key;
@@ -64,7 +64,7 @@ function Filters() {
           </label>
         )}
       </For>
-      <span class="bank-dur">{viewFiles().length + " of " + bank.files.length + " rows"}</span>
+      <span class="bank-dur">{viewPaths().length + " of " + rawFiles().length + " rows"}</span>
       <span class="bank-dur bank-help">{BANK_KEYS}</span>
     </div>
   );
@@ -342,7 +342,7 @@ export function Bank() {
     onCleanup(() => { resize.disconnect(); io.disconnect(); });
   });
   const more = () => {
-    const total = viewFiles().length;
+    const total = viewPaths().length;
     if (!total) return "no rows match the filters";
     const n = Math.min(shown(), total);
     return n < total ? "showing " + n + " of " + total + " (scroll for more)" : "";

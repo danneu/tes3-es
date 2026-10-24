@@ -6,8 +6,8 @@ import { enc } from "./api.js";
 import { ConfirmButton, PlayButton, toast } from "./controls.jsx";
 import { app } from "./state.js";
 import {
-  bank, cancelJob, form, gruntFiles, MODELS, previewVoice, saveVoice, setForm, skipGroup,
-  startJob, textFor, textlessFiles, voices,
+  bank, cancelJob, edits, form, gruntFiles, MODELS, previewVoice, rawFiles, saveVoice, setForm,
+  skipGroup, startJob, textlessFiles, voices,
 } from "./bank.js";
 
 const CAT_ORDER = ["cloned", "professional", "generated", "premade"];
@@ -124,7 +124,7 @@ function Tones() {
   /* how many of the bank's lines take each tone */
   const lines = createMemo(() => {
     const out = {};
-    for (const f of bank.files) out[f.tone] = (out[f.tone] || 0) + 1;
+    for (const f of rawFiles()) out[f.tone] = (out[f.tone] || 0) + 1;
     return out;
   });
   return (
@@ -213,8 +213,9 @@ export function VoicePanel() {
   const estimate = createMemo(() => {
     let n = 0;
     let chars = 0;
-    for (const f of bank.files) {
-      const t = textFor(f);
+    const typed = { ...edits };
+    for (const f of rawFiles()) {
+      const t = typed[f.path] !== undefined ? typed[f.path] : f.spanish || "";
       if (!t || f.skipped || (onlyMissing() && f.has_spanish)) continue;
       n++;
       chars += t.length;
