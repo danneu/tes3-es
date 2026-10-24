@@ -152,8 +152,9 @@ font ships under the SIL Open Font License. The player notice is the
 The Spanish audio overrides live in `layers/core/assets/Sound/Vo/`; the total
 counts the voice files of Morrowind, Tribunal and Bloodmoon. `just
 voice-progress` regenerates the bar; its paler tail counts generated clips
-nobody has heard yet. `just voice-ui` starts a local browser
-tool that pairs each English voice file with its Spanish line, makes
+nobody has heard yet. `just voice-ui` builds and starts a local browser
+tool (its Solid front end in `tools/voice/ui/web/` builds with pnpm and Vite,
+which the dev shell carries) that pairs each English voice file with its Spanish line, makes
 candidates through ElevenLabs and promotes the chosen take. In it, a bank's
 voice can be cloned from the bank's own English lines, and a file with no
 spoken words (a grunt, a scream) can be marked "no speech": it gets no Spanish

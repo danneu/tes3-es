@@ -30,6 +30,13 @@ export const isMark = () => !!item() && item().kind === "mark";
 export const enUrl = (f) => "/audio/en/" + enc(f.path);
 export const esUrl = (f) => "/audio/es/" + enc(f.path) + "?v=" + Date.now();
 
+/* Play a sound from its start: here a key or a new card always restarts the
+   sound, where a play button toggles it. */
+function replay(url, id) {
+  stopAudio();
+  play(url, id);
+}
+
 /* The takes the card lists: all but the one in use. */
 export const freeTakes = (f) => (f.candidates || []).filter((c) => !isPromoted(f, c));
 
@@ -67,7 +74,7 @@ async function showItem() {
   }
   if (item() !== shown) return;
   setRv("file", f);
-  if (rv.acted) shown.kind === "mark" ? play(enUrl(f), enSound(f)) : play(esUrl(f), esSound(f));
+  if (rv.acted) shown.kind === "mark" ? replay(enUrl(f), enSound(f)) : replay(esUrl(f), esSound(f));
 }
 
 /* Run one action on the shown item at a time. */
@@ -171,15 +178,15 @@ export function reviewKey(ev) {
     if (k === "a") return run(approve);
     if (k === "v") return run(voiceMark);
     if (k === "l") return run(later);
-    if (k === "e") return run(() => play(enUrl(f), enSound(f)));
+    if (k === "e") return run(() => replay(enUrl(f), enSound(f)));
     return;
   }
   if (k === "a") return run(approve);
   if (k === "r") return run(retake);
   if (k === "n") return run(noSpeech);
   if (k === "l") return run(later);
-  if (k === "e") return run(() => play(enUrl(f), enSound(f)));
-  if (k === "s") return run(() => play(esUrl(f), esSound(f)));
+  if (k === "e") return run(() => replay(enUrl(f), enSound(f)));
+  if (k === "s") return run(() => replay(esUrl(f), esSound(f)));
   if (k >= "1" && k <= "9") {
     return run(() => {
       const c = freeTakes(f)[Number(k) - 1];

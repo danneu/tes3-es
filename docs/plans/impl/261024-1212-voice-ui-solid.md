@@ -1,6 +1,7 @@
 # Voice UI on SolidJS
 
-Status: approved by the owner on 2026-10-24 ("execute the plan").
+Status: approved by the owner on 2026-10-24 ("execute the plan"); D2
+moved to Vite and JSX the same day on the owner's offer.
 
 ## Problem
 
@@ -119,3 +120,20 @@ The owner wants no UI tests. The JS is verified by hand in Chrome on
 - [x] C3. feat(voice-ui): port review mode to Solid
 - [ ] C4. feat(voice-ui): switch / to the Solid UI and delete ui.html
   - Waits on the owner's parity walk-through (PO2) and the first-paint numbers (PO3).
+
+## Implementation notes
+
+- The review card's takes come from the bank view's take component
+  (D5), so they now carry the bank's yellow outline for a take made with
+  another voice than the line's tone uses.
+- When a generate-missing job ends, the filters run again and the cursor
+  resets; the old page patched up to 24 changed rows in place and kept
+  the cursor.
+- The shown rows are recomputed when the filters change and after bulk
+  actions, not when one line changes, so a row an action takes out of the
+  filter stays until then, as before.
+- In review, `e`, `s` and the card's autoplay restart a sound; a play
+  button toggles it, as in the bank view.
+- PO3 is still open. A first try measured the server, not the page: the
+  status call waits on ElevenLabs. Measure from the `responseEnd` of
+  `/api/groups/d%2Fm` to the first row instead, on an idle machine.
