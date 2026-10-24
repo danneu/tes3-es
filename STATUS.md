@@ -140,15 +140,6 @@ earlier owner call go to the owner.
   copy of a renamed topic (its Dialogue id, player-sex and format rows)
   was edited by hand; `tools/edit/rename_cell.py` refuses a change of
   case only. Teach both, with tests.
-- **Race-frame drift** (TOOL-0501, found 2026-10-24; editor). The Hello
-  frame "<race>?" reads four ways: "¿Un guardia rojo?", "¿Un nórdico?",
-  "¿Un bretón?" (10783322393003021689, 3076216628551522148,
-  1683727766101113432, 306968993834226116, 2404124879250084401,
-  24369105881973822311), "¿Argoniano?" (2305759872581110539), "Orco,
-  ¿eh?" (261281042759969), "¿Así que khajiita?" (471924532845531598,
-  5136228452741319152); their `F` twins likewise ("¿Una ...?"). Unify
-  them or add a twins-keep row; `twins races` holds the count at 2
-  (`tmp/core/twin-drift-races.tsv`).
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
