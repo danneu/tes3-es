@@ -224,6 +224,10 @@ class Layer:
     # of docs/plans/20261023-pfp-replacement-layer.md): the tree orders
     # them first, so `mods`, the check sets and the release blocks follow.
     after: tuple[str, ...] = ()
+    # A mod layer's header author, written whole in place of the mod's
+    # author plus our credit when that does not fit
+    # (tools/mods/generate.py#Generator.header); None keeps the default.
+    author: str | None = None
 
 
 def _strings(value: object, where: str) -> list[str]:
@@ -248,18 +252,23 @@ def parse(path: Path) -> Layer:
     mod: str | None = None
     draft = False
     after: list[str] = []
+    author: str | None = None
     if 'mod' in data:
         table = data['mod']
-        if not isinstance(table, dict) or set(table) - {'draft', 'after'} != {'plugin'} \
+        if not isinstance(table, dict) or set(table) - {'draft', 'after', 'author'} != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft and after')
+                              'draft, after and author')
         mod = table['plugin']
         draft = table.get('draft', False)
         if not isinstance(draft, bool):
             raise LayoutError(f'{path}: [mod] draft must be true or false')
         if 'after' in table:
             after = _strings(table['after'], f'{path}: [mod] after')
+        if 'author' in table:
+            author = table['author']
+            if not isinstance(author, str) or not author:
+                raise LayoutError(f'{path}: [mod] author must be a nonempty string')
         if '/' in mod or mod in ('.', '..'):
             raise LayoutError(f'{path}: mod plugin {mod!r} is not a file name')
     for key in ('id', 'parent', 'version', 'release'):
@@ -288,7 +297,7 @@ def parse(path: Path) -> Layer:
     return Layer(id=name, parent=data['parent'] or None, version=data['version'],
                  release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
-                 after=tuple(after))
+                 after=tuple(after), author=author)
 
 
 class Tree:
@@ -620,11 +629,12 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 plugins: list[tuple[str, str]], version: str = '0.0.0',
                 release: str | None = None, mod: str | None = None,
                 draft: bool = False, deviations: str | None = None,
-                after: list[str] | None = None) -> Path:
+                after: list[str] | None = None, author: str | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
-    layer generating that plugin, a draft one with `draft`; `deviations` declares
+    layer generating that plugin, a draft one with `draft`, with its own header
+    `author`; `deviations` declares
     the layer's DEV tag. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
     """
@@ -648,6 +658,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append('draft = true')
         if after:
             lines.append(f'after = {json.dumps(after)}')
+        if author is not None:
+            lines.append(f'author = {json.dumps(author, ensure_ascii=False)}')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

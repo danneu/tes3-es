@@ -19,6 +19,8 @@
 #          draft: the build emits what it can and reports the rest, the
 #          checks print counts without gating, and `just release` refuses
 #          the layer (plan D6). Remove it when every check is at 0.
+#          author: the header's author, written whole: PfP's plus our
+#          credit is over the header's 32 bytes (owner, 2026-10-24).
 
 id = "pfp"
 parent = "core"
@@ -31,3 +33,4 @@ deviations = "PFP"
 [mod]
 plugin = "Patch for Purists.esm"
 draft = true
+author = "Half11, traducido por danneu"

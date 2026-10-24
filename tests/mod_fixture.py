@@ -203,10 +203,12 @@ def write_source(tree: layout.Tree, layer: str, records: list[Record],
 def make(root: Path, records: list[Record] | None = None,
          core_files: dict[str, list[Record]] | None = None,
          store: list[Record] | None = None,
-         extra: list[Declared] | None = None, draft: bool = False) -> layout.Tree:
-    """The fixture tree under `root`; `draft` makes `ed` a draft layer."""
+         extra: list[Declared] | None = None, draft: bool = False,
+         author: str | None = None) -> layout.Tree:
+    """The fixture tree under `root`; `draft` makes `ed` a draft layer and
+    `author` gives it its own header author."""
     tree = build(root, Declared('core', masters=[MASTER], plugins=[(PLUGIN_DIR, MASTER)]),
-                 Declared('ed', parent='core', mod=MOD, draft=draft), *(extra or []))
+                 Declared('ed', parent='core', mod=MOD, draft=draft, author=author), *(extra or []))
     write(tree.english(MASTER), json.dumps(english()))
     for inside, recs in (core_files or core()).items():
         write(tree.plugin_dirs('core')[0] / inside, json.dumps(recs, ensure_ascii=False))

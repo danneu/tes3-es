@@ -89,7 +89,8 @@ from tools.tree.literals import script_literals, sub_script_literals
 Record = dict[str, Any]
 Key = tuple[str, ...]
 
-# The header's author: the mod's author, then the translator (owner, Q6).
+# The header's author: the mod's author, then the translator (owner, Q6),
+# unless the layer writes its own (tools/layout.py#Layer.author).
 AUTHOR_SUFFIX = ' (traducción: danneu)'
 # The header fields' sizes in the plugin's Windows-1252 bytes
 # (components/esm3/loadtes3.hpp#ESM::Header, the HEDR subrecord).
@@ -1172,7 +1173,7 @@ class Generator:
             for name in self.layout.content(item.id):
                 if name in self.sources:
                     masters.append([name, parent_size(self.layout, item.id, name)])
-        author = str(rec.get('author') or '') + AUTHOR_SUFFIX
+        author = self.layer.author or str(rec.get('author') or '') + AUTHOR_SUFFIX
         english = str(rec.get('description') or '')
         try:
             description = (self.texts.spanish(Where('Header', ('Header',), 'Header', ''),

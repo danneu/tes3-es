@@ -122,11 +122,7 @@ earlier owner call go to the owner.
   and HR_Shurinbaal's flag (DEV-PFP-10), mod modes of `player-sex-scan`
   and `twins`, `speaker-sex` reading Not- filters as OpenMW, and batches
   that judge links into `layers/pfp/links.tsv` (which declares the Bal Ur
-  and Pueblo Maldito rows on core's lines). Open for the owner: the Khuul
-  shipmaster greetings (`Greeting 9` 301282770163852570,
-  19535169871985317815, 2081356453141816051 and twins), which PfP gives to
-  Talmeni Drethan and core's text calls "el capitán"; the header author,
-  PfP's plus " (traducción: danneu)", 50 bytes over the header's 32; the
+  and Pueblo Maldito rows on core's lines). Open for the owner: the
   in-game test of plan AR2 before cells ship. To voice again once the
   layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's 3023545325833791
   plays as "Hold still, coward!". Open for the layer: PfP's new

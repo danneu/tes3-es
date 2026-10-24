@@ -77,7 +77,7 @@ Why: DEC-0479.
 Source: every record of PfP, and its description.
 Ours: the draft plugin leaves out each record the build refuses, so PfP's
 fix to it is absent in game, and its header description is empty until it
-has our Spanish; the author stays PfP's, as ours is over the field's size.
+has our Spanish.
 Records: each record of the build's refusal report
 (tools/mods/generate.py#refusal_report).
 Why: TOOL-0481. Delete this entry with the draft flag.
@@ -156,3 +156,13 @@ Records: the entries whose flag differs from PfP's in the built plugin;
 at PfP 5.0.7, HR_Shurinbaal 3194027223008328872.
 Why: PfP's change there is the text ("Daroder Helni"), not the flag; the
 quest keeps core's title "Casa Redoran: Shurinbaal" (DEC-0208).
+
+## DEV-PFP-11. The header's author is our own short line (2026-10-24)
+Source: the header's author is "TES3 Community & Half11 (ed.)".
+Ours: "Half11, traducido por danneu" (`[mod] author` in
+`layers/pfp/layer.toml`, tools/mods/generate.py#Generator.header).
+Records: the header.
+Why: PfP's author plus our credit is 50 bytes, over the header's 32; the
+owner chose this line (2026-10-24).
+Cost: the header no longer names the TES3 Community; the release's LEEME
+credits PfP's authors in full.

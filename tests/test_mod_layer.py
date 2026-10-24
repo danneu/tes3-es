@@ -172,6 +172,17 @@ class GeneratorTests(Fixture):
         self.assertEqual((head['author'], head['description'], head['num_objects']),
                          ('Ann' + generate.AUTHOR_SUFFIX, 'Un mod.', 8))
 
+    def test_a_layer_author_replaces_the_mod_author_and_credit(self) -> None:
+        self.make(author='Ann, traducido por Bo')
+        self.assertEqual(self.generate()[0]['author'], 'Ann, traducido por Bo')
+
+    def test_a_layer_author_must_be_a_nonempty_string(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            layout.write_layer(Path(temp), 'core', None, ['M'], [])
+            layout.write_layer(Path(temp), 'a', 'core', [], [], mod='A.esp', author='')
+            with self.assertRaises(layout.LayoutError):
+                layout.Tree(Path(temp))
+
     def test_an_own_string_whose_english_moved_is_stale(self) -> None:
         records = fx.source()
         self.make(records=records, store=[fx.header_own(records), fx.own(
