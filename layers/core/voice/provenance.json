@@ -4509,12 +4509,14 @@
     "voice_name": "Orc, female (aggressive, fighting)"
   },
   "o/f/Atk_OF008.mp3": {
-    "candidate": "01a091e7-67d3-7856-9948-adfce96c1232",
-    "duration": 0.882,
+    "candidate": "01a16e1c-9eea-747a-8ca4-2fb06d83cf1e",
+    "direction": "[angry]",
+    "duration": 1.76,
     "loudness_target": -20.06,
-    "model_id": "eleven_multilingual_v2",
-    "promoted": "2026-09-11T19:17:39Z",
-    "seed": 1887608520,
+    "model_id": "eleven_v4",
+    "promoted": "2026-10-24T13:32:13Z",
+    "review": "approved",
+    "seed": 1652125019,
     "settings": {
       "similarity_boost": 0.75,
       "speed": 1.0,
@@ -4522,8 +4524,9 @@
       "style": 0.0,
       "use_speaker_boost": true
     },
-    "source_text": "¡Cobarde!",
-    "text": "¡Cobarde!",
+    "source_text": "¡No te muevas, cobarde!",
+    "text": "¡No te muevas, cobarde!",
+    "tone": "aggressive",
     "tool": "elevenlabs",
     "voice_id": "phWuxJz4D2vToVL1g100",
     "voice_name": "Orc, female (aggressive, fighting)"

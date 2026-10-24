@@ -114,9 +114,7 @@ earlier owner call go to the owner.
   `docs/briefs/20261024-pfp-split-addendum.md`). P5 is done: every PfP check
   is at 0 and the layer is no draft; `just release pfp` builds its zip
   with `layers/pfp/dist/LEEME.txt`. Open for the owner: the in-game test
-  of plan AR2 before cells ship, then the first release. To voice again
-  once the layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's
-  3023545325833791 plays as "Hold still, coward!". Core keeps
+  of plan AR2 before cells ship, then the first release. Core keeps
   vanilla typos PfP fixes and core spells right elsewhere ("de Rilm",
   "San Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn", `%PCCLass`,
   "Varus Vatinius"), names left in lowercase, settings with no final
