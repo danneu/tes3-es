@@ -15,7 +15,8 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
     filters   the fingerprint of the mod's filters the row was written
               against (`filters_fingerprint`), so a new pin that changes
               them refuses the row until someone looks again;
-    note      the DEV id of the entry, which must be live.
+    note      `<DEV id>: <why>`: the entry, which must be live, then a
+              brief reason for this row, so the file reads on its own.
 
 A row whose DEV entry is not live, whose fingerprint is not the mod's,
 whose slot holds no filter, or that no record of the source uses stops the
@@ -38,7 +39,7 @@ Record = dict[str, Any]
 COLUMNS: tuple[str, ...] = ('record', 'change', 'filters', 'note')
 DROP = re.compile(r'drop-filter ([0-5])')
 UNSPLIT = 'unsplit'
-DEV_ID = re.compile(r'DEV-[A-Z][A-Z0-9]*-[1-9]\d*')
+NOTE = re.compile(r'(DEV-[A-Z][A-Z0-9]*-[1-9]\d*): (\S.*)')
 
 
 class OverrideError(ValueError):
@@ -119,8 +120,8 @@ class Overrides:
 
 def read(layout: Tree, layer: str) -> Overrides:
     """The layer's rows; a missing file has none. A row whose change is not
-    one of the two, whose note is not one DEV id, or whose entry is not a
-    live one of this layer is an error."""
+    one of the two, whose note is not a DEV id and its reason, or whose entry
+    is not a live one of this layer is an error."""
     path = layout.place(layer, 'overrides')
     try:
         found = keeps.read(str(path), COLUMNS)
@@ -136,12 +137,14 @@ def read(layout: Tree, layer: str) -> Overrides:
         if change != UNSPLIT and not DROP.fullmatch(change):
             raise OverrideError(f'{where}: change must be `drop-filter <slot>` or `unsplit`, '
                                 f'not {change!r}')
-        if not DEV_ID.fullmatch(row.note):
-            raise OverrideError(f'{where}: the note must be one DEV id, not {row.note!r}')
-        if row.note not in live:
-            raise OverrideError(f'{where}: {row.note} is no live entry of the layer\'s '
+        note = NOTE.fullmatch(row.note)
+        if note is None:
+            raise OverrideError(f'{where}: the note must be `<DEV id>: <why>`, not {row.note!r}')
+        dev = note.group(1)
+        if dev not in live:
+            raise OverrideError(f'{where}: {dev} is no live entry of the layer\'s '
                                 'DEVIATIONS.md')
         if not record.startswith('DialogueInfo:'):
             raise OverrideError(f'{where}: only an INFO can be overridden, not {record!r}')
-        rows.append(Override(record, change, digest, row.note, where))
+        rows.append(Override(record, change, digest, dev, where))
     return Overrides(rows)

@@ -839,7 +839,7 @@ class OverrideTests(Fixture):
              'Records: k2.\nWhy: c.\n')
     SIX = [dict(fx.pc_sex(0, n), function='PcLevel', comparison='Greater') for n in range(6)]
 
-    def declare(self, change: str, filters: list[Record] | None, note: str = 'DEV-ED-1',
+    def declare(self, change: str, filters: list[Record] | None, note: str = 'DEV-ED-1: a test row',
                 record: str = 'DialogueInfo:kept:k2') -> None:
         write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + self.ENTRY)
         digest = overrides.filters_fingerprint(filters)
@@ -867,8 +867,9 @@ class OverrideTests(Fixture):
         records = fx.source()
         records[8]['filters'] = copy.deepcopy(self.SIX[:4])
         self.make(records=records, core_files=SexSplitTests.core())
-        for kwargs, wanted in (({'note': 'DEV-ED-2'}, 'DEV-ED-2 is no live entry'),
-                               ({'note': 'see DEV-ED-1'}, 'must be one DEV id'),
+        for kwargs, wanted in (({'note': 'DEV-ED-2: a reason'}, 'DEV-ED-2 is no live entry'),
+                               ({'note': 'see DEV-ED-1'}, 'must be `<DEV id>: <why>`'),
+                               ({'note': 'DEV-ED-1'}, 'must be `<DEV id>: <why>`'),
                                ({}, 'no filter in slot 5'),
                                ({'record': 'DialogueInfo:kept:k9'}, 'names no record')):
             with self.subTest(kwargs=kwargs):

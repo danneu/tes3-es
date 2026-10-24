@@ -104,8 +104,8 @@ from its source beyond the translation, with a `Cost:` line when it is a
 concession. `just check` checks their shape (`tools/checks/deviations.py`)
 and `just cites` resolves every `DEV-` cite. A mod layer changes the mod's
 logic only by a row of its `overrides.tsv`: drop a filter slot, or keep a
-split line whole. Each row names its entry and the fingerprint of the
-mod's filters, so a new pin that changes them stops the build (TOOL-0485).
+split line whole. Each row names its entry with a brief why and the
+fingerprint of the mod's filters, so a new pin that changes them stops the build (TOOL-0485).
 
 ## Credits
 
