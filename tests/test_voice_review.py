@@ -71,6 +71,13 @@ class ReviewTests(unittest.TestCase):
         self.files[3]["spanish"] = "Nos vemos."
         self.assertIn("a/f/Hlo_AF002.mp3", self.queue())
 
+    def test_the_bank_view_tells_an_unheard_clip_from_a_heard_one(self) -> None:
+        def review(path: str) -> object:
+            return self.state.file_json(self.state.entry(path), with_duration=False)["review"]
+        self.assertEqual(review("d/m/Hlo_DM001.mp3"), "auto")
+        self.assertEqual(review("a/f/Hlo_AF002.mp3"), "approved")
+        self.assertIsNone(review("a/f/Hlo_AF003.mp3"))
+
     def test_a_line_without_a_clip_cannot_be_approved(self) -> None:
         with self.assertRaises(server.ApiError):
             self.state.approve("a/f/Hlo_AF003.mp3")

@@ -234,7 +234,10 @@ class State:
             "has_spanish": has_spanish,
             "skipped": skip_reason is not None,
             "skip_reason": skip_reason,
-            "skip_review": made.get("review") if skip_reason is not None else None,
+            # The clip's or mark's review (store.REVIEW_AUTO until the owner
+            # hears it); None for the owner's own work.
+            "review": (made.get("review")
+                       if has_spanish or skip_reason is not None else None),
             # Unvoiced and unmarked, and its Spanish reads as its English: the
             # owner hears it and marks it a grunt, or it is voiced (D4).
             "grunt_candidate": (not has_spanish and skip_reason is None

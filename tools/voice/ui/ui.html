@@ -140,7 +140,11 @@ a { color: var(--accent); }
 .row.skipped { opacity: 0.55; }
 .row.mismatch { box-shadow: inset -3px 0 0 var(--warn); }
 .row.mismatch.cursor { box-shadow: inset 3px 0 0 var(--accent), inset -3px 0 0 var(--warn); }
+/* yellow: waiting in the review queue, as in the sidebar bar; stale wins */
+.row.unheard { border-left: 3px solid var(--warn); padding-left: 5px; }
 .row.stale { border-left: 3px solid var(--bad); padding-left: 5px; }
+.unheardlbl { color: var(--warn); }
+.prov.heardlbl { color: var(--good); }
 
 /* Voice sample bar */
 #sample {
@@ -1757,7 +1761,8 @@ function isPromoted(f, c) {
 
 function buildRow(f, index) {
   var row = el("div", "row" + (f.spanish ? "" : " notext") + (f.skipped ? " skipped" : "") +
-    (f.voice_mismatch ? " mismatch" : "") + (f.voice_stale ? " stale" : ""));
+    (f.voice_mismatch ? " mismatch" : "") + (f.review === "auto" ? " unheard" : "") +
+    (f.voice_stale ? " stale" : ""));
   row.addEventListener("mousedown", function () { setCursor(index); });
 
   var main = el("div", "rowmain");
@@ -1828,6 +1833,7 @@ function buildRow(f, index) {
     var tag = el("div", "skiplbl");
     tag.appendChild(el("b", null, "no speech"));
     tag.appendChild(el("span", null, " -- " + (f.skip_reason || "no speech")));
+    if (f.review === "auto") { tag.appendChild(el("span", "unheardlbl", " -- marked by fill, not reviewed")); }
     ces.appendChild(tag);
   }
   if (f.voice_stale) {
@@ -1872,6 +1878,9 @@ function buildRow(f, index) {
       "made with " + (f.voice_name || "an unrecorded voice") +
       (f.voice_mismatch ? " -- not the voice its tone uses" : ""));
     act.appendChild(made);
+    act.appendChild(f.review === "auto"
+      ? el("div", "prov unheardlbl", "made by fill, not reviewed")
+      : el("div", "prov heardlbl", "reviewed"));
   }
 
   var l3 = el("div", "line");
