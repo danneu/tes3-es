@@ -687,7 +687,18 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('cell-refs summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
-    if name in ('cell-parity', 'typography', 'phrase-forms', 'voice-text'):
+    if name == 'typography':
+        found = re.search(r'^typography: (\d+) problems, (\d+) stale \(\d+ kept\)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('typography summary line not found')
+        problems, stale = int(found.group(1)), int(found.group(2))
+        # The name rules (tools/checks/name_forms.py) wait on owner calls:
+        # core's count is held by the ratchet, a mod layer's gates at 0.
+        names = one_count(r'^typography names: (\d+) problems$', stdout + '\n' + stderr)
+        return ({'problems': problems, 'stale': stale, 'names': names},
+                problems == 0 and stale == 0 and (names == 0 or not layered))
+    if name in ('cell-parity', 'phrase-forms', 'voice-text'):
         found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:

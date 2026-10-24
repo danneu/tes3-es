@@ -71,6 +71,12 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              their closing tags) differ from the English of the field in
              count of a kind. Line breaks are not counted: books and
              GameSettings rewrap lines on purpose.
+  name-form, name-s, placeholder-case, name-capital
+             a known name spelled two ways, a saint's "s" lost to an
+             English possessive, a placeholder in odd case and a record
+             name in lower case (`tools/checks/name_forms.py` defines
+             them, TOOL-0500). They print apart, as `typography names: N
+             problems`: core's count is ratcheted, a mod layer's fails.
 
 Not rules: a capital after a comma (nearly every hit is a list or a
 byname), and the sentence-case fixer as a gate (its proper-noun table
@@ -99,16 +105,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from tools.checks import spell
+from tools.checks import name_forms, spell
 from tools.links import topics
 from tools.layout import tree
 from tools.tree import keeps, shared
 from tools.tree.english import load as load_english
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
+# The name rules (`tools/checks/name_forms.py`) are counted apart: core's
+# count is ratcheted while its open findings wait for the owner.
+NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
                           'magicka', 'member', 'honorific', 'numbers', 'gold', 'months', 'lord',
-                          'placeholders', 'glued', 'markup')
+                          'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
 @dataclass(frozen=True)
@@ -462,14 +471,17 @@ def mod_texts(layer: str) -> Iterator[Text]:
                                 f'{item.field}\t{item.english}')))
 
 
-def texts(layer: str) -> Iterator[Text]:
+def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
+    """The layer's texts; without English (`en` None) they skip reading
+    the aligned table and the English scripts."""
     layout = tree()
     if layout.layer(layer).mod is not None:
         yield from mod_texts(layer)
         return
-    english = english_fields(layout.aligned(layer))
-    literals = english_literals([layout.english(m) for m in layout.masters(layer)])
-    to_english = english_topics(layout.place(layer, 'topics'))
+    english = english_fields(layout.aligned(layer)) if with_english else {}
+    literals = (english_literals([layout.english(m) for m in layout.masters(layer)])
+                if with_english else {})
+    to_english = english_topics(layout.place(layer, 'topics')) if with_english else {}
     files: list[Path] = []
     for directory in layout.plugin_dirs(layer):
         files += sorted(directory.rglob('*.json'))
@@ -514,6 +526,23 @@ def texts(layer: str) -> Iterator[Text]:
                     yield Text(f'l10n:{context}/{found_key.group(1)}', 'value', value, '')
 
 
+def name_problems(layer: str, own: list[Text]) -> list[Problem]:
+    """The name rules (`name_forms.problems`): a mod layer's own strings
+    against its parent's texts and its own."""
+    layout = tree()
+    item = layout.layer(layer)
+    corpus = [name_forms.Text(t.record, t.field, t.es, t.en or '') for t in own]
+    skip: set[str] = set()
+    for one in (item.id, item.parent) if item.mod is not None else (item.id,):
+        if one and layout.has(one, 'spell-nofix'):
+            skip |= spell.parse_skip(layout.path(one, 'spell-nofix').read_text(encoding='utf-8'))
+    if item.mod is not None and item.parent:
+        corpus += [name_forms.Text(t.record, t.field, t.es, own=False)
+                   for t in texts(item.parent, with_english=False)]
+    return [Problem(found.rule, found.record, found.field, found.snippet)
+            for found in name_forms.problems(corpus, skip)]
+
+
 def check(layer: str) -> tuple[list[Problem], list[keeps.Row], int]:
     """(problems left, stale keep rows, kept rows)."""
     layout = tree()
@@ -521,13 +550,14 @@ def check(layer: str) -> tuple[list[Problem], list[keeps.Row], int]:
                       choices={'rule': RULES})
     used: set[keeps.Key] = set()
     left: list[Problem] = []
-    for text in texts(layer):
-        for problem in problems_of(text):
-            key = kept.match((problem.rule, problem.record.lower()))
-            if key is not None:
-                used.add(key)
-            else:
-                left.append(problem)
+    own = list(texts(layer))
+    found = [problem for text in own for problem in problems_of(text)]
+    for problem in found + name_problems(layer, own):
+        key = kept.match((problem.rule, problem.record.lower()))
+        if key is not None:
+            used.add(key)
+        else:
+            left.append(problem)
     return left, kept.stale(used), len(kept)
 
 
@@ -535,13 +565,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
     args = parser.parse_args(argv)
-    left, stale, kept = check(tree().layer(args.layer).id)
+    layer = tree().layer(args.layer)
+    left, stale, kept = check(layer.id)
     for problem in left:
         print(problem.line())
     for row in stale:
         print(row.stale_line('typography'))
-    print(f'typography: {len(left)} problems, {keeps.summary(len(stale), kept)}')
-    return 0 if not left and not stale else 1
+    names = sum(problem.rule in NAME_RULES for problem in left)
+    print(f'typography: {len(left) - names} problems, {keeps.summary(len(stale), kept)}')
+    # Core's count is held by the ratchet (tools/checks/runner.py#metrics);
+    # a mod layer has none, so its name problems fail here.
+    print(f'typography names: {names} problems')
+    failed = len(left) > names or bool(stale) or (names > 0 and layer.mod is not None)
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':

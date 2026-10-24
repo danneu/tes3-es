@@ -1,0 +1,5 @@
+# Exceptions for tools/checks/typography.py: a record knowingly left breaking
+# one typography rule. A row excuses every finding of its rule in its record;
+# a row that excuses nothing is stale and fails the check.
+# rule	record	note
+name-form	Book:bk_Dren_Hlevala_note	PfP's fix: the note lists the person Gah Julan; "Gah-Julan" is the bonemold style

@@ -741,3 +741,11 @@ Rule: (1) Where a mod's script names a renamed cell or topic bare (`ShowMap Ghos
 Why: in P5 the build refused PfP's bare cell names, every kept own Book showed as stale, and lines differing by a double space made two groups.
 
 Rejected: editing each script in the source, which the next pin undoes; inheriting core's `variety-keep`, which each layer holds as its own protected list (TOOL-0412).
+
+## TOOL-0500. `typography` checks one spelling per name, placeholder case and capital names (2026-10-24)
+
+Rule: `tools/checks/name_forms.py` adds four rules: `name-form`, a label (Npc, Creature, topic, cell, or a word of one) spelled with other inner case or separators, on the side used under half as often; `name-s`, a topic word's "s" lost to an English possessive ("de Rilm"); `placeholder-case`, a placeholder neither in `CASED` nor lower case; `name-capital`, a `name` starting in lower case. Two labels may differ (Ald-ruhn, Ald'ruhn); spell-nofix records are not read. Core's `typography names` count is ratcheted, a mod layer's gates at 0.
+
+Why: DEC-0499's slips came from reading PfP; run on the tree before it, these rules find all but Vatinius.
+
+Rejected: keep rows for findings awaiting the owner; edit distance, which catches Vatinius among many names a letter apart; exact placeholder case, as vanilla writes "%name" 68 times; any final "s", which flags plurals and surnames (Menas, Mena).

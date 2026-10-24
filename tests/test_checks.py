@@ -509,11 +509,17 @@ class ChecksTests(unittest.TestCase):
     def test_typography_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['typography'],
                          ['python3', '-m', 'tools.checks.typography', '--layer', 'core'])
-        self.assertEqual(checks.metrics('typography', 'typography: 0 problems, 0 stale (3 kept)\n', ''),
-                         ({'problems': 0, 'stale': 0}, True))
+        names = 'typography names: 2 problems\n'
+        self.assertEqual(checks.metrics('typography', 'typography: 0 problems, 0 stale (3 kept)\n'
+                                        + names, ''),
+                         ({'problems': 0, 'stale': 0, 'names': 2}, True))
         failing = 'typography: stale x.tsv:5 marks Book:b pending\ntypography: 0 problems, 1 stale (3 kept)\n'
-        self.assertEqual(checks.metrics('typography', failing, ''),
-                         ({'problems': 0, 'stale': 1}, False))
+        self.assertEqual(checks.metrics('typography', failing + names, ''),
+                         ({'problems': 0, 'stale': 1, 'names': 2}, False))
+        # A mod layer has no ratchet: its name problems fail (TOOL-0500).
+        self.assertEqual(checks.metrics('ed:typography', 'typography: 0 problems, 0 stale (0 kept)\n'
+                                        + names, ''),
+                         ({'problems': 0, 'stale': 0, 'names': 2}, False))
 
     def test_l10n_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['l10n'],
