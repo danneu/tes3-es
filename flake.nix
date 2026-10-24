@@ -69,6 +69,9 @@
               rustc
               tes3conv
               dream-archivetool
+              # node and pnpm: `just voice-ui` builds tools/voice/ui/web with Vite
+              nodejs
+              pnpm
             ];
             # hunspell finds the dictionary through DICPATH
             DICPATH = "${pkgs.hunspellDicts.es-es}/share/hunspell:${pkgs.hunspellDicts.en-us}/share/hunspell";

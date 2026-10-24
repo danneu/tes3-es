@@ -1,0 +1,65 @@
+/* Page-wide rules: colours, form controls and the button kinds every view
+   shares. A component's own classes carry its prefix and live in its file. */
+:root {
+  --bg: #16181c;
+  --bg2: #1d2025;
+  --bg3: #24282e;
+  --line: #333941;
+  --fg: #d8dbe0;
+  --fg2: #949aa4;
+  --accent: #6ea8fe;
+  --accent2: #2b3a55;
+  --good: #7bc47f;
+  --bad: #e07a7a;
+  --warn: #d9b35c;
+}
+* { box-sizing: border-box; }
+html, body, #root {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+}
+button, input, select, textarea { font-family: inherit; font-size: 12px; color: var(--fg); }
+button {
+  background: var(--bg3); border: 1px solid var(--line); border-radius: 3px;
+  padding: 3px 8px; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #2e343c; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.btn-primary { background: var(--accent2); border-color: #40587f; }
+button.btn-link {
+  background: none; border: none; color: var(--accent); padding: 2px 3px;
+  text-decoration: underline; cursor: pointer;
+}
+button.btn-armed { background: #5a2b2b; border-color: var(--bad); color: #ffd9d9; }
+button.btn-link.btn-armed { color: var(--bad); background: none; }
+/* the playing button fills left to right with the share already heard */
+button.btn-playing, button.btn-playing:hover:not(:disabled) {
+  background: linear-gradient(to right, #5d7a45 var(--played, 0%), #3a4a2e var(--played, 0%));
+  border-color: #5d7a45;
+}
+input[type=text], input[type=search], textarea, select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px;
+  padding: 3px 6px;
+}
+input[type=text]:focus, input[type=search]:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--accent);
+}
+a { color: var(--accent); }
+
+.app { display: flex; height: 100%; }
+.app-main { flex: 1; height: 100%; overflow-y: auto; }
+.app-empty { padding: 30px 14px; color: var(--fg2); }
+
+.toast-box {
+  position: fixed; right: 14px; bottom: 14px; z-index: 100;
+  display: flex; flex-direction: column; gap: 6px; max-width: 420px;
+}
+.toast {
+  background: #3a2020; border: 1px solid var(--bad); color: #ffdede;
+  border-radius: 4px; padding: 7px 10px; font-size: 12px;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.toast-info { background: #1f2b3a; border-color: #3d5a80; color: #d8e6f5; }
+.toast-msg { flex: 1; white-space: pre-wrap; word-break: break-word; }

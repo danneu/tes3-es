@@ -31,6 +31,15 @@ MAX_SAMPLE_SECONDS: float = 600.0
 
 REPO_ROOT: Path = ROOT
 UI_FILE: Path = Path(__file__).resolve().parent / "ui.html"
+# The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
+WEB_DIR: Path = Path(__file__).resolve().parent / "web" / "dist"
+# A browser refuses a module script served with any but a JavaScript type, so
+# the types are fixed here rather than read from the system's mimetypes.
+WEB_TYPES: dict[str, str] = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+}
 
 
 class ApiError(Exception):
@@ -705,6 +714,23 @@ class State:
 # --- HTTP -----------------------------------------------------------------
 
 
+def web_file(raw: list[str]) -> tuple[Path, str]:
+    """The UI file a /static path names, and its content type.
+
+    Only a file of a known type inside WEB_DIR is served (plan/261024-1212/I4):
+    the segments are decoded before the check, so an encoded `..` is caught too.
+    """
+    parts = [urllib.parse.unquote(part) for part in raw]
+    if not parts or any(part in (".", "..") or "/" in part or "\\" in part for part in parts):
+        raise ApiError("not a UI file", status=404)
+    root = WEB_DIR.resolve()
+    path = root.joinpath(*parts).resolve()
+    content_type = WEB_TYPES.get(path.suffix)
+    if not path.is_relative_to(root) or not path.is_file() or content_type is None:
+        raise ApiError("not a UI file", status=404)
+    return path, content_type
+
+
 def parse_range(header: str, size: int) -> tuple[int, int] | None:
     """Return the (start, end) byte range requested, or None when unusable."""
     if not header.startswith("bytes="):
@@ -839,6 +865,14 @@ class Handler(BaseHTTPRequestHandler):
             if not UI_FILE.is_file():
                 raise ApiError("ui.html has not been written yet", status=503)
             self.send_file(UI_FILE, "text/html; charset=utf-8")
+            return
+        if raw == ["next"]:
+            if not (WEB_DIR / "index.html").is_file():
+                raise ApiError("the UI is not built: run `just voice-ui`", status=503)
+            self.send_file(*web_file(["index.html"]))
+            return
+        if raw[0] == "static":
+            self.send_file(*web_file(raw[1:]))
             return
         if raw[0] == "api":
             self.route_api_get(raw[1:], query)

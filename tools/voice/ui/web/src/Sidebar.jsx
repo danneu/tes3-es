@@ -1,0 +1,119 @@
+// The sidebar: server status, the group filter, the review row and one row
+// per group with its progress bar.
+import { createMemo, createSignal, For, Show } from "solid-js";
+import { app, openGroup, selected, view } from "./state.js";
+import "./sidebar.css";
+
+function Status() {
+  const s = () => app.status;
+  return (
+    <div class="side-status">
+      <Show when={s()} fallback="loading...">
+        <Show when={!s().error} fallback={"status unavailable: " + s().error}>
+          <div>MW data: {s().mw_data || "(unset)"}</div>
+          <div>
+            API key:{" "}
+            <span class={s().has_key ? "side-good" : "side-bad"}>
+              {s().has_key ? "present" : "missing"}
+            </span>
+          </div>
+          <Show when={s().subscription}>
+            {(sub) => (
+              <>
+                <div>Characters: {sub().character_count} / {sub().character_limit}</div>
+                <Show when={sub().character_limit}>
+                  <div class="side-bar">
+                    <i class="side-seg-heard"
+                       style={{ width: Math.min(100, (sub().character_count / sub().character_limit) * 100) + "%" }} />
+                  </div>
+                </Show>
+              </>
+            )}
+          </Show>
+          <Show when={!s().catalog_built}>
+            <div class="side-bad">catalog not built</div>
+          </Show>
+        </Show>
+      </Show>
+    </div>
+  );
+}
+
+function GroupRow(props) {
+  const g = () => props.group;
+  const n = (field) => g()[field] || 0;
+  /* green: heard clips; grey: heard no-speech marks (nothing to voice);
+     yellow: clips and marks waiting in the review queue */
+  const clipsWait = () => Math.min(n("clips_to_review"), n("with_spanish"));
+  const marksWait = () => Math.min(n("marks_to_review"), n("skipped"));
+  const share = (count) => (n("files") ? Math.min(100, (count / n("files")) * 100) : 0) + "%";
+  return (
+    <div
+      class="side-row"
+      classList={{ "side-row-sel": view() === "bank" && selected() === g().key }}
+      title={g().key + " -- " + n("files") + " files, " + n("with_text") + " with text, " +
+        n("with_spanish") + " with Spanish audio, " + n("skipped") + " skipped, " +
+        (clipsWait() + marksWait()) + " to review, " + n("with_candidates") +
+        " with candidates, " + n("stale") + " stale"}
+      onClick={() => openGroup(g().key)}
+    >
+      <div class="side-label">
+        <span>{g().label || g().key}</span>
+        <span class="side-n">
+          {n("with_spanish") + n("skipped") + "/" + n("files") +
+            (n("stale") ? " / " + n("stale") + " stale" : "")}
+        </span>
+      </div>
+      <div class="side-bar">
+        <i class="side-seg-heard" style={{ width: share(n("with_spanish") - clipsWait()) }} />
+        <i class="side-seg-silent" style={{ width: share(n("skipped") - marksWait()) }} />
+        <i class="side-seg-wait" style={{ width: share(clipsWait() + marksWait()) }} />
+      </div>
+    </div>
+  );
+}
+
+export function Sidebar() {
+  const [query, setQuery] = createSignal("");
+  const sections = createMemo(() => {
+    const q = query().trim().toLowerCase();
+    const banks = [];
+    const misc = [];
+    for (const g of app.groups) {
+      if (q && !((g.label || "") + " " + (g.key || "")).toLowerCase().includes(q)) continue;
+      if (g.kind === "misc" || String(g.key).startsWith("Misc/")) misc.push(g);
+      else banks.push(g);
+    }
+    return [["Banks", banks], ["Misc", misc]].filter(([, items]) => items.length);
+  });
+  return (
+    <div class="side">
+      <Status />
+      <div class="side-filter">
+        <input type="search" placeholder="Filter groups" value={query()}
+               onInput={(ev) => setQuery(ev.currentTarget.value)} />
+      </div>
+      <div class="side-list">
+        <div
+          class="side-row side-review"
+          classList={{ "side-row-sel": view() === "review" }}
+          title="Step through the clips nobody has heard yet, suspects first"
+          onClick={() => { location.hash = "#/review"; }}
+        >
+          <div class="side-label">
+            <span>Review unheard clips</span>
+            <span class="side-n">{app.reviewCount === undefined ? "" : String(app.reviewCount)}</span>
+          </div>
+        </div>
+        <For each={sections()}>
+          {([name, items]) => (
+            <>
+              <div class="side-head">{name} ({items.length})</div>
+              <For each={items}>{(g) => <GroupRow group={g} />}</For>
+            </>
+          )}
+        </For>
+      </div>
+    </div>
+  );
+}

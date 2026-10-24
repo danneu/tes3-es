@@ -135,7 +135,11 @@ voice-drop layer="" *targets:
     python3 -m tools.voice.clips drop --layer "{{layer}}" {{targets}}
 
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
+# Builds the Solid UI first; `pnpm --dir tools/voice/ui/web watch` rebuilds
+# it on every edit while the server runs.
 voice-ui layer="":
+    pnpm --dir tools/voice/ui/web install --frozen-lockfile --silent
+    pnpm --dir tools/voice/ui/web build --logLevel warn
     python3 -m tools.voice.ui.server {{layer}}
 
 # Clone a voice bank's voice from its longest neutral lines, save its tones and
