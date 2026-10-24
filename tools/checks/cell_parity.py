@@ -128,6 +128,7 @@ from tools.tree.english import load as load_english
 
 if TYPE_CHECKING:
     from tools.layout import Tree
+    from tools.mods.renames import Maps
 
 Record = dict[str, Any]
 RefKey = tuple[str, int, int, int]
@@ -698,8 +699,8 @@ def mod_check(layer: str, kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
     against the pinned source record it maps from
     (tools/mods/generate.py#mapped_key), each role's values compared as a
     multiset of the cells they cover, with the parent's pairing and cover
-    (tools/mods/renames.py#Maps.cover). Only the layer's records are read
-    (plan I6)."""
+    (tools/mods/renames.py#Maps.cover); a cell or path grid's exact cell
+    names by `world_check`. Only the layer's records are read (plan I6)."""
     from tools.layout import tree
     from tools.mods import generate, source as mod_source
     from tools.mods.renames import Maps
@@ -713,6 +714,10 @@ def mod_check(layer: str, kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
     plugin = str(layout.layer(layer).mod)
     lines: list[str] = []
     for rec, dial in generate.with_dialogue(built):
+        if rec.get("type") in ("Cell", "PathGrid"):
+            partner = partners.get(generate.emitted_key(rec, dial))
+            lines += world_check(maps, rec, partner, kept, used)
+            continue
         if rec.get("type") not in ("DialogueInfo", "Script"):
             continue
         partner = partners.get(generate.emitted_key(rec, dial))
@@ -738,6 +743,53 @@ def mod_check(layer: str, kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
             block += [f"  GAINED {rl} {s}" for s in cover.shown(cells)] or [f"  GAINED {rl}"]
         lines.append("\n".join(block))
     return lines
+
+
+def world_names(rec: Record) -> list[tuple[str, str]]:
+    """(role, name) of each exact cell name a cell or path grid record
+    holds: an interior's own name, each door's destination, an interior
+    path grid's cell. An exterior's name is load-order's: it pairs by grid,
+    not by name."""
+    out: list[tuple[str, str]] = []
+    if rec.get("type") == "PathGrid":
+        grid = (rec.get("data") or {}).get("grid") or [0, 0]
+        if not grid[0] and not grid[1]:
+            out.append(("path grid", str(rec.get("cell") or "")))
+        return out
+    if cell_refs.interior(rec):
+        out.append(("cell", str(rec.get("name") or "")))
+    for ref in rec.get("references") or []:
+        dest = ref.get("destination")
+        if isinstance(dest, dict) and dest.get("cell") and not ref.get("deleted"):
+            out.append(("door", str(dest["cell"])))
+    return out
+
+
+def world_check(maps: Maps, rec: Record, partner: Record | None, kept: keeps.Keeps,
+                used: set[keeps.Key]) -> list[str]:
+    """A mod layer's cell or path grid (plan G7): each exact cell name it
+    holds is the Spanish cell the parent pairs with the name its source
+    record holds in that role (tools/mods/renames.py#Maps.exact_cell)."""
+    from tools.mods.renames import MapError
+    got = Counter((role, name.lower()) for role, name in world_names(rec))
+    want: Counter[tuple[str, str]] = Counter()
+    for role, name in world_names(partner) if partner is not None else []:
+        try:
+            want[(role, maps.exact_cell(name).lower())] += 1
+        except MapError:
+            want[(role, f"<unpaired {name}>")] += 1
+    if got == want:
+        return []
+    kind = str(rec.get("type"))
+    rid = f"{kind} {rec.get('cell' if kind == 'PathGrid' else 'name') or ''}"
+    hit = kept.match(("record", rid.lower()))
+    if hit is not None:
+        used.add(hit)
+        return []
+    block = [f"cell-parity: record {rid!r}: names other cells than its source record"]
+    block += [f"  LOST   {role} {name}" for (role, name), _n in (want - got).items()]
+    block += [f"  GAINED {role} {name}" for (role, name), _n in (got - want).items()]
+    return ["\n".join(block)]
 
 
 def load_json(path: str) -> list[Record]:

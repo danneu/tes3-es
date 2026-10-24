@@ -15,7 +15,8 @@ they cannot disagree, and nothing copies a map into the layer:
             one Spanish topic that holds it) and back;
   cells     a cell value -> the Spanish value that covers the same cells
             (cell-parity's pairing and cover, tools/checks/cell_parity.py),
-            and an exact cell name -> its Spanish name;
+            and an exact cell name -> its Spanish name; the mod's cell
+            records on the parent's clones (`world`, tools/mods/cells.py);
   literals  a script's English visible literal -> the parent's Spanish one,
             paired by position (plan E7).
 
@@ -31,7 +32,7 @@ from functools import cached_property
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from tools.checks import cell_parity
 from tools.checks.check_esm_reverts import header_masters, load_plugin
@@ -42,6 +43,9 @@ from tools.mods.source import record_key
 from tools.tree import align
 from tools.tree.english import load as load_english
 from tools.tree.literals import script_literals
+
+if TYPE_CHECKING:
+    from tools.mods.cells import World
 
 Record = dict[str, Any]
 
@@ -393,6 +397,13 @@ class Maps:
             es.load(item.records)
         pairs, unpaired = cell_parity.pair_cells(en, es)
         return cell_parity.Cover(pairs, unpaired, es)
+
+    @cached_property
+    def world(self) -> World:
+        """The parent's cells for the mod's cell records
+        (tools/mods/cells.py#World; imported here, as it raises MapError)."""
+        from tools.mods.cells import World
+        return World(self.english_files, self.parent_files)
 
     @cached_property
     def cell_pairs(self) -> frozenset[tuple[str, str]]:

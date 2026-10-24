@@ -22,6 +22,31 @@ references/openmw):
   INFO is moved or inserted after its prev_id (first when prev_id is empty,
   last when no line has that id). DELETED INFOs leave at the end
   (`removeDeleted`). Ids compare case-insensitively.
+
+Cells and path grids are a separate pass (`load_cells`), which only the
+`load-order` check needs, over the same refusals:
+
+- A CELL merges into the earlier one of its key: an interior's name, an
+  exterior's grid (`apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load`).
+  Its name and DATA, and the fields the record holds, replace the earlier
+  ones. A DELETED cell is merged like any other: `Store<ESM::Cell>` keeps
+  no `eraseStatic`, so the engine never erases one
+  (`apps/openmw/mwworld/esmstore.cpp#ESMStore::load`), and its references
+  still count.
+- A reference is keyed by its RefNum: its file (the master its
+  `mast_index` names, or the file itself for 0 or an index past its
+  masters) and its `refr_index`
+  (`components/esm3/loadcell.cpp#adjustRefNum`). A later file's reference
+  replaces the earlier one, a DELETED one included, and a live one brings
+  a deleted one back (`apps/openmw/mwworld/cellstore.cpp#CellStore::loadRef`).
+- An exterior's moved reference (MVRF, tes3conv `moved_cell`) leaves its
+  cell for the target grid, whatever file wrote it there before
+  (`Store<ESM::Cell>::handleMovedCellRefs`); an interior's is skipped
+  (`ESM::Cell::getNextRef` in `LoadOnlyNotMoved` mode).
+- A PGRD is an interior's when its grid is 0,0 and an interior of its
+  cell name is loaded, else the exterior's of its grid; a later one
+  replaces it whole, and a DELETED or empty one erases it
+  (`Store<ESM::Pathgrid>::load`).
 """
 from __future__ import annotations
 
@@ -41,8 +66,8 @@ def deleted(rec: Record) -> bool:
 
 def flat_key(rec: Record) -> tuple[str, str] | None:
     """The store key of a record that a later file replaces whole, or None
-    for the header, dialogue and the world records (cells, path grids and
-    land merge by other rules no mod layer needs yet)."""
+    for the header, dialogue and the world records (cells and path grids
+    merge by `load_cells`; land, by grid, is no mod layer's yet)."""
     kind = str(rec.get('type'))
     if kind in ('Header', 'TES3', 'Dialogue', 'DialogueInfo', 'Cell', 'PathGrid', 'Landscape'):
         return None
@@ -52,6 +77,26 @@ def flat_key(rec: Record) -> tuple[str, str] | None:
     elif kind == 'MagicEffect':
         rid = rec.get('effect_id')
     return (kind, fold(rid)) if rid is not None else None
+
+
+def loadable(files: list[File]) -> tuple[list[File], list[str]]:
+    """The content files the engine loads, in order, and why it refuses the
+    others: a name listed twice, or a master missing or loading later."""
+    out: list[File] = []
+    problems: list[str] = []
+    seen: list[str] = []
+    for content in files:
+        if fold(content.name) in seen:
+            problems.append(f'{content.name} is listed twice; OpenMW aborts start-up')
+            continue
+        missing = [m for m in content.masters if fold(m) not in seen]
+        if missing:
+            problems.append(f'{content.name} is refused: its master '
+                            f'{", ".join(missing)} is missing or loads later')
+            continue
+        seen.append(fold(content.name))
+        out.append(content)
+    return out, problems
 
 
 @dataclass(frozen=True)
@@ -153,21 +198,12 @@ class State:
 def load(files: list[File]) -> State:
     """Merge the content files in order (see the module docstring)."""
     state = State()
-    seen: list[str] = []
     current: Topic | None = None
     # The DELETED DIAL the current topic has outlived, if any record since
     # then has left it standing: an INFO now attaches to the wrong topic.
     erased: tuple[str, str] | None = None
-    for content in files:
-        if fold(content.name) in seen:
-            state.problems.append(f'{content.name} is listed twice; OpenMW aborts start-up')
-            continue
-        missing = [m for m in content.masters if fold(m) not in seen]
-        if missing:
-            state.problems.append(f'{content.name} is refused: its master '
-                                  f'{", ".join(missing)} is missing or loads later')
-            continue
-        seen.append(fold(content.name))
+    loaded, state.problems = loadable(files)
+    for content in loaded:
         for rec in content.records:
             kind = rec.get('type')
             if kind in ('Header', 'TES3'):
@@ -208,3 +244,211 @@ def load(files: list[File]) -> State:
                 state.flat[flat] = (rec, content.name)
             current, erased = None, None
     return state
+
+
+# --- cells ---------------------------------------------------------------------
+
+# A reference's RefNum: its content file (folded) and its index there.
+RefNum = tuple[str, int]
+
+
+def cell_key(rec: Record) -> str:
+    """A cell's store key: `int:<name>` (folded) for an interior, `ext:x,y`
+    for an exterior."""
+    data = rec.get('data') or {}
+    if 'IS_INTERIOR' in str(data.get('flags', '')):
+        return 'int:' + fold(rec.get('name'))
+    grid = data.get('grid') or [0, 0]
+    return f'ext:{int(grid[0])},{int(grid[1])}'
+
+
+def grid_key(rec: Record, interiors: set[str] | None = None) -> str:
+    """A path grid's cell key, as `Store<ESM::Pathgrid>::load` finds it: an
+    interior's by name when its grid is 0,0 and `interiors` holds that
+    cell key, else the exterior's of its grid. Without `interiors` (a
+    record read alone) a 0,0 grid is taken as an interior's."""
+    grid = (rec.get('data') or {}).get('grid') or [0, 0]
+    inner = 'int:' + fold(rec.get('cell'))
+    if int(grid[0]) == 0 and int(grid[1]) == 0 and (interiors is None or inner in interiors):
+        return inner
+    return f'ext:{int(grid[0])},{int(grid[1])}'
+
+
+def ref_num(ref: Record, file: str, masters: list[str]) -> RefNum:
+    """A reference's RefNum in the file that holds it
+    (`components/esm3/loadcell.cpp#adjustRefNum`)."""
+    index = int(ref.get('mast_index') or 0)
+    owner = masters[index - 1] if 0 < index <= len(masters) else file
+    return (fold(owner), int(ref.get('refr_index') or 0))
+
+
+@dataclass(slots=True)
+class Ref:
+    record: Record
+    file: str
+    deleted: bool
+
+
+@dataclass
+class Cell:
+    """One cell after a content list: its fields as the last record set
+    them (without references), the file that wrote them, its references by
+    RefNum, the RefNums an exterior moved away (target grid) and the moved
+    references it holds from other cells."""
+    record: Record
+    file: str
+    refs: dict[RefNum, Ref] = field(default_factory=dict)
+    moved: dict[RefNum, str] = field(default_factory=dict)
+    leased: dict[RefNum, Ref] = field(default_factory=dict)
+
+    def live(self) -> dict[RefNum, Ref]:
+        """The references the engine places in the cell."""
+        out = {num: ref for num, ref in self.refs.items()
+               if num not in self.moved and not ref.deleted}
+        for num, ref in self.leased.items():
+            if ref.deleted:
+                out.pop(num, None)
+            else:
+                out[num] = ref
+        return out
+
+
+@dataclass
+class Cells:
+    """The cells and path grids after a content list, by cell key, and what
+    the engine refuses on the way."""
+    cells: dict[str, Cell] = field(default_factory=dict)
+    grids: dict[str, tuple[Record, str]] = field(default_factory=dict)
+    problems: list[str] = field(default_factory=list)
+    # The cell keys to model; None models every cell. A cell left out is
+    # absent, but a reference it moves into a watched cell still arrives.
+    watch: frozenset[str] | None = None
+    # Every interior's key, watched or not, which places a path grid.
+    interiors: set[str] = field(default_factory=set)
+
+    def name(self, key: str) -> str | None:
+        found = self.cells.get(key)
+        return str(found.record.get('name') or '') if found is not None else None
+
+    def load(self, content: File) -> None:
+        """Merge one content file the engine loads into the cells."""
+        for rec in content.records:
+            kind = rec.get('type')
+            if kind == 'Cell':
+                self.load_cell(rec, content)
+            elif kind == 'PathGrid':
+                key = grid_key(rec, self.interiors)
+                if deleted(rec) or not rec.get('points') or not rec.get('connections'):
+                    self.grids.pop(key, None)
+                else:
+                    self.grids[key] = (rec, content.name)
+
+    def load_cell(self, rec: Record, content: File) -> None:
+        key = cell_key(rec)
+        if key.startswith('int:'):
+            self.interiors.add(key)
+        if self.watch is not None and key not in self.watch:
+            if key.startswith('ext:'):
+                self.load_moved(rec, content)
+            return
+        fields = {k: v for k, v in rec.items() if k != 'references'}
+        cell = self.cells.get(key)
+        if cell is None:
+            cell = self.cells[key] = Cell(fields, content.name)
+        else:
+            cell.record = dict(cell.record, **fields)
+            cell.file = content.name
+        exterior = key.startswith('ext:')
+        # ref_num, inlined: a master holds hundreds of thousands of references.
+        name = content.name
+        own = fold(name)
+        owners = [fold(m) for m in content.masters]
+        count = len(owners)
+        refs = cell.refs
+        for ref in rec.get('references') or []:
+            index = ref.get('mast_index') or 0
+            num = (owners[index - 1] if 0 < index <= count else own,
+                   int(ref.get('refr_index') or 0))
+            line = Ref(ref, name, bool(ref.get('deleted')))
+            target = ref.get('moved_cell')
+            if target is None:
+                refs[num] = line
+                continue
+            if not exterior:
+                continue
+            to = f'ext:{int(target[0])},{int(target[1])}'
+            before = cell.moved.get(num)
+            if before is not None and before != to and before in self.cells:
+                self.cells[before].leased.pop(num, None)
+            cell.moved[num] = to
+            self.lease(to, target, num, line)
+
+    def lease(self, to: str, target: list[int], num: RefNum, line: Ref) -> None:
+        """Hand a moved reference to the cell of its target grid."""
+        if self.watch is not None and to not in self.watch:
+            return
+        there = self.cells.get(to)
+        if there is None:
+            there = self.cells[to] = Cell({'type': 'Cell', 'name': '',
+                                           'data': {'flags': '', 'grid': list(target)}},
+                                          line.file)
+        there.leased[num] = line
+
+    def load_moved(self, rec: Record, content: File) -> None:
+        """The moved references of an exterior left out of `watch`."""
+        for ref in rec.get('references') or []:
+            target = ref.get('moved_cell')
+            if target is not None:
+                to = f'ext:{int(target[0])},{int(target[1])}'
+                self.lease(to, target, ref_num(ref, content.name, content.masters),
+                           Ref(ref, content.name, bool(ref.get('deleted'))))
+
+    def shared(self) -> dict[RefNum, list[str]]:
+        """Each RefNum live in more than one cell, with those cells: the
+        engine's reference registry holds one object per RefNum
+        (`apps/openmw/mwworld/ptrregistry.hpp#PtrRegistry`)."""
+        first: dict[RefNum, str] = {}
+        out: dict[RefNum, list[str]] = {}
+        for key, cell in self.cells.items():
+            moved, leased = cell.moved, cell.leased
+            nums = [num for num, ref in cell.refs.items()
+                    if not ref.deleted and num not in moved and num not in leased]
+            nums += [num for num, ref in leased.items() if not ref.deleted]
+            for num in nums:
+                there = first.setdefault(num, key)
+                if there != key:
+                    out.setdefault(num, [there]).append(key)
+        return out
+
+
+def holding(files: list[File], nums: set[RefNum]) -> set[str]:
+    """The keys of every cell a record of `files` gives one of `nums`, and
+    the targets it moves them to: all the cells that can place them."""
+    out: set[str] = set()
+    for content in files:
+        own = fold(content.name)
+        owners = [fold(m) for m in content.masters]
+        count = len(owners)
+        for rec in content.records:
+            if rec.get('type') != 'Cell':
+                continue
+            for ref in rec.get('references') or ():
+                index = ref.get('mast_index') or 0
+                num = (owners[index - 1] if 0 < index <= count else own,
+                       int(ref.get('refr_index') or 0))
+                if num in nums:
+                    out.add(cell_key(rec))
+                    target = ref.get('moved_cell')
+                    if target is not None:
+                        out.add(f'ext:{int(target[0])},{int(target[1])}')
+    return out
+
+
+def load_cells(files: list[File], watch: frozenset[str] | None = None) -> Cells:
+    """Merge the content files' cells and path grids in order (see the
+    module docstring), only the cells of `watch` when given."""
+    loaded, problems = loadable(files)
+    out = Cells(problems=problems, watch=watch)
+    for content in loaded:
+        out.load(content)
+    return out

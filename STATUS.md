@@ -109,11 +109,13 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0-P3 done: a draft layer with its own records store, brief
+  (P0-P4 done: a draft layer with its own records store, brief
   `docs/briefs/20261024-pfp-p1-brief.md`, the format review in
-  `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483), and
-  core's sex splits (TOOL-0484); P4, the cells,
-  is next). Each layer lists where its plugin leaves its source in its
+  `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483),
+  core's sex splits (TOOL-0484), and PfP's cells on core's renamed cells
+  (DEV-PFP-7, tools/mods/cells.py); P5 is next). Open for the owner before
+  cells ship: the in-game test of plan AR2 (a PfP fix in a renamed interior
+  shows in the clone, and the English cell stays empty). Each layer lists where its plugin leaves its source in its
   `DEVIATIONS.md` (`DEV-<TAG>-N`, tools/checks/deviations.py); a change to
   the mod's logic is a row of the layer's `overrides.tsv` naming its entry
   (tools/mods/overrides.py): DEV-PFP-1 and DEV-PFP-2 settle the four

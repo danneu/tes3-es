@@ -88,7 +88,28 @@ English topic ids, and its scripts, filters, travel and AI packages name
 English cells, exteriors and regions.
 Ours: each takes core's Spanish name: a line of a topic core renames sits
 under core's Spanish topic, an AddTopic names the Spanish id, and a cell
-argument names core's Spanish cell, exterior or region.
+argument names core's Spanish cell, exterior or region. A cell record keeps
+core's names too: a renamed interior's is written under its clone's name
+(DEV-PFP-7), an exterior's carries core's name for its grid, a door's
+destination names the clone, and a path grid names its cell as core does.
 Records: PfP's records that name a topic or cell core renames
-(tools/mods/renames.py#Maps).
+(tools/mods/renames.py#Maps, tools/mods/cells.py#World).
 Why: TOOL-0480, TOOL-0483; core's renames are DEV-CORE-4 and DEV-CORE-5.
+
+## DEV-PFP-7. PfP's references in a renamed interior sit on core's clone (2026-10-24)
+Source: PfP's records of interiors core renames carry the English name, and
+each vanilla reference they change or delete keeps its vanilla RefNum.
+Ours: each such record is written under the clone's name, and each vanilla
+reference on the RefNum of the clone's reference that re-creates it: core's
+plugin and its `refr_index`, paired by object and position
+(tools/checks/check_esm_reverts.py#clone_refs). A reference PfP adds keeps
+PfP's `refr_index`. The header names each core plugin that owns such a
+reference (DEV-PFP-4).
+Records: PfP's records of the interiors core renames (the `clone-ref` count
+of `just esm-reverts`, tools/mods/cells.py#World.cell).
+Why: core renames an interior by a clone beside a DELETED stub whose
+vanilla references it deletes (DEV-CORE-4). OpenMW never erases a DELETED
+cell, and a later file's reference replaces a deleted one by RefNum, so
+PfP's record under the English name would bring them back there
+(references/openmw f4bec41 apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load,
+apps/openmw/mwworld/cellstore.cpp#CellStore::loadRef); TOOL-0489.

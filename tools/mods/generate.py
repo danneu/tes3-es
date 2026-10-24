@@ -32,6 +32,11 @@ the mod. The rules, per record class:
   Script      the mod's text, each visible literal ours or the parent's,
               each hidden topic or cell id through the renames; the engine
               compiles the text, so header and bytecode stay the mod's.
+  Cell        the mod's record under the parent's name: a renamed
+              interior's onto the parent's clone, each vanilla reference on
+              the clone's RefNum, an exterior's name the parent's for its
+              grid, a door's destination the clone (tools/mods/cells.py, G7).
+  PathGrid    the mod's record under the parent's cell name.
   object      an align.FIELDS type: the mod's record with each text field
               ours or the parent's partner's (`Texts`).
   flat        any other record a later file replaces whole
@@ -64,6 +69,7 @@ from collections import Counter
 import copy
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 import json
 from pathlib import Path
 import re
@@ -71,9 +77,10 @@ import sys
 from typing import Any
 
 from tools.checks import cell_refs
-from tools.checks.check_esm_reverts import ADDTOPIC, line_ids
+from tools.checks.check_esm_reverts import ADDTOPIC, header_masters, line_ids
 from tools.layout import Tree, tree
-from tools.mods import merge, overrides, source as mod_source, store as mod_store, topic_order
+from tools.mods import (cells, merge, overrides, source as mod_source, store as mod_store,
+                        topic_order)
 from tools.mods.renames import LITERALS, NEW_TOPIC, MapError, Maps, fold, parent_size
 from tools.tree import align, keeps
 from tools.tree.literals import script_literals, sub_script_literals
@@ -171,6 +178,10 @@ def mapped_key(maps: Maps, rec: Record, dial: Record | None) -> Key:
         topic, rid = maps.info(str(dial['id']), str(rec['id']),
                                str(dial.get('dialogue_type')))
         return ('DialogueInfo', fold(topic), fold(rid))
+    if kind == 'Cell':
+        return ('Cell', maps.world.cell_key(rec))
+    if kind == 'PathGrid':
+        return ('PathGrid', maps.world.grid_key(rec))
     flat = merge.flat_key(rec)
     if flat is None:
         raise MapError(f'{kind} records are not supported in a mod layer',
@@ -187,6 +198,10 @@ def emitted_key(rec: Record, dial: Record | None) -> Key:
         return ('Dialogue', fold(rec.get('id')))
     if kind == 'DialogueInfo':
         return ('DialogueInfo', fold(dial.get('id') if dial else ''), fold(rec.get('id')))
+    if kind == 'Cell':
+        return ('Cell', merge.cell_key(rec))
+    if kind == 'PathGrid':
+        return ('PathGrid', merge.grid_key(rec))
     return merge.flat_key(rec) or (kind, fold(rec.get('id')))
 
 
@@ -612,6 +627,8 @@ class Generator:
                     segment.lines += lines
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
+                elif kind in ('Cell', 'PathGrid'):
+                    body.append(self.world(rec))
                 else:
                     body.append(self.flat(rec, key))
             except MapError as error:
@@ -636,6 +653,7 @@ class Generator:
             if head is None:
                 raise MapError('the source has no header')
             header = self.header(head, len(records), refused if self.layer.draft else None)
+            cells.resolve_masters(records, [str(m[0]) for m in header['masters']])
         except MapError as error:
             errors.append(f'Header: {error}')
             header = {}
@@ -982,6 +1000,22 @@ class Generator:
             pending)
         pending.done()
         return out
+
+    def world(self, rec: Record) -> Record:
+        """A cell or path grid as the parent names it, its references on
+        the parent's clones (tools/mods/cells.py, plan G7)."""
+        world = self.maps.world
+        if rec.get('type') == 'Cell':
+            out, needs = world.cell(rec, self.source_masters)
+        else:
+            out, needs = world.path_grid(rec)
+        self.sources |= needs
+        return out
+
+    @cached_property
+    def source_masters(self) -> list[str]:
+        """The mod's header masters, which its references' `mast_index` count."""
+        return header_masters(self.source.records)
 
     @staticmethod
     def where(rec: Record, key: str, flat: Key) -> Where:

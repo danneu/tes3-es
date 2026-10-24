@@ -96,7 +96,10 @@ adds and its `links.tsv` adds link rows; `<layer>:linkmap-learnable`
 checks that its topics stay learnable (TOOL-0483). A line core splits by
 sex stays split: each half takes the mod's logic and core's sex filter, and
 `<layer>:player-sex`, `<layer>:speaker-sex` and `<layer>:phrase-forms`
-check the halves (TOOL-0484).
+check the halves (TOOL-0484). A mod's cells take core's names: a renamed interior's
+record goes onto core's clone, each vanilla reference onto the clone's
+RefNum, and `load-order` replays the cells to prove no reference comes
+back under an English name (TOOL-0489).
 
 Every layer keeps a `DEVIATIONS.md`: one `DEV-<TAG>-N` entry, tagged by
 its `layer.toml`, for each place its plugin behaves or reads differently

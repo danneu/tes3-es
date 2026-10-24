@@ -12,7 +12,15 @@ content, then the layer's plugin. The final state must hold:
   - each topic the plugin touches in its target order: the mod's merged
     English order mapped onto the parent, per Spanish topic, with the new,
     moved and deleted lines (tools/mods/topic_order.py#target); a topic
-    with no placed line keeps the parent's order.
+    with no placed line keeps the parent's order;
+  - cells (tools/mods/merge.py#load_cells, plan G7, I3): every cell the
+    source writes is live under the parent's name, every path grid live
+    from the plugin, and every reference the plugin writes live from it
+    where it writes it (or gone, where it deletes one); no English interior
+    the parent renames holds a reference the parent leaves out of it; and
+    no RefNum the plugin writes is live in two cells, as the engine's
+    reference registry holds one object per RefNum (plan AR2). Only the
+    cells the plugin can change are modeled.
 
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
@@ -57,9 +65,97 @@ def live_file(state: merge.State, key: Key) -> tuple[Record, str] | None:
     return state.flat.get((key[0], key[1]))
 
 
+WORLD = ('Cell', 'PathGrid')
+
+
+def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
+                   renamed: set[str]) -> list[str]:
+    """The cell problems of the module docstring. `renamed` are the cell
+    keys of the English interiors the parent renames. A refused plugin
+    writes nothing, which `load` reports."""
+    loaded, _problems = merge.loadable(files)
+    at = next((n for n, item in enumerate(loaded) if merge.fold(item.name) == merge.fold(plugin)),
+              None)
+    if at is None:
+        return []
+    mine = loaded[at]
+    # Only the cells the plugin can change are modeled: its own, the
+    # renamed interiors, and every cell that can place one of its RefNums.
+    # An interior gains references only from a record of its own (a moved
+    # reference goes only to an exterior), so only the renamed interiors
+    # the plugin writes can gain one.
+    nums: set[merge.RefNum] = set()
+    written: set[str] = set()
+    for rec in mine.records:
+        if rec.get('type') == 'Cell':
+            written.add(merge.cell_key(rec))
+            nums.update(merge.ref_num(ref, mine.name, mine.masters)
+                        for ref in rec.get('references') or [])
+    renamed = renamed & written
+    watch = {key[1] for key, _gone in keys if key[0] == 'Cell'} | written
+    watch |= merge.holding(loaded, nums)
+    cells = merge.Cells(watch=frozenset(watch))
+    for item in loaded[:at]:
+        cells.load(item)
+    names = {key[1]: cells.name(key[1]) for key, _gone in keys if key[0] == 'Cell'}
+    before = {key: set(cells.cells[key].live()) if key in cells.cells else set()
+              for key in renamed}
+    for item in loaded[at:]:
+        cells.load(item)
+    out: list[str] = []
+    for key, gone in keys:
+        if key[0] == 'Cell' and not gone:
+            now = cells.name(key[1])
+            if now is None:
+                out.append(f'{generate.show_key(key)} is not live')
+            elif names[key[1]] is not None and now != names[key[1]]:
+                out.append(f'{generate.show_key(key)} is named {now!r}; the parent names it '
+                           f'{names[key[1]]!r}')
+        elif key[0] == 'PathGrid' and not gone:
+            grid = cells.grids.get(key[1])
+            if grid is None:
+                out.append(f'{generate.show_key(key)} is not live')
+            elif merge.fold(grid[1]) != merge.fold(plugin):
+                out.append(f'{generate.show_key(key)} is live from {grid[1]}, not {plugin}')
+    live: dict[str, dict[merge.RefNum, merge.Ref]] = {}
+    for rec in mine.records:
+        if rec.get('type') != 'Cell':
+            continue
+        home = merge.cell_key(rec)
+        for ref in rec.get('references') or []:
+            num = merge.ref_num(ref, mine.name, mine.masters)
+            moved = ref.get('moved_cell')
+            where = f'ext:{int(moved[0])},{int(moved[1])}' if moved and home.startswith(
+                'ext:') else home
+            if where not in live:
+                live[where] = cells.cells[where].live() if where in cells.cells else {}
+            found = live[where].get(num)
+            shown = f'reference {num[0]}#{num[1]} {ref.get("id")} in Cell:{where}'
+            if ref.get('deleted'):
+                if found is not None:
+                    out.append(f'{shown} is live from {found.file}; {plugin} deletes it')
+            elif found is None:
+                out.append(f'{shown} is not live')
+            elif found.record is not ref:
+                out.append(f'{shown} is live from {found.file}, not {plugin}')
+    for key in sorted(renamed):
+        now = set(cells.cells[key].live()) if key in cells.cells else set()
+        added = now - before[key]
+        if added:
+            out.append(f'the English interior {key[4:]!r}, which the parent renames, holds '
+                       f'{len(added)} references the parent leaves out of it')
+    for num, where in sorted(cells.shared().items()):
+        if num not in nums:
+            continue
+        out.append(f'reference {num[0]}#{num[1]} is live in {len(where)} cells: '
+                   + ', '.join(sorted(where)))
+    return out
+
+
 def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
           erased: set[str], parent: merge.State, built: dict[Key, Record],
-          targets: dict[str, list[str]] | None = None) -> list[str]:
+          targets: dict[str, list[str]] | None = None,
+          renamed: set[str] | None = None) -> list[str]:
     """Every problem of the merged state of `files` for the plugin named
     `plugin` (see the module docstring). `keys` are the source's records'
     mapped keys, each with whether the source deletes it, `erased` the
@@ -76,7 +172,7 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
     targets = targets or {}
     touched: set[str] = set(targets)
     for key, gone in keys:
-        if key[0] == 'Header':
+        if key[0] == 'Header' or key[0] in WORLD:
             continue
         if key[0] in ('Dialogue', 'DialogueInfo'):
             touched.add(key[1])
@@ -104,6 +200,8 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
                        + ('(the parent\'s)' if topic not in targets else
                           "(the mod's English order mapped to the parent)") + ': '
                        + ', '.join(moved[:5]))
+    if renamed is not None or any(key[0] in WORLD for key, _gone in keys):
+        out += world_problems(files, plugin, keys, renamed or set())
     return out
 
 
@@ -198,8 +296,9 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
     files = maps.english_files + maps.parent_files + [plugin_file(name, placed)]
+    renamed = {'int:' + english for english in maps.world.clones}
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
-                          targets), len(files))
+                          targets, renamed), len(files))
 
 
 def main(argv: list[str] | None = None) -> int:

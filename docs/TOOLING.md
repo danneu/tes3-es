@@ -661,3 +661,11 @@ Rule: `just topics` fails a Spanish Topic id that `topics.tsv` pairs with two En
 Why: "Empire" and "the Empire" shared "Imperio" unseen and shadowed lines (DEC-0487).
 
 Rejected: one master at a time (the engine merges across them); moving the shared id's link rows by guess.
+
+## TOOL-0489. A mod layer's cells land on the parent's renamed cells (2026-10-24)
+
+Rule: the generator writes a mod's Cell and PathGrid records under the parent's names (tools/mods/cells.py): a renamed interior's under its clone, each vanilla reference on the RefNum of the clone's reference that re-creates it (tools/checks/check_esm_reverts.py#clone_refs, by object and position), an added one on the mod's index; an exterior's name, a door's destination and a path grid's cell are the parent's. `esm-reverts` pairs each reference with the source's (`world_diff`), `cell-parity` checks exact cell names, and `load-order` replays the cells (tools/mods/merge.py#load_cells): parent names, nothing back under an English name, no RefNum in two cells. Amends TOOL-0480.
+
+Why: OpenMW never erases a DELETED cell and lets a later reference undelete one by RefNum, so the mod's English records resurrect core's stubs (plan G7, I3).
+
+Rejected: copying the mod's cells; new RefNums for changed references, which drop save state.

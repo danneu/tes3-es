@@ -89,7 +89,7 @@ def record_key(rec: Record, topic: str) -> str:
     may share a name or have none. A path grid is keyed by its cell the
     same way: by name when its grid is 0,0, which is an interior's, as
     OpenMW reads it (`apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load`),
-    else by grid."""
+    else by grid. Land is keyed by its grid."""
     kind = str(rec.get('type'))
     if kind in ('Header', 'TES3'):
         return 'Header'
@@ -100,6 +100,9 @@ def record_key(rec: Record, topic: str) -> str:
     if kind == 'PathGrid':
         grid = grid_of(rec)
         return f'PathGrid:{rec.get("cell") if grid == "0,0" else grid}'
+    if kind == 'Landscape':
+        grid = rec.get('grid') or [0, 0]
+        return f'Landscape:{grid[0]},{grid[1]}'
     rid = rec.get('id') or rec.get('effect_id') or rec.get('skill_id') or rec.get('name')
     return f'{kind}:{rid}'
 

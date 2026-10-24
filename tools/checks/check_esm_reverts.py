@@ -48,7 +48,8 @@ there is no wider guess, since "Acrobat" is both a class id and an
 English label.
 
 A mod layer (tools/layout.py) compares its generated plugin with its
-pinned English source instead (`mod_findings`).
+pinned English source instead (`mod_findings`), its cells and path grids
+reference by reference (`world_diff`).
 
 Usage: python3 -m tools.checks.check_esm_reverts [--json] [--layer ID] [--keep FILE] [plugin-dir ...]
 The layer (default: the root layer, tools/layout.py) names the English
@@ -69,12 +70,15 @@ import os
 import re
 import sys
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import TYPE_CHECKING, Any, Iterable
 
 from tools.checks import cell_refs
 from tools.tree import align, markers
 from tools.tree import shared
 from tools.tree.english import load as load_english
+
+if TYPE_CHECKING:
+    from tools.mods.cells import World
 
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
@@ -114,6 +118,7 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "header": ("DEV-PFP-4",),
         "sex-split": ("DEV-PFP-3",),        # core's PcSex, speaker sex and F clip on PfP's lines
         "cell-rename": ("DEV-PFP-6",),      # core's renames carried to the mod
+        "clone-ref": ("DEV-PFP-7",),        # a renamed interior's reference on the clone's RefNum
         "topic-rename": ("DEV-PFP-6",),
     },
     # Expansion Delay names no renamed topic or cell; one that appears fails
@@ -533,10 +538,13 @@ def vanilla_world(masters: list[Layer]) -> tuple[dict[str, dict[RefNum, Record]]
     return refs, cells, grids
 
 
-def clone_map(masters: list[Layer], plugins: list[Layer]) -> dict[str, str]:
+def clone_map(masters: list[Layer], plugins: list[Layer],
+              van_refs: dict[str, dict[RefNum, Record]] | None = None) -> dict[str, str]:
     """English interior name -> Spanish clone name (both folded), by the
-    clone that shares the most (object, position) pairs."""
-    van_refs, _cells, _grids = vanilla_world(masters)
+    clone that shares the most (object, position) pairs; `van_refs` is
+    vanilla_world's, when the caller has it."""
+    if van_refs is None:
+        van_refs = vanilla_world(masters)[0]
     stubs: set[str] = set()
     index: dict[tuple[str, int, int, int], set[str]] = collections.defaultdict(set)
     for layer in plugins:
@@ -559,6 +567,48 @@ def clone_map(masters: list[Layer], plugins: list[Layer]) -> dict[str, str]:
         if votes:
             out[name] = votes.most_common(1)[0][0]
     return out
+
+
+def clone_own(records: list[tuple[Layer, Record]]) -> list[tuple[Layer, Record]]:
+    """The live references a renamed interior's clone records create, each
+    with the plugin that owns it, in plugin and record order."""
+    return [(layer, ref) for layer, rec in records for ref in rec.get("references", []) or []
+            if int(ref.get("mast_index", 0)) == 0 and not ref.get("deleted")]
+
+
+def pair_clone_refs(vanilla: dict[RefNum, Record], own: list[Record]) -> dict[RefNum, int]:
+    """Each vanilla reference of a renamed interior -> the position in `own`
+    (the clone's references, `clone_own`) of the one that re-creates it: by
+    object and position (pos_key), the vanilla RefNums in sorted order, each
+    taking the first such reference not taken yet. A vanilla reference with
+    none is left out."""
+    free: dict[tuple[str, int, int, int], list[int]] = collections.defaultdict(list)
+    for i, ref in enumerate(own):
+        free[pos_key(ref)].append(i)
+    out: dict[RefNum, int] = {}
+    for num, v in sorted(vanilla.items()):
+        cands = free.get(pos_key(v))
+        if cands:
+            out[num] = cands.pop(0)
+    return out
+
+
+@dataclass(frozen=True)
+class CloneRef:
+    """A clone's reference that re-creates a vanilla one: the plugin that
+    owns it and the reference."""
+    file: str
+    ref: Record
+
+
+def clone_refs(vanilla: dict[RefNum, Record],
+               records: list[tuple[Layer, Record]]) -> dict[RefNum, CloneRef]:
+    """Each vanilla reference of a renamed interior (by RefNum) -> the clone's
+    reference that re-creates it, over the clone's records in load order,
+    paired as check_cells pairs them (pair_clone_refs)."""
+    own = clone_own(records)
+    paired = pair_clone_refs(vanilla, [ref for _l, ref in own])
+    return {num: CloneRef(own[i][0].name, own[i][1]) for num, i in paired.items()}
 
 
 def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str],
@@ -610,19 +660,14 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
         k, ck = "int:" + name, "int:" + cname
         label = f"{k} -> {cname}"
         vrefs = van_refs.get(k, {})
-        own = [ref for _l, rec in live.get(ck, []) for ref in rec.get("references", []) or []
-               if int(ref.get("mast_index", 0)) == 0 and not ref.get("deleted")]
-        free: dict[tuple[str, int, int, int], list[int]] = collections.defaultdict(list)
-        for i, ref in enumerate(own):
-            free[pos_key(ref)].append(i)
-        used: set[int] = set()
+        own = [ref for _l, ref in clone_own(live.get(ck, []))]
+        paired = pair_clone_refs(vrefs, own)
+        used = set(paired.values())
         for num, v in sorted(vrefs.items()):
-            cands = [i for i in free.get(pos_key(v), []) if i not in used]
-            if not cands:
+            if num not in paired:
                 out.append(Finding("Cell", label, f"{num[0]}#{num[1]} {v.get('id')}", "missing", show(v.get("translation"))))
                 continue
-            used.add(cands[0])
-            for path, a, b in ref_diff(own[cands[0]], v):
+            for path, a, b in ref_diff(own[paired[num]], v):
                 out.append(Finding("Cell", label, f"{num[0]}#{num[1]} {v.get('id')}{path}", show(a), show(b)))
         for i, ref in enumerate(own):
             if i not in used:
@@ -1138,13 +1183,81 @@ class LazyPairs:
         return pair in self.found
 
 
+def world_diff(world: World, ours: Record, source: Record, our_masters: list[str],
+               source_masters: list[str],
+               tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+    """A mod layer's cell or path grid against its source record
+    (tools/mods/cells.py, plan G7). The name may be the parent's name of the
+    same cell (`cell-rename`); every other field is the source's. Each
+    reference pairs with the source's by RefNum, a renamed interior's
+    through the clone's references that re-create the vanilla ones
+    (`clone-ref`: the RefNum is the clone's), and differs only in a door
+    destination the parent renames (`cell-rename`). `world` is the layer's
+    tools/mods/cells.py#World."""
+    kind = str(ours.get("type"))
+    name_field = "cell" if kind == "PathGrid" else "name"
+    label = str(ours.get(name_field) or "%d,%d" % tuple((ours.get("data") or {}).get("grid", [0, 0])))
+    out: list[Finding] = []
+    if str(ours.get(name_field) or "") != str(source.get(name_field) or ""):
+        count(tally, "cell-rename")
+    leaves: list[tuple[str, Any, Any]] = []
+    walk("", {k: v for k, v in ours.items() if k != "references"},
+         {k: v for k, v in source.items() if k != "references"},
+         frozenset({"." + name_field}), leaves)
+    out += [Finding(kind, label, path, show(a), show(b)) for path, a, b in leaves]
+    if kind != "Cell":
+        return out
+    english = str(source.get("name") or "")
+    back: dict[tuple[str, int], tuple[str, int]] = {}
+    if is_interior(source) and english.lower() in world.clones:
+        for num, found in world.clone_refs(english).items():
+            back[(found.file.lower(), int(found.ref.get("refr_index") or 0))] = (
+                num[0].lower(), num[1])
+
+    def num_of(ref: Record, masters: list[str], own: str) -> tuple[str, int]:
+        index = int(ref.get("mast_index") or 0)
+        return (masters[index - 1].lower() if 0 < index <= len(masters) else own,
+                int(ref.get("refr_index") or 0))
+
+    theirs = {num_of(ref, source_masters, "<mod>"): ref for ref in source.get("references") or []}
+    seen: set[tuple[str, int]] = set()
+    for ref in ours.get("references") or []:
+        num = num_of(ref, our_masters, "<mod>")
+        if num in back:
+            num = back[num]
+            count(tally, "clone-ref")
+        seen.add(num)
+        partner = theirs.get(num)
+        shown = f"{num[0]}#{num[1]} {ref.get('id')}"
+        if partner is None:
+            out.append(Finding(kind, label, shown, "defined", "no source reference"))
+            continue
+        diffs: list[tuple[str, Any, Any]] = []
+        walk("", ref, partner, frozenset({".mast_index", ".refr_index", ".destination.cell"}),
+             diffs)
+        out += [Finding(kind, label, shown + path, show(a), show(b)) for path, a, b in diffs]
+        mine_d = str((ref.get("destination") or {}).get("cell") or "")
+        their_d = str((partner.get("destination") or {}).get("cell") or "")
+        if mine_d.lower() != their_d.lower():
+            if world.clones.get(their_d.lower(), "").lower() == mine_d.lower():
+                count(tally, "cell-rename")
+            else:
+                out.append(Finding(kind, label, shown + ".destination.cell", show(mine_d),
+                                   show(their_d)))
+    out += [Finding(kind, label, f"{num[0]}#{num[1]} {ref.get('id')}", "missing",
+                    "a source reference")
+            for num, ref in theirs.items() if num not in seen]
+    return out
+
+
 def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """A mod layer's findings (plan D7, I2): the English side is the
     masters plus the pinned source, the Spanish side the layer's plugin, and
     each emitted record is compared with the source record it maps from
     (tools/mods/generate.py#mapped_key). Only the mapped classes may differ:
     topic and INFO ids, prev_id and next_id (the `load-order` check's), cell
-    values (cell-parity's), and hidden script ids by a mapped rename. Each
+    values (cell-parity's), hidden script ids by a mapped rename, and a cell
+    or path grid's names and a renamed interior's RefNums (`world_diff`). Each
     half of a line the parent splits by sex (generate.mapped_keys) may also
     add the split's `PcSex` filter and speaker sex, and a twin on its own
     clip its path. The layer's declared changes (tools/mods/overrides.py)
@@ -1168,6 +1281,7 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     # The pinned source counts as a master the plugin names: it replaces it.
     plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])
+    src_masters = header_masters(src.records)
     renames = Renames(maps.es_to_en, cast(frozenset[tuple[str, str]],
                                           LazyPairs(lambda: maps.cell_pairs)))
     count(tally, "header")
@@ -1207,6 +1321,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
         elif kind == "Dialogue" and rec.get("dialogue_type") != partner.get("dialogue_type"):
             out.append(Finding(kind, str(rec.get("id")), ".dialogue_type",
                                show(rec.get("dialogue_type")), show(partner.get("dialogue_type"))))
+        elif kind in WORLD:
+            out += world_diff(maps.world, rec, partner, plugin.masters, src_masters, tally)
         elif kind == "DialogueInfo" and key in dropped:
             continue
         elif kind == "DialogueInfo":
