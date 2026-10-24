@@ -230,6 +230,7 @@ a { color: var(--accent); }
 .review .lines { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline; }
 .review .lines button { white-space: nowrap; }
 .review .lines .lang { color: var(--fg2); font-size: 11px; text-align: center; }
+.review textarea.spoken { width: 100%; font: inherit; resize: vertical; }
 .review .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .review input.direction { width: 360px; }
 .grow.reviewrow .lbl span:first-child { font-weight: 600; }
@@ -1958,7 +1959,8 @@ function candInputs(c) {
     tags ? "tags: " + tags : "no tags",
     c.model_id || "",
     "speed " + num(s.speed) + ", stability " + num(s.stability) +
-      ", similarity " + num(s.similarity_boost) + ", style " + num(s.style)]
+      ", similarity " + num(s.similarity_boost) + ", style " + num(s.style),
+    c.text && c.source_text !== undefined && c.text !== c.source_text ? "spoken: " + c.text : ""]
     .filter(Boolean).join("  ·  ");
 }
 
@@ -2287,6 +2289,7 @@ async function openReview() {
   state.detail = null;
   state.files = [];
   state.directions = {};
+  state.edits = {};
   document.getElementById("filters").hidden = true;
   document.getElementById("sample").hidden = true;
   var header = document.getElementById("header");
@@ -2403,6 +2406,16 @@ function renderReviewCard(item, f) {
   lines.appendChild(el("div", null, f.english || ""));
   lines.appendChild(playBtn("ES", "/audio/es/" + enc(f.path) + "?v=" + Date.now()));
   lines.appendChild(el("div", null, f.spanish || ""));
+  /* what a retake speaks: respell it to steer the pronunciation; the
+     translation is not changed. It starts from what the clip spoke. */
+  lines.appendChild(el("span", "lang", "spoken"));
+  var spoken = el("textarea", "spoken");
+  spoken.rows = 1;
+  spoken.title = "The text a retake sends. Respell words to fix how they sound; " +
+    "the translation stays as it is";
+  spoken.value = spokenText(item, f);
+  spoken.addEventListener("input", function () { state.edits[f.path] = spoken.value; });
+  lines.appendChild(spoken);
   card.appendChild(lines);
 
   var actions = el("div", "actions");
@@ -2432,13 +2445,22 @@ function renderReviewCard(item, f) {
     var strip = el("div", "cands");
     for (var i = 0; i < cands.length; i++) {
       (function (c, n) {
-        var b = playBtn(String(n + 1), candUrl(f, c), function () {
+        var chip = el("div", "chip");
+        chip.appendChild(el("span", "num", "#" + (n + 1)));
+        chip.appendChild(playBtn("", candUrl(f, c), function () {
           state.lastCandidate = { path: f.path, id: candId(c) };
-        });
-        strip.appendChild(b);
-        var use = el("button", "linkbtn", "use");
+        }));
+        if (c.duration !== undefined && c.duration !== null) {
+          chip.appendChild(el("span", "dur", fmtDur(c.duration)));
+        }
+        var use = el("button", null, "Use");
         use.addEventListener("click", function () { reviewUse(candId(c)); });
-        strip.appendChild(use);
+        chip.appendChild(use);
+        var del = el("button", "linkbtn");
+        confirmClick(del, "Delete", function () { reviewDeleteCandidate(candId(c)); });
+        chip.appendChild(del);
+        chip.appendChild(el("span", "inputs", candInputs(c)));
+        strip.appendChild(chip);
       }(cands[i], i));
     }
     card.appendChild(strip);
@@ -2478,6 +2500,8 @@ async function reviewRetake(btn) {
   var body = { path: f.path };
   var d = state.directions[f.path];
   if (d !== undefined) { body.direction = d.trim(); }
+  var spoken = spokenText(rv.queue[0], f).trim();
+  if (spoken && spoken !== (f.spanish || "").trim()) { body.text = spoken; }
   if (btn) { btn.disabled = true; btn.textContent = "..."; }
   try {
     var cand = await api("POST", "/api/generate", body);
@@ -2492,6 +2516,26 @@ async function reviewRetake(btn) {
     toast(errText(e));
     if (btn) { btn.disabled = false; btn.textContent = "Retake (r)"; }
   }
+}
+
+/* the text a retake speaks: the owner's edit, else what the current clip
+   spoke, else the translation (a stale clip spoke an older text) */
+function spokenText(item, f) {
+  if (state.edits[f.path] !== undefined) { return state.edits[f.path]; }
+  if (item && !item.stale && f.generated_text) { return f.generated_text; }
+  return f.spanish || "";
+}
+
+async function reviewDeleteCandidate(id) {
+  var rv = state.review;
+  if (!rv || !rv.file) { return; }
+  var path = rv.file.path;
+  try {
+    await api("DELETE", "/api/candidates", { path: path, candidate: id });
+    if (state.lastCandidate && state.lastCandidate.id === id) { state.lastCandidate = null; }
+    rv.file = await api("GET", "/api/file?path=" + enc(path));
+    if (rv.file.path === path) { renderReviewCard(rv.queue[0], rv.file); }
+  } catch (e) { toast(errText(e)); }
 }
 
 async function reviewUse(id) {

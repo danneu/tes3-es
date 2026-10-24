@@ -168,7 +168,8 @@ and generates one test line per tone to audition in voice-ui;
 clip nobody has heard yet, stopping before the month's credits run low.
 Voice-ui's "Review unheard clips" steps through those clips, suspects
 first, with a key each to approve, retake, mark no speech or leave for
-later.
+later. A retake may respell the spoken text to steer pronunciation; the
+translation stays as it is.
 `layers/core/voice/voices.json` names each bank's voice and each tone's
 direction, `layers/core/voice/tones.tsv` overrides one line's tone or
 direction, and `layers/core/voice/provenance.json` records how each file was
