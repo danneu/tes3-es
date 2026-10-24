@@ -54,6 +54,14 @@ non-deleted cell already has the new name, when the new name is longer than
 64 characters, or -- under --no-scripts -- when a Script record names the
 cell.
 
+A change of case only ("hoyo de prueba de Ken" -> "Hoyo de prueba de
+Ken") is a rename like any other: the engine finds the cell either way,
+but the player sees the name. Only the identical name is refused.
+
+The file whose leading Cell record is renamed takes the new name, as
+split.write_groups names it, so a later split of the built plugin gives
+the same file; a tracked file moves with `git mv` (`move_file`).
+
 Records whose header flags say DELETED are skipped, including the
 English-named cell record the Spanish plugins delete next to the renamed
 Spanish one.
@@ -86,6 +94,7 @@ Usage:
 import json
 import os
 import re
+import subprocess
 import sys
 
 from tools.tree import split  # noqa: E402
@@ -317,7 +326,7 @@ def check(corpus, old, new, no_scripts):
     if not old or not new:
         print("  error: old and new names must be non-empty")
         return False, 0, []
-    if low == lownew:
+    if old == new:
         print("  error: old and new names are the same")
         return False, 0, []
     if len(new) > MAX_NAME:
@@ -506,6 +515,68 @@ def rename(corpus, old, new, no_scripts, changed_paths, repair=False, names=None
     return True
 
 
+def git_tracked(path: str) -> bool:
+    """Whether git tracks `path` (False outside a repository)."""
+    try:
+        done = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", os.path.basename(path)],
+            cwd=os.path.dirname(path) or ".", capture_output=True)
+    except OSError:
+        return False
+    return done.returncode == 0
+
+
+def move_file(path: str, dst: str) -> None:
+    """Rename a cell or topic file, through git when git tracks it.
+
+    A name that differs only by case goes through a temporary name: macOS
+    refuses a no-op case rename in one step. With core.ignorecase (the
+    macOS default) a plain rename leaves git's index on the old spelling,
+    and `git add` keeps it there, so a tracked file moves with `git mv`
+    and the commit carries the new name.
+    """
+    steps = [(path, dst)]
+    if os.path.basename(path).lower() == os.path.basename(dst).lower():
+        tmp = dst + ".tmp"
+        steps = [(path, tmp), (tmp, dst)]
+    use_git = git_tracked(path)
+    for src, to in steps:
+        if use_git:
+            subprocess.run(["git", "mv", "--", os.path.basename(src),
+                            os.path.basename(to)],
+                           cwd=os.path.dirname(src) or ".", check=True,
+                           capture_output=True)
+        else:
+            os.rename(src, to)
+
+
+def renamed_files(corpus, leading, dry_run):
+    """Rename each file whose leading Cell record's name changed, as
+    split.write_groups names a group file (`NNNN_<safe_name>.json`), so a
+    later `split` of the built plugin gives the same name. `leading` holds
+    each file's leading cell name before the renames."""
+    for path, records in sorted(corpus.items()):
+        before = leading.get(path)
+        if before is None or records[0].get("name") == before:
+            continue
+        base = os.path.basename(path)
+        m = re.match(r"(\d+)_", base)
+        if not m:
+            continue
+        want = f"{m.group(1)}_{split.safe_name(split.group_label(records[0]))}.json"
+        if want == base:
+            continue
+        dst = os.path.join(os.path.dirname(path), want)
+        # A case-only change names the same path on a case-insensitive
+        # filesystem: os.path.exists then finds this very file.
+        if os.path.exists(dst) and want.lower() != base.lower():
+            print(f"  warning: {dst} exists, not renaming {path}")
+            continue
+        if not dry_run:
+            move_file(path, dst)
+        print(f"  renamed file -> {want}")
+
+
 def read_map(path):
     pairs = []
     with open(path, encoding="utf-8") as f:
@@ -558,6 +629,8 @@ def main(argv):
             sys.exit("rename_cell: --repair needs the English masters: --en <master.json> (repeat per master)")
         names = runtime_names(en_paths, dirs, corpus)
 
+    leading = {path: records[0].get("name") for path, records in corpus.items()
+               if records and records[0].get("type") == "Cell" and not deleted(records[0])}
     changed_paths = set()
     done = sum(
         rename(corpus, old, new, no_scripts, changed_paths, repair, names)
@@ -566,6 +639,7 @@ def main(argv):
     if not dry_run:
         for path in sorted(changed_paths):
             dump(corpus[path], path)
+    renamed_files(corpus, leading, dry_run)
     if len(pairs) > 1:
         print(f"{done} of {len(pairs)} renames applied")
     print(f"{len(changed_paths)} file(s) {'to write' if dry_run else 'written'}")

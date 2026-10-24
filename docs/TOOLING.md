@@ -757,3 +757,11 @@ Rule: `tools/checks/twin_drift.py#race_groups` groups one speaker's or one speak
 Why: Tribunal's "Strange customs, strange ways, <race>" said "modos" for some races, "formas" for others, and identical-English twins never met them.
 
 Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding the slot by common prefix and suffix, which swallows drift beside it; class and faction slots, whose names ("Guard") are common words.
+
+## TOOL-0502. `rename_topic` carries a rename into mod layers; `rename_cell` takes a case-only change (2026-10-24)
+
+Rule: A topic rename in a layer also renames the topic in each mod layer below it: the store's Dialogue record and its lines, and the layer's links.tsv (`drop` rows too), player-sex-reviewed.tsv and format-reviewed.tsv keys. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, and renames the file of a renamed cell as `split` names it.
+
+Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6): the tool refused PfP's store and the case-only cell.
+
+Rejected: keying a mod layer's store and tables by the mod's English topic, which no rename touches, since every reader would map it back to the Spanish id the plugin emits; a separate command per mod layer after a core rename, a step the caller can forget.

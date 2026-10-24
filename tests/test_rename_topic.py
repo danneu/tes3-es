@@ -471,6 +471,128 @@ class CaseOnlyTests(RenameTopicTest):
         self.assertIn('R', status.split('0002_plan.json')[0])
 
 
+def store_topic(topic: str) -> Record:
+    return {'type': 'Dialogue', 'id': topic, 'dialogue_type': 'Topic'}
+
+
+def store_info(iid: str, text: str) -> Record:
+    return {'type': 'DialogueInfo', 'id': iid, 'text': text,
+            '_english': {'text': '0123456789abcdef'}}
+
+
+class ModLayerTests(RenameTopicTest):
+    """A mod layer's store and tables name core's topics by their Spanish
+    id, so a core rename carries into them; the store folder itself takes a
+    rename of a topic the mod layer owns. Regression (618ceff6): renaming
+    "Mina Vassir Didanat" left PfP's copies under the old id, edited by
+    hand."""
+
+    MOD = 'Patch for Purists.esm'
+
+    def setUp(self) -> None:
+        super().setUp()
+        root = self.tree.root
+        layout.write_layer(root, 'pfp', 'core', [], [], mod=self.MOD, deviations='PFP')
+        self.layout = layout.Tree(root)
+        fixture = layout.override(self.layout)
+        fixture.__enter__()
+        self.addCleanup(fixture.__exit__, None, None, None)
+        self.store = self.layout.place('pfp', 'plugins') / 'Dialogue.json'
+        self.store.parent.mkdir(parents=True)
+        self.store.write_text(json.dumps([
+            store_topic('otro'), store_info('9', 'b'),
+            store_topic('plan'), store_info('7', 'a'), store_info('8', 'c'),
+        ]), encoding='utf-8')
+        self.links = self.layout.place('pfp', 'links')
+        linkmap.write_map(str(self.links), [row('link', '7', 'plan'), row('link', '9', 'otro'),
+                                            row('drop', '9', 'plan', note='n')],
+                          layered=True)
+        self.reviewed = self.layout.place('pfp', 'player-sex-reviewed')
+        self.reviewed.parent.mkdir(parents=True)
+        self.reviewed.write_text(
+            '# plugin\tid\ttopic\ttype\thash\tverdict\tsource\twords\tshape\tnote\n'
+            f'{self.MOD}\t7\tplan\tTopic\t0d9427213fcc\tnone\tsweep-1\t\t\t\n'
+            f'{self.MOD}\t9\totro\tTopic\t0d9427213fcc\tnone\tsweep-1\t\t\t\n',
+            encoding='utf-8')
+        self.format = self.layout.place('pfp', 'format-reviewed')
+        self.format.parent.mkdir(parents=True)
+        self.format.write_text('# record\tfield\tenglish\tnote\n'
+                               'DialogueInfo:plan:8\ttext\tabc\tspacing\n'
+                               'DialogueInfo:otro:9\ttext\tabc\tspacing\n', encoding='utf-8')
+        self.tree.en_master('Morrowind', [dial('plan', deleted=True)])
+        self.tree.es_file('0002_plan.json', [dial('plan'), info('7'), info('8')])
+
+    def stored(self) -> list[tuple[str, str]]:
+        records = json.loads(self.store.read_text(encoding='utf-8'))
+        return [(r['type'], r['id']) for r in records]
+
+    def assert_followed(self, out: str) -> None:
+        # The store stays in its canonical order: topics by id.
+        self.assertEqual(self.stored(), [('Dialogue', 'mi plan'), ('DialogueInfo', '7'),
+                                         ('DialogueInfo', '8'), ('Dialogue', 'otro'),
+                                         ('DialogueInfo', '9')])
+        self.assertEqual([(r.kind, r.id, r.topic)
+                          for r in linkmap.read_map(str(self.links), layered=True)],
+                         [('link', '7', 'mi plan'), ('link', '9', 'otro'),
+                          ('drop', '9', 'mi plan')])
+        self.assertIn(f'{self.MOD}\t7\tmi plan\t', self.reviewed.read_text(encoding='utf-8'))
+        self.assertIn(f'{self.MOD}\t9\totro\t', self.reviewed.read_text(encoding='utf-8'))
+        self.assertEqual(self.format.read_text(encoding='utf-8'),
+                         '# record\tfield\tenglish\tnote\n'
+                         'DialogueInfo:mi plan:8\ttext\tabc\tspacing\n'
+                         'DialogueInfo:otro:9\ttext\tabc\tspacing\n')
+        self.assertIn('pfp: store lines updated: 2', out)
+
+    def test_a_core_rename_carries_into_the_mod_layer(self) -> None:
+        code, out = self.run_main('plan', 'mi plan', str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assert_followed(out)
+
+    def test_a_dry_run_writes_nothing_in_the_mod_layer(self) -> None:
+        before = self.store.read_text(encoding='utf-8')
+        code, out = self.run_main('--dry-run', 'plan', 'mi plan',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertEqual(self.store.read_text(encoding='utf-8'), before)
+        self.assertIn('pfp: store lines to update: 2', out)
+
+    def test_with_english_only_the_chosen_lines_move(self) -> None:
+        self.tree.en_master('Morrowind', [dial('plan'), info('7'),
+                                          dial('scheme'), info('8')])
+        self.tree.es_file('0002_plan.json', [dial('plan'), info('7')])
+        self.tree.es_file('0003_plan.json', [dial('plan'), info('8')])
+        code, out = self.run_main('--english', 'scheme', 'plan', 'mi plan',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertEqual(self.stored(), [('Dialogue', 'mi plan'), ('DialogueInfo', '8'),
+                                         ('Dialogue', 'otro'), ('DialogueInfo', '9'),
+                                         ('Dialogue', 'plan'), ('DialogueInfo', '7')])
+        self.assertIn('DialogueInfo:mi plan:8', self.format.read_text(encoding='utf-8'))
+        self.assertIn(f'{self.MOD}\t7\tplan\t', self.reviewed.read_text(encoding='utf-8'))
+
+    def test_the_store_takes_a_rename_of_a_topic_the_mod_owns(self) -> None:
+        own = self.layout.place('pfp', 'topics')
+        own.write_text('# master\tkind\ttopic_en\ttopic_es\tnote\n'
+                       'Patch for Purists\tTopic\tPlan\tplan\tn\n', encoding='utf-8')
+        with patch('tools.edit.rename_topic.update_registry', UPDATE_REGISTRY), \
+                patch('tools.edit.rename_topic.REGISTRY', None):
+            code, out = self.run_main('plan', 'mi plan', str(self.store.parent))
+        self.assertIsNone(code, out)
+        self.assert_followed(out)
+        self.assertIn('Patch for Purists\tTopic\tPlan\tmi plan\tn',
+                      own.read_text(encoding='utf-8'))
+        # Core is not the layer renamed: its record keeps the old id.
+        core = json.loads((self.tree.dialogue_dir / '0002_plan.json').read_text(encoding='utf-8'))
+        self.assertEqual(core[0]['id'], 'plan')
+
+    def test_the_store_refuses_a_topic_core_names(self) -> None:
+        before = self.store.read_text(encoding='utf-8')
+        code, _ = self.run_main('plan', 'mi plan', str(self.store.parent))
+        self.assertIsInstance(code, str)
+        self.assertIn('rename it in core', str(code))
+        self.assertEqual(self.store.read_text(encoding='utf-8'), before)
+
+
 class RegistryMasterTests(unittest.TestCase):
     """The master is the one the layer declares for the plugin directory,
     whatever the directory is called, and an unregistered one stops the

@@ -135,11 +135,6 @@ earlier owner call go to the owner.
   protects a whole record; a per-book list of the kept words would keep
   the rule from hiding new hits in the same book. PfP copies 28 of core's
   rows for now (`layers/pfp/keep/variety-keep.txt`).
-- **Rename tools** (found 2026-10-24): `tools/edit/rename_topic.py`
-  refuses a mod layer's store ("no declared plugin directory"), so PfP's
-  copy of a renamed topic (its Dialogue id, player-sex and format rows)
-  was edited by hand; `tools/edit/rename_cell.py` refuses a change of
-  case only. Teach both, with tests.
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

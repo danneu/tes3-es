@@ -69,6 +69,16 @@ and its line as unreviewed. A pair's male hash holds the topic, so each
 pair that was in sync is re-hashed under the new id
 (`player_sex.rehash_renamed`).
 
+A mod layer (tools/mods/store.py) names its parent's topics by their
+Spanish id, after the renames: its store's Dialogue records and the topic
+of their INFOs, the `topic` and `dialogue` columns of its links.tsv (and
+of its `drop` rows), the `topic` column of its player-sex-reviewed.tsv and
+the `DialogueInfo:<topic>:<id>` keys of its format-reviewed part. A rename
+in a layer carries into every mod layer below it, so no copy is left
+naming the old id. A topic the mod layer adds itself, which its own
+topics.tsv names, is renamed by giving its store folder as the one
+directory: then the layer's registry row and the same tables move.
+
 A new id that itself equals a live English Topic id (of any master) is
 refused, unless --force: this is the same trap in reverse, and letting it
 through would just relocate the bug to the next rename of that topic.
@@ -104,11 +114,11 @@ Usage:
                                                           English topic id
     rename_topic.py --english <English id> <old> <new> <src_dir>...
                                      rename only the record translating it
+    rename_topic.py <old> <new> <mod store folder>   a topic the mod adds
 """
 
 import os
 import re
-import subprocess
 import sys
 
 from tools.tree import align
@@ -120,6 +130,7 @@ from tools.links import topics
 from tools.checks import player_sex, player_sex_review
 from tools.links import linkmap  # noqa: E402
 from tools.links import phrase_forms
+from tools.mods import store as mod_store
 
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
@@ -326,41 +337,6 @@ def json_files(src_dir: str) -> list[str]:
     return sorted(out)
 
 
-def git_tracked(path: str) -> bool:
-    """Whether git tracks `path` (False outside a repository)."""
-    try:
-        done = subprocess.run(
-            ["git", "ls-files", "--error-unmatch", "--", os.path.basename(path)],
-            cwd=os.path.dirname(path) or ".", capture_output=True)
-    except OSError:
-        return False
-    return done.returncode == 0
-
-
-def move_file(path: str, dst: str) -> None:
-    """Rename a topic file, through git when git tracks it.
-
-    A name that differs only by case goes through a temporary name: macOS
-    refuses a no-op case rename in one step. With core.ignorecase (the
-    macOS default) a plain rename leaves git's index on the old spelling,
-    and `git add` keeps it there, so a tracked file moves with `git mv`
-    and the commit carries the new name.
-    """
-    steps = [(path, dst)]
-    if os.path.basename(path).lower() == os.path.basename(dst).lower():
-        tmp = dst + ".tmp"
-        steps = [(path, tmp), (tmp, dst)]
-    use_git = git_tracked(path)
-    for src, to in steps:
-        if use_git:
-            subprocess.run(["git", "mv", "--", os.path.basename(src),
-                            os.path.basename(to)],
-                           cwd=os.path.dirname(src) or ".", check=True,
-                           capture_output=True)
-        else:
-            os.rename(src, to)
-
-
 def rename_in_dir(
     old: str, new: str, src_dir: str, dry_run: bool = False,
     english: str | None = None, chosen: Selection | None = None,
@@ -462,7 +438,7 @@ def rename_in_dir(
                     if os.path.exists(dst) and not same_file:
                         print(f"  warning: {dst} exists, not renaming {path}")
                     else:
-                        move_file(path, dst)
+                        rename_cell.move_file(path, dst)
                         print(f"  renamed file -> {want}")
 
     if skipped_types:
@@ -539,8 +515,8 @@ PAIRS: str | None = None
 SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
 
 
-def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None
-                     ) -> tuple[list[linkmap.Row], int]:
+def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None,
+                     layered: bool = False) -> tuple[list[linkmap.Row], int]:
     """The manifest's rows with `old` renamed to `new`, and how many changed.
 
     With `ids` (the infos of the one topic `--english` chose), only the
@@ -548,14 +524,16 @@ def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None
     id, stays for `linkmap check` to sort out.
     Exits before anything is written when the rename would give two rows
     one key (`linkmap.read_map` would refuse the file afterwards). A
-    missing manifest gives no rows.
+    missing manifest gives no rows. A mod layer's manifest (`layered`)
+    also holds `drop` rows, which name the parent's Spanish topic.
     """
     low = old.lower()
+    kinds = SPANISH_KINDS + ((linkmap.DROP,) if layered else ())
     rows: list[linkmap.Row] = []
     changed = 0
-    for row in linkmap.read_map(path):
+    for row in linkmap.read_map(path, layered):
         topic, dialogue = row.topic, row.dialogue
-        if ids is None and row.kind in SPANISH_KINDS and topic.lower() == low:
+        if ids is None and row.kind in kinds and topic.lower() == low:
             topic = new
         if dialogue.lower() == low and (ids is None or row.id in ids):
             dialogue = new
@@ -573,6 +551,128 @@ def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None
                      f"key {row.shown()}; merge or delete one of them first")
         seen[row.key()] = row
     return rows, changed
+
+
+def store_layer(dirs: list[str]) -> str | None:
+    """The mod layer whose store folder is the one directory given, or None."""
+    layout = tree()
+    if len(dirs) != 1:
+        return None
+    target = layout.resolved(dirs[0])
+    for layer in layout.mods():
+        if layout.resolved(mod_store.home(layout, layer.id)) == target:
+            return layer.id
+    return None
+
+
+def renamed_store(layer: str, old: str, new: str, ids: set[str] | None,
+                  dry_run: bool) -> int:
+    """Move the store's lines of the topic `old` (with `ids`, only those
+    lines) under `new`, and rewrite each touched file in the store's
+    canonical order; how many lines moved. With `ids` the old topic keeps
+    its other lines and the new one gets a Dialogue record of its own; a
+    topic left with no lines drops out of the file (store.order)."""
+    layout = tree()
+    files = mod_store.by_file(mod_store.read(layout, layer))
+    low = old.lower()
+    moved = 0
+    for path, records in files.items():
+        topics_here = {str(rec['id']).lower() for _topic, rec in records
+                       if rec.get('type') == 'Dialogue'}
+        out: list[tuple[str, mod_store.Record]] = []
+        here = 0
+        for topic, rec in records:
+            if rec.get('type') == 'Dialogue' and str(rec['id']).lower() == low:
+                if ids is None:
+                    rec = dict(rec, id=new)
+                elif new.lower() not in topics_here:
+                    out.append((new, mod_store.topic_record(new, str(rec['dialogue_type']))))
+            elif (rec.get('type') == 'DialogueInfo' and topic.lower() == low
+                  and (ids is None or str(rec.get('id')) in ids)):
+                topic = new
+                here += 1
+            out.append((topic, rec))
+        if here and not dry_run:
+            mod_store.write_file(path, out)
+        moved += here
+    return moved
+
+
+def renamed_reviews(path: str, old: str, new: str, ids: set[str] | None,
+                    dry_run: bool) -> int:
+    """Rename the topic in the `DialogueInfo:<topic>:<id>` keys of a mod
+    layer's format-reviewed rows (store.review_key); how many rows."""
+    if not os.path.exists(path):
+        return 0
+    lines = open(path, encoding='utf-8').read().split('\n')
+    changed = 0
+    for n, body in enumerate(lines):
+        if not body.strip() or body.lstrip().startswith('#'):
+            continue
+        record, tab, rest = body.partition('\t')
+        parts = record.split(':', 2)
+        if (len(parts) == 3 and parts[0] == 'DialogueInfo' and parts[1].lower() == old.lower()
+                and (ids is None or parts[2] in ids)):
+            lines[n] = f'DialogueInfo:{new}:{parts[2]}{tab}{rest}'
+            changed += 1
+    if changed and not dry_run:
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines))
+    return changed
+
+
+def mod_manifests(layer: str, old: str, new: str, ids: set[str] | None
+                  ) -> list[tuple[str, list[linkmap.Row], int]]:
+    """The renamed links.tsv of `layer`, if it is a mod layer, and of each
+    mod layer below it: (layer, rows, changed). Read before any write, so a
+    key collision in one stops the rename as core's does."""
+    layout = tree()
+    layers = [layer] if layout.layer(layer).mod else []
+    layers += [child.id for child in layout.descendants(layer) if child.mod]
+    out = []
+    for child in layers:
+        rows, changed = renamed_manifest(old, new, str(layout.place(child, 'links')), ids,
+                                         layered=True)
+        out.append((child, rows, changed))
+    return out
+
+
+def follow_mods(manifests: list[tuple[str, list[linkmap.Row], int]], old: str, new: str,
+                ids: set[str] | None, dry_run: bool) -> None:
+    """Carry the rename into each mod layer of `manifests`: its store, its
+    links.tsv, its player-sex verdicts and the keys of its format-reviewed
+    rows all name core's topics by their Spanish id (tools/mods/store.py)."""
+    layout = tree()
+    verb = 'to update' if dry_run else 'updated'
+    for layer, rows, changed in manifests:
+        lines = renamed_store(layer, old, new, ids, dry_run)
+        if changed and not dry_run:
+            linkmap.write_map(str(layout.place(layer, 'links')), rows, layered=True)
+        verdicts = player_sex_review.renamed_topic(
+            str(layout.place(layer, 'player-sex-reviewed')), {str(layout.layer(layer).mod)},
+            old, new, 2, dry_run, ids)
+        reviews = renamed_reviews(str(layout.place(layer, 'format-reviewed')), old, new, ids,
+                                  dry_run)
+        print(f"  {layer}: store lines {verb}: {lines}, links.tsv rows: {changed}, "
+              f"player-sex-reviewed.tsv rows: {verdicts}, format-reviewed rows: {reviews}")
+
+
+def rename_own_topic(layer: str, old: str, new: str, dry_run: bool) -> None:
+    """Rename a topic the mod layer adds, which its own topics.tsv names:
+    the store and the layer's tables. A topic core names is renamed in core,
+    and the store follows (follow_mods)."""
+    layout = tree()
+    registry_path = REGISTRY or str(layout.place(layer, 'topics'))
+    registry = topics.read_registry(registry_path)
+    masters = {row.master for row in registry.rows
+               if row.kind == topics.TOPIC and row.topic_es.lower() == old.lower()}
+    if not masters:
+        sys.exit(f"rename_topic: {layer}'s topics.tsv adds no topic {old!r}; a topic core "
+                 f"names, rename it in core and the store follows")
+    manifests = mod_manifests(layer, old, new, None)
+    rows = update_registry(old, new, masters, path=registry_path, dry_run=dry_run)
+    print(f"  topics.tsv rows {'to update' if dry_run else 'updated'}: {rows}")
+    follow_mods(manifests, old, new, None, dry_run)
 
 
 def take_english(argv: list[str]) -> tuple[list[str], str | None]:
@@ -636,6 +736,13 @@ def main(argv: list[str]) -> None:
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
+    own = store_layer(dirs)
+    if own is not None:
+        if english:
+            sys.exit("rename_topic: --english picks among a plugin directory's records; "
+                     "a store holds one record per topic")
+        rename_own_topic(own, old, new, dry_run)
+        return
     layout = tree()
     owners = {layout.plugin_layer(d) for d in dirs}
     if len(owners) != 1:
@@ -651,6 +758,7 @@ def main(argv: list[str]) -> None:
         for passed in chosen.passed:
             print(f"  left alone: {passed}")
     manifest, manifest_rows = renamed_manifest(old, new, manifest_path, ids)
+    mod_maps = mod_manifests(layer, old, new, ids)
     masters: set[str] = set()
     renamed_plugins: set[str] = set()
     master_dialogue_dirs: dict[str, list[str]] = {}
@@ -702,6 +810,7 @@ def main(argv: list[str]) -> None:
             ids)
         print(f"  player-sex-pairs.tsv male hashes {'to update' if dry_run else 'updated'}: "
               f"{rehashed}")
+        follow_mods(mod_maps, old, new, ids, dry_run)
 
     for master in sorted(masters):
         if case_only:
