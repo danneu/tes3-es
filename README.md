@@ -267,8 +267,9 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     just term <form>                # settled terminology
     just build [layer]              # plugins and assets -> out/<layer>/
     just release [layer]            # the player folder and zip
-    just play [openmw args]         # every layer's fresh build in its own OpenMW profile
+    just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile, in Seyda Neen
     python3 -m tools.build.buttons  # redraw the UI buttons from layers/core/tables/buttons.tsv
+    nix develop -c python3 -m tools.build.bookart  # redraw the scroll maps from layers/core/tables/bookart.tsv (needs MW_DATA)
     just check [layer]              # the whole check set, with a receipt
     just check-quick [layer]        # reuses unchanged checks; never verifies a commit
     just hooks                      # install the pre-commit hook

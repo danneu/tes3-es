@@ -69,6 +69,9 @@
               rustc
               tes3conv
               dream-archivetool
+              # potrace and librsvg: tools/build/bookart.py traces and renders the maps
+              potrace
+              librsvg
               # node and pnpm: `just voice-ui` builds tools/voice/ui/web with Vite
               nodejs
               pnpm

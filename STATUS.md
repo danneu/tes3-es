@@ -141,10 +141,6 @@ earlier owner call go to the owner.
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
-- **Own art** (DEC-0469; blocks the public release): replace
-  the upstream `Bookart/` maps in `layers/core/assets/`. Every button is
-  drawn by `tools/build/buttons.py` (TOOL-0516). The release notice already reads
-  as if it were done.
 
 ## Conventions worth remembering
 

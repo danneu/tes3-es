@@ -101,6 +101,8 @@ PARTS: dict[str, Part] = {
     'font-widths': Part('tables/font-widths.txt'),
     # The book and journal buttons tools/build/buttons.py draws.
     'buttons': Part('tables/buttons.tsv'),
+    # The scroll maps tools/build/bookart.py redraws.
+    'bookart': Part('tables/bookart.tsv'),
     # The shown form of each explicit `@form#` link and its topic, built into
     # each plugin's .top (tools/links/phrase_forms.py, DEC-0388(2)).
     'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED),

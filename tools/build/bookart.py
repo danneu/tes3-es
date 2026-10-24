@@ -1,0 +1,572 @@
+"""Redraw the scroll maps from Bethesda's originals, with Spanish labels.
+
+Each map in the layer's `bookart` table is read from the English game's
+archives under MW_DATA, so no Bethesda or upstream art is committed. Its
+English labels are cleared (`erase` takes each ink blob of a letter's size
+wholly inside a box, so the coast or road a label touches stays; `scrub`
+clears a box outright), the ink is traced to SVG with potrace at SCALE
+times the original, the direction arrows are redrawn, and the Spanish labels
+are set as outlines of the layer's font, each clearing the ink within HALO
+of its letters. The drawing is cropped to its ink and rendered straight to
+a power-of-two DDS: OpenMW cannot load a compressed texture of another size
+(OpenSceneGraph resizes it; references/openmw f4bec41,
+components/myguiplatform/myguitexture.cpp#OSGTexture::loadFromFile).
+
+OpenMW draws a book image into the box its `<IMG>` tag names
+(apps/openmw/mwgui/formatting.cpp#ImageElement::ImageElement), so the tool
+sets every tag that shows a map to the crop's shape, as large as fits
+MAX_BOX, and names the file outright. The texture is about twice the box
+on each side: UI images have no mipmaps (the same loadFromFile), so a much
+larger one breaks thin lines when shrunk, and a Retina screen shows two
+pixels per unit.
+
+Usage: python3 -m tools.build.bookart [--layer ID] [--check] [--only MAP] [--preview DIR]
+                                      [--table TSV] [--draft]
+
+`--draft --preview DIR` with `--table` lays out a map from a draft table
+and writes only its preview, leaving the layer untouched.
+
+Drawing needs MW_DATA and potrace, rsvg-convert and magick on PATH
+(`nix develop` has the first two). `--check` draws nothing and needs none of
+them: it fails on a bad row, a label that names no place, a label under
+MIN_SIZE, a map file with no rows or not a power of two, and a tag that
+shows a map in a box over MAX_BOX.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+from collections.abc import Iterator
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+from tools.layout import Tree, tree
+
+SCALE = 4
+INK = '#2a1c0e'
+# Paper kept clear around every letter, in original pixels.
+HALO = 2.0
+# The smallest label size, in original pixels: Fort Moonmoth at 8 could
+# not be read in game.
+MIN_SIZE = 10
+# The largest box a map gets. The scroll lays its text out 390 units wide
+# (apps/openmw/mwgui/scrollwindow.cpp#ScrollWindow::setPtr) and shows 235
+# tall (files/data/mygui/openmw_scroll.layout); 214 leaves the title line
+# above the map, so the whole map shows without scrolling.
+MAX_BOX = (377, 214)
+# Paper kept around the drawing when it is cropped, in original pixels.
+MARGIN = 4
+ARCHIVES = ('Morrowind.bsa', 'Tribunal.bsa', 'Bloodmoon.bsa')
+KINDS = {'erase': 4, 'scrub': 4, 'keep': 4, 'arrow': 4, 'label': 4, 'text': 4}
+ANCHORS = ('start', 'middle', 'end')
+# The words a label may put before a place: "a la Puerta Espiritual".
+DIRECTIONS = ('a la ', 'al ', 'hacia ', 'a ')
+IMG = re.compile(r'<IMG\b[^>]*>', re.IGNORECASE)
+
+
+def attribute(tag: str, name: str) -> str | None:
+    found = re.search(rf'\b{name}\s*=\s*"([^"]*)"', tag, re.IGNORECASE)
+    return found.group(1) if found else None
+
+
+@dataclass(frozen=True)
+class Row:
+    map: str
+    kind: str
+    numbers: tuple[float, ...]
+    anchor: str
+    text: str
+    line: int
+
+    @property
+    def lines(self) -> list[str]:
+        return self.text.split('|')
+
+
+def read_table(path: Path) -> dict[str, list[Row]]:
+    """The rows of each map, in table order."""
+    maps: dict[str, list[Row]] = {}
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        where = f'{path.name}:{number}'
+        if len(cells) != 4 or cells[1] not in KINDS or not cells[0] or not cells[3].strip():
+            raise ValueError(f'{where}: want map, kind ({", ".join(KINDS)}), numbers and text')
+        words = cells[2].split()
+        anchor = ''
+        if cells[1] in ('label', 'text'):
+            anchor = words.pop() if words else ''
+            if anchor not in ANCHORS:
+                raise ValueError(f'{where}: a {cells[1]} ends its numbers with {", ".join(ANCHORS)}')
+        try:
+            numbers = tuple(float(word) for word in words)
+        except ValueError:
+            raise ValueError(f'{where}: "{cells[2]}" is not numbers') from None
+        if len(numbers) != KINDS[cells[1]]:
+            raise ValueError(f'{where}: a {cells[1]} takes {KINDS[cells[1]]} numbers')
+        maps.setdefault(cells[0], []).append(
+            Row(cells[0], cells[1], numbers, anchor, cells[3], number))
+    return maps
+
+
+def place(text: str) -> str:
+    """The place a label names: its lines joined, less a leading direction."""
+    joined = ' '.join(part.strip() for part in text.split('|'))
+    for word in DIRECTIONS:
+        if joined.startswith(word):
+            return joined[len(word):]
+    return joined
+
+
+NAME = re.compile(r'"name":\s*"((?:[^"\\]|\\.)*)"')
+TOPIC = re.compile(r'"id":\s*"((?:[^"\\]|\\.)*)",\s*"dialogue_type":\s*"Topic"')
+
+
+def head(path: Path, pattern: re.Pattern[str]) -> str | None:
+    """The first match in a record file's head: a cell's name and a topic's
+    id come before the bulk of the file."""
+    with path.open(encoding='utf-8') as handle:
+        found = pattern.search(handle.read(2048))
+    return json.loads(f'"{found.group(1)}"') if found else None
+
+
+def place_names(plugins: Path, terms: Path) -> set[str]:
+    """Our names of places: cells (and each part of an interior's name, so the
+    town before the comma and a quarter after it, as in "Vivec, Hlaalu"),
+    regions, dialogue topics (Foyada Mamaea is only a topic) and the place
+    terms."""
+    names: set[str] = set()
+    for path in plugins.glob('*/*_Region.json'):
+        names.update(rec['name'] for rec in json.loads(path.read_text(encoding='utf-8')))
+    for path in plugins.glob('*/*_Cell/*.json'):
+        name = head(path, NAME)
+        if name:
+            names.update({name, *name.split(', ')})
+    for path in plugins.glob('*/*_Dialogue/*.json'):
+        names.add(head(path, TOPIC) or '')
+    for term in json.loads(terms.read_text(encoding='utf-8'))['terms']:
+        if term['id'].endswith('.place'):
+            names.add(term['spanish']['preferred'])
+    return {name for name in names if name}
+
+
+@dataclass(frozen=True)
+class Tag:
+    path: Path
+    record: str
+    tag: str
+    map: str
+
+    @property
+    def box(self) -> tuple[int, int]:
+        return int(attribute(self.tag, 'WIDTH') or 0), int(attribute(self.tag, 'HEIGHT') or 0)
+
+
+def shown(src: str, width: str, height: str, maps: set[str]) -> str | None:
+    """The map an `<IMG>` tag shows, found as OpenMW finds it: by its name,
+    else by its name with the box size appended
+    (components/misc/resourcehelpers.cpp#correctBookartPath)."""
+    stem = src.replace('\\', '/').rsplit('/', 1)[-1].rsplit('.', 1)[0].lower()
+    for name in (stem, f'{stem}_{width}_{height}'):
+        if name in maps:
+            return name
+    return None
+
+
+def book_files(layout: Tree) -> list[Path]:
+    """The book records of every layer: a mod layer that edits a scroll
+    (Patch for Purists fixes bk_guide_to_balmora) loads over core's tag."""
+    out: list[Path] = []
+    for layer in layout.ordered():
+        if layout.has(layer.id, 'plugins'):
+            out += sorted(layout.path(layer.id, 'plugins').glob('**/*Book.json'))
+    return out
+
+
+def tags(files: list[Path], maps: set[str]) -> list[Tag]:
+    """Every book `<IMG>` tag that shows one of the maps."""
+    out: list[Tag] = []
+    for path in files:
+        for rec in json.loads(path.read_text(encoding='utf-8')):
+            for tag in IMG.findall(rec.get('text') or ''):
+                name = shown(attribute(tag, 'SRC') or '', attribute(tag, 'WIDTH') or '',
+                             attribute(tag, 'HEIGHT') or '', maps)
+                if name:
+                    out.append(Tag(path, rec['id'], tag, name))
+    return out
+
+
+def dds_size(path: Path) -> tuple[int, int]:
+    height, width = struct.unpack('<II', path.read_bytes()[12:20])
+    return width, height
+
+
+def power_of_two(n: int) -> bool:
+    return n > 0 and n & (n - 1) == 0
+
+
+def textures(folder: Path) -> dict[str, Path]:
+    return {path.stem.lower(): path for path in sorted(folder.glob('*.dds'))}
+
+
+def problems(layout: Tree, layer: str, maps: dict[str, list[Row]]) -> list[str]:
+    plugins = layout.path(layer, 'plugins')
+    names = place_names(plugins, layout.path(layer, 'terms'))
+    out: list[str] = []
+    for rows in maps.values():
+        for row in rows:
+            where = f'bookart.tsv:{row.line}'
+            if row.kind not in ('label', 'text'):
+                continue
+            if row.numbers[2] < MIN_SIZE:
+                out.append(f'{where}: "{row.text}" is under the {MIN_SIZE} px a label needs')
+            if row.kind == 'label' and place(row.text) not in names:
+                out.append(f'{where}: "{place(row.text)}" is no cell, region, topic or place term')
+    files = textures(layout.path(layer, 'assets') / 'Bookart')
+    for name, path in files.items():
+        if name not in maps:
+            out.append(f'{path.name} has no rows in bookart.tsv')
+        elif not all(power_of_two(n) for n in dds_size(path)):
+            out.append(f'{path.name} is {dds_size(path)}, not a power of two on each side')
+    out += [f'{name} has rows but no texture' for name in maps if name not in files]
+    found = tags(book_files(layout), set(maps))
+    for tag in found:
+        width, height = tag.box
+        if width > MAX_BOX[0] or height > MAX_BOX[1]:
+            out.append(f'{tag.record}: {tag.tag} is over the {MAX_BOX[0]}x{MAX_BOX[1]} box')
+    out += [f'{name}: no book shows it' for name in maps if name not in {t.map for t in found}]
+    return out
+
+
+# --- Drawing ---------------------------------------------------------------
+
+
+def archived(archive: Path, name: str) -> bytes | None:
+    """One file of a Morrowind BSA, or None: a header, each file's size and
+    offset, the name offsets, the names, the hashes, then the data."""
+    with archive.open('rb') as handle:
+        _, hash_offset, count = struct.unpack('<III', handle.read(12))
+        records = struct.unpack(f'<{2 * count}I', handle.read(8 * count))
+        offsets = struct.unpack(f'<{count}I', handle.read(4 * count))
+        block = handle.read(hash_offset - 12 * count)
+        for i, start in enumerate(offsets):
+            if block[start:block.index(b'\0', start)].decode('cp1252').lower() == name:
+                size, offset = records[2 * i], records[2 * i + 1]
+                handle.seek(12 + hash_offset + 8 * count + offset)
+                return handle.read(size)
+    return None
+
+
+def original(data: Path, stem: str) -> bytes:
+    for archive in ARCHIVES:
+        if (data / archive).exists():
+            found = archived(data / archive, f'bookart\\{stem}.dds')
+            if found is not None:
+                return found
+    raise FileNotFoundError(f'bookart\\{stem}.dds is in none of {", ".join(ARCHIVES)} under {data}')
+
+
+def run(*args: str) -> bytes:
+    return subprocess.run(list(args), check=True, capture_output=True).stdout
+
+
+def blobs(ink: list[bool], width: int, height: int) -> Iterator[list[int]]:
+    """The 8-connected ink blobs, as pixel indexes."""
+    seen = [False] * len(ink)
+    for start, is_ink in enumerate(ink):
+        if not is_ink or seen[start]:
+            continue
+        blob, stack = [], [start]
+        seen[start] = True
+        while stack:
+            p = stack.pop()
+            blob.append(p)
+            px, py = p % width, p // width
+            for nx in (px - 1, px, px + 1):
+                for ny in (py - 1, py, py + 1):
+                    if 0 <= nx < width and 0 <= ny < height:
+                        q = ny * width + nx
+                        if ink[q] and not seen[q]:
+                            seen[q] = True
+                            stack.append(q)
+        yield blob
+
+
+def clear(alpha: bytearray, width: int, height: int, rows: list[Row]) -> None:
+    """Clear the English: each letter-sized blob wholly inside an erase box,
+    with its faint rim, then every pixel of each scrub box. A road dot is a
+    few pixels, so it stays."""
+    ink = [a > 115 for a in alpha]
+    boxes = [row.numbers for row in rows if row.kind == 'erase']
+    for blob in blobs(ink, width, height):
+        xs = [p % width for p in blob]
+        ys = [p // width for p in blob]
+        letter = max(ys) - min(ys) >= 4 or len(blob) >= 12
+        inside = any(x0 <= min(xs) and max(xs) <= x1 and y0 <= min(ys) and max(ys) <= y1
+                     for x0, y0, x1, y1 in boxes)
+        if not (letter and inside):
+            continue
+        for p in blob:
+            px, py = p % width, p // width
+            for nx in (px - 1, px, px + 1):
+                for ny in (py - 1, py, py + 1):
+                    if 0 <= nx < width and 0 <= ny < height and not ink[ny * width + nx]:
+                        alpha[ny * width + nx] = 0
+            alpha[p] = 0
+    for row in rows:
+        # A kept box is placed as it is (`kept`), so the trace leaves it out.
+        if row.kind in ('scrub', 'keep'):
+            x0, y0, x1, y1 = (int(n) for n in row.numbers)
+            for y in range(max(0, y0), min(height - 1, y1) + 1):
+                for x in range(max(0, x0), min(width - 1, x1) + 1):
+                    alpha[y * width + x] = 0
+
+
+def trace(alpha: bytearray, width: int, height: int, scratch: Path) -> str:
+    """The ink as one SVG group of filled paths, at SCALE."""
+    raw = scratch / 'alpha.gray'
+    raw.write_bytes(bytes(alpha))
+    mask = scratch / 'ink.pbm'
+    # Upscale smoothly before the threshold so potrace gets clean edges.
+    run('magick', '-size', f'{width}x{height}', '-depth', '8', f'gray:{raw}',
+        '-filter', 'Lanczos', '-resize', f'{SCALE * 100}%', '-threshold', '45%', '-negate', str(mask))
+    traced = scratch / 'ink.svg'
+    run('potrace', str(mask), '-s', '--flat', '-t', '6', '-a', '1.0', '-O', '0.4',
+        '-W', f'{width * SCALE}pt', '-H', f'{height * SCALE}pt', '-o', str(traced))
+    body = traced.read_text(encoding='utf-8')
+    group = body[body.index('<g'):body.rindex('</g>') + 4]
+    return group.replace('fill="#000000"', f'fill="{INK}"')
+
+
+class Font:
+    """The layer's font, set as outlines, so no renderer needs it."""
+
+    def __init__(self, path: Path) -> None:
+        from fontTools.ttLib import TTFont
+        font = TTFont(path)
+        self.glyphs = font.getGlyphSet()
+        self.cmap = font.getBestCmap()
+        self.upem = font['head'].unitsPerEm
+
+    def line(self, text: str, x: float, y: float, size: float, anchor: str, halo: bool) -> str:
+        from fontTools.pens.svgPathPen import SVGPathPen
+        names = [self.cmap[ord(c)] for c in text]
+        width = sum(self.glyphs[n].width for n in names)
+        pen_x = {'start': 0, 'middle': -width / 2, 'end': -width}[anchor]
+        k = size / self.upem
+        parts = []
+        for n in names:
+            pen = SVGPathPen(self.glyphs)
+            self.glyphs[n].draw(pen)
+            if pen.getCommands():
+                parts.append(f'<path transform="translate({pen_x:.1f} 0)" d="{pen.getCommands()}"/>')
+            pen_x += self.glyphs[n].width
+        stroke = (f' stroke="black" stroke-width="{2 * HALO * SCALE / k:.0f}" stroke-linejoin="round"'
+                  if halo else '')
+        return (f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})"{stroke}>'
+                f'{"".join(parts)}</g>')
+
+    def label(self, row: Row, halo: bool = False) -> str:
+        x, y, size, leading = row.numbers
+        return ''.join(self.line(text, x * SCALE, (y + i * leading) * SCALE, size * SCALE,
+                                 row.anchor, halo) for i, text in enumerate(row.lines))
+
+
+def arrow(row: Row) -> str:
+    """A shaft and a filled head, in the map's ink."""
+    x0, y0, x1, y1 = row.numbers
+    dx, dy = x1 - x0, y1 - y0
+    n = (dx * dx + dy * dy) ** 0.5
+    ux, uy = dx / n, dy / n
+    head, half = 3.6, 2.2
+    bx, by = x1 - ux * head, y1 - uy * head
+    px, py = -uy * half, ux * half
+    tri = ' '.join(f'{x * SCALE:.1f},{y * SCALE:.1f}'
+                   for x, y in ((x1, y1), (bx + px, by + py), (bx - px, by - py)))
+    return (f'<line x1="{x0 * SCALE:.1f}" y1="{y0 * SCALE:.1f}" x2="{bx * SCALE:.1f}" '
+            f'y2="{by * SCALE:.1f}" stroke="{INK}" stroke-width="{1.4 * SCALE}" stroke-linecap="round"/>'
+            f'<polygon points="{tri}" fill="{INK}" stroke="{INK}" stroke-width="{0.6 * SCALE}" '
+            f'stroke-linejoin="round"/>')
+
+
+def kept(dds: Path, rows: list[Row], scratch: Path) -> str:
+    """Each keep box's original pixels, smoothly upscaled, as an embedded
+    image: art no trace can hold, such as the stone map's gold icons."""
+    out = []
+    for i, row in enumerate(r for r in rows if r.kind == 'keep'):
+        x0, y0, x1, y1 = (int(n) for n in row.numbers)
+        png = scratch / f'keep{i}.png'
+        run('magick', f'{dds}[0]', '-crop', f'{x1 - x0}x{y1 - y0}+{x0}+{y0}', '+repage',
+            '-filter', 'Lanczos', '-resize', f'{SCALE * 100}%', str(png))
+        data = base64.b64encode(png.read_bytes()).decode()
+        out.append(f'<image x="{x0 * SCALE}" y="{y0 * SCALE}" width="{(x1 - x0) * SCALE}" '
+                   f'height="{(y1 - y0) * SCALE}" href="data:image/png;base64,{data}"/>')
+    return ''.join(out)
+
+
+def drawing(rows: list[Row], ink: str, font: Font, width: int, height: int) -> str:
+    """The SVG body: the ink and kept art, cleared near every label, the
+    arrows, the labels."""
+    words = [row for row in rows if row.kind in ('label', 'text')]
+    w, h = width * SCALE, height * SCALE
+    return (f'<mask id="halo" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
+            f'<rect width="{w}" height="{h}" fill="white"/>'
+            f'<g fill="black">{"".join(font.label(row, halo=True) for row in words)}</g></mask>'
+            f'<g mask="url(#halo)">{ink}</g>'
+            f'{"".join(arrow(row) for row in rows if row.kind == "arrow")}'
+            f'<g fill="{INK}">{"".join(font.label(row) for row in words)}</g>')
+
+
+def svg(body: str, view: tuple[int, int, int, int], size: tuple[int, int]) -> str:
+    x, y, w, h = view
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size[0]}" height="{size[1]}" '
+            f'viewBox="{x} {y} {w} {h}" preserveAspectRatio="none">{body}</svg>')
+
+
+def render(source: str, size: tuple[int, int], scratch: Path, name: str) -> Path:
+    path = scratch / f'{name}.svg'
+    path.write_text(source, encoding='utf-8')
+    out = scratch / f'{name}.png'
+    run('rsvg-convert', '-w', str(size[0]), '-h', str(size[1]), '-o', str(out), str(path))
+    return out
+
+
+def crop(png: Path, width: int, height: int) -> tuple[int, int, int, int]:
+    """The drawing's ink, plus MARGIN, within the canvas, at SCALE."""
+    box = run('magick', str(png), '-alpha', 'extract', '-threshold', '5%', '-format', '%@',
+              'info:').decode()
+    size, x, y = box.split('+')
+    w, h = (int(n) for n in size.split('x'))
+    m = MARGIN * SCALE
+    x0, y0 = max(0, int(x) - m), max(0, int(y) - m)
+    x1, y1 = min(width * SCALE, int(x) + w + m), min(height * SCALE, int(y) + h + m)
+    return x0, y0, x1 - x0, y1 - y0
+
+
+def fit(view: tuple[int, int, int, int]) -> tuple[int, int]:
+    """The largest box of the crop's shape within MAX_BOX."""
+    _, _, w, h = view
+    k = min(MAX_BOX[0] / w, MAX_BOX[1] / h)
+    return round(w * k), round(h * k)
+
+
+def texture_size(box: tuple[int, int]) -> tuple[int, int]:
+    """The smallest power of two at least twice the box, each side."""
+    def side(n: int) -> int:
+        size = 1
+        while size < 2 * n:
+            size *= 2
+        return size
+    return side(box[0]), side(box[1])
+
+
+def retag(tag: str, stem: str, box: tuple[int, int]) -> str:
+    """The tag naming the file outright, in the new box."""
+    src = attribute(tag, 'SRC') or ''
+    folder, _, base = src.replace('/', '\\').rpartition('\\')
+    ext = base.rsplit('.', 1)[1] if '.' in base else 'dds'
+    named = f'{folder}\\{stem}.{ext}' if folder else f'{stem}.{ext}'
+    out = re.sub(r'(\bSRC\s*=\s*")[^"]*(")', lambda m: m.group(1) + named + m.group(2), tag,
+                 flags=re.IGNORECASE)
+    out = re.sub(r'(\bWIDTH\s*=\s*")\d+(")', rf'\g<1>{box[0]}\g<2>', out, flags=re.IGNORECASE)
+    return re.sub(r'(\bHEIGHT\s*=\s*")\d+(")', rf'\g<1>{box[1]}\g<2>', out, flags=re.IGNORECASE)
+
+
+def write_tags(found: list[Tag], stem: str, box: tuple[int, int]) -> None:
+    """Rewrite the map's tags in the plugin files as text, so the files keep
+    their formatting."""
+    for tag in found:
+        new = retag(tag.tag, stem, box)
+        if new == tag.tag:
+            continue
+        text = tag.path.read_text(encoding='utf-8')
+        old_raw = json.dumps(tag.tag, ensure_ascii=False)[1:-1]
+        new_raw = json.dumps(new, ensure_ascii=False)[1:-1]
+        if old_raw in text:
+            tag.path.write_text(text.replace(old_raw, new_raw), encoding='utf-8')
+
+
+def draw(stem: str, rows: list[Row], data: Path, font: Font, target: Path, scratch: Path,
+         preview: Path | None) -> tuple[int, int]:
+    dds = scratch / f'{stem}.dds'
+    dds.write_bytes(original(data, stem))
+    width, height = (int(n) for n in run('magick', 'identify', '-format', '%w %h',
+                                         f'{dds}[0]').decode().split())
+    alpha = bytearray(run('magick', str(dds), '-alpha', 'extract', '-depth', '8', 'gray:-'))
+    clear(alpha, width, height, rows)
+    body = drawing(rows, trace(alpha, width, height, scratch) + kept(dds, rows, scratch), font,
+                   width, height)
+    full = (width * SCALE, height * SCALE)
+    view = crop(render(svg(body, (0, 0, *full), full), full, scratch, f'{stem}.full'),
+                width, height)
+    box = fit(view)
+    size = texture_size(box)
+    png = render(svg(body, view, size), size, scratch, stem)
+    run('magick', str(png), '-define', 'dds:compression=dxt5', '-define', 'dds:mipmaps=0',
+        str(target))
+    if preview is not None:
+        preview.mkdir(parents=True, exist_ok=True)
+        # As a Retina screen shows it: two pixels per unit of the box.
+        shutil.copy(render(svg(body, view, (2 * box[0], 2 * box[1])), (2 * box[0], 2 * box[1]),
+                           scratch, f'{stem}.preview'), preview / f'{stem}.png')
+    return box
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--layer', default=None)
+    parser.add_argument('--check', action='store_true', help='check the table; draw nothing')
+    parser.add_argument('--only', action='append', default=[], help='draw only this map')
+    parser.add_argument('--preview', type=Path, help='also write each map at 2x its box here')
+    parser.add_argument('--table', type=Path, help='read this table, not the layer\'s')
+    parser.add_argument('--draft', action='store_true',
+                        help='write only the previews: no texture, no tag')
+    args = parser.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    maps = read_table(args.table or layout.path(layer, 'bookart'))
+    if args.check:
+        found = problems(layout, layer, maps)
+        for problem in found:
+            print(f'bookart: {problem}', file=sys.stderr)
+        return 1 if found else 0
+    missing = [tool for tool in ('potrace', 'rsvg-convert', 'magick') if shutil.which(tool) is None]
+    if missing:
+        print(f'bookart: {", ".join(missing)} not on PATH (try `nix develop`)', file=sys.stderr)
+        return 1
+    data = os.environ.get('MW_DATA', '')
+    if not data:
+        print('bookart: MW_DATA is not set; point it at the English "Data Files"', file=sys.stderr)
+        return 1
+    if args.draft and args.preview is None:
+        print('bookart: --draft writes only previews; give --preview', file=sys.stderr)
+        return 1
+    folder = layout.path(layer, 'assets') / 'Bookart'
+    files = textures(folder)
+    font = Font(layout.path(layer, 'font').with_suffix('.ttf'))
+    found = tags(book_files(layout), set(maps))
+    chosen = [stem for stem in maps if not args.only or stem in args.only]
+    with tempfile.TemporaryDirectory() as scratch:
+        for stem in chosen:
+            target = files.get(stem, folder / f'{stem}.dds')
+            box = draw(stem, maps[stem], Path(data), font,
+                       Path(scratch) / 'draft.dds' if args.draft else target, Path(scratch),
+                       args.preview)
+            if not args.draft:
+                write_tags([t for t in found if t.map == stem], target.stem, box)
+            done = 'drafted' if args.draft else 'drawn'
+            print(f'bookart: {target.name} {done}, shown at {box[0]}x{box[1]}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

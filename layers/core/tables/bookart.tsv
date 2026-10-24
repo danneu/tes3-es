@@ -1,0 +1,230 @@
+# The scroll maps tools/build/bookart.py redraws from Bethesda's originals.
+#
+# Columns: map (the texture's stem), kind, numbers, text. Coordinates are
+# pixels of the original texture; y grows down.
+#   erase  x0 y0 x1 y1           clear each ink blob of a letter size wholly inside (text: the English it takes)
+#   scrub  x0 y0 x1 y1           clear every pixel inside (text: why the blob rule can't)
+#   keep   x0 y0 x1 y1           place the original pixels as they are, untraced (text: what)
+#   arrow  tail-x tail-y tip-x tip-y   redraw a direction arrow (text: where it points)
+#   label  x y size leading anchor     Spanish words in the layer's font; "|" breaks lines; a place name
+#   text   x y size leading anchor     the same, for words that name no place
+# x, y is the first baseline; anchor is start, middle or end.
+balmoraregion_377_253	erase	202 0 257 21	to Caldera
+balmoraregion_377_253	erase	202 50 272 76	Balmora
+balmoraregion_377_253	erase	341 54 402 76	to Ghostgate (its arrow sits above)
+balmoraregion_377_253	erase	329 75 375 98	Fort Moonmoth
+balmoraregion_377_253	erase	294 111 344 136	Foyada Mamaea (the lake's tip ends above)
+balmoraregion_377_253	erase	294 105 321 118	Foyada
+balmoraregion_377_253	erase	192 152 241 172	Hla Oad
+balmoraregion_377_253	erase	342 146 393 167	Pelagiad
+balmoraregion_377_253	erase	351 181 397 203	to Vivec
+balmoraregion_377_253	erase	321 205 378 233	to Ebonheart
+balmoraregion_377_253	erase	293 229 353 251	Seyda Neen
+balmoraregion_377_253	scrub	197 155 214 166	"Hla" touches the coast and a house
+balmoraregion_377_253	scrub	224 4 229 8	a speck of "to" before Caldera
+balmoraregion_377_253	scrub	376 186 382 198	the stem and dot of the English "i" in Vivec
+balmoraregion_377_253	scrub	254 2 263 13	the Caldera arrow, redrawn
+balmoraregion_377_253	scrub	375 46 384 57	the Ghostgate arrow, redrawn
+balmoraregion_377_253	scrub	381 199 392 208	the Vivec arrow, redrawn
+balmoraregion_377_253	scrub	365 228 374 240	the Ebonheart arrow, redrawn
+balmoraregion_377_253	arrow	258.5 11.5 258.5 3	to Caldera, north
+balmoraregion_377_253	arrow	377.5 55.5 383 48	to Ghostgate, north-east
+balmoraregion_377_253	arrow	382 203.5 391.5 203.5	to Vivec, east
+balmoraregion_377_253	arrow	369 229.5 369 238.5	to Ebonheart, south
+balmoraregion_377_253	label	207 15 11 11 start	a Caldera
+balmoraregion_377_253	label	206 70 18 18 start	Balmora
+balmoraregion_377_253	label	347 55 11 10 start	a la|Puerta|Espiritual
+balmoraregion_377_253	label	361 101 10 10 start	Fuerte Moonmoth
+balmoraregion_377_253	label	318 122 10 10 middle	Foyada|Mamaea
+balmoraregion_377_253	label	197 167 11 11 start	Hla Oad
+balmoraregion_377_253	label	347 162 12 12 start	Pelagiad
+balmoraregion_377_253	label	355 198 11 11 start	a Vivec
+balmoraregion_377_253	label	343 218 11 11 middle	a|Ebonheart
+balmoraregion_377_253	label	297 246 11 11 start	Seyda Neen
+aldruhnregion_377_253	erase	147 2 206 20	to Gnisis
+aldruhnregion_377_253	erase	274 0 350 21	to Maar Gan
+aldruhnregion_377_253	erase	434 15 511 52	Ghostfence (the fence's dots run beside it)
+aldruhnregion_377_253	erase	370 97 456 116	Ald'ruhn
+aldruhnregion_377_253	erase	421 123 500 147	Buckmoth Fort
+aldruhnregion_377_253	erase	169 144 217 168	Gnaar Mok
+aldruhnregion_377_253	erase	418 180 467 196	Caldera
+aldruhnregion_377_253	erase	393 230 471 245	to Balmora
+aldruhnregion_377_253	erase	8 206 113 242	Smugglers Coast
+aldruhnregion_377_253	scrub	183 8 198 11	the dots of the "i"s in Gnisis
+aldruhnregion_377_253	scrub	284 14 288 18	the foot of the "M" in Maar, cut off by the road
+aldruhnregion_377_253	scrub	484 31 488 35	a speck the blob rule leaves of Ghostfence
+aldruhnregion_377_253	scrub	501 41 505 45	a speck the blob rule leaves of Ghostfence
+aldruhnregion_377_253	scrub	122 2 132 13	the Gnisis arrow, redrawn
+aldruhnregion_377_253	scrub	249 3 260 14	the Maar Gan arrow, redrawn
+aldruhnregion_377_253	scrub	395 244 406 255	the Balmora arrow, redrawn
+aldruhnregion_377_253	arrow	127 12.5 127 3	to Gnisis, north
+aldruhnregion_377_253	arrow	255 13.5 255 3.5	to Maar Gan, north
+aldruhnregion_377_253	arrow	400.5 245 400.5 254.5	to Balmora, south
+aldruhnregion_377_253	label	150 17 11 11 start	a Gnisis
+aldruhnregion_377_253	label	285 18 11 11 start	a Maar Gan
+aldruhnregion_377_253	label	478 11 11 11 middle	Vallado|Espiritual
+aldruhnregion_377_253	label	372 113 18 18 start	Ald'ruhn
+aldruhnregion_377_253	label	423 134 10 10 start	Fuerte Buckmoth
+aldruhnregion_377_253	label	192 155 11 11 middle	Gnaar|Mok
+aldruhnregion_377_253	label	420 194 11 11 start	Caldera
+aldruhnregion_377_253	label	396 241 11 11 start	a Balmora
+aldruhnregion_377_253	text	60 223 16 16 middle	Costa de los|Contrabandistas
+vivecregion_377_253	erase	235 9 306 39	Foreign Quarter
+vivecregion_377_253	erase	168 45 211 60	Hlaalu
+vivecregion_377_253	erase	203 69 251 82	Redoran
+vivecregion_377_253	erase	270 68 306 82	Arena
+vivecregion_377_253	erase	323 70 379 86	Telvanni
+vivecregion_377_253	erase	166 109 228 128	St. Delyn
+vivecregion_377_253	erase	278 125 339 140	St. Olms
+vivecregion_377_253	erase	245 163 290 182	Temple
+vivecregion_377_253	erase	260 176 324 194	Compound
+vivecregion_377_253	erase	219 209 274 224	Palace of
+vivecregion_377_253	erase	229 221 263 237	Vivec (palace)
+vivecregion_377_253	scrub	254 20 272 38	the "g" of Foreign joins the "Q" of Quarter in one blob too big for a letter
+vivecregion_377_253	scrub	219 68 225 72	the ascender of the "d" in Redoran touches the canton wall
+vivecregion_377_253	scrub	372 71 377 75	the dot of the last "i" in Telvanni
+vivecregion_377_253	scrub	216 121 225 126	the tail of the "y" in Delyn touches the shrine
+vivecregion_377_253	scrub	218 111 225 121	the "n" of Delyn touches the shrine
+vivecregion_377_253	scrub	184 117 189 123	the period of "St.", too small for the blob rule
+vivecregion_377_253	scrub	261 169 268 181	the "p" of Temple
+vivecregion_377_253	scrub	288 200 363 246	the title Vivec Region, on blank paper, its letters too big for the blob rule
+vivecregion_377_253	scrub	363 226 380 238	the "n" of Region
+vivecregion_377_253	label	256 22 12 12 start	Cuartel|Extranjero
+vivecregion_377_253	label	170 58 12 12 start	Hlaalu
+vivecregion_377_253	label	205 80 12 12 start	Redoran
+vivecregion_377_253	label	289 80 12 12 middle	Coliseo
+vivecregion_377_253	label	325 84 12 12 start	Telvanni
+vivecregion_377_253	label	218 123 12 12 end	San Delyn
+vivecregion_377_253	label	280 138 12 12 start	San Olms
+vivecregion_377_253	label	280 184 12 12 start	Templo
+vivecregion_377_253	label	246 221 11 11 middle	Palacio de|Vivec
+vivecregion_377_253	text	330 217 18 22 middle	Región|de Vivec
+sadrithmoraregion_377_253	erase	195 94 262 110	Council house
+sadrithmoraregion_377_253	erase	185 113 239 134	Great Market
+sadrithmoraregion_377_253	erase	180 133 206 148	Dock
+sadrithmoraregion_377_253	erase	198 162 239 183	Gateway Inn, left of the map dot over "ay"
+sadrithmoraregion_377_253	erase	229 165 250 183	"ay Inn", below that dot
+sadrithmoraregion_377_253	erase	273 157 319 175	Tel Naga
+sadrithmoraregion_377_253	erase	225 197 284 220	Wolverine hall
+sadrithmoraregion_377_253	erase	287 108 365 141	Sadrith Mora
+sadrithmoraregion_377_253	scrub	291 161 304 169	"Na" of Naga touches the coast
+sadrithmoraregion_377_253	scrub	305 163 312 172	the "g" of Naga
+sadrithmoraregion_377_253	scrub	311 164 315 170	the last "a" of Naga
+sadrithmoraregion_377_253	scrub	324 113 328 117	the dot of the English "i" in Sadrith
+sadrithmoraregion_377_253	scrub	229 166 231 169	a speck of the "w" in Gateway
+sadrithmoraregion_377_253	scrub	236 199 238 203	a speck of the "l" in Wolverine
+sadrithmoraregion_377_253	label	220 85 10 10 middle	Sala del|Consejo|Telvanni
+sadrithmoraregion_377_253	text	200 121 10 10 start	Gran|Mercado
+sadrithmoraregion_377_253	text	204 143 10 10 end	Muelles
+sadrithmoraregion_377_253	label	212 173 10 10 end	Posada del|Portal
+sadrithmoraregion_377_253	text	268 168 10 10 start	Tel Naga
+sadrithmoraregion_377_253	label	252 208 10 10 middle	Pabellón del|Carcayú
+sadrithmoraregion_377_253	label	325 124 17 15 middle	Sadrith|Mora
+theempire_377_253	erase	214 10 288 25	Winter Hold
+theempire_377_253	erase	222 32 296 52	Skyrim
+theempire_377_253	erase	22 30 128 51	High Rock
+theempire_377_253	erase	2 54 68 71	Daggerfall
+theempire_377_253	erase	105 65 218 84	Hammerfell
+theempire_377_253	erase	78 82 128 97	Sentinel
+theempire_377_253	erase	246 84 325 104	Cyrodiil, the province
+theempire_377_253	erase	229 104 276 121	Cyrodiil, the city
+theempire_377_253	erase	364 92 470 108	Morrowind
+theempire_377_253	erase	377 106 438 119	Almalexia
+theempire_377_253	erase	170 116 410 158	The Empire
+theempire_377_253	erase	405 126 440 158	The Empire's last e, under the Almalexia dot
+theempire_377_253	erase	168 168 225 181	Falinesti
+theempire_377_253	erase	228 166 310 185	Elsweyr
+theempire_377_253	erase	140 183 243 201	Valenwood
+theempire_377_253	erase	5 205 160 225	Summerset Isle
+theempire_377_253	erase	51 223 91 239	Alinor
+theempire_377_253	erase	250 203 293 218	Torval
+theempire_377_253	erase	355 229 405 243	Soulrest
+theempire_377_253	erase	364 183 424 201	Black
+theempire_377_253	erase	378 200 440 216	Marsh
+theempire_377_253	scrub	274 12 286 23	the "ld" of Hold touches the coast
+theempire_377_253	scrub	458 93 468 109	the "d" of Morrowind touches the coast
+theempire_377_253	scrub	409 128 428 144	the last "e" of The Empire touches the coast
+theempire_377_253	scrub	260 206 266 216	the "T" of Torval touches the coast
+theempire_377_253	scrub	284 205 289 217	the "l" of Torval touches the coast
+theempire_377_253	scrub	290 205 290 211	the top of that "l", inside the coast's edge
+theempire_377_253	scrub	84 230 90 237	a speck of the "r" of Alinor
+theempire_377_253	scrub	108 72 114 82	the stem of the "h" of Hammerfell hangs from the border
+theempire_377_253	scrub	230 189 239 197	the "d" of Valenwood hangs from the river
+theempire_377_253	text	300 145 32 32 middle	El Imperio
+theempire_377_253	label	259 46 15 15 middle	Skyrim
+theempire_377_253	label	75 46 15 15 middle	Roca Alta
+theempire_377_253	label	112 80 15 15 start	Hammerfell
+theempire_377_253	label	286 99 15 15 middle	Cyrodiil
+theempire_377_253	label	410 106 15 15 middle	Morrowind
+theempire_377_253	label	268 181 15 15 middle	Elsweyr
+theempire_377_253	label	190 192 14 13 middle	Bosque|de Valen
+theempire_377_253	label	8 221 15 15 start	Isla Summerset
+theempire_377_253	label	400 197 15 15 middle	Pantano|Negro
+theempire_377_253	text	220 22 11 11 start	Winterhold
+theempire_377_253	text	5 67 10 10 start	Daggerfall
+theempire_377_253	text	81 94 10 10 start	Sentinel
+theempire_377_253	label	276 117 10 10 end	Cyrodiil
+theempire_377_253	label	381 116 10 10 start	Almalexia
+theempire_377_253	text	172 177 10 10 start	Falinesti
+theempire_377_253	text	252 215 10 10 start	Torval
+theempire_377_253	text	54 235 10 10 start	Alinor
+theempire_377_253	text	358 239 10 10 start	Soulrest
+balmoraregion_377_253	erase	202 0 257 21	to Caldera
+magicstonemap4	erase	250 128 336 144	Wind Stone
+magicstonemap4	erase	330 165 418 180	Beast Stone
+magicstonemap4	erase	35 195 126 210	Water Stone
+magicstonemap4	erase	246 266 324 282	Tree Stone
+magicstonemap4	erase	41 303 129 318	Earth Stone
+magicstonemap4	erase	349 357 426 373	Sun Stone
+magicstonemap4	scrub	366 168 418 178	"Stone" touches the Beast Stone icon
+magicstonemap4	scrub	280 269 324 280	"Stone" touches the Tree Stone icon
+magicstonemap4	scrub	85 306 130 316	"Stone" touches the Earth Stone icon
+magicstonemap4	scrub	383 360 425 370	"Stone" touches the Sun Stone icon
+magicstonemap4	keep	271 93 316 130	the Wind Stone icon
+magicstonemap4	keep	354 139 395 167	the Beast Stone icon
+magicstonemap4	keep	57 174 100 197	the Water Stone icon
+magicstonemap4	keep	270 236 300 268	the Tree Stone icon
+magicstonemap4	keep	60 275 107 305	the Earth Stone icon
+magicstonemap4	keep	366 327 406 359	the Sun Stone icon
+magicstonemap4	text	293 140 15 15 middle	Piedra del viento
+magicstonemap4	text	378 177 15 15 middle	Piedra de la bestia
+magicstonemap4	text	76 207 15 15 middle	Piedra del agua
+magicstonemap4	text	285 280 15 15 middle	Piedra del árbol
+magicstonemap4	text	83 315.5 15 15 middle	Piedra de la tierra
+magicstonemap4	text	386 369 15 15 middle	Piedra del sol
+redmountain_377_253	erase	260 11 307 29	Dagon Fel
+redmountain_377_253	erase	302 28 378 45	Sea of Ghosts
+redmountain_377_253	erase	189 93 292 112	Red Mountain
+redmountain_377_253	erase	162 118 206 134	Ald'ruhn
+redmountain_377_253	erase	299 119 369 135	Sadrith Mora
+redmountain_377_253	erase	198 145 244 159	Balmora
+redmountain_377_253	erase	226 187 281 202	Seyda Neen
+redmountain_377_253	erase	284 178 316 193	Molag
+redmountain_377_253	erase	294 190 316 202	Mar
+redmountain_377_253	erase	226 209 259 223	Vivec
+redmountain_377_253	scrub	277 96 281 101	the dot of the English "i" in Mountain
+redmountain_377_253	scrub	222 101 226 104	a speck of "Red Mountain"
+redmountain_377_253	scrub	243 92 250 96	a mountain's ground line, cut to a speck over "Montaña"
+redmountain_377_253	scrub	216 108 220 111	a speck of "Red Mountain"
+redmountain_377_253	scrub	225 108 229 111	a speck of "Red Mountain"
+redmountain_377_253	scrub	231 107 234 110	a speck of "Red Mountain"
+redmountain_377_253	scrub	240 108 243 111	a speck of "Red Mountain"
+redmountain_377_253	scrub	299 121 324 132	"Sadri" touches the bay's coast
+redmountain_377_253	scrub	324 122 328 132	a stem of "Sadrith"
+redmountain_377_253	scrub	342 128 346 132	a speck of "Mora"
+redmountain_377_253	scrub	229 189 255 203	"Seyda" touches the river
+redmountain_377_253	scrub	230 209 241 215	"Vi" touches the coast
+redmountain_377_253	scrub	235 215 241 218	the foot of "Vi" on the coast
+redmountain_377_253	scrub	237 218 241 220	the foot of the English "i" in Vivec
+redmountain_377_253	scrub	285 183 289 191	a serif of "Molag"
+redmountain_377_253	scrub	295 196 298 201	a serif of "Mar"
+redmountain_377_253	scrub	310 195 314 201	the "r" of "Mar" by the coast
+redmountain_377_253	label	262 25 11 11 start	Dagon Fel
+redmountain_377_253	label	304 41 12 12 start	Mar de Fantasmas
+redmountain_377_253	label	241 109 17 17 middle	Montaña Roja
+redmountain_377_253	label	164 132 11 11 start	Ald'ruhn
+redmountain_377_253	label	301 132 11 11 start	Sadrith Mora
+redmountain_377_253	label	198 158 11 11 start	Balmora
+redmountain_377_253	label	228 199 11 11 start	Seyda Neen
+redmountain_377_253	label	306 185 11 10 middle	Molag|Mar
+redmountain_377_253	label	241 216 11 11 start	Vivec

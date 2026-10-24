@@ -545,8 +545,9 @@ export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/
 # Builds core once, then each mod layer's plugin onto it (what `just build
 # <mod>` does, less rebuilding core per mod), writes the profile
 # (tools/build/playtest.py) and starts OpenMW on it; the player's own
-# openmw.cfg is read, never written. Arguments go to OpenMW:
-# `--skip-menu --start "Seyda Neen"` starts with character creation done.
+# openmw.cfg is read, never written. Arguments go to OpenMW; with none,
+# it starts in Seyda Neen with character creation skipped (`--skip-menu`
+# without `--new-game` bypasses it), and `just play --` opens the menu.
 # Play every layer's fresh build together in OpenMW, in a separate profile
 [positional-arguments]
 play *args:
@@ -561,6 +562,11 @@ play *args:
     done
     dir=$(python3 -m tools.build.playtest)
     echo "play: $dir/openmw.cfg"
+    if [ $# -eq 0 ]; then
+        set -- --skip-menu --start "Seyda Neen"
+    elif [ "$1" = "--" ]; then
+        shift
+    fi
     "$OPENMW_BIN" --replace=config --config "$dir" "$@"
 
 # Place a mod layer's English source (and its readme) where its pin expects it

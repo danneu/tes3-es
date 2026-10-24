@@ -877,3 +877,11 @@ Rule: every `tx_menubook_*` and `menu_*` button is drawn from `layers/core/table
 Why: the shipped buttons were upstream art, the book ones 64x32 and blurry on any modern screen, and Tribunal's Options and Quests buttons were missing, so they showed English. OpenMW scales a button's image to its design height (`apps/openmw/mwgui/windowbase.cpp#BookWindowBase::adjustButton`, `apps/openmw/mwgui/mainmenu.cpp#MainMenu::updateMenu`), so a larger image is sharper at the same size.
 
 Rejected: upscaling the old images, which stays blurry and upstream; drawing by hand, which no one can redo for a new word.
+
+## TOOL-0517. `tools/build/bookart.py` redraws the scroll maps (2026-10-24)
+
+Rule: every map a scroll shows is drawn from `layers/core/tables/bookart.tsv` over Bethesda's original (from MW_DATA's archives): English labels cleared, ink traced to SVG, arrows redrawn, our place names set in our font with a halo clearing nearby ink. The drawing is cropped to its ink, every `<IMG>` tag that shows it (any layer's) gets its shape within the scroll's view, and the texture is a power of two about twice the box. `--check` (a unit test) fails on a label no cell, region, topic or place term names, a label under the minimum size, or a map no row or book covers.
+
+Why: the maps were upstream art (DEC-0469). OpenMW draws an image into its tag's box (`apps/openmw/mwgui/formatting.cpp#ImageElement::ImageElement`), cannot load a compressed texture of another size, and gives UI images no mipmaps (`components/myguiplatform/myguitexture.cpp#OSGTexture::loadFromFile`).
+
+Rejected: redrawing by hand (weeks, another look); 377x253 boxes (half blank, taller than the view).
