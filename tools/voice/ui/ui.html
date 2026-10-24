@@ -167,8 +167,11 @@ a { color: var(--accent); }
 .cact { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .cact .line { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .dur { color: var(--fg2); font-size: 11px; }
-.cands { margin-top: 5px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.cands { margin-top: 5px; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 .chip .inputs { color: var(--fg2); font-size: 11px; margin-left: 6px; }
+/* the button that keeps a take sits at the far end, away from play */
+.chip .pick { margin-left: auto; }
+.cands > .linkbtn { align-self: flex-start; }
 .chip {
   display: flex; align-items: center; gap: 4px;
   border: 1px solid var(--line); border-radius: 3px; padding: 2px 5px;
@@ -1938,13 +1941,13 @@ function buildChip(f, c, index) {
   if (c.duration !== undefined && c.duration !== null) {
     chip.appendChild(el("span", "dur", fmtDur(c.duration)));
   }
-  var pr = el("button", null, "Promote");
-  pr.addEventListener("click", function () { promote(f, id, pr); });
-  chip.appendChild(pr);
   var del = el("button", "linkbtn");
   confirmClick(del, "Delete", function () { deleteCandidate(f, id); });
   chip.appendChild(del);
   chip.appendChild(el("span", "inputs", candInputs(c)));
+  var pr = el("button", "pick", "Promote");
+  pr.addEventListener("click", function () { promote(f, id, pr); });
+  chip.appendChild(pr);
   chip.title = [id, c.seed !== undefined ? "seed " + c.seed : "", c.created || ""]
     .filter(Boolean).join(" / ");
   return chip;
@@ -2453,13 +2456,13 @@ function renderReviewCard(item, f) {
         if (c.duration !== undefined && c.duration !== null) {
           chip.appendChild(el("span", "dur", fmtDur(c.duration)));
         }
-        var use = el("button", null, "Use");
-        use.addEventListener("click", function () { reviewUse(candId(c)); });
-        chip.appendChild(use);
         var del = el("button", "linkbtn");
         confirmClick(del, "Delete", function () { reviewDeleteCandidate(candId(c)); });
         chip.appendChild(del);
         chip.appendChild(el("span", "inputs", candInputs(c)));
+        var use = el("button", "pick", "Use");
+        use.addEventListener("click", function () { reviewUse(candId(c)); });
+        chip.appendChild(use);
         strip.appendChild(chip);
       }(cands[i], i));
     }
