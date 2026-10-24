@@ -24,3 +24,161 @@ Template:
     Records: the records, by id.
     Why: the entry that holds the reason, or the reason.
     Cost: optional; what the player loses, marking a concession.
+
+## DEV-CORE-1. The headers are the translation's own (2026-10-24)
+Source: each master's header names Bethesda Softworks as author, gives
+an English description and the file type Esm, and names Morrowind.esm as
+master in the two expansions.
+Ours: each plugin is an Esp named after its master plus " (es)"
+(TOOL-0370); its author is "danneu", its description says in Spanish
+what it translates, and its masters are Morrowind.esm plus the master it
+translates.
+Records: each plugin's Header record.
+Why: an Esp loads after every Esm, so the translation overrides the
+masters (DEC-0200); the author and description name the translation, not
+the game.
+
+## DEV-CORE-2. Scripts carry edited source over the master's bytecode (2026-10-24)
+Source: each Script record holds its source text and the bytecode
+compiled from it.
+Ours: the source changes its shown strings and renamed cell and topic ids
+(DEV-CORE-4, DEV-CORE-5); the bytecode stays the master's. OpenMW compiles
+the source at load; an engine that runs the bytecode gets the English
+strings and the English cell and topic names, which these plugins delete.
+Records: every Script record the plugins override.
+Why: DEC-0200, DEC-0316.
+Cost: the plugins run only on OpenMW (README.md#tes3-es).
+
+## DEV-CORE-3. The Morrowind plugin carries the expansions' last values (2026-10-24)
+Source: Morrowind.esm alone; Tribunal.esm and Bloodmoon.esm re-save some
+of its records with fixes (silver flags, sounds, scripts, journal flags)
+and add GameSettings it lacks.
+Ours: Morrowind (es) takes each record it overrides from the last master
+that defines it, so it carries the expansions' values even where it
+names only Morrowind.esm as master; it also holds the GameSettings only
+the expansions define.
+Records: every record of Morrowind (es) whose last master is Tribunal.esm
+or Bloodmoon.esm (tools/checks/check_esm_reverts.py#check_records
+compares each with that master).
+Why: DEC-0200, DEC-0202.
+
+## DEV-CORE-4. Renamed interiors are new cells (2026-10-24)
+Source: an interior cell is named in English and holds the master's
+references.
+Ours: a renamed interior is a Spanish clone, beside a DELETED record of
+its English name; every vanilla reference of the English cell is deleted
+by RefNum and re-created in the clone, and a plugin that masters an
+expansion re-declares the clone with that expansion's references. Script,
+filter, travel and AI cell arguments name the clone.
+Records: each DELETED Cell record of the plugins and its clone, with the
+deleted references `just cell-stubs` checks
+(tools/checks/check_cell_stubs.py#check).
+Why: DEC-0162, DEC-0236, DEC-0351.
+Cost: a game saved with the English names drops its state in those cells
+(references/openmw f4bec41
+apps/openmw/mwworld/worldmodel.cpp#WorldModel::readRecord), and console
+commands take the Spanish names.
+
+## DEV-CORE-5. Renamed topics replace the English ones (2026-10-24)
+Source: each topic has its English id, and its infos sit under it.
+Ours: a renamed topic is a new Dialogue record with the Spanish id; the
+English one is a DELETED record, and each English info sits under the
+Spanish topic with its own id, save the infos upstream re-created there
+under new ids. AddTopic arguments name the Spanish id.
+Records: the rows of `layers/core/topics.tsv` whose two ids differ, and
+the DELETED Dialogue records of the plugins.
+Why: DEC-0004, DEC-0176, DEC-0348.
+Cost: a game saved with the English ids forgets the renamed topics it
+knew (references/openmw f4bec41
+apps/openmw/mwdialogue/dialoguemanagerimp.cpp#DialogueManager::readRecord).
+
+## DEV-CORE-6. "pilgrimage" and its typo are one topic (2026-10-24)
+Source: Morrowind.esm ships one line, 389879302635925829, under both
+"pilgrimage" and its typo "pligrimage".
+Ours: "peregrinaje" holds that line once, with the filters of its
+"pilgrimage" copy, which adds NotFaction Ashlanders; both English topics
+are DELETED.
+Records: those topics (`layers/core/topics.tsv`).
+Why: DEC-0176.
+
+## DEV-CORE-7. Lines that describe their speaker are split by speaker sex (2026-10-24)
+Source: a line with no speaker-sex filter, which women say too.
+Ours: the line is filtered Male, and a Female copy with a new id follows
+it, filtered the same otherwise, its text changed only in the words about
+the speaker.
+Records: each Female copy and its original
+(tools/checks/check_esm_reverts.py#copy_of).
+Why: DEC-0274, DEC-0277.
+
+## DEV-CORE-8. Lines that gender the player are split by player sex (2026-10-24)
+Source: one Topic, Greeting, Persuasion or Voice line for either sex.
+Ours: the line gains `PcSex` 0 in its highest free filter slot, and its
+female twin `<id>F` follows it with `PcSex` 1 there and her text.
+Records: the pairs of `layers/core/tables/player-sex-pairs.tsv`
+(tools/tree/align.py#player_sex_copy_of).
+Why: DEC-0388, TOOL-0389.
+
+## DEV-CORE-9. A few journal entries change their flags (2026-10-24)
+Source: the last master's quest flags on those entries.
+Ours: MV_BountyHunter, EB_Unrequited, EB_Invisible, HH_EggMine and EB_Bone
+gain Finished or Restart on their decline branches, HR_Shurinbaal drops a
+second Name, and VA_VampChild gains its Name, in the Tribunal and the
+Bloodmoon plugin.
+Records: those entries (docs/evidence/208/20260911-journal-flags-review.md).
+Why: DEC-0208.
+
+## DEV-CORE-10. Two result scripts write the journal index they mean (2026-10-24)
+Source: 'compassion' 613064632292223605 writes TT_Compassion 110, and
+'False Incarnate' 98417052332465 writes TT_Compassion 55; neither index
+exists, so OpenMW stops the script.
+Ours: they write TT_Compassion 100 and TT_FalseIncarnate 55.
+Records: those two lines (`layers/core/keep/esm-drift-keep.tsv`).
+Why: DEC-0350.
+
+## DEV-CORE-11. A female twin plays its male line's clip (2026-10-24)
+Source: one Voice line and its recording serve either sex of player.
+Ours: a voiced twin (DEV-CORE-8) plays its male line's path, so its male
+line's Spanish clip or else the English recording, until the owner makes
+its own clip on the male path plus `F`.
+Records: the voiced twins; `just voice-ui` lists them beside their male
+lines.
+Why: DEC-0399, DEC-0415.
+Cost: a woman hears the male line's words: the English recording, or a
+Spanish clip in the masculine.
+
+## DEV-CORE-12. Voice lines follow their sex filter, not the English (2026-10-24)
+Source: five Hello lines say "sir" to a woman or "madame" to a man, by
+their PcSex or SameSex filter.
+Ours: they say "señora" to her and "señor" to him.
+Records: Hello 480311581823216025, 3375291193212815445, 11541843770315869,
+20085321582321413018 and 10570200281965220368.
+Why: DEC-0359.
+
+## DEV-CORE-13. English slips are repaired by their intent (2026-10-24)
+Source: a copy-paste slip, a malformed sentence, a misspelled name or a
+step that sends the player to the wrong person.
+Ours: the Spanish says what the writers meant: TR_Bamz 2364417248242112556
+names Fedris Hler, the waste rat line 3843120242447521497 names its own
+rat, the Sanguine belt lines say "Con esto", and names misspelled once take
+their series or record form.
+Records: each record whose `_note` names the slip it repairs.
+Why: DEC-0067, DEC-0058.
+
+## DEV-CORE-14. Her lines carry explicit links and a .top file each (2026-10-24)
+Source: a line links only the topic ids its text spells; the masters
+ship no `.top` file.
+Ours: where her feminine form loses a topic id, a line only she hears
+writes it `@form#`, and each plugin ships a `<plugin>.top` that maps the
+form to its topic.
+Records: the lines with markers (tools/tree/markers.py#explicit) and the
+rows of `layers/core/tables/phrase-forms.tsv`
+(tools/links/phrase_forms.py#build).
+Why: DEC-0388, TOOL-0389.
+
+## DEV-CORE-15. The release replaces the default font (2026-10-24)
+Source: the game's own bitmap font is the default (`Fonts_Font_0`).
+Ours: the paste block sets `Fonts_Font_0` to TES3ES Cards, a TrueType font
+shipped in `layers/core/assets/Fonts/`.
+Records: the font files and the `fallback=` line
+(tools/build/fallback.py#font_line).
+Why: TOOL-0374.

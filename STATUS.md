@@ -65,9 +65,7 @@ earlier owner call go to the owner.
   forms (RUN-A320) and those within 8 px of their budget
   (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique`,
   `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
-  con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Check
-  that Velanda Omani's forged-deed Choice (2535878202473527910) shows
-  both buttons (TOOL-0467). Shorten
+  con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Shorten
   a clipped name by the rungs of DEC-0025. Once a split ships, check
   that `Morrowind (es).top` links "forastera" (TOOL-0389).
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
@@ -119,7 +117,7 @@ earlier owner call go to the owner.
   `DEVIATIONS.md` (`DEV-<TAG>-N`, tools/checks/deviations.py); a change to
   the mod's logic is a row of the layer's `overrides.tsv` naming its entry
   (tools/mods/overrides.py): DEV-PFP-1 and DEV-PFP-2 settle the four
-  six-filter split lines. Core's list is a later sweep. When P5 lands D4's
+  six-filter split lines; core lists its own in `layers/core/DEVIATIONS.md`. When P5 lands D4's
   voiced lines, each gets a DEV entry. For P5: `pfp:speaker-sex` finds the Khuul
   shipmaster greetings (`Greeting 9` 301282770163852570,
   19535169871985317815 and twins), which PfP gives to Talmeni Drethan.
