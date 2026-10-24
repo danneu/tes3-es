@@ -41,6 +41,10 @@ servidor...?" said of the player) is a row of the layer's
 `speaker-sex-keep` file (id, topic, note; the Spanish topic id). A row
 that excuses no line is stale and fails (TOOL-0181).
 
+On a mod layer it reads the lines the layer's plugin writes, as the
+engine holds them (`mod_findings`); the parent's keep rows excuse them
+too, and only the layer's own rows can be stale.
+
 The exit code is 1 on a stale row only: the count is held by the layer's
 ratchet (tools/checks/runner.py#metrics) until the lines left are split.
 
@@ -343,6 +347,41 @@ def findings(dirs: list[Path], masters: Iterable[Path] = ()) -> list[Finding]:
     return out
 
 
+def mod_findings(layer: str) -> list[Finding]:
+    """A mod layer's findings (plan G6 of
+    docs/plans/20261023-pfp-replacement-layer.md): the spoken lines its
+    plugin writes, as the engine holds them after the plugin loads
+    (tools/checks/load_order.py#live_dialogue), so a line the parent splits
+    by speaker sex is judged with the mod's filters, and a line of the
+    parent's text whose speakers the mod widens is judged anew. The world is
+    the parent's plugins, then the plugin's other records (its Npc and
+    Script records win) and the merged dialogue; the parent's English
+    masters place the rest."""
+    from tools.checks import load_order  # noqa: E402
+    from tools.mods import generate  # noqa: E402
+    layout = tree()
+    parent = layout.layer(layer).parent
+    live = load_order.live_dialogue(layout, layer)
+    built = generate.read_built(layout, layer)
+    dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    files = [(d.name, records) for d in dirs for records in align.src_files([str(d)])]
+    files.append((live.plugin, [r for r in built
+                                if r.get("type") not in ("Dialogue", "DialogueInfo")]))
+    files.append((live.plugin, live.records))
+    people, lines = world(files)
+    place_from_masters(people, (load_english(layout.english(m))
+                                for m in layout.masters(parent)))
+    out: list[Finding] = []
+    for plugin, rec, topic in lines:
+        if id(rec) not in live.ours:
+            continue
+        text = str(rec.get("text") or "")
+        words = masculine_self(text, people.vocabulary)
+        if words and female_speaker(rec, people):
+            out.append(Finding(plugin, str(rec.get("id") or ""), topic, tuple(words), text))
+    return out
+
+
 def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS)
 
@@ -374,9 +413,20 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
-    keep = read_keep(args.keep or str(layout.path(layer, "speaker-sex-keep")))
-    masters = [layout.english(m) for m in layout.masters(layer)]
-    lines, _problems, stale = report(findings(layout.plugin_dirs(layer), masters), keep)
+    parent = layout.layer(layer).parent
+    if layout.layer(layer).mod is not None and parent is not None:
+        # The parent's rows excuse its lines in the plugin too; only the
+        # layer's own rows can be stale here.
+        found = mod_findings(layer)
+        excused = read_keep(str(layout.path(parent, "speaker-sex-keep")))
+        found = [item for item in found
+                 if excused.match((item.id.lower(), item.topic.lower())) is None]
+        keep = read_keep(args.keep or str(layout.place(layer, "speaker-sex-keep")))
+    else:
+        keep = read_keep(args.keep or str(layout.path(layer, "speaker-sex-keep")))
+        masters = [layout.english(m) for m in layout.masters(layer)]
+        found = findings(layout.plugin_dirs(layer), masters)
+    lines, _problems, stale = report(found, keep)
     print("\n".join(lines))
     return 1 if stale else 0
 

@@ -26,7 +26,9 @@ KEEP_COLUMNS: tuple[str, ...] = ('layer', 'record', 'note')
 
 def emitted(layout: Tree, layer: str) -> set[generate.Key]:
     """The mapped keys of the source records a mod layer's build emits,
-    header and dialogue headers aside."""
+    header and dialogue headers aside. A line the parent splits by sex
+    counts once, by its own key: its halves come only with it
+    (generate.mapped_keys), so a clash on a half is a clash on the line."""
     maps = Maps(layout, layer)
     records = mod_source.load(layout, layer).records
     return {key for rec, dial in generate.emitted_source(layout, layer, records)

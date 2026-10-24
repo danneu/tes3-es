@@ -18,7 +18,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          script. `en` is the mod's English, from the pin. `es` is our own
          Spanish when the store has it, else core's partner's, else empty.
          `flags` holds the short reason (new, changed, format, stale, own,
-         core). `twins` lists core's records whose English of the same field
+         core). A half of a line core splits by sex carries `pair` (the
+         other half's id and current Spanish, as core's items do), and a
+         copy `twin_of`, the id of the line it copies: both translate the
+         mod's English of that line. `twins` lists core's records whose English of the same field
          is the same, with their Spanish, so a name or a line stays
          consistent with core. `meta` identifies the string for apply
          (`key`, `english`, `topic` of an INFO) and carries `record` (the
@@ -28,7 +31,8 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          the writer sees what the string belongs to.
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
-         English (a literal under its English), `rationale` as the record's
+         English (a literal under its English): a copy under its own id,
+         fingerprinted on its line's English, `rationale` as the record's
          `_note` ("" drops it). An item whose string the source no longer
          has, an empty text, a character Windows-1252 lacks (the plugin's
          encoding), a quote or a line break in a literal, a header text the
@@ -96,12 +100,52 @@ def context_of(rec: Record | None) -> dict[str, Any]:
                        and k.split('[')[0] not in texts}}
 
 
+def shown_es(found: generate.Resolved) -> str:
+    """A string's Spanish as the plugin has it now: our own, else the
+    parent partner's, else empty."""
+    return found.spanish if found.status == generate.OWN else (found.core_es or '')
+
+
+Halves = dict[tuple[str, str, str, str], generate.Resolved]
+
+
+def halves_of(strings: list[generate.Resolved]) -> Halves:
+    """(folded topic, folded id, field, English) -> the string of the first
+    half that copies that line (`Where.twin_of`), for `pair_of`."""
+    out: Halves = {}
+    for item in strings:
+        if item.where.twin_of:
+            out.setdefault((item.where.key[1], item.where.twin_of.lower(), item.field,
+                            item.english), item)
+    return out
+
+
+def pair_of(found: generate.Resolved, current: dict[tuple[str, str, str], generate.Resolved],
+            halves: Halves) -> dict[str, str] | None:
+    """The other half of a line the parent splits by sex, as core's items
+    carry it (tools/edit/batch.py, "pair"): a copy's line, or a line's
+    first copy. Both halves translate one English, and the writer keeps
+    them consistent (DEC-0388, DEC-0274)."""
+    where = found.where
+    if where.type != 'DialogueInfo':
+        return None
+    if where.twin_of:
+        other = current.get((f'dialogueinfo:{where.key[1]}:{where.twin_of}'.lower(), found.field,
+                             found.english))
+    else:
+        other = halves.get((where.key[1], where.key[2], found.field, found.english))
+    if other is None:
+        return None
+    return {'half': 'female' if where.twin_of else 'male', 'other_id': other.where.id,
+            'other_es': shown_es(other)}
+
+
 def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store,
             twins: dict[tuple[str, str], list[dict[str, str]]], layer: str, parent: str,
-            terms: bool) -> dict[str, Any]:
+            terms: bool, pair: dict[str, str] | None = None) -> dict[str, Any]:
     where = found.where
     reason = mod_strings.REASONS.get(found.status, found.status)
-    es = found.spanish if found.status == generate.OWN else (found.core_es or '')
+    es = shown_es(found)
     meta: dict[str, Any] = {'layer': layer, 'key': where.shown, 'english': found.english,
                             'record': where.record, 'reason': reason,
                             'core_en': found.core_en, 'core_es': found.core_es}
@@ -114,6 +158,10 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
         'twins': [] if found.field.endswith(mod_store.LITERAL)
         else twins.get((base, found.english), []),
         'meta': meta, 'context': context_of(rec)}
+    if where.twin_of:
+        item['twin_of'] = where.twin_of
+    if pair is not None:
+        item['pair'] = pair
     note = store.notes.get(where.key)
     if note:
         item['record_note'] = {'owner': where.shown, 'note': note}
@@ -146,8 +194,10 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     """Items for the strings the rows name, fresh; returns the chunk paths."""
     name = layout.layer(layer).id
     parent = layout.layer(name).parent or ''
+    resolved = mod_strings.resolve(layout, name)
     current = {(mod_store.show_key(s.where.key).lower(), s.field, s.english): s
-               for s in mod_strings.resolve(layout, name)}
+               for s in resolved}
+    halves = halves_of(resolved)
     source = {key: rec for key, rec in mod_source.keyed(mod_source.load(layout, name).records)}
     store = mod_store.read(layout, name)
     twins = core_twins(layout, parent)
@@ -163,7 +213,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
         if types and found.where.type.lower() not in types:
             continue
         item = item_of(found, source.get(found.where.record), store, twins, name, parent,
-                       context)
+                       context, pair_of(found, current, halves))
         if not context:
             item.pop('context')
         items.append(item)

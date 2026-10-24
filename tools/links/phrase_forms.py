@@ -38,7 +38,8 @@ without the `.top` sees a marked word as plain text, with no link.
   dead        a row whose topic is no live Spanish Topic id;
   bad-row     a row the engine cannot read as written: a form or topic with
               a tab, "@" or "#", or a character Windows-1252 cannot encode;
-and its unused rows as stale. Summary:
+and its unused rows as stale. On a mod layer it reads the built plugin
+(`mod_check`). Summary:
     phrase-forms: N problems, M stale (K kept)
 Exit 1 on any problem or stale row.
 """
@@ -288,6 +289,23 @@ def live_topics(layer: str | None) -> set[str]:
     return set(side.names)
 
 
+def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
+    """`check` over a mod layer's built plugin (tools/mods/generate.py):
+    a twin that takes the parent's Spanish keeps its marker, which the
+    parent's `.top` maps in game, so the rows are the ancestry's and the
+    live topics the parent's and the plugin's. Only the layer's own rows
+    can be stale."""
+    from tools.mods import generate  # noqa: E402
+    layout = tree()
+    built = generate.read_built(layout, layer)
+    live = live_topics(layout.layer(layer).parent) | {
+        str(rec.get("id") or "").lower() for rec in built
+        if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
+    problems, stale = check(rows, built, live)
+    own = str(layout.place(layer, "phrase-forms"))
+    return problems, [row for row in stale if row.path == own]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("command", choices=("check", "build"))
@@ -300,7 +318,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"phrase-forms: {len(written)} .top files written")
         return 0
     rows = layer_rows(layer)
-    problems, stale = check(rows, plugin_records(layer), live_topics(layer))
+    if tree().layer(layer).mod is not None:
+        problems, stale = mod_check(layer, rows)
+    else:
+        problems, stale = check(rows, plugin_records(layer), live_topics(layer))
     for problem in problems:
         print(problem.line())
     for row in stale:

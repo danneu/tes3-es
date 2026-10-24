@@ -93,7 +93,10 @@ pasted after tes3-es's (DEC-0479, TOOL-0480). A draft layer
 mod's new, moved and deleted lines take their place from its English
 order mapped onto core's; a layer's `topics.tsv` names the topics the mod
 adds and its `links.tsv` adds link rows; `<layer>:linkmap-learnable`
-checks that its topics stay learnable (TOOL-0483).
+checks that its topics stay learnable (TOOL-0483). A line core splits by
+sex stays split: each half takes the mod's logic and core's sex filter, and
+`<layer>:player-sex`, `<layer>:speaker-sex` and `<layer>:phrase-forms`
+check the halves (TOOL-0484).
 
 ## Credits
 

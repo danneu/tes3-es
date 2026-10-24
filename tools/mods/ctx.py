@@ -6,6 +6,8 @@ and prints, for every visible string of each record whose emitted id or
 mod id matches (case aside):
 
     == <Type>:<id>       the record the plugin emits, the mod's pin key
+    twin of:             of a half core adds to split a line by sex, the
+                         line it copies
     <field>:             status (own, core, reviewed, or why it is
                          refused), the mod's English, core's partner
                          English and Spanish, and our own Spanish
@@ -56,6 +58,9 @@ def show(layer: str, want_type: str | None, want_id: str, full: bool) -> int:
     for shown, items in by_record.items():
         where = items[0].where
         print(f'== {shown}  (layer {name}; the mod\'s record {where.record})')
+        if where.twin_of:
+            print(f'twin of: {where.twin_of} (core splits the line by sex; this half '
+                  'translates its English)')
         for item in items:
             print(f'{item.field}:')
             print(f'  status: {item.status}')

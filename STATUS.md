@@ -111,10 +111,21 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0-P2 done: a draft layer with its own records store, brief
+  (P0-P3 done: a draft layer with its own records store, brief
   `docs/briefs/20261024-pfp-p1-brief.md`, the format review in
-  `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483); P3,
-  the sex splits, is next). Open for the layer: `pfp:linkmap-learnable` lists 5 lost
+  `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483), and
+  core's sex splits (TOOL-0484); P4, the cells,
+  is next). Open for the owner (plan section 7): 4 split lines whose PfP
+  filters fill all six slots stay refused (`no filter slot for the sex
+  split`): `Nerevarine` 2656232161960827852, whose slot 5 repeats slot 1
+  in OpenMW, and `Greeting 1` 11810145313201124359, 1698115947203317463 and
+  8310196942002629898. For P5: `pfp:speaker-sex` finds the Khuul
+  shipmaster greetings (`Greeting 9` 301282770163852570,
+  19535169871985317815 and twins), which PfP gives to Talmeni Drethan.
+  Also for P5: `player-sex-scan` and `twins` need a mod mode once the
+  layer has its own spoken Spanish. A core gap: `speaker_sex.py#passes`
+  compares a Not- filter's value, which OpenMW ignores.
+  Open for the layer: `pfp:linkmap-learnable` lists 5 lost
   topics until P5: `Bal Ur` and `Cursed People` need their lines' Spanish
   and link rows in a layer `links.tsv`, and `fire petals`, `the Dark Elven Curse`
   and `Varus Vantinius` are taught only by PfP's changed lines. Core keeps

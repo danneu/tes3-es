@@ -16,7 +16,11 @@ the mod. The rules, per record class:
               parent (tools/mods/topic_order.py, G3). A DELETED one deletes
               the parent's line (G5). Cell values cover what their English
               covers (`Maps.cell`). A line the parent splits by player or
-              speaker sex is an error until a mod needs it.
+              speaker sex (`Maps.copies`) becomes each half (G6): the mod's
+              line under the half's id, with the PcSex filter and speaker
+              sex the parent's split gives that half (`Generator.split`)
+              and the half's own text; its copies keep their place after it,
+              and a DELETED one deletes them all.
   Dialogue    the parent's record for each mapped id (one per master for a
               topic the parent renames per master), each followed by the
               INFOs that land on it; a topic the parent does not carry
@@ -56,7 +60,7 @@ import argparse
 from collections import Counter
 import copy
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json
 from pathlib import Path
 import re
@@ -93,10 +97,17 @@ NEW_STRING = 'own Spanish needed: no core partner'
 CHANGED_STRING = "own Spanish needed: English differs from core's"
 FORMAT_ONLY = 'format-only, unreviewed'
 STALE_OWN = 'stale own string'
+HALF_OWNED = 'own Spanish needed: another half of the split is ours'
 UNSUPPORTED = 'kind not supported'
 # The refusals of one string: the record's other strings still resolve, so
 # every string that needs our Spanish is listed (`Texts.strings`).
-STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN})
+STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN,
+                                            HALF_OWNED})
+# The refusals of a line the parent splits by sex (`Generator.split`).
+SPLIT_FULL = 'no filter slot for the sex split'
+SPLIT_CLASH = 'the mod sets the sex the parent splits the line by'
+SPLIT_SOUND = "the parent's twin has its own clip of a sound path the mod changes"
+SPLIT_UNPAIRED = "the parent's split line has no English partner"
 # How a string that resolves got its Spanish.
 OWN = 'own'
 CORE = 'core'
@@ -123,7 +134,12 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         if len(names) < 2:
             names = [maps.topic(str(rec['id']), str(rec.get('dialogue_type')))]
         return [('Dialogue', fold(name)) for name in names]
-    return [mapped_key(maps, rec, dial)]
+    key = mapped_key(maps, rec, dial)
+    if key[0] == 'DialogueInfo':
+        # A line the parent splits by sex lands on each half (G6).
+        return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
+                        for half, _of in maps.copies(key[1], key[2])]
+    return [key]
 
 
 def mapped_key(maps: Maps, rec: Record, dial: Record | None) -> Key:
@@ -192,6 +208,8 @@ class Where:
     id: str
     topic: str = ''
     dialogue_type: str = ''
+    # Of a copy that splits a line by sex (`Half`), the id of the line it copies.
+    twin_of: str = ''
 
     @property
     def shown(self) -> str:
@@ -220,7 +238,8 @@ class Resolved:
     def row(self) -> dict[str, Any]:
         return {'record': self.where.record, 'key': mod_store.show_key(self.where.key),
                 'type': self.where.type, 'id': self.where.id, 'topic': self.where.topic,
-                'dialogue_type': self.where.dialogue_type, 'field': self.field,
+                'dialogue_type': self.where.dialogue_type, 'twin_of': self.where.twin_of,
+                'field': self.field,
                 'english': self.english, 'status': self.status, 'spanish': self.spanish,
                 'core_en': self.core_en, 'core_es': self.core_es}
 
@@ -308,12 +327,12 @@ class Texts:
 
 class StringRefused(MapError):
     """An INFO refused only for a string: its other fields and its place
-    resolve, so a draft still places it (`Generated.placed`)."""
+    resolve, so a draft still places its `lines` (`Generated.placed`): the
+    line, and each half of a line the parent splits by sex."""
 
-    def __init__(self, error: MapError, record: Record, topic: str) -> None:
+    def __init__(self, error: MapError, lines: list[Line]) -> None:
         super().__init__(str(error), error.reason)
-        self.record = record
-        self.topic = topic
+        self.lines = lines
 
 
 class Pending:
@@ -431,11 +450,49 @@ class Line:
     """An INFO the plugin places: the mod's record, the Spanish topic it
     lands on and the record the plugin holds, whose prev_id and next_id
     `Generator.place` sets. `emitted` is False for one refused for a
-    string, which only `Generated.placed` holds."""
+    string, which only `Generated.placed` holds. A copy that splits a line
+    by sex (`Half`) names the line it copies in `twin_of`: its place is the
+    parent's, after that line, so no English order places it."""
     source: Record
     topic: str
     record: Record
     emitted: bool
+    twin_of: str = ''
+
+
+@dataclass(frozen=True)
+class Half:
+    """One line of a split the parent makes by player or speaker sex
+    (DEC-0388, DEC-0274; renames.py#Maps.copies): the parent's record, the
+    id of the line it copies ('' for the split line itself), and what the
+    split adds to the line's logic: the parent's PcSex filter and the
+    speaker sex, each None where the split adds none (the English line
+    already has it)."""
+    record: Record
+    twin_of: str
+    pc_sex: Record | None
+    speaker_sex: str | None
+
+    @property
+    def id(self) -> str:
+        return str(self.record.get('id'))
+
+
+def halves(line: Record, english: Record, chain: list[tuple[Record, str]]) -> list[Half]:
+    """The halves of the parent's `line`, whose English line is `english`
+    and whose copies are `chain` (Maps.copies); none for a line the parent
+    does not split."""
+    if not chain:
+        return []
+    native = align.pc_sex(english) is not None
+    any_sex = str((english.get('data') or {}).get('speaker_sex') or 'Any') == 'Any'
+    out: list[Half] = []
+    for rec, of in [(line, '')] + chain:
+        sex = str((rec.get('data') or {}).get('speaker_sex') or 'Any')
+        pc = (rec.get('filters') or [])[-1] if align.pc_sex(rec) is not None and not native \
+            else None
+        out.append(Half(rec, of, pc, sex if any_sex and sex != 'Any' else None))
+    return out
 
 
 @dataclass
@@ -518,14 +575,14 @@ class Generator:
                     if dial is None:
                         raise MapError('no dialogue before it', 'INFO with no dialogue')
                     try:
-                        line = self.info(rec, dial, key)
+                        lines = self.info(rec, dial, key)
                     except StringRefused as error:
                         if lost is None and segment is not None:
-                            segment.lines.append(Line(rec, error.topic, error.record, False))
+                            segment.lines += error.lines
                         raise
                     if lost is not None or segment is None:
                         raise MapError(f'its dialogue {lost} is refused', 'dialogue refused')
-                    segment.lines.append(line)
+                    segment.lines += lines
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
                 else:
@@ -571,8 +628,9 @@ class Generator:
         dialogue record of their topic: the mod's file order when the
         engine then leaves the target, else the target's own order. A
         DELETED INFO keeps the parent line's prev_id and next_id, so the
-        engine deletes it in place. The problems are each topic neither
-        order reproduces."""
+        engine deletes it in place; a split line that moves carries its
+        copies (`carry`). The problems are each topic neither order
+        reproduces."""
         out: list[str] = []
         groups: list[tuple[str, str, list[topic_order.Placed]]] = []
         seen: set[str] = set()
@@ -583,7 +641,7 @@ class Generator:
             seen.add(fold(topic))
             groups.append((topic, str(segment.source.get('dialogue_type')), [
                 topic_order.Placed(line.source, line.topic, str(line.record['id']))
-                for line in segment.lines]))
+                for line in segment.lines if not line.twin_of]))
         try:
             targets = topic_order.targets(self.maps, groups)
         except MapError as error:
@@ -603,11 +661,12 @@ class Generator:
                 if not merge.deleted(line.record):
                     line.record['prev_id'], line.record['next_id'] = around[
                         fold(line.record['id'])]
+            carry = self.carry(name, mine)
             want = [fold(rid) for rid in order]
             rank = {fold(rid): n for n, rid in enumerate(order)}
             ranked = sorted(mine, key=lambda line: rank.get(fold(line.record['id']), -1))
-            chosen = ranked
-            for candidate in (mine, ranked):
+            chosen = carry(ranked)
+            for candidate in (carry(mine), chosen):
                 if topic_order.replay(self.maps, name, [line.record for line in candidate]) \
                         == want:
                     chosen = candidate
@@ -621,6 +680,44 @@ class Generator:
                 out.append(f'Dialogue:{name}: lines land on it, but no dialogue of the source '
                            'maps to it')
         return out
+
+    def carry(self, topic: str, mine: list[Line]) -> Callable[[list[Line]], list[Line]]:
+        """Make each split line that moves take its copies along, and
+        return how to order a candidate file order for that.
+
+        The engine keeps a known INFO where it is when its prev_id is the
+        one it holds, and moves only the INFO itself
+        (references/openmw f4bec41, components/esm3/infoorder.hpp
+        #InfoOrder::insertInfo). A twin's prev_id is its male line's in the
+        parent and in the target, so a moved male line would leave its
+        twin behind. So each copy of a moved split line takes the line's
+        new prev_id and comes before it in the file, the last copy first:
+        each lands right after that prev_id, ahead of the ones read before
+        it, and the line itself last, ahead of them all. `mine` is the
+        topic's lines, each split's line followed by its copies
+        (`Generator.info`); their prev_id are set already."""
+        stored = {fold(line.record.get('id')): fold(line.record.get('prev_id'))
+                  for line in self.maps.parent_order(topic)[0]}
+        moving: dict[int, list[Line]] = {}
+        head: Line | None = None
+        for line in mine:
+            if not line.twin_of:
+                head = line
+                continue
+            if head is None or merge.deleted(head.record) or fold(head.record.get('prev_id')) \
+                    == stored.get(fold(head.record.get('id'))):
+                continue
+            line.record['prev_id'] = head.record['prev_id']
+            moving.setdefault(id(head), []).append(line)
+        carried = {id(line) for copies in moving.values() for line in copies}
+
+        def order(candidate: list[Line]) -> list[Line]:
+            out: list[Line] = []
+            for line in candidate:
+                if id(line) not in carried:
+                    out += list(reversed(moving.get(id(line), []))) + [line]
+            return out
+        return order
 
     # -- classes ---------------------------------------------------------------
 
@@ -657,23 +754,51 @@ class Generator:
             out.append(copy.deepcopy(found.record))
         return out
 
-    def parent_line(self, topic: str, rid: str) -> tuple[merge.Line, Record | None] | None:
-        """The parent's line of `rid` under `topic` and the line after it,
-        once a check that the parent does not split it by sex; None for a
-        line the parent lacks."""
+    def parent_line(self, topic: str, rid: str) -> merge.Line | None:
+        """The parent's live line of `rid` under `topic`; None for a line
+        the parent lacks."""
         order, places = self.maps.parent_order(topic)
         at = places.get(fold(rid))
-        if at is None:
-            return None
-        line = order[at]
-        before = order[at - 1].record if at > 0 else None
-        after = order[at + 1].record if at + 1 < len(order) else None
-        if align.pc_sex(line.record) is not None or (
-                after is not None and align.sex_copy_of(after, line.record, before) is not None):
-            raise MapError(f'the parent splits its line {rid} by player or speaker sex; '
-                           'not supported until a mod needs it',
-                           'core splits the line by player or speaker sex')
-        return line, after
+        return order[at] if at is not None else None
+
+    @staticmethod
+    def split(out: Record, half: Half, male: Record | None) -> None:
+        """Add to `out`, the mod's line under a half's id, what the parent's
+        split gives that half: its PcSex filter, in the highest slot the
+        mod's filters leave free (align.free_slot, as `player_sex split`
+        places it), and its speaker sex. A twin keeps the parent's sound
+        rule (DEC-0399, DEC-0415): on its male line's path it plays the
+        male half's clip, on its own path the male half's path plus F.
+        `male` is the parent's record of the line the half copies."""
+        if half.pc_sex is not None:
+            filters = list(out.get('filters') or [])
+            if any(f.get('function') == align.PC_SEX for f in filters):
+                raise MapError('the mod tests PcSex in a line the parent splits by player sex',
+                               SPLIT_CLASH)
+            slot = align.free_slot(filters)
+            if slot is None or len(filters) >= align.FILTER_SLOTS:
+                shown = '; '.join(' '.join(str(part) for part in (
+                    f"{f.get('index')}:", f.get('filter_type'), f.get('function'), f.get('id'),
+                    f.get('comparison'), (f.get('value') or {}).get('data')) if part not in
+                    ('', None)) for f in filters)
+                raise MapError(f"the parent splits it by player sex, but the mod's filters "
+                               f'fill all {align.FILTER_SLOTS} slots, so PcSex has none '
+                               f'({shown})', SPLIT_FULL)
+            out['filters'] = filters + [dict(half.pc_sex, index=slot)]
+        if half.speaker_sex is not None:
+            data = dict(out.get('data') or {})
+            if str(data.get('speaker_sex') or 'Any') != 'Any':
+                raise MapError(f"the mod's speaker sex is {data.get('speaker_sex')} in a line "
+                               'the parent splits by speaker sex', SPLIT_CLASH)
+            data['speaker_sex'] = half.speaker_sex
+            out['data'] = data
+        if male is not None and align.twin_sound(half.record, male) == 'own':
+            path = str(out.get('sound_path') or '')
+            if fold(path).replace('\\', '/') != fold(male.get('sound_path')).replace('\\', '/'):
+                raise MapError(f'its twin {half.id} plays its own clip of '
+                               f'{male.get("sound_path")!r}, and the mod plays {path!r}',
+                               SPLIT_SOUND)
+            out['sound_path'] = align.twin_sound_path(path)
 
     def mapped_fields(self, out: Record) -> Record:
         """An INFO's speaker cell and cell filters through the renames."""
@@ -684,69 +809,116 @@ class Generator:
                 item['id'] = self.maps.cell(str(item['id']))
         return out
 
-    def info(self, rec: Record, dial: Record, key: str) -> Line:
-        """The INFO the plugin holds for one of the mod's, its prev_id and
-        next_id left to `place`. One refused only for a string raises
-        StringRefused with the record, so a draft still places it."""
+    def info(self, rec: Record, dial: Record, key: str) -> list[Line]:
+        """The INFOs the plugin holds for one of the mod's: the line, or
+        each half of a line the parent splits by sex (G6, plan I4), their
+        prev_id and next_id left to `place`. One refused only for a string
+        raises StringRefused with every half, so a draft still places them."""
         maps = self.maps
         kind = str(dial.get('dialogue_type'))
         topic, rid = maps.info(str(dial['id']), str(rec['id']), kind)
-        found = self.parent_line(topic, rid)
+        line = self.parent_line(topic, rid)
+        chain = maps.copies(topic, rid) if line is not None else []
         if merge.deleted(rec):
-            if found is None:
+            if line is None:
                 raise MapError(f'it deletes the line {rid}, which the parent lacks under '
                                f'{topic!r}', 'DELETED INFO the parent lacks')
             # The mod's record under the parent's id, in the parent line's
             # place, so the engine deletes it there; its text, which no one
-            # sees, is the parent's, so no English enters the plugin.
-            self.sources.add(found[0].file)
-            out = self.mapped_fields(copy.deepcopy(rec))
-            out['id'] = str(found[0].record['id'])
-            out['prev_id'] = str(found[0].record.get('prev_id') or '')
-            out['next_id'] = str(found[0].record.get('next_id') or '')
-            if rec.get('text'):
-                out['text'] = str(found[0].record.get('text') or '')
-            if rec.get('script_text'):
-                out['script_text'] = hidden_ids(maps, str(rec['script_text']))
-            return Line(rec, topic, out, True)
-        line = found[0] if found is not None else None
+            # sees, is the parent's, so no English enters the plugin. A
+            # split line's halves all go (G6).
+            self.sources.add(line.file)
+            out: list[Line] = []
+            for parent, of in [(line.record, '')] + chain:
+                gone = self.mapped_fields(copy.deepcopy(rec))
+                gone['id'] = str(parent['id'])
+                gone['prev_id'] = str(parent.get('prev_id') or '')
+                gone['next_id'] = str(parent.get('next_id') or '')
+                if rec.get('text'):
+                    gone['text'] = str(parent.get('text') or '')
+                if rec.get('script_text'):
+                    gone['script_text'] = hidden_ids(maps, str(rec['script_text']))
+                out.append(Line(rec, topic, gone, True, of))
+            return out
         english = maps.english_of(topic, rid) if line is not None else None
         en_line = (maps.english_state.topics[fold(english[0])].order.lines.get(fold(english[1]))
                    if english is not None and fold(english[0]) in maps.english_state.topics
                    else None)
         if line is not None:
             self.sources.add(line.file)
-        at = Where(key, ('DialogueInfo', fold(topic), fold(rid)), 'DialogueInfo', rid, topic,
-                   kind)
+        if chain and en_line is None:
+            raise MapError(f'the parent splits its line {rid} by sex, and it has no English '
+                           'partner', SPLIT_UNPAIRED)
+        parts = (halves(line.record, en_line.record, chain)
+                 if line is not None and en_line is not None else [])
+        parents = {fold(half.id): half.record for half in parts}
         pending = Pending()
+        mark = len(self.texts.strings)
+        lines: list[Line] = []
+        for half in parts or [None]:
+            parent = half.record if half is not None else (line.record if line else None)
+            hid = half.id if half is not None else rid
+            out_rec = self.half(rec, Where(
+                key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
+                half.twin_of if half is not None else ''), parent, en_line, pending)
+            if half is not None:
+                self.split(out_rec, half, parents.get(fold(half.twin_of)))
+            lines.append(Line(rec, topic, out_rec, True, half.twin_of if half else ''))
+        if parts:
+            self.halves_agree(mark, pending)
+        if pending.error is not None:
+            for item in lines:
+                item.emitted = False
+            raise StringRefused(pending.error, lines)
+        return lines
+
+    def half(self, rec: Record, at: Where, parent: Record | None,
+             en_line: merge.Line | None, pending: Pending) -> Record:
+        """The mod's line under `at`'s id with its text and literals ours or
+        those of `parent`, the parent's record of that id (None for a line
+        the parent lacks), whose English line is `en_line`. A half's English
+        is its split line's (align.copy_source)."""
         out = copy.deepcopy(rec)
-        out['id'] = rid
+        out['id'] = at.id
         if rec.get('text'):
             def partner() -> tuple[str, str]:
-                if line is None:
+                if parent is None:
                     raise MapError('a new line: the parent has no partner', NEW_STRING)
                 if en_line is None:
                     raise MapError('the parent line has no English partner', NEW_STRING)
-                spanish = str(line.record.get('text') or '')
-                if '@' in spanish and '#' in spanish:
-                    raise MapError('the parent line holds an explicit link marker; '
-                                   'not supported until a mod needs it',
-                                   'explicit link marker in core')
-                return str(en_line.record.get('text') or ''), spanish
+                # A twin's explicit link `@form#` (DEC-0388(2)) resolves
+                # through the parent's phrase forms: the engine reads every
+                # content file's `.top` into one map (tools/links/phrase_forms.py),
+                # and `<layer>:phrase-forms` checks the plugin's markers.
+                return str(en_line.record.get('text') or ''), str(parent.get('text') or '')
             out['text'] = pending.take(
                 lambda: self.texts.spanish(at, 'text', str(rec['text']), partner), '')
         self.mapped_fields(out)
         if rec.get('script_text'):
             def literals() -> dict[str, str]:
-                if line is None or en_line is None:
+                if parent is None or en_line is None:
                     raise MapError('the parent line has no English partner', NEW_STRING)
                 return literal_pairs(str(en_line.record.get('script_text') or ''),
-                                     str(line.record.get('script_text') or ''))
-            out['script_text'] = script_text(self.texts, maps, at, 'script_text',
+                                     str(parent.get('script_text') or ''))
+            out['script_text'] = script_text(self.texts, self.maps, at, 'script_text',
                                              str(rec['script_text']), literals, pending)
-        if pending.error is not None:
-            raise StringRefused(pending.error, out, topic)
-        return Line(rec, topic, out, True)
+        return out
+
+    def halves_agree(self, mark: int, pending: Pending) -> None:
+        """The halves of a split take one string from one source: when one
+        takes our own Spanish, a half that takes the parent's is refused
+        (HALF_OWNED), as the `player-sex` gate fails a half that changed
+        alone. `mark` is where the split's strings start in `Texts.strings`."""
+        strings = self.texts.strings
+        owned = {(item.field, item.english) for item in strings[mark:] if item.status == OWN}
+        for n in range(mark, len(strings)):
+            item = strings[n]
+            if (item.field, item.english) in owned and item.status in (CORE, REVIEWED):
+                strings[n] = replace(item, status=HALF_OWNED, spanish='')
+                pending.error = pending.error or MapError(
+                    f'{item.field}: another half of the split owns its Spanish, so '
+                    f'{item.where.id} needs ours too (english '
+                    f'{mod_store.fingerprint(item.english)})', HALF_OWNED)
 
     def script(self, rec: Record, key: str) -> Record:
         flat = merge.flat_key(rec)

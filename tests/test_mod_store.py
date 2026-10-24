@@ -156,6 +156,30 @@ class BatchTests(Fixture):
                          'batch apply: 0 items would change, 3 no-ops, 0 warnings, '
                          'links.tsv -0 +0 rows (dry run)')
 
+    def test_both_halves_of_a_split_line_are_items_and_apply_writes_both(self) -> None:
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
+            fx.info('k2', 'k1', 'Dos.', 'k2F', filters=[fx.pc_sex(0)]),
+            fx.info('k2F', 'k2', 'Dos, ella.', filters=[fx.pc_sex(1)])]
+        self.make(self.records(), core_files=core)
+        items = {i['id']: i for i in self.extract('line')}
+        male, twin = items['k2'], items['k2F']
+        self.assertEqual((twin['en'], twin['es'], twin['twin_of'], twin['meta']['key']),
+                         ('Kept two, fixed.', 'Dos, ella.', 'k2', 'DialogueInfo:kept:k2F'))
+        self.assertEqual(twin['pair'], {'half': 'female', 'other_id': 'k2', 'other_es': 'Dos.'})
+        self.assertEqual(male['pair'], {'half': 'male', 'other_id': 'k2F',
+                                        'other_es': 'Dos, ella.'})
+        self.assertNotIn('twin_of', male)
+        self.assertEqual(self.apply([self.answer(male, 'Dos, arreglado.'),
+                                     self.answer(twin, 'Dos, arreglada.')])[0], 0)
+        twin_own = mod_store.read(self.tree, 'ed').field(('DialogueInfo', 'kept', 'k2f'), 'text')
+        assert twin_own is not None
+        self.assertEqual(twin_own.english, mod_store.fingerprint('Kept two, fixed.'))
+        made = {str(r.get('id')): r for r in generate.Generator(self.tree, 'ed').run().records}
+        self.assertEqual((made['k2']['text'], made['k2F']['text']),
+                         ('Dos, arreglado.', 'Dos, arreglada.'))
+
     def test_a_bad_item_fails_and_nothing_is_written(self) -> None:
         self.make(self.records())
         items = {i['field']: i for i in self.extract('name,literal')}

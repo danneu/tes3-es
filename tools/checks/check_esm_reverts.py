@@ -1012,7 +1012,10 @@ def mod_findings(layer: str) -> list[Finding]:
     each emitted record is compared with the source record it maps from
     (tools/mods/generate.py#mapped_key). Only the mapped classes may differ:
     topic and INFO ids, prev_id and next_id (the `load-order` check's), cell
-    values (cell-parity's), and hidden script ids by a mapped rename. Only
+    values (cell-parity's), and hidden script ids by a mapped rename. Each
+    half of a line the parent splits by sex (generate.mapped_keys) may also
+    add the split's `PcSex` filter and speaker sex, and a twin on its own
+    clip its path. Only
     the layer's records are read, so the parent's findings and keep rows
     stay the parent's (plan I6)."""
     from typing import cast  # noqa: E402
@@ -1032,14 +1035,21 @@ def mod_findings(layer: str) -> list[Finding]:
     renames = Renames(maps.es_to_en, cast(frozenset[tuple[str, str]],
                                           LazyPairs(lambda: maps.cell_pairs)))
     out = check_records(masters, [plugin], {}, renames)
-    partners = {key: rec
-                for rec, dial in generate.emitted_source(layout, layer, src.records)
-                for key in generate.mapped_keys(maps, rec, dial)}
+    partners: dict[tuple[str, ...], Record] = {}
+    # The halves of the lines the parent splits by sex (generate.mapped_keys):
+    # each may add the split's PcSex filter in its last slot and its speaker sex.
+    halves: set[tuple[str, ...]] = set()
+    for rec, dial in generate.emitted_source(layout, layer, src.records):
+        keys = generate.mapped_keys(maps, rec, dial)
+        partners.update((key, rec) for key in keys)
+        if rec.get("type") == "DialogueInfo" and len(keys) > 1:
+            halves.update(keys)
     for rec, dial in generate.with_dialogue(built):
         kind = str(rec.get("type"))
         if kind in plain:
             continue
-        partner = partners.get(generate.emitted_key(rec, dial))
+        key = generate.emitted_key(rec, dial)
+        partner = partners.get(key)
         if partner is None:
             out.append(Finding(kind, str(rec.get("id")), "<record>", "defined",
                                "no source record maps to it"))
@@ -1047,7 +1057,15 @@ def mod_findings(layer: str) -> list[Finding]:
             out.append(Finding(kind, str(rec.get("id")), ".dialogue_type",
                                show(rec.get("dialogue_type")), show(partner.get("dialogue_type"))))
         elif kind == "DialogueInfo":
-            for path, ours, theirs in info_diff(rec, partner, False, renames=renames):
+            player = speaker = False
+            if key in halves:
+                player = align.pc_sex(rec) is not None and align.pc_sex(partner) is None
+                speaker = str(partner.get("data", {}).get("speaker_sex") or "Any") == "Any"
+                # A twin on its own clip plays the male path plus F (DEC-0399(3)).
+                sound = str(partner.get("sound_path") or "")
+                if sound and str(rec.get("sound_path") or "") == align.twin_sound_path(sound):
+                    rec = dict(rec, sound_path=partner.get("sound_path"))
+            for path, ours, theirs in info_diff(rec, partner, speaker, player, renames):
                 out.append(Finding(kind, str(rec.get("id")), path, show(ours), show(theirs)))
     return out
 

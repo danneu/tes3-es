@@ -73,6 +73,10 @@ Summary:
     player-sex: N problems, P pairs
 Exit 1 on any problem.
 
+On a mod layer `check` is the only command: it judges the parent's pairs
+whose male line the layer's plugin writes, as the engine holds them after
+the plugin loads (`mod_pairs`).
+
 No word list holds a twin to its male line, as the `twins-sex-words` list
 holds speaker-sex halves (tools/checks/twin_drift.py): no list predicts a
 twin's free wording.
@@ -466,22 +470,28 @@ def dialogue_files(directory: Path) -> Iterator[Path]:
             yield from sorted(group.glob("*.json"))
 
 
+def index_file(index: Index, plugin: str, path: str, records: list[Record],
+               only: Container[int] | None = None) -> None:
+    """Add one dialogue file's records to `index`; with `only`, just the
+    INFOs whose Python id it holds are found, the rest only follow them."""
+    index.files[path] = records
+    topic, kind = "", ""
+    for pos, rec in enumerate(records):
+        if rec.get("type") == "Dialogue":
+            topic, kind = str(rec.get("id") or ""), str(rec.get("dialogue_type") or "")
+            index.topics[(plugin, topic.lower())] = (path, pos)
+        elif (rec.get("type") == "DialogueInfo" and not align.deleted(rec)
+              and (only is None or id(rec) in only)):
+            index.infos[(plugin, str(rec.get("id") or "").lower())].append(
+                Located(plugin, topic, kind, path, records, pos))
+
+
 def index_dirs(dirs: Iterable[Path]) -> Index:
     index = Index()
     for directory in dirs:
-        plugin = directory.name
-        index.plugins.append(plugin)
+        index.plugins.append(directory.name)
         for path in dialogue_files(directory):
-            records: list[Record] = align.read_json(str(path))
-            index.files[str(path)] = records
-            topic, kind = "", ""
-            for pos, rec in enumerate(records):
-                if rec.get("type") == "Dialogue":
-                    topic, kind = str(rec.get("id") or ""), str(rec.get("dialogue_type") or "")
-                    index.topics[(plugin, topic.lower())] = (str(path), pos)
-                elif rec.get("type") == "DialogueInfo" and not align.deleted(rec):
-                    index.infos[(plugin, str(rec.get("id") or "").lower())].append(
-                        Located(plugin, topic, kind, str(path), records, pos))
+            index_file(index, directory.name, str(path), align.read_json(str(path)))
     return index
 
 
@@ -810,6 +820,39 @@ def check(table: Table, index: Index) -> list[Problem]:
             problems.append(Problem("unlisted", f"{plugin} {place.rec.get('id')}@{place.topic}",
                                     "a female twin no row names (or not right after its male line)"))
     return problems
+
+
+def mod_pairs(layer: str) -> tuple[Table, Index]:
+    """A mod layer's pairs as the engine holds them (plan G6 of
+    docs/plans/20261023-pfp-replacement-layer.md): the plugin's lines in
+    the merged order of their topics (tools/checks/load_order.py#live_dialogue),
+    and a row for each of the parent's pairs whose male line the plugin
+    writes, with the parent's state and note and the halves' hashes as they
+    stand. So `check` holds each pair's shape, order, fields, race,
+    articles and sameness, and a twin the parent's table does not name is
+    unlisted; `changed` does not apply, since the generator emits both
+    halves from one line and refuses a half whose Spanish alone is ours
+    (tools/mods/generate.py#Generator.halves_agree)."""
+    from tools.checks import load_order  # noqa: E402
+    layout = tree()
+    name = layout.layer(layer).id
+    parent = layout.layer(name).parent
+    assert parent is not None
+    live = load_order.live_dialogue(layout, name)
+    index = Index(plugins=[live.plugin])
+    index_file(index, live.plugin, live.plugin, live.records, live.ours)
+    index.renamed = renamed_topics(layout.place(parent, "topics"))
+    pairs = read_table(str(layout.place(parent, "player-sex-pairs")))
+    rows: list[PairRow] = []
+    for row in pairs.rows:
+        found = index.find(live.plugin, row.male_id, row.dialogue)
+        if len(found) != 1:
+            continue
+        twin = found[0].after() or {}
+        rows.append(PairRow(live.plugin, row.male_id, row.dialogue,
+                            male_hash(found[0].rec, found[0].topic), female_hash(twin),
+                            row.state, row.note, row.line))
+    return Table(pairs.path, pairs.head, rows), index
 
 
 def select(table: Table, spec: str) -> list[PairRow]:
@@ -1371,8 +1414,14 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--allow-protected is for split and reslot")
     layout = tree()
     layer = layout.layer(args.layer).id
-    table = read_table(str(layout.place(layer, "player-sex-pairs")))
-    index = layer_index(layer)
+    if layout.layer(layer).mod is not None:
+        if args.command != "check":
+            print(f"player-sex: {layer} is a mod layer; only check applies", file=sys.stderr)
+            return 1
+        table, index = mod_pairs(layer)
+    else:
+        table = read_table(str(layout.place(layer, "player-sex-pairs")))
+        index = layer_index(layer)
     if args.command == "check":
         problems = check(table, index)
         for problem in problems:

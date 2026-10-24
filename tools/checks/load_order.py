@@ -26,6 +26,7 @@ Usage: python3 -m tools.checks.load_order --layer ID
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 import sys
 from typing import Any
 
@@ -134,6 +135,53 @@ def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
         return topic_order.targets(maps, groups), problems
     except MapError as error:
         return {}, problems + [f'no target order: {error}']
+
+
+@dataclass
+class Live:
+    """The dialogue the engine holds once the release order loads a mod
+    layer's built plugin (`live_dialogue`): `records`, each topic the
+    plugin writes as its Dialogue record and then its live lines in the
+    merged order, each line's prev_id and next_id set to its neighbours
+    there (the engine keeps only the order), and the Python ids of the
+    lines the plugin wrote (`ours`). The text checks of a mod layer read
+    it, so they judge what the player sees, whatever the plugin's chain."""
+    plugin: str
+    records: list[Record]
+    ours: set[int]
+
+
+def live_dialogue(layout: Tree, layer: str) -> Live:
+    """A draft is merged with its placed plugin, as `problems` proves its
+    order, so a line placed after one that waits for its Spanish sits where
+    it will; only the lines the built plugin holds are `ours`."""
+    maps = Maps(layout, layer)
+    name = layout.layer(layer).mod
+    assert name is not None
+    built = {generate.emitted_key(rec, dial)
+             for rec, dial in generate.with_dialogue(generate.read_built(layout, layer))}
+    placed = generate.read_placed(layout, layer)
+    state = merge.load(maps.english_files + maps.parent_files + [plugin_file(name, placed)])
+    out = Live(name, [], set())
+    seen: set[str] = set()
+    for rec in placed:
+        if rec.get('type') != 'Dialogue' or merge.fold(rec.get('id')) in seen:
+            continue
+        seen.add(merge.fold(rec.get('id')))
+        topic = state.topics.get(merge.fold(rec.get('id')))
+        if topic is None:
+            continue
+        out.records.append(topic.record)
+        lines = topic.order.final()
+        for n, line in enumerate(lines):
+            here = dict(line.record, prev_id=str(lines[n - 1].record.get('id')) if n else '',
+                        next_id=str(lines[n + 1].record.get('id')) if n + 1 < len(lines)
+                        else '')
+            out.records.append(here)
+            if merge.fold(line.file) == merge.fold(name) and generate.emitted_key(
+                    here, topic.record) in built:
+                out.ours.add(id(here))
+    return out
 
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:

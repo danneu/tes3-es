@@ -103,6 +103,17 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # their own (tools/links/linkmap.py#mod_game).
         'linkmap-learnable': ['python3', '-m', 'tools.links.linkmap', 'learnable',
                               '--layer', layer],
+        # The lines the parent splits by player or speaker sex, as the
+        # engine holds them after the plugin loads (plan G6, I4): each pair
+        # the parent's table names keeps its shape with the mod's filters
+        # (tools/checks/player_sex.py#mod_pairs); no spoken line a woman
+        # can say describes its speaker as a man, the mod's new speakers
+        # included (tools/checks/speaker_sex.py#mod_findings); every
+        # explicit link a twin keeps has a phrase-forms row
+        # (tools/links/phrase_forms.py#mod_check).
+        'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
+        'speaker-sex': ['python3', '-m', 'tools.checks.speaker_sex', '--layer', layer],
+        'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
         # The layer's own Spanish (tools/mods/store.py), as core's text is
         # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -556,6 +567,7 @@ def one_count(pattern: str, text: str) -> int:
 
 
 def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
+    layered = SEP in name
     name = base_name(name)
     if name == 'mod-source':
         count = one_count(r'^mod-source: (\d+) problems, \d+ records$', stdout + '\n' + stderr)
@@ -665,7 +677,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('speaker-sex summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
-        return {'problems': problems, 'stale': stale}, stale == 0
+        # A mod layer has no ratchet of its own: its count gates at 0.
+        return {'problems': problems, 'stale': stale}, stale == 0 and (
+            problems == 0 or not layered)
     if name == 'topics':
         found = re.search(r'^topics: (\d+) problems \(rows \d+\) -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)

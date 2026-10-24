@@ -18,8 +18,9 @@ from unittest.mock import patch
 import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
-from tools.checks import check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source, runner
-from tools.links import linkmap
+from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source,
+                          player_sex, runner, speaker_sex)
+from tools.links import linkmap, phrase_forms
 from tools.mods import generate, merge, release, source as mod_source_lib, store as mod_store
 from tools.mods.renames import Maps
 
@@ -61,6 +62,24 @@ class Fixture(unittest.TestCase):
         with self.assertRaises(generate.GenerateError) as raised:
             self.generate()
         return str(raised.exception)
+
+    def order(self, records: list[Record], topic: str) -> list[str]:
+        """The ids the engine leaves under `topic` after core and the
+        plugin `records`."""
+        maps = Maps(self.tree, 'ed')
+        state = merge.load(maps.english_files + maps.parent_files
+                           + [load_order.plugin_file(fx.MOD, records)])
+        return [str(line.record['id']) for line in state.order(topic)]
+
+    def passes(self) -> list[Record]:
+        """Generate, write the plugin and check it: load-order, mod-coverage
+        and esm-reverts find nothing."""
+        built = self.generate()
+        self.write_built(built)
+        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
+        self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
+        self.assertEqual([f.line() for f in check_esm_reverts.mod_findings('ed')], [])
+        return built
 
 
 class LayoutTests(Fixture):
@@ -158,15 +177,6 @@ class GeneratorTests(Fixture):
             'DialogueInfo', 'k2', {'text': 'Kept two, as an older pin read it.'},
             text='Dos.', _topic='kept')])
         self.assertIn('DialogueInfo:kept:k2: text: stale own string', self.error())
-
-    def test_a_line_the_parent_splits_by_sex_stops_the_build(self) -> None:
-        core = fx.core()
-        core['04_Dialogue/0002_kept.json'] = [
-            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
-            fx.info('k2', 'k1', 'Dos.', 'k2F', filters=[fx.pc_sex(0)]),
-            fx.info('k2F', 'k2', 'Dos, ella.', filters=[fx.pc_sex(1)])]
-        self.make(core_files=core)
-        self.assertIn('splits its line k2', self.error())
 
     def test_an_unsupported_class_stops_the_build(self) -> None:
         records = fx.source() + [fx.interior('Hall', ['a', 'b', 'z'])]
@@ -536,24 +546,6 @@ class DialogueOrderTests(Fixture):
     and new topics, each proven by `load-order` against the mod's English
     order mapped to the parent (tools/mods/topic_order.py)."""
 
-    def order(self, records: list[Record], topic: str) -> list[str]:
-        """The ids the engine leaves under `topic` after core and the
-        plugin `records`."""
-        maps = Maps(self.tree, 'ed')
-        state = merge.load(maps.english_files + maps.parent_files
-                           + [load_order.plugin_file(fx.MOD, records)])
-        return [str(line.record['id']) for line in state.order(topic)]
-
-    def passes(self) -> list[Record]:
-        """Generate, write the plugin and check it: load-order, mod-coverage
-        and esm-reverts find nothing."""
-        built = self.generate()
-        self.write_built(built)
-        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
-        self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
-        self.assertEqual([f.line() for f in check_esm_reverts.mod_findings('ed')], [])
-        return built
-
     def test_a_moved_line_takes_its_new_place_under_the_parent_ids(self) -> None:
         records = fx.source()
         records[6]['prev_id'] = ''  # b moves before a, whose id core regenerated as A2
@@ -702,6 +694,190 @@ class DialogueOrderTests(Fixture):
                       error)
         self.assertIn("Dialogue:cursed: the layer names the new topic 'cursed' 'kept', which "
                       'the parent already carries', error)
+
+
+class SexSplitTests(Fixture):
+    """Plan G6 and I4: a line core splits by player or speaker sex stays
+    split, each half with the mod's logic, core's sex filter and its own
+    text (tools/mods/generate.py#Generator.info)."""
+
+    @staticmethod
+    def core(speaker: bool = False) -> dict[str, list[Record]]:
+        """Core splits `kept`'s k2 by player sex (a twin k2F), or with
+        `speaker` by speaker sex (a Female copy k2c)."""
+        core = fx.core()
+        if speaker:
+            male = fx.info('k2', 'k1', 'Dos.', 'k2c')
+            male['data'] = dict(male['data'], speaker_sex='Male')
+            copy_ = fx.info('k2c', 'k2', 'Dos, ella.')
+            copy_['data'] = dict(copy_['data'], speaker_sex='Female')
+            lines = [male, copy_]
+        else:
+            lines = [fx.info('k2', 'k1', 'Dos.', 'k2F', filters=[fx.pc_sex(0)]),
+                     fx.info('k2F', 'k2', 'Dos, ella.', filters=[fx.pc_sex(1)])]
+        core['04_Dialogue/0002_kept.json'] = [fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
+                                              *lines]
+        return core
+
+    def test_a_split_line_keeps_both_halves_with_the_mods_filters(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = [fx.not_cell('Hallway', 0)]
+        self.make(records=records, core_files=self.core())
+        built = self.passes()
+        lines = self.by_id(built)
+        for rid, value, text in (('k2', 0, 'Dos.'), ('k2F', 1, 'Dos, ella.')):
+            with self.subTest(rid=rid):
+                line = lines[rid]
+                self.assertEqual((line['text'], line['speaker_class']), (text, 'Scout'))
+                self.assertEqual(line['filters'], [dict(fx.not_cell('Pasillo', 0)),
+                                                   fx.pc_sex(value)])
+        self.assertEqual((lines['k2']['next_id'], lines['k2F']['prev_id']), ('k2F', 'k2'))
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k2', 'k2F'])
+        self.assertEqual(generate.mapped_keys(Maps(self.tree, 'ed'), records[8], records[7]),
+                         [('DialogueInfo', 'kept', 'k2'), ('DialogueInfo', 'kept', 'k2f')])
+
+    def test_a_speaker_sex_copy_takes_the_mods_logic_and_its_sex(self) -> None:
+        self.make(core_files=self.core(speaker=True))
+        lines = self.by_id(self.passes())
+        self.assertEqual([(lines[r]['text'], lines[r]['data']['speaker_sex'],
+                           lines[r]['speaker_class']) for r in ('k2', 'k2c')],
+                         [('Dos.', 'Male', 'Scout'), ('Dos, ella.', 'Female', 'Scout')])
+        self.assertEqual(lines['k2c']['prev_id'], 'k2')
+
+    def test_two_english_lines_that_differ_only_in_sex_are_no_split(self) -> None:
+        english = fx.english()
+        female = fx.info('k3', 'k2', 'Kept two.')
+        female['data'] = dict(female['data'], speaker_sex='Female')
+        english.append(female)
+        english[-2]['data'] = dict(english[-2]['data'], speaker_sex='Male')
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] += [dict(female, text='Dos.')]
+        core['04_Dialogue/0002_kept.json'][2]['data'] = dict(english[-2]['data'])
+        records = fx.source()
+        records[8]['data'] = dict(records[8]['data'], speaker_sex='Male')
+        self.make(records=records, core_files=core)
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+        self.assertEqual(Maps(self.tree, 'ed').copies('kept', 'k2'), [])
+        self.assertNotIn('k3', self.by_id(self.passes()))
+
+    def test_a_moved_split_line_carries_its_twin(self) -> None:
+        records = fx.source()
+        records[8]['prev_id'] = ''  # k2 moves before k1
+        self.make(records=records, core_files=self.core())
+        built = self.passes()
+        self.assertEqual(self.order(built, 'kept'), ['k2', 'k2F', 'k1'])
+        lines = [r for r in built if str(r.get('id')).startswith('k2')]
+        # The engine moves only a line whose prev_id changed, so the twin
+        # takes the male line's and comes first (Generator.carry).
+        self.assertEqual([(r['id'], r['prev_id']) for r in lines], [('k2F', ''), ('k2', '')])
+
+    def test_a_changed_english_waits_for_both_halves_own_text(self) -> None:
+        records = fx.source()
+        records[8]['text'] = 'Kept two, fixed.'
+        self.make(records=records, core_files=self.core(), draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual([(r.record, r.reason) for r in made.refused if r.record != 'Header'],
+                         [('DialogueInfo:kept:k2', generate.CHANGED_STRING)])
+        self.assertEqual([(s.where.id, s.where.twin_of, s.status) for s in made.strings
+                          if s.where.type == 'DialogueInfo' and s.where.topic == 'kept'],
+                         [('k2', '', generate.CHANGED_STRING),
+                          ('k2F', 'k2', generate.CHANGED_STRING)])
+        self.assertFalse({'k2', 'k2F'} & set(self.by_id(made.records)))
+        self.assertEqual(self.order(made.placed, 'kept'), ['k1', 'k2', 'k2F'])
+        male = fx.own('DialogueInfo', 'k2', {'text': 'Kept two, fixed.'}, text='Dos, arreglado.',
+                      _topic='kept')
+        twin = fx.own('DialogueInfo', 'k2F', {'text': 'Kept two, fixed.'},
+                      text='Dos, arreglada.', _topic='kept')
+        # One half's Spanish alone refuses the other, even where it could
+        # take core's: here the English is core's again.
+        records[8]['text'] = 'Kept two.'
+        fx.write_source(self.tree, 'ed', records)
+        fx.write_store(self.tree, 'ed', [fx.header_own(records), dict(
+            twin, _english={'text': mod_store.fingerprint('Kept two.')})])
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual([r.reason for r in made.refused], [generate.HALF_OWNED])
+        records[8]['text'] = 'Kept two, fixed.'
+        fx.write_source(self.tree, 'ed', records)
+        fx.write_store(self.tree, 'ed', [fx.header_own(records), male, twin])
+        self.make(records=records, core_files=self.core(), store=[fx.header_own(records), male,
+                                                                  twin])
+        lines = self.by_id(self.passes())
+        self.assertEqual((lines['k2']['text'], lines['k2F']['text']),
+                         ('Dos, arreglado.', 'Dos, arreglada.'))
+
+    def test_a_deleted_split_line_deletes_both_halves(self) -> None:
+        records = fx.source()
+        records[8] = dict(records[8], flags='DELETED')
+        self.make(records=records, core_files=self.core())
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['flags'], lines[r]['prev_id'], lines[r]['text'])
+                          for r in ('k2', 'k2F')],
+                         [('DELETED', 'k1', 'Dos.'), ('DELETED', 'k2', 'Dos, ella.')])
+        self.assertEqual(self.order(built, 'kept'), ['k1'])
+
+    def test_a_split_line_whose_filters_fill_every_slot_is_refused(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = [dict(fx.pc_sex(0, n), function='PcLevel', comparison='Greater')
+                                 for n in range(6)]
+        self.make(records=records, core_files=self.core(), draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        refused = [r for r in made.refused if r.record != 'Header']
+        self.assertEqual([(r.record, r.reason) for r in refused],
+                         [('DialogueInfo:kept:k2', generate.SPLIT_FULL)])
+        self.assertIn('fill all 6 slots, so PcSex has none (0: Function PcLevel Greater 0; ',
+                      refused[0].detail)
+        self.assertFalse({'k2', 'k2F'} & set(self.by_id(made.placed)))
+
+
+class SplitCheckTests(Fixture):
+    """Plan G6: `player-sex`, `speaker-sex` and `phrase-forms` on a mod
+    layer judge the lines its plugin writes, as the engine holds them."""
+
+    def test_player_sex_holds_the_parents_pairs_in_the_plugin(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = [fx.not_cell('Hallway', 0)]
+        self.make(records=records, core_files=SexSplitTests.core())
+        write(self.tree.place('core', 'player-sex-pairs'), '\n'.join(
+            player_sex.HEAD + [f'{fx.PLUGIN_DIR}\tk2\t\tm\tf\taccepted\tSplit for "ella".'])
+            + '\n')
+        built = self.passes()
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([row.male_id for row in table.rows], ['k2'])
+        self.assertEqual(player_sex.check(table, index), [])
+        # A twin whose filters drift from its male line's fails.
+        twin = self.by_id(built)['k2F']
+        twin['filters'] = [fx.pc_sex(1)]
+        self.write_built(built)
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([p.kind for p in player_sex.check(table, index)], ['filters'])
+
+    def test_speaker_sex_judges_a_parent_line_the_mod_gives_a_woman(self) -> None:
+        core = fx.core()
+        core['02_Npc.json'] = [fx.npc('bob', 'Bob'), fx.npc('ann', 'Ana', npc_flags='FEMALE')]
+        core['04_Dialogue/0002_kept.json'] = [
+            # "capitana" elsewhere: the check knows the feminine it would want.
+            fx.topic('kept'), fx.info('k1', '', 'Uno, capitana.', 'k2'),
+            fx.info('k2', 'k1', 'Soy el capitán.', speaker_id='bob')]
+        records = fx.source()
+        records[8].update(speaker_id='ann', speaker_class='')
+        self.make(records=records, core_files=core)
+        self.write_built(self.generate())
+        found = speaker_sex.mod_findings('ed')
+        self.assertEqual([(f.id, f.topic, f.words) for f in found],
+                         [('k2', 'kept', ('Soy el capitán',))])
+
+    def test_phrase_forms_maps_a_twins_marker_through_the_parents_rows(self) -> None:
+        core = SexSplitTests.core()
+        core['04_Dialogue/0002_kept.json'][-1]['text'] = 'Dos, @forastera#.'
+        self.make(core_files=core)
+        write(self.tree.place('core', 'phrase-forms'),
+              '# phrase\ttopic\tnote\nforastera\tkept\tthe twin\n')
+        self.write_built(self.passes())
+        rows = phrase_forms.layer_rows('ed')
+        self.assertEqual(phrase_forms.mod_check('ed', rows), ([], []))
+        write(self.tree.place('core', 'phrase-forms'), '# phrase\ttopic\tnote\n')
+        self.assertEqual([p.kind for p in phrase_forms.mod_check('ed', [])[0]], ['unmapped'])
 
 
 class LearnableTests(Fixture):

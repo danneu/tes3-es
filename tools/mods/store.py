@@ -16,7 +16,11 @@ owns it; what it owns lives here, one JSON file per record type
              item of `rank_names` with the others null).
   _english   field -> the fingerprint of the mod's English that the field
              translates (tools/mods/source.py#fingerprint). A field whose
-             English moved on a re-pin is stale.
+             English moved on a re-pin is stale. A copy core makes to split
+             a line by sex (a female twin, a speaker-sex copy) has no English
+             of its own: its record goes by its own id, and its fingerprint
+             is the mod's English of the line it copies
+             (tools/mods/generate.py#Generator.info).
   literals   field (`text` of a Script, `script_text` of an INFO) -> {the
              mod's English literal: our Spanish literal}. The script itself
              stays the mod's, so nothing of its code is copied here; the

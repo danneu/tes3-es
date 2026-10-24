@@ -216,23 +216,66 @@ class Maps:
         return holders[0], rid
 
     @cached_property
-    def parent_lines(self) -> dict[str, set[str]]:
-        """Folded Spanish topic -> the folded ids of the live INFOs the
-        parent's dialogue files put under it: the light index `info` reads
-        for a topic renamed per master (a tenth of the merged state's cost,
-        which `layer-clash` does not need)."""
-        out: dict[str, set[str]] = defaultdict(set)
+    def parent_dialogue(self) -> tuple[dict[str, set[str]],
+                                       dict[tuple[str, str], list[tuple[Record, str]]]]:
+        """One read of the parent's dialogue files: `parent_lines`, and
+        each line's sex copies in file order (`copies`, before its English
+        test). A later plugin's file replaces an earlier one's chain."""
+        lines: dict[str, set[str]] = defaultdict(set)
+        chains: dict[tuple[str, str], list[tuple[Record, str]]] = {}
         for item in self.layout.ancestry(self.parent):
             for directory in self.layout.plugin_dirs(item.id):
                 for part in sorted(directory.glob('*_Dialogue')):
                     for path in sorted(part.glob('*.json')):
                         current = ''
+                        infos: list[Record] = []
+                        # The line the copies run after, and the chain so far.
+                        head: tuple[str, str] | None = None
                         for rec in json.loads(path.read_text(encoding='utf-8')):
                             if rec.get('type') == 'Dialogue':
                                 current = '' if merge.deleted(rec) else fold(rec.get('id'))
+                                infos, head = [], None
                             elif rec.get('type') == 'DialogueInfo' and current and \
                                     not merge.deleted(rec):
-                                out[current].add(fold(rec.get('id')))
+                                rid = fold(rec.get('id'))
+                                lines[current].add(rid)
+                                prev = infos[-1] if infos else None
+                                before = infos[-2] if len(infos) > 1 else None
+                                copied = align.sex_copy_of(rec, prev, before)
+                                if copied is not None and head is not None:
+                                    chains.setdefault(head, []).append((rec, copied))
+                                else:
+                                    head = (current, rid)
+                                    chains.pop(head, None)
+                                infos.append(rec)
+        return lines, chains
+
+    @property
+    def parent_lines(self) -> dict[str, set[str]]:
+        """Folded Spanish topic -> the folded ids of the live INFOs the
+        parent's dialogue files put under it: the light index `info` reads
+        for a topic renamed per master (a tenth of the merged state's cost,
+        which `layer-clash` does not need)."""
+        return self.parent_dialogue[0]
+
+    def copies(self, topic: str, rid: str) -> list[tuple[Record, str]]:
+        """The parent's copies of its line `rid` under the Spanish `topic`
+        that split it by player or speaker sex (DEC-0388, DEC-0274), each
+        with the id of the line it copies: the lines right after it in its
+        file that copy it or one another (align.sex_copy_of) and have no
+        English line of their own; empty for a line the parent does not
+        split. Two English lines that differ only in speaker sex are no
+        split. Read from the light index (`parent_dialogue`), so a check
+        that keys the records the plugin emits (generate.mapped_keys) needs
+        no merged state. A female twin is one by its id and filters alone
+        (align.player_sex_copy_of); only a speaker-sex copy needs the
+        English test, which loads the masters."""
+        out: list[tuple[Record, str]] = []
+        for rec, copied in self.parent_dialogue[1].get((fold(topic), fold(rid)), []):
+            if fold(rec.get('id')) != fold(align.twin_id(copied)) and \
+                    self.english_of(topic, str(rec.get('id'))) is not None:
+                break
+            out.append((rec, copied))
         return out
 
     # --- the merged state ---------------------------------------------------

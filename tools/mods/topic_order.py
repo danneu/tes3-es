@@ -16,7 +16,8 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             a DELETED one goes, and every parent line with no English line
             of this topic (a sex twin or copy the parent added, or a line of
             another English topic the parent merged in) stays after the
-            parent line before it.
+            parent line before it. So a line the parent splits by sex keeps
+            its copies right after it, and a DELETED one deletes them too.
 
 A placed INFO is one the plugin carries for its order: emitted, or refused
 only for a string (its place is proven while P5 translates it, see
@@ -63,7 +64,10 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     into the same Spanish topic keep the places an earlier call gave them."""
     lines = english(maps, topic, [item.record for item in placed])
     where = {fold(item.record.get('id')): item for item in placed}
-    gone = {(fold(item.topic), fold(item.id)) for item in placed if merge.deleted(item.record)}
+    # A DELETED line takes the parent's sex copies of it along (Maps.copies).
+    gone = {(fold(item.topic), fold(rid)) for item in placed if merge.deleted(item.record)
+            for rid in [item.id] + [str(rec.get('id'))
+                                    for rec, _of in maps.copies(item.topic, item.id)]}
     spanish: dict[str, list[str]] = {fold(s): [] for s in maps.topics_of(topic, kind)}
     for item in placed:
         spanish.setdefault(fold(item.topic), [])

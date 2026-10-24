@@ -629,3 +629,11 @@ Rule: a mod layer's lines take their place from the mod's English order mapped o
 Why: PfP adds, moves and deletes lines and adds topics (`docs/plans/20261023-pfp-replacement-layer.md`, G3-G5); the mapped English order keeps core's sex twins whole, and a new topic no Spanish line names would pass.
 
 Rejected: the mod's prev_id through the id map (core's twins move lines); ordering each English topic alone (merged topics overwrite each other); `linkmap check` on a layer (no aligned table).
+
+## TOOL-0484. A mod layer keeps core's sex splits (2026-10-24)
+
+Rule: a line core splits by player or speaker sex (`tools/mods/renames.py#Maps.copies`) lands on each half: the mod's line under the half's id, with core's PcSex filter in the highest free slot and its speaker sex. A half's text is the layer's own (keyed by the half's id, fingerprinted on the mod's English of its line), else core's while the English matches; one half owned alone refuses the others. A moved split carries its copies; a DELETED one deletes them; six full slots refuse. `<layer>:player-sex`, `:speaker-sex` and `:phrase-forms` judge the plugin as loaded. Amends TOOL-0483.
+
+Why: plan I4 and G6 (`docs/plans/20261023-pfp-replacement-layer.md`). OpenMW moves only an INFO whose prev_id changed, so a twin left behind would split from its line.
+
+Rejected: refusing every split (845 lines lost); forking the core checks; a twin row keyed by English.
