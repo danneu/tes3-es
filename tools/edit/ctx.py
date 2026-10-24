@@ -38,7 +38,10 @@ have nothing to say are left out.
                          aligned.tsv as <stem>.candidates.tsv)
     twins:               other entries with the very same English, with
                          their Spanish, so a rewrite can stay consistent
-                         ("SAME" marks the ones already translated alike)
+                         ("SAME" marks the ones already translated alike);
+                         then the format twins, whose English has the same
+                         words but differs in punctuation or case, with
+                         their English too
     links:               a spoken line (Topic, Greeting, Persuasion): its
                          declared hyperlinks in links.tsv, its
                          speaker-sex sibling's rows included -- the topics
@@ -89,16 +92,18 @@ from tools.tree.atomic import atomic_text  # noqa: E402
 from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
 from tools.links import phrase_forms
+from tools.mods.store import words
 from tools.repo import ROOT  # noqa: E402
 
 HERE = str(ROOT)
 # The twins cache; None puts it beside the aligned table (a test points it elsewhere).
 TWIN_CACHE: str | None = None
-TWIN_CACHE_VERSION = 3
+TWIN_CACHE_VERSION = 4
 TRUNC = 600      # long fields are cut here unless --full
 SNIPPET = 120    # neighbours and twins show this much
 ContextRow = tuple[str, str, str, str, str, str, str, str, str, list[str], list[str]]
-TwinEntry = tuple[str, str, str, str, list[str], str]
+# id, topic, layer, scope, sources, Spanish, English
+TwinEntry = tuple[str, str, str, str, list[str], str, str]
 SourceCopy = tuple[str, str | None, dict[str, Any]]
 
 
@@ -185,7 +190,7 @@ def unesc(s):
 
 
 def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
-    """md5 of an English dialogue line -> the ids that share it (>= 2)."""
+    """`twin_key` of an English dialogue line -> the ids that share it (>= 2)."""
     stamp = [TWIN_CACHE_VERSION, hashlib.sha256(
         json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()]
     cache = TWIN_CACHE or os.path.join(os.path.dirname(os.path.abspath(tsv)), "ctx-twins.json")
@@ -201,8 +206,8 @@ def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
         rtype, rid, field, en, es, _how, topic = row[:7]
         if rtype != "DialogueInfo" or field != "text" or not en.strip():
             continue
-        groups.setdefault(digest(en), []).append(
-            (rid, topic, row[7], row[8], row[10], es))
+        groups.setdefault(twin_key(en), []).append(
+            (rid, topic, row[7], row[8], row[10], es, en))
     groups = {k: v for k, v in groups.items() if len(v) > 1}
     try:
         os.makedirs(os.path.dirname(cache), exist_ok=True)
@@ -215,6 +220,15 @@ def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
 
 def digest(text):
     return hashlib.md5(text.encode("utf-8")).hexdigest()
+
+
+def twin_key(en: str) -> str:
+    """The key twins share: the English's words in order, so lines that
+    differ only in format meet, as the `twins` check groups them
+    (tools/checks/twin_drift.py#FormatFrame); a line with no word, by its
+    text."""
+    found = words(en)
+    return digest("\x1f".join(found) if found else "\x00" + en)
 
 
 # --- src ------------------------------------------------------------------
@@ -891,18 +905,31 @@ def show_twins(rid: str, en: str, mine: str, rows: list[ContextRow], src: Src | 
     if not en or not en.strip():
         return
     groups = twin_index(tsv, rows)
-    ids = [entry for entry in groups.get(digest(en), [])
+    ids = [entry for entry in groups.get(twin_key(en), [])
            if not (entry[0].lower() == rid.lower() and entry[1] == (topic or "")
                    and (not source or not entry[4] or any(os.path.realpath(p) ==
                         os.path.realpath(source) for p in entry[4])))]
-    if not ids:
-        return
-    print(f"twins: {len(ids)} other entries with the same English")
-    for other, other_topic, layer, scope, sources, text in ids:
+    exact = [entry for entry in ids if entry[6] == en]
+    formats = [entry for entry in ids if entry[6] != en]
+    if exact:
+        print(f"twins: {len(exact)} other entries with the same English")
+        show_twin_entries(exact, mine, False)
+    if formats:
+        print(f"format twins: {len(formats)} other entries whose English differs only "
+              f"in format")
+        show_twin_entries(formats, mine, True)
+
+
+def show_twin_entries(entries: list[TwinEntry], mine: str, english: bool) -> None:
+    """Each twin with its Spanish when it differs ("SAME" when not), and
+    with `english` its English too."""
+    for other, other_topic, layer, scope, sources, text, en in entries:
         same = "  SAME" if text == mine else ""
         print(f"  {other} topic: {other_topic} layer: {layer} scope: {scope}{same}")
         if sources:
             print("    sources: " + ", ".join(sources))
+        if english:
+            print(f"    en: {snippet(en, 240)}")
         if not same:
             print(f"    es: {snippet(text, 240)}")
 

@@ -768,11 +768,11 @@ Rejected: keying a mod layer's store and tables by the mod's English topic, whic
 
 ## TOOL-0503. `twins` compares lines that differ only in format (2026-10-24)
 
-Rule: `tools/checks/twin_drift.py#format_groups` groups one speaker's or one speakerless topic's lines whose English has the same words in order (`tools/mods/store.py#words`), and their Spanish must have the same words but for gender agreement. A group shows its most common English line; one that must differ is a `twins-keep.tsv` row naming it. Core's `twins formats` count is ratcheted, a mod layer's gates at 0. Race frames and format twins share one pass (`frame_groups`).
+Rule: `tools/checks/twin_drift.py#format_groups` groups one speaker's or one speakerless topic's lines whose English has the same words in order (`tools/mods/store.py#words`), and their Spanish must have the same words but for gender agreement. A group shows its most common English line; one that must differ is a `twins-keep.tsv` row naming it. Core's `twins formats` count is ratcheted, a mod layer's gates at 0. Race frames and format twins share one pass (`frame_groups`). `just ctx` lists a line's format twins after its exact ones.
 
 Why: A mod layer matched core's twins by words since TOOL-0495, and core's own twins never met across a moved "?" or a capital: "¿Has encontrado una copia…" and "¿Encontraste un ejemplar…" for one question of Baladas Demnevanni.
 
-Rejected: folding format into the English key of every group, which would also excuse Spanish punctuation drift between identical English lines; comparing the Spanish exactly, which fails a line that follows its own English's punctuation.
+Rejected: folding format into every group's key, which excuses punctuation drift between identical English lines; comparing the Spanish exactly, which fails a line following its own English's punctuation.
 
 ## TOOL-0504. Each Spanish plugin masters the Spanish plugins before it (2026-10-24)
 

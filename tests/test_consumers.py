@@ -137,6 +137,26 @@ class ConsumersTest(unittest.TestCase):
         self.assertIn("same topic: second", output.getvalue())
         self.assertNotIn("topic: first", output.getvalue())
 
+    def test_a_line_differing_only_in_format_is_a_format_twin(self) -> None:
+        self.table([{"topic": "first", "en": "Hello, friend."},
+                    {"topic": "second", "id": "other", "en": "Hello friend!", "es": "¡Hola!"},
+                    {"topic": "third", "id": "third", "en": "Hello, friend."},
+                    {"topic": "fourth", "id": "far", "en": "Goodbye, friend."}])
+        output = io.StringIO()
+        previous = ctx.TWIN_CACHE
+        ctx.TWIN_CACHE = str(self.root / "twins.json")
+        self.addCleanup(setattr, ctx, "TWIN_CACHE", previous)
+        with contextlib.redirect_stdout(output):
+            ctx.show_twins("same", "Hello, friend.", "Spanish", ctx.read_aligned(self.tsv),
+                           None, str(self.tsv), "first")
+        text = output.getvalue()
+        self.assertIn("twins: 1 other entries with the same English\n"
+                      "  third topic: third layer: core scope: core  SAME\n", text)
+        self.assertIn("format twins: 1 other entries whose English differs only in format\n"
+                      "  other topic: second layer: core scope: core\n"
+                      "    en: Hello friend!\n    es: ¡Hola!\n", text)
+        self.assertNotIn("far", text)
+
     def test_topic_collisions_do_not_fall_back_to_another_topic(self) -> None:
         self.table([{"topic": "one", "en": "One"}, {"topic": "two", "en": "Two"}])
         by_topic, by_id = topic_collisions.read_english(self.tsv)
