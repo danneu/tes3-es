@@ -78,6 +78,16 @@ class CloneTests(unittest.TestCase):
         self.assertEqual([entry["path"] for entry in picked],
                          ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
 
+    def test_the_sample_leaves_out_a_line_that_repeats_a_picked_phrase(self) -> None:
+        # Hlo_DM003 shares "you should find a healer" with the longer Hlo_DM002;
+        # Hlo_DM001 shares only "you should", which is not the same speech.
+        self.files[1]["english"] = "You're ill. You should find a healer, before you infect others."
+        self.files[2]["english"] = "Where did you get those wounds? You should find a healer."
+        self.files[0]["english"] = "You should leave."
+        picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
+        self.assertEqual([entry["path"] for entry in picked],
+                         ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
+
     def test_a_sample_of_another_tone_takes_that_tones_lines(self) -> None:
         entries = baseline.bank_entries(self.state, "d/m")
         picked = baseline.pick_sample(self.state, entries, "aggressive")
@@ -247,6 +257,13 @@ class FillTests(unittest.TestCase):
         self.assertEqual((self.fixture.audio / "n/m/Hlo_1.mp3").read_bytes(), b"mp3")
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
         self.assertEqual(self.state.store.voice_for("n/m"), voice)
+
+    def test_a_trial_fills_only_its_limit_spread_over_the_bank(self) -> None:
+        report = baseline.fill(self.state, ["n/m"], limit=2)
+        self.assertEqual(report.filled, {"n/m": 2})
+        self.assertEqual(len(self.sent()), 2)
+        self.assertEqual(baseline.spread(list(range(10)), 3), [0, 3, 6])
+        self.assertEqual(baseline.spread([1, 2], 5), [1, 2])
 
     def line(self, path: str) -> dict[str, Any]:
         return next(entry for entry in self.state._catalog.files if entry["path"] == path)

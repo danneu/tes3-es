@@ -54,8 +54,10 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 import math
 import statistics
+import string
 import sys
 from typing import Any
 
@@ -73,6 +75,9 @@ MAX_FAILURES: int = 5
 RATIO_SPREAD: float = 2.0  # how far a take's Spanish/English ratio may stray from the norm
 DEFAULT_RATIO: float = 1.2  # the norm until a bank has NORM_MIN ratios
 NORM_MIN: int = 10
+# The longest run of words a clone sample's lines may share: a longer
+# shared phrase is the same speech twice in the sample.
+MAX_SHARED_WORDS: int = 2
 RATIO_MIN_ENGLISH: float = 1.0  # shorter English lines vary too much to judge
 MAX_PAUSE: float = 1.0
 SILENT_DB: float = -40.0
@@ -105,9 +110,9 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]],
                 tone: str = tones.DEFAULT_TONE) -> list[dict[str, Any]]:
     """Return the bank's longest lines of one tone that fit the cloning
     limits, longest first. Twins are left out: they replay their male line's
-    audio. A line whose English another picked line already says is left out
-    too: a repeat adds no new speech to the sample, and so is a grunt
-    candidate or a line with no English text."""
+    audio. A line that repeats more than MAX_SHARED_WORDS words in a row of
+    a line already picked is left out too: the sample must not say the same
+    speech twice. So is a grunt candidate or a line with no English text."""
     toned = [entry for entry in entries
              if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == tone
              and (entry["english"] or "").strip() and not catalog.grunt_candidate(entry)]
@@ -121,20 +126,32 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]],
                 timed.append((seconds, entry))
     state.audio_cache.save()
     picked: list[dict[str, Any]] = []
-    said: set[str] = set()
+    said: list[list[str]] = []
     total = 0.0
     for seconds, entry in sorted(timed, key=lambda item: (-item[0], item[1]["path"])):
         if len(picked) == server.MAX_SAMPLE_FILES:
             break
-        english = " ".join((entry["english"] or "").split()).casefold()
-        if english in said or total + seconds > server.MAX_SAMPLE_SECONDS:
+        english = words(entry["english"] or "")
+        if (total + seconds > server.MAX_SAMPLE_SECONDS
+                or any(shared_words(english, other) > MAX_SHARED_WORDS for other in said)):
             continue
-        said.add(english)
+        said.append(english)
         picked.append(entry)
         total += seconds
     if not picked:
         raise BaselineError(f"the bank has no {tone} English line to sample")
     return picked
+
+
+def words(text: str) -> list[str]:
+    """Return a line's words, case and punctuation dropped."""
+    found = (word.strip(string.punctuation) for word in text.casefold().split())
+    return [word for word in found if word]
+
+
+def shared_words(one: list[str], other: list[str]) -> int:
+    """Return the length of the longest run of words two lines share."""
+    return SequenceMatcher(None, one, other, autojunk=False).find_longest_match().size
 
 
 def free_slots(client: eleven.ElevenClient) -> int:
@@ -399,12 +416,23 @@ def move_bank_twins(state: server.State, entries: list[dict[str, Any]]) -> int:
     return sum(len(clips.move_twins(lines, male, own=True)) for male in owners)
 
 
+def spread(items: list[Any], limit: int | None) -> list[Any]:
+    """Return at most limit items spread evenly over the list, so a trial
+    hears every kind of line rather than the first prefix's."""
+    if limit is None or len(items) <= limit:
+        return items
+    return [items[index * len(items) // limit] for index in range(limit)]
+
+
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
-              dry_run: bool) -> bool:
-    """Fill one bank; return False when the run must stop."""
+              dry_run: bool, limit: int | None = None) -> bool:
+    """Fill one bank, or only limit of its lines; return False when the
+    run must stop."""
     entries = bank_entries(state, bank)
     marked = auto_mark(state, entries, dry_run)
-    todo = [entry for entry in unfilled(state, entries, report) if entry["path"] not in marked]
+    waiting = [entry for entry in unfilled(state, entries, report)
+               if entry["path"] not in marked]
+    todo = spread(waiting, limit)
     start = budget.characters
     ratios = bank_ratios(state, bank)
     filled = suspects = failures = 0
@@ -466,13 +494,15 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     report.suspects[bank] = suspects
     print(f"{bank}: {len(marked)} marked no speech, {filled} filled, {suspects} suspect, "
           f"{moved} twins moved, "
-          f"{len(todo) - filled} left", flush=True)
+          f"{len(waiting) - filled} left", flush=True)
     return going
 
 
 def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
-         rate: float = BOUND_RATE, dry_run: bool = False) -> Report:
-    """Fill the named banks in order under the credit floor."""
+         rate: float = BOUND_RATE, dry_run: bool = False,
+         limit: int | None = None) -> Report:
+    """Fill the named banks in order under the credit floor; with a limit,
+    only that many lines of each bank, for a trial."""
     for bank in banks:
         bank_entries(state, bank)
         if not dry_run and not (state.store.voice_for(bank) or {}).get("voice_id"):
@@ -482,18 +512,19 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
             raise BaselineError(f"{eleven.KEY_NAME} is not set")
         report = Report()
         for bank in banks:
-            fill_bank(state, bank, Budget(available=math.inf, rate=rate), report, dry_run)
+            fill_bank(state, bank, Budget(available=math.inf, rate=rate), report, dry_run,
+                      limit)
         return report
     counter = state.client.subscription()
-    used, limit = counter.get("character_count"), counter.get("character_limit")
-    if not isinstance(used, int) or not isinstance(limit, int):
+    used, monthly = counter.get("character_count"), counter.get("character_limit")
+    if not isinstance(used, int) or not isinstance(monthly, int):
         raise BaselineError("ElevenLabs did not report the character counter")
-    budget = Budget(available=limit - used - limit * floor / 100, rate=rate)
-    print(f"credits: {used} of {limit} used; this run may spend {max(budget.available, 0):.0f} "
+    budget = Budget(available=monthly - used - monthly * floor / 100, rate=rate)
+    print(f"credits: {used} of {monthly} used; this run may spend {max(budget.available, 0):.0f} "
           f"at {rate} per character, keeping {floor}% of the month", flush=True)
     report = Report()
     for bank in banks:
-        if not fill_bank(state, bank, budget, report, dry_run):
+        if not fill_bank(state, bank, budget, report, dry_run, limit):
             break
     if report.split_twins:
         print(f"skipped {len(report.split_twins)} female twins whose texts differ: "
@@ -530,13 +561,15 @@ def main(argv: list[str] | None = None) -> int:
                          help="credits counted per character sent")
     filling.add_argument("--dry-run", action="store_true",
                          help="count the lines and characters, and spend nothing")
+    filling.add_argument("--limit", type=int,
+                         help="fill only this many lines of each bank, spread over it")
     args = parser.parse_args(argv)
     state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer)
     try:
         if args.command == "clone":
             clone(state, args.bank, args.dry_run, args.tone)
         else:
-            report = fill(state, args.banks, args.floor, args.rate, args.dry_run)
+            report = fill(state, args.banks, args.floor, args.rate, args.dry_run, args.limit)
             if report.failed or report.stopped:
                 return 1
     except (BaselineError, server.ApiError, eleven.ElevenError) as error:
