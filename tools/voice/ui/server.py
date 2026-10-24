@@ -1126,6 +1126,7 @@ class Handler(BaseHTTPRequestHandler):
                 "with_candidates": 0,
                 "skipped": 0,
                 "stale": 0,
+                "to_review": 0,
             }
             for group in built.groups
         }
@@ -1143,8 +1144,14 @@ class Handler(BaseHTTPRequestHandler):
                 row["skipped"] += 1
             made = provenance.get(entry["path"]) or {}
             source_text = made.get("source_text", made.get("text"))
-            if voice_stale(folded in spanish, entry["spanish"] or "", source_text):
+            stale = voice_stale(folded in spanish, entry["spanish"] or "", source_text)
+            if stale:
                 row["stale"] += 1
+            # What the review queue holds (State.review_queue): an unheard
+            # clip or mark, or a stale clip.
+            if ((folded in spanish or folded in skipped)
+                    and (made.get("review") == store.REVIEW_AUTO or stale)):
+                row["to_review"] += 1
         return [
             {
                 "key": group["key"],

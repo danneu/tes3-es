@@ -77,7 +77,9 @@ a { color: var(--accent); }
 .grow .lbl { display: flex; justify-content: space-between; gap: 6px; }
 .grow .lbl .n { color: var(--fg2); font-size: 11px; white-space: nowrap; }
 .bar { height: 3px; background: var(--bg3); border-radius: 2px; margin-top: 3px; overflow: hidden; }
+.bar { display: flex; }
 .bar > i { display: block; height: 100%; background: var(--good); }
+.bar > i.review { background: var(--warn); }
 
 /* Main */
 #main { flex: 1; height: 100%; overflow-y: auto; }
@@ -225,7 +227,9 @@ a { color: var(--accent); }
 .review { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
 .review .meta { color: var(--fg2); font-size: 11px; }
 .review .suspect { color: var(--bad); }
-.review .lines { display: grid; grid-template-columns: 30px 1fr; gap: 6px 10px; align-items: baseline; }
+.review .lines { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline; }
+.review .lines button { white-space: nowrap; }
+.review .lines .lang { color: var(--fg2); font-size: 11px; text-align: center; }
 .review .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .review input.direction { width: 360px; }
 .grow.reviewrow .lbl span:first-child { font-weight: 600; }
@@ -565,13 +569,19 @@ function groupRow(g) {
   var done = withEs + skipped;
   lbl.appendChild(el("span", "n", done + "/" + files + (stale ? " / " + stale + " stale" : "")));
   row.appendChild(lbl);
+  /* green: heard and kept; yellow: waiting in the review queue */
+  var review = Math.min(g.to_review || 0, done);
+  var share = function (n) { return (files ? Math.min(100, (n / files) * 100) : 0) + "%"; };
   var bar = el("div", "bar");
-  var i = el("i");
-  i.style.width = (files ? Math.min(100, (done / files) * 100) : 0) + "%";
-  bar.appendChild(i);
+  var ok = el("i");
+  ok.style.width = share(done - review);
+  bar.appendChild(ok);
+  var wait = el("i", "review");
+  wait.style.width = share(review);
+  bar.appendChild(wait);
   row.appendChild(bar);
   row.title = g.key + " -- " + files + " files, " + withText + " with text, " +
-    withEs + " with Spanish audio, " + skipped + " skipped, " +
+    withEs + " with Spanish audio, " + skipped + " skipped, " + review + " to review, " +
     (g.with_candidates || 0) + " with candidates, " + stale + " stale";
   row.addEventListener("click", function () { selectGroup(g.key); });
   return row;
@@ -1429,7 +1439,7 @@ async function loadSamples(key) {
 
 function renderSample() {
   var box = document.getElementById("sample");
-  if (!state.selected || !state.detail) { box.hidden = true; return; }
+  if (!state.selected || !state.detail || state.review) { box.hidden = true; return; }
   box.hidden = false;
   box.textContent = "";
   box.appendChild(el("span", "ttl", "Voice sample"));
@@ -2339,7 +2349,7 @@ function renderMarkCard(item, f) {
   var lines = el("div", "lines");
   lines.appendChild(playBtn("EN", "/audio/en/" + enc(f.path)));
   lines.appendChild(el("div", null, f.english || "(no text)"));
-  lines.appendChild(el("span"));
+  lines.appendChild(el("span", "lang", "ES text"));
   lines.appendChild(el("div", null, f.spanish || "(no text)"));
   card.appendChild(lines);
   var actions = el("div", "actions");
@@ -2447,7 +2457,8 @@ function reviewDone() {
   rv.acted = true;
   rv.queue.shift();
   state.reviewCount = rv.queue.length;
-  renderGroups();
+  /* the bars' yellow share shrinks as the owner hears clips */
+  refreshGroupsSoon();
   showReviewItem();
 }
 
