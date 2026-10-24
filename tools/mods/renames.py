@@ -161,13 +161,28 @@ class Maps:
         whole though the parent splits it by player sex, if any."""
         return self.overrides.unsplit(record_key(rec, topic))
 
+    def split(self, topic: str, rec: Record) -> overrides_module.Override | None:
+        """The row that splits the mod's INFO `rec` of the English `topic`
+        by player sex though the parent does not, if any."""
+        return self.overrides.split(record_key(rec, topic))
+
     def unsplit_lines(self) -> dict[tuple[str, str], overrides_module.Override]:
         """(Spanish topic, parent id), folded -> its row, for each line the
         layer keeps whole."""
+        return self.override_lines(overrides_module.UNSPLIT)
+
+    def split_lines(self) -> dict[tuple[str, str], overrides_module.Override]:
+        """(Spanish topic, parent id), folded -> its row, for each line the
+        layer splits by player sex itself."""
+        return self.override_lines(overrides_module.SPLIT)
+
+    def override_lines(self, change: str) -> dict[tuple[str, str], overrides_module.Override]:
+        """(Spanish topic, parent id), folded -> its row, for each row of
+        the change `change`."""
         out: dict[tuple[str, str], overrides_module.Override] = {}
         for rows in self.overrides.rows.values():
             for row in rows:
-                if row.change != overrides_module.UNSPLIT:
+                if row.change != change:
                     continue
                 _kind, topic, rid = row.record.split(':', 2)
                 # Only a Topic is renamed (`topics_of`), and every Topic the

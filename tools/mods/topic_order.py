@@ -18,7 +18,9 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             another English topic the parent merged in) stays after the
             parent line before it. So a line the parent splits by sex keeps
             its copies right after it, and a DELETED one, or one the layer
-            keeps whole (tools/mods/overrides.py), deletes them.
+            keeps whole (tools/mods/overrides.py), deletes them. A line the
+            layer splits by player sex itself has its female twin right
+            after it (`Maps.split`).
 
 A placed INFO is one the plugin carries for its order: emitted, or refused
 only for a string (its place is proven while P5 translates it, see
@@ -32,6 +34,7 @@ from typing import Any
 
 from tools.mods import merge
 from tools.mods.renames import Maps, fold
+from tools.tree import align
 
 Record = dict[str, Any]
 
@@ -73,6 +76,10 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     gone |= {(fold(item.topic), fold(rec.get('id'))) for item in placed
              if maps.unsplit(topic, item.record) is not None
              for rec, _of in maps.copies(item.topic, item.id)}
+    # A line the layer splits by player sex (tools/mods/overrides.py) takes
+    # its twin right after it.
+    split = {(fold(item.topic), fold(item.id)) for item in placed
+             if not merge.deleted(item.record) and maps.split(topic, item.record) is not None}
     spanish: dict[str, list[str]] = {fold(s): [] for s in maps.topics_of(topic, kind)}
     for item in placed:
         spanish.setdefault(fold(item.topic), [])
@@ -103,6 +110,8 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
         result = list(follow.get(None, []))
         for pid in mine:
             result.append(pid)
+            if (name, fold(pid)) in split:
+                result.append(align.twin_id(pid))
             result += follow.get(fold(pid), [])
         out[name] = result
     return out

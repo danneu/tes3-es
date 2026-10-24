@@ -2,6 +2,7 @@
 (docs/plans/20261023-expansion-delay-layer.md, PO1-PO5, PO7)."""
 from __future__ import annotations
 
+import collections
 import contextlib
 import copy
 import io
@@ -974,6 +975,72 @@ class OverrideTests(Fixture):
         self.make()
         self.declare('unsplit', [])
         self.assertIn('the parent does not split', self.error())
+
+    def test_a_split_row_splits_a_line_the_parent_does_not(self) -> None:
+        """Regression (the PfP "Master?" line): a line core never split
+        could not be split, so she heard "¿Amo?". The twin waits for our
+        text, then both halves follow core's shape and pass every gate."""
+        records = fx.source()
+        self.make(records=records, draft=True)
+        self.declare('split', None)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual([(s.where.id, s.where.twin_of, s.status) for s in made.strings
+                          if s.where.topic == 'kept'],
+                         [('k2', '', generate.CORE), ('k2F', 'k2', generate.NEW_STRING)])
+        self.assertEqual(self.order(made.placed, 'kept'), ['k1', 'k2', 'k2F'])
+        male = fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos, viajero.',
+                      _topic='kept')
+        twin = fx.own('DialogueInfo', 'k2F', {'text': 'Kept two.'}, text='Dos, viajera.',
+                      _topic='kept')
+        # Our twin alone refuses core's male text: the halves move together.
+        self.make(records=records, draft=True, store=[fx.header_own(records), twin])
+        self.declare('split', None)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual([r.reason for r in made.refused if r.record != 'Header'],
+                         [generate.HALF_OWNED])
+        self.make(records=records, store=[fx.header_own(records), male, twin])
+        self.declare('split', None)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['text'], lines[r]['filters']) for r in ('k2', 'k2F')],
+                         [('Dos, viajero.', [fx.pc_sex(0)]), ('Dos, viajera.', [fx.pc_sex(1)])])
+        self.assertEqual((lines['k2']['next_id'], lines['k2F']['prev_id']), ('k2F', 'k2'))
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k2', 'k2F'])
+        self.assertEqual(generate.mapped_keys(Maps(self.tree, 'ed'), records[8], records[7]),
+                         [('DialogueInfo', 'kept', 'k2'), ('DialogueInfo', 'kept', 'k2f')])
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([(row.male_id, row.state) for row in table.rows], [('k2', 'accepted')])
+        self.assertEqual(player_sex.check(table, index), [])
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        self.assertEqual((tally['override DEV-ED-1'], tally['sex-split']), (1, 0))
+        # A twin that says what its male line says fails as core's would.
+        lines['k2F']['text'] = 'Dos, viajero.'
+        self.write_built(built)
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([p.kind for p in player_sex.check(table, index)], ['identical'])
+
+    def test_split_refuses_a_line_the_parent_splits(self) -> None:
+        self.make(core_files=SexSplitTests.core())
+        self.declare('split', None)
+        self.assertIn('the parent splits the line by sex already', self.error())
+
+    def test_rows_takes_the_pin_key_and_fingerprint_from_the_mod(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = [fx.not_cell('Hallway', 0)]
+        note = 'DEV-ED-1: a test row'
+        self.assertEqual(overrides.new_rows(records, 'split', note, ['k2', 'k2@kept']), [
+            '\t'.join(('DialogueInfo:kept:k2', 'split',
+                       overrides.filters_fingerprint(records[8]['filters']), note))] * 2)
+        for spec, wanted in (('k9', 'no INFO of the mod'), ('k2@rumors', 'no INFO of the mod')):
+            with self.subTest(spec=spec), self.assertRaises(overrides.OverrideError) as caught:
+                overrides.new_rows(records, 'split', note, [spec])
+            self.assertIn(wanted, str(caught.exception))
+        # The checks name a line by the parent's id; the resolver maps it.
+        def parent_id(topic: str, kind: str, rec: dict[str, object]) -> str:
+            return 'core-k2' if rec.get('id') == 'k2' else ''
+        self.assertEqual(overrides.new_rows(records, 'split', note, ['core-k2'], parent_id),
+                         overrides.new_rows(records, 'split', note, ['k2']))
 
 
 class SplitCheckTests(Fixture):

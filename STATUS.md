@@ -109,34 +109,27 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0-P4 done; P1 brief `docs/briefs/20261024-pfp-p1-brief.md`). P5 is
-  ready to run: brief
-  `docs/briefs/20261024-pfp-p5-brief.md` (commit it before `just run
-  prepare`), and `python3 -m tools.mods.strings units --layer pfp` cuts
-  the batches by `--kinds`: lines (2575 strings), literal (527),
-  name,description,rank,setting (425), book (311) and `--reasons format`
-  (17, the review's 9 flagged lines and their twins), plus 40 strings
-  of the `pfp:twins` groups, extracted by hand. Done for P5:
-  voiced lines keep the clip (DEV-PFP-8, 18 strings), Expansion Delay
-  loads after PfP (`[mod] after`), the Holamayan cell filter (DEV-PFP-9)
-  and HR_Shurinbaal's flag (DEV-PFP-10), mod modes of `player-sex-scan`
-  and `twins`, `speaker-sex` reading Not- filters as OpenMW, and batches
-  that judge links into `layers/pfp/links.tsv` (which declares the Bal Ur
-  and Pueblo Maldito rows on core's lines, and drops a core row PfP's
-  English no longer makes; core's rows follow a text PfP moves). Run
-  pfp-p5-1-999 is verified, its disputes decided for the faithful text
-  (DEV-PFP-12 for the mercantile spell), and waits for apply. Open for
-  the owner: the in-game test of plan AR2 before cells ship. To voice
-  again once the layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's
-  3023545325833791 plays as "Hold still, coward!". Open for the layer:
-  PfP's new 645617832834929435 "Master?" (Argonian Slave) repeats core's split
-  "¿Amo?"/"¿Ama?", and no tool splits a new mod line yet; the release's
-  LEEME must load PfP's English data folder before tes3-es's, so core's
-  Spanish `tx_menubook_next_over.dds` and `MagicStoneMap4.dds` win. Core
-  keeps vanilla typos PfP fixes and core spells right elsewhere ("de
-  Rilm", "San Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn",
-  `%PCCLass`, "Varus Vatinius"), names left in lowercase, settings with no
-  final period, and a singular "el cangrejo de fango" for "mudcrabs":
+  (P0-P4 done; briefs `docs/briefs/20261024-pfp-p1-brief.md` and
+  `docs/briefs/20261024-pfp-p5-brief.md`). P5's run pfp-p5-1-999 (RUN-A418)
+  is applied. Its last
+  counts (refusals, player-sex, unreviewed) close in three steps: (1)
+  run translate-batches (`layer: "pfp"`, writer opus) on
+  `tmp/batches/pfp-p5z/split.*.json`, the 87 female twins of PfP's lines
+  split by `split` rows (DEV-PFP-13), brief
+  `docs/briefs/20261024-pfp-split-addendum.md`; (2)
+  `just build pfp`; (3) the `sweep-player-sex` workflow with `layer:
+  "pfp"` for the lines the scan lists as unreviewed, and split any line it
+  confirms the same way (`python3 -m tools.mods.overrides rows`). Then
+  remove `draft = true` and DEV-PFP-5. Open for the owner: the in-game
+  test of plan AR2 before cells ship. To voice again once the layer
+  ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's 3023545325833791 plays
+  as "Hold still, coward!". The release's LEEME must load PfP's English
+  data folder before tes3-es's, so core's Spanish
+  `tx_menubook_next_over.dds` and `MagicStoneMap4.dds` win. Core keeps
+  vanilla typos PfP fixes and core spells right elsewhere ("de Rilm",
+  "San Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn", `%PCCLass`,
+  "Varus Vatinius"), names left in lowercase, settings with no final
+  period, and a singular "el cangrejo de fango" for "mudcrabs":
   check each in core. Each layer lists where its plugin leaves its source
   in its `DEVIATIONS.md`, and a change to the mod's logic is a row of its
   `overrides.tsv` (tools/mods/overrides.py). `just build pfp` writes
@@ -154,6 +147,10 @@ earlier owner call go to the owner.
   / `== 15` rungs; the Dark Elf and Breton female disposition-30 clothing
   ladders; the Dark Elf crime runs; the same-threshold duplicates no cap
   can split; the Random100 ladders still out of order.
+- **Variety keep by word** (owner idea, 2026-10-24): `variety-keep.txt`
+  protects a whole record; a per-book list of the kept words would keep
+  the rule from hiding new hits in the same book. PfP copies 28 of core's
+  rows for now (`layers/pfp/keep/variety-keep.txt`).
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

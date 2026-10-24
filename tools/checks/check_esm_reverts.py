@@ -120,6 +120,7 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "cell-rename": ("DEV-PFP-6",),      # core's renames carried to the mod
         "clone-ref": ("DEV-PFP-7",),        # a renamed interior's reference on the clone's RefNum
         "topic-rename": ("DEV-PFP-6",),
+        "journal-flags": ("DEV-PFP-10",),   # core's quest flag on PfP's entry
     },
     # Expansion Delay names no renamed topic or cell; one that appears fails
     # as undeclared until the layer states it.
@@ -1276,7 +1277,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     add the split's `PcSex` filter and speaker sex, and a twin on its own
     clip its path. The layer's declared changes (tools/mods/overrides.py)
     are the source's logic for it: its dropped filter slots, and the copies
-    it deletes to keep a line whole are not compared. Only
+    it deletes to keep a line whole are not compared, and the halves of a
+    line it splits by player sex itself are held as a parent's split. Only
     the layer's records are read, so the parent's findings and keep rows
     stay the parent's (plan I6). `tally` counts the excuses made (DEVS):
     the header, each half's split excuse, and each override by its entry."""
@@ -1307,6 +1309,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     # The copies the layer deletes to keep a split line whole: no logic of
     # the source's is left in them to compare (tools/mods/overrides.py).
     dropped: set[tuple[str, ...]] = set()
+    # The halves of the lines the layer splits by player sex itself: their
+    # excuse is the override row's entry, counted once per row below.
+    own_split: set[tuple[str, ...]] = set()
     for rec, dial in generate.emitted_source(layout, layer, src.records):
         states = generate.mapped_states(maps, rec, dial)
         keys = [key for key, _gone in states]
@@ -1318,6 +1323,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
                 rec = dict(rec, filters=maps.overrides.filters(pin, rec))
                 for row in maps.overrides.of(pin):
                     count(tally, f"override {row.dev}")
+                if maps.overrides.split(pin) is not None:
+                    own_split.update(keys)
             if not merge.deleted(rec):
                 dropped.update(key for key, gone in states if gone)
         partners.update((key, rec) for key in keys)
@@ -1350,8 +1357,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
                 if clip:
                     rec = dict(rec, sound_path=partner.get("sound_path"))
                 ours_sex = rec.get("data", {}).get("speaker_sex")
-                count(tally, "sex-split", player + clip
-                      + (speaker and ours_sex != partner.get("data", {}).get("speaker_sex")))
+                if key not in own_split:
+                    count(tally, "sex-split", player + clip
+                          + (speaker and ours_sex != partner.get("data", {}).get("speaker_sex")))
             for path, ours, theirs in info_diff(rec, partner, speaker, player, renames, tally):
                 out.append(Finding(kind, str(rec.get("id")), path, show(ours), show(theirs)))
     return out

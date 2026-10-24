@@ -676,6 +676,28 @@
   },
   {
     "type": "Dialogue",
+    "id": "alguien asesinado",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1104444413038726341",
+    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald Skar, en Ald'ruhn. Mátalo por mí, vampiro, y vuelve con su llave.",
+    "_english": {
+      "text": "2d237dedf0f0a3e1"
+    },
+    "_note": "PfP writes \"Ald Skar Inn\" as the cell does: \"Ald'ruhn, Posada Ald Skar\""
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1104444413038726341F",
+    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald Skar, en Ald'ruhn. Mátalo por mí, vampira, y vuelve con su llave.",
+    "_english": {
+      "text": "2d237dedf0f0a3e1"
+    }
+  },
+  {
+    "type": "Dialogue",
     "id": "alguien en particular",
     "dialogue_type": "Topic"
   },
@@ -1172,7 +1194,7 @@
     "id": "2329910242873615327",
     "literals": {
       "script_text": {
-        "Nothing right now.": "Nada por ahora."
+        "Nothing right now.": "Nada de momento."
       }
     }
   },
@@ -1186,7 +1208,7 @@
     "id": "14142419785319565",
     "literals": {
       "script_text": {
-        "Nothing right now.": "Nada por ahora."
+        "Nothing right now.": "Nada de momento."
       }
     }
   },
@@ -1611,7 +1633,16 @@
   {
     "type": "DialogueInfo",
     "id": "2537455472820516094",
-    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que mereces el título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
+    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digno del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
+    "_english": {
+      "text": "6e8c1c2cb2703d7e"
+    },
+    "_note": "As core's split twin 13848608238057368 of this English (twin_drift; DEV-PFP-13)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2537455472820516094F",
+    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digna del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
     "_english": {
       "text": "6e8c1c2cb2703d7e"
     }
@@ -6114,7 +6145,7 @@
     "id": "19064208683128428166",
     "literals": {
       "script_text": {
-        "Here's the dagger.": "Aquí tienes la daga."
+        "Here's the dagger.": "Aquí está la daga."
       }
     }
   },
@@ -6123,7 +6154,7 @@
     "id": "19064208683128428166F",
     "literals": {
       "script_text": {
-        "Here's the dagger.": "Aquí tienes la daga."
+        "Here's the dagger.": "Aquí está la daga."
       }
     }
   },
@@ -7697,7 +7728,7 @@
     "id": "192769906893531710",
     "literals": {
       "script_text": {
-        "No, keep following me.": "No, sigue conmigo."
+        "No, keep following me.": "No, sígueme."
       }
     }
   },
@@ -7711,7 +7742,7 @@
     "id": "1201828957771131707",
     "literals": {
       "script_text": {
-        "Mansilamat Vabdas was murdered.": "Mansilamat Vabdas fue asesinado.",
+        "Mansilamat Vabdas was murdered.": "Asesinaron a Mansilamat Vabdas.",
         "No, not yet.": "No, aún no."
       }
     }
@@ -8017,7 +8048,7 @@
     "literals": {
       "script_text": {
         "Nevermind.": "Olvídalo.",
-        "Pay it.": "Los pago."
+        "Pay it.": "Pagar."
       }
     }
   },
@@ -8027,7 +8058,7 @@
     "literals": {
       "script_text": {
         "Nevermind.": "Olvídalo.",
-        "Pay it.": "Los pago."
+        "Pay it.": "Pagar."
       }
     }
   },
@@ -8037,7 +8068,7 @@
     "literals": {
       "script_text": {
         "Nevermind.": "Olvídalo.",
-        "Pay it.": "Los pago."
+        "Pay it.": "Pagar."
       }
     }
   },
@@ -8404,6 +8435,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "1496110185380829015",
+    "text": "Esta pelea ha terminado.",
+    "_english": {
+      "text": "c0706b65b0c36483"
+    },
+    "_note": "PfP's English ends in a full stop, as the female orc's twin 259372771116786692 and its Spanish clip Fle_OF003 say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "175347032294314624",
     "text": "¡Aquí! ¡Aquí! ¡Me atacan!",
     "_english": {
@@ -8424,7 +8464,8 @@
     "text": "Esta pelea ha terminado.",
     "_english": {
       "text": "c0706b65b0c36483"
-    }
+    },
+    "_note": "PfP's English ends in a full stop, as the female orc's twin 259372771116786692 and its Spanish clip Fle_OF003 say it (twin_drift)."
   },
   {
     "type": "Dialogue",
@@ -9474,6 +9515,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "2611214552655615104",
+    "text": "Por favor, seas quien seas, mata al bribón antes de que cause más problemas.",
+    "_english": {
+      "text": "e8f9ee6f676a57fa"
+    },
+    "_note": "PfP writes \"the scamp\" in lower case: the creature, not a name"
+  },
+  {
+    "type": "DialogueInfo",
     "id": "2639225711683225994",
     "text": "¿Qué? ¿De qué sirve hablar? Si no vas a claudicar, hay que destruirte.",
     "_english": {
@@ -9791,6 +9841,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "6226111260312584F",
+    "text": "¡Guardias! ¡Intrusa!",
+    "_english": {
+      "text": "c2bfbb60025d4114"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "653427771965712762",
     "text": "Vaya, hola. ¿Y esta belleza de dónde salió? Debes ser nueva en Mournhold; de no ser así, habría reconocido esa cara tan hermosa. Fons Beren, a tu servicio, mi señora. Un hombre que adora a las mujeres hermosas.",
     "_english": {
@@ -9941,7 +9999,7 @@
     },
     "literals": {
       "script_text": {
-        "I have the potion you ordered.": "Tengo la poción que encargaste."
+        "I have the potion you ordered.": "Tengo la poción que pediste."
       }
     }
   },
@@ -10671,6 +10729,40 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "24701341962156574",
+    "text": "¿Matas a un miembro de mi tribu y vienes a decirme \"habla conmigo\", forastero? Eres un necio.",
+    "_english": {
+      "text": "1d2dfba8d0214bce"
+    },
+    "_note": "PfP makes the first sentence a question: \"and expect to talk, outlander?\""
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24701341962156574F",
+    "text": "¿Matas a un miembro de mi tribu y vienes a decirme \"habla conmigo\", @forastera#? Eres una necia.",
+    "_english": {
+      "text": "1d2dfba8d0214bce"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "282361461032531752",
+    "text": "¿Matas a un miembro de mi tribu y vienes a decirme \"habla conmigo\", forastero? Eres un necio.",
+    "_english": {
+      "text": "1d2dfba8d0214bce"
+    },
+    "_note": "PfP makes the first sentence a question: \"and expect to talk, outlander?\""
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "282361461032531752F",
+    "text": "¿Matas a un miembro de mi tribu y vienes a decirme \"habla conmigo\", @forastera#? Eres una necia.",
+    "_english": {
+      "text": "1d2dfba8d0214bce"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "662210715224362023",
     "text": "¿A qué vienes? ¿Tienes alguna pregunta? ¿Quizá quieras unirte a la Casa Telvanni?",
     "_english": {
@@ -11383,14 +11475,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "10375105981331029861F",
-    "text": "Hoy es tu día de suerte, así que te escucho.",
-    "_english": {
-      "text": "caa08bb9ad6ed18d"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "1038530709128866590",
     "text": "Tres bendiciones para ti, cyrodílico.",
     "_english": {
@@ -11752,7 +11836,16 @@
   {
     "type": "DialogueInfo",
     "id": "13078635433914686",
-    "text": "¡Una visita!",
+    "text": "¡Un visitante!",
+    "_english": {
+      "text": "de4c96dbb9fbaef5"
+    },
+    "_note": "As core's split twins of this English, 1020717038272257737 and its F (twin_drift; DEV-PFP-13)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13078635433914686F",
+    "text": "¡Una visitante!",
     "_english": {
       "text": "de4c96dbb9fbaef5"
     }
@@ -11847,14 +11940,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "13465642775431335F",
-    "text": "No quiero que me vean contigo.",
-    "_english": {
-      "text": "b670f7db0a32042b"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "1348434079161873",
     "text": "¿Por qué me molestas, cyrodílico?",
     "_english": {
@@ -11927,14 +12012,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "135638152896610022F",
-    "text": "Traes peligro contigo. No deberíamos hablar.",
-    "_english": {
-      "text": "8dd1b0fa2698eeed"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "1359519862515018345",
     "text": "Ahora no, cyrodílico.",
     "_english": {
@@ -11968,10 +12045,11 @@
   {
     "type": "DialogueInfo",
     "id": "13689326922273512949",
-    "text": "¿Necesitas a alguien que te sirva con lealtad?",
+    "text": "¿Necesitas un leal sirviente?",
     "_english": {
       "text": "cd6959c853869061"
-    }
+    },
+    "_note": "A male slave offers himself, as core's 1281610294738718197 (DEC-0455)."
   },
   {
     "type": "DialogueInfo",
@@ -11984,14 +12062,6 @@
   {
     "type": "DialogueInfo",
     "id": "13755195242855731538",
-    "text": "Te has ganado toda una reputación. No sé si deberíamos estar hablando.",
-    "_english": {
-      "text": "0d4f869cfe60c30d"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "13755195242855731538F",
     "text": "Te has ganado toda una reputación. No sé si deberíamos estar hablando.",
     "_english": {
       "text": "0d4f869cfe60c30d"
@@ -12015,14 +12085,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "1395210481083328714F",
-    "text": "Aplaudo tu creatividad, pero las mantas de guar no son para llevarlas puestas.",
-    "_english": {
-      "text": "724d1e51f9afebbb"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "1401011972212414346",
     "text": "Khajiita no roba... para dejarse atrapar.",
     "_english": {
@@ -12032,14 +12094,6 @@
   {
     "type": "DialogueInfo",
     "id": "1405623581293053334",
-    "text": "No quiero que me vean contigo.",
-    "_english": {
-      "text": "b670f7db0a32042b"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "1405623581293053334F",
     "text": "No quiero que me vean contigo.",
     "_english": {
       "text": "b670f7db0a32042b"
@@ -12091,6 +12145,23 @@
     "text": "¿Olvidaste tus ropas? ¡Jajajajajaja!",
     "_english": {
       "text": "33d87eb189272da5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1418712187188131518",
+    "text": "Saludos a mi buen amigo, el bosmer.",
+    "_english": {
+      "text": "7e567343d21f7032"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1418712187188131518F",
+    "text": "Saludos a mi buena amiga, la bosmer.",
+    "_english": {
+      "text": "7e567343d21f7032"
     }
   },
   {
@@ -12367,14 +12438,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "1556612509587720688F",
-    "text": "Hoy es tu día de suerte, así que te escucho.",
-    "_english": {
-      "text": "caa08bb9ad6ed18d"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "15615193861906525837",
     "text": "¿Cómo puedo ayudarte, cyrodílico?",
     "_english": {
@@ -12631,6 +12694,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "17081210943170810143",
+    "text": "¿Qué ordenas, muthsera?",
+    "_english": {
+      "text": "94ca5d2a5018c111"
+    },
+    "_note": "As its twin 746352221329031174 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "17094568397801406",
     "text": "Tus crímenes me desagradan, forastero. Tal vez deberías irte.",
     "_english": {
@@ -12815,14 +12887,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "1829420179119584061F",
-    "text": "Te has ganado toda una reputación. No sé si deberíamos estar hablando.",
-    "_english": {
-      "text": "0d4f869cfe60c30d"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "1830961003156917662",
     "text": "Bienvenido, amigo. Recibe nuestros más cálidos saludos.",
     "_english": {
@@ -12839,18 +12903,27 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "18392326101111314715F",
-    "text": "¿Te conozco?",
-    "_english": {
-      "text": "f43172d7b67c910c"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "184873177552429220",
     "text": "Tus acciones ponen precio a tu cabeza. Así no hacemos las cosas, forastero.",
     "_english": {
       "text": "b14bec510edfb584"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "186082784642725087",
+    "text": "Saludos a mi buen amigo, el nórdico.",
+    "_english": {
+      "text": "1145c8f3680b0192"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "186082784642725087F",
+    "text": "Saludos a mi buena amiga, la nórdica.",
+    "_english": {
+      "text": "1145c8f3680b0192"
     }
   },
   {
@@ -13488,10 +13561,11 @@
   {
     "type": "DialogueInfo",
     "id": "22631196693193331427",
-    "text": "Buenas noches, ciudadano.",
+    "text": "Que pases una buena noche.",
     "_english": {
       "text": "0579885a4d29988b"
-    }
+    },
+    "_note": "Six filters leave no slot for a PcSex split, so the line drops \"ciudadano\" and greets either sex (DEC-0390(4))."
   },
   {
     "type": "DialogueInfo",
@@ -13775,14 +13849,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "2417221022352131888F",
-    "text": "Traes peligro contigo. No deberíamos hablar.",
-    "_english": {
-      "text": "8dd1b0fa2698eeed"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "24172299772232625404",
     "text": "Es mejor evitar la plaga. Trae enfermedades.",
     "_english": {
@@ -13920,10 +13986,11 @@
   {
     "type": "DialogueInfo",
     "id": "25213172192161325476",
-    "text": "Buenas tardes, ciudadano.",
+    "text": "Que pases una buena tarde.",
     "_english": {
       "text": "a6386785b421490c"
-    }
+    },
+    "_note": "Six filters leave no slot for a PcSex split, so the line drops \"ciudadano\" and greets either sex (DEC-0390(4))."
   },
   {
     "type": "DialogueInfo",
@@ -13947,6 +14014,23 @@
     "text": "No me mezclo con ladrones. Que tengas un buen día.",
     "_english": {
       "text": "053c1d94244c8cad"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "254423903242785396",
+    "text": "Saludos a mi buen amigo, el altmer.",
+    "_english": {
+      "text": "5d068d0ef9cb8f59"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "254423903242785396F",
+    "text": "Saludos a mi buena amiga, la altmer.",
+    "_english": {
+      "text": "5d068d0ef9cb8f59"
     }
   },
   {
@@ -14119,23 +14203,24 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "26356265893066725393F",
-    "text": "No me junto con criminales.",
+    "id": "26492290061468013869",
+    "text": "Saludos a mi buen amigo, el guardia rojo.",
     "_english": {
-      "text": "68248d5f12a6c185"
+      "text": "00474cc738e6635a"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "26492290061468013869F",
+    "text": "Saludos a mi buena amiga, la guardia roja.",
+    "_english": {
+      "text": "00474cc738e6635a"
     }
   },
   {
     "type": "DialogueInfo",
     "id": "2654439602245224760",
-    "text": "No me mezclo con criminales.",
-    "_english": {
-      "text": "51f7b12dec187733"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "2654439602245224760F",
     "text": "No me mezclo con criminales.",
     "_english": {
       "text": "51f7b12dec187733"
@@ -14279,10 +14364,44 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "27034210172641019346",
+    "text": "Saludos a mi buen amigo, el dunmer.",
+    "_english": {
+      "text": "71923ca941d1b5c5"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27034210172641019346F",
+    "text": "Saludos a mi buena amiga, la dunmer.",
+    "_english": {
+      "text": "71923ca941d1b5c5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "270662906915134630",
     "text": "No toleraré ningún robo si es lo que estás pensando.",
     "_english": {
       "text": "434125785bdf715d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27182271562499510213",
+    "text": "Saludos a mi buen amigo, el argoniano.",
+    "_english": {
+      "text": "da68e1c3bf29947c"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27182271562499510213F",
+    "text": "Saludos a mi buena amiga, la argoniana.",
+    "_english": {
+      "text": "da68e1c3bf29947c"
     }
   },
   {
@@ -14335,18 +14454,27 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "275115202623629008F",
-    "text": "No quiero que me vean contigo.",
-    "_english": {
-      "text": "b670f7db0a32042b"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "27554165632141510636",
     "text": "¿Qué piensas de Mournhold, bosmer?",
     "_english": {
       "text": "5faccc7cbee41ec5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "276596302711217270",
+    "text": "Saludos a mi buen amigo, el orco.",
+    "_english": {
+      "text": "0c36e5185f439cb6"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "276596302711217270F",
+    "text": "Saludos a mi buena amiga, la orca.",
+    "_english": {
+      "text": "0c36e5185f439cb6"
     }
   },
   {
@@ -14455,6 +14583,23 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "2860023678258123221",
+    "text": "Saludos a mi buen amigo, el imperial.",
+    "_english": {
+      "text": "4b986498aaf40680"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2860023678258123221F",
+    "text": "Saludos a mi buena amiga, la imperial.",
+    "_english": {
+      "text": "4b986498aaf40680"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "28632199312928213136",
     "text": "¿Por qué está aquí?",
     "_english": {
@@ -14496,14 +14641,6 @@
   {
     "type": "DialogueInfo",
     "id": "28782151411457219121",
-    "text": "Estoy lista para lo que sea. Adelante.",
-    "_english": {
-      "text": "1887002ed1a33793"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "28782151411457219121F",
     "text": "Estoy lista para lo que sea. Adelante.",
     "_english": {
       "text": "1887002ed1a33793"
@@ -14571,6 +14708,23 @@
     "text": "Busca refugio.",
     "_english": {
       "text": "3f7c8d1960253081"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29056442314729691",
+    "text": "Saludos a mi buen amigo, el bretón.",
+    "_english": {
+      "text": "34625f6c978c5624"
+    },
+    "_note": "PfP's English \"Greetings to my good friend, the X.\" as its core twins say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29056442314729691F",
+    "text": "Saludos a mi buena amiga, la bretona.",
+    "_english": {
+      "text": "34625f6c978c5624"
     }
   },
   {
@@ -14864,14 +15018,6 @@
   {
     "type": "DialogueInfo",
     "id": "306538261525311006",
-    "text": "Estoy lista para lo que sea. Adelante.",
-    "_english": {
-      "text": "1887002ed1a33793"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "306538261525311006F",
     "text": "Estoy lista para lo que sea. Adelante.",
     "_english": {
       "text": "1887002ed1a33793"
@@ -15304,10 +15450,11 @@
   {
     "type": "DialogueInfo",
     "id": "400128951413329415",
-    "text": "Buenos días, ciudadano.",
+    "text": "Que pases un buen día.",
     "_english": {
       "text": "8fdd29655935772b"
-    }
+    },
+    "_note": "Six filters leave no slot for a PcSex split, so the line drops \"ciudadano\" and greets either sex (DEC-0390(4))."
   },
   {
     "type": "DialogueInfo",
@@ -15456,14 +15603,6 @@
   {
     "type": "DialogueInfo",
     "id": "511813397160725122",
-    "text": "No quiero que me vean contigo.",
-    "_english": {
-      "text": "b670f7db0a32042b"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "511813397160725122F",
     "text": "No quiero que me vean contigo.",
     "_english": {
       "text": "b670f7db0a32042b"
@@ -15667,6 +15806,14 @@
     "text": "Cortamos la mano que roba. Que lo sepas, ladrona.",
     "_english": {
       "text": "28eec1f477199a7d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "645617832834929435F",
+    "text": "¿Ama?",
+    "_english": {
+      "text": "1d7dc8b3957e6f73"
     }
   },
   {
@@ -15984,7 +16131,16 @@
   {
     "type": "DialogueInfo",
     "id": "857524907305042503",
-    "text": "Tiene mal aspecto, poco saludable...",
+    "text": "Parece indispuesto, poco saludable...",
+    "_english": {
+      "text": "b3e9bba7be40c935"
+    },
+    "_note": "As core's split twins of this English, 1775524530298835944 and its F (twin_drift; DEV-PFP-13)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "857524907305042503F",
+    "text": "Parece indispuesta, poco saludable...",
     "_english": {
       "text": "b3e9bba7be40c935"
     }
@@ -16629,6 +16785,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "11159262521664117035",
+    "text": "[Tos]",
+    "_english": {
+      "text": "91f41d7e01749da3"
+    },
+    "_note": "As its twin 3087105871361311020 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "11262216041395929151",
     "text": "¡Ugh!",
     "_english": {
@@ -16806,14 +16971,6 @@
   {
     "type": "DialogueInfo",
     "id": "1469926922318909927",
-    "text": "¡Ugh!",
-    "_english": {
-      "text": "8a6c5eb193b26392"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "1469926922318909927F",
     "text": "¡Ugh!",
     "_english": {
       "text": "8a6c5eb193b26392"
@@ -17101,14 +17258,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "21957133713204385F",
-    "text": "¡Rragh!",
-    "_english": {
-      "text": "1b5027333a055128"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "22695228251429412815",
     "text": "¡Ugh!",
     "_english": {
@@ -17126,14 +17275,6 @@
   {
     "type": "DialogueInfo",
     "id": "2302014900430613297",
-    "text": "¡Agh!",
-    "_english": {
-      "text": "cc1f51cb7b54d78f"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "2302014900430613297F",
     "text": "¡Agh!",
     "_english": {
       "text": "cc1f51cb7b54d78f"
@@ -17541,14 +17682,6 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "3129520123112069811F",
-    "text": "¡Unh!",
-    "_english": {
-      "text": "af517b917ad982de"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "3145415160142676577",
     "text": "¡Aaay!",
     "_english": {
@@ -17693,23 +17826,7 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "51094922166184975F",
-    "text": "Gemido.",
-    "_english": {
-      "text": "aa37dce759dddf67"
-    }
-  },
-  {
-    "type": "DialogueInfo",
     "id": "535423269352310731",
-    "text": "¡Uaaagh!",
-    "_english": {
-      "text": "972014bc702ffd11"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "535423269352310731F",
     "text": "¡Uaaagh!",
     "_english": {
       "text": "972014bc702ffd11"
@@ -17830,14 +17947,6 @@
   {
     "type": "DialogueInfo",
     "id": "976980263199715088",
-    "text": "¡Ayyy!",
-    "_english": {
-      "text": "db03ed37899e590c"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "976980263199715088F",
     "text": "¡Ayyy!",
     "_english": {
       "text": "db03ed37899e590c"
@@ -18539,6 +18648,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "14361244312009954",
+    "text": "[Canturreo]",
+    "_english": {
+      "text": "80187c0cfa67c7f0"
+    },
+    "_note": "As its twins 11107842579232570 and others say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "1625523967139079419",
     "text": "[Canturreo]",
     "_english": {
@@ -18595,6 +18713,24 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "2022055131197720994",
+    "text": "[Canturreo]",
+    "_english": {
+      "text": "80187c0cfa67c7f0"
+    },
+    "_note": "As its twins 11107842579232570 and others say it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2084011908273408332",
+    "text": "[Carraspea]",
+    "_english": {
+      "text": "898870a3963d5e0a"
+    },
+    "_note": "As its twin 1901427015312973655 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "23195741257494455",
     "text": "Me dijo que estaba fresco, pero no sé. A mí me parece que es perro, o algo así.",
     "_english": {
@@ -18643,6 +18779,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "2691055801459920530",
+    "text": "[Silba]",
+    "_english": {
+      "text": "8060289d823dd1e4"
+    },
+    "_note": "As its twin 27124114862698827403 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "2736311925233346629",
     "text": "Tos.",
     "_english": {
@@ -18664,6 +18809,24 @@
     "_english": {
       "text": "59081cdc0c661502"
     }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2841118495242530164",
+    "text": "[Carraspea]",
+    "_english": {
+      "text": "898870a3963d5e0a"
+    },
+    "_note": "As its twin 1901427015312973655 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2996628339953727602",
+    "text": "[Ronronea]",
+    "_english": {
+      "text": "276509e9297849e2"
+    },
+    "_note": "As its twin 2404210597662820867 says it (twin_drift)."
   },
   {
     "type": "DialogueInfo",
@@ -18699,6 +18862,24 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "32382836164663658",
+    "text": "[Carraspea]",
+    "_english": {
+      "text": "898870a3963d5e0a"
+    },
+    "_note": "As its twin 1901427015312973655 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "430013278310983516",
+    "text": "[Carraspea]",
+    "_english": {
+      "text": "898870a3963d5e0a"
+    },
+    "_note": "As its twin 1901427015312973655 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "460827202358920911",
     "text": "Me dijo que estaba fresco, pero no sé. A mí me parece que es perro, o algo así.",
     "_english": {
@@ -18715,6 +18896,15 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "61402618629154876",
+    "text": "[Carraspea]",
+    "_english": {
+      "text": "898870a3963d5e0a"
+    },
+    "_note": "As its twin 1901427015312973655 says it (twin_drift)."
+  },
+  {
+    "type": "DialogueInfo",
     "id": "63652173163857130",
     "text": "[Canturrea]",
     "_english": {
@@ -18728,6 +18918,15 @@
     "_english": {
       "text": "73e4f5e3a29219c4"
     }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "9061113832588317681",
+    "text": "[Carraspea]",
+    "_english": {
+      "text": "898870a3963d5e0a"
+    },
+    "_note": "As its twin 1901427015312973655 says it (twin_drift)."
   },
   {
     "type": "DialogueInfo",
@@ -19079,7 +19278,7 @@
     "id": "2403323401419630561",
     "literals": {
       "script_text": {
-        "Not yet.": "Todavía no.",
+        "Not yet.": "Aún no.",
         "Yes.": "Sí."
       }
     }
@@ -19089,7 +19288,7 @@
     "id": "2403323401419630561F",
     "literals": {
       "script_text": {
-        "Not yet.": "Todavía no.",
+        "Not yet.": "Aún no.",
         "Yes.": "Sí."
       }
     }
@@ -20072,6 +20271,23 @@
     "type": "Dialogue",
     "id": "mercancías comerciales queridas",
     "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "16264196901221710107",
+    "text": "Mercancías nos sobran. ¿Qué? ¿El forastero cree que somos salvajes? ¿Porque no tenemos lo que tienen los pueblos sedentarios? ¿Edificios grandes? ¿Muebles pesados? Esa basura no nos sirve de nada. ¿Y tenemos necesidad de vestirnos con ropas ridículas y pararnos por ahí con armas vistosas para sentirnos hombres? Ja. Pero claro, no conoces a los ashlanders. No es tu culpa, forastero.",
+    "_english": {
+      "text": "ef7b14c722016a7b"
+    },
+    "_note": "PfP joins the vocative to the sentence: \"It is not your fault, outlander.\""
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "16264196901221710107F",
+    "text": "Mercancías nos sobran. ¿Qué? ¿La @forastera# cree que somos salvajes? ¿Porque no tenemos lo que tienen los pueblos sedentarios? ¿Edificios grandes? ¿Muebles pesados? Esa basura no nos sirve de nada. ¿Y tenemos necesidad de vestirnos con ropas ridículas y pararnos por ahí con armas vistosas para sentirnos hombres? Ja. Pero claro, no conoces a los ashlanders. No es tu culpa, @forastera#.",
+    "_english": {
+      "text": "ef7b14c722016a7b"
+    }
   },
   {
     "type": "DialogueInfo",
@@ -21272,6 +21488,23 @@
     }
   },
   {
+    "type": "DialogueInfo",
+    "id": "3190416226829188",
+    "text": "Hmmm... Un trato interesante. Si la mujer te paga lo que promete, será mucho más de lo que nuestros socios le darían a Dro'Zhirr por las joyas. Me parece un trato justo, amigo. Pero asegúrate de volver con mi parte. Dro'Zhirr tiene amigos a los que no les gustaría saber que alguien lo engañó.",
+    "_english": {
+      "text": "01183481563c072e"
+    },
+    "_note": "PfP spells the name as its Npc record does, \"Dro'Zhirr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3190416226829188F",
+    "text": "Hmmm... Un trato interesante. Si la mujer te paga lo que promete, será mucho más de lo que nuestros socios le darían a Dro'Zhirr por las joyas. Me parece un trato justo, amiga. Pero asegúrate de volver con mi parte. Dro'Zhirr tiene amigos a los que no les gustaría saber que alguien lo engañó.",
+    "_english": {
+      "text": "01183481563c072e"
+    }
+  },
+  {
     "type": "Dialogue",
     "id": "mujeres",
     "dialogue_type": "Topic"
@@ -22090,6 +22323,28 @@
   },
   {
     "type": "Dialogue",
+    "id": "nombrarte Nerevarine",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2540886782558121314",
+    "text": "Gracias, %PCName. Prometo que, como ashkhan, haré cuanto pueda por enmendar la mala fama de los Erabenimsun. Y como primer acto de jefe, te nombro Nerevarine Erabenimsun, campeón de los Erabenimsun y protector del pueblo. También debes acudir a la Mujer Sabia Manirai y pedirle el agarre de los Erabenimsun, una reliquia encantada de la tribu que será para todos los dunmer la señal de que los Erabenimsun te hemos nombrado Nerevarine.",
+    "_english": {
+      "text": "7eed918146fa7d98"
+    },
+    "_note": "PfP capitalizes \"Wise Woman Manirai\"; the office follows the English case (DEC-0186)"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2540886782558121314F",
+    "text": "Gracias, %PCName. Prometo que, como ashkhan, haré cuanto pueda por enmendar la mala fama de los Erabenimsun. Y como primer acto de jefe, te nombro Nerevarine Erabenimsun, campeona de los Erabenimsun y protectora del pueblo. También debes acudir a la Mujer Sabia Manirai y pedirle el agarre de los Erabenimsun, una reliquia encantada de la tribu que será para todos los dunmer la señal de que los Erabenimsun te hemos nombrado Nerevarine.",
+    "_english": {
+      "text": "7eed918146fa7d98"
+    }
+  },
+  {
+    "type": "Dialogue",
     "id": "Oculta Sus Ojos",
     "dialogue_type": "Topic"
   },
@@ -22171,8 +22426,8 @@
     "id": "9819186011414313638",
     "literals": {
       "script_text": {
-        "Keep listening.": "Sigues escuchando.",
-        "Leave.": "Te vas."
+        "Keep listening.": "Sigo escuchando.",
+        "Leave.": "Me voy."
       }
     }
   },
@@ -22320,14 +22575,6 @@
   {
     "type": "DialogueInfo",
     "id": "1248319992938512979",
-    "text": "Si necesitas indicaciones, habla con nuestra exploradora local, Elone, de raza guardia rojo. Debe de andar por algún lugar de la taberna. Quizá también te interese una copia de \"Guía de Vvardenfell\"; creo que aún tengo una a la venta.",
-    "_english": {
-      "text": "d5297dc50fc38c67"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "1248319992938512979F",
     "text": "Si necesitas indicaciones, habla con nuestra exploradora local, Elone, de raza guardia rojo. Debe de andar por algún lugar de la taberna. Quizá también te interese una copia de \"Guía de Vvardenfell\"; creo que aún tengo una a la venta.",
     "_english": {
       "text": "d5297dc50fc38c67"
@@ -23205,6 +23452,23 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "24991678436253794",
+    "text": "No eres un adversario indigno. Percibo honor en tus palabras y coraje en tu corazón. Lamentaría tener que matarte. Pero lamentaría aún más que me mataras tú. Muy bien. Quizás Sul-Matuul se enoje conmigo. Pero creo que puedo soportarlo. Ve a la yurta del ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que te he enviado.",
+    "_english": {
+      "text": "868939cab88f8493"
+    },
+    "_note": "PfP writes \"the ashkhan's yurt\" in lower case, a description as in core's journals"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24991678436253794F",
+    "text": "No eres una adversaria indigna. Percibo honor en tus palabras y coraje en tu corazón. Lamentaría tener que matarte. Pero lamentaría aún más que me mataras tú. Muy bien. Quizás Sul-Matuul se enoje conmigo. Pero creo que puedo soportarlo. Ve a la yurta del ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que te he enviado.",
+    "_english": {
+      "text": "868939cab88f8493"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "7361308292213827751",
     "literals": {
       "script_text": {
@@ -23763,6 +24027,23 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "13699262521609031449",
+    "text": "Dro'Zhirr cree que le debes dinero, amigo. Más te vale traérmelo pronto. Dro'Zhirr sabe que esas joyas valían por lo menos 150 septims. ¡Ahora ve por mi dinero!",
+    "_english": {
+      "text": "e9b483867e3f8f38"
+    },
+    "_note": "PfP spells the name as its Npc record does, \"Dro'Zhirr\""
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13699262521609031449F",
+    "text": "Dro'Zhirr cree que le debes dinero, amiga. Más te vale traérmelo pronto. Dro'Zhirr sabe que esas joyas valían por lo menos 150 septims. ¡Ahora ve por mi dinero!",
+    "_english": {
+      "text": "e9b483867e3f8f38"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "18805279852651516009",
     "literals": {
       "script_text": {
@@ -24204,7 +24485,7 @@
     "id": "10531282653014606",
     "literals": {
       "script_text": {
-        "Here it is.": "Aquí está.",
+        "Here it is.": "Aquí tienes.",
         "Keep it.": "Me lo quedo."
       }
     }
@@ -24214,7 +24495,7 @@
     "id": "13186273192214922626",
     "literals": {
       "script_text": {
-        "Here it is.": "Aquí está.",
+        "Here it is.": "Aquí tienes.",
         "Keep it.": "Me lo quedo."
       }
     }
@@ -25033,7 +25314,16 @@
   {
     "type": "DialogueInfo",
     "id": "148126172836425435",
-    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que mereces el título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
+    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digno del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
+    "_english": {
+      "text": "6e8c1c2cb2703d7e"
+    },
+    "_note": "As core's split twin 13848608238057368 of this English (twin_drift; DEV-PFP-13)."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "148126172836425435F",
+    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digna del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
     "_english": {
       "text": "6e8c1c2cb2703d7e"
     }
@@ -25065,10 +25355,11 @@
   {
     "type": "DialogueInfo",
     "id": "70535789172733352",
-    "text": "Has dado muerte a Bolvyn Venim, el legítimo líder de la Casa Redoran. Ya nunca podrás ascender más en la Casa Redoran.",
+    "text": "Has dado muerte a Bolvyn Venim, el legítimo líder de la Casa Redoran. Nunca más ascenderás en la Casa Redoran.",
     "_english": {
       "text": "f720401d8e94fb03"
-    }
+    },
+    "_note": "As its twin 153123244639525053 says it (twin_drift)."
   },
   {
     "type": "Dialogue",
@@ -26621,7 +26912,7 @@
     "id": "5256231592833727221",
     "literals": {
       "script_text": {
-        "No, keep following me.": "No, sigue conmigo."
+        "No, keep following me.": "No, sígueme."
       }
     }
   },
@@ -27090,10 +27381,11 @@
   {
     "type": "DialogueInfo",
     "id": "2154129085322021846",
-    "text": "Es la ley de Morrowind. La esclavitud es legal. Al Imperio no le gusta, pero el emperador firmó el Armisticio, y eso les permitió a los dunmer conservar sus antiguas leyes y costumbres. Ahora bien, hay abolicionistas que dicen: \"Al diablo la ley... la esclavitud está mal\". No digo que esté en desacuerdo, en teoría. Pero es la ley.",
+    "text": "Es la ley de Morrowind. La esclavitud es legal. Al Imperio no le gusta, pero el emperador firmó el Armisticio, y eso les permitió a los dunmer conservar sus antiguas leyes y costumbres. Ahora bien, hay abolicionistas que dicen: \"Al diablo la ley... la esclavitud está mal\". No digo que no tengan razón, en teoría. Pero es la ley.",
     "_english": {
       "text": "61878eacb0d01984"
-    }
+    },
+    "_note": "As its twins of the same English say it (twin_drift)."
   },
   {
     "type": "DialogueInfo",

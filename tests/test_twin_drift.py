@@ -35,6 +35,18 @@ class TwinDriftTests(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertEqual(found[0][2]["Muy bien. Continúa."], ["1", "3"])
 
+    def test_english_that_differs_only_in_spacing_is_one_line(self) -> None:
+        """Regression: vanilla's double spaces after a period hid three
+        drifting copies from the check until Patch for Purists
+        normalized the English (Sigvatr, Taren Andoren, Torasa Aram)."""
+        found = self.groups([
+            row("1", "Never!  Besides, Gustav got it.", "¡Nunca! Además, Gustav se lo buscó."),
+            row("2", "Never! Besides, Gustav got it.", "¡Jamás! Además, Gustav se lo buscó."),
+        ], {"1": "sigvatr", "2": "sigvatr"})
+        self.assertEqual([(g[1], sorted(g[2])) for g in found], [(
+            "Never! Besides, Gustav got it.",
+            ["¡Jamás! Además, Gustav se lo buscó.", "¡Nunca! Además, Gustav se lo buscó."])])
+
     def test_different_speakers_and_unfiltered_lines_do_not_count(self) -> None:
         found = self.groups([
             row("1", "Very well. Carry on.", "Muy bien. Continúa."),

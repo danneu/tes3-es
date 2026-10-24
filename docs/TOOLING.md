@@ -725,3 +725,19 @@ Rule: a mod layer's item drops a parent `link` row by unprotecting it with a not
 Why: PfP's English drops links core's rows declare ("Mournhold" for "Almalexia") and swaps the texts of some lines, so faithful Spanish failed apply and writers added glosses.
 
 Rejected: editing core's `links.tsv`; hand-written move rows, which go stale when the pin changes; glosses that keep the old link.
+
+## TOOL-0497. A mod layer splits its own lines by player sex (2026-10-24, extends TOOL-0484)
+
+Rule: a `split` row of a mod layer's `overrides.tsv` splits a line the parent does not split: the line takes `PcSex 0` in its highest free slot and its twin `<id>F` follows with `PcSex 1` on the line's sound path (tools/mods/generate.py#Generator.own_split). The twin's text is our own; once it is, so is the line's (`halves_agree`). A row on a line the parent splits, or one the mod deletes, stops the build. `player-sex` holds the pair as accepted, and `esm-reverts` does not count it as a parent's split. `python3 -m tools.mods.overrides rows --change C --note N [--write] <id>...` writes the rows, by the mod's id or the parent's.
+
+Why: PfP's new "Master?" and 92 other lines gender the player, and no tool split a mod line.
+
+Rejected: a split in the store alone, with no logic row.
+
+## TOOL-0498. Mod layer tools read bare ids, kept text and spacing as core's do (2026-10-24, amends TOOL-0480)
+
+Rule: (1) Where a mod's script names a renamed cell or topic bare (`ShowMap Ghostgate`), the build writes core's Spanish quoted in its place (tools/mods/generate.py#hidden_ids); a bare value followed by another word, or written bare twice on its line, still stops the build. (2) `variety` scans a mod layer's own text of a record its `variety-keep` names and counts it kept (tools/checks/variety.py#own_hits). (3) `twins` folds runs of whitespace in the English. (4) `esm-reverts` maps PfP's `journal-flags` to DEV-PFP-10.
+
+Why: in P5 the build refused PfP's bare cell names, every kept own Book showed as stale, and lines differing by a double space made two groups.
+
+Rejected: editing each script in the source, which the next pin undoes; inheriting core's `variety-keep`, which each layer holds as its own protected list (TOOL-0412).

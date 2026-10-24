@@ -61,9 +61,13 @@ player or speaker sex.
 Ours: each half takes PfP's line under core's id, with core's PcSex filter
 in the highest free slot and core's speaker sex; a female twin plays its
 male line's clip or its own path plus F, as in core; a moved line takes its
-copies along and a DELETED one deletes them.
+copies along and a DELETED one deletes them. Where PfP's English drops the
+word the split turns on ("outlander", "thief", a "Fetcher!" bark), the line
+stays whole as PfP has it and core's twin is emitted DELETED (`unsplit` rows
+of `layers/pfp/overrides.tsv` that name this entry).
 Records: every PfP line core splits (tools/mods/renames.py#Maps.copies).
-Why: TOOL-0484.
+Why: TOOL-0484; a split of a line that genders no one would show both sexes
+one text.
 
 ## DEV-PFP-4. The header names core's plugins as masters (2026-10-24)
 Source: the header's masters are Morrowind.esm, Tribunal.esm and
@@ -177,3 +181,14 @@ enchant spell).
 Records: Spell `wild fortify mercantile skill`.
 Why: PfP's name is a copy-paste slip that shows the player the wrong skill;
 the name follows the effect (orchestrator, owner-authorized, 2026-10-24).
+
+## DEV-PFP-13. PfP's lines that gender the player are split by player sex (2026-10-24)
+Source: a PfP line core does not split (a new line, or one whose English or
+Spanish now genders the player) is one line for either sex.
+Ours: the line takes `PcSex 0` in its highest free slot and a female twin
+`<id>F` follows it with `PcSex 1`, on the line's sound path, as core splits
+its own lines (DEV-CORE-8); each is a `split` row of
+`layers/pfp/overrides.tsv` (tools/mods/generate.py#Generator.own_split).
+Records: the lines those rows name and their twins.
+Why: DEC-0388; a line that genders the player is split so she hears her
+own form.

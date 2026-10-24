@@ -10,8 +10,9 @@ The defaults are the layer's (tools/layout.py): its aligned table, its own
 plugin directories, reports in its tmp folder, its `twins-keep` file and its
 ancestry's `twins-sex-words` list.
 
-A group is one speaker id and one English text (DialogueInfo `text`, after
-stripping surrounding whitespace) whose Spanish twins do not all read the
+A group is one speaker id and one English text (DialogueInfo `text`, each
+run of whitespace read as one space, as vanilla's double spaces after a
+period hid drifting copies) whose Spanish twins do not all read the
 same. The Spanish compared is the shown text (tools/tree/markers.py#shown):
 an explicit link `@forastera#` reads as "forastera", so a Topic twin that
 carries one matches a Voice twin, which may carry none. A player who repeats the choice or reloads hears both, and the
@@ -426,7 +427,7 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
     for row in rows:
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
-        en, es = row["en"].strip(), row["es"].strip()
+        en, es = " ".join(row["en"].split()), row["es"].strip()
         if "@" in es:  # a substring test first: few lines hold a marker
             es = markers.shown(es)
         speaker = who.get(row["id"].lower(), "")

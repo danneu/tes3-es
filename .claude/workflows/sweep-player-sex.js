@@ -86,7 +86,7 @@ if (failed.length) log(`slices with no result, left unreviewed: ${failed.join(',
 let imported = null
 if (IMPORT) {
   phase('Import')
-  imported = await agent(`Repo: ${ROOT}. Never call the advisor tool. Write this JSON list to ${DIR}/twins.json exactly as given, then import the sweep: \`python3 -m tools.checks.player_sex_review import --slices '<the slice paths below, as one glob or listed>' --twins ${DIR}/twins.json --source ${NAME}\` (check --help for the exact flags). Import ONLY these slices, which have a result: ${done.map(r => r.path).join(' ')}. Do not commit. Return the command's printed counts.
+  imported = await agent(`Repo: ${ROOT}. Never call the advisor tool. Write this JSON list to ${DIR}/twins.json exactly as given, then import the sweep: \`python3 -m tools.checks.player_sex_review import --slices '<the slice paths below, as one glob or listed>' --twins ${DIR}/twins.json --source ${NAME} --layer ${LAYER}\` (check --help for the exact flags). Import ONLY these slices, which have a result: ${done.map(r => r.path).join(' ')}. Do not commit. Return the command's printed counts.
 
 ${JSON.stringify(confirmed, null, 1)}`, {
     phase: 'Import', label: 'import',
@@ -96,4 +96,8 @@ ${JSON.stringify(confirmed, null, 1)}`, {
 
 const shapes = {}
 for (const f of confirmed) shapes[f.shape] = (shapes[f.shape] || 0) + 1
-return { lines: sliced.lines, slices: sliced.slices.length, failed, confirmed: confirmed.length, refuted: refuted.length, shapes, imported, twins: confirmed }
+// A mod layer splits a confirmed line by a `split` row of its overrides.tsv
+// (tools/mods/overrides.py `rows --change split`), not by `player_sex split`.
+const next = LAYER === 'core' ? undefined
+  : `confirmed lines become candidates of \`python3 -m tools.checks.player_sex_scan --layer ${LAYER}\`; split them with \`python3 -m tools.mods.overrides rows --layer ${LAYER} --change split --note '<DEV id>: ...' --write <ids>\`, rebuild, and write the twins' Spanish (\`python3 -m tools.mods.strings list --layer ${LAYER}\`, reason new)`
+return { next, lines: sliced.lines, slices: sliced.slices.length, failed, confirmed: confirmed.length, refuted: refuted.length, shapes, imported, twins: confirmed }

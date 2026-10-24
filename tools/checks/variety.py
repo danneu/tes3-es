@@ -58,7 +58,7 @@ import collections
 import os
 import re
 import sys
-from typing import Pattern
+from typing import Any, Callable, Collection, Iterable, Mapping, Pattern
 
 from tools.checks import spell  # noqa: E402
 
@@ -438,6 +438,35 @@ def read_keep(path):
     return rows
 
 
+Row = tuple[str, str, str, str, str, str]
+
+
+def own_hits(owns: Iterable[Any], skip: Collection[str], keep: Mapping[str, Any],
+             text_hits: Callable[[str], list[tuple[int, int, str, str]]],
+             used: set[str]) -> tuple[list[Row], int]:
+    """A mod layer's own texts (`location`, `field`, `spanish`) as report
+    rows, and the number of records skipped. A record is skipped, or kept
+    and its row in `keep` added to `used`, as main's plugin loop does."""
+    rows: list[Row] = []
+    skipped: set[str] = set()
+    for own in owns:
+        low = own.location.lower()
+        skipped_by, kept_by = listed(low, skip), listed(low, keep)
+        if skipped_by is not None and kept_by is None:
+            skipped.add(low)
+            continue
+        rtype, _, rid = own.location.partition(":")
+        found = [(rtype, rid, own.field, category, word, snippet(own.spanish, a, b))
+                 for a, b, word, category in text_hits(own.spanish)]
+        if kept_by is not None and found:
+            used.add(kept_by)
+        if skipped_by is not None:
+            skipped.add(low)
+            continue
+        rows.extend(found)
+    return rows, len(skipped)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(
         description=__doc__.split("\n\n")[0],
@@ -485,14 +514,10 @@ def main(argv=None):
     if layout.layer(layer).mod is not None and not args.src_dirs:
         # A mod layer's own Spanish (tools/mods/store.py, plan I5).
         from tools.mods import store
-        for own in store.own_texts(layout, layer):
-            if listed(own.location.lower(), skip) is not None:
-                skipped += 1
-                continue
-            rtype, _, rid = own.location.partition(":")
-            for a, b, word, category in hits(own.spanish, lexicon, args.category):
-                rows.append((rtype, rid, own.field, category, word,
-                             snippet(own.spanish, a, b)))
+        found_own, skipped_own = own_hits(store.own_texts(layout, layer), skip, keep,
+                                          text_hits, used)
+        rows.extend(found_own)
+        skipped += skipped_own
     for rec in spell.align.load_src_dirs(args.src_dirs):
         loc = spell.location(rec)
         low = loc.lower()

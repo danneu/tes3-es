@@ -1,0 +1,15 @@
+# Twin-drift groups tools/checks/twin_drift.py reports for the PfP layer but we accept: one
+# English line whose Spanish copies differ on purpose, because each copy must
+# say something the other must not (an item word, a topic id only one plugin
+# has). Columns: kind<TAB>who<TAB>en<TAB>variants<TAB>note. kind "speaker": who
+# is the speaker id and en the English line, as tmp/twin-drift.tsv prints
+# them; kind "topic": who is the Spanish topic id of a speakerless group;
+# kind "literal": who is "any" and en a script literal (MessageBox, Choice or
+# Say string), as tmp/core/twin-drift-literals.tsv prints it.
+# variants is the number of Spanish wordings accepted: a group with more (or
+# fewer) is reported, and the row goes stale (tools/checks/twin_drift.py).
+# `#` comments allowed, note required; a row that excuses no group is stale
+# and fails the check (keeps.py).
+# kind	who	en	variants	note
+speaker	aenar	Very well. I shall start work on it. Come back in two days, and it will be ready.	3	The Stalhrim smith's "it" is the piece ordered, so the participle agrees with it: "estarán listas" for greaves and boots, "estará lista" for a cuirass, "estará listo" for a helm.
+literal	any	No, I don't.	2	Sunel Hlas's buttons answer "¿Crees que hay alguien capaz de compararse con mi Dralasa?", so "No, no lo creo."; the other buttons answer a question a bare "No." fits.

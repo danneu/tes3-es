@@ -292,5 +292,41 @@ class MergeCellTests(unittest.TestCase):
         self.assertIn('P.esp is refused', state.problems[0])
 
 
+class FakeMaps:
+    """The renames hidden_ids asks for: one cell and one topic."""
+
+    def topic(self, value: str) -> str:
+        return {'Ghostgate': 'Puerta Espiritual'}.get(value, value)
+
+    def exact_cell(self, value: str) -> str:
+        return {'Ghostgate': 'Puerta Espiritual'}.get(value, value)
+
+    def cell(self, value: str, showmap: bool = False) -> str:
+        return {'Ghostgate': 'Puerta Espiritual'}.get(value, value)
+
+
+class HiddenIdTests(unittest.TestCase):
+    """A script's cell arguments and AddTopic ids through the renames."""
+
+    def hidden(self, text: str) -> str:
+        return generate.hidden_ids(FakeMaps(), text)  # type: ignore[arg-type]
+
+    def test_a_bare_cell_argument_is_written_quoted(self) -> None:
+        """Regression: a line with no quote was skipped, so PfP's
+        `ShowMap Ghostgate` kept its English cell (cell-parity LOST)."""
+        self.assertEqual(self.hidden('ShowMap Ghostgate\r\n;scout; savant;'),
+                         'ShowMap "Puerta Espiritual"\r\n;scout; savant;')
+        self.assertEqual(self.hidden('ShowMap "Ghostgate"'), 'ShowMap "Puerta Espiritual"')
+        self.assertEqual(self.hidden('AddTopic Ghostgate ; Ghostgate'),
+                         'AddTopic "Puerta Espiritual" ; Ghostgate')
+
+    def test_a_line_naming_no_rename_is_unchanged(self) -> None:
+        self.assertEqual(self.hidden('ShowMap Vivec\r\nset x to 1'), 'ShowMap Vivec\r\nset x to 1')
+
+    def test_a_bare_value_the_engine_cuts_is_an_error(self) -> None:
+        with self.assertRaises(generate.MapError):
+            self.hidden('ShowMap Ghostgate Fort')
+
+
 if __name__ == '__main__':
     unittest.main()

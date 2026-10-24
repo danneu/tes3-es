@@ -158,9 +158,13 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         return [('Dialogue', fold(name)) for name in names]
     key = mapped_key(maps, rec, dial)
     if key[0] == 'DialogueInfo':
-        # A line the parent splits by sex lands on each half (G6).
+        # A line the parent splits by sex lands on each half (G6), and one
+        # the layer splits by player sex on its twin too.
+        assert dial is not None
+        own = [('DialogueInfo', key[1], fold(align.twin_id(key[2])))] if (
+            not merge.deleted(rec) and maps.split(str(dial['id']), rec) is not None) else []
         return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
-                        for half, _of in maps.copies(key[1], key[2])]
+                        for half, _of in maps.copies(key[1], key[2])] + own
     return [key]
 
 
@@ -253,6 +257,10 @@ class Where:
     # Of a line the layer keeps whole (tools/mods/overrides.py), the DEV id
     # of the entry: its text is our own Spanish or refused.
     unsplit: str = ''
+    # Of a half of a line the layer splits by player sex itself
+    # (tools/mods/overrides.py), the DEV id of the entry: no clip decides
+    # its twin's text, which is our own Spanish or refused.
+    split: str = ''
 
     @property
     def shown(self) -> str:
@@ -455,27 +463,38 @@ def hidden_ids(maps: Maps, text: str) -> str:
     """A script with each hidden topic and cell id through the renames
     (TOOL-0478's classes): an AddTopic id to the parent's topic, an exact
     cell argument to the paired cell, a GetPCCell or ShowMap literal to the
-    value that covers the same cells. Only a quoted value is rewritten; a
-    bare one that would change is an error."""
+    value that covers the same cells. A bare value that changes is written
+    quoted, as core writes it (vanilla's `ShowMap Ghostgate` is core's
+    `ShowMap "Puerta Espiritual"`); a bare value followed by another word,
+    which the engine reads as its first word only, or one written twice
+    bare on its line, is an error."""
     lines = text.split('\n')
     for number, line in enumerate(lines):
-        if '"' not in line and not ADDTOPIC.search(line):
+        if ('"' not in line and not ADDTOPIC.search(line)
+                and not cell_refs.FUNC_RE.search(line)):
             continue
         code = cell_refs.code_part(line)
         changes: dict[str, str] = {}
+        multiword: set[str] = set()
         for role, value in line_ids(code):
             if role == 'topic':
                 changes[value] = maps.topic(value)
-        for value, _line, exact, _multiword, func in cell_refs.script_refs(code):
+        for value, _line, exact, several, func in cell_refs.script_refs(code):
             changes[value] = maps.exact_cell(value) if exact else maps.cell(value,
                                                                            func == 'showmap')
+            if several:
+                multiword.add(value)
         for old, new in changes.items():
             if new == old:
                 continue
-            if f'"{old}"' not in code:
-                raise MapError(f'line {number + 1}: the bare id {old} would become {new!r}; '
-                               'quote it in the source first', 'bare id in a script')
-            code = code.replace(f'"{old}"', f'"{new}"')
+            if f'"{old}"' in code:
+                code = code.replace(f'"{old}"', f'"{new}"')
+                continue
+            bare = [m for m in cell_refs.ARG_RE.finditer(code) if m.group(3) == old]
+            if old in multiword or len(bare) != 1:
+                raise MapError(f'line {number + 1}: the bare id {old} would become {new!r} '
+                               'and cannot be quoted in place', 'bare id in a script')
+            code = code[:bare[0].start()] + f'"{new}"' + code[bare[0].end():]
         lines[number] = code + line[len(cell_refs.code_part(line)):]
     return '\n'.join(lines)
 
@@ -546,6 +565,12 @@ class Line:
     record: Record
     emitted: bool
     twin_of: str = ''
+
+
+def pc_sex_filter(value: int) -> Record:
+    """A `PcSex Equal <value>` filter, its slot left to `Generator.split`."""
+    return {'filter_type': 'Function', 'function': align.PC_SEX, 'comparison': 'Equal',
+            'id': '', 'value': {'type': 'Integer', 'data': value}}
 
 
 @dataclass(frozen=True)
@@ -948,6 +973,11 @@ class Generator:
         if whole is not None and not any(align.pc_sex(half) is not None for half, _ in chain):
             raise overrides.OverrideError(f'{whole.where}: {key}: the parent does not split the '
                                           'line by player sex')
+        own_split = maps.overrides.split(key)
+        if own_split is not None and (chain or merge.deleted(rec)):
+            raise overrides.OverrideError(
+                f'{own_split.where}: {key}: ' + ('the parent splits the line by sex already'
+                                                 if chain else 'the mod deletes the line'))
         if merge.deleted(rec):
             if line is None:
                 raise MapError(f'it deletes the line {rid}, which the parent lacks under '
@@ -978,6 +1008,8 @@ class Generator:
         if chain and en_line is None:
             raise MapError(f'the parent splits its line {rid} by sex, and it has no English '
                            'partner', SPLIT_UNPAIRED)
+        if own_split is not None:
+            return self.own_split(rec, key, topic, rid, kind, line, en_line, own_split.dev)
         parts = (halves(line.record, en_line.record, chain)
                  if line is not None and en_line is not None and whole is None else [])
         parents = {fold(half.id): half.record for half in parts}
@@ -1009,6 +1041,32 @@ class Generator:
             raise StringRefused(pending.error, lines)
         return lines
 
+    def own_split(self, rec: Record, key: str, topic: str, rid: str, kind: str,
+                  line: merge.Line | None, en_line: merge.Line | None, dev: str) -> list[Line]:
+        """The two halves of a line the layer splits by player sex itself
+        (tools/mods/overrides.py `split`), as `player_sex split` splits one
+        of the parent's (DEC-0388): the line under its id with `PcSex 0` in
+        its highest free slot, then its twin `<id>F` with `PcSex 1`, which
+        plays the line's sound path (DEC-0399) and copies its result script
+        but for the shown literals. The twin's text and literals are our
+        own; so are the line's once the twin's are (`halves_agree`)."""
+        pending = Pending()
+        mark = len(self.texts.strings)
+        lines: list[Line] = []
+        for hid, twin_of, value in ((rid, '', 0), (align.twin_id(rid), rid, 1)):
+            parent = line.record if line is not None and not twin_of else None
+            out_rec = self.half(rec, Where(
+                key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
+                twin_of, split=dev), parent, en_line if parent is not None else None, pending)
+            self.split(out_rec, Half(out_rec, twin_of, pc_sex_filter(value), None), None)
+            lines.append(Line(rec, topic, out_rec, True, twin_of))
+        self.halves_agree(mark, pending)
+        if pending.error is not None:
+            for item in lines:
+                item.emitted = False
+            raise StringRefused(pending.error, lines)
+        return lines
+
     def half(self, rec: Record, at: Where, parent: Record | None,
              en_line: merge.Line | None, pending: Pending) -> Record:
         """The mod's line under `at`'s id with its text and literals ours or
@@ -1020,7 +1078,9 @@ class Generator:
         if parent is not None and en_line is not None:
             carry_quest_state(out, rec, en_line.record, parent)
         if rec.get('text'):
-            voice = self.voice(rec, at, parent)
+            # The twin of the layer's own split speaks over its line's clip:
+            # no clip says its text (DEC-0399).
+            voice = None if at.split and at.twin_of else self.voice(rec, at, parent)
 
             def partner() -> tuple[str, str]:
                 if parent is None:

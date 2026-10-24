@@ -117,9 +117,12 @@ from its source beyond the translation, with a `Cost:` line when it is a
 concession. `just check` checks their shape (`tools/checks/deviations.py`)
 and `just cites` resolves every `DEV-` cite. A mod layer changes the mod's
 logic only by a row of its `overrides.tsv`: drop a filter slot, write a
-Spanish cell value where no one value covers the English cells, or keep a
-split line whole. Each row names its entry with a brief why and the
-fingerprint of the mod's filters, so a new pin that changes them stops the build (TOOL-0485, TOOL-0490).
+Spanish cell value where no one value covers the English cells, keep a
+split line whole, or split by player sex a line the parent does not.
+Each row names its entry with a brief why and the fingerprint of the
+mod's filters, so a new pin that changes them stops the build;
+`python3 -m tools.mods.overrides rows` writes rows (TOOL-0485,
+TOOL-0490, TOOL-0497).
 
 ## Credits
 

@@ -849,7 +849,8 @@ def mod_pairs(layer: str) -> tuple[Table, Index]:
     unlisted; `changed` does not apply, since the generator emits both
     halves from one line and refuses a half whose Spanish alone is ours
     (tools/mods/generate.py#Generator.halves_agree). A line the layer keeps
-    whole (tools/mods/overrides.py) is no pair: `mod_unsplit` judges it."""
+    whole (tools/mods/overrides.py) is no pair: `mod_unsplit` judges it. A
+    line the layer splits itself (`split`) is an accepted pair of its own."""
     from tools.checks import load_order  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
@@ -861,7 +862,8 @@ def mod_pairs(layer: str) -> tuple[Table, Index]:
     index_file(index, live.plugin, live.plugin, live.records, live.ours)
     index.renamed = renamed_topics(layout.place(parent, "topics"))
     pairs = read_table(str(layout.place(parent, "player-sex-pairs")))
-    whole = Maps(layout, name).unsplit_lines()
+    maps = Maps(layout, name)
+    whole = maps.unsplit_lines()
     rows: list[PairRow] = []
     for row in pairs.rows:
         found = index.find(live.plugin, row.male_id, row.dialogue)
@@ -871,6 +873,15 @@ def mod_pairs(layer: str) -> tuple[Table, Index]:
         rows.append(PairRow(live.plugin, row.male_id, row.dialogue,
                             male_hash(found[0].rec, found[0].topic), female_hash(twin),
                             row.state, row.note, row.line))
+    # The lines the layer splits itself (tools/mods/overrides.py `split`):
+    # accepted pairs, so their twins are listed and held like the parent's.
+    for (topic, pid), override in sorted(maps.split_lines().items()):
+        found = [item for item in index.find(live.plugin, pid, "") if item.topic.lower() == topic]
+        male = found[0] if len(found) == 1 else None
+        rows.append(PairRow(live.plugin, str(male.rec.get("id")) if male else pid, "",
+                            male_hash(male.rec, male.topic) if male else "",
+                            female_hash(male.after() or {}) if male else "",
+                            "accepted", f"split by {override.where} ({override.dev})"))
     return Table(pairs.path, pairs.head, rows), index
 
 

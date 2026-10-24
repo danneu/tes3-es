@@ -197,5 +197,26 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
             ["Book", "b0", "text", "vosotros", "Coged"], ["Book", "b1", "text", "vosotros", "Coged"],
             ["Book", "b0", "text", "vosotros", "os"], ["Book", "b1", "text", "vosotros", "os"]])
 
+
+class OwnHitsTests(unittest.TestCase):
+    """A mod layer's own texts: a kept record is scanned and its row used, so
+    the row is not stale; a skipped one is left out (variety.own_hits)."""
+
+    def test_a_kept_own_record_uses_its_row(self) -> None:
+        from types import SimpleNamespace as Own
+        owns = [Own(location="Book:kept", field="text", spanish="Mirad"),
+                Own(location="Book:skip", field="text", spanish="Mirad"),
+                Own(location="Book:open", field="text", spanish="Mirad"),
+                Own(location="Book:clean", field="text", spanish="Mira")]
+        keep = {"book:kept": (1, "Book:kept", "archaic")}
+        skip = {"book:kept", "book:skip"}
+
+        def text_hits(text: str) -> list[tuple[int, int, str, str]]:
+            return [(0, len(text), text, "vosotros")] if text == "Mirad" else []
+        used: set[str] = set()
+        rows, skipped = variety.own_hits(owns, skip, keep, text_hits, used)
+        self.assertEqual([row[1] for row in rows], ["open"])
+        self.assertEqual((skipped, used), (2, {"book:kept"}))
+
 if __name__ == "__main__":
     unittest.main()

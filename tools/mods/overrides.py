@@ -12,10 +12,15 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               cell value in that slot's Cell or NotCell filter, where no one
               Spanish value covers the English value's cells (it must cover
               some of them and nothing else, tools/mods/renames.py#Maps.cell_within);
-              or `unsplit`: the build keeps the mod's line whole
+              `unsplit`: the build keeps the mod's line whole
               under the parent's id of the line the parent splits by player
               sex, emits each of the parent's copies DELETED, and takes the
-              line's text from the layer's own Spanish alone;
+              line's text from the layer's own Spanish alone; or `split`:
+              the build splits by player sex a line the parent does not
+              split, as `player_sex split` splits one of the parent's
+              (DEC-0388): the line takes `PcSex 0` in its highest free slot
+              and a female twin `<id>F` follows it with `PcSex 1`, on the
+              line's sound path, both halves' text the layer's own;
     filters   the fingerprint of the mod's filters the row was written
               against (`filters_fingerprint`), so a new pin that changes
               them refuses the row until someone looks again;
@@ -26,15 +31,24 @@ A row whose DEV entry is not live, whose fingerprint is not the mod's,
 whose slot holds no filter (no cell filter, for `cell`), or that no record
 of the source uses stops the build. Only INFO filters and player-sex splits
 are covered: a layer needs nothing else yet.
+
+Usage: python3 -m tools.mods.overrides rows --layer ID --change CHANGE
+           --note '<DEV id>: why' [--write] ID[@English topic]...
+prints (or with --write appends) one row per INFO of the mod: its pin key
+and the fingerprint of its filters, so no one copies them by hand. An id
+two topics share names its English topic.
 """
 from __future__ import annotations
 
+import argparse
+from collections.abc import Callable
 from dataclasses import dataclass
 import re
+import sys
 from typing import Any
 
 from tools.checks import deviations
-from tools.layout import Tree
+from tools.layout import Tree, tree
 from tools.mods.source import fingerprint
 from tools.tree import keeps
 
@@ -47,6 +61,7 @@ CELL = re.compile(r'cell ([0-5]) (\S.*)')
 # the build's check (tools/mods/generate.py#Generator.mapped_fields).
 CELL_ENGLISH = '_override_english'
 UNSPLIT = 'unsplit'
+SPLIT = 'split'
 
 
 class OverrideError(ValueError):
@@ -97,6 +112,10 @@ class Overrides:
         """The row that keeps the line of pin key `key` whole, if any."""
         return next((row for row in self.of(key) if row.change == UNSPLIT), None)
 
+    def split(self, key: str) -> Override | None:
+        """The row that splits the line of pin key `key` by player sex, if any."""
+        return next((row for row in self.of(key) if row.change == SPLIT), None)
+
     def check(self, key: str, rec: Record) -> None:
         """Refuse a row of `key` written against other filters than the mod's."""
         rows = self.of(key)
@@ -144,7 +163,7 @@ class Overrides:
 
 def read(layout: Tree, layer: str) -> Overrides:
     """The layer's rows; a missing file has none. A row whose change is not
-    one of the three, whose note is not a DEV id and its reason, or whose entry
+    one of the four, whose note is not a DEV id and its reason, or whose entry
     is not a live one of this layer is an error."""
     path = layout.place(layer, 'overrides')
     try:
@@ -158,9 +177,10 @@ def read(layout: Tree, layer: str) -> Overrides:
     for row in found.rows.values():
         record, change, digest = row.values
         where = row.where()
-        if change != UNSPLIT and not DROP.fullmatch(change) and not CELL.fullmatch(change):
+        if change not in (UNSPLIT, SPLIT) and not DROP.fullmatch(change) \
+                and not CELL.fullmatch(change):
             raise OverrideError(f'{where}: change must be `drop-filter <slot>`, '
-                                f'`cell <slot> <value>` or `unsplit`, not {change!r}')
+                                f'`cell <slot> <value>`, `unsplit` or `split`, not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
             raise OverrideError(f'{where}: {problem}')
@@ -171,3 +191,85 @@ def read(layout: Tree, layer: str) -> Overrides:
             raise OverrideError(f'{where}: only an INFO can be overridden, not {record!r}')
         rows.append(Override(record, change, digest, dev, where))
     return Overrides(rows)
+
+
+def new_rows(records: list[Record], change: str, note: str, specs: list[str],
+             parent_id: Callable[[str, str, Record], str] | None = None) -> list[str]:
+    """One row per `<id>[@<English topic>]` of `specs` over the mod's
+    `records` (file order, each INFO after its Dialogue). An id names the
+    mod's INFO, or else the one `parent_id` (English topic, dialogue type,
+    INFO) maps to that id in the parent, as the checks name lines. An id
+    that names no INFO, or several without a topic to choose, is an
+    error."""
+    from tools.mods.source import record_key  # noqa: E402
+    infos: list[tuple[str, str, Record]] = []
+    topic = kind = ''
+    for rec in records:
+        if rec.get('type') == 'Dialogue':
+            topic, kind = str(rec.get('id')), str(rec.get('dialogue_type'))
+        elif rec.get('type') == 'DialogueInfo':
+            infos.append((topic, kind, rec))
+    out: list[str] = []
+    for spec in specs:
+        iid, _at, want = spec.partition('@')
+        found = [(t, r) for t, _k, r in infos if str(r.get('id')) == iid
+                 and (not want or t.lower() == want.lower())]
+        if not found and parent_id is not None:
+            found = [(t, r) for t, k, r in infos if parent_id(t, k, r).lower() == iid.lower()
+                     and (not want or t.lower() == want.lower())]
+        if len(found) != 1:
+            raise OverrideError(f'{spec}: {len(found)} INFOs of the mod; name its English topic '
+                                'as <id>@<topic>' if found else f'{spec}: no INFO of the mod')
+        t, rec = found[0]
+        out.append('\t'.join((record_key(rec, t), change, filters_fingerprint(rec.get('filters')),
+                              note)))
+    return out
+
+
+def main(argv: list[str]) -> int:
+    from tools.mods import source  # noqa: E402
+    ap = argparse.ArgumentParser(description=(__doc__ or '').splitlines()[0])
+    sub = ap.add_subparsers(dest='command', required=True)
+    rows = sub.add_parser('rows', help='rows for INFOs of the mod, by id')
+    rows.add_argument('--layer', required=True)
+    rows.add_argument('--change', required=True)
+    rows.add_argument('--note', required=True, help="'<DEV id>: <why>'")
+    rows.add_argument('--write', action='store_true', help="append to the layer's file")
+    rows.add_argument('ids', nargs='+')
+    args = ap.parse_args(argv[1:])
+    layout = tree()
+    try:
+        from tools.mods.renames import MapError, Maps  # noqa: E402
+        maps = Maps(layout, args.layer)
+
+        def parent_id(topic: str, kind: str, rec: Record) -> str:
+            try:
+                return maps.info(topic, str(rec.get('id')), kind)[1]
+            except MapError:
+                return ''
+        made = new_rows(source.load(layout, args.layer).records, args.change, args.note, args.ids,
+                        parent_id)
+        have = read(layout, args.layer)
+    except OverrideError as error:
+        print(f'overrides: {error}', file=sys.stderr)
+        return 1
+    if not args.write:
+        print('\n'.join(made))
+        return 0
+    taken = {(row.record.lower(), row.change) for rows_ in have.rows.values() for row in rows_}
+    fresh = [row for row in made if (row.split('\t')[0].lower(), args.change) not in taken]
+    path = layout.place(args.layer, 'overrides')
+    with open(path, 'a', encoding='utf-8') as f:
+        f.writelines(row + '\n' for row in fresh)
+    try:
+        read(layout, args.layer)
+    except OverrideError as error:
+        print(f'overrides: wrote {len(fresh)} rows, but the file no longer reads: {error}',
+              file=sys.stderr)
+        return 1
+    print(f'overrides: {len(fresh)} rows appended to {path} ({len(made) - len(fresh)} there already)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
