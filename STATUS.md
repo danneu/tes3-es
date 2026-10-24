@@ -67,10 +67,8 @@ earlier owner call go to the owner.
   `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
   con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Shorten
   a clipped name by the rungs of DEC-0025. Once a split ships, check
-  that `Morrowind (es).top` links "forastera" (TOOL-0389). Also check
-  that the chained core headers load (TOOL-0504): the game starts with
-  the pasted block, and refuses `Tribunal (es)` once moved above
-  `Morrowind (es)`.
+  that `Morrowind (es).top` links "forastera" (TOOL-0389). `just play`
+  (TOOL-0515) starts the fresh builds in a profile of their own.
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
@@ -106,9 +104,10 @@ earlier owner call go to the owner.
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
 - **Expansion Delay layer** (the current focus; DEC-0479). Built and
-  checked (`just build expansion-delay`); left: the in-game smoke test of
-  `docs/plans/20261023-expansion-delay-layer.md#5-done-test`, then the first
-  release. A fresh clone needs `just mod-fetch expansion-delay <ESP>`.
+  checked (`just build expansion-delay`); the in-game smoke test of
+  `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
+  2026-10-24 with PfP loaded (`just play`), all but step 8 (a save made
+  with the English ED). Left: step 8, then the first release. A fresh clone needs `just mod-fetch expansion-delay <ESP>`.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
@@ -116,8 +115,9 @@ earlier owner call go to the owner.
   `docs/briefs/20261024-pfp-p5-brief.md` and
   `docs/briefs/20261024-pfp-split-addendum.md`). P5 is done: every PfP check
   is at 0 and the layer is no draft; `just release pfp` builds its zip
-  with `layers/pfp/dist/LEEME.txt`. Open for the owner: the in-game test
-  of plan AR2 before cells ship, then the first release. Each layer lists where its plugin leaves its source
+  with `layers/pfp/dist/LEEME.txt`. Plan AR2 passed in game on 2026-10-24
+  (the cells holding PfP's own references: doors work, nothing missing
+  or doubled). Left: the first release. Each layer lists where its plugin leaves its source
   in its `DEVIATIONS.md`, and a change to the mod's logic is a row of its
   `overrides.tsv` (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
@@ -144,6 +144,9 @@ earlier owner call go to the owner.
 - **Own art** (DEC-0469; blocks the public release): replace
   the upstream `Bookart/` maps and `Textures/` buttons in
   `layers/core/assets/`. The release notice already reads as if it were done.
+  The journal's Options button still shows English: it is Tribunal's
+  `tx_menubook_options.dds` (`apps/openmw/mwgui/journalwindow.cpp`),
+  which the assets lack (seen in game 2026-10-24).
 
 ## Conventions worth remembering
 

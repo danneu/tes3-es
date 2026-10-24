@@ -87,8 +87,10 @@ core's when the English matches, and a format-only change once
 take the layer (TOOL-0482). `just build <layer>` generates a plugin under the
 mod's own file name from the mod and core's build (`tools/mods/`), and
 `just release <layer>` zips it with its own `pegar-en-openmw.cfg` block,
-pasted after tes3-es's (DEC-0479, TOOL-0480). A draft layer
-(`layers/pfp/`, `[mod] draft = true`) builds what it can, lists the rest in
+pasted after tes3-es's (DEC-0479, TOOL-0480). `just play` needs the mod's
+whole English download unpacked in that folder too, for its meshes and
+textures (TOOL-0515). A draft layer
+(`[mod] draft = true`) builds what it can, lists the rest in
 `tmp/<layer>/<plugin>.refused.tsv` and is not released (TOOL-0481). A
 mod's new, moved and deleted lines take their place from its English
 order mapped onto core's; a layer's `topics.tsv` names the topics the mod
@@ -265,6 +267,7 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     just term <form>                # settled terminology
     just build [layer]              # plugins and assets -> out/<layer>/
     just release [layer]            # the player folder and zip
+    just play [openmw args]         # every layer's fresh build in its own OpenMW profile
     just check [layer]              # the whole check set, with a receipt
     just check-quick [layer]        # reuses unchanged checks; never verifies a commit
     just hooks                      # install the pre-commit hook

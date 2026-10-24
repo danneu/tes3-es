@@ -90,6 +90,15 @@ def font_line(omwfont: Path) -> str:
     return f"fallback=Fonts_Font_0,{omwfont.stem}"
 
 
+def lines(ini: Path, font: Path | None = None, encoding: str = "cp1252") -> list[str]:
+    """The fallback= lines of `ini`, then the default font's line; a key
+    the ini lacks is a KeyError."""
+    out = fallback_lines(parse_ini(ini.read_bytes().decode(encoding)))
+    if font is not None:
+        out.append(font_line(font))
+    return out
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("ini", type=Path, help="Morrowind.ini to read")
@@ -103,15 +112,12 @@ def main(argv: list[str]) -> int:
     if args.font is not None and not args.font.is_file():
         print(f"{args.font}: no such font", file=sys.stderr)
         return 1
-    text = args.ini.read_bytes().decode(args.encoding)
     try:
-        lines = fallback_lines(parse_ini(text))
+        found = lines(args.ini, args.font, args.encoding)
     except KeyError as missing:
         print(f"{args.ini}: missing {missing.args[0]}", file=sys.stderr)
         return 1
-    if args.font is not None:
-        lines.append(font_line(args.font))
-    sys.stdout.write("\n".join(lines) + "\n")
+    sys.stdout.write("\n".join(found) + "\n")
     return 0
 
 

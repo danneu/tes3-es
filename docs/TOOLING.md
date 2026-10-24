@@ -861,3 +861,11 @@ Rule: an unvoiced, unmarked pain line, or one whose Spanish reads as its English
 Why: the owner wants nonspeech skipped without a hand pass first. Equal text is not proof ("¡No!" is a word, plan/261023-0940/E5), so every mark waits for the owner's ear.
 
 Rejected: marks with no review (a word would keep its English unheard); proposing only (plan/261023-0940/D4), a hand pass per bank before every fill.
+
+## TOOL-0515. `just play` starts every layer's fresh build in a profile of its own (2026-10-24)
+
+Rule: `just play` builds core once and each mod layer onto it, then writes `tmp/playtest/openmw.cfg` (`tools/build/playtest.py`) and starts OpenMW with `--replace=config --config` on it. The profile keeps the player's own lines outside our release blocks, then installs as LEEME.txt does: each mod's English source folder, core's assets and out folder with its fallback lines, each mod's out folder. Saves stay in the profile; arguments go to OpenMW.
+
+Why: an in-game test of core with Expansion Delay and PfP meant pasting three blocks into the player's own `openmw.cfg` and editing paths by hand. A profile that reads that file and never writes it leaves the player's game as it was.
+
+Rejected: installing into `OPENMW_DATA`, which overwrites the player's files; a profile that drops the player's own lines, which would test without their other mods.

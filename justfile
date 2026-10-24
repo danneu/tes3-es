@@ -539,6 +539,30 @@ release layer="": (check layer) (build layer)
     (cd release && zip -qr "$name-$version.zip" "$name")
     ls -la "release/$name-$version.zip"
 
+# The OpenMW binary `just play` starts.
+export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")
+
+# Builds core once, then each mod layer's plugin onto it (what `just build
+# <mod>` does, less rebuilding core per mod), writes the profile
+# (tools/build/playtest.py) and starts OpenMW on it; the player's own
+# openmw.cfg is read, never written. Arguments go to OpenMW:
+# `--skip-menu --start "Seyda Neen"` starts with character creation done.
+# Play every layer's fresh build together in OpenMW, in a separate profile
+[positional-arguments]
+play *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    just align
+    just build
+    for L in $({{layout}} layers); do
+        [ -n "$({{layout}} mod "$L")" ] || continue
+        python3 -m tools.checks.mod_source --layer "$L"
+        python3 -m tools.mods.generate build --layer "$L"
+    done
+    dir=$(python3 -m tools.build.playtest)
+    echo "play: $dir/openmw.cfg"
+    "$OPENMW_BIN" --replace=config --config "$dir" "$@"
+
 # Place a mod layer's English source (and its readme) where its pin expects it
 mod-fetch layer file readme="":
     python3 -m tools.mods.source fetch --layer {{layer}} "{{file}}" {{ if readme == "" { "" } else { quote(readme) } }}
