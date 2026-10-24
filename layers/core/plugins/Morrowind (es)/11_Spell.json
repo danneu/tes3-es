@@ -15675,7 +15675,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rilm's cure",
-    "name": "La cura de Rilm",
+    "name": "La cura de Rilms",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -15692,13 +15692,15 @@
       "spell_type": "Spell",
       "cost": 15,
       "flags": "AUTO_CALCULATE"
-    }
+    },
+    "_note": "the saint is St. Rilms; vanilla's Rilm's is a typo PfP fixes",
+    "_note_pin": "c7e15082242c"
   },
   {
     "type": "Spell",
     "flags": "",
     "id": "rilm's gift",
-    "name": "El obsequio de Rilm",
+    "name": "El obsequio de Rilms",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -15725,13 +15727,15 @@
       "spell_type": "Spell",
       "cost": 30,
       "flags": ""
-    }
+    },
+    "_note": "the saint is St. Rilms; vanilla's Rilm's is a typo PfP fixes",
+    "_note_pin": "d88f8e5d8ae0"
   },
   {
     "type": "Spell",
     "flags": "",
     "id": "rilm's grace",
-    "name": "Gracia de Rilm",
+    "name": "Gracia de Rilms",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -15748,7 +15752,9 @@
       "spell_type": "Spell",
       "cost": 720,
       "flags": "AUTO_CALCULATE"
-    }
+    },
+    "_note": "the saint is St. Rilms; vanilla's Rilm's is a typo PfP fixes",
+    "_note_pin": "7f2ace6f018f"
   },
   {
     "type": "Spell",
@@ -22913,7 +22919,7 @@
     "type": "Spell",
     "flags": "BLOCKED",
     "id": "water_walk_UNIQUE",
-    "name": "Caminar sobre el agua de M'aiq",
+    "name": "Caminar sobre el agua de M'Aiq",
     "effects": [
       {
         "magic_effect": "WaterWalking",
@@ -22930,7 +22936,9 @@
       "spell_type": "Ability",
       "cost": 0,
       "flags": "ALWAYS_SUCCEEDS"
-    }
+    },
+    "_note": "M'Aiq as his NPC name and lines spell it; PfP fixes vanilla's M'aiq",
+    "_note_pin": "d72fbf15c671"
   },
   {
     "type": "Spell",

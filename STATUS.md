@@ -114,12 +114,7 @@ earlier owner call go to the owner.
   `docs/briefs/20261024-pfp-split-addendum.md`). P5 is done: every PfP check
   is at 0 and the layer is no draft; `just release pfp` builds its zip
   with `layers/pfp/dist/LEEME.txt`. Open for the owner: the in-game test
-  of plan AR2 before cells ship, then the first release. Core keeps
-  vanilla typos PfP fixes and core spells right elsewhere ("de Rilm",
-  "San Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn", `%PCCLass`,
-  "Varus Vatinius"), names left in lowercase, settings with no final
-  period, and a singular "el cangrejo de fango" for "mudcrabs":
-  check each in core. Each layer lists where its plugin leaves its source
+  of plan AR2 before cells ship, then the first release. Each layer lists where its plugin leaves its source
   in its `DEVIATIONS.md`, and a change to the mod's logic is a row of its
   `overrides.tsv` (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings

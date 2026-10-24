@@ -1584,3 +1584,11 @@ Rejected:
 - "Imperio de Tamriel" for either topic: the Spanish says it in 5 of 28 or 1 of 25 lines the English links.
 - "el Imperio" as an id (DEC-0052).
 - Keeping the merge.
+
+## DEC-0499. A setting that is a full sentence ends with a period (2026-10-24)
+
+Rule: A GameSetting string that is a full sentence (a message, an error, a confirmation) ends with a period, even where vanilla's English has none; a label, a button or a tooltip fragment stays bare.
+
+Why: vanilla leaves the period off some messages at random (54 of 222 sentence settings), and Patch for Purists adds it; core had already added it to four, so copying vanilla gave no consistent rule.
+
+Rejected: copying vanilla's punctuation setting by setting (the four precedents already broke it).

@@ -166,7 +166,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Udyrfrykte es un monstruo despiadado con gusto por la carne humana. Según la leyenda, lleva siglos sellado en su guarida. La entrada está a orillas del lago Fjalding, pero la cubre el hielo. ¿Cómo pudo escapar? ¿Y por qué ahora? Espera... el fuego extraño del lago. Seguro que lo viste. No sé qué brujería encendió esas llamas malignas, ¡pero debió de derretir el hielo! Si es así, el Udyrfrykte anda suelto por estas tierras. %PCCLass, la bestia debe morir.",
+    "text": "El Udyrfrykte es un monstruo despiadado con gusto por la carne humana. Según la leyenda, lleva siglos sellado en su guarida. La entrada está a orillas del lago Fjalding, pero la cubre el hielo. ¿Cómo pudo escapar? ¿Y por qué ahora? Espera... el fuego extraño del lago. Seguro que lo viste. No sé qué brujería encendió esas llamas malignas, ¡pero debió de derretir el hielo! Si es así, el Udyrfrykte anda suelto por estas tierras. %PCClass, la bestia debe morir.",
     "filters": [
       {
         "index": 0,
@@ -202,7 +202,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "placeholder case as everywhere else; OpenMW already matches it case-insensitively",
+    "_note_pin": "0ae057277559"
   },
   {
     "type": "DialogueInfo",

@@ -206,14 +206,14 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## UI and l10n
 
-- Engine UI strings, in `layers/core/assets/l10n/<Context>/es.yaml`, take the forms common in Spanish software menus, exempt from the LatAm target that binds `layers/core/plugins/`; the line is drawn by file location. (DEC-0145)
-- A malformed l10n file silently drops its context to English. `just l10n` checks the files against the pinned en.yaml (`tools/checks/l10n_check.py`); `just spell` and `lint` read their values, ICU syntax blanked, `variety` does not. (DEC-0145)
-- A GMST-covered l10n key copies its GameSetting's Spanish; other keys are sentence case; the other renderings are DEC-0147's and `docs/evidence/145/20260909-l10n-term-table.md`'s. `sDifficulty`, `sEasy` and `sHard` must exist in the GameSettings, or OpenMW invents English values. (DEC-0145, DEC-0147)
-- GameSetting strings take sentence case; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` is "Tierra salvaje". (DEC-0184)
-- Persuasion and refusal titles ("s" + topic id) are translated. (DEC-0178)
-- Engine-read values: `sMagicCreature01-03ID` and sMagicFabricantID keep creature ids; sLevelUpMenu1 is "Has subido al nivel" with no trailing space. Summon effects take the "Invocar"/"Llamar" style. (DEC-0200)
+- Engine UI strings, in `layers/core/assets/l10n/<Context>/es.yaml`, take the forms common in Spanish software menus, exempt from the LatAm target that binds `layers/core/plugins/`; file location draws the line. (DEC-0145)
+- A malformed l10n file drops its context to English. `just l10n` checks the files against the pinned en.yaml (`tools/checks/l10n_check.py`); `just spell` and `lint` read their values, ICU syntax blanked, `variety` does not. (DEC-0145)
+- A GMST-covered l10n key copies its GameSetting's Spanish; other keys are sentence case; the other renderings are DEC-0147's and `docs/evidence/145/20260909-l10n-term-table.md`'s. `sDifficulty`, `sEasy` and `sHard` must exist in the GameSettings, else OpenMW shows English. (DEC-0145, DEC-0147)
+- GameSetting strings take sentence case, a sentence ending in a period; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` is "Tierra salvaje". (DEC-0184, DEC-0499)
+- Persuasion and refusal titles ("s" + topic id) are Spanish. (DEC-0178)
+- Engine-read values: `sMagicCreature01-03ID` and sMagicFabricantID keep creature ids; sLevelUpMenu1 is "Has subido al nivel", no trailing space. Summon effects take the "Invocar"/"Llamar" style. (DEC-0200)
 - Tutorial text uses LatAm input words ("presiona", "haz clic"); a controller is "control", never "mando"; the mouse is "ratón" (`mouse.ui`). (DEC-0135, DEC-0335)
-- The class quiz is a present-tense scene in tú; each answer stands alone because OpenMW shuffles them, a question where the English asks one. Levels 5 and 9 share one text. (DEC-0139)
+- The class quiz is a present-tense scene in tú; each answer stands alone, as OpenMW shuffles them; a question where the English asks one. Levels 5 and 9 share one text. (DEC-0139)
 - Labels: the Enchant skill "Encantamiento", the menu "Encantar"; Willpower "Fuerza de voluntad"; Armor Rating "clase de armadura"; abilities "Rasgos" (`abilities.ui`); visible GameSettings are Spanish ("Preferencias"). (DEC-0186, DEC-0221, DEC-0335, DEC-0364)
 - A description family reads as one wording; DetectAnimal uses the Calm/Frenzy list words and "todos los tipos de monstruos". (DEC-0359, DEC-0364)
 - Armor side labels are always "izq."/"der."; gloves, artifact names, Choice menus and price lines spell the side out. (DEC-0310)

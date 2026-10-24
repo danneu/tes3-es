@@ -4951,7 +4951,7 @@
     "type": "Creature",
     "flags": "",
     "id": "draugr",
-    "name": "draugr",
+    "name": "Draugr",
     "script": "",
     "mesh": "r\\cr_draugr.NIF",
     "inventory": [
@@ -5021,7 +5021,9 @@
         25
       ],
       "gold": 0
-    }
+    },
+    "_note": "record names take sentence case (DEC-0026); PfP capitalizes it",
+    "_note_pin": "8c0c3b989fa5"
   },
   {
     "type": "Creature",

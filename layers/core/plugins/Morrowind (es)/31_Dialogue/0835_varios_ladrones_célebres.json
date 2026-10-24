@@ -202,7 +202,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, me robaron hace apenas unas horas. Estoy segura de que fue el grupo del khajiita Dro'zhirr. Me quitaron todas mis joyas, pero lo peor es que se llevaron dos reliquias familiares mías. Llevan años en mi familia. Si me las devuelves, con gusto te pagaré su peso en oro.",
+    "text": "Sí, me robaron hace apenas unas horas. Estoy segura de que fue el grupo del khajiita Dro'Zhirr. Me quitaron todas mis joyas, pero lo peor es que se llevaron dos reliquias familiares mías. Llevan años en mi familia. Si me las devuelves, con gusto te pagaré su peso en oro.",
     "filters": [
       {
         "index": 0,
@@ -216,6 +216,8 @@
         }
       }
     ],
-    "script_text": "Journal \"MV_BanditVictim\" 20\r\nChoice \"Recuperaré tus joyas.\" 1 \"No tengo tiempo de hacer recados para ti ahora.\" 2"
+    "script_text": "Journal \"MV_BanditVictim\" 20\r\nChoice \"Recuperaré tus joyas.\" 1 \"No tengo tiempo de hacer recados para ti ahora.\" 2",
+    "_note": "Dro'Zhirr as his NPC name and topic spell it; PfP fixes vanilla's Dro'zhirr",
+    "_note_pin": "4bc7839b8b54"
   }
 ]

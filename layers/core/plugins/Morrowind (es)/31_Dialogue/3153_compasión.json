@@ -796,7 +796,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vivec mostró compasión con sus enemigos muchas veces. Tú debes mostrarla curando a Bulfim gra-Shugarz, una adoradora de Sheogorath en Maelkashishi. Toma esta poción de curar plaga. Puedes curar a Bulfim si le das la poción... pero es cara. Preferiría que aprendieras un hechizo como \"El obsequio de Rilm\" y me devolvieras la poción.",
+    "text": "Vivec mostró compasión con sus enemigos muchas veces. Tú debes mostrarla curando a Bulfim gra-Shugarz, una adoradora de Sheogorath en Maelkashishi. Toma esta poción de curar plaga. Puedes curar a Bulfim si le das la poción... pero es cara. Preferiría que aprendieras un hechizo como \"El obsequio de Rilms\" y me devolvieras la poción.",
     "filters": [
       {
         "index": 3,
@@ -810,6 +810,8 @@
         }
       }
     ],
-    "script_text": "Journal TT_Compassion 10\r\nPlayer->AddItem \"p_cure_blight_s\" 1"
+    "script_text": "Journal TT_Compassion 10\r\nPlayer->AddItem \"p_cure_blight_s\" 1",
+    "_note": "names the spell El obsequio de Rilms",
+    "_note_pin": "3e66e73577d4"
   }
 ]

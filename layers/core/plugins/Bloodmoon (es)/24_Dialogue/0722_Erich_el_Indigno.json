@@ -395,7 +395,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Erich es un bruto nórdico de lo más repugnante. He conocido jabalíes de las nieves con más encanto que ese zoquete. Puede que sea mi hermano de clan, pero hay días en que ojalá entrara alguien aquí a enseñarle modales a ese patán. ¿Me entiendes, %PCCLass?",
+    "text": "Erich es un bruto nórdico de lo más repugnante. He conocido jabalíes de las nieves con más encanto que ese zoquete. Puede que sea mi hermano de clan, pero hay días en que ojalá entrara alguien aquí a enseñarle modales a ese patán. ¿Me entiendes, %PCClass?",
     "filters": [
       {
         "index": 0,
@@ -431,7 +431,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "placeholder case as everywhere else; OpenMW already matches it case-insensitively",
+    "_note_pin": "2172a5aa8a58"
   },
   {
     "type": "DialogueInfo",
