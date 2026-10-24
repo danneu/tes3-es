@@ -236,6 +236,30 @@ class KeptRowsTests(unittest.TestCase):
         self.assertEqual(variety.kept_rows([self.LEX], "book:kept", used), [self.LEX])
         self.assertEqual(used, set())
 
+    def test_a_kept_record_keeps_an_archaic_lexicon_form(self) -> None:
+        archaic = ("Book", "kept", "text", variety.ARCHAIC, "han de llegar", "[han de llegar]")
+        used: set[str] = set()
+        self.assertEqual(variety.kept_rows([archaic, self.LEX], "book:kept", used), [self.LEX])
+        self.assertEqual(used, {"book:kept"})
+
+    def test_an_archaic_rule_yields_its_own_category(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "lexicon.tsv"
+            path.write_text("pattern\tnote\treplacement\tregister\n"
+                            "han de\tbookish\tdeben\tarchaic\n"
+                            "echar de menos\tpeninsular\textrañar\n", encoding="utf-8")
+            lexicon = variety.read_lexicon(str(path))
+        found = [(word, kind) for _a, _b, word, kind
+                 in variety.hits("Los días que han de llegar; echar de menos.", lexicon, "lexicon")]
+        self.assertEqual(found, [("han de", variety.ARCHAIC), ("echar de menos", "lexicon")])
+
+    def test_an_unknown_register_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "lexicon.tsv"
+            path.write_text("han de\tbookish\tdeben\told\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                variety.read_lexicon(str(path))
+
     def test_an_unkept_record_reports_everything(self) -> None:
         used: set[str] = set()
         self.assertEqual(variety.kept_rows([self.VOS, self.LEX], None, used),

@@ -782,10 +782,10 @@ Why: the core plugins restate hundreds of the same lines with different Spanish,
 
 Rejected: a warning in LEEME alone, which nothing enforces; the built file sizes, which change on every build while the engine compares names only.
 
-## TOOL-0505. A `variety-keep` row keeps only vosotros (2026-10-24)
+## TOOL-0505. A `variety-keep` row keeps only the archaic register (2026-10-24)
 
-Rule: `just variety` reports a kept record's lexicon hits like any other, and counts only its vosotros hits as kept (`tools/checks/variety.py#kept_rows`); a row with no vosotros left is stale. `batch-apply`'s variety gate takes the same rule for a record the layer's `variety-keep` names. The list still names the records no script edits (DEC-0003).
+Rule: `just variety` counts a kept record's archaic-register hits as kept, vosotros and each lexicon rule whose `register` column is `archaic` (`tools/checks/variety.py#KEPT`), and reports its other lexicon hits; a row with none left is stale. `batch-apply`'s variety gate takes the same rule for a record the layer's `variety-keep` names. The list still names the records no script edits (DEC-0003).
 
-Why: a row hid every hit in its record, so 11 peninsular words sat in kept books ("nadie me echará de menos", "algún que otro", "haber de"), though DEC-0039 keeps only the archaic register there. All 11 were reworded in core and PfP.
+Why: a row hid every hit in its record, so "nadie me echará de menos" and "algún que otro" sat in kept books, against DEC-0506.
 
-Rejected: a per-word list of kept forms per row (129 forms over 56 records, churned by every rewrite, and a new column for every reader of the shared list format); word rows for a deliberate lexicon archaism, which no hit needs.
+Rejected: a per-word list of kept forms per row (129 forms over 56 records, churned by every rewrite, and a new column for every reader of the shared list format); a row per kept word, where the lexicon rule's register says it once.

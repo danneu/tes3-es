@@ -27,14 +27,15 @@ literals in scripts.
 Records named in the layer's `spell-nofix` list (deliberate misspellings)
 are not reported (`--skip`). The `variety-keep` list (deliberate archaic
 vosotros: 36 Lessons, Tribunal and Daedric speech, prophecies; `--keep`)
-keeps only that register: a kept record's vosotros hits are counted as
-kept, and its lexicon hits are reported like any other, since a peninsular
-word is no part of the register the row keeps. Both files are
+keeps only that register (`KEPT`): a kept record's vosotros hits, and the
+hits of a lexicon rule whose `register` is archaic, are counted as kept;
+its other lexicon hits are reported like any other, since a peninsular
+word reads as Spain, not as old (DEC-0506). Both files are
 `Type:id<TAB># reason`, one record per line. A player-sex female twin
 `<id>F` is listed when its male line is (`tools/tree/align.py#listed_key`),
 so its hits count toward that row.
 
-A `variety-keep` row whose record has no vosotros left -- or names a record
+A `variety-keep` row whose record has no archaic register left -- or names a record
 that is no longer in the tree -- is reported as stale, one line per row:
 
     variety: stale <file>:<line> <Type:id> <reason>
@@ -333,25 +334,36 @@ def scan_vosotros(text):
 LexiconRule = tuple[Pattern[str], str, str]
 
 
-class Lexicon(list[LexiconRule]):
-    """Compiled rules plus their gate (`any_of`)."""
+# The `register` value of a lexicon rule whose form is literary and old in
+# every variety, so a `variety-keep` row keeps it with the vosotros
+# (`KEPT`); outside a kept record it is reported like any other.
+ARCHAIC = "archaic"
+# The categories a `variety-keep` row keeps: the archaic register.
+KEPT = frozenset({"vosotros", ARCHAIC})
 
-    def __init__(self, rules: list[LexiconRule]) -> None:
+
+class Lexicon(list[LexiconRule]):
+    """Compiled rules plus their gate (`any_of`), and the patterns of the
+    rules whose register is ARCHAIC."""
+
+    def __init__(self, rules: list[LexiconRule], archaic: set[str] | None = None) -> None:
         super().__init__(rules)
         self.any = any_of([rx.pattern for rx, _, _ in rules], re.I | re.M)
+        self.archaic = archaic or set()
 
 
 def read_lexicon(paths: str | list[str]) -> Lexicon:
     """-> [(compiled regex, note, replacement)] from one or more word lists,
     in order (a layer's ancestry, parents first)."""
     out: list[LexiconRule] = []
+    archaic: set[str] = set()
     for path in [paths] if isinstance(paths, str) else paths:
-        read_lexicon_file(path, out)
-    return Lexicon(out)
+        read_lexicon_file(path, out, archaic)
+    return Lexicon(out, archaic)
 
 
-def read_lexicon_file(path: str, out: list[LexiconRule]) -> None:
-    """Append one word list's rules."""
+def read_lexicon_file(path: str, out: list[LexiconRule], archaic: set[str]) -> None:
+    """Append one word list's rules, and the patterns of its ARCHAIC ones."""
     with open(path, encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
             line = line.rstrip("\n")
@@ -366,14 +378,28 @@ def read_lexicon_file(path: str, out: list[LexiconRule]) -> None:
                 rx = re.compile(row[0], re.I | re.M)
             except re.error as e:
                 sys.exit(f"{path}:{lineno}: bad regex: {e}")
+            register = row[3].strip() if len(row) > 3 else ""
+            if register not in ("", ARCHAIC):
+                sys.exit(f"{path}:{lineno}: register is {register!r}, not empty or {ARCHAIC!r}")
+            if register:
+                archaic.add(rx.pattern)
             out.append((rx, row[1], row[2] if len(row) > 2 else ""))
 
 
 def lexicon_hits(text: str, lexicon: Lexicon):
+    """(start, end, match) of every lexicon hit in `text`."""
+    for a, b, word, _kind in lexicon_kinds(text, lexicon):
+        yield a, b, word
+
+
+def lexicon_kinds(text: str, lexicon: Lexicon):
+    """(start, end, match, category) of every lexicon hit in `text`: ARCHAIC
+    for a rule of that register, else "lexicon"."""
     if lexicon.any.search(text) is None:
         return
     seen = set()
     for rx, _, _ in lexicon:
+        kind = ARCHAIC if rx.pattern in lexicon.archaic else "lexicon"
         for m in rx.finditer(text):
             if "w" in rx.groupindex and m.group("w") is not None:
                 a, b, word = m.start("w"), m.end("w"), m.group("w")
@@ -382,7 +408,7 @@ def lexicon_hits(text: str, lexicon: Lexicon):
             if (a, b) in seen:
                 continue
             seen.add((a, b))
-            yield a, b, word
+            yield a, b, word, kind
 
 
 # --- the scan, as one call -------------------------------------------------
@@ -391,14 +417,14 @@ def hits(text, lexicon, category=None):
     """Yield (start, end, match, category) for every variety hit in `text`.
 
     The reusable form of what `main` does per field; `category` narrows the
-    scan to "vosotros" or "lexicon" exactly as the CLI flag does.
+    scan to "vosotros" or "lexicon" exactly as the CLI flag does; a
+    lexicon rule whose register is ARCHAIC yields that category.
     """
     if category in (None, "vosotros"):
         for a, b, word in vosotros_hits(text):
             yield a, b, word, "vosotros"
     if category in (None, "lexicon"):
-        for a, b, word in lexicon_hits(text, lexicon):
-            yield a, b, word, "lexicon"
+        yield from lexicon_kinds(text, lexicon)
 
 
 # --- report -----------------------------------------------------------------
@@ -443,12 +469,12 @@ Row = tuple[str, str, str, str, str, str]
 
 def kept_rows(found: list[Row], kept_by: str | None, used: set[str]) -> list[Row]:
     """The rows a record reports: under a `variety-keep` row, all but its
-    vosotros hits, which mark the row used."""
+    archaic-register hits (KEPT), which mark the row used."""
     if kept_by is None:
         return found
-    if any(row[3] == "vosotros" for row in found):
+    if any(row[3] in KEPT for row in found):
         used.add(kept_by)
-    return [row for row in found if row[3] != "vosotros"]
+    return [row for row in found if row[3] not in KEPT]
 
 
 def own_hits(owns: Iterable[Any], skip: Collection[str], keep: Mapping[str, Any],

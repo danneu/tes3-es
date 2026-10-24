@@ -95,8 +95,8 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## Register
 
-- The target is neutral Latin American Spanish, Mexican usage breaking ties: "ustedes" with third-person verbs for vosotros, the `variety-lexicon.tsv` peninsular words replaced, tú the informal address to the player. (DEC-0039)
-- Vosotros and reverential vos only where the English marks the archaic or sacred register (`variety-keep.txt`), never for foreigners or Imperials; in the 36 Lessons a group takes vosotros, a god or lord addressed by an inferior vos. A row keeps only vosotros. (DEC-0039, DEC-0158, TOOL-0505)
+- The target is neutral Latin American Spanish, Mexican usage breaking ties: "ustedes" with third-person verbs for vosotros, `variety-lexicon.tsv` words replaced, tú the informal address. (DEC-0039)
+- Vosotros and reverential vos only where the English marks the archaic or sacred register (`variety-keep.txt`), never for foreigners or Imperials; in the 36 Lessons a group takes vosotros, a god or lord addressed by an inferior vos. Kept books also keep `archaic` lexicon forms, never a peninsular word. (DEC-0039, DEC-0158, DEC-0506, TOOL-0505)
 - NPC lines and letters to the player use tú, and a rank vocative does not switch to usted. Between book characters address follows the relationship the English marks, one form per ordered pair per book; honorifics take the third person, "Vuestra Majestad" only archaic. (DEC-0041, DEC-0042)
 - A calque (English order, passive, possessive, article, literal idiom, verb-for-verb) is an error even when each word is right; any pass may restructure the clause to remove one. (DEC-0040)
 - Coger and vale go by sense, as DEC-0041 maps them; "tomar" only for routes and payment. (DEC-0041)
@@ -261,7 +261,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `just check` aligns once and runs each check once (`tools/checks/runner.py#commands_for`): `align` and the unit tests first, the `BESIDE_ALIGN` checks beside them, the rest after, longest first, capped by cores and memory (`tools/checks/runner.py#jobs_for`); a new check waits for `align` by default.
 - An interruption ends every live check; a failed one prints its logs (`tools/checks/runner.py#failure_lines`). Unit tests run a module per worker, longest first, and pass only if every module loaded and passed (`tools/checks/unit_tests.py`); a test writes only in its temp folder.
 - Checks read English dumps and plugins by `tools/tree/english.py#load` and `tools/tree/shared.py#parsed`, never `json.load`; a speed-up changes no output; skips need exact tests. (TOOL-0405, TOOL-0494)
-- Reuse never verifies a commit: `just check-quick` reuses for feedback only, and the commit gate and `--ratchet` refuse a receipt with a reused row; reuse needs every input byte-identical to a passing run (`tools/checks/cache.py`). (TOOL-0440)
+- Reuse never verifies a commit: `just check-quick` reuses for feedback only, and the commit gate and `--ratchet` refuse a receipt with a reused row; reuse needs every input byte-identical to a passing run. (TOOL-0440)
 - Spelling: `just run finish` runs `just spell-batch` on a run's verified text before apply; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives while used, its reason describing its hits. `just spell` splits at a literal `\n` (`tools/checks/spell.py#tokens`). (DEC-0331)
 - `coverage` reads a missing record as untranslated and gates every live field of either language; an English Script that shows the player text needs a Spanish override or a `coverage-keep.tsv` row saying why it is dead (`tools/checks/coverage.py`). (DEC-0178, DEC-0202)
 - `esm-reverts` checks every non-text value against the masters, script ids included (only mapped topic and cell renames pass; drift and stale 0, rows in `esm-drift-keep.tsv`); `cell-stubs` requires 0 missing and 0 orphan deleted RefNums (TOOL-0478).

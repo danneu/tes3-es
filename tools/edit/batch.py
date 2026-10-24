@@ -177,7 +177,8 @@ Usage:
           * tools/checks/variety.py finds no hit left in es_new, unless the
             item's "note" keeps the hits in the variety brief's form,
             "keeps archaic register: <why>" (`VARIETY_KEEP`); a record the
-            layer's `variety-keep` list names keeps its vosotros hits;
+            layer's `variety-keep` list names keeps its archaic register
+            (tools/checks/variety.py#KEPT);
           * no player-sex pair is left with its twin saying what its male
             line says, unless a half's note starts "unsplit:" or
             "identical:" or the pair row (`--pairs`) is excused
@@ -924,8 +925,8 @@ def link_kind(item: Mapping[str, Any],
 
 def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     """-> (failures, warnings, noop) for one batch item. `kept`: the
-    layer's `variety-keep` list names the record, so its vosotros stays
-    (tools/checks/variety.py#kept_rows)."""
+    layer's `variety-keep` list names the record, so its archaic register
+    stays (tools/checks/variety.py#kept_rows)."""
     fails, warns = [], []
     es_new = item.get("es_new")
     if not isinstance(es_new, str) or not es_new.strip():
@@ -1005,7 +1006,7 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
         left = []
         for piece in scan_texts(str(item.get("type", "")), field, es_new):
             for _, _, word, cat in variety.hits(piece, lexicon):
-                if not (kept and cat == "vosotros"):
+                if not (kept and cat in variety.KEPT):
                     left.append(f"{cat}:{word}")
         if left:
             fails.append("variety hits remain: " + ", ".join(sorted(set(left))))

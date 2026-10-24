@@ -1592,3 +1592,11 @@ Rule: A GameSetting string that is a full sentence (a message, an error, a confi
 Why: vanilla leaves the period off some messages at random (54 of 222 sentence settings), and Patch for Purists adds it; core had already added it to four, so copying vanilla gave no consistent rule.
 
 Rejected: copying vanilla's punctuation setting by setting (the four precedents already broke it).
+
+## DEC-0506. Archaic books mark time, not place (2026-10-24)
+
+Rule: A `variety-keep` record keeps the archaic register: vosotros, reverential vos, and literary forms old in every variety, such as "haber de" + infinitive ("los días que han de llegar"). Modern peninsular words are replaced there as everywhere ("nadie me extrañará", "uno que otro"). A lexicon rule that is such a form says so in its `register` column.
+
+Why: Latin American readers know vosotros from scripture (the Reina-Valera Bible), so it reads as old and sacred, as "thee" and "thou" do. A modern peninsular word reads as a translator in Spain, the way British slang would in an English sermon; it marks place, not time, and would mean "ancient" in one book and "Spain" in another.
+
+Rejected: a fully peninsular style in kept books, which reads foreign by region, not by age; replacing "haber de" there too, which loses an archaism no Latin American reader takes for Spain.
