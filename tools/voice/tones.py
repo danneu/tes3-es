@@ -36,15 +36,28 @@ PREFIX_TONES: dict[str, str] = {
 # the owner tunes them per bank in voice-ui.
 DEFAULT_DIRECTIONS: dict[str, str] = {
     "neutral": "",
-    "aggressive": "[angry]",
-    "fear": "[scared]",
-    "pain": "[in pain]",
+    "aggressive": "angry",
+    "fear": "scared",
+    "pain": "in pain",
 }
 
 HEADER: tuple[str, str, str] = ("path", "tone", "direction")
 _PREFIX = re.compile(r"^([A-Za-z]+)_")
 # The base voice fields a tone may replace.
 VOICE_FIELDS: tuple[str, ...] = ("voice_id", "voice_name", "model_id", "settings")
+
+
+_TAG = re.compile(r"\[([^\]]*)\]")
+
+
+def plain_direction(direction: str) -> str:
+    """A direction as the owner types and reads it: its tags joined by
+    commas, with no brackets. The send adds them
+    (`tools/voice/ui/eleven.py#directed_text`), since a v3/v4 model reads
+    only bracketed words as tags."""
+    tags = [tag.strip() for tag in _TAG.findall(direction)]
+    rest = _TAG.sub(" ", direction).strip(" ,")
+    return ", ".join([tag for tag in tags if tag] + ([" ".join(rest.split())] if rest else []))
 
 
 @dataclass(frozen=True)
@@ -86,7 +99,7 @@ def tone_config(bank: dict[str, Any], tone: str) -> tuple[dict[str, Any], str]:
             voice[name] = own[name]
     if isinstance(bank.get("settings"), dict) and isinstance(own.get("settings"), dict):
         voice["settings"] = {**bank["settings"], **own["settings"]}
-    return voice, str(own.get("direction") or "").strip()
+    return voice, plain_direction(str(own.get("direction") or ""))
 
 
 def resolve(path: str, bank: dict[str, Any], overrides: dict[str, Override]) -> Tone:
@@ -116,7 +129,8 @@ def read_overrides(table: Path) -> dict[str, Override]:
             if tone and tone not in TONES:
                 raise ValueError(f"{table}: {path} has unknown tone {tone!r}; use one of {TONES}")
             if path:
-                found[path.casefold()] = Override(tone, (row.get("direction") or "").strip())
+                found[path.casefold()] = Override(
+                    tone, plain_direction(row.get("direction") or ""))
     return found
 
 
@@ -138,7 +152,7 @@ def set_override(table: Path, path: str, tone: str | None = None,
     old = rows.get(path.casefold(), (path, Override()))[1]
     new = Override(
         old.tone if tone is None else tone.strip(),
-        old.direction if direction is None else direction.strip(),
+        old.direction if direction is None else plain_direction(direction),
     )
     if new.tone or new.direction:
         rows[path.casefold()] = (path, new)

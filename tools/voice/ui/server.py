@@ -311,7 +311,7 @@ class State:
         model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
         line_direction = tone.line_direction
         if direction is not None:
-            line_direction = direction.strip()
+            line_direction = tones.plain_direction(direction)
             if line_direction == tone.tone_direction:
                 line_direction = ""
         direction = line_direction or tone.tone_direction

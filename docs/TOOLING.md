@@ -792,7 +792,7 @@ Rejected: a per-word list of kept forms per row (129 forms over 56 records, chur
 
 ## TOOL-0470. A voiced line takes its tone's voice and direction (2026-10-23)
 
-Rule: each spoken line has a tone (`neutral`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). A model that cannot read audio tags refuses any bracket, typed or in the line (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
+Rule: each spoken line has a tone (`neutral`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). Directions carry no brackets until sent (`tools/voice/tones.py#plain_direction`); a model without audio tags refuses them (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
 
 Why: one voice per bank made neutral lines from an aggro clone sound aggressive, and on v4 the direction tag changes delivery far more than seed or stability. Tones let a batch fill every line in a fitting delivery (plan/261023-0940/E8, E9).
 

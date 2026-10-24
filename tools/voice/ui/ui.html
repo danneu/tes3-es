@@ -165,7 +165,8 @@ a { color: var(--accent); }
 .cact { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .cact .line { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .dur { color: var(--fg2); font-size: 11px; }
-.cands { margin-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; }
+.cands { margin-top: 5px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.chip .inputs { color: var(--fg2); font-size: 11px; margin-left: 6px; }
 .chip {
   display: flex; align-items: center; gap: 4px;
   border: 1px solid var(--line); border-radius: 3px; padding: 2px 5px;
@@ -1797,8 +1798,8 @@ function buildRow(f, index) {
     var dir = el("input", "direction");
     dir.type = "text";
     dir.placeholder = f.tone_direction
-      ? "tone direction " + f.tone_direction + "; type to override"
-      : "direction, e.g. [sneering] or [furious, shouting]";
+      ? "tone direction: " + f.tone_direction + "; type to override"
+      : "direction, e.g. sneering or slow, furious";
     dir.title = "This line's audio tags, sent ahead of it (v3/v4 models) instead of its " +
       "tone's; saved on Generate. Empty uses the tone's. Never part of the source line";
     dir.value = state.directions[f.path] !== undefined
@@ -1932,9 +1933,23 @@ function buildChip(f, c, index) {
   var del = el("button", "linkbtn");
   confirmClick(del, "Delete", function () { deleteCandidate(f, id); });
   chip.appendChild(del);
-  chip.title = [id, c.voice_name, c.model_id, c.direction || "",
-    c.seed !== undefined ? "seed " + c.seed : "", c.created || ""].filter(Boolean).join(" / ");
+  chip.appendChild(el("span", "inputs", candInputs(c)));
+  chip.title = [id, c.seed !== undefined ? "seed " + c.seed : "", c.created || ""]
+    .filter(Boolean).join(" / ");
   return chip;
+}
+
+/* what a take was made with: voice, tags, model and settings */
+function candInputs(c) {
+  var s = c.settings || {};
+  var num = function (v) { return typeof v === "number" ? v.toFixed(2) : "?"; };
+  var tags = (c.direction || "").replace(/\[([^\]]*)\]/g, "$1, ").replace(/[,\s]+$/, "");
+  return [c.voice_name || c.voice_id || "unknown voice",
+    tags ? "tags: " + tags : "no tags",
+    c.model_id || "",
+    "speed " + num(s.speed) + ", stability " + num(s.stability) +
+      ", similarity " + num(s.similarity_boost) + ", style " + num(s.style)]
+    .filter(Boolean).join("  ·  ");
 }
 
 /* Play one candidate through the chip's own play button, so the chip shows the
@@ -2386,7 +2401,7 @@ function renderReviewCard(item, f) {
   actions.appendChild(ok);
   var dir = el("input", "direction");
   dir.type = "text";
-  dir.placeholder = f.tone_direction ? "tone direction " + f.tone_direction : "direction for a retake";
+  dir.placeholder = f.tone_direction ? "tone direction: " + f.tone_direction : "direction for a retake";
   dir.value = state.directions[f.path] !== undefined ? state.directions[f.path] : (f.line_direction || "");
   dir.addEventListener("input", function () { state.directions[f.path] = dir.value; });
   actions.appendChild(dir);

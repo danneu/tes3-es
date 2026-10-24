@@ -260,8 +260,9 @@ class ElevenClient:
 def directed_text(direction: str, text: str, model_id: str) -> str:
     """Return the text to synthesize: the line led by its audio-tag direction.
 
-    A direction with no brackets is one tag, so "sneering" becomes
-    "[sneering]" and is never read aloud. Raises ValueError for a direction,
+    A direction with no brackets is one tag, so "slow, angry" becomes
+    "[slow, angry]" and is never read aloud; the owner never types brackets
+    (`tools/voice/tones.py#plain_direction`). Raises ValueError for a direction,
     or a line holding brackets of its own ("[Gran bostezo.]"), on a model
     outside TAG_MODELS (plan/261023-0940/I6).
     """

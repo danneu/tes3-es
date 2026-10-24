@@ -275,15 +275,15 @@
       },
       "tones": {
         "aggressive": {
-          "direction": "[angry]",
+          "direction": "angry",
           "voice_id": "oRJzwBJxNAbqQMXNKTLr",
           "voice_name": "Dark Elf, male (auto, aggressive)"
         },
         "fear": {
-          "direction": "[scared]"
+          "direction": "scared"
         },
         "pain": {
-          "direction": "[in pain]"
+          "direction": "in pain"
         }
       },
       "voice_id": "wpSB3l133nxlFgRqjb9C",
@@ -363,15 +363,15 @@
       },
       "tones": {
         "aggressive": {
-          "direction": "[angry]",
+          "direction": "angry",
           "voice_id": "phWuxJz4D2vToVL1g100",
           "voice_name": "Orc, female (aggressive, fighting)"
         },
         "fear": {
-          "direction": "[scared]"
+          "direction": "scared"
         },
         "pain": {
-          "direction": "[in pain]"
+          "direction": "in pain"
         }
       },
       "voice_id": "95wOARZN5Ko2COWqZsb3",
@@ -416,15 +416,18 @@
       },
       "tones": {
         "aggressive": {
-          "direction": "[slow, angry]",
+          "direction": "slow, angry",
           "voice_id": "D2wMsTtY38XeGtZ9skhO",
           "voice_name": "Ordinator (auto, aggressive)"
         },
         "fear": {
-          "direction": "[scared]"
+          "direction": "scared"
+        },
+        "neutral": {
+          "direction": "slow"
         },
         "pain": {
-          "direction": "[in pain]"
+          "direction": "in pain"
         }
       },
       "voice_id": "VD0Ko1bvKo3GFHhdQXq2",

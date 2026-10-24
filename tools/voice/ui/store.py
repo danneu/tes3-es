@@ -120,7 +120,7 @@ def prepare_tones(given: object) -> dict[str, dict[str, Any]]:
         if not isinstance(own, dict):
             continue
         kept: dict[str, Any] = {}
-        direction = str(own.get("direction") or "").strip()
+        direction = tones.plain_direction(str(own.get("direction") or ""))
         if direction:
             kept["direction"] = direction
         for field in tones.VOICE_FIELDS:

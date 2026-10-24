@@ -13,8 +13,8 @@ BANK: dict[str, Any] = {
     "voice_id": "base", "voice_name": "Base", "model_id": "eleven_v4",
     "settings": dict(store.DEFAULT_SETTINGS),
     "tones": {
-        "aggressive": {"direction": "[angry]"},
-        "fear": {"direction": "[scared]", "voice_id": "afraid", "voice_name": "Afraid",
+        "aggressive": {"direction": "angry"},
+        "fear": {"direction": "scared", "voice_id": "afraid", "voice_name": "Afraid",
                  "settings": {"stability": 0.2}},
     },
 }
@@ -45,7 +45,7 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(fear.voice["model_id"], "eleven_v4")
         self.assertEqual(fear.voice["settings"]["stability"], 0.2)
         self.assertEqual(fear.voice["settings"]["similarity_boost"], 0.75)
-        self.assertEqual(fear.direction, "[scared]")
+        self.assertEqual(fear.direction, "scared")
 
     def test_a_tone_the_bank_leaves_out_speaks_plainly_with_the_base_voice(self) -> None:
         pain = tones.resolve("d/m/Hit_DM001.mp3", BANK, {})
@@ -58,14 +58,14 @@ class ResolveTests(unittest.TestCase):
         overrides = {"d/m/hlo_dm001.mp3": tones.Override("aggressive", "")}
         line = tones.resolve("d/m/Hlo_DM001.mp3", BANK, overrides)
         self.assertEqual((line.name, line.source, line.direction),
-                         ("aggressive", "override", "[angry]"))
+                         ("aggressive", "override", "angry"))
 
     def test_a_line_direction_beats_the_tones(self) -> None:
-        overrides = {"d/m/atk_dm001.mp3": tones.Override("", "[sneering]")}
+        overrides = {"d/m/atk_dm001.mp3": tones.Override("", "sneering")}
         line = tones.resolve("d/m/Atk_DM001.mp3", BANK, overrides)
         self.assertEqual((line.name, line.source), ("aggressive", "rule"))
         self.assertEqual((line.direction, line.line_direction, line.tone_direction),
-                         ("[sneering]", "[sneering]", "[angry]"))
+                         ("sneering", "sneering", "angry"))
 
 
 class OverrideTableTests(unittest.TestCase):
@@ -80,12 +80,12 @@ class OverrideTableTests(unittest.TestCase):
         tones.set_override(self.table, "d/m/Hlo_DM001.mp3", direction="[whispering]")
         tones.set_override(self.table, "d/m/Hlo_DM001.mp3", tone="pain")
         self.assertEqual(tones.read_overrides(self.table), {
-            "d/m/hlo_dm001.mp3": tones.Override("pain", "[whispering]"),
+            "d/m/hlo_dm001.mp3": tones.Override("pain", "whispering"),
             "d/m/hlo_dm002.mp3": tones.Override("fear", ""),
         })
         self.assertEqual(self.table.read_text(encoding="utf-8").splitlines(), [
             "path\ttone\tdirection",
-            "d/m/Hlo_DM001.mp3\tpain\t[whispering]",
+            "d/m/Hlo_DM001.mp3\tpain\twhispering",
             "d/m/Hlo_DM002.mp3\tfear\t",
         ])
         tones.set_override(self.table, "d/m/Hlo_DM002.mp3", tone="")
@@ -151,7 +151,7 @@ class GenerateTests(unittest.TestCase):
     def test_the_line_is_generated_with_its_tone(self) -> None:
         meta = self.state.generate("d/m/Atk_DM001.mp3")
         self.assertEqual(self.sent(), "[angry] ¡Muere!")
-        self.assertEqual((meta["tone"], meta["direction"]), ("aggressive", "[angry]"))
+        self.assertEqual((meta["tone"], meta["direction"]), ("aggressive", "angry"))
         self.assertEqual(tones.read_overrides(self.state.tones_path), {})
 
     def test_a_typed_direction_is_saved_for_the_next_take(self) -> None:
@@ -167,6 +167,20 @@ class GenerateTests(unittest.TestCase):
         self.state.generate("d/m/Atk_DM001.mp3")
         self.assertEqual(self.state.client.text_to_speech.call_args.args[0], "afraid")
         self.assertEqual(self.sent(), "[scared] ¡Muere!")
+
+
+class PlainDirectionTests(unittest.TestCase):
+    """The owner never types brackets; the send adds them (eleven.directed_text)."""
+
+    def test_brackets_come_off_and_tags_join_with_commas(self) -> None:
+        self.assertEqual(tones.plain_direction("[slow, angry]"), "slow, angry")
+        self.assertEqual(tones.plain_direction("[slow][angry]"), "slow, angry")
+        self.assertEqual(tones.plain_direction(" slow,  angry "), "slow, angry")
+        self.assertEqual(tones.plain_direction(""), "")
+
+    def test_a_plain_direction_is_sent_as_one_tag(self) -> None:
+        self.assertEqual(eleven.directed_text("slow, angry", "¡Fuera!", "eleven_v4"),
+                         "[slow, angry] ¡Fuera!")
 
 
 if __name__ == "__main__":
