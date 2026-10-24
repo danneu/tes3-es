@@ -96,6 +96,13 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'load-order': ['python3', '-m', 'tools.checks.load_order', '--layer', layer],
         'layer-clash': ['python3', '-m', 'tools.checks.layer_clash', '--layer', layer],
+        # Every topic the English game with the mod makes learnable is still
+        # learnable in the Spanish game with the plugin (a new topic whose
+        # Spanish name no line carries is `lost`). `linkmap check` does not
+        # apply: the plugin's lines have no aligned table or manifest of
+        # their own (tools/links/linkmap.py#mod_game).
+        'linkmap-learnable': ['python3', '-m', 'tools.links.linkmap', 'learnable',
+                              '--layer', layer],
         # The layer's own Spanish (tools/mods/store.py), as core's text is
         # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],

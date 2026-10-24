@@ -19,6 +19,7 @@ import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source, runner
+from tools.links import linkmap
 from tools.mods import generate, merge, release, source as mod_source_lib, store as mod_store
 from tools.mods.renames import Maps
 
@@ -197,13 +198,9 @@ class GeneratorTests(Fixture):
     def test_a_topic_with_no_spanish_id_stops_the_build(self) -> None:
         records = fx.source() + [fx.topic('unknown'), fx.info('u1', '', '')]
         self.make(records=records)
-        self.assertIn("topic 'unknown': topics.tsv gives no Spanish id", self.error())
-
-    def test_a_reordered_line_stops_the_build(self) -> None:
-        records = fx.source()
-        records[6]['prev_id'] = ''
-        self.make(records=records)
-        self.assertIn('a mod that reorders lines is not supported', self.error())
+        self.assertIn("topic 'unknown': neither the parent's topics.tsv nor the layer's "
+                      '(topics.tsv) gives it a Spanish id; the owner names a new topic',
+                      self.error())
 
     def test_a_hidden_topic_id_maps_and_an_own_record_the_source_lacks_fails(self) -> None:
         records = fx.source()
@@ -356,11 +353,16 @@ class DraftTests(Fixture):
         report = generate.refusal_report(self.tree, 'ed').read_text()
         self.assertIn('2 of 10.', report)
         self.assertIn('# kind not supported: Cell\t1\n', report)
-        self.assertIn('# new INFO\t1\n', report)
-        self.assertIn('\nDialogueInfo:kept:k3\tnew INFO\tthe parent has no line k3', report)
+        # A new line is placed and waits only for its Spanish (plan G3).
+        self.assertIn(f'# {generate.NEW_STRING}\t1\n', report)
+        self.assertIn(f"\nDialogueInfo:kept:k3\t{generate.NEW_STRING}\ttext: no Spanish of "
+                      "ours for 'Kept three.'", report)
         self.assertEqual(generate.read_refused(self.tree, 'ed'),
                          {'Cell:Hall': 'kind not supported: Cell',
-                          'DialogueInfo:kept:k3': 'new INFO'})
+                          'DialogueInfo:kept:k3': generate.NEW_STRING})
+        placed = self.by_id(generate.read_placed(self.tree, 'ed'))
+        self.assertEqual((placed['k2']['next_id'], placed['k3']['prev_id']), ('k3', 'k2'))
+        self.assertEqual(placed['k3']['text'], '')
 
     def test_a_layer_that_is_not_a_draft_still_fails_on_a_refusal(self) -> None:
         self.make(records=self.records())
@@ -375,7 +377,7 @@ class DraftTests(Fixture):
         self.build()
         self.assertEqual(sorted(mod_coverage.problems(self.tree, 'ed')[0]),
                          ['refused Cell:Hall: kind not supported: Cell',
-                          'refused DialogueInfo:kept:k3: new INFO'])
+                          f'refused DialogueInfo:kept:k3: {generate.NEW_STRING}'])
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
         self.assertEqual(check_esm_reverts.mod_findings('ed'), [])
         self.assertNotIn(('DialogueInfo', 'kept', 'k3'), layer_clash.emitted(self.tree, 'ed'))
@@ -495,14 +497,16 @@ class LoadOrderTests(Fixture):
         self.maps = Maps(self.tree, 'ed')
 
     def check(self, plugin: list[Record], before_core: bool = False) -> list[str]:
-        keys = [generate.mapped_key(self.maps, r, d)
-                for r, d in generate.with_dialogue(fx.source())]
+        keys = [(key, merge.deleted(r)) for r, d in generate.with_dialogue(fx.source())
+                for key in generate.mapped_keys(self.maps, r, d)]
         by = {generate.emitted_key(r, d): r for r, d in generate.with_dialogue(self.built)}
         mine = load_order.plugin_file(fx.MOD, plugin)
         files = ([*self.maps.english_files, mine, *self.maps.parent_files] if before_core
                  else [*self.maps.english_files, *self.maps.parent_files, mine])
+        targets, problems = load_order.target_orders(self.maps, fx.source(), {})
+        self.assertEqual(problems, [])
         return load_order.check(files, fx.MOD, keys, self.maps.erased_topics,
-                                self.maps.parent_state, by)
+                                self.maps.parent_state, by, targets)
 
     def test_the_generated_plugin_after_core_passes(self) -> None:
         self.assertEqual(self.check(self.built), [])
@@ -525,6 +529,216 @@ class LoadOrderTests(Fixture):
         plugin[5] = fx.topic('rumors')
         found = self.check(plugin)
         self.assertTrue(any('rumors' in line and 'live again' in line for line in found), found)
+
+
+class DialogueOrderTests(Fixture):
+    """Plan G3-G5: new, moved and deleted lines, topics renamed per master
+    and new topics, each proven by `load-order` against the mod's English
+    order mapped to the parent (tools/mods/topic_order.py)."""
+
+    def order(self, records: list[Record], topic: str) -> list[str]:
+        """The ids the engine leaves under `topic` after core and the
+        plugin `records`."""
+        maps = Maps(self.tree, 'ed')
+        state = merge.load(maps.english_files + maps.parent_files
+                           + [load_order.plugin_file(fx.MOD, records)])
+        return [str(line.record['id']) for line in state.order(topic)]
+
+    def passes(self) -> list[Record]:
+        """Generate, write the plugin and check it: load-order, mod-coverage
+        and esm-reverts find nothing."""
+        built = self.generate()
+        self.write_built(built)
+        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
+        self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
+        self.assertEqual([f.line() for f in check_esm_reverts.mod_findings('ed')], [])
+        return built
+
+    def test_a_moved_line_takes_its_new_place_under_the_parent_ids(self) -> None:
+        records = fx.source()
+        records[6]['prev_id'] = ''  # b moves before a, whose id core regenerated as A2
+        self.make(records=records)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual((lines['b']['prev_id'], lines['b']['next_id']), ('', 'A2'))
+        self.assertEqual((lines['A2']['prev_id'], lines['A2']['next_id']), ('b', 'c'))
+        self.assertEqual(self.order(built, 'rumores'), ['b', 'A2', 'c'])
+        # A line out of its target place fails.
+        lines['b']['prev_id'] = 'c'
+        maps = Maps(self.tree, 'ed')
+        found = load_order.check(
+            maps.english_files + maps.parent_files + [load_order.plugin_file(fx.MOD, built)],
+            fx.MOD, [], set(), maps.parent_state, {},
+            load_order.target_orders(maps, records, {})[0])
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("the topic 'rumores' is not in its target order (the mod's English "
+                      'order mapped to the parent)', found[0])
+
+    def test_a_new_line_goes_after_the_sex_twin_core_added(self) -> None:
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k1F', filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.')]
+        records = fx.source() + [fx.info('k3', 'k1', 'Kept three.')]
+        self.make(records=records, core_files=core, store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'k3', {'text': 'Kept three.'}, text='Tres.', _topic='kept')])
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual((lines['k3']['prev_id'], lines['k3']['next_id']), ('k1F', 'k2'))
+        self.assertEqual((lines['k2']['prev_id'], lines['k3']['text']), ('k3', 'Tres.'))
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k1F', 'k3', 'k2'])
+
+    def test_a_draft_places_a_new_line_that_waits_for_its_spanish(self) -> None:
+        records = fx.source() + [fx.info('k3', '', 'Kept three.')]
+        self.make(records=records, draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertNotIn('k3', self.by_id(made.records))
+        placed = self.by_id(made.placed)
+        self.assertEqual((placed['k3']['prev_id'], placed['k3']['next_id']), ('', 'k1'))
+        self.assertEqual(self.order(made.placed, 'kept'), ['k3', 'k1', 'k2'])
+
+    def test_a_deleted_line_deletes_the_parent_line_in_place(self) -> None:
+        records = fx.source()
+        records[6] = dict(records[6], flags='DELETED')
+        self.make(records=records)
+        built = self.passes()
+        line = self.by_id(built)['b']
+        self.assertEqual((line['flags'], line['prev_id'], line['next_id'], line['text']),
+                         ('DELETED', 'A2', 'c', 'Rumor B es.'))
+        self.assertEqual(self.order(built, 'rumores'), ['A2', 'c'])
+        # A plugin that leaves the line live fails both checks.
+        line['flags'] = ''
+        self.write_built(built)
+        self.assertIn('DialogueInfo:rumores:b is live from Mod.ESP; Mod.ESP deletes it',
+                      load_order.problems(self.tree, 'ed')[0])
+        self.assertIn('the plugin holds DialogueInfo:rumores:b live, which its source record '
+                      'deletes', mod_coverage.record_problems(
+                          Maps(self.tree, 'ed'), records, built))
+
+    def per_master(self) -> dict[str, list[Record]]:
+        """Core renames `kept` per master: k1 under `guardado`, k2 under
+        `conservado`."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [fx.topic('kept', deleted=True)]
+        core['04_Dialogue/0003_guardado.json'] = [fx.topic('guardado'),
+                                                  fx.info('k1', '', 'Uno.')]
+        core['04_Dialogue/0004_conservado.json'] = [fx.topic('conservado'),
+                                                    fx.info('k2', '', 'Dos.')]
+        return core
+
+    def test_a_topic_core_renames_per_master_splits_by_the_line_s_master(self) -> None:
+        records = fx.source()
+        self.make(records=records, core_files=self.per_master())
+        write(self.tree.place('core', 'topics'),
+              '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              f'{fx.MASTER}\tTopic\tkept\tguardado\t\n{fx.MASTER}\tTopic\tkept\tconservado\t\n'
+              f'{fx.MASTER}\tTopic\trumors\trumores\t\n')
+        built = self.passes()
+        self.assertEqual([r['id'] for r in built if r['type'] == 'Dialogue'],
+                         ['rumores', 'conservado', 'guardado'])
+        line = self.by_id(built)['k2']
+        self.assertEqual((line['prev_id'], line['text'], line['speaker_class']),
+                         ('', 'Dos.', 'Scout'))
+        self.assertEqual(self.order(built, 'conservado'), ['k2'])
+        # A new line has no master to follow.
+        fx.write_source(self.tree, 'ed', records + [fx.info('k3', 'k2', 'Kept three.')])
+        self.assertIn('none holds it, so the line has no master to follow', self.error())
+
+    def test_two_english_topics_core_merges_keep_both_mods_changes(self) -> None:
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [fx.topic('kept', deleted=True)]
+        core['04_Dialogue/0001_rumores.json'] += [fx.info('k1', 'c', 'Uno.'),
+                                                  fx.info('k2', 'k1', 'Dos.')]
+        records = fx.source()[:7] + [fx.info('r4', 'c', 'Rumor four.'), fx.topic('kept'),
+                                     fx.info('k3', 'k2', 'Kept three.')]
+        self.make(records=records, core_files=core, store=[
+            fx.header_own(records),
+            fx.own('DialogueInfo', 'r4', {'text': 'Rumor four.'}, text='Cuatro.',
+                   _topic='rumores'),
+            fx.own('DialogueInfo', 'k3', {'text': 'Kept three.'}, text='Tres.',
+                   _topic='rumores')])
+        write(self.tree.place('core', 'topics'),
+              '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              f'{fx.MASTER}\tTopic\tkept\trumores\t\n{fx.MASTER}\tTopic\trumors\trumores\t\n')
+        built = self.passes()
+        # Each mod line follows its English line before it; a parent line of
+        # the other English topic stays right after the line before it, so
+        # r4 lands after the kept lines that followed c.
+        self.assertEqual(self.order(built, 'rumores'), ['A2', 'b', 'c', 'k1', 'k2', 'r4', 'k3'])
+
+    def new_topic(self) -> list[Record]:
+        return fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.'),
+                              fx.script('teach', 'AddTopic "cursed"')]
+
+    def test_a_new_topic_waits_for_the_layer_s_row_then_takes_it(self) -> None:
+        records = self.new_topic()
+        store = [fx.header_own(records), fx.own(
+            'DialogueInfo', 'n1', {'text': 'The cursed ones.'}, text='Los malditos.',
+            _topic='maldito')]
+        self.make(records=records, store=store, draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual({item.record: item.reason for item in made.refused
+                          if item.record != 'Header'},
+                         {'Dialogue:cursed': 'new topic', 'DialogueInfo:cursed:n1': 'new topic',
+                          'Script:teach': 'new topic'})
+        self.make(records=records, store=store)
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              'Mod\tTopic\tcursed\tmaldito\t\n')
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual((lines['maldito']['type'], lines['n1']['text']),
+                         ('Dialogue', 'Los malditos.'))
+        self.assertIn('AddTopic "maldito"', lines['teach']['text'])
+        self.assertEqual(self.order(built, 'maldito'), ['n1'])
+
+    def test_a_layer_row_may_name_only_a_new_topic(self) -> None:
+        self.make(records=self.new_topic())
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              'Mod\tTopic\tcursed\tkept\t\nMod\tTopic\trumors\trumores2\t\n')
+        error = self.error()
+        self.assertIn("the topic 'rumors' is the parent's", error)
+        self.assertIn("the Spanish id 'kept' of 'cursed' is already a topic of the parent",
+                      error)
+        self.assertIn("Dialogue:cursed: the layer names the new topic 'cursed' 'kept', which "
+                      'the parent already carries', error)
+
+
+class LearnableTests(Fixture):
+    """`linkmap-learnable` over a mod layer's game (tools/links/linkmap.py#mod_game):
+    a new topic the English mod teaches must stay learnable in Spanish."""
+
+    def statuses(self, spanish: str) -> dict[str, str]:
+        """English topic -> status, with k2's Spanish `spanish`."""
+        records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
+        records[8]['text'] = 'Kept two, about the cursed.'
+        self.make(records=records, store=[
+            fx.header_own(records),
+            fx.own('DialogueInfo', 'k2', {'text': 'Kept two, about the cursed.'},
+                   text=spanish, _topic='kept'),
+            fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'}, text='Los malditos.',
+                   _topic='maldito')])
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              'Mod\tTopic\tcursed\tmaldito\t\n')
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        self.write_built(self.generate())
+        return {item.topic_en: item.status for item in linkmap.mod_learnable('ed')}
+
+    def test_a_new_topic_no_spanish_line_names_is_lost(self) -> None:
+        self.assertEqual(self.statuses('Dos, de los condenados.')['cursed'], 'lost')
+
+    def test_a_new_topic_a_declared_spanish_line_names_is_ok(self) -> None:
+        self.assertEqual(self.statuses('Dos, del maldito.')['cursed'], 'accident-only')
+        write(self.tree.place('ed', 'links'), '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+              'link\tk2\t\tmaldito\t\t\n')
+        self.assertEqual({item.topic_en: item.status
+                          for item in linkmap.mod_learnable('ed')}['cursed'], 'ok')
+
+    def test_the_run_holds_the_layer_s_learnable_check(self) -> None:
+        self.assertEqual(runner.mod_commands('ed')['ed' + runner.SEP + 'linkmap-learnable'],
+                         ['python3', '-m', 'tools.links.linkmap', 'learnable', '--layer', 'ed'])
 
 
 class EsmRevertsTests(Fixture):

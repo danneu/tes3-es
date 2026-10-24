@@ -621,3 +621,11 @@ Rule: a mod layer's own Spanish is sparse tes3conv records in its `plugins` part
 Why: the batch tools and core's gates then work on a layer's text (`docs/plans/20261023-pfp-replacement-layer.md`, D2, D3, I5).
 
 Rejected: a TSV text table, which needs its own tooling; storing whole Spanish scripts, which drift from the pin.
+
+## TOOL-0483. A mod layer's dialogue order (2026-10-24)
+
+Rule: a mod layer's lines take their place from the mod's English order mapped onto core's ids per Spanish topic (`tools/mods/topic_order.py`): new lines keep the mod's id, DELETED lines delete core's, core's other lines stay after their predecessor. A topic core renames per master takes each line where core's file holds it; a new topic takes its id from the layer's `topics.tsv`. `load-order` replays the plugin, and a draft's `placed.json`, against that order. `<layer>:linkmap-learnable` keeps the layer's topics learnable. Amends TOOL-0480, TOOL-0481.
+
+Why: PfP adds, moves and deletes lines and adds topics (`docs/plans/20261023-pfp-replacement-layer.md`, G3-G5); the mapped English order keeps core's sex twins whole, and a new topic no Spanish line names would pass.
+
+Rejected: the mod's prev_id through the id map (core's twins move lines); ordering each English topic alone (merged topics overwrite each other); `linkmap check` on a layer (no aligned table).

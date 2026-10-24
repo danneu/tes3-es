@@ -6,10 +6,13 @@ literals; its parent (core) renamed some of them. Both the generator
 they cannot disagree, and nothing copies a map into the layer:
 
   topics    an English topic id -> the parent's Spanish id (topics.tsv),
-            one Spanish id across the masters or an error;
+            one Spanish id across the masters or an error; a topic the
+            parent renames per master has one Spanish id per master
+            (`topics_of`), and a topic the parent lacks takes the layer's
+            own `topics.tsv` row (`own_rows`, plan G5);
   infos     an English INFO -> the parent's paired id (align's id pairs,
-            `tools/tree/align.py#id_pairs_path`, else the same id) and
-            back;
+            `tools/tree/align.py#id_pairs_path`, else the same id under the
+            one Spanish topic that holds it) and back;
   cells     a cell value -> the Spanish value that covers the same cells
             (cell-parity's pairing and cover, tools/checks/cell_parity.py),
             and an exact cell name -> its Spanish name;
@@ -25,6 +28,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from functools import cached_property
+import json
 import os
 from pathlib import Path
 from typing import Any
@@ -54,6 +58,8 @@ class MapError(ValueError):
 
 # Refusal reasons more than one lookup gives.
 CELL_VALUE = 'cell value with no Spanish value'
+PER_MASTER = 'topic core renames per master'
+NEW_TOPIC = 'new topic'
 LITERALS = "literals core's script pairs by position do not match"
 
 
@@ -80,37 +86,86 @@ class Maps:
         return topic_registry.read_registry(self.layout.place(self.parent, 'topics'))
 
     @cached_property
-    def topic_rows(self) -> dict[str, set[str]]:
-        """English Topic id (folded) -> the Spanish ids topics.tsv gives it."""
+    def own_registry(self) -> topic_registry.Registry:
+        """The layer's own `topics.tsv`: the Spanish id of each topic the
+        mod adds, which the parent does not carry (plan G5). A layer that
+        adds none has none."""
+        return topic_registry.read_registry(self.layout.place(self.layer.id, 'topics'))
+
+    @staticmethod
+    def rows_of(registry: topic_registry.Registry) -> dict[str, set[str]]:
         out: dict[str, set[str]] = defaultdict(set)
-        for row in self.registry.rows:
+        for row in registry.rows:
             if row.kind == 'Topic' and row.topic_en and row.topic_es:
                 out[fold(row.topic_en)].add(row.topic_es)
         return out
 
     @cached_property
+    def topic_rows(self) -> dict[str, set[str]]:
+        """English Topic id (folded) -> the Spanish ids topics.tsv gives it."""
+        return self.rows_of(self.registry)
+
+    @cached_property
+    def own_rows(self) -> dict[str, set[str]]:
+        """English Topic id (folded) -> the Spanish id the layer's own
+        topics.tsv gives a topic the parent lacks."""
+        return self.rows_of(self.own_registry)
+
+    @cached_property
     def es_to_en(self) -> dict[str, set[str]]:
         """Spanish topic id (folded) -> its English ids (folded), as
-        `check_esm_reverts.registry_map` reads topics.tsv."""
+        `check_esm_reverts.registry_map` reads topics.tsv: the parent's rows
+        and the layer's own."""
         out: dict[str, set[str]] = defaultdict(set)
-        for row in self.registry.rows:
-            if row.topic_es and row.topic_en:
-                out[fold(row.topic_es)].add(fold(row.topic_en))
+        for registry in (self.registry, self.own_registry):
+            for row in registry.rows:
+                if row.topic_es and row.topic_en:
+                    out[fold(row.topic_es)].add(fold(row.topic_en))
         return out
+
+    def own_problems(self) -> list[str]:
+        """The layer's own rows that cannot name a new topic: one the
+        parent already renames, two Spanish ids for one topic, or a Spanish
+        id the parent's merged state already holds (the lines would join
+        that topic)."""
+        out: list[str] = []
+        for english, spanish in sorted(self.own_rows.items()):
+            if english in self.topic_rows:
+                out.append(f'{self.own_registry.path}: the topic {english!r} is the parent\'s '
+                           '(its topics.tsv renames it); a layer row may only name a new topic')
+            if len({fold(s) for s in spanish}) > 1:
+                out.append(f'{self.own_registry.path}: the topic {english!r} has '
+                           f'{len(spanish)} Spanish ids ({", ".join(sorted(spanish))})')
+            for name in sorted(spanish):
+                if fold(name) in self.parent_state.topics:
+                    out.append(f'{self.own_registry.path}: the Spanish id {name!r} of '
+                               f'{english!r} is already a topic of the parent')
+        return out
+
+    def topics_of(self, english: str, kind: str = 'Topic') -> list[str]:
+        """Every id the parent (or, for a topic the parent lacks, the layer)
+        gives an English dialogue, in a fixed order: one for most topics,
+        one per master for a topic the parent renames per master (G4),
+        none for a topic nobody names. Only Topic ids differ between the
+        languages."""
+        if kind != 'Topic':
+            return [english]
+        found = self.topic_rows.get(fold(english)) or self.own_rows.get(fold(english), set())
+        return sorted({fold(s): s for s in found}.values(), key=fold)
 
     def topic(self, english: str, kind: str = 'Topic') -> str:
         """The parent's id of an English dialogue: a Topic through
-        topics.tsv (one Spanish id or an error), any other kind unchanged
-        (only Topic ids differ between the languages)."""
-        if kind != 'Topic':
-            return english
-        found = {fold(s): s for s in self.topic_rows.get(fold(english), set())}
+        topics.tsv (one Spanish id, the layer's own row for a topic the
+        parent lacks, or an error), any other kind unchanged."""
+        found = self.topics_of(english, kind)
         if len(found) != 1:
-            raise MapError(f'topic {english!r}: topics.tsv gives '
-                           + (f'{len(found)} Spanish ids ({", ".join(sorted(found.values()))})'
-                              if found else 'no Spanish id'),
-                           'topic core renames per master' if found else 'new topic')
-        return next(iter(found.values()))
+            if found:
+                raise MapError(f'topic {english!r}: topics.tsv gives {len(found)} Spanish ids '
+                               f'({", ".join(found)})', PER_MASTER)
+            raise MapError(f'topic {english!r}: neither the parent\'s topics.tsv nor the '
+                           f'layer\'s ({self.layout.place(self.layer.id, "topics").name}) '
+                           'gives it a Spanish id; the owner names a new topic', NEW_TOPIC)
+        return found[0]
 
     @cached_property
     def id_pairs(self) -> list[align.IdPair]:
@@ -138,14 +193,47 @@ class Maps:
 
     def info(self, topic: str, rid: str, kind: str = 'Topic') -> tuple[str, str]:
         """(Spanish topic, parent id) of an English INFO: align's pair when
-        it regenerated the id, else the same id under the mapped topic."""
+        it regenerated the id, else the same id under the mapped topic. Of
+        a topic the parent renames per master, the line goes to the one
+        Spanish topic whose parent order holds its id (G4); a line none of
+        them holds has no master to follow."""
         found = self.info_pairs.get((fold(topic), fold(rid)), [])
         if len(found) > 1:
             raise MapError(f'INFO {topic}/{rid}: align pairs it with '
                            + ', '.join(f'{t}/{i}' for t, i in found), 'INFO paired twice')
         if found:
             return found[0]
-        return self.topic(topic, kind), rid
+        topics = self.topics_of(topic, kind)
+        if len(topics) < 2:
+            return self.topic(topic, kind), rid
+        holders = [name for name in topics if fold(rid) in self.parent_lines.get(fold(name), ())]
+        if len(holders) != 1:
+            raise MapError(f'INFO {topic}/{rid}: core renames {topic!r} per master '
+                           f'({", ".join(topics)}) and '
+                           + (f'{len(holders)} of them hold it' if holders else
+                              'none holds it, so the line has no master to follow'),
+                           'new INFO under a topic core renames per master')
+        return holders[0], rid
+
+    @cached_property
+    def parent_lines(self) -> dict[str, set[str]]:
+        """Folded Spanish topic -> the folded ids of the live INFOs the
+        parent's dialogue files put under it: the light index `info` reads
+        for a topic renamed per master (a tenth of the merged state's cost,
+        which `layer-clash` does not need)."""
+        out: dict[str, set[str]] = defaultdict(set)
+        for item in self.layout.ancestry(self.parent):
+            for directory in self.layout.plugin_dirs(item.id):
+                for part in sorted(directory.glob('*_Dialogue')):
+                    for path in sorted(part.glob('*.json')):
+                        current = ''
+                        for rec in json.loads(path.read_text(encoding='utf-8')):
+                            if rec.get('type') == 'Dialogue':
+                                current = '' if merge.deleted(rec) else fold(rec.get('id'))
+                            elif rec.get('type') == 'DialogueInfo' and current and \
+                                    not merge.deleted(rec):
+                                out[current].add(fold(rec.get('id')))
+        return out
 
     # --- the merged state ---------------------------------------------------
 

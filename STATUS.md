@@ -111,13 +111,19 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0 and P1 done: `layers/pfp/` is a draft layer with its own records
-  store; brief `docs/briefs/20261024-pfp-p1-brief.md`; the format review
-  of names, books and settings is in `layers/pfp/keep/format-reviewed.tsv`;
-  P2, the dialogue, is next). Core keeps a vanilla typo in a few records
-  that PfP fixes and core spells right elsewhere ("de Rilm", "San Felm",
-  "M'aiq", "Hort Ledd"); the review also listed core names left in
-  lowercase and settings without a final period: check each in core.
+  (P0-P2 done: a draft layer with its own records store, brief
+  `docs/briefs/20261024-pfp-p1-brief.md`, the format review in
+  `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483); P3,
+  the sex splits, is next). Open for the layer: 22 format-flagged
+  dialogue lines (`tmp/pfp/format-flagged-dialogue.json`) want own Spanish,
+  but a voiced one keeps core's (D4); `pfp:linkmap-learnable` lists 5 lost
+  topics until P5: `Bal Ur` and `Cursed People` need their lines' Spanish
+  and link rows in a layer `links.tsv`, and `fire petals`, `the Dark Elven Curse`
+  and `Varus Vantinius` are taught only by PfP's changed lines. Core keeps
+  vanilla typos PfP fixes and core spells right elsewhere ("de Rilm", "San
+  Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn", `%PCCLass`), names
+  left in lowercase, settings with no final period, and a singular "el
+  cangrejo de fango" for "mudcrabs": check each in core.
   `just build pfp` writes the
   draft plugin and `tmp/pfp/Patch for Purists.refused.tsv`, the refusals by
   reason; `python3 -m tools.mods.strings list --layer pfp --counts` counts

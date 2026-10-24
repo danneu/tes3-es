@@ -89,6 +89,13 @@ class InfoOrder:
         self.next[before], self.prev[key] = key, before
         self.next[key], self.prev[after] = after, key
 
+    def copy(self) -> InfoOrder:
+        """An order to insert into that leaves this one as it is; the lines'
+        records are shared."""
+        out = InfoOrder()
+        out.lines, out.prev, out.next = dict(self.lines), dict(self.prev), dict(self.next)
+        return out
+
     def insert(self, rec: Record, file: str) -> None:
         key = fold(rec.get('id'))
         prev = fold(rec.get('prev_id'))

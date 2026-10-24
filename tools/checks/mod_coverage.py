@@ -10,12 +10,13 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
            its English equals the source's, or the partner's for a
            format-only change the review cleared; every map lookup the
            generator makes succeeds (tools/mods/generate.py#Texts);
-  records  the plugin holds one record per source record, by mapped key,
-           and nothing else: no DELETED record and no English id of a topic
-           the parent erases;
-  current  the plugin, the refusal report and the strings report are
-           exactly what the generator makes now, so each visible string it
-           holds is the Spanish it resolves to.
+  records  the plugin holds one record per source record, by mapped key
+           (one per master for a dialogue the parent renames per master),
+           and nothing else: a DELETED record only where its source record
+           is DELETED, and no English id of a topic the parent erases;
+  current  the plugin, a draft's placed plugin, the refusal report and the
+           strings report are exactly what the generator makes now, so each
+           visible string it holds is the Spanish it resolves to.
 
 A draft layer's build refuses records instead of failing: each refusal is
 one problem here, and the record is not expected in the plugin (plan I1 of
@@ -47,20 +48,26 @@ def record_problems(maps: Maps, source: list[Record], built: list[Record],
     is one of its fields, and the header is always expected."""
     out: list[str] = []
     expected: Counter[generate.Key] = Counter()
+    gone: set[generate.Key] = set()
     for rec, dial in generate.with_dialogue(source):
         key = mod_source.record_key(rec, str((dial or {}).get('id', '')))
         if key != 'Header' and key in refused:
             continue
         try:
-            expected[generate.mapped_key(maps, rec, dial)] += 1
+            for mapped in generate.mapped_keys(maps, rec, dial):
+                expected[mapped] += 1
+                if merge.deleted(rec):
+                    gone.add(mapped)
         except MapError as error:
             out.append(f'{mod_source.record_key(rec, str((dial or {}).get("id", "")))}: {error}')
     held: Counter[generate.Key] = Counter()
     for rec, dial in generate.with_dialogue(built):
         key = generate.emitted_key(rec, dial)
         held[key] += 1
-        if merge.deleted(rec):
-            out.append(f'the plugin holds a DELETED record {generate.show_key(key)}')
+        if merge.deleted(rec) != (key in gone):
+            out.append(f'the plugin holds {generate.show_key(key)} '
+                       + ('DELETED, which its source record is not' if merge.deleted(rec) else
+                          'live, which its source record deletes'))
         if rec.get('type') == 'Dialogue' and merge.fold(rec.get('id')) in maps.erased_topics:
             out.append(f'the plugin writes the topic {rec.get("id")!r}, which the parent erases')
     out += [f'the plugin lacks {generate.show_key(k)}' for k in expected - held]
@@ -107,6 +114,13 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     out += record_problems(maps, source.records, built, refused)
     if made is not None:
         out += current_problems(made.records, built)
+        if layout.layer(layer).draft:
+            try:
+                placed = generate.read_placed(layout, layer)
+            except generate.GenerateError as error:
+                out.append(str(error))
+            else:
+                out += [f'placed: {line}' for line in current_problems(made.placed, placed)]
         if report != {item.record: generate.one_line(item.reason) for item in made.refused}:
             out.append('the refusal report differs from what the generator refuses; '
                        'run the build')

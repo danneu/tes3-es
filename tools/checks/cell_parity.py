@@ -702,8 +702,9 @@ def mod_check(layer: str, kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
     maps = Maps(layout, layer)
     src = mod_source.load(layout, layer)
     built = generate.read_built(layout, layer)
-    partners = {generate.mapped_key(maps, rec, dial): rec
-                for rec, dial in generate.emitted_source(layout, layer, src.records)}
+    partners = {key: rec
+                for rec, dial in generate.emitted_source(layout, layer, src.records)
+                for key in generate.mapped_keys(maps, rec, dial)}
     plugin = str(layout.layer(layer).mod)
     lines: list[str] = []
     for rec, dial in generate.with_dialogue(built):

@@ -1,0 +1,8 @@
+# The Spanish id of each topic Patch for Purists adds, which core does not
+# carry (plan G5 of docs/plans/20261023-pfp-replacement-layer.md). Same
+# columns as core's topics.tsv; `master` is the mod. Read by
+# tools/mods/renames.py#Maps.own_rows; a topic core already renames takes
+# core's row, never one here. The owner names each topic.
+# master	kind	topic_en	topic_es	note
+Patch for Purists	Topic	Bal Ur	Bal Ur	links core's Ascadian Isles line "las Ashlands de Bal Ur" (owner, 2026-10-23)
+Patch for Purists	Topic	Cursed People	Pueblo Maldito	links core's Dunmer line 17339189141133213639, "el Pueblo Oscuro, o el Pueblo Maldito" (owner, 2026-10-23)

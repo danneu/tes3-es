@@ -1032,8 +1032,9 @@ def mod_findings(layer: str) -> list[Finding]:
     renames = Renames(maps.es_to_en, cast(frozenset[tuple[str, str]],
                                           LazyPairs(lambda: maps.cell_pairs)))
     out = check_records(masters, [plugin], {}, renames)
-    partners = {generate.mapped_key(maps, rec, dial): rec
-                for rec, dial in generate.emitted_source(layout, layer, src.records)}
+    partners = {key: rec
+                for rec, dial in generate.emitted_source(layout, layer, src.records)
+                for key in generate.mapped_keys(maps, rec, dial)}
     for rec, dial in generate.with_dialogue(built):
         kind = str(rec.get("type"))
         if kind in plain:

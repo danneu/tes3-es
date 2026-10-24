@@ -89,7 +89,11 @@ mod's own file name from the mod and core's build (`tools/mods/`), and
 `just release <layer>` zips it with its own `pegar-en-openmw.cfg` block,
 pasted after tes3-es's (DEC-0479, TOOL-0480). A draft layer
 (`layers/pfp/`, `[mod] draft = true`) builds what it can, lists the rest in
-`tmp/<layer>/<plugin>.refused.tsv` and is not released (TOOL-0481).
+`tmp/<layer>/<plugin>.refused.tsv` and is not released (TOOL-0481). A
+mod's new, moved and deleted lines take their place from its English
+order mapped onto core's; a layer's `topics.tsv` names the topics the mod
+adds and its `links.tsv` adds link rows; `<layer>:linkmap-learnable`
+checks that its topics stay learnable (TOOL-0483).
 
 ## Credits
 

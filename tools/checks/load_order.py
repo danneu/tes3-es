@@ -1,20 +1,25 @@
 """The `load-order` check: a mod layer's plugin, merged as OpenMW merges it.
 
-Plan D7, I1, I3, I7. Replays the release's content order through the
+Plan D7, I1, I3, I7, G3-G5. Replays the release's content order through the
 engine's merge (tools/mods/merge.py): the English masters, the parent's
 content, then the layer's plugin. The final state must hold:
 
   - no refused file, no INFO with no dialogue, no INFO after a DELETED DIAL;
   - no live topic whose English id the parent erases (a renamed topic);
   - every record the source defines live from the layer's plugin, by
-    mapped key, with the plugin's text (a draft's refused records aside,
-    tools/mods/generate.py#read_refused);
-  - each topic the plugin touches in the parent's order, the plugin's lines
-    in place.
+    mapped key, with the plugin's text, and every INFO it deletes gone (a
+    draft's refused records aside, tools/mods/generate.py#read_refused);
+  - each topic the plugin touches in its target order: the mod's merged
+    English order mapped onto the parent, per Spanish topic, with the new,
+    moved and deleted lines (tools/mods/topic_order.py#target); a topic
+    with no placed line keeps the parent's order.
 
-The plugin's header masters list the parent plugins it needs, so a plugin
-loaded without them or before them is refused (plan E3). Prints one line
-per problem, then `load-order: N problems, F files`.
+A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
+which holds the INFOs refused only for a string too, so their place is
+proven before P5 translates them. The plugin's header masters list the
+parent plugins it needs, so a plugin loaded without them or before them is
+refused (plan E3). Prints one line per problem, then
+`load-order: N problems, F files`.
 
 Usage: python3 -m tools.checks.load_order --layer ID
 """
@@ -26,7 +31,7 @@ from typing import Any
 
 from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree, tree
-from tools.mods import generate, merge, source as mod_source
+from tools.mods import generate, merge, source as mod_source, topic_order
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
@@ -51,27 +56,35 @@ def live_file(state: merge.State, key: Key) -> tuple[Record, str] | None:
     return state.flat.get((key[0], key[1]))
 
 
-def check(files: list[merge.File], plugin: str, keys: list[Key], erased: set[str],
-          parent: merge.State, built: dict[Key, Record]) -> list[str]:
+def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
+          erased: set[str], parent: merge.State, built: dict[Key, Record],
+          targets: dict[str, list[str]] | None = None) -> list[str]:
     """Every problem of the merged state of `files` for the plugin named
     `plugin` (see the module docstring). `keys` are the source's records'
-    mapped keys, `erased` the English topic ids the parent erases,
-    `parent` the state without the plugin and `built` the plugin's records
-    by key, whose text the live ones must carry."""
+    mapped keys, each with whether the source deletes it, `erased` the
+    English topic ids the parent erases, `parent` the state without the
+    plugin, `built` the plugin's records by key, whose text the live ones
+    must carry, and `targets` each touched topic's target order (folded
+    topic -> ids); a touched topic without one keeps the parent's order."""
     state = merge.load(files)
     out = list(state.problems)
     for topic in sorted(erased & set(state.topics)):
         live = state.topics[topic]
         out.append(f'the topic {live.record.get("id")!r}, which the parent erases, is live '
                    f'again from {live.file}')
-    touched: set[str] = set()
-    for key in keys:
+    targets = targets or {}
+    touched: set[str] = set(targets)
+    for key, gone in keys:
         if key[0] == 'Header':
             continue
         if key[0] in ('Dialogue', 'DialogueInfo'):
             touched.add(key[1])
         found = live_file(state, key)
-        if found is None:
+        if gone:
+            if found is not None:
+                out.append(f'{generate.show_key(key)} is live from {found[1]}; {plugin} '
+                           'deletes it')
+        elif found is None:
             out.append(f'{generate.show_key(key)} is not live')
         elif merge.fold(found[1]) != merge.fold(plugin):
             out.append(f'{generate.show_key(key)} is live from {found[1]}, not {plugin}')
@@ -79,13 +92,48 @@ def check(files: list[merge.File], plugin: str, keys: list[Key], erased: set[str
             out.append(f'{generate.show_key(key)} is live with other values than {plugin} holds')
     for topic in sorted(touched):
         now = [merge.fold(line.record.get('id')) for line in state.order(topic)]
-        before = [merge.fold(line.record.get('id')) for line in parent.order(topic)]
-        if now != before:
-            moved = [rid for rid in now if rid not in before] or [
-                rid for rid in before if rid not in now] or ['the order']
-            out.append(f'the topic {topic!r} changes against the parent\'s: '
+        want = ([merge.fold(rid) for rid in targets[topic]] if topic in targets else
+                [merge.fold(line.record.get('id')) for line in parent.order(topic)])
+        if now != want:
+            moved = [rid for rid in now if rid not in want] or [
+                rid for rid in want if rid not in now] or [
+                f'{rid} at {n}' for n, (rid, other) in enumerate(zip(now, want))
+                if rid != other][:1]
+            out.append(f'the topic {topic!r} is not in its target order '
+                       + ('(the parent\'s)' if topic not in targets else
+                          "(the mod's English order mapped to the parent)") + ': '
                        + ', '.join(moved[:5]))
     return out
+
+
+def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
+                  ) -> tuple[dict[str, list[str]], list[str]]:
+    """Each touched Spanish topic's target order (folded topic -> ids) over
+    the source's placed INFOs: those the build emits or refuses only for a
+    string (tools/mods/topic_order.py), and the problems of the topics it
+    cannot map."""
+    problems: list[str] = []
+    groups: list[tuple[str, str, list[topic_order.Placed]]] = []
+    for rec, dial in generate.with_dialogue(records):
+        if rec.get('type') == 'Dialogue':
+            groups.append((str(rec['id']), str(rec.get('dialogue_type')), []))
+            continue
+        if rec.get('type') != 'DialogueInfo' or dial is None or not groups:
+            continue
+        reason = refused.get(mod_source.record_key(rec, str(dial.get('id'))))
+        if reason is not None and reason not in generate.STRING_REASONS:
+            continue
+        try:
+            topic, rid = maps.info(str(dial['id']), str(rec['id']),
+                                   str(dial.get('dialogue_type')))
+        except MapError as error:
+            problems.append(f'DialogueInfo:{dial.get("id")}:{rec.get("id")}: {error}')
+            continue
+        groups[-1][2].append(topic_order.Placed(rec, topic, rid))
+    try:
+        return topic_order.targets(maps, groups), problems
+    except MapError as error:
+        return {}, problems + [f'no target order: {error}']
 
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
@@ -94,13 +142,17 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     assert name is not None
     source = mod_source.load(layout, layer)
     built = generate.read_built(layout, layer)
-    keys = [generate.mapped_key(maps, rec, dial)
-            for rec, dial in generate.emitted_source(layout, layer, source.records)]
+    placed = generate.read_placed(layout, layer)
+    keys = [(key, merge.deleted(rec))
+            for rec, dial in generate.emitted_source(layout, layer, source.records)
+            for key in generate.mapped_keys(maps, rec, dial)]
+    targets, found = target_orders(maps, source.records,
+                                   generate.read_refused(layout, layer))
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
-    files = maps.english_files + maps.parent_files + [plugin_file(name, built)]
-    return (check(files, name, keys, maps.erased_topics, maps.parent_state, by_key),
-            len(files))
+    files = maps.english_files + maps.parent_files + [plugin_file(name, placed)]
+    return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
+                          targets), len(files))
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -8,14 +8,20 @@ or the parent's, and its ids mapped through the parent's renames
 reaches the plugin on the next build, and no non-text field can drift from
 the mod. The rules, per record class:
 
-  INFO        under the parent's topic (`Maps.topic`), with the parent's
-              paired id (`Maps.info`); prev_id and next_id are the lines
-              around it in the parent's merged order, after a check that the
-              mod keeps the English order. Cell values cover what their
-              English covers (`Maps.cell`). A line the parent splits by
-              player or speaker sex is an error until a mod needs it.
-  Dialogue    the parent's record for the mapped id; a topic the parent
-              does not carry is an error.
+  INFO        under the parent's topic (`Maps.topic`; of a topic the parent
+              renames per master, the one that holds the line, G4), with
+              the parent's paired id (`Maps.info`), or the mod's id for a
+              line the parent lacks; prev_id and next_id are the lines
+              around it in the mod's merged English order mapped onto the
+              parent (tools/mods/topic_order.py, G3). A DELETED one deletes
+              the parent's line (G5). Cell values cover what their English
+              covers (`Maps.cell`). A line the parent splits by player or
+              speaker sex is an error until a mod needs it.
+  Dialogue    the parent's record for each mapped id (one per master for a
+              topic the parent renames per master), each followed by the
+              INFOs that land on it; a topic the parent does not carry
+              takes the id the layer's own topics.tsv gives it (G5), and
+              without a row it is an error.
   Script      the mod's text, each visible literal ours or the parent's,
               each hidden topic or cell id through the renames; the engine
               compiles the text, so header and bytecode stay the mod's.
@@ -60,8 +66,8 @@ from typing import Any
 from tools.checks import cell_refs
 from tools.checks.check_esm_reverts import ADDTOPIC, line_ids
 from tools.layout import Tree, tree
-from tools.mods import merge, source as mod_source, store as mod_store
-from tools.mods.renames import LITERALS, MapError, Maps, fold, parent_size
+from tools.mods import merge, source as mod_source, store as mod_store, topic_order
+from tools.mods.renames import LITERALS, NEW_TOPIC, MapError, Maps, fold, parent_size
 from tools.tree import align, keeps
 from tools.tree.literals import script_literals, sub_script_literals
 
@@ -108,15 +114,27 @@ class Refusal:
 
 # --- keys ------------------------------------------------------------------------
 
+def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
+    """The keys a source record lands on in the merged store: what the
+    plugin emits for it and what the engine replaces. Only a Dialogue the
+    parent renames per master has more than one (G4)."""
+    if rec.get('type') == 'Dialogue':
+        names = maps.topics_of(str(rec['id']), str(rec.get('dialogue_type')))
+        if len(names) < 2:
+            names = [maps.topic(str(rec['id']), str(rec.get('dialogue_type')))]
+        return [('Dialogue', fold(name)) for name in names]
+    return [mapped_key(maps, rec, dial)]
+
+
 def mapped_key(maps: Maps, rec: Record, dial: Record | None) -> Key:
-    """The key a source record lands on in the merged store: what the
-    plugin emits for it and what the engine replaces. `dial` is the
-    source's Dialogue an INFO follows."""
+    """The key a source record lands on in the merged store (one of
+    `mapped_keys` for a Dialogue). `dial` is the source's Dialogue an INFO
+    follows."""
     kind = str(rec.get('type'))
     if kind in ('Header', 'TES3'):
         return ('Header',)
     if kind == 'Dialogue':
-        return ('Dialogue', fold(maps.topic(str(rec['id']), str(rec.get('dialogue_type')))))
+        return mapped_keys(maps, rec, dial)[0]
     if kind == 'DialogueInfo':
         if dial is None:
             raise MapError(f'INFO {rec.get("id")} has no dialogue before it')
@@ -288,6 +306,16 @@ class Texts:
         return out
 
 
+class StringRefused(MapError):
+    """An INFO refused only for a string: its other fields and its place
+    resolve, so a draft still places it (`Generated.placed`)."""
+
+    def __init__(self, error: MapError, record: Record, topic: str) -> None:
+        super().__init__(str(error), error.reason)
+        self.record = record
+        self.topic = topic
+
+
 class Pending:
     """The first string refusal of one record. Its other strings still
     resolve, so each one that needs our Spanish is recorded; any other
@@ -386,12 +414,53 @@ class Generated:
     """The plugin's records, header first, the parent files they come from,
     the source records a draft build refused and the store's problems
     (both empty otherwise), and every visible string it resolved or
-    refused, each once."""
+    refused, each once. `placed` is the plugin with every INFO refused
+    only for a string put back with its text unresolved: the records whose
+    order the `load-order` check proves (plan G3); it is `records` when
+    nothing is refused for a string."""
     records: list[Record]
     sources: set[str] = field(default_factory=set)
     refused: list[Refusal] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
     strings: list[Resolved] = field(default_factory=list)
+    placed: list[Record] = field(default_factory=list)
+
+
+@dataclass
+class Line:
+    """An INFO the plugin places: the mod's record, the Spanish topic it
+    lands on and the record the plugin holds, whose prev_id and next_id
+    `Generator.place` sets. `emitted` is False for one refused for a
+    string, which only `Generated.placed` holds."""
+    source: Record
+    topic: str
+    record: Record
+    emitted: bool
+
+
+@dataclass
+class Segment:
+    """One source Dialogue and its INFOs: the parent's dialogue record for
+    each Spanish topic it maps to, and each placed INFO. `chosen` is each
+    Spanish topic's INFOs in the order the plugin holds them."""
+    source: Record
+    dialogues: list[Record]
+    lines: list[Line] = field(default_factory=list)
+    chosen: dict[str, list[Line]] = field(default_factory=dict)
+
+    def records(self, every: bool) -> list[Record]:
+        """The dialogue records, each followed by its INFOs: the emitted
+        ones, or with `every` the ones refused for a string too."""
+        out: list[Record] = []
+        for dial in self.dialogues:
+            out.append(dial)
+            name = fold(dial.get('id'))
+            out += [line.record for line in self.chosen.get(name, self.of(name))
+                    if every or line.emitted]
+        return out
+
+    def of(self, name: str) -> list[Line]:
+        return [line for line in self.lines if fold(line.topic) == name]
 
 
 def unique(strings: list[Resolved]) -> list[Resolved]:
@@ -424,11 +493,12 @@ class Generator:
         always does."""
         refused: list[Refusal] = []
         excused: set[Key] = set()
-        body: list[Record] = []
+        body: list[Record | Segment] = []
         head: Record | None = None
         # The refused dialogue the INFOs that follow it belong to: an INFO
         # emitted after it would join the topic before it.
         lost: str | None = None
+        segment: Segment | None = None
         for rec, dial in with_dialogue(self.source.records):
             topic = str(dial.get('id')) if dial is not None else ''
             key = mod_source.record_key(rec, topic)
@@ -441,15 +511,21 @@ class Generator:
                 if kind in ('Header', 'TES3'):
                     head = rec
                 elif kind == 'Dialogue':
-                    lost = None
-                    body.append(self.dialogue(rec))
+                    lost, segment = None, None
+                    segment = Segment(rec, self.dialogue(rec))
+                    body.append(segment)
                 elif kind == 'DialogueInfo':
                     if dial is None:
                         raise MapError('no dialogue before it', 'INFO with no dialogue')
-                    line = self.info(rec, dial, key)
-                    if lost is not None:
+                    try:
+                        line = self.info(rec, dial, key)
+                    except StringRefused as error:
+                        if lost is None and segment is not None:
+                            segment.lines.append(Line(rec, error.topic, error.record, False))
+                        raise
+                    if lost is not None or segment is None:
                         raise MapError(f'its dialogue {lost} is refused', 'dialogue refused')
-                    body.append(line)
+                    segment.lines.append(line)
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
                 else:
@@ -460,54 +536,135 @@ class Generator:
                 if error.reason not in STRING_REASONS:
                     del self.texts.strings[mark:]
                     try:
-                        excused.add(mapped_key(self.maps, rec, dial))
+                        excused.update(mapped_keys(self.maps, rec, dial))
                     except MapError:
                         pass
                 if kind == 'Dialogue':
                     lost = key
         errors: list[str] = []
+        problems = self.maps.own_problems()
+        problems += self.place([item for item in body if isinstance(item, Segment)])
+        records = [rec for item in body
+                   for rec in (item.records(False) if isinstance(item, Segment) else [item])]
+        placed = [rec for item in body
+                  for rec in (item.records(True) if isinstance(item, Segment) else [item])]
         try:
             if head is None:
                 raise MapError('the source has no header')
-            header = self.header(head, len(body), refused if self.layer.draft else None)
+            header = self.header(head, len(records), refused if self.layer.draft else None)
         except MapError as error:
             errors.append(f'Header: {error}')
             header = {}
-        problems = self.texts.unused(excused)
+        problems += self.texts.unused(excused)
         if not self.layer.draft:
             errors = [f'{item.record}: {item.detail}' for item in refused] + problems + errors
         if errors:
             raise GenerateError('\n'.join(errors))
-        return Generated([header] + body, self.sources, refused, problems,
-                         unique(self.texts.strings))
+        return Generated([header] + records, self.sources, refused, problems,
+                         unique(self.texts.strings),
+                         [dict(header, num_objects=len(placed))] + placed)
+
+    def place(self, segments: list[Segment]) -> list[str]:
+        """Set each placed INFO's prev_id and next_id from its Spanish
+        topic's target order (tools/mods/topic_order.py#targets) and
+        choose the order the plugin holds them in, all under the first
+        dialogue record of their topic: the mod's file order when the
+        engine then leaves the target, else the target's own order. A
+        DELETED INFO keeps the parent line's prev_id and next_id, so the
+        engine deletes it in place. The problems are each topic neither
+        order reproduces."""
+        out: list[str] = []
+        groups: list[tuple[str, str, list[topic_order.Placed]]] = []
+        seen: set[str] = set()
+        for segment in segments:
+            topic = str(segment.source['id'])
+            if fold(topic) in seen:
+                out.append(f'Dialogue:{topic}: the source holds the topic twice')
+            seen.add(fold(topic))
+            groups.append((topic, str(segment.source.get('dialogue_type')), [
+                topic_order.Placed(line.source, line.topic, str(line.record['id']))
+                for line in segment.lines]))
+        try:
+            targets = topic_order.targets(self.maps, groups)
+        except MapError as error:
+            return out + [f'no target order: {error}']
+        home: dict[str, Segment] = {}
+        lines: dict[str, list[Line]] = {}
+        for segment in segments:
+            for dial in segment.dialogues:
+                home.setdefault(fold(dial.get('id')), segment)
+                segment.chosen[fold(dial.get('id'))] = []
+            for line in segment.lines:
+                lines.setdefault(fold(line.topic), []).append(line)
+        for name, mine in lines.items():
+            order = targets.get(name, [])
+            around = topic_order.neighbours(order)
+            for line in mine:
+                if not merge.deleted(line.record):
+                    line.record['prev_id'], line.record['next_id'] = around[
+                        fold(line.record['id'])]
+            want = [fold(rid) for rid in order]
+            rank = {fold(rid): n for n, rid in enumerate(order)}
+            ranked = sorted(mine, key=lambda line: rank.get(fold(line.record['id']), -1))
+            chosen = ranked
+            for candidate in (mine, ranked):
+                if topic_order.replay(self.maps, name, [line.record for line in candidate]) \
+                        == want:
+                    chosen = candidate
+                    break
+            else:
+                out.append(f'Dialogue:{name}: no order of the plugin\'s lines leaves the '
+                           "topic in the mod's English order mapped to the parent")
+            if name in home:
+                home[name].chosen[name] = chosen
+            else:
+                out.append(f'Dialogue:{name}: lines land on it, but no dialogue of the source '
+                           'maps to it')
+        return out
 
     # -- classes ---------------------------------------------------------------
 
-    def dialogue(self, rec: Record) -> Record:
+    def dialogue(self, rec: Record) -> list[Record]:
+        """The parent's record of each Spanish topic the mod's dialogue
+        maps to; a topic the parent lacks is the mod's record under the id
+        the layer's own topics.tsv gives it (G5)."""
         if merge.deleted(rec):
             raise MapError('a DELETED dialogue is not supported in a mod layer',
                            'DELETED dialogue')
-        mapped = self.maps.topic(str(rec['id']), str(rec.get('dialogue_type')))
-        found = self.maps.parent_state.topics.get(fold(mapped))
-        if found is None:
-            raise MapError(f'the parent carries no topic {mapped!r}; a mod layer that adds '
-                           'a topic needs a rename map of its own', 'new topic')
-        if found.record.get('dialogue_type') != rec.get('dialogue_type'):
-            raise MapError(f'the parent\'s {mapped!r} is a {found.record.get("dialogue_type")}',
-                           'dialogue type differs')
-        self.sources.add(found.file)
-        return copy.deepcopy(found.record)
+        english = str(rec['id'])
+        kind = str(rec.get('dialogue_type'))
+        names = self.maps.topics_of(english, kind)
+        if not names:
+            names = [self.maps.topic(english, kind)]
+        new = kind == 'Topic' and fold(english) not in self.maps.topic_rows and bool(
+            self.maps.own_rows.get(fold(english)))
+        out: list[Record] = []
+        for mapped in names:
+            found = self.maps.parent_state.topics.get(fold(mapped))
+            if new:
+                if found is not None:
+                    raise MapError(f'the layer names the new topic {english!r} {mapped!r}, '
+                                   'which the parent already carries', NEW_TOPIC)
+                out.append(dict(copy.deepcopy(rec), id=mapped))
+                continue
+            if found is None:
+                raise MapError(f'the parent carries no topic {mapped!r}; a mod layer that adds '
+                               "a topic names it in the layer's topics.tsv", NEW_TOPIC)
+            if found.record.get('dialogue_type') != rec.get('dialogue_type'):
+                raise MapError(f'the parent\'s {mapped!r} is a {found.record.get("dialogue_type")}',
+                               'dialogue type differs')
+            self.sources.add(found.file)
+            out.append(copy.deepcopy(found.record))
+        return out
 
-    def info(self, rec: Record, dial: Record, key: str) -> Record:
-        maps = self.maps
-        if merge.deleted(rec):
-            raise MapError('a DELETED INFO is not supported in a mod layer', 'DELETED INFO')
-        kind = str(dial.get('dialogue_type'))
-        topic, rid = maps.info(str(dial['id']), str(rec['id']), kind)
-        order, places = maps.parent_order(topic)
+    def parent_line(self, topic: str, rid: str) -> tuple[merge.Line, Record | None] | None:
+        """The parent's line of `rid` under `topic` and the line after it,
+        once a check that the parent does not split it by sex; None for a
+        line the parent lacks."""
+        order, places = self.maps.parent_order(topic)
         at = places.get(fold(rid))
         if at is None:
-            raise MapError(f'the parent has no line {rid} under {topic!r}', 'new INFO')
+            return None
         line = order[at]
         before = order[at - 1].record if at > 0 else None
         after = order[at + 1].record if at + 1 < len(order) else None
@@ -516,30 +673,58 @@ class Generator:
             raise MapError(f'the parent splits its line {rid} by player or speaker sex; '
                            'not supported until a mod needs it',
                            'core splits the line by player or speaker sex')
-        # The mod reorders nothing: the parent line before this one, skipping
-        # the lines the parent added, is the one the mod names.
-        back = at - 1
-        while back >= 0 and maps.english_of(topic, str(order[back].record['id'])) is None:
-            back -= 1
-        expected = maps.english_of(topic, str(order[back].record['id'])) if back >= 0 else None
-        if fold(expected[1] if expected else '') != fold(rec.get('prev_id')):
-            raise MapError(f'its prev_id {rec.get("prev_id")!r} is not the English line before '
-                           f'it ({expected[1] if expected else "none"!r}); a mod that reorders '
-                           'lines is not supported', 'prev_id differs')
-        english = maps.english_of(topic, rid)
+        return line, after
+
+    def mapped_fields(self, out: Record) -> Record:
+        """An INFO's speaker cell and cell filters through the renames."""
+        if out.get('speaker_cell'):
+            out['speaker_cell'] = self.maps.cell(str(out['speaker_cell']))
+        for item in out.get('filters') or []:
+            if item.get('filter_type') in ('Cell', 'NotCell') and item.get('id'):
+                item['id'] = self.maps.cell(str(item['id']))
+        return out
+
+    def info(self, rec: Record, dial: Record, key: str) -> Line:
+        """The INFO the plugin holds for one of the mod's, its prev_id and
+        next_id left to `place`. One refused only for a string raises
+        StringRefused with the record, so a draft still places it."""
+        maps = self.maps
+        kind = str(dial.get('dialogue_type'))
+        topic, rid = maps.info(str(dial['id']), str(rec['id']), kind)
+        found = self.parent_line(topic, rid)
+        if merge.deleted(rec):
+            if found is None:
+                raise MapError(f'it deletes the line {rid}, which the parent lacks under '
+                               f'{topic!r}', 'DELETED INFO the parent lacks')
+            # The mod's record under the parent's id, in the parent line's
+            # place, so the engine deletes it there; its text, which no one
+            # sees, is the parent's, so no English enters the plugin.
+            self.sources.add(found[0].file)
+            out = self.mapped_fields(copy.deepcopy(rec))
+            out['id'] = str(found[0].record['id'])
+            out['prev_id'] = str(found[0].record.get('prev_id') or '')
+            out['next_id'] = str(found[0].record.get('next_id') or '')
+            if rec.get('text'):
+                out['text'] = str(found[0].record.get('text') or '')
+            if rec.get('script_text'):
+                out['script_text'] = hidden_ids(maps, str(rec['script_text']))
+            return Line(rec, topic, out, True)
+        line = found[0] if found is not None else None
+        english = maps.english_of(topic, rid) if line is not None else None
         en_line = (maps.english_state.topics[fold(english[0])].order.lines.get(fold(english[1]))
                    if english is not None and fold(english[0]) in maps.english_state.topics
                    else None)
-        self.sources.add(line.file)
-        at = Where(key, ('DialogueInfo', fold(topic), fold(line.record['id'])), 'DialogueInfo',
-                   str(line.record['id']), topic, kind)
+        if line is not None:
+            self.sources.add(line.file)
+        at = Where(key, ('DialogueInfo', fold(topic), fold(rid)), 'DialogueInfo', rid, topic,
+                   kind)
         pending = Pending()
         out = copy.deepcopy(rec)
-        out['id'] = str(line.record['id'])
-        out['prev_id'] = str(before['id']) if before is not None else ''
-        out['next_id'] = str(after['id']) if after is not None else ''
+        out['id'] = rid
         if rec.get('text'):
             def partner() -> tuple[str, str]:
+                if line is None:
+                    raise MapError('a new line: the parent has no partner', NEW_STRING)
                 if en_line is None:
                     raise MapError('the parent line has no English partner', NEW_STRING)
                 spanish = str(line.record.get('text') or '')
@@ -550,21 +735,18 @@ class Generator:
                 return str(en_line.record.get('text') or ''), spanish
             out['text'] = pending.take(
                 lambda: self.texts.spanish(at, 'text', str(rec['text']), partner), '')
-        if out.get('speaker_cell'):
-            out['speaker_cell'] = maps.cell(str(out['speaker_cell']))
-        for item in out.get('filters') or []:
-            if item.get('filter_type') in ('Cell', 'NotCell') and item.get('id'):
-                item['id'] = maps.cell(str(item['id']))
+        self.mapped_fields(out)
         if rec.get('script_text'):
             def literals() -> dict[str, str]:
-                if en_line is None:
+                if line is None or en_line is None:
                     raise MapError('the parent line has no English partner', NEW_STRING)
                 return literal_pairs(str(en_line.record.get('script_text') or ''),
                                      str(line.record.get('script_text') or ''))
             out['script_text'] = script_text(self.texts, maps, at, 'script_text',
                                              str(rec['script_text']), literals, pending)
-        pending.done()
-        return out
+        if pending.error is not None:
+            raise StringRefused(pending.error, out, topic)
+        return Line(rec, topic, out, True)
 
     def script(self, rec: Record, key: str) -> Record:
         flat = merge.flat_key(rec)
@@ -707,6 +889,26 @@ def read_built(layout: Tree, layer: str) -> list[Record]:
     return data
 
 
+def placed_json(layout: Tree, layer: str) -> Path:
+    """A draft's placed plugin (`Generated.placed`) beside the built JSON;
+    a layer that is not a draft writes none, its plugin being the same."""
+    return built_json(layout, layer).with_suffix('.placed.json')
+
+
+def read_placed(layout: Tree, layer: str) -> list[Record]:
+    """The records whose order the `load-order` check proves: a draft's
+    placed plugin, else the plugin."""
+    if not layout.layer(layer).draft:
+        return read_built(layout, layer)
+    path = placed_json(layout, layer)
+    if not path.is_file():
+        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(data, list):
+        raise GenerateError(f'{path}: not a record list')
+    return data
+
+
 # --- the refusal report ------------------------------------------------------------
 
 REPORT_COLUMNS: tuple[str, ...] = ('record', 'reason', 'detail')
@@ -797,6 +999,8 @@ def build(layout: Tree, layer: str) -> int:
         return 1
     report = refusal_report(layout, name)
     report.unlink(missing_ok=True)
+    placed = placed_json(layout, name)
+    placed.unlink(missing_ok=True)
     listed = strings_report(layout, name)
     listed.unlink(missing_ok=True)
     try:
@@ -818,6 +1022,8 @@ def build(layout: Tree, layer: str) -> int:
     print(f'build: {plugin} ({len(made.records) - 1} records, masters '
           + ', '.join(str(m[0]) for m in made.records[0]['masters']) + ')')
     if layout.layer(name).draft:
+        placed.write_text(json.dumps(made.placed, indent=2, ensure_ascii=False) + '\n',
+                          encoding='utf-8')
         total = sum(1 for rec in mod_source.load(layout, name).records
                     if rec.get('type') not in ('Header', 'TES3'))
         report.write_text(report_text(plugin, total, made.refused, made.problems),

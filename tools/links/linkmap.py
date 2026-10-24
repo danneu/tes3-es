@@ -54,6 +54,7 @@ from tools.links import topic_graph  # noqa: E402
 
 if TYPE_CHECKING:
     from tools.links.topics import Registry
+    from tools.mods import merge
 
 Record = topic_graph.Record
 
@@ -966,7 +967,8 @@ def script_files(src_dirs: list[str]) -> list[str]:
 
 
 def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Record]],
-              src_dirs: list[str], manifest: Manifest) -> list[Learn]:
+              src_dirs: list[str], manifest: Manifest,
+              es_script_files: Iterable[list[Record]] | None = None) -> list[Learn]:
     """Per English topic the English makes learnable, the Spanish answer.
 
     English learn paths: an English spoken line whose engine walk links the
@@ -975,6 +977,8 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     paths: the same over the Spanish tree, where the scripts are the built
     game's -- a Spanish record, else the English master's record it does not
     override -- so an English AddTopic naming a renamed id counts for nothing.
+    `es_script_files` replaces the Script files of `src_dirs` as the Spanish
+    scripts (a mod layer's game, `mod_game`).
     """
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
@@ -998,7 +1002,8 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     en_info, _en_carried, _en_deleted = dialogue_scripts(en_files)
     es_info, es_carried, es_deleted = dialogue_scripts(es_files)
     en_scripts = script_records(en_files)
-    es_scripts = script_records(align.json_files(script_files(src_dirs)))
+    es_scripts = script_records(es_script_files if es_script_files is not None
+                                else align.json_files(script_files(src_dirs)))
 
     def count(into: dict[str, int], names: Iterable[str]) -> None:
         for name in names:
@@ -1053,6 +1058,81 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     return out
 
 
+# --- a mod layer -------------------------------------------------------------
+
+@dataclass
+class ModGame:
+    """A mod layer's game for `learnable` (plan G5 of
+    docs/plans/20261023-pfp-replacement-layer.md): the English side is the
+    masters with the English mod loaded after them, the Spanish side the
+    masters, the parent's plugins and the layer's generated plugin, each
+    as the engine merges it (tools/mods/merge.py), one record list per side.
+    The parent's aligned table, plugin directories (phrase forms) and
+    manifest serve, with the layer's own topics.tsv and links.tsv rows
+    added to the parent's."""
+    en_files: list[list[Record]]
+    es_files: list[list[Record]]
+    es_scripts: list[list[Record]]
+    aligned: str
+    src_dirs: list[str]
+    en_paths: list[str]
+    registry: "Registry"
+    manifest: Manifest
+
+
+def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Record]:
+    """A merged state as one record list: a DELETED stub of each topic
+    record in `erased` (the topics the parent renames, which the learn
+    paths read as gone), each live topic's record followed by its live
+    INFOs in order, then every live Script."""
+    out: list[Record] = [dict(rec, flags="DELETED") for rec in erased]
+    for topic in state.topics.values():
+        out.append(topic.record)
+        out += [line.record for line in topic.order.final()]
+    out += [rec for (kind, _rid), (rec, _file) in state.flat.items() if kind == "Script"]
+    return out
+
+
+def mod_game(layer: str) -> ModGame:
+    """The inputs of `learnable` for a mod layer (`ModGame`)."""
+    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
+    from tools.checks.load_order import plugin_file  # noqa: E402
+    from tools.links.topics import Registry  # noqa: E402
+    from tools.mods import generate, merge, source as mod_source  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = layout_tree()
+    maps = Maps(layout, layer)
+    parent = maps.parent
+    source = mod_source.load(layout, layer)
+    mod = plugin_file(source.pin.file, source.records)
+    name = str(layout.layer(layer).mod)
+    english = merge.load(maps.english_files + [mod])
+    spanish = merge.load(maps.english_files + maps.parent_files
+                         + [plugin_file(name, generate.read_built(layout, layer))])
+    links = read_map(default_map(parent))
+    own = str(layout.place(layer, "links"))
+    if os.path.exists(own):
+        links += read_map(own)
+    es = game_records(spanish, [maps.english_state.topics[t].record
+                                for t in sorted(maps.erased_topics)])
+    return ModGame([game_records(english)], [es],
+                   [[r for r in es if r.get("type") == "Script"]],
+                   str(layout.aligned(parent)),
+                   [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
+                   [str(layout.english(m)) for m in maps.masters],
+                   Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
+                            maps.registry.path), Manifest(links))
+
+
+def mod_learnable(layer: str) -> list[Learn]:
+    """`learnable` over a mod layer's game (`mod_game`)."""
+    game = mod_game(layer)
+    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
+                           game.es_files, game.registry)
+    return learnable(tree, game.en_files, game.es_files, game.src_dirs, game.manifest,
+                     game.es_scripts)
+
+
 # --- command line -------------------------------------------------------------
 
 def main(argv: list[str]) -> int:
@@ -1074,6 +1154,10 @@ def main(argv: list[str]) -> int:
                        for d in layout.plugin_dirs(item.id)]
     reports = str(layout.tmp(layer) / "linkmap")
     registry = align.read_topics(layout.place(layer, "topics"))
+    if layout.layer(layer).mod is not None and args.command != "learnable":
+        print(f"linkmap: {layer} is a mod layer, which has only `learnable` (its lines "
+              "have no aligned table or manifest of their own)", file=sys.stderr)
+        return 2
 
     if args.command == "seed":
         existing = read_map(args.map)
@@ -1100,12 +1184,15 @@ def main(argv: list[str]) -> int:
         return 1 if problems else 0
 
     out = args.out or os.path.join(reports, "learnable.tsv")
-    manifest = Manifest(read_map(args.map))
-    # Read once: the tree and the learn paths walk the same records.
-    en_files = list(english_files(args.en))
-    es_files = list(align.json_files(topic_graph.spanish_dialogue_files(src)))
-    tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry)
-    result = learnable(tree, en_files, es_files, src, manifest)
+    if layout.layer(layer).mod is not None:
+        result = mod_learnable(layer)
+    else:
+        manifest = Manifest(read_map(args.map))
+        # Read once: the tree and the learn paths walk the same records.
+        en_files = list(english_files(args.en))
+        es_files = list(align.json_files(topic_graph.spanish_dialogue_files(src)))
+        tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry)
+        result = learnable(tree, en_files, es_files, src, manifest)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write("\t".join(LEARN_COLUMNS) + "\n")
