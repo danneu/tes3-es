@@ -1,0 +1,250 @@
+# Format-only strings of the Patch for Purists layer that take core's Spanish:
+# PfP's English differs from vanilla's only in spacing, punctuation or case
+# (tools/mods/store.py#format_only), and an Opus review found that core's
+# Spanish still renders PfP's English (plan D3 of
+# docs/plans/20261023-pfp-replacement-layer.md, TOOL-0482). record is the
+# emitted key, english the fingerprint of PfP's English. Columns:
+# record	field	english	note
+GameSetting:sBarterDialog5	value	bd727e711c753d66	case style
+GameSetting:sCantEquipWeapWarning	value	7d52a012433b8a51	punctuation style
+GameSetting:sCaughtStealingMessage	value	8eb192fa6cf246a5	punctuation style
+GameSetting:sEnchantmentMenu11	value	d5a06ff924168ca0	punctuation style
+GameSetting:sEnchantmentMenu12	value	f843ee71aa2046cc	punctuation style
+GameSetting:sInventorySelectNoIngredients	value	35aa2d5a0a2ea2c7	punctuation style
+GameSetting:sInventorySelectNoSoul	value	9f5e099a7953faef	punctuation style
+GameSetting:sMagnitudeDes	value	52ba4887454e8133	punctuation style
+GameSetting:sNotifyMessage2	value	676b9a70b66b7ebe	punctuation style
+GameSetting:sNotifyMessage52	value	51a9e785320a2b82	punctuation style
+GameSetting:sServiceTrainingWords	value	25f17f44fe67bb50	punctuation style
+GameSetting:sSpellmakingHelp4	value	31cd22444d8b3e3c	punctuation style
+GameSetting:sTrapImpossible	value	6957b471901d8cec	punctuation style
+Spell:serpiginous dementia	name	08919580430260ab	case style
+Spell:test_spell	name	bdcc047258e4a451	spacing
+Spell:wulfharth’s cups	name	3b97010896de5e98	punctuation style
+Door:BM_IC_door_pelt	name	5d7d6bd2f7cc6eb8	punctuation style
+Door:BM_IC_door_pelt_dark	name	e4c506171ff8d77c	punctuation style
+Door:BM_IC_door_pelt_wolf	name	5d7d6bd2f7cc6eb8	punctuation style
+Door:Ex_Dae_door_static	name	612fc83c0fc01481	case style
+Door:door_load_darkness00	name	9dfc0298cf4a1b25	case style
+Door:door_sotha_imp_door	name	7bee5f537e1230f9	case style
+Door:door_sotha_load	name	7bee5f537e1230f9	case style
+Door:door_sotha_pre_load	name	7bee5f537e1230f9	case style
+MiscItem:Key_Arano_chest	name	235428853214023f	case style
+MiscItem:Key_Dralas_tomb	name	5b0ea4c92460294d	case style
+MiscItem:Misc_flask_grease	name	6f986f408f275b76	case style
+MiscItem:ashes_Dwemer	name	a45a0d6da386a5a5	case style
+MiscItem:key_Aleft_chest	name	0dc24d85d4872693	case style
+MiscItem:key_Andalen_tomb	name	12e4380f11ec206a	case style
+MiscItem:key_Andas_tomb	name	642690693d737e39	case style
+MiscItem:key_Andavel_tomb	name	7cbbe4cf20e68ed1	case style
+MiscItem:key_Andrethi_chest	name	a4193e26a9203b96	case style
+MiscItem:key_Aran_tomb	name	6538beaa63ef6e62	case style
+MiscItem:key_Arenim	name	339e1f0b9d3a7fdc	case style
+MiscItem:key_Arkngthunch_chest	name	930950f9f0ada727	case style
+MiscItem:key_Baram_tomb	name	f3abd49ff2c6382c	case style
+MiscItem:key_Brinne_chest	name	5d250e6e5bf1234d	case style
+MiscItem:key_Bthanchend_chest	name	98bdfd2af242d3ff	case style
+MiscItem:key_Dreloth_tomb	name	dabeab064223f5c7	case style
+MiscItem:key_Fadathram_tomb	name	21200305da1b84c2	case style
+MiscItem:key_Falas_chest	name	5668296de7da2918	case style
+MiscItem:key_Falas_tomb	name	dbfa4aa67a0341cf	case style
+MiscItem:key_Favel_chest	name	990a86541fa4f000	case style
+MiscItem:key_Forge of Rolamus	name	319bafb6a0a7355b	case style
+MiscItem:key_Gimothran	name	c3d214a005a6b861	case style
+MiscItem:key_Gimothran_tomb	name	fd49ffbb906975ff	case style
+MiscItem:key_Helas_tomb	name	964636ace840214d	case style
+MiscItem:key_Ibardad	name	e0e59fdd9c87ecc0	case style
+MiscItem:key_Ienith_tomb	name	6153060bacaa8944	case style
+MiscItem:key_Indalen_tomb	name	35eab5b5f348b991	case style
+MiscItem:key_Lleran_tomb	name	915984452e05fb7a	case style
+MiscItem:key_Llervu	name	923336d87ff743e8	case style
+MiscItem:key_Maren_tomb	name	53b6ff22454b2735	case style
+MiscItem:key_Mzahnch_chest	name	3f247a62990ba3e6	case style
+MiscItem:key_Mzanchend_chest	name	3df3c943cf6f032a	case style
+MiscItem:key_Nchardahrk_chest	name	cb4f214d82d3a850	case style
+MiscItem:key_Nchuleftingth_chest	name	989f5aa416ec244c	case style
+MiscItem:key_Norvayn_tomb	name	4d6797cda6f0fd4f	case style
+MiscItem:key_Omalen_tomb	name	7ef982427d9b78c5	case style
+MiscItem:key_Orethi_tomb	name	56d59d5806734eb2	case style
+MiscItem:key_Ravel_tomb	name	49e8c370da2c07ad	case style
+MiscItem:key_Raviro_tomb	name	b52cae2ddd57f251	case style
+MiscItem:key_Rethandus_tomb	name	7704c09ee313b3df	case style
+MiscItem:key_Rothan_tomb	name	78a1d4f8d5241488	case style
+MiscItem:key_Sadryon_tomb	name	3d155018b7454777	case style
+MiscItem:key_Salvel_tomb	name	75876676d1abc3b3	case style
+MiscItem:key_Sandas	name	e4b340d40545e98b	case style
+MiscItem:key_Sandas_tomb	name	0e33f9a6957ddfab	case style
+MiscItem:key_Sarano_tomb	name	8a9a43d57169de7f	case style
+MiscItem:key_Saren_tomb	name	cd74729689c4d376	case style
+MiscItem:key_Sarethi_tomb	name	996bbb09e6b0c06b	case style
+MiscItem:key_Savel_tomb	name	550e6e2bb9c34c15	case style
+MiscItem:key_Thalas_tomb	name	38a29d628384bcf4	case style
+MiscItem:key_Thiralas_tomb	name	bb4a6a0038098518	case style
+MiscItem:key_Vandus_tomb	name	ca2a47b77a6cfa0d	case style
+MiscItem:key_Venim	name	86fd638ae367012a	case style
+MiscItem:key_Verelnim_tomb	name	4aa5459dc6c6594e	case style
+MiscItem:key_WormLord_tomb	name	494a5bb831b01086	case style
+MiscItem:key_ahnassi	name	a00a390eee002f58	case style
+MiscItem:key_armigers_stronghold	name	30bc24dfcb496c6e	case style
+MiscItem:key_ashalmawia_prisoncell	name	319bafb6a0a7355b	case style
+MiscItem:key_ashurninibi	name	319bafb6a0a7355b	case style
+MiscItem:key_ashurninibi_lost	name	e4bb40579bef731b	punctuation style
+MiscItem:key_gustav_chest	name	44f513580ffd8179	case style
+MiscItem:key_ibardad_tomb	name	e4bb40579bef731b	punctuation style
+MiscItem:key_j'zhirr	name	38ccb0e2e6d5bffb	case style
+MiscItem:key_nedhelas	name	4fd8dfda6201ea7e	case style
+MiscItem:key_nuncius	name	e120826a5ab69e0e	case style
+MiscItem:key_nuncius2	name	e120826a5ab69e0e	case style
+MiscItem:key_shaadnius	name	4d86e0ac63ddd125	spacing
+MiscItem:key_trib_dwe00	name	cbf53ed32f85b5e9	case style
+MiscItem:key_trib_dwe01	name	cbf53ed32f85b5e9	case style
+MiscItem:key_trib_dwe02	name	cbf53ed32f85b5e9	case style
+MiscItem:key_tureynul	name	f7e15211e4bf2c91	case style
+MiscItem:misc_Beluelle_silver_bowl	name	7f459d0137d1ddba	case style
+MiscItem:misc_de_glass_yellow_01	name	ca22cd70feac18bf	spacing
+MiscItem:misc_de_goblet_04_dagoth	name	05537967b27249ad	case style
+MiscItem:misc_dwrv_ark_cube00	name	3b45384a8985957f	case style
+MiscItem:misc_goblet_dagoth	name	05537967b27249ad	case style
+Container:Contain_BM_fakerock	name	ee0ffb8ed573c4d6	case style
+Container:Contain_BM_fakerock_2	name	8d8302de9076de74	case style
+Container:chest_tomb_Sandas	name	1b6fca53bacf646f	case style
+Container:com_chest_02_fg_supply	name	9a86a75c32657e65	punctuation style
+Container:com_chest_02_mg_supply	name	e7b9e93155dec96c	punctuation style
+Container:contain_corpse_Indie	name	40bbaa1d2f5abcdd	case style
+Container:contain_corpse_Saloth00	name	0bf8f73e2eff1a97	case style
+Container:contain_corpse_Teran	name	3c77676a8be36a01	case style
+Container:contain_releth_corpse00	name	403c08e5511ac30c	case style
+Container:de_p_desk_ministry	name	a6df5916a84ac161	case style
+Container:duke_wardrobe	name	627c408fcb5f89a5	case style
+Container:flora_hackle-lo_01	name	17d6ebf28ad209cb	case style
+Container:flora_hackle-lo_02	name	17d6ebf28ad209cb	case style
+Container:sack_small_(scale)00	name	c7ebf001e59192b4	case style
+Creature:atronach_frost	name	3a25484215a64970	spacing
+Creature:atronach_frost_summon	name	3a25484215a64970	spacing
+Creature:atronach_frost_ttmk	name	3a25484215a64970	spacing
+Creature:corprus_lame	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr01	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr02	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr03	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_fyr04	name	a4982f8daa193af6	spacing
+Creature:corprus_lame_morvayn	name	a4982f8daa193af6	spacing
+Creature:draugr	name	1346dab0880cbc51	case style
+Creature:draugr_valbrandr	name	8f2da696bfc7c3d2	case style
+Light:light_com_torch_burnedout_01	name	99c941f576703418	punctuation style
+Npc:fryssa	name	a5cf29b4d7a794cd	spacing
+Armor:bound_helm	name	da22966c5a5c66e5	punctuation and case style
+Armor:dragonbone_cuirass_unique	name	def7d6e2d78db160	case style
+Armor:dragonbone_cuirass_unique_x	name	def7d6e2d78db160	case style
+Clothing:Daedric_special01	name	632897c559a0eb0e	case style
+Clothing:common_pants_02_hentus	name	217e0d029d1f7c02	punctuation style
+Clothing:expensive_glove_left_ilmeni	name	6958a5c0e07aa2ca	case style
+Clothing:malipu_ataman's_belt	name	648d8075204c53c3	spacing
+Clothing:peakstar_belt_unique	name	14fe5755a8c724e2	case style
+Clothing:robe of st roris	name	5bff0bcff0a43b31	punctuation style
+RepairItem:repair_grandmaster_01	name	8b5d5f73efdb3e76	case style
+Activator:Furn_imp_altar_cure_01	name	909d17f4cd24bd74	case style
+Activator:act_black_load00	name	fed6b96d43eb3382	case style
+Activator:act_sotha_lever10a	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever10b	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever11a	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever11b	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever3a	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever3b	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever8a	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever8b	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever9a	name	0ab47fca76c5abba	case style
+Activator:act_sotha_lever9b	name	0ab47fca76c5abba	case style
+Activator:active_sign_buckmothB_01	name	6b08e3c18cf48d67	punctuation style
+Activator:active_sign_buckmothM_01	name	d9b25f74f11ad415	punctuation style
+Activator:active_sign_c_guildf_01	name	2c81578c963d4d9d	punctuation style
+Activator:active_sign_c_guildm_01	name	ec8fe8bf11153802	punctuation style
+Activator:active_sign_c_guildm_caldera	name	6ed3e97e723ac0e4	punctuation style
+Activator:active_sign_maar_ganB_02	name	6d02abb4cf5aede0	punctuation style
+Activator:active_sign_maar_ganM_02	name	269cdc6e358648f1	punctuation style
+Activator:active_sign_pelagiadB_01	name	2f88139d3698c174	punctuation style
+Activator:active_sign_pelagiadM_01	name	7d6e2f822edf6c92	punctuation style
+Activator:furn_banner_tavern_a4_01	name	7b48674da04629bf	punctuation style
+Activator:furn_banner_tavern_elven	name	1a49070b1ef9ed7e	case style
+Activator:talker_dae_malacath	name	7431b52fbc33d2e4	spacing
+Ingredient:Ingred_timsa-come-by_01	name	ac639dd29ccfbdcb	case style
+Ingredient:ingred_corprus_weepings_01	name	0f14c75acda69daa	case style
+Book:BookSkill_Alchemy3	text	7b18baef896cb9cc	punctuation only; reading unchanged
+Book:BookSkill_Alchemy4	text	1865d28eb549ba90	punctuation only; reading unchanged
+Book:BookSkill_Alteration2	text	240bdc7b676b266b	punctuation and case only; core carries the reading
+Book:BookSkill_Armorer3	text	878dd5db7709c0ae	punctuation only; reading unchanged
+Book:BookSkill_Athletics4	text	f0f36b4a9ffcb5ed	punctuation only; reading unchanged
+Book:BookSkill_Light Armor1	name	6b184b971a0a34ba	punctuation style
+Book:bk_6thhouseravings	text	6ab116ab5fe67211	punctuation only; reading unchanged
+Book:bk_Ajira1	text	2f7098d22634195a	punctuation and case only; core carries the reading
+Book:bk_AlchemistsFormulary	name	9fa074bb96970f29	punctuation style
+Book:bk_Alen_note	name	dc0ab8d9faeb1798	case style
+Book:bk_AuraneFrernis1	text	366b35eeb7b64560	punctuation and case only; core carries the reading
+Book:bk_BeramJournal2	text	7040ac3786062d6a	punctuation only; reading unchanged
+Book:bk_BiographyBarenziah1	text	c385857139eefcf0	punctuation and case only; core carries the reading
+Book:bk_BlueBookOfRiddles	text	65e7dd39a3cb1d98	punctuation and case only; core carries the reading
+Book:bk_BriefHistoryofWood	text	d3a42fc46b019566	punctuation only; reading unchanged
+Book:bk_BriefHistoryofWood_01	text	d3a42fc46b019566	punctuation only; reading unchanged
+Book:bk_CalderaRecordBook2	text	1f3ef8450750971a	punctuation only; reading unchanged
+Book:bk_CantatasOfVivec	text	80a643f9abc3d66e	punctuation only; reading unchanged
+Book:bk_ChildrensAnuad	text	fb771a1a2a4cef5e	punctuation only; reading unchanged
+Book:bk_Dren_shipping_log	name	631fa47f161c03a7	case style
+Book:bk_Hlaalu_Vaults_Ledger	text	0c069bf0da0a514a	punctuation and case only; core carries the reading
+Book:bk_HouseOfTroubles_c	text	955bb5957db29540	punctuation and case only; core carries the reading
+Book:bk_HouseOfTroubles_o	text	955bb5957db29540	punctuation and case only; core carries the reading
+Book:bk_Irano_note	name	7a8c3bfbe83ea5b4	case style
+Book:bk_LegendaryScourge	text	3fbf1d92d3edc3e7	punctuation only; reading unchanged
+Book:bk_NerevarineNotice	name	8ef9b2fade915df2	case style
+Book:bk_NoteFromJ'Zhirr	name	ab0be820350a1a65	case style
+Book:bk_NoteToAmaya	text	c400a399aae35980	case style
+Book:bk_Telvanni_Vault_Ledger	text	3eadecc1a31f77ed	punctuation and case only; core carries the reading
+Book:bk_Warehouse_log	name	e7aa70f23379d7aa	case style
+Book:bk_WatersOfOblivion	text	b36bc9bbd2629cc4	case style
+Book:bk_a1_1_directionscaiuscosades	text	ff6d06ea6af65524	case style
+Book:bk_a1_1_packagedecoded	name	1c0b8ab4eb152e84	case style
+Book:bk_a1_2_antabolistocosades	name	55c1efa203bbb598	case style
+Book:bk_a1_4_sharnsnotes	name	a2960cdaa57a3e92	case style
+Book:bk_a1_v_vivecinformants	text	4f3191dfd583d229	punctuation only; reading unchanged
+Book:bk_arrilles_tradehouse	name	4e71e065c15ebc40	case style
+Book:bk_commontongue_irano	name	de03dcf8ff496fd2	case style
+Book:bk_darkestdarkness	text	45855626c89ebb4f	punctuation only; reading unchanged
+Book:bk_diary_sailor	text	a679a5a5abc9dbaf	punctuation only; reading unchanged
+Book:bk_drenblackmail	text	878c5e40080fac0a	punctuation only; reading unchanged
+Book:bk_dwemermuseumwelcome	text	6482604f27dd20b3	punctuation only; reading unchanged
+Book:bk_falanaamonote	text	22abf0dc8cb21c74	punctuation and case only; core carries the reading
+Book:bk_fur_armor	text	eec5ed01bf37d38d	punctuation only; reading unchanged
+Book:bk_joldanote	name	8756e328a71cc923	case style
+Book:bk_landdeed_hhrd	text	420711c5029569df	punctuation and case only; core carries the reading
+Book:bk_miungei	text	392bbaa81dfcedb0	punctuation only; reading unchanged
+Book:bk_note	name	7a0f2dabf8106edb	case style
+Book:bk_notebyaryon	text	4243dab318f0a6fc	punctuation only; reading unchanged
+Book:bk_notefrombashuk	text	e8ad6823b965ee7e	punctuation only; reading unchanged
+Book:bk_notefromberwen	text	47c3bccf34009a13	punctuation only; reading unchanged
+Book:bk_notefrombildren	name	c943db957d173f73	case style
+Book:bk_notefrombugrol	text	d0cdb5288f87f2ea	punctuation only; reading unchanged
+Book:bk_notefromernil	name	91c3246f78f2e840	case style
+Book:bk_notefromernil	text	c1984da8a91f25e8	punctuation and case only; core carries the reading
+Book:bk_notefromradras	name	a50cf9181f39a8f9	case style
+Book:bk_notefromsondaale	text	f81588a2f8546af0	case style
+Book:bk_notesoldout	name	371ef9b19036fbf5	punctuation style
+Book:bk_notetomenus	text	b44dd3d960756da1	punctuation only; reading unchanged
+Book:bk_orderfrommollismo	name	0339600dae360377	case style
+Book:bk_saryoni_note	name	851098ee479a733b	case style
+Book:bk_shalit_note	text	042db473812b4465	punctuation only; reading unchanged
+Book:bk_shishireport	text	6bd32c038404e967	punctuation only; reading unchanged
+Book:bk_suicidenote	name	607c986c356c013a	case style
+Book:bk_yellowbookofriddles	text	a6b5bf54dc225db0	punctuation and case only; core carries the reading
+Book:bk_ynglingletter	text	ab3ae013bca264a4	punctuation only; reading unchanged
+Book:bookskill_light armor4	text	53e03d41b51b47a4	punctuation and case only; core carries the reading
+Book:bookskill_sneak4	text	b06453ea229d6a2a	punctuation and case only; core carries the reading
+Book:note_Peke_Utchoo	name	2788ad64c2605bc5	case style
+Book:sc_Chappy_sniper_test	name	dae82b84f399202f	case style
+Book:sc_Indie	name	bae35c824a9af693	case style
+Book:sc_Malaki	name	589084ff0b00b91a	case style
+Book:sc_Vulpriss	name	4046e124acd2b93e	case style
+Book:sc_fjellnote	text	bce20642f02c9e42	spacing
+Book:sc_hiddenkiller	name	d8693860e3e9f4bd	case style
+Book:sc_paper plain	name	583542b3bc837192	case style
+Book:sc_paper_plain_01_canodia	name	583542b3bc837192	case style
+Book:sc_sjobalnote	text	467b90fbd9899cac	punctuation and case only; core carries the reading
+Alchemy:p_drain_agility_q	name	cdbec74817e18572	case style
+Alchemy:p_drain_endurance_q	name	cdbec74817e18572	case style

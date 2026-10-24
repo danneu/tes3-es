@@ -111,10 +111,14 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0 done: `layers/pfp/` is a draft layer; P1's mechanism done: the own
-  records store, the format-only rule, ctx, batches and runs on the layer;
-  P1's translation run, brief `docs/briefs/20261024-pfp-p1-brief.md`,
-  and format review next). `just build pfp` writes the
+  (P0 and P1 done: `layers/pfp/` is a draft layer with its own records
+  store; brief `docs/briefs/20261024-pfp-p1-brief.md`; the format review
+  of names, books and settings is in `layers/pfp/keep/format-reviewed.tsv`;
+  P2, the dialogue, is next). Core keeps a vanilla typo in a few records
+  that PfP fixes and core spells right elsewhere ("de Rilm", "San Felm",
+  "M'aiq", "Hort Ledd"); the review also listed core names left in
+  lowercase and settings without a final period: check each in core.
+  `just build pfp` writes the
   draft plugin and `tmp/pfp/Patch for Purists.refused.tsv`, the refusals by
   reason; `python3 -m tools.mods.strings list --layer pfp --counts` counts
   the strings by kind and reason. A fresh clone needs `just mod-fetch pfp <ESM>`. Open
