@@ -878,21 +878,30 @@ function renderHeader() {
   var rt = el("div", "frow");
   var names = (state.status && state.status.tones) || [];
   var defaults = (state.status && state.status.tone_directions) || {};
-  /* one row per tone: its own voice to judge it by, or that it has none */
+  /* one row per tone: the voice it speaks with, to judge it by, and how
+     many of the bank's lines take it */
   var rv = el("div", "tonevoices");
+  var lines = {};
+  (state.files || []).forEach(function (f) { lines[f.tone] = (lines[f.tone] || 0) + 1; });
   names.forEach(function (name) {
     var tf = el("div", "fld");
     tf.appendChild(el("label", null, name));
     var tv = form.tones[name] || {};
     var vf = el("div", "frow fld");
     vf.appendChild(el("label", null, name + " voice"));
+    var count = lines[name] || 0;
+    var used = count + (count === 1 ? " line" : " lines");
     if (tv.voice_id) {
       vf.appendChild(el("span", "tonevoice", tv.voice_name || tv.voice_id));
       voiceButtons(function () { return tv.voice_id; }, "Preview", "Training audio")
         .forEach(function (b) { vf.appendChild(b); });
+      vf.appendChild(el("span", "tonevoice none", used + "; its own clone"));
+    } else if (!count) {
+      vf.appendChild(el("span", "tonevoice none", "no lines in this bank"));
     } else {
-      vf.appendChild(el("span", "tonevoice none",
-        "no voice of its own; speaks with the base voice"));
+      vf.appendChild(el("span", "tonevoice none", used + "; the base voice" +
+        (tv.direction || defaults[name] ? " with its direction" : "") +
+        (name === "neutral" ? " (cloned from these lines)" : "")));
     }
     rv.appendChild(vf);
     var ti = el("input");
