@@ -19,6 +19,11 @@ class GruntCandidateTests(unittest.TestCase):
         # A word, not a grunt: proposed all the same; the owner tells them apart.
         self.assertTrue(catalog.grunt_candidate(line("h/f/Fle_HF005.mp3", "No!", "¡No!")))
 
+    def test_a_laugh_respelled_in_spanish_is_proposed(self) -> None:
+        self.assertTrue(catalog.grunt_candidate(line("b/f/Atk_BF001.mp3", "Ha-ha!", "¡Ja, ja!")))
+        self.assertTrue(catalog.grunt_candidate(line("v/CrAtk_vRF004.mp3", "Harragh!",
+                                                     "¡Jarragh!")))
+
     def test_every_pain_line_is_proposed_even_when_its_text_names_the_sound(self) -> None:
         self.assertTrue(catalog.grunt_candidate(line("h/f/Hit_HF003.mp3", "Grunt.", "Gruñido.")))
 

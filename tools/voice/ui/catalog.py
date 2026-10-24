@@ -78,16 +78,22 @@ def grunt_candidate(entry: dict[str, Any]) -> bool:
     """Report whether a line with Spanish text is likely a grunt that keeps
     its English audio: a pain line, since those are grunts, groans and
     screams whose text often names the sound ("Grunt." / "Gruñido."), or a
-    line whose Spanish reads as its English, as `normalize_voice_text`
-    compares them. A few are words ("¡No!", "Fetcher!"), so fill marks
-    them for the owner to confirm in review
-    (`tools/voice/baseline.py#auto_mark`)."""
+    line whose Spanish sounds as its English (`grunt_sound`). A few are
+    words ("¡No!", "Fetcher!"), so fill marks them for the owner to confirm
+    in review (`tools/voice/baseline.py#auto_mark`)."""
     spanish = str(entry.get("spanish") or "")
     if not spanish.strip():
         return False
     if tones.prefix_tone(str(entry.get("path") or "")) == "pain":
         return True
-    return normalize_voice_text(spanish) == normalize_voice_text(str(entry.get("english") or ""))
+    return grunt_sound(spanish) == grunt_sound(str(entry.get("english") or ""))
+
+
+def grunt_sound(text: str) -> str:
+    """Return how a grunt sounds, for comparing a line with its English:
+    `normalize_voice_text` without spaces, and Spanish j read as English h,
+    so a laugh respelled ("Ha-ha!" / "¡Ja, ja!") still matches."""
+    return normalize_voice_text(text).replace(" ", "").replace("j", "h")
 
 
 def differing_texts(texts: Iterable[str]) -> list[str]:
