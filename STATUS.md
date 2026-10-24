@@ -114,9 +114,7 @@ earlier owner call go to the owner.
   (P0-P2 done: a draft layer with its own records store, brief
   `docs/briefs/20261024-pfp-p1-brief.md`, the format review in
   `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483); P3,
-  the sex splits, is next). Open for the layer: 22 format-flagged
-  dialogue lines (`tmp/pfp/format-flagged-dialogue.json`) want own Spanish,
-  but a voiced one keeps core's (D4); `pfp:linkmap-learnable` lists 5 lost
+  the sex splits, is next). Open for the layer: `pfp:linkmap-learnable` lists 5 lost
   topics until P5: `Bal Ur` and `Cursed People` need their lines' Spanish
   and link rows in a layer `links.tsv`, and `fire petals`, `the Dark Elven Curse`
   and `Varus Vantinius` are taught only by PfP's changed lines. Core keeps
