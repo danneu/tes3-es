@@ -83,9 +83,9 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
                 for layer in layout.ordered()
                 for path in [layout.out(layer.id) / name for name in layout.content(layer.id)]
                 if not path.is_file()]
-    problems += [f'{layout.source(layer.id)} is missing; run `just mod-fetch {layer.id} <file>` '
-                 'and unpack its download there' for layer in layout.mods()
-                 if not layout.source(layer.id).is_dir()]
+    problems += [f'{layout.source(layer.id)} is missing; '
+                 f'run `just mod-fetch {layer.id} <download>`'
+                 for layer in layout.mods() if not layout.source(layer.id).is_dir()]
     cfg = user / 'openmw.cfg'
     if not cfg.is_file():
         problems.append(f'{cfg} is missing; pass --user-config')

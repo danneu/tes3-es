@@ -864,7 +864,7 @@ Rejected: marks with no review (a word would keep its English unheard); proposin
 
 ## TOOL-0515. `just play` starts every layer's fresh build in a profile of its own (2026-10-24)
 
-Rule: `just play` builds core once and each mod layer onto it, then writes `tmp/playtest/openmw.cfg` (`tools/build/playtest.py`) and starts OpenMW with `--replace=config --config` on it. The profile keeps the player's own lines outside our release blocks, then installs as LEEME.txt does: each mod's English source folder, core's assets and out folder with its fallback lines, each mod's out folder. Saves stay in the profile; arguments go to OpenMW.
+Rule: `just play` builds core once and each mod layer onto it, then writes `tmp/playtest/openmw.cfg` (`tools/build/playtest.py`) and starts OpenMW with `--replace=config --config` on it. The profile keeps the player's own lines outside our release blocks, then installs as LEEME.txt does: each mod's English source folder, core's assets and out folder with its fallback lines, each mod's out folder. Saves stay in the profile; arguments go to OpenMW. Given a whole download, `just mod-fetch` also places its meshes and textures (`tools/mods/source.py#fetch_download`).
 
 Why: an in-game test of core with Expansion Delay and PfP meant pasting three blocks into the player's own `openmw.cfg` and editing paths by hand. A profile that reads that file and never writes it leaves the player's game as it was.
 

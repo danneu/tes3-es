@@ -10,12 +10,14 @@ tes3conv dump is named by the file's sha256, so a dump can only ever hold
 what those bytes convert to.
 
 Usage:
-    python3 -m tools.mods.source fetch --layer ID <downloaded file> [<readme>]
+    python3 -m tools.mods.source fetch --layer ID <plugin or download> [<readme>]
     python3 -m tools.mods.source pin --layer ID <file> [--page URL] [--version V]
 
 `fetch` checks a file the person downloaded against the pin, puts it (and
 the readme, when given) in place and dumps it; on a mismatch it names the
-records added, removed or changed. `pin` rewrites the pin from a file, for
+records added, removed or changed. Given the whole download instead (an
+archive or its unpacked folder), it finds the plugin and readme in it and
+also places every file beside the plugin, the mod's meshes and textures. `pin` rewrites the pin from a file, for
 a new mod version; `mod-coverage` then names the own strings it made stale.
 """
 from __future__ import annotations
@@ -32,6 +34,7 @@ import sys
 import tempfile
 import tomllib
 from typing import Any
+import zipfile
 
 from tools.layout import Tree, tree
 
@@ -42,6 +45,8 @@ PIN_KEYS: tuple[str, ...] = ('file', 'page', 'version', 'sha256', 'size', 'readm
 # Hex digits kept of a record's or a string's sha256: enough to tell two
 # versions of one record apart, short enough to read in a table.
 FINGERPRINT = 16
+# Suffixes `fetch` reads as a whole download rather than the plugin.
+DOWNLOADS: tuple[str, ...] = ('.7z', '.zip', '.rar')
 
 
 class SourceError(ValueError):
@@ -282,7 +287,70 @@ def candidate(layout: Tree, layer: str, path: Path) -> tuple[str, dict[str, str]
 
 # --- commands ----------------------------------------------------------------
 
+def unpack(archive: Path, into: Path) -> None:
+    """Unpack a download: a zip with the standard library, anything else
+    (a 7z, a rar) with bsdtar."""
+    if archive.suffix.lower() == '.zip':
+        with zipfile.ZipFile(archive) as zipped:
+            zipped.extractall(into)
+        return
+    if shutil.which('bsdtar') is None:
+        raise SourceError(f'{archive.name}: bsdtar is needed to unpack it; unpack it by hand '
+                          'and fetch the folder')
+    try:
+        subprocess.run(['bsdtar', '-xf', str(archive), '-C', str(into)], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError as error:
+        raise SourceError(f'bsdtar {archive.name}: {error.stderr.decode(errors="replace")}') \
+            from error
+
+
+def find(root: Path, name: str) -> Path | None:
+    """The one file under `root` called `name`, ignoring case; two is an error."""
+    found = [p for p in root.rglob('*') if p.is_file() and p.name.lower() == name.lower()]
+    if len(found) > 1:
+        raise SourceError(f'{len(found)} files called {name} in the download')
+    return found[0] if found else None
+
+
+def fetch_download(layout: Tree, layer: str, download: Path, readme: Path | None) -> int:
+    """Fetch the plugin from a whole download (an archive or an unpacked
+    folder), then place every file beside it, its data folder, so a test
+    install (`tools/build/playtest.py`) has the mod's meshes and textures.
+    The pin names the plugin and the readme, wherever the download keeps
+    them."""
+    pin = pin_of(layout, layer)
+    scratch_parent = layout.tmp(layer)
+    scratch_parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch_parent) as scratch:
+        root = download
+        if not download.is_dir():
+            root = Path(scratch)
+            unpack(download, root)
+        plugin = find(root, pin.file)
+        if plugin is None:
+            print(f'fetch: {download.name} holds no {pin.file}', file=sys.stderr)
+            return 1
+        if readme is None and pin.readme:
+            readme = find(root, pin.readme)
+        status = fetch(layout, layer, plugin, readme)
+        if status:
+            return status
+        data = plugin.parent
+        home = layout.source(layer)
+        files = [p for p in data.rglob('*') if p.is_file() and p != plugin]
+        for path in files:
+            target = home / path.relative_to(data)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+    print(f'fetch: {len(files)} more files of the download placed in '
+          f'{home.relative_to(layout.root)}/')
+    return 0
+
+
 def fetch(layout: Tree, layer: str, path: Path, readme: Path | None) -> int:
+    if path.is_dir() or path.suffix.lower() in DOWNLOADS:
+        return fetch_download(layout, layer, path, readme)
     pin = pin_of(layout, layer)
     sha = file_sha(path)
     if sha != pin.sha256:

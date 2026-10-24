@@ -5,6 +5,7 @@ from __future__ import annotations
 import collections
 import contextlib
 import copy
+import dataclasses
 import io
 import json
 import os
@@ -15,6 +16,7 @@ import tempfile
 import unittest
 from typing import Any
 from unittest.mock import patch
+import zipfile
 
 import mod_fixture as fx
 from fixture_layers import Declared, build, write
@@ -1200,6 +1202,53 @@ class SourceTests(Fixture):
                       found[0])
         with self.assertRaises(mod_source_lib.SourceError):
             mod_source_lib.load(self.tree, 'ed')
+
+    def download(self) -> Path:
+        """A download whose data folder holds the plugin and a mesh, with
+        the readme in a Docs folder beside it."""
+        plugin = self.tree.source('ed') / fx.MOD
+        folder = self.root / 'download'
+        (folder / 'Data' / 'Meshes').mkdir(parents=True)
+        (folder / 'Docs').mkdir()
+        shutil.copyfile(plugin, folder / 'Data' / fx.MOD)
+        (folder / 'Data' / 'Meshes' / 'x.nif').write_bytes(b'nif')
+        (folder / 'Docs' / 'Read Me.txt').write_text('readme', encoding='utf-8')
+        plugin.unlink()
+        return folder
+
+    def test_a_zip_download_places_the_plugin_and_its_data_folder(self) -> None:
+        self.make()
+        folder = self.download()
+        archive = self.root / 'mod.zip'
+        with zipfile.ZipFile(archive, 'w') as zipped:
+            for path in folder.rglob('*'):
+                zipped.write(path, path.relative_to(folder))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(mod_source_lib.fetch(self.tree, 'ed', archive, None), 0)
+        home = self.tree.source('ed')
+        self.assertEqual(self.run_check()[0], [])
+        self.assertEqual((home / 'Meshes' / 'x.nif').read_bytes(), b'nif')
+        self.assertFalse((home / 'Data').exists())
+
+    def test_an_unpacked_folder_works_and_finds_the_pinned_readme(self) -> None:
+        self.make()
+        pin = mod_source_lib.pin_of(self.tree, 'ed')
+        mod_source_lib.write_pin(self.tree.place('ed', 'mod-source'),
+                                 dataclasses.replace(pin, readme='Read Me.txt'))
+        folder = self.download()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(mod_source_lib.fetch(self.tree, 'ed', folder, None), 0)
+        self.assertEqual((self.tree.source('ed') / 'Read Me.txt').read_text(encoding='utf-8'),
+                         'readme')
+
+    def test_a_download_without_the_plugin_places_nothing(self) -> None:
+        self.make()
+        folder = self.download()
+        (folder / 'Data' / fx.MOD).unlink()
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(mod_source_lib.fetch(self.tree, 'ed', folder, None), 1)
+        self.assertIn('holds no Mod.ESP', err.getvalue())
+        self.assertFalse((self.tree.source('ed') / 'Meshes').exists())
 
     def test_a_changed_source_names_its_records_and_the_rows_it_makes_stale(self) -> None:
         self.make()

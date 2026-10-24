@@ -107,7 +107,7 @@ earlier owner call go to the owner.
   checked (`just build expansion-delay`); the in-game smoke test of
   `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
   2026-10-24 with PfP loaded (`just play`), all but step 8 (a save made
-  with the English ED). Left: step 8, then the first release. A fresh clone needs `just mod-fetch expansion-delay <ESP>`.
+  with the English ED). Left: step 8, then the first release. A fresh clone needs `just mod-fetch expansion-delay <download>`.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
@@ -122,7 +122,7 @@ earlier owner call go to the owner.
   `overrides.tsv` (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
-  mod-fetch pfp <ESM>`.
+  mod-fetch pfp <download>`.
 - **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
   not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
   leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell
