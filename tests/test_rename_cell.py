@@ -9,6 +9,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
+from tools import layout
 from tools.edit import rename_cell
 
 Record = dict[str, Any]
@@ -60,3 +61,72 @@ class RenameCellTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class KeepRowsTests(unittest.TestCase):
+    """The keep rows that name a Spanish cell follow it, or they go stale
+    and fail their check."""
+
+    KEEPS = {
+        'cell-refs-keep': 'Script a\thoyo de prueba de Ken\tn\nScript b\thoyo\tn\n',
+        'cell-parity-keep': 'spanish\tShowMap hoyo de prueba de Ken\tn\n'
+                            'spanish\thoyo de prueba\tn\n'
+                            'record\tCell hoyo de prueba de Ken\tn\n'
+                            'record\tDialogueInfo 7\tn\n'
+                            'english\thoyo de prueba de Ken\tn\n',
+    }
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        layout.write_layer(root, 'core', None, ['Morrowind'], [('Morrowind (es)', 'Morrowind')])
+        self.layout = layout.Tree(root)
+        fixture = layout.override(self.layout)
+        fixture.__enter__()
+        self.addCleanup(fixture.__exit__, None, None, None)
+        self.plugin = self.layout.plugin_dirs('core')[0]
+        cells = self.plugin / '30_Cell'
+        cells.mkdir(parents=True)
+        (cells / '0001_hoyo_de_prueba_de_ken.json').write_text(
+            json.dumps([cell('hoyo de prueba de Ken')]), encoding='utf-8')
+        for part, rows in self.KEEPS.items():
+            path = self.layout.place('core', part)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('# a comment naming hoyo de prueba de Ken\n' + rows, encoding='utf-8')
+
+    def keep(self, part: str) -> str:
+        text = self.layout.place('core', part).read_text(encoding='utf-8')
+        return text.removeprefix('# a comment naming hoyo de prueba de Ken\n')
+
+    def run_main(self, *args: str) -> tuple[int | str | None, str]:
+        with patch('sys.stdout', new=io.StringIO()) as out:
+            try:
+                rename_cell.main(['rename_cell.py', *args, str(self.plugin)])
+            except SystemExit as exit:
+                return exit.code, out.getvalue()
+        return None, out.getvalue()
+
+    def test_every_row_naming_the_whole_cell_follows_it(self) -> None:
+        code, out = self.run_main('hoyo de prueba de Ken', 'Hoyo de prueba de Ken')
+        self.assertEqual(code, 0, out)
+        # A prefix is reported, never edited; an English value stays English.
+        self.assertEqual(self.keep('cell-refs-keep'),
+                         'Script a\tHoyo de prueba de Ken\tn\nScript b\thoyo\tn\n')
+        self.assertEqual(self.keep('cell-parity-keep'),
+                         'spanish\tShowMap Hoyo de prueba de Ken\tn\n'
+                         'spanish\thoyo de prueba\tn\n'
+                         'record\tCell Hoyo de prueba de Ken\tn\n'
+                         'record\tDialogueInfo 7\tn\n'
+                         'english\thoyo de prueba de Ken\tn\n')
+        self.assertIn('keep rows updated: 3', out)
+
+    def test_a_dry_run_writes_no_row(self) -> None:
+        code, out = self.run_main('--dry-run', 'hoyo de prueba de Ken', 'Hoyo de prueba de Ken')
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.keep('cell-refs-keep'), self.KEEPS['cell-refs-keep'])
+        self.assertIn('keep rows to update: 3', out)
+
+    def test_a_refused_rename_moves_no_row(self) -> None:
+        code, _out = self.run_main('hoyo de prueba de Ken', 'hoyo de prueba de Ken')
+        self.assertEqual(code, 1)
+        self.assertEqual(self.keep('cell-parity-keep'), self.KEEPS['cell-parity-keep'])

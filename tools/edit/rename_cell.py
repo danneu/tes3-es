@@ -62,6 +62,11 @@ The file whose leading Cell record is renamed takes the new name, as
 split.write_groups names it, so a later split of the built plugin gives
 the same file; a tracked file moves with `git mv` (`move_file`).
 
+The keep rows that name the cell move with it (`KEEP_CELLS`), in the
+layer that declares the plugin directories and each mod layer below it,
+or each would go stale and fail its check. As with the references, only
+a whole name moves.
+
 Records whose header flags say DELETED are skipped, including the
 English-named cell record the Spanish plugins delete next to the renamed
 Spanish one.
@@ -91,12 +96,16 @@ Usage:
     rename_cell.py --repair --en <master.json>... ...  old name is gone, fix its references
 """
 
+from __future__ import annotations
+
+from dataclasses import dataclass
 import json
 import os
 import re
 import subprocess
 import sys
 
+from tools.layout import LayoutError, tree
 from tools.tree import split  # noqa: E402
 
 # A cell NAME is a variable-length string, not the 32-byte fixed field that
@@ -577,6 +586,90 @@ def renamed_files(corpus, leading, dry_run):
         print(f"  renamed file -> {want}")
 
 
+@dataclass(frozen=True)
+class KeepCell:
+    """A keep file's column that can hold a Spanish cell name, after one of
+    `prefixes`. `kind`, when set, limits it to the rows whose first column
+    is that kind."""
+    part: str
+    column: int
+    kind: str | None = None
+    prefixes: tuple[str, ...] = ("",)
+
+
+# Each keep file's columns that name a Spanish cell (the headers of the
+# files say what each column holds; tools/checks/cell_parity.py#label
+# writes a ShowMap value, its record finding a Cell or PathGrid id).
+KEEP_CELLS: tuple[KeepCell, ...] = (
+    KeepCell("cell-refs-keep", 1),
+    KeepCell("cell-parity-keep", 1, kind="spanish", prefixes=("", "ShowMap ")),
+    KeepCell("cell-parity-keep", 1, kind="record", prefixes=("Cell ", "PathGrid ")),
+)
+
+
+def renamed_keep_value(value: str, spec: KeepCell, old: str, new: str) -> str | None:
+    """The value with the cell renamed, or None when it names another one.
+    Like the references, only a whole name is renamed, never a prefix."""
+    for prefix in spec.prefixes:
+        if value.lower().startswith(prefix.lower()) \
+                and value[len(prefix):].lower() == old.lower():
+            return value[:len(prefix)] + new
+    return None
+
+
+def keep_layers(dirs: list[str]) -> list[str]:
+    """The layer that declares the plugin directories and each mod layer
+    below it, whose plugin takes core's cell names; none when the
+    directories belong to no one layer."""
+    layout = tree()
+    try:
+        owners = {layout.plugin_layer(d) for d in dirs}
+    except LayoutError:
+        return []
+    if len(owners) != 1:
+        return []
+    owner = owners.pop()
+    return [owner] + [child.id for child in layout.descendants(owner) if child.mod]
+
+
+def renamed_keeps(layers: list[str], pairs: list[tuple[str, str]], dry_run: bool) -> int:
+    """Rename the cells in the keep rows that name them (KEEP_CELLS), or
+    each would go stale and fail its check; how many rows. Comments and
+    every other row stay as written."""
+    layout = tree()
+    total = 0
+    for layer in layers:
+        for part in dict.fromkeys(spec.part for spec in KEEP_CELLS):
+            path = layout.place(layer, part)
+            if not path.exists():
+                continue
+            specs = [spec for spec in KEEP_CELLS if spec.part == part]
+            lines = path.read_text(encoding="utf-8").split("\n")
+            changed = 0
+            for n, body in enumerate(lines):
+                if not body.strip() or body.lstrip().startswith("#"):
+                    continue
+                parts = body.split("\t")
+                for spec in specs:
+                    if len(parts) <= spec.column \
+                            or (spec.kind is not None and parts[0].strip() != spec.kind):
+                        continue
+                    # In map order, as the corpus takes them: a chain moves a row on.
+                    hit = False
+                    for old, new in pairs:
+                        value = renamed_keep_value(parts[spec.column].strip(), spec, old, new)
+                        if value is not None:
+                            parts[spec.column] = value
+                            hit = True
+                    if hit:
+                        lines[n] = "\t".join(parts)
+                        changed += 1
+            if changed and not dry_run:
+                path.write_text("\n".join(lines), encoding="utf-8")
+            total += changed
+    return total
+
+
 def read_map(path):
     pairs = []
     with open(path, encoding="utf-8") as f:
@@ -632,14 +725,15 @@ def main(argv):
     leading = {path: records[0].get("name") for path, records in corpus.items()
                if records and records[0].get("type") == "Cell" and not deleted(records[0])}
     changed_paths = set()
-    done = sum(
-        rename(corpus, old, new, no_scripts, changed_paths, repair, names)
-        for old, new in pairs
-    )
+    applied = [(old, new) for old, new in pairs
+               if rename(corpus, old, new, no_scripts, changed_paths, repair, names)]
+    done = len(applied)
     if not dry_run:
         for path in sorted(changed_paths):
             dump(corpus[path], path)
     renamed_files(corpus, leading, dry_run)
+    kept = renamed_keeps(keep_layers(dirs), applied, dry_run)
+    print(f"keep rows {'to update' if dry_run else 'updated'}: {kept}")
     if len(pairs) > 1:
         print(f"{done} of {len(pairs)} renames applied")
     print(f"{len(changed_paths)} file(s) {'to write' if dry_run else 'written'}")

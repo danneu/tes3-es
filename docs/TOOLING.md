@@ -760,7 +760,7 @@ Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding th
 
 ## TOOL-0502. `rename_topic` carries a rename into mod layers; `rename_cell` takes a case-only change (2026-10-24)
 
-Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`); under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, and renames the file of a renamed cell as `split` names it.
+Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`); under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, renames the file of a renamed cell as `split` names it, and moves the keep rows naming the whole cell, in the layer and each mod layer below (`tools/edit/rename_cell.py#KEEP_CELLS`).
 
 Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6).
 
