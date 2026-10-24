@@ -265,7 +265,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me lo temía. Ni siquiera esas criaturas podrían haber causado semejante carnicería. Es una mala señal, %PcName, y temo que aún no hayamos visto lo peor. Toma esto. Por lo que he oído de esos grahl, te será de gran ayuda. Quizá te mantenga a salvo en los tiempos difíciles que se avecinan. Ahora, me temo, debemos hablar más de la profecía de la Luna Sangrienta.",
+    "text": "Me lo temía. Ni siquiera esas criaturas podrían haber causado semejante carnicería. Es una mala señal, %PCName, y temo que aún no hayamos visto lo peor. Toma esto. Por lo que he oído de esos grahl, te será de gran ayuda. Quizá te mantenga a salvo en los tiempos difíciles que se avecinan. Ahora, me temo, debemos hablar más de la profecía de la Luna Sangrienta.",
     "filters": [
       {
         "index": 0,
@@ -279,7 +279,9 @@
         }
       }
     ],
-    "script_text": "Player->AddItem \"BM ice longsword_FG_Unique\" 1\r\nJournal BM_FrostGiant1 100"
+    "script_text": "Player->AddItem \"BM ice longsword_FG_Unique\" 1\r\nJournal BM_FrostGiant1 100",
+    "_note": "The placeholder in its exact case, %PCName (TOOL-0500).",
+    "_note_pin": "f056148e54b0"
   },
   {
     "type": "DialogueInfo",

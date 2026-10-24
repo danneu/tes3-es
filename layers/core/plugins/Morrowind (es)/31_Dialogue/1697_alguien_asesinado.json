@@ -511,7 +511,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald-Skar, en Ald'ruhn. Mátalo por mí, vampiro, y vuelve con su llave.",
+    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald Skar, en Ald'ruhn. Mátalo por mí, vampiro, y vuelve con su llave.",
     "filters": [
       {
         "index": 0,
@@ -547,7 +547,9 @@
         }
       }
     ],
-    "script_text": "Journal VA_Shashev 10"
+    "script_text": "Journal VA_Shashev 10",
+    "_note": "The inn is the cell \"Posada Ald Skar\"; the text spells it as the cell does (TOOL-0500).",
+    "_note_pin": "dfe060ca3d5a"
   },
   {
     "type": "DialogueInfo",
@@ -569,7 +571,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald-Skar, en Ald'ruhn. Mátalo por mí, vampira, y vuelve con su llave.",
+    "text": "Sí. Necesito que alguien elimine a un rival, pero prefiero no verme mezclada directamente en el asunto. Se llama Shashev y mis informantes me dicen que está en la Posada Ald Skar, en Ald'ruhn. Mátalo por mí, vampira, y vuelve con su llave.",
     "filters": [
       {
         "index": 0,

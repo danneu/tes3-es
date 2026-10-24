@@ -2746,7 +2746,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Pronto vas a pelear contra el poderoso Karrod, %PCname. ¿De veras tienes tiempo para charlar conmigo?",
+    "text": "Pronto vas a pelear contra el poderoso Karrod, %PCName. ¿De veras tienes tiempo para charlar conmigo?",
     "filters": [
       {
         "index": 0,
@@ -2771,7 +2771,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "The placeholder in its exact case, %PCName (TOOL-0500).",
+    "_note_pin": "e726e447a9b1"
   },
   {
     "type": "DialogueInfo",

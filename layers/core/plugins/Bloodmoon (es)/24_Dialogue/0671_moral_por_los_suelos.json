@@ -440,7 +440,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Si hay motivos para sospechar de Antonius Nuncius, consigue las pruebas. Si crees que las tienes, encáralo a él directamente. Luego tráeme un informe. Hagamos bien las cosas, %PCname.",
+    "text": "Si hay motivos para sospechar de Antonius Nuncius, consigue las pruebas. Si crees que las tienes, encáralo a él directamente. Luego tráeme un informe. Hagamos bien las cosas, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -465,7 +465,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "The placeholder in its exact case, %PCName (TOOL-0500).",
+    "_note_pin": "3b43c0654093"
   },
   {
     "type": "DialogueInfo",

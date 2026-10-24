@@ -135,14 +135,11 @@ earlier owner call go to the owner.
   protects a whole record; a per-book list of the kept words would keep
   the rule from hiding new hits in the same book. PfP copies 28 of core's
   rows for now (`layers/pfp/keep/variety-keep.txt`).
-- **Name findings** (TOOL-0500; owner calls, ratcheted as `typography
-  names`): `just typography` lists them. Vanilla's "Dagoth-Ur" in nine
-  books against "Dagoth Ur"; "Posada Ald-Skar" in one line pair against the
-  cell's "Ald Skar"; the topic "Mina Vassir Didanat" against the cell
-  "Vassir-Didanat"; the Npc "Gah Julan" against the bonemold "Gah-Julan"
-  (PfP renames bk_Dren_Hlevala_note's person "Gah Julan"); six lines and
-  bk_BM_Stockcert with vanilla's `%PCname`, `%PcName` or `%PCNAME`; the cell "hoyo de prueba
-  de ken" in lower case.
+- **Rename tools** (found 2026-10-24): `tools/edit/rename_topic.py`
+  refuses a mod layer's store ("no declared plugin directory"), so PfP's
+  copy of a renamed topic (its Dialogue id, player-sex and format rows)
+  was edited by hand; `tools/edit/rename_cell.py` refuses a change of
+  case only. Teach both, with tests.
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
