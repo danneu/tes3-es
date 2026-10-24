@@ -14,6 +14,8 @@ mod id matches (case aside):
     note:                the store record's `_note`
     terms:               the reasons of the terms the mod's English matches
     twins:               core records whose same field has the same English
+                         words (tools/mods/batch.py#twin_key), with core's
+                         English where it differs in format
     source:              the mod's record without its text fields (a
                          script's whole text); for an INFO, its speaker and
                          filters, and the `just ctx` command for core's line
@@ -84,13 +86,14 @@ def show(layer: str, want_type: str | None, want_id: str, full: bool) -> int:
             for term in glossary.term_reasons(item.english, base, parent):
                 terms.setdefault(term['id'], term)
             shown_twins += [f'  {t["type"]}:{t["id"]}: {t["es"]}'
-                            for t in twins.get((base, item.english), [])]
+                            + (f'  (en: {t["en"]})' if 'en' in t else '')
+                            for t in mod_batch.twins_of(twins, base, item.english)]
         if terms:
             print('terms:')
             for term in terms.values():
                 print(f"  {term['id']} -> {term['preferred']}: {term['rationale']}")
         if shown_twins:
-            print('twins (core, same English):')
+            print('twins (core, same English words):')
             print('\n'.join(dict.fromkeys(shown_twins)))
         context = mod_batch.context_of(source.get(where.record)).get('source')
         if context:

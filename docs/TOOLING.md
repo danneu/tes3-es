@@ -709,3 +709,11 @@ Rule: A check skips a walk only behind a test that is a superset by construction
 Why: these walks and re-parses cost about 8 CPU seconds per `just check`, with no change to any output.
 
 Rejected: caching results across runs, which can go stale; a literal prefilter for the variety gate (the rules it cannot filter cost as much as the gate).
+
+## TOOL-0495. A mod string finds core's partner and twins by its words (2026-10-24, amends TOOL-0482)
+
+Rule: a script literal with no identical literal in the parent's script pairs with the parent's one literal of the same words (`tools/mods/generate.py#parent_literal`, the `store.format_only` test), so it is a `format` string: it takes core's Spanish only through a `format-reviewed.tsv` row, else our own. A batch item's `twins` and the layer's `just ctx` list core's records of the same field with the same words (`tools/mods/batch.py#twin_key`), the identical English first; a twin that differs in format shows its `en`.
+
+Why: in P5, 463 PfP literals ("Read Charter" against "Read Charter.") asked for new Spanish, and verifiers missed core twins that differ by a double space (BM_WolfGiver).
+
+Rejected: collapsing only spaces, which misses the trailing periods; shipping core's literal without a review row; pairing a literal with two candidates.

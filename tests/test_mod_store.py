@@ -235,6 +235,36 @@ class BatchTests(Fixture):
                 self.assertIn(message, err)
         self.assertEqual(len(list(mod_store.read(self.tree, 'ed').owned())), 1)
 
+    def aligned(self) -> None:
+        """Core's aligned table: two names whose English differs from the
+        mod's Ann only in format, one the very same, one other."""
+        write(self.tree.aligned('core'),
+              'type\tid\tfield\ten\tes\tmatch\ttopic\n'
+              'Npc\tann2\tname\tAnn \tAna B\t\t\n'
+              'Npc\tann1\tname\tAnn\tAna A\t\t\n'
+              'Npc\tann3\tname\tann.\tAna C\t\t\n'
+              'Npc\tanna\tname\tAnna\tAnna\t\t\n')
+
+    def test_twins_match_cores_english_of_the_same_words_the_very_same_first(self) -> None:
+        """Why it exists: twins matched only the very English, so a core line
+        that differed by a double space (BM_WolfGiver) was no twin."""
+        self.make(self.records())
+        self.aligned()
+        ann = {i['id']: i for i in self.extract('name')}['ann']
+        self.assertEqual(ann['twins'], [
+            {'type': 'Npc', 'id': 'ann1', 'topic': '', 'es': 'Ana A'},
+            {'type': 'Npc', 'id': 'ann2', 'topic': '', 'en': 'Ann ', 'es': 'Ana B'},
+            {'type': 'Npc', 'id': 'ann3', 'topic': '', 'en': 'ann.', 'es': 'Ana C'}])
+        code, out, _err = self.run_quiet(core_ctx.main, ['Npc', 'ann', '--layer', 'ed'])
+        self.assertEqual(code, 0)
+        self.assertIn('  Npc:ann3: Ana C  (en: ann.)', out)
+        self.assertNotIn('Npc:anna', out)
+
+    def test_a_text_without_words_is_its_own_twin_key(self) -> None:
+        self.assertEqual(mod_batch.twin_key('...'), ('', '...'))
+        self.assertNotEqual(mod_batch.twin_key('...'), mod_batch.twin_key('!!!'))
+        self.assertEqual(mod_batch.twin_key('Hello,  there'), mod_batch.twin_key('hello there.'))
+
 
 class CtxTests(Fixture):
     def test_ctx_shows_the_mods_english_and_cores_line(self) -> None:

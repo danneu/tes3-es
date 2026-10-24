@@ -306,6 +306,31 @@ class FormatOnlyTests(Fixture):
         error = self.error()
         self.assertIn('format-reviewed.tsv:2: names no format-only string of the source', error)
 
+    def test_a_literal_that_differs_only_in_format_pairs_with_cores_and_takes_review(self) -> None:
+        """Why it exists: a literal paired only by its very English, so the
+        mod's "Hello there" (core's "Hello there.") had no partner and asked
+        for new Spanish instead of the format review."""
+        records = fx.source()
+        records[1] = fx.script('scr', 'MessageBox "Hello  there"', 'PlaceAtPC "thing" 1 1 1')
+        self.make(records=records)
+        error = self.error()
+        self.assertIn("Script:scr: text:literal: no Spanish of ours for 'Hello  there'", error)
+        self.assertIn("parent partner's 'Hello there.' only in format", error)
+        write(self.tree.place('ed', 'format-reviewed'),
+              '# record\tfield\tenglish\tnote\n'
+              f'Script:scr\ttext:literal\t{mod_store.fingerprint("Hello  there")}\tonly format\n')
+        self.assertIn('MessageBox "Hola."', self.by_id(self.generate())['scr']['text'])
+
+    def test_a_literal_pairs_by_format_only_with_one_parent_literal(self) -> None:
+        found = {'Read Charter.': 'Leer los estatutos.', 'Yes.': 'Sí.', 'Yes!': '¡Sí!'}
+        self.assertEqual(generate.parent_literal(found, 'Yes.'), ('Yes.', 'Sí.'))
+        self.assertEqual(generate.parent_literal(found, 'Read Charter'),
+                         ('Read Charter.', 'Leer los estatutos.'))
+        for english in ('Yes', 'Read the Charter'):    # two partners, or none
+            with self.subTest(english=english), self.assertRaises(generate.MapError) as raised:
+                generate.parent_literal(found, english)
+            self.assertEqual(raised.exception.reason, generate.NEW_STRING)
+
     def test_the_review_list_shows_both_englishes_and_core_spanish(self) -> None:
         from tools.mods import strings as mod_strings
         self.make(records=self.records(), draft=True)

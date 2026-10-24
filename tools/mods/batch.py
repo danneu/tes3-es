@@ -21,9 +21,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          core). A half of a line core splits by sex carries `pair` (the
          other half's id and current Spanish, as core's items do), and a
          copy `twin_of`, the id of the line it copies: both translate the
-         mod's English of that line. `twins` lists core's records whose English of the same field
-         is the same, with their Spanish, so a name or a line stays
-         consistent with core. `meta` identifies the string for apply
+         mod's English of that line. `twins` lists core's records whose
+         English of the same field has the same words (`twin_key`), with
+         their Spanish, so a name or a line stays consistent with core; a
+         twin whose English differs in format shows it as `en`. `meta` identifies the string for apply
          (`key`, `english`, `topic` of an INFO) and carries `record` (the
          mod's pin key), `reason`, `core_en` and `core_es`; the workflow
          copies it into its output. `context.source` is the mod's record
@@ -72,13 +73,25 @@ TWINS = 8    # core twins an item shows at most
 
 # --- extract ------------------------------------------------------------------------
 
-def core_twins(layout: Tree, parent: str) -> dict[tuple[str, str], list[dict[str, str]]]:
-    """(field base, English) -> core's records with that English and their
-    Spanish, from core's aligned table."""
+Twins = dict[tuple[str, tuple[str, ...]], list[dict[str, str]]]
+
+
+def twin_key(english: str) -> tuple[str, ...]:
+    """What core's twins of a string share: its words in order
+    (`store.words`), the same test `store.format_only` puts on a partner,
+    so a twin differs only by spaces, punctuation or case; a text with no
+    word is its own key."""
+    return tuple(mod_store.words(english)) or ('', english)
+
+
+def core_twins(layout: Tree, parent: str) -> Twins:
+    """(field base, `twin_key` of the English) -> core's records with that
+    English and their Spanish, from core's aligned table."""
     path = layout.aligned(parent)
-    out: dict[tuple[str, str], list[dict[str, str]]] = {}
+    out: Twins = {}
     if not path.is_file():
         return out
+    keys: dict[str, tuple[str, ...]] = {}    # a third of the rows repeat an English
     csv.field_size_limit(sys.maxsize)
     with path.open(encoding='utf-8', newline='') as stream:
         for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
@@ -86,12 +99,23 @@ def core_twins(layout: Tree, parent: str) -> dict[tuple[str, str], list[dict[str
                 continue
             base = mod_store.INDEXED.sub(r'\1', row['field'])
             en = typography.unescape(row['en'])
-            found = out.setdefault((base, en), [])
-            if len(found) < TWINS:
-                found.append({'type': row['type'], 'id': row['id'],
-                              'topic': row.get('topic') or '',
-                              'es': typography.unescape(row['es'])})
+            key = keys.get(en)
+            if key is None:
+                key = keys[en] = twin_key(en)
+            out.setdefault((base, key), []).append(
+                {'type': row['type'], 'id': row['id'], 'topic': row.get('topic') or '',
+                 'en': en, 'es': typography.unescape(row['es'])})
     return out
+
+
+def twins_of(twins: Twins, base: str, english: str) -> list[dict[str, str]]:
+    """Core's twins of a string, at most TWINS: those of the very English
+    first, then those that differ only in format, which keep their `en` so
+    the writer sees the difference."""
+    found = twins.get((base, twin_key(english)), [])
+    same = [t for t in found if t['en'] == english]
+    near = [t for t in found if t['en'] != english]
+    return ([{k: v for k, v in t.items() if k != 'en'} for t in same] + near)[:TWINS]
 
 
 def context_of(rec: Record | None) -> dict[str, Any]:
@@ -152,7 +176,7 @@ def pair_of(found: generate.Resolved, current: dict[tuple[str, str, str], genera
 
 
 def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store,
-            twins: dict[tuple[str, str], list[dict[str, str]]], layer: str, parent: str,
+            twins: Twins, layer: str, parent: str,
             terms: bool, pair: dict[str, str] | None = None) -> dict[str, Any]:
     where = found.where
     reason = mod_strings.REASONS.get(found.status, found.status)
@@ -167,7 +191,7 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
         'type': where.type, 'id': where.id, 'field': found.field, 'en': found.english, 'es': es,
         'flags': [reason], 'protect': [],
         'twins': [] if found.field.endswith(mod_store.LITERAL)
-        else twins.get((base, found.english), []),
+        else twins_of(twins, base, found.english),
         'meta': meta, 'context': context_of(rec)}
     if where.twin_of:
         item['twin_of'] = where.twin_of

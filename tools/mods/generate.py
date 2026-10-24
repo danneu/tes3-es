@@ -48,7 +48,9 @@ the mod. The rules, per record class:
 
 A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
-layer's format-reviewed file clears it (`Texts`, plan D3).
+layer's format-reviewed file clears it (`Texts`, plan D3). A script
+literal's partner is the parent's same literal, else its one literal of the
+same words (`parent_literal`).
 
 Any other class, a missed lookup, a string with neither, a stale own string
 and an own string or review row the source does not need all stop the
@@ -489,14 +491,27 @@ def script_text(texts: Texts, maps: Maps, at: Where, field_name: str, text: str,
 
         def core() -> tuple[str, str]:
             assert partner is not None
-            found = partner()
-            if english not in found:
-                raise MapError(f'the parent has no literal {english!r}', NEW_STRING)
-            return english, found[english]
+            return parent_literal(partner(), english)
         return pending.take(lambda: texts.spanish(at, field_name + mod_store.LITERAL, english,
                                                   core if partner is not None else None),
                             english)
     return hidden_ids(maps, sub_script_literals(text, literal))
+
+
+def parent_literal(found: dict[str, str], english: str) -> tuple[str, str]:
+    """The parent's partner of a script literal and its Spanish, from the
+    script's literal pairs `found`: the same literal, else the one literal
+    that differs from it only in format (`store.format_only`), which then
+    takes the format review as a field's partner does (`Texts.spanish`).
+    None or two such literals raise NEW_STRING."""
+    if english in found:
+        return english, found[english]
+    near = [other for other in found if mod_store.format_only(other, english)]
+    if len(near) != 1:
+        raise MapError(f'the parent has no literal {english!r}' + (
+            f'; {len(near)} differ from it only in format: '
+            + ' | '.join(map(repr, near)) if near else ''), NEW_STRING)
+    return near[0], found[near[0]]
 
 
 # --- the generator -----------------------------------------------------------------

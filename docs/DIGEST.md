@@ -165,7 +165,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - Keep what the English promises even if the script does it differently; add no specifics it does not state. A hedge stays a hedge; an agentless passive stays agentless. (DEC-0109, DEC-0128)
 - "el Nerevarine" takes the article in third person, none in the vocative. Sotha Sil is male. (DEC-0049, DEC-0331)
 - The vocative "stranger" is never "extraño" or "forastero": "viajero/a" by default, else a word for the setting or mood that DEC-0065 lists, or none; the third-person noun stays "un extraño". (DEC-0065)
-- A sex-Any line where a speaker women voice describes themselves is split: the original filtered Male, a Spanish-only Female copy right after changing only the words about the speaker, keeping every topic id; other word pairs go in `twins-sex-words.tsv`. Any other line with no speaker-sex filter takes no gendered word about the speaker. (DEC-0076, DEC-0274, DEC-0277)
+- A sex-Any line where a speaker women voice describes themselves is split: the original filtered Male, a Spanish-only Female copy right after changing only the speaker's words, keeping every topic id; other word pairs go in `twins-sex-words.tsv`. Any other line with no speaker-sex filter takes no gendered word for its speaker. (DEC-0076, DEC-0274, DEC-0277)
 - A Voice line whose filter fixes the player's sex follows it ("¿Sí, señora?"). (DEC-0359)
 - A %Faction line with no faction filter reads "la facción %Faction"; filtered copies keep "del/de la %Faction". (DEC-0347)
 - A Spanish line overriding a master info reuses the English info id, or it adds a second line; a live twin beside a DELETED stub keeps its ids. A Tribunal info that Bloodmoon re-saves carries one id in both plugins. (DEC-0178, DEC-0351)
@@ -279,6 +279,6 @@ the check set) fails when an entry has no cite here or a cite names none.
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, whose folder carries no version. (TOOL-0369)
 - `just bsa` packs the tracked asset overrides for the custom engine only (`justfile#bsa`).
 - A Spanish plugin is its English plugin's name plus " (es)" (`Morrowind (es).esp`), as are its directory and companions; `content=` lines are unquoted. (TOOL-0370)
-- A mod layer's plugin is its pinned mod, same name, on core: its logic less `overrides.tsv`; core's order, renames, clones, sex splits, journal flags; own text else core's (same English, reviewed format, clip); `topics.tsv` adds topics. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490)
+- A mod layer's plugin is its pinned mod, same name, on core: its logic less `overrides.tsv`; core's order, renames, clones, sex splits, journal flags; own text else core's (same English, reviewed format, clip); `topics.tsv` adds topics. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
 - The release ships `layers/core/assets/l10n` (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` credits the upstream text and AI voices; a public release ships only own art. (DEC-0469)

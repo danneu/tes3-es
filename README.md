@@ -83,7 +83,7 @@ English file by sha256, kept Git-ignored in `references/mods/<layer>/` and
 placed by `just mod-fetch`; `plugins/<Type>.json` holds our own Spanish
 where core's does not fit (`tools/mods/store.py`); a string with none takes
 core's when the English matches, and a format-only change once
-`keep/format-reviewed.tsv` lists it. `just ctx`, the batches and `just run`
+`keep/format-reviewed.tsv` lists it, a script literal's too (its partner is core's literal of the same words); a batch item's twins are core's records of the same words (TOOL-0495). `just ctx`, the batches and `just run`
 take the layer (TOOL-0482). `just build <layer>` generates a plugin under the
 mod's own file name from the mod and core's build (`tools/mods/`), and
 `just release <layer>` zips it with its own `pegar-en-openmw.cfg` block,
