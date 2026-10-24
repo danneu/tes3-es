@@ -1,0 +1,376 @@
+// The bank view: its header and voice panel, the filters, the voice sample
+// bar and the clone dialog, then one row per line.
+import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { enc, errText, fmtClock, fmtDur } from "./api.js";
+import { ConfirmButton, PlayButton } from "./controls.jsx";
+import { filters, selected, setFilters, syncHash } from "./state.js";
+import { VoicePanel } from "./VoicePanel.jsx";
+import { enSound, esSound, isPromoted, Take } from "./takes.jsx";
+import {
+  acceptCurrentText, BANK_KEYS, bank, buildSample, busy, clearSelection, createVoice,
+  deleteCandidate, deleteOtherCandidates, deleteSample, directions, edits, generateOne,
+  isCursor, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
+  selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
+  setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewFiles,
+} from "./bank.js";
+import { app } from "./state.js";
+import "./bank.css";
+
+function Counts() {
+  const text = createMemo(() => {
+    let wt = 0, we = 0, wc = 0, sk = 0, mm = 0, stale = 0, gr = 0;
+    for (const f of bank.files) {
+      if (f.spanish) wt++;
+      if (f.has_spanish) we++;
+      if (f.candidates && f.candidates.length) wc++;
+      if (f.skipped) sk++;
+      if (f.voice_mismatch) mm++;
+      if (f.voice_stale) stale++;
+      if (f.grunt_candidate) gr++;
+    }
+    const n = bank.files.length;
+    return n + " files, " + wt + " with text, " + we + " with Spanish audio, " + sk + " skipped, " +
+      wc + " with candidates, " + mm + " mismatched, " + stale + " stale, " + gr +
+      " grunt candidates, done " + (we + sk) + "/" + n + "  --  key " + bank.key;
+  });
+  return <div class="bank-sub">{text()}</div>;
+}
+
+const FILTER_BOXES = [
+  ["missing", "missing Spanish only"],
+  ["spanish", "has Spanish only"],
+  ["cands", "has candidates only"],
+  ["skipped", "skipped only"],
+  ["mismatch", "voice mismatch only"],
+  ["stale", "stale audio only"],
+  ["grunts", "grunt candidates only",
+    "Unvoiced lines whose Spanish reads as their English: hear each, and mark the grunts"],
+];
+
+function Filters() {
+  const set = (name, value) => {
+    setFilters(name, value);
+    syncHash(false);
+  };
+  return (
+    <div class="bank-filters">
+      <input type="search" placeholder="Search path or text" value={filters.q}
+             onInput={(ev) => set("q", ev.currentTarget.value)} />
+      <For each={FILTER_BOXES}>
+        {([name, label, title]) => (
+          <label class="bank-fld" title={title}>
+            <input type="checkbox" checked={filters[name]} onChange={(ev) => set(name, ev.currentTarget.checked)} />
+            {" " + label}
+          </label>
+        )}
+      </For>
+      <span class="bank-dur">{viewFiles().length + " of " + bank.files.length + " rows"}</span>
+      <span class="bank-dur bank-help">{BANK_KEYS}</span>
+    </div>
+  );
+}
+
+function SampleBar() {
+  const chosen = () => selectedFiles();
+  const total = () => chosen().reduce((sum, f) => sum + (Number(f.duration_en) || 0), 0);
+  const sample = () => bank.samples[0];
+  return (
+    <div class="bank-sample">
+      <span class="bank-sample-ttl">Voice sample</span>
+      <span class="bank-sample-tally">{chosen().length} selected, total {fmtClock(total())}</span>
+      <button onClick={() => selectShown()}>Select shown</button>
+      <button disabled={chosen().length === 0} onClick={() => clearSelection()}>Clear</button>
+      <button class="btn-primary" disabled={bank.building || chosen().length === 0} onClick={() => buildSample()}>
+        {bank.building ? "Building..." : "Build sample"}
+      </button>
+      <Show when={sample()}>
+        {(s) => (
+          <>
+            <span class="bank-sample-sep">|</span>
+            <PlayButton label="sample" id={"sample:" + s().sample} url={sampleUrl(s())} />
+            <span class="bank-dur">
+              {[s().duration ? fmtClock(s().duration) : "", (s().paths || []).length + " lines"]
+                .filter(Boolean).join(", ")}
+            </span>
+            <ConfirmButton class="btn-link" label="Delete sample" onConfirm={() => deleteSample(s().sample)} />
+            <button class="btn-primary" onClick={() => setModal(s())}>Create voice</button>
+          </>
+        )}
+      </Show>
+    </div>
+  );
+}
+
+/* An in-page dialog, so no browser dialog is used and the row shortcuts are
+   off while the name is typed. */
+function CloneModal(props) {
+  const s = props.sample;
+  const label = (bank.detail && bank.detail.label) || bank.key;
+  const [name, setName] = createSignal(label + " clone");
+  const [desc, setDesc] = createSignal("");
+  const [noise, setNoise] = createSignal(false);
+  const [busy, setBusy] = createSignal(false);
+  const [error, setError] = createSignal("");
+  let nameEl;
+  onMount(() => { nameEl.focus(); nameEl.select(); });
+  const submit = async () => {
+    if (busy() || !name().trim()) return;
+    setBusy(true);
+    setError("");
+    try {
+      await createVoice(s, name().trim(), desc(), noise());
+    } catch (e) {
+      setBusy(false);
+      setError(errText(e));
+    }
+  };
+  return (
+    <div class="modal-back"
+         on:keydown={(ev) => {
+           ev.stopPropagation();
+           if (ev.key === "Escape") { ev.preventDefault(); if (!busy()) setModal(null); }
+           else if (ev.key === "Enter") { ev.preventDefault(); submit(); }
+         }}
+         onMouseDown={(ev) => { if (ev.target === ev.currentTarget && !busy()) setModal(null); }}>
+      <div class="modal">
+        <h2>Create a cloned voice</h2>
+        <div class="modal-hint">
+          Uploads this sample to ElevenLabs instant voice cloning and assigns the new voice to {label}.
+        </div>
+        <div class="modal-summary">
+          <span>{(s.paths || []).length} lines</span>
+          <span class="bank-dur">total {fmtClock(s.duration)}</span>
+          <PlayButton label="sample" id={"sample:" + s.sample} url={sampleUrl(s)} />
+        </div>
+        <div class="modal-field">
+          <label>voice name</label>
+          <input type="text" ref={nameEl} value={name()} onInput={(ev) => setName(ev.currentTarget.value)} />
+        </div>
+        <div class="modal-field">
+          <label>description (optional)</label>
+          <input type="text" value={desc()} onInput={(ev) => setDesc(ev.currentTarget.value)} />
+        </div>
+        <label class="bank-fld">
+          <input type="checkbox" checked={noise()} onChange={(ev) => setNoise(ev.currentTarget.checked)} />
+          <span>remove background noise</span>
+        </label>
+        <Show when={error()}><div class="modal-err">{error()}</div></Show>
+        <div class="modal-buttons">
+          <button disabled={busy()} onClick={() => setModal(null)}>Cancel</button>
+          <button class="btn-primary" disabled={busy() || !name().trim()} onClick={() => submit()}>
+            {busy() ? "Creating..." : "Create"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToneSelect(props) {
+  const f = props.file;
+  const current = () => (f.tone_source === "override" ? f.tone : "");
+  return (
+    <select class="row-tone" title="The line's tone: its voice and direction come from the group's tone"
+            disabled={!!busy[f.path]}
+            onChange={async (ev) => {
+              const box = ev.currentTarget;
+              if (!(await setTone(f, box.value))) box.value = current();
+            }}>
+      <option value="" selected={current() === ""}>auto: {f.rule_tone}</option>
+      <For each={(app.status && app.status.tones) || []}>
+        {(name) => <option value={name} selected={current() === name}>{name}</option>}
+      </For>
+    </select>
+  );
+}
+
+function sourceText(s) {
+  return [s.speaker_id, s.topic, s.plugin, s.kind].filter(Boolean).join(" / ");
+}
+
+function Row(props) {
+  const f = props.file;
+  const working = () => busy[f.path];
+  const hasText = () => !!f.spanish || edits[f.path] !== undefined;
+  const esDuration = () => {
+    if (f.duration_es !== undefined && f.duration_es !== null) return f.duration_es;
+    const c = (f.candidates || []).find((x) => isPromoted(f, x) && x.duration !== undefined);
+    return c ? c.duration : null;
+  };
+  const others = () => (f.candidates || []).filter((c) => !isPromoted(f, c)).length;
+  onCleanup(() => { if (rowEls.get(f.path)) rowEls.delete(f.path); });
+  return (
+    <div class="row"
+         classList={{
+           "row-notext": !f.spanish, "row-skipped": !!f.skipped, "row-mismatch": !!f.voice_mismatch,
+           "row-unheard": f.review === "auto", "row-stale": !!f.voice_stale, "row-cursor": isCursor(props.index),
+         }}
+         ref={(el) => rowEls.set(f.path, el)}
+         onMouseDown={() => moveCursor(props.index)}>
+      <div class="row-main">
+        <div class="row-sel">
+          <input type="checkbox" checked={!!selection[f.path]} title="include this English line in the voice sample"
+                 onChange={(ev) => setSelected(f.path, ev.currentTarget.checked)} />
+        </div>
+        <div class="row-path">
+          <span>{f.path}</span>
+          <Show when={(f.sources || []).length}>
+            <span class="row-src">{sourceText(f.sources[0])}</span>
+          </Show>
+          {/* A female twin (DEC-0399(3)): it plays the male clip until a clip
+              is promoted here, which moves it onto this path. */}
+          <Show when={f.twin_of}>
+            <span class="row-src">
+              {"female twin of " + f.twin_of + (f.has_spanish ? "" : "; plays its clip until one is promoted here")}
+            </span>
+            <Show when={(f.twin_texts || []).length > 1}>
+              <span class="row-src">twins differ: {f.twin_texts.join(" | ")}</span>
+            </Show>
+          </Show>
+        </div>
+        <div class="row-en">{f.english || ""}</div>
+        <div class="row-es">
+          <Show when={hasText()} fallback={<div class="row-notextlbl">no text</div>}>
+            <textarea value={textFor(f)}
+                      title="Temporary ElevenLabs pronunciation text; this does not edit the source line"
+                      onInput={(ev) => setEdits(f.path, ev.currentTarget.value)} />
+            <div class="row-tonerow">
+              <ToneSelect file={f} />
+              <input type="text" class="row-direction"
+                     placeholder={f.tone_direction
+                       ? "tone direction: " + f.tone_direction + "; type to override"
+                       : "direction, e.g. sneering or slow, furious"}
+                     title={"This line's audio tags, sent ahead of it (v3/v4 models) instead of its " +
+                       "tone's; saved on Generate. Empty uses the tone's. Never part of the source line"}
+                     value={directions[f.path] !== undefined ? directions[f.path] : f.line_direction || ""}
+                     onInput={(ev) => setDirections(f.path, ev.currentTarget.value)} />
+            </div>
+          </Show>
+          <Show when={f.skipped}>
+            <div class="row-skiplbl">
+              <b>no speech</b>
+              <span>{" -- " + (f.skip_reason || "no speech")}</span>
+              <Show when={f.review === "auto"}>
+                <span class="row-unheardlbl"> -- marked by fill, not reviewed</span>
+              </Show>
+            </div>
+          </Show>
+          <Show when={f.voice_stale}>
+            <div class="row-stalelbl">
+              <span>{"stale audio -- generated from: " + (f.generated_text || "unknown text") + " "}</span>
+              <button class="btn-link" title="Keep this audio and acknowledge the current source text"
+                      disabled={!!working()} onClick={() => acceptCurrentText(f)}>Audio still matches</button>
+            </div>
+          </Show>
+        </div>
+        <div class="row-act">
+          <div class="row-line">
+            <PlayButton label="EN" id={enSound(f)} url={"/audio/en/" + enc(f.path)} />
+            <Show when={f.duration_en !== undefined && f.duration_en !== null}>
+              <span class="bank-dur">{fmtDur(f.duration_en)}</span>
+            </Show>
+          </div>
+          <div class="row-line">
+            <Show when={f.has_spanish} fallback={<><button disabled>{"> ES"}</button><span class="bank-dur">none</span></>}>
+              <PlayButton label="ES" id={esSound(f)} url={"/audio/es/" + enc(f.path)} />
+              <Show when={esDuration() !== null}><span class="bank-dur">{fmtDur(esDuration())}</span></Show>
+              <ConfirmButton class="btn-link" label="Remove" disabled={!!working()} onConfirm={() => removeSpanish(f)} />
+            </Show>
+          </div>
+          <Show when={f.has_spanish}>
+            <div class="row-prov" classList={{ "row-prov-warn": !!f.voice_mismatch }}>
+              {"made with " + (f.voice_name || "an unrecorded voice") +
+                (f.voice_mismatch ? " -- not the voice its tone uses" : "")}
+            </div>
+            <Show when={f.review === "auto"} fallback={<div class="row-prov row-heardlbl">reviewed</div>}>
+              <div class="row-prov row-unheardlbl">made by fill, not reviewed</div>
+            </Show>
+          </Show>
+          <Show when={(f.spanish || edits[f.path]) || !f.has_spanish}>
+            <div class="row-line">
+              <Show when={f.spanish || edits[f.path]}>
+                <button disabled={!!working()} onClick={() => generateOne(f)}>
+                  {working() === "generate" ? "..." : "Generate"}
+                </button>
+              </Show>
+              <Show when={!f.has_spanish}>
+                <Show when={f.skipped} fallback={
+                  <button class={f.spanish ? undefined : "btn-primary"} disabled={!!working()}
+                          title={f.grunt_candidate ? "Its Spanish reads as its English; if the English is a grunt, keep it" : undefined}
+                          onClick={() => markSkip(f)}>No speech</button>
+                }>
+                  <ConfirmButton class="btn-link" label="Unmark" disabled={!!working()} onConfirm={() => unmarkSkip(f)} />
+                </Show>
+              </Show>
+            </div>
+          </Show>
+        </div>
+      </div>
+      <Show when={(f.candidates || []).length}>
+        <div class="takes">
+          <For each={f.candidates}>
+            {(c, i) => (
+              <Take file={f} take={c} index={i()} pick="Promote" disabled={!!working()}
+                    onPick={(id) => promote(f, id)} onDelete={(id) => deleteCandidate(f, id)} />
+            )}
+          </For>
+          <Show when={others() > 1 || (others() === 1 && f.candidates.length > 1)}>
+            <ConfirmButton class="btn-link" label="Delete all but promoted" disabled={!!working()}
+                           onConfirm={() => deleteOtherCandidates(f)} />
+          </Show>
+        </div>
+      </Show>
+    </div>
+  );
+}
+
+export function Bank() {
+  let top;
+  let sentinel;
+  onMount(() => {
+    /* the pinned block's height varies with the panel; expose it so
+       scrollIntoView clears it */
+    const main = top.closest(".app-main");
+    const update = () => main.style.setProperty("--top-h", top.offsetHeight + "px");
+    const resize = new ResizeObserver(update);
+    resize.observe(top);
+    /* rows render a chunk at a time as the owner scrolls (plan/261024-1212/I5) */
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) showMore();
+    }, { root: main, rootMargin: "400px" });
+    io.observe(sentinel);
+    onCleanup(() => { resize.disconnect(); io.disconnect(); });
+  });
+  const more = () => {
+    const total = viewFiles().length;
+    if (!total) return "no rows match the filters";
+    const n = Math.min(shown(), total);
+    return n < total ? "showing " + n + " of " + total + " (scroll for more)" : "";
+  };
+  return (
+    <>
+      <div class="bank-top" ref={top}>
+        <div class="bank-header">
+          <Show when={bank.detail} fallback={
+            <div class="bank-sub">{bank.error ? "could not load group: " + bank.error : "Loading " + selected() + "..."}</div>
+          }>
+            <h1>{bank.detail.label || bank.key}</h1>
+            <Counts />
+            <VoicePanel />
+          </Show>
+        </div>
+        <Show when={bank.detail}>
+          <Filters />
+          <SampleBar />
+        </Show>
+      </div>
+      <div class="bank-rows">
+        <For each={shownFiles()}>{(f, i) => <Row file={f} index={i()} />}</For>
+      </div>
+      <div class="bank-sentinel" ref={sentinel} />
+      <Show when={bank.detail}><div class="bank-more">{more()}</div></Show>
+      <Show when={modal()}>{(s) => <CloneModal sample={s()} />}</Show>
+    </>
+  );
+}
+

@@ -3,11 +3,14 @@
 import { render } from "solid-js/web";
 import { Match, Switch } from "solid-js";
 import { Sidebar } from "./Sidebar.jsx";
-import { Toasts } from "./controls.jsx";
-import { applyHash, groupByKey, loadGroups, loadStatus, selected, view } from "./state.js";
+import { Bank } from "./Bank.jsx";
+import { Toasts, toast } from "./controls.jsx";
+import { applyHash, loadGroups, loadStatus, opener, view } from "./state.js";
+import { bankKey, loadBank, modal } from "./bank.js";
 import { errText } from "./api.js";
-import { toast } from "./controls.jsx";
 import "./base.css";
+
+opener.group = (key) => { loadBank(key); };
 
 function App() {
   return (
@@ -15,9 +18,7 @@ function App() {
       <Sidebar />
       <div class="app-main">
         <Switch fallback={<div class="app-empty">Loading groups...</div>}>
-          <Match when={view() === "bank"}>
-            <div class="app-empty">{(groupByKey(selected()) || {}).label || selected()}</div>
-          </Match>
+          <Match when={view() === "bank"}><Bank /></Match>
           <Match when={view() === "review"}>
             <div class="app-empty">Review</div>
           </Match>
@@ -29,6 +30,18 @@ function App() {
 }
 
 render(() => <App />, document.getElementById("root"));
+
+function isTyping(t) {
+  const tag = String((t && t.tagName) || "").toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select" || !!(t && t.isContentEditable);
+}
+
+document.addEventListener("keydown", (ev) => {
+  if (modal()) return; /* the dialog handles its own keys */
+  if (isTyping(ev.target)) return;
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (view() === "bank") bankKey(ev);
+});
 
 window.addEventListener("hashchange", () => {
   try { applyHash(); } catch (e) { toast(errText(e)); }

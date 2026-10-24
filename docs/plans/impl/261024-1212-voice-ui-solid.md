@@ -115,7 +115,7 @@ The owner wants no UI tests. The JS is verified by hand in Chrome on
 ## Commit progress
 
 - [x] C1. feat(voice-ui): serve a Solid shell at /next with the sidebar and router
-- [ ] C2. feat(voice-ui): port the bank view to Solid
+- [x] C2. feat(voice-ui): port the bank view to Solid
 - [ ] C3. feat(voice-ui): port review mode to Solid
 - [ ] C4. feat(voice-ui): switch / to the Solid UI and delete ui.html
   - Waits on the owner's parity walk-through (PO2) and the first-paint numbers (PO3).
