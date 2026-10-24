@@ -749,3 +749,11 @@ Rule: `tools/checks/name_forms.py` adds four rules: `name-form`, a label (Npc, C
 Why: DEC-0499's slips came from reading PfP; run on the tree before it, these rules find all but Vatinius.
 
 Rejected: keep rows for findings awaiting the owner; edit distance, which catches Vatinius among many names a letter apart; exact placeholder case, as vanilla writes "%name" 68 times; any final "s", which flags plurals and surnames (Menas, Mena).
+
+## TOOL-0501. `twins` compares lines that differ only by a race name (2026-10-24)
+
+Rule: `tools/checks/twin_drift.py#race_groups` groups one speaker's or one speakerless topic's lines whose English differs only by a race name in one place; their Spanish must agree outside the race word but for gender agreement. Race names come from the Race records in the aligned table; a Spanish one reads as one word in any gender and number. A group that must differ is a `twins-keep.tsv` row whose en is the frame ("<race>?"). Core's `twins races` count is ratcheted.
+
+Why: Tribunal's "Strange customs, strange ways, <race>" said "modos" for some races, "formas" for others, and identical-English twins never met them.
+
+Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding the slot by common prefix and suffix, which swallows drift beside it; class and faction slots, whose names ("Guard") are common words.

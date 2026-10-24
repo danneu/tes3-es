@@ -436,6 +436,7 @@ class KeepTests(unittest.TestCase):
                                         "--out", os.path.join(tmp, "out.tsv"),
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                         "--out-literals", os.path.join(tmp, "literals.tsv"),
+                                        "--out-races", os.path.join(tmp, "races.tsv"),
                                         "--keep", keep, "--sex-words", words])
         return code, err.getvalue()
 
@@ -469,6 +470,7 @@ class KeepTests(unittest.TestCase):
                                         "--out", os.path.join(tmp, "out.tsv"),
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                         "--out-literals", os.path.join(tmp, "literals.tsv"),
+                                        "--out-races", os.path.join(tmp, "races.tsv"),
                                         "--keep", keep,
                                         "--sex-words", os.path.join(tmp, "none.tsv")])
         self.assertEqual(code, 0)
@@ -499,6 +501,7 @@ class KeepTests(unittest.TestCase):
                                  "--out", os.path.join(tmp, "out.tsv"),
                                  "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                  "--out-literals", os.path.join(tmp, "literals.tsv"),
+                                 "--out-races", os.path.join(tmp, "races.tsv"),
                                  "--keep", keep,
                                  "--sex-words", os.path.join(tmp, "none.tsv")])
         return err.getvalue()
@@ -719,6 +722,109 @@ class LiteralTests(unittest.TestCase):
         self.assertEqual(self.pairs(english, spanish, aligned), [
             ("I can get rid of them.", "Puedo librarte de ellas.", "DialogueInfo:1F"),
             ("I can get rid of them.", "Yo me encargo.", "DialogueInfo:77")])
+
+
+def race(en: str, es: str) -> str:
+    """An aligned Race name row."""
+    return f"Race\t{en}\tname\t{en}\t{es}\tid\t\tcore\tcore\t\t\n"
+
+
+RACES = (race("Redguard", "Guardia rojo") + race("High Elf", "Alto elfo")
+         + race("Breton", "Bretón") + race("Dark Elf", "Elfo oscuro"))
+
+
+class RaceFrameTests(unittest.TestCase):
+    """Lines whose English differs only by a race name agree outside it
+    (tools/checks/twin_drift.py#race_groups)."""
+
+    def run_main(self, rows: str, keep_rows: str = "") -> tuple[int, str, str]:
+        """main over a Voice topic "Hello" with the Race rows of RACES; the
+        exit code, the summary and the races report."""
+        with tempfile.TemporaryDirectory() as tmp:
+            aligned = os.path.join(tmp, "aligned.tsv")
+            with open(aligned, "w", encoding="utf-8") as f:
+                f.write(HEADER + RACES + rows)
+            keep = os.path.join(tmp, "keep.tsv")
+            with open(keep, "w", encoding="utf-8") as f:
+                f.write(KEEP_HEADER + keep_rows)
+            err = io.StringIO()
+            with patch.object(twin_drift, "speakers", lambda _src: {}), \
+                    patch.object(twin_drift, "voice_topics", lambda _src: {"hello"}), \
+                    patch.object(twin_drift, "literal_pairs", lambda *_a: []), \
+                    contextlib.redirect_stderr(err):
+                code = twin_drift.main(["twin_drift.py", aligned, tmp,
+                                        "--out", os.path.join(tmp, "out.tsv"),
+                                        "--out-speakerless", os.path.join(tmp, "loose.tsv"),
+                                        "--out-literals", os.path.join(tmp, "literals.tsv"),
+                                        "--out-races", os.path.join(tmp, "races.tsv"),
+                                        "--keep", keep,
+                                        "--sex-words", os.path.join(tmp, "none.tsv")])
+            report = Path(tmp, "races.tsv").read_text(encoding="utf-8")
+        return code, err.getvalue(), report
+
+    def test_a_wording_that_drifts_across_races_is_a_group(self) -> None:
+        # The Tribunal greeting said "modos" for one race, "formas" for another.
+        code, err, report = self.run_main(
+            row("1", "Strange customs, strange ways, Redguard",
+                "Costumbres extrañas, modos extraños, guardia rojo", "Hello")
+            + row("2", "Strange customs, strange ways, High Elf",
+                  "Costumbres extrañas, formas extrañas, alto elfo", "Hello"))
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift races: 1 groups, 2 records ->", err)
+        self.assertIn("voice\tHello\tStrange customs, strange ways, <race>\t"
+                      "Costumbres extrañas, modos extraños, <raza> || "
+                      "Costumbres extrañas, formas extrañas, <raza>\t1 2\n", report)
+        # Identical English is the speakerless Voice count's, not this one.
+        self.assertIn("0 Voice groups", err)
+
+    def test_the_race_word_and_its_agreement_may_differ(self) -> None:
+        # A race word in either gender or number, and an article agreeing
+        # with it, are the slot, not drift.
+        _code, err, _report = self.run_main(
+            row("1", "A Redguard?", "¿Un guardia rojo?", "Hello")
+            + row("2", "A High Elf?", "¿Una alta elfa?", "Hello")
+            + row("3", "A Breton?", "¿Una bretona?", "Hello")
+            + row("4", "Dark Elves, here?", "¿Elfos oscuros, aquí?", "Hello")
+            + row("5", "Bretons, here?", "¿Bretones, aquí?", "Hello"))
+        self.assertIn("twin-drift races: 0 groups, 0 records ->", err)
+
+    def test_another_frame_or_a_longer_word_is_no_slot(self) -> None:
+        # "Redguard?" and "A Breton?" are two frames, and a word that starts
+        # with a race name is no slot.
+        _code, err, _report = self.run_main(
+            row("1", "Redguard?", "¿Guardia rojo?", "Hello")
+            + row("2", "A Breton?", "¿Así que bretón?", "Hello")
+            + row("3", "Bretonnian wine.", "Vino bretoniano.", "Hello")
+            + row("4", "Redguardish wine.", "Vino rojizo.", "Hello"))
+        self.assertIn("twin-drift races: 0 groups, 0 records ->", err)
+
+    def test_a_topic_row_with_the_frame_excuses_the_group(self) -> None:
+        rows = (row("1", "Redguard?", "¿Un guardia rojo?", "Hello")
+                + row("2", "Breton?", "¿Así que bretón?", "Hello"))
+        code, err, _report = self.run_main(rows, "topic\tHello\t<race>?\t2\tmust differ\n")
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift races: 0 groups, 0 records ->", err)
+        self.assertIn("0 stale (1 kept)", err)
+        code, err, _report = self.run_main(rows, "topic\tHello\tElf?\t2\tno such frame\n")
+        self.assertEqual(code, 1)
+        self.assertIn("twin-drift races: 1 groups, 2 records ->", err)
+
+    def test_slots_come_from_the_race_records(self) -> None:
+        slots = twin_drift.race_slots(list(twin_drift.read_aligned(
+            self.aligned(RACES), core_only=True)))
+        self.assertEqual(slots.frame("Two High Elves and a Dark Elf."),
+                         "Two <race> and a <race>.")
+        self.assertIsNone(slots.frame("No race here."))
+        self.assertEqual(slots.mask("Dos altas elfas y un Elfo Oscuro; bretonas."),
+                         "Dos <raza> y un <raza>; <raza>.")
+        self.assertIsNone(twin_drift.race_slots([]).frame("A Redguard?"))
+
+    def aligned(self, text: str) -> str:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + text)
+        self.addCleanup(os.unlink, f.name)
+        return f.name
 
 
 if __name__ == "__main__":
