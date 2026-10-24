@@ -773,3 +773,11 @@ Rule: `tools/checks/twin_drift.py#format_groups` groups one speaker's or one spe
 Why: A mod layer matched core's twins by words since TOOL-0495, and core's own twins never met across a moved "?" or a capital: "¿Has encontrado una copia…" and "¿Encontraste un ejemplar…" for one question of Baladas Demnevanni.
 
 Rejected: folding format into the English key of every group, which would also excuse Spanish punctuation drift between identical English lines; comparing the Spanish exactly, which fails a line that follows its own English's punctuation.
+
+## TOOL-0504. Each Spanish plugin masters the Spanish plugins before it (2026-10-24)
+
+Rule: a translation layer's plugin header lists its English masters, then every Spanish content file loaded before it, each with size 0; `tools/checks/headers.py` gates it. `Tribunal (es)` masters `Morrowind (es)`, and `Bloodmoon (es)` both. Mod layers already did this (`tools/mods/generate.py#Generator.header`), as did the corrections plugin.
+
+Why: the core plugins restate hundreds of the same lines with different Spanish, and the last loaded wins, so a wrong `content=` order silently played stale copies. OpenMW refuses a plugin whose master is missing or loads later, so the error now shows at startup. The Spanish masters follow the English ones so the cell references' master indices stay put.
+
+Rejected: a warning in LEEME alone, which nothing enforces; the built file sizes, which change on every build while the engine compares names only.

@@ -203,6 +203,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],
+        # Each Spanish plugin masters the Spanish plugins loaded before it,
+        # so the engine refuses a wrong order (tools/checks/headers.py).
+        'headers': ['python3', '-m', 'tools.checks.headers', '--layer', layer],
         # In the flake's dev shell, entered only when the current shell's
         # hunspell or DICPATH differ from it (tools/checks/spell_env.py).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -312,7 +315,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
     'phrase-forms', 'pfp-leads', 'digest', 'doc-paths', 'cites', 'deviations', 'sizes',
-    'orphans'})
+    'orphans', 'headers'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -809,6 +812,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return {'problems': count}, count == 0
     if name == 'cites':
         count = one_count(r'^cites: (\d+) problems$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'headers':
+        count = one_count(r'^headers: (\d+) problems, \d+ plugins$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'deviations':
         count = one_count(r'^deviations: (\d+) problems, \d+ entries$', stdout + '\n' + stderr)

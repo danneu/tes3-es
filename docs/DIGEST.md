@@ -230,7 +230,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 ## Build and tooling
 
 - OpenMW compiles scripts from source, so a script edit changes only `Script.text` literals and names (`docs/GUIDELINES.md#what-never-changes`). (DEC-0200, DEC-0316)
-- `layers/core/plugins/` is the only source: git history (fc08b69d) is the way back to the upstream plugins, and parity is against the GOG masters. (TOOL-0358)
+- `layers/core/plugins/` is the only source: git history (fc08b69d) holds the upstream plugins; parity is against the GOG masters. (TOOL-0358)
 - Every overridden record starts from the last master's version and changes only translatable text, never bytecode; only the Morrowind plugin overrides a base-game record, and a live journal or info id never changes. (DEC-0200, DEC-0202)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids under a second topic. (DEC-0045)
 - Layers: the Spanish plugins in `layers/core/layer.toml` are the core layer; a child layer declares one parent; a changed field takes the child's term scope (`tools/tree/provenance.py#resolve_fields`). (TOOL-0369)
@@ -249,7 +249,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
 - A variety lexicon row needs no code change: `tools/checks/variety.py#any_of` builds the prefilter from the rules themselves. "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`, and lint fails a `name` row no Spanish name equals. (DEC-0333, TOOL-0181)
-- `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>", and refuses a pair left alike unless a note starts "unsplit:" or "identical:" (`tools/edit/batch.py`). (TOOL-0465, TOOL-0466)
+- `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>", and refuses a pair left alike unless a note starts "unsplit:" or "identical:". (TOOL-0465, TOOL-0466)
 
 ## Checks
 
@@ -261,7 +261,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - `just check` aligns once and runs each check once (`tools/checks/runner.py#commands_for`): `align` and the unit tests first, the `BESIDE_ALIGN` checks beside them, the rest after, longest first, capped by cores and memory (`tools/checks/runner.py#jobs_for`); a new check waits for `align` by default.
 - An interruption ends every live check; a failed one prints its logs (`tools/checks/runner.py#failure_lines`). Unit tests run a module per worker, longest first, and pass only if every module loaded and passed (`tools/checks/unit_tests.py`); a test writes only in its temp folder.
 - Checks read English dumps and plugins by `tools/tree/english.py#load` and `tools/tree/shared.py#parsed`, never `json.load`; a speed-up changes no output; skips need exact tests. (TOOL-0405, TOOL-0494)
-- Reuse never verifies a commit: `just check-quick` reuses for feedback only, and the commit gate and `--ratchet` refuse a receipt with a reused row; a reused row needs every input byte-identical to a passing executed run (`tools/checks/cache.py`). (TOOL-0440)
+- Reuse never verifies a commit: `just check-quick` reuses for feedback only, and the commit gate and `--ratchet` refuse a receipt with a reused row; reuse needs every input byte-identical to a passing run (`tools/checks/cache.py`). (TOOL-0440)
 - Spelling: `just run finish` runs `just spell-batch` on a run's verified text before apply; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives while used, its reason describing its hits. `just spell` splits at a literal `\n` (`tools/checks/spell.py#tokens`). (DEC-0331)
 - `coverage` reads a missing record as untranslated and gates every live field of either language; an English Script that shows the player text needs a Spanish override or a `coverage-keep.tsv` row saying why it is dead (`tools/checks/coverage.py`). (DEC-0178, DEC-0202)
 - `esm-reverts` checks every non-text value against the masters, script ids included (only mapped topic and cell renames pass; drift and stale 0, rows in `esm-drift-keep.tsv`); `cell-stubs` requires 0 missing and 0 orphan deleted RefNums (TOOL-0478).
@@ -273,12 +273,12 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## Release
 
-- `just release` ships loose files, no BSA, no `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked block of a `data=` placeholder for the folder's path, the `content=` and the `fallback=` lines, pasted at the end of openmw.cfg; no `config=` chaining (README.md#players).
+- `just release` ships loose files, no BSA, no `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked block of `data=` (a placeholder path), `content=` and `fallback=` lines, pasted at the end of openmw.cfg; no `config=` chaining (README.md#players).
 - `tools/build/fallback.py#TEXT_KEYS`: `fallback=` lines for the ini text keys only; a missing key fails the build.
-- The release's default font is `layers/core/assets/Fonts/TES3ES_Cards.*` (`fallback=Fonts_Font_0,TES3ES_Cards`, last in the paste block), rebuilt byte for byte by `just font`; `just glyphs` requires every character of the text, Daedric-face spans aside, in its cmap and Codes. Never drop "¿" or "¡". (TOOL-0374)
+- The release's default font is `layers/core/assets/Fonts/TES3ES_Cards.*` (`fallback=Fonts_Font_0,TES3ES_Cards`, last in the paste block), rebuilt byte for byte by `just font`; `just glyphs` requires every character of the text but Daedric-face spans in its cmap and Codes. Never drop "¿" or "¡". (TOOL-0374)
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, whose folder carries no version. (TOOL-0369)
 - `just bsa` packs the tracked asset overrides for the custom engine only (`justfile#bsa`).
-- A Spanish plugin is its English plugin's name plus " (es)" (`Morrowind (es).esp`), as are its directory and companions; `content=` lines are unquoted. (TOOL-0370)
-- A mod layer's plugin is its pinned mod on core: its logic less `overrides.tsv`; core's order, renames, clones, journal flags; sex splits, its own too; own text else core's (same English, reviewed format, clip). (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498)
+- A Spanish plugin is its English plugin's name plus " (es)" (`Morrowind (es).esp`), as are its directory and companions; `content=` lines are unquoted. Each masters the Spanish plugins before it, so a wrong order fails to load. (TOOL-0370, TOOL-0504)
+- A mod layer's plugin is its pinned mod on core: logic less `overrides.tsv`; core's order, renames, clones, journal flags; sex splits, its own too; own text else core's (same English, reviewed format, clip). (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
 - The release ships `layers/core/assets/l10n` (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` credits the upstream text and AI voices; a public release ships only own art. (DEC-0469)

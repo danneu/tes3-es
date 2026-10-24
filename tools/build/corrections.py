@@ -910,12 +910,14 @@ def header(sources: list[Path], count: int, order: list[str], out: Path) -> Reco
     components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices)."""
     english: dict[str, Any] = {}
     base: Record = {}
+    rank = {f'{m}.esm'.lower(): n for n, m in enumerate(order)}
     for directory in sources:
         head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]
         base = base or head
+        # A core plugin also masters the core plugins before it (`headers`).
         for name, size in head.get('masters') or []:
-            english.setdefault(name, size)
-    rank = {f'{m}.esm'.lower(): n for n, m in enumerate(order)}
+            if name.lower() in rank:
+                english.setdefault(name, size)
     masters: list[list[Any]] = [[name, english[name]]
                                 for name in sorted(english, key=lambda n: rank.get(n.lower(), 99))]
     for directory in sources:

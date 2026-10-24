@@ -67,7 +67,10 @@ earlier owner call go to the owner.
   `adamantium_shortsword_db` at 277 px), plus the l10n labels "Compartir
   con el compañero" (Share) and "Precio por tu cabeza" (sBounty). Shorten
   a clipped name by the rungs of DEC-0025. Once a split ships, check
-  that `Morrowind (es).top` links "forastera" (TOOL-0389).
+  that `Morrowind (es).top` links "forastera" (TOOL-0389). Also check
+  that the chained core headers load (TOOL-0504): the game starts with
+  the pasted block, and refuses `Tribunal (es)` once moved above
+  `Morrowind (es)`.
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
