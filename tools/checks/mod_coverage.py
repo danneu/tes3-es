@@ -54,9 +54,9 @@ def record_problems(maps: Maps, source: list[Record], built: list[Record],
         if key != 'Header' and key in refused:
             continue
         try:
-            for mapped in generate.mapped_keys(maps, rec, dial):
+            for mapped, deleted in generate.mapped_states(maps, rec, dial):
                 expected[mapped] += 1
-                if merge.deleted(rec):
+                if deleted:
                     gone.add(mapped)
         except MapError as error:
             out.append(f'{mod_source.record_key(rec, str((dial or {}).get("id", "")))}: {error}')

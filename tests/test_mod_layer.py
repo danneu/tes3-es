@@ -21,7 +21,8 @@ from tools import layout
 from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source,
                           player_sex, runner, speaker_sex)
 from tools.links import linkmap, phrase_forms
-from tools.mods import generate, merge, release, source as mod_source_lib, store as mod_store
+from tools.mods import (generate, merge, overrides, release, source as mod_source_lib,
+                        store as mod_store)
 from tools.mods.renames import Maps
 
 Record = dict[str, Any]
@@ -828,6 +829,92 @@ class SexSplitTests(Fixture):
         self.assertIn('fill all 6 slots, so PcSex has none (0: Function PcLevel Greater 0; ',
                       refused[0].detail)
         self.assertFalse({'k2', 'k2F'} & set(self.by_id(made.placed)))
+
+
+class OverrideTests(Fixture):
+    """A layer's declared changes to the mod's logic (tools/mods/overrides.py),
+    each naming a live entry of its DEVIATIONS.md."""
+
+    ENTRY = ('## DEV-ED-1. A declared change (2026-10-24)\nSource: a.\nOurs: b.\n'
+             'Records: k2.\nWhy: c.\n')
+    SIX = [dict(fx.pc_sex(0, n), function='PcLevel', comparison='Greater') for n in range(6)]
+
+    def declare(self, change: str, filters: list[Record] | None, note: str = 'DEV-ED-1',
+                record: str = 'DialogueInfo:kept:k2') -> None:
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + self.ENTRY)
+        digest = overrides.filters_fingerprint(filters)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join((record, change, digest, note)) + '\n')
+
+    def test_a_dropped_slot_frees_it_for_the_split(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = copy.deepcopy(self.SIX)
+        self.make(records=records, core_files=SexSplitTests.core())
+        self.declare('drop-filter 5', self.SIX)
+        lines = self.by_id(self.passes())
+        for rid, value in (('k2', 0), ('k2F', 1)):
+            with self.subTest(rid=rid):
+                self.assertEqual(lines[rid]['filters'], self.SIX[:5] + [fx.pc_sex(value)])
+
+    def test_a_row_refuses_when_the_mods_filters_change(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = copy.deepcopy(self.SIX)
+        self.make(records=records, core_files=SexSplitTests.core())
+        self.declare('drop-filter 5', self.SIX[:5])
+        self.assertIn('check DEV-ED-1 again', self.error())
+
+    def test_a_row_needs_a_live_entry_a_filled_slot_and_a_record(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = copy.deepcopy(self.SIX[:4])
+        self.make(records=records, core_files=SexSplitTests.core())
+        for kwargs, wanted in (({'note': 'DEV-ED-2'}, 'DEV-ED-2 is no live entry'),
+                               ({'note': 'see DEV-ED-1'}, 'must be one DEV id'),
+                               ({}, 'no filter in slot 5'),
+                               ({'record': 'DialogueInfo:kept:k9'}, 'names no record')):
+            with self.subTest(kwargs=kwargs):
+                self.declare('drop-filter 5', self.SIX[:4], **kwargs)
+                self.assertIn(wanted, self.error())
+
+    def test_an_unsplit_line_is_one_line_with_our_text_and_its_twin_deleted(self) -> None:
+        records = fx.source()
+        records[8]['filters'] = copy.deepcopy(self.SIX)
+        self.make(records=records, core_files=SexSplitTests.core(), draft=True)
+        self.declare('unsplit', self.SIX)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual([(r.record, r.reason) for r in made.refused if r.record != 'Header'],
+                         [('DialogueInfo:kept:k2', generate.UNSPLIT_STRING)])
+        self.assertEqual([(s.where.id, s.status) for s in made.strings
+                          if s.where.topic == 'kept'], [('k2', generate.UNSPLIT_STRING)])
+        whole = fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos, para todos.',
+                       _topic='kept')
+        self.make(records=records, core_files=SexSplitTests.core(),
+                  store=[fx.header_own(records), whole])
+        self.declare('unsplit', self.SIX)
+        write(self.tree.place('core', 'player-sex-pairs'), '\n'.join(
+            player_sex.HEAD + [f'{fx.PLUGIN_DIR}\tk2\t\tm\tf\taccepted\tSplit for "ella".'])
+            + '\n')
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual((lines['k2']['text'], lines['k2']['filters']),
+                         ('Dos, para todos.', self.SIX))
+        self.assertEqual(lines['k2F']['flags'], 'DELETED')
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k2'])
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual(table.rows, [])
+        self.assertEqual(player_sex.mod_unsplit('ed', index), [])
+        # Text that one half of core's split says and the other does not
+        # still genders the player.
+        lines['k2']['text'] = 'Dos, ella.'
+        self.write_built(built)
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([p.detail for p in player_sex.mod_unsplit('ed', index)],
+                         ["it says 'Dos ella', which one half of the parent's split says and "
+                          'the other does not'])
+
+    def test_unsplit_refuses_a_line_the_parent_does_not_split(self) -> None:
+        self.make()
+        self.declare('unsplit', [])
+        self.assertIn('the parent does not split', self.error())
 
 
 class SplitCheckTests(Fixture):

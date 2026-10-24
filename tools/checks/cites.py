@@ -3,15 +3,16 @@
 The cite gate of plan/261022-1259 (I1, D3, D14). An entry of
 docs/DECISIONS.md is cited as `DEC-NNNN`, one of docs/TOOLING.md as
 `TOOL-NNNN` (four digits; a sub-item is `DEC-0399(3)`), and a run as
-`RUN-A###` (an A and the run's number). A problem is:
-- malformed: a `DEC-`, `TOOL-` or `RUN-` token not of that shape;
-- dead: a well-formed `DEC-`/`TOOL-` token that heads no entry of its log;
+`RUN-A###` (an A and the run's number), and an entry of a layer's
+DEVIATIONS.md as `DEV-<TAG>-N` (tools/checks/deviations.py). A problem is:
+- malformed: a `DEC-`, `TOOL-`, `RUN-` or `DEV-` token not of that shape;
+- dead: a well-formed `DEC-`/`TOOL-`/`DEV-` token that heads no live entry;
 - old: a spelling the rename of tools/edit/rename_cites.py retired (the
   log's name or "STATUS" before a number or run, an untokened log heading,
   and in the digest a one-letter cite);
 - empty: a log with no entry heading at all, so a heading pattern that
   matches nothing cannot pass.
-`DEC-NNNN`, `TOOL-NNNN` and `RUN-A###` are placeholders and pass, and so
+`DEC-NNNN`, `TOOL-NNNN`, `RUN-A###` and `DEV-TAG-N` are placeholders and pass, and so
 does a bare prefix such as `DEC-`, which names the kind of token.
 
 Live files: the docs tools/checks/doc_paths.py#live_docs reads, the tracked
@@ -29,12 +30,13 @@ Prints `cites: <file>:<line> <kind> <token>` per problem, then
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import re
 import sys
 from typing import Literal
 
+from tools.checks import deviations
 from tools.checks.doc_paths import live_docs, tracked
 from tools.layout import Tree, tree
 
@@ -49,9 +51,11 @@ MARKED = re.compile(r'<!-- history-note -->.*?<!-- /history-note -->', re.DOTALL
 # a sub-item that is not a number (or a range of them) is malformed.
 ENTRY_TOKEN = re.compile(r'\b(DEC|TOOL)-([\w#-]*(?:\([^)\s]*\))?)')
 RUN_TOKEN = re.compile(r'\bRUN-([\w#-]*)')
+DEV_TOKEN = re.compile(r'\bDEV-([\w#-]*)')
+DEV_SHAPE = re.compile(r'[A-Z][A-Z0-9]*-[1-9]\d*')
 ENTRY_SHAPE = re.compile(r'(\d{4}|NNNN)(?:\(\d{1,2}(?:[-–]\d{1,2})?\))?')
 # These stand for any token, and a bare prefix (`DEC-` alone) names the kind.
-PLACEHOLDERS: frozenset[str] = frozenset({'NNNN', 'A###'})
+PLACEHOLDERS: frozenset[str] = frozenset({'NNNN', 'A###', 'TAG-N'})
 # Bare spellings the rename turned into tokens: a run id (two or three
 # digits, not inside a path or word) and an entry's sub-item. They are old
 # only where the rename read them: a run id everywhere, a sub-item outside
@@ -80,8 +84,10 @@ DATA_SUFFIXES: tuple[str, ...] = ('.tsv', '.txt', '.toml')
 
 @dataclass(frozen=True)
 class Entries:
-    """The entry numbers each log heads."""
+    """The entry numbers each log heads, and the live DEV ids without
+    their prefix (`PFP-1`)."""
     numbers: dict[Kind, frozenset[int]]
+    devs: frozenset[str] = frozenset()
 
     @classmethod
     def parse(cls, logs: dict[Kind, str]) -> Entries:
@@ -149,6 +155,14 @@ def problems_in(text: str, entries: Entries, *, digest: bool = False,
         elif (shape.group(1) != 'NNNN'
               and not entries.has(kind, int(shape.group(1)))):  # type: ignore[arg-type]
             found.append((line(m.start()), 'dead', m.group(0)))
+    for m in DEV_TOKEN.finditer(text) if 'DEV-' in text else ():
+        rest = m.group(1)
+        if rest in PLACEHOLDERS or (not rest and not text[m.end():m.end() + 1].isalnum()):
+            continue
+        if not DEV_SHAPE.fullmatch(rest):
+            found.append((line(m.start()), 'malformed', m.group(0)))
+        elif rest not in entries.devs:
+            found.append((line(m.start()), 'dead', m.group(0)))
     for m in RUN_TOKEN.finditer(text) if 'RUN-' in text else ():
         rest = m.group(1)
         if rest in PLACEHOLDERS or (not rest and not text[m.end():m.end() + 1].isalnum()):
@@ -214,10 +228,12 @@ def live_files(layout: Tree, files: list[str]) -> dict[str, str]:
 
 
 def load_entries(layout: Tree) -> tuple[Entries, dict[Kind, str]]:
-    """The logs' entries, and each log's repository-relative path."""
+    """The logs' entries with every layer's live DEV ids, and each log's
+    repository-relative path."""
     texts = {kind: layout.doc(name).read_text(encoding='utf-8') for kind, name in LOGS.items()}
     paths = {kind: str(layout.doc(name).relative_to(layout.root)) for kind, name in LOGS.items()}
-    return Entries.parse(texts), paths
+    devs = frozenset(dev.removeprefix('DEV-') for dev in deviations.live_ids(layout))
+    return replace(Entries.parse(texts), devs=devs), paths
 
 
 def check(layout: Tree, files: list[str]) -> list[str]:

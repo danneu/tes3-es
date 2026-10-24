@@ -115,11 +115,12 @@ earlier owner call go to the owner.
   `docs/briefs/20261024-pfp-p1-brief.md`, the format review in
   `layers/pfp/keep/format-reviewed.tsv`, dialogue order (TOOL-0483), and
   core's sex splits (TOOL-0484); P4, the cells,
-  is next). Open for the owner (plan section 7): 4 split lines whose PfP
-  filters fill all six slots stay refused (`no filter slot for the sex
-  split`): `Nerevarine` 2656232161960827852, whose slot 5 repeats slot 1
-  in OpenMW, and `Greeting 1` 11810145313201124359, 1698115947203317463 and
-  8310196942002629898. For P5: `pfp:speaker-sex` finds the Khuul
+  is next). Each layer lists where its plugin leaves its source in its
+  `DEVIATIONS.md` (`DEV-<TAG>-N`, tools/checks/deviations.py); a change to
+  the mod's logic is a row of the layer's `overrides.tsv` naming its entry
+  (tools/mods/overrides.py): DEV-PFP-1 and DEV-PFP-2 settle the four
+  six-filter split lines. Core's list is a later sweep. When P5 lands D4's
+  voiced lines, each gets a DEV entry. For P5: `pfp:speaker-sex` finds the Khuul
   shipmaster greetings (`Greeting 9` 301282770163852570,
   19535169871985317815 and twins), which PfP gives to Talmeni Drethan.
   Also for P5: `player-sex-scan` and `twins` need a mod mode once the

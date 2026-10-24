@@ -1015,12 +1015,14 @@ def mod_findings(layer: str) -> list[Finding]:
     values (cell-parity's), and hidden script ids by a mapped rename. Each
     half of a line the parent splits by sex (generate.mapped_keys) may also
     add the split's `PcSex` filter and speaker sex, and a twin on its own
-    clip its path. Only
+    clip its path. The layer's declared changes (tools/mods/overrides.py)
+    are the source's logic for it: its dropped filter slots, and the copies
+    it deletes to keep a line whole are not compared. Only
     the layer's records are read, so the parent's findings and keep rows
     stay the parent's (plan I6)."""
     from typing import cast  # noqa: E402
     from tools.layout import tree  # noqa: E402
-    from tools.mods import generate, source as mod_source  # noqa: E402
+    from tools.mods import generate, merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     maps = Maps(layout, layer)
@@ -1039,8 +1041,20 @@ def mod_findings(layer: str) -> list[Finding]:
     # The halves of the lines the parent splits by sex (generate.mapped_keys):
     # each may add the split's PcSex filter in its last slot and its speaker sex.
     halves: set[tuple[str, ...]] = set()
+    # The copies the layer deletes to keep a split line whole: no logic of
+    # the source's is left in them to compare (tools/mods/overrides.py).
+    dropped: set[tuple[str, ...]] = set()
     for rec, dial in generate.emitted_source(layout, layer, src.records):
-        keys = generate.mapped_keys(maps, rec, dial)
+        states = generate.mapped_states(maps, rec, dial)
+        keys = [key for key, _gone in states]
+        if rec.get("type") == "DialogueInfo" and dial is not None:
+            # A declared change to the mod's filters is the source's logic
+            # for the layer (tools/mods/overrides.py).
+            pin = mod_source.record_key(rec, str(dial.get("id")))
+            if maps.overrides.of(pin):
+                rec = dict(rec, filters=maps.overrides.filters(pin, rec))
+            if not merge.deleted(rec):
+                dropped.update(key for key, gone in states if gone)
         partners.update((key, rec) for key in keys)
         if rec.get("type") == "DialogueInfo" and len(keys) > 1:
             halves.update(keys)
@@ -1056,6 +1070,8 @@ def mod_findings(layer: str) -> list[Finding]:
         elif kind == "Dialogue" and rec.get("dialogue_type") != partner.get("dialogue_type"):
             out.append(Finding(kind, str(rec.get("id")), ".dialogue_type",
                                show(rec.get("dialogue_type")), show(partner.get("dialogue_type"))))
+        elif kind == "DialogueInfo" and key in dropped:
+            continue
         elif kind == "DialogueInfo":
             player = speaker = False
             if key in halves:

@@ -832,8 +832,10 @@ def mod_pairs(layer: str) -> tuple[Table, Index]:
     articles and sameness, and a twin the parent's table does not name is
     unlisted; `changed` does not apply, since the generator emits both
     halves from one line and refuses a half whose Spanish alone is ours
-    (tools/mods/generate.py#Generator.halves_agree)."""
+    (tools/mods/generate.py#Generator.halves_agree). A line the layer keeps
+    whole (tools/mods/overrides.py) is no pair: `mod_unsplit` judges it."""
     from tools.checks import load_order  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
     parent = layout.layer(name).parent
@@ -843,16 +845,78 @@ def mod_pairs(layer: str) -> tuple[Table, Index]:
     index_file(index, live.plugin, live.plugin, live.records, live.ours)
     index.renamed = renamed_topics(layout.place(parent, "topics"))
     pairs = read_table(str(layout.place(parent, "player-sex-pairs")))
+    whole = Maps(layout, name).unsplit_lines()
     rows: list[PairRow] = []
     for row in pairs.rows:
         found = index.find(live.plugin, row.male_id, row.dialogue)
-        if len(found) != 1:
+        if len(found) != 1 or (found[0].topic.lower(), row.male_id.lower()) in whole:
             continue
         twin = found[0].after() or {}
         rows.append(PairRow(live.plugin, row.male_id, row.dialogue,
                             male_hash(found[0].rec, found[0].topic), female_hash(twin),
                             row.state, row.note, row.line))
     return Table(pairs.path, pairs.head, rows), index
+
+
+def gendered_phrases(male: str, twin: str) -> list[list[str]]:
+    """The word runs where a twin's text differs from its male line's, on
+    both sides, each with the word before and after it: what genders the
+    player in the pair (`el Nerevarine` / `la Nerevarine`)."""
+    m, f = WORDS.findall(male), WORDS.findall(twin)
+    out: list[list[str]] = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, m, f, autojunk=False).get_opcodes():
+        # A side with no words of its own there (an insertion) has nothing
+        # that genders, only the context.
+        if op != "equal" and i2 > i1:
+            out.append(m[max(i1 - 1, 0):i2 + 1])
+        if op != "equal" and j2 > j1:
+            out.append(f[max(j1 - 1, 0):j2 + 1])
+    return out
+
+
+def says(text: str, phrase: list[str]) -> bool:
+    words = WORDS.findall(text)
+    return any(words[n:n + len(phrase)] == phrase for n in range(len(words) - len(phrase) + 1))
+
+
+def mod_unsplit(layer: str, index: Index) -> list[Problem]:
+    """The problems of the lines a mod layer keeps whole though the parent
+    splits them by player sex (tools/mods/overrides.py): each is live once
+    in the plugin with no PcSex filter, its twins are not live, and its text
+    says none of the words that tell the parent's two halves apart, so it
+    reads the same to either sex. `index` is `mod_pairs`'s."""
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = tree()
+    maps = Maps(layout, layout.layer(layer).id)
+    plugin = index.plugins[0]
+    out: list[Problem] = []
+    for (topic, pid), row in sorted(maps.unsplit_lines().items()):
+        where = f"{plugin} {pid} ({row.dev})"
+        found = [item for item in index.find(plugin, pid, "") if item.topic.lower() == topic]
+        if len(found) != 1:
+            out.append(Problem("unsplit", where, f"{len(found)} live lines under {topic!r}"))
+            continue
+        rec = found[0].rec
+        if align.pc_sex(rec) is not None:
+            out.append(Problem("unsplit", where, "it still tests PcSex"))
+        male = maps.split_line(topic, pid)
+        copies = maps.copies(topic, pid)
+        for twin, _of in copies:
+            if [item for item in index.find(plugin, str(twin.get("id")), "")
+                    if item.topic.lower() == topic]:
+                out.append(Problem("unsplit", where, f"its copy {twin.get('id')} is live"))
+        twins = [t for t, of in copies if align.player_sex_copy_of(t, male) is not None]
+        if male is None or not twins:
+            out.append(Problem("unsplit", where, "the parent splits it by player sex no more"))
+            continue
+        text = str(rec.get("text") or "")
+        for phrase in gendered_phrases(str(male.get("text") or ""),
+                                       str(twins[0].get("text") or "")):
+            if phrase and says(text, phrase):
+                out.append(Problem("unsplit", where,
+                                   f"it says {' '.join(phrase)!r}, which one half of the "
+                                   "parent's split says and the other does not"))
+    return out
 
 
 def select(table: Table, spec: str) -> list[PairRow]:
@@ -1419,11 +1483,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"player-sex: {layer} is a mod layer; only check applies", file=sys.stderr)
             return 1
         table, index = mod_pairs(layer)
+        extra: list[Problem] = mod_unsplit(layer, index)
     else:
         table = read_table(str(layout.place(layer, "player-sex-pairs")))
         index = layer_index(layer)
+        extra = []
     if args.command == "check":
-        problems = check(table, index)
+        problems = check(table, index) + extra
         for problem in problems:
             print(problem.line())
         print(f"player-sex: {len(problems)} problems, {len(table.rows)} pairs")

@@ -17,7 +17,8 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             of this topic (a sex twin or copy the parent added, or a line of
             another English topic the parent merged in) stays after the
             parent line before it. So a line the parent splits by sex keeps
-            its copies right after it, and a DELETED one deletes them too.
+            its copies right after it, and a DELETED one, or one the layer
+            keeps whole (tools/mods/overrides.py), deletes them.
 
 A placed INFO is one the plugin carries for its order: emitted, or refused
 only for a string (its place is proven while P5 translates it, see
@@ -68,6 +69,10 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     gone = {(fold(item.topic), fold(rid)) for item in placed if merge.deleted(item.record)
             for rid in [item.id] + [str(rec.get('id'))
                                     for rec, _of in maps.copies(item.topic, item.id)]}
+    # A line the layer keeps whole (tools/mods/overrides.py) deletes its copies.
+    gone |= {(fold(item.topic), fold(rec.get('id'))) for item in placed
+             if maps.unsplit(topic, item.record) is not None
+             for rec, _of in maps.copies(item.topic, item.id)}
     spanish: dict[str, list[str]] = {fold(s): [] for s in maps.topics_of(topic, kind)}
     for item in placed:
         spanish.setdefault(fold(item.topic), [])

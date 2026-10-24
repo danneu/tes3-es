@@ -637,3 +637,11 @@ Rule: a line core splits by player or speaker sex (`tools/mods/renames.py#Maps.c
 Why: plan I4 and G6 (`docs/plans/20261023-pfp-replacement-layer.md`). OpenMW moves only an INFO whose prev_id changed, so a twin left behind would split from its line.
 
 Rejected: refusing every split (845 lines lost); forking the core checks; a twin row keyed by English.
+
+## TOOL-0485. Each layer lists its deviations; a mod layer declares its logic changes (2026-10-24)
+
+Rule: each layer.toml names a `deviations` tag, and the layer's `DEVIATIONS.md` holds one `DEV-<TAG>-N` entry (Source, Ours, Records, Why, and a Cost when it is a concession) for each way its shipped plugin behaves or reads differently from its source beyond the translation, citing the entry that holds the reason. `deviations` checks tags, rising ids and shape; `cites` resolves every `DEV-` cite. A mod layer changes the mod's logic only by an `overrides.tsv` row (tools/mods/overrides.py): drop a filter slot, or keep a split line whole with core's copies DELETED and our own text. A row names a live entry and the fingerprint of the mod's filters; the build and its checks read the same rows. Amends TOOL-0484.
+
+Why: the owner (2026-10-24): every deviation is declared and found by `rg 'DEV-'`, never hand-patched.
+
+Rejected: DECISIONS entries per record; hand-edited records; digest or orphan coverage of DEV entries.

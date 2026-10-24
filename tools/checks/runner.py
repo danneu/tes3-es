@@ -267,6 +267,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # naming a live entry, and no retired spelling is left
         # (tools/checks/cites.py, plan/261022-1259/I1).
         'cites': ['just', '_cites'],
+        # Every layer declares a DEV tag and keeps a DEVIATIONS.md of
+        # well-formed, rising entries under it (tools/checks/deviations.py);
+        # `cites` resolves each DEV- cite against them.
+        'deviations': ['python3', '-m', 'tools.checks.deviations'],
         # The size budgets of the docs a session reads; a gate on the fixed
         # caps of tools/checks/sizes.py#over_caps (plan/261022-1259/D12).
         'sizes': ['just', '_sizes'],
@@ -287,7 +291,8 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
-    'phrase-forms', 'pfp-leads', 'digest', 'doc-paths', 'cites', 'sizes', 'orphans'})
+    'phrase-forms', 'pfp-leads', 'digest', 'doc-paths', 'cites', 'deviations', 'sizes',
+    'orphans'})
 # The environment variable that turns off Python's cyclic garbage collector
 # in a check's processes (tools/__init__.py): a check builds one large heap
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
@@ -759,6 +764,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return {'problems': count}, count == 0
     if name == 'cites':
         count = one_count(r'^cites: (\d+) problems$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'deviations':
+        count = one_count(r'^deviations: (\d+) problems, \d+ entries$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'sizes':
         found = re.search(r'^sizes: status (\d+) bytes, digest (\d+) bytes, (\d+) long digest '

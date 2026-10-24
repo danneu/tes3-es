@@ -10,6 +10,10 @@
 # release  the name of the release folder and zip.
 # masters  none: a mod layer adds no English master.
 # plugins  none: the build generates the one plugin [mod] names.
+# deviations  the tag of this layer's entries (`DEV-<tag>-N`) in
+#          DEVIATIONS.md: where the shipped plugin behaves or reads
+#          differently from its source (the English mod) beyond the
+#          translation (tools/checks/deviations.py).
 # [mod]    plugin: the generated plugin, the English mod's own file name,
 #          so it replaces the English file and its dependents still load.
 
@@ -19,6 +23,7 @@ version = "0.1.0"
 release = "expansion-delay-es"
 masters = []
 plugins = []
+deviations = "ED"
 
 [mod]
 plugin = "Expansion Delay.ESP"

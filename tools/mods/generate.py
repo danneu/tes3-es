@@ -20,7 +20,10 @@ the mod. The rules, per record class:
               line under the half's id, with the PcSex filter and speaker
               sex the parent's split gives that half (`Generator.split`)
               and the half's own text; its copies keep their place after it,
-              and a DELETED one deletes them all.
+              and a DELETED one deletes them all. The layer's declared
+              changes (tools/mods/overrides.py) drop a filter slot first,
+              or keep a split line whole: the mod's line under the parent's
+              id with our own text alone, each copy DELETED.
   Dialogue    the parent's record for each mapped id (one per master for a
               topic the parent renames per master), each followed by the
               INFOs that land on it; a topic the parent does not carry
@@ -70,7 +73,7 @@ from typing import Any
 from tools.checks import cell_refs
 from tools.checks.check_esm_reverts import ADDTOPIC, line_ids
 from tools.layout import Tree, tree
-from tools.mods import merge, source as mod_source, store as mod_store, topic_order
+from tools.mods import merge, overrides, source as mod_source, store as mod_store, topic_order
 from tools.mods.renames import LITERALS, NEW_TOPIC, MapError, Maps, fold, parent_size
 from tools.tree import align, keeps
 from tools.tree.literals import script_literals, sub_script_literals
@@ -98,11 +101,12 @@ CHANGED_STRING = "own Spanish needed: English differs from core's"
 FORMAT_ONLY = 'format-only, unreviewed'
 STALE_OWN = 'stale own string'
 HALF_OWNED = 'own Spanish needed: another half of the split is ours'
+UNSPLIT_STRING = 'own Spanish needed: the layer keeps the split line whole'
 UNSUPPORTED = 'kind not supported'
 # The refusals of one string: the record's other strings still resolve, so
 # every string that needs our Spanish is listed (`Texts.strings`).
 STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN,
-                                            HALF_OWNED})
+                                            HALF_OWNED, UNSPLIT_STRING})
 # The refusals of a line the parent splits by sex (`Generator.split`).
 SPLIT_FULL = 'no filter slot for the sex split'
 SPLIT_CLASH = 'the mod sets the sex the parent splits the line by'
@@ -140,6 +144,16 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
                         for half, _of in maps.copies(key[1], key[2])]
     return [key]
+
+
+def mapped_states(maps: Maps, rec: Record, dial: Record | None) -> list[tuple[Key, bool]]:
+    """Each of `mapped_keys` with whether the plugin deletes it: every key
+    of a DELETED record, and the parent's copies of a line the layer keeps
+    whole (tools/mods/overrides.py)."""
+    keys = mapped_keys(maps, rec, dial)
+    whole = (rec.get('type') == 'DialogueInfo' and dial is not None
+             and maps.unsplit(str(dial['id']), rec) is not None)
+    return [(key, merge.deleted(rec) or (whole and n > 0)) for n, key in enumerate(keys)]
 
 
 def mapped_key(maps: Maps, rec: Record, dial: Record | None) -> Key:
@@ -210,6 +224,9 @@ class Where:
     dialogue_type: str = ''
     # Of a copy that splits a line by sex (`Half`), the id of the line it copies.
     twin_of: str = ''
+    # Of a line the layer keeps whole (tools/mods/overrides.py), the DEV id
+    # of the entry: its text is our own Spanish or refused.
+    unsplit: str = ''
 
     @property
     def shown(self) -> str:
@@ -291,6 +308,9 @@ class Texts:
         if failed is not None and failed.reason != NEW_STRING:
             raise failed
         missing = f'no Spanish of ours for {english!r} (english {digest})'
+        if at.unsplit:
+            raise refuse(f'{missing}; the layer keeps the split line whole ({at.unsplit}), so '
+                         "neither half's Spanish fits", UNSPLIT_STRING)
         if core_en is None or core_es is None:
             raise refuse(f'{missing} and the parent has no partner', NEW_STRING)
         if core_en == english:
@@ -547,7 +567,14 @@ class Generator:
     def run(self) -> Generated:
         """The plugin; a refusal stops a layer that is not a draft
         (GenerateError, one line per record), and a draft's header error
-        always does."""
+        or a declared change the source no longer fits
+        (tools/mods/overrides.py) always does."""
+        try:
+            return self.emit()
+        except overrides.OverrideError as error:
+            raise GenerateError(str(error)) from error
+
+    def emit(self) -> Generated:
         refused: list[Refusal] = []
         excused: set[Key] = set()
         body: list[Record | Segment] = []
@@ -613,6 +640,9 @@ class Generator:
             errors.append(f'Header: {error}')
             header = {}
         problems += self.texts.unused(excused)
+        # A declared change no record took is an error even in a draft: its
+        # entry describes a plugin that no longer exists.
+        errors += self.maps.overrides.unused()
         if not self.layer.draft:
             errors = [f'{item.record}: {item.detail}' for item in refused] + problems + errors
         if errors:
@@ -704,6 +734,8 @@ class Generator:
             if not line.twin_of:
                 head = line
                 continue
+            if merge.deleted(line.record):
+                continue  # a copy the layer deletes stays where the parent has it
             if head is None or merge.deleted(head.record) or fold(head.record.get('prev_id')) \
                     == stored.get(fold(head.record.get('id'))):
                 continue
@@ -819,6 +851,14 @@ class Generator:
         topic, rid = maps.info(str(dial['id']), str(rec['id']), kind)
         line = self.parent_line(topic, rid)
         chain = maps.copies(topic, rid) if line is not None else []
+        if maps.overrides.of(key):
+            # The layer's declared changes (tools/mods/overrides.py): the
+            # mod's filters less the slots a row drops.
+            rec = dict(rec, filters=maps.overrides.filters(key, rec))
+        whole = maps.overrides.unsplit(key)
+        if whole is not None and not any(align.pc_sex(half) is not None for half, _ in chain):
+            raise overrides.OverrideError(f'{whole.where}: {key}: the parent does not split the '
+                                          'line by player sex')
         if merge.deleted(rec):
             if line is None:
                 raise MapError(f'it deletes the line {rid}, which the parent lacks under '
@@ -850,7 +890,7 @@ class Generator:
             raise MapError(f'the parent splits its line {rid} by sex, and it has no English '
                            'partner', SPLIT_UNPAIRED)
         parts = (halves(line.record, en_line.record, chain)
-                 if line is not None and en_line is not None else [])
+                 if line is not None and en_line is not None and whole is None else [])
         parents = {fold(half.id): half.record for half in parts}
         pending = Pending()
         mark = len(self.texts.strings)
@@ -860,10 +900,18 @@ class Generator:
             hid = half.id if half is not None else rid
             out_rec = self.half(rec, Where(
                 key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
-                half.twin_of if half is not None else ''), parent, en_line, pending)
+                half.twin_of if half is not None else '', whole.dev if whole else ''),
+                parent, en_line, pending)
             if half is not None:
                 self.split(out_rec, half, parents.get(fold(half.twin_of)))
             lines.append(Line(rec, topic, out_rec, True, half.twin_of if half else ''))
+        if whole is not None:
+            # Each of the parent's copies goes, in its place, so only the
+            # whole line is live.
+            for copied, of in chain:
+                gone = {k: copy.deepcopy(v) for k, v in copied.items() if not k.startswith('_')}
+                gone['flags'] = 'DELETED'
+                lines.append(Line(rec, topic, gone, True, of))
         if parts:
             self.halves_agree(mark, pending)
         if pending.error is not None:

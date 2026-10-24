@@ -1,0 +1,83 @@
+# Deviations: pfp
+
+<!-- history-note -->
+> This file holds only what is in force. A deviation the plugin no longer
+> has is deleted; git keeps it. Find an entry with `git log -S <its id>`.
+<!-- /history-note -->
+
+Where the plugin this layer ships behaves or reads differently from its
+source (the pinned English Patch for Purists, `mod/source.toml`) beyond the translation itself: logic (filters, slots,
+scripts, deleted or added records, order), text kept that does not follow
+the source's English, and header fields. A wording choice is no deviation.
+An entry states the facts and cites the DECISIONS or TOOLING entry that
+holds the reason; it gives the reason itself only when no entry does.
+Ids take the layer's tag (`deviations` in its layer.toml), rise, and are
+never reused: a new entry takes the next number after the highest ever
+used, which `git log -S` finds. `just check` runs the shape check
+(tools/checks/deviations.py) and `just cites` resolves every cite.
+
+Template:
+
+    ## DEV-TAG-N. Title (YYYY-MM-DD)
+    Source: what the source does.
+    Ours: what the shipped plugin does instead.
+    Records: the records, by id.
+    Why: the entry that holds the reason, or the reason.
+    Cost: optional; what the player loses, marking a concession.
+
+## DEV-PFP-1. Nerevarine drops a filter OpenMW reads as a repeat (2026-10-24)
+Source: `Nerevarine` 2656232161960827852, a speakerless line, fills all six
+filter slots; slot 5 (NotFaction Ashlanders = 0) repeats slot 1
+(NotFaction Ashlanders = 1) in OpenMW, which never compares a Not-
+function's value (references/openmw f4bec41
+apps/openmw/mwdialogue/filter.cpp#Filter::testSelectStruct,
+apps/openmw/mwdialogue/selectwrapper.cpp#SelectWrapper::getType).
+Ours: the build drops slot 5 (`layers/pfp/overrides.tsv`) and then splits
+the line by player sex as core does (DEV-PFP-3), with PcSex in slot 5.
+Records: `Nerevarine` 2656232161960827852 and its twin 2656232161960827852F.
+Why: the line fires for the same players as PfP's, and the split keeps
+core's female text for a female player (owner, 2026-10-24).
+
+## DEV-PFP-2. Three greetings give up core's player-sex split (2026-10-24)
+Source: PfP's `Greeting 1` lines of Divayth Fyr 11810145313201124359,
+Crassius Curio 1698115947203317463 and Athyn Sarethi 8310196942002629898
+fill all six filter slots.
+Ours: a concession. Core splits each line by player sex, but no slot is
+left for its PcSex filter, so each stays one line with PfP's six filters
+under core's id, and core's female twin (`<id>F`) is emitted DELETED
+(`layers/pfp/overrides.tsv`). Its Spanish is our own and speaks to either
+sex: "eres Nerevarine" for "eres el Nerevarine", and Crassius's "sentir
+vergüenza" for "ser tímido".
+Records: those three lines and their deleted twins.
+Why: the owner (2026-10-24) kept PfP's filters over the split; a slot
+could only come from dropping a condition PfP added or one of vanilla's
+PcReputation and PcLevel gates.
+Cost: a female player hears neutral wording instead of core's "la
+Nerevarine" and "tímida".
+
+## DEV-PFP-3. Core's sex splits carry over to PfP's lines (2026-10-24)
+Source: PfP has one line where core has split a vanilla line in two by
+player or speaker sex.
+Ours: each half takes PfP's line under core's id, with core's PcSex filter
+in the highest free slot and core's speaker sex; a female twin plays its
+male line's clip or its own path plus F, as in core; a moved line takes its
+copies along and a DELETED one deletes them.
+Records: every PfP line core splits (tools/mods/renames.py#Maps.copies).
+Why: TOOL-0484.
+
+## DEV-PFP-4. The header names core's plugins as masters (2026-10-24)
+Source: the header's masters are Morrowind.esm, Tribunal.esm and
+Bloodmoon.esm.
+Ours: after them it names each of core's Spanish plugins a record comes
+from, in load order (tools/mods/generate.py#Generator.header).
+Records: the header.
+Why: DEC-0479.
+
+## DEV-PFP-5. The draft plugin leaves out what it cannot build yet (2026-10-24)
+Source: every record of PfP, and its description.
+Ours: the draft plugin leaves out each record the build refuses, so PfP's
+fix to it is absent in game, and its header description is empty until it
+has our Spanish; the author stays PfP's, as ours is over the field's size.
+Records: each record of the build's refusal report
+(tools/mods/generate.py#refusal_report).
+Why: TOOL-0481. Delete this entry with the draft flag.

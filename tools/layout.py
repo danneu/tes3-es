@@ -30,6 +30,8 @@ from tools.repo import ROOT
 LAYERS_DIR = 'layers'
 DECLARATION = 'layer.toml'
 LAYER_ID = re.compile(r'[a-z0-9][a-z0-9._-]*')
+# A layer's DEV tag: capitals and digits, a capital first (tools/checks/deviations.py).
+DEVIATION_TAG = re.compile(r'[A-Z][A-Z0-9]*')
 
 # How a part is shared down the ancestry (plan/261020-0900/D4): an own part
 # is read for its layer alone; an inherited part is read as the union of
@@ -121,6 +123,13 @@ PARTS: dict[str, Part] = {
     # Records two mod layers both emit, which the later one accepts
     # (tools/checks/layer_clash.py).
     'clash-keep': Part('keep/clash-keep.tsv'),
+    # Where the layer's shipped plugin behaves or reads differently from
+    # its source beyond the translation, one `DEV-<TAG>-N` entry each
+    # (tools/checks/deviations.py); `Layer.deviations` is the tag.
+    'deviations': Part('DEVIATIONS.md'),
+    # A mod layer's declared changes to the mod's logic, each naming its
+    # DEV entry (tools/mods/overrides.py).
+    'overrides': Part('overrides.tsv'),
 }
 
 # The stem of the generated plugin a layer's corrections log builds; it
@@ -206,6 +215,9 @@ class Layer:
     # can and reports the rest, its checks print counts without gating, and
     # its release is refused.
     draft: bool = False
+    # The tag of the layer's DEV entries (`DEV-<tag>-N`, tools/checks/deviations.py);
+    # None only in a fixture, since the deviations check requires one.
+    deviations: str | None = None
 
 
 def _strings(value: object, where: str) -> list[str]:
@@ -221,9 +233,12 @@ def parse(path: Path) -> Layer:
     except (OSError, tomllib.TOMLDecodeError) as error:
         raise LayoutError(f'{path}: {error}') from error
     keys = {'id', 'parent', 'version', 'release', 'masters', 'plugins'}
-    if set(data) - {'mod'} != keys:
-        raise LayoutError(f'{path}: keys must be exactly {sorted(keys)} (and an optional mod), '
-                          f'not {sorted(data)}')
+    if set(data) - {'mod', 'deviations'} != keys:
+        raise LayoutError(f'{path}: keys must be exactly {sorted(keys)} (and an optional mod '
+                          f'and deviations), not {sorted(data)}')
+    tag = data.get('deviations')
+    if tag is not None and (not isinstance(tag, str) or not DEVIATION_TAG.fullmatch(tag)):
+        raise LayoutError(f'{path}: deviations must be a tag of capital letters and digits')
     mod: str | None = None
     draft = False
     if 'mod' in data:
@@ -263,7 +278,7 @@ def parse(path: Path) -> Layer:
                           'and no plugin')
     return Layer(id=name, parent=data['parent'] or None, version=data['version'],
                  release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
-                 home=path.parent, mod=mod, draft=draft)
+                 home=path.parent, mod=mod, draft=draft, deviations=tag)
 
 
 class Tree:
@@ -575,11 +590,12 @@ def override(fixture: Tree) -> Iterator[Tree]:
 def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 plugins: list[tuple[str, str]], version: str = '0.0.0',
                 release: str | None = None, mod: str | None = None,
-                draft: bool = False) -> Path:
+                draft: bool = False, deviations: str | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
-    layer generating that plugin, a draft one with `draft`. Nothing else is created:
+    layer generating that plugin, a draft one with `draft`; `deviations` declares
+    the layer's DEV tag. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
     """
     path = root / LAYERS_DIR / name / DECLARATION
@@ -589,6 +605,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
              f'version = {json.dumps(version)}',
              f'release = {json.dumps(release or name)}',
              f'masters = {json.dumps(masters, ensure_ascii=False)}']
+    if deviations is not None:
+        lines.append(f'deviations = {json.dumps(deviations)}')
     if not plugins:
         lines.append('plugins = []')
     for directory, master in plugins:

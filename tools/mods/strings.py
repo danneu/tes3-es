@@ -11,7 +11,8 @@ the strings, so a list is never older than the store:
            (`--layer <mod layer>`), or with --counts their counts. The
            reasons are short names: new (no core partner), changed (the
            English words differ from core's), format (format-only,
-           unreviewed), stale (a stale own string), own, core.
+           unreviewed), stale (a stale own string), unsplit (a line the
+           layer keeps whole, tools/mods/overrides.py), own, core.
   review   the format-only strings no review has cleared, as JSON with
            core's English, the mod's English and core's Spanish: the input
            of the Opus review of plan D3. A cleared string becomes a row of
@@ -48,9 +49,10 @@ from tools.tree import align
 REASONS: dict[str, str] = {
     generate.NEW_STRING: 'new', generate.CHANGED_STRING: 'changed',
     generate.FORMAT_ONLY: 'format', generate.STALE_OWN: 'stale',
+    generate.UNSPLIT_STRING: 'unsplit',
     generate.OWN: 'own', generate.CORE: 'core', generate.REVIEWED: 'reviewed'}
 # The reasons a list selects by default: the strings that need our Spanish.
-NEEDED: tuple[str, ...] = ('new', 'changed', 'stale')
+NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit')
 COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',
                             'english', 'core_en', 'core_es')
 CHUNK = 40

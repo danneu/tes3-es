@@ -9,12 +9,17 @@
 # plugins  the Spanish plugins in load order: each one's directory and the
 #          master it translates. The directory, and so the built plugin,
 #          is the master's stem plus " (es)" (TOOL-0370).
+# deviations  the tag of this layer's entries (`DEV-<tag>-N`) in
+#          DEVIATIONS.md: where the shipped plugin behaves or reads
+#          differently from its source (the vanilla masters) beyond the
+#          translation (tools/checks/deviations.py).
 
 id = "core"
 parent = ""
 version = "0.0.4"
 release = "tes3-es"
 masters = ["Morrowind", "Tribunal", "Bloodmoon"]
+deviations = "CORE"
 
 [[plugins]]
 directory = "Morrowind (es)"

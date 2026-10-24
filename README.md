@@ -98,6 +98,15 @@ sex stays split: each half takes the mod's logic and core's sex filter, and
 `<layer>:player-sex`, `<layer>:speaker-sex` and `<layer>:phrase-forms`
 check the halves (TOOL-0484).
 
+Every layer keeps a `DEVIATIONS.md`: one `DEV-<TAG>-N` entry, tagged by
+its `layer.toml`, for each place its plugin behaves or reads differently
+from its source beyond the translation, with a `Cost:` line when it is a
+concession. `just check` checks their shape (`tools/checks/deviations.py`)
+and `just cites` resolves every `DEV-` cite. A mod layer changes the mod's
+logic only by a row of its `overrides.tsv`: drop a filter slot, or keep a
+split line whole. Each row names its entry and the fingerprint of the
+mod's filters, so a new pin that changes them stops the build (TOOL-0485).
+
 ## Credits
 
 Upstream is "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The

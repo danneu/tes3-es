@@ -21,6 +21,9 @@ live rules of both logs by topic, each line citing its entries) and
 sequence: DECISIONS for the translation, TOOLING for the scripts. They hold
 only live entries (DEC-0447): git is the archive, so look there for a
 deleted entry, an old run or older wording.
+Each layer's `DEVIATIONS.md` lists where its plugin leaves its source as
+`DEV-<TAG>-N` entries (the tag is its layer.toml `deviations`); a mod
+layer changes its mod's logic only by an `overrides.tsv` row naming one.
 
 `references/openmw/` is a Git-ignored checkout of OpenMW's `stable` tag for
 researching engine behavior; `just fetch-references` fills or refreshes it.
@@ -36,7 +39,7 @@ Cite its commit and source paths when you use it as evidence.
     just variety                    # peninsular usages left (pass 5)
     just digest                     # DIGEST.md cites every log entry; 0 missing, 0 unknown
     just doc-paths                  # live docs cite only tracked paths; 0 problems
-    just cites                      # every DEC-/TOOL-/RUN- cite is one live token; 0 problems
+    just cites                      # every DEC-/TOOL-/RUN-/DEV- cite is one live token; 0 problems
     just sizes                      # STATUS, DIGEST and log entry sizes; capped
     just orphans                    # evidence, briefs and plans nothing cites; 0 of each
     just en <type> <id>             # the English of a record

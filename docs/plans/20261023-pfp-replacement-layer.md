@@ -179,9 +179,7 @@ Each comes with its check, or a sharper existing one.
 
 ## 7. Hand items (owner, in their phase)
 
-- The 4 split lines with six filters and no slot for PcSex (P3).
 - NotCell "Holamayan" in `Morrowind lore` 250417798244615144 (P2).
-- Spanish names of the 2 new topics (P2).
 - The HR_Shurinbaal 10 Name flag (P2).
 - The header author: PfP's author plus " (traducción: danneu)" is 50
   bytes, over the header's 32 (P5).

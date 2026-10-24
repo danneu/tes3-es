@@ -1,0 +1,9 @@
+# The Patch for Purists layer's declared changes to PfP's logic
+# (tools/mods/overrides.py). record is the mod's pin key; change is
+# `drop-filter <slot>` or `unsplit`; filters is the fingerprint of PfP's
+# filters the row was written against; note is the DEVIATIONS.md entry.
+# record	change	filters	note
+DialogueInfo:Nerevarine:2656232161960827852	drop-filter 5	8721a989261bacfc	DEV-PFP-1
+DialogueInfo:Greeting 1:11810145313201124359	unsplit	f0c46fb42c746de0	DEV-PFP-2
+DialogueInfo:Greeting 1:1698115947203317463	unsplit	799c9a60d2b0f213	DEV-PFP-2
+DialogueInfo:Greeting 1:8310196942002629898	unsplit	b7f915b807a192bf	DEV-PFP-2

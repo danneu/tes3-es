@@ -191,9 +191,8 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
     built = generate.read_built(layout, layer)
     placed = generate.read_placed(layout, layer)
-    keys = [(key, merge.deleted(rec))
-            for rec, dial in generate.emitted_source(layout, layer, source.records)
-            for key in generate.mapped_keys(maps, rec, dial)]
+    keys = [state for rec, dial in generate.emitted_source(layout, layer, source.records)
+            for state in generate.mapped_states(maps, rec, dial)]
     targets, found = target_orders(maps, source.records,
                                    generate.read_refused(layout, layer))
     by_key = {generate.emitted_key(rec, dial): rec

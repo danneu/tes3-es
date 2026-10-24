@@ -37,7 +37,8 @@ from tools.checks import cell_parity
 from tools.checks.check_esm_reverts import header_masters, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
-from tools.mods import merge
+from tools.mods import merge, overrides as overrides_module
+from tools.mods.source import record_key
 from tools.tree import align
 from tools.tree.english import load as load_english
 from tools.tree.literals import script_literals
@@ -121,6 +122,34 @@ class Maps:
             for row in registry.rows:
                 if row.topic_es and row.topic_en:
                     out[fold(row.topic_es)].add(fold(row.topic_en))
+        return out
+
+    @cached_property
+    def overrides(self) -> overrides_module.Overrides:
+        """The layer's declared changes to the mod's logic (tools/mods/overrides.py);
+        a file it cannot read raises OverrideError, which no record is to
+        blame for."""
+        return overrides_module.read(self.layout, self.layer.id)
+
+    def unsplit(self, topic: str, rec: Record) -> overrides_module.Override | None:
+        """The row that keeps the mod's INFO `rec` of the English `topic`
+        whole though the parent splits it by player sex, if any."""
+        return self.overrides.unsplit(record_key(rec, topic))
+
+    def unsplit_lines(self) -> dict[tuple[str, str], overrides_module.Override]:
+        """(Spanish topic, parent id), folded -> its row, for each line the
+        layer keeps whole."""
+        out: dict[tuple[str, str], overrides_module.Override] = {}
+        for rows in self.overrides.rows.values():
+            for row in rows:
+                if row.change != overrides_module.UNSPLIT:
+                    continue
+                _kind, topic, rid = row.record.split(':', 2)
+                # Only a Topic is renamed (`topics_of`), and every Topic the
+                # build maps has a row, so a topic with none is another kind.
+                named = fold(topic) in self.topic_rows or fold(topic) in self.own_rows
+                spanish, pid = self.info(topic, rid, 'Topic' if named else 'Greeting')
+                out[(fold(spanish), fold(pid))] = row
         return out
 
     def own_problems(self) -> list[str]:
@@ -217,12 +246,15 @@ class Maps:
 
     @cached_property
     def parent_dialogue(self) -> tuple[dict[str, set[str]],
-                                       dict[tuple[str, str], list[tuple[Record, str]]]]:
-        """One read of the parent's dialogue files: `parent_lines`, and
-        each line's sex copies in file order (`copies`, before its English
-        test). A later plugin's file replaces an earlier one's chain."""
+                                       dict[tuple[str, str], list[tuple[Record, str]]],
+                                       dict[tuple[str, str], Record]]:
+        """One read of the parent's dialogue files: `parent_lines`, each
+        line's sex copies in file order (`copies`, before its English test),
+        and the record of each line that has copies (`split_line`). A later
+        plugin's file replaces an earlier one's chain."""
         lines: dict[str, set[str]] = defaultdict(set)
         chains: dict[tuple[str, str], list[tuple[Record, str]]] = {}
+        heads: dict[tuple[str, str], Record] = {}
         for item in self.layout.ancestry(self.parent):
             for directory in self.layout.plugin_dirs(item.id):
                 for part in sorted(directory.glob('*_Dialogue')):
@@ -247,8 +279,9 @@ class Maps:
                                 else:
                                     head = (current, rid)
                                     chains.pop(head, None)
+                                    heads[head] = rec
                                 infos.append(rec)
-        return lines, chains
+        return lines, chains, {key: heads[key] for key in chains}
 
     @property
     def parent_lines(self) -> dict[str, set[str]]:
@@ -257,6 +290,11 @@ class Maps:
         for a topic renamed per master (a tenth of the merged state's cost,
         which `layer-clash` does not need)."""
         return self.parent_dialogue[0]
+
+    def split_line(self, topic: str, rid: str) -> Record | None:
+        """The parent's record of its line `rid` under the Spanish `topic`
+        when the parent's file has copies after it (`copies`), else None."""
+        return self.parent_dialogue[2].get((fold(topic), fold(rid)))
 
     def copies(self, topic: str, rid: str) -> list[tuple[Record, str]]:
         """The parent's copies of its line `rid` under the Spanish `topic`
