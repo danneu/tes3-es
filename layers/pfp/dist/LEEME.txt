@@ -1,0 +1,66 @@
+Patch for Purists en español, para tes3-es
+Versión @VERSION@ (traduce Patch for Purists 5.0.7, de la comunidad de TES3 y Half11)
+
+QUÉ ES
+
+La versión en español del mod Patch for Purists 5.0.7 para tes3-es, la
+traducción de Morrowind para OpenMW. El mod corrige miles de errores del
+juego original: diálogos, misiones, objetos, guiones y textos. Todo lo que
+el mod muestra en pantalla sale en español, con los textos de tes3-es.
+
+Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya instalado
+y Patch for Purists 5.0.7 en inglés, descargado e instalado. Este zip solo
+trae el archivo Patch for Purists.esm en español, que sustituye al inglés y
+lleva su mismo nombre, así que los mods que dependen de él siguen
+funcionando. Las mallas, texturas, iconos e ilustraciones del mod siguen
+saliendo de la descarga en inglés.
+
+INSTALACIÓN
+
+1. Deja instalada la carpeta de Patch for Purists en inglés, con su línea
+   data= en tu openmw.cfg. Esa línea data= tiene que ir antes de la línea
+   data= de tes3-es: así las dos texturas con texto que tes3-es traduce
+   (el botón de pasar página de los libros y el mapa de las piedras de
+   Solstheim) salen en español y no en inglés.
+
+2. Borra de tu openmw.cfg la línea content=Patch for Purists.esm. El bloque
+   que vas a pegar la vuelve a poner, después de los archivos de tes3-es;
+   con la línea repetida OpenMW no arranca. No hace falta borrar el archivo
+   en inglés: el de esta carpeta lo tapa.
+
+3. Descomprime el zip en cualquier lugar. Se crea la carpeta pfp-es.
+
+4. Abre pegar-en-openmw.cfg (está dentro de la carpeta pfp-es), copia todo
+   su contenido y pégalo al final de tu openmw.cfg, después del bloque de
+   tes3-es.
+
+5. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+   ruta completa de la carpeta pfp-es, entre comillas, como hiciste con la
+   de tes3-es.
+
+6. Si usas también Expansion Delay en español (expansion-delay-es), su
+   bloque va después del de pfp-es.
+
+7. Guarda openmw.cfg e inicia OpenMW. Si el bloque queda antes del de
+   tes3-es, OpenMW se niega a arrancar: muévelo después.
+
+Una partida guardada con el mod en inglés se puede seguir jugando.
+
+CRÉDITOS
+
+Patch for Purists es obra de la comunidad de The Elder Scrolls III:
+Morrowind y de Half11, que lo edita:
+  https://www.nexusmods.com/morrowind/mods/45096
+Su autor da las gracias a Bethesda Softworks por crear Morrowind y el
+Construction Set, a la comunidad de modding de Morrowind, sin cuyo
+compromiso el proyecto no existiría, y a los muchos jugadores que
+contribuyeron al parche de una u otra forma. Todo lo que el mod corrige es
+trabajo suyo; esta versión solo cambia sus textos por los de tes3-es.
+
+ACTUALIZAR Y DESINSTALAR
+
+El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
+borra la carpeta pfp-es y descomprime la nueva en el mismo lugar. Para
+desinstalar, borra de tu openmw.cfg todo lo que va de "pfp-es: inicio" a
+"pfp-es: fin", borra la carpeta y vuelve a poner la línea
+content=Patch for Purists.esm donde estaba, justo después de Bloodmoon.esm.

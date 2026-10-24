@@ -77,15 +77,6 @@ from, in load order (tools/mods/generate.py#Generator.header).
 Records: the header.
 Why: DEC-0479.
 
-## DEV-PFP-5. The draft plugin leaves out what it cannot build yet (2026-10-24)
-Source: every record of PfP, and its description.
-Ours: the draft plugin leaves out each record the build refuses, so PfP's
-fix to it is absent in game, and its header description is empty until it
-has our Spanish.
-Records: each record of the build's refusal report
-(tools/mods/generate.py#refusal_report).
-Why: TOOL-0481. Delete this entry with the draft flag.
-
 ## DEV-PFP-6. Core's renames carry over to PfP's records (2026-10-24)
 Source: PfP's records name topics and cells in English: its lines sit under
 English topic ids, and its scripts, filters, travel and AI packages name

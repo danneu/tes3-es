@@ -109,23 +109,14 @@ earlier owner call go to the owner.
 - **Patch for Purists layer** (DEC-0477; next after Expansion Delay). A
   replacement `Patch for Purists.esm` like Expansion Delay's; the owner's
   calls and the phases are in `docs/plans/20261023-pfp-replacement-layer.md`
-  (P0-P4 done; briefs `docs/briefs/20261024-pfp-p1-brief.md` and
-  `docs/briefs/20261024-pfp-p5-brief.md`). P5's run pfp-p5-1-999 (RUN-A418)
-  is applied. Its last
-  counts (refusals, player-sex, unreviewed) close in three steps: (1)
-  run translate-batches (`layer: "pfp"`, writer opus) on
-  `tmp/batches/pfp-p5z/split.*.json`, the 87 female twins of PfP's lines
-  split by `split` rows (DEV-PFP-13), brief
-  `docs/briefs/20261024-pfp-split-addendum.md`; (2)
-  `just build pfp`; (3) the `sweep-player-sex` workflow with `layer:
-  "pfp"` for the lines the scan lists as unreviewed, and split any line it
-  confirms the same way (`python3 -m tools.mods.overrides rows`). Then
-  remove `draft = true` and DEV-PFP-5. Open for the owner: the in-game
-  test of plan AR2 before cells ship. To voice again once the layer
-  ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's 3023545325833791 plays
-  as "Hold still, coward!". The release's LEEME must load PfP's English
-  data folder before tes3-es's, so core's Spanish
-  `tx_menubook_next_over.dds` and `MagicStoneMap4.dds` win. Core keeps
+  (P0-P4 done; briefs `docs/briefs/20261024-pfp-p1-brief.md`,
+  `docs/briefs/20261024-pfp-p5-brief.md` and
+  `docs/briefs/20261024-pfp-split-addendum.md`). P5 is done: every PfP check
+  is at 0 and the layer is no draft; `just release pfp` builds its zip
+  with `layers/pfp/dist/LEEME.txt`. Open for the owner: the in-game test
+  of plan AR2 before cells ship, then the first release. To voice again
+  once the layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's
+  3023545325833791 plays as "Hold still, coward!". Core keeps
   vanilla typos PfP fixes and core spells right elsewhere ("de Rilm",
   "San Felm", "M'aiq", "Hort Ledd", "Dro'zhirr", "Ald'Ruhn", `%PCCLass`,
   "Varus Vatinius"), names left in lowercase, settings with no final
@@ -135,7 +126,7 @@ earlier owner call go to the owner.
   `overrides.tsv` (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
-  mod-fetch pfp <ESM>`. Credit PfP's authors when it ships.
+  mod-fetch pfp <ESM>`.
 - **Base-game corrections** (DEC-0431, DEC-0477; deferred). The plugin is
   not shipped; the log and its checks stay live. PfP 5.0.7's dialogue
   leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell
