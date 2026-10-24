@@ -1,4 +1,5 @@
-"""The review queue: unheard and stale clips, suspects first (plan/261023-0940/D6, D12)."""
+"""The review queue: unheard and stale clips and the tools' no-speech marks,
+suspects first (plan/261023-0940/D6, D12)."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -73,6 +74,48 @@ class ReviewTests(unittest.TestCase):
     def test_a_line_without_a_clip_cannot_be_approved(self) -> None:
         with self.assertRaises(server.ApiError):
             self.state.approve("a/f/Hlo_AF003.mp3")
+
+    def test_a_tools_mark_queues_until_the_owner_keeps_it(self) -> None:
+        self.state.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.state.spanish_root,
+                                   review="auto")
+        self.state.store.mark_skip("d/m/Hlo_DM002.mp3", "grunt", self.state.spanish_root)
+        item = next(item for item in self.state.review_queue()
+                    if item["path"] == "a/f/Hlo_AF003.mp3")
+        self.assertEqual((item["kind"], item["reason"]), ("mark", "grunt"))
+        self.state.approve("a/f/Hlo_AF003.mp3")
+        self.assertNotIn("a/f/Hlo_AF003.mp3", self.queue())
+        self.assertEqual(self.state.store.provenance_for("a/f/Hlo_AF003.mp3")["review"],
+                         "approved")
+        self.assertTrue(self.state.store.is_skipped("a/f/Hlo_AF003.mp3"))
+
+    def test_the_owners_own_mark_neither_queues_nor_takes_approval(self) -> None:
+        self.state.clip_to_no_speech("d/m/Atk_DM001.mp3", "grunt")
+        self.assertNotIn("d/m/Atk_DM001.mp3", self.queue())
+        with self.assertRaises(server.ApiError):
+            self.state.approve("d/m/Atk_DM001.mp3")
+
+    def test_turning_a_mark_down_publishes_an_unheard_take(self) -> None:
+        self.state.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.state.spanish_root,
+                                   review="auto")
+        self.state.generate = mock.MagicMock(return_value={"candidate": "C1"})
+        self.state.promote = mock.MagicMock(return_value={})
+        self.state.voice_mark("a/f/Hlo_AF003.mp3")
+        self.assertFalse(self.state.store.is_skipped("a/f/Hlo_AF003.mp3"))
+        self.state.promote.assert_called_once_with("a/f/Hlo_AF003.mp3", "C1", review="auto")
+
+    def test_a_failed_take_keeps_the_mark(self) -> None:
+        self.state.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.state.spanish_root,
+                                   review="auto")
+        self.state.generate = mock.MagicMock(side_effect=server.ApiError("no text"))
+        with self.assertRaises(server.ApiError):
+            self.state.voice_mark("a/f/Hlo_AF003.mp3")
+        self.assertEqual(self.state.store.provenance_for("a/f/Hlo_AF003.mp3")["review"],
+                         "auto")
+
+    def test_only_a_tools_mark_can_be_turned_down(self) -> None:
+        self.state.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.state.spanish_root)
+        with self.assertRaises(server.ApiError):
+            self.state.voice_mark("a/f/Hlo_AF003.mp3")
 
     def test_no_speech_replaces_the_clip_with_a_mark(self) -> None:
         self.state.clip_to_no_speech("d/m/Atk_DM001.mp3", "grunt")

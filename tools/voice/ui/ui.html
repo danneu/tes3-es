@@ -2280,8 +2280,9 @@ async function showReviewItem() {
   header.textContent = "";
   rows.textContent = "";
   header.appendChild(el("h1", null, "Review"));
-  header.appendChild(el("div", "sub", rv.queue.length + " clips left" +
-    "  --  keys: a approve, r retake, n no speech, l later, e EN, s ES, 1-9 candidate, p use last played"));
+  header.appendChild(el("div", "sub", rv.queue.length + " left" +
+    "  --  keys: a approve, r retake, n no speech, v voice a marked line, l later, e EN, s ES, " +
+    "1-9 candidate, p use last played"));
   if (!rv.queue.length) {
     rv.file = null;
     rows.appendChild(el("div", "review", "Nothing left to review."));
@@ -2298,10 +2299,62 @@ async function showReviewItem() {
   renderReviewCard(item, rv.file);
   /* browsers refuse sound before the first click or key, so the opening
      clip waits for one */
-  if (rv.acted) { reviewPlay("/audio/es/" + enc(item.path) + "?v=" + Date.now()); }
+  if (rv.acted) {
+    reviewPlay(item.kind === "mark" ? "/audio/en/" + enc(item.path)
+                                    : "/audio/es/" + enc(item.path) + "?v=" + Date.now());
+  }
+}
+
+/* a line fill marked no speech: keep the English audio, or voice the line */
+function renderMarkCard(item, f) {
+  var rows = document.getElementById("rows");
+  rows.textContent = "";
+  var card = el("div", "review");
+  card.appendChild(el("div", "meta", [f.path, f.group, "marked no speech by fill: " +
+    (item.reason || f.skip_reason || "")].join("  --  ")));
+  var lines = el("div", "lines");
+  lines.appendChild(playBtn("EN", "/audio/en/" + enc(f.path)));
+  lines.appendChild(el("div", null, f.english || "(no text)"));
+  lines.appendChild(el("span"));
+  lines.appendChild(el("div", null, f.spanish || "(no text)"));
+  card.appendChild(lines);
+  var actions = el("div", "actions");
+  var keep = el("button", "primary", "Keep English (a)");
+  keep.title = "Confirm the mark: the line keeps its English audio";
+  keep.addEventListener("click", function () { reviewApprove(); });
+  actions.appendChild(keep);
+  var voice = el("button", null, "Voice it (v)");
+  voice.title = "Drop the mark and generate a take; it comes back here to approve";
+  voice.addEventListener("click", function () { reviewVoiceMark(voice); });
+  actions.appendChild(voice);
+  var later = el("button", null, "Later (l)");
+  later.addEventListener("click", function () { reviewLater(); });
+  actions.appendChild(later);
+  card.appendChild(actions);
+  rows.appendChild(card);
+}
+
+async function reviewVoiceMark(btn) {
+  var rv = state.review;
+  if (!rv || !rv.file) { return; }
+  var item = rv.queue[0];
+  if (item.kind !== "mark") { return; }
+  if (btn) { btn.disabled = true; btn.textContent = "..."; }
+  try {
+    var f = await api("POST", "/api/voice-mark", { path: rv.file.path });
+    /* the line is now an unheard clip: review it in place */
+    rv.queue[0] = { path: f.path, group: f.group, kind: "clip", tone: f.tone,
+                    review: "auto", stale: false, suspect: [] };
+    rv.acted = true;
+    showReviewItem();
+  } catch (e) {
+    toast(errText(e));
+    if (btn) { btn.disabled = false; btn.textContent = "Voice it (v)"; }
+  }
 }
 
 function renderReviewCard(item, f) {
+  if (item.kind === "mark") { renderMarkCard(item, f); return; }
   var rows = document.getElementById("rows");
   rows.textContent = "";
   var card = el("div", "review");
@@ -2439,6 +2492,13 @@ function reviewKey(ev) {
   if (k === "Escape") { stopAudio(); return; }
   if (!rv.file) { return; }
   var f = rv.file;
+  if (rv.queue[0] && rv.queue[0].kind === "mark") {
+    if (k === "a") { ev.preventDefault(); reviewApprove(); return; }
+    if (k === "v") { ev.preventDefault(); reviewVoiceMark(null); return; }
+    if (k === "l") { ev.preventDefault(); reviewLater(); return; }
+    if (k === "e") { ev.preventDefault(); reviewPlay("/audio/en/" + enc(f.path)); }
+    return;
+  }
   if (k === "a") { ev.preventDefault(); reviewApprove(); return; }
   if (k === "r") { ev.preventDefault(); reviewRetake(null); return; }
   if (k === "n") { ev.preventDefault(); reviewNoSpeech(); return; }

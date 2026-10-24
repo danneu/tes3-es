@@ -79,8 +79,9 @@ def grunt_candidate(entry: dict[str, Any]) -> bool:
     its English audio: a pain line, since those are grunts, groans and
     screams whose text often names the sound ("Grunt." / "Gruñido."), or a
     line whose Spanish reads as its English, as `normalize_voice_text`
-    compares them. A few are words ("¡No!", "Fetcher!"), so this only
-    proposes; the owner marks the grunts (plan/261023-0940/D4)."""
+    compares them. A few are words ("¡No!", "Fetcher!"), so fill marks
+    them for the owner to confirm in review
+    (`tools/voice/baseline.py#auto_mark`)."""
     spanish = str(entry.get("spanish") or "")
     if not spanish.strip():
         return False

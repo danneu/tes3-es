@@ -806,14 +806,6 @@ Why: a batch will publish thousands of clips no one has heard; the owner needs t
 
 Rejected: a separate review list or queue file, which could drift from the clips it names (plan/261023-0940/I3); keeping unheard clips out of git (plan/261023-0940/RI4).
 
-## TOOL-0472. Voice-ui proposes grunts; the owner marks them (2026-10-23)
-
-Rule: an unvoiced, unmarked pain line, or one whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`), is a grunt candidate: pain lines are grunts and screams whose text often names the sound ("Grunt." / "Gruñido."). Voice-ui counts and filters a bank's candidates, marks them all in one click, and its one "No speech" button marks one, each with the reason `tools/voice/ui/store.py#GRUNT_SKIP_REASON`. Nothing marks a candidate but the owner; an unmarked one is voiced like any line. plan/261023-0940/D4
-
-Why: a grunt keeps its English audio better than a synthetic one, and a bank's grunts should be marked before a batch fills it. But equal text is not proof: "¡No!" and "¿Muthsera?" read as their English and are words (plan/261023-0940/E5).
-
-Rejected: marking every candidate no-speech without the owner, which would leave words like "Fetcher!" in English; the owner unmarks those after the bank click.
-
 ## TOOL-0473. A clip and a twin move's plugin files are published whole (2026-10-23)
 
 Rule: a promoted clip and each plugin file a twin move rewrites are written to a temporary sibling and renamed into place (`tools/tree/atomic.py`, `tools/voice/ui/store.py#Store.promote`, `tools/voice/clips.py#write_records`). plan/261023-0940/D14
@@ -861,3 +853,11 @@ Rule: `just voice-clone <bank> --tone <tone>` clones one tone its own voice from
 Why: on d/m, a clone of the aggressive lines beat the neutral base voice tagged `[angry]` on 3 of 4 lines and tied on the fourth. ElevenLabs advises cloning one speaking style per voice.
 
 Rejected: a clone per tone for every bank (30 slots cannot hold them; fear has about 10 lines a bank, and pain lines keep their English); one clone from all of a bank's lines (a mixed style clones less predictably).
+
+## TOOL-0479. Fill marks likely nonspeech; the owner confirms in review (2026-10-24)
+
+Rule: an unvoiced, unmarked pain line, or one whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`), is a grunt candidate, and a file no text describes is likely nonspeech too. `just voice-fill` marks each such line no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review queues those marks with the English audio: keep the English confirms the mark; voice it drops the mark and publishes an unheard take, which queues as a clip, and a voiced line is never marked again. Voice-ui still marks candidates by hand.
+
+Why: the owner wants nonspeech skipped without a hand pass first. Equal text is not proof ("¡No!" is a word, plan/261023-0940/E5), so every mark waits for the owner's ear.
+
+Rejected: marks with no review (a word would keep its English unheard); proposing only (plan/261023-0940/D4), a hand pass per bank before every fill.

@@ -159,7 +159,8 @@ voice can be cloned from the bank's own English lines, and a file with no
 spoken words (a grunt, a scream) can be marked "no speech": it gets no Spanish
 override, the game plays the English audio, and the mark counts as done.
 Lines whose Spanish reads as their English are listed as grunt candidates
-to hear and mark.
+to hear and mark; `just voice-fill` marks them itself, and review asks you
+to keep each mark or voice the line.
 `just voice-clone <bank>` clones a bank's voice from its longest neutral lines
 and generates one test line per tone to audition in voice-ui;
 `--tone aggressive` clones that tone its own voice from its own lines.

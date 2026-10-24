@@ -15,7 +15,9 @@ slot: the tools never delete an ElevenLabs voice, and freeing a slot is the
 owner's call (plan/261023-0940/I5).
 
 `fill` gives every line of the named banks, in the order given, one clip
-(plan/261023-0940/D8-D10, D12, D14). A line is filled when it has Spanish
+(plan/261023-0940/D8-D10, D12, D14). It first marks no speech, as `auto`,
+each unvoiced line that is likely nonspeech (`auto_mark`), for the owner to
+confirm or turn down in review. A line is filled when it has Spanish
 text, no clip file and no no-speech mark; a bank's male lines go first, then
 its female twins, and twins whose texts differ are skipped and reported.
 Each take is the line's tone (`tools/voice/tones.py#resolve`), published
@@ -266,9 +268,41 @@ class Report:
     """What one fill did, per bank."""
     filled: dict[str, int] = field(default_factory=dict)
     suspects: dict[str, int] = field(default_factory=dict)
+    marked: dict[str, int] = field(default_factory=dict)
     split_twins: list[str] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
     stopped: str = ""
+
+
+def nonspeech_reason(entry: dict[str, Any]) -> str | None:
+    """Why a line likely has no words to voice, or None: a grunt candidate
+    (`tools/voice/ui/catalog.py#grunt_candidate`), or a file no text
+    describes at all."""
+    if catalog.grunt_candidate(entry):
+        return store.GRUNT_SKIP_REASON
+    if not (entry["english"] or "").strip() and not (entry["spanish"] or "").strip():
+        return store.NO_TEXT_SKIP_REASON
+    return None
+
+
+def auto_mark(state: server.State, entries: list[dict[str, Any]],
+              dry_run: bool) -> list[str]:
+    """Mark no speech, as `auto`, each line with no clip and no mark that is
+    likely nonspeech; return their paths. A dry run marks nothing. A line the
+    owner turned down has a clip by then (`server.State.voice_mark`), so it
+    is never marked again."""
+    spanish = state.spanish_paths()
+    skipped = {path.casefold() for path in state.store.skipped_paths()}
+    marked: list[str] = []
+    for entry in entries:
+        path = entry["path"]
+        reason = nonspeech_reason(entry)
+        if reason is None or path.casefold() in spanish or path.casefold() in skipped:
+            continue
+        if not dry_run:
+            state.store.mark_skip(path, reason, state.spanish_root, review=store.REVIEW_AUTO)
+        marked.append(path)
+    return marked
 
 
 def unfilled(state: server.State, entries: list[dict[str, Any]],
@@ -369,7 +403,8 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
               dry_run: bool) -> bool:
     """Fill one bank; return False when the run must stop."""
     entries = bank_entries(state, bank)
-    todo = unfilled(state, entries, report)
+    marked = auto_mark(state, entries, dry_run)
+    todo = [entry for entry in unfilled(state, entries, report) if entry["path"] not in marked]
     start = budget.characters
     ratios = bank_ratios(state, bank)
     filled = suspects = failures = 0
@@ -420,14 +455,17 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
         for entry, done in pending:
             settle(entry, done)
     if dry_run:
-        print(f"{bank}: {len(todo)} lines to fill, {budget.characters - start} characters")
+        print(f"{bank}: {len(marked)} to mark no speech, {len(todo)} lines to fill, "
+              f"{budget.characters - start} characters")
         return going
     state.audio_cache.save()
     moved = move_bank_twins(state, entries)
     state.run_voice_progress()
     report.filled[bank] = filled
+    report.marked[bank] = len(marked)
     report.suspects[bank] = suspects
-    print(f"{bank}: {filled} filled, {suspects} suspect, {moved} twins moved, "
+    print(f"{bank}: {len(marked)} marked no speech, {filled} filled, {suspects} suspect, "
+          f"{moved} twins moved, "
           f"{len(todo) - filled} left", flush=True)
     return going
 

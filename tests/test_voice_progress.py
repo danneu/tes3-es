@@ -83,18 +83,21 @@ class VoiceProgressTests(unittest.TestCase):
 
     def test_files_count_as_approved_auto_or_missing(self) -> None:
         # plan/261023-0940/D13: a mark and a heard clip are approved, an
-        # unheard batch clip is auto, and a clip without review is approved.
-        english = {"a/hit_1.mp3", "a/hlo_1.mp3", "a/hlo_2.mp3", "a/hlo_3.mp3", "a/hlo_4.mp3"}
+        # unheard batch clip or a tool's unconfirmed mark is auto, and a clip
+        # without review is approved.
+        english = {"a/hit_1.mp3", "a/hit_2.mp3", "a/hlo_1.mp3", "a/hlo_2.mp3", "a/hlo_3.mp3",
+                   "a/hlo_4.mp3"}
         spanish = {"a/hlo_1.mp3", "a/hlo_2.mp3", "a/hlo_3.mp3"}
         provenance = {
             "a/hit_1.mp3": {"tool": "none"},
+            "a/hit_2.mp3": {"tool": "none", "review": "auto"},
             "a/hlo_1.mp3": {"tool": "elevenlabs", "review": "approved"},
             "a/hlo_2.mp3": {"tool": "elevenlabs", "review": "auto"},
             "a/hlo_3.mp3": {"tool": "manual"},
         }
         found = voice_progress.counts(english, spanish, provenance)
-        self.assertEqual(found, voice_progress.Counts(approved=3, auto=1, missing=1))
-        self.assertEqual(found.total, 5)
+        self.assertEqual(found, voice_progress.Counts(approved=3, auto=2, missing=1))
+        self.assertEqual(found.total, 6)
 
     def test_provenance_paths_are_folded(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

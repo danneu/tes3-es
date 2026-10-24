@@ -248,6 +248,39 @@ class FillTests(unittest.TestCase):
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
         self.assertEqual(self.state.store.voice_for("n/m"), voice)
 
+    def line(self, path: str) -> dict[str, Any]:
+        return next(entry for entry in self.state._catalog.files if entry["path"] == path)
+
+    def test_a_fill_marks_a_grunt_for_review_and_spends_nothing_on_it(self) -> None:
+        self.line("n/m/Hlo_2.mp3").update(english="Grrr.", spanish="Grrrr.")
+        report = baseline.fill(self.state, ["n/m"])
+        self.assertNotIn("Grrrr.", self.sent())
+        self.assertEqual(report.marked, {"n/m": 1})
+        self.assertEqual(report.filled, {"n/m": 2})
+        mark = self.state.store.provenance()["n/m/Hlo_2.mp3"]
+        self.assertEqual((mark["tool"], mark["reason"], mark["review"]),
+                         ("none", store.GRUNT_SKIP_REASON, "auto"))
+        self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
+
+    def test_a_fill_marks_a_line_no_text_describes(self) -> None:
+        self.line("n/m/Hlo_2.mp3").update(english="", spanish="")
+        baseline.fill(self.state, ["n/m"])
+        self.assertEqual(self.state.store.skip_reason("n/m/Hlo_2.mp3"),
+                         store.NO_TEXT_SKIP_REASON)
+
+    def test_a_dry_run_marks_nothing(self) -> None:
+        self.line("n/m/Hlo_2.mp3").update(english="Grrr.", spanish="Grrrr.")
+        report = baseline.fill(self.state, ["n/m"], dry_run=True)
+        self.assertEqual(self.state.store.provenance(), {})
+        self.assertEqual(report.marked, {})
+
+    def test_a_grunt_with_a_clip_is_not_marked(self) -> None:
+        # A mark the owner turned down left a clip (server.State.voice_mark).
+        self.line("n/m/Hlo_2.mp3").update(english="Grrr.", spanish="Grrrr.")
+        self.fixture.clip("n/m/Hlo_2.mp3", "Grrrr.")
+        baseline.fill(self.state, ["n/m"])
+        self.assertFalse(self.state.store.is_skipped("n/m/Hlo_2.mp3"))
+
     def test_the_run_stops_before_the_floor_when_the_counter_has_not_moved(self) -> None:
         # 1000 credits, 10% kept: 900 to spend. The counter never moves, so
         # only the run's own count can stop it.

@@ -67,8 +67,8 @@ def read_provenance(provenance: Path | None) -> dict[str, Any]:
 
 
 def counts(english: set[str], spanish: set[str], provenance: dict[str, Any]) -> Counts:
-    """Count the English files approved, auto and missing. A no-speech mark
-    is approved; a clip is auto only while its provenance says so."""
+    """Count the English files approved, auto and missing. A clip or a
+    no-speech mark is auto only while its provenance says so."""
     approved = auto = 0
     for path in english:
         entry = provenance.get(path, {})
@@ -78,7 +78,10 @@ def counts(english: set[str], spanish: set[str], provenance: dict[str, Any]) -> 
             else:
                 approved += 1
         elif entry.get("tool") == SKIP_TOOL:
-            approved += 1
+            if entry.get("review") == REVIEW_AUTO:
+                auto += 1
+            else:
+                approved += 1
     return Counts(approved, auto, len(english) - approved - auto)
 
 

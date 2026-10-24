@@ -27,6 +27,7 @@ CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
 SKIP_TOOL: str = "none"
 DEFAULT_SKIP_REASON: str = "no speech"
 GRUNT_SKIP_REASON: str = "grunt; keeps the English"
+NO_TEXT_SKIP_REASON: str = "no text; keeps the English"
 VOICE_ID: re.Pattern[str] = re.compile(r"[A-Za-z0-9]{1,64}")
 # A clip's provenance tool, and whether the owner has heard it: `auto` for
 # a batch take, `approved` once heard (plan/261023-0940/D5, I1).
@@ -261,8 +262,11 @@ class Store:
             if isinstance(entry, dict) and entry.get("tool") == SKIP_TOOL
         }
 
-    def mark_skip(self, path: str, reason: str, spanish_root: Path) -> dict[str, Any]:
-        """Record that a file has no spoken words; refuse it when Spanish audio exists."""
+    def mark_skip(self, path: str, reason: str, spanish_root: Path,
+                  review: str | None = None) -> dict[str, Any]:
+        """Record that a file has no spoken words; refuse it when Spanish audio
+        exists. A mark a tool made carries `review` (`auto` until the owner
+        confirms it); the owner's own marks carry none."""
         if (spanish_root / path).is_file():
             raise SkipConflict(f"{path} has Spanish audio; remove it before marking it no speech")
         entry: dict[str, Any] = {
@@ -270,6 +274,8 @@ class Store:
             "reason": (reason or "").strip() or DEFAULT_SKIP_REASON,
             "marked": now_stamp(),
         }
+        if review is not None:
+            entry["review"] = review
         self.set_provenance(path, entry)
         return entry
 

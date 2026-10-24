@@ -171,7 +171,8 @@ def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[M
 
 def shape_problems(provenance: dict[str, Any]) -> list[str]:
     """One line per provenance entry that is neither a no-speech mark nor a
-    clip with a known review state (plan/261023-0940/I1)."""
+    clip with a known review state (plan/261023-0940/I1). A mark may carry
+    a review state, which must be a known one."""
     out: list[str] = []
     for path, entry in sorted(provenance.items()):
         if not isinstance(entry, dict):
@@ -179,6 +180,9 @@ def shape_problems(provenance: dict[str, Any]) -> list[str]:
             continue
         tool = entry.get("tool")
         if tool == store.SKIP_TOOL:
+            if "review" in entry and entry["review"] not in store.REVIEWS:
+                out.append(f"voice-text: {path}\n  mark review {entry['review']!r} is not "
+                           f"one of {sorted(store.REVIEWS)}")
             continue
         if tool not in store.CLIP_TOOLS:
             out.append(f"voice-text: {path}\n  provenance tool {tool!r} is neither "

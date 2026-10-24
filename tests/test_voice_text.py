@@ -68,6 +68,7 @@ class ShapeTest(unittest.TestCase):
     def test_marks_and_reviewed_clips_pass(self) -> None:
         self.assertEqual(voice_text.shape_problems({
             "a/m/Hit_1.mp3": {"tool": "none", "reason": "grunt"},
+            "a/m/Hit_2.mp3": {"tool": "none", "reason": "grunt", "review": "auto"},
             "a/m/Hlo_1.mp3": {"tool": "elevenlabs", "review": "auto", "text": "Hola."},
             "a/m/Hlo_2.mp3": {"tool": "manual", "review": "approved"},
         }), [])
@@ -81,7 +82,8 @@ class ShapeTest(unittest.TestCase):
         self.assertEqual(len(voice_text.shape_problems({
             "a/m/Hlo_1.mp3": {"tool": "tts", "review": "approved"},
             "a/m/Hlo_2.mp3": {"tool": "manual", "review": "heard"},
-        })), 2)
+            "a/m/Hit_1.mp3": {"tool": "none", "review": "heard"},
+        })), 3)
 
 
 if __name__ == "__main__":
