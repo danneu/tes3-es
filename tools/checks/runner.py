@@ -774,9 +774,16 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                           stdout + '\n' + stderr, re.MULTILINE)
         if races is None:
             raise ValueError('twin-drift races summary line not found')
+        # Lines whose English differs only in format
+        # (tools/checks/twin_drift.py#format_groups), held by the ratchet.
+        formats = re.search(r'^twin-drift formats: (\d+) groups, \d+ records -> .+$',
+                            stdout + '\n' + stderr, re.MULTILINE)
+        if formats is None:
+            raise ValueError('twin-drift formats summary line not found')
         counts = {'groups': int(found.group(1)), 'stale': stale,
                   'speakerless': int(loose.group(1)), 'voice': int(loose.group(2)),
-                  'literals': int(literal.group(1)), 'races': int(races.group(1))}
+                  'literals': int(literal.group(1)), 'races': int(races.group(1)),
+                  'formats': int(formats.group(1))}
         # A mod layer has no ratchet of its own: every count gates at 0.
         return counts, stale == 0 and (not layered or not any(counts.values()))
     if name == 'esm-reverts':

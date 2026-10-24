@@ -1063,6 +1063,10 @@ def make_pair(index: Index, male: Located, text: str,
     if conflicts:
         raise ValueError(f"{iid}: " + "; ".join(conflicts))
     twin = copy.deepcopy(rec)
+    # The note and its pin stay with the male line they explain; the notes
+    # check refuses a twin that shows them (tools/tree/notes.py#MARK).
+    for key in [k for k in twin if k.startswith("_note")]:
+        del twin[key]
     rec["filters"] = list(rec.get("filters") or []) + [pc_filter(slot, 0)]
     twin["filters"] = list(twin.get("filters") or []) + [pc_filter(slot, 1)]
     twin["id"] = align.twin_id(iid)

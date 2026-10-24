@@ -765,3 +765,11 @@ Rule: A topic rename carries into each mod layer below: its store, links.tsv (`d
 Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6).
 
 Rejected: keying a mod layer's store and tables by the mod's English topic, which no rename touches, since every reader would map it back to the Spanish id the plugin emits; a separate command per mod layer after a core rename, a step the caller can forget.
+
+## TOOL-0503. `twins` compares lines that differ only in format (2026-10-24)
+
+Rule: `tools/checks/twin_drift.py#format_groups` groups one speaker's or one speakerless topic's lines whose English has the same words in order (`tools/mods/store.py#words`), and their Spanish must have the same words but for gender agreement. A group shows its most common English line; one that must differ is a `twins-keep.tsv` row naming it. Core's `twins formats` count is ratcheted, a mod layer's gates at 0. Race frames and format twins share one pass (`frame_groups`).
+
+Why: A mod layer matched core's twins by words since TOOL-0495, and core's own twins never met across a moved "?" or a capital: "¿Has encontrado una copia…" and "¿Encontraste un ejemplar…" for one question of Baladas Demnevanni.
+
+Rejected: folding format into the English key of every group, which would also excuse Spanish punctuation drift between identical English lines; comparing the Spanish exactly, which fails a line that follows its own English's punctuation.

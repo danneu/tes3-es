@@ -260,7 +260,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "¿Has encontrado una copia de \"El fuego y la fe de Nchunak\"?",
+    "text": "¿Encontraste un ejemplar de \"El fuego y la fe de Nchunak\"?",
     "filters": [
       {
         "index": 3,
@@ -274,7 +274,9 @@
         }
       }
     ],
-    "script_text": "Choice \"Sí, aquí está.\" 1 \"No, aún no.\" 2"
+    "script_text": "Choice \"Sí, aquí está.\" 1 \"No, aún no.\" 2",
+    "_note": "Format twins (DEC-0455): one wording for \"Have you found a copy of \"Nchunak's Fire and Faith\"?\"; \"ejemplar\" is the word for a copy of a book.",
+    "_note_pin": "a02254d3824b"
   },
   {
     "type": "DialogueInfo",

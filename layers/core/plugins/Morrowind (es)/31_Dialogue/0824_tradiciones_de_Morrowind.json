@@ -2582,7 +2582,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Deja que te hable de lo básico de la ley imperial en lo que toca a la vida y la propiedad. La agresión verbal y el robo de carteras son faltas, y se castigan con multas y compensación de menos de 100 draques, o con trabajo forzado. El robo y el asesinato vil son delitos graves. El robo se castiga con multas y compensación proporcionales al valor de lo robado, o con trabajo forzado. El asesinato vil se castiga con multas y compensación de al menos 1000 draques, o con trabajo forzado.",
+    "text": "Deja que te hable de lo básico de la ley imperial en lo que toca a la vida y la propiedad. La agresión verbal y el carterismo son faltas, y se castigan con multas y compensación de menos de 100 draques, o con trabajo forzado. El robo y el asesinato vil son delitos graves. El robo se castiga con multas y compensación proporcionales al valor de lo robado, o con trabajo forzado. El asesinato vil se castiga con multas y compensación de al menos 1000 draques, o con trabajo forzado.",
     "filters": [
       {
         "index": 0,
@@ -2607,7 +2607,9 @@
         }
       }
     ],
-    "script_text": ";Hlaalu; random100 <= 85; Redoran default;;"
+    "script_text": ";Hlaalu; random100 <= 85; Redoran default;;",
+    "_note": "Format twins (DEC-0455): one wording for \"Let me tell you the basics of Imperial law concerning life and property.\"; \"pickpocketing\" is \"el carterismo\" (term Pickpocket).",
+    "_note_pin": "fd0e7fc5d4a4"
   },
   {
     "type": "DialogueInfo",

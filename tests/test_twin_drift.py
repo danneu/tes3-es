@@ -437,6 +437,7 @@ class KeepTests(unittest.TestCase):
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                         "--out-literals", os.path.join(tmp, "literals.tsv"),
                                         "--out-races", os.path.join(tmp, "races.tsv"),
+                                        "--out-formats", os.path.join(tmp, "formats.tsv"),
                                         "--keep", keep, "--sex-words", words])
         return code, err.getvalue()
 
@@ -471,6 +472,7 @@ class KeepTests(unittest.TestCase):
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                         "--out-literals", os.path.join(tmp, "literals.tsv"),
                                         "--out-races", os.path.join(tmp, "races.tsv"),
+                                        "--out-formats", os.path.join(tmp, "formats.tsv"),
                                         "--keep", keep,
                                         "--sex-words", os.path.join(tmp, "none.tsv")])
         self.assertEqual(code, 0)
@@ -502,6 +504,7 @@ class KeepTests(unittest.TestCase):
                                  "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                  "--out-literals", os.path.join(tmp, "literals.tsv"),
                                  "--out-races", os.path.join(tmp, "races.tsv"),
+                                 "--out-formats", os.path.join(tmp, "formats.tsv"),
                                  "--keep", keep,
                                  "--sex-words", os.path.join(tmp, "none.tsv")])
         return err.getvalue()
@@ -757,6 +760,7 @@ class RaceFrameTests(unittest.TestCase):
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                         "--out-literals", os.path.join(tmp, "literals.tsv"),
                                         "--out-races", os.path.join(tmp, "races.tsv"),
+                                        "--out-formats", os.path.join(tmp, "formats.tsv"),
                                         "--keep", keep,
                                         "--sex-words", os.path.join(tmp, "none.tsv")])
             report = Path(tmp, "races.tsv").read_text(encoding="utf-8")
@@ -825,6 +829,49 @@ class RaceFrameTests(unittest.TestCase):
             f.write(HEADER + text)
         self.addCleanup(os.unlink, f.name)
         return f.name
+
+
+class FormatTwinTests(unittest.TestCase):
+    """Lines whose English differs only in punctuation, case or spaces are
+    twins too (tools/checks/twin_drift.py#format_groups)."""
+
+    def groups(self, rows: str, who: dict[str, str]) -> list[tuple[str, twin_drift.Group]]:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + rows)
+        self.addCleanup(os.unlink, f.name)
+        rows_read = list(twin_drift.read_aligned(f.name, core_only=True))
+        return twin_drift.format_groups(rows_read, who, set())
+
+    def test_a_wording_that_drifts_across_a_format_change_is_a_group(self) -> None:
+        # Baladas Demnevanni's question, with the "?" inside and outside the quote.
+        found = self.groups(
+            row("1", 'Have you found a copy of "Fire and Faith?"',
+                '¿Has encontrado una copia de "El fuego y la fe"?')
+            + row("2", 'Have you found a copy of "Fire and Faith"?',
+                  '¿Encontraste un ejemplar de "El fuego y la fe"?')
+            + row("3", 'Have you found a copy of "Fire and Faith"?',
+                  '¿Encontraste un ejemplar de "El fuego y la fe"?'),
+            {"1": "baladas", "2": "baladas", "3": "baladas"})
+        self.assertEqual(found, [("speaker", (
+            "baladas", 'Have you found a copy of "Fire and Faith"?',
+            {'¿Has encontrado una copia de "El fuego y la fe"?': ["1"],
+             '¿Encontraste un ejemplar de "El fuego y la fe"?': ["2", "3"]}))])
+
+    def test_spanish_that_differs_in_format_only_agrees(self) -> None:
+        # The Spanish may follow its English's punctuation.
+        found = self.groups(
+            row("1", "Guards?", "¿Guardias?") + row("2", "guards!", "¡Guardias!"),
+            {"1": "tienius", "2": "tienius"})
+        self.assertEqual(found, [])
+
+    def test_identical_english_and_other_speakers_are_not_its_groups(self) -> None:
+        # Identical English drift is the speaker count's; two speakers never group.
+        found = self.groups(
+            row("1", "Guards?", "¿Guardias?") + row("2", "Guards?", "¿Hay guardias?")
+            + row("3", "guards?", "¿Los guardias?"),
+            {"1": "a", "2": "a", "3": "b"})
+        self.assertEqual(found, [])
 
 
 if __name__ == "__main__":

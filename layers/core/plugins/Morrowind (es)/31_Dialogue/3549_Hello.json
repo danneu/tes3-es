@@ -4291,9 +4291,11 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM108.mp3",
-    "text": "¿Qué ordenas, muthsera?",
+    "text": "¿Qué mandas, muthsera?",
     "filters": [],
-    "script_text": ";Class=Slave"
+    "script_text": ";Class=Slave",
+    "_note": "Format twins (DEC-0455): one wording for \"Your bidding, Muthsera?\"; \"¿Qué mandas?\" is the idiomatic \"Your bidding?\".",
+    "_note_pin": "6c38d731920d"
   },
   {
     "type": "DialogueInfo",
@@ -12854,7 +12856,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF104.mp3",
-    "text": "Deberías buscar quien te cure, amigo; estás malherido.",
+    "text": "Deberías curarte, amigo. Estás malherido.",
     "filters": [
       {
         "index": 0,
@@ -12879,7 +12881,9 @@
         }
       }
     ],
-    "script_text": ";PCHealthPercent<=10"
+    "script_text": ";PCHealthPercent<=10",
+    "_note": "Format twins (DEC-0455): one wording for \"You should find healing friend, you've been badly wounded.\"; \"Deberías curarte\" is the plain reading of \"find healing\".",
+    "_note_pin": "61e55e878642"
   },
   {
     "type": "DialogueInfo",
@@ -12901,7 +12905,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF104.mp3",
-    "text": "Deberías buscar quien te cure, amiga; estás malherida.",
+    "text": "Deberías curarte, amiga. Estás malherida.",
     "filters": [
       {
         "index": 0,
@@ -17893,7 +17897,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\r\\f\\Hlo_RF000d.mp3",
-    "text": "No malgastaré mi tiempo con alguien como tú.",
+    "text": "No malgastaré mi tiempo con gente como tú.",
     "filters": [
       {
         "index": 0,
@@ -17907,7 +17911,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"I won't waste my time on the likes of you.\"; the Breton male line's clip says \"¡No malgastaré mi tiempo con gente como tú!\"; the lines whose English ends in a period keep it.",
+    "_note_pin": "a7af8d10af47"
   },
   {
     "type": "DialogueInfo",
@@ -18675,7 +18681,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF129.mp3",
-    "text": "Saludos, mi buen amigo el argoniano.",
+    "text": "Saludos a mi buen amigo, el argoniano.",
     "filters": [
       {
         "index": 0,
@@ -18700,7 +18706,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=1[Argonian]"
+    "script_text": ";PCRace=1[Argonian]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Argonian.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "f4822baca83e"
   },
   {
     "type": "DialogueInfo",
@@ -18722,7 +18730,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF129.mp3",
-    "text": "Saludos, mi buena amiga la argoniana.",
+    "text": "Saludos a mi buena amiga, la argoniana.",
     "filters": [
       {
         "index": 0,
@@ -18769,7 +18777,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF128.mp3",
-    "text": "Saludos, mi buen amigo el bosmer.",
+    "text": "Saludos a mi buen amigo, el bosmer.",
     "filters": [
       {
         "index": 0,
@@ -18794,7 +18802,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=10[WoodElf]"
+    "script_text": ";PCRace=10[WoodElf]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Bosmer.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "0e21db4a00e9"
   },
   {
     "type": "DialogueInfo",
@@ -18816,7 +18826,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF128.mp3",
-    "text": "Saludos, mi buena amiga la bosmer.",
+    "text": "Saludos a mi buena amiga, la bosmer.",
     "filters": [
       {
         "index": 0,
@@ -18863,7 +18873,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF127.mp3",
-    "text": "Saludos, mi buen amigo el bretón.",
+    "text": "Saludos a mi buen amigo, el bretón.",
     "filters": [
       {
         "index": 0,
@@ -18888,7 +18898,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=2;[breton]"
+    "script_text": ";PCRace=2;[breton]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Breton.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "234a8cebd728"
   },
   {
     "type": "DialogueInfo",
@@ -18910,7 +18922,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF127.mp3",
-    "text": "Saludos, mi buena amiga la bretona.",
+    "text": "Saludos a mi buena amiga, la bretona.",
     "filters": [
       {
         "index": 0,
@@ -18957,7 +18969,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF126.mp3",
-    "text": "Saludos, mi buen amigo el dunmer.",
+    "text": "Saludos a mi buen amigo, el dunmer.",
     "filters": [
       {
         "index": 0,
@@ -18982,7 +18994,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=3[darkelf]"
+    "script_text": ";PCRace=3[darkelf]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Dunmer.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "c053bf968afc"
   },
   {
     "type": "DialogueInfo",
@@ -19004,7 +19018,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF126.mp3",
-    "text": "Saludos, mi buena amiga la dunmer.",
+    "text": "Saludos a mi buena amiga, la dunmer.",
     "filters": [
       {
         "index": 0,
@@ -19051,7 +19065,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF125.mp3",
-    "text": "Saludos, mi buen amigo el altmer.",
+    "text": "Saludos a mi buen amigo, el altmer.",
     "filters": [
       {
         "index": 0,
@@ -19076,7 +19090,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=4[highelf]"
+    "script_text": ";PCRace=4[highelf]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Altmer.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "e9fa7a33b7ec"
   },
   {
     "type": "DialogueInfo",
@@ -19098,7 +19114,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF125.mp3",
-    "text": "Saludos, mi buena amiga la altmer.",
+    "text": "Saludos a mi buena amiga, la altmer.",
     "filters": [
       {
         "index": 0,
@@ -19145,7 +19161,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF124.mp3",
-    "text": "Saludos, mi buen amigo el imperial.",
+    "text": "Saludos a mi buen amigo, el imperial.",
     "filters": [
       {
         "index": 0,
@@ -19170,7 +19186,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=5[Imperial]"
+    "script_text": ";PCRace=5[Imperial]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Imperial.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "b815cbddebcf"
   },
   {
     "type": "DialogueInfo",
@@ -19192,7 +19210,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF124.mp3",
-    "text": "Saludos, mi buena amiga la imperial.",
+    "text": "Saludos a mi buena amiga, la imperial.",
     "filters": [
       {
         "index": 0,
@@ -19239,7 +19257,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF123.mp3",
-    "text": "Saludos, mi buen amigo el nórdico.",
+    "text": "Saludos a mi buen amigo, el nórdico.",
     "filters": [
       {
         "index": 0,
@@ -19264,7 +19282,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=7[Nord]"
+    "script_text": ";PCRace=7[Nord]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Nord.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "2cf604e7aaca"
   },
   {
     "type": "DialogueInfo",
@@ -19286,7 +19306,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF123.mp3",
-    "text": "Saludos, mi buena amiga la nórdica.",
+    "text": "Saludos a mi buena amiga, la nórdica.",
     "filters": [
       {
         "index": 0,
@@ -19333,7 +19353,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF122.mp3",
-    "text": "Saludos, mi buen amigo el orco.",
+    "text": "Saludos a mi buen amigo, el orco.",
     "filters": [
       {
         "index": 0,
@@ -19358,7 +19378,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=8[Orc]"
+    "script_text": ";PCRace=8[Orc]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Orc.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "229d2ef9aeff"
   },
   {
     "type": "DialogueInfo",
@@ -19380,7 +19402,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF122.mp3",
-    "text": "Saludos, mi buena amiga la orca.",
+    "text": "Saludos a mi buena amiga, la orca.",
     "filters": [
       {
         "index": 0,
@@ -19427,7 +19449,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF121.mp3",
-    "text": "Saludos, mi buen amigo el guardia rojo.",
+    "text": "Saludos a mi buen amigo, el guardia rojo.",
     "filters": [
       {
         "index": 0,
@@ -19452,7 +19474,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=9[Redguard]"
+    "script_text": ";PCRace=9[Redguard]",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings to my good friend the Redguard.\"; \"saludos a\" keeps the English \"greetings to\", where \"Saludos, mi buen amigo\" turned it into an address.",
+    "_note_pin": "9d022ce9cfae"
   },
   {
     "type": "DialogueInfo",
@@ -19474,7 +19498,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF121.mp3",
-    "text": "Saludos, mi buena amiga la guardia roja.",
+    "text": "Saludos a mi buena amiga, la guardia roja.",
     "filters": [
       {
         "index": 0,
@@ -26605,7 +26629,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\k\\f\\Hlo_KF000d.mp3",
-    "text": "No malgastaré mi tiempo con alguien como tú.",
+    "text": "No malgastaré mi tiempo con gente como tú.",
     "filters": [
       {
         "index": 0,
@@ -26619,7 +26643,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"I won't waste my time on the likes of you.\"; the Breton male line's clip says \"¡No malgastaré mi tiempo con gente como tú!\"; the lines whose English ends in a period keep it.",
+    "_note_pin": "06220539cccb"
   },
   {
     "type": "DialogueInfo",
@@ -31037,7 +31063,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM073.mp3",
-    "text": "Khajiita hace labores de elfo. ¿Y tú qué haces?",
+    "text": "Khajiita hace trabajo de elfo. ¿Qué haces tú?",
     "filters": [
       {
         "index": 0,
@@ -31062,7 +31088,9 @@
         }
       }
     ],
-    "script_text": ";SameRace=0;SameSex=0"
+    "script_text": ";SameRace=0;SameSex=0",
+    "_note": "Format twins (DEC-0455): one wording for \"Khajiit do Elf-work. What do you do?\"; \"trabajo de elfo\" and \"¿Qué haces tú?\" follow the English closest.",
+    "_note_pin": "f2b2bd7a5fa2"
   },
   {
     "type": "DialogueInfo",
@@ -35595,7 +35623,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\f\\Hlo_IF162.mp3",
-    "text": "Estaría encantada de hablar. El gusto es mío, de veras.",
+    "text": "Encantada de hablar contigo. Es un placer, de verdad.",
     "filters": [
       {
         "index": 0,
@@ -35609,7 +35637,9 @@
         }
       }
     ],
-    "script_text": ";Random100>=20"
+    "script_text": ";Random100>=20",
+    "_note": "Format twins (DEC-0455): one wording for \"I'd be happy to talk. My pleasure really.\"; \"Encantado de hablar contigo. Es un placer\" is the natural reading of the English; the speaker's gender alone differs.",
+    "_note_pin": "16c275899496"
   },
   {
     "type": "DialogueInfo",
@@ -35869,7 +35899,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF154.mp3",
-    "text": "¡Saludos, saludos! Oh, veo que estás herido. ¡Qué triste!",
+    "text": "¡Saludos, saludos! Oh, veo que estás herido. Qué lástima.",
     "filters": [
       {
         "index": 0,
@@ -35894,7 +35924,9 @@
         }
       }
     ],
-    "script_text": ";PCHealthPercent<=75"
+    "script_text": ";PCHealthPercent<=75",
+    "_note": "Format twins (DEC-0455): one wording for \"Greetings, greetings! Oh, I see you're wounded. How sad.\"; \"Qué lástima\" is the natural \"How sad\" and the English has no \"!\" there; each line keeps its own opening punctuation.",
+    "_note_pin": "cdb66728a20b"
   },
   {
     "type": "DialogueInfo",
@@ -35916,7 +35948,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF154.mp3",
-    "text": "¡Saludos, saludos! Oh, veo que estás herida. ¡Qué triste!",
+    "text": "¡Saludos, saludos! Oh, veo que estás herida. Qué lástima.",
     "filters": [
       {
         "index": 0,
@@ -37397,7 +37429,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF143.mp3",
-    "text": "Por favor. No quiero contagiarme de lo que tengas.",
+    "text": "Por favor. No quiero contagiarme de lo que sea que tengas.",
     "filters": [
       {
         "index": 0,
@@ -37411,7 +37443,9 @@
         }
       }
     ],
-    "script_text": ";PCDiseased=0"
+    "script_text": ";PCDiseased=0",
+    "_note": "Format twins (DEC-0455): one wording for \"Please, I don't wish to catch whatever you have.\"; \"lo que sea que tengas\" says \"whatever\" and is the wording of most lines; the other line keeps its English period.",
+    "_note_pin": "0054cdd39f3d"
   },
   {
     "type": "DialogueInfo",
@@ -41666,6 +41700,55 @@
     "flags": "",
     "id": "9453146203112012565",
     "prev_id": "27249320952971711125",
+    "next_id": "9453146203112012565F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\Hlo_IF038.mp3",
+    "text": "¿Qué quieres, viajero?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=40",
+    "_note": "Format twins (DEC-0455): one wording for \"What stranger?\"; the vocative \"stranger\" is \"viajero\" by default (DEC-0065).",
+    "_note_pin": "f4e16b770592"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9453146203112012565F",
+    "prev_id": "9453146203112012565",
     "next_id": "14568195802742316846",
     "data": {
       "dialogue_type": "Voice",
@@ -41681,7 +41764,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF038.mp3",
-    "text": "¿Qué, caminante?",
+    "text": "¿Qué quieres, viajera?",
     "filters": [
       {
         "index": 0,
@@ -41693,6 +41776,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=40"
@@ -41701,7 +41795,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14568195802742316846",
-    "prev_id": "9453146203112012565",
+    "prev_id": "9453146203112012565F",
     "next_id": "24364321841892711069",
     "data": {
       "dialogue_type": "Voice",
@@ -41919,7 +42013,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF053.mp3",
-    "text": "Veo que le tienes cierto gusto al crimen. Hmm. Quizás debería darlo a conocer a las autoridades.",
+    "text": "Veo que tienes cierta afición al crimen. Hmm. Quizás debería hacérselo saber a las autoridades.",
     "filters": [
       {
         "index": 0,
@@ -41933,7 +42027,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Format twins (DEC-0455): one wording for \"I see you favor a little crime. Hmm, perhaps I should let the authorities know.\"; \"hacérselo saber\" is \"let know\" where \"darlo a conocer\" meant make public; the other line keeps its English \"Hmm.\".",
+    "_note_pin": "2e1c040ffc39"
   },
   {
     "type": "DialogueInfo",
@@ -43927,7 +44023,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF021.mp3",
-    "text": "Vuelve a ahogarte en la botella, bretón. Y déjame sola.",
+    "text": "Vuelve a ahogarte en la botella, bretón. Y déjame en paz.",
     "filters": [
       {
         "index": 0,
@@ -43952,7 +44048,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=2;[breton]"
+    "script_text": ";PCRace=2;[breton]",
+    "_note": "Format twins (DEC-0455): one wording for \"Go crawl back into a bottle, Breton, and leave me alone.\"; \"vuelve a ahogarte en la botella\" is the idiom where \"regresa a rastras\" was a calque, and \"déjame en paz\" says \"leave me alone\" without gendering the speaker; each keeps its English punctuation.",
+    "_note_pin": "1eb1dbdac935"
   },
   {
     "type": "DialogueInfo",
@@ -43974,7 +44072,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF021.mp3",
-    "text": "Vuelve a ahogarte en la botella, bretona. Y déjame sola.",
+    "text": "Vuelve a ahogarte en la botella, bretona. Y déjame en paz.",
     "filters": [
       {
         "index": 0,
@@ -49718,7 +49816,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM047.mp3",
-    "text": "Si valoras tu libertad, enmendarás tu conducta, ladrón.",
+    "text": "Si valoras tu libertad, más te vale enmendarte, ladrón.",
     "filters": [
       {
         "index": 0,
@@ -49743,7 +49841,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Format twins (DEC-0455): one wording for \"If you value your freedom you'll mend your ways, thief.\"; \"más te vale enmendarte\" carries the English threat naturally.",
+    "_note_pin": "22f8214d3663"
   },
   {
     "type": "DialogueInfo",
@@ -49765,7 +49865,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM047.mp3",
-    "text": "Si valoras tu libertad, enmendarás tu conducta, ladrona.",
+    "text": "Si valoras tu libertad, más te vale enmendarte, ladrona.",
     "filters": [
       {
         "index": 0,
@@ -74789,7 +74889,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\n\\f\\Hlo_NF000d.mp3",
-    "text": "No malgastaré mi tiempo con alguien como tú.",
+    "text": "No malgastaré mi tiempo con gente como tú.",
     "filters": [
       {
         "index": 0,
@@ -74803,7 +74903,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"I won't waste my time on the likes of you.\"; the Breton male line's clip says \"¡No malgastaré mi tiempo con gente como tú!\"; the lines whose English ends in a period keep it.",
+    "_note_pin": "35067a87cfa0"
   },
   {
     "type": "DialogueInfo",
@@ -88201,7 +88303,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM057.mp3",
-    "text": "No te metas en líos y no saldrás lastimado.",
+    "text": "No te metas en problemas y no saldrás lastimado.",
     "filters": [
       {
         "index": 0,
@@ -88237,7 +88339,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"Stay out of trouble and you won't get hurt.\"; \"meterse en problemas\" is the neutral Latin American phrase.",
+    "_note_pin": "726b99edd684"
   },
   {
     "type": "DialogueInfo",
@@ -88259,7 +88363,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM057.mp3",
-    "text": "No te metas en líos y no saldrás lastimada.",
+    "text": "No te metas en problemas y no saldrás lastimada.",
     "filters": [
       {
         "index": 0,
@@ -89337,7 +89441,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM024.mp3",
-    "text": "¡Aléjate de mí, engendro enfermo!",
+    "text": "¡Apártate de mí, criatura enferma!",
     "filters": [
       {
         "index": 0,
@@ -89351,7 +89455,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"Away from me, you diseased thing!\"; \"criatura enferma\" says \"diseased thing\" without the added insult of \"engendro\"; each line keeps its English punctuation.",
+    "_note_pin": "bc9acd78f4f9"
   },
   {
     "type": "DialogueInfo",
@@ -89813,7 +89919,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM021.mp3",
-    "text": "Regresa a rastras a tu botella, bretón, y déjame en paz.",
+    "text": "Vuelve a ahogarte en la botella, bretón, y déjame en paz.",
     "filters": [
       {
         "index": 0,
@@ -89838,7 +89944,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"Go crawl back into a bottle, Breton, and leave me alone.\"; \"vuelve a ahogarte en la botella\" is the idiom where \"regresa a rastras\" was a calque, and \"déjame en paz\" says \"leave me alone\" without gendering the speaker; each keeps its English punctuation.",
+    "_note_pin": "41732d133364"
   },
   {
     "type": "DialogueInfo",
@@ -89860,7 +89968,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM021.mp3",
-    "text": "Regresa a rastras a tu botella, bretona, y déjame en paz.",
+    "text": "Vuelve a ahogarte en la botella, bretona, y déjame en paz.",
     "filters": [
       {
         "index": 0,
@@ -102008,9 +102116,11 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\h\\f\\Hlo_HF086.mp3",
-    "text": "Está bien, entonces. Te escucho.",
+    "text": "Está bien, pues. Te escucho.",
     "filters": [],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"All right then, I'm listening.\"; \"pues\" is the natural Latin American \"then\".",
+    "_note_pin": "3d2e9f6cc9bc"
   },
   {
     "type": "DialogueInfo",
@@ -108325,7 +108435,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF213.mp3",
-    "text": "Bienvenido, amigo. ¿Eres tú de quien tanto he oído hablar?",
+    "text": "Bienvenido, amigo, ¿eres tú de quien he oído hablar?",
     "filters": [
       {
         "index": 0,
@@ -108350,7 +108460,9 @@
         }
       }
     ],
-    "script_text": ";PCReputation>=6"
+    "script_text": ";PCReputation>=6",
+    "_note": "Format twins (DEC-0455): one wording for \"Welcome, friend, are you the one I've heard talk about.\"; the English has no \"tanto\".",
+    "_note_pin": "8d3fc4882911"
   },
   {
     "type": "DialogueInfo",
@@ -108372,7 +108484,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF213.mp3",
-    "text": "Bienvenida, amiga. ¿Eres tú de quien tanto he oído hablar?",
+    "text": "Bienvenida, amiga, ¿eres tú de quien he oído hablar?",
     "filters": [
       {
         "index": 0,
@@ -108549,7 +108661,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF210.mp3",
-    "text": "Bienvenido, amigo. Recibe nuestros más cálidos saludos.",
+    "text": "Bienvenido, amigo. Te damos un cálido saludo.",
     "filters": [
       {
         "index": 0,
@@ -108574,7 +108686,9 @@
         }
       }
     ],
-    "script_text": ";SameFaction=1"
+    "script_text": ";SameFaction=1",
+    "_note": "Format twins (DEC-0455): one wording for \"Welcome friend. We extend you our warm regards.\"; \"Te damos un cálido saludo\" keeps the English \"we\".",
+    "_note_pin": "a853917b80bc"
   },
   {
     "type": "DialogueInfo",
@@ -108596,7 +108710,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\f\\Hlo_DF210.mp3",
-    "text": "Bienvenida, amiga. Recibe nuestros más cálidos saludos.",
+    "text": "Bienvenida, amiga. Te damos un cálido saludo.",
     "filters": [
       {
         "index": 0,
@@ -123041,7 +123155,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\ord\\Hlo_ORM002.mp3",
-    "text": "Vete. Ahora.",
+    "text": "Vete. Ya.",
     "filters": [
       {
         "index": 0,
@@ -123055,7 +123169,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"Go now.\"; \"ya\" is the natural \"now\" and the wording of most lines; \"Go. Now.\" keeps its two sentences.",
+    "_note_pin": "73cc56d51eb4"
   },
   {
     "type": "DialogueInfo",
@@ -124793,7 +124909,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM212.mp3",
-    "text": "Bienvenido, amigo. Siento como si debiera conocerte.",
+    "text": "Bienvenido, amigo. Me parece que debería conocerte.",
     "filters": [
       {
         "index": 0,
@@ -124818,7 +124934,9 @@
         }
       }
     ],
-    "script_text": ";PCReputation>=3"
+    "script_text": ";PCReputation>=3",
+    "_note": "Format twins (DEC-0455): one wording for \"Welcome friend. I feel as though I should know you.\"; \"Me parece que debería conocerte\" is the natural phrase where \"Siento como si\" was a calque.",
+    "_note_pin": "57bc7465a1c9"
   },
   {
     "type": "DialogueInfo",
@@ -124840,7 +124958,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM212.mp3",
-    "text": "Bienvenida, amiga. Siento como si debiera conocerte.",
+    "text": "Bienvenida, amiga. Me parece que debería conocerte.",
     "filters": [
       {
         "index": 0,
@@ -128170,7 +128288,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM169.mp3",
-    "text": "Tus acciones te preceden, forastero. He oído buenas cosas sobre ti.",
+    "text": "Tus acciones te preceden, forastero. He oído cosas buenas sobre ti.",
     "filters": [
       {
         "index": 0,
@@ -128195,7 +128313,9 @@
         }
       }
     ],
-    "script_text": ";PCReputation>=11"
+    "script_text": ";PCReputation>=11",
+    "_note": "Format twins (DEC-0455): one wording for \"You're actions precede you outlander. I've heard good things about you.\"; \"cosas buenas\" is the plain word order.",
+    "_note_pin": "e95a84520017"
   },
   {
     "type": "DialogueInfo",
@@ -128217,7 +128337,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM169.mp3",
-    "text": "Tus acciones te preceden, forastera. He oído buenas cosas sobre ti.",
+    "text": "Tus acciones te preceden, forastera. He oído cosas buenas sobre ti.",
     "filters": [
       {
         "index": 0,
@@ -129442,7 +129562,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM151.mp3",
-    "text": "Hola y bienvenido. ¿Tienes noticias?",
+    "text": "Saludos y bienvenido. ¿Traes noticias?",
     "filters": [
       {
         "index": 0,
@@ -129467,7 +129587,9 @@
         }
       }
     ],
-    "script_text": ";SameFaction=1"
+    "script_text": ";SameFaction=1",
+    "_note": "Format twins (DEC-0455): one wording for \"Hail and welcome, do you have any news?\"; \"Saludos\" renders \"Hail\" where \"Hola\" flattened it.",
+    "_note_pin": "86377cf07fe6"
   },
   {
     "type": "DialogueInfo",
@@ -129489,7 +129611,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Hlo_DM151.mp3",
-    "text": "Hola y bienvenida. ¿Tienes noticias?",
+    "text": "Saludos y bienvenida. ¿Traes noticias?",
     "filters": [
       {
         "index": 0,
@@ -146941,7 +147063,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\b\\f\\Hlo_BF000d.mp3",
-    "text": "No malgastaré mi tiempo con alguien como tú.",
+    "text": "No malgastaré mi tiempo con gente como tú.",
     "filters": [
       {
         "index": 0,
@@ -146955,7 +147077,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"I won't waste my time on the likes of you.\"; the Breton male line's clip says \"¡No malgastaré mi tiempo con gente como tú!\"; the lines whose English ends in a period keep it.",
+    "_note_pin": "e471554f783e"
   },
   {
     "type": "DialogueInfo",
@@ -167400,6 +167524,55 @@
     "flags": "",
     "id": "2641123325197673397",
     "prev_id": "233408532317981266",
+    "next_id": "2641123325197673397F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hlo_WF060.mp3",
+    "text": "Lo siento, viajero, tengo poco tiempo, así que ve al grano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=60",
+    "_note": "Format twins (DEC-0455): one wording for \"Sorry stranger, my time is short, so get on with it.\"; the vocative \"stranger\" is \"viajero\" by default (DEC-0065).",
+    "_note_pin": "dae4e3633e94"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2641123325197673397F",
+    "prev_id": "2641123325197673397",
     "next_id": "2410147382092537",
     "data": {
       "dialogue_type": "Voice",
@@ -167415,7 +167588,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\w\\f\\Hlo_WF060.mp3",
-    "text": "Lo siento, caminante, tengo poco tiempo, así que ve al grano.",
+    "text": "Lo siento, viajera, tengo poco tiempo, así que ve al grano.",
     "filters": [
       {
         "index": 0,
@@ -167427,6 +167600,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=60"
@@ -167435,7 +167619,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2410147382092537",
-    "prev_id": "2641123325197673397",
+    "prev_id": "2641123325197673397F",
     "next_id": "1882019526663118081",
     "data": {
       "dialogue_type": "Voice",
@@ -179110,7 +179294,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\a\\f\\Hlo_AF000d.mp3",
-    "text": "No malgastaré mi tiempo con alguien como tú.",
+    "text": "No malgastaré mi tiempo con gente como tú.",
     "filters": [
       {
         "index": 0,
@@ -179124,7 +179308,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Format twins (DEC-0455): one wording for \"I won't waste my time on the likes of you.\"; the Breton male line's clip says \"¡No malgastaré mi tiempo con gente como tú!\"; the lines whose English ends in a period keep it.",
+    "_note_pin": "5f16b38ac3ab"
   },
   {
     "type": "DialogueInfo",

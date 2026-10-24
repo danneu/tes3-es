@@ -151,7 +151,8 @@ class ChecksTests(unittest.TestCase):
         loose = ('twin-drift speakerless: 3 spoken groups, 9 records; '
                  '40 Voice groups, 99 records -> loose.tsv\n'
                  'twin-drift literals: 4 groups, 11 records -> literals.tsv\n'
-                 'twin-drift races: 2 groups, 18 records -> races.tsv')
+                 'twin-drift races: 2 groups, 18 records -> races.tsv\n'
+                 'twin-drift formats: 5 groups, 10 records -> formats.tsv')
         self.errors['twins'] = ('twin-drift: 7 groups, 20 records, 0 stale (2 kept) -> out.tsv\n'
                                 + loose)
         receipt, status = self.run_checks()
@@ -159,7 +160,7 @@ class ChecksTests(unittest.TestCase):
         row = next(r for r in receipt['checks'] if r['name'] == 'twins')
         self.assertEqual(row['metrics'], {'groups': 7, 'stale': 0,
                                           'speakerless': 3, 'voice': 40, 'literals': 4,
-                                          'races': 2})
+                                          'races': 2, 'formats': 5})
         self.assertFalse(checks.metrics(
             'twins', '', 'twin-drift: 0 groups, 0 records, 1 stale (0 kept) -> out.tsv\n'
             + loose)[1])
@@ -182,16 +183,19 @@ class ChecksTests(unittest.TestCase):
                'twin-drift speakerless: 0 spoken groups, 0 records; '
                '1 Voice groups, 2 records -> loose.tsv\n'
                'twin-drift literals: 0 groups, 0 records -> literals.tsv\n'
-               'twin-drift races: 0 groups, 0 records -> races.tsv')
+               'twin-drift races: 0 groups, 0 records -> races.tsv\n'
+               'twin-drift formats: 0 groups, 0 records -> formats.tsv')
         counts, passed = checks.metrics('twins', '', out)
         self.assertTrue(passed)
         self.assertEqual(counts['voice'], 1)
         path = layout.tree().place('core', 'ratchet')
         rows = {b.metric: b.value for b in checks.read_ratchet(path) if b.check == 'twins'}
-        self.assertEqual({k: v for k, v in rows.items() if k != 'races'},
+        self.assertEqual({k: v for k, v in rows.items() if k not in ('races', 'formats')},
                          {'groups': 0, 'speakerless': 0, 'voice': 0, 'literals': 0})
-        # The races count is ratcheted at what it found (TOOL-0501).
+        # The races and formats counts are ratcheted at what they found
+        # (TOOL-0501, TOOL-0503).
         counts['races'] = rows['races']
+        counts['formats'] = rows['formats']
         receipt = {'checks': [{'name': 'twins', 'metrics': counts}]}
         result = checks.ratchet(path, receipt, only={'twins'})
         self.assertEqual(result['problems'], ['ratchet: twins.voice 1 > 0'])

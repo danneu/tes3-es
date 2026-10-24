@@ -82,6 +82,18 @@ class PairGateTests(PairFixture):
         self.assertEqual(twin["text"], "Bienvenida, @forastera#.")
         self.assertEqual(self.problems(), [])
 
+    def test_the_twin_does_not_copy_the_male_lines_note(self) -> None:
+        # The notes check refuses a twin that shows its male line's note
+        # ("not owner"), so a split that copied it failed at once.
+        self.edit("20", _note="Why it reads so.")
+        index = self.index()
+        changed = player_sex.split(self.table, index, [[PLUGIN, "20", "", "Hola.", "n"]])
+        for path in changed:
+            player_sex.write_json(path, index.files[path])
+        by_id = {r["id"]: r for r in self.records()[1:]}
+        self.assertEqual(by_id["20"]["_note"], "Why it reads so.")
+        self.assertNotIn("_note", by_id["20F"])
+
     def test_a_male_edit_the_twin_did_not_follow_fails(self) -> None:
         self.edit("10", text="Bienvenido, forastero. Pasa.")
         self.assertEqual(self.problems(),

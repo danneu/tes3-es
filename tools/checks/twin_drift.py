@@ -4,7 +4,8 @@
 Usage:
     python3 -m tools.checks.twin_drift [<aligned.tsv> <src_dir>...] [--layer <id>]
                   [--out <tsv>] [--out-speakerless <tsv>] [--out-literals <tsv>]
-                  [--out-races <tsv>] [--keep <tsv>] [--sex-words <tsv>]
+                  [--out-races <tsv>] [--out-formats <tsv>] [--keep <tsv>]
+                  [--sex-words <tsv>]
 
 The defaults are the layer's (tools/layout.py): its aligned table, its own
 plugin directories, reports in its tmp folder, its `twins-keep` file and its
@@ -71,6 +72,14 @@ agrees with it, are no drift, while "modos" against "formas" is. The race
 names are the layer's Race records', from the aligned table. A frame said
 by one English line alone is the other counts' work. The group's English is
 the frame, with "<race>" for the name, and a keep row names it so.
+
+A fifth count covers format twins (`format_groups`, TOOL-0503): lines of
+one speaker or topic whose English has the same words in the same order,
+differing only in punctuation, case, spaces or apostrophes ("Fire and
+Faith?"" against "Fire and Faith"?"), as a mod layer matches its lines to
+core's (tools/mods/store.py#words). Their Spanish is compared by its words
+too, so a line that follows its English's punctuation is no drift. A group
+shows its most common English line, and a keep row names that line.
 
 These differences are deliberate and are not counted, following the
 audit's classification:
@@ -151,10 +160,10 @@ import os
 import re
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
@@ -165,6 +174,7 @@ from tools.tree.english import load as load_english  # noqa: E402
 from tools.tree.literals import script_literals  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
+from tools.mods.store import words as store_words  # noqa: E402
 
 # The plugin directories' files, read once by main (align.src_files order):
 # one list of records per file, never mutated by the readers below.
@@ -371,6 +381,15 @@ def spanish_race_pattern(name: str) -> str:
     return r"\s+".join(word(w) for w in name.translate(PLAIN).lower().split())
 
 
+class Frame(Protocol):
+    """How a pass reads lines as one group: `frame` the English (None for
+    a line the pass leaves out), `mask` the Spanish compared."""
+
+    def frame(self, en: str) -> str | None: ...
+
+    def mask(self, es: str) -> str: ...
+
+
 @dataclass(frozen=True)
 class RaceSlots:
     """The race names of a layer, read from its Race records' names in the
@@ -511,7 +530,7 @@ Table = dict[tuple[str, str], dict[str, list[str]]]
 
 
 def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
-            speakerless: bool, slots: RaceSlots | None = None,
+            speakerless: bool, slots: Frame | None = None,
             english: dict[str, str] | None = None
             ) -> tuple[Table, set[tuple[str, str]], set[str]]:
     """The Spanish variants of each group, the groups with a line outside a
@@ -519,10 +538,10 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
     is (speaker, English) over the lines with a speaker id; a speakerless
     one is (topic, English) over the lines without.
 
-    With `slots`, a group is a race frame: its English is the line's with
-    each race name read as RACE_EN, a line with none is left out, and its
-    Spanish is masked (`RaceSlots.mask`); `english` then gets each lower id's
-    English line, which tells the frame's lines apart.
+    With `slots` (a Frame), a group is a frame: its English is
+    `slots.frame` of the line's, a line with none is left out, and its
+    Spanish is `slots.mask` of the line's; `english` then gets each lower
+    id's English line, which tells the frame's lines apart.
 
     A line is grouped by the text the player sees (markers.shown), so twins
     that differ only by a link marker (a Topic twin's "@forastera#", a Voice
@@ -623,27 +642,74 @@ def speakerless_groups(aligned: str | list[AlignedRow], who: dict[str, str],
 RACE_KINDS: dict[str, str] = {"speaker": "speaker", "spoken": "topic", "voice": "topic"}
 
 
-def race_groups(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
-                slots: RaceSlots, faction: dict[str, str] | None = None,
-                sex: dict[str, str] | None = None, words: SexWords | None = None
-                ) -> list[tuple[str, Group]]:
-    """(kind, (who, frame, {masked Spanish: [ids]})) for every race frame
-    whose lines differ outside the race word other than on purpose; kind is
-    a key of RACE_KINDS, and who the speaker or the Spanish topic, as in the
-    other groups. A frame of one English line is left out: identical English
-    is the other groups' work, and counting it here would count it twice."""
-    rows = list(read_aligned(aligned, core_only=True)) if isinstance(aligned, str) else aligned
-    out: list[tuple[str, Group]] = []
+def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
+                 frame: Frame, faction: dict[str, str] | None = None,
+                 sex: dict[str, str] | None = None, words: SexWords | None = None
+                 ) -> list[tuple[str, Group, dict[str, str]]]:
+    """(kind, (who, frame, {masked Spanish: [ids]}), English by lower id)
+    for every frame whose lines differ other than on purpose; kind is a key
+    of RACE_KINDS, and who the speaker or the Spanish topic, as in the other
+    groups. A frame of one English line is left out: identical English is
+    the other groups' work, and counting it here would count it twice."""
+    out: list[tuple[str, Group, dict[str, str]]] = []
     for speakerless in (False, True):
         english: dict[str, str] = {}
-        table, spoken, copies = collect(rows, who, voices, speakerless, slots, english)
+        table, spoken, copies = collect(rows, who, voices, speakerless, frame, english)
         for key, variants in table.items():
             voice = key not in spoken
             lines = {english[i.lower()] for ids in variants.values() for i in ids}
             if len(variants) > 1 and len(lines) > 1 and not deliberate(
                     key[1], variants, voice, faction, sex, copies, words):
                 kind = "speaker" if not speakerless else "voice" if voice else "spoken"
-                out.append((kind, (key[0], key[1], dict(variants))))
+                out.append((kind, (key[0], key[1], dict(variants)), english))
+    return sorted(out, key=lambda g: (g[1][0], g[1][1]))
+
+
+def race_groups(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
+                slots: RaceSlots, faction: dict[str, str] | None = None,
+                sex: dict[str, str] | None = None, words: SexWords | None = None
+                ) -> list[tuple[str, Group]]:
+    """(kind, (who, frame, {masked Spanish: [ids]})) for every race frame
+    whose lines differ outside the race word other than on purpose."""
+    rows = list(read_aligned(aligned, core_only=True)) if isinstance(aligned, str) else aligned
+    return [(kind, group) for kind, group, _english in
+            frame_groups(rows, who, voices, slots, faction, sex, words)]
+
+
+class FormatFrame:
+    """Lines whose English has the same words in the same order
+    (tools/mods/store.py#words: punctuation, case, spaces and apostrophes
+    aside) are twins, as a mod layer's lines match core's (TOOL-0495).
+    Their Spanish is compared by its words too, so a line that follows its
+    English's punctuation agrees. A case change that matters ("temple" and
+    "Temple") is a twins-keep row."""
+
+    def frame(self, en: str) -> str | None:
+        found = store_words(en)
+        return " ".join(found) if found else None
+
+    def mask(self, es: str) -> str:
+        return " ".join(store_words(es))
+
+
+def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
+                  faction: dict[str, str] | None = None,
+                  sex: dict[str, str] | None = None, words: SexWords | None = None
+                  ) -> list[tuple[str, Group]]:
+    """(kind, (who, English, {Spanish: [ids]})) for every group of lines
+    whose English differs only in format (FormatFrame) and whose Spanish
+    differs in words. A group shows its most common English line, and each
+    variant as the Spanish of its first line, so a report and a keep row
+    read as the game does."""
+    spanish = {row["id"].lower(): row["es"].strip() for row in rows
+               if row["type"] == "DialogueInfo" and row["field"] == "text"}
+    out: list[tuple[str, Group]] = []
+    for kind, (key, _frame, variants), english in frame_groups(
+            rows, who, voices, FormatFrame(), faction, sex, words):
+        lines = Counter(english[i.lower()] for ids in variants.values() for i in ids)
+        shown_en = min(lines, key=lambda line: (-lines[line], line))
+        out.append((kind, (key, shown_en, {spanish[ids[0].lower()]: ids
+                                           for ids in variants.values()})))
     return sorted(out, key=lambda g: (g[1][0], g[1][1]))
 
 
@@ -923,6 +989,11 @@ def race_summary(races: list[tuple[str, Group]], out: str) -> str:
             f"records -> {out}")
 
 
+def format_summary(formats: list[tuple[str, Group]], out: str) -> str:
+    return (f"twin-drift formats: {len(formats)} groups, "
+            f"{records([g for _k, g in formats])} records -> {out}")
+
+
 def write(path: str, head: str, rows: list[list[str]]) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -1069,6 +1140,11 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
         rest, more = left([group], RACE_KINDS[kind])
         races.extend((kind, g) for g in rest)
         kept_races += more
+    formats: list[tuple[str, Group]] = []
+    for kind, group in format_groups(table, who, voices, faction, sex, words):
+        rest, more = left([group], RACE_KINDS[kind])
+        formats.extend((kind, g) for g in rest)
+        kept_races += more
     out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")
     write(out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
     write(args.out_speakerless or str(layout.tmp(layer) / "twin-drift-speakerless.tsv"),
@@ -1078,6 +1154,8 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     write(out_literals, "who\ten\tvariants\tids", [shown(g) for g in literals])
     out_races = args.out_races or str(layout.tmp(layer) / "twin-drift-races.tsv")
     write(out_races, RACE_HEAD, [[kind] + shown(g) for kind, g in races])
+    out_formats = args.out_formats or str(layout.tmp(layer) / "twin-drift-formats.tsv")
+    write(out_formats, RACE_HEAD, [[kind] + shown(g) for kind, g in formats])
     stale = keep.stale(used)
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
@@ -1092,6 +1170,7 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
           f"-> {args.out_speakerless or layout.tmp(layer) / 'twin-drift-speakerless.tsv'}",
           file=sys.stderr)
     print(race_summary(races, out_races), file=sys.stderr)
+    print(format_summary(formats, out_formats), file=sys.stderr)
     return 1 if stale else 0
 
 
@@ -1106,6 +1185,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--out-speakerless")
     parser.add_argument("--out-literals")
     parser.add_argument("--out-races")
+    parser.add_argument("--out-formats")
     parser.add_argument("--keep",
                         help="groups that differ on purpose (kind, who, en, variants, note)")
     parser.add_argument("--sex-words",
@@ -1123,6 +1203,7 @@ def main(argv: list[str]) -> int:
         layout.tmp(layer) / "twin-drift-speakerless.tsv")
     args.out_literals = args.out_literals or str(layout.tmp(layer) / "twin-drift-literals.tsv")
     args.out_races = args.out_races or str(layout.tmp(layer) / "twin-drift-races.tsv")
+    args.out_formats = args.out_formats or str(layout.tmp(layer) / "twin-drift-formats.tsv")
     args.keep = args.keep or str(layout.path(layer, "twins-keep"))
     if args.sex_words is None:
         lists = layout.chain(layer, "twins-sex-words")
@@ -1146,6 +1227,8 @@ def main(argv: list[str]) -> int:
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
     races, kept_races = excuse_races(race_groups(rows, who, voices, race_slots(rows), faction,
                                                  sex, words), keep, used)
+    formats, kept_formats = excuse_races(format_groups(rows, who, voices, faction, sex, words),
+                                         keep, used)
     english_text, twins, texts = aligned_lines(rows, journal_topics(files))
     pairs = literal_pairs([layout.english(m) for m in layout.masters(layer)],
                           layout.place(layer, "topics"), files, english_text)
@@ -1157,10 +1240,11 @@ def main(argv: list[str]) -> int:
           [["spoken"] + shown(g) for g in said] + [["voice"] + shown(g) for g in voiced])
     write(args.out_literals, "who\ten\tvariants\tids", [shown(g) for g in literals])
     write(args.out_races, RACE_HEAD, [[kind] + shown(g) for kind, g in races])
+    write(args.out_formats, RACE_HEAD, [[kind] + shown(g) for kind, g in formats])
     stale = keep.stale(used) + words.stale()
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
-    total_kept = kept + kept_said + kept_voiced + kept_literals + kept_races
+    total_kept = kept + kept_said + kept_voiced + kept_literals + kept_races + kept_formats
     print(f"twin-drift: {len(found)} groups, {records(found)} records, "
           f"{keeps.summary(len(stale), total_kept)} -> {args.out}",
           file=sys.stderr)
@@ -1170,6 +1254,7 @@ def main(argv: list[str]) -> int:
           f"{len(voiced)} Voice groups, {records(voiced)} records "
           f"-> {args.out_speakerless}", file=sys.stderr)
     print(race_summary(races, args.out_races), file=sys.stderr)
+    print(format_summary(formats, args.out_formats), file=sys.stderr)
     return 1 if stale else 0
 
 

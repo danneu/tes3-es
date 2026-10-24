@@ -4678,7 +4678,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Atk_DM009.mp3",
-    "text": "Tu dolor está por terminar.",
+    "text": "Tu dolor pronto terminará.",
     "filters": [
       {
         "index": 0,
@@ -4703,7 +4703,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=1;[argonian]"
+    "script_text": ";PCRace=1;[argonian]",
+    "_note": "Format twins (DEC-0455): one wording for \"Your pain is nearing an end!\"; the Dunmer female line's clip says \"¡Tu dolor pronto terminará!\"; the other line keeps its English period.",
+    "_note_pin": "b35beecaec5b"
   },
   {
     "type": "DialogueInfo",
@@ -5940,6 +5942,55 @@
     "flags": "",
     "id": "630762013065818377",
     "prev_id": "8553112497534039F",
+    "next_id": "630762013065818377F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Atk_RF010.mp3",
+    "text": "Pronto estarás muerto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=10[WoodElf]",
+    "_note": "Format twins (DEC-0455): one wording for \"You'll be dead soon!\"; the Breton male line's clip says \"¡Pronto estarás muerto!\"; the Redguard lines keep their English period.",
+    "_note_pin": "59fdf24f04b1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "630762013065818377F",
+    "prev_id": "630762013065818377",
     "next_id": "10072148501881317491",
     "data": {
       "dialogue_type": "Voice",
@@ -5955,7 +6006,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Atk_RF010.mp3",
-    "text": "Morirás pronto.",
+    "text": "Pronto estarás muerta.",
     "filters": [
       {
         "index": 0,
@@ -5967,6 +6018,17 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=10[WoodElf]"
@@ -5975,7 +6037,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10072148501881317491",
-    "prev_id": "630762013065818377",
+    "prev_id": "630762013065818377F",
     "next_id": "19322245712684928930",
     "data": {
       "dialogue_type": "Voice",
@@ -9169,6 +9231,55 @@
     "flags": "",
     "id": "10949132352041012758",
     "prev_id": "277064513247122248",
+    "next_id": "10949132352041012758F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Atk_RM010.mp3",
+    "text": "Pronto estarás muerto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";PCRace=10[WoodElf]",
+    "_note": "Format twins (DEC-0455): one wording for \"You'll be dead soon!\"; the Breton male line's clip says \"¡Pronto estarás muerto!\"; the Redguard lines keep their English period.",
+    "_note_pin": "aa47327b35d6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10949132352041012758F",
+    "prev_id": "10949132352041012758",
     "next_id": "2308040301489620892",
     "data": {
       "dialogue_type": "Voice",
@@ -9184,7 +9295,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Atk_RM010.mp3",
-    "text": "Morirás pronto.",
+    "text": "Pronto estarás muerta.",
     "filters": [
       {
         "index": 0,
@@ -9196,6 +9307,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";PCRace=10[WoodElf]"
@@ -9204,7 +9326,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2308040301489620892",
-    "prev_id": "10949132352041012758",
+    "prev_id": "10949132352041012758F",
     "next_id": "4553126452491418397",
     "data": {
       "dialogue_type": "Voice",
@@ -9316,7 +9438,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\o\\m\\Atk_OM014.mp3",
-    "text": "¡Eres un tonto por pelear conmigo!",
+    "text": "¡Eres un insensato al luchar conmigo!",
     "filters": [
       {
         "index": 0,
@@ -9341,7 +9463,9 @@
         }
       }
     ],
-    "script_text": ";Random100>=60"
+    "script_text": ";Random100>=60",
+    "_note": "Format twins (DEC-0455): one wording for \"You are a fool to fight me!\"; the Orc female line's clip says \"Eres un insensato al luchar conmigo\"; each line keeps its own English punctuation.",
+    "_note_pin": "02e7fe89cabc"
   },
   {
     "type": "DialogueInfo",
@@ -9363,7 +9487,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\o\\m\\Atk_OM014.mp3",
-    "text": "¡Eres una tonta por pelear conmigo!",
+    "text": "¡Eres una insensata al luchar conmigo!",
     "filters": [
       {
         "index": 0,
@@ -15119,7 +15243,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\d\\m\\Atk_DM008.mp3",
-    "text": "No hay escapatoria.",
+    "text": "No te escaparás.",
     "filters": [
       {
         "index": 0,
@@ -15133,7 +15257,9 @@
         }
       }
     ],
-    "script_text": ";PCRace=7[Nord]"
+    "script_text": ";PCRace=7[Nord]",
+    "_note": "Format twins (DEC-0455): one wording for \"There is no escape!\"; the Dunmer female line's clip says \"¡No te escaparás!\"; the other line keeps its own period.",
+    "_note_pin": "40706f9c1909"
   },
   {
     "type": "DialogueInfo",
