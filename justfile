@@ -138,7 +138,7 @@ voice-drop layer="" *targets:
 # Builds the Solid UI first; `pnpm --dir tools/voice/ui/web watch` rebuilds
 # it on every edit while the server runs.
 voice-ui layer="":
-    pnpm --dir tools/voice/ui/web install --frozen-lockfile --silent
+    pnpm --dir tools/voice/ui/web install --frozen-lockfile --loglevel error
     pnpm --dir tools/voice/ui/web build --logLevel warn
     python3 -m tools.voice.ui.server {{layer}}
 
