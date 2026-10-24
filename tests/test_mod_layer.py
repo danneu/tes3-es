@@ -1058,6 +1058,19 @@ class LearnableTests(Fixture):
         self.assertEqual({item.topic_en: item.status
                           for item in linkmap.mod_learnable('ed')}['cursed'], 'ok')
 
+    def test_a_drop_row_takes_the_parents_row_out_of_the_layers_game(self) -> None:
+        """tools/links/linkmap.py#layer_rows: the layer's game reads the
+        parent's rows less the layer's drops, so a dropped row no longer
+        declares the link; the check still counts what the text links."""
+        self.statuses('Dos, del maldito.')
+        header = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+        write(self.tree.place('core', 'links'), header + 'link\tk2\t\tmaldito\t\t\n')
+        self.assertEqual({item.topic_en: item.status
+                          for item in linkmap.mod_learnable('ed')}['cursed'], 'ok')
+        write(self.tree.place('ed', 'links'), header + 'drop\tk2\t\tmaldito\t\twhy\n')
+        self.assertEqual({item.topic_en: item.status
+                          for item in linkmap.mod_learnable('ed')}['cursed'], 'accident-only')
+
     def test_the_run_holds_the_layer_s_learnable_check(self) -> None:
         self.assertEqual(runner.mod_commands('ed')['ed' + runner.SEP + 'linkmap-learnable'],
                          ['python3', '-m', 'tools.links.linkmap', 'learnable', '--layer', 'ed'])

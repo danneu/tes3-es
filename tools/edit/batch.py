@@ -992,7 +992,8 @@ def check_item(item, es, vocab, lexicon, rec=None):
     # that link away. `unprotect` names the ids that item is allowed to
     # lose, one per stray row; everything else stays protected. On a spoken
     # line `unprotect` instead removes the line's `link` row (`rewrite_of`).
-    allowed = {str(t).lower() for t in (item.get("unprotect") or [])}
+    allowed = {str(t[0] if isinstance(t, list) and t else t).lower()
+               for t in (item.get("unprotect") or [])}
     lost_topics -= allowed
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
@@ -1024,8 +1025,10 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     links.tsv does not yet hold, in the shape of the `links` object extract
     writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
     [topic, word, note]]}. `unprotect` names `link` rows the item removes
-    (TOOL-0325). Both apply only to a spoken line; elsewhere `unprotect`
-    keeps its old meaning in `check_item`.
+    (TOOL-0325), each a topic or [topic, note]; a mod layer's apply needs
+    the note to drop a parent's row (tools/mods/batch.py#links_of). Both
+    apply only to a spoken line; elsewhere `unprotect` keeps its old meaning
+    in `check_item`.
     """
     declared = item.get("links_new")
     if not line:
@@ -1036,9 +1039,18 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     rw = linkmap.Rewrite(str(rec.get("id") or item.get("id")), topic,
                          str(item.get("es_new")))
     names = item.get("unprotect") or []
-    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
-        return None, "unprotect must be a list of topic ids"
-    rw.unprotect = list(names)
+    shape = "unprotect must be a list of topic ids or [topic id, note]"
+    if not isinstance(names, list):
+        return None, shape
+    for entry in names:
+        if isinstance(entry, str):
+            rw.unprotect.append(entry)
+        elif (isinstance(entry, list) and len(entry) == 2
+              and all(isinstance(e, str) and e.strip() for e in entry)):
+            rw.unprotect.append(entry[0].strip())
+            rw.unprotect_notes[entry[0].strip()] = entry[1].strip()
+        else:
+            return None, shape
     if declared is None:
         return rw, ""
     shape = ('links_new must be {"link": [topic or [topic, note]], '

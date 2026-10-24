@@ -481,6 +481,27 @@ class RunLoopTests(unittest.TestCase):
         line = next(e for e in self.listed() if e['id'] == '8')
         self.assertEqual(line['player_sex'], dict(verdict='none'))
 
+    def test_a_reviewer_verdict_naming_the_decided_text_stands(self) -> None:
+        """Why it exists: a dispute reviewer who decided the verifier's text
+        had no way to give it a verdict, so the line went unreviewed."""
+        self.judged()
+        self.journal('s2', [dict(self.result(self.chunks[1]), disputed=[
+            dict(id='8', es_writer='Hola, amigo.', es_verifier='Hola.', reason='taste')])], 200)
+        path = self.chunks[1].replace('.json', '.verified.json')
+        items = json.loads((self.root / path).read_text(encoding='utf-8'))
+        items[0]['player_sex'] = dict(verdict='none', judged='Hola.')
+        self.write(path, items)
+        self.finish()
+        line = next(e for e in self.listed() if e['id'] == '8')
+        self.assertEqual((line['player_sex'], line.get('dropped')), (dict(verdict='none'), None))
+        # A verdict that judged another text than the decided one is set aside.
+        items[0]['player_sex'] = dict(verdict='none', judged='Hola, amigo.')
+        self.write(path, items)
+        self.finish()
+        line = next(e for e in self.listed() if e['id'] == '8')
+        self.assertIsNone(line['player_sex'])
+        self.assertIn('judged another text', line['dropped'])
+
     def test_two_verdicts_on_one_line_are_set_aside(self) -> None:
         self.judged()
         items = json.loads((self.root / self.chunks[0].replace('.json', '.verified.json'))

@@ -166,3 +166,14 @@ Why: PfP's author plus our credit is 50 bytes, over the header's 32; the
 owner chose this line (2026-10-24).
 Cost: the header no longer names the TES3 Community; the release's LEEME
 credits PfP's authors in full.
+
+## DEV-PFP-12. Wild Fortify Mercantile Skill keeps its skill's name (2026-10-24)
+Source: PfP names the Spell `wild fortify mercantile skill` "Wild Fortify
+Enchant Skill", the name of `wild fortify enchant skill`, though its effect
+is still Fortify Skill (Mercantile).
+Ours: "Habilidad desatada: mercantil", core's name for the spell, in the
+pattern of its siblings ("Habilidad desatada: encantamiento" for the
+enchant spell).
+Records: Spell `wild fortify mercantile skill`.
+Why: PfP's name is a copy-paste slip that shows the player the wrong skill;
+the name follows the effect (orchestrator, owner-authorized, 2026-10-24).

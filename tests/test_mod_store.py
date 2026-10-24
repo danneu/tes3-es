@@ -182,10 +182,14 @@ class BatchTests(Fixture):
                                                   unprotect=['rumores'])], dry=True)
         self.assertEqual(code, 0, err)
 
-    def test_a_mod_line_cannot_drop_a_parent_link_row(self) -> None:
+    def test_a_mod_line_drops_a_parent_link_row_only_with_a_note(self) -> None:
+        """Why it exists: PfP's English drops links vanilla's makes ("of
+        Mournhold" for "of Almalexia"), and the layer could not drop core's
+        row, so the faithful Spanish could not land."""
         self.make(self.records())
         manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
-        write(self.tree.place('core', 'links'), manifest + 'link\tk2\t\trumores\t\t\n')
+        core_links = self.tree.place('core', 'links')
+        write(core_links, manifest + 'link\tk2\t\trumores\t\t\n')
         items = {i['id']: i for i in self.extract('line')}
         self.assertEqual(items['k2']['links']['link'], ['rumores'])
         code, _out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.')], dry=True)
@@ -194,7 +198,69 @@ class BatchTests(Fixture):
         code, _out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.',
                                                   unprotect=['rumores'])], dry=True)
         self.assertEqual(code, 1)
-        self.assertIn("a mod layer cannot remove it", err)
+        self.assertIn('drops it only with a note', err)
+        why = "the mod's English names no rumors"
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.',
+                                                 unprotect=[['rumores', why]])])
+        self.assertEqual(code, 0, err)
+        self.assertIn('links.tsv: + drop k2 rumores -- ' + why, out)
+        own = linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True)
+        self.assertEqual([(r.shown(), r.note) for r in own], [('drop k2 rumores', why)])
+        self.assertEqual(core_links.read_text(), manifest + 'link\tk2\t\trumores\t\t\n')
+        with self.assertRaises(ValueError):
+            linkmap.read_map(str(self.tree.place('ed', 'links')))
+        items = {i['id']: i for i in self.extract('line', 'own')}
+        self.assertEqual(items['k2']['links']['link'], [])
+        # A line that links the topic again takes the drop row out.
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+                                                 links_new={'link': ['rumores']})])
+        self.assertEqual(code, 0, err)
+        self.assertIn('links.tsv: - drop k2 rumores', out)
+        self.assertEqual(linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True), [])
+
+    def test_a_drop_row_that_names_no_parent_row_is_an_error(self) -> None:
+        rows = [linkmap.Row('link', 'k2', '', 'rumores', '', '')]
+        drop = linkmap.Row('drop', 'k1', '', 'rumores', '', 'gone')
+        with self.assertRaises(ValueError):
+            linkmap.layer_rows(rows, [drop], {})
+        found = linkmap.layer_rows(rows, [drop], {'k2': 'k1'})
+        self.assertEqual((found.parent, found.drops), ([], [drop]))
+
+    def test_a_parent_rows_follow_a_text_the_mod_moves_to_another_line(self) -> None:
+        """Why it exists: PfP swaps the texts of two lines of one speaker
+        (Arrille's advice, the Dagoth greetings), and core's rows, keyed by
+        INFO id, stayed on the id the text left."""
+        records = self.records()
+        records[8] = fx.info('k2', 'k1', 'Kept one.')
+        records.insert(8, fx.info('k1', '', 'Kept two.', 'k2'))
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno, rumores.', 'k2'),
+            fx.info('k2', 'k1', 'Dos.')]
+        self.make(records, core_files=core)
+        manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+        write(self.tree.place('core', 'links'), manifest + 'link\tk1\t\trumores\t\t\n')
+        items = {i['id']: i for i in self.extract('line')}
+        self.assertEqual((items['k1']['links']['link'], items['k2']['links']['link']),
+                         ([], ['rumores']))
+        code, out, err = self.apply([self.answer(items['k1'], 'Dos.'),
+                                     self.answer(items['k2'], 'Uno, rumores.')], dry=True)
+        self.assertEqual(code, 0, err)
+        self.assertIn('links.tsv -0 +0 rows', out)
+        strings = [{'type': 'DialogueInfo', 'field': 'text', 'dialogue_type': 'Topic',
+                    'topic': 'kept', 'id': rid, 'twin_of': twin, 'english': en,
+                    'core_en': core_en} for rid, twin, en, core_en in (
+                        ('k1', '', 'Kept two.', 'Kept one.'),
+                        ('k1F', 'k1', 'Kept two.', 'Kept one.'),
+                        ('k2', '', 'Kept one.', 'Kept two.'),
+                        ('k3', '', 'Kept one.', 'Kept three.'))]
+        speaker = [{'type': 'DialogueInfo', 'id': rid, 'speaker_id': who}
+                   for rid, who in (('k1', 'ann'), ('k2', 'ann'), ('k3', 'bob'))]
+        self.assertEqual(linkmap.text_moves(strings, speaker),
+                         {'k1': 'k2', 'k2': 'k1', 'k1f': 'k2'})
+        # Two lines that gained k1's text leave its rows where they are.
+        speaker[2]['speaker_id'] = 'ann'
+        self.assertEqual(linkmap.text_moves(strings, speaker), {'k2': 'k1'})
 
     def test_both_halves_of_a_split_line_are_items_and_apply_writes_both(self) -> None:
         core = fx.core()
@@ -315,6 +381,25 @@ class RunTests(Fixture):
         path.write_text(json.dumps(items))
         with patch.object(spell_batch.spell, 'hunspell', lambda words: {}):
             self.assertEqual(spell_batch.inspect([], [], [path])['items'], 2)
+
+    def test_spell_batch_reads_a_dialogue_lines_literal_whole(self) -> None:
+        """Why it exists: a mod layer's Choice literal of a result script
+        (`script_text:literal`) and its header item, which has no id, failed
+        the target check, so a run's spelling went unchecked."""
+        items = [{'type': 'DialogueInfo', 'id': 'i', 'field': 'script_text:literal',
+                  'es_new': 'Olvidalo.', 'meta': {'english': 'Nevermind.', 'topic': 't'}},
+                 {'type': 'Header', 'id': '', 'field': 'description', 'es_new': 'Un mod.',
+                  'meta': {'english': 'A mod.'}}]
+        path = self.root / 'b.json'
+        path.write_text(json.dumps(items))
+        seen: list[list[str]] = []
+
+        def hunspell(words: list[str]) -> dict[str, list[str]]:
+            seen.append(words)
+            return {}
+        with patch.object(spell_batch.spell, 'hunspell', hunspell):
+            self.assertEqual(spell_batch.inspect([], [], [path])['items'], 2)
+        self.assertEqual(seen, [['Olvidalo', 'Un', 'mod']])
 
 
 class GateTests(Fixture):

@@ -398,9 +398,12 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
     line (its text and its Choice labels' script may be two items), with
     the verifier's player-sex verdict: the `player_sex` key of an entry
     (.claude/workflows/translate-batches.js). The verdict judged the text
-    the verifier's file kept, the writer's on a disputed item; when the
-    decided es_new is another text, the verdict is set aside and `dropped`
-    says why. `player_sex_review run` reads the list.
+    the verifier's file kept, the writer's on a disputed item, unless it
+    names the text it judged in `judged`: a dispute reviewer who decides
+    another es_new judges that text and writes it there. A verdict whose
+    judged text is not the decided es_new is set aside and `dropped` says
+    why; `judged` itself stays out of the list, since `player_sex_review
+    run` hashes the line as applied. `player_sex_review run` reads the list.
 
     Two items of one line with different verdicts set it aside too. The
     match is exact, so a verdict is also set aside when the dispute quotes
@@ -427,8 +430,13 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
             verdict = i.get('player_sex')
             if not isinstance(verdict, dict):
                 continue
-            if iid.lower() in writer_text and str(i.get('es_new') or '') \
-                    not in writer_text[iid.lower()]:
+            es_new = str(i.get('es_new') or '')
+            judged = verdict.get('judged')
+            verdict = {k: v for k, v in verdict.items() if k != 'judged'}
+            if judged is not None and str(judged) != es_new:
+                entry['dropped'] = 'its verdict judged another text than the decided es_new'
+            elif judged is None and iid.lower() in writer_text \
+                    and es_new not in writer_text[iid.lower()]:
                 entry['dropped'] = ('disputed, and the decided es_new is not the text '
                                     'the verifier judged')
             elif entry['player_sex'] not in (None, verdict):

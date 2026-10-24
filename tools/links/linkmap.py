@@ -71,6 +71,11 @@ ACCIDENT = "accident"        # an accidental Spanish link: (id, topic, word)
 EN_ACCIDENT = "en-accident"  # an English link that is itself an accident
 EN_DROP = "en-drop"          # an English link the Spanish cannot carry
 KINDS = (LINK, ACCIDENT, EN_ACCIDENT, EN_DROP)
+# A mod layer's row only (`layer_rows`): the parent's `link` row of this id
+# and topic does not hold in the layer's build, since the mod's English no
+# longer makes that link. Note required.
+DROP = "drop"
+LAYER_KINDS = KINDS + (DROP,)
 EN_KINDS = (EN_ACCIDENT, EN_DROP)
 COLUMNS = ("kind", "id", "dialogue", "topic", "word", "note")
 ANY = keeps.ANY
@@ -89,6 +94,14 @@ HEADER = """\
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
 # line. `#` starts a comment line only; the note is free prose.
+"""
+
+LAYER_HEADER = """\
+# A mod layer's file also holds
+#   drop         the parent's `link` row of this id and topic does not hold
+#                here: the mod's English no longer makes the link. Note required
+# A parent's rows follow a text the mod moves to another INFO id
+# (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
 """
 
 
@@ -118,13 +131,16 @@ class Row:
                 self.note]
 
 
-def read_map(path: str) -> list[Row]:
+def read_map(path: str, layered: bool = False) -> list[Row]:
     """The manifest's rows. A missing file declares nothing.
 
     Format errors raise ValueError: a wrong field count, an unknown kind, an
     empty id or topic, a word on a row that is not an accident or none on
-    one that is, `*` anywhere but the id of an en-* row, a duplicate key.
+    one that is, `*` anywhere but the id of an en-* row, a duplicate key. A
+    `drop` row is a kind only a mod layer's file (`layered`) holds, and it
+    needs a note.
     """
+    kinds = LAYER_KINDS if layered else KINDS
     rows: list[Row] = []
     if not os.path.exists(path):
         return rows
@@ -144,8 +160,10 @@ def read_map(path: str) -> list[Row]:
             if len(parts) != len(COLUMNS):
                 raise ValueError(f"{path}:{number}: need " + "<TAB>".join(COLUMNS))
             row = Row(*parts, line=number)
-            if row.kind not in KINDS:
-                raise ValueError(f"{path}:{number}: kind must be " + ", ".join(KINDS))
+            if row.kind not in kinds:
+                raise ValueError(f"{path}:{number}: kind must be " + ", ".join(kinds))
+            if row.kind == DROP and not row.note:
+                raise ValueError(f"{path}:{number}: a drop row needs a note")
             if not row.id or not row.topic:
                 raise ValueError(f"{path}:{number}: id and topic are required")
             if (row.kind == ACCIDENT) != bool(row.word):
@@ -167,16 +185,16 @@ def read_map(path: str) -> list[Row]:
 
 
 def sort_key(row: Row) -> tuple[int, str, str, str, str]:
-    return (KINDS.index(row.kind), row.topic.lower(), row.word.lower(),
+    return (LAYER_KINDS.index(row.kind), row.topic.lower(), row.word.lower(),
             row.id.lower(), row.dialogue.lower())
 
 
-def write_map(path: str, rows: Iterable[Row]) -> None:
+def write_map(path: str, rows: Iterable[Row], layered: bool = False) -> None:
     ordered = sorted(rows, key=sort_key)
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        f.write(HEADER)
+        f.write(HEADER + (LAYER_HEADER if layered else ""))
         f.write("# " + "\t".join(COLUMNS) + "\n")
         for row in ordered:
             f.write("\t".join(row.fields()) + "\n")
@@ -612,6 +630,9 @@ class Rewrite:
     link: list[tuple[str, str]] = field(default_factory=list)          # (topic, note)
     accident: list[tuple[str, str, str]] = field(default_factory=list)  # (topic, word, note)
     unprotect: list[str] = field(default_factory=list)                 # link rows to remove
+    # topic -> why, from an `unprotect` entry [topic, note]; a mod layer's
+    # drop row of a parent row needs it (tools/mods/batch.py#links_of).
+    unprotect_notes: dict[str, str] = field(default_factory=dict)
 
     @property
     def where(self) -> str:
@@ -1070,6 +1091,109 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
 
 # --- a mod layer -------------------------------------------------------------
 
+SPEAKER = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction", "speaker_cell")
+
+
+def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
+               ) -> dict[str, str]:
+    """Parent INFO id (lower) -> the id the mod moved its text to.
+
+    A row of the parent's manifest describes the text it was declared on,
+    which the parent keys by INFO id. A mod that moves a text to another
+    INFO (PfP swaps the texts of two lines of one speaker) takes the text
+    away from its id, so the rows follow the text: the parent's line X
+    whose English the mod replaced moves to the line Y of the same Spanish
+    topic and speaker that now says X's English, in the same words
+    (tools/mods/store.py#words), when exactly one line lost those words
+    there and exactly one gained them. A female twin's rows follow to the
+    target's twin, or to the target when it has none. `strings` are a
+    build's resolved strings (tools/mods/generate.py#Resolved.row), and
+    `placed` the plugin's records, which give each line's speaker.
+    """
+    from tools.mods import store as mod_store  # noqa: E402
+    speakers = {str(r.get("id", "")).lower(): tuple(str(r.get(k) or "").lower()
+                                                     for k in SPEAKER)
+                for r in placed if r.get("type") == "DialogueInfo"}
+    lost: dict[tuple[object, ...], list[str]] = {}
+    gained: dict[tuple[object, ...], list[str]] = {}
+    twins: dict[str, str] = {}
+    for row in strings:
+        if row.get("type") != "DialogueInfo" or row.get("field") != "text" or \
+                not is_spoken("DialogueInfo", str(row.get("dialogue_type") or "")):
+            continue
+        rid = str(row.get("id", ""))
+        if row.get("twin_of"):
+            twins[str(row["twin_of"]).lower()] = rid
+            continue
+        where = (str(row.get("topic", "")).lower(), speakers.get(rid.lower()))
+        new = tuple(mod_store.words(str(row.get("english") or "")))
+        core = row.get("core_en")
+        old = tuple(mod_store.words(str(core))) if core is not None else None
+        if old == new:
+            continue
+        if old is not None:
+            lost.setdefault(where + (old,), []).append(rid)
+        gained.setdefault(where + (new,), []).append(rid)
+    moves: dict[str, str] = {}
+    for key, ids in lost.items():
+        to = gained.get(key, [])
+        if len(ids) == 1 and len(to) == 1:
+            moves[ids[0].lower()] = to[0]
+    for old, new in list(moves.items()):
+        if old in twins:
+            moves[twins[old].lower()] = twins.get(new.lower(), new)
+    return moves
+
+
+@dataclass
+class Layered:
+    """A mod layer's manifest as its build reads it (`layer_rows`): the
+    parent's rows, moved with their texts and less the layer's drops; the
+    layer's own rows; its drop rows."""
+    parent: list[Row]
+    own: list[Row]
+    drops: list[Row]
+
+
+def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
+               path: str = "links.tsv") -> Layered:
+    """The parent's rows with each moved text's rows on the id it moved to
+    (`text_moves`; a target's own rows go with its old text), less the
+    `link` rows the layer's drop rows name, and the layer's own rows (read
+    with `read_map(..., layered=True)`). A drop row that names no parent
+    `link` row raises ValueError, as a format error does."""
+    targets = {new.lower() for new in moves.values()}
+    placed: list[Row] = []
+    seen: set[tuple[str, str, str, str, str]] = set()
+    for row in parent:
+        rid = row.id.lower()
+        if rid in moves:
+            row = Row(row.kind, moves[rid], row.dialogue, row.topic, row.word, row.note,
+                      row.line)
+        elif rid in targets:
+            continue
+        if row.key() not in seen:
+            seen.add(row.key())
+            placed.append(row)
+    drops = [row for row in own if row.kind == DROP]
+    named = {row.key(): row for row in drops}
+    found = {row.key() for row in placed if row.kind == LINK and row.key() in named}
+    for key, row in named.items():
+        if key not in found:
+            raise ValueError(f"{path}:{row.line}: {row.shown()} names no `link` row "
+                             "of the parent's manifest on that id")
+    return Layered([row for row in placed if row.key() not in found],
+                   [row for row in own if row.kind != DROP], drops)
+
+
+def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]],
+                   placed: Iterable[Record]) -> tuple[Layered, str]:
+    """`layer_rows` of a mod layer, from its parent's and its own links.tsv,
+    and where its own file lives."""
+    own = str(layout_tree().place(layer, "links"))
+    return layer_rows(read_map(default_map(parent)), read_map(own, layered=True),
+                      text_moves(strings, placed), own), own
+
 @dataclass
 class ModGame:
     """A mod layer's game for `learnable` (plan G5 of
@@ -1119,10 +1243,8 @@ def mod_game(layer: str) -> ModGame:
     english = merge.load(maps.english_files + [mod])
     spanish = merge.load(maps.english_files + maps.parent_files
                          + [plugin_file(name, generate.read_built(layout, layer))])
-    links = read_map(default_map(parent))
-    own = str(layout.place(layer, "links"))
-    if os.path.exists(own):
-        links += read_map(own)
+    rows, _own = layer_manifest(layer, parent, generate.read_strings(layout, layer),
+                                generate.read_placed(layout, layer))
     es = game_records(spanish, [maps.english_state.topics[t].record
                                 for t in sorted(maps.erased_topics)])
     return ModGame([game_records(english)], [es],
@@ -1131,7 +1253,7 @@ def mod_game(layer: str) -> ModGame:
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
                    Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
-                            maps.registry.path), Manifest(links))
+                            maps.registry.path), Manifest(rows.parent + rows.own))
 
 
 @dataclass
@@ -1139,21 +1261,25 @@ class ModSpoken:
     """A mod layer's spoken lines for a batch (tools/mods/batch.py): `spoken`
     over the masters, the parent's plugins and the layer's placed plugin
     (tools/mods/generate.py#Generated.placed: every line it places, one
-    still without Spanish with an empty text), the parent's manifest rows and the
-    layer's own, and where the layer's own manifest lives."""
+    still without Spanish with an empty text), the parent's manifest rows as
+    the layer reads them and the layer's own (`layer_rows`), its drop rows,
+    and where the layer's own manifest lives."""
     spoken: Spoken
     parent_rows: list[Row]
     own_rows: list[Row]
     own_path: str
+    drops: list[Row] = field(default_factory=list)
 
     def manifest(self) -> Manifest:
         return Manifest(self.parent_rows + self.own_rows)
 
 
-def mod_spoken(layer: str, placed: list[Record], maps: "Maps | None" = None) -> ModSpoken:
+def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, object]],
+               maps: "Maps | None" = None) -> ModSpoken:
     """`ModSpoken` of a mod layer whose placed plugin is `placed`
-    (tools/mods/generate.py#Generated.placed, from a fresh run); `maps` is
-    that run's, shared to skip a second build of them."""
+    (tools/mods/generate.py#Generated.placed, from a fresh run) and whose
+    resolved strings are `strings` (`Resolved.row`, for `text_moves`);
+    `maps` is that run's, shared to skip a second build of them."""
     from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.links.topics import Registry  # noqa: E402
     from tools.mods import merge  # noqa: E402
@@ -1169,10 +1295,9 @@ def mod_spoken(layer: str, placed: list[Record], maps: "Maps | None" = None) -> 
     registry = Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
                         maps.registry.path)
     src = [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
-    own = str(layout.place(layer, "links"))
+    rows, own = layer_manifest(layer, parent, strings, placed)
     return ModSpoken(Spoken(src, str(layout.aligned(parent)), registry_pairs(registry),
-                            es_files=[es]),
-                     read_map(default_map(parent)), read_map(own), own)
+                            es_files=[es]), rows.parent, rows.own, own, rows.drops)
 
 
 def mod_learnable(layer: str) -> list[Learn]:

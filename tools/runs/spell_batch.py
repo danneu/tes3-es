@@ -2,7 +2,9 @@
 
 An item is a DialogueInfo text, a DialogueInfo result script
 (`script_text`, a Choice label of the player-sex pass), a Script's text,
-or any field of another record type (a book, a name, a GameSetting).
+a mod layer's one literal of a script (`text:literal`,
+`script_text:literal`, read as it stands), its header (no id), or any field of another record
+type (a book, a name, a GameSetting).
 A script's shown strings are checked as `spell` reads them
 (tools/checks/spell.py#record_texts, `script_literals`), so a command or
 an id in the script is not a word.
@@ -32,8 +34,12 @@ from tools.layout import tree
 JsonObject = dict[str, Any]
 # (type, field) of the script items, read by their string literals.
 SCRIPTS: tuple[tuple[str, str], ...] = (('DialogueInfo', 'script_text'), ('Script', 'text'))
-# The DialogueInfo fields a batch may hold; another type may bring any field.
-DIALOGUE_FIELDS: tuple[str, ...] = ('text', 'script_text')
+# The DialogueInfo fields a batch may hold, a mod layer's one literal of a
+# script among them (tools/mods/batch.py, read whole); another type may bring
+# any field.
+LITERAL = ':literal'
+DIALOGUE_FIELDS: tuple[str, ...] = ('text', 'script_text', 'text' + LITERAL,
+                                    'script_text' + LITERAL)
 
 
 def shown(ref: dict[str, str], text: str) -> list[str]:
@@ -53,11 +59,13 @@ def target(item: Any) -> dict[str, str]:
         raise ValueError('batch target requires a string type and field')
     if item['type'] == 'DialogueInfo' and item['field'] not in DIALOGUE_FIELDS:
         raise ValueError('a DialogueInfo target must be ' + ' or '.join(DIALOGUE_FIELDS))
-    if not isinstance(item.get('id'), str) or not item['id'].strip():
+    # A mod layer's header item has no id: the plugin has one header.
+    if item['type'] != 'Header' and (not isinstance(item.get('id'), str)
+                                     or not item['id'].strip()):
         raise ValueError('batch target requires a nonblank string id')
     if not isinstance(item.get('es_new'), str):
         raise ValueError('batch target requires es_new text')
-    ref: dict[str, str] = dict(scope='core', type=item['type'], id=item['id'],
+    ref: dict[str, str] = dict(scope='core', type=item['type'], id=str(item.get('id') or ''),
                                field=item['field'])
     if item['type'] == 'DialogueInfo':
         topic: Any = meta.get('topic', item.get('topic'))
@@ -97,14 +105,17 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
             ref: dict[str, str] = target(item)
             key: tuple[str, ...] = tuple(ref.get(name, '').lower()
                                         for name in ('scope', 'type', 'id', 'field', 'topic'))
-            if ref['field'].endswith(':literal'):
+            if ref['field'].endswith(LITERAL):
                 # A mod layer's literal items share a field; the English
                 # literal tells them apart (tools/mods/batch.py).
                 key += (str(item.get('meta', {}).get('english', '')),)
             if key in seen:
                 raise ValueError(f'duplicate batch target: {ref}')
             seen.add(key)
-            if spell.align.listed_key(f"{ref['type']}:{ref['id']}".lower(), skip) is not None:
+            # Located as `spell` locates the record: `Type:id`, or a bare
+            # `Header` (tools/mods/store.py#own_texts).
+            loc = f"{ref['type']}:{ref['id']}" if ref['id'] else ref['type']
+            if spell.align.listed_key(loc.lower(), skip) is not None:
                 skipped.append(ref)
                 continue
             for word in (w for piece in shown(ref, item['es_new']) for w in spell.tokens(piece)):

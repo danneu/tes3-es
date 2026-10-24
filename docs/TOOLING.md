@@ -717,3 +717,11 @@ Rule: a script literal with no identical literal in the parent's script pairs wi
 Why: in P5, 463 PfP literals ("Read Charter" against "Read Charter.") asked for new Spanish, and verifiers missed core twins that differ by a double space (BM_WolfGiver).
 
 Rejected: collapsing only spaces, which misses the trailing periods; shipping core's literal without a review row; pairing a literal with two candidates.
+
+## TOOL-0496. A mod layer drops a parent link row, and rows follow a moved text (2026-10-24, amends TOOL-0493)
+
+Rule: a mod layer's item drops a parent `link` row by unprotecting it with a note (`"unprotect": [[topic, note]]`); apply writes a `drop` row, a kind only a mod layer's `links.tsv` holds, and a later `links_new` of that topic takes it out. Where the mod moves a text to another INFO of the same topic and speaker, the parent's rows follow the text (tools/links/linkmap.py#text_moves, #layer_rows). Batches and `linkmap-learnable` read the parent's rows so; a drop row that names no parent row fails.
+
+Why: PfP's English drops links core's rows declare ("Mournhold" for "Almalexia") and swaps the texts of some lines, so faithful Spanish failed apply and writers added glosses.
+
+Rejected: editing core's `links.tsv`; hand-written move rows, which go stale when the pin changes; glosses that keep the old link.

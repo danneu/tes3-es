@@ -44,7 +44,9 @@ apply    writes each item's `es_new` into the layer's store
          --force writes it anyway. The spoken lines' links are judged as
          core's apply judges them (`links_new`, `unprotect`; TOOL-0325) over
          the layer's placed plugin, and the rows they add go into the
-         layer's own links.tsv; a parent `link` row stays (`links_of`). The dry run prints the diffs and the
+         layer's own links.tsv; a parent `link` row the mod's English no
+         longer makes is unprotected with a note into a `drop` row there
+         (`links_of`). The dry run prints the diffs and the
          summary line `just run finish` reads.
 """
 from __future__ import annotations
@@ -254,7 +256,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
                        context, pair_of(found, current, halves))
         if is_spoken(found):
             if spoken is None:
-                spoken = linkmap.mod_spoken(name, made.placed, maps)
+                spoken = linkmap.mod_spoken(name, made.placed, spoken_strings(made), maps)
                 manifest = spoken.manifest()
             item['links'] = linkmap.links_object(
                 spoken.spoken.rows(manifest, found.where.id, found.where.topic))
@@ -279,6 +281,12 @@ def extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def spoken_strings(made: generate.Generated) -> list[dict[str, Any]]:
+    """The INFO texts of a build, as `linkmap.text_moves` reads them."""
+    return [s.row() for s in made.strings
+            if s.where.type == 'DialogueInfo' and s.field == 'text']
+
+
 def is_spoken(found: generate.Resolved) -> bool:
     """A Topic, Greeting or Persuasion line's text, whose links the
     manifest declares (tools/links/linkmap.py#is_spoken)."""
@@ -299,28 +307,46 @@ class Links:
     path: str
 
 
-def links_of(layer: str, placed: list[Record], rewrites: list[linkmap.Rewrite],
+def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrite],
              maps: Maps | None = None) -> Links:
-    """Judge the batch's spoken lines against the parent's rows and the
-    layer's own, as core's apply does. The parent's rows are read-only: a
-    `link` row of the parent the batch would remove fails (its line keeps
-    the link, or the owner decides), and a parent `accident` row no line
-    uses any more is left to the parent. Only the layer's own rows change."""
-    game = linkmap.mod_spoken(layer, placed, maps)
+    """Judge the batch's spoken lines against the parent's rows (as the
+    layer reads them: `linkmap.layer_rows`) and the layer's own, as core's
+    apply does. The parent's file is read-only: a parent `link` row the
+    batch unprotects becomes the layer's `drop` row, whose note the
+    `unprotect` entry [topic, note] gives (the mod's English no longer makes
+    the link); a `links_new` link that a drop row hides takes the drop row
+    out instead. A parent `accident` or en-* row no line uses any more is
+    left to the parent. Only the layer's own file changes."""
+    game = linkmap.mod_spoken(layer, made.placed, spoken_strings(made), maps)
     result = linkmap.check_rewrites(game.spoken, game.parent_rows + game.own_rows, rewrites)
     failures = list(result.failures)
     parent = {row.key() for row in game.parent_rows}
+    notes = {(rw.id.lower(), name.lower()): note
+             for rw in rewrites for name, note in rw.unprotect_notes.items()}
     dropped: list[linkmap.Row] = []
+    added: list[linkmap.Row] = []
     for row in result.dropped:
         if row.key() not in parent:
             dropped.append(row)
         elif row.kind == linkmap.LINK:
-            failures.append((row.id, f'the link row {row.shown()} is the parent\'s '
-                             'manifest\'s; a mod layer cannot remove it, so the line '
-                             'keeps the link'))
+            note = notes.get((row.id.lower(), row.topic.lower()), '')
+            if not note:
+                failures.append((row.id, f'the link row {row.shown()} is the parent\'s; '
+                                 'a mod layer drops it only with a note saying why the '
+                                 'mod\'s English no longer makes the link: "unprotect": '
+                                 f'[["{row.topic}", "<note>"]]'))
+                continue
+            added.append(linkmap.Row(linkmap.DROP, row.id, row.dialogue, row.topic, '',
+                                     note))
+    drops = {row.key(): row for row in game.drops}
+    for row in result.added:
+        if row.kind == linkmap.LINK and row.key() in drops:
+            dropped.append(drops.pop(row.key()))
+        else:
+            added.append(row)
     gone = {row.key() for row in dropped}
-    rows = [row for row in game.own_rows if row.key() not in gone] + result.added
-    return Links(failures, result.added, dropped, rows, game.own_path)
+    rows = [row for row in game.own_rows + game.drops if row.key() not in gone] + added
+    return Links(failures, added, dropped, rows, game.own_path)
 
 
 def problems_of(item: dict[str, Any], found: generate.Resolved | None) -> list[str]:
@@ -467,7 +493,7 @@ def apply(args: argparse.Namespace) -> int:
                                              lineterm='', n=1):
                 if not line.startswith(('---', '+++')):
                     print(line)
-    links = links_of(layer, made.placed, rewrites, maps) if rewrites else None
+    links = links_of(layer, made, rewrites, maps) if rewrites else None
     for line, message in links.failures if links else ():
         failed += 1
         print(f'batch: FAIL DialogueInfo:{line} links: {message}', file=sys.stderr)
@@ -485,7 +511,7 @@ def apply(args: argparse.Namespace) -> int:
         return 0
     changed = write(layout, layer, store, plan)
     if links and (added or dropped):
-        linkmap.write_map(links.path, links.rows)
+        linkmap.write_map(links.path, links.rows, layered=True)
     print(f'batch apply: {changed} records in the store of {layer}, {noops} no-ops, '
           f'{failed} warnings, {counts}')
     return 0

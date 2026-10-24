@@ -107,7 +107,9 @@ load after another names it in `[mod] after` (Expansion Delay after PfP);
 record the records the later layer holds on purpose (TOOL-0491).
 `player-sex-scan` and `twins` run on a mod layer's built lines too
 (TOOL-0492), and its batches judge their topic links into the layer's
-`links.tsv` (TOOL-0493).
+`links.tsv` (TOOL-0493): an item that unprotects a parent `link` row with
+a note writes a `drop` row there, and the parent's rows follow a text the
+mod moves to another line (TOOL-0496).
 
 Every layer keeps a `DEVIATIONS.md`: one `DEV-<TAG>-N` entry, tagged by
 its `layer.toml`, for each place its plugin behaves or reads differently

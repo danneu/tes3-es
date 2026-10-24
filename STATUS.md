@@ -122,11 +122,14 @@ earlier owner call go to the owner.
   and HR_Shurinbaal's flag (DEV-PFP-10), mod modes of `player-sex-scan`
   and `twins`, `speaker-sex` reading Not- filters as OpenMW, and batches
   that judge links into `layers/pfp/links.tsv` (which declares the Bal Ur
-  and Pueblo Maldito rows on core's lines). Open for the owner: the
-  in-game test of plan AR2 before cells ship. To voice again once the
-  layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's 3023545325833791
-  plays as "Hold still, coward!". Open for the layer: PfP's new
-  645617832834929435 "Master?" (Argonian Slave) repeats core's split
+  and Pueblo Maldito rows on core's lines, and drops a core row PfP's
+  English no longer makes; core's rows follow a text PfP moves). Run
+  pfp-p5-1-999 is verified, its disputes decided for the faithful text
+  (DEV-PFP-12 for the mercantile spell), and waits for apply. Open for
+  the owner: the in-game test of plan AR2 before cells ship. To voice
+  again once the layer ships: o/f/Atk_OF008 ("¡Cobarde!"), which PfP's
+  3023545325833791 plays as "Hold still, coward!". Open for the layer:
+  PfP's new 645617832834929435 "Master?" (Argonian Slave) repeats core's split
   "¿Amo?"/"¿Ama?", and no tool splits a new mod line yet; the release's
   LEEME must load PfP's English data folder before tes3-es's, so core's
   Spanish `tx_menubook_next_over.dds` and `MagicStoneMap4.dds` win. Core

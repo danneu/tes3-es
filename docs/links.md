@@ -104,6 +104,15 @@ The four kinds:
   Spanish cannot carry it (gender, number, a topic-level rename). A note is
   required, and the row is also the evidence the `learnable` report weighs.
 
+A mod layer's file (`layers/<mod layer>/links.tsv`) adds rows to its
+parent's and holds one more kind, **drop**: the parent's `link` row of that
+id and topic does not hold in the layer's build, because the mod's English
+no longer makes the link. A note is required. A batch writes it when an
+item unprotects a parent row with a note, and a drop row that names no
+parent row is an error. Where the mod moves a text to another INFO id, the
+parent's rows follow the text (tools/links/linkmap.py#text_moves,
+#layer_rows); a drop row names the id the text has now.
+
 An English link the Spanish carries needs no row, because the English side
 is computed from the English text. So is the English side of a `link` row.
 
