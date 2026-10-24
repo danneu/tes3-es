@@ -323,26 +323,37 @@
     },
     "o/f": {
       "cloned_from": {
-        "created": "2026-09-10T18:13:30Z",
+        "created": "2026-10-24T13:28:35Z",
         "paths": [
-          "o/f/Atk_OF001.mp3",
-          "o/f/Atk_OF002.mp3",
-          "o/f/Atk_OF003.mp3",
-          "o/f/Atk_OF005.mp3",
-          "o/f/Atk_OF006.mp3",
-          "o/f/Atk_OF008.mp3",
-          "o/f/Atk_OF009.mp3",
-          "o/f/Atk_OF010.mp3",
-          "o/f/Atk_OF012.mp3",
-          "o/f/Atk_OF013.mp3",
-          "o/f/Atk_OF014.mp3",
-          "o/f/Atk_OF015.mp3",
-          "o/f/Fle_OF003.mp3",
-          "o/f/Fle_OF004.mp3"
+          "o/f/Hlo_OF109.mp3",
+          "o/f/Hlo_OF009.mp3",
+          "o/f/Hlo_OF002.mp3",
+          "o/f/Hlo_OF008.mp3",
+          "o/f/Hlo_OF010.mp3",
+          "o/f/Hlo_OF005.mp3",
+          "o/f/Hlo_OF007.mp3",
+          "o/f/Hlo_OF104.mp3",
+          "o/f/Hlo_OF006.mp3",
+          "o/f/Hlo_OF073.mp3",
+          "o/f/Hlo_OF115.mp3",
+          "o/f/Hlo_OF003.mp3",
+          "o/f/Hlo_OF004.mp3",
+          "o/f/Hlo_OF135.mp3",
+          "o/f/Hlo_OF046.mp3",
+          "o/f/Hlo_OF110.mp3",
+          "o/f/Hlo_OF087.mp3",
+          "o/f/Hlo_OF137.mp3",
+          "o/f/Hlo_OF138.mp3",
+          "o/f/Hlo_OF105.mp3",
+          "o/f/Hlo_OF134.mp3",
+          "o/f/Hlo_OF047.mp3",
+          "o/f/Hlo_OF024.mp3",
+          "o/f/Hlo_OF089.mp3",
+          "o/f/Hlo_OF106.mp3"
         ],
-        "sample": "01a08c85-ea36-7151-b41b-a5967b127ba4"
+        "sample": "01a16e19-3d06-74c6-8fdc-576b6660661a"
       },
-      "model_id": "eleven_multilingual_v2",
+      "model_id": "eleven_v4",
       "settings": {
         "similarity_boost": 0.75,
         "speed": 1.0,
@@ -350,8 +361,21 @@
         "style": 0.0,
         "use_speaker_boost": true
       },
-      "voice_id": "phWuxJz4D2vToVL1g100",
-      "voice_name": "Orc, female (aggressive, fighting)"
+      "tones": {
+        "aggressive": {
+          "direction": "[angry]",
+          "voice_id": "phWuxJz4D2vToVL1g100",
+          "voice_name": "Orc, female (aggressive, fighting)"
+        },
+        "fear": {
+          "direction": "[scared]"
+        },
+        "pain": {
+          "direction": "[in pain]"
+        }
+      },
+      "voice_id": "95wOARZN5Ko2COWqZsb3",
+      "voice_name": "Orc, female (auto, neutral)"
     }
   }
 }
