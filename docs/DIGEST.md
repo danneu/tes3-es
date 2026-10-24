@@ -233,7 +233,7 @@ cite (DEC-0447). `just digest` checks the cites.
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids under a second topic. (DEC-0045)
 - Layers: the Spanish plugins in `layers/core/layer.toml` are the core layer; a child layer declares one parent; a changed field takes the child's term scope (`tools/tree/provenance.py#resolve_fields`). (TOOL-0369)
 - Source filenames keep Spanish letters (`tools/tree/split.py#safe_name`). The Morrowind.ini text is `Ini` records in `layers/core/ini/Morrowind.json`, packed back by the build (`tools/build/ini_text.py`).
-- `align.py` publishes each file atomically and `ctx` drops a candidates sidecar from another snapshot: rerun alignment after an interruption.
+- `align.py` writes atomically and `ctx` drops a stale candidates sidecar: rerun alignment after an interruption.
 - Spellchecking asks `hunspell -l`, never `-a` (`tools/checks/spell.py#ask`).
 - `just voice-ui` voices lines by tone, reviews unheard clips and grunt marks; `voice-clone` clones a bank or tone, `voice-fill` fills banks to a credit floor; `voice-stale` follows voiced-line edits (`tools/voice/`). (TOOL-0506, TOOL-0509, TOOL-0510, TOOL-0511, TOOL-0512, TOOL-0513, TOOL-0514)
 - `voice-text` holds a voiced line to its own clip's text (keeps: `voice-text-keep.tsv`); a twin on its male line's path to nothing, on its own to its `F` clip; twins of one recording to one text; a provenance entry is a mark or a `review`ed clip (`tools/checks/voice_text.py`). (DEC-0399, DEC-0415, TOOL-0507)
@@ -244,7 +244,7 @@ cite (DEC-0447). `just digest` checks the cites.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips a female twin whose pair is accepted when only scan rows name it; `spell-batch` checks a Choice item's shown strings, and `just run finish` fails and applies nothing when it cannot run (`tools/runs/run_loop.py#spell_report`).
 - Every link tool matches topic ids as OpenMW's KeywordSearch does (`tools/tree/protect.py#trie_matches`); a reference text counts only its whole-word links. (TOOL-0142)
 - A run goes `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts the draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
-- `just play` runs all layers' fresh builds in a separate OpenMW profile (`tools/build/playtest.py`). (TOOL-0515)
+- `just play` runs all fresh builds in a separate OpenMW profile; book buttons are drawn at 4x (`tools/build/`). (TOOL-0515, TOOL-0516)
 - Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
 - A variety lexicon row needs no code change: `tools/checks/variety.py#any_of` builds the prefilter from the rules themselves. "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`, and lint fails a `name` row no Spanish name equals. (DEC-0333, TOOL-0181)

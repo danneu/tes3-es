@@ -142,11 +142,10 @@ earlier owner call go to the owner.
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
   build-failure test that passes vacuously.
 - **Own art** (DEC-0469; blocks the public release): replace
-  the upstream `Bookart/` maps and `Textures/` buttons in
-  `layers/core/assets/`. The release notice already reads as if it were done.
-  The journal's Options button still shows English: it is Tribunal's
-  `tx_menubook_options.dds` (`apps/openmw/mwgui/journalwindow.cpp`),
-  which the assets lack (seen in game 2026-10-24).
+  the upstream `Bookart/` maps and the main-menu `Textures/menu_*`
+  buttons in `layers/core/assets/`. The book and journal buttons are drawn
+  by `tools/build/buttons.py` (TOOL-0516). The release notice already reads
+  as if it were done.
 
 ## Conventions worth remembering
 
