@@ -169,9 +169,14 @@ class ConsumersTest(unittest.TestCase):
         self.assertEqual(topic_collisions.english_ids([str(english)], topics)["imperio"],
                          ["Empire", "Imperial province"])
         report = self.root / "collisions.tsv"
+        # The test's own registry: the default is the repository's, which
+        # stopped pairing "Imperio" with "Empire" (it is "Imperio tamriélico").
+        registry = self.root / "topics.tsv"
+        registry.write_text("Morrowind\tTopic\tEmpire\timperio\t\n"
+                            "Morrowind\tTopic\tImperial province\timperio\t\n", encoding="utf-8")
         with contextlib.redirect_stderr(io.StringIO()):
             result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                           str(report))
+                                           str(report), registry=str(registry))
         self.assertEqual(result, (1, 1))
         text = report.read_text()
         self.assertIn("Empire; Imperial province", text)

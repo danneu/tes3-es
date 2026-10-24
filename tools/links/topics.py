@@ -43,7 +43,16 @@ What `check` reports (one line each, exit 1 if any):
   * a row naming a topic that no record carries (stale), including one that
     exists under another kind or in another master;
   * more rows than records for one topic id (a duplicate or an over-claim);
-  * a Spanish record of another kind whose id is in no English master.
+  * a Spanish record of another kind whose id is in no English master;
+  * a Spanish Topic id paired with two English ids (`merged`): OpenMW
+    merges every record of one id into one topic, so an NPC who answers
+    both hears the first line that fits and loses the other topic's. The
+    masters count as one, since the engine merges across them. A fold the
+    project keeps is declared by a note on each of its rows that reads
+    `<DEV id>: <why>` (tools/checks/deviations.py#note_problem), the id a
+    live entry of the layer's DEVIATIONS.md, the why citing its DEC- or
+    TOOL- entry; such a note on a row no other English id shares is
+    `stale-fold`.
 With `--heuristics` (the default) the four pairing stages are run once more
 with an empty registry and every pair they would assign differently is
 printed as a warning; warnings are not problems and do not fail the check.
@@ -61,6 +70,7 @@ from dataclasses import dataclass
 from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING
 
+from tools.checks import deviations
 from tools.tree import align  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
@@ -92,6 +102,8 @@ HEADER = """\
 #            Spanish-only addition, or a pairing nobody has settled yet.
 #   topic_es empty: the English topic has no Spanish record of its own.
 #   note     required whenever one of the two sides is empty; says why.
+#            A Spanish id paired with two English ids is a fold: each of its
+#            rows reads `<DEV id>: <why>` (`just topics` checks it).
 #
 # Sorted by master (load order), kind, topic_en case-folded, topic_es.
 # `#` comments and blank lines are allowed anywhere.
@@ -465,11 +477,43 @@ def heuristic_warnings(registry: Registry, en_topics: list[align.Topic],
     return out
 
 
+def fold_problems(registry: Registry, live: frozenset[str]) -> list[Problem]:
+    """A problem per Topic row of a Spanish id two English ids share whose
+    note declares no fold, and per fold note on an id no other English id
+    shares (the module docstring)."""
+    groups: dict[str, list[Row]] = {}
+    for row in registry.rows:
+        if row.kind == TOPIC and row.topic_es and row.topic_en:
+            groups.setdefault(row.topic_es.lower(), []).append(row)
+    out: list[Problem] = []
+    for rows in groups.values():
+        english = {row.topic_en.lower() for row in rows}
+        for row in rows:
+            if len(english) > 1:
+                why = deviations.note_problem(row.note, live, cite=True)
+                if why is None:
+                    continue
+                others = sorted({f"{r.topic_en!r} ({r.master})" for r in rows
+                                 if r.topic_en.lower() != row.topic_en.lower()})
+                out.append(Problem(
+                    "merged", row.master, row.kind, row.topic_en, row.topic_es,
+                    f"the Spanish id also translates {', '.join(others)}, and the "
+                    f"engine merges them; rename one (rename_topic.py --english) or "
+                    f"declare the fold: {why}"))
+            elif deviations.NOTE.fullmatch(row.note):
+                out.append(Problem(
+                    "stale-fold", row.master, row.kind, row.topic_en, row.topic_es,
+                    "the note declares a fold, but no other English topic shares "
+                    "the Spanish id"))
+    return out
+
+
 def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool) -> int:
     registry = read_registry(path)
     en_files, es_files = sides(layout, layer)
     problems, warnings = check_files(registry, en_files, es_files, heuristics,
                                      layout.file_master)
+    problems += fold_problems(registry, deviations.live_ids(layout, layer))
     for warning in warnings:
         print(warning, file=sys.stderr)
     for problem in sorted(problems, key=lambda p: (p.kind, master_key(p.master),

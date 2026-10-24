@@ -18,6 +18,8 @@ from tools.edit import rename_topic  # noqa: E402
 from tools.links import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
 
 Record = dict[str, Any]
+# The real registry update, before RenameTopicTest patches it out.
+UPDATE_REGISTRY = rename_topic.update_registry
 
 
 def dial(topic: str, deleted: bool = False, kind: str = 'Topic') -> Record:
@@ -322,6 +324,89 @@ class LinkmapTests(RenameTopicTest):
         out = self.tree.root / 'roundtrip.tsv'
         linkmap.write_map(str(out), linkmap.read_map(str(real)))
         self.assertEqual(out.read_bytes(), real.read_bytes())
+
+
+class EnglishSelectorTests(RenameTopicTest):
+    """`--english` renames one of two Spanish topics that share an id
+    ("Empire" and "the Empire" were both "Imperio"), and only its rows."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        empire = dict(info('1'), script_text='AddTopic "Empire"')
+        self.tree.en_master('Morrowind', [
+            dial('Empire'), empire, info('2'),
+            dial('the Empire'), dict(info('3'), script_text='AddTopic "the Empire"'),
+        ])
+        self.tree.es_file('0005_Imperio.json', [
+            dial('Imperio'), dict(info('1'), script_text='AddTopic "Imperio"'), info('2')])
+        self.tree.es_file('0003_Imperio.json', [
+            dial('Imperio'), dict(info('3'), script_text='AddTopic "Imperio"')])
+        self.registry = self.tree.root / 'topics.tsv'
+        self.registry.write_text('Morrowind\tTopic\tEmpire\tImperio\t\n'
+                                 'Morrowind\tTopic\tthe Empire\tImperio\t\n', encoding='utf-8')
+        # This registry is the test's own, so the real update runs on it.
+        for target, value in (('tools.edit.rename_topic.REGISTRY', str(self.registry)),
+                              ('tools.edit.rename_topic.update_registry', UPDATE_REGISTRY)):
+            patcher = patch(target, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def records(self, name: str) -> list[Record]:
+        return json.loads((self.tree.dialogue_dir / name).read_text(encoding='utf-8'))
+
+    def test_renames_only_the_record_and_rows_of_that_english_topic(self) -> None:
+        reviewed = self.tree.layout.place('core', 'player-sex-reviewed')
+        reviewed.parent.mkdir(parents=True, exist_ok=True)
+        reviewed.write_text('# plugin\tid\ttopic\ttype\thash\tverdict\tsource\twords\tshape\tnote\n'
+                            'Morrowind (es)\t1\tImperio\tTopic\th\tnone\ta\t\t\t\n'
+                            'Morrowind (es)\t3\tImperio\tTopic\th\tnone\ta\t\t\t\n',
+                            encoding='utf-8')
+        linkmap.write_map(str(self.manifest), [
+            row('link', '9', 'Imperio'),
+            row('link', '2', 'otro', dialogue='Imperio'),
+            row('link', '3', 'otro', dialogue='Imperio')])
+        code, out = self.run_main('--english', 'Empire', 'Imperio', 'Imperio tamriélico',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertEqual(self.tree.stub_files(),
+                         ['0003_Imperio.json', '0005_Imperio_tamriélico.json'])
+        mine = self.records('0005_Imperio_tamriélico.json')
+        self.assertEqual(mine[0]['id'], 'Imperio tamriélico')
+        self.assertEqual(mine[1]['script_text'], 'AddTopic "Imperio tamriélico"')
+        other = self.records('0003_Imperio.json')
+        self.assertEqual(other[0]['id'], 'Imperio')
+        # Its English adds "the Empire", not "Empire": the AddTopic stays.
+        self.assertEqual(other[1]['script_text'], 'AddTopic "Imperio"')
+        self.assertIn('note: left 1 AddTopic', out)
+        self.assertEqual(self.registry.read_text(encoding='utf-8').splitlines()[-2:],
+                         ['Morrowind\tTopic\tEmpire\tImperio tamriélico\t',
+                          'Morrowind\tTopic\tthe Empire\tImperio\t'])
+        # The line topic of the chosen infos moves; a link to the shared id stays.
+        self.assertEqual(sorted((r.id, r.dialogue, r.topic)
+                                for r in linkmap.read_map(str(self.manifest))),
+                         [('2', 'Imperio tamriélico', 'otro'), ('3', 'Imperio', 'otro'),
+                          ('9', '', 'Imperio')])
+        self.assertIn('1 links.tsv rows', out)
+        rows = [line.split('\t')[:3] for line in
+                reviewed.read_text(encoding='utf-8').splitlines()[1:]]
+        self.assertEqual(rows, [['Morrowind (es)', '1', 'Imperio tamriélico'],
+                                ['Morrowind (es)', '3', 'Imperio']])
+
+    def test_no_record_holding_its_infos_stops_before_any_write(self) -> None:
+        before = {p.name: p.read_bytes() for p in self.tree.dialogue_dir.iterdir()}
+        code, _ = self.run_main('--english', 'Advancement', 'Imperio', 'Ascenso',
+                                str(self.tree.dialogue_dir.parent))
+        self.assertIsInstance(code, str)
+        self.assertIn("English topic 'Advancement'", str(code))
+        self.assertEqual({p.name: p.read_bytes() for p in self.tree.dialogue_dir.iterdir()},
+                         before)
+
+    def test_a_tied_vote_is_no_choice(self) -> None:
+        self.tree.es_file('0005_Imperio.json', [dial('Imperio'), info('1'), info('3')])
+        self.tree.es_file('0003_Imperio.json', [dial('Imperio')])
+        code, _ = self.run_main('--english', 'Empire', 'Imperio', 'Imperio tamriélico',
+                                str(self.tree.dialogue_dir.parent))
+        self.assertIsInstance(code, str)
 
 
 def git(root: Path, *args: str) -> str:

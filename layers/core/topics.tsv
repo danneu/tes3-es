@@ -16,6 +16,8 @@
 #            Spanish-only addition, or a pairing nobody has settled yet.
 #   topic_es empty: the English topic has no Spanish record of its own.
 #   note     required whenever one of the two sides is empty; says why.
+#            A Spanish id paired with two English ids is a fold: each of its
+#            rows reads `<DEV id>: <why>` (`just topics` checks it).
 #
 # Sorted by master (load order), kind, topic_en case-folded, topic_es.
 # `#` comments and blank lines are allowed anywhere.
@@ -30,7 +32,7 @@ Morrowind	Topic	acrobatics	acrobacias
 Morrowind	Topic	Addhiranirr	Addhiranirr	
 Morrowind	Topic	Adraria Vandacia	Adraria Vandacia	
 Morrowind	Topic	Adusamsi	Adusamsi	
-Morrowind	Topic	Advancement	Ascenso	
+Morrowind	Topic	Advancement	Ascenso	DEV-CORE-16: Bloodmoon's 'promotion' folds in; no NPC answers both (DEC-0176)
 Morrowind	Topic	Aengoth the Jeweler	Aengoth el Joyero	
 Morrowind	Topic	affairs of honor	asuntos de honor	
 Morrowind	Topic	agility	agilidad	
@@ -521,7 +523,7 @@ Morrowind	Topic	Elsweyr	Elsweyr
 Morrowind	Topic	embezzled funds	fondos malversados	
 Morrowind	Topic	emerald	esmeralda	
 Morrowind	Topic	Emperor Crab	Cangrejo emperador	
-Morrowind	Topic	Empire	Imperio	
+Morrowind	Topic	Empire	Imperio tamriélico	
 Morrowind	Topic	Enamor	Enamor	
 Morrowind	Topic	enchant	encantar	
 Morrowind	Topic	enchanted weapons	armas encantadas	
@@ -948,7 +950,7 @@ Morrowind	Topic	maiden's token	símbolo de la doncella
 Morrowind	Topic	make amends	expiar	
 Morrowind	Topic	make it safe	hacerlo seguro	
 Morrowind	Topic	make your submission	ríndete	
-Morrowind	Topic	making a deal	hacer un trato	
+Morrowind	Topic	making a deal	hacer un trato	DEV-CORE-16: Bloodmoon's 'make a deal' folds in; only Pemenie answers this one (DEC-0176)
 Morrowind	Topic	Mallapi	Mallapi	
 Morrowind	Topic	Manat Varnan-Adda	Manat Varnan-Adda	
 Morrowind	Topic	Manilian Scerius	Manilian Scerius	
@@ -1720,7 +1722,7 @@ Morrowind	Topic	Zenithar	Zenithar
 Tribunal	Topic	adamantium armor	armadura de adamantio	
 Tribunal	Topic	adamantium ore	mineral de adamantio	
 Tribunal	Topic	add fire	añadir fuego	
-Tribunal	Topic	Advancement	Ascenso	
+Tribunal	Topic	Advancement	Ascenso	DEV-CORE-16: Bloodmoon's 'promotion' folds in; no NPC answers both (DEC-0176)
 Tribunal	Topic	Ahnia	Ahnia	
 Tribunal	Topic	Ald Daedroth		no Spanish record of its own; the translation carries the id in Morrowind
 Tribunal	Topic	all the problems out there	todos los problemas de ahí fuera	
@@ -2093,7 +2095,7 @@ Bloodmoon	Topic	little advice	pequeño consejo
 Bloodmoon	Topic	little secret	pequeño secreto	
 Bloodmoon	Topic	local savages	salvajes locales	
 Bloodmoon	Topic	M'nashi	M'nashi	
-Bloodmoon	Topic	make a deal	hacer un trato	
+Bloodmoon	Topic	make a deal	hacer un trato	DEV-CORE-16: folds into 'making a deal'; only Gualtierus Spurius and Saenus Lusius answer it, not Pemenie (DEC-0176)
 Bloodmoon	Topic	Mantle of Woe	Manto de la tragedia	
 Bloodmoon	Topic	master is gone	amo se ha ido	
 Bloodmoon	Topic	mead	Aguamiel	
@@ -2126,7 +2128,7 @@ Bloodmoon	Topic	Orders	Órdenes
 Bloodmoon	Topic	pick axes	picos de minero	
 Bloodmoon	Topic	please the All-Maker	satisfacer al Creador	
 Bloodmoon	Topic	Progress of Truth		no Spanish record of its own
-Bloodmoon	Topic	promotion	ascenso	
+Bloodmoon	Topic	promotion	ascenso	DEV-CORE-16: folds into 'Advancement'; only Carnius Magius and Falco Galenus answer it, neither answers 'Advancement' (DEC-0176)
 Bloodmoon	Topic	protect these people	proteger a esta gente	
 Bloodmoon	Topic	prove your strength	probar tu fuerza	
 Bloodmoon	Topic	prove your wisdom	probar tu sabiduría	

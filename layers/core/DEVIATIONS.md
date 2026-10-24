@@ -62,20 +62,26 @@ Records: every record whose last master is one its plugin does not name
 tools/checks/check_esm_reverts.py#DEVS).
 Why: DEC-0200, DEC-0202.
 
-## DEV-CORE-4. Renamed interiors are new cells (2026-10-24)
+## DEV-CORE-4. Renamed cells are new cells, and cell arguments take the Spanish names (2026-10-24)
 Source: an interior cell is named in English and holds the master's
-references.
+references; a named exterior and a region show English names; scripts,
+filters, travel and AI packages name all three in English.
 Ours: a renamed interior is a Spanish clone, beside a DELETED record of
 its English name; every vanilla reference of the English cell is deleted
 by RefNum and re-created in the clone, and a plugin that masters an
-expansion re-declares the clone with that expansion's references. Script,
-filter, travel and AI cell arguments name the clone.
+expansion re-declares the clone with that expansion's references. A named
+exterior or a region keeps its record under a Spanish name. Every script,
+filter, travel and AI cell argument names the clone, the exterior or the
+region by its Spanish name ("Roca del Cuervo", "Solstheim, Glaciar
+Mortrag").
 Records: each DELETED Cell record of the plugins and its clone, with the
 deleted references `just cell-stubs` checks
-(tools/checks/check_cell_stubs.py#check).
+(tools/checks/check_cell_stubs.py#check); the Script records and lines
+whose cell arguments name a renamed cell, exterior or region
+(tools/checks/check_esm_reverts.py#cell_pairs).
 Why: DEC-0162, DEC-0236, DEC-0351.
-Cost: a game saved with the English names drops its state in those cells
-(references/openmw f4bec41
+Cost: a game saved with the English names drops its state in the renamed
+interiors (references/openmw f4bec41
 apps/openmw/mwworld/worldmodel.cpp#WorldModel::readRecord), and console
 commands take the Spanish names.
 
@@ -182,3 +188,14 @@ shipped in `layers/core/assets/Fonts/`.
 Records: the font files and the `fallback=` line
 (tools/build/fallback.py#font_line).
 Why: TOOL-0374.
+
+## DEV-CORE-16. Duplicate topics fold into one (2026-10-24)
+Source: Morrowind's and Tribunal's "Advancement" and Bloodmoon's
+"promotion" are separate topics, and so are Morrowind's "making a deal"
+and Bloodmoon's "make a deal".
+Ours: each pair shares one Spanish id, "Ascenso" and "hacer un trato", so
+OpenMW merges each pair into one topic; every line keeps its id and
+filters. No NPC answers both topics of a pair, so no line shadows another.
+Records: the `topics.tsv` rows whose note cites this entry (`just topics`
+fails a Spanish id two English ids share without it).
+Why: DEC-0176.

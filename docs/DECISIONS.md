@@ -1573,3 +1573,14 @@ Rule: A mod layer pins an English mod by sha256 in `references/mods/<layer>/` (G
 Why: the English plugin loaded after core brings back renamed English topics and text, and before core it is undone; the same name keeps dependents loading and stops both copies loading at once. Generation makes non-text drift impossible.
 
 Rejected: `(es)` names; overlay plugins after the English mod; one bundle with core; stored records.
+
+## DEC-0487. "Empire" is "Imperio tamriélico" (2026-10-24)
+
+Rule: The English topic "Empire" is "Imperio tamriélico"; "the Empire" keeps "Imperio". No Spanish text changes: the ten "Tamrielic Empire" lines, already "del Imperio tamriélico", teach the new id, and a line whose English links "Empire" through another name ("Third Empire", "western Empire", "Emperor and Empire") keeps its "Imperio" link and gets an `en-drop` row for "Empire".
+
+Why: both topics were "Imperio", so OpenMW merged them, and the 20 "Empire" lines, inserted first, shadowed the "the Empire" lines of Sellus Gravius (chargen 2124530673720831903), Joncis Dalomax, Jeleen and Llaalam Dredil.
+
+Rejected:
+- "Imperio de Tamriel" for either topic: the Spanish says it in 5 of 28 or 1 of 25 lines the English links.
+- "el Imperio" as an id (DEC-0052).
+- Keeping the merge.

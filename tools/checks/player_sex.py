@@ -589,18 +589,21 @@ def resolve(row: PairRow, index: Index) -> tuple[Located | None, str]:
 
 
 def rehash_renamed(path: str, dirs: Iterable[str], old: str, new: str,
-                   dry_run: bool = False) -> int:
+                   dry_run: bool = False, ids: set[str] | None = None) -> int:
     """Re-hash the male half of each pair in the renamed topic that was in
     sync under `old`, since `male_hash` holds the topic; how many rows.
     `tools/edit/rename_topic.py` runs it after the rename, so a rename alone
     leaves no pair failing. A pair that had already moved keeps its old hash
-    and still fails."""
+    and still fails. `ids`, when given, limits it to those male lines: the
+    lines of one of two topics that share `old`."""
     if not path or not os.path.exists(path):
         return 0
     table = read_table(path)
     index = index_dirs(Path(d) for d in dirs)
     changed_rows = 0
     for row in table.rows:
+        if ids is not None and row.male_id not in ids:
+            continue
         male, _why = resolve(row, index)
         if male is None or male.topic.lower() not in (old.lower(), new.lower()):
             continue

@@ -81,3 +81,14 @@ has our Spanish; the author stays PfP's, as ours is over the field's size.
 Records: each record of the build's refusal report
 (tools/mods/generate.py#refusal_report).
 Why: TOOL-0481. Delete this entry with the draft flag.
+
+## DEV-PFP-6. Core's renames carry over to PfP's records (2026-10-24)
+Source: PfP's records name topics and cells in English: its lines sit under
+English topic ids, and its scripts, filters, travel and AI packages name
+English cells, exteriors and regions.
+Ours: each takes core's Spanish name: a line of a topic core renames sits
+under core's Spanish topic, an AddTopic names the Spanish id, and a cell
+argument names core's Spanish cell, exterior or region.
+Records: PfP's records that name a topic or cell core renames
+(tools/mods/renames.py#Maps).
+Why: TOOL-0480, TOOL-0483; core's renames are DEV-CORE-4 and DEV-CORE-5.

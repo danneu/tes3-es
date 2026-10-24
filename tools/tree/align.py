@@ -795,8 +795,9 @@ def forced_pairs(en_topics: list[Topic], es_topics: list[Topic],
     pairing over one merged tree and has its own evidence (a vote over the
     aligned lines) for what is left unpaired, therefore keeps its stages.
 
-    Two records of one master can share an id (the Spanish plugin gave
-    `Empire` and `the Empire` the same name, `Imperio`), and so can two rows.
+    Two records of one master can share an id (the Spanish plugin once gave
+    `Empire` and `the Empire` the same name, `Imperio`; `just topics` now
+    fails such a pair unless it is a declared fold), and so can two rows.
     Such a row cannot say which record it means, so it is skipped in silence
     and the stages decide, exactly as they did before the registry. The same
     holds for every row when the caller supplies no `en_meta`/`es_meta`: the

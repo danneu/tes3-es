@@ -246,6 +246,62 @@ class CheckTest(unittest.TestCase):
         self.assertIn("the stages say 'nieve'", warnings[0])
 
 
+class FoldTest(unittest.TestCase):
+    """One Spanish id for two English topics merges them in the engine:
+    "Empire" and "the Empire" were both "Imperio", and the 20 "Empire"
+    lines shadowed the "the Empire" ones. A fold the project keeps is a
+    `<DEV id>: <why>` note on each of its rows."""
+
+    LIVE = frozenset({"DEV-CORE-16"})
+    NOTE = "DEV-CORE-16: no NPC answers both (DEC-0176)"
+
+    def problems(self, *rows: topics.Row) -> list[tuple[str, str, str]]:
+        found = topics.fold_problems(topics.Registry(rows), self.LIVE)
+        return [(p.kind, p.master, p.topic_en) for p in found]
+
+    def test_two_english_topics_of_one_master_under_one_id_fail(self) -> None:
+        self.assertEqual(
+            self.problems(topics.Row("Morrowind", "Topic", "Empire", "Imperio", ""),
+                          topics.Row("Morrowind", "Topic", "the Empire", "Imperio", "")),
+            [("merged", "Morrowind", "Empire"), ("merged", "Morrowind", "the Empire")])
+
+    def test_masters_count_as_one_and_case_folds(self) -> None:
+        self.assertEqual(
+            self.problems(topics.Row("Morrowind", "Topic", "Advancement", "Ascenso", ""),
+                          topics.Row("Bloodmoon", "Topic", "promotion", "ascenso", self.NOTE)),
+            [("merged", "Morrowind", "Advancement")])
+
+    def test_a_declared_fold_passes_and_one_english_id_in_many_masters_is_no_fold(
+            self) -> None:
+        self.assertEqual(
+            self.problems(topics.Row("Morrowind", "Topic", "Advancement", "Ascenso", self.NOTE),
+                          topics.Row("Tribunal", "Topic", "Advancement", "Ascenso", self.NOTE),
+                          topics.Row("Bloodmoon", "Topic", "promotion", "ascenso", self.NOTE),
+                          topics.Row("Tribunal", "Topic", "Advancement", "Avance", "")),
+            [])
+
+    def test_a_fold_note_must_name_a_live_entry_and_cite_its_reason(self) -> None:
+        for note in ("DEV-CORE-99: no NPC answers both (DEC-0176)",
+                     "DEV-CORE-16: no NPC answers both", "folds in"):
+            with self.subTest(note=note):
+                self.assertEqual(
+                    self.problems(topics.Row("Morrowind", "Topic", "a", "x", self.NOTE),
+                                  topics.Row("Morrowind", "Topic", "b", "x", note)),
+                    [("merged", "Morrowind", "b")])
+
+    def test_a_fold_note_on_an_unshared_id_is_stale(self) -> None:
+        self.assertEqual(
+            self.problems(topics.Row("Morrowind", "Topic", "a", "x", self.NOTE)),
+            [("stale-fold", "Morrowind", "a")])
+
+    def test_the_repository_registry_declares_every_fold(self) -> None:
+        from tools.checks import deviations
+        layout = tree()
+        registry = topics.read_registry(layout.path(None, "topics"))
+        self.assertEqual(topics.fold_problems(registry, deviations.live_ids(layout, None)),
+                         [])
+
+
 class RenameTest(unittest.TestCase):
     """tools/edit/rename_topic.py keeps the registry row in step with a rename."""
 

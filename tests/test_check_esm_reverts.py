@@ -3,6 +3,7 @@ import collections
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 from typing import Any
 
 from tools.checks import check_esm_reverts as drift  # noqa: E402
@@ -479,7 +480,8 @@ class DeclaredTests(unittest.TestCase):
         live = frozenset({'DEV-CORE-1', 'DEV-CORE-14', 'DEV-CORE-15'})
         self.assertEqual(drift.undeclared('CORE', tally, live), [
             'esm-reverts: new-excuse excuses 1 and names no DEV entry (DEVS)',
-            'esm-reverts: override DEV-CORE-99 excuses 1 under DEV-CORE-99, no live entry'])
+            'esm-reverts: override DEV-CORE-99 excuses 1 under DEV-CORE-99, no live entry',
+            'esm-reverts: topic-merge excuses 2 under DEV-CORE-16, no live entry'])
         self.assertIn('esm-reverts: header excuses 3 under DEV-CORE-1, no live entry',
                       drift.undeclared('CORE', tally, frozenset({'DEV-CORE-14', 'DEV-CORE-15'})))
         self.assertIn('esm-reverts: the font line (DEV-CORE-15) is no live entry',
@@ -487,15 +489,27 @@ class DeclaredTests(unittest.TestCase):
         self.assertEqual(drift.survey('ED', collections.Counter({'header': 1, 'keep DEV-ED-3': 2})),
                          ['excused: header 1 (DEV-ED-1, DEV-ED-2)', 'excused: keep DEV-ED-3 2 (DEV-ED-3)'])
 
-    def test_every_declared_entry_is_live(self) -> None:
+    def test_a_category_naming_no_entry_fails(self) -> None:
+        """Regression: an empty tuple once let `topic-merge` excuse its
+        topics with no entry behind it."""
+        tally = collections.Counter({'header': 1})
+        with mock.patch.dict(drift.DEVS, {'CORE': {'header': ()}}):
+            self.assertEqual(drift.undeclared('CORE', tally,
+                                              frozenset({'DEV-CORE-14', 'DEV-CORE-15'})),
+                             ['esm-reverts: header excuses 1 and names no DEV entry (DEVS)'])
+
+    def test_every_declared_entry_is_live_and_the_layers_own(self) -> None:
         from tools.checks import deviations
         from tools.layout import tree
         live = deviations.live_ids(tree())
         for tag, table in drift.DEVS.items():
             for category, ids in table.items():
+                with self.subTest(tag=tag, category=category):
+                    self.assertTrue(ids)
                 for dev in ids:
                     with self.subTest(tag=tag, category=category):
                         self.assertIn(dev, live)
+                        self.assertTrue(dev.startswith(f'DEV-{tag}-'), dev)
 
 
 if __name__ == '__main__':

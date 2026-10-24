@@ -142,7 +142,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 
 ## Topics and links
 
-- Rename a topic id only through `tools/edit/rename_topic.py`; filters naming a class, race or faction stay. One DELETED Dialogue record deletes the English original, placed as DEC-0004 says, once every English info sits under the Spanish topic. (DEC-0004)
+- Rename a topic id only through `tools/edit/rename_topic.py`; filters naming a class, race or faction stay. One DELETED Dialogue record deletes the English original once every English info sits under the Spanish topic. (DEC-0004)
 - Spanish dialogue links exactly the topics its English links. `layers/core/links.tsv` is the declared link manifest and the one list of link exceptions, each declared per line, edited by hand from `check` output and never cleared by a reseed. (DEC-0173, TOOL-0301)
 - Every topic the English makes learnable stays learnable, through the spoken line the English uses, never by an AddTopic or a keep row; every AddTopic names a live topic. A topic with no English counterpart that fits no DEC-0348 exception is removed. (DEC-0300, DEC-0348)
 - OpenMW links a topic id wherever it starts a word, nothing checked after it, and only for an NPC who answers it; painting teaches it. So an id inside a longer word links half of it, and a prefix id loses its link inside a longer id. (DEC-0064, DEC-0075, DEC-0235)
@@ -157,7 +157,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 - One Spanish topic per English topic across the masters: a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only when each topic is reachable and no NPC answers both. (DEC-0176)
 - Books, quest names, DELETED topics and Voice lines (LINE_TYPES is Topic, Greeting, Persuasion) never carry links; `protect.links_text` and `Vocabulary.add` skip them. (DEC-0042, DEC-0078, DEC-0133)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain (`tools/links/topic_collisions.py#copy_owners`); an info aligned by its own id needs its own. A twin's English is its male line's, even after a look-alike of the other sex (`tools/tree/align.py#copy_source`). (TOOL-0276)
-- Settled topic ids: "vampiros de ceniza" (term row), "centurión araña", "fe verdadera", "esclava" and "esclava fugitiva" (notes on their teaching lines), "Necio de Azura", "desvelo eterno", "mi única amiga", "lugares altos", "este asunto", "unirte a X", "las Manos". (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300)
+- Settled topic ids: "vampiros de ceniza" (term row), "centurión araña", "fe verdadera", "esclava" and "esclava fugitiva" (notes on their teaching lines), "Necio de Azura", "desvelo eterno", "mi única amiga", "lugares altos", "este asunto", "unirte a X", "las Manos", "Imperio tamriélico" ("Empire"). (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 
 ## Dialogue
 
@@ -236,12 +236,12 @@ the check set) fails when an entry has no cite here or a cite names none.
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids under a second topic. (DEC-0045)
 - Layers: the Spanish plugins in `layers/core/layer.toml` are the core layer; a child layer declares one parent; a changed field takes the child's term scope (`tools/tree/provenance.py#resolve_fields`). (TOOL-0369)
 - Source filenames keep Spanish letters (`tools/tree/split.py#safe_name`). The Morrowind.ini text is `Ini` records in `layers/core/ini/Morrowind.json`, packed back by the build (`tools/build/ini_text.py`).
-- `align.py` publishes each file atomically and `ctx` drops a candidates sidecar from another snapshot: rerun alignment after an interruption (`tools/tree/align.py`, "Publication").
+- `align.py` publishes each file atomically and `ctx` drops a candidates sidecar from another snapshot: rerun alignment after an interruption.
 - Spellchecking asks `hunspell -l`, never `-a` (`tools/checks/spell.py#ask`).
 - Voice tooling: `just voice-ui` makes and promotes clips per voice group (`tools/voice/ui/__init__.py`); `just voice-stale` lists clips whose text moved, to run after any pass that touches voiced records.
 - The `voice-text` gate holds a voiced line to its own Spanish clip's text, exceptions in `voice-text-keep.tsv`; a twin on its male line's path is held to nothing, one on its own path to its `F` clip, twins of one recording to one text (`tools/checks/voice_text.py`). (DEC-0399, DEC-0415)
 - `just voice-drop` deletes a clip that does not say its line's text (`tools/voice/clips.py`). Promoting a voiced twin's clip moves the twin to the male path plus `F`, deleting it moves it back; `player_sex unsplit` drops a removed twin's own clip unless another line plays it. (DEC-0399)
-- `rename_topic.py` writes the DELETED stub, refuses a live English id without `--force`, takes each plugin's master from `layer.toml`, and rewrites `topics.tsv` and the `links.tsv` rows, case-only ones too, re-hashing synced pairs. (TOOL-0301, TOOL-0369, TOOL-0468)
+- `rename_topic.py` writes the DELETED stub, refuses a live English id without `--force`, and rewrites `topics.tsv` and the `links.tsv` rows, case-only ones too, re-hashing synced pairs; `--english` renames one of two topics sharing an id, which `topics` fails unless folded. (TOOL-0301, TOOL-0369, TOOL-0468, TOOL-0488)
 - Batch round trip: links.tsv governs a spoken line's links (`links_new`, `unprotect`), whole-word `protect` other text; each DialogueInfo item carries ctx's `context`, which `apply` never reads. (TOOL-0325, TOOL-0327)
 - A batch script item is never link-checked, since OpenMW hyperlinks no Choice or MessageBox; its "en" is the English result script and its `pair.other_es` the other half's script (`tools/edit/batch.py#check_item`).
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips a female twin whose pair is accepted when only scan rows name it; `spell-batch` checks a Choice item's shown strings, and `just run finish` fails and applies nothing when it cannot run (`tools/runs/run_loop.py#spell_report`).
@@ -255,7 +255,7 @@ the check set) fails when an entry has no cite here or a cite names none.
 ## Checks
 
 - A check passes on its exit code and its summary counts at the runner's thresholds, and a later success does not erase a failure; `ratchet.tsv` pins counts not yet 0, failing above or below, and `just ratchet` writes them back. (TOOL-0087)
-- Gates at 0: the thresholds of `tools/checks/runner.py#metrics`. `lint` also fails a lone "d" in a name and a name wider than its list's pixel budget in `layers/core/tables/font-widths.txt`, pinned to the shipped TTF's hash; `glyphs` a character missing from the shipped font. (TOOL-0087, TOOL-0301, TOOL-0374)
+- Gates at 0: the thresholds of `tools/checks/runner.py#metrics`. `lint` also fails a lone "d" in a name and a name wider than its list's pixel budget in `layers/core/tables/font-widths.txt`; `glyphs` a character missing from the shipped font. (TOOL-0087, TOOL-0301, TOOL-0374)
 - `typography` (`tools/checks/typography.py`) gates marks, spaces, invisible characters, quotes, "--", lowered capitals, numbers, gold, months, "Lord", placeholders (letters glued to one fail) and book tags. `topic-graph`, `topic-collisions` and `links` are diagnostics. (TOOL-0301, TOOL-0464)
 - `tools/tree/keeps.py` reads every TSV exception file; a stale row fails, and a row is for a finding that is no fault, never for unfinished work. The stale rows of `variety-keep.txt` and `spell-nofix.txt` do not fail. (TOOL-0181)
 - The pre-commit hook runs no check: `tools/checks/runner.py#commit_gate` accepts a commit only with the tree equal to the index and a passing full receipt of it; `SKIP_CHECKS=1` bypasses. (TOOL-0369, TOOL-0391, TOOL-0440)

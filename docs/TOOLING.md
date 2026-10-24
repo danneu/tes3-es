@@ -653,3 +653,11 @@ Rule: `esm-reverts` counts each excuse it makes in code by category, and tools/c
 Why: a logic change must not land without a DEV entry, and the survey of a layer's deviations becomes the tool's, not a scratch script.
 
 Rejected: a DEV cite per excused record; the categories are what the entries state.
+
+## TOOL-0488. One Spanish topic id per English topic, unless declared a fold (2026-10-24)
+
+Rule: `just topics` fails a Spanish Topic id that `topics.tsv` pairs with two English ids, the masters counted as one, unless each of its rows reads `<DEV id>: <why>` (tools/checks/deviations.py#note_problem) citing its DEC entry; such a note on an unshared id is stale. `rename_topic.py --english <id>` renames only the record whose infos vote for that English topic, with its registry row, its lines' `dialogue` and player-sex rows, and the AddTopics whose English adds it; links.tsv `topic` rows stay for `linkmap check`. An esm-reverts category naming no entry fails.
+
+Why: "Empire" and "the Empire" shared "Imperio" unseen and shadowed lines (DEC-0487).
+
+Rejected: one master at a time (the engine merges across them); moving the shared id's link rows by guess.

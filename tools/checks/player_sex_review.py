@@ -233,13 +233,15 @@ def read(path: str) -> Reviewed:
 
 
 def renamed_topic(path: str, plugins: set[str], old: str, new: str, column: int,
-                  dry_run: bool = False) -> int:
+                  dry_run: bool = False, ids: set[str] | None = None) -> int:
     """Rename the topic `old` to `new` in one column of a table whose
     first column is the plugin directory, on the rows of `plugins`; how
     many rows changed. `tools/edit/rename_topic.py` runs it on this table
     (`topic`) and on the pair table (`dialogue`,
     tools/checks/player_sex.py), so a renamed topic's verdicts and pairs
-    move with it. Every other line stays as written."""
+    move with it. `ids`, when given, limits it to the rows whose second
+    column (the line's id) is one of them: the lines of one of two topics
+    that share `old`. Every other line stays as written."""
     if not path or not os.path.exists(path):
         return 0
     wanted = {plugin.lower() for plugin in plugins}
@@ -250,7 +252,8 @@ def renamed_topic(path: str, plugins: set[str], old: str, new: str, column: int,
             continue
         parts = body.split('\t')
         if (len(parts) > column and parts[0].strip().lower() in wanted
-                and parts[column].strip().lower() == old.lower()):
+                and parts[column].strip().lower() == old.lower()
+                and (ids is None or parts[1].strip() in ids)):
             parts[column] = new
             lines[n] = '\t'.join(parts)
             changed += 1

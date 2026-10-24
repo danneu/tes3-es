@@ -92,9 +92,8 @@ INFO_IDS = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction", "p
 # The DEVIATIONS.md entries (tools/checks/deviations.py) that state each
 # excuse this check makes, by the layer's `deviations` tag: a category that
 # excuses anything must name only live entries, so a logic change cannot
-# land on an excuse no entry declares. A category missing here fails the
-# same way. An empty tuple is an excuse no entry states yet: the survey
-# shows it, and STATUS.md holds it open. A mod layer's override rows
+# land on an excuse no entry declares. A category missing here, or naming
+# no entry, fails the same way. A mod layer's override rows
 # (tools/mods/overrides.py) and a keep row carry their own entry, counted as
 # `override <DEV id>` and `keep <DEV id>`.
 DEVS: dict[str, dict[str, tuple[str, ...]]] = {
@@ -104,7 +103,7 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "expansion": ("DEV-CORE-3",),       # last defined by a master the plugin does not name
         "cell-rename": ("DEV-CORE-4",),     # DELETED cells, clones, cell arguments
         "topic-rename": ("DEV-CORE-5",),    # DELETED topics, AddTopic ids, re-created infos
-        "topic-merge": (),                  # two English topics under one Spanish one
+        "topic-merge": ("DEV-CORE-16",),    # two English topics under one Spanish one
         "speaker-sex": ("DEV-CORE-7",),     # Female copies
         "player-sex": ("DEV-CORE-8",),      # female twins and their male lines' PcSex 0
         "journal-flags": ("DEV-CORE-9",),   # a Journal entry's quest_state
@@ -114,13 +113,13 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
     "PFP": {
         "header": ("DEV-PFP-4",),
         "sex-split": ("DEV-PFP-3",),        # core's PcSex, speaker sex and F clip on PfP's lines
-        "cell-rename": ("DEV-CORE-4",),     # core's renames carried to the mod
-        "topic-rename": ("DEV-CORE-5",),
+        "cell-rename": ("DEV-PFP-6",),      # core's renames carried to the mod
+        "topic-rename": ("DEV-PFP-6",),
     },
+    # Expansion Delay names no renamed topic or cell; one that appears fails
+    # as undeclared until the layer states it.
     "ED": {
         "header": ("DEV-ED-1", "DEV-ED-2"),
-        "cell-rename": ("DEV-CORE-4",),
-        "topic-rename": ("DEV-CORE-5",),
     },
 }
 # What the plugins ship beside their records, which this check never reads,
@@ -136,7 +135,8 @@ def count(tally: "collections.Counter[str] | None", category: str, n: int = 1) -
 
 
 def dev_ids(tag: str, category: str) -> tuple[str, ...] | None:
-    """The entries that state a category's excuses; None when none is declared."""
+    """The entries that state a category's excuses; None or empty when none
+    is declared, which `undeclared` fails alike."""
     kind, _, dev = category.partition(" ")
     if kind in ("override", "keep") and dev:
         return (dev,)
@@ -149,7 +149,7 @@ def undeclared(tag: str, tally: "collections.Counter[str]", live: frozenset[str]
     out: list[str] = []
     for category, n in sorted(tally.items()):
         ids = dev_ids(tag, category)
-        if ids is None:
+        if not ids:
             out.append(f"esm-reverts: {category} excuses {n} and names no DEV entry (DEVS)")
         out += [f"esm-reverts: {category} excuses {n} under {d}, no live entry"
                 for d in ids or () if d not in live]

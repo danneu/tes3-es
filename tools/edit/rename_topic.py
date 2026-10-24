@@ -73,6 +73,20 @@ A new id that itself equals a live English Topic id (of any master) is
 refused, unless --force: this is the same trap in reverse, and letting it
 through would just relocate the bug to the next rename of that topic.
 
+Two English topics of one master can share a Spanish id (the engine then
+merges them; `just topics` refuses it unless declared as a fold). `--english
+<id>` renames only the Spanish Dialogue record that translates that English
+topic: the record with the old id whose infos share the most ids with that
+English topic, in the master the directory translates (as
+`align.pair_topics` stage 1 votes). It exits before any write when no record
+of the old id wins that vote. Everything else is scoped the same way: the
+registry row whose `topic_en` is that topic; the `dialogue` column of
+links.tsv and the player-sex rows on the chosen record's infos; an AddTopic
+only where the master's English record of that id adds that English topic.
+The `topic` column of links.tsv and the phrase-forms rows stay: they name
+the shared id, which cannot say which topic a line links, so `linkmap check`
+tells which rows move.
+
 A case-only rename ("Huevo del Tiempo" -> "Huevo del tiempo") changes no id
 the engine sees, since topic ids compare without case: it never writes a
 stub (the stub would delete the renamed topic itself) and is never refused.
@@ -88,6 +102,8 @@ Usage:
     rename_topic.py --dry-run <old> <new> <src_dir>...   report, write nothing
     rename_topic.py --force <old> <new> <src_dir>...     allow new == a live
                                                           English topic id
+    rename_topic.py --english <English id> <old> <new> <src_dir>...
+                                     rename only the record translating it
 """
 
 import os
@@ -143,6 +159,96 @@ def any_live_english_topic(topic_id_low: str) -> str | None:
         if live_english_topic(master, topic_id_low):
             return master
     return None
+
+
+def english_topics(master: str) -> dict[str, set[str]]:
+    """Each live English Topic of `master` (folded id) -> its info ids."""
+    out: dict[str, set[str]] = {}
+    current: set[str] | None = None
+    for rec in en_master_records(master):
+        if rec.get("type") == "Dialogue":
+            current = None
+            if (rec.get("dialogue_type") == "Topic" and isinstance(rec.get("id"), str)
+                    and not align.deleted(rec)):
+                current = out.setdefault(str(rec["id"]).lower(), set())
+        elif rec.get("type") == "DialogueInfo" and current is not None:
+            current.add(str(rec.get("id")))
+    return out
+
+
+def english_record(master: str, rtype: str, rid: str) -> dict[str, object] | None:
+    """The master's English record of this type and id (folded), if any."""
+    index = _en_index_cache.get(master)
+    if index is None:
+        index = {(str(r.get("type")), str(r.get("id", "")).lower()): r
+                 for r in en_master_records(master)
+                 if r.get("type") in ("DialogueInfo", "Script")}
+        _en_index_cache[master] = index
+    return index.get((rtype, rid.lower()))
+
+
+_en_index_cache: dict[str, dict[tuple[str, str], dict[str, object]]] = {}
+
+
+def english_adds(master: str, rtype: str, rid: str, english: str) -> bool:
+    """Whether the master's English record of this id adds `english` by
+    AddTopic: the test an AddTopic of a shared Spanish id passes to move."""
+    rec = english_record(master, rtype, rid)
+    if rec is None:
+        return False
+    text = rec.get("script_text" if rtype == "DialogueInfo" else "text")
+    return isinstance(text, str) and bool(sub_addtopic(text, addtopic_patterns(english), "")[1])
+
+
+class Selection:
+    """The Spanish Dialogue records that translate one English topic, when
+    two share the old id: (file, index) of each, and their info ids."""
+
+    def __init__(self) -> None:
+        self.records: set[tuple[str, int]] = set()
+        self.infos: set[str] = set()
+        self.passed: list[str] = []   # records of the old id another topic won
+
+    def chosen(self, path: str, n: int) -> bool:
+        return (path, n) in self.records
+
+
+def select(old: str, english: str, dirs: list[str]) -> Selection:
+    """The live Topic records of `old` whose infos vote for `english` in the
+    master their directory translates; exits when none does."""
+    low, want = old.lower(), english.lower()
+    chosen = Selection()
+    for d in dirs:
+        en = english_topics(master_of_dir(d))
+        for path in json_files(d):
+            records = split.load(path)
+            if not isinstance(records, list):
+                continue
+            block: tuple[int, list[str]] | None = None
+            blocks: list[tuple[int, list[str]]] = []
+            for n, rec in enumerate(records):
+                if rec.get("type") == "Dialogue":
+                    block = None
+                    if (rec.get("dialogue_type") == "Topic" and isinstance(rec.get("id"), str)
+                            and rec["id"].lower() == low and not align.deleted(rec)):
+                        block = (n, [])
+                        blocks.append(block)
+                elif rec.get("type") == "DialogueInfo" and block is not None:
+                    block[1].append(str(rec.get("id")))
+            for n, ids in blocks:
+                votes = {topic: len(set(ids) & infos) for topic, infos in en.items()}
+                mine = votes.pop(want, 0)
+                rival = max(votes.items(), key=lambda kv: kv[1], default=("", 0))
+                if mine > rival[1]:
+                    chosen.records.add((path, n))
+                    chosen.infos.update(ids)
+                else:
+                    chosen.passed.append(f"{path} ({mine} infos of {english!r}, "
+                                         f"{rival[1]} of {rival[0]!r})")
+    if not chosen.records:
+        sys.exit(f"rename_topic: no Topic record {old!r} holds the infos of the "
+                 f"English topic {english!r} in {', '.join(dirs)}")
+    return chosen
 
 
 def has_deleted_stub(dirs: list[str], topic_id_low: str) -> bool:
@@ -256,15 +362,25 @@ def move_file(path: str, dst: str) -> None:
 
 
 def rename_in_dir(
-    old: str, new: str, src_dir: str, dry_run: bool = False
+    old: str, new: str, src_dir: str, dry_run: bool = False,
+    english: str | None = None, chosen: Selection | None = None,
 ) -> tuple[dict[str, int], list[str]]:
+    """Rename in one plugin directory; with `english` and `chosen`, only the
+    chosen Dialogue records and the AddTopic calls whose English adds that
+    topic (the module docstring)."""
     pats = addtopic_patterns(old)
+    master = master_of_dir(src_dir) if english else ""
+
+    def adds(rtype: str, rec: dict[str, object]) -> bool:
+        return not english or english_adds(master, rtype, str(rec.get("id", "")), english)
+
     low = old.lower()
     counts = {
         "dialogue": 0,
         "script_text": 0,
         "script": 0,
         "filter_skipped": 0,
+        "addtopic_skipped": 0,
         "files": 0,
     }
     dialogue_dirs: list[str] = []
@@ -278,7 +394,7 @@ def rename_in_dir(
         changed = False
         topic_here = False
 
-        for rec in records:
+        for n, rec in enumerate(records):
             rtype = rec.get("type")
 
             if (
@@ -286,6 +402,7 @@ def rename_in_dir(
                 and rec.get("dialogue_type") == "Topic"
                 and isinstance(rec.get("id"), str)
                 and rec["id"].lower() == low
+                and (chosen is None or chosen.chosen(path, n))
             ):
                 rec["id"] = new
                 counts["dialogue"] += 1
@@ -295,10 +412,12 @@ def rename_in_dir(
             if rtype == "DialogueInfo":
                 st = rec.get("script_text")
                 if isinstance(st, str) and st:
-                    st2, n = sub_addtopic(st, pats, new)
-                    if n:
+                    st2, hits = sub_addtopic(st, pats, new)
+                    if hits and not adds("DialogueInfo", rec):
+                        counts["addtopic_skipped"] += hits
+                    elif hits:
                         rec["script_text"] = st2
-                        counts["script_text"] += n
+                        counts["script_text"] += hits
                         changed = True
                 for flt in rec.get("filters") or []:
                     fid = flt.get("id")
@@ -310,10 +429,12 @@ def rename_in_dir(
             if rtype == "Script":
                 txt = rec.get("text")
                 if isinstance(txt, str) and txt:
-                    txt2, n = sub_addtopic(txt, pats, new)
-                    if n:
+                    txt2, hits = sub_addtopic(txt, pats, new)
+                    if hits and not adds("Script", rec):
+                        counts["addtopic_skipped"] += hits
+                    elif hits:
                         rec["text"] = txt2
-                        counts["script"] += n
+                        counts["script"] += hits
                         changed = True
 
         if not changed:
@@ -350,6 +471,9 @@ def rename_in_dir(
             f"equal to {old!r} alone (filter_type "
             f"{', '.join(sorted(skipped_types))}) -- filters never name a topic"
         )
+    if counts["addtopic_skipped"]:
+        print(f"  note: left {counts['addtopic_skipped']} AddTopic {old!r} alone: "
+              f"their English does not add {english!r}")
     return counts, dialogue_dirs
 
 
@@ -380,14 +504,16 @@ def check_masters(dirs: list[str], path: str) -> None:
 
 
 def update_registry(old: str, new: str, masters: set[str], path: str,
-                    dry_run: bool = False) -> int:
-    """Point the registry rows of `masters` at the new Spanish topic id."""
+                    dry_run: bool = False, english: str | None = None) -> int:
+    """Point the registry rows of `masters` at the new Spanish topic id;
+    with `english`, only the row of that English topic."""
     registry = topics.read_registry(path)
     rows: list[topics.Row] = []
     changed = 0
     for row in registry.rows:
         if (row.kind == topics.TOPIC and row.master in masters
-                and row.topic_es.lower() == old.lower()):
+                and row.topic_es.lower() == old.lower()
+                and (english is None or row.topic_en.lower() == english.lower())):
             row = topics.Row(row.master, row.kind, row.topic_en, new, row.note)
             changed += 1
         rows.append(row)
@@ -413,10 +539,13 @@ PAIRS: str | None = None
 SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
 
 
-def renamed_manifest(old: str, new: str, path: str
+def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None
                      ) -> tuple[list[linkmap.Row], int]:
     """The manifest's rows with `old` renamed to `new`, and how many changed.
 
+    With `ids` (the infos of the one topic `--english` chose), only the
+    `dialogue` column of those lines moves; the `topic` column, the shared
+    id, stays for `linkmap check` to sort out.
     Exits before anything is written when the rename would give two rows
     one key (`linkmap.read_map` would refuse the file afterwards). A
     missing manifest gives no rows.
@@ -426,9 +555,9 @@ def renamed_manifest(old: str, new: str, path: str
     changed = 0
     for row in linkmap.read_map(path):
         topic, dialogue = row.topic, row.dialogue
-        if row.kind in SPANISH_KINDS and topic.lower() == low:
+        if ids is None and row.kind in SPANISH_KINDS and topic.lower() == low:
             topic = new
-        if dialogue.lower() == low:
+        if dialogue.lower() == low and (ids is None or row.id in ids):
             dialogue = new
         if (topic, dialogue) != (row.topic, row.dialogue):
             row = linkmap.Row(row.kind, row.id, dialogue, topic, row.word,
@@ -446,7 +575,25 @@ def renamed_manifest(old: str, new: str, path: str
     return rows, changed
 
 
+def take_english(argv: list[str]) -> tuple[list[str], str | None]:
+    """Remove `--english <id>` (or `--english=<id>`) from argv; its value."""
+    out: list[str] = []
+    english: str | None = None
+    rest = iter(argv)
+    for arg in rest:
+        if arg == "--english":
+            english = next(rest, "")
+        elif arg.startswith("--english="):
+            english = arg.split("=", 1)[1]
+        else:
+            out.append(arg)
+    if english is not None and not english:
+        sys.exit("rename_topic: --english needs an English topic id")
+    return out, english
+
+
 def main(argv: list[str]) -> None:
+    argv, english = take_english(argv)
     dry_run = "--dry-run" in argv[1:]
     force = "--force" in argv[1:]
     argv = [a for a in argv if a not in ("--dry-run", "--force")]
@@ -475,9 +622,10 @@ def main(argv: list[str]) -> None:
         "script_text": 0,
         "script": 0,
         "filter_skipped": 0,
+        "addtopic_skipped": 0,
         "files": 0,
     }
-    print(f"{old!r} -> {new!r}")
+    print(f"{old!r} -> {new!r}" + (f" (English {english!r} only)" if english else ""))
     if dry_run:
         print("dry run: nothing will be written")
     low = old.lower()
@@ -497,12 +645,17 @@ def main(argv: list[str]) -> None:
     registry_path = REGISTRY or str(layout.place(layer, "topics"))
     manifest_path = LINKMAP or str(layout.place(layer, "links"))
     check_masters(dirs, registry_path)
-    manifest, manifest_rows = renamed_manifest(old, new, manifest_path)
+    chosen = select(old, english, dirs) if english else None
+    ids = chosen.infos if chosen else None
+    if chosen:
+        for passed in chosen.passed:
+            print(f"  left alone: {passed}")
+    manifest, manifest_rows = renamed_manifest(old, new, manifest_path, ids)
     masters: set[str] = set()
     renamed_plugins: set[str] = set()
     master_dialogue_dirs: dict[str, list[str]] = {}
     for d in dirs:
-        counts, dialogue_dirs = rename_in_dir(old, new, d, dry_run)
+        counts, dialogue_dirs = rename_in_dir(old, new, d, dry_run, english, chosen)
         if counts["dialogue"]:
             master = master_of_dir(d)
             masters.add(master)
@@ -513,7 +666,7 @@ def main(argv: list[str]) -> None:
 
     if masters:
         rows = update_registry(old, new, masters, path=registry_path,
-                               dry_run=dry_run)
+                               dry_run=dry_run, english=english)
         print(f"  topics.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{rows} ({', '.join(sorted(masters))})")
         if not rows:
@@ -523,10 +676,17 @@ def main(argv: list[str]) -> None:
             linkmap.write_map(manifest_path, manifest)
         print(f"  links.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{manifest_rows}")
-        forms_rows = phrase_forms.renamed(
-            PHRASE_FORMS or str(layout.place(layer, "phrase-forms")), old, new, dry_run)
-        print(f"  phrase-forms.tsv rows {'to update' if dry_run else 'updated'}: "
-              f"{forms_rows}")
+        if chosen is None:
+            forms_rows = phrase_forms.renamed(
+                PHRASE_FORMS or str(layout.place(layer, "phrase-forms")), old, new, dry_run)
+            print(f"  phrase-forms.tsv rows {'to update' if dry_run else 'updated'}: "
+                  f"{forms_rows}")
+        else:
+            left = sum(1 for row in manifest
+                       if row.kind in SPANISH_KINDS and row.topic.lower() == old.lower())
+            print(f"  links.tsv and phrase-forms.tsv rows naming {old!r} stay "
+                  f"({left} links.tsv rows): run `linkmap check` to move the ones "
+                  f"whose English links {english!r}")
         # The verdict rows and the pairs of the renamed topic's lines move
         # with it, or each verdict is stale and its line unreviewed.
         for name, path, column in (
@@ -535,10 +695,11 @@ def main(argv: list[str]) -> None:
                 ("player-sex-pairs.tsv",
                  PAIRS or str(layout.place(layer, "player-sex-pairs")), 2)):
             moved = player_sex_review.renamed_topic(path, renamed_plugins, old, new, column,
-                                                    dry_run)
+                                                    dry_run, ids)
             print(f"  {name} rows {'to update' if dry_run else 'updated'}: {moved}")
         rehashed = player_sex.rehash_renamed(
-            PAIRS or str(layout.place(layer, "player-sex-pairs")), dirs, old, new, dry_run)
+            PAIRS or str(layout.place(layer, "player-sex-pairs")), dirs, old, new, dry_run,
+            ids)
         print(f"  player-sex-pairs.tsv male hashes {'to update' if dry_run else 'updated'}: "
               f"{rehashed}")
 
