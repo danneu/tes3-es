@@ -26,6 +26,12 @@ class TableTests(unittest.TestCase):
         self.assertEqual((label.numbers, label.anchor, label.lines),
                          ((5.0, 6.0, 11.0, 10.0), 'middle', ['a', 'X']))
 
+    def test_a_label_may_end_with_its_style(self) -> None:
+        maps = bookart.read_table(self.write(
+            'm\ttext\t1 2 12 12 middle glow\tPiedra del sol\nm\tlabel\t1 2 12 12 start\tX\n'))
+        self.assertEqual([(row.anchor, row.style) for row in maps['m']],
+                         [('middle', 'glow'), ('start', '')])
+
     def test_a_bad_row_names_its_line(self) -> None:
         for text in ('m\terase\t1 2 3\tx\n', 'm\tpaint\t1 2 3 4\tx\n',
                      'm\tlabel\t1 2 3 4\tx\n', 'm\tlabel\t1 2 3 4 left\tx\n',
@@ -53,6 +59,15 @@ class NameTests(unittest.TestCase):
         self.assertEqual(bookart.retag('<IMG SRC="theempire.tga" WIDTH="377" HEIGHT="253">',
                                        'theempire_377_253', (377, 188)),
                          '<IMG SRC="theempire_377_253.tga" WIDTH="377" HEIGHT="188">')
+
+
+class ArrowTests(unittest.TestCase):
+    def test_a_north_arrow_leans_east_about_its_middle(self) -> None:
+        x0, y0, x1, y1 = bookart.tilted((10, 20, 10, 0))
+        self.assertAlmostEqual((x0 + x1) / 2, 10)
+        self.assertAlmostEqual((y0 + y1) / 2, 10)
+        self.assertGreater(x1, x0)
+        self.assertAlmostEqual(((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5, 20)
 
 
 class SizeTests(unittest.TestCase):

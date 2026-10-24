@@ -8,7 +8,8 @@
 #   arrow  tail-x tail-y tip-x tip-y   redraw a direction arrow (text: where it points)
 #   label  x y size leading anchor     Spanish words in the layer's font; "|" breaks lines; a place name
 #   text   x y size leading anchor     the same, for words that name no place
-# x, y is the first baseline; anchor is start, middle or end.
+# x, y is the first baseline; anchor is start, middle or end. A last word
+# "glow" sets white letters on a faint glow, as the stone map's English.
 balmoraregion_377_253	erase	202 0 257 21	to Caldera
 balmoraregion_377_253	erase	202 50 272 76	Balmora
 balmoraregion_377_253	erase	341 54 402 76	to Ghostgate (its arrow sits above)
@@ -186,12 +187,12 @@ magicstonemap4	keep	57 174 100 197	the Water Stone icon
 magicstonemap4	keep	270 236 300 268	the Tree Stone icon
 magicstonemap4	keep	60 275 107 305	the Earth Stone icon
 magicstonemap4	keep	366 327 406 359	the Sun Stone icon
-magicstonemap4	text	293 140 15 15 middle	Piedra del viento
-magicstonemap4	text	378 177 15 15 middle	Piedra de la bestia
-magicstonemap4	text	76 207 15 15 middle	Piedra del agua
-magicstonemap4	text	285 280 15 15 middle	Piedra del árbol
-magicstonemap4	text	83 315.5 15 15 middle	Piedra de la tierra
-magicstonemap4	text	386 369 15 15 middle	Piedra del sol
+magicstonemap4	text	293 140 15 15 middle glow	Piedra del viento
+magicstonemap4	text	378 177 15 15 middle glow	Piedra de la bestia
+magicstonemap4	text	76 207 15 15 middle glow	Piedra del agua
+magicstonemap4	text	285 280 15 15 middle glow	Piedra del árbol
+magicstonemap4	text	83 315.5 15 15 middle glow	Piedra de la tierra
+magicstonemap4	text	386 369 15 15 middle glow	Piedra del sol
 redmountain_377_253	erase	260 11 307 29	Dagon Fel
 redmountain_377_253	erase	302 28 378 45	Sea of Ghosts
 redmountain_377_253	erase	189 93 292 112	Red Mountain

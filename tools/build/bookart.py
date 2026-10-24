@@ -39,6 +39,7 @@ import base64
 from collections.abc import Iterator
 from dataclasses import dataclass
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -62,11 +63,17 @@ MIN_SIZE = 10
 # tall (files/data/mygui/openmw_scroll.layout); 214 leaves the title line
 # above the map, so the whole map shows without scrolling.
 MAX_BOX = (377, 214)
+# Degrees every arrow turns clockwise about its middle: an arrow square to
+# the page reads as a letter, and a tilted one is easier to notice.
+TILT = 15
 # Paper kept around the drawing when it is cropped, in original pixels.
 MARGIN = 4
 ARCHIVES = ('Morrowind.bsa', 'Tribunal.bsa', 'Bloodmoon.bsa')
 KINDS = {'erase': 4, 'scrub': 4, 'keep': 4, 'arrow': 4, 'label': 4, 'text': 4}
 ANCHORS = ('start', 'middle', 'end')
+# A label's look, an optional word after its anchor. The stone map's
+# English is white letters on a faint tan glow, and ours keeps that look.
+STYLES = {'glow': ('white', '#b5a67b')}
 # The words a label may put before a place: "a la Puerta Espiritual".
 DIRECTIONS = ('a la ', 'al ', 'hacia ', 'a ')
 IMG = re.compile(r'<IMG\b[^>]*>', re.IGNORECASE)
@@ -85,6 +92,7 @@ class Row:
     anchor: str
     text: str
     line: int
+    style: str = ''
 
     @property
     def lines(self) -> list[str]:
@@ -102,8 +110,10 @@ def read_table(path: Path) -> dict[str, list[Row]]:
         if len(cells) != 4 or cells[1] not in KINDS or not cells[0] or not cells[3].strip():
             raise ValueError(f'{where}: want map, kind ({", ".join(KINDS)}), numbers and text')
         words = cells[2].split()
-        anchor = ''
+        anchor = style = ''
         if cells[1] in ('label', 'text'):
+            if words and words[-1] in STYLES:
+                style = words.pop()
             anchor = words.pop() if words else ''
             if anchor not in ANCHORS:
                 raise ValueError(f'{where}: a {cells[1]} ends its numbers with {", ".join(ANCHORS)}')
@@ -114,7 +124,7 @@ def read_table(path: Path) -> dict[str, list[Row]]:
         if len(numbers) != KINDS[cells[1]]:
             raise ValueError(f'{where}: a {cells[1]} takes {KINDS[cells[1]]} numbers')
         maps.setdefault(cells[0], []).append(
-            Row(cells[0], cells[1], numbers, anchor, cells[3], number))
+            Row(cells[0], cells[1], numbers, anchor, cells[3], number, style))
     return maps
 
 
@@ -380,10 +390,32 @@ class Font:
         return ''.join(self.line(text, x * SCALE, (y + i * leading) * SCALE, size * SCALE,
                                  row.anchor, halo) for i, text in enumerate(row.lines))
 
+    def styled(self, row: Row) -> str:
+        """A label in its style: the map's ink, or letters on a soft glow."""
+        if not row.style:
+            return f'<g fill="{INK}">{self.label(row)}</g>'
+        fill, glow = STYLES[row.style]
+        return (f'<g fill="{glow}" stroke="{glow}" stroke-width="{HALO * SCALE:.0f}" '
+                f'opacity="0.5" filter="url(#glow)">{self.label(row)}</g>'
+                f'<g fill="{fill}">{self.label(row)}</g>')
+
+
+def tilted(numbers: tuple[float, ...]) -> tuple[float, float, float, float]:
+    """An arrow's tail and tip, turned TILT degrees clockwise about its middle."""
+    x0, y0, x1, y1 = numbers
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    c, s = math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
+
+    def turn(x: float, y: float) -> tuple[float, float]:
+        # y grows down, so this turn is clockwise on the page.
+        return mx + (x - mx) * c - (y - my) * s, my + (x - mx) * s + (y - my) * c
+
+    return (*turn(x0, y0), *turn(x1, y1))
+
 
 def arrow(row: Row) -> str:
-    """A shaft and a filled head, in the map's ink."""
-    x0, y0, x1, y1 = row.numbers
+    """A shaft and a filled head, in the map's ink, turned by TILT."""
+    x0, y0, x1, y1 = tilted(row.numbers)
     dx, dy = x1 - x0, y1 - y0
     n = (dx * dx + dy * dy) ** 0.5
     ux, uy = dx / n, dy / n
@@ -423,7 +455,8 @@ def drawing(rows: list[Row], ink: str, font: Font, width: int, height: int) -> s
             f'<g fill="black">{"".join(font.label(row, halo=True) for row in words)}</g></mask>'
             f'<g mask="url(#halo)">{ink}</g>'
             f'{"".join(arrow(row) for row in rows if row.kind == "arrow")}'
-            f'<g fill="{INK}">{"".join(font.label(row) for row in words)}</g>')
+            f'<filter id="glow"><feGaussianBlur stdDeviation="{SCALE}"/></filter>'
+            f'{"".join(font.styled(row) for row in words)}')
 
 
 def svg(body: str, view: tuple[int, int, int, int], size: tuple[int, int]) -> str:
