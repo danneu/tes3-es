@@ -9,7 +9,7 @@ import { api, enc, errText } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
 import { refreshGroups, setApp } from "./state.js";
 import { setModal, stopJobPolling } from "./bank.js";
-import { enSound, esSound, forgetTake, forgetTakes, isPromoted, lastPlayedTake, playTake } from "./takes.jsx";
+import { candId, enSound, esSound, forgetTake, forgetTakes, isPromoted, lastPlayedTake, playTake } from "./takes.jsx";
 
 export const [rv, setRv] = createStore({
   queue: [], // the queue's items, the shown one first
@@ -23,14 +23,16 @@ export const [rv, setRv] = createStore({
 /* The text a retake speaks and its direction, by path, as the owner typed them. */
 export const [spoken, setSpoken] = createStore({});
 export const [directions, setDirections] = createStore({});
-/* The direction the owner last typed, chose or retook with, and its bank: the
-   next card of that bank starts from it, unless its line has its own. */
-let carried = null;
+/* The direction the owner last typed or used, by bank and tone: the next card
+   of that bank and tone starts from it, over its line's saved one, since a
+   run of similar lines tends to need the same nudge. */
+const carried = new Map();
+const carryKey = (it) => it.group + "|" + it.tone;
 
 /* The card's direction box: what the owner sets here carries to the next card. */
 export function setDirection(path, value) {
   setDirections(path, value);
-  carried = { group: item() && item().group, direction: value };
+  if (item()) carried.set(carryKey(item()), value);
 }
 
 /* Save the shown bank's kept tags; the server answers with them as stored. */
@@ -82,7 +84,7 @@ export async function openReview() {
   stopJobPolling();
   setModal(null);
   forgetTakes();
-  carried = null;
+  carried.clear();
   batch(() => {
     setRv({ queue: [], history: [], file: null, loaded: false, error: null, acted: false,
       busy: null });
@@ -112,9 +114,9 @@ async function showItem() {
     return;
   }
   if (item() !== shown) return;
-  if (carried && carried.group === shown.group && directions[f.path] === undefined &&
-      !f.direction) {
-    setDirections(f.path, carried.direction);
+  const carry = carried.get(carryKey(shown));
+  if (carry !== undefined && directions[f.path] === undefined && carry !== (f.direction || "")) {
+    setDirections(f.path, carry);
   }
   setRv("file", f);
   if (rv.acted) playCard(shown, f);
@@ -198,6 +200,8 @@ export const keep = () => act("keep", async (f) => {
    take reaches the game. */
 export const useTake = (id) => act("use", async (f) => {
   await api("POST", "/api/promote", { path: f.path, candidate: id });
+  const used = (f.candidates || []).find((c) => candId(c) === id);
+  if (used && item()) carried.set(carryKey(item()), used.direction || "");
   done();
 });
 

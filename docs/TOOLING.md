@@ -853,11 +853,11 @@ Rejected: a history kept in the browser (lost on reload, and a fix would need it
 
 ## TOOL-0519. A bank keeps its voice's favourite tags; review carries a direction (2026-10-25)
 
-Rule: a bank's `tags` in `voices.json` list the audio tags the owner keeps for its voice (`tools/voice/ui/store.py#prepare_tags`); a save without them keeps them, as with `tones`. The voice panel edits them, the review card shows them as buttons that add or take out a tag in the direction, and a line's direction box suggests them. In review, the direction the owner last typed or chose starts the next card of the same bank, unless that line has its own (`tools/voice/ui/web/src/review.js#setDirection`); it is sent only on a retake.
+Rule: a bank's `tags` in `voices.json` are the audio tags the owner keeps for its voice (`tools/voice/ui/store.py#prepare_tags`); a save without them keeps them. The voice panel edits them; the review card shows them as buttons that toggle a tag in the direction. In review, the direction last typed or used starts the next card of the same bank and tone, over its line's saved one (`tools/voice/ui/web/src/review.js#carried`); only a retake sends it.
 
 Why: on h/f, retakes tagged "taunting", "condescending" or "sharply" beat the plain voice, and the owner wants them at hand and kept across a run of one voice's lines.
 
-Rejected: tags per tone (the owner's tags nudge any line of the voice); carrying across banks (another voice wants other tags).
+Rejected: tags per tone (tags nudge any line of the voice); carrying across banks or tones (they want other tags); yielding to a line's saved direction (a fill saves one on every line).
 
 ## TOOL-0521. A mod check reads the parent's plugins once, through its one `Maps` (2026-10-25, extends TOOL-0494)
 
