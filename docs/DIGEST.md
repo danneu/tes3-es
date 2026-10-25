@@ -247,7 +247,7 @@ cite (DEC-0447). `just digest` checks the cites.
 - A run goes `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts the draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in its own profile; buttons and maps redrawn in our font (`tools/build/`). (TOOL-0515, TOOL-0516, TOOL-0517)
 - Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
-- A variety lexicon row needs no code change: `tools/checks/variety.py#any_of` builds the prefilter from the rules themselves. "achís" is on the vosotros stop list. (DEC-0194)
+- A variety lexicon row needs no code change: `tools/checks/literals.py#required` derives each rule's prefilter. "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`, and lint fails a `name` row no Spanish name equals. (DEC-0333, TOOL-0181)
 - `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>", and refuses a pair left alike unless a note starts "unsplit:" or "identical:". (TOOL-0465, TOOL-0466)
 

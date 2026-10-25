@@ -3,7 +3,6 @@ import contextlib
 import io
 import json
 from pathlib import Path
-import re
 import tempfile
 import unittest
 
@@ -26,37 +25,7 @@ def reference_lexicon_hits(text: str, lexicon: variety.Lexicon) -> list[tuple[in
 
 
 class GateTests(unittest.TestCase):
-    """`variety.any_of` is a filter: wherever a rule matches, the gate must."""
-
-    def test_a_top_level_branch_keeps_its_own_start(self) -> None:
-        # Factoring the word start out of "BEG foo|bar" must not bind it to "bar".
-        gate = variety.any_of([variety.BEG + "foo|bar", variety.BEG + "baz"], 0)
-        for text in ("xbar", "foo", "baz"):
-            with self.subTest(text=text):
-                self.assertIsNotNone(gate.search(text))
-        self.assertIsNone(gate.search("xfoo"))
-
-    def test_named_groups_join_and_backreferences_refuse(self) -> None:
-        gate = variety.any_of(["(?P<w>uno)", variety.BEG + "(?P<w>dos)"], 0)
-        self.assertIsNotNone(gate.search("dos"))
-        for pattern in (r"(a)\1", "(?P<w>a)(?P=w)"):
-            with self.subTest(pattern=pattern), self.assertRaises(ValueError):
-                variety.any_of([pattern], 0)
-        self.assertIsNone(variety.any_of([], 0).search("anything"))
-
-    def test_beg_moves_to_the_front_of_its_lookbehinds(self) -> None:
-        beg = variety.BEG
-        moved = variety.beg_first(r"(?<!lo que )(?<![(\])])" + beg + "vale")
-        self.assertEqual(moved, beg + r"(?<!lo que )(?<![(\])])vale")
-        for pattern in (beg + "(?<!x)vale", "(?<!x)vale", "vale" + beg, "(?<!x)" + beg + "*"):
-            with self.subTest(pattern=pattern):
-                self.assertEqual(variety.beg_first(pattern), pattern)
-        rule = r"(?<!lo que )" + beg + r"(?P<w>vale)(?=\s*[.,?!])"
-        gate = variety.any_of([rule], re.I)
-        self.assertTrue(gate.pattern.startswith(beg))
-        for text in ("Vale.", "¿vale?", "lo que vale.", "Esto vale!", "avale.", "vale la pena"):
-            with self.subTest(text=text):
-                self.assertEqual(gate.search(text) is None, re.search(rule, text, re.I) is None)
+    """The vosotros gate is a filter: wherever a rule matches, the gate must."""
 
     def test_the_vosotros_gate_passes_every_rule_and_word(self) -> None:
         samples = ("Vosotros sabéis", "vuestra casa", "os digo", "llegasteis", "hablabais",

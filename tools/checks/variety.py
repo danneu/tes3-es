@@ -62,6 +62,7 @@ import sys
 from typing import Any, Callable, Collection, Iterable, Mapping, Pattern
 
 from tools.checks import spell  # noqa: E402
+from tools.checks.literals import Rule, fold  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.tree.align import listed_key as listed  # noqa: E402
@@ -88,103 +89,6 @@ def default_keep(layer: str | None = None) -> str | None:
 # Word edges that count accented letters as word characters, unlike \b.
 BEG = r"(?<![^\W\d_])"
 END = r"(?![^\W\d_])"
-
-
-# --- the gate ---------------------------------------------------------------
-
-BACKREFERENCE = re.compile(r"(?<!\\)\\[1-9]|\(\?P=")
-GROUP_NAME = re.compile(r"(?<!\\)\(\?P<\w+>")
-
-
-def class_end(pattern: str, i: int) -> int:
-    """The index of the `]` that closes the class opening at `i`: the first
-    `]` that is not its first member."""
-    i += 2 if pattern[i + 1:i + 2] == "^" else 1
-    i += 1 if pattern[i:i + 1] == "]" else 0
-    while i < len(pattern) and pattern[i] != "]":
-        i += 2 if pattern[i] == "\\" else 1
-    return i
-
-
-def top_level_branch(pattern: str) -> bool:
-    """Whether `pattern` has a `|` outside every group and class, so that a
-    prefix of its first branch does not bind the others ("BEG x|y")."""
-    depth, i = 0, 0
-    while i < len(pattern):
-        c = pattern[i]
-        if c == "\\":
-            i += 1
-        elif c == "[":
-            i = class_end(pattern, i)
-        elif c == "(":
-            depth += 1
-        elif c == ")":
-            depth -= 1
-        elif c == "|" and depth == 0:
-            return True
-        i += 1
-    return False
-
-
-def lookbehind_end(pattern: str, start: int) -> int | None:
-    """The end of the lookbehind group that opens at `start`, else None."""
-    if not pattern.startswith(("(?<!", "(?<="), start):
-        return None
-    depth, i = 0, start
-    while i < len(pattern):
-        c = pattern[i]
-        if c == "\\":
-            i += 1
-        elif c == "[":
-            i = class_end(pattern, i)
-        elif c == "(":
-            depth += 1
-        elif c == ")":
-            depth -= 1
-            if depth == 0:
-                return i + 1
-        i += 1
-    return None
-
-
-def beg_first(pattern: str) -> str:
-    """`pattern` with BEG moved to its front when it opens with lookbehinds,
-    one of them BEG ("(?<!lo que )BEG vale"): lookbehinds at one position
-    commute, and a BEG-led rule shares the gate's word start."""
-    groups: list[str] = []
-    at = 0
-    while (end := lookbehind_end(pattern, at)) is not None:
-        groups.append(pattern[at:end])
-        at = end
-    if BEG not in groups or groups[0] == BEG or pattern[at:at + 1] in ("*", "+", "?", "{"):
-        return pattern
-    groups.remove(BEG)
-    return BEG + "".join(groups) + pattern[at:]
-
-
-def any_of(patterns: list[str], flags: int) -> Pattern[str]:
-    """One regex that matches a text wherever any of `patterns` does.
-
-    A filter, never the report: a text it misses has no hit, and a text it
-    matches is scanned by every rule as before. Hits are rare, so almost
-    every text is rejected by this one pass. The patterns that open with BEG
-    share it: one alternation of them all is no faster than the separate
-    rules, since the engine tries each branch at every position, but behind
-    one BEG only word starts try them. Raises ValueError for a
-    backreference, which the joined groups would renumber.
-    """
-    led: list[str] = []
-    rest: list[str] = []
-    for pattern in patterns:
-        if BACKREFERENCE.search(pattern):
-            raise ValueError(f"a backreference cannot join the variety gate: {pattern}")
-        pattern = beg_first(GROUP_NAME.sub("(?:", pattern))
-        if pattern.startswith(BEG) and not top_level_branch(pattern):
-            led.append(f"(?:{pattern[len(BEG):]})")
-        else:
-            rest.append(f"(?:{pattern})")
-    branches = ([BEG + "(?:" + "|".join(led) + ")"] if led else []) + rest
-    return re.compile("|".join(branches) or "(?!)", flags)
 
 
 # --- vosotros ---------------------------------------------------------------
@@ -282,16 +186,20 @@ def hyphenated(text, a, b):
 
 # Every text any vosotros rule could match: the regex rules, plus the word
 # lists `scan_vosotros` checks by hand. A new check there adds its pattern.
-VOSOTROS_ANY = any_of(
-    [rx.pattern for _, rx in VOSOTROS_RULES]
-    + [BEG + "(?:" + "|".join(map(re.escape, sorted(BARE_IMP | IMP_REFLEX | BARE_IMP_AMBIG)))
-       + ")" + END],
-    re.I)
+# A filter, never the report: a text no rule matches has no hit.
+# The ambiguous words get a rule of their own, so that their short, common
+# literals do not let every text through to the long word list.
+VOSOTROS_GATE = [Rule(rx) for _, rx in VOSOTROS_RULES] + [
+    Rule(re.compile(BEG + "(?:" + "|".join(map(re.escape, sorted(words))) + ")" + END, re.I))
+    for words in (BARE_IMP | IMP_REFLEX, BARE_IMP_AMBIG)]
 
 
-def vosotros_hits(text):
-    """Yield (start, end, form) for every second-person-plural usage."""
-    if VOSOTROS_ANY.search(text) is not None:
+def vosotros_hits(text, folded=None):
+    """Yield (start, end, form) for every second-person-plural usage.
+    `folded` is `literals.fold(text)`, when the caller has it."""
+    folded = fold(text) if folded is None else folded
+    if any(rule.may_match(text, folded) and rule.rx.search(text) is not None
+           for rule in VOSOTROS_GATE):
         yield from scan_vosotros(text)
 
 
@@ -330,7 +238,8 @@ def scan_vosotros(text):
 
 # Rejected for the gate: a hand-kept union of stems with a hash of the rules
 # it was checked against. Every row edit had to update both, and its broad
-# stems let a sixth of the texts through to every rule.
+# stems let a sixth of the texts through to every rule. Each rule's own
+# literal prefilter (`literals.Rule`) replaces it.
 LexiconRule = tuple[Pattern[str], str, str]
 
 
@@ -343,12 +252,12 @@ KEPT = frozenset({"vosotros", ARCHAIC})
 
 
 class Lexicon(list[LexiconRule]):
-    """Compiled rules plus their gate (`any_of`), and the patterns of the
-    rules whose register is ARCHAIC."""
+    """Compiled rules plus their prefilters (`literals.Rule`, one per rule,
+    in order), and the patterns of the rules whose register is ARCHAIC."""
 
     def __init__(self, rules: list[LexiconRule], archaic: set[str] | None = None) -> None:
         super().__init__(rules)
-        self.any = any_of([rx.pattern for rx, _, _ in rules], re.I | re.M)
+        self.gates = [Rule(rx) for rx, _, _ in rules]
         self.archaic = archaic or set()
 
 
@@ -392,13 +301,15 @@ def lexicon_hits(text: str, lexicon: Lexicon):
         yield a, b, word
 
 
-def lexicon_kinds(text: str, lexicon: Lexicon):
+def lexicon_kinds(text: str, lexicon: Lexicon, folded: str | None = None):
     """(start, end, match, category) of every lexicon hit in `text`: ARCHAIC
-    for a rule of that register, else "lexicon"."""
-    if lexicon.any.search(text) is None:
-        return
+    for a rule of that register, else "lexicon". A rule whose prefilter
+    rejects the text cannot match it, so it is not run."""
+    folded = fold(text) if folded is None else folded
     seen = set()
-    for rx, _, _ in lexicon:
+    for (rx, _, _), gate in zip(lexicon, lexicon.gates):
+        if not gate.may_match(text, folded):
+            continue
         kind = ARCHAIC if rx.pattern in lexicon.archaic else "lexicon"
         for m in rx.finditer(text):
             if "w" in rx.groupindex and m.group("w") is not None:
@@ -420,11 +331,12 @@ def hits(text, lexicon, category=None):
     scan to "vosotros" or "lexicon" exactly as the CLI flag does; a
     lexicon rule whose register is ARCHAIC yields that category.
     """
+    folded = fold(text)
     if category in (None, "vosotros"):
-        for a, b, word in vosotros_hits(text):
+        for a, b, word in vosotros_hits(text, folded):
             yield a, b, word, "vosotros"
     if category in (None, "lexicon"):
-        yield from lexicon_kinds(text, lexicon)
+        yield from lexicon_kinds(text, lexicon, folded)
 
 
 # --- report -----------------------------------------------------------------
