@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import py_compile
+import re
 import shutil
 import subprocess
 import sys
@@ -213,12 +214,14 @@ class CacheTests(CacheFixture):
         self.assertIn(str(self.root / 'rules' / 'check-keep.tsv'), record['reads'])
         self.assertEqual(record['problems'], ['os.listdir of a descriptor'])
 
-    def test_build_is_never_traced_or_reused(self) -> None:
-        job = runner.Job('build', ['true'], None, ())
-        self.assertFalse(job.traced)
-        entry, why = cache.lookup(self.root, 'build', ['true'], {}, {}, self.root,
-                                  cache.Hashes(self.root))
-        self.assertEqual((entry, why), (None, 'never reused'))
+    def test_the_build_and_a_mod_layers_checks_are_traced(self) -> None:
+        for name in ('build', 'pfp:build', 'pfp:mod-source', 'pfp:twins'):
+            self.assertTrue(runner.Job(name, ['true'], None, ()).traced, name)
+            self.assertIsNone(cache.never(name), name)
+
+    def test_a_mod_layers_check_takes_the_programs_of_its_base_check(self) -> None:
+        self.assertEqual(cache.SPAWNS[cache.base('pfp:spell')], cache.SPAWNS['spell'])
+        self.assertIn('tes3conv', cache.SPAWNS[cache.base('pfp:mod-source')])
 
     def test_the_unit_tests_run_untraced_and_never_reused(self) -> None:
         jobs = runner.jobs_for({}, ['python3', '-m', 'unittest'])
@@ -524,6 +527,39 @@ class DeclaredInputTests(unittest.TestCase):
             subprocess.run(['git', 'add', 'b.md'], cwd=root, env=env, check=True)
             self.assertNotEqual(cache.declared('doc-paths', root, env), before)
 
+    def test_build_keys_on_the_assets_git_lists_and_their_content(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            from fixture_layers import isolated_git_env
+            env = isolated_git_env()
+            build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            subprocess.run(['git', 'init', '-q'], cwd=root, env=env, check=True)
+            art = root / 'layers' / 'core' / 'assets'
+            write(art / 'Textures' / 'a.dds', 'a')
+            subprocess.run(['git', 'add', '-A'], cwd=root, env=env, check=True)
+            command = ['just', 'build', 'core']
+            before = cache.declared('build', root, env, command)
+            self.assertEqual(list(before['assets']), ['Textures/a.dds'])
+            write(art / 'Textures' / 'b.dds', 'b')  # untracked: rsync skips it
+            self.assertEqual(cache.declared('build', root, env, command), before)
+            write(art / 'Textures' / 'a.dds', 'changed')
+            changed = cache.declared('build', root, env, command)
+            self.assertNotEqual(changed, before)
+            subprocess.run(['git', 'add', 'Textures/b.dds'], cwd=art, env=env, check=True)
+            self.assertNotEqual(cache.declared('build', root, env, command), changed)
+
+    def test_build_outputs_are_the_out_folder_the_staged_assets_and_the_copies(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            layout = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            write(layout.out('core') / 'core.esp', 'x')
+            write(layout.tmp('core') / 'bsa-data' / 'Textures' / 'a.dds', 'a')
+            with patch.dict(os.environ, {'OPENMW_DATA': '/data'}):
+                found = runner.declared_outputs(layout, 'core', 'build')
+            self.assertEqual(found, {str(layout.out('core') / 'core.esp'), '/data/core.esp',
+                                     str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})
+            self.assertEqual(runner.declared_outputs(layout, 'core', 'typecheck'), set())
+
     def test_spell_keys_on_dictionaries_outside_the_store(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -544,16 +580,24 @@ class RecipeProgramTests(unittest.TestCase):
     # Beyond these, the programs each recipe may start; their inputs are in
     # every key through the fingerprint (tes3conv and the masters).
     PLAIN = frozenset({'python3', 'mkdir', 'just', 'dirname', 'paste'})
-    DECLARED: dict[str, frozenset[str]] = {'align': frozenset({'tes3conv'})}
+    # The build's: tes3conv reads what its job wrote; rsync the assets
+    # `cache.declared` lists; the archive tool what rsync staged; and its
+    # outputs are declared (tools/checks/runner.py#declared_outputs).
+    DECLARED: dict[str, frozenset[str]] = {
+        'align': frozenset({'tes3conv'}),
+        'build': frozenset({'tes3conv', 'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
+                            'cp', 'basename', 'tail', 'head'})}
     # Shell words that lead into a command, and builtins that start none.
     WORDS = frozenset({'if', 'then', 'else', 'fi', 'while', 'do', 'done', 'for', 'in',
                        '!', '{', '}'})
     BUILTINS = frozenset({'set', 'read', 'echo', 'exit', '[', 'test', 'true', 'local',
-                          'export', 'shopt', 'printf', 'cd'})
+                          'export', 'shopt', 'printf', 'cd', 'command'})
 
     def programs(self, body: list[Any], variables: dict[str, str]) -> set[str]:
         text = ''
         for line in body:
+            if line and isinstance(line[0], str) and line[0].lstrip().startswith('# '):
+                continue  # a comment
             for part in line:
                 if isinstance(part, str):
                     text += part
@@ -561,11 +605,12 @@ class RecipeProgramTests(unittest.TestCase):
                     text += variables.get(part[0][1], 'VALUE')
             text += '\n'
         found: set[str] = set()
+        text = re.sub(r"'[^'\n]*'", "''", text)  # a quoted message starts nothing
         for piece in text.replace('\\\n', ' ').replace('$(', '\n').replace('<(', '\n') \
                 .replace('|', '\n').replace(';', '\n').replace('&&', '\n').splitlines():
-            words = piece.strip().lstrip('@').split()
+            words = piece.strip().lstrip('@(').split()
             while words and (words[0] in self.WORDS or '=' in words[0].split('"')[0]
-                             or words[0].startswith(('#', '-', '"$', '$', '>', '2>'))):
+                             or words[0].startswith(('#', '-', '"$', '$', '>', '2>', '<'))):
                 if words[0].startswith('#'):
                     words = []
                     break

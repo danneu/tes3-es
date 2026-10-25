@@ -93,7 +93,10 @@ def pack(src: Path, ini: Path) -> None:
         packed = pack_text(body, records)
     except KeyError as missing:
         sys.exit(f"{ini}: no line for {missing.args[0]}")
-    ini.write_bytes(packed.encode(ENCODING))
+    # An ini already packed is left alone: the build then only reads it,
+    # so a check result can be reused (tools/checks/cache.py).
+    if packed != body:
+        ini.write_bytes(packed.encode(ENCODING))
 
 
 def batch(src: Path, english: Path, out: Path) -> None:

@@ -9,9 +9,10 @@ the check ran), the programs its commands may start (`programs`), and the
 runner's outside fingerprint are byte-identical to an earlier run in which
 the check executed and passed. A listing or probe tells a symbolic link
 from what it points to. That run's logs are copied into the new receipt
-and its metrics recomputed from them, and the files it wrote must still
-hold what it wrote when it ended. With a shell startup file set
-(`STARTUP`), nothing is reused.
+and its metrics recomputed from them, and the files it wrote, traced or
+declared for a program no trace sees (tools/checks/runner.py#declared_outputs),
+must still hold what they held when it ended. With a shell startup file
+set (`STARTUP`), nothing is reused.
 
 Reuse is fast feedback while editing (`just check-quick`), never
 verification: the commit gate and the ratchet refuse a receipt with a
@@ -35,7 +36,8 @@ reused); trusting stored metrics (a parser change would keep stale
 numbers); an age limit on reuse (the key re-checks everything, so a limit
 would hide a missing input instead of finding it); reusing the unit tests
 (they run git in throwaway repositories and child processes no trace
-sees); comparing outputs by modified time (a replacement can keep its
+sees); never reusing the build and a mod layer's checks by name (TOOL-0522:
+declaring their programs' inputs and outputs is cheap); comparing outputs by modified time (a replacement can keep its
 time; only content tells). Known gaps, left open because no commit relies
 on reuse: a key holds the runner's environment, not the one a recipe
 exports (sampling the exported one was rejected: the forked and the
@@ -63,34 +65,38 @@ JsonObject: TypeAlias = dict[str, Any]
 VERSION = 3
 TRACE = 'TES3ES_TRACE'
 
-# Checks never reused, and why.
-NEVER: dict[str, str] = {
-    'build': 'tes3conv, rsync and the archive tool read and write out of sight, '
-             'and its out/ files are the product, not a report',
-}
+# Checks never reused, and why: none at present. A check whose programs'
+# inputs cannot be declared goes here.
+NEVER: dict[str, str] = {}
+
+
+def base(name: str) -> str:
+    """A check's name without its mod layer's prefix
+    (tools/checks/runner.py#base_name; this module cannot import it)."""
+    return name.rpartition(':')[2]
 
 
 def never(name: str) -> str | None:
-    """Why a check is never reused, or None. A mod layer's checks
-    (tools/checks/runner.py#mod_commands) run tes3conv on its English
-    source out of every trace's sight, and they are fast."""
-    if name in NEVER:
-        return NEVER[name]
-    if ':' in name:
-        return "a mod layer's check, which tes3conv and its source outside git feed"
-    return None
+    """Why a check is never reused, or None."""
+    return NEVER.get(name)
 
 
 # The programs other than Python a check's Python code may start and still
-# be reused; each one's inputs are declared in `declared`. Python children
-# are traced themselves. A program started from a recipe's shell is
-# covered by the justfile, which every key holds
-# (tests/test_check_cache.py pins the programs the recipes start).
+# be reused, by the check's name less its mod layer (`base`); each one's
+# inputs are declared in `declared`. Python children are traced themselves.
+# A program started from a recipe's shell is covered by the justfile, which
+# every key holds (tests/test_check_cache.py pins the programs the recipes
+# start). tes3conv reads only a file its own job also read (a mod's source,
+# hashed against the pin by tools/mods/source.py#located) or wrote (the
+# JSON it converts), and what it writes is a declared output
+# (tools/checks/runner.py#declared_outputs).
 SPAWNS: dict[str, frozenset[str]] = {
     'spell': frozenset({'just', 'hunspell'}),
     'doc-paths': frozenset({'git'}),
     'cites': frozenset({'git'}),
     'orphans': frozenset({'git'}),
+    'mod-source': frozenset({'tes3conv'}),
+    'build': frozenset({'tes3conv'}),
 }
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.
@@ -106,7 +112,8 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 # (tests/test_check_cache.py pins the recipes' against this). A program in
 # the nix store is its path; any other is keyed on its content.
 PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
-                             'mkdir', 'dirname', 'paste')
+                             'mkdir', 'dirname', 'paste', 'rsync', 'dream_archivetool', 'rm',
+                             'chmod', 'cp', 'basename', 'tail', 'head')
 STORE = '/nix/store/'
 ENV_SKIP: frozenset[str] = frozenset({TRACE})
 # Repository files every key holds: `just` and bash read the justfile.
@@ -166,11 +173,12 @@ def programs(env: dict[str, str], root: Path) -> dict[str, str | None]:
     return found
 
 
-def sampled(name: str, root: Path, env: dict[str, str]) -> JsonObject:
+def sampled(name: str, root: Path, env: dict[str, str], command: list[str]) -> JsonObject:
     """The parts of a key no trace records, sampled when the check starts
     and again when it ends (`runner.py#Pool.run`): the declared inputs of
     its programs and the programs themselves."""
-    return {'declared': declared(name, root, env), 'programs': programs(env, root)}
+    return {'declared': declared(name, root, env, command),
+            'programs': programs(env, root)}
 
 
 def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
@@ -271,8 +279,16 @@ class Hashes:
                        else 'other')
 
 
-def declared(name: str, root: Path, env: dict[str, str]) -> dict[str, Any]:
-    """The inputs of the programs a check starts that no trace sees."""
+def declared(name: str, root: Path, env: dict[str, str],
+             command: list[str] | None = None) -> dict[str, Any]:
+    """The inputs of the programs a check starts that no trace sees;
+    `command` is the check's, which names the layer a build packs."""
+    if name == 'build':
+        # The `bsa` recipe's rsync copies the assets `git ls-files` lists
+        # (justfile#bsa) into the archive; the rest of the build's programs
+        # read only what its own job wrote.
+        return assets(root, env, command[-1] if command else None)
+    name = base(name)
     if name in ('doc-paths', 'cites', 'orphans'):
         # tools/checks/doc_paths.py#tracked, tools/checks/cites.py#check and
         # tools/checks/orphans.py#main list the tracked files through
@@ -300,6 +316,25 @@ def declared(name: str, root: Path, env: dict[str, str]) -> dict[str, Any]:
             found[path] = hashes.file(path) if home else None
         return found
     return {}
+
+
+# The asset folders the `bsa` recipe lists (justfile#bsa).
+PACKED: tuple[str, ...] = ('Bookart', 'Sound', 'Textures')
+
+
+def assets(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]:
+    """The tracked assets a layer's archive packs: git's list of them, as
+    the recipe asks for it, and each listed file's content."""
+    from tools.layout import Tree  # the layout imports much this module never needs
+    folder = Tree(root).path(layer, 'assets')
+    if not folder.is_dir():
+        return {'assets': None}
+    out = subprocess.run(['git', 'ls-files', '-z', *PACKED], cwd=folder, env=env,
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True).stdout
+    hashes = Hashes(root)
+    names = sorted(n for n in out.decode('utf-8', 'surrogateescape').split('\0') if n)
+    return {'git ls-files': hashlib.sha256(out).hexdigest(),
+            'assets': {n: hashes.file(str(folder / n)) for n in names}}
 
 
 @dataclass
@@ -379,7 +414,7 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         return 'a traced process left no record'
     if not records:
         return 'no Python process was traced'
-    allowed = SPAWNS.get(name, frozenset())
+    allowed = SPAWNS.get(base(name), frozenset())
     children: dict[int, int] = {}
     for record in records:
         children[record['ppid']] = children.get(record['ppid'], 0) + 1
@@ -532,7 +567,7 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
         for path, value in entry.get(part, {}).items():
             if measure(path) != value:
                 return None, f'{part[:-1]} changed: {path}'
-    now = sampled(name, root, env)
+    now = sampled(name, root, env, command)
     if entry.get('declared') != now['declared']:
         return None, 'declared inputs changed'
     for program, value in now['programs'].items():

@@ -600,7 +600,7 @@ Rejected: a separate check, which would repeat the pairing of re-created infos; 
 
 ## TOOL-0480. Mod layer tooling and checks (2026-10-23)
 
-Rule: `tools/mods/` pins, fetches, generates and releases a mod layer (`just mod-fetch`, `just mod-pin`). `just check` runs each mod layer's set after core's under one receipt, as `<layer>:<check>`: `mod-source` (the pin, naming changed records), build, `mod-coverage` (every visible string is its row's Spanish; the exact record set), `esm-reverts` and `cell-parity` against masters plus the mod, `load-order` (OpenMW's merge of the release order: no resurrected topic, no English left live), `layer-clash`, spell and typography. A missing source fails. The fingerprint holds each source's hash; check-quick never reuses these checks.
+Rule: `tools/mods/` pins, fetches, generates and releases a mod layer (`just mod-fetch`, `just mod-pin`). `just check` runs each mod layer's set after core's under one receipt, as `<layer>:<check>`: `mod-source` (the pin, naming changed records), build, `mod-coverage` (every visible string is its row's Spanish; the exact record set), `esm-reverts` and `cell-parity` against masters plus the mod, `load-order` (OpenMW's merge of the release order: no resurrected topic, no English left live), `layer-clash`, spell and typography. A missing source fails. The fingerprint holds each source's hash; check-quick may reuse these checks (TOOL-0522).
 
 Why: a core change can break a layer unseen, and the source sits outside git.
 
@@ -909,3 +909,11 @@ Rule: a mod layer's check or build reads the parent's plugin files only through 
 Why: a forked check gets the loader's parse of a file only once (`tools/tree/shared.py`), so every second reader parsed all of core's plugins again: `parent_dialogue` with `json.loads`, `speaker-sex` through `align.src_files`, a second `Maps` in `player-sex` and `layer-clash`. `player-sex` also re-read a whole topic four times per pair. Together about 16 CPU seconds per `just check`, with no change to any output.
 
 Rejected: letting the store hand a file out twice (a caller may change what it gets); a cache of `led_by` kept on the `Index`, which `split` and `unsplit` change in place.
+
+## TOOL-0522. `check-quick` reuses the build and the mod checks (2026-10-25, amends TOOL-0480)
+
+Rule: a check may start a program no trace sees only when its key holds that program's inputs and outputs (`tools/checks/cache.py#SPAWNS`, `tools/checks/cache.py#declared`, `tools/checks/runner.py#declared_outputs`). The build declares the assets its archive packs, as `git ls-files` lists them and by content, and outputs its out folder, the staged assets and their OPENMW_DATA copies. A mod layer's `mod-source` outputs its dump, its build its plugin; tes3conv reads only what its own job read or wrote. A mod layer's check takes its base check's programs. The build leaves an ini already packed untouched.
+
+Why: refusing the build and every mod check by name kept a no-change `just check-quick` at about 27 s and 110 CPU seconds; most of those checks start no program at all.
+
+Rejected: keeping them never reused (most of the quick run's cost); comparing out files by modified time.

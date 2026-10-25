@@ -578,7 +578,21 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     paths.update(root.glob('.claude/workflows/*.js'))
     paths.update(root.glob('.githooks/*'))
     paths.update(layout.doc('docs').rglob('*.md'))
-    return {str(p.relative_to(root)): sha(p) for p in sorted(paths) if p.is_file()}
+    # Paths as strings and the files read side by side: Path sorting,
+    # `relative_to` and one read at a time took most of a second each.
+    prefix = str(root) + os.sep
+
+    def digest(path: str) -> str | None:
+        try:
+            with open(path, 'rb') as handle:
+                return hashlib.file_digest(handle, 'sha256').hexdigest()
+        except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
+            return None  # not a file
+    names = sorted({str(p) for p in paths})
+    with ThreadPoolExecutor(8) as pool:
+        digests = list(pool.map(digest, names))
+    return {name[len(prefix):]: found for name, found in zip(names, digests)
+            if found is not None}
 
 
 def save(path: Path, value: JsonObject) -> None:
@@ -1341,11 +1355,39 @@ def cache_dir(layout: Tree, layer: str) -> Path:
 
 
 def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
-    """Files a check writes out of its traces' sight: `align`'s tes3conv
-    dumps, which its key then holds as outputs."""
-    if name != 'align':
+    """Files a check writes out of its traces' sight, which its key then
+    holds as outputs: `align`'s tes3conv dumps; a build's out folder and
+    the assets the `bsa` recipe stages (written by tes3conv, rsync and the
+    archive tool from the recipe's shell, and by the tes3conv
+    tools/build/corrections.py#build starts), with their copies under
+    OPENMW_DATA; a mod layer's dump of its source and its plugin
+    (tools/mods/source.py#tes3conv)."""
+    own, _, check = name.rpartition(SEP)
+    if own and check == 'mod-source':
+        try:
+            sha = mod_source.pin_of(layout, own).sha256
+        except (OSError, ValueError):
+            return set()
+        return {str(mod_source.dump_path(layout, own, sha))}
+    if own and check == 'build':
+        plugin = layout.layer(own).mod
+        return {str(layout.out(own) / plugin)} if plugin else set()
+    if own:
         return set()
-    return {str(layout.english(master)) for master in layout.masters(layer)}
+    if check == 'align':
+        return {str(layout.english(master)) for master in layout.masters(layer)}
+    if check != 'build':
+        return set()
+    item = layout.layer(layer)
+    built = item.parent if item.mod is not None and item.parent is not None else item.id
+    out = layout.out(built)
+    found = {str(p) for p in out.glob('*') if p.is_file()}
+    install = os.environ.get('OPENMW_DATA')
+    if install:  # justfile#build copies the plugins, archive and .top files
+        found |= {os.path.join(install, os.path.basename(p)) for p in found
+                  if p.endswith(('.esp', '.bsa', '.top'))}
+    found |= {str(p) for p in (layout.tmp(built) / 'bsa-data').rglob('*') if p.is_file()}
+    return found
 
 
 def execute(layout: Tree, layer: str, out: Path,
@@ -1465,7 +1507,7 @@ def execute(layout: Tree, layer: str, out: Path,
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
         pool.drafts = frozenset(name for name in active if is_draft(layout, name))
-        pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name])
+        pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name], job.command)
         pool.complete = lambda job: cache.completed(
             out / 'trace' / job.name, declared_outputs(layout, layer, job.name), hashes.file)
         try:
@@ -1529,7 +1571,14 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
                                          pool.outputs.get(name), hashes.file)
             if isinstance(found[name], cache.Manifest):
                 written[name] = found[name].outputs
+    # A check waits for its jobs' own jobs too, so it never overlaps them.
     after = {job.name: set(job.after) for job in jobs}
+    for name in after:
+        pending = list(after[name])
+        while pending:
+            for more in after.get(pending.pop(), set()) - after[name]:
+                after[name].add(more)
+                pending.append(more)
     for name, row in rows.items():
         if row['reused_from'] is not None or not row['passed'] or name not in pool.started:
             continue
