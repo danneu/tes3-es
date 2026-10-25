@@ -92,14 +92,19 @@
       "voice_name": "Alberto Rodríguez - Serious, Narrative"
     },
     "Misc/chargenname": {
-      "model_id": "eleven_multilingual_v2",
-      "note": "Made by hand before this tool with the ElevenLabs v2 model, voice \"Jiub (custom voice cloned from game files)\".",
+      "model_id": "eleven_v4",
+      "note": "First made by hand with the ElevenLabs v2 model, voice \"Jiub (custom voice cloned from game files)\". v4 sounds worse than v2 undirected; directed slow and gruff it is the pick.",
       "settings": {
         "similarity_boost": 0.75,
         "speed": 1.0,
         "stability": 0.5,
         "style": 0.0,
         "use_speaker_boost": true
+      },
+      "tones": {
+        "neutral": {
+          "direction": "slow, gruff"
+        }
       },
       "voice_id": "BdF3QetDz9r4cGU0hUN8",
       "voice_name": "Jiub 1"
@@ -342,6 +347,60 @@
       },
       "voice_id": "wpSB3l133nxlFgRqjb9C",
       "voice_name": "Dark Elf, male (auto, calm)"
+    },
+    "h/f": {
+      "cloned_from": {
+        "created": "2026-10-24T23:38:59Z",
+        "paths": [
+          "h/f/Hlo_HF130.mp3",
+          "h/f/Idl_HF003.mp3",
+          "h/f/Hlo_HF023.mp3",
+          "h/f/Hlo_HF111.mp3",
+          "h/f/Hlo_HF003.mp3",
+          "h/f/Hlo_HF021.mp3",
+          "h/f/Hlo_HF016.mp3",
+          "h/f/Hlo_HF045.mp3",
+          "h/f/Hlo_HF090.mp3",
+          "h/f/Hlo_HF058.mp3",
+          "h/f/Hlo_HF013.mp3",
+          "h/f/Idl_HF002.mp3",
+          "h/f/Hlo_HF080.mp3",
+          "h/f/Hlo_HF107.mp3",
+          "h/f/Hlo_HF105.mp3",
+          "h/f/Hlo_HF050.mp3",
+          "h/f/Idl_HF004.mp3",
+          "h/f/Hlo_HF137.mp3",
+          "h/f/Hlo_HF109.mp3",
+          "h/f/Hlo_HF138.mp3",
+          "h/f/Hlo_HF088.mp3",
+          "h/f/Hlo_HF022.mp3",
+          "h/f/Hlo_HF019.mp3",
+          "h/f/Hlo_HF052.mp3",
+          "h/f/Hlo_HF012.mp3"
+        ],
+        "sample": "01a17048-0fb7-7762-82ba-c5f20fa6cdfe"
+      },
+      "model_id": "eleven_v4",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "tones": {
+        "aggressive": {
+          "direction": "angry"
+        },
+        "fear": {
+          "direction": "scared"
+        },
+        "pain": {
+          "direction": "in pain"
+        }
+      },
+      "voice_id": "aGw2tSmoGUaNIZjNls99",
+      "voice_name": "High Elf, female (auto, neutral)"
     },
     "n/m": {
       "cloned_from": {

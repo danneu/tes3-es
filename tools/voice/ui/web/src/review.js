@@ -93,6 +93,8 @@ async function act(name, fn) {
 function done() {
   batch(() => {
     setRv("acted", true);
+    /* drop the file with its item, so no card shows it against the next one */
+    setRv("file", null);
     setRv("queue", (q) => q.slice(1));
     setApp("reviewCount", rv.queue.length);
   });

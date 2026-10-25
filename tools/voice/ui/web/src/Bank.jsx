@@ -7,7 +7,7 @@ import { filters, selected, setFilters, syncHash } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
 import { enSound, esSound, isPromoted, Take } from "./takes.jsx";
 import {
-  acceptCurrentText, BANK_KEYS, bank, buildSample, busy, clearSelection, createVoice,
+  acceptCurrentText, approveLine, BANK_KEYS, bank, buildSample, busy, clearSelection, createVoice,
   deleteCandidate, deleteOtherCandidates, deleteSample, directions, edits, generateOne,
   isCursor, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
   selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
@@ -251,7 +251,9 @@ function Row(props) {
               <b>no speech</b>
               <span>{" -- " + (f.skip_reason || "no speech")}</span>
               <Show when={f.review === "auto"}>
-                <span class="row-unheardlbl"> -- marked by fill, not reviewed</span>
+                <span class="row-unheardlbl"> -- marked by fill, not reviewed </span>
+                <button class="btn-link" title="Keep this mark: the line keeps its English audio"
+                        disabled={!!working()} onClick={() => approveLine(f)}>Approve</button>
               </Show>
             </div>
           </Show>
@@ -283,7 +285,11 @@ function Row(props) {
                 (f.voice_mismatch ? " -- not the voice its tone uses" : "")}
             </div>
             <Show when={f.review === "auto"} fallback={<div class="row-prov row-heardlbl">reviewed</div>}>
-              <div class="row-prov row-unheardlbl">made by fill, not reviewed</div>
+              <div class="row-prov row-unheardlbl">
+                {"made by fill, not reviewed "}
+                <button class="btn-link" title="Keep this clip as heard"
+                        disabled={!!working()} onClick={() => approveLine(f)}>Approve</button>
+              </div>
             </Show>
           </Show>
           <Show when={(f.spanish || edits[f.path]) || !f.has_spanish}>
