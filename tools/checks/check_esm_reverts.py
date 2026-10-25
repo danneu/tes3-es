@@ -68,6 +68,7 @@ import collections
 import json
 import os
 import re
+import struct
 import sys
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Iterable
@@ -209,6 +210,11 @@ def show(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False)[:300]
 
 
+def float32(value: int | float) -> float:
+    """`value` as the 32-bit float the ESM stores."""
+    return float(struct.unpack('<f', struct.pack('<f', float(value)))[0])
+
+
 def same(a: Any, b: Any) -> bool:
     # Every rule below only loosens ==, so equal values are the same without
     # the walk; most compared records are untouched copies of the master.
@@ -216,8 +222,13 @@ def same(a: Any, b: Any) -> bool:
         return True
     if isinstance(a, bool) or isinstance(b, bool):
         return a == b
-    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        return abs(float(a) - float(b)) <= 1e-3 * max(1.0, abs(float(a)), abs(float(b)))
+    if isinstance(a, float) or isinstance(b, float):
+        # The ESM stores a float as 32 bits, so two values are the same when
+        # they round to one float32: no tolerance to tune, and an exterior
+        # reference moved by any amount the file can hold is a difference.
+        # Integers stay exact (a float32 would merge large flags and ids).
+        return (isinstance(a, (int, float)) and isinstance(b, (int, float))
+                and float32(a) == float32(b))
     if isinstance(a, str) and isinstance(b, str):
         return a.replace("/", "\\").lower() == b.replace("/", "\\").lower()
     if isinstance(a, dict) and isinstance(b, dict):

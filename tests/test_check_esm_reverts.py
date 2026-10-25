@@ -184,6 +184,16 @@ class CellTests(unittest.TestCase):
         self.assertEqual(sorted(f.field for f in found),
                          ['Morrowind.esm#5 door.lock_level', 'Morrowind.esm#5 door.owner'])
 
+    def test_far_exterior_reference_move_is_flagged(self) -> None:
+        # At coordinates near 1e5, a move of a few units must still show; a
+        # value written with more digits than a float32 holds must not.
+        far = (98304.0, -65536.0, 512.0)
+        mw = master('Morrowind.esm', [interior('Vos', [ref(7, 'crate', far)])])
+        moved = plugin([interior('Vos', [ref(7, 'crate', (98304.0 + 4.0, -65536.0, 512.0), 1)])])
+        self.assertEqual(len(drift.check_cells([mw], [moved], {})), 1)
+        same = plugin([interior('Vos', [ref(7, 'crate', (98304.000001, -65536.0, 512.0), 1)])])
+        self.assertEqual(drift.check_cells([mw], [same], {}), [])
+
     def test_clone_pathgrid_must_equal_english_grid(self) -> None:
         grid = {'type': 'PathGrid', 'cell': 'Eggmine', 'data': {'grid': [0, 0], 'granularity': 1024,
                                                                'point_count': 1},
@@ -211,7 +221,7 @@ class CellTests(unittest.TestCase):
                          [('.object_count', 2, '<missing>')])
         # Not equal, yet the walk's own rules find no leaf.
         self.assertEqual(drift.ref_diff(van, dict(van, _flag=1)), [])
-        self.assertEqual(drift.ref_diff(dict(van, translation=[1, 2, 3.0001]), van), [])
+        self.assertEqual(drift.ref_diff(dict(van, translation=[1, 2, 3.00000001]), van), [])
 
     def test_interior_grid_is_ignored(self) -> None:
         mw = master('Morrowind.esm', [interior('Hall', [], data={'flags': 'IS_INTERIOR', 'grid': [123, 456]})])
