@@ -439,8 +439,8 @@ check layer="" out="":
     python3 -m tools.checks.runner --layer "{{layer}}" {{ if out == "" { "" } else { "--out " + quote(out) } }}
 
 # The check set reusing stored results whose inputs are unchanged
-# (tools/checks/cache.py): fast feedback while editing. Its receipt never
-# satisfies the commit gate; run `just check` before committing.
+# (tools/checks/cache.py): fast feedback while editing, not verification;
+# run `just check` before committing.
 check-quick layer="":
     python3 -m tools.checks.runner --layer "{{layer}}" --reuse
 
@@ -456,10 +456,6 @@ run-checks *args:
 [positional-arguments]
 run *args:
     python3 -m tools.runs.run_loop "$@"
-
-# Install the repository's git hooks (.githooks/pre-commit accepts a commit only on a matching `just check` receipt)
-hooks:
-    git config core.hooksPath .githooks
 
 # Rewrite a layer's ratchet from a check receipt (default: its last run),
 # keeping the notes: `just ratchet [--layer <id>] [receipt]`

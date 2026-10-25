@@ -5,10 +5,8 @@ is meant to make, and checks the tree against that declaration.
 
 **Status: live and the link gate** (TOOL-0301). `tools/checks/runner.py`
 runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
-must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
-file, `topics.tsv` or `links.tsv` is staged. `topic-graph` is no longer in
-the check set; `just topic-graph` still runs as a diagnostic and reports
-raw differences from the English. `check` is strictly stronger: `missing`
+must pass. `topic-graph` is no longer in the check set; `just topic-graph`
+still runs as a diagnostic and reports raw differences from the English. `check` is strictly stronger: `missing`
 is a subset of `not-carried` plus `unreachable`, and `stray` is a subset of
 `undeclared`, which also covers prefix links
 (`tests/test_linkmap.py#TopicGraphSubsumedTest`). Its two keep files were
@@ -167,8 +165,7 @@ committed `topics.tsv`, read as `topic_graph.py` reads it. Warm runtimes:
 parses the English masters a second time to reach every English line and
 script.
 
-Tests: `python3 -m unittest discover -s tests`, which the pre-commit hook
-runs whenever `tools/` or `tests/` is staged.
+Tests: `python3 -m unittest discover -s tests`, which `just check` runs.
 
 ### seed
 

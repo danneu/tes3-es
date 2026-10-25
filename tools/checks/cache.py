@@ -15,9 +15,10 @@ must still hold what they held when it ended. With a shell startup file
 set (`STARTUP`), nothing is reused.
 
 Reuse is fast feedback while editing (`just check-quick`), never
-verification: the commit gate and the ratchet refuse a receipt with a
-reused row (tools/checks/runner.py#reused), so a gap in this invariant can
-mislead a quick run but never verify a commit.
+verification: only a full `just check`, where every check executes, shows
+that a tree passes, and `--ratchet` refuses a receipt with a reused row
+(tools/checks/runner.py#reused). A gap in this invariant can mislead a
+quick run, but not a full one.
 
 What a check read comes from `tools/checks/trace.py`, recorded while the
 check really runs, never from a hand-kept list. A trace that cannot vouch
@@ -38,7 +39,7 @@ would hide a missing input instead of finding it); reusing the unit tests
 (they run git in throwaway repositories and child processes no trace
 sees); never reusing the build and a mod layer's checks by name (TOOL-0522:
 declaring their programs' inputs and outputs is cheap); comparing outputs by modified time (a replacement can keep its
-time; only content tells). Known gaps, left open because no commit relies
+time; only content tells). Known gaps, left open because no full run relies
 on reuse: a key holds the runner's environment, not the one a recipe
 exports (sampling the exported one was rejected: the forked and the
 `just` paths export differently), and a declared input changed and

@@ -419,7 +419,7 @@ class CaseOnlyTests(RenameTopicTest):
 
     def setUp(self) -> None:
         super().setUp()
-        # Run inside a pre-commit hook, git exports GIT_INDEX_FILE (and
+        # Run inside a git hook, git exports GIT_INDEX_FILE (and
         # sometimes GIT_DIR) to its children: the temporary repository, and
         # rename_topic's own git calls, would then write the outer index.
         env = patch.dict(os.environ, isolated_git_env(), clear=True)

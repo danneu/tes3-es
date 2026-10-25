@@ -47,8 +47,8 @@ Cite its commit and source paths when you use it as evidence.
     just batch-extract / batch-apply    # reviewed-batch round trip
     sh tools/runs/make_units.sh <prefix> <from> <to> [width] [layer]   # pass 6: extract a run's units
     just run prepare|finish ...         # a run around the workflow (TOOL-0345)
-    just check [layer]                  # the pre-commit check set in one go
-    just check-quick [layer]            # reuses unchanged checks; never verifies a commit
+    just check [layer]                  # the full check set in one go
+    just check-quick [layer]            # reuses unchanged checks; never verifies
 
 Rename topic ids only with `tools/edit/rename_topic.py` and cell names only
 with `tools/edit/rename_cell.py`. No script edits a record in
@@ -105,12 +105,10 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   decisions.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
-- Before a commit, `just check` passes (the set is
-  `tools/checks/runner.py#commands_for`, plus the ratchet). `just hooks`
-  installs the pre-commit hook, which runs no check and refuses any commit
-  whose tree no passing `just check` receipt verified: finish the edits,
-  run `just check`, then stage everything and commit. Never commit part of
-  the working tree.
+- Before a commit, run `just check` and see it pass (the set is
+  `tools/checks/runner.py#commands_for`, plus the ratchet). No hook
+  enforces this: the committer does (TOOL-0526). `just check-quick` is
+  not enough.
 - Tooling is our only real verification. When you meet an error a tool
   could catch, add or sharpen the check; fixing only the records leaves it
   open. Keep tools fast: a slow check slows every cycle, so speed up what

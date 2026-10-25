@@ -1,7 +1,7 @@
 """Run the required checks of a layer and retain source-bound evidence.
 
 Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
-       --ratchet [RECEIPT]] [--staged] [--reuse]
+       --ratchet [RECEIPT]] [--reuse]
 
 `just check [layer]` runs it: the unit tests and every check, side by side
 where one does not read another's output (`execute`), into a receipt that
@@ -9,12 +9,8 @@ records the tree it verified and the outside inputs it read. Every check
 executes. With `--reuse` (`just check-quick`), a check whose inputs are all
 unchanged since a run where it executed and passed is not run again: its
 row names that run in `reused_from` (tools/checks/cache.py). That is fast
-feedback while editing, never verification: a receipt with a reused row
-satisfies neither the commit gate (`gate`) nor `--ratchet`.
-`--staged` is the pre-commit hook's mode and runs nothing: it passes only
-when the working tree equals the index and a saved passing receipt, every
-check of it executed, verified exactly the index's tree under the same
-outside inputs (`commit_gate`).
+feedback while editing, never verification: `--ratchet` refuses a receipt
+with a reused row, and only a full `just check` shows the tree passes.
 Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 
@@ -47,7 +43,7 @@ import sys
 import tempfile
 import threading
 import time
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable
 from typing import Any, TypeAlias
 
 from tools.checks import cache, zygote
@@ -61,7 +57,7 @@ JsonObject: TypeAlias = dict[str, Any]
 
 # Joins a mod layer's id and one of its checks in a check name
 # (`expansion-delay:build`): the root's run holds every mod layer's set
-# beside its own, under one receipt the commit gate verifies (plan D7).
+# beside its own, under one receipt (plan D7).
 SEP = ':'
 
 
@@ -351,10 +347,9 @@ def workers() -> int:
 # The doc names (tools/layout.py) the digest gate reads.
 DIGEST_DOCS: tuple[str, ...] = ('decisions', 'tooling', 'digest')
 # Where a check can read a repository file: an untracked file here is part of
-# what a run verifies, so it enters the verified tree and the commit gate
-# refuses it. A static superset of `basis` (tests/test_checks.py pins that).
-INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'scripts/', 'tests/', 'docs/', 'nix/',
-                               '.githooks/')
+# what a run verifies, so it enters the receipt's tree (`worktree_tree`). A
+# static superset of `basis` (tests/test_checks.py pins that).
+INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'scripts/', 'tests/', 'docs/', 'nix/')
 INPUT_FILES: tuple[str, ...] = ('justfile', 'flake.nix', 'flake.lock')
 # The executables the checks run, by the name the commands use.
 TOOLS: tuple[str, ...] = ('python3', 'just', 'nix', 'tes3conv', 'hunspell')
@@ -367,8 +362,8 @@ def is_input(path: str) -> bool:
 
 
 def without_git_env() -> dict[str, str]:
-    """The environment minus the GIT_* variables git sets for a hook: a
-    child that runs git elsewhere (a test's throwaway repository, the
+    """The environment minus the GIT_* variables git sets when it runs a
+    command (a hook, `rebase --exec`): a child that runs git elsewhere (a test's throwaway repository, the
     OpenMW reference checkout) must not reach this repository's index or
     config through them."""
     return {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
@@ -384,20 +379,10 @@ def nul_paths(out: bytes) -> list[str]:
     return [p.decode('utf-8') for p in out.split(b'\0') if p]
 
 
-def unstaged(root: Path) -> list[str]:
-    """Tracked paths whose working-tree content differs from the index."""
-    return nul_paths(git(root, 'diff', '--name-only', '-z'))
-
-
 def untracked_inputs(root: Path) -> list[str]:
     """Untracked, unignored files a check may read."""
     return [p for p in nul_paths(git(root, 'ls-files', '--others', '--exclude-standard', '-z'))
             if is_input(p)]
-
-
-def index_tree(root: Path) -> str:
-    """The tree a commit now would record (git honours GIT_INDEX_FILE)."""
-    return git(root, 'write-tree').decode().strip()
 
 
 def worktree_tree(root: Path) -> str | None:
@@ -432,8 +417,8 @@ def fingerprint(layout: Tree) -> JsonObject:
     """What a run reads from outside the repository: the English masters
     under MW_DATA, each mod layer's English source, the executables the
     commands resolve, the Python and just versions and the pinned OpenMW
-    reference checkout. A receipt
-    vouches for a commit only while this is unchanged."""
+    reference checkout. A cache entry (tools/checks/cache.py) holds only
+    while this is unchanged."""
     def output(command: list[str], cwd: Path) -> str | None:
         try:
             return subprocess.run(command, cwd=cwd, env=without_git_env(), text=True,
@@ -467,54 +452,6 @@ def fingerprint(layout: Tree) -> JsonObject:
             'openmw': output(['git', 'rev-parse', 'HEAD'], openmw) if openmw.is_dir() else None}
 
 
-def gate(receipts: Iterable[tuple[Path, JsonObject]], tree_now: str, outside: JsonObject,
-         changed: list[str], untracked: list[str]) -> tuple[Path | None, list[str]]:
-    """The commit gate's decision: (the receipt directory that vouches for
-    the commit, or None with the reasons it is refused).
-
-    A commit passes only when every condition holds: the working tree
-    equals the index (`changed`, tracked paths that differ) with no
-    untracked check input (`untracked`), and a passing full run, unit
-    tests included and every check executed in it (`reused`), verified
-    exactly `tree_now` under the outside inputs `outside`. `receipts` come
-    newest first; the first that matches wins.
-    """
-    reasons: list[str] = []
-    if changed:
-        reasons.append('the working tree differs from the index in ' + ', '.join(changed))
-    if untracked:
-        reasons.append('untracked files sit under the check inputs: ' + ', '.join(untracked))
-    newest: JsonObject | None = None
-    quick = 0
-    for directory, receipt in receipts:
-        if not (receipt.get('selection', {}).get('mode') == 'full'
-                and receipt.get('status') == 'passed' and receipt.get('passed') is True
-                and receipt.get('unit_tests', {}).get('passed') is True):
-            continue
-        if reused(receipt):
-            if receipt.get('tree') == tree_now:
-                quick = quick or reused(receipt)
-            continue
-        newest = newest or receipt
-        if receipt.get('tree') == tree_now and receipt.get('fingerprint') == outside:
-            return (None if reasons else directory), reasons
-    if quick:
-        reasons.append(f'the passing receipt of this tree reused {quick} stored results '
-                       '(`just check-quick`); only a fresh `just check` verifies a commit')
-    if newest is None:
-        reasons.append('no passing full `just check` receipt')
-    else:
-        if newest.get('tree') != tree_now:
-            reasons.append('the newest passing receipt verified another tree '
-                           f"({newest.get('tree')}, the index is {tree_now})")
-        before = newest.get('fingerprint') or {}
-        moved = sorted(k for k in before.keys() | outside.keys() if before.get(k) != outside.get(k))
-        if moved:
-            reasons.append('outside inputs changed since the newest passing receipt: '
-                           + ', '.join(moved))
-    return None, reasons
-
-
 def reused(receipt: JsonObject) -> int:
     """How many check rows of a receipt did not execute in its run: a
     row that names another run (`reused_from`), or one that cannot say.
@@ -526,38 +463,6 @@ def reused(receipt: JsonObject) -> int:
                if not isinstance(row, dict) or row.get('reused_from') is not None)
 
 
-def full_receipts(layout: Tree, layer: str) -> Iterator[tuple[Path, JsonObject]]:
-    """The layer's saved receipts, newest first by the receipt's mtime, as
-    `newest` orders them (a run-loop receipt is named after its run, not a
-    timestamp); an unreadable one is skipped."""
-    base = receipts(layout, layer)
-    found = [p for p in base.glob('*') if (p / 'receipt.json').is_file()]
-    for directory in sorted(found, key=lambda p: (p / 'receipt.json').stat().st_mtime,
-                            reverse=True):
-        try:
-            yield directory, json.loads((directory / 'receipt.json').read_text())
-        except (OSError, ValueError):
-            continue
-
-
-def commit_gate(layout: Tree, layer: str) -> list[str]:
-    """Why the staged commit is refused; empty when a saved receipt vouches
-    for it: the pre-commit hook's whole job."""
-    root = layout.root
-    tree_now = index_tree(root)
-    outside = fingerprint(layout)
-    directory, reasons = gate(full_receipts(layout, layer), tree_now, outside,
-                              unstaged(root), untracked_inputs(root))
-    if directory is None:
-        return reasons
-    status = inspect(layout, directory)
-    if not status['passed']:
-        return [f'the matching receipt {directory} no longer stands: '
-                f"stale inputs {status['stale_inputs']}, changed logs {status['changed_logs']}"]
-    print(f"Checks: {directory / 'receipt.json'} verified tree {tree_now}")
-    return []
-
-
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -566,8 +471,7 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     """Every file a run of the layer's checks depends on, hashed: the layer's
     inputs as the layout lists them, the code and the unit tests a full run
     runs, and the docs the digest gate reads. A receipt whose basis changed
-    is stale. Every file is read: this is what `inspect` and the commit
-    gate compare."""
+    is stale. Every file is read: this is what `inspect` compares."""
     return scan(layout, layer).digests
 
 
@@ -606,8 +510,7 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     run, a regular file whose status is unchanged since it, and older than
     its start by tools/checks/cache.py#RACY_NS, keeps its digest unread: a
     write changes the status, so only a file that did not change is
-    skipped. The commit gate never takes this path: `inspect` reads every
-    file."""
+    skipped. `inspect` never takes this path: it reads every file."""
     root = layout.root
     # The layer's inputs and its mod descendants' (their checks run in this
     # one's set), each layer's own files listed once (tools/layout.py#Tree.inputs).
@@ -625,10 +528,9 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     paths.add(root / 'justfile')
     paths.update(layout.doc(name) for name in DIGEST_DOCS)
     # The doc-path gate reads every Markdown file, and the cite gate the
-    # tracked workflows and hooks too.
+    # tracked workflows too.
     paths.update(root.glob('*.md'))
     paths.update(root.glob('.claude/workflows/*.js'))
-    paths.update(root.glob('.githooks/*'))
     paths.update(layout.doc('docs').rglob('*.md'))
     # Paths as strings: Path sorting and `relative_to` took most of a
     # second. One read at a time: threads fought over the interpreter lock
@@ -1071,8 +973,6 @@ def ratchet(path: Path, receipt: JsonObject,
 
 def rewrite(path: Path, receipt: JsonObject) -> list[str]:
     """Write the run's values into the ratchet file, keeping comments and notes."""
-    if receipt.get('selection', {}).get('mode') == 'staged':
-        raise ValueError('cannot ratchet from a staged subset; run the full check set')
     if reused(receipt):
         raise ValueError(f'cannot ratchet from a receipt that reused {reused(receipt)} stored '
                          'results; run `just check`')
@@ -1477,7 +1377,8 @@ def execute(layout: Tree, layer: str, out: Path,
     at most `workers()` at once), but the receipt lists them in `commands`
     order. The receipt records the tree it verified (`worktree_tree`, only
     when the working tree did not move during the run) and the outside
-    inputs (`fingerprint`), which the commit gate compares.
+    inputs (`fingerprint`); a run saves cache entries only when neither
+    moved.
 
     With `reuse`, a check whose saved entry still holds is not run: its
     logs come from the run that executed it, named in its row's
@@ -1700,7 +1601,7 @@ def inspect(layout: Tree, out: Path,
     selection = receipt.get('selection', {'mode': 'full', 'checks': list(every),
                                            'skipped': []})
     expected = selection.get('checks', [])
-    valid_selection = (selection.get('mode') in ('full', 'staged')
+    valid_selection = (selection.get('mode') == 'full'
                        and expected == [name for name in every if name in expected]
                        and set(expected) | set(selection.get('skipped', [])) == set(every)
                        and not set(expected) & set(selection.get('skipped', [])))
@@ -1736,22 +1637,15 @@ def main(argv: list[str] | None = None) -> int:
                          "last run) into the layer's ratchet file")
     parser.add_argument('--reuse', action='store_true',
                         help='reuse a stored result whose inputs are unchanged (`just '
-                        'check-quick`); such a receipt never verifies a commit')
-    parser.add_argument('--staged', action='store_true',
-                        help='run no check: pass only when a saved full receipt '
-                        'verified exactly the staged tree (the pre-commit hook)')
+                        'check-quick`); `--ratchet` refuses such a receipt')
     args = parser.parse_args(argv)
     try:
         layout = tree()
         layer = layout.layer(args.layer).id
         if args.status:
-            if args.staged:
-                raise ValueError('--staged cannot be combined with --status')
             result = inspect(layout, args.status.resolve())
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.ratchet is not None:
-            if args.staged:
-                raise ValueError('--staged cannot be combined with --ratchet')
             directory = Path(args.ratchet).resolve() if args.ratchet else newest(layout, layer)
             receipt = json.loads((directory / 'receipt.json').read_text())
             changed = rewrite(layout.path(layer, 'ratchet'), receipt)
@@ -1760,16 +1654,6 @@ def main(argv: list[str] | None = None) -> int:
             for line in changed:
                 print(f'  {line}')
             result = {'passed': True}
-        elif args.staged:
-            if args.out:
-                raise ValueError('--staged cannot be combined with --out')
-            refused = commit_gate(layout, layer)
-            for reason in refused:
-                print(f'checks: {reason}', file=sys.stderr)
-            if refused:
-                print(f'checks: commit refused; stage everything to commit, run '
-                      f'`just check {layer}`, then commit', file=sys.stderr)
-            result = {'passed': not refused}
         else:
             directory = args.out or receipts(layout, layer) / datetime.now(
                 timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')

@@ -20,7 +20,7 @@ from tools import layout
 # outlives (plan/261020-0900/FU1), and this test, which names the patterns.
 EXEMPT: frozenset[str] = frozenset({'tools/layout.py', 'scripts/pass6/checks.sh',
                                     'tests/test_layout_paths.py'})
-SCANNED: tuple[str, ...] = ('tools', 'justfile', '.githooks', '.claude')
+SCANNED: tuple[str, ...] = ('tools', 'justfile', '.claude')
 # In tests a fixture names its own masters and plugins and builds its layers
 # through the module; only the real tree's layout paths are refused there.
 TESTS: tuple[str, ...] = ('tests',)

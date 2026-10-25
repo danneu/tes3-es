@@ -271,8 +271,7 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     python3 -m tools.build.buttons  # redraw the UI buttons from layers/core/tables/buttons.tsv
     nix develop -c python3 -m tools.build.bookart  # redraw the scroll maps from layers/core/tables/bookart.tsv (needs MW_DATA)
     just check [layer]              # the whole check set, with a receipt
-    just check-quick [layer]        # reuses unchanged checks; never verifies a commit
-    just hooks                      # install the pre-commit hook
+    just check-quick [layer]        # reuses unchanged checks; never verifies
     just run prepare|finish ...     # a pass-6 run (tools/runs/run_loop.py)
     just batch-extract / batch-apply   # the reviewed-batch round trip
 
@@ -320,12 +319,9 @@ names that command, so no apply drops them. Nothing in the workflow writes `laye
 `just check` runs every check of the set (`tools/checks/runner.py#commands_for`).
 `just check-quick` reuses a check's stored result when its inputs are
 unchanged (`tools/checks/cache.py`, TOOL-0440): fast feedback while
-editing. The pre-commit hook runs no check: it accepts a commit only when a
-passing `just check` receipt verified exactly the staged tree under the same
-MW_DATA masters and tools (stage everything, run `just check`, then commit).
-A receipt with any reused row never satisfies the hook or `--ratchet`;
-`SKIP_CHECKS=1 git commit` bypasses it and says so. Without `nix` on PATH the
-spell check fails.
+editing, not verification: run a full `just check` before a commit
+(TOOL-0526). `--ratchet` refuses a receipt with any reused row. Without
+`nix` on PATH the spell check fails.
 
 Every checker that accepts a reviewed finding keeps it in a file under the
 layer's `keep/`. Each file's header gives its columns and rule, and

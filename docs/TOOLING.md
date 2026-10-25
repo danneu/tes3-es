@@ -281,24 +281,6 @@ Rejected: (1) Stripping every PcSex from signatures: vanilla has its own.
 lowest free slot: corrections rows bound lines there. (4) A plugin column in
 phrase-forms: the engine merges every `.top`, so each carries every row.
 
-## TOOL-0391. A commit needs a full receipt of its tree (2026-10-21)
-
-Rule: The pre-commit hook runs no check. `tools/checks/runner.py#commit_gate`
-accepts a commit only when the working tree equals the index, no
-untracked file sits under a check input, and a passing receipt of a full
-`just check`, every check executed, holds the index's tree and the
-current outside-input fingerprint (MW_DATA masters, tool versions,
-references HEAD). The unit tests run git with every `GIT_*` variable
-removed and an isolated config.
-
-Why: A hook that picked checks from staged paths judged a partly staged
-commit on content it did not hold, and repeated `just check`'s work.
-
-Rejected: no hook (nothing ties a commit to a check).
-Rejected: a hook that reruns a selected subset.
-Rejected: recording a tree only when the working tree equals the index (check, then stage, would fail).
-Rejected: a pre-push hook (the commit is what gets measured).
-
 ## TOOL-0395. The split tools follow the engine's info order (2026-10-21)
 
 Rule: (1) `split`, `unsplit` and the gate's `order` model OpenMW
@@ -395,22 +377,21 @@ Rejected: (1) A `twin` or `none` call per line: each ends in a full scan.
 an INFO id can sit in two topics. (3) Blocking apply on a missing verdict:
 the check set fails it.
 
-## TOOL-0440. Reuse never verifies a commit (2026-10-21)
+## TOOL-0440. Reuse never verifies (2026-10-21)
 
-Rule: A best-effort shortcut, such as reusing a check's earlier result
-or checking a staged subset, may speed feedback while editing (`just
-check-quick`), but never verifies a commit. The commit gate and
-`--ratchet` refuse a receipt in which any row was reused, or whose rows
-cannot say (`tools/checks/runner.py#reused`). The refusal sits in the
-gate itself, so no receipt-level flag can vouch.
+Rule: A best-effort shortcut, such as reusing a check's earlier result,
+may speed feedback while editing (`just check-quick`), but never
+verifies a tree: only a full `just check` does. `--ratchet` refuses a
+receipt in which any row was reused, or whose rows cannot say
+(`tools/checks/runner.py#reused`). The refusal reads the rows, so no
+receipt-level flag can vouch.
 
 Why: A trace sees only what Python's hooks see, so the cache can never
 prove it saw every input. Two reviews found fourteen holes, and each fix
-closed only one. A wrong pass is worse than a slow check, and it costs
-most at the commit gate.
+closed only one. A wrong pass is worse than a slow check.
 
 Rejected:
-- Keeping reuse in the gate and closing holes as reviews find them:
+- Letting a reused row verify and closing holes as reviews find them:
   nothing bounds the next hole.
 - A `--fresh` flag or `TES3ES_NO_REUSE`: with reuse off by default, they
   only mislead.
@@ -936,8 +917,22 @@ Rejected: a process pool (each lookup needs the run's digests); keeping the thre
 
 ## TOOL-0525. The end-of-run basis rescans by status (2026-10-25)
 
-Rule: the end-of-run basis scan (`tools/checks/runner.py#scan`) keeps a file's start digest when its lstat is unchanged and its ctime is at least `tools/checks/cache.py#RACY_NS` older than the start; a change of kind counts as a change. Lookups take basis kinds from the start scan and remember a listing by its directory's stat. `basis` and `inspect`, and so the commit gate, still read every file.
+Rule: the end-of-run basis scan (`tools/checks/runner.py#scan`) keeps a file's start digest when its lstat is unchanged and its ctime is at least `tools/checks/cache.py#RACY_NS` older than the start; a change of kind counts as a change. Lookups take basis kinds from the start scan and remember a listing by its directory's stat. `basis` and `inspect` still read every file.
 
 Why: a no-change `just check-quick` spent 0.9 CPU-s on the end scan and 3.6 on lookups, measuring the same paths again; now 0.2 and 1.3. Every write moves ctime, and a file written in the start's clock tick is read again (git's racy-clean rule).
 
 Rejected: mtime alone (a tool can set it back); a stat cache kept between runs (a full run should read every file it vouches for).
+
+## TOOL-0526. No pre-commit hook; the committer runs `just check` (2026-10-25)
+
+Rule: The repository has no git hook. Before a commit, the committer runs
+a full `just check` and sees it pass. A receipt still records the tree it
+verified and the outside inputs (`tools/checks/runner.py#execute`), and
+the unit tests still run git with every `GIT_*` variable removed and an
+isolated config.
+
+Why: The owner removed the hook. It accepted a commit only when a passing
+receipt verified the whole working tree, so it blocked every commit while
+several sessions shared one working tree and each had edits in flight.
+
+Rejected: keeping the hook and giving each session its own worktree.

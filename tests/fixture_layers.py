@@ -54,7 +54,7 @@ def write(path: Path, text: str) -> Path:
 
 def isolated_git_env() -> dict[str, str]:
     """The environment for git in a throwaway repository: no GIT_* variable
-    (a pre-commit hook exports GIT_INDEX_FILE and GIT_DIR, which would point
+    (git exports GIT_INDEX_FILE and GIT_DIR to a hook it runs, which would point
     a test's `git init` or `git add` at the real repository) and no global
     or system config."""
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}

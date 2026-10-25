@@ -27,8 +27,7 @@ class ChecksTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
-        # The fixture is no git checkout and reads no outside input; the
-        # commit gate's tests below exercise both for real.
+        # The fixture is no git checkout and reads no outside input.
         for name, value in (('worktree_tree', None), ('fingerprint', {})):
             patcher = patch.object(checks, name, lambda *_a, v=value: v)
             patcher.start()
@@ -629,7 +628,7 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(first.changed(later), [self.rel(manifest)])
 
     def test_the_unit_tests_gate_the_receipt_and_never_see_git_variables(self) -> None:
-        # Run inside a hook, a test that ran `git init` or `git add` in a
+        # Run inside a git hook, a test that ran `git init` or `git add` in a
         # throwaway directory reached this repository through GIT_DIR and
         # GIT_INDEX_FILE: it staged fixture files and set core.bare.
         probe = ('import os, sys; '
@@ -643,6 +642,23 @@ class ChecksTests(unittest.TestCase):
                                          [sys.executable, '-c', probe.format(extra)])
             self.assertEqual(receipt['unit_tests']['passed'], passed)
             self.assertEqual(receipt['passed'], passed)
+
+    def test_the_basis_reads_only_paths_the_receipt_tree_counts_as_inputs(self) -> None:
+        # One file of every kind the basis hashes; `is_input` must count each,
+        # or an untracked one would stay out of the receipt's tree.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            fixture = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            write(fixture.plugin_dirs('core')[0] / '01_Book.json', '[]')
+            write(fixture.place('core', 'dupes-keep'), '')
+            for name in ('tools/a/b.py', 'tools/c.sh', 'scripts/d.sh', 'tests/e.py',
+                         'flake.nix', 'flake.lock', 'justfile', 'README.md', 'docs/f/g.md',
+                         'docs/DECISIONS.md'):
+                write(root / name, '')
+            found = checks.basis(fixture, 'core')
+            self.assertEqual(len(found), 13)
+            for path in found:
+                self.assertTrue(checks.is_input(path), path)
 
     def test_a_keep_file_or_a_log_edit_invalidates_a_saved_receipt(self) -> None:
         # plan/261020-0900/PO9: the basis follows the layout module.

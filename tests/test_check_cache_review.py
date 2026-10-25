@@ -192,8 +192,8 @@ class ReviewFindingTests(CacheFixture):
 
 
 class SecondReviewTests(CacheFixture):
-    """Stale passes a second review found (TOOLING 440). The
-    commit gate never accepts a reused row, so these only keep
+    """Stale passes a second review found (TOOLING 440). A full
+    `just check` never reuses a row, so these only keep
     `just check-quick` from misleading."""
 
     def test_a_module_imported_from_its_bytecode_is_keyed_by_its_source(self) -> None:
