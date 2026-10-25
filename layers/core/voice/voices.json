@@ -373,7 +373,10 @@
         "haughty",
         "unimpressed",
         "patronizing",
-        "deadpan"
+        "deadpan",
+        "aristocratic",
+        "sarcastic",
+        "mocking"
       ],
       "voice_id": "aGw2tSmoGUaNIZjNls99",
       "voice_name": "High Elf, female (auto, neutral)"
@@ -458,6 +461,49 @@
       },
       "voice_id": "95wOARZN5Ko2COWqZsb3",
       "voice_name": "Orc, female (auto, neutral)"
+    },
+    "o/m": {
+      "cloned_from": {
+        "created": "2026-10-25T19:13:51Z",
+        "paths": [
+          "o/m/Hlo_OM104.mp3",
+          "o/m/Hlo_OM109.mp3",
+          "o/m/Hlo_OM010.mp3",
+          "o/m/Hlo_OM130.mp3",
+          "o/m/Hlo_OM054.mp3",
+          "o/m/Hlo_OM111.mp3",
+          "o/m/Hlo_OM115.mp3",
+          "o/m/Hlo_OM110.mp3",
+          "o/m/Hlo_OM024.mp3",
+          "o/m/Hlo_OM135.mp3",
+          "o/m/Hlo_OM013.mp3",
+          "o/m/Hlo_OM001.mp3",
+          "o/m/Hlo_OM136.mp3",
+          "o/m/Hlo_OM082.mp3",
+          "o/m/Hlo_OM047.mp3",
+          "o/m/Hlo_OM016.mp3",
+          "o/m/Hlo_OM049.mp3",
+          "o/m/Hlo_OM107.mp3",
+          "o/m/Hlo_OM118.mp3",
+          "o/m/Hlo_OM106.mp3",
+          "o/m/Hlo_OM087.mp3",
+          "o/m/Hlo_OM134.mp3",
+          "o/m/Hlo_OM018.mp3",
+          "o/m/Hlo_OM089.mp3",
+          "o/m/Hlo_OM088.mp3"
+        ],
+        "sample": "01a1747b-8c85-7567-84af-10911e991d33"
+      },
+      "model_id": "eleven_v4",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "y3QfGHQvaGSfqm1bNJkP",
+      "voice_name": "Orc, male (auto, neutral)"
     },
     "ord": {
       "cloned_from": {
