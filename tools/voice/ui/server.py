@@ -28,6 +28,8 @@ PORT: int = 8765
 JOB_WORKERS: int = 3
 MAX_SAMPLE_FILES: int = 25
 MAX_SAMPLE_SECONDS: float = 600.0
+# How many of the owner's latest review decisions the review view lists.
+REVIEW_HISTORY: int = 10
 
 REPO_ROOT: Path = ROOT
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
@@ -246,6 +248,9 @@ class State:
             # hears it); None for the owner's own work.
             "review": (made.get("review")
                        if has_spanish or skip_reason is not None else None),
+            # When its clip or mark last changed, for the bank's latest-first order.
+            "updated": (store.updated_stamp(made)
+                        if has_spanish or skip_reason is not None else "") or None,
             # Unvoiced and unmarked, and its Spanish reads as its English: the
             # owner hears it and marks it a grunt, or it is voiced (D4).
             "grunt_candidate": (not has_spanish and skip_reason is None
@@ -265,6 +270,8 @@ class State:
             "direction": tone.direction,
             "line_direction": tone.line_direction,
             "tone_direction": tone.tone_direction,
+            # The audio tags the owner keeps for this bank's voice, to nudge a retake.
+            "voice_tags": list(config.get("tags") or []),
         }
 
     # --- tones --------------------------------------------------------------
@@ -515,6 +522,8 @@ class State:
         record["candidate"] = candidate_id
         record["promoted"] = store.now_stamp()
         record["review"] = review
+        if review == store.REVIEW_APPROVED:
+            record[store.REVIEWED] = record["promoted"]
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
         if twin_of:
@@ -601,6 +610,7 @@ class State:
                 raise ApiError(f"{real_path}'s no-speech mark is already the owner's",
                                status=409)
             mark["review"] = store.REVIEW_APPROVED
+            mark[store.REVIEWED] = store.now_stamp()
             self.store.set_provenance(real_path, mark)
             self.run_voice_progress()
             return self.file_json(entry)
@@ -610,8 +620,58 @@ class State:
         if made is None or made.get("tool") not in store.CLIP_TOOLS:
             raise ApiError(f"no clip provenance for {real_path}", status=409)
         made["review"] = store.REVIEW_APPROVED
+        made[store.REVIEWED] = store.now_stamp()
         if voice_stale(True, entry["spanish"] or "", made.get("source_text", made.get("text"))):
             made["source_text"] = entry["spanish"] or ""
+        self.store.set_provenance(real_path, made)
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def review_history(self, limit: int = REVIEW_HISTORY) -> list[dict[str, Any]]:
+        """The owner's latest review decisions, newest first: each clip or mark
+        whose provenance carries a review stamp, in the queue's item shape."""
+        self.catalog()
+        provenance = self.store.provenance()
+        voices = self.store.voices()
+        overrides = self.tone_overrides()
+        stamped = sorted(((str(made.get(store.REVIEWED)), path)
+                          for path, made in provenance.items()
+                          if isinstance(made, dict) and made.get(store.REVIEWED)),
+                         reverse=True)
+        history: list[dict[str, Any]] = []
+        for reviewed, path in stamped:
+            entry = self._by_path.get(path)
+            if entry is None:
+                continue
+            made = provenance[path]
+            mark = made.get("tool") == store.SKIP_TOOL
+            tone = tones.resolve(path, voices.get(entry["group"]) or {}, overrides)
+            history.append({
+                "path": path,
+                "group": entry["group"],
+                "kind": "mark" if mark else "clip",
+                "tone": tone.name,
+                "reviewed": reviewed,
+                "reason": made.get("reason") if mark else None,
+                "english": entry["english"],
+                "spanish": entry["spanish"],
+            })
+            if len(history) == limit:
+                break
+        return history
+
+    def reopen(self, path: str) -> dict[str, Any]:
+        """Send a reviewed clip or mark back to the queue to decide again: its
+        review returns to `auto` and its review stamp goes."""
+        entry = self.entry(path)
+        real_path = entry["path"]
+        made = self.store.provenance_for(real_path)
+        if made is None or not made.get(store.REVIEWED):
+            raise ApiError(f"{real_path} has no review decision to reopen", status=409)
+        if made.get("tool") != store.SKIP_TOOL and not (self.spanish_root / real_path).is_file():
+            raise ApiError(f"{real_path} has no Spanish audio to review", status=409)
+        made["review"] = store.REVIEW_AUTO
+        del made[store.REVIEWED]
         self.store.set_provenance(real_path, made)
         self.run_voice_progress()
         return self.file_json(entry)
@@ -640,7 +700,11 @@ class State:
         clips.drop(entry["path"], clips.voiced_lines(self.plugin_dirs), self.spanish_root,
                    self.store, self.audio_cache)
         self.audio_cache.save()
-        return self.mark_skip(entry["path"], reason)
+        self.mark_skip(entry["path"], reason)
+        mark = self.store.provenance_for(entry["path"]) or {}
+        mark[store.REVIEWED] = mark.get("marked") or store.now_stamp()
+        self.store.set_provenance(entry["path"], mark)
+        return self.file_json(entry)
 
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
@@ -916,7 +980,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(self.job(raw[1]).snapshot())
             return
         if raw == ["review"]:
-            self.send_json({"queue": state.review_queue()})
+            self.send_json({"queue": state.review_queue(), "history": state.review_history()})
             return
         if raw == ["file"]:
             self.send_json(state.file_json(state.entry((query.get("path") or [""])[0])))
@@ -959,6 +1023,10 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "approve"]:
             body = self.body()
             self.send_json(state.approve(str(body.get("path") or "")))
+            return
+        if raw == ["api", "reopen"]:
+            body = self.body()
+            self.send_json(state.reopen(str(body.get("path") or "")))
             return
         if raw == ["api", "voice-mark"]:
             body = self.body()

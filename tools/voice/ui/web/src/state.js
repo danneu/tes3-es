@@ -18,7 +18,10 @@ export const [selected, setSelected] = createSignal(null);
 export const NO_FILTERS = {
   q: "", missing: false, spanish: false, cands: false,
   skipped: false, mismatch: false, stale: false, grunts: false,
+  sort: "", // "" in file order; SORTS names the others
 };
+/* The bank's row orders besides file order, by their `sort` param. */
+export const SORTS = { recent: "latest change first" };
 export const [filters, setFilters] = createStore({ ...NO_FILTERS });
 
 export async function loadStatus() {
@@ -62,7 +65,7 @@ export function groupByKey(key) {
    The URL carries the open view and the bank's filters (main.jsx holds
    the routes):
      #/review
-     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1]
+     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1&sort=recent]
    so a reload or a shared link restores the view. The routes set `view`
    and `selected`, and copy the search params into `filters`. */
 
@@ -74,6 +77,7 @@ export const groupHref = (key) => "/g/" + enc(key);
 /* The bank's filters a route's search params name. */
 export function filtersFrom(search) {
   const f = { ...NO_FILTERS, q: typeof search.q === "string" ? search.q : "" };
+  if (Object.hasOwn(SORTS, search.sort)) f.sort = search.sort;
   for (const name of FLAGS) {
     const v = search[name];
     f[name] = v === "" || v === "1" || v === "true";
@@ -83,6 +87,6 @@ export function filtersFrom(search) {
 
 /* The search param that sets one filter; a cleared filter leaves the URL. */
 export function filterParam(name, value) {
-  if (name === "q") return { q: value || undefined };
+  if (name === "q" || name === "sort") return { [name]: value || undefined };
   return { [name]: value ? "1" : undefined };
 }

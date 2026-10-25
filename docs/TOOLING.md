@@ -856,9 +856,9 @@ Rejected: a clone per tone for every bank (30 slots cannot hold them; fear has a
 
 ## TOOL-0514. Fill marks likely nonspeech; the owner confirms in review (2026-10-24)
 
-Rule: an unvoiced, unmarked pain line, or one whose Spanish reads as its English (`tools/voice/ui/catalog.py#grunt_candidate`), is a grunt candidate, and a file no text describes is likely nonspeech too. `just voice-fill` marks each such line no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review queues those marks with the English audio: keep the English confirms the mark; voice it drops the mark and publishes an unheard take, which queues as a clip, and a voiced line is never marked again. Voice-ui still marks candidates by hand.
+Rule: a pain line, a line whose English is one word naming a sound ("Sigh."), or one whose Spanish reads as its English is a grunt candidate (`tools/voice/ui/catalog.py#grunt_candidate`); a file no text describes is likely nonspeech too. `just voice-fill` marks each unvoiced, unmarked one no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review plays those marks' English: keep the English confirms one; voice it drops it and publishes an unheard take, and a voiced line is never marked again.
 
-Why: the owner wants nonspeech skipped without a hand pass first. Equal text is not proof ("¡No!" is a word, plan/261023-0940/E5), so every mark waits for the owner's ear.
+Why: the owner wants nonspeech skipped without a hand pass first. Equal text is not proof ("¡No!" is a word, plan/261023-0940/E5), so every mark waits for the owner's ear. A named sound ("Humm." / "Canturreo.") never reads as its English; h/f's fill voiced the word.
 
 Rejected: marks with no review (a word would keep its English unheard); proposing only (plan/261023-0940/D4), a hand pass per bank before every fill.
 
@@ -885,3 +885,19 @@ Rule: every map a scroll shows is drawn from `layers/core/tables/bookart.tsv` ov
 Why: the maps were upstream art (DEC-0469). OpenMW draws an image into its tag's box (`apps/openmw/mwgui/formatting.cpp#ImageElement::ImageElement`), cannot load a compressed texture of another size, and gives UI images no mipmaps (`components/myguiplatform/myguitexture.cpp#OSGTexture::loadFromFile`).
 
 Rejected: redrawing by hand (weeks, another look); 377x253 boxes (half blank, taller than the view).
+
+## TOOL-0518. Review keeps the owner's latest decisions; banks sort latest first (2026-10-25)
+
+Rule: approving a clip or mark, picking a take by ear, and swapping a clip for no speech stamp the line's provenance `reviewed` (`tools/voice/ui/store.py#REVIEWED`). The review view lists the newest stamps under the card (`tools/voice/ui/server.py#State.review_history`); Reopen sets the line back to `auto` and drops its stamp, so the card's own actions decide it again (`State.reopen`). Each bank line carries its latest promote, mark or review stamp (`store.updated_stamp`), and the bank's `sort=recent` orders by it.
+
+Why: the owner promoted a wrong take and approved a wrong mark, and approvals recorded no time, so neither could be found or redone from the review view.
+
+Rejected: a history kept in the browser (lost on reload, and a fix would need its own actions); undoing to the decision's previous state (Reopen plus the card covers every correction).
+
+## TOOL-0519. A bank keeps its voice's favourite tags; review carries a direction (2026-10-25)
+
+Rule: a bank's `tags` in `voices.json` list the audio tags the owner keeps for its voice (`tools/voice/ui/store.py#prepare_tags`); a save without them keeps them, as with `tones`. The voice panel edits them, the review card shows them as buttons that add or take out a tag in the direction, and a line's direction box suggests them. In review, the direction the owner last typed or chose starts the next card of the same bank, unless that line has its own (`tools/voice/ui/web/src/review.js#setDirection`); it is sent only on a retake.
+
+Why: on h/f, retakes tagged "taunting", "condescending" or "sharply" beat the plain voice, and the owner wants them at hand and kept across a run of one voice's lines.
+
+Rejected: tags per tone (the owner's tags nudge any line of the voice); carrying across banks (another voice wants other tags).

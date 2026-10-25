@@ -12,6 +12,7 @@ import { enSound, esSound, forgetTake, forgetTakes, isPromoted, lastPlayedTake, 
 
 export const [rv, setRv] = createStore({
   queue: [], // the queue's items, the shown one first
+  history: [], // the owner's latest decisions, newest first (State.review_history)
   file: null, // GET /api/file of the shown item
   loaded: false,
   error: null,
@@ -21,6 +22,15 @@ export const [rv, setRv] = createStore({
 /* The text a retake speaks and its direction, by path, as the owner typed them. */
 export const [spoken, setSpoken] = createStore({});
 export const [directions, setDirections] = createStore({});
+/* The direction the owner last typed, chose or retook with, and its bank: the
+   next card of that bank starts from it, unless its line has its own. */
+let carried = null;
+
+/* The card's direction box: what the owner sets here carries to the next card. */
+export function setDirection(path, value) {
+  setDirections(path, value);
+  carried = { group: item() && item().group, direction: value };
+}
 
 export const REVIEW_KEYS = "keys: a approve, r retake, n no speech, v voice a marked line, l later, " +
   "e EN, s ES, 1-9 candidate, p use last played";
@@ -45,14 +55,16 @@ export async function openReview() {
   stopJobPolling();
   setModal(null);
   forgetTakes();
+  carried = null;
   batch(() => {
-    setRv({ queue: [], file: null, loaded: false, error: null, acted: false, busy: null });
+    setRv({ queue: [], history: [], file: null, loaded: false, error: null, acted: false,
+      busy: null });
     setSpoken(reconcile({}));
     setDirections(reconcile({}));
   });
   try {
     const r = await api("GET", "/api/review");
-    setRv({ queue: r.queue || [], loaded: true });
+    setRv({ queue: r.queue || [], history: r.history || [], loaded: true });
   } catch (e) {
     setRv("error", errText(e));
     return;
@@ -73,6 +85,10 @@ async function showItem() {
     return;
   }
   if (item() !== shown) return;
+  if (carried && carried.group === shown.group && directions[f.path] === undefined &&
+      !f.line_direction) {
+    setDirections(f.path, carried.direction);
+  }
   setRv("file", f);
   if (rv.acted) shown.kind === "mark" ? replay(enUrl(f), enSound(f)) : replay(esUrl(f), esSound(f));
 }
@@ -100,6 +116,41 @@ function done() {
   });
   /* the bars' yellow share shrinks as the owner hears clips */
   refreshGroups();
+  loadHistory();
+  showItem();
+}
+
+/* The queue stays this session's order; only the decision list is fetched again. */
+async function loadHistory() {
+  try {
+    setRv("history", reconcile((await api("GET", "/api/review")).history || []));
+  } catch (e) {
+    toast(errText(e));
+  }
+}
+
+/* Send a past decision back to the queue and show it on the card, where the
+   card's own actions change it. */
+export async function reopen(h) {
+  if (rv.busy) return;
+  setRv("busy", "reopen");
+  try {
+    const f = await api("POST", "/api/reopen", { path: h.path });
+    batch(() => {
+      setRv("acted", true);
+      setRv("file", null);
+      setRv("queue", (q) => [{ path: f.path, group: f.group, kind: h.kind, tone: f.tone,
+        review: "auto", reason: h.reason, stale: !!f.voice_stale, suspect: [] }, ...q]);
+      setApp("reviewCount", rv.queue.length);
+    });
+  } catch (e) {
+    toast(errText(e));
+    return;
+  } finally {
+    setRv("busy", null);
+  }
+  refreshGroups();
+  loadHistory();
   showItem();
 }
 

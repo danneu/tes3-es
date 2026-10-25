@@ -1,5 +1,5 @@
 // Controls every view shares: toasts, the shared audio player and its play
-// buttons, and the two-click confirm.
+// buttons, the two-click confirm, and a voice's tag buttons.
 import { createSignal, createSelector, For, onCleanup } from "solid-js";
 import { errText } from "./api.js";
 
@@ -146,4 +146,26 @@ export function ConfirmButton(props) {
 export async function busyWhile(setBusy, fn) {
   setBusy(true);
   try { return await fn(); } finally { setBusy(false); }
+}
+
+/* ---------- a voice's tags ---------- */
+
+/* The audio tags the owner keeps for a voice (the bank's `tags`), as
+   buttons: one adds its tag to the direction, or takes it out if there. */
+export function TagButtons(props) {
+  const parts = () => (props.value || "").split(",").map((t) => t.trim()).filter(Boolean);
+  const toggle = (tag) => {
+    const now = parts();
+    props.onChange((now.includes(tag) ? now.filter((t) => t !== tag) : [...now, tag]).join(", "));
+  };
+  return (
+    <span class="tag-buttons">
+      <For each={props.tags || []}>
+        {(tag) => (
+          <button class="tag-btn" classList={{ "tag-on": parts().includes(tag) }}
+                  disabled={props.disabled} onClick={() => toggle(tag)}>{tag}</button>
+        )}
+      </For>
+    </span>
+  );
 }

@@ -86,6 +86,17 @@ def now_stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# The provenance field holding when the owner last decided on a clip or a
+# mark: kept it, picked its take, or chose the English over it.
+REVIEWED: str = "reviewed"
+
+
+def updated_stamp(made: dict[str, Any]) -> str:
+    """When a clip or mark last changed: the newest of its promote, mark and
+    review stamps, or "" with none. `now_stamp` stamps sort as strings."""
+    return max(str(made.get(name) or "") for name in ("promoted", "marked", REVIEWED))
+
+
 def write_json(path: Path, data: dict[str, Any]) -> None:
     """Write sorted, 2-space-indented JSON with a trailing newline, atomically."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,6 +117,19 @@ def read_json(path: Path, fallback: dict[str, Any]) -> dict[str, Any]:
     except (OSError, ValueError):
         return dict(fallback)
     return loaded if isinstance(loaded, dict) else dict(fallback)
+
+
+def prepare_tags(given: object) -> list[str]:
+    """Return a bank's `tags` as stored: the audio tags the owner keeps for
+    its voice, each as `tones.plain_direction` writes it, once, in order."""
+    if not isinstance(given, list):
+        return []
+    tags: list[str] = []
+    for tag in given:
+        plain = tones.plain_direction(str(tag or ""))
+        if plain and plain not in tags:
+            tags.append(plain)
+    return tags
 
 
 def prepare_tones(given: object) -> dict[str, dict[str, Any]]:
@@ -169,8 +193,9 @@ class Store:
     def set_voice(self, group_key: str, config: dict[str, Any]) -> dict[str, Any]:
         """Store a group's voice config and return the normalized form written.
 
-        A config without `tones` keeps the group's saved ones, so saving or
-        re-cloning the base voice never drops them (tools/voice/tones.py)."""
+        A config without `tones` or `tags` keeps the group's saved ones, so
+        saving or re-cloning the base voice never drops them
+        (tools/voice/tones.py)."""
         prepared: dict[str, Any] = {
             "voice_id": str(config.get("voice_id") or ""),
             "voice_name": str(config.get("voice_name") or ""),
@@ -195,6 +220,12 @@ class Store:
             prepared_tones = prepare_tones(given)
             if prepared_tones:
                 prepared["tones"] = prepared_tones
+            given_tags = config.get("tags")
+            if given_tags is None and isinstance(previous, dict):
+                given_tags = previous.get("tags")
+            prepared_tags = prepare_tags(given_tags)
+            if prepared_tags:
+                prepared["tags"] = prepared_tags
             groups[group_key] = prepared
             write_json(self.voices_path, {"groups": groups})
         return prepared

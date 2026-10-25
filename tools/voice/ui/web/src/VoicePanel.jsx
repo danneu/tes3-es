@@ -256,6 +256,11 @@ export function VoicePanel() {
           <input type="text" placeholder="note" style={{ width: "420px" }} value={form.note}
                  onInput={(ev) => setForm("note", ev.currentTarget.value)} />
         </div>
+        <div class="vp-fld" title="Audio tags that nudge this voice well, comma-separated: review offers them as buttons, and a line's direction box suggests them">
+          <label>tags</label>
+          <input type="text" placeholder="taunting, sharply" style={{ width: "260px" }} value={form.tags}
+                 onInput={(ev) => setForm("tags", ev.currentTarget.value)} />
+        </div>
         <button class="btn-primary" disabled={saving()}
                 onClick={async () => { setSaving(true); await saveVoice(); setSaving(false); }}>Save</button>
       </div>

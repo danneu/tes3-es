@@ -27,6 +27,13 @@ class GruntCandidateTests(unittest.TestCase):
     def test_every_pain_line_is_proposed_even_when_its_text_names_the_sound(self) -> None:
         self.assertTrue(catalog.grunt_candidate(line("h/f/Hit_HF003.mp3", "Grunt.", "Gruñido.")))
 
+    def test_an_english_line_that_names_a_sound_is_proposed(self) -> None:
+        # The Spanish names the sound too, so it never reads as the English.
+        self.assertTrue(catalog.grunt_candidate(line("h/f/Idl_HF007.mp3", "Humm.", "Canturreo.")))
+        self.assertTrue(catalog.grunt_candidate(line("h/f/Idl_HF006.mp3", "Whistle", "Silbido.")))
+        # A one-word line that says a word is not.
+        self.assertFalse(catalog.grunt_candidate(line("h/f/Idl_HF009.mp3", "Strange.", "Qué raro.")))
+
     def test_a_translated_or_empty_line_is_not(self) -> None:
         self.assertFalse(catalog.grunt_candidate(line("h/f/Fle_HF001.mp3", "Help!", "¡Socorro!")))
         self.assertFalse(catalog.grunt_candidate(line("h/f/Hit_HF002.mp3", "", "")))

@@ -62,7 +62,8 @@ const roots = createRoot(() => {
   const shownFiles = createMemo(() => viewPaths().slice(0, shown()).map(fileByPath).filter(Boolean));
   const isCursor = createSelector(cursor);
   createEffect(on(() => [filters.q, filters.missing, filters.spanish, filters.cands,
-    filters.skipped, filters.mismatch, filters.stale, filters.grunts], refilter, { defer: true }));
+    filters.skipped, filters.mismatch, filters.stale, filters.grunts, filters.sort], refilter,
+  { defer: true }));
   return { indexByPath, shownFiles, isCursor };
 });
 export const { shownFiles, isCursor } = roots;
@@ -85,7 +86,12 @@ export function refilter() {
     if (filters.grunts && !f.grunt_candidate) continue;
     if (filters.cands && !(f.candidates && f.candidates.length)) continue;
     if (q && !((f.path || "") + " " + (f.english || "") + " " + (f.spanish || "")).toLowerCase().includes(q)) continue;
-    out.push(f.path);
+    out.push(filters.sort === "recent" ? f : f.path);
+  }
+  if (filters.sort === "recent") {
+    /* latest change first; lines with no clip or mark keep file order after them */
+    out.sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+    for (let i = 0; i < out.length; i++) out[i] = out[i].path;
   }
   batch(() => {
     setViewPaths(out);
@@ -118,6 +124,7 @@ function blankForm(voice) {
         ? DEFAULT_SETTINGS.use_speaker_boost : !!st.use_speaker_boost,
     },
     note: v.note || "",
+    tags: (v.tags || []).join(", "), // as typed; saveVoice splits it
     cloned_from: v.cloned_from || null,
     tones: JSON.parse(JSON.stringify(v.tones || {})),
   };
@@ -227,6 +234,7 @@ export async function saveVoice() {
       speed: f.settings.speed,
     },
     note: f.note,
+    tags: f.tags.split(",").map((t) => t.trim()).filter(Boolean),
     tones: JSON.parse(JSON.stringify(f.tones)),
   };
   /* keep the clone record of a voice this tool created for the group */

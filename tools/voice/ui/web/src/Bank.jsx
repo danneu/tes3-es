@@ -4,7 +4,7 @@ import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-j
 import { enc, errText, fmtClock, fmtDur } from "./api.js";
 import { ConfirmButton, PlayButton } from "./controls.jsx";
 import { useSearchParams } from "@solidjs/router";
-import { filterParam, filters, selected, setFilters } from "./state.js";
+import { filterParam, filters, selected, setFilters, SORTS } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
 import { enSound, esSound, isPromoted, Take } from "./takes.jsx";
 import {
@@ -67,6 +67,11 @@ function Filters() {
           </label>
         )}
       </For>
+      <select title="Row order; the latest change is a clip's promotion, a mark, or a review decision"
+              value={filters.sort} onChange={(ev) => set("sort", ev.currentTarget.value)}>
+        <option value="">file order</option>
+        <For each={Object.entries(SORTS)}>{([value, label]) => <option value={value}>{label}</option>}</For>
+      </select>
       <span class="bank-dur">{viewPaths().length + " of " + rawFiles().length + " rows"}</span>
       <span class="bank-dur bank-help">{BANK_KEYS}</span>
     </div>
@@ -239,7 +244,7 @@ function Row(props) {
                       onInput={(ev) => setEdits(f.path, ev.currentTarget.value)} />
             <div class="row-tonerow">
               <ToneSelect file={f} />
-              <input type="text" class="row-direction"
+              <input type="text" class="row-direction" list="bank-tags"
                      placeholder={f.tone_direction
                        ? "tone direction: " + f.tone_direction + "; type to override"
                        : "direction, e.g. sneering or slow, furious"}
@@ -373,6 +378,11 @@ export function Bank() {
           <SampleBar />
         </Show>
       </div>
+      <datalist id="bank-tags">
+        <For each={(bank.detail && bank.detail.voice && bank.detail.voice.tags) || []}>
+          {(tag) => <option value={tag} />}
+        </For>
+      </datalist>
       <div class="bank-rows">
         <For each={shownFiles()}>{(f, i) => <Row file={f} index={i()} />}</For>
       </div>

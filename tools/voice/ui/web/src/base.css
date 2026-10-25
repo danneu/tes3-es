@@ -63,3 +63,6 @@ a { color: var(--accent); }
 }
 .toast-info { background: #1f2b3a; border-color: #3d5a80; color: #d8e6f5; }
 .toast-msg { flex: 1; white-space: pre-wrap; word-break: break-word; }
+.tag-buttons { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.tag-btn { font-size: 11px; padding: 1px 6px; }
+.tag-on { outline: 1px solid var(--fg2); }

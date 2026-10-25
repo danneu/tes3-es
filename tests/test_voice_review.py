@@ -14,7 +14,7 @@ def line(path: str, spanish: str) -> dict[str, Any]:
             "english": "English.", "spanish": spanish, "sources": []}
 
 
-class ReviewTests(unittest.TestCase):
+class ReviewCase(unittest.TestCase):
     def setUp(self) -> None:
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.files = [line("d/m/Hlo_DM001.mp3", "Hola."), line("d/m/Atk_DM001.mp3", "¡Muere!"),
@@ -50,6 +50,9 @@ class ReviewTests(unittest.TestCase):
 
     def queue(self) -> list[str]:
         return [item["path"] for item in self.state.review_queue()]
+
+
+class ReviewTests(ReviewCase):
 
     def test_unheard_clips_queue_suspects_first_then_bank_and_tone(self) -> None:
         self.assertEqual(self.queue(), ["a/f/Hlo_AF001.mp3", "d/m/Hlo_DM001.mp3",
@@ -129,6 +132,55 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse((self.state.spanish_root / "d/m/Atk_DM001.mp3").exists())
         self.assertEqual(self.state.store.skip_reason("d/m/Atk_DM001.mp3"), "grunt")
         self.assertNotIn("d/m/Atk_DM001.mp3", self.queue())
+
+
+class HistoryTests(ReviewCase):
+    """The owner's latest decisions list newest first, and reopen to change."""
+
+    def history(self) -> list[tuple[str, str]]:
+        return [(item["path"], item["kind"]) for item in self.state.review_history()]
+
+    def decide(self) -> None:
+        stamps = iter(f"2026-10-25T00:00:0{n}Z" for n in range(10))
+        with mock.patch.object(store, "now_stamp", side_effect=lambda: next(stamps)):
+            self.state.approve("d/m/Hlo_DM001.mp3")
+            self.state.clip_to_no_speech("d/m/Atk_DM001.mp3", "grunt")
+            self.state.approve("a/f/Hlo_AF001.mp3")
+
+    def test_each_kind_of_decision_lists_newest_first(self) -> None:
+        self.decide()
+        self.assertEqual(self.history(), [("a/f/Hlo_AF001.mp3", "clip"),
+                                          ("d/m/Atk_DM001.mp3", "mark"),
+                                          ("d/m/Hlo_DM001.mp3", "clip")])
+        self.assertEqual(len(self.state.review_history(limit=2)), 2)
+
+    def test_a_take_picked_by_ear_is_a_decision_and_an_unheard_one_is_not(self) -> None:
+        self.state.store.candidate_files = mock.MagicMock(return_value=(
+            None, self.state.spanish_root / "d/m/Hlo_DM001.mp3", Path("missing.json")))
+        self.state.store.promote = mock.MagicMock()
+        self.state.promote("d/m/Hlo_DM001.mp3", "C1", review="auto")
+        self.assertEqual(self.history(), [])
+        self.state.promote("d/m/Hlo_DM001.mp3", "C2")
+        self.assertEqual(self.history(), [("d/m/Hlo_DM001.mp3", "clip")])
+
+    def test_reopening_queues_a_decision_again_and_takes_it_off_the_list(self) -> None:
+        self.decide()
+        self.state.reopen("d/m/Hlo_DM001.mp3")
+        self.state.reopen("d/m/Atk_DM001.mp3")
+        self.assertIn("d/m/Hlo_DM001.mp3", self.queue())
+        self.assertIn("d/m/Atk_DM001.mp3", self.queue())
+        self.assertEqual(self.history(), [("a/f/Hlo_AF001.mp3", "clip")])
+        # a reopened mark is the tools' again, so the owner can voice it
+        self.state.approve("d/m/Atk_DM001.mp3")
+        with self.assertRaises(server.ApiError):
+            self.state.reopen("a/f/Hlo_AF002.mp3")  # approved before stamps existed
+
+    def test_the_bank_view_dates_each_line_by_its_latest_change(self) -> None:
+        self.decide()
+        def updated(path: str) -> object:
+            return self.state.file_json(self.state.entry(path), with_duration=False)["updated"]
+        self.assertEqual(updated("d/m/Hlo_DM001.mp3"), "2026-10-25T00:00:00Z")
+        self.assertIsNone(updated("a/f/Hlo_AF003.mp3"))
 
 
 if __name__ == "__main__":

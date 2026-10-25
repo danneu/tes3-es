@@ -1,11 +1,11 @@
 // The review card: a clip to approve, retake or drop, or a no-speech mark
 // to keep or voice.
 import { For, Show } from "solid-js";
-import { PlayButton } from "./controls.jsx";
+import { PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
   approve, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, later, noSpeech,
-  REVIEW_KEYS, retake, rv, setDirections, setSpoken, spokenText, useTake, voiceMark,
+  reopen, REVIEW_KEYS, retake, rv, setDirection, setSpoken, spokenText, useTake, voiceMark,
 } from "./review.js";
 import "./review.css";
 
@@ -39,6 +39,8 @@ function MarkCard(props) {
 function ClipCard(props) {
   const f = () => props.file;
   const it = () => item();
+  const direction = () =>
+    directions[f().path] !== undefined ? directions[f().path] : f().line_direction || "";
   const meta = () => {
     const bits = [f().path, f().group, "tone " + f().tone, it().review === "auto" ? "unheard" : "approved"];
     if (it().stale) bits.push("stale: made from " + (f().generated_text || "older text"));
@@ -67,8 +69,8 @@ function ClipCard(props) {
         <button class="btn-primary" disabled={!!rv.busy} onClick={() => approve()}>Approve (a)</button>
         <input type="text" class="rev-direction"
                placeholder={f().tone_direction ? "tone direction: " + f().tone_direction : "direction for a retake"}
-               value={directions[f().path] !== undefined ? directions[f().path] : f().line_direction || ""}
-               onInput={(ev) => setDirections(f().path, ev.currentTarget.value)} />
+               value={direction()}
+               onInput={(ev) => setDirection(f().path, ev.currentTarget.value)} />
         <button disabled={!!rv.busy} onClick={() => retake()}>
           {rv.busy === "retake" ? "..." : "Retake (r)"}
         </button>
@@ -76,6 +78,13 @@ function ClipCard(props) {
                 onClick={() => noSpeech()}>No speech (n)</button>
         <button onClick={() => later()}>Later (l)</button>
       </div>
+      <Show when={(f().voice_tags || []).length}>
+        <div class="rev-actions">
+          <span class="rev-lang">tags</span>
+          <TagButtons tags={f().voice_tags} value={direction()} disabled={!!rv.busy}
+                      onChange={(value) => setDirection(f().path, value)} />
+        </div>
+      </Show>
       <Show when={freeTakes(f()).length}>
         <div class="takes">
           <For each={freeTakes(f())}>
@@ -87,6 +96,41 @@ function ClipCard(props) {
         </div>
       </Show>
     </div>
+  );
+}
+
+/* A decision's time in the owner's clock: the date only when not today. */
+function decidedAt(stamp) {
+  const d = new Date(stamp);
+  if (isNaN(d)) return stamp || "";
+  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === new Date().toDateString() ? time : d.toLocaleDateString() + " " + time;
+}
+
+/* The owner's latest decisions, to hear again and reopen one onto the card. */
+function History() {
+  return (
+    <Show when={rv.history.length}>
+      <div class="rev-history">
+        <h2>Recent decisions</h2>
+        <For each={rv.history}>
+          {(h) => (
+            <div class="rev-hist-row">
+              <span class="rev-hist-time">{decidedAt(h.reviewed)}</span>
+              <PlayButton label="EN" id={enSound(h)} url={enUrl(h)} />
+              <Show when={h.kind === "clip"} fallback={<button disabled>{"> ES"}</button>}>
+                <PlayButton label="ES" id={esSound(h)} url={() => esUrl(h)} />
+              </Show>
+              <span class="rev-hist-what">{h.kind === "clip" ? "kept the clip" : "kept English"}</span>
+              <span class="rev-hist-path">{h.path}</span>
+              <span class="rev-hist-text">{h.spanish || h.english || ""}</span>
+              <button title="Put it back on the card to decide again: another take, a retake, or no speech"
+                      disabled={!!rv.busy} onClick={() => reopen(h)}>Reopen</button>
+            </div>
+          )}
+        </For>
+      </div>
+    </Show>
   );
 }
 
@@ -111,6 +155,7 @@ export function Review() {
           </Show>
         )}
       </Show>
+      <History />
     </>
   );
 }

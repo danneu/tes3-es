@@ -74,19 +74,33 @@ def normalize_voice_text(text: str) -> str:
     return " ".join(collapsed.split())
 
 
+# English texts that are one word naming a sound, as the idle and hello
+# banks write a cough or a sigh. Their Spanish names the sound too
+# ("Cough." / "Tos."), so it never reads as the English.
+SOUND_WORDS: frozenset[str] = frozenset({
+    "cough", "gasp", "groan", "growl", "growls", "grumbles", "grumbling", "grunt",
+    "hiss", "hisses", "hmmm", "hmmph", "hmph", "humm", "humming", "humms", "humph",
+    "purr", "purrs", "scream", "sigh", "sniff", "whistle", "whistles", "whistling", "yell",
+})
+
+
 def grunt_candidate(entry: dict[str, Any]) -> bool:
     """Report whether a line with Spanish text is likely a grunt that keeps
     its English audio: a pain line, since those are grunts, groans and
-    screams whose text often names the sound ("Grunt." / "Gruñido."), or a
-    line whose Spanish sounds as its English (`grunt_sound`). A few are
-    words ("¡No!", "Fetcher!"), so fill marks them for the owner to confirm
-    in review (`tools/voice/baseline.py#auto_mark`)."""
+    screams whose text often names the sound ("Grunt." / "Gruñido."), a line
+    whose English is one word naming a sound (`SOUND_WORDS`), or a line
+    whose Spanish sounds as its English (`grunt_sound`). A few are words
+    ("¡No!", "Fetcher!"), so fill marks them for the owner to confirm in
+    review (`tools/voice/baseline.py#auto_mark`)."""
     spanish = str(entry.get("spanish") or "")
     if not spanish.strip():
         return False
     if tones.prefix_tone(str(entry.get("path") or "")) == "pain":
         return True
-    return grunt_sound(spanish) == grunt_sound(str(entry.get("english") or ""))
+    english = str(entry.get("english") or "")
+    if english.strip(" .!?").lower() in SOUND_WORDS:
+        return True
+    return grunt_sound(spanish) == grunt_sound(english)
 
 
 def grunt_sound(text: str) -> str:
