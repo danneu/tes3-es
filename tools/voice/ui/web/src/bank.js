@@ -454,9 +454,9 @@ export const acceptCurrentText = (f) => onLine(f, "accept", async () => {
   toast("kept existing audio for " + f.path, "info");
 });
 
-/* Keep a fill's clip or no-speech mark as heard, as the review card's Approve does. */
-export const approveLine = (f) => onLine(f, "approve", async () => {
-  putFile(await api("POST", "/api/approve", { path: f.path }));
+/* Keep a fill's no-speech mark, as the review card's keep does. */
+export const keepMark = (f) => onLine(f, "keep", async () => {
+  putFile(await api("POST", "/api/keep", { path: f.path }));
   refilter();
 });
 

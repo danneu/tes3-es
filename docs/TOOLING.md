@@ -773,9 +773,9 @@ Rejected: a per-word list of kept forms per row (129 forms over 56 records, chur
 
 ## TOOL-0507. A clip records whether the owner has heard it (2026-10-23)
 
-Rule: every clip's provenance entry carries `review`: `auto` for a take no one has heard, `approved` once the owner has; a promote in voice-ui writes `approved`. The `voice-text` gate fails any entry that is neither a no-speech mark nor a clip with a known review (`tools/checks/voice_text.py#shape_problems`). `just voice-progress` counts the vanilla files approved, auto and missing, and the README bar shows the auto share in a paler green (`tools/voice/voice_progress.py#counts`). plan/261023-0940/D5, D13, I1
+Rule: every clip's provenance entry carries `review`: a promote, the only way a take becomes a clip, writes `approved` (TOOL-0528); a tool's no-speech mark is `auto` until the owner keeps it. The `voice-text` gate fails any entry that is neither a no-speech mark nor a clip with a known review (`tools/checks/voice_text.py#shape_problems`). `just voice-progress` counts the vanilla files approved, auto and missing, and the README bar shows the auto share in a paler green (`tools/voice/voice_progress.py#counts`). plan/261023-0940/D5, D13, I1
 
-Why: a batch will publish thousands of clips no one has heard; the owner needs to know which, and a release mid-review should show how many (plan/261023-0940/AR2). The existing clips were all picked by ear, so they became `approved`.
+Why: the owner needs to know which clips and marks they have heard, and a release mid-review should show how many (plan/261023-0940/AR2). The existing clips were all picked by ear, so they became `approved`.
 
 Rejected: a separate review list or queue file, which could drift from the clips it names (plan/261023-0940/I3); keeping unheard clips out of git (plan/261023-0940/RI4).
 
@@ -795,22 +795,6 @@ Why: the owner's manual flow, picking lines, joining them, cloning and generatin
 
 Rejected: deleting an old voice to free a slot (the owner's call each time); re-cloning a bank that has a voice (done by hand in voice-ui).
 
-## TOOL-0510. `just voice-fill` gives every line of a bank one unheard clip (2026-10-23)
-
-Rule: `just voice-fill <bank>...` takes each line with Spanish text, no clip and no no-speech mark, male lines before twins, and publishes one take in its tone as `review: auto`, provenance entry before file. Twin moves are derived from the clips on disk once per bank, so a rerun finishes a killed run. It reads the usage counter once, counts what it sends at `--rate`, and stops before `--floor`. Failed free checks mark a clip `suspect` (`tools/voice/baseline.py#fill`). plan/261023-0940/D8-D10, D12, D14, I2, I3
-
-Why: 6,700 lines cannot be voiced by hand, and the counter lags (plan/261023-0940/E3), so trusting it alone could spend the reserve.
-
-Rejected: a queue or progress file, which a kill could leave disagreeing with the clips; driving the batch through the UI's HTTP API (plan/261023-0940/RI5).
-
-## TOOL-0511. Voice-ui reviews the unheard clips one at a time, suspects first (2026-10-23)
-
-Rule: voice-ui's Review mode serves a queue derived on every load, never stored: each clip whose provenance says `auto`, and each stale clip whatever its review (`tools/voice/ui/server.py#State.review_queue`). Suspects come first, then bank, tone and path. Approve writes `approved` at once (a stale clip also takes the line's current text as its source), a retake's chosen take is promoted as `approved`, no speech replaces the clip with a mark, and "later" only reorders the session. A voice mismatch stays a flag in the group view. plan/261023-0940/D6, D11, D12
-
-Why: after a batch fill, the owner's work is listening; one key per verdict lets them stop anywhere and resume where the clips say, with the likeliest failures heard first.
-
-Rejected: a stored queue or position, which could drift from the provenance (plan/261023-0940/I3).
-
 ## TOOL-0512. Voice-ui plays the audio a voice was cloned from (2026-10-23)
 
 Rule: voice-ui's "Training audio" button plays the selected voice's training audio as ElevenLabs keeps it, fetched once into the layer's tmp folder (`tools/voice/ui/store.py#Store.training_audio`). It works for any cloned voice, hand-made or auto.
@@ -829,7 +813,7 @@ Rejected: a clone per tone for every bank (30 slots cannot hold them; fear has a
 
 ## TOOL-0514. Fill marks likely nonspeech; the owner confirms in review (2026-10-24)
 
-Rule: a pain line, a line whose English is one word naming a sound ("Sigh."), or one whose Spanish reads as its English is a grunt candidate (`tools/voice/ui/catalog.py#grunt_candidate`); a file no text describes is likely nonspeech too. `just voice-fill` marks each unvoiced, unmarked one no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review plays those marks' English: keep the English confirms one; voice it drops it and publishes an unheard take, and a voiced line is never marked again.
+Rule: a pain line, a line whose English is one word naming a sound ("Sigh."), or one whose Spanish reads as its English is a grunt candidate (`tools/voice/ui/catalog.py#grunt_candidate`); a file no text describes is likely nonspeech too. `just voice-fill` marks each unvoiced, unmarked one no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review plays those marks' English: keep confirms one; voice it swaps it for a candidate, and a line with a candidate or clip is never marked again.
 
 Why: the owner wants nonspeech skipped without a hand pass first. Equal text is not proof ("¡No!" is a word, plan/261023-0940/E5), so every mark waits for the owner's ear. A named sound ("Humm." / "Canturreo.") never reads as its English; h/f's fill voiced the word.
 
@@ -861,7 +845,7 @@ Rejected: redrawing by hand (weeks, another look); 377x253 boxes (half blank, ta
 
 ## TOOL-0518. Review keeps the owner's latest decisions; banks sort latest first (2026-10-25)
 
-Rule: approving a clip or mark, picking a take by ear, and swapping a clip for no speech stamp the line's provenance `reviewed` (`tools/voice/ui/store.py#REVIEWED`). The review view lists the newest stamps under the card (`tools/voice/ui/server.py#State.review_history`); Reopen sets the line back to `auto` and drops its stamp, so the card's own actions decide it again (`State.reopen`). Each bank line carries its latest promote, mark or review stamp (`store.updated_stamp`), and the bank's `sort=recent` orders by it.
+Rule: keeping a clip or mark, using a take, and swapping a clip for no speech stamp the line's provenance `reviewed` (`tools/voice/ui/store.py#REVIEWED`). The review view lists the newest stamps under the card (`tools/voice/ui/server.py#State.review_history`); Reopen sets a mark back to `auto` and drops its stamp (`State.reopen`); a clip, never unheard, reopens on the card alone, and the card's own actions decide either again. Each bank line carries its latest promote, mark or review stamp (`store.updated_stamp`), and the bank's `sort=recent` orders by it.
 
 Why: the owner promoted a wrong take and approved a wrong mark, and approvals recorded no time, so neither could be found or redone from the review view.
 
@@ -936,3 +920,11 @@ Rule: a spoken line's tone (`neutral`, `aggressive`, `fear`, `pain`) comes from 
 Why: an aggro clone made neutral lines sound aggressive, so a tone picks the voice. A tone-wide direction went with every line that had none, so what a line sent was not in its row; the tone directions in force moved onto their lines as rows.
 
 Rejected: a clone per bank and tone (too many slots); a tone direction a line can clear (the hidden fallback this removes).
+
+## TOOL-0528. Fill makes candidates; only the take the owner uses is published (2026-10-25)
+
+Rule: `just voice-fill` gives each line with Spanish text, no clip, no no-speech mark and no unheard candidate one candidate in its tone and its own direction, its free checks and suspects in the candidate's metadata, and publishes nothing (`tools/voice/baseline.py#fill`). Review's queue, derived on every load, holds each line with an unheard candidate (any whole one if the line has no clip, else one newer than the clip's promote or review stamp: `tools/voice/ui/server.py#unheard`), each stale clip and each tool's mark still `auto`; suspects first. Use promotes a take as `approved`, keep stamps a clip or mark as the owner's, a retake adds a take. The credit floor stands (plan/261023-0940/E3).
+
+Why: the owner reviews fast and wants no unheard audio published; an `auto` clip shipped until someone heard it.
+
+Rejected: publishing as `auto`, then approving; a stored queue, which drifts from the files.

@@ -9,6 +9,8 @@
 .take-mismatch { outline: 1px solid var(--warn); }
 .take-num { color: var(--fg2); font-size: 11px; }
 .take-chk { color: var(--good); }
+.take-unheard { border-color: var(--warn); }
+.take-new { color: var(--warn); font-size: 11px; }
 .take-dur { color: var(--fg2); font-size: 11px; }
 .take-inputs { color: var(--fg2); font-size: 11px; margin-left: 6px; }
 /* the button that keeps a take sits at the far end, away from play */

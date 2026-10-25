@@ -1,7 +1,8 @@
 """Generate the README progress block for Spanish voice files.
 
 A vanilla voice file is approved (its clip was heard, or it is marked no
-speech), auto (a batch clip nobody has heard yet) or missing
+speech), auto (a tool's no-speech mark, or a clip, that nobody has heard
+yet; a fill publishes no clip, TOOL-0528) or missing
 (plan/261023-0940/D13). The bar counts approved and auto files as ported
 and marks the auto share apart.
 """

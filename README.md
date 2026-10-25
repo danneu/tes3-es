@@ -153,8 +153,8 @@ font ships under the SIL Open Font License. The player notice is the
 
 The Spanish audio overrides live in `layers/core/assets/Sound/Vo/`; the total
 counts the voice files of Morrowind, Tribunal and Bloodmoon. `just
-voice-progress` regenerates the bar; its paler tail counts generated clips
-nobody has heard yet. `just voice-ui` builds and starts a local browser
+voice-progress` regenerates the bar; its paler tail counts the tools'
+no-speech marks nobody has confirmed yet. `just voice-ui` builds and starts a local browser
 tool (its Solid front end in `tools/voice/ui/web/` builds with pnpm and Vite,
 which the dev shell carries) that pairs each English voice file with its Spanish line, makes
 candidates through ElevenLabs and promotes the chosen take. In it, a bank's
@@ -168,13 +168,15 @@ to keep each mark or voice the line.
 and generates one test line per tone to audition in voice-ui;
 `--tone aggressive` clones that tone its own voice from its own lines.
 `just voice-fill <bank>...` then gives each unvoiced line of the banks a
-clip nobody has heard yet, stopping before the month's credits run low.
-Voice-ui's "Review unheard clips" steps through those clips, suspects
-first, with a key each to approve, retake, mark no speech or leave for
+candidate take, stopping before the month's credits run low; `--tone`,
+`--limit` and `--direction` narrow or steer a run. It publishes nothing:
+voice-ui's Review steps through the lines with takes to hear, suspects
+first, and plays the first new one. Use publishes the take you pick; there
+are keys to retake, keep the clip a line has, mark no speech or leave for
 later. A retake may respell the spoken text to steer pronunciation; the
 translation stays as it is.
-`layers/core/voice/voices.json` names each bank's voice and each tone's
-direction, `layers/core/voice/tones.tsv` overrides one line's tone or
+`layers/core/voice/voices.json` names each bank's voice and any tone's own
+voice, `layers/core/voice/tones.tsv` overrides one line's tone and holds its
 direction, and `layers/core/voice/provenance.json` records how each file was
 made.
 

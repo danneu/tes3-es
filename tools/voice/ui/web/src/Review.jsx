@@ -1,10 +1,10 @@
-// The review card: a clip to approve, retake or drop, or a no-speech mark
-// to keep or voice.
+// The review card: a line's takes to use, retake or drop, or a no-speech
+// mark to keep or voice.
 import { For, Show } from "solid-js";
 import { PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
-  approve, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, later, noSpeech,
+  deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, noSpeech,
   reopen, REVIEW_KEYS, retake, rv, saveTags, setDirection, setSpoken, spokenText, useTake, voiceMark,
 } from "./review.js";
 import "./review.css";
@@ -25,8 +25,8 @@ function MarkCard(props) {
       </div>
       <div class="rev-actions">
         <button class="btn-primary" title="Confirm the mark: the line keeps its English audio"
-                disabled={!!rv.busy} onClick={() => approve()}>Keep English (a)</button>
-        <button title="Drop the mark and generate a take; it comes back here to approve"
+                disabled={!!rv.busy} onClick={() => keep()}>Keep no speech (a)</button>
+        <button title="Drop the mark and make a take; it stays here to use or retake"
                 disabled={!!rv.busy} onClick={() => voiceMark()}>
           {rv.busy === "voice" ? "..." : "Voice it (v)"}
         </button>
@@ -42,7 +42,9 @@ function ClipCard(props) {
   const direction = () =>
     directions[f().path] !== undefined ? directions[f().path] : f().direction || "";
   const meta = () => {
-    const bits = [f().path, f().group, "tone " + f().tone, it().review === "auto" ? "unheard" : "approved"];
+    const waiting = (f().candidates || []).filter((c) => c.unheard).length;
+    const bits = [f().path, f().group, "tone " + f().tone, f().has_spanish ? "has a clip" : "no clip yet"];
+    if (waiting) bits.push(waiting + (waiting === 1 ? " new take" : " new takes"));
     if (it().stale) bits.push("stale: made from " + (f().generated_text || "older text"));
     return bits.join("  --  ");
   };
@@ -55,10 +57,15 @@ function ClipCard(props) {
       <div class="rev-lines">
         <PlayButton label="EN" id={enSound(f())} url={enUrl(f())} />
         <div>{f().english || ""}</div>
-        <PlayButton label="ES" id={esSound(f())} url={() => esUrl(f())} />
+        <Show when={f().has_spanish} fallback={<button disabled>{"> ES"}</button>}>
+          <PlayButton label="ES" id={esSound(f())} url={() => esUrl(f())} />
+        </Show>
         <div class="rev-es">
           <span>{f().spanish || ""}</span>
-          <button class="btn-primary" disabled={!!rv.busy} onClick={() => approve()}>Approve (a)</button>
+          <Show when={f().has_spanish}>
+            <button title="Keep the clip in use over the takes made since; nothing new is published"
+                    disabled={!!rv.busy} onClick={() => keep()}>Keep clip (k)</button>
+          </Show>
         </div>
         {/* what a retake speaks: respell it to steer the pronunciation; the
             translation is not changed. It starts from what the clip spoke. */}
@@ -121,7 +128,7 @@ function History() {
               <Show when={h.kind === "clip"} fallback={<button disabled>{"> ES"}</button>}>
                 <PlayButton label="ES" id={esSound(h)} url={() => esUrl(h)} />
               </Show>
-              <span class="rev-hist-what">{h.kind === "clip" ? "kept the clip" : "kept English"}</span>
+              <span class="rev-hist-what">{h.kind === "clip" ? "chose the clip" : "kept English"}</span>
               <span class="rev-hist-path">{h.path}</span>
               <span class="rev-hist-text">{h.spanish || h.english || ""}</span>
               <button title="Put it back on the card to decide again: another take, a retake, or no speech"

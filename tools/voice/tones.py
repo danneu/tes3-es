@@ -20,6 +20,7 @@ from dataclasses import dataclass
 import os
 from pathlib import Path
 import re
+import threading
 from typing import Any
 
 TONES: tuple[str, ...] = ("neutral", "aggressive", "fear", "pain")
@@ -36,6 +37,9 @@ HEADER: tuple[str, str, str] = ("path", "tone", "direction")
 _PREFIX = re.compile(r"^([A-Za-z]+)_")
 # The base voice fields a tone may replace.
 VOICE_FIELDS: tuple[str, ...] = ("voice_id", "voice_name", "model_id", "settings")
+# One `set_override` at a time: a fill's takes run on several threads, and
+# each may save its line's direction (tools/voice/baseline.py#fill).
+_WRITE_LOCK: threading.Lock = threading.Lock()
 
 
 _TAG = re.compile(r"\[([^\]]*)\]")
@@ -127,6 +131,13 @@ def set_override(table: Path, path: str, tone: str | None = None,
     table sorted by path, atomically, and returns the line's row."""
     if tone and tone not in TONES:
         raise ValueError(f"unknown tone {tone!r}; use one of {TONES}")
+    with _WRITE_LOCK:
+        return _set_override(table, path, tone, direction)
+
+
+def _set_override(table: Path, path: str, tone: str | None,
+                  direction: str | None) -> Override:
+    """`set_override`'s read, change and write, under its lock."""
     rows: dict[str, tuple[str, Override]] = {}
     if table.is_file():
         with table.open(encoding="utf-8", newline="") as stream:

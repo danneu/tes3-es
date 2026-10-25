@@ -1,7 +1,8 @@
-// Review mode (plan/261023-0940/D11): one clip or mark at a time from the
-// derived queue (GET /api/review), suspects first. Approve writes provenance
-// at once, so the owner can stop anywhere; "later" only moves an item to the
-// end of this session's queue.
+// Review mode (TOOL-0528): one line at a time from the derived queue (GET
+// /api/review), suspects first. A line waits on its unheard takes, a stale
+// clip or a tool's no-speech mark. Use publishes a take and keep keeps what
+// the line has; both write provenance at once, so the owner can stop
+// anywhere. "later" only moves an item to the end of this session's queue.
 import { batch } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 import { api, enc, errText } from "./api.js";
@@ -44,8 +45,8 @@ export async function saveTags(tags) {
   }
 }
 
-export const REVIEW_KEYS = "keys: a approve, r retake, n no speech, v voice a marked line, l later, " +
-  "e EN, s ES, 1-9 candidate, p use last played";
+export const REVIEW_KEYS = "keys: 1-9 play a take, p use the take played last, r retake, " +
+  "k keep the clip, n no speech, a keep no speech, v voice a marked line, l later, e EN, s ES";
 
 export const item = () => rv.queue[0] || null;
 export const isMark = () => !!item() && item().kind === "mark";
@@ -61,6 +62,20 @@ function replay(url, id) {
 
 /* The takes the card lists: all but the one in use. */
 export const freeTakes = (f) => (f.candidates || []).filter((c) => !isPromoted(f, c));
+/* The take a card starts with: the first one the owner has not heard. */
+const firstUnheard = (f) => (f.candidates || []).find((c) => c.unheard) || null;
+
+/* A new card plays what waits for the owner: a mark's English, else the
+   line's first unheard take, else its clip. */
+function playCard(shown, f) {
+  if (shown.kind === "mark") return replay(enUrl(f), enSound(f));
+  const c = firstUnheard(f);
+  if (c) {
+    stopAudio();
+    return playTake(f, c);
+  }
+  if (f.has_spanish) replay(esUrl(f), esSound(f));
+}
 
 export async function openReview() {
   stopAudio();
@@ -102,7 +117,7 @@ async function showItem() {
     setDirections(f.path, carried.direction);
   }
   setRv("file", f);
-  if (rv.acted) shown.kind === "mark" ? replay(enUrl(f), enSound(f)) : replay(esUrl(f), esSound(f));
+  if (rv.acted) playCard(shown, f);
 }
 
 /* Run one action on the shown item at a time. */
@@ -141,18 +156,23 @@ async function loadHistory() {
   }
 }
 
-/* Send a past decision back to the queue and show it on the card, where the
-   card's own actions change it. */
+/* Show a past decision on the card, where the card's own actions change it.
+   A mark goes back to the server's queue; a clip is never unheard, so it
+   reopens on this session's card alone, and a retake, an older take, keep
+   or no speech decides it again. */
 export async function reopen(h) {
   if (rv.busy) return;
   setRv("busy", "reopen");
   try {
-    const f = await api("POST", "/api/reopen", { path: h.path });
+    const f = h.kind === "mark"
+      ? await api("POST", "/api/reopen", { path: h.path })
+      : await api("GET", "/api/file?path=" + enc(h.path));
     batch(() => {
       setRv("acted", true);
       setRv("file", null);
       setRv("queue", (q) => [{ path: f.path, group: f.group, kind: h.kind, tone: f.tone,
-        review: "auto", reason: h.reason, stale: !!f.voice_stale, suspect: [] }, ...q]);
+        reason: h.reason, has_spanish: !!f.has_spanish, stale: !!f.voice_stale, unheard: 0,
+        suspect: [] }, ...q.filter((it) => it.path !== f.path)]);
       setApp("reviewCount", rv.queue.length);
     });
   } catch (e) {
@@ -166,12 +186,16 @@ export async function reopen(h) {
   showItem();
 }
 
-export const approve = () => act("approve", async (f) => {
-  await api("POST", "/api/approve", { path: f.path });
+/* Keep what the line has: a tool's mark, or the clip over the takes made
+   since. It publishes nothing new. */
+export const keep = () => act("keep", async (f) => {
+  if (!isMark() && !f.has_spanish) { toast("no clip to keep; use a take"); return; }
+  await api("POST", "/api/keep", { path: f.path });
   done();
 });
 
-/* A take the owner picked by ear is promoted as approved. */
+/* A take the owner picked by ear is promoted as approved: the only way a
+   take reaches the game. */
 export const useTake = (id) => act("use", async (f) => {
   await api("POST", "/api/promote", { path: f.path, candidate: id });
   done();
@@ -220,14 +244,14 @@ export const deleteTake = (id) => act("delete", async (f) => {
   if (rv.file && rv.file.path === f.path) setRv("file", reconcile(fresh));
 });
 
-/* A line fill marked no speech, voiced after all: it becomes an unheard clip
-   and is reviewed in place. */
+/* A line fill marked no speech, voiced after all: the mark goes and a take
+   is made, which the owner uses or retakes in place. */
 export const voiceMark = () => act("voice", async (f) => {
   if (!isMark()) return;
   const fresh = await api("POST", "/api/voice-mark", { path: f.path });
   batch(() => {
     setRv("queue", 0, { path: fresh.path, group: fresh.group, kind: "clip", tone: fresh.tone,
-      review: "auto", stale: false, suspect: [] });
+      has_spanish: false, stale: false, unheard: 1, suspect: [] });
     setRv("acted", true);
   });
   showItem();
@@ -240,18 +264,18 @@ export function reviewKey(ev) {
   const f = rv.file;
   if (!f) return;
   if (isMark()) {
-    if (k === "a") return run(approve);
+    if (k === "a") return run(keep);
     if (k === "v") return run(voiceMark);
     if (k === "l") return run(later);
     if (k === "e") return run(() => replay(enUrl(f), enSound(f)));
     return;
   }
-  if (k === "a") return run(approve);
+  if (k === "k") return run(keep);
   if (k === "r") return run(retake);
   if (k === "n") return run(noSpeech);
   if (k === "l") return run(later);
   if (k === "e") return run(() => replay(enUrl(f), enSound(f)));
-  if (k === "s") return run(() => replay(esUrl(f), esSound(f)));
+  if (k === "s") return run(() => { if (f.has_spanish) replay(esUrl(f), esSound(f)); });
   if (k >= "1" && k <= "9") {
     return run(() => {
       const c = freeTakes(f)[Number(k) - 1];

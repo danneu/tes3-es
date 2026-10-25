@@ -72,11 +72,14 @@ export function Take(props) {
   /* a take is checked against the voice the line's tone speaks with */
   const mismatch = () => (c().voice_id || "") !== (f().tone_voice_id || "");
   return (
-    <div class="take" classList={{ "take-promoted": promoted(), "take-mismatch": mismatch() }}
+    <div class="take"
+         classList={{ "take-promoted": promoted(), "take-mismatch": mismatch(), "take-unheard": !!c().unheard }}
          title={[candId(c()), c().seed !== undefined ? "seed " + c().seed : "", c().created || ""]
            .filter(Boolean).join(" / ")}>
       <span class="take-num">#{props.index + 1}</span>
       <Show when={promoted()}><span class="take-chk">[x]</span></Show>
+      {/* a take the owner has not heard waits in review (State.review_queue) */}
+      <Show when={c().unheard}><span class="take-new">new</span></Show>
       <PlayButton id={takeSound(f(), c())} url={candUrl(f(), c())}
                   onPlay={() => noteTake(f(), c())} />
       <Show when={c().duration !== undefined && c().duration !== null}>

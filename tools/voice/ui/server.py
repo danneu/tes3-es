@@ -94,6 +94,43 @@ def voice_stale(has_spanish: bool, current_text: str, generated_text: object) ->
     )
 
 
+def complete(candidate: dict[str, Any]) -> bool:
+    """Report whether a candidate is whole: its normalized audio is on disk
+    and its metadata was written after it (`State.generate` writes the
+    duration last), so a take a kill cut off does not count."""
+    return bool(candidate.get("exists")) and candidate.get("duration") is not None
+
+
+def unheard(candidates: list[dict[str, Any]], made: dict[str, Any],
+            has_spanish: bool) -> list[dict[str, Any]]:
+    """The candidates of a line that wait for the owner's ear (TOOL-0528).
+
+    A line with a no-speech mark has none. A line with no clip waits on each
+    whole candidate. A line with a clip waits only on the candidates made
+    after the owner last decided on it, by its promote or review stamp: a
+    take the owner passed over is older than that decision."""
+    if made.get("tool") == store.SKIP_TOOL:
+        return []
+    since = ""
+    if has_spanish:
+        since = max(str(made.get("promoted") or ""), str(made.get(store.REVIEWED) or ""))
+    return [candidate for candidate in candidates
+            if complete(candidate) and not candidate.get("promoted")
+            and str(candidate.get("created") or "") > since]
+
+
+def suspects(candidates: list[dict[str, Any]]) -> list[str]:
+    """The failed free checks of some candidates, each once, in order
+    (`tools/voice/baseline.py#suspicions` stores them on the candidate)."""
+    found: list[str] = []
+    for candidate in candidates:
+        listed = candidate.get("suspect")
+        for item in listed if isinstance(listed, list) else []:
+            if str(item) not in found:
+                found.append(str(item))
+    return found
+
+
 class Job:
     """A background generate-missing run."""
 
@@ -217,6 +254,11 @@ class State:
         tone = tones.resolve(path, config,
                              overrides if overrides is not None else self.tone_overrides())
         made = self.store.provenance_for(path) or {}
+        candidates = self.store.candidates(path)
+        waiting = {str(candidate["candidate"])
+                   for candidate in unheard(candidates, made, has_spanish)}
+        for candidate in candidates:
+            candidate["unheard"] = str(candidate["candidate"]) in waiting
         made_voice_id = made.get("voice_id") or None
         made_voice_name = made.get("voice_name") or None
         generated_text = made.get("text")
@@ -244,8 +286,8 @@ class State:
             "has_spanish": has_spanish,
             "skipped": skip_reason is not None,
             "skip_reason": skip_reason,
-            # The clip's or mark's review (store.REVIEW_AUTO until the owner
-            # hears it); None for the owner's own work.
+            # A mark's review (store.REVIEW_AUTO until the owner hears a
+            # tool's mark); a clip is always the owner's pick.
             "review": (made.get("review")
                        if has_spanish or skip_reason is not None else None),
             # When its clip or mark last changed, for the bank's latest-first order.
@@ -262,7 +304,8 @@ class State:
             "voice_mismatch": voice_mismatch(
                 has_spanish, made_voice_id, tone.voice.get("voice_id") or None
             ),
-            "candidates": self.store.candidates(path),
+            # Each candidate carries `unheard` (the module's `unheard`).
+            "candidates": candidates,
             "tone": tone.name,
             "tone_voice_id": tone.voice.get("voice_id") or None,
             "tone_source": tone.source,
@@ -495,11 +538,11 @@ class State:
             with job.lock:
                 job.running = False
 
-    def promote(self, path: str, candidate_id: str,
-                review: str = store.REVIEW_APPROVED) -> dict[str, Any]:
+    def promote(self, path: str, candidate_id: str) -> dict[str, Any]:
         """Publish a candidate as the Spanish voice file and record its
-        provenance. A take the owner picked by ear is `approved`
-        (plan/261023-0940/D5); one no one has heard yet is `auto`."""
+        provenance. Only the owner promotes, by ear, so the clip is
+        `approved` and stamped reviewed (TOOL-0528); the candidate's checks
+        and suspects come along with the rest of its metadata."""
         entry = self.entry(path)
         real_path = entry["path"]
         _raw, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
@@ -514,9 +557,8 @@ class State:
         record.setdefault("source_text", entry["spanish"] or "")
         record["candidate"] = candidate_id
         record["promoted"] = store.now_stamp()
-        record["review"] = review
-        if review == store.REVIEW_APPROVED:
-            record[store.REVIEWED] = record["promoted"]
+        record["review"] = store.REVIEW_APPROVED
+        record[store.REVIEWED] = record["promoted"]
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
         if twin_of:
@@ -539,21 +581,23 @@ class State:
         self.store.set_provenance(real_path, made)
         return self.file_json(entry)
 
-    # --- review (plan/261023-0940/D6, D11, D12) ---------------------------
+    # --- review (TOOL-0528, plan/261023-0940/D6, D12) ----------------------
 
     def review_queue(self) -> list[dict[str, Any]]:
-        """The clips and marks the owner has not checked, derived on every
-        call: each clip or no-speech mark whose provenance says `auto`, and
-        each stale clip whatever its review. Suspects first, then by bank, tone
-        and path. A voice mismatch is a flag in the group view, not a reason
-        to queue."""
+        """The lines that wait for the owner, derived on every call: each
+        line with an unheard candidate (the module's `unheard`), each stale
+        clip, and each tool's no-speech mark whose review says `auto`.
+        Suspects first, then by bank, tone and path. A voice mismatch is a
+        flag in the group view, not a reason to queue."""
         spanish = self.spanish_paths()
+        with_candidates = self.candidate_paths()
         provenance = self.store.provenance()
         voices = self.store.voices()
         overrides = self.tone_overrides()
         queue: list[dict[str, Any]] = []
         for entry in self.catalog().files:
             path = entry["path"]
+            folded = path.casefold()
             made = provenance.get(path)
             made = made if isinstance(made, dict) else {}
             if made.get("tool") == store.SKIP_TOOL:
@@ -564,37 +608,41 @@ class State:
                         "group": entry["group"],
                         "kind": "mark",
                         "tone": tone.name,
-                        "review": made.get("review"),
                         "reason": made.get("reason"),
+                        "has_spanish": False,
                         "stale": False,
+                        "unheard": 0,
                         "suspect": [],
                     })
                 continue
-            if path.casefold() not in spanish:
-                continue
-            stale = voice_stale(True, entry["spanish"] or "",
+            has_spanish = folded in spanish
+            stale = voice_stale(has_spanish, entry["spanish"] or "",
                                 made.get("source_text", made.get("text")))
-            if made.get("review") != store.REVIEW_AUTO and not stale:
+            waiting = (unheard(self.store.candidates(path), made, has_spanish)
+                       if folded in with_candidates else [])
+            if not stale and not waiting:
                 continue
             tone = tones.resolve(path, voices.get(entry["group"]) or {}, overrides)
-            suspect = made.get("suspect")
             queue.append({
                 "path": path,
                 "group": entry["group"],
                 "kind": "clip",
                 "tone": tone.name,
-                "review": made.get("review"),
+                "has_spanish": has_spanish,
                 "stale": stale,
-                "suspect": list(suspect) if isinstance(suspect, list) else [],
+                "unheard": len(waiting),
+                "suspect": suspects(waiting),
             })
         queue.sort(key=lambda item: (not item["suspect"], item["group"],
                                      tones.TONES.index(item["tone"]), item["path"]))
         return queue
 
-    def approve(self, path: str) -> dict[str, Any]:
-        """Record that the owner heard a clip and keeps it; a stale clip also
-        takes the line's current text as its source, as keeping the text does.
-        For a tool's no-speech mark, record that the owner keeps the mark."""
+    def keep(self, path: str) -> dict[str, Any]:
+        """Keep what a line has. For a tool's no-speech mark, record that the
+        owner keeps the mark. For a clip, record that the owner keeps it over
+        the takes made since (they no longer queue it), and a stale clip
+        takes the line's current text as its source, as keeping the text
+        does. Nothing new is published."""
         entry = self.entry(path)
         real_path = entry["path"]
         mark = self.store.provenance_for(real_path)
@@ -608,7 +656,7 @@ class State:
             self.run_voice_progress()
             return self.file_json(entry)
         if not (self.spanish_root / real_path).is_file():
-            raise ApiError(f"no Spanish audio to approve for {real_path}", status=409)
+            raise ApiError(f"no Spanish audio to keep for {real_path}; use a take", status=409)
         made = self.store.provenance_for(real_path)
         if made is None or made.get("tool") not in store.CLIP_TOOLS:
             raise ApiError(f"no clip provenance for {real_path}", status=409)
@@ -654,15 +702,17 @@ class State:
         return history
 
     def reopen(self, path: str) -> dict[str, Any]:
-        """Send a reviewed clip or mark back to the queue to decide again: its
-        review returns to `auto` and its review stamp goes."""
+        """Send a no-speech mark the owner decided on back to the queue: its
+        review returns to `auto` and its review stamp goes. A clip is never
+        unheard (TOOL-0528): the review page reopens one on its card alone,
+        where a retake, an older take, keep or no speech decides it again."""
         entry = self.entry(path)
         real_path = entry["path"]
         made = self.store.provenance_for(real_path)
         if made is None or not made.get(store.REVIEWED):
             raise ApiError(f"{real_path} has no review decision to reopen", status=409)
-        if made.get("tool") != store.SKIP_TOOL and not (self.spanish_root / real_path).is_file():
-            raise ApiError(f"{real_path} has no Spanish audio to review", status=409)
+        if made.get("tool") != store.SKIP_TOOL:
+            raise ApiError(f"{real_path} is a clip; reopen it on the review card", status=409)
         made["review"] = store.REVIEW_AUTO
         del made[store.REVIEWED]
         self.store.set_provenance(real_path, made)
@@ -670,9 +720,9 @@ class State:
         return self.file_json(entry)
 
     def voice_mark(self, path: str) -> dict[str, Any]:
-        """Turn down a tool's no-speech mark: drop it and publish one take of
-        the line as unheard. The line comes back to the queue as a clip, and
-        with a clip no fill marks it again."""
+        """Turn down a tool's no-speech mark: drop it and make one candidate
+        of the line. The line stays in the queue for the owner to use a
+        take, and with a candidate (later a clip) no fill marks it again."""
         entry = self.entry(path)
         real_path = entry["path"]
         mark = self.store.provenance_for(real_path)
@@ -681,11 +731,12 @@ class State:
             raise ApiError(f"{real_path} has no no-speech mark awaiting review", status=409)
         self.store.unmark_skip(real_path)
         try:
-            made = self.generate(real_path)
+            self.generate(real_path)
         except (ApiError, eleven.ElevenError, RuntimeError, OSError):
             self.store.set_provenance(real_path, mark)
             raise
-        return self.promote(real_path, str(made["candidate"]), review=store.REVIEW_AUTO)
+        self.run_voice_progress()
+        return self.file_json(entry)
 
     def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
@@ -1023,9 +1074,9 @@ class Handler(BaseHTTPRequestHandler):
                 str(direction) if direction is not None else None,
             ))
             return
-        if raw == ["api", "approve"]:
+        if raw == ["api", "keep"]:
             body = self.body()
-            self.send_json(state.approve(str(body.get("path") or "")))
+            self.send_json(state.keep(str(body.get("path") or "")))
             return
         if raw == ["api", "reopen"]:
             body = self.body()
@@ -1230,6 +1281,7 @@ class Handler(BaseHTTPRequestHandler):
                 "stale": 0,
                 "clips_to_review": 0,
                 "marks_to_review": 0,
+                "takes_to_review": 0,
             }
             for group in built.groups
         }
@@ -1250,13 +1302,17 @@ class Handler(BaseHTTPRequestHandler):
             stale = voice_stale(folded in spanish, entry["spanish"] or "", source_text)
             if stale:
                 row["stale"] += 1
-            # What the review queue holds (State.review_queue): an unheard
-            # clip or mark, or a stale clip.
-            unheard = made.get("review") == store.REVIEW_AUTO
-            if folded in spanish and (unheard or stale):
+            # What the review queue holds (State.review_queue): a clip that
+            # is stale or has a take since, a tool's mark, or a line with
+            # no clip and a take.
+            waiting = folded in candidates and bool(
+                unheard(state.store.candidates(entry["path"]), made, folded in spanish))
+            if folded in spanish and (waiting or stale):
                 row["clips_to_review"] += 1
-            elif folded in skipped and unheard:
+            elif folded in skipped and made.get("review") == store.REVIEW_AUTO:
                 row["marks_to_review"] += 1
+            elif waiting:
+                row["takes_to_review"] += 1
         return [
             {
                 "key": group["key"],

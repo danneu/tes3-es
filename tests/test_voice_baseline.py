@@ -165,7 +165,8 @@ class CloneTests(unittest.TestCase):
 
 class FillTests(unittest.TestCase):
     """`just voice-fill` on a plugin with a male line, its female twin and a
-    second line; the API, ffmpeg and the progress refresh are stubbed."""
+    second line (TOOL-0528); the API, ffmpeg and the progress refresh are
+    stubbed."""
 
     def setUp(self) -> None:
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -210,39 +211,39 @@ class FillTests(unittest.TestCase):
     def sent(self) -> list[str]:
         return [str(call.args[1]) for call in self.state.client.text_to_speech.call_args_list]
 
-    def test_a_fill_voices_every_line_male_lines_first_and_moves_the_twin(self) -> None:
-        # The queue puts the twin last; the pool may send its takes in any order.
-        queued = baseline.unfilled(self.state, baseline.bank_entries(self.state, "n/m"),
-                                   baseline.Report())
-        self.assertEqual(queued[-1]["spanish"], "¡Fuera, forastera!")
+    def takes(self, path: str) -> list[dict[str, Any]]:
+        return self.state.store.candidates(path)
+
+    def test_a_fill_makes_one_take_per_line_and_publishes_none(self) -> None:
         report = baseline.fill(self.state, ["n/m"])
         self.assertEqual(report.filled, {"n/m": 3})
         self.assertIn("¡Fuera, forastera!", self.sent())
-        made = self.state.store.provenance()
-        self.assertEqual({made[path]["review"] for path in made}, {"auto"})
-        self.assertEqual(made["n/m/Hlo_1.mp3"]["checks"]["ratio"], 1.2)
+        self.assertEqual(self.state.store.provenance(), {})
+        self.assertFalse(self.fixture.audio.exists())
+        self.assertEqual(self.takes("n/m/Hlo_1.mp3")[0]["checks"]["ratio"], 1.2)
+        # The twin keeps playing the male clip until the owner uses its take.
+        self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.MALE)
+        self.assertEqual(len(self.state.review_queue()), 3)
+        self.state.run_voice_progress.assert_not_called()
+
+    def test_using_a_twins_take_moves_the_twin_onto_it(self) -> None:
+        baseline.fill(self.state, ["n/m"])
+        take = self.takes("n/m/Hlo_1F.mp3")[0]
+        self.state.promote("n/m/Hlo_1F.mp3", take["candidate"])
         self.assertTrue((self.fixture.audio / "n/m/Hlo_1F.mp3").is_file())
         self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.OWN)
-        self.state.run_voice_progress.assert_called_once()
 
-    def test_an_entry_without_its_file_is_generated_again(self) -> None:
-        # A run killed after the entry, before the file (D14).
-        self.state.store.set_provenance("n/m/Hlo_2.mp3", {"tool": "elevenlabs",
-                                                          "review": "auto", "text": "x"})
+    def test_a_rerun_skips_the_lines_that_wait_for_review(self) -> None:
         baseline.fill(self.state, ["n/m"])
-        self.assertTrue((self.fixture.audio / "n/m/Hlo_2.mp3").is_file())
-        self.assertEqual(self.state.store.provenance()["n/m/Hlo_2.mp3"]["text"],
-                         "¿Qué quieres?")
-
-    def test_a_rerun_with_nothing_to_generate_finishes_the_twin_moves(self) -> None:
-        # A run killed after its clips, before the twin moves (D9, I3).
-        with mock.patch.object(baseline, "move_bank_twins", return_value=0):
-            baseline.fill(self.state, ["n/m"])
-        self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.MALE)
         calls = len(self.sent())
-        baseline.fill(self.state, ["n/m"])
+        self.assertEqual(baseline.fill(self.state, ["n/m"]).filled, {"n/m": 0})
         self.assertEqual(len(self.sent()), calls)
-        self.assertEqual(self.fixture.records()[2]["sound_path"], test_voice_twins.OWN)
+
+    def test_a_take_a_kill_cut_off_is_made_again(self) -> None:
+        # The metadata is written before the audio, the duration after it.
+        self.state.store.write_candidate("n/m/Hlo_2.mp3", store.uuid7(), b"raw", {"text": "x"})
+        baseline.fill(self.state, ["n/m"])
+        self.assertIn("¿Qué quieres?", self.sent())
 
     def test_a_fill_never_overwrites_a_clip_a_mark_or_a_voice(self) -> None:
         self.fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
@@ -251,18 +252,31 @@ class FillTests(unittest.TestCase):
         voice = self.state.store.voice_for("n/m")
         baseline.fill(self.state, ["n/m"])
         self.assertEqual(self.sent(), ["¡Fuera, forastera!"])
-        after = self.state.store.provenance()
-        self.assertEqual({path: after[path] for path in before}, before)
+        self.assertEqual(self.state.store.provenance(), before)
         self.assertEqual((self.fixture.audio / "n/m/Hlo_1.mp3").read_bytes(), b"mp3")
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
         self.assertEqual(self.state.store.voice_for("n/m"), voice)
 
-    def test_a_trial_fills_only_its_limit_spread_over_the_bank(self) -> None:
+    def test_a_trial_takes_at_most_its_limit_spread_over_the_bank(self) -> None:
         report = baseline.fill(self.state, ["n/m"], limit=2)
         self.assertEqual(report.filled, {"n/m": 2})
         self.assertEqual(len(self.sent()), 2)
         self.assertEqual(baseline.spread(list(range(10)), 3), [0, 3, 6])
         self.assertEqual(baseline.spread([1, 2], 5), [1, 2])
+
+    def test_a_tone_takes_only_its_own_lines(self) -> None:
+        tones.set_override(self.state.tones_path, "n/m/Hlo_2.mp3", tone="fear")
+        report = baseline.fill(self.state, ["n/m"], tone="fear")
+        self.assertEqual((report.filled, self.sent()), ({"n/m": 1}, ["¿Qué quieres?"]))
+
+    def test_a_direction_is_sent_and_saved_as_each_lines_own(self) -> None:
+        baseline.fill(self.state, ["n/m"], direction="[slow, gruff]")
+        self.assertEqual(sorted(self.sent()), ["[slow, gruff] ¡Fuera, forastera!",
+                                               "[slow, gruff] ¡Fuera, forastero!",
+                                               "[slow, gruff] ¿Qué quieres?"])
+        saved = tones.read_overrides(self.state.tones_path)
+        self.assertEqual({row.direction for row in saved.values()}, {"slow, gruff"})
+        self.assertEqual(len(saved), 3)
 
     def line(self, path: str) -> dict[str, Any]:
         return next(entry for entry in self.state._catalog.files if entry["path"] == path)
@@ -277,6 +291,7 @@ class FillTests(unittest.TestCase):
         self.assertEqual((mark["tool"], mark["reason"], mark["review"]),
                          ("none", store.GRUNT_SKIP_REASON, "auto"))
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
+        self.state.run_voice_progress.assert_called_once()
 
     def test_a_fill_marks_a_line_no_text_describes(self) -> None:
         self.line("n/m/Hlo_2.mp3").update(english="", spanish="")
@@ -289,13 +304,19 @@ class FillTests(unittest.TestCase):
         report = baseline.fill(self.state, ["n/m"], dry_run=True)
         self.assertEqual(self.state.store.provenance(), {})
         self.assertEqual(report.marked, {})
+        self.assertEqual(report.filled, {"n/m": 2})
+        self.state.client.text_to_speech.assert_not_called()
 
-    def test_a_grunt_with_a_clip_is_not_marked(self) -> None:
-        # A mark the owner turned down left a clip (server.State.voice_mark).
+    def test_a_grunt_with_a_clip_or_a_take_is_not_marked(self) -> None:
+        # A mark the owner turned down left a take, then a clip
+        # (server.State.voice_mark).
         self.line("n/m/Hlo_2.mp3").update(english="Grrr.", spanish="Grrrr.")
+        self.line("n/m/Hlo_1.mp3").update(english="Hmph.", spanish="Hmph.")
         self.fixture.clip("n/m/Hlo_2.mp3", "Grrrr.")
+        self.state.store.write_candidate("n/m/Hlo_1.mp3", store.uuid7(), b"raw", {"text": "x"})
         baseline.fill(self.state, ["n/m"])
         self.assertFalse(self.state.store.is_skipped("n/m/Hlo_2.mp3"))
+        self.assertFalse(self.state.store.is_skipped("n/m/Hlo_1.mp3"))
 
     def test_the_run_stops_before_the_floor_when_the_counter_has_not_moved(self) -> None:
         # 1000 credits, 10% kept: 900 to spend. The counter never moves, so
@@ -303,14 +324,14 @@ class FillTests(unittest.TestCase):
         self.state.client.subscription.return_value = {"character_count": 870,
                                                        "character_limit": 1000}
         report = baseline.fill(self.state, ["n/m"])
-        self.assertEqual(self.sent(), ["¡Fuera, forastero!"])
+        self.assertEqual(len(self.sent()), 1)
         self.assertEqual(report.stopped, "the next line would cross the credit floor")
 
-    def test_a_take_with_a_long_pause_is_a_suspect(self) -> None:
+    def test_a_take_with_a_long_pause_is_a_suspect_in_review(self) -> None:
         self.silence.return_value = (1.8, -20.0)
         baseline.fill(self.state, ["n/m"])
-        self.assertEqual(self.state.store.provenance()["n/m/Hlo_2.mp3"]["suspect"],
-                         ["a 1.8 s pause"])
+        self.assertEqual(self.takes("n/m/Hlo_2.mp3")[0]["suspect"], ["a 1.8 s pause"])
+        self.assertEqual(self.state.review_queue()[0]["suspect"], ["a 1.8 s pause"])
 
     def test_a_bank_without_a_voice_stops_before_spending(self) -> None:
         self.state.store.set_voice("n/m", {"voice_id": ""})

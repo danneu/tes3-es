@@ -29,8 +29,10 @@ DEFAULT_SKIP_REASON: str = "no speech"
 GRUNT_SKIP_REASON: str = "grunt; keeps the English"
 NO_TEXT_SKIP_REASON: str = "no text; keeps the English"
 VOICE_ID: re.Pattern[str] = re.compile(r"[A-Za-z0-9]{1,64}")
-# A clip's provenance tool, and whether the owner has heard it: `auto` for
-# a batch take, `approved` once heard (plan/261023-0940/D5, I1).
+# A clip's provenance tool, and whether the owner has heard a clip or mark:
+# `auto` for a tool's no-speech mark until the owner keeps it, `approved`
+# once heard. A clip is only ever promoted by the owner, so it is
+# `approved` (TOOL-0528, plan/261023-0940/D5, I1).
 CLIP_TOOLS: frozenset[str] = frozenset({"elevenlabs", "manual"})
 REVIEW_AUTO: str = "auto"
 REVIEW_APPROVED: str = "approved"

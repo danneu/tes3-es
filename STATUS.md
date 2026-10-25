@@ -135,8 +135,9 @@ earlier owner call go to the owner.
   ladders; the Dark Elf crime runs; the same-threshold duplicates no cap
   can split; the Random100 ladders still out of order.
 - **Voice baseline** (owner; draft plan
-  `docs/plans/impl/261023-0940-voice-baseline.md`): generate a clip for
-  every spoken line by tone, then review the unheard ones in voice-ui.
+  `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
+  for every spoken line by tone, then use or retake each in voice-ui's
+  review (TOOL-0528).
 - **FU1, FU2** (TOOL-0369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
   remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the

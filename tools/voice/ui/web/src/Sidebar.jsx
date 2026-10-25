@@ -46,7 +46,8 @@ function GroupRow(props) {
   const location = useLocation();
   const n = (field) => g()[field] || 0;
   /* green: heard clips; grey: heard no-speech marks (nothing to voice);
-     yellow: clips and marks waiting in the review queue */
+     yellow: clips and marks waiting in the review queue. A line with no
+     clip and a take to hear is in the queue too, but not yet in the bar. */
   const clipsWait = () => Math.min(n("clips_to_review"), n("with_spanish"));
   const marksWait = () => Math.min(n("marks_to_review"), n("skipped"));
   const share = (count) => (n("files") ? Math.min(100, (count / n("files")) * 100) : 0) + "%";
@@ -56,7 +57,7 @@ function GroupRow(props) {
       classList={{ "side-row-sel": view() === "bank" && selected() === g().key }}
       title={g().key + " -- " + n("files") + " files, " + n("with_text") + " with text, " +
         n("with_spanish") + " with Spanish audio, " + n("skipped") + " skipped, " +
-        (clipsWait() + marksWait()) + " to review, " + n("with_candidates") +
+        (clipsWait() + marksWait() + n("takes_to_review")) + " to review, " + n("with_candidates") +
         " with candidates, " + n("stale") + " stale"}
       /* a bank's filters carry over to the next bank, as they read the same */
       onClick={() => navigate(groupHref(g().key) + (view() === "bank" ? location.search : ""))}

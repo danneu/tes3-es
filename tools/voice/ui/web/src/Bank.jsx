@@ -8,9 +8,9 @@ import { filterParam, filters, selected, setFilters, SORTS } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
 import { enSound, esSound, isPromoted, Take } from "./takes.jsx";
 import {
-  acceptCurrentText, approveLine, BANK_KEYS, bank, buildSample, busy, clearSelection, createVoice,
+  acceptCurrentText, BANK_KEYS, bank, buildSample, busy, clearSelection, createVoice,
   deleteCandidate, deleteOtherCandidates, deleteSample, directions, edits, generateOne,
-  isCursor, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
+  isCursor, keepMark, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
   selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
   rawFiles, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
 } from "./bank.js";
@@ -211,7 +211,8 @@ function Row(props) {
     <div class="row"
          classList={{
            "row-notext": !f.spanish, "row-skipped": !!f.skipped, "row-mismatch": !!f.voice_mismatch,
-           "row-unheard": f.review === "auto", "row-stale": !!f.voice_stale, "row-cursor": isCursor(props.index),
+           "row-unheard": f.review === "auto" || (f.candidates || []).some((c) => c.unheard),
+           "row-stale": !!f.voice_stale, "row-cursor": isCursor(props.index),
          }}
          ref={(el) => rowEls.set(f.path, el)}
          onMouseDown={() => moveCursor(props.index)}>
@@ -259,7 +260,7 @@ function Row(props) {
               <Show when={f.review === "auto"}>
                 <span class="row-unheardlbl"> -- marked by fill, not reviewed </span>
                 <button class="btn-link" title="Keep this mark: the line keeps its English audio"
-                        disabled={!!working()} onClick={() => approveLine(f)}>Approve</button>
+                        disabled={!!working()} onClick={() => keepMark(f)}>Keep</button>
               </Show>
             </div>
           </Show>
@@ -290,13 +291,6 @@ function Row(props) {
               {"made with " + (f.voice_name || "an unrecorded voice") +
                 (f.voice_mismatch ? " -- not the voice its tone uses" : "")}
             </div>
-            <Show when={f.review === "auto"} fallback={<div class="row-prov row-heardlbl">reviewed</div>}>
-              <div class="row-prov row-unheardlbl">
-                {"made by fill, not reviewed "}
-                <button class="btn-link" title="Keep this clip as heard"
-                        disabled={!!working()} onClick={() => approveLine(f)}>Approve</button>
-              </div>
-            </Show>
           </Show>
           <Show when={(f.spanish || edits[f.path]) || !f.has_spanish}>
             <div class="row-line">
