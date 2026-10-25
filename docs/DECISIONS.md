@@ -1600,3 +1600,11 @@ Rule: A `variety-keep` record keeps the archaic register: vosotros, reverential 
 Why: Latin American readers know vosotros from scripture (the Reina-Valera Bible), so it reads as old and sacred, as "thee" and "thou" do. A modern peninsular word reads as a translator in Spain, the way British slang would in an English sermon; it marks place, not time, and would mean "ancient" in one book and "Spain" in another.
 
 Rejected: a fully peninsular style in kept books, which reads foreign by region, not by age; replacing "haber de" there too, which loses an archaism no Latin American reader takes for Spain.
+
+## DEC-0520. "Hail" as a greeting is "Salve" (2026-10-25)
+
+Rule: "Hail" as a greeting is "Salve" ("Salve.", "Salve, bretón. ¿Necesitas algo?", "Salve y bienvenido, amigo. ¡Salve!"), with no exception by speaker. "Hello" stays "Hola" and "Greetings" "Saludos". Other senses keep their own forms: an acclamation "¡Gloria a…!", "Hail and well met" "salud… bien hallado".
+
+Why: "Hail" is the formal, old-fashioned greeting, the one a faction member gives another (`DialogueInfo 1442319853313308606`), and "Hola" made it the same as "Hello". "Salve" is the literary greeting across Spanish (the Diccionario del español de México lists it), not a peninsular word, and fits any race, not only Imperials.
+
+Rejected: "Hola" (loses the register); "Saludos" (merges "Hail" into "Greetings"); "Hola" for the warm Bosmer "Hail, friend." (an exception would bring the split back).

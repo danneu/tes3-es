@@ -56,7 +56,10 @@ function ClipCard(props) {
         <PlayButton label="EN" id={enSound(f())} url={enUrl(f())} />
         <div>{f().english || ""}</div>
         <PlayButton label="ES" id={esSound(f())} url={() => esUrl(f())} />
-        <div>{f().spanish || ""}</div>
+        <div class="rev-es">
+          <span>{f().spanish || ""}</span>
+          <button class="btn-primary" disabled={!!rv.busy} onClick={() => approve()}>Approve (a)</button>
+        </div>
         {/* what a retake speaks: respell it to steer the pronunciation; the
             translation is not changed. It starts from what the clip spoke. */}
         <span class="rev-lang">spoken</span>
@@ -66,7 +69,6 @@ function ClipCard(props) {
                   onInput={(ev) => setSpoken(f().path, ev.currentTarget.value)} />
       </div>
       <div class="rev-actions">
-        <button class="btn-primary" disabled={!!rv.busy} onClick={() => approve()}>Approve (a)</button>
         <input type="text" class="rev-direction"
                placeholder={f().tone_direction ? "tone direction: " + f().tone_direction : "direction for a retake"}
                value={direction()}

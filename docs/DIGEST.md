@@ -97,18 +97,19 @@ cite (DEC-0447). `just digest` checks the cites.
 - Vosotros and reverential vos only where the English marks the archaic or sacred register (`variety-keep.txt`), never for foreigners or Imperials; in the 36 Lessons a group takes vosotros, a god or lord addressed by an inferior vos. Kept books also keep `archaic` lexicon forms, never a peninsular word. (DEC-0039, DEC-0158, DEC-0506, TOOL-0505)
 - NPC lines and letters to the player use tú, and a rank vocative does not switch to usted. Between book characters address follows the relationship the English marks, one form per ordered pair per book; honorifics take the third person, "Vuestra Majestad" only archaic. (DEC-0041, DEC-0042)
 - A calque (English order, passive, possessive, article, literal idiom, verb-for-verb) is an error even when each word is right; any pass may restructure the clause to remove one. (DEC-0040)
-- Coger and vale go by sense, as DEC-0041 maps them; "tomar" only for routes and payment. (DEC-0041)
+- Coger and vale go by sense; "tomar" only for routes and payment. (DEC-0041)
 - Peninsular words are `variety-lexicon.tsv` rows (coste, camarero, ir a por, "pinta" for looks, ...); "tipos de mala pinta" and "yegua pinta" stay. Not a row: "atracar". (DEC-0041, DEC-0042, DEC-0268)
 - Peninsular words met in review are lexicon rows or their entries' rulings (enhorabuena "Felicidades", algún que otro "uno que otro", al uso, ni de lejos, gamberros "vándalos"). (DEC-0052, DEC-0078, DEC-0139, DEC-0143, DEC-0145)
 - "entrar a" a place, Mexican tie-break; "often" is "a menudo" or "suele", never "seguido"; "report back" is "ven a informarme"; unarmed "a mano limpia". (DEC-0073, DEC-0075, DEC-0076)
-- No leísmo: direct objects take lo/la/los/las, indirect le/les; le stays only in the cases DEC-0047 lists. (DEC-0047)
+- No leísmo: direct objects take lo/la/los/las, indirect le/les, save DEC-0047's cases. (DEC-0047)
 - "ya" + present perfect becomes the preterite; a bare present perfect is not rewritten in bulk. "deber de" marks supposition, "deber" obligation. (DEC-0059, DEC-0194)
 - "solo" and the demonstratives take no accent, nor do the 2010 monosyllables ("rio", "guio", "hui"); every exclamative clause and tag question opens its own marks. (DEC-0049)
 - "Culto Imperial" is capitalized as the organization; sewers are "alcantarillas"; a mistranslating topic id is renamed by its sense; a description or binomial is lower case, a unique named thing capitalized; compounds take the RAE one-word form; "u"/"e" go by sound. (DEC-0026, DEC-0384)
 - Numbers: up to four digits take no separator; five or more are grouped in threes with a plain space ("30 000 de oro"), never U+00A0, point or comma. Years, era dates, ids, colour codes and script code never change. (DEC-0076, DEC-0077, DEC-0217)
 - Where a line cannot be split by player sex (journals, scripts, settings), a word about the player is masculine; a line rewritten anyway prefers unmarked wording when as natural, keeping every topic id. Earlier neutral wordings stand. (DEC-0075, DEC-0077, DEC-0135, DEC-0139, DEC-0143, DEC-0265, DEC-0388)
+- Greetings keep register: Hello "Hola", Greetings "Saludos", Hail "Salve". (DEC-0520)
 - A gender the English does not mark is not added ("el alma sabia"); an English capital on a common noun is not copied ("las artes de la necromancia", "nuestro arte"). (DEC-0295, DEC-0306)
-- "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence; a signature line or a sentence start keeps the capital; the `typography` gate enforces it. (DEC-0299, DEC-0378)
+- "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence; a signature line or a sentence start keeps the capital. (DEC-0299, DEC-0378)
 
 ## Names
 

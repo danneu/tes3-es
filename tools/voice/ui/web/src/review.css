@@ -6,6 +6,7 @@
 .rev-suspect { color: var(--bad); }
 .rev-lines { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline; }
 .rev-lines button { white-space: nowrap; }
+.rev-es { display: flex; gap: 10px; align-items: baseline; }
 .rev-lang { color: var(--fg2); font-size: 11px; text-align: center; }
 .rev-spoken { width: 100%; font: inherit; resize: vertical; }
 .rev-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
