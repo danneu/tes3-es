@@ -105,8 +105,8 @@ class CloneTests(unittest.TestCase):
         saved = self.state.store.voice_for("d/m") or {}
         self.assertEqual(saved["voice_id"], "V1")
         self.assertEqual(saved["voice_name"], "Dark Elf, male (auto, neutral)")
-        self.assertEqual(saved["tones"], {name: {"direction": direction} for name, direction
-                                          in tones.DEFAULT_DIRECTIONS.items() if direction})
+        # A tone has no direction to seed (TOOL-0527).
+        self.assertNotIn("tones", saved)
         # Pain lines are grunt candidates, which keep their English: no pain take.
         self.assertEqual([(take.tone, take.path) for take in takes], [
             ("neutral", "d/m/Hlo_DM002.mp3"), ("aggressive", "d/m/Atk_DM001.mp3"),
@@ -119,8 +119,7 @@ class CloneTests(unittest.TestCase):
         saved = self.state.store.voice_for("d/m") or {}
         self.assertEqual(saved["voice_id"], "BASE")
         self.assertEqual(saved["tones"]["aggressive"], {
-            "direction": "gruff", "voice_id": "V1",
-            "voice_name": "Dark Elf, male (auto, aggressive)"})
+            "voice_id": "V1", "voice_name": "Dark Elf, male (auto, aggressive)"})
         self.assertEqual([(take.tone, take.path) for take in takes],
                          [("aggressive", "d/m/Atk_DM001.mp3")])
 

@@ -40,7 +40,7 @@ function ClipCard(props) {
   const f = () => props.file;
   const it = () => item();
   const direction = () =>
-    directions[f().path] !== undefined ? directions[f().path] : f().line_direction || "";
+    directions[f().path] !== undefined ? directions[f().path] : f().direction || "";
   const meta = () => {
     const bits = [f().path, f().group, "tone " + f().tone, it().review === "auto" ? "unheard" : "approved"];
     if (it().stale) bits.push("stale: made from " + (f().generated_text || "older text"));
@@ -70,7 +70,7 @@ function ClipCard(props) {
       </div>
       <div class="rev-actions">
         <input type="text" class="rev-direction"
-               placeholder={f().tone_direction ? "tone direction: " + f().tone_direction : "direction for a retake"}
+               placeholder="direction for a retake"
                value={direction()}
                onInput={(ev) => setDirection(f().path, ev.currentTarget.value)} />
         <button disabled={!!rv.busy} onClick={() => retake()}>

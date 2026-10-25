@@ -1,15 +1,15 @@
 """A voiced line's tone: which voice speaks it, and how (plan/261023-0940/D1).
 
-A tone is a voice plus an optional direction (audio tags sent ahead of the
-line, tools/voice/ui/eleven.py#directed_text) and settings. A bank in
+A tone picks the voice, model and settings a line speaks with. A bank in
 `voices.json` holds its base voice; its optional `tones` map gives a tone
-its own direction and, where the tag is not enough, its own voice, model
-or settings. A tone the map leaves out speaks with the base voice and no
-direction, so a bank without tones sounds as it did before tones existed.
+its own voice, model or settings. A tone the map leaves out speaks with the
+base voice.
 
 A line's tone comes from its file prefix (`PREFIX_TONES`; an unmapped
 prefix is `neutral`), unless the layer's `voice-tones` table overrides it.
-That table also holds per-line directions, which win over the tone's.
+That table also holds the line's direction (audio tags sent ahead of it,
+tools/voice/ui/eleven.py#directed_text). A direction belongs to its line
+alone: a line with none is sent with no tags, whatever its tone (TOOL-0527).
 `resolve` is the one place a line's tone is decided (plan/261023-0940/I4):
 generation, the voice UI and the provenance all read it.
 """
@@ -30,15 +30,6 @@ PREFIX_TONES: dict[str, str] = {
     **dict.fromkeys(("atk", "batk", "cratk", "thf", "int", "op"), "aggressive"),
     **dict.fromkeys(("fle", "bfle"), "fear"),
     "hit": "pain",
-}
-
-# The directions a freshly cloned bank starts with (plan/261023-0940/D7);
-# the owner tunes them per bank in voice-ui.
-DEFAULT_DIRECTIONS: dict[str, str] = {
-    "neutral": "",
-    "aggressive": "angry",
-    "fear": "scared",
-    "pain": "in pain",
 }
 
 HEADER: tuple[str, str, str] = ("path", "tone", "direction")
@@ -73,9 +64,7 @@ class Tone:
     name: str
     source: str  # "override" or "rule"
     voice: dict[str, Any]  # voice_id, voice_name, model_id, settings
-    direction: str  # what is sent: the line's direction, else the tone's
-    line_direction: str  # the line's override direction, "" if none
-    tone_direction: str  # the tone's own direction
+    direction: str  # the line's own direction, "" if none
 
 
 def prefix_tone(path: str) -> str:
@@ -87,9 +76,9 @@ def prefix_tone(path: str) -> str:
     return PREFIX_TONES.get(match.group(1).casefold(), DEFAULT_TONE)
 
 
-def tone_config(bank: dict[str, Any], tone: str) -> tuple[dict[str, Any], str]:
-    """Return a tone's voice fields and direction: the base voice of the bank,
-    with whatever the bank's `tones` map sets for the tone laid over it."""
+def tone_config(bank: dict[str, Any], tone: str) -> dict[str, Any]:
+    """Return a tone's voice fields: the base voice of the bank, with
+    whatever the bank's `tones` map sets for the tone laid over it."""
     tones = bank.get("tones")
     own = tones.get(tone) if isinstance(tones, dict) else None
     own = own if isinstance(own, dict) else {}
@@ -99,21 +88,18 @@ def tone_config(bank: dict[str, Any], tone: str) -> tuple[dict[str, Any], str]:
             voice[name] = own[name]
     if isinstance(bank.get("settings"), dict) and isinstance(own.get("settings"), dict):
         voice["settings"] = {**bank["settings"], **own["settings"]}
-    return voice, plain_direction(str(own.get("direction") or ""))
+    return voice
 
 
 def resolve(path: str, bank: dict[str, Any], overrides: dict[str, Override]) -> Tone:
     """Return a line's tone: its override if any, else its prefix rule."""
     override = overrides.get(path.casefold(), Override())
     name = override.tone if override.tone in TONES else prefix_tone(path)
-    voice, tone_direction = tone_config(bank, name)
     return Tone(
         name=name,
         source="override" if override.tone in TONES else "rule",
-        voice=voice,
-        direction=override.direction or tone_direction,
-        line_direction=override.direction,
-        tone_direction=tone_direction,
+        voice=tone_config(bank, name),
+        direction=override.direction,
     )
 
 

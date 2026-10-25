@@ -98,7 +98,7 @@ async function showItem() {
   }
   if (item() !== shown) return;
   if (carried && carried.group === shown.group && directions[f.path] === undefined &&
-      !f.line_direction) {
+      !f.direction) {
     setDirections(f.path, carried.direction);
   }
   setRv("file", f);

@@ -268,8 +268,6 @@ class State:
             "tone_source": tone.source,
             "rule_tone": tones.prefix_tone(path),
             "direction": tone.direction,
-            "line_direction": tone.line_direction,
-            "tone_direction": tone.tone_direction,
             # The audio tags the owner keeps for this bank's voice, to nudge a retake.
             "voice_tags": list(config.get("tags") or []),
         }
@@ -306,11 +304,11 @@ class State:
 
         The line's tone (tools/voice/tones.py) picks the voice, model and
         settings. `direction` is the line's own direction (audio tags sent
-        ahead of it): None keeps the saved one, "" or the tone's own clears
-        it, and the tone's direction is sent when the line has none. A changed
-        one is saved as the line's override, so a retake and the next batch
-        agree (plan/261023-0940/D3). The metadata keeps the direction apart
-        from `text`, so staleness still compares the words alone.
+        ahead of it): None keeps the saved one and "" clears it; a line with
+        none is sent with no tags (TOOL-0527). A changed one is saved as the
+        line's override, so a retake and the next batch agree
+        (plan/261023-0940/D3). The metadata keeps the direction apart from
+        `text`, so staleness still compares the words alone.
         """
         entry = self.entry(path)
         real_path = entry["path"]
@@ -327,18 +325,13 @@ class State:
             raise ApiError(f"no Spanish text for {real_path}", status=400)
         settings: dict[str, Any] = {**store.DEFAULT_SETTINGS, **dict(config.get("settings") or {})}
         model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
-        line_direction = tone.line_direction
-        if direction is not None:
-            line_direction = tones.plain_direction(direction)
-            if line_direction == tone.tone_direction:
-                line_direction = ""
-        direction = line_direction or tone.tone_direction
+        direction = tone.direction if direction is None else tones.plain_direction(direction)
         try:
             sent = eleven.directed_text(direction, spoken, model_id)
         except ValueError as error:
             raise ApiError(str(error), status=400) from error
-        if line_direction != tone.line_direction:
-            tones.set_override(self.tones_path, real_path, direction=line_direction)
+        if direction != tone.direction:
+            tones.set_override(self.tones_path, real_path, direction=direction)
         seed = random.randint(0, 2**31 - 1)
         payload = self.client.text_to_speech(
             str(config["voice_id"]), sent, model_id, settings, seed
@@ -957,7 +950,6 @@ class Handler(BaseHTTPRequestHandler):
                     "subscription": subscription,
                     "catalog_built": state.catalog_built(),
                     "tones": list(tones.TONES),
-                    "tone_directions": tones.DEFAULT_DIRECTIONS,
                     "grunt_reason": store.GRUNT_SKIP_REASON,
                 }
             )

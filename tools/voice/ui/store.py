@@ -134,7 +134,8 @@ def prepare_tags(given: object) -> list[str]:
 
 def prepare_tones(given: object) -> dict[str, dict[str, Any]]:
     """Return a bank's `tones` map as stored: known tones only, each keeping
-    a non-empty direction and the voice fields it replaces."""
+    the voice fields it replaces. A direction belongs to a line, never to a
+    tone (TOOL-0527), so a tone's `direction` is dropped."""
     if not isinstance(given, dict):
         return {}
     prepared: dict[str, dict[str, Any]] = {}
@@ -144,9 +145,6 @@ def prepare_tones(given: object) -> dict[str, dict[str, Any]]:
         if not isinstance(own, dict):
             continue
         kept: dict[str, Any] = {}
-        direction = tones.plain_direction(str(own.get("direction") or ""))
-        if direction:
-            kept["direction"] = direction
         for field in tones.VOICE_FIELDS:
             if own.get(field):
                 kept[field] = own[field]

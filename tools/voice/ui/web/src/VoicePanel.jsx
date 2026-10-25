@@ -1,5 +1,5 @@
 // The bank header's voice panel: the voice picker, model and settings, each
-// tone's direction and voice, the note, the generate-missing job and the two
+// tone's voice, the note, the generate-missing job and the two
 // bulk no-speech marks.
 import { createEffect, createMemo, createSignal, For, Index, on, Show } from "solid-js";
 import { enc } from "./api.js";
@@ -118,9 +118,11 @@ function Slider(props) {
   );
 }
 
+/* One row per tone: the voice it speaks with, to judge it by, and how many
+   of the bank's lines take it. A tone has no direction: a line's direction
+   is its own (TOOL-0527). */
 function Tones() {
   const names = () => (app.status && app.status.tones) || [];
-  const defaults = () => (app.status && app.status.tone_directions) || {};
   /* how many of the bank's lines take each tone */
   const lines = createMemo(() => {
     const out = {};
@@ -129,27 +131,6 @@ function Tones() {
   });
   return (
     <>
-      <div class="vp-row">
-        <For each={names()}>
-          {(name) => (
-            <div class="vp-fld">
-              <label>{name}</label>
-              <input type="text" style={{ width: "150px" }}
-                     placeholder={defaults()[name] ? "e.g. " + defaults()[name] : "no direction"}
-                     title={form.tones[name]?.voice_id
-                       ? "this tone speaks with its own voice: " + (form.tones[name].voice_name || form.tones[name].voice_id)
-                       : undefined}
-                     value={form.tones[name]?.direction || ""}
-                     onInput={(ev) => {
-                       if (!form.tones[name]) setForm("tones", name, {});
-                       setForm("tones", name, "direction", ev.currentTarget.value);
-                     }} />
-            </div>
-          )}
-        </For>
-      </div>
-      {/* one row per tone: the voice it speaks with, to judge it by, and how
-          many of the bank's lines take it */}
       <div class="vp-tonevoices">
         <For each={names()}>
           {(name) => {
@@ -162,7 +143,6 @@ function Tones() {
                 <Show when={tv().voice_id} fallback={
                   <span class="vp-tonevoice-none">
                     {!count() ? "no lines in this bank" : used() + "; the base voice" +
-                      (tv().direction || defaults()[name] ? " with its direction" : "") +
                       (name === "neutral" ? " (cloned from these lines)" : "")}
                   </span>
                 }>
@@ -248,7 +228,6 @@ export function VoicePanel() {
           <span>speaker boost</span>
         </label>
       </div>
-      {/* each tone's direction (tools/voice/tones.py); a tone without one speaks plainly */}
       <Tones />
       <div class="vp-row">
         <div class="vp-fld">

@@ -13,9 +13,7 @@ BANK: dict[str, Any] = {
     "voice_id": "base", "voice_name": "Base", "model_id": "eleven_v4",
     "settings": dict(store.DEFAULT_SETTINGS),
     "tones": {
-        "aggressive": {"direction": "angry"},
-        "fear": {"direction": "scared", "voice_id": "afraid", "voice_name": "Afraid",
-                 "settings": {"stability": 0.2}},
+        "fear": {"voice_id": "afraid", "voice_name": "Afraid", "settings": {"stability": 0.2}},
     },
 }
 
@@ -45,7 +43,12 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(fear.voice["model_id"], "eleven_v4")
         self.assertEqual(fear.voice["settings"]["stability"], 0.2)
         self.assertEqual(fear.voice["settings"]["similarity_boost"], 0.75)
-        self.assertEqual(fear.direction, "scared")
+        self.assertEqual(fear.direction, "")
+
+    def test_a_tone_sends_no_direction_of_its_own(self) -> None:
+        # TOOL-0527: an old `direction` key on a tone is not a fallback.
+        bank = {"voice_id": "base", "tones": {"aggressive": {"direction": "angry"}}}
+        self.assertEqual(tones.resolve("d/m/Atk_DM001.mp3", bank, {}).direction, "")
 
     def test_a_tone_the_bank_leaves_out_speaks_plainly_with_the_base_voice(self) -> None:
         pain = tones.resolve("d/m/Hit_DM001.mp3", BANK, {})
@@ -58,14 +61,13 @@ class ResolveTests(unittest.TestCase):
         overrides = {"d/m/hlo_dm001.mp3": tones.Override("aggressive", "")}
         line = tones.resolve("d/m/Hlo_DM001.mp3", BANK, overrides)
         self.assertEqual((line.name, line.source, line.direction),
-                         ("aggressive", "override", "angry"))
+                         ("aggressive", "override", ""))
 
-    def test_a_line_direction_beats_the_tones(self) -> None:
+    def test_a_line_keeps_its_own_direction(self) -> None:
         overrides = {"d/m/atk_dm001.mp3": tones.Override("", "sneering")}
         line = tones.resolve("d/m/Atk_DM001.mp3", BANK, overrides)
-        self.assertEqual((line.name, line.source), ("aggressive", "rule"))
-        self.assertEqual((line.direction, line.line_direction, line.tone_direction),
-                         ("sneering", "sneering", "angry"))
+        self.assertEqual((line.name, line.source, line.direction),
+                         ("aggressive", "rule", "sneering"))
 
 
 class OverrideTableTests(unittest.TestCase):
@@ -106,8 +108,9 @@ class StoreToneTests(unittest.TestCase):
         voices.set_voice("d/m", BANK)
         saved = voices.set_voice("d/m", {"voice_id": "new", "voice_name": "New"})
         self.assertEqual(saved["tones"], BANK["tones"])
+        # A tone keeps only voice fields; a direction is a line's (TOOL-0527).
         cleared = voices.set_voice("d/m", {"voice_id": "new",
-                                           "tones": {"aggressive": {"direction": " "}}})
+                                           "tones": {"aggressive": {"direction": "angry"}}})
         self.assertNotIn("tones", cleared)
         with self.assertRaises(ValueError):
             voices.set_voice("d/m", {"voice_id": "new", "tones": {"sad": {}}})
@@ -168,10 +171,11 @@ class GenerateTests(unittest.TestCase):
     def sent(self) -> str:
         return str(self.state.client.text_to_speech.call_args.args[1])
 
-    def test_the_line_is_generated_with_its_tone(self) -> None:
+    def test_a_line_with_no_direction_is_sent_with_no_tags(self) -> None:
         meta = self.state.generate("d/m/Atk_DM001.mp3")
-        self.assertEqual(self.sent(), "[angry] ¡Muere!")
-        self.assertEqual((meta["tone"], meta["direction"]), ("aggressive", "angry"))
+        self.assertEqual(self.sent(), "¡Muere!")
+        self.assertEqual(meta["tone"], "aggressive")
+        self.assertNotIn("direction", meta)
         self.assertEqual(tones.read_overrides(self.state.tones_path), {})
 
     def test_a_typed_direction_is_saved_for_the_next_take(self) -> None:
@@ -179,14 +183,14 @@ class GenerateTests(unittest.TestCase):
         self.state.generate("d/m/Atk_DM001.mp3")
         self.assertEqual(self.sent(), "[sneering] ¡Muere!")
         self.state.generate("d/m/Atk_DM001.mp3", direction="")
-        self.assertEqual(self.sent(), "[angry] ¡Muere!")
+        self.assertEqual(self.sent(), "¡Muere!")
         self.assertEqual(tones.read_overrides(self.state.tones_path), {})
 
     def test_an_overridden_tone_picks_its_voice(self) -> None:
         tones.set_override(self.state.tones_path, "d/m/Atk_DM001.mp3", tone="fear")
         self.state.generate("d/m/Atk_DM001.mp3")
         self.assertEqual(self.state.client.text_to_speech.call_args.args[0], "afraid")
-        self.assertEqual(self.sent(), "[scared] ¡Muere!")
+        self.assertEqual(self.sent(), "¡Muere!")
 
 
 class PlainDirectionTests(unittest.TestCase):

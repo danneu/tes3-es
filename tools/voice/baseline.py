@@ -4,11 +4,10 @@
 `clone` gives a bank with no voice one (plan/261023-0940/D7). It samples the
 bank's longest neutral English lines within ElevenLabs' instant-cloning limits
 (`tools/voice/ui/server.py#check_sample_limits`), clones the sample, saves
-the voice with each tone's default direction
-(`tools/voice/tones.py#DEFAULT_DIRECTIONS`), and generates one test line per
-tone as a voice-ui candidate for the owner to audition. A tone the owner
-dislikes is re-cloned or re-directed by hand in voice-ui before the bank is
-filled.
+the voice, and generates one test line per tone as a voice-ui candidate for
+the owner to audition. A test line is sent with its own direction, if any:
+a tone has none (TOOL-0527). A tone the owner dislikes is re-cloned by hand
+in voice-ui before the bank is filled.
 
 It stops when the bank already has a voice or the account has no free voice
 slot: the tools never delete an ElevenLabs voice, and freeing a slot is the
@@ -181,8 +180,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
 
     With another tone than the default, clone that tone its own voice from
     the bank's lines of that tone, for a bank that has its base voice: the
-    tone's lines then speak with it, still with the tone's direction, and
-    one test take of the tone is made."""
+    tone's lines then speak with it, and one test take of the tone is made."""
     if tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
     entries = bank_entries(state, bank)
@@ -229,21 +227,13 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
         voice["tones"] = dict(voice.get("tones") or {})
         own_tone = dict(voice["tones"].get(tone) or {})
         own_tone.update(voice_id=made["voice_id"], voice_name=name)
-        if "direction" not in own_tone and tones.DEFAULT_DIRECTIONS[tone]:
-            own_tone["direction"] = tones.DEFAULT_DIRECTIONS[tone]
         voice["tones"][tone] = own_tone
         state.store.set_voice(bank, voice)
         print(f"{bank}: {tone} voice {made['voice_id']} saved")
         names: tuple[str, ...] = (tone,)
     else:
         made = state.create_voice(bank, sample["sample"], name)
-        voice = dict(made["group"])
-        voice["tones"] = {name: {"direction": direction}
-                          for name, direction in tones.DEFAULT_DIRECTIONS.items() if direction}
-        state.store.set_voice(bank, voice)
-        print(f"{bank}: voice {made['voice_id']} saved with tones "
-              + ", ".join(f"{name} {direction or '(none)'}"
-                          for name, direction in tones.DEFAULT_DIRECTIONS.items()))
+        print(f"{bank}: voice {made['voice_id']} saved")
         names = tones.TONES
     takes: list[Audition] = []
     for name in names:
@@ -254,8 +244,8 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
         meta = state.generate(entry["path"])
         takes.append(Audition(name, entry["path"], entry["spanish"], str(meta["candidate"])))
         print(f"  {name}: {entry['path']}  {entry['spanish']}")
-    print(f"audition them in `just voice-ui`, group {bank}; re-clone or re-direct a tone "
-          f"there before filling the bank")
+    print(f"audition them in `just voice-ui`, group {bank}; re-clone a tone there "
+          f"before filling the bank")
     return takes
 
 

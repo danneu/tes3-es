@@ -771,14 +771,6 @@ Why: a row hid every hit in its record, so "nadie me echar√° de menos" and "alg√
 
 Rejected: a per-word list of kept forms per row (129 forms over 56 records, churned by every rewrite, and a new column for every reader of the shared list format); a row per kept word, where the lexicon rule's register says it once.
 
-## TOOL-0506. A voiced line takes its tone's voice and direction (2026-10-23)
-
-Rule: each spoken line has a tone (`neutral`, `aggressive`, `fear`, `pain`) from its file prefix, unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` gives a tone a direction and, where needed, its own voice. Generate sends the line with its tone's voice and direction, and a direction typed for one line is saved as that line's override (`tools/voice/tones.py#resolve`). Directions carry no brackets until sent (`tools/voice/tones.py#plain_direction`); a model without audio tags refuses them (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
-
-Why: one voice per bank made neutral lines from an aggro clone sound aggressive, and on v4 the direction tag changes delivery far more than seed or stability. Tones let a batch fill every line in a fitting delivery (plan/261023-0940/E8, E9).
-
-Rejected: a cloned voice per bank and tone (more voices than the plan's slots); a model judging each line's tone (6,700 judgments that drift between like lines).
-
 ## TOOL-0507. A clip records whether the owner has heard it (2026-10-23)
 
 Rule: every clip's provenance entry carries `review`: `auto` for a take no one has heard, `approved` once the owner has; a promote in voice-ui writes `approved`. The `voice-text` gate fails any entry that is neither a no-speech mark nor a clip with a known review (`tools/checks/voice_text.py#shape_problems`). `just voice-progress` counts the vanilla files approved, auto and missing, and the README bar shows the auto share in a paler green (`tools/voice/voice_progress.py#counts`). plan/261023-0940/D5, D13, I1
@@ -797,7 +789,7 @@ Rejected: a check that finds partial files after the fact.
 
 ## TOOL-0509. `just voice-clone` clones a bank from its neutral lines and auditions its tones (2026-10-23)
 
-Rule: `just voice-clone <bank>` samples the bank's longest neutral English lines within the cloning limits, each text once and no grunts, clones them, saves the voice with each tone's default direction, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice or whose voice name the account already holds (an interrupted clone's orphan), and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
+Rule: `just voice-clone <bank>` samples the bank's longest neutral English lines within the cloning limits, each text once and no grunts, clones them, saves the voice, and makes one test take per tone as a voice-ui candidate (`tools/voice/baseline.py#clone`). It refuses a bank that has a voice or whose voice name the account already holds (an interrupted clone's orphan), and stops when the account has no free voice slot; `--dry-run` prints the sample only. plan/261023-0940/D7, I5
 
 Why: the owner's manual flow, picking lines, joining them, cloning and generating, does not scale to 17 banks. A neutral base voice with tags for the other tones needs one slot per bank (plan/261023-0940/E2, E8).
 
@@ -829,7 +821,7 @@ Rejected: playing the local sample named by the voice's `cloned_from`, which voi
 
 ## TOOL-0513. A tone may have its own cloned voice (2026-10-23)
 
-Rule: `just voice-clone <bank> --tone <tone>` clones one tone its own voice from the bank's lines of that tone, for a bank that has its base voice, saves it in the tone's entry of the bank's `tones` map, keeps the tone's direction, and makes one test take (`tools/voice/baseline.py#clone`). Voice-ui shows each tone voice with its own Preview and Training audio buttons, and checks a take against the voice its line's tone speaks with.
+Rule: `just voice-clone <bank> --tone <tone>` clones one tone its own voice from the bank's lines of that tone, for a bank that has its base voice, saves it in the tone's entry of the bank's `tones` map, and makes one test take (`tools/voice/baseline.py#clone`). Voice-ui shows each tone voice with its own Preview and Training audio buttons, and checks a take against the voice its line's tone speaks with.
 
 Why: on d/m, a clone of the aggressive lines beat the neutral base voice tagged `[angry]` on 3 of 4 lines and tied on the fourth. ElevenLabs advises cloning one speaking style per voice.
 
@@ -936,3 +928,11 @@ receipt verified the whole working tree, so it blocked every commit while
 several sessions shared one working tree and each had edits in flight.
 
 Rejected: keeping the hook and giving each session its own worktree.
+
+## TOOL-0527. A voiced line takes its tone's voice and its own direction (2026-10-25)
+
+Rule: a spoken line's tone (`neutral`, `aggressive`, `fear`, `pain`) comes from its file prefix unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` may give a tone its own voice, model or settings, nothing else. A direction (audio tags sent ahead of the line) is the line's own `voice-tones` row; a direction typed for a line is saved there, and a line with none is sent with no tags (`tools/voice/tones.py#resolve`). Directions carry no brackets until sent (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
+
+Why: an aggro clone made neutral lines sound aggressive, so a tone picks the voice. A tone-wide direction went with every line that had none, so what a line sent was not in its row; the tone directions in force moved onto their lines as rows.
+
+Rejected: a clone per bank and tone (too many slots); a tone direction a line can clear (the hidden fallback this removes).

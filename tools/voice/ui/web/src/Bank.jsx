@@ -178,7 +178,7 @@ function ToneSelect(props) {
   const f = props.file;
   const current = () => (f.tone_source === "override" ? f.tone : "");
   return (
-    <select class="row-tone" title="The line's tone: its voice and direction come from the group's tone"
+    <select class="row-tone" title="The line's tone: it picks the voice the line speaks with"
             disabled={!!busy[f.path]}
             onChange={async (ev) => {
               const box = ev.currentTarget;
@@ -245,12 +245,10 @@ function Row(props) {
             <div class="row-tonerow">
               <ToneSelect file={f} />
               <input type="text" class="row-direction" list="bank-tags"
-                     placeholder={f.tone_direction
-                       ? "tone direction: " + f.tone_direction + "; type to override"
-                       : "direction, e.g. sneering or slow, furious"}
-                     title={"This line's audio tags, sent ahead of it (v3/v4 models) instead of its " +
-                       "tone's; saved on Generate. Empty uses the tone's. Never part of the source line"}
-                     value={directions[f.path] !== undefined ? directions[f.path] : f.line_direction || ""}
+                     placeholder="direction, e.g. sneering or slow, furious"
+                     title={"This line's audio tags, sent ahead of it (v3/v4 models); saved on " +
+                       "Generate. Empty sends none. Never part of the source line"}
+                     value={directions[f.path] !== undefined ? directions[f.path] : f.direction || ""}
                      onInput={(ev) => setDirections(f.path, ev.currentTarget.value)} />
             </div>
           </Show>
