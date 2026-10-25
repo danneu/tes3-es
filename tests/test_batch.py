@@ -57,8 +57,13 @@ class BatchIdentityTests(unittest.TestCase):
 
     def apply(self, items: Sequence[Mapping[str, object]], *options: str) -> tuple[int, str]:
         self.output.write_text(json.dumps(items), encoding="utf-8")
+        # The test's own tables: the layer's aligned table (24 MB) and pair
+        # table cost a scan per apply and hold none of these records.
+        if not self.aligned.exists():
+            self.write_alignment([])
         return self.run_batch("apply", self.output, self.source,
-                              "--lexicon", self.lexicon, "--skip", self.skip, *options)
+                              "--lexicon", self.lexicon, "--skip", self.skip,
+                              "--aligned", self.aligned, "--pairs", self.pairs, *options)
 
     @staticmethod
     def dialogue(topic: str, text: str, **extra: str) -> list[dict[str, str]]:
@@ -625,6 +630,9 @@ class TopicLinkCheckTests(unittest.TestCase):
         self.lexicon = self.root / "lexicon.tsv"
         self.lexicon.write_text("pattern\tnote\treplacement\n", encoding="utf-8")
         self.batch = self.root / "batch.json"
+        # Header only: the layer's aligned table holds none of these records.
+        self.aligned = self.root / "aligned.tsv"
+        self.aligned.write_text("type\tid\tfield\ten\tes\tmatch\ttopic\n", encoding="utf-8")
 
     def write_records(self, name: str, records: Sequence[Mapping[str, object]]) -> Path:
         path = self.source / name
@@ -654,7 +662,9 @@ class TopicLinkCheckTests(unittest.TestCase):
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             result = batch.main(["apply", str(self.batch), str(self.source),
-                                 "--lexicon", str(self.lexicon), *options])
+                                 "--lexicon", str(self.lexicon),
+                                 "--aligned", str(self.aligned),
+                                 "--pairs", str(self.root / "pairs.tsv"), *options])
         return result, stdout.getvalue() + stderr.getvalue()
 
     def test_quest_name_record_without_meta_is_not_link_checked(self) -> None:
