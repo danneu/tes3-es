@@ -32,6 +32,18 @@ export function setDirection(path, value) {
   carried = { group: item() && item().group, direction: value };
 }
 
+/* Save the shown bank's kept tags; the server answers with them as stored. */
+export async function saveTags(tags) {
+  const f = rv.file;
+  if (!f) return;
+  try {
+    const saved = await api("PUT", "/api/groups/" + enc(f.group) + "/tags", { tags });
+    if (rv.file && rv.file.group === f.group) setRv("file", "voice_tags", saved.tags);
+  } catch (e) {
+    toast(errText(e));
+  }
+}
+
 export const REVIEW_KEYS = "keys: a approve, r retake, n no speech, v voice a marked line, l later, " +
   "e EN, s ES, 1-9 candidate, p use last played";
 

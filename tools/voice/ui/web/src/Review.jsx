@@ -5,7 +5,7 @@ import { PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
   approve, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, later, noSpeech,
-  reopen, REVIEW_KEYS, retake, rv, setDirection, setSpoken, spokenText, useTake, voiceMark,
+  reopen, REVIEW_KEYS, retake, rv, saveTags, setDirection, setSpoken, spokenText, useTake, voiceMark,
 } from "./review.js";
 import "./review.css";
 
@@ -80,13 +80,11 @@ function ClipCard(props) {
                 onClick={() => noSpeech()}>No speech (n)</button>
         <button onClick={() => later()}>Later (l)</button>
       </div>
-      <Show when={(f().voice_tags || []).length}>
-        <div class="rev-actions">
-          <span class="rev-lang">tags</span>
-          <TagButtons tags={f().voice_tags} value={direction()} disabled={!!rv.busy}
-                      onChange={(value) => setDirection(f().path, value)} />
-        </div>
-      </Show>
+      <div class="rev-actions">
+        <span class="rev-lang">tags</span>
+        <TagButtons tags={f().voice_tags} value={direction()} disabled={!!rv.busy}
+                    onChange={(value) => setDirection(f().path, value)} onTags={saveTags} />
+      </div>
       <Show when={freeTakes(f()).length}>
         <div class="takes">
           <For each={freeTakes(f())}>

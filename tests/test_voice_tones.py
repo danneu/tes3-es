@@ -121,6 +121,17 @@ class StoreToneTests(unittest.TestCase):
                          ["taunting", "sharply"])
         self.assertNotIn("tags", voices.set_voice("h/f", {"voice_id": "v2", "tags": []}))
 
+    def test_setting_tags_keeps_the_rest_of_the_bank(self) -> None:
+        voices = store.Store(Path(self.enterContext(tempfile.TemporaryDirectory())))
+        voices.set_voice("d/m", {**BANK, "tags": ["snob"]})
+        self.assertEqual(voices.set_tags("d/m", ["snob", "[deadpan]", "snob"]), ["snob", "deadpan"])
+        bank = voices.voice_for("d/m") or {}
+        self.assertEqual((bank["tags"], bank["tones"]), (["snob", "deadpan"], BANK["tones"]))
+        self.assertEqual(voices.set_tags("d/m", []), [])
+        self.assertNotIn("tags", voices.voice_for("d/m") or {})
+        with self.assertRaises(ValueError):
+            voices.set_tags("n/f", ["snob"])
+
 
 class BracketTests(unittest.TestCase):
     def test_a_model_that_speaks_tags_refuses_brackets_in_the_line(self) -> None:

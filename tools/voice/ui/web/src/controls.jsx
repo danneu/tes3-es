@@ -1,6 +1,6 @@
 // Controls every view shares: toasts, the shared audio player and its play
 // buttons, the two-click confirm, and a voice's tag buttons.
-import { createSignal, createSelector, For, onCleanup } from "solid-js";
+import { createSignal, createSelector, For, onCleanup, Show } from "solid-js";
 import { errText } from "./api.js";
 
 /* ---------- toasts ---------- */
@@ -151,21 +151,46 @@ export async function busyWhile(setBusy, fn) {
 /* ---------- a voice's tags ---------- */
 
 /* The audio tags the owner keeps for a voice (the bank's `tags`), as
-   buttons: one adds its tag to the direction, or takes it out if there. */
+   buttons: one adds its tag to the direction, or takes it out if there.
+   With `onTags`, the owner also edits the kept list: x drops a tag, and the
+   box adds tags (comma-separated) to the list and to the direction. */
 export function TagButtons(props) {
-  const parts = () => (props.value || "").split(",").map((t) => t.trim()).filter(Boolean);
+  const split = (s) => (s || "").split(",").map((t) => t.replace(/[[\]]/g, "").trim()).filter(Boolean);
+  const parts = () => split(props.value);
   const toggle = (tag) => {
     const now = parts();
     props.onChange((now.includes(tag) ? now.filter((t) => t !== tag) : [...now, tag]).join(", "));
+  };
+  const add = (ev) => {
+    if (ev.key !== "Enter") return;
+    const typed = split(ev.currentTarget.value);
+    if (!typed.length) return;
+    ev.currentTarget.value = "";
+    const tags = props.tags || [];
+    props.onTags([...tags, ...typed.filter((t) => !tags.includes(t))]);
+    const now = parts();
+    props.onChange([...now, ...typed.filter((t) => !now.includes(t))].join(", "));
   };
   return (
     <span class="tag-buttons">
       <For each={props.tags || []}>
         {(tag) => (
-          <button class="tag-btn" classList={{ "tag-on": parts().includes(tag) }}
-                  disabled={props.disabled} onClick={() => toggle(tag)}>{tag}</button>
+          <span class="tag-item">
+            <button class="tag-btn" classList={{ "tag-on": parts().includes(tag) }}
+                    disabled={props.disabled} onClick={() => toggle(tag)}>{tag}</button>
+            <Show when={props.onTags}>
+              <button class="tag-drop" title={"Drop " + tag + " from this voice's tags"}
+                      disabled={props.disabled}
+                      onClick={() => props.onTags((props.tags || []).filter((t) => t !== tag))}>x</button>
+            </Show>
+          </span>
         )}
       </For>
+      <Show when={props.onTags}>
+        <input type="text" class="tag-add" placeholder="add tag, Enter"
+               title="Keep a new tag for this voice and use it in the direction"
+               disabled={props.disabled} onKeyDown={add} />
+      </Show>
     </span>
   );
 }

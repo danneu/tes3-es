@@ -230,6 +230,24 @@ class Store:
             write_json(self.voices_path, {"groups": groups})
         return prepared
 
+    def set_tags(self, group_key: str, given: list[str]) -> list[str]:
+        """Replace only a bank's `tags` and return them as stored, so the
+        review page can add and drop tags while it nudges retakes. A group
+        with no voice yet has nothing to tag and raises ValueError."""
+        with self._lock:
+            data = read_json(self.voices_path, {"groups": {}})
+            groups = data.get("groups")
+            bank = groups.get(group_key) if isinstance(groups, dict) else None
+            if not isinstance(groups, dict) or not isinstance(bank, dict):
+                raise ValueError(f"{group_key} has no voice to tag")
+            tags = prepare_tags(given)
+            if tags:
+                bank["tags"] = tags
+            else:
+                bank.pop("tags", None)
+            write_json(self.voices_path, {"groups": groups})
+        return tags
+
     # --- provenance.json --------------------------------------------------
 
     def _provenance_shared(self) -> dict[str, Any]:

@@ -998,6 +998,17 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError as error:
                 raise ApiError(str(error)) from error
             return
+        if len(raw) == 4 and raw[:2] == ["api", "groups"] and raw[3] == "tags":
+            key = urllib.parse.unquote(raw[2])
+            self.known_group(key)
+            tags = self.body().get("tags")
+            if not isinstance(tags, list):
+                raise ApiError("tags must be a list of audio tags")
+            try:
+                self.send_json({"tags": self.state.store.set_tags(key, [str(t) for t in tags])})
+            except ValueError as error:
+                raise ApiError(str(error)) from error
+            return
         if raw == ["api", "tone"]:
             body = self.body()
             self.send_json(self.state.set_tone(str(body.get("path") or ""),
