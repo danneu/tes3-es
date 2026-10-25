@@ -30,7 +30,8 @@ Drawing needs MW_DATA and potrace, rsvg-convert and magick on PATH
 (`nix develop` has the first two). `--check` draws nothing and needs none of
 them: it fails on a bad row, a label that names no place, a label under
 MIN_SIZE, a map file with no rows or not a power of two, and a tag that
-shows a map in a box over MAX_BOX.
+shows a map in a box over MAX_BOX. It ends on a `bookart: N problems, M maps`
+line, and runs in `just check` (tools/checks/runner.py#layer_commands).
 """
 from __future__ import annotations
 
@@ -566,12 +567,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
-    maps = read_table(args.table or layout.path(layer, 'bookart'))
     if args.check:
-        found = problems(layout, layer, maps)
+        # A layer with no table has no maps to check.
+        maps = (read_table(args.table or layout.path(layer, 'bookart'))
+                if args.table or layout.has(layer, 'bookart') else {})
+        found = problems(layout, layer, maps) if maps else []
         for problem in found:
             print(f'bookart: {problem}', file=sys.stderr)
+        print(f'bookart: {len(found)} problems, {len(maps)} maps')
         return 1 if found else 0
+    maps = read_table(args.table or layout.path(layer, 'bookart'))
     missing = [tool for tool in ('potrace', 'rsvg-convert', 'magick') if shutil.which(tool) is None]
     if missing:
         print(f'bookart: {", ".join(missing)} not on PATH (try `nix develop`)', file=sys.stderr)

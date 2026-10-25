@@ -213,6 +213,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # Every character the default font draws is in the shipped font's
         # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOL-0374).
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
+        # The scroll-map table: every label names a place and is large
+        # enough, every map has its texture and a book tag that fits its box
+        # (tools/build/bookart.py#problems, TOOL-0517). It reads every
+        # layer's books, so a mod layer needs no run of its own.
+        'bookart': ['python3', '-m', 'tools.build.bookart', '--check', '--layer', layer],
         # The written form of the text: marks, spaces, quotes, capitals the
         # logs lower, numbers, and the placeholders and book tags the
         # English has (tools/checks/typography.py#RULES lists them all);
@@ -313,7 +318,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 # list of exceptions is kept, not a declared read set per check, which
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
-    'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
+    'build', 'spell', 'variety', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
     'phrase-forms', 'pfp-leads', 'digest', 'doc-paths', 'cites', 'deviations', 'sizes',
     'orphans', 'headers'})
 # The environment variable that turns off Python's cyclic garbage collector
@@ -900,6 +905,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
         'notes': ('problems', r'^notes: (\d+) problems, \d+ notes$'),
+        'bookart': ('problems', r'^bookart: (\d+) problems, \d+ maps$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

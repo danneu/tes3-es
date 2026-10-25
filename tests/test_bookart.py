@@ -6,7 +6,6 @@ import tempfile
 import unittest
 
 from tools.build import bookart
-from tools.layout import tree
 
 
 class TableTests(unittest.TestCase):
@@ -130,14 +129,6 @@ class ArchiveTests(unittest.TestCase):
             path.write_bytes(blob)
             self.assertEqual(bookart.archived(path, 'bookart\\map.dds'), b'map bytes')
             self.assertIsNone(bookart.archived(path, 'bookart\\none.dds'))
-
-
-class TreeTests(unittest.TestCase):
-    def test_the_real_table_passes_its_check(self) -> None:
-        layout = tree()
-        layer = layout.layer(None).id
-        maps = bookart.read_table(layout.path(layer, 'bookart'))
-        self.assertEqual(bookart.problems(layout, layer, maps), [])
 
 
 if __name__ == '__main__':

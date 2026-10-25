@@ -99,8 +99,11 @@ def write_times(path: Path, times: dict[str, float]) -> None:
 
 
 def jobs_default() -> int:
-    """Half the cores: the tests run beside the checks."""
-    return max(1, (os.cpu_count() or 2) // 2)
+    """All cores but one. In a `just check-quick` that reuses most checks
+    the tests run nearly alone and use them all; in a full `just check` they
+    share the cores with the checks, and the system's scheduler splits them
+    (TOOL-0523)."""
+    return max(1, (os.cpu_count() or 2) - 1)
 
 
 def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:

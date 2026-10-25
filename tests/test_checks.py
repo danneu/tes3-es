@@ -447,6 +447,14 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(checks.metrics('corrections', 'corrections: 1 problems, 3 rows, 4 lines',
                                         '')[1])
 
+    def test_bookart_is_a_gate_in_the_check_set(self) -> None:
+        # The real table's check runs here, not in the unit tests.
+        self.assertEqual(checks.commands_for('core')['bookart'],
+                         ['python3', '-m', 'tools.build.bookart', '--check', '--layer', 'core'])
+        self.assertEqual(checks.metrics('bookart', 'bookart: 0 problems, 4 maps\n', ''),
+                         ({'problems': 0}, True))
+        self.assertFalse(checks.metrics('bookart', '', 'bookart: 2 problems, 4 maps')[1])
+
     def test_player_sex_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['player-sex'],
                          ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', 'core'])

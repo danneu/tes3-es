@@ -880,7 +880,7 @@ Rejected: upscaling the old images, which stays blurry and upstream; drawing by 
 
 ## TOOL-0517. `tools/build/bookart.py` redraws the scroll maps (2026-10-24)
 
-Rule: every map a scroll shows is drawn from `layers/core/tables/bookart.tsv` over Bethesda's original (from MW_DATA's archives): English labels cleared, ink traced to SVG, arrows redrawn, our place names set in our font with a halo clearing nearby ink. The drawing is cropped to its ink, every `<IMG>` tag that shows it (any layer's) gets its shape within the scroll's view, and the texture is a power of two about twice the box. `--check` (a unit test) fails on a label no cell, region, topic or place term names, a label under the minimum size, or a map no row or book covers.
+Rule: every map a scroll shows is drawn from `layers/core/tables/bookart.tsv` over Bethesda's original (from MW_DATA's archives): English labels cleared, ink traced to SVG, arrows redrawn, our place names set in our font with a halo clearing nearby ink. The drawing is cropped to its ink, every `<IMG>` tag that shows it (any layer's) gets its shape within the scroll's view, and the texture is a power of two about twice the box. `--check` (a `just check` gate, TOOL-0523) fails on a label no cell, region, topic or place term names, a label under the minimum size, or a map no row or book covers.
 
 Why: the maps were upstream art (DEC-0469). OpenMW draws an image into its tag's box (`apps/openmw/mwgui/formatting.cpp#ImageElement::ImageElement`), cannot load a compressed texture of another size, and gives UI images no mipmaps (`components/myguiplatform/myguitexture.cpp#OSGTexture::loadFromFile`).
 
@@ -917,3 +917,11 @@ Rule: a check may start a program no trace sees only when its key holds that pro
 Why: refusing the build and every mod check by name kept a no-change `just check-quick` at about 27 s and 110 CPU seconds; most of those checks start no program at all.
 
 Rejected: keeping them never reused (most of the quick run's cost); comparing out files by modified time.
+
+## TOOL-0523. Unit tests take all cores but one; the real bookart table is a check (2026-10-25)
+
+Rule: the unit runner starts one worker per core but one (`tools/checks/unit_tests.py#jobs_default`). A unit test reads fixtures, not the real tree: a check on a real table belongs in the check set, where the cache traces and reuses it. `bookart` (`tools/build/bookart.py --check`) is one, beside `align`; it reads every layer's books, so a mod layer has none.
+
+Why: in a no-change `just check-quick` the tests run nearly alone, and 9 workers ran them in 8.6 s against 11.8 s with 5. The bookart test read about 8.5k plugin files on every unit run (1.5 to 7 s).
+
+Rejected: more workers only when few checks run (the runner would have to know what the cache reuses before it looks); half the cores (idle in the quick run).
