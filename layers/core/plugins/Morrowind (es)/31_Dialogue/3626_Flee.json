@@ -1149,7 +1149,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Fle_OM004.mp3",
-    "text": "Ya no tengo nada contra ti.",
+    "text": "Esta pelea ha terminado.",
     "filters": [
       {
         "index": 0,
@@ -1163,7 +1163,9 @@
         }
       }
     ],
-    "script_text": ";Random100>=60"
+    "script_text": ";Random100>=60",
+    "_note": "The recording says \"This fight is over\", not the record's \"I have no more quarrel with you.\": the line follows the recording, as pfp's fix of the text does, so one clip fits both (DEV-CORE-13).",
+    "_note_pin": "b38aa280f86f"
   },
   {
     "type": "DialogueInfo",
