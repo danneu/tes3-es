@@ -928,3 +928,11 @@ Rule: `just voice-fill` gives each line with Spanish text, no clip, no no-speech
 Why: the owner reviews fast and wants no unheard audio published; an `auto` clip shipped until someone heard it.
 
 Rejected: publishing as `auto`, then approving; a stored queue, which drifts from the files.
+
+## TOOL-0529. `docs/checks.md` holds each check's fix and keep path (2026-10-25)
+
+Rule: `docs/checks.md` has one entry per check name of `tools/checks/runner.py#commands_for`, a mod layer's by its base name: what it guards, its report, the tool that fixes a finding, the keep file that accepts one, and its log entry. tests/test_checks.py#ChecksDocTests fails on a check with no entry, an entry naming no check, or an entry missing a label. A new check, tool or keep file updates its entry in the same commit.
+
+Why: agents read tool sources to learn the fix for a failure (`tools.edit.notes set`, `player_sex_review none`, a `twins-keep.tsv` row of kind topic), and one nearly built a table an exception file already covered.
+
+Rejected: a longer README section, which no test holds to the check set; a check of its own in the runner, where a unit test costs nothing.

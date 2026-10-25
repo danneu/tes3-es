@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -731,6 +732,36 @@ class JobOrderTests(unittest.TestCase):
                              {'lint': 4.0, 'spell': 3.0, checks.UNIT: 6.0})
             shutil.rmtree(base)
             self.assertEqual(checks.past_times(tree, 'core'), {})
+
+
+class ChecksDocTests(unittest.TestCase):
+    """docs/checks.md has one entry per check name of the set, and no other:
+    an agent meeting a failure finds its fix and keep path there."""
+
+    ENTRY = re.compile(r'^### `([^`]+)`$', re.MULTILINE)
+    LABELS: tuple[str, ...] = ('Guards', 'Report', 'Fix', 'Keep', 'Rule')
+
+    def entries(self) -> dict[str, str]:
+        text = (ROOT / 'docs' / 'checks.md').read_text(encoding='utf-8')
+        parts = self.ENTRY.split(text)
+        names, bodies = parts[1::2], parts[2::2]
+        self.assertEqual(len(names), len(set(names)), 'an entry is repeated')
+        return dict(zip(names, bodies))
+
+    def test_every_check_has_one_entry_and_every_entry_a_check(self) -> None:
+        # A mod layer's checks are its own names with the layer's prefix;
+        # mod_commands names them even where no mod layer is declared.
+        names = {checks.base_name(name) for name in
+                 [*checks.commands_for('core'), *checks.mod_commands('mod')]}
+        documented = set(self.entries())
+        self.assertEqual(sorted(names - documented), [], 'checks with no entry')
+        self.assertEqual(sorted(documented - names), [], 'entries naming no check')
+
+    def test_every_entry_gives_each_label(self) -> None:
+        for name, body in self.entries().items():
+            with self.subTest(check=name):
+                for label in self.LABELS:
+                    self.assertRegex(body, rf'(?m)^- {label}: ')
 
 
 if __name__ == '__main__':

@@ -323,7 +323,9 @@ names that command, so no apply drops them. Nothing in the workflow writes `laye
 unchanged (`tools/checks/cache.py`, TOOL-0440): fast feedback while
 editing, not verification: run a full `just check` before a commit
 (TOOL-0526). `--ratchet` refuses a receipt with any reused row. Without
-`nix` on PATH the spell check fails.
+`nix` on PATH the spell check fails. `docs/checks.md` says, per check,
+where its log lands, which tool fixes a finding and which keep file
+accepts one.
 
 Every checker that accepts a reviewed finding keeps it in a file under the
 layer's `keep/`. Each file's header gives its columns and rule, and
@@ -341,7 +343,8 @@ may rewrite, and their stale rows do not fail. `just replace` skips only
 
 `STATUS.md` is the working board. In `docs/`: `GUIDELINES.md` the style
 rules, `ROADMAP.md` the passes, `DECISIONS.md` and `TOOLING.md` the
-logs, and `DIGEST.md` their live rules by topic. `just digest`
+logs, `DIGEST.md` their live rules by topic, and `checks.md` what to do
+when each check fails. `just digest`
 fails when the digest misses an entry. `just doc-paths` fails when a live doc
 cites a path git does not track. `just cites` fails a cite that is not one
 live token (`DEC-0447`, `TOOL-0325`, `RUN-A392`). `just sizes` fails

@@ -1,0 +1,535 @@
+# Checks
+
+What each check of `just check` guards, and what to do when it fails. Read
+this before you fix a failing check, and before you add a tool, a table or
+an exception file: most findings already have a tool or a keep file.
+
+The check set is `tools/checks/runner.py#commands_for`. This file has one
+entry per check name in it; tests/test_checks.py#ChecksDocTests fails when
+the two disagree. Each tool's docstring is its manual; an entry here only
+says where to go.
+
+## Reading a failure
+
+- **Logs.** Each run writes `tmp/<layer>/checks/<run>/receipt.json` and,
+  per check, `<name>.stdout.log` and `<name>.stderr.log` beside it. The
+  console prints the two log paths under a failed check. The last lines
+  of a log are the summary counts the runner reads.
+- **Pass rule.** A check passes on its exit code and its counts at the
+  thresholds of `tools/checks/runner.py#metrics`: 0 for a gate. Some counts
+  are not gates yet; `layers/core/keep/ratchet.tsv` pins them, and a run
+  above or below a pinned value fails. After a change lowers one, run
+  `just ratchet` and commit the new value (TOOL-0087).
+- **Keep files.** A finding that must stay is a row of a file under
+  `layers/<layer>/keep/`. Each file's header names its columns;
+  `tools/tree/keeps.py` holds the shared rules: every field is required,
+  the last column says why, and a row that excuses nothing is stale and
+  fails its check (TOOL-0181). Delete a stale row in the commit that makes
+  it stale. A keep row is for a finding that is no fault, never for
+  unfinished work.
+- **Notes that cite a deviation.** A row that sanctions a logic change
+  (`esm-drift-keep`, `cell-parity-keep`, a fold in `topics.tsv`, an
+  `overrides.tsv` row) has the note `<DEV id>: <why>`, the id a live entry
+  of the layer's `DEVIATIONS.md` (TOOL-0485).
+- **Mod layers.** A mod layer's checks run as `<layer>:<name>` (for example
+  `pfp:twins`). They read the built plugin as the engine loads it; the
+  fix and keep paths are those of the entry with the same name, in the mod
+  layer's own folder. A mod layer has no ratchet, so every count gates at 0.
+  The checks only a mod layer has are under "Mod-layer checks".
+- **Unit tests** run first in every `just check`
+  (`tools/checks/unit_tests.py`); they are not a check name.
+
+Each entry lists: **Guards** (what it protects), **Report** (beyond the
+logs), **Fix** (the tool for a real finding), **Keep** (how to accept one)
+and **Rule** (the log entry that holds the why).
+
+## Translation-layer checks
+
+### `align`
+
+- Guards: the English dumps and the aligned table every later check reads
+  (`tools/tree/align.py`).
+- Report: `tmp/<layer>/aligned.tsv` and its `.coverage.tsv`, `.ids.tsv`
+  and `.candidates.tsv` sidecars.
+- Fix: set `MW_DATA` to the English `Data Files`; a crash names the record.
+- Keep: none.
+- Rule: no entry; see the module docstring.
+
+### `lint`
+
+- Guards: names and prose against the term store: each English form takes
+  its settled Spanish form; also a lowered person's name and a name over
+  its list's pixel budget.
+- Report: `just lint <layer> --explain` prints why each finding fires.
+- Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
+  fields to the glossary form. Read `just term <form>` first.
+- Keep: an entry in the term's `exceptions` array in
+  `layers/<layer>/terms/collection.json` (term, direction, record, field,
+  topic), or a sense rule (`matching.excluded_english`) for a whole class;
+  a lowered name takes a `layers/<layer>/tables/proper-nouns.tsv` row.
+- Rule: TOOL-0080, TOOL-0459.
+
+### `cell-refs`
+
+- Guards: every cell name in a dialogue filter or a script literal names a
+  live cell, English records the plugins leave running included.
+- Report: none.
+- Fix: rename with `tools/edit/rename_cell.py`; a reference a rename left
+  behind with `rename_cell.py --repair --en <master.json>... <old> <new>
+  <src_dir>...`; quote a bare multi-word argument; give a dead English
+  record a Spanish override.
+- Keep: `cell-refs-keep.tsv` (record, value, note).
+- Rule: no entry; see `tools/checks/cell_refs.py`.
+
+### `cell-parity`
+
+- Guards: each Spanish cell filter and GetPCCell/ShowMap literal covers the
+  same cells its English covers.
+- Report: none.
+- Fix: write the Spanish value whose prefix covers the English cells.
+- Keep: `cell-parity-keep.tsv` (kind and value as the report prints them,
+  note `<DEV id>: <why>`).
+- Rule: DEC-0236.
+
+### `typecheck`
+
+- Guards: an item name keeps its kind ("Ring" is no "Túnica").
+- Report: none.
+- Fix: rename the item. A rendering the project accepts for a kind goes in
+  `tools/terms/typecheck.py#KINDS`.
+- Keep: none.
+- Rule: DEC-0156.
+
+### `build`
+
+- Guards: each plugin joins and converts to an `.esp`, with its `.top`
+  file and the corrections plugin.
+- Report: `out/<layer>/`.
+- Fix: the failing step names the file; fix its JSON by hand.
+- Keep: none.
+- Rule: TOOL-0358.
+
+### `headers`
+
+- Guards: each Spanish plugin's header masters every Spanish plugin loaded
+  before it, so the engine refuses a wrong load order.
+- Report: none.
+- Fix: edit `masters` in `layers/<layer>/plugins/<plugin>/00_Header.json`.
+- Keep: none.
+- Rule: TOOL-0504.
+
+### `spell`
+
+- Guards: hunspell es_ES knows every word of the layer's Spanish.
+- Report: `tmp/<layer>/spell.tsv` (word, count, kind, suggestions,
+  examples). It needs `nix` on PATH.
+- Fix: edit the text; many words at once with `just replace <fixes.tsv>`.
+- Keep: a researched word in `spell-allow.txt` (`word # reason`, inherited
+  down the layers); a record no player reads in `spell-skip.txt`; a
+  deliberate misspelling in `spell-nofix.txt` (`Type:id # reason`, and no
+  script edits it).
+- Rule: TOOL-0369, DEC-0003, DEC-0331.
+
+### `variety`
+
+- Guards: no peninsular usage (vosotros, coger, vale...) is left.
+- Report: `tmp/<layer>/variety.tsv`, which `just batch-extract` reads.
+- Fix: a batch pass or a hand edit. A new peninsular word is a row of
+  `variety-lexicon.tsv` (pattern, note).
+- Keep: `variety-keep.txt` (`Type:id # reason`), only for the archaic or
+  sacred register; it keeps only that register's hits. Its stale rows do
+  not fail: the file is also the list of records no script edits, and only
+  the owner removes a row.
+- Rule: DEC-0039, DEC-0506, TOOL-0505.
+
+### `glyphs`
+
+- Guards: the shipped default font draws every character the text uses.
+- Report: none.
+- Fix: replace the character; a new font or coverage table comes from
+  `just font`.
+- Keep: none.
+- Rule: TOOL-0374.
+
+### `bookart`
+
+- Guards: the scroll-map table: labels name places at a legible size, each
+  map has its texture and a book tag that fits.
+- Report: none.
+- Fix: edit `layers/core/tables/bookart.tsv`; redraw with
+  `nix develop -c python3 -m tools.build.bookart` (needs `MW_DATA`).
+- Keep: none.
+- Rule: TOOL-0517.
+
+### `typography`
+
+- Guards: the written form: inverted marks, spaces, invisible characters,
+  quotes, dashes, the capitals the logs lower, numbers, gold sums, months,
+  "Lord", placeholders and book tags against the English, and the name
+  rules (one spelling per name). `tools/checks/typography.py` lists them.
+- Report: none.
+- Fix: edit the text.
+- Keep: `typography-keep.tsv` (rule, record, note); one row excuses every
+  finding of its rule in the record.
+- Rule: TOOL-0464, TOOL-0500, DEC-0049.
+
+### `l10n`
+
+- Guards: the engine UI strings in `layers/<layer>/assets/l10n/<Context>/es.yaml`
+  against OpenMW's pinned English: keys, order, YAML and ICU placeholders.
+- Report: none. Warnings are recorded, not gates.
+- Fix: edit the YAML; refresh the English with `just fetch-references`.
+- Keep: none.
+- Rule: DEC-0145.
+
+### `linkmap`
+
+- Guards: every link of every spoken line is declared in `links.tsv`, and
+  every declared row is still made.
+- Report: `tmp/<layer>/linkmap/`.
+- Fix: follow the note at the top of `docs/links.md`: reword, or edit the
+  rows of `layers/<layer>/links.tsv` by hand; never reseed. A batch keeps
+  the file itself (`links_new`); `rename_topic.py` moves its rows.
+- Keep: a `links.tsv` row: `link`, `accident` (with its word), or
+  `en-accident`/`en-drop` (note required).
+- Rule: TOOL-0301, TOOL-0325.
+
+### `linkmap-learnable`
+
+- Guards: every topic the English makes learnable stays learnable in
+  Spanish, through the line the English uses.
+- Report: `tmp/<layer>/linkmap/`.
+- Fix: reword the line so it links the topic. An AddTopic or a keep row is
+  no fix.
+- Keep: none.
+- Rule: DEC-0300.
+
+### `topics`
+
+- Guards: `topics.tsv` pairs every Spanish topic with its English one; no
+  Spanish id joins two English topics unless it is a declared fold.
+- Report: `tmp/<layer>/topics.tsv`. Heuristic warnings are ratcheted.
+- Fix: rename with `tools/edit/rename_topic.py`, which rewrites the row;
+  an unsettled pairing is a hand edit of the row.
+- Keep: a fold is a row whose note is `<DEV id>: <why>`.
+- Rule: TOOL-0488, DEC-0176.
+
+### `coverage`
+
+- Guards: every live English field has Spanish, and every Spanish field
+  has an English original.
+- Report: `tmp/<layer>/coverage.tsv`.
+- Fix: translate the field, or add the Spanish override.
+- Keep: `coverage-keep.tsv` (side `en`/`es`, type, id, field or `*`, note):
+  a twice-shipped entry, a Spanish-only record, a dead script.
+- Rule: DEC-0178, DEC-0202.
+
+### `esm-reverts`
+
+- Guards: every non-text value equals the GOG masters, save the excuses
+  the code makes, each tied to a DEVIATIONS entry.
+- Report: none.
+- Fix: put the master's value back. A base-game slip is a corrections row,
+  never a core edit.
+- Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
+  <why>`).
+- Rule: DEC-0348, TOOL-0478, TOOL-0486.
+
+### `cell-stubs`
+
+- Guards: each DELETED interior deletes every vanilla reference of its
+  cell, by RefNum.
+- Report: none.
+- Fix: add the missing deleted references to the plugin that masters
+  their owner; drop an orphan one.
+- Keep: none.
+- Rule: DEC-0162.
+
+### `dupes`
+
+- Guards: no Spanish line beside a surviving English one on the same
+  filters, and no renamed topic beside a live English original.
+- Report: `tmp/<layer>/dupes.tsv`.
+- Fix: reuse the master's info id; a topic rename by
+  `tools/edit/rename_topic.py` writes the DELETED stub.
+- Keep: `dupes-keep.tsv` (kind `line`/`topic`, topic, id or `*`, note).
+- Rule: DEC-0178.
+
+### `twins`
+
+- Guards: one English line reads one way: per speaker, else per Spanish
+  topic (Voice topics apart), script literals by their English, and lines
+  that differ only by a race name or in format.
+- Report: `tmp/<layer>/twin-drift.tsv`, `-speakerless`, `-literals`,
+  `-races` and `-formats` beside it. Every count is ratcheted at 0.
+- Fix: give every copy one wording, set by the English and the terms.
+- Keep: `twins-keep.tsv` (kind, who, en, variants, note). Kind `speaker`:
+  who is the speaker id; `topic`: who is the Spanish topic id of a group
+  with no speaker, Voice groups included; `literal`: who is `any` (or
+  `any [PcSex 1]`). Copy who and en from the report; variants is the
+  number of wordings accepted. A word pair the two halves of a
+  speaker-sex split may differ in is a `twins-sex-words.tsv` row
+  (masculine, feminine, note).
+- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503.
+
+### `player-sex`
+
+- Guards: each line split by player sex has its twin `<id>F` in place, with
+  the right filters and order, and neither half changed since the pair was
+  accepted.
+- Report: none.
+- Fix: edit the other half to follow, then accept the pair with
+  `python3 -m tools.checks.player_sex sync <id>...`; `reslot` moves a
+  clashing PcSex slot; `unsplit` undoes a pair.
+- Keep: a pair whose halves must read the same takes a note starting
+  `identical:` in `layers/<layer>/tables/player-sex-pairs.tsv`.
+- Rule: DEC-0388, TOOL-0389.
+
+### `player-sex-scan`
+
+- Guards: every spoken line has a current verdict in
+  `player-sex-reviewed.tsv`; an edit to a judged line makes it unreviewed.
+  The candidates (twin verdicts not yet split) are ratcheted.
+- Report: `tmp/<layer>/player-sex-candidates.tsv`; the log names the
+  unreviewed lines.
+- Fix: judge each named line with
+  `python3 -m tools.checks.player_sex_review none --ids <id>[@<topic>]...
+  --source editor --note "<why>"` or `... twin --ids ... --words <words>
+  --shape <shape> --source editor --note "<why>"`; many lines go through
+  the `.claude/workflows/sweep-player-sex.js` workflow. A candidate is split
+  with `python3 -m tools.checks.player_sex split <in.tsv>`.
+- Keep: the verdict table is the record; never type a row by hand.
+- Rule: TOOL-0424, TOOL-0463.
+
+### `speaker-sex`
+
+- Guards: no spoken line a woman can say describes its speaker in the
+  masculine. The count is ratcheted.
+- Report: none.
+- Fix: reword neutrally, or split the line into a Male line and a Female
+  copy by hand.
+- Keep: `speaker-sex-keep.tsv` (id, Spanish topic, note) for a line whose
+  words are about someone else.
+- Rule: DEC-0274, TOOL-0462.
+
+### `voice-text`
+
+- Guards: every voiced line says the text of the Spanish clip it owns;
+  twins of one recording read the same; every provenance entry has a known
+  shape.
+- Report: each problem prints the command that fixes it.
+- Fix: the text wins: `just voice-drop [layer] <info-id|clip>...` deletes
+  the clip and its provenance entry, and the line plays English again.
+- Keep: `voice-text-keep.tsv` (id, clip, note), only for a mismatch the
+  owner chooses to hear.
+- Rule: DEC-0399, DEC-0415.
+
+### `phrase-forms`
+
+- Guards: every `@form#` link sits in a female twin's spoken line and has
+  a row naming a live topic; no row goes unused.
+- Report: none.
+- Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
+- Keep: none.
+- Rule: DEC-0388.
+
+### `corrections`
+
+- Guards: every row of the base-game corrections log holds the masters'
+  value and core's, and the generated plugin differs from core only there.
+- Report: none.
+- Fix: edit `layers/<layer>/tables/corrections.tsv`.
+- Keep: none.
+- Rule: DEC-0431.
+
+### `pfp-leads`
+
+- Guards: every corrections row from a Patch for Purists lead has its row
+  in `pfp-leads.tsv`, and back.
+- Report: none.
+- Fix: `python3 -m tools.pfp.leads diff|import` (see its docstring), or
+  edit the table.
+- Keep: none.
+- Rule: TOOL-0471.
+
+### `notes`
+
+- Guards: every record note is pinned to the text of the lines that show
+  it, sits on its chain's original line, stays short and does not repeat a
+  keep row's reason.
+- Report: none.
+- Fix: re-read a stale note against the text, then
+  `just note pin <type> <id> [--topic T]`, `just note set <type> <id>
+  <text>` or `just note drop <type> <id>`.
+- Keep: none.
+- Rule: DEC-0006.
+
+### `digest`
+
+- Guards: DIGEST.md cites every DECISIONS and TOOLING entry, and every cite
+  names a real one.
+- Report: none.
+- Fix: add or update the entry's DIGEST line in the same commit.
+- Keep: none.
+- Rule: DEC-0447.
+
+### `doc-paths`
+
+- Guards: no live doc cites a path git does not track.
+- Report: none.
+- Fix: correct or remove the path.
+- Keep: none.
+- Rule: TOOL-0369.
+
+### `cites`
+
+- Guards: every `DEC-`, `TOOL-`, `RUN-` and `DEV-` cite in a live file is
+  one well-formed token naming a live entry.
+- Report: none.
+- Fix: correct the token; `python3 -m tools.edit.rename_cites` rewrites
+  retired spellings.
+- Keep: text between `<!-- history-note -->` markers is exempt.
+- Rule: TOOL-0448.
+
+### `deviations`
+
+- Guards: each layer's `DEVIATIONS.md` holds well-formed, rising entries
+  under its tag.
+- Report: none.
+- Fix: edit the layer's `DEVIATIONS.md`.
+- Keep: none.
+- Rule: TOOL-0485.
+
+### `sizes`
+
+- Guards: STATUS.md, DIGEST.md and each log entry stay under their caps
+  (`tools/checks/sizes.py#over_caps`).
+- Report: none.
+- Fix: shorten; git keeps what you delete.
+- Keep: none.
+- Rule: TOOL-0448.
+
+### `orphans`
+
+- Guards: every evidence file, brief and plan is cited or belongs to an
+  open plan.
+- Report: none.
+- Fix: delete the file in the commit that drops its last cite, or cite it.
+- Keep: none.
+- Rule: TOOL-0448.
+
+## Mod-layer checks
+
+A mod layer also runs, under its prefix, `build`, `esm-reverts`,
+`cell-parity`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
+`phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
+`glyphs`, `variety` and `notes` (TOOL-0484, TOOL-0492). Their entries above
+apply. Its `build` generates the plugin (`tools/mods/generate.py`) and
+stops on a missed lookup with the record named; a draft layer lists its
+refusals in `tmp/<layer>/<plugin>.refused.tsv`. A logic change is a row of
+`layers/<layer>/overrides.tsv`, written by
+`python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
+'<DEV id>: why' [--write] ID...` (TOOL-0485). The checks only a mod layer
+has:
+
+### `mod-source`
+
+- Guards: the English mod file matches its pin in `layers/<layer>/mod/source.toml`.
+- Report: none.
+- Fix: place it with `just mod-fetch <layer> <file>`; a new version is
+  pinned with `just mod-pin <layer> <file>`.
+- Keep: none.
+- Rule: TOOL-0480.
+
+### `mod-coverage`
+
+- Guards: the layer's own strings and its plugin are complete and current:
+  every visible string resolves, one record per source record.
+- Report: the refusal and strings reports beside the built JSON in
+  `tmp/<layer>/`.
+- Fix: write the layer's own Spanish through `just batch-extract` and
+  `just batch-apply` with `--layer`, which write `layers/<layer>/plugins/`.
+- Keep: a format-only string that may take core's Spanish is a
+  `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
+  fingerprint, note).
+- Rule: TOOL-0482, TOOL-0495.
+
+### `load-order`
+
+- Guards: the release's content order, merged as OpenMW merges it, leaves
+  every record, topic order and cell reference where the layer means it.
+- Report: none.
+- Fix: the problem names the record; a layer that must load after another
+  names it in `[mod] after` in its `layer.toml`.
+- Keep: none.
+- Rule: TOOL-0483, TOOL-0489, TOOL-0491.
+
+### `layer-clash`
+
+- Guards: no two mod layers emit the same record unseen.
+- Report: none.
+- Fix: leave the record to one layer.
+- Keep: `layers/<layer>/keep/clash-keep.tsv` (earlier layer, record, note).
+- Rule: TOOL-0491.
+
+## Voice toolchain
+
+The Spanish clips live in `layers/<layer>/assets/Sound/Vo/`. The voice
+tools write the data files; edit them by hand only where noted.
+
+- `just voice-ui [layer]`: the local browser tool
+  (`tools/voice/ui/server.py`). It pairs each English file with its Spanish
+  line, makes candidates through ElevenLabs, and its Review queue (suspects
+  first) is the only way a take is published: Use promotes it.
+- `just voice-clone <bank> [--layer ID] [--tone TONE] [--dry-run]`: clone a
+  bank's voice from its longest neutral lines and make one test line per
+  tone to audition (TOOL-0509, TOOL-0513).
+- `just voice-fill <bank>... [--tone TONE] [--limit N] [--direction TEXT]
+  [--dry-run]`:
+  one candidate per unvoiced line, stopping before the month's credits run
+  low; it marks likely nonspeech for review and publishes nothing
+  (TOOL-0514, TOOL-0528).
+- `just voice-drop [layer] [--dry-run] <info-id|clip>...`: delete a clip
+  and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399).
+- `just voice-stale [layer] [--out <tsv>]`: list clips whose line changed
+  since recording. A report, not a gate; run it after a pass edits voiced
+  lines.
+- `just voice-progress [layer]`: redraw the README progress bar.
+- `layers/<layer>/voice/voices.json`: each bank's voice and any tone's own
+  voice.
+- `layers/<layer>/voice/tones.tsv` (path, tone, direction): a line's tone
+  override and its own direction; `tools/voice/tones.py#resolve` is the one
+  place a tone is decided (TOOL-0527). Hand edits are fine.
+- `layers/<layer>/voice/provenance.json`: how each file was made, a clip
+  with its review state or a no-speech mark (TOOL-0507). Only the tools
+  write it.
+
+## Common record edits
+
+- `just find "<text>" [layer]`: find the record of a phrase seen in game.
+- `just en [<type>] <id> [layer]`: a record's English and Spanish.
+- `just ctx [<type>] <id> [--full] [--layer <id>]`: all the context for one
+  record: note, terms, speaker, filters, journal, twins, links.
+- `just term <form|id> [--layer <id>] [--json]`: the settled rendering and
+  its reason; run it before disputing one.
+- `just note pin|set|drop <type> <id> [text] [--topic T]`: write, re-pin or
+  drop a record's `_note` (`tools/edit/notes.py`); `--topic` for a reused
+  DialogueInfo id.
+- `python3 -m tools.edit.rename_topic [--dry-run] [--english <id>] <old>
+  <new> <src_dir>...`: rename a topic id with its stub, registry row, links
+  and keep rows; the only way to rename a topic.
+- `python3 -m tools.edit.rename_cell [--dry-run] <old> <new> <src_dir>...`
+  (or `--map <tsv>`): rename a cell and every reference; the only way to
+  rename a cell.
+- `just replace <fixes.tsv> [--dry-run]`: whole-word replacements over the
+  Spanish text, skipping `spell-nofix.txt`.
+- `just lint-fix [layer] [--dry-run]`: rewrite name fields to the glossary.
+- `python3 -m tools.edit.sentence_case [--apply]`: name fields to sentence
+  case, keeping `proper-nouns.tsv` and `case-exceptions.tsv`.
+- `just batch-extract <report> <out>` and `just batch-apply <batch>
+  [--dry-run]`: the reviewed-batch round trip; a pass runs through
+  `just run prepare|finish` (TOOL-0345).
+- `python3 -m tools.checks.player_sex split|sync|unsplit|reslot`: make,
+  accept, undo or reslot a player-sex pair.
+- `just ratchet [--layer <id>]`: write the last run's counts back into the
+  layer's ratchet.

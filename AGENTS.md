@@ -109,6 +109,9 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   `tools/checks/runner.py#commands_for`, plus the ratchet). No hook
   enforces this: the committer does (TOOL-0526). `just check-quick` is
   not enough.
+- When a check fails, or before you add a tool, table or exception file,
+  read `docs/checks.md` first. Prefer the keep file or tool it names to a
+  new one.
 - Tooling is our only real verification. When you meet an error a tool
   could catch, add or sharpen the check; fixing only the records leaves it
   open. Keep tools fast: a slow check slows every cycle, so speed up what
