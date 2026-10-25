@@ -925,3 +925,11 @@ Rule: the unit runner starts one worker per core but one (`tools/checks/unit_tes
 Why: in a no-change `just check-quick` the tests run nearly alone, and 9 workers ran them in 8.6 s against 11.8 s with 5. The bookart test read about 8.5k plugin files on every unit run (1.5 to 7 s).
 
 Rejected: more workers only when few checks run (the runner would have to know what the cache reuses before it looks); half the cores (idle in the quick run).
+
+## TOOL-0524. The runner reads and looks up on one thread at a time (2026-10-25)
+
+Rule: the check runner's own Python work runs on one thread at a time: `tools/checks/runner.py#basis` reads its files in turn, and `tools/checks/runner.py#Pool.run` holds `looking` around each cache lookup. Threads stay for waiting on check processes.
+
+Why: side by side, Python threads doing stat calls and reads fight over the interpreter lock, and macOS bills most of that as system time. Hashing the basis on 8 threads took 1.0 s wall and 2.1 CPU-s against 0.9 s and 0.9 CPU-s on one; the 71 lookups of a no-change check-quick on 9 threads took 6.5 s and 17 CPU-s (13 of it system) against 2.6 s and 2.6 CPU-s on one.
+
+Rejected: a process pool (each lookup needs the run's digests); keeping the threads for a cold page cache (the reads are warm in every run that follows a build).

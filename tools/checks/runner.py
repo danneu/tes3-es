@@ -583,8 +583,10 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     paths.update(root.glob('.claude/workflows/*.js'))
     paths.update(root.glob('.githooks/*'))
     paths.update(layout.doc('docs').rglob('*.md'))
-    # Paths as strings and the files read side by side: Path sorting,
-    # `relative_to` and one read at a time took most of a second each.
+    # Paths as strings: Path sorting and `relative_to` took most of a
+    # second. One read at a time: threads fought over the interpreter lock
+    # and cost more CPU, most of it system time, for no faster a result
+    # (TOOL-0524).
     prefix = str(root) + os.sep
 
     def digest(path: str) -> str | None:
@@ -594,10 +596,8 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
         except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
             return None  # not a file
     names = sorted({str(p) for p in paths})
-    with ThreadPoolExecutor(8) as pool:
-        digests = list(pool.map(digest, names))
-    return {name[len(prefix):]: found for name, found in zip(names, digests)
-            if found is not None}
+    return {name[len(prefix):]: found for name in names
+            if (found := digest(name)) is not None}
 
 
 def save(path: Path, value: JsonObject) -> None:
@@ -1117,7 +1117,12 @@ class Pool:
         self.forked: set[int] = set()
         self.stopping = False
         # `reuse(job)` is true when it put a saved result in the job's logs.
+        # One lookup runs at a time (`looking`): side by side, the worker
+        # threads' stat calls and reads fought over the interpreter lock,
+        # which cost several times the CPU, most of it system time, and
+        # more wall time (TOOL-0524).
         self.reuse = reuse
+        self.looking = threading.Lock()
         self.forks = forks
         # Each executed job's start (time.time_ns), for its trace.
         self.started: dict[str, int] = {}
@@ -1185,9 +1190,12 @@ class Pool:
         with self.lock:
             if self.stopping:
                 raise KeyboardInterrupt
-        if self.reuse is not None and self.reuse(job):
-            print(f'Reused {job.name}', flush=True)
-            return 0
+        if self.reuse is not None:
+            with self.looking:
+                hit = self.reuse(job)
+            if hit:
+                print(f'Reused {job.name}', flush=True)
+                return 0
         if self.sample is None or not job.traced:
             code = self.execute(job)
             with self.lock:
