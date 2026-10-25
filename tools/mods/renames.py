@@ -28,14 +28,14 @@ loads on first use: `layer-clash` needs only the light maps.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterator
 from functools import cached_property
-import json
 import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from tools.checks import cell_parity
-from tools.checks.check_esm_reverts import header_masters, load_plugin
+from tools.checks.check_esm_reverts import Layer, header_masters, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
 from tools.mods import merge, overrides as overrides_module
@@ -89,7 +89,7 @@ class Maps:
     # The caches that read only the parent, which `sibling` shares.
     PARENT_ONLY: tuple[str, ...] = (
         'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
-        'english_files', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
+        'english_files', 'parent_plugins', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
         'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners')
 
     def sibling(self, layer: str) -> Maps:
@@ -288,47 +288,47 @@ class Maps:
     def parent_dialogue(self) -> tuple[dict[str, set[str]],
                                        dict[tuple[str, str], list[tuple[Record, str]]],
                                        dict[tuple[str, str], Record]]:
-        """One read of the parent's dialogue files: `parent_lines`, each
-        line's sex copies in file order (`copies`, before its English test),
-        and the record of each line that has copies (`split_line`). A later
-        plugin's file replaces an earlier one's chain."""
+        """One walk of the parent's dialogue files (`parent_plugins`):
+        `parent_lines`, each line's sex copies in file order (`copies`,
+        before its English test), and the record of each line that has
+        copies (`split_line`). A later plugin's file replaces an earlier
+        one's chain."""
         lines: dict[str, set[str]] = defaultdict(set)
         chains: dict[tuple[str, str], list[tuple[Record, str]]] = {}
         heads: dict[tuple[str, str], Record] = {}
-        for item in self.layout.ancestry(self.parent):
-            for directory in self.layout.plugin_dirs(item.id):
-                for part in sorted(directory.glob('*_Dialogue')):
-                    for path in sorted(part.glob('*.json')):
-                        current = ''
-                        infos: list[Record] = []
-                        # The line the copies run after, and the chain so far.
-                        head: tuple[str, str] | None = None
-                        for rec in json.loads(path.read_text(encoding='utf-8')):
-                            if rec.get('type') == 'Dialogue':
-                                current = '' if merge.deleted(rec) else fold(rec.get('id'))
-                                infos, head = [], None
-                            elif rec.get('type') == 'DialogueInfo' and current and \
-                                    not merge.deleted(rec):
-                                rid = fold(rec.get('id'))
-                                lines[current].add(rid)
-                                prev = infos[-1] if infos else None
-                                before = infos[-2] if len(infos) > 1 else None
-                                copied = align.sex_copy_of(rec, prev, before)
-                                if copied is not None and head is not None:
-                                    chains.setdefault(head, []).append((rec, copied))
-                                else:
-                                    head = (current, rid)
-                                    chains.pop(head, None)
-                                    heads[head] = rec
-                                infos.append(rec)
+        for plugin in self.parent_plugins:
+            for path, records in plugin_files(plugin):
+                if not Path(path).parent.name.endswith('_Dialogue'):
+                    continue
+                current = ''
+                infos: list[Record] = []
+                # The line the copies run after, and the chain so far.
+                head: tuple[str, str] | None = None
+                for rec in records:
+                    if rec.get('type') == 'Dialogue':
+                        current = '' if merge.deleted(rec) else fold(rec.get('id'))
+                        infos, head = [], None
+                    elif rec.get('type') == 'DialogueInfo' and current and \
+                            not merge.deleted(rec):
+                        rid = fold(rec.get('id'))
+                        lines[current].add(rid)
+                        prev = infos[-1] if infos else None
+                        before = infos[-2] if len(infos) > 1 else None
+                        copied = align.sex_copy_of(rec, prev, before)
+                        if copied is not None and head is not None:
+                            chains.setdefault(head, []).append((rec, copied))
+                        else:
+                            head = (current, rid)
+                            chains.pop(head, None)
+                            heads[head] = rec
+                        infos.append(rec)
         return lines, chains, {key: heads[key] for key in chains}
 
     @property
     def parent_lines(self) -> dict[str, set[str]]:
         """Folded Spanish topic -> the folded ids of the live INFOs the
         parent's dialogue files put under it: the light index `info` reads
-        for a topic renamed per master (a tenth of the merged state's cost,
-        which `layer-clash` does not need)."""
+        for a topic renamed per master, which needs no merged state."""
         return self.parent_dialogue[0]
 
     def split_line(self, topic: str, rid: str) -> Record | None:
@@ -373,14 +373,21 @@ class Maps:
         return out
 
     @cached_property
+    def parent_plugins(self) -> list[Layer]:
+        """The parent's plugins in load order, each record with the file it
+        comes from: the one read of the parent's content. Every view of it
+        (`parent_files`, `parent_dialogue`, a check's walk file by file,
+        `plugin_files`) shares these records, so none reads the files again:
+        a forked check gets the loader's parse only once
+        (tools/tree/shared.py)."""
+        return [load_plugin(str(directory)) for item in self.layout.ancestry(self.parent)
+                for directory in self.layout.plugin_dirs(item.id)]
+
+    @cached_property
     def parent_files(self) -> list[merge.File]:
         """The parent's content, in load order, as the engine reads it."""
-        out: list[merge.File] = []
-        for item in self.layout.ancestry(self.parent):
-            for directory in self.layout.plugin_dirs(item.id):
-                plugin = load_plugin(str(directory))
-                out.append(merge.File(plugin.name, plugin.masters, plugin.records))
-        return out
+        return [merge.File(plugin.name, plugin.masters, plugin.records)
+                for plugin in self.parent_plugins]
 
     @cached_property
     def english_state(self) -> merge.State:
@@ -557,6 +564,17 @@ class Maps:
                     continue
                 out[key].append(rec)
         return dict(out)
+
+
+def plugin_files(plugin: Layer) -> Iterator[tuple[str, list[Record]]]:
+    """Each file of a loaded plugin with its records, in load order: the
+    runs of `Layer.paths`. The header file is not among them, and a file
+    with no records yields nothing."""
+    start = 0
+    for n in range(1, len(plugin.records) + 1):
+        if n == len(plugin.records) or plugin.paths[n] != plugin.paths[start]:
+            yield plugin.paths[start], plugin.records[start:n]
+            start = n
 
 
 def clip_key(sound_path: str) -> str:

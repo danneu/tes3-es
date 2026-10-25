@@ -901,3 +901,11 @@ Rule: a bank's `tags` in `voices.json` list the audio tags the owner keeps for i
 Why: on h/f, retakes tagged "taunting", "condescending" or "sharply" beat the plain voice, and the owner wants them at hand and kept across a run of one voice's lines.
 
 Rejected: tags per tone (the owner's tags nudge any line of the voice); carrying across banks (another voice wants other tags).
+
+## TOOL-0521. A mod check reads the parent's plugins once, through its one `Maps` (2026-10-25, extends TOOL-0494)
+
+Rule: a mod layer's check or build reads the parent's plugin files only through `tools/mods/renames.py#Maps.parent_plugins` and its views (`parent_files`, `parent_dialogue`, `plugin_files`), and keeps one `Maps` per process: it passes that `Maps` to the helpers it calls (`load_order.live_dialogue`, `player_sex.mod_pairs`) and asks `Maps.sibling` for another mod layer's. The `player-sex` gate reads each topic's followers once per pass (`tools/checks/player_sex.py#TopicView`).
+
+Why: a forked check gets the loader's parse of a file only once (`tools/tree/shared.py`), so every second reader parsed all of core's plugins again: `parent_dialogue` with `json.loads`, `speaker-sex` through `align.src_files`, a second `Maps` in `player-sex` and `layer-clash`. `player-sex` also re-read a whole topic four times per pair. Together about 16 CPU seconds per `just check`, with no change to any output.
+
+Rejected: letting the store hand a file out twice (a caller may change what it gets); a cache of `led_by` kept on the `Index`, which `split` and `unsplit` change in place.

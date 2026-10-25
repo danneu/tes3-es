@@ -24,12 +24,13 @@ from tools.tree import keeps
 KEEP_COLUMNS: tuple[str, ...] = ('layer', 'record', 'note')
 
 
-def emitted(layout: Tree, layer: str) -> set[generate.Key]:
+def emitted(layout: Tree, layer: str, maps: Maps | None = None) -> set[generate.Key]:
     """The mapped keys of the source records a mod layer's build emits,
     header and dialogue headers aside. A line the parent splits by sex
     counts once, by its own key: its halves come only with it
-    (generate.mapped_keys), so a clash on a half is a clash on the line."""
-    maps = Maps(layout, layer)
+    (generate.mapped_keys), so a clash on a half is a clash on the line.
+    `maps` is the layer's, when the caller has loaded them."""
+    maps = maps or Maps(layout, layer)
     records = mod_source.load(layout, layer).records
     return {key for rec, dial in generate.emitted_source(layout, layer, records)
             if (key := generate.mapped_key(maps, rec, dial))[0] not in ('Header', 'Dialogue')}
@@ -40,10 +41,13 @@ def clashes(layout: Tree, layer: str) -> list[tuple[str, generate.Key]]:
     both emit."""
     order = [item.id for item in layout.mods()]
     name = layout.layer(layer).id
-    mine = emitted(layout, name)
+    maps = Maps(layout, name)
+    mine = emitted(layout, name, maps)
     out: list[tuple[str, generate.Key]] = []
     for other in order[:order.index(name)]:
-        out += [(other, key) for key in sorted(mine & emitted(layout, other))]
+        # The other layer's maps share this one's parent caches, loaded once.
+        out += [(other, key) for key in sorted(mine & emitted(layout, other,
+                                                              maps.sibling(other)))]
     return out
 
 

@@ -350,13 +350,16 @@ def mod_findings(layer: str) -> list[Finding]:
     Script records win) and the merged dialogue; the parent's English
     masters place the rest."""
     from tools.checks import load_order  # noqa: E402
-    from tools.mods import generate  # noqa: E402
+    from tools.mods import generate, renames  # noqa: E402
     layout = tree()
     parent = layout.layer(layer).parent
-    live = load_order.live_dialogue(layout, layer)
+    maps = renames.Maps(layout, layer)
+    live = load_order.live_dialogue(layout, layer, maps)
     built = generate.read_built(layout, layer)
+    # The parent's files as `live` read them, not read again.
     dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
-    files = [(d.name, records) for d in dirs for records in align.src_files([str(d)])]
+    files = [(d.name, records) for d, plugin in zip(dirs, maps.parent_plugins, strict=True)
+             for _path, records in renames.plugin_files(plugin)]
     files.append((live.plugin, [r for r in built
                                 if r.get("type") not in ("Dialogue", "DialogueInfo")]))
     files.append((live.plugin, live.records))

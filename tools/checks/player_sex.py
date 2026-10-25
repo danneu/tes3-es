@@ -164,6 +164,7 @@ from tools.tree import align, markers
 from tools.tree.literals import sub_script_literals
 
 if TYPE_CHECKING:
+    from tools.mods.renames import Maps
     from tools.voice import clips
     from tools.voice.ui import audio, store
 
@@ -360,8 +361,11 @@ def led_by(records: list[Record], pos: int, iid: str) -> list[Record]:
     return [r for r in topic_infos(records, pos) if str(r.get("prev_id") or "").lower() == want]
 
 
-def placed_before(records: list[Record], pos: int, led: Iterable[Record]) -> list[str]:
-    """The ids of the lines of `led` that the file holds before position `pos`.
+def placed_before(records: list[Record], pos: int, led: Iterable[Record],
+                  start: int = 0) -> list[str]:
+    """The ids of the lines of `led` that the file holds before position `pos`,
+    looking from `start` on (the topic's start, when the caller knows it:
+    `led` holds lines of one topic).
 
     The engine reads a plugin's infos in file order
     (references/openmw f4bec414, components/esm3/loaddial.cpp#Dialogue::readInfo)
@@ -374,7 +378,46 @@ def placed_before(records: list[Record], pos: int, led: Iterable[Record]) -> lis
     wanted = {id(r) for r in led}
     if not wanted:
         return []
-    return [str(r.get("id") or "") for r in records[:pos] if id(r) in wanted]
+    return [str(r.get("id") or "") for r in records[start:pos] if id(r) in wanted]
+
+
+class TopicView:
+    """Each topic's lines by the prev_id they name, read once per topic
+    and file: `check` asks `led_by` several times for each pair, and each
+    ask read the whole topic again. It holds what the
+    records were when first read, so only a pass that changes no record
+    (`check`, `sync`) shares one; an edit makes a fresh one per ask."""
+
+    def __init__(self) -> None:
+        # id(records) -> (records, each position's topic start): the list
+        # is held so its id stays its own while the view lives.
+        self._starts: dict[int, tuple[list[Record], list[int]]] = {}
+        # (id(records), topic start) -> lowercased prev_id -> its lines
+        self._led: dict[tuple[int, int], dict[str, list[Record]]] = {}
+
+    def start(self, records: list[Record], pos: int) -> int:
+        """Where `topic_infos` starts reading the topic at `pos`: the
+        Dialogue record at or before it, else 0."""
+        found = self._starts.get(id(records))
+        if found is None:
+            starts: list[int] = []
+            start = 0
+            for n, rec in enumerate(records):
+                if n and rec.get("type") == "Dialogue":
+                    start = n
+                starts.append(start)
+            found = self._starts[id(records)] = (records, starts)
+        return found[1][pos]
+
+    def led_by(self, records: list[Record], pos: int, iid: str) -> list[Record]:
+        """`led_by(records, pos, iid)`, reading each topic once."""
+        key = (id(records), self.start(records, pos))
+        led = self._led.get(key)
+        if led is None:
+            led = self._led[key] = defaultdict(list)
+            for rec in topic_infos(records, key[1]):
+                led[str(rec.get("prev_id") or "").lower()].append(rec)
+        return list(led.get(iid.lower(), ()))
 
 
 @dataclass
@@ -389,15 +432,17 @@ class Later:
         return str(self.rec.get("id") or "")
 
 
-def later_led(index: Index, male: Located, iid: str) -> list[Later]:
+def later_led(index: Index, male: Located, iid: str,
+              view: TopicView | None = None) -> list[Later]:
     """The lines of the plugins loading after the male line's, in its topic,
     whose prev_id names `iid` (the male line or its twin)."""
+    view = view or TopicView()
     out: list[Later] = []
     for plugin in index.later(male):
         place = index.topics.get((plugin, male.topic.lower()))
         if place is not None:
             out.extend(Later(plugin, place[0], other)
-                       for other in led_by(index.files[place[0]], place[1], iid))
+                       for other in view.led_by(index.files[place[0]], place[1], iid))
     return out
 
 
@@ -421,7 +466,7 @@ def relinked(index: Index, male: Located, led: Iterable[Record]) -> list[Later]:
 
 
 def later_conflicts(index: Index, male: Located, led: Iterable[Record],
-                    planned: bool = False) -> list[str]:
+                    planned: bool = False, view: TopicView | None = None) -> list[str]:
     """How a plugin loading after the male line's would break its pair.
 
     Every Spanish plugin loads after the English masters, and in a topic a
@@ -439,6 +484,7 @@ def later_conflicts(index: Index, male: Located, led: Iterable[Record],
     `planned`, the split is about to point it there). A later line names
     the twin only so: in a topic a master holds, that link is reported.
     """
+    view = view or TopicView()
     out: list[str] = []
     iid = str(male.rec.get("id") or "")
     renamed = index.is_renamed(male.topic)
@@ -446,7 +492,7 @@ def later_conflicts(index: Index, male: Located, led: Iterable[Record],
     for plugin in index.later(male):
         if index.find(plugin, iid, male.topic):
             out.append(f"{plugin} redefines the male line, so its filters replace the split's")
-    for x in later_led(index, male, iid):
+    for x in later_led(index, male, iid, view):
         if x.id.lower() in led_ids:
             out.append(f"{x.plugin} redefines {x.id} with prev_id the male line, "
                        "so the engine puts it between the halves")
@@ -458,7 +504,7 @@ def later_conflicts(index: Index, male: Located, led: Iterable[Record],
             out.append(f"{x.plugin}'s {x.id} also follows the male line, so "
                        + ", ".join(sorted(led_ids)) + " after the twin would jump ahead of it")
     if not renamed:
-        for x in later_led(index, male, align.twin_id(iid)):
+        for x in later_led(index, male, align.twin_id(iid), view):
             out.append(f"{x.plugin}'s {x.id} names the twin as its prev_id, but only a "
                        "renamed topic links a later plugin's line to the twin")
     return out
@@ -540,8 +586,11 @@ class Problem:
         return f"player-sex: {self.kind} {self.where} -- {self.detail}"
 
 
-def structure(male: Located, index: Index) -> list[tuple[str, str]]:
-    """(kind, detail) for every way a pair breaks the split's shape."""
+def structure(male: Located, index: Index,
+              view: TopicView | None = None) -> list[tuple[str, str]]:
+    """(kind, detail) for every way a pair breaks the split's shape. `view`
+    is the pass's, when it changes no record (`TopicView`)."""
+    view = view or TopicView()
     out: list[tuple[str, str]] = []
     rec = male.rec
     if male.kind not in SPLIT_KINDS:
@@ -578,15 +627,16 @@ def structure(male: Located, index: Index) -> list[tuple[str, str]]:
         out.append(("fields", "the result scripts differ beyond their shown literals"))
     if twin.get("prev_id") != rec.get("id") or rec.get("next_id") != twin.get("id"):
         out.append(("order", "M.next_id and F.prev_id must name each other"))
-    for other in led_by(male.records, male.pos, str(rec.get("id") or "")):
+    for other in view.led_by(male.records, male.pos, str(rec.get("id") or "")):
         if other is not twin:
             out.append(("order", f"{other.get('id')} names the male line as its prev_id, "
                                  "so the engine puts it between the halves"))
-    led = led_by(male.records, male.pos, str(twin.get("id") or ""))
-    for early in placed_before(male.records, male.pos + 1, led):
+    led = view.led_by(male.records, male.pos, str(twin.get("id") or ""))
+    for early in placed_before(male.records, male.pos + 1, led,
+                               view.start(male.records, male.pos)):
         out.append(("order", f"{early} names the twin as its prev_id but sits before it in "
                              "the file, so the engine moves it to the end of the topic"))
-    out.extend(("order", detail) for detail in later_conflicts(index, male, led))
+    out.extend(("order", detail) for detail in later_conflicts(index, male, led, view=view))
     return out
 
 
@@ -794,6 +844,7 @@ def twin_articles(male: Record, twin: Record) -> list[str]:
 def check(table: Table, index: Index) -> list[Problem]:
     problems: list[Problem] = []
     listed: set[tuple[str, str]] = set()
+    view = TopicView()
     for row in table.rows:
         male, why = resolve(row, index)
         if male is None:
@@ -805,7 +856,7 @@ def check(table: Table, index: Index) -> list[Problem]:
                                     "another row names this line"))
             continue
         listed.add(key)
-        broken = structure(male, index)
+        broken = structure(male, index, view)
         for kind, detail in broken:
             problems.append(Problem(kind, f"{row.where()} {row.shown()}", detail))
         if not any(kind == "twin" for kind, _ in broken):
@@ -838,7 +889,7 @@ def check(table: Table, index: Index) -> list[Problem]:
     return problems
 
 
-def mod_pairs(layer: str) -> tuple[Table, Index]:
+def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     """A mod layer's pairs as the engine holds them (plan G6 of
     docs/plans/20261023-pfp-replacement-layer.md): the plugin's lines in
     the merged order of their topics (tools/checks/load_order.py#live_dialogue),
@@ -850,19 +901,20 @@ def mod_pairs(layer: str) -> tuple[Table, Index]:
     halves from one line and refuses a half whose Spanish alone is ours
     (tools/mods/generate.py#Generator.halves_agree). A line the layer keeps
     whole (tools/mods/overrides.py) is no pair: `mod_unsplit` judges it. A
-    line the layer splits itself (`split`) is an accepted pair of its own."""
+    line the layer splits itself (`split`) is an accepted pair of its own.
+    `maps` is the layer's, when the caller has loaded them."""
     from tools.checks import load_order  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
     parent = layout.layer(name).parent
     assert parent is not None
-    live = load_order.live_dialogue(layout, name)
+    maps = maps or Maps(layout, name)
+    live = load_order.live_dialogue(layout, name, maps)
     index = Index(plugins=[live.plugin])
     index_file(index, live.plugin, live.plugin, live.records, live.ours)
     index.renamed = renamed_topics(layout.place(parent, "topics"))
     pairs = read_table(str(layout.place(parent, "player-sex-pairs")))
-    maps = Maps(layout, name)
     whole = maps.unsplit_lines()
     rows: list[PairRow] = []
     for row in pairs.rows:
@@ -906,15 +958,16 @@ def says(text: str, phrase: list[str]) -> bool:
     return any(words[n:n + len(phrase)] == phrase for n in range(len(words) - len(phrase) + 1))
 
 
-def mod_unsplit(layer: str, index: Index) -> list[Problem]:
+def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Problem]:
     """The problems of the lines a mod layer keeps whole though the parent
     splits them by player sex (tools/mods/overrides.py): each is live once
     in the plugin with no PcSex filter, its twins are not live, and its text
     says none of the words that tell the parent's two halves apart, so it
-    reads the same to either sex. `index` is `mod_pairs`'s."""
+    reads the same to either sex. `index` is `mod_pairs`'s, and `maps` the
+    layer's, when the caller has loaded them."""
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
-    maps = Maps(layout, layout.layer(layer).id)
+    maps = maps or Maps(layout, layout.layer(layer).id)
     plugin = index.plugins[0]
     out: list[Problem] = []
     for (topic, pid), row in sorted(maps.unsplit_lines().items()):
@@ -979,6 +1032,7 @@ def sync(table: Table, index: Index, specs: Iterable[str],
     named = sorted(set(specs))
     chosen: set[int] = set()
     halves: dict[int, set[str]] = defaultdict(set)
+    view = TopicView()
     for spec in named:
         rows = select(table, spec)
         if not drafts and not rows:
@@ -1003,7 +1057,7 @@ def sync(table: Table, index: Index, specs: Iterable[str],
         if male is None:
             refused.append(Problem("missing", f"{row.where()} {row.shown()}", why))
             continue
-        broken = structure(male, index)
+        broken = structure(male, index, view)
         if broken:
             refused.extend(Problem(kind, f"{row.where()} {row.shown()}", detail)
                            for kind, detail in broken)
@@ -1513,8 +1567,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.command != "check":
             print(f"player-sex: {layer} is a mod layer; only check applies", file=sys.stderr)
             return 1
-        table, index = mod_pairs(layer)
-        extra: list[Problem] = mod_unsplit(layer, index)
+        from tools.mods.renames import Maps  # noqa: E402
+        maps = Maps(layout, layer)
+        table, index = mod_pairs(layer, maps)
+        extra: list[Problem] = mod_unsplit(layer, index, maps)
     else:
         table = read_table(str(layout.place(layer, "player-sex-pairs")))
         index = layer_index(layer)
