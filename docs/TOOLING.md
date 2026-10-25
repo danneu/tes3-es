@@ -933,3 +933,11 @@ Rule: the check runner's own Python work runs on one thread at a time: `tools/ch
 Why: side by side, Python threads doing stat calls and reads fight over the interpreter lock, and macOS bills most of that as system time. Hashing the basis on 8 threads took 1.0 s wall and 2.1 CPU-s against 0.9 s and 0.9 CPU-s on one; the 71 lookups of a no-change check-quick on 9 threads took 6.5 s and 17 CPU-s (13 of it system) against 2.6 s and 2.6 CPU-s on one.
 
 Rejected: a process pool (each lookup needs the run's digests); keeping the threads for a cold page cache (the reads are warm in every run that follows a build).
+
+## TOOL-0525. The end-of-run basis rescans by status (2026-10-25)
+
+Rule: the end-of-run basis scan (`tools/checks/runner.py#scan`) keeps a file's start digest when its lstat is unchanged and its ctime is at least `tools/checks/cache.py#RACY_NS` older than the start; a change of kind counts as a change. Lookups take basis kinds from the start scan and remember a listing by its directory's stat. `basis` and `inspect`, and so the commit gate, still read every file.
+
+Why: a no-change `just check-quick` spent 0.9 CPU-s on the end scan and 3.6 on lookups, measuring the same paths again; now 0.2 and 1.3. Every write moves ctime, and a file written in the start's clock tick is read again (git's racy-clean rule).
+
+Rejected: mtime alone (a tool can set it back); a stat cache kept between runs (a full run should read every file it vouches for).

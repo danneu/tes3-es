@@ -285,3 +285,42 @@ class SecondReviewTests(CacheFixture):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HashesTests(unittest.TestCase):
+    """What `cache.Hashes` remembers within one run."""
+
+    def setUp(self) -> None:
+        import tempfile
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        write(self.root / 'scan' / 'a.json', '[]')
+
+    def test_a_listing_is_remembered_by_its_directory_stat(self) -> None:
+        hashes = cache.Hashes(self.root)
+        with patch.object(cache, 'RACY_NS', -10**18):
+            first = hashes.listing('scan')
+            with patch.object(cache.Hashes, '_listing', side_effect=AssertionError):
+                self.assertEqual(hashes.listing('scan'), first)
+            write(self.root / 'scan' / 'b.json', '[]')
+            self.assertNotEqual(hashes.listing('scan'), first)
+
+    def test_a_directory_changed_just_now_is_listed_again(self) -> None:
+        hashes = cache.Hashes(self.root)
+        first = hashes.listing('scan')
+        with patch.object(cache.Hashes, '_listing', return_value='again') as listed:
+            self.assertEqual(hashes.listing('scan'), 'again')
+        self.assertNotEqual(first, 'again')
+        listed.assert_called_once()
+
+    def test_a_seeded_kind_stands_and_others_are_measured(self) -> None:
+        (self.root / 'link').symlink_to('scan/a.json')
+        hashes = cache.Hashes(self.root, kinds={'seeded': 'file'})
+        self.assertEqual(hashes.kind('seeded'), 'file')
+        self.assertEqual(hashes.kind('scan'), 'dir')
+        self.assertEqual(hashes.kind('scan/a.json'), 'file')
+        self.assertEqual(hashes.kind('link'), 'link:scan/a.json:file')
+        self.assertIsNone(hashes.kind('absent'))
+        (self.root / 'dangling').symlink_to('absent')
+        self.assertEqual(hashes.kind('dangling'), 'link:absent:missing')

@@ -594,6 +594,40 @@ class ChecksTests(unittest.TestCase):
         manifest.write_text(manifest.read_text() + 'link\t1\t\tx\t\t\n')
         self.assertNotEqual(before, checks.basis(self.tree, 'core'))
 
+    def test_a_rescan_reads_only_files_that_may_have_changed(self) -> None:
+        manifest = self.tree.place('core', 'links')
+        write(manifest, '# kind\n')
+        rel = self.rel(manifest)
+        first = checks.scan(self.tree, 'core')
+        # A digest no read can give shows which files the rescan took over.
+        planted = checks.Scan(dict.fromkeys(first.digests, 'planted'), first.statuses,
+                              first.started_ns)
+        # Fresh files are read again: their status may hide a write.
+        self.assertNotIn('planted', checks.scan(self.tree, 'core', planted).digests.values())
+        with patch.object(checks.cache, 'RACY_NS', -10**18):
+            # Old enough, and unchanged: kept unread.
+            self.assertEqual(checks.scan(self.tree, 'core', planted).digests, planted.digests)
+            write(manifest, '# kind\tid\n')
+            again = checks.scan(self.tree, 'core', planted)
+        self.assertNotEqual(again.digests[rel], 'planted')
+        self.assertEqual(first.changed(checks.scan(self.tree, 'core')), [rel])
+
+    def test_a_basis_file_swapped_for_a_link_to_the_same_bytes_is_a_change(self) -> None:
+        # A probe trusts a basis path's kind for the whole run
+        # (cache.py#Hashes), so the end of the run must see a kind change.
+        manifest = self.tree.place('core', 'links')
+        write(manifest, '# kind\n')
+        first = checks.scan(self.tree, 'core')
+        self.assertEqual(first.kinds()[self.rel(manifest)], 'file')
+        copy = manifest.with_name('links-copy.txt')
+        shutil.copyfile(manifest, copy)
+        manifest.unlink()
+        manifest.symlink_to(copy)
+        later = checks.scan(self.tree, 'core')
+        self.assertEqual(later.digests[self.rel(manifest)], first.digests[self.rel(manifest)])
+        self.assertNotIn(self.rel(manifest), later.kinds())
+        self.assertEqual(first.changed(later), [self.rel(manifest)])
+
     def test_the_unit_tests_gate_the_receipt_and_never_see_git_variables(self) -> None:
         # Run inside a hook, a test that ran `git init` or `git add` in a
         # throwaway directory reached this repository through GIT_DIR and

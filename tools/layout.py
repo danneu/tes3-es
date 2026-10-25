@@ -577,17 +577,26 @@ class Tree:
         data part."""
         found: set[Path] = set()
         for layer in self.ancestry(name):
-            found.add(layer.home / DECLARATION)
-            for part in PARTS:
-                if part in UNCHECKED:
-                    continue
-                place = self.place(layer.id, part)
-                if place.is_dir():
-                    found.update(p for p in place.rglob('*')
-                                 if p.is_file() and p.suffix in CHECKED_SUFFIXES)
-                elif place.is_file():
-                    found.add(place)
-        return sorted(found)
+            found |= self.own_inputs(layer.id)
+        # Path order, keyed once per path: comparing Paths pairwise cost
+        # a second per check run (the runner scans the basis twice).
+        return sorted(found, key=lambda p: str(p).split(os.sep))
+
+    def own_inputs(self, name: str | None = None) -> set[Path]:
+        """The files of `inputs` that belong to the layer itself, not to
+        its ancestors."""
+        layer = self.layer(name)
+        found: set[Path] = {layer.home / DECLARATION}
+        for part in PARTS:
+            if part in UNCHECKED:
+                continue
+            place = self.place(layer.id, part)
+            if place.is_dir():
+                found.update(p for p in place.rglob('*')
+                             if p.suffix in CHECKED_SUFFIXES and p.is_file())
+            elif place.is_file():
+                found.add(place)
+        return found
 
     def aligned(self, name: str | None = None) -> Path:
         """The layer's English/Spanish table, written by `just align`."""

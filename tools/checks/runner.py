@@ -41,6 +41,7 @@ from pathlib import Path
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -565,12 +566,58 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     """Every file a run of the layer's checks depends on, hashed: the layer's
     inputs as the layout lists them, the code and the unit tests a full run
     runs, and the docs the digest gate reads. A receipt whose basis changed
-    is stale."""
+    is stale. Every file is read: this is what `inspect` and the commit
+    gate compare."""
+    return scan(layout, layer).digests
+
+
+# What `os.lstat` tells of a file: (mode, device, inode, size, mtime_ns,
+# ctime_ns). Writing a file or swapping it for another changes one of them.
+Status: TypeAlias = tuple[int, int, int, int, int, int]
+
+
+def status_of(st: os.stat_result) -> Status:
+    return (st.st_mode, st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+@dataclass
+class Scan:
+    """One hashing of the basis: each file's digest and `os.lstat` status
+    by relative path, and when the scan began (time.time_ns)."""
+    digests: dict[str, str]
+    statuses: dict[str, Status]
+    started_ns: int
+
+    def kinds(self) -> dict[str, str]:
+        """The kind (tools/checks/cache.py#Hashes.kind) of each basis path
+        that is a regular file; a symbolic link is left for a lookup to
+        measure, since its target may change unseen."""
+        return {p: 'file' for p, s in self.statuses.items() if stat.S_ISREG(s[0])}
+
+    def changed(self, later: 'Scan') -> list[str]:
+        """The paths whose content or kind differs in a later scan."""
+        return sorted(p for p in self.digests.keys() | later.digests.keys()
+                      if self.digests.get(p) != later.digests.get(p)
+                      or stat.S_IFMT(self.statuses[p][0]) != stat.S_IFMT(later.statuses[p][0]))
+
+
+def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
+    """Hash the basis (`basis`). With `before`, an earlier scan of the same
+    run, a regular file whose status is unchanged since it, and older than
+    its start by tools/checks/cache.py#RACY_NS, keeps its digest unread: a
+    write changes the status, so only a file that did not change is
+    skipped. The commit gate never takes this path: `inspect` reads every
+    file."""
     root = layout.root
-    paths: set[Path] = set(layout.inputs(layer))
-    for child in layout.descendants(layer):  # their checks run in this one's set
+    # The layer's inputs and its mod descendants' (their checks run in this
+    # one's set), each layer's own files listed once (tools/layout.py#Tree.inputs).
+    layers = {a.id for a in layout.ancestry(layer)}
+    for child in layout.descendants(layer):
         if child.mod is not None:
-            paths.update(layout.inputs(child.id))
+            layers.update(a.id for a in layout.ancestry(child.id))
+    paths: set[Path] = set()
+    for layer_id in layers:
+        paths |= layout.own_inputs(layer_id)
     for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('scripts', '*.sh'),
                                ('tests', '*.py')]:
         paths.update((root / directory).rglob(pattern))
@@ -587,17 +634,32 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     # second. One read at a time: threads fought over the interpreter lock
     # and cost more CPU, most of it system time, for no faster a result
     # (TOOL-0524).
+    # The status comes before the read: a write between them changes the
+    # status the next scan compares, so it reads the file again.
     prefix = str(root) + os.sep
-
-    def digest(path: str) -> str | None:
+    started_ns = time.time_ns()
+    trusted = before.started_ns - cache.RACY_NS if before is not None else 0
+    digests: dict[str, str] = {}
+    statuses: dict[str, Status] = {}
+    for name in sorted({str(p) for p in paths}):
         try:
-            with open(path, 'rb') as handle:
-                return hashlib.file_digest(handle, 'sha256').hexdigest()
-        except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
-            return None  # not a file
-    names = sorted({str(p) for p in paths})
-    return {name[len(prefix):]: found for name in names
-            if (found := digest(name)) is not None}
+            status = status_of(os.lstat(name))
+        except (FileNotFoundError, NotADirectoryError):
+            continue  # not a file
+        if stat.S_ISDIR(status[0]):
+            continue
+        rel = name[len(prefix):]
+        if (before is not None and stat.S_ISREG(status[0]) and status[5] < trusted
+                and before.statuses.get(rel) == status):
+            digests[rel] = before.digests[rel]
+        else:
+            try:
+                with open(name, 'rb') as handle:
+                    digests[rel] = hashlib.file_digest(handle, 'sha256').hexdigest()
+            except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
+                continue  # gone, or a link to no file
+        statuses[rel] = status
+    return Scan(digests, statuses, started_ns)
 
 
 def save(path: Path, value: JsonObject) -> None:
@@ -1429,10 +1491,11 @@ def execute(layout: Tree, layer: str, out: Path,
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
     out.mkdir(parents=True, exist_ok=False)
+    start = scan(layout, layer)
     receipt: JsonObject = {'version': 1, 'root': str(root), 'layer': layer,
                'status': 'running',
                'started': datetime.now(timezone.utc).isoformat(),
-               'basis': basis(layout, layer),
+               'basis': start.digests,
                'selection': {'mode': 'full', 'checks': list(active), 'skipped': []},
                'tree': None, 'fingerprint': None, 'checks': [], 'passed': False}
     save(out / 'receipt.json', receipt)
@@ -1450,7 +1513,7 @@ def execute(layout: Tree, layer: str, out: Path,
         jobs = jobs_for(active, tests, past_times(layout, layer))
         envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
         store = cache_dir(layout, layer)
-        hashes = cache.Hashes(root, receipt['basis'])
+        hashes = cache.Hashes(root, start.digests, kinds=start.kinds())
 
         # Each looked-up job's (source receipt or None, why), written by the
         # worker threads and copied into its row by `done` in this thread.
@@ -1536,9 +1599,8 @@ def execute(layout: Tree, layer: str, out: Path,
                                   'passed': False}
         for problem in receipt['ratchet']['problems']:
             print(problem, flush=True)
-        after = basis(layout, layer)
-        receipt['changed_inputs'] = sorted(p for p in receipt['basis'].keys() | after.keys()
-                                          if receipt['basis'].get(p) != after.get(p))
+        after = scan(layout, layer, start)
+        receipt['changed_inputs'] = start.changed(after)
         receipt['passed'] = (all(r['passed'] for r in receipt['checks'])
                              and receipt.get('unit_tests', {'passed': True})['passed']
                              and receipt['ratchet']['passed']
@@ -1562,14 +1624,14 @@ def execute(layout: Tree, layer: str, out: Path,
 
 def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
              rows: dict[str, JsonObject], pool: Pool, jobs: list[Job],
-             envs: dict[str, dict[str, str]], basis_now: dict[str, str]) -> None:
+             envs: dict[str, dict[str, str]], basis_now: Scan) -> None:
     """Save an entry for every check that executed and passed, from its
     trace; a row records why it saved none. A check that read a file
     another check of the run writes, other than one it waits for, saves
     none: what it read depended on timing."""
     root = layout.root
     store = cache_dir(layout, layer)
-    hashes = cache.Hashes(root, basis_now, still=True)
+    hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds())
     found: dict[str, cache.Manifest | str] = {}
     written: dict[str, set[str]] = {}
     for name, row in rows.items():
@@ -1581,7 +1643,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
                 return  # an entry gone since its lookup: save nothing this run
         elif name in pool.started and cache.never(name) is None:
             found[name] = cache.manifest(name, out / 'trace' / name, root, pool.started[name],
-                                         set(basis_now), declared_outputs(layout, layer, name),
+                                         set(basis_now.digests), declared_outputs(layout, layer, name),
                                          pool.outputs.get(name), hashes.file)
             if isinstance(found[name], cache.Manifest):
                 written[name] = found[name].outputs

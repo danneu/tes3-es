@@ -55,6 +55,7 @@ import shutil
 import stat
 import subprocess
 import threading
+import time
 from typing import Any, Callable, TypeAlias
 
 from tools.checks import trace
@@ -187,19 +188,32 @@ def environment(env: dict[str, str], names: set[str]) -> dict[str, str | None]:
     return {k: env.get(k) for k in sorted(chosen - ENV_SKIP)}
 
 
+# A file or directory whose status changed this close to a measure's start,
+# or later, is measured again whatever its status says: a write in the same
+# clock tick as the last one can leave every field as it was (git's "racy
+# clean" case). Two seconds covers a file system that keeps whole seconds.
+RACY_NS = 2_000_000_000
+
+
 class Hashes:
     """File digests for one run: seeded from the runner's basis (repository
-    files, by relative path) and otherwise remembered by path and stat.
-    `still` is for one moment in which nothing moves (the end of a run):
-    listings and kinds are then remembered by path too; a lookup during
-    the run must see each path as it is when the check's turn comes."""
+    files, by relative path, with `kinds` for those that are regular
+    files) and otherwise remembered by path and stat. A basis path that
+    changes during the run fails it (tools/checks/runner.py#Scan.changed),
+    so the seed stands for the whole run. `still` is for one moment in
+    which nothing moves (the end of a run): listings and kinds are then
+    remembered by path too; a lookup during the run must see each other
+    path as it is when the check's turn comes, so a listing is remembered
+    only by its directory's stat."""
 
     def __init__(self, root: Path, seed: dict[str, str] | None = None,
-                 still: bool = False) -> None:
+                 still: bool = False, kinds: dict[str, str] | None = None) -> None:
         self.root = root
         self.base = str(root)
         self.seed = dict(seed or {})
+        self.kinds = dict(kinds or {})
         self.memo: dict[tuple[str, int, int, int, int], str] = {}
+        self.listings: dict[tuple[str, int, int, int, int], str | None] = {}
         self.still: dict[tuple[str, str], str | None] | None = {} if still else None
         self.lock = threading.Lock()
 
@@ -243,7 +257,26 @@ class Hashes:
 
     def listing(self, path: str) -> str | None:
         """A digest of a directory's entry names and kinds, or None."""
-        return self.remembered('listing', path, self._listing)
+        return self.remembered('listing', path, self._stat_listing)
+
+    def _stat_listing(self, path: str) -> str | None:
+        """`_listing`, remembered by the directory's stat: adding, removing,
+        renaming or replacing an entry changes the directory's mtime and
+        ctime. One changed within `RACY_NS` of now is listed again."""
+        now = time.time_ns()
+        try:
+            st = os.stat(self.full(path))
+        except OSError:
+            return None
+        key = (path, st.st_dev, st.st_ino, st.st_mtime_ns, st.st_ctime_ns)
+        with self.lock:
+            if key in self.listings:
+                return self.listings[key]
+        found = self._listing(path)
+        if stat.S_ISDIR(st.st_mode) and st.st_ctime_ns < now - RACY_NS:
+            with self.lock:
+                self.listings[key] = found
+        return found
 
     def _listing(self, path: str) -> str | None:
         """Each entry's name and kind, a symbolic link with its target
@@ -263,20 +296,31 @@ class Hashes:
     def kind(self, path: str) -> str | None:
         """'dir', 'file', 'other' or None for a path that is not there; a
         symbolic link is 'link:<target>:' and the kind it leads to."""
+        if path in self.kinds:
+            return self.kinds[path]
         return self.remembered('kind', path, self._kind)
 
     def _kind(self, path: str) -> str | None:
+        """One `lstat` answers for all but a symbolic link."""
         full = self.full(path)
         try:
-            link = f'link:{os.readlink(full)}:' if os.path.islink(full) else ''
+            mode = os.lstat(full).st_mode
+        except OSError:
+            return None
+        if not stat.S_ISLNK(mode):
+            return kind_of(mode)
+        try:
+            link = f'link:{os.readlink(full)}:'
         except OSError:
             link = 'link:?:'
         try:
-            mode = os.stat(full).st_mode
+            return link + kind_of(os.stat(full).st_mode)
         except OSError:
-            return link + 'missing' if link else None
-        return link + ('dir' if stat.S_ISDIR(mode) else 'file' if stat.S_ISREG(mode)
-                       else 'other')
+            return link + 'missing'
+
+
+def kind_of(mode: int) -> str:
+    return 'dir' if stat.S_ISDIR(mode) else 'file' if stat.S_ISREG(mode) else 'other'
 
 
 def declared(name: str, root: Path, env: dict[str, str],
