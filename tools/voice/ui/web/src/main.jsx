@@ -1,36 +1,77 @@
 // The voice UI (plan/261024-1212): a sidebar of groups, and either one bank
-// of lines or the review queue.
+// of lines or the review queue, each behind its own route.
 import { render } from "solid-js/web";
-import { Match, Switch } from "solid-js";
+import { createEffect, createMemo, on, onMount, Show } from "solid-js";
+import { HashRouter, Navigate, Route, useParams, useSearchParams } from "@solidjs/router";
 import { Sidebar } from "./Sidebar.jsx";
 import { Bank } from "./Bank.jsx";
 import { Review } from "./Review.jsx";
-import { Toasts, toast } from "./controls.jsx";
-import { applyHash, loadGroups, loadStatus, opener, view } from "./state.js";
+import { Toasts } from "./controls.jsx";
+import {
+  app, filtersFrom, groupByKey, groupHref, loadGroups, loadStatus, setFilters, setSelected,
+  setView, view,
+} from "./state.js";
 import { bankKey, loadBank, modal } from "./bank.js";
 import { openReview, reviewKey } from "./review.js";
-import { errText } from "./api.js";
 import "./base.css";
 
-opener.group = (key) => { loadBank(key); };
-opener.review = () => { openReview(); };
-
-function App() {
+/* The routes render once the groups are in, since every route needs them. */
+function Layout(props) {
   return (
     <div class="app">
       <Sidebar />
       <div class="app-main">
-        <Switch fallback={<div class="app-empty">Loading groups...</div>}>
-          <Match when={view() === "bank"}><Bank /></Match>
-          <Match when={view() === "review"}><Review /></Match>
-        </Switch>
+        <Show when={app.groups.length} fallback={<div class="app-empty">Loading groups...</div>}>
+          {props.children}
+        </Show>
       </div>
       <Toasts />
     </div>
   );
 }
 
-render(() => <App />, document.getElementById("root"));
+/* An empty or unknown route opens the first group. */
+function FirstGroup() {
+  return <Navigate href={groupHref(app.groups[0].key)} />;
+}
+
+function decodeKey(raw) {
+  try { return decodeURIComponent(raw); } catch { return null; }
+}
+
+/* #/g/<key>: the bank of the group the key names, with the URL's filters.
+   A bank loads when its key changes, not when only the filters do. */
+function BankRoute() {
+  const params = useParams();
+  const [search] = useSearchParams();
+  const key = createMemo(() => decodeKey(params.key));
+  const known = createMemo(() => !!groupByKey(key()));
+  createEffect(() => setFilters(filtersFrom(search)));
+  createEffect(on([key, known], ([k, ok]) => {
+    if (!ok) return;
+    setView("bank");
+    setSelected(k);
+    loadBank(k);
+  }));
+  return <Show when={known()} fallback={<FirstGroup />}><Bank /></Show>;
+}
+
+function ReviewRoute() {
+  onMount(() => {
+    setView("review");
+    setSelected(null);
+    openReview();
+  });
+  return <Review />;
+}
+
+render(() => (
+  <HashRouter root={Layout}>
+    <Route path="/review" component={ReviewRoute} />
+    <Route path="/g/:key" component={BankRoute} />
+    <Route path="*" component={FirstGroup} />
+  </HashRouter>
+), document.getElementById("root"));
 
 function isTyping(t) {
   const tag = String((t && t.tagName) || "").toLowerCase();
@@ -45,10 +86,5 @@ document.addEventListener("keydown", (ev) => {
   else if (view() === "bank") bankKey(ev);
 });
 
-window.addEventListener("hashchange", () => {
-  try { applyHash(); } catch (e) { toast(errText(e)); }
-});
-
 await loadStatus();
 await loadGroups();
-applyHash();

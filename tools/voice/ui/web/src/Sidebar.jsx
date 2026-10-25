@@ -1,7 +1,8 @@
 // The sidebar: server status, the group filter, the review row and one row
 // per group with its progress bar.
 import { createMemo, createSignal, For, Show } from "solid-js";
-import { app, openGroup, selected, view } from "./state.js";
+import { useLocation, useNavigate } from "@solidjs/router";
+import { app, groupHref, selected, view } from "./state.js";
 import "./sidebar.css";
 
 function Status() {
@@ -41,6 +42,8 @@ function Status() {
 
 function GroupRow(props) {
   const g = () => props.group;
+  const navigate = useNavigate();
+  const location = useLocation();
   const n = (field) => g()[field] || 0;
   /* green: heard clips; grey: heard no-speech marks (nothing to voice);
      yellow: clips and marks waiting in the review queue */
@@ -55,7 +58,8 @@ function GroupRow(props) {
         n("with_spanish") + " with Spanish audio, " + n("skipped") + " skipped, " +
         (clipsWait() + marksWait()) + " to review, " + n("with_candidates") +
         " with candidates, " + n("stale") + " stale"}
-      onClick={() => openGroup(g().key)}
+      /* a bank's filters carry over to the next bank, as they read the same */
+      onClick={() => navigate(groupHref(g().key) + (view() === "bank" ? location.search : ""))}
     >
       <div class="side-label">
         <span>{g().label || g().key}</span>
@@ -74,6 +78,7 @@ function GroupRow(props) {
 }
 
 export function Sidebar() {
+  const navigate = useNavigate();
   const [query, setQuery] = createSignal("");
   const sections = createMemo(() => {
     const q = query().trim().toLowerCase();
@@ -98,7 +103,7 @@ export function Sidebar() {
           class="side-row side-review"
           classList={{ "side-row-sel": view() === "review" }}
           title="Step through the clips nobody has heard yet, suspects first"
-          onClick={() => { location.hash = "#/review"; }}
+          onClick={() => navigate("/review")}
         >
           <div class="side-label">
             <span>Review unheard clips</span>

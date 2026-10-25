@@ -3,7 +3,8 @@
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { enc, errText, fmtClock, fmtDur } from "./api.js";
 import { ConfirmButton, PlayButton } from "./controls.jsx";
-import { filters, selected, setFilters, syncHash } from "./state.js";
+import { useSearchParams } from "@solidjs/router";
+import { filterParam, filters, selected, setFilters } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
 import { enSound, esSound, isPromoted, Take } from "./takes.jsx";
 import {
@@ -48,9 +49,11 @@ const FILTER_BOXES = [
 ];
 
 function Filters() {
+  const [, setSearch] = useSearchParams();
+  /* the box shows the change at once; the route then reads the same back */
   const set = (name, value) => {
     setFilters(name, value);
-    syncHash(false);
+    setSearch(filterParam(name, value), { replace: true });
   };
   return (
     <div class="bank-filters">

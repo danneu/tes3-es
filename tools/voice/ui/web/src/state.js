@@ -1,5 +1,5 @@
 // The app's shared state: what the server sent for the sidebar, which view
-// is open, and the hash router that keeps the URL in step with it.
+// is open, and the URL format the routes keep it in step with.
 import { createSignal } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 import { api, enc, errText } from "./api.js";
@@ -57,85 +57,32 @@ export function groupByKey(key) {
   return app.groups.find((g) => g.key === key) || null;
 }
 
-/* ---------- hash router ----------
+/* ---------- routes ----------
 
-   The URL carries the open view and the bank's filters:
+   The URL carries the open view and the bank's filters (main.jsx holds
+   the routes):
      #/review
      #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1]
-   so a reload or a shared link restores the view. pushState and
-   replaceState fire no hashchange, so writing the hash never re-enters the
-   router. */
+   so a reload or a shared link restores the view. The routes set `view`
+   and `selected`, and copy the search params into `filters`. */
 
 const FLAGS = ["missing", "spanish", "cands", "skipped", "mismatch", "stale", "grunts"];
 
-export function buildHash(key, f) {
-  if (!key) return "#/";
-  const parts = [];
-  if (f.q && f.q.trim()) parts.push("q=" + enc(f.q));
-  for (const name of FLAGS) if (f[name]) parts.push(name + "=1");
-  return "#/g/" + enc(key) + (parts.length ? "?" + parts.join("&") : "");
-}
+/* The route of a group's bank; the key's slashes stay inside one segment. */
+export const groupHref = (key) => "/g/" + enc(key);
 
-function decodeOr(s, dflt) {
-  try { return decodeURIComponent(String(s).replace(/\+/g, " ")); } catch { return dflt; }
-}
-
-export function parseHash(raw) {
-  let h = String(raw || "");
-  if (h.charAt(0) === "#") h = h.slice(1);
-  if (!h.startsWith("/g/")) return null;
-  let rest = h.slice(3);
-  let qs = "";
-  const cut = rest.indexOf("?");
-  if (cut >= 0) { qs = rest.slice(cut + 1); rest = rest.slice(0, cut); }
-  const key = rest ? decodeOr(rest, null) : null;
-  if (!key) return null;
-  const f = { ...NO_FILTERS };
-  for (const pair of qs ? qs.split("&") : []) {
-    if (!pair) continue;
-    const eq = pair.indexOf("=");
-    const name = eq < 0 ? pair : pair.slice(0, eq);
-    const val = eq < 0 ? "" : decodeOr(pair.slice(eq + 1), "");
-    if (name === "q") f.q = val;
-    else if (FLAGS.includes(name)) f[name] = val === "" || val === "1" || val === "true";
+/* The bank's filters a route's search params name. */
+export function filtersFrom(search) {
+  const f = { ...NO_FILTERS, q: typeof search.q === "string" ? search.q : "" };
+  for (const name of FLAGS) {
+    const v = search[name];
+    f[name] = v === "" || v === "1" || v === "true";
   }
-  return { key, filters: f };
+  return f;
 }
 
-/* Write the open bank and its filters to the URL; push adds a history entry. */
-export function syncHash(push) {
-  if (view() !== "bank") return;
-  const h = buildHash(selected(), filters);
-  if (h === location.hash) return;
-  if (push) history.pushState(null, "", h);
-  else history.replaceState(null, "", h);
-}
-
-/* What opening a view does beyond setting it; the views register these. */
-export const opener = { group: (_key) => {}, review: () => {} };
-
-export function openGroup(key, push = true) {
-  setView("bank");
-  setSelected(key);
-  syncHash(push);
-  opener.group(key);
-}
-
-export function openReview() {
-  setView("review");
-  setSelected(null);
-  opener.review();
-}
-
-export function applyHash() {
-  if (location.hash === "#/review") { openReview(); return; }
-  const p = parseHash(location.hash);
-  if (!p || !groupByKey(p.key)) {
-    /* an empty or unknown hash opens the first group */
-    if ((view() === "bank" && selected()) || !app.groups.length) return;
-    openGroup(app.groups[0].key, false);
-    return;
-  }
-  setFilters({ ...p.filters });
-  if (view() !== "bank" || selected() !== p.key) openGroup(p.key, false);
+/* The search param that sets one filter; a cleared filter leaves the URL. */
+export function filterParam(name, value) {
+  if (name === "q") return { q: value || undefined };
+  return { [name]: value ? "1" : undefined };
 }
