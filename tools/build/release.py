@@ -32,9 +32,10 @@ lines name each layer's outcome.
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 import hashlib
+import io
 import os
 from pathlib import Path
 import shutil
@@ -54,6 +55,9 @@ COLUMNS: tuple[str, ...] = ('layer', 'version', 'sha256', 'note')
 # `l10n/<Context>/<locale>.yaml` in any data directory and builds the
 # Options language list from those file stems.
 ASSET_FOLDERS: tuple[str, ...] = ('Bookart', 'Fonts', 'Sound', 'Textures', 'l10n')
+# A row's note: this, then the short commit the release was built from
+# (`head`), which tools/build/publish.py reads back.
+BUILT_FROM = 'built from '
 
 CLEAN = 'clean'
 UNCHANGED = 'unchanged'
@@ -80,40 +84,82 @@ class Decision:
     reason: str
 
 
-def file_hash(path: Path) -> str:
+def stream_hash(stream: io.BufferedIOBase) -> str:
     digest = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''):
-            digest.update(block)
+    for block in iter(lambda: stream.read(1 << 20), b''):
+        digest.update(block)
     return digest.hexdigest()
 
 
-def content_hash(folder: Path) -> str:
-    """The sha256 of the sorted (relative path, file sha256) pairs of a
-    folder, one `path<TAB>sha256` line each. It hashes the files, not a zip,
-    which would store their mtimes."""
-    pairs = sorted((path.relative_to(folder).as_posix(), file_hash(path))
-                   for path in folder.rglob('*') if path.is_file())
+def file_hash(path: Path) -> str:
+    with path.open('rb') as stream:
+        return stream_hash(stream)
+
+
+def pairs_hash(pairs: Iterable[tuple[str, str]]) -> str:
+    """The sha256 of sorted (relative path, file sha256) pairs, one
+    `path<TAB>sha256` line each: the one hash a folder and its zip share."""
     digest = hashlib.sha256()
-    for name, sha in pairs:
+    for name, sha in sorted(pairs):
         digest.update(f'{name}\t{sha}\n'.encode('utf-8'))
     return digest.hexdigest()
 
 
-def read_records(path: Path) -> dict[tuple[str, str], str]:
-    """The table's hash for each (layer, version); a second row for one is
+def content_hash(folder: Path) -> str:
+    """The hash of a folder's files (`pairs_hash`). It hashes the files, not
+    a zip, which would store their mtimes."""
+    return pairs_hash((path.relative_to(folder).as_posix(), file_hash(path))
+                      for path in folder.rglob('*') if path.is_file())
+
+
+def zip_hash(archive_path: Path, name: str) -> str:
+    """The `content_hash` of the folder a release zip holds: its file
+    entries with the leading `<name>/` folder taken off. An entry outside
+    that folder is an error."""
+    prefix = f'{name}/'
+    pairs: list[tuple[str, str]] = []
+    with zipfile.ZipFile(archive_path) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            if not info.filename.startswith(prefix):
+                raise ValueError(f'{archive_path.name}: entry {info.filename!r} is outside '
+                                 f'{prefix}')
+            with archive.open(info) as stream:
+                pairs.append((info.filename[len(prefix):], stream_hash(stream)))
+    return pairs_hash(pairs)
+
+
+@dataclass(frozen=True)
+class Record:
+    """One row of the `releases` table: the folder hash and the note."""
+    sha256: str
+    note: str
+
+
+def read_table(path: Path) -> dict[tuple[str, str], Record]:
+    """The table's row for each (layer, version); a second row for one is
     an error."""
-    found: dict[tuple[str, str], str] = {}
+    found: dict[tuple[str, str], Record] = {}
     for row in keeps.read(str(path), COLUMNS).rows.values():
         layer, version, sha = row.values
         if (layer, version) in found:
             raise ValueError(f'{row.where()}: a second row for {layer} {version}')
-        found[(layer, version)] = sha
+        found[(layer, version)] = Record(sha, row.note)
     return found
 
 
+def read_records(path: Path) -> dict[tuple[str, str], str]:
+    """The table's hash for each (layer, version)."""
+    return {key: record.sha256 for key, record in read_table(path).items()}
+
+
+def archive_name(name: str, version: str, dirty: bool = False) -> str:
+    return f'{name}-{version}{"-dirty" if dirty else ""}.zip'
+
+
 def zip_name(item: Staged, dirty: bool = False) -> str:
-    return f'{item.name}-{item.version}{"-dirty" if dirty else ""}.zip'
+    return archive_name(item.name, item.version, dirty)
 
 
 def decide(item: Staged, recorded: str | None, clean_tree: bool, dirty_ok: bool,
@@ -167,7 +213,7 @@ def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool
         for item, decision in decisions:
             if decision.archive is not None:
                 write_zip(item.folder, base / decision.archive)
-        rows = [f'{item.layer}\t{item.version}\t{item.digest}\tbuilt from {commit}\n'
+        rows = [f'{item.layer}\t{item.version}\t{item.digest}\t{BUILT_FROM}{commit}\n'
                 for item, decision in decisions if decision.status == CLEAN]
         if rows:
             text = table.read_text(encoding='utf-8')

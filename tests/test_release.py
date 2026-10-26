@@ -164,6 +164,16 @@ class ReleaseTests(unittest.TestCase):
         path.rename(item.folder / 'c.txt')
         self.assertNotEqual(release.content_hash(item.folder), item.digest)
 
+    def test_the_zip_hash_is_the_folder_hash(self) -> None:
+        item = self.staged('core', 'x')
+        target = self.zips / release.zip_name(item)
+        release.write_zip(item.folder, target)
+        self.assertEqual(release.zip_hash(target, item.name), item.digest)
+        with zipfile.ZipFile(target, 'a') as archive:
+            archive.writestr('stray.txt', 'x')
+        with self.assertRaisesRegex(ValueError, 'outside'):
+            release.zip_hash(target, item.name)
+
     def test_dirty_is_a_flag_not_the_layer(self) -> None:
         for argv in (['--dirty'], ['--dirty', 'mod'], ['mod', '--dirty']):
             with self.subTest(argv=argv):

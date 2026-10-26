@@ -11,6 +11,8 @@
 #                  directly ($OPENMW_DATA optionally copies the plugins elsewhere)
 #   just release   every layer (or one) checked, assembled and zipped as
 #                  release/<name>-<version>.zip, each clean release recorded
+#   just changelog the player notes from the commits' Changelog: trailers
+#   just publish   the recorded zips as a GitHub draft release with those notes
 #   just check     the check set of a layer, with a receipt
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
@@ -497,6 +499,22 @@ replace fixes *args:
 [positional-arguments]
 release *args:
     python3 -m tools.build.release "$@"
+
+# Print the release notes from the `Changelog: <layer>: <texto>` trailers of
+# the commits since the last v* tag (tools/build/changelog.py, TOOL-0533).
+# Read-only and no check: a pushed commit cannot be fixed.
+# `just changelog [--since <rev>]`
+[positional-arguments]
+changelog *args:
+    python3 -m tools.build.changelog "$@"
+
+# Create the GitHub draft release of the current version from its recorded
+# zips, refusing unless every row, zip, commit and tag agrees
+# (tools/build/publish.py, TOOL-0533); the owner publishes the draft.
+# `just publish [--since <rev>] [--notes-file <path>]`
+[positional-arguments]
+publish *args:
+    python3 -m tools.build.publish "$@"
 
 # The OpenMW binary `just play` starts.
 export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")

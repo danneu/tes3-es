@@ -952,3 +952,11 @@ Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check
 Why: a version could be zipped twice with different content. A mod layer's plugin carries core's text, so a core edit changes every zip: one version names the set that goes together.
 
 Rejected: hashing the zip (it stores mtimes); a version per layer (one core edit needs three bumps); deleting `release/<name>*.zip` first.
+
+## TOOL-0533. Release notes come from `Changelog:` trailers; `just publish` makes a GitHub draft (2026-10-26)
+
+Rule: A commit opts in with `Changelog: <layer id>: <texto>` trailers in its last paragraph. `just changelog [--since <rev>]` (`tools/build/changelog.py`) prints a section per layer, `Sin cambios.` when empty; an unknown layer, no `<layer>:` or empty text is an error, a `Changelog:` line git dropped or cut a warning. It is no check. `just publish` (`tools/build/publish.py`) creates draft `v<version>` with the clean zips once every row names one commit on `origin/master`, each zip's entries hash to its row (`tools/build/release.py#zip_hash`), no tag or release disagrees and the trailers since the previous `v*` tag (or `--since`) have no error; `--notes-file` replaces them.
+
+Why: players need notes; a pushed trailer cannot be fixed, so it must not block checks.
+
+Rejected: git-cliff and release-please; publishing without the owner's review.

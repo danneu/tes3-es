@@ -272,6 +272,8 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     just term <form>                # settled terminology
     just build [layer]              # plugins and assets -> out/<layer>/
     just release [layer] [--dirty]  # every layer's (or one's) checked, recorded zip
+    just changelog [--since <rev>]  # the player notes from the commits' Changelog: trailers
+    just publish [--since <rev>] [--notes-file <path>]  # the recorded zips as a GitHub draft release
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile, in Seyda Neen
     python3 -m tools.build.buttons  # redraw the UI buttons from layers/core/tables/buttons.tsv
     nix develop -c python3 -m tools.build.bookart  # redraw the scroll maps from layers/core/tables/bookart.tsv (needs MW_DATA)
@@ -298,6 +300,19 @@ gets its row; commit that row. A version whose row matches prints
 version is bumped, and so is a new version on a dirty tree; `--dirty` then
 writes `<name>-<version>-dirty.zip` and no row. One refused layer writes no
 zip and no row for any layer (TOOL-0532).
+
+A commit that changes what a player sees ends its message with one trailer
+per layer it touches, in the last paragraph: `Changelog: <layer id>: <texto
+para el jugador en español>`. A wrapped line starts with a space, or git
+drops or cuts the trailer. `just changelog` prints the notes for the
+commits since the last `v*` tag (or `--since`): a section per layer, `Sin
+cambios.` for one with none. It is no check, since a pushed commit cannot
+be fixed. After the release rows are committed and pushed, `just publish`
+creates a GitHub draft release `v<version>` on the commit the rows name,
+with every clean zip and those notes; it refuses when a row, a zip's
+content, `origin/master`, a tag, an existing release or a trailer error
+disagrees. `--notes-file` gives the notes instead, for commits with no
+trailers. The owner publishes the draft by hand (TOOL-0533).
 
 Each tool's docstring is its manual: usage, inputs, outputs and the engine
 behaviour it models. A parser whose options share a prefix sets
