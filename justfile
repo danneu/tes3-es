@@ -447,11 +447,6 @@ check layer="" out="":
 check-quick layer="":
     python3 -m tools.checks.runner --layer "{{layer}}" --reuse
 
-# Alias of the check runner, kept for one release (plan/261020-0900/D5, FU1).
-[positional-arguments]
-run-checks *args:
-    python3 -m tools.checks.runner "$@"
-
 # One pass 6 run around the translate-batches workflow (TOOL-0345):
 # `just run prepare mw-mq 29 42 --brief docs/briefs/b.md --what "dialogue lines"`,
 # then `just run finish tmp/runs/mw-mq-29-42.args.json [--apply --decided]`.

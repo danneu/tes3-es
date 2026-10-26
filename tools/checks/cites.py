@@ -16,7 +16,7 @@ DEVIATIONS.md as `DEV-<TAG>-N` (tools/checks/deviations.py). A problem is:
 does a bare prefix such as `DEC-`, which names the kind of token.
 
 Live files: the docs tools/checks/doc_paths.py#live_docs reads, the tracked
-code and recipes (tools/, scripts/, .claude/, the justfile), each
+code and recipes (tools/, .claude/, the justfile), each
 layer's term rows (but their `legacy_notes`, quotes of the frozen legacy
 ledger), keep and table files, and the `_`-keyed lines of its plugins
 (record notes). The tests are not live: their fixtures name old spellings
@@ -72,7 +72,7 @@ GAP = r'(?:\s|#|//|\*)+'
 OLD_CITE = re.compile(r'\b(?:DECISIONS|TOOLING)' + GAP + r'\d+|\bSTATUS' + GAP + r'A\d+')
 OLD_DIGEST = re.compile(r'(?<![\w/-])[DT]\d+\b')
 # The code and recipe roots whose tracked files are live.
-CODE: tuple[str, ...] = ('tools/', 'scripts/', '.claude/')
+CODE: tuple[str, ...] = ('tools/', '.claude/')
 CODE_FILES: frozenset[str] = frozenset({'justfile'})
 CODE_SUFFIXES: tuple[str, ...] = ('.py', '.sh', '.js', '.html', '.md', '')
 # A term row's `legacy_notes`: quotes of the frozen legacy ledger, which keep

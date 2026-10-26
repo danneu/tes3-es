@@ -4,8 +4,8 @@ The scan reads the tools, the justfile, the hook and the workflow, and the
 tests for paths of the real tree, with path-shaped patterns only: where a
 layer's part lives (its folders, its multi-part files, its keep files), the
 quoted names of the real tree's masters and plugin directories, `layers/`
-and the shared English dumps. A match outside tools/layout.py, a
-layer.toml and the scripts/ alias fails.
+and the shared English dumps. A match outside tools/layout.py and a
+layer.toml fails.
 """
 from __future__ import annotations
 
@@ -16,10 +16,9 @@ import unittest
 
 from tools import layout
 
-# Files that may spell layer paths: the module that owns them, the alias it
-# outlives (plan/261020-0900/FU1), and this test, which names the patterns.
-EXEMPT: frozenset[str] = frozenset({'tools/layout.py', 'scripts/pass6/checks.sh',
-                                    'tests/test_layout_paths.py'})
+# Files that may spell layer paths: the module that owns them and this test,
+# which names the patterns.
+EXEMPT: frozenset[str] = frozenset({'tools/layout.py', 'tests/test_layout_paths.py'})
 SCANNED: tuple[str, ...] = ('tools', 'justfile', '.claude')
 # In tests a fixture names its own masters and plugins and builds its layers
 # through the module; only the real tree's layout paths are refused there.

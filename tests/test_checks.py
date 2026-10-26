@@ -652,12 +652,12 @@ class ChecksTests(unittest.TestCase):
             fixture = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
             write(fixture.plugin_dirs('core')[0] / '01_Book.json', '[]')
             write(fixture.place('core', 'dupes-keep'), '')
-            for name in ('tools/a/b.py', 'tools/c.sh', 'scripts/d.sh', 'tests/e.py',
+            for name in ('tools/a/b.py', 'tools/c.sh', 'tests/e.py',
                          'flake.nix', 'flake.lock', 'justfile', 'README.md', 'docs/f/g.md',
                          'docs/DECISIONS.md'):
                 write(root / name, '')
             found = checks.basis(fixture, 'core')
-            self.assertEqual(len(found), 13)
+            self.assertEqual(len(found), 12)
             for path in found:
                 self.assertTrue(checks.is_input(path), path)
 
@@ -681,25 +681,38 @@ class ChecksTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for build failure fixture')
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:
-        repo = ROOT
-        shutil.copy(repo / 'justfile', self.root / 'justfile')
-        # The build recipe runs `python3 -m tools.tree.split` from the root.
-        for name in ('tools/__init__.py', 'tools/tree/__init__.py', 'tools/tree/split.py'):
-            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(repo / name, self.root / name)
+        # plan/261020-0900/FU2: the build must reach its plugin loop, so a
+        # failure before it (a module the fixture lacks) cannot pass the test.
+        tree = build(self.root, Declared('core', masters=['M'],
+                                         plugins=[('first', 'M'), ('second', 'M')]))
+        first, second = tree.plugin_dirs('core')
+        write(first / 'records.json', '[]')
+        write(second / 'records.json', '[]')
+        write(tree.place('core', 'ini-source'), '[]')
+        write(tree.place('core', 'ini-built'), '')
+        shutil.copy(ROOT / 'justfile', self.root / 'justfile')
+        # The recipe runs the layout module and the tools from the fixture
+        # root, which tools/repo.py finds by its justfile and .git.
+        (self.root / '.git').mkdir()
+        # Python only: tools/voice holds a web app's packages.
+        shutil.copytree(ROOT / 'tools', self.root / 'tools', ignore=lambda folder, names: [
+            name for name in names if name in ('__pycache__', 'node_modules')
+            or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
         converter = self.root / 'failing-tes3conv'
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)
-        build = ['just', f'tes3conv={converter}', 'build']
-        (self.plugin.parent / 'second').mkdir()
-        (self.plugin.parent / 'second' / 'records.json').write_text('[]')
-        result = subprocess.run(build, cwd=self.root, capture_output=True, text=True)
-        self.assertNotEqual(result.returncode, 0)
+        # --no-deps skips the archive, which needs a git checkout of the assets.
+        command = ['just', '--no-deps', f'tes3conv={converter}', 'build']
+        result = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 17, result.stderr)
+        self.assertIn('build: first', result.stdout)
         self.assertNotIn('build: second', result.stdout)
-        self.source.write_text('invalid json')
-        result = subprocess.run(build, cwd=self.root, capture_output=True, text=True)
+        write(first / 'records.json', 'invalid json')
+        result = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
+        self.assertIn('build: first', result.stdout)
         self.assertNotIn('build: second', result.stdout)
+        self.assertIn('records.json', result.stderr)
 
 
 

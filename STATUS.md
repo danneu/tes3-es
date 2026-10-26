@@ -138,10 +138,6 @@ earlier owner call go to the owner.
   `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
   for every spoken line by tone, then use or retake each in voice-ui's
   review (TOOL-0528).
-- **FU1, FU2** (TOOL-0369;
-  `docs/plans/impl/261020-0900-layer-first-layout.md`): after one release,
-  remove the scripts/pass6/checks.sh stub and `just run-checks`; fix the
-  build-failure test that passes vacuously.
 
 ## Conventions worth remembering
 

@@ -349,7 +349,7 @@ DIGEST_DOCS: tuple[str, ...] = ('decisions', 'tooling', 'digest')
 # Where a check can read a repository file: an untracked file here is part of
 # what a run verifies, so it enters the receipt's tree (`worktree_tree`). A
 # static superset of `basis` (tests/test_checks.py pins that).
-INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'scripts/', 'tests/', 'docs/', 'nix/')
+INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'tests/', 'docs/', 'nix/')
 INPUT_FILES: tuple[str, ...] = ('justfile', 'flake.nix', 'flake.lock')
 # The executables the checks run, by the name the commands use.
 TOOLS: tuple[str, ...] = ('python3', 'just', 'nix', 'tes3conv', 'hunspell')
@@ -521,8 +521,7 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     paths: set[Path] = set()
     for layer_id in layers:
         paths |= layout.own_inputs(layer_id)
-    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('scripts', '*.sh'),
-                               ('tests', '*.py')]:
+    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('tests', '*.py')]:
         paths.update((root / directory).rglob(pattern))
     paths.update(root.glob('flake.*'))
     paths.add(root / 'justfile')

@@ -616,10 +616,16 @@ each.
 
 ## Follow Up
 
-- FU1. One release after C8, remove the `scripts/pass6/checks.sh` stub
-  and `just run-checks`, and the I1 exemption for the stub.
-- FU2. The build-failure test of the check runner passes without
-  reaching its point (noted at C4b); make it fail when the build fails.
+- FU1. Done (2026-10-25). One release after C8, remove the
+  `scripts/pass6/checks.sh` stub and `just run-checks`, and the I1
+  exemption for the stub.
+- FU2. Done (2026-10-25). The build-failure test of the check runner
+  passes without reaching its point (noted at C4b); make it fail when the
+  build fails. It died in the `bsa` dependency on a missing
+  `tools.layout`, and its layer declared one plugin, so `build: second`
+  could never print. It now declares two plugins, copies the tools,
+  skips the archive with `--no-deps`, and asserts that the first plugin
+  was built.
 - FU3. Decide the old root `tmp/` and `out/` caches and the
   `.DS_Store`-only `src/` and `data/` folders left on disk (C5); the
   orchestrator raises them with the owner.
