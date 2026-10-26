@@ -16,7 +16,7 @@ import zipfile
 
 from fixture_layers import Declared, build, isolated_git_env, write
 from tools import layout
-from tools.build import changelog, publish, release
+from tools.build import publish, release
 
 HEADER = '# layer\tversion\tsha256\tnote\n'
 
@@ -45,7 +45,7 @@ class PublishTests(unittest.TestCase):
         self.root = base / 'repo'
         self.root.mkdir()
         self.env = isolated_git_env()
-        self.git = changelog.runner('git', self.root, self.env)
+        self.git = publish.runner('git', self.root, self.env)
         self.tree = build(self.root,
                           Declared('core', masters=['M'], plugins=[('M (es)', 'M')],
                                    version='1.0.0'),
@@ -58,12 +58,11 @@ class PublishTests(unittest.TestCase):
         self.sh('add', '.')
         self.sh('commit', '-q', '-m', 'start')
         self.start = self.sh('rev-parse', 'HEAD')
-        self.sh('commit', '-q', '--allow-empty', '-m', 'fix', '-m',
-                'Changelog: core: Arreglado el «diario».')
+        self.sh('commit', '-q', '--allow-empty', '-m', 'fix')
         self.commit = self.sh('rev-parse', 'HEAD')
-        self.sh('commit', '-q', '--allow-empty', '-m', 'after', '-m',
-                'Changelog: mod: No va en estas notas.')
+        self.sh('commit', '-q', '--allow-empty', '-m', 'after')
         self.sh('push', '-q', 'origin', 'master')
+        self.notes = str(write(base / 'notes.md', '## core 1.0.0\n\n- Arreglado el «diario».\n'))
         self.zips: dict[str, Path] = {}
         for item in self.tree.ordered():
             self.release(item.id, f'{item.id} files', self.commit)
@@ -104,7 +103,7 @@ class PublishTests(unittest.TestCase):
         return err
 
     def test_success_creates_the_draft_with_the_exact_argv(self) -> None:
-        code, out, err, fake = self.main('--since', self.start)
+        code, out, err, fake = self.main('--notes-file', self.notes)
         self.assertEqual(code, 0, err)
         notes = self.tree.tmp('core') / 'release-notes-v1.0.0.md'
         self.assertEqual(fake.calls, [
@@ -113,54 +112,34 @@ class PublishTests(unittest.TestCase):
              '--title', '1.0.0', '--notes-file', str(notes),
              str(self.zips['core']), str(self.zips['mod'])]])
         self.assertEqual(notes.read_text(encoding='utf-8'),
-                         '## core 1.0.0\n\n- Arreglado el «diario».\n\n'
-                         '## mod 1.0.0\n\nSin cambios.\n')
+                         '## core 1.0.0\n\n- Arreglado el «diario».\n')
         self.assertIn('https://github.com/o/r/releases/tag/v1', out)
 
-    def test_the_range_starts_at_the_previous_tag(self) -> None:
-        self.sh('tag', 'v0.9.0', self.start)
-        code, _, err, fake = self.main()
-        self.assertEqual(code, 0, err)
-        notes = self.tree.tmp('core') / 'release-notes-v1.0.0.md'
-        self.assertIn('Arreglado', notes.read_text(encoding='utf-8'))
-
-    def test_a_tag_on_the_commit_is_no_refusal_and_no_start(self) -> None:
+    def test_a_tag_on_the_commit_is_no_refusal(self) -> None:
         self.sh('tag', '-a', '-m', 'v', 'v1.0.0', self.commit)
         self.sh('push', '-q', 'origin', 'v1.0.0')
-        self.assertIn('--since', self.refused())
-        code, _, err, _ = self.main('--since', self.start)
+        code, _, err, _ = self.main('--notes-file', self.notes)
         self.assertEqual(code, 0, err)
-
-    def test_notes_file_replaces_the_trailers(self) -> None:
-        given = write(self.root / 'notes.md', '## Notas a mano\n')
-        code, _, err, fake = self.main('--notes-file', str(given))
-        self.assertEqual(code, 0, err)
-        notes = self.tree.tmp('core') / 'release-notes-v1.0.0.md'
-        self.assertEqual(notes.read_text(encoding='utf-8'), '## Notas a mano\n')
-        self.assertEqual(fake.calls[-1][:2], ['release', 'create'])
-
-    def test_no_tag_and_no_since_is_refused(self) -> None:
-        self.assertIn('pass --since', self.refused())
 
     def test_a_missing_row_is_refused(self) -> None:
         self.table.write_text(''.join(line for line in self.table.read_text().splitlines(True)
                                       if not line.startswith('mod\t')))
-        self.assertIn('no releases.tsv row for mod 1.0.0', self.refused('--since', self.start))
+        self.assertIn('no releases.tsv row for mod 1.0.0', self.refused('--notes-file', self.notes))
 
     def test_rows_naming_two_commits_are_refused(self) -> None:
         text = self.table.read_text()
         last = text.rindex(self.commit[:12])
         self.table.write_text(text[:last] + self.start[:12] + text[last + 12:])
-        self.assertIn('different commits', self.refused('--since', self.start))
+        self.assertIn('different commits', self.refused('--notes-file', self.notes))
 
     def test_an_unknown_commit_is_refused(self) -> None:
         self.rewrite_rows(self.commit[:12], 'deadbeef0000')
-        self.assertIn('not in this clone', self.refused('--since', self.start))
+        self.assertIn('not in this clone', self.refused('--notes-file', self.notes))
 
     def test_a_missing_zip_is_refused_and_a_dirty_one_is_not_read(self) -> None:
         dirty = self.zips['mod'].with_name('mod-1.0.0-dirty.zip')
         self.zips['mod'].rename(dirty)
-        self.assertIn('mod-1.0.0.zip is missing', self.refused('--since', self.start))
+        self.assertIn('mod-1.0.0.zip is missing', self.refused('--notes-file', self.notes))
 
     def test_a_zip_with_other_content_is_refused(self) -> None:
         item = self.tree.layer('mod')
@@ -168,64 +147,55 @@ class PublishTests(unittest.TestCase):
         write(folder / 'a.txt', 'changed')
         release.write_zip(folder, self.zips['mod'])
         self.assertIn('does not hold what its row records',
-                      self.refused('--since', self.start))
+                      self.refused('--notes-file', self.notes))
 
     def test_a_commit_origin_lacks_is_refused(self) -> None:
         self.sh('commit', '-q', '--allow-empty', '-m', 'unpushed')
         local = self.sh('rev-parse', 'HEAD')
         self.rewrite_rows(self.commit[:12], local[:12])
-        self.assertIn('push it (or fetch) first', self.refused('--since', self.start))
+        self.assertIn('push it (or fetch) first', self.refused('--notes-file', self.notes))
 
     def test_a_note_naming_no_commit_is_refused(self) -> None:
         self.rewrite_rows(f'built from {self.commit[:12]}\n', 'built from nope\n')
-        self.assertIn('names no commit', self.refused('--since', self.start))
+        self.assertIn('names no commit', self.refused('--notes-file', self.notes))
 
     def test_a_missing_origin_master_is_refused(self) -> None:
         self.sh('update-ref', '-d', 'refs/remotes/origin/master')
-        self.assertIn('cannot compare', self.refused('--since', self.start))
+        self.assertIn('cannot compare', self.refused('--notes-file', self.notes))
 
     def test_an_unreachable_remote_is_refused(self) -> None:
         self.sh('remote', 'set-url', 'origin', str(self.root / 'missing.git'))
-        self.assertIn('cannot read the remote tags', self.refused('--since', self.start))
+        self.assertIn('cannot read the remote tags', self.refused('--notes-file', self.notes))
 
     def test_a_zip_with_a_stray_entry_is_refused(self) -> None:
         with zipfile.ZipFile(self.zips['mod'], 'a') as archive:
             archive.writestr('stray.txt', 'x')
-        self.assertIn('cannot be read', self.refused('--since', self.start))
+        self.assertIn('cannot be read', self.refused('--notes-file', self.notes))
 
     def test_an_unreadable_notes_file_is_refused(self) -> None:
         self.assertIn('cannot read', self.refused('--notes-file', str(self.root / 'none.md')))
 
     def test_a_local_tag_elsewhere_is_refused(self) -> None:
         self.sh('tag', 'v1.0.0', self.start)
-        self.assertIn('the local tag v1.0.0 names', self.refused('--since', self.start))
+        self.assertIn('the local tag v1.0.0 names', self.refused('--notes-file', self.notes))
 
     def test_a_remote_tag_elsewhere_is_refused(self) -> None:
         self.sh('tag', '-a', '-m', 'v', 'v1.0.0', self.start)
         self.sh('push', '-q', 'origin', 'v1.0.0')
         self.sh('tag', '-d', 'v1.0.0')
         self.assertIn('the remote tag v1.0.0 names ' + self.start[:12],
-                      self.refused('--since', self.start))
+                      self.refused('--notes-file', self.notes))
 
     def test_an_existing_release_is_refused(self) -> None:
         self.assertIn('has a release for v1.0.0',
-                      self.refused('--since', self.start, gh=FakeGh(view=(0, 'v1.0.0'))))
+                      self.refused('--notes-file', self.notes, gh=FakeGh(view=(0, 'v1.0.0'))))
 
     def test_a_gh_failure_other_than_not_found_is_refused(self) -> None:
-        err = self.refused('--since', self.start, gh=FakeGh(view=(1, 'HTTP 401: Bad creds')))
+        err = self.refused('--notes-file', self.notes, gh=FakeGh(view=(1, 'HTTP 401: Bad creds')))
         self.assertIn('HTTP 401', err)
 
-    def test_changelog_errors_are_refused(self) -> None:
-        self.sh('commit', '-q', '--allow-empty', '-m', 'bad', '-m', 'Changelog: nope: X.')
-        bad = self.sh('rev-parse', 'HEAD')
-        self.sh('push', '-q', 'origin', 'master')
-        self.rewrite_rows(self.commit[:12], bad[:12])
-        err = self.refused('--since', self.start)
-        self.assertIn("unknown layer 'nope'", err)
-        self.assertIn('trailers have errors', err)
-
     def test_a_failed_create_fails(self) -> None:
-        code, _, err, _ = self.main('--since', self.start, gh=FakeGh(create=(1, 'boom')))
+        code, _, err, _ = self.main('--notes-file', self.notes, gh=FakeGh(create=(1, 'boom')))
         self.assertEqual(code, 1)
         self.assertIn('gh release create failed: boom', err)
 

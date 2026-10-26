@@ -1,13 +1,6 @@
 # AGENTS.md
 
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`. No attribution lines.
-- A commit a player would notice ends with one trailer line per layer it
-  changes, the release notes' text: `Changelog: <layer id>: <texto para el
-  jugador>` (e.g. `Changelog: core: El mapa de Sadrith Mora rotula bien la
-  casa del consejo.`). Keep each on one line, in the last paragraph: git
-  drops a wrapped one silently. Check with `just changelog` before pushing.
-  Tooling, docs and refactors carry none.
-- Prefer `rg` (ripgrep) over `grep`.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`. No attribution lines.- Prefer `rg` (ripgrep) over `grep`.
 - Use typed Python: annotate parameters and return values, and type
   collections where inference falls short.
 - Prose is plain ASCII, but Spanish text keeps its accents and punctuation

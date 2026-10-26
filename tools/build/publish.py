@@ -1,6 +1,6 @@
 """Create the GitHub draft release of the current version (TOOL-0533).
 
-Usage: python3 -m tools.build.publish [--since <rev>] [--notes-file <path>]
+Usage: python3 -m tools.build.publish --notes-file <path>
 
 `just publish` passes its arguments here. The version is the root
 layer.toml's. It refuses, naming the reason, unless:
@@ -12,12 +12,11 @@ layer.toml's. It refuses, naming the reason, unless:
 - `origin/master` holds that commit, so the remote has it;
 - no local or remote tag `v<version>` names another commit, and GitHub
   has no release for that tag;
-- the notes can be made: from the commit's `Changelog:` trailers since the
-  previous `v*` tag or `--since` (tools/build/changelog.py), with no
-  error. `--notes-file` replaces them, for a release whose commits carry
-  no trailers; the trailers are then not read.
+- the notes file can be read. It is written for each release from the
+  commits since the previous `v*` tag, Spanish first and the English
+  under it (README.md#workflow).
 
-Then it writes the notes to the root layer's tmp folder and runs
+Then it copies the notes to the root layer's tmp folder and runs
 `gh release create v<version> --draft --target <commit> --title <version>
 --notes-file <notes> <zips>`, and prints the draft's URL. The owner
 publishes the draft by hand; the tag is made then, on that commit.
@@ -25,16 +24,27 @@ publishes the draft by hand; the tag is made then, on that commit.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import subprocess
 import sys
 
-from tools.build import changelog, release
-from tools.build.changelog import ChangelogError, Run
+from tools.build import release
 from tools.layout import Tree, tree
 
 BUILT = re.compile(rf'^{release.BUILT_FROM}([0-9a-f]{{7,40}})$')
+
+Run = Callable[[Sequence[str]], subprocess.CompletedProcess[str]]
+
+
+def runner(program: str, cwd: Path, env: dict[str, str] | None = None) -> Run:
+    """Run `program` with arguments in `cwd`, capturing UTF-8 text."""
+    def run(args: Sequence[str]) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([program, *args], cwd=cwd, env=env, capture_output=True,
+                              encoding='utf-8', errors='replace')
+    return run
 
 
 class Refused(Exception):
@@ -133,48 +143,30 @@ def check_remote(commit: str, tag: str, git: Run, gh: Run) -> None:
         raise Refused(f'cannot ask GitHub for the release {tag}: {done.stderr.strip()}')
 
 
-def release_notes(layout: Tree, commit: str, tag: str, since: str | None,
-                  notes_file: Path | None, git: Run) -> str:
-    if notes_file is not None:
-        try:
-            return notes_file.read_text(encoding='utf-8')
-        except OSError as error:
-            raise Refused(f'cannot read {notes_file}: {error}') from error
-    try:
-        found = changelog.read(git, changelog.revision_range(git, since, commit, skip=tag),
-                               [item.id for item in layout.ordered()])
-    except ChangelogError as error:
-        raise Refused(str(error)) from error
-    changelog.report(found)
-    if found.errors:
-        raise Refused('the Changelog trailers have errors; fix the text with --notes-file')
-    return changelog.notes(layout, found.entries)
-
-
-def prepare(layout: Tree, since: str | None, notes_file: Path | None, git: Run,
-            gh: Run) -> Draft:
+def prepare(layout: Tree, notes_file: Path, git: Run, gh: Run) -> Draft:
     """Every check, then the draft; raises Refused."""
     version = layout.layer().version
     tag = f'v{version}'
     commit = recorded_commit(layout, version, git)
     zips = checked_zips(layout, version)
     check_remote(commit, tag, git, gh)
-    notes = release_notes(layout, commit, tag, since, notes_file, git)
+    try:
+        notes = notes_file.read_text(encoding='utf-8')
+    except OSError as error:
+        raise Refused(f'cannot read {notes_file}: {error}') from error
     return Draft(tag, version, commit, notes, zips)
 
 
 def main(argv: list[str] | None = None, git: Run | None = None, gh: Run | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0], allow_abbrev=False)
-    parser.add_argument('--since', help='the revision the notes start after (default: the '
-                                        'previous v* tag)')
-    parser.add_argument('--notes-file', type=Path,
-                        help='use this Markdown as the notes instead of the trailers')
+    parser.add_argument('--notes-file', type=Path, required=True,
+                        help='the release notes in Markdown')
     args = parser.parse_args(argv)
     layout = tree()
-    git = git or changelog.runner('git', layout.root)
-    gh = gh or changelog.runner('gh', layout.root)
+    git = git or runner('git', layout.root)
+    gh = gh or runner('gh', layout.root)
     try:
-        draft = prepare(layout, args.since, args.notes_file, git, gh)
+        draft = prepare(layout, args.notes_file, git, gh)
     except (Refused, OSError, ValueError) as error:
         print(f'publish: refused: {error}', file=sys.stderr)
         return 1
