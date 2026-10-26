@@ -239,7 +239,7 @@ its line in its commit; one superseding another deletes it and its cite
 - Every link tool matches topic ids as OpenMW's KeywordSearch does; a reference text counts only its whole-word links. (TOOL-0142)
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in its own profile, buttons and maps redrawn in our font. (TOOL-0515, TOOL-0516, TOOL-0517)
-- Nix pins the Rust CLIs; `nix develop` is the only setup step (`README.md#setup`).
+- Nix pins the Rust CLIs; `nix develop` is the only setup step (`docs/DEVELOPMENT.md#setup`).
 - A variety lexicon row needs no code change (`tools/checks/literals.py#required` derives each prefilter); "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`; lint fails a `name` row matching no Spanish name. (DEC-0333, TOOL-0181)
 - `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>" and refuses a pair left alike unless a note starts "unsplit:" or "identical:". (TOOL-0465, TOOL-0466)
@@ -267,7 +267,7 @@ its line in its commit; one superseding another deletes it and its cite
 
 ## Release
 
-- `just release` ships loose files, no BSA or `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked `data=`, `content=` and `fallback=` block pasted at the end of openmw.cfg, with no `config=` chaining (README.md#players). `fallback=` lines cover only the ini text keys (`tools/build/fallback.py#TEXT_KEYS`); a missing one fails the build.
+- `just release` ships loose files, no BSA or `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked `data=`, `content=` and `fallback=` block pasted at the end of openmw.cfg, with no `config=` chaining (docs/DEVELOPMENT.md#the-release-folder). `fallback=` lines cover only the ini text keys (`tools/build/fallback.py#TEXT_KEYS`); a missing one fails the build.
 - The release's default font is `layers/core/assets/Fonts/TES3ES_Cards.*` (the paste block's last `fallback=`), rebuilt byte for byte by `just font`; `just glyphs` requires every text character outside Daedric-face spans in its cmap and Codes. Never drop "¿" or "¡". (TOOL-0374)
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, its folder unversioned. (TOOL-0369)
 - Bare `just release` releases every layer. A version's first release from a clean tree writes its zip and a row of core's `releases.tsv` (folder hash); a matching row is `unchanged`; other content, or a dirty tree, is refused, or with `--dirty` zipped as `-dirty` with no row. One refusal writes nothing. Every layer shares core's version. (TOOL-0532)

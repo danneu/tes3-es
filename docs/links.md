@@ -83,7 +83,7 @@ Columns:
 |---|---|
 | `kind` | `link`, `accident`, `en-accident` or `en-drop` |
 | `id` | the DialogueInfo id. `*` is allowed only on `en-*` rows and covers every line |
-| `dialogue` | the line's own topic (Greeting 1, a Topic id...). Filled only for an INFO id Bethesda reused in two topics, the README `topic` column case; empty otherwise |
+| `dialogue` | the line's own topic (Greeting 1, a Topic id...). Filled only for an INFO id Bethesda reused in two topics, the reused-id case (DEC-0045); empty otherwise |
 | `topic` | a Spanish topic id for `link` and `accident`, an English topic id for `en-*` |
 | `word` | `accident` only: the lowercased word the engine's match sits in, run on to the end of the word (`vas`, `guarda`, `lanzado`) |
 | `note` | free prose; optional except where a problem class below requires it |

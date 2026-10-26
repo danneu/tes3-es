@@ -14,7 +14,7 @@ layer.toml's. It refuses, naming the reason, unless:
   has no release for that tag;
 - the notes file can be read. It is written for each release from the
   commits since the previous `v*` tag, Spanish first and the English
-  under it (README.md#workflow).
+  under it (docs/DEVELOPMENT.md#releasing).
 
 Then it copies the notes to the root layer's tmp folder and runs
 `gh release create v<version> --draft --target <commit> --title <version>

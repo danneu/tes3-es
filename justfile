@@ -34,7 +34,7 @@ fetch-references:
 
 # The archive is for the custom engine, which loads Morrowind-style
 # layered archives; the OpenMW release ships loose files instead
-# (README.md#players). Staging prevents untracked files (such as
+# (docs/DEVELOPMENT.md#the-release-folder). Staging prevents untracked files (such as
 # .DS_Store) and OpenMW-only l10n files from entering the archive.
 # Pack a layer's tracked game assets into a TES3 BSA for the custom engine
 bsa layer="":

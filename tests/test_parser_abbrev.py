@@ -1,4 +1,4 @@
-"""Parsers whose options share a prefix refuse abbreviations (README.md#workflow).
+"""Parsers whose options share a prefix refuse abbreviations.
 
 With abbreviations on, argparse reads an unknown option as any longer option
 it begins, so `--ids` given to a parser that has only `--ids-file` names the

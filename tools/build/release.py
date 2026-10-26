@@ -235,7 +235,7 @@ def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Write a translation layer's player folder at `folder`, which must not
     exist: the built plugins in load order with their .top files, the
     tracked assets, LEEME.txt, VERSION and pegar-en-openmw.cfg, the block a
-    player pastes at the end of openmw.cfg (README.md#players)."""
+    player pastes at the end of openmw.cfg (docs/DEVELOPMENT.md#the-release-folder)."""
     item = layout.layer(layer)
     out = layout.out(item.id)
     content = layout.content(item.id)

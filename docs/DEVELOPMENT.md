@@ -1,0 +1,142 @@
+# Development
+
+How to work in this repository: where things are, setup, the commands, and
+the steps of a batch run and a release. It is for people and agents alike.
+The rules live elsewhere: `docs/DIGEST.md` sums up the live ones by topic,
+each tool's docstring is its manual, and `docs/checks.md` says what to do
+when a check fails. AGENTS.md adds how agents work.
+
+## Where things live
+
+    layers/<id>/        one layer; `core` is the root, the mod layers sit on it
+      layer.toml        parent, version (root only), release name, masters, plugins
+      plugins/<plugin>/ the JSON to edit: NN_<Type>.json, NN_Dialogue/SSSS_<id>.json
+      assets/           art, Spanish voice audio, l10n/, Fonts/, Morrowind.ini
+      ini/              the Morrowind.ini text as `Ini` records
+      terms/            the term store
+      topics.tsv        the topic registry
+      links.tsv         the declared topic links (docs/links.md)
+      keep/             exception files and word lists
+      tables/           hand-kept tables the tools read (docs/tables.md)
+      voice/            voice assignments, provenance, progress bar
+      dist/             LEEME.txt
+      DEVIATIONS.md     where the plugin departs from its source (DEV- entries)
+    out/<id>/, tmp/<id>/  builds and reports (ignored by git)
+    release/            zips (ignored by git)
+    docs/               logs, digest, guidelines, roadmap, briefs/, plans/, evidence/
+    tools/              Python, run as `python3 -m tools.<concern>.<module>`
+    tests/              `python3 -m unittest discover -s tests`
+
+`tools/layout.py` owns every path. Do not rename the `NN_` and `SSSS_`
+files: the prefixes keep record order. A record key starting with `_` is
+editor-only; `"_note"` says why a record reads as it does (DEC-0006).
+
+## Setup
+
+- `nix develop` gives every tool (it needs flakes enabled). With direnv,
+  copy `.envrc.example` to `.envrc`; the real one stays untracked.
+- Set `MW_DATA` to the English game's `Data Files`. Alignment, most checks
+  and the voice tools stop without it.
+- The masters are GOG's Morrowind GOTY 1.6.0.1820. Check them with `md5`:
+
+      Morrowind.esm  8bb62fbd41ce4563fa7961f03a5f43ee
+      Tribunal.esm   a4af4712efd0a184c2a91305f5fde672
+      Bloodmoon.esm  13f1de00f34c4df2fce9253b0356f5c5
+
+  On macOS or Linux, `nix run nixpkgs#innoextract -- -d <dir> <setup .exe>`
+  unpacks the installer.
+- `just fetch-references` checks out OpenMW's `stable` tag into
+  `references/openmw/` (ignored by git). Cite its commit and source paths
+  when you use it as evidence of engine behaviour.
+
+## Commands
+
+`just` lists every recipe. A recipe that reads a layer takes it first, or
+as `--layer <id>`; the default is `core`.
+
+    just find "text seen in game"   # find the record
+    just en <type> <id>             # its English and Spanish
+    just ctx <type> <id>            # all its context: speaker, filters, journals, twins, links
+    just term <form>                # settled terminology
+    just build [layer]              # plugins and assets -> out/<layer>/
+    just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
+    just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
+    just check [layer]              # the full check set, with a receipt
+    just check-quick [layer]        # reuses unchanged checks; never verifies
+    nix develop -c just spell       # 0 unknown words
+    just batch-extract / batch-apply    # the reviewed-batch round trip
+    just run prepare|finish ...     # a batch run (TOOL-0345)
+    just release [layer] [--dirty]  # checked, recorded zips (TOOL-0532)
+    just publish --notes-file <notes>   # the zips as a GitHub draft (TOOL-0533)
+    just voice-ui                   # voice lines in a local browser tool
+    just voice-progress             # redraw the README progress bar
+
+Rename topic ids only with `tools/edit/rename_topic.py` and cell names only
+with `tools/edit/rename_cell.py`. No script edits a record in
+`spell-nofix.txt` or `variety-keep.txt`.
+
+## Checks
+
+`just check` runs the whole set (`tools/checks/runner.py#commands_for`) and
+must pass before every commit (TOOL-0526). `just check-quick` is for fast
+feedback only. A reviewed finding is accepted by a row in the layer's
+`keep/`; a row that excuses nothing fails its check.
+
+## A batch run
+
+A pass that edits many records against a written spec runs on
+`.claude/workflows/translate-batches.js`:
+
+1. Write the pass's brief in `docs/briefs/` and commit it. Model it on
+   `docs/briefs/20260904-variety-brief.md`, with the "Topic links" section
+   of `docs/briefs/20261016-links-brief-paragraph.md`.
+2. `just run prepare` extracts the batches.
+3. The workflow sends each chunk to a writer, then to an Opus verifier,
+   which fixes clear defects and reports disputes.
+4. The owner decides the disputes.
+5. `just run finish <args> --apply` writes the chunks and the player-sex
+   verdicts and runs the checks. Commit with the subject it drafts, which
+   ends in the run's `RUN-A###` token.
+
+## Releasing
+
+Only when the owner asks. Every layer shares core's version.
+
+1. Bump `version` in `layers/core/layer.toml`; `just check`; commit.
+2. `just release`: every layer must come out `clean`. Commit the
+   `releases.tsv` rows it writes, and push.
+3. Write the notes from `git log v<previous>..`: what a player would
+   notice, a section per layer, Spanish first and the English under a
+   `---`. Name in-game things as the game does (`just term`). A mod
+   layer with no change of its own says it was rebuilt on core.
+4. `just publish --notes-file <notes>` makes a GitHub draft. The owner
+   reads and publishes it; that creates the `v<version>` tag.
+
+## The release folder
+
+Each zip holds one folder, an OpenMW data directory: the plugins, the
+assets, `LEEME.txt` and `pegar-en-openmw.cfg`. The player pastes that block
+at the end of their openmw.cfg and sets its `data=` path. It loads the
+plugins after the English masters, and its last `fallback=` line makes our
+font the default (TOOL-0374). What the folder leaves out, and why:
+
+- No version in the folder name, so the pasted `data=` path survives an
+  upgrade.
+- No `openmw.cfg` for a `config=` line: OpenMW makes the last config
+  directory the user one, so settings and logs would land in the folder and
+  be lost on upgrade
+  (`components/files/configurationmanager.cpp#ConfigurationManager::getUserConfigPath`).
+- No `user-data=` or `replace=` line: one moves the player's saves, the
+  other drops their earlier config
+  (`components/files/configurationmanager.cpp#ConfigurationManager::addCommonOptions`).
+- No BSA: a loose file overrides any BSA
+  (`components/vfs/registerarchives.cpp#VFS::registerArchives`). `just bsa`
+  builds one for the custom engine only.
+
+## tes3conv round trips
+
+tes3conv writes a canonical form, so a plugin read and written back is not
+byte-identical. After one round trip the output is fixed. The changes do
+not matter to the engine: empty subrecords dropped, trailing NULs, zeroed
+padding, recomputed counters, the Deleted flag on DELE records, and cell
+references in tes3conv's own order. Compare records, not files.
