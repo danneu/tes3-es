@@ -48,6 +48,8 @@ Cite its commit and source paths when you use it as evidence.
     just run prepare|finish ...         # a run around the workflow (TOOL-0345)
     just check [layer]                  # the full check set in one go
     just check-quick [layer]            # reuses unchanged checks; never verifies
+    just release [layer] [--dirty]      # zip every layer; record a clean release (TOOL-0532)
+    just publish --notes-file <notes>   # the recorded zips as a GitHub draft (TOOL-0533)
 
 Rename topic ids only with `tools/edit/rename_topic.py` and cell names only
 with `tools/edit/rename_cell.py`. No script edits a record in
@@ -117,3 +119,17 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   you touch and measure before and after. Usual rules apply: tests,
   `just check`, a TOOLING entry (or a draft). If you can't edit tools,
   report the gap.
+
+## Releasing
+
+Only when the owner asks. All layers share core's version (TOOL-0532).
+
+1. Bump `version` in `layers/core/layer.toml`; `just check`; commit.
+2. `just release`: every layer must come out `clean`. Commit the
+   `releases.tsv` rows it writes, and push.
+3. Write the notes from `git log v<previous>..`: what a player would
+   notice, a section per layer, Spanish first and the English under a
+   `---`. Name in-game things as the game does (`just term`). A mod
+   layer with no change of its own says it was rebuilt on core.
+4. `just publish --notes-file <notes>` makes a GitHub draft (TOOL-0533).
+   The owner reads and publishes it; that creates the `v<version>` tag.
