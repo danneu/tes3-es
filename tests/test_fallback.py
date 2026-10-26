@@ -83,8 +83,9 @@ class FontLineTests(unittest.TestCase):
         self.assertFalse(any(line.startswith("fallback=Fonts_Font_2") for line in lines))
 
     def test_the_release_passes_the_layer_font(self) -> None:
-        justfile = (ROOT / "justfile").read_text(encoding="utf-8")
-        self.assertIn('--font "$({{layout}} path "$L" font)"', justfile)
+        source = (ROOT / "tools" / "build" / "release.py").read_text(encoding="utf-8")
+        self.assertIn("fallback.lines(layout.path(item.id, 'ini-built'), "
+                      "layout.path(item.id, 'font'))", source)
 
 
 if __name__ == "__main__":

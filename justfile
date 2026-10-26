@@ -9,8 +9,8 @@
 #   just build     a layer's plugins -> its out folder, with the assets packed
 #                  into a BSA; openmw.cfg reads that folder and the assets
 #                  directly ($OPENMW_DATA optionally copies the plugins elsewhere)
-#   just release   the built plugins, the assets, the player notes and
-#                  pegar-en-openmw.cfg -> release/<name>/ and its zip
+#   just release   every layer (or one) checked, assembled and zipped as
+#                  release/<name>-<version>.zip, each clean release recorded
 #   just check     the check set of a layer, with a receipt
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
@@ -481,56 +481,22 @@ batch-apply-dry layer batch:
 replace fixes *args:
     python3 -m tools.edit.replace "{{fixes}}" {{args}}
 
-# The release folder is a plain OpenMW data directory: the layer's built
-# plugins, its tracked assets, LEEME.txt (from its player notes) and
+# A release folder is a plain OpenMW data directory: the layer's built
+# plugins, core's tracked assets, LEEME.txt (from its player notes) and
 # pegar-en-openmw.cfg, the lines a player pastes at the end of their own
-# openmw.cfg (data= with a placeholder path, content= in load order, the
-# Morrowind.ini text as fallback= lines, and last the default font). It is not chained with config=:
-# OpenMW makes the last config directory the user one, so settings,
-# keybindings and logs would land in it.
-# The asset copy names its folders; a new asset folder is left out
-# until it is added there. l10n ships loose, not in the BSA: OpenMW
-# finds `l10n/<Context>/<locale>.yaml` in any data directory and builds
-# the Options language list from those file stems.
-# Assemble the player folder and zip it
-release layer="": (check layer) (build layer)
-    #!/usr/bin/env bash
-    set -euo pipefail
-    L=$({{layout}} layer "{{layer}}")
-    if [ -n "$({{layout}} mod "$L")" ]; then python3 -m tools.mods.release --layer "$L"; exit 0; fi
-    name=$({{layout}} release "$L")
-    version=$({{layout}} version "$L")
-    out=$({{layout}} out "$L")
-    art=$({{layout}} path "$L" assets)
-    folder="release/${name:?}"
-    rm -rf "$folder" "release/$name"*.zip
-    mkdir -p "$folder"
-    while IFS= read -r plugin; do
-        cp "$out/$plugin" "$folder/"
-        top="$out/${plugin%.esp}.top"
-        if [ -f "$top" ]; then cp "$top" "$folder/"; fi
-    done < <({{layout}} content "$L")
-    # `git ls-files` still names a file deleted but not yet staged;
-    # --ignore-missing-args lets the copy pass without it.
-    (cd "$art" && git ls-files -z Bookart Fonts Sound Textures l10n) \
-        | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$folder/"
-    sed "s/@VERSION@/$version/" "$({{layout}} path "$L" leeme)" > "$folder/LEEME.txt"
-    printf '%s\n' "$version" > "$folder/VERSION"
-    {
-        echo "# --- $name: inicio ---"
-        echo "# $name $version: Morrowind en español para OpenMW. Instrucciones en LEEME.txt."
-        echo '# Pega todo este bloque al final de tu openmw.cfg y cambia la ruta de'
-        echo "# data= por la ruta completa de la carpeta $name."
-        echo "data=\"/ruta/completa/a/$name\""
-        while IFS= read -r plugin; do
-            echo "content=$plugin"
-        done < <({{layout}} content "$L")
-        python3 -m tools.build.fallback "$({{layout}} path "$L" ini-built)" \
-            --font "$({{layout}} path "$L" font)"
-        echo "# --- $name: fin ---"
-    } > "$folder/pegar-en-openmw.cfg"
-    (cd release && zip -qr "$name-$version.zip" "$name")
-    ls -la "release/$name-$version.zip"
+# openmw.cfg (data= with a placeholder path, content= in load order, and for
+# core the Morrowind.ini text as fallback= lines and last the default font).
+# It is not chained with config=: OpenMW makes the last config directory the
+# user one, so settings, keybindings and logs would land in it.
+# tools/build/release.py runs the check set once (it builds what ships),
+# assembles every named layer, compares each folder's hash with the
+# root layer's `releases` table, and only then writes: a clean release's zip and
+# row, or with --dirty a <name>-<version>-dirty.zip and no row. One refused
+# layer writes nothing (TOOL-0532).
+# Release every layer, or one: `just release [layer] [--dirty]`
+[positional-arguments]
+release *args:
+    python3 -m tools.build.release "$@"
 
 # The OpenMW binary `just play` starts.
 export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")

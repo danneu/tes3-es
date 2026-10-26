@@ -1,0 +1,13 @@
+# Every clean release of every layer of the tree (TOOL-0532). `just release`
+# writes a row when it zips a layer's version for the first time from a
+# clean tree, and never edits one: a version that later assembles to other
+# bytes must be bumped, or released with `--dirty` as a `-dirty` zip that
+# leaves no row (tools/build/release.py). Commit the row with the release.
+#
+# Columns, tab-separated:
+#   layer    the layer id
+#   version  the layer.toml version the zip carries
+#   sha256   the content hash of the assembled folder
+#            (tools/build/release.py#content_hash)
+#   note     the commit the release was built from
+# layer	version	sha256	note

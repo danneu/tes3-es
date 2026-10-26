@@ -22,8 +22,8 @@ the Daedric scroll font, is left alone.
 Usage: python3 -m tools.build.fallback <Morrowind.ini> [--encoding cp1252]
        [--font <omwfont>]
 
-(`just release` passes the layer's built ini text and its `font` part,
-tools/layout.py.)
+(`just release` calls `lines` with the layer's built ini text and its
+`font` part, tools/build/release.py#assemble_translation.)
 """
 
 from __future__ import annotations

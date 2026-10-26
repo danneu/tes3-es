@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cache
 import json
 import os
@@ -120,6 +120,10 @@ PARTS: dict[str, Part] = {
     # defines them too, each with its reason (DEC-0530,
     # tools/build/corrections.py#select).
     'corrections-duplicates': Part('tables/corrections-duplicates.tsv'),
+    # Every clean release: layer, version and the content hash of its
+    # assembled folder, kept by the root layer for the whole tree
+    # (tools/build/release.py).
+    'releases': Part('tables/releases.tsv'),
     # Our verdict on each Patch for Purists lead, so a new PfP version shows
     # what changed (tools/pfp/leads.py, tools/checks/pfp_leads.py).
     'pfp-leads': Part('tables/pfp-leads.tsv'),
@@ -169,7 +173,8 @@ DOCS: dict[str, str] = {
 }
 
 # Parts no check reads: the assets, the voice records and the player notes
-# ship or document the layer; the frozen ledger is historical. The l10n
+# ship or document the layer; the frozen ledger is historical; the release
+# record is written after the checks pass. The l10n
 # files are an asset the checks do read (`l10n`, `typography`, `glyphs`), so
 # they are not here; nor is the voice provenance, which `voice-text` and
 # `player-sex-scan` read. A mod layer's build reads only which clips the
@@ -177,7 +182,7 @@ DOCS: dict[str, str] = {
 # never reused (tools/checks/runner.py#mod_commands), so audio stays here.
 UNCHECKED: frozenset[str] = frozenset({
     'assets', 'ini-built', 'audio', 'voices', 'voice-tones',
-    'voice-progress', 'leeme', 'term-ledger', 'migration-report'})
+    'voice-progress', 'leeme', 'term-ledger', 'migration-report', 'releases'})
 
 # The files of a directory part the checks read: the plugin and ini JSON and
 # the l10n YAML.
@@ -191,6 +196,8 @@ def is_directory(part: str) -> bool:
 
 TMP = 'tmp'
 OUT = 'out'
+# The release zips of every layer (Git-ignored).
+RELEASE = 'release'
 ENGLISH = 'tmp/en'
 # Where a mod layer's English source sits, one folder per layer: it is not
 # ours to commit, so the folder is Git-ignored (tools/mods/source.py).
@@ -252,7 +259,11 @@ def parse(path: Path) -> Layer:
         data = tomllib.loads(path.read_text(encoding='utf-8'))
     except (OSError, tomllib.TOMLDecodeError) as error:
         raise LayoutError(f'{path}: {error}') from error
-    keys = {'id', 'parent', 'version', 'release', 'masters', 'plugins'}
+    # Only the root layer declares a version: the whole tree releases under
+    # it (TOOL-0532), since a child's plugins carry its parent's text.
+    keys = {'id', 'parent', 'release', 'masters', 'plugins'}
+    if not data.get('parent'):
+        keys.add('version')
     if set(data) - {'mod', 'deviations'} != keys:
         raise LayoutError(f'{path}: keys must be exactly {sorted(keys)} (and an optional mod '
                           f'and deviations), not {sorted(data)}')
@@ -281,13 +292,16 @@ def parse(path: Path) -> Layer:
                 raise LayoutError(f'{path}: [mod] author must be a nonempty string')
         if '/' in mod or mod in ('.', '..'):
             raise LayoutError(f'{path}: mod plugin {mod!r} is not a file name')
-    for key in ('id', 'parent', 'version', 'release'):
+    named = [key for key in ('id', 'parent', 'version', 'release') if key in data]
+    for key in named:
         if not isinstance(data[key], str):
             raise LayoutError(f'{path}: {key} must be a string')
     name: str = data['id']
     if not LAYER_ID.fullmatch(name) or name != path.parent.name:
         raise LayoutError(f'{path}: id {name!r} must match its directory name')
     for key in ('version', 'release'):
+        if key not in data:
+            continue
         if not data[key]:
             raise LayoutError(f'{path}: {key} must not be empty')
     masters = _strings(data['masters'], f'{path}: masters')
@@ -304,7 +318,8 @@ def parse(path: Path) -> Layer:
     if mod is not None and (not data['parent'] or masters or plugins):
         raise LayoutError(f'{path}: a mod layer needs a parent and declares no master '
                           'and no plugin')
-    return Layer(id=name, parent=data['parent'] or None, version=data['version'],
+    # A child's version is the root's; Tree fills it in.
+    return Layer(id=name, parent=data['parent'] or None, version=data.get('version', ''),
                  release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
                  after=tuple(after), author=author)
@@ -330,6 +345,9 @@ class Tree:
         if len(roots) != 1:
             raise LayoutError(f'exactly one layer must have no parent, not {roots}')
         self.root_id: str = roots[0]
+        version = self.layers[self.root_id].version
+        self.layers = {name: replace(layer, version=version)
+                       for name, layer in self.layers.items()}
         self.order: list[str] = []
         visiting: set[str] = set()
 
@@ -614,6 +632,10 @@ class Tree:
         """A layer's built plugins and archive."""
         return self.root / OUT / self.layer(name).id
 
+    def releases(self) -> Path:
+        """Where every layer's release zips go."""
+        return self.root / RELEASE
+
     def doc(self, name: str) -> Path:
         if name not in DOCS:
             raise LayoutError(f'unknown doc {name!r}')
@@ -654,16 +676,18 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
     `plugins` is (directory, master) in load order; `mod` makes it a mod
     layer generating that plugin, a draft one with `draft`, with its own header
     `author`; `deviations` declares
-    the layer's DEV tag. Nothing else is created:
+    the layer's DEV tag; `version` is written for a root layer alone, since
+    a child takes the root's. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
     """
     path = root / LAYERS_DIR / name / DECLARATION
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [f'id = {json.dumps(name)}',
              f'parent = {json.dumps(parent or "")}',
-             f'version = {json.dumps(version)}',
              f'release = {json.dumps(release or name)}',
              f'masters = {json.dumps(masters, ensure_ascii=False)}']
+    if parent is None:
+        lines.insert(2, f'version = {json.dumps(version)}')
     if deviations is not None:
         lines.append(f'deviations = {json.dumps(deviations)}')
     if not plugins:

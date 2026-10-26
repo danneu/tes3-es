@@ -24,7 +24,8 @@ from tools import layout
 from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source,
                           player_sex, runner, speaker_sex)
 from tools.links import linkmap, phrase_forms
-from tools.mods import (generate, merge, overrides, release, source as mod_source_lib,
+from tools.build import release
+from tools.mods import (generate, merge, overrides, source as mod_source_lib,
                         store as mod_store)
 from tools.mods.renames import Maps
 
@@ -439,11 +440,11 @@ class DraftTests(Fixture):
     def test_release_refuses_a_draft(self) -> None:
         self.make(records=self.records(), draft=True)
         self.build()
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            self.assertEqual(release.release(self.tree, 'ed'), 1)
-        self.assertIn('release: layer ed is a draft', err.getvalue())
-        self.assertFalse((self.root / 'release').exists())
+        out = io.StringIO()
+        with layout.override(self.tree), contextlib.redirect_stdout(out):
+            self.assertEqual(release.main(['ed'], checks=lambda _layer: self.fail('checked')), 1)
+        self.assertIn('release: ed 0.0.0 refused: a draft', out.getvalue())
+        self.assertFalse(self.tree.releases().exists())
 
     def run_checks(self, commands: dict[str, list[str]]) -> tuple[Any, Any]:
         for name, value in (('worktree_tree', None), ('fingerprint', {})):

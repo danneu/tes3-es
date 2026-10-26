@@ -32,7 +32,8 @@ board is
 
 ### Players
 
-`just release` writes `release/<name>-<version>.zip`. Unzip it anywhere. The
+`just release core` writes `release/<name>-<version>.zip` (bare `just release`
+releases every layer; see [Workflow](#workflow)). Unzip it anywhere. The
 folder inside is an OpenMW data directory: the plugins, the assets,
 `LEEME.txt` (the install steps in Spanish, with the minimum OpenMW version and
 where openmw.cfg lives) and `pegar-en-openmw.cfg`. That file is a block
@@ -189,7 +190,7 @@ the rules for agents and commits.
 ### Where things live
 
     layers/<id>/        one layer; `core` is the root layer
-      layer.toml        its only declaration: parent, version, release name,
+      layer.toml        its only declaration: parent, version (root only), release name,
                         English masters, plugins in load order
       plugins/<plugin>/ the unpacked JSON (edit these): NN_<Type>.json per
                         record type, NN_Dialogue/SSSS_<id>.json per topic
@@ -204,10 +205,11 @@ the rules for agents and commits.
       keep/             the exception files and word lists
       tables/           hand-kept tables the tools read (docs/tables.md),
                         `corrections.tsv` among them (the base-game fixes)
+                        and core's `releases.tsv` (each clean release)
       voice/            voice assignments, provenance, progress bar
       dist/             LEEME.txt, shipped by `just release`
     out/<id>/, tmp/<id>/  a layer's build and its reports (ignored by git)
-    release/            `just release` output (ignored by git)
+    release/            `just release` zips (ignored by git)
     docs/               the logs, the digest, guidelines, roadmap, briefs/,
                         plans/ and evidence/<entry>/
     tools/              Python packages by concern, run as
@@ -269,7 +271,7 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     just ctx <type> <id>            # all its context, note and term reasons included
     just term <form>                # settled terminology
     just build [layer]              # plugins and assets -> out/<layer>/
-    just release [layer]            # the player folder and zip
+    just release [layer] [--dirty]  # every layer's (or one's) checked, recorded zip
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile, in Seyda Neen
     python3 -m tools.build.buttons  # redraw the UI buttons from layers/core/tables/buttons.tsv
     nix develop -c python3 -m tools.build.bookart  # redraw the scroll maps from layers/core/tables/bookart.tsv (needs MW_DATA)
@@ -278,12 +280,24 @@ argument, or `--layer <id>` where it passes arguments on; the default is
     just run prepare|finish ...     # a pass-6 run (tools/runs/run_loop.py)
     just batch-extract / batch-apply   # the reviewed-batch round trip
 
-The release version is the `version` in the layer's `layer.toml`. Bump it
-before `just release`, which stamps it into the folder, `LEEME.txt`,
+The release version is the `version` in core's `layer.toml`, shared by
+every layer: a mod layer's plugin carries core's text, so the zips of one
+version go together. Bump it before `just release`, which stamps it into the folder, `LEEME.txt`,
 `pegar-en-openmw.cfg` and the zip name. The folder's name carries no
 version, so the `data=` path a tester pasted survives an upgrade. A version
 kept only in a git tag was rejected: the folder would not say which build it
 is, and a build from a dirty tree would carry the last tag.
+
+`just release` with no layer releases every layer; `just release <layer>`
+releases one. It runs the check set once, assembles each folder under
+`tmp/<layer>/release/`, and compares the folder's content hash with
+`layers/core/tables/releases.tsv`, one row per clean release. A version
+with no row is released from a clean tree as `<name>-<version>.zip` and
+gets its row; commit that row. A version whose row matches prints
+`unchanged`. A version released with other content is refused until the
+version is bumped, and so is a new version on a dirty tree; `--dirty` then
+writes `<name>-<version>-dirty.zip` and no row. One refused layer writes no
+zip and no row for any layer (TOOL-0532).
 
 Each tool's docstring is its manual: usage, inputs, outputs and the engine
 behaviour it models. A parser whose options share a prefix sets

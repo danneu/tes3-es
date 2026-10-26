@@ -28,3 +28,7 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
 - `corrections-duplicates.tsv` -- the records the corrections plugin carries
   although a mod layer defines them too, each with its reason (DEC-0530);
   empty until the owner rules what a duplicate may be.
+- `releases.tsv` -- every clean release of every layer: layer, version,
+  the content hash of its assembled folder and the commit it was built from;
+  core keeps it for the whole tree. Written only by `just release`
+  (`tools/build/release.py`, TOOL-0532); commit each new row.

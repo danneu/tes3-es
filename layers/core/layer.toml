@@ -3,7 +3,8 @@
 # (plan/261020-0900/D2); tools/layout.py reads it and owns every path.
 #
 # parent   the layer this one builds on; "" only for the root layer.
-# version  the release version (just release).
+# version  the release version (just release) of every layer: a child
+#          layer declares none and releases under this one (TOOL-0532).
 # release  the name of the release folder and zip.
 # masters  the English masters this layer adds, in load order.
 # plugins  the Spanish plugins in load order: each one's directory and the

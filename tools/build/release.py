@@ -1,0 +1,300 @@
+"""Check, assemble, record and zip the release of one layer or of every layer
+(TOOL-0532).
+
+Usage: python3 -m tools.build.release [layer] [--dirty]
+
+`just release` passes its arguments here. With no layer it releases every
+layer of the tree; with one, that layer. It runs the check set once, which
+builds every plugin it reads: the root layer's set holds every mod layer's
+build (tools/checks/runner.py#commands_for), so the bare form and core run
+the root's set, and a mod layer runs its own. A failing check releases
+nothing.
+
+Then each layer is assembled under its tmp folder: core's plugins with
+their .top files, its tracked assets, `LEEME.txt`, `VERSION` and
+`pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
+from tools/mods/release.py#assemble. The folder's content hash
+(`content_hash`) is compared with the root layer's `releases` table, which
+holds one row per clean release (`decide`):
+
+- no row for the layer's version: a clean release from a clean tree writes
+  `release/<name>-<version>.zip` and appends the row. A tree with anything
+  uncommitted but the table is dirty, and needs `--dirty`;
+- a row with the same hash: `unchanged`; the zip is written only if missing;
+- a row with another hash: refused, since the version must be bumped;
+  `--dirty` writes `release/<name>-<version>-dirty.zip` instead and leaves
+  the row and the clean zip alone.
+
+Every layer is decided before anything is written: one refusal writes no
+zip and no row. Only the exact zip being written is replaced. The last
+lines name each layer's outcome.
+"""
+from __future__ import annotations
+
+import argparse
+from collections.abc import Callable
+from dataclasses import dataclass
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import zipfile
+
+from tools.build import fallback
+from tools.layout import Tree, tree
+from tools.mods import release as mod_release
+from tools.tree import keeps
+
+# The columns of the `releases` table, the note last (tools/tree/keeps.py).
+COLUMNS: tuple[str, ...] = ('layer', 'version', 'sha256', 'note')
+# The asset folders a translation layer's release ships; a new asset folder
+# is left out until it is added here. l10n ships loose: OpenMW finds
+# `l10n/<Context>/<locale>.yaml` in any data directory and builds the
+# Options language list from those file stems.
+ASSET_FOLDERS: tuple[str, ...] = ('Bookart', 'Fonts', 'Sound', 'Textures', 'l10n')
+
+CLEAN = 'clean'
+UNCHANGED = 'unchanged'
+DIRTY = 'dirty'
+REFUSED = 'refused'
+
+
+@dataclass(frozen=True)
+class Staged:
+    """One layer's assembled folder, named as its release."""
+    layer: str
+    name: str
+    version: str
+    folder: Path
+    digest: str
+
+
+@dataclass(frozen=True)
+class Decision:
+    """What the release does with one staged layer: its outcome, the zip it
+    writes (None for none) and why."""
+    status: str
+    archive: str | None
+    reason: str
+
+
+def file_hash(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def content_hash(folder: Path) -> str:
+    """The sha256 of the sorted (relative path, file sha256) pairs of a
+    folder, one `path<TAB>sha256` line each. It hashes the files, not a zip,
+    which would store their mtimes."""
+    pairs = sorted((path.relative_to(folder).as_posix(), file_hash(path))
+                   for path in folder.rglob('*') if path.is_file())
+    digest = hashlib.sha256()
+    for name, sha in pairs:
+        digest.update(f'{name}\t{sha}\n'.encode('utf-8'))
+    return digest.hexdigest()
+
+
+def read_records(path: Path) -> dict[tuple[str, str], str]:
+    """The table's hash for each (layer, version); a second row for one is
+    an error."""
+    found: dict[tuple[str, str], str] = {}
+    for row in keeps.read(str(path), COLUMNS).rows.values():
+        layer, version, sha = row.values
+        if (layer, version) in found:
+            raise ValueError(f'{row.where()}: a second row for {layer} {version}')
+        found[(layer, version)] = sha
+    return found
+
+
+def zip_name(item: Staged, dirty: bool = False) -> str:
+    return f'{item.name}-{item.version}{"-dirty" if dirty else ""}.zip'
+
+
+def decide(item: Staged, recorded: str | None, clean_tree: bool, dirty_ok: bool,
+           have_zip: bool) -> Decision:
+    """One layer's outcome from its recorded hash (None for no row), the
+    tree's state, `--dirty` and whether its clean zip exists already."""
+    if recorded == item.digest:
+        return Decision(UNCHANGED, None if have_zip else zip_name(item),
+                        'matches its release record')
+    if recorded is None and clean_tree:
+        return Decision(CLEAN, zip_name(item), 'first release of this version')
+    if recorded is None:
+        why = 'the tree has uncommitted changes'
+    else:
+        why = (f'{item.layer} {item.version} was released with other content; '
+               f'bump the version in the root layer.toml')
+    if dirty_ok:
+        return Decision(DIRTY, zip_name(item, dirty=True), why)
+    return Decision(REFUSED, None, f'{why} (or pass --dirty)')
+
+
+def write_zip(folder: Path, target: Path) -> None:
+    """Zip `folder` under its own name into `target`, replacing that file
+    alone: the archive is written beside it and moved over it, so an
+    existing zip is never merged into."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_name(f'.{target.name}.part')
+    try:
+        with zipfile.ZipFile(partial, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(folder.rglob('*')):
+                if path.is_file():
+                    archive.write(path, f'{folder.name}/{path.relative_to(folder).as_posix()}')
+        os.replace(partial, target)
+    finally:
+        partial.unlink(missing_ok=True)
+
+
+def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool,
+            commit: str) -> int:
+    """Decide every staged layer, then, unless one is refused, write each
+    zip and append each clean row. Prints one line per layer; 1 on a
+    refusal."""
+    table = layout.path(layout.root_id, 'releases')
+    records = read_records(table)
+    base = layout.releases()
+    decisions = [(item, decide(item, records.get((item.layer, item.version)), clean_tree,
+                               dirty_ok, (base / zip_name(item)).is_file()))
+                 for item in staged]
+    refused = any(decision.status == REFUSED for _, decision in decisions)
+    if not refused:
+        for item, decision in decisions:
+            if decision.archive is not None:
+                write_zip(item.folder, base / decision.archive)
+        rows = [f'{item.layer}\t{item.version}\t{item.digest}\tbuilt from {commit}\n'
+                for item, decision in decisions if decision.status == CLEAN]
+        if rows:
+            text = table.read_text(encoding='utf-8')
+            with table.open('a', encoding='utf-8') as stream:
+                stream.write(('' if not text or text.endswith('\n') else '\n') + ''.join(rows))
+    for item, decision in decisions:
+        shown = f'release/{decision.archive}' if decision.archive else 'no zip written'
+        if refused and decision.status != REFUSED:
+            shown = 'not written'
+        print(f'release: {item.layer} {item.version} {decision.status}: {decision.reason}; '
+              f'{shown}')
+    if refused:
+        print('release: a layer was refused, so no zip and no record was written')
+        return 1
+    return 0
+
+
+def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
+    """Write a translation layer's player folder at `folder`, which must not
+    exist: the built plugins in load order with their .top files, the
+    tracked assets, LEEME.txt, VERSION and pegar-en-openmw.cfg, the block a
+    player pastes at the end of openmw.cfg (README.md#players)."""
+    item = layout.layer(layer)
+    out = layout.out(item.id)
+    content = layout.content(item.id)
+    folder.mkdir(parents=True)
+    for plugin in content:
+        built = out / plugin
+        if not built.is_file():
+            raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
+        shutil.copyfile(built, folder / plugin)
+        top = out / f'{Path(plugin).stem}.top'
+        if top.is_file():
+            shutil.copyfile(top, folder / top.name)
+    assets = layout.path(item.id, 'assets')
+    listed = subprocess.run(['git', 'ls-files', '-z', '--', *ASSET_FOLDERS], cwd=assets,
+                            capture_output=True, check=True).stdout.decode('utf-8')
+    for name in filter(None, listed.split('\0')):
+        source = assets / name
+        # `git ls-files` still names a file deleted but not yet staged.
+        if source.is_file():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, folder / name)
+    notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
+    (folder / 'LEEME.txt').write_text(notes.replace('@VERSION@', item.version), encoding='utf-8')
+    (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
+    name = item.release
+    lines = [
+        f'# --- {name}: inicio ---',
+        f'# {name} {item.version}: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.',
+        '# Pega todo este bloque al final de tu openmw.cfg y cambia la ruta de',
+        f'# data= por la ruta completa de la carpeta {name}.',
+        f'data="/ruta/completa/a/{name}"',
+        *(f'content={plugin}' for plugin in content),
+        *fallback.lines(layout.path(item.id, 'ini-built'), layout.path(item.id, 'font')),
+        f'# --- {name}: fin ---',
+    ]
+    (folder / 'pegar-en-openmw.cfg').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def stage(layout: Tree, layer: str) -> Staged:
+    """Assemble a layer's folder afresh under its tmp folder and hash it."""
+    item = layout.layer(layer)
+    folder = layout.tmp(item.id) / 'release' / item.release
+    shutil.rmtree(folder, ignore_errors=True)
+    if item.mod is not None:
+        mod_release.assemble(layout, item.id, folder)
+    else:
+        assemble_translation(layout, item.id, folder)
+    return Staged(item.id, item.release, item.version, folder, content_hash(folder))
+
+
+def tree_is_clean(root: Path, table: Path, env: dict[str, str] | None = None) -> bool:
+    """Whether git shows nothing uncommitted, untracked files included,
+    except the release table."""
+    status = subprocess.run(['git', 'status', '--porcelain=v1', '-z', '--untracked-files=all',
+                             '--no-renames'], cwd=root, env=env, capture_output=True,
+                            check=True).stdout.decode('utf-8', 'surrogateescape')
+    allowed = table.relative_to(root).as_posix()
+    return all(entry[3:] == allowed for entry in status.split('\0') if entry)
+
+
+def head(root: Path) -> str:
+    return subprocess.run(['git', 'rev-parse', '--short=12', 'HEAD'], cwd=root,
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
+def run_checks(layer: str) -> int:
+    """`just check <layer>`, which also builds what the release ships."""
+    return subprocess.run([sys.executable, '-m', 'tools.checks.runner', '--layer', layer]
+                          ).returncode
+
+
+def parse(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0], allow_abbrev=False)
+    parser.add_argument('layer', nargs='?', default='',
+                        help='the layer to release (default: every layer)')
+    parser.add_argument('--dirty', action='store_true',
+                        help='release from a dirty tree, or a version released with other '
+                             'content, as <name>-<version>-dirty.zip with no record')
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None,
+         checks: Callable[[str], int] = run_checks) -> int:
+    args = parse(argv)
+    layout = tree()
+    try:
+        selected = [layout.layer(args.layer)] if args.layer else layout.ordered()
+        drafts = [item for item in selected if item.draft]
+        for item in drafts:
+            print(f'release: {item.id} {item.version} {REFUSED}: a draft ([mod] draft = true '
+                  'in its layer.toml); finish it and remove the flag first')
+        if drafts:
+            print('release: a layer was refused, so no zip and no record was written')
+            return 1
+        if checks(selected[0].id if args.layer else layout.root_id) != 0:
+            print('release: the check set failed, so nothing was released', file=sys.stderr)
+            return 1
+        staged = [stage(layout, item.id) for item in selected]
+        table = layout.path(layout.root_id, 'releases')
+        return publish(layout, staged, tree_is_clean(layout.root, table), args.dirty,
+                       head(layout.root))
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        print(f'release: {error}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

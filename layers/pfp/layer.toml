@@ -7,7 +7,6 @@
 # file and owns every path.
 #
 # parent   the layer this one builds on: its plugins load after core's.
-# version  the release version of our translation (not the mod's).
 # release  the name of the release folder and zip.
 # masters  none: a mod layer adds no English master.
 # plugins  none: the build generates the one plugin [mod] names.
@@ -24,7 +23,6 @@
 
 id = "pfp"
 parent = "core"
-version = "0.0.1"
 release = "pfp-es"
 masters = []
 plugins = []

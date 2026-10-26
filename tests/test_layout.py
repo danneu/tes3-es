@@ -122,6 +122,14 @@ class LayoutTest(unittest.TestCase):
         with self.assertRaisesRegex(layout.LayoutError, 'must match its directory'):
             layout.Tree(self.root / 'odd')
 
+    def test_only_the_root_declares_a_version_and_every_layer_takes_it(self) -> None:
+        tree = self.tree(Declared('core', version='2.1.0'), Declared('child', 'core'))
+        self.assertEqual([tree.layer(n).version for n in ('core', 'child')], ['2.1.0', '2.1.0'])
+        path = tree.layer('child').home / 'layer.toml'
+        path.write_text(path.read_text() + 'version = "9"\n')
+        with self.assertRaisesRegex(layout.LayoutError, 'keys must be exactly'):
+            layout.Tree(tree.root)
+
     def test_the_command_line_answers_for_the_root_layer_by_default(self) -> None:
         tree = self.two_layers()
         out = io.StringIO()
