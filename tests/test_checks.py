@@ -310,7 +310,8 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(jobs[0].name, 'align')
         self.assertEqual(jobs[1].name, checks.UNIT)
         for job in jobs[1:]:
-            if checks.SEP in job.name or job.name in (checks.CORRECTIONS_BUILD, 'corrections'):
+            if checks.SEP in job.name or job.name in (checks.CORRECTIONS_BUILD, 'corrections',
+                                                     checks.CORRECTIONS_OVERLAP):
                 # tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
                 # and #RunnerTests.test_the_corrections_plugin_is_built_after_the_mods
                 continue
@@ -456,6 +457,12 @@ class ChecksTests(unittest.TestCase):
                                         ''), ({'shipped': 2, 'held': 5, 'duplicates': 1}, True))
         with self.assertRaises(ValueError):
             checks.metrics(checks.CORRECTIONS_BUILD, 'build: done', '')
+        self.assertEqual(checks.metrics(checks.CORRECTIONS_OVERLAP,
+                                        'corrections-overlap: 0 problems, 35 records, 0 shared, '
+                                        '5 dials', ''), ({'problems': 0}, True))
+        self.assertFalse(checks.metrics(checks.CORRECTIONS_OVERLAP,
+                                        'corrections-overlap: 1 problems, 3 records, 1 shared, '
+                                        '0 dials', '')[1])
 
     def test_bookart_is_a_gate_in_the_check_set(self) -> None:
         # The real table's check runs here, not in the unit tests.

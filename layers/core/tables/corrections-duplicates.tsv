@@ -4,7 +4,9 @@
 # the mod nor is undone by it; a row here lets that record ship anyway,
 # and logs why. What a duplicate may be is the owner's open call, so the
 # table stays empty until then. `just check` builds the plugin
-# (tools/build/corrections.py#ship) and reports the rows it holds.
+# (tools/build/corrections.py#ship) and reports the rows it holds; its
+# `corrections-overlap` check fails a row its layer does not define or the
+# plugin does not carry (tools/checks/corrections_overlap.py).
 #
 # Columns, tab-separated:
 #   type    DialogueInfo, or Npc, Creature or Spell, as in corrections.tsv

@@ -157,13 +157,16 @@ EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
 # The job that builds the corrections plugin: after the mod builds, before
 # the `corrections` check (`after_of`).
 CORRECTIONS_BUILD = 'corrections-build'
+# The check of what that build wrote against the mod plugins, after it.
+CORRECTIONS_OVERLAP = 'corrections-overlap'
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
     `align` unless it is in BESIDE_ALIGN; the corrections build waits for
     the layer's build and every mod layer's build, and the `corrections`
-    check also for the corrections build. A mod layer's `mod-source` waits
+    check also for the corrections build, and the corrections overlap
+    check for it alone. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build, and its `load-order` and
@@ -178,6 +181,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
                                               if base_name(job) == 'build' and SEP in job))
     elif name == 'corrections':
         wanted = ('align', CORRECTIONS_BUILD)
+    elif name == CORRECTIONS_OVERLAP:
+        wanted = (CORRECTIONS_BUILD,)
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
     elif base == 'mod-source':
@@ -292,6 +297,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # core only in the logged fields (tools/checks/corrections.py,
         # DEC-0431). Reads the English dumps `align` writes.
         'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
+        # The plugin that build wrote shares with a mod layer's plugin only
+        # the records the duplicates table lists, and only equal DIALs
+        # (tools/checks/corrections_overlap.py, DEC-0530).
+        CORRECTIONS_OVERLAP: ['python3', '-m', 'tools.checks.corrections_overlap', '--layer',
+                              layer],
         # Every corrections row from a Patch for Purists lead has a `log`
         # row in the layer's pfp-leads table, and back (tools/checks/
         # pfp_leads.py). Reads the two tables only.
@@ -869,6 +879,10 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if len(found) != 1:
             raise ValueError('missing or ambiguous corrections-build summary')
         return dict(zip(('shipped', 'held', 'duplicates'), map(int, found[0]))), True
+    if name == CORRECTIONS_OVERLAP:
+        count = one_count(r'^corrections-overlap: (\d+) problems, \d+ records, \d+ shared, '
+                          r'\d+ dials$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
     if name == 'pfp-leads':
         count = one_count(r'^pfp-leads: (\d+) problems, \d+ leads$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

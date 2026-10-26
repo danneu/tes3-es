@@ -16,6 +16,7 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.build import corrections as gen
 from tools.checks import corrections as gate
+from tools.checks import corrections_overlap as overlap
 from tools.mods import generate
 from tools.tree import align
 
@@ -350,6 +351,88 @@ class SelectTest(Fixture):
         self.assertEqual(self.problems(), [])
         self.log(ROW, 'DialogueInfo\t2\t\tfilters[0].comparison\t"Less"\t"Equal"\tw\te')
         self.assertEqual(self.problems(), ['core', 'english'])
+
+
+DUPLICATE_2 = 'DialogueInfo\t2\tHello\tpfp\tsame record\n'
+
+
+class OverlapTest(Fixture):
+    """DEC-0530, the `corrections-overlap` check: the built plugin shares a
+    record with a mod layer only where the duplicates table lists it, each
+    listed record is shared and shipped, and every shared DIAL is equal."""
+
+    MODS = (PFP,)
+    mod = SelectTest.mod
+
+    def built(self) -> None:
+        """The plugin as the build writes it, from the mod as it is now."""
+        records, _chosen = gen.ship('core')
+        write(gen.plugin_json('core'), json.dumps(records))
+
+    def found(self) -> list[str]:
+        return [p.kind for p in overlap.run('core').problems]
+
+    def duplicates(self, *rows: str) -> None:
+        write(self.tree.place('core', 'corrections-duplicates'), ''.join(rows))
+
+    def test_a_listed_duplicate_passes(self) -> None:
+        self.log(ROW_2)
+        self.mod(topic(), info('2', '1F', []))
+        self.duplicates(DUPLICATE_2)
+        self.built()
+        self.assertEqual(self.found(), [])
+        self.assertEqual(overlap.run('core').shared, 1)
+
+    def test_a_shared_record_the_table_does_not_list_fails(self) -> None:
+        # A build that chose wrong: the mod defines what the plugin carries.
+        self.log(ROW, ROW_2)
+        self.mod()
+        self.built()
+        self.assertEqual(self.found(), [])
+        self.mod(topic(), info('2', '1F', []))
+        self.assertEqual(self.found(), ['shared'])
+        # A mod defining only a split line's twin shares the male line once.
+        self.mod(topic(), info('1F', '1', []))
+        self.assertEqual([p.where for p in overlap.run('core').problems],
+                         ['DialogueInfo 1 in hello'])
+
+    def test_a_twin_counts_as_its_male_line_whatever_the_male_line_tests_last(self) -> None:
+        # A row may add a filter after the split's PcSex on the copy; the
+        # twin is still its male line's, which the table lists alone.
+        male = info('1', '0', [sex(0), race(2)])
+        twin = info('1F', '1', [sex(1), race(2)])
+        listed = [gen.Duplicate(1, gen.key_of(gen.DIALOGUE, 'Hello', '1'), 'pfp')]
+        found = overlap.overlap([*header(), topic(), male, twin],
+                                [('pfp', [topic(), male, twin])], listed)
+        self.assertEqual((found.problems, found.records, found.shared), ([], 1, 1))
+
+    def test_a_listed_duplicate_its_layer_does_not_define_is_stale(self) -> None:
+        self.log(ROW_2)
+        self.mod()
+        self.duplicates(DUPLICATE_2)
+        self.built()
+        self.assertEqual(self.found(), ['stale'])
+
+    def test_a_listed_duplicate_no_log_row_is_on_is_unused(self) -> None:
+        self.log(ROW)
+        self.mod(topic(), info('2', '1F', []))
+        self.duplicates(DUPLICATE_2)
+        self.built()
+        self.assertEqual(self.found(), ['unused'])
+
+    def test_a_shared_dial_must_be_equal(self) -> None:
+        # PO3: the plugin copies each line's DIAL, which a mod may define
+        # with no line in common. Editor notes and a DIAL's `text` never
+        # reach the game (tes3conv drops them), so they do not count.
+        self.log(ROW)
+        self.mod(topic() | {'_note': 'n', 'text': ''})
+        self.built()
+        self.assertEqual(self.found(), [])
+        self.assertEqual(overlap.run('core').dials, 1)
+        self.mod(topic() | {'dialogue_type': 'Topic'})
+        self.assertEqual(self.found(), ['dial'])
+        self.mod(topic() | {'flags': 'DELETED'})
+        self.assertEqual(self.found(), ['dial'])
 
 
 class SelectObjectTest(Fixture):

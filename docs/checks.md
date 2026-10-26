@@ -348,6 +348,22 @@ and **Rule** (the log entry that holds the why).
   may be.
 - Rule: DEC-0530.
 
+### `corrections-overlap`
+
+- Guards: the plugin `corrections-build` wrote shares an INFO, Npc,
+  Creature or Spell with a mod layer's plugin only where
+  `corrections-duplicates.tsv` lists it for that layer; each listed row is
+  on a record its layer defines (else stale) and the plugin carries (else
+  unused); every DIAL both define is equal.
+- Report: none.
+- Fix: a shared record is a build fault: see
+  `tools/build/corrections.py#select`; an unequal DIAL means a mod changes
+  a topic the plugin copies from core, which no tool settles yet: take it
+  to the owner; a stale or unused row: delete it.
+- Keep: a shared record the owner accepts is a duplicates row (see
+  `corrections-build`).
+- Rule: DEC-0530, TOOL-0531.
+
 ### `corrections`
 
 - Guards: every row of the base-game corrections log holds the masters'

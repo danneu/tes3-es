@@ -172,7 +172,7 @@ filtering lives in tools/build/corrections.py or a helper it calls.
 ## Commit progress
 
 - [x] C1. feat(corrections): build the plugin from the rows no mod layer defines, after the mod builds
-- [ ] C2. feat(checks): prove the corrections plugin shares only listed duplicates with the mod plugins
+- [x] C2. feat(checks): prove the corrections plugin shares only listed duplicates with the mod plugins
 - [ ] C3. feat(release): package the corrections plugin
   - Blocked on OC1.
 - [ ] C4. feat(checks): enforce the owner's rule for a corrections duplicate

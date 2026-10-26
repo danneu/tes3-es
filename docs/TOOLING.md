@@ -936,3 +936,11 @@ Rule: `docs/checks.md` has one entry per check name of `tools/checks/runner.py#c
 Why: agents read tool sources to learn the fix for a failure (`tools.edit.notes set`, `player_sex_review none`, a `twins-keep.tsv` row of kind topic), and one nearly built a table an exception file already covered.
 
 Rejected: a longer README section, which no test holds to the check set; a check of its own in the runner, where a unit test costs nothing.
+
+## TOOL-0531. `corrections-overlap` proves the corrections plugin against the mod plugins (2026-10-26)
+
+Rule: After `corrections-build`, it reads the plugin's JSON and each mod layer's built plugin. (1) A record both carry (DEC-0045's identity, a twin counting as its male line) must be a `corrections-duplicates.tsv` row for that layer. (2) A row must be on a record its layer defines and the plugin carries. (3) A DIAL both define must be equal in what tes3conv writes: notes and `text` left out.
+
+Why: the plugin copies each line's DIAL, so it can share one with a mod where it shares no line; the build's choice needs proof against what it wrote.
+
+Rejected: re-running the plan (slower, and a carried record shows a row ships); keying on the log's topic column (mostly empty); comparing whole DIALs (pfp-es's JSON keeps notes and `text` tes3conv drops).
