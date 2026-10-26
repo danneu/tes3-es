@@ -21,6 +21,17 @@ translations.
 - Voices redubbed into Spanish
 - Regular rounds of AI verification to catch new mistakes and corrections.
 
+## What's translated
+
+| Translation | Author | What it is | Zip |
+|---|---|---|---|
+| Morrowind, Tribunal, Bloodmoon | Bethesda Softworks | The whole game: dialogue, books, journal, menus, maps, voices | `tes3-es` |
+| [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts | `pfp-es` |
+| [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3 | Half11 | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es` |
+
+Each mod translation needs `tes3-es` and replaces the English plugin; see
+[Mod translations](#mod-translations).
+
 ## Install
 
 You need the English game with both expansions, already set up in OpenMW.
