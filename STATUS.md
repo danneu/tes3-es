@@ -15,7 +15,8 @@ commit subject ends in its `RUN-A###` token.
 
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147).
-Release 0.0.5 (`tes3-es-0.0.5.zip`) is private, for testers. It adds the
+Release 0.0.6 (`tes3-es`, `pfp-es` and `expansion-delay-es` zips, one
+shared version since TOOL-0532) is private, for testers. 0.0.5 added the
 sharp buttons in our own font (TOOL-0516), the chained plugin headers
 (TOOL-0504) and the text fixes since (TOOL-0503, TOOL-0505).
 Read "Open owner calls" first.
@@ -105,14 +106,14 @@ earlier owner call go to the owner.
 - **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
-- **Expansion Delay layer** (DEC-0479). Released 0.0.1 for testers
-  (`expansion-delay-es-0.0.1.zip`, on core 0.0.5). The in-game smoke test
+- **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
+  (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
   2026-10-24 with PfP loaded (`just play`), all but step 8 (a save made
   with the English ED); left: step 8. A fresh clone needs `just mod-fetch
   expansion-delay <download>`.
-- **Patch for Purists layer** (DEC-0477). Released 0.0.1 for testers
-  (`pfp-es-0.0.1.zip`, on core 0.0.5); plan AR2 passed in game on
+- **Patch for Purists layer** (DEC-0477). Released for testers as 0.0.1
+  (on core 0.0.5), then with core from 0.0.6; plan AR2 passed in game on
   2026-10-24 (`docs/plans/20261023-pfp-replacement-layer.md`). A new PfP
   version takes its briefs again: `docs/briefs/20261024-pfp-p1-brief.md`,
   `docs/briefs/20261024-pfp-p5-brief.md` and
