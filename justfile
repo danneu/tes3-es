@@ -90,9 +90,8 @@ build layer="": (bsa layer)
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
-    # The base-game corrections plugin from the layer's log and its plugins
-    # (tools/build/corrections.py, DEC-0431); none without a log.
-    python3 -m tools.build.corrections build --layer "$L"
+    # The corrections plugin is no part of it: it reads the mod layers'
+    # plugins, so it is built after them (tools/build/corrections.py, DEC-0530).
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
         cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"
@@ -537,7 +536,8 @@ release layer="": (check layer) (build layer)
 export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")
 
 # Builds core once, then each mod layer's plugin onto it (what `just build
-# <mod>` does, less rebuilding core per mod), writes the profile
+# <mod>` does, less rebuilding core per mod), then the corrections plugin,
+# which the profile loads whether or not a release ships it, writes the profile
 # (tools/build/playtest.py) and starts OpenMW on it; the player's own
 # openmw.cfg is read, never written. Arguments go to OpenMW; with none,
 # it starts in Seyda Neen with character creation skipped (`--skip-menu`
@@ -554,6 +554,8 @@ play *args:
         python3 -m tools.checks.mod_source --layer "$L"
         python3 -m tools.mods.generate build --layer "$L"
     done
+    # After the mod builds, whose plugins it reads (DEC-0530).
+    python3 -m tools.build.corrections build
     dir=$(python3 -m tools.build.playtest)
     echo "play: $dir/openmw.cfg"
     if [ $# -eq 0 ]; then

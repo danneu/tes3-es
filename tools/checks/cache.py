@@ -99,6 +99,7 @@ SPAWNS: dict[str, frozenset[str]] = {
     'orphans': frozenset({'git'}),
     'mod-source': frozenset({'tes3conv'}),
     'build': frozenset({'tes3conv'}),
+    'corrections-build': frozenset({'tes3conv'}),
 }
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.

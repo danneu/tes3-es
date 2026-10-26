@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import unittest
+from unittest import mock
 
 from tools.build import playtest
 from tools.layout import tree
@@ -47,10 +48,21 @@ class ProfileTests(unittest.TestCase):
                             f'data="{layout.out(core.id)}"']
                          + [f'data="{layout.out(m.id)}"' for m in mods])
         self.assertEqual(content, ['content=Morrowind.esm', 'content=mine.esp', 'content=after.esp']
-                         + [f'content={n}' for n in layout.content(core.id)]
+                         + [f'content={n}' for n in playtest.content(layout, core.id)]
                          + [f'content={n}' for m in mods for n in layout.content(m.id)])
         self.assertIn('user-data="/p/userdata"', text)
         self.assertNotIn('Old', text)
+
+    def test_the_corrections_plugin_loads_after_core_though_no_release_ships_it(self) -> None:
+        # DEC-0530: the profile is for development; loading the plugin
+        # decides no packaging.
+        layout = tree()
+        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', False):
+            self.assertNotIn('Correcciones (es).esp', layout.content(None))
+            self.assertEqual(playtest.content(layout, None),
+                             layout.content(None) + ['Correcciones (es).esp'])
+        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', True):
+            self.assertEqual(playtest.content(layout, None), layout.content(None))
 
     def test_core_font_is_the_last_font_line(self) -> None:
         layout = tree()

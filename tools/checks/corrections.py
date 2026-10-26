@@ -42,6 +42,10 @@ check reports, one line each:
   unused     a row the plan did not apply.
 Summary: `corrections: N problems, R rows, L lines`. Exit 1 on any problem.
 
+It proves the whole log: a row the build holds back because a mod layer
+defines its record (tools/build/corrections.py#ship, DEC-0530) passes the
+same checks, and is not unused.
+
 An object row (Npc, Creature, Spell; DEC-0475) passes the same checks as
 a dialogue row against the last master that defines its id, plus `ref`
 and `inert`.

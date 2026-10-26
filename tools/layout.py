@@ -116,6 +116,10 @@ PARTS: dict[str, Part] = {
     # the game's own data shows is wrong (DEC-0431). A layer that has
     # it gets the generated corrections plugin (tools/build/corrections.py).
     'corrections': Part('tables/corrections.tsv'),
+    # The records the corrections plugin carries although a mod layer
+    # defines them too, each with its reason (DEC-0530,
+    # tools/build/corrections.py#select).
+    'corrections-duplicates': Part('tables/corrections-duplicates.tsv'),
     # Our verdict on each Patch for Purists lead, so a new PfP version shows
     # what changed (tools/pfp/leads.py, tools/checks/pfp_leads.py).
     'pfp-leads': Part('tables/pfp-leads.tsv'),
@@ -145,9 +149,9 @@ PARTS: dict[str, Part] = {
 # TOOL-0370(1).
 CORRECTIONS_PLUGIN = 'Correcciones (es)'
 
-# Whether the build writes the corrections plugin and `content` lists it.
-# Off while the Patch for Purists layer is the fix path (DEC-0477); the log
-# and its check stay live, so the plugin can come back by flipping this.
+# Whether `content` lists the corrections plugin, so whether the layer's
+# release ships it. The plugin is built whenever the layer keeps a log
+# (DEC-0530); how it ships is the owner's open call, so this stays off.
 CORRECTIONS_SHIPPED = False
 
 # The docs a tool reads or writes, relative to the repository root, and the
@@ -439,8 +443,8 @@ class Tree:
         return CORRECTIONS_PLUGIN if self.has(name, 'corrections') else None
 
     def shipped_corrections(self, name: str | None = None) -> str | None:
-        """The stem of the corrections plugin the build writes, or None when
-        the layer keeps no log or the plugin is not shipped
+        """The stem of the corrections plugin the layer's release lists, or
+        None when the layer keeps no log or the plugin is not shipped
         (CORRECTIONS_SHIPPED)."""
         return self.corrections_plugin(name) if CORRECTIONS_SHIPPED else None
 

@@ -103,7 +103,7 @@ and **Rule** (the log entry that holds the why).
 ### `build`
 
 - Guards: each plugin joins and converts to an `.esp`, with its `.top`
-  file and the corrections plugin.
+  file.
 - Report: `out/<layer>/`.
 - Fix: the failing step names the file; fix its JSON by hand.
 - Keep: none.
@@ -333,14 +333,30 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: DEC-0388.
 
+### `corrections-build`
+
+- Guards: the corrections plugin is built after the mod layers' builds,
+  from the log's rows on records no mod layer's plugin defines; a missing
+  mod plugin fails it.
+- Report: `out/<layer>/Correcciones (es).esp`; the log counts the shipped
+  and held rows by mod layer and by lead.
+- Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
+  `just mod-fetch`); a refused row: see `corrections`.
+- Keep: a record that must ship though a mod defines it is a row of
+  `layers/<layer>/tables/corrections-duplicates.tsv` (type, id, topic,
+  layer, reason); it stays empty until the owner rules what a duplicate
+  may be.
+- Rule: DEC-0530.
+
 ### `corrections`
 
 - Guards: every row of the base-game corrections log holds the masters'
   value and core's, and the generated plugin differs from core only there.
+  Rows a mod layer holds back are proved too.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/corrections.tsv`.
 - Keep: none.
-- Rule: DEC-0431.
+- Rule: DEC-0431, DEC-0530.
 
 ### `pfp-leads`
 

@@ -48,11 +48,16 @@ The header masters are the English masters of the core plugins the records
 come from, then those plugins, so the engine refuses to load the plugin
 without them, in the wrong order or both.
 
-This module reads core and the log. The build applies the rows and
-checks no tie, so `just build` reads no English dump and runs beside
-`just align`. The `corrections` check (tools/checks/corrections.py) runs
-after it: it passes the dumps, so the plan also checks each added filter's
-tie (`Ties`, DEC-0472), and compares the rows with the English masters.
+The plugin carries only the rows no mod layer below the layer defines the
+record of, unless the duplicates table lists it (DEC-0530, `ship`), so
+it neither undoes a mod nor is undone by one. The build plans the whole
+log first and fails on any problem; it then reads each mod layer's
+generated plugin, which its build wrote, so it runs after the mod
+builds and fails when one is missing. It checks no tie and reads no
+English dump. The `corrections` check (tools/checks/corrections.py)
+proves the whole log, held rows included: it passes the dumps, so the
+plan also checks each added filter's tie (`Ties`, DEC-0472), and
+compares the rows with the English masters.
 
 Usage: python3 -m tools.build.corrections build [--layer <id>]
 """
@@ -928,50 +933,197 @@ def header(sources: list[Path], count: int, order: list[str], out: Path) -> Reco
             'num_objects': count, 'masters': masters}
 
 
+def plugin_records(made: Plan, layer: str | None) -> list[Record]:
+    """The plugin of a plan: its header, then its records."""
+    layout = tree()
+    body = made.records()
+    return [header(made.sources(), len(body), layout.masters(layer), layout.out(layer))] + body
+
+
 def generate(layer: str | None,
              dumps: list[Path] | None = None) -> tuple[list[Record], Plan]:
-    """The plugin's records, header first, and the plan they come from;
-    with the English `dumps`, the plan also checks ties (`plan`)."""
+    """The whole log's records, header first, and the plan they come from;
+    with the English `dumps`, the plan also checks ties (`plan`). The
+    `corrections` check proves this whole plan; `ship` chooses from it."""
     layout = tree()
     rows = read(layout.path(layer, 'corrections'))
     made = plan(rows, layout.plugin_dirs(layer), dumps)
-    body = made.records()
-    head = header(made.sources(), len(body), layout.masters(layer), layout.out(layer))
-    return [head] + body, made
+    return plugin_records(made, layer), made
+
+
+# --- what ships (DEC-0530) -----------------------------------------------------------
+
+# A record's identity (DEC-0045): its type, its topic in lower case for a
+# DialogueInfo ('' for an object) and its id in lower case. The engine
+# matches ids and topic names ignoring case.
+Key = tuple[str, str, str]
+DUPLICATE_COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'layer', 'reason')
+
+
+def key_of(kind: str, topic: str, iid: str) -> Key:
+    return (kind, topic.lower() if kind == DIALOGUE else '', iid.lower())
+
+
+def defined_by(layer: str | None) -> dict[Key, list[str]]:
+    """The mod layers below `layer` whose generated plugin defines each
+    record, read from the plugin each one's build last wrote (a deleted
+    record counts: the mod still replaces it). A missing plugin is an
+    error: without it, a record the mod defines would ship
+    (DEC-0530(1))."""
+    # Here, not at the top: the `corrections` check imports this module and
+    # never reads a mod plugin, and the import costs a tenth of a second.
+    from tools.mods.generate import built_json
+    layout = tree()
+    mods = [item for item in layout.descendants(layer) if item.mod is not None]
+    missing = [(item.id, built_json(layout, item.id)) for item in mods
+               if not built_json(layout, item.id).is_file()]
+    if missing:
+        raise CorrectionsError('; '.join(
+            f'{path.relative_to(layout.root)} is missing: run `just build {name}` (a fresh '
+            f'clone first needs `just mod-fetch {name} <download>`)' for name, path in missing))
+    found: dict[Key, list[str]] = {}
+    for item in mods:
+        topic = ''
+        for rec in json.loads(built_json(layout, item.id).read_text(encoding='utf-8')):
+            kind = str(rec.get('type'))
+            if kind == 'Dialogue':
+                topic = str(rec.get('id') or '')
+            elif kind in TYPES:
+                found.setdefault(key_of(kind, topic, str(rec.get('id'))), []).append(item.id)
+    return found
+
+
+def read_duplicates(path: Path) -> dict[Key, set[str]]:
+    """The duplicates table: the mod layers listed for each record. A
+    missing table lists none. It is read only for selection: no check
+    proves its rows yet."""
+    out: dict[Key, set[str]] = {}
+    if not path.is_file():
+        return out
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) != len(DUPLICATE_COLUMNS):
+            raise CorrectionsError(f'{path} line {number}: {len(cells)} columns, not '
+                                   f'{len(DUPLICATE_COLUMNS)} ({", ".join(DUPLICATE_COLUMNS)})')
+        kind, iid, topic, layer, reason = cells
+        if not all((kind, iid, layer, reason)) or bool(topic) != (kind == DIALOGUE):
+            raise CorrectionsError(f'{path} line {number}: every column is required, the '
+                                   'topic for a DialogueInfo only')
+        out.setdefault(key_of(kind, topic, iid), set()).add(layer)
+    return out
+
+
+@dataclass
+class Selection:
+    """What the plugin carries out of the whole log's plan."""
+    plan: Plan  # the overrides that ship, and their rows' lines in `used`
+    held: dict[int, tuple[str, ...]]  # a held row's line -> the mod layers defining its record
+    duplicates: set[int]  # the lines of rows a mod defines that ship as listed duplicates
+    rows: list[Row] = field(default_factory=list)  # the whole log
+
+
+class Refused(CorrectionsError):
+    """A log the plan refuses a row of: nothing ships from it."""
+
+    def __init__(self, problems: list[Problem]) -> None:
+        super().__init__(f'{len(problems)} problems')
+        self.problems = problems
+
+
+def select(made: Plan, defined: dict[Key, list[str]],
+           listed: dict[Key, set[str]]) -> Selection:
+    """Drop from `made` each record a mod layer defines, unless the
+    duplicates table lists it for every such layer. A DialogueInfo's topic
+    is the one its core line sits in (`Hit.topic`), whatever the row's
+    topic column says; a mod defining a split line's twin `<id>F` holds
+    the male line's row, which covers both."""
+    out = Selection(Plan(), {}, set())
+    for override in made.overrides:
+        row = override.rows[0]  # every row of an override is on one record
+        topic = str(override.hit.topic.get('id') or '')
+        key = key_of(row.type, topic, row.id)
+        keys = [key, key_of(row.type, topic, align.twin_id(row.id))] if row.type == DIALOGUE \
+            else [key]
+        layers = tuple(sorted({name for k in keys for name in defined.get(k, [])}))
+        lines = {r.line for r in override.rows}
+        if layers and not set(layers) <= listed.get(key, set()):
+            out.held.update(dict.fromkeys(lines, layers))
+            continue
+        if layers:
+            out.duplicates |= lines
+        out.plan.overrides.append(override)
+        out.plan.used |= lines
+    return out
+
+
+def ship(layer: str | None) -> tuple[list[Record], Selection]:
+    """The plugin's records, header first, and what was chosen: the whole
+    log's plan less the records a mod layer defines. A log the plan
+    refuses any row of is an error, so nothing is chosen before every row
+    is proved to apply (D7)."""
+    layout = tree()
+    rows = read(layout.path(layer, 'corrections'))
+    made = plan(rows, layout.plugin_dirs(layer))
+    if made.problems:
+        raise Refused(made.problems)
+    chosen = select(made, defined_by(layer),
+                    read_duplicates(layout.place(layer, 'corrections-duplicates')))
+    chosen.rows = rows
+    return plugin_records(chosen.plan, layer), chosen
+
+
+def report(chosen: Selection) -> list[str]:
+    """The build's report: the rows each mod layer holds, the shipped and
+    held rows by lead, and last the summary the runner reads
+    (tools/checks/runner.py#metrics)."""
+    rows = chosen.rows
+    out = [f'corrections: held by {name}: '
+           f'{sum(1 for layers in chosen.held.values() if name in layers)} rows'
+           for name in sorted({n for layers in chosen.held.values() for n in layers})]
+    out.append('corrections: ' + '; '.join(
+        f'lead {lead or "own"}: {sum(1 for r in rows if r.lead == lead and r.line in chosen.plan.used)} '
+        f'shipped, {sum(1 for r in rows if r.lead == lead and r.line in chosen.held)} held'
+        for lead in sorted(LEADS)))
+    out.append(f'corrections: {len(chosen.plan.used)} shipped, {len(chosen.held)} held, '
+               f'{len(chosen.duplicates)} duplicates, {len(rows)} rows')
+    return out
 
 
 def build(layer: str | None) -> int:
-    """Write the layer's corrections plugin to its out folder with tes3conv."""
+    """Write the layer's corrections plugin to its out folder with
+    tes3conv: the log's rows no mod layer defines the record of (`ship`).
+    The plugin is built whenever the layer keeps a log (DEC-0530); whether
+    its release lists it is `tools/layout.py#CORRECTIONS_SHIPPED`."""
     layout = tree()
-    name = layout.shipped_corrections(layer)
-    if name is None:
-        stale = layout.out(layer) / f'{CORRECTIONS_PLUGIN}.esp'
-        if stale.is_file():
-            stale.unlink()
-        print(f'corrections: layer {layout.layer(layer).id} ships no corrections plugin')
+    out, tmp = layout.out(layer), layout.tmp(layer)
+    target = out / f'{CORRECTIONS_PLUGIN}.esp'
+    # No plugin of an earlier build outlives a failed one; tes3conv would
+    # also keep a numbered backup of an output it overwrites.
+    target.unlink(missing_ok=True)
+    if layout.corrections_plugin(layer) is None:
+        print(f'corrections: layer {layout.layer(layer).id} keeps no corrections log')
+        print('corrections: 0 shipped, 0 held, 0 duplicates, 0 rows')
         return 0
     try:
-        records, made = generate(layer)
+        records, chosen = ship(layer)
     except CorrectionsError as error:
-        print(f'corrections: {error}', file=sys.stderr)
+        for problem in error.problems if isinstance(error, Refused) else []:
+            print(problem.line(), file=sys.stderr)
+        print(f'corrections: {error}; nothing built', file=sys.stderr)
         return 1
-    for problem in made.problems:
-        print(problem.line(), file=sys.stderr)
-    if made.problems:
-        print(f'corrections: {len(made.problems)} problems; nothing built', file=sys.stderr)
-        return 1
-    out, tmp = layout.out(layer), layout.tmp(layer)
     out.mkdir(parents=True, exist_ok=True)
     tmp.mkdir(parents=True, exist_ok=True)
-    source = tmp / f'{name}.json'
+    source = tmp / f'{CORRECTIONS_PLUGIN}.json'
     source.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    target = out / f'{name}.esp'
-    # tes3conv keeps a numbered backup when it overwrites an output.
-    target.unlink(missing_ok=True)
     subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)], check=True)
     infos = sum(1 for r in records if r.get('type') == DIALOGUE)
     things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
-    print(f'build: {name} ({infos} lines and {things} objects from {len(made.used)} rows)')
+    print(f'build: {CORRECTIONS_PLUGIN} ({infos} lines and {things} objects from '
+          f'{len(chosen.plan.used)} rows)')
+    for line in report(chosen):
+        print(line)
     return 0
 
 

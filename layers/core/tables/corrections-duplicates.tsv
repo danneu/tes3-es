@@ -1,0 +1,18 @@
+# The records the corrections plugin carries although a mod layer's plugin
+# defines them too (DEC-0530). A row of the corrections log on a record a
+# mod layer below core defines is held back, so the plugin neither undoes
+# the mod nor is undone by it; a row here lets that record ship anyway,
+# and logs why. What a duplicate may be is the owner's open call, so the
+# table stays empty until then. `just check` builds the plugin
+# (tools/build/corrections.py#ship) and reports the rows it holds.
+#
+# Columns, tab-separated:
+#   type    DialogueInfo, or Npc, Creature or Spell, as in corrections.tsv
+#   id      the record id, as core spells it; for a line split by player
+#           sex, the male line, which covers its female twin
+#   topic   the Spanish topic of a DialogueInfo, always; empty for an
+#           object record
+#   layer   the mod layer that defines the record too; a record two mod
+#           layers define needs a row for each
+#   reason  why the record ships in both plugins
+# type	id	topic	layer	reason

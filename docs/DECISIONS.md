@@ -1608,3 +1608,11 @@ Rule: "Hail" as a greeting is "Salve" ("Salve.", "Salve, bretón. ¿Necesitas al
 Why: "Hail" is the formal, old-fashioned greeting, the one a faction member gives another (`DialogueInfo 1442319853313308606`), and "Hola" made it the same as "Hello". "Salve" is the literary greeting across Spanish (the Diccionario del español de México lists it), not a peninsular word, and fits any race, not only Imperials.
 
 Rejected: "Hola" (loses the register); "Saludos" (merges "Hail" into "Greetings"); "Hola" for the warm Bosmer "Hail, friend." (an exception would bring the split back).
+
+## DEC-0530. The corrections plugin carries only fixes no mod layer makes (2026-10-26, amends DEC-0431(4), DEC-0477(2))
+
+Rule: (1) The corrections plugin is built whenever core keeps a log, after the mod layers' builds, from the log's rows on records no mod layer below core defines (DEC-0045's identity; a mod defining a split line's twin holds its male line's row). A missing mod plugin fails the build. (2) Every row stays in the log, and the `corrections` check proves them all. (3) A record ships in both plugins only as a row of `corrections-duplicates.tsv`, with its reason. (4) `CORRECTIONS_SHIPPED` decides only whether a release lists the plugin; `just play` loads it.
+
+Why: the owner, 2026-10-26: players should get the fixes PfP does not make, and two plugins replacing one record cannot both load.
+
+Rejected: deleting the rows PfP covers (a PfP version dropping a fix would lose it); a stored list of PfP's ids (it drifts); the fixes in pfp-es (players without it get none).

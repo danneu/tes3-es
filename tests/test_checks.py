@@ -310,8 +310,10 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(jobs[0].name, 'align')
         self.assertEqual(jobs[1].name, checks.UNIT)
         for job in jobs[1:]:
-            if checks.SEP in job.name:
-                continue  # a mod layer's check: tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
+            if checks.SEP in job.name or job.name in (checks.CORRECTIONS_BUILD, 'corrections'):
+                # tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
+                # and #RunnerTests.test_the_corrections_plugin_is_built_after_the_mods
+                continue
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
                              else ('align',), job.name)
         self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))
@@ -342,8 +344,7 @@ class ChecksTests(unittest.TestCase):
                    'sizes': ['tools.checks.sizes', 'tools.checks.cites'],
                    'orphans': ['tools.checks.orphans', 'tools.checks.cites',
                                'tools.checks.doc_paths'],
-                   'build': ['tools.links.phrase_forms', 'tools.build.ini_text',
-                             'tools.build.corrections'],
+                   'build': ['tools.links.phrase_forms', 'tools.build.ini_text'],
                    'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
         for name in sorted(checks.BESIDE_ALIGN):
             command = checks.commands_for('core')[name]
@@ -446,6 +447,15 @@ class ChecksTests(unittest.TestCase):
                                         ''), ({'problems': 0}, True))
         self.assertFalse(checks.metrics('corrections', 'corrections: 1 problems, 3 rows, 4 lines',
                                         '')[1])
+        # The build records what ships; its exit code is its gate.
+        self.assertEqual(checks.commands_for('core')[checks.CORRECTIONS_BUILD],
+                         ['python3', '-m', 'tools.build.corrections', 'build', '--layer', 'core'])
+        self.assertEqual(checks.metrics(checks.CORRECTIONS_BUILD,
+                                        'corrections: held by pfp: 5 rows\n'
+                                        'corrections: 2 shipped, 5 held, 1 duplicates, 7 rows\n',
+                                        ''), ({'shipped': 2, 'held': 5, 'duplicates': 1}, True))
+        with self.assertRaises(ValueError):
+            checks.metrics(checks.CORRECTIONS_BUILD, 'build: done', '')
 
     def test_bookart_is_a_gate_in_the_check_set(self) -> None:
         # The real table's check runs here, not in the unit tests.

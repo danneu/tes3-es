@@ -2,10 +2,10 @@
 # vanilla record that the game's own data shows is wrong: a script comment, a
 # sibling record, a pattern every other line follows. Balance, taste and
 # design changes are out, and so is text: a wrong English line is a
-# translation matter. Core keeps the master's value (DEC-0348(3));
-# `just build` generates the corrections plugin from core's current records
-# and these rows (tools/build/corrections.py), and the `corrections` check
-# (tools/checks/corrections.py) proves each row.
+# translation matter. Core keeps the master's value (DEC-0348(3)); the
+# corrections plugin is generated from core's current records and the rows
+# on records no mod layer defines (tools/build/corrections.py, DEC-0530),
+# and the `corrections` check (tools/checks/corrections.py) proves each row.
 #
 # Columns, tab-separated:
 #   type      DialogueInfo, or Npc, Creature or Spell (DEC-0475)

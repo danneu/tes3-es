@@ -49,7 +49,7 @@ from typing import Any, TypeAlias
 from tools.checks import cache, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import LAYERS_DIR, Tree, tree
+from tools.layout import CORRECTIONS_PLUGIN, LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -154,9 +154,16 @@ def is_draft(layout: Tree, name: str) -> bool:
 EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
 
 
+# The job that builds the corrections plugin: after the mod builds, before
+# the `corrections` check (`after_of`).
+CORRECTIONS_BUILD = 'corrections-build'
+
+
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
-    `align` unless it is in BESIDE_ALIGN. A mod layer's `mod-source` waits
+    `align` unless it is in BESIDE_ALIGN; the corrections build waits for
+    the layer's build and every mod layer's build, and the `corrections`
+    check also for the corrections build. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build, and its `load-order` and
@@ -164,8 +171,15 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     order (tools/layout.py#Tree.mods), whose plugins they read. Only the
     jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
-    if not sep:
-        wanted: tuple[str, ...] = () if name in BESIDE_ALIGN else ('align',)
+    if name == CORRECTIONS_BUILD:
+        # Core's build first, which clears its out folder's plugins, then
+        # every mod build of the run, whose plugins it reads (DEC-0530).
+        wanted: tuple[str, ...] = ('build', *(job for job in active
+                                              if base_name(job) == 'build' and SEP in job))
+    elif name == 'corrections':
+        wanted = ('align', CORRECTIONS_BUILD)
+    elif not sep:
+        wanted = () if name in BESIDE_ALIGN else ('align',)
     elif base == 'mod-source':
         wanted = ()
     elif base == 'build':
@@ -268,6 +282,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DEC-0388(2)).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
+        # The corrections plugin from the log's rows no mod layer defines
+        # the record of (tools/build/corrections.py#ship, DEC-0530). It reads
+        # the plugins the mod builds wrote, so it waits for them (`after_of`).
+        CORRECTIONS_BUILD: ['python3', '-m', 'tools.build.corrections', 'build',
+                            '--layer', layer],
         # Every row of the base-game corrections log holds the English
         # master's value and core's, and the generated plugin differs from
         # core only in the logged fields (tools/checks/corrections.py,
@@ -842,6 +861,14 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         count = one_count(r'^corrections: (\d+) problems, \d+ rows, \d+ lines$',
                           stdout + '\n' + stderr)
         return {'problems': count}, count == 0
+    if name == CORRECTIONS_BUILD:
+        # Recorded, not gated: which rows ship is the mod plugins' to say,
+        # and any problem already made the build exit 1.
+        found = re.findall(r'^corrections: (\d+) shipped, (\d+) held, (\d+) duplicates, \d+ rows$',
+                           stdout + '\n' + stderr, re.MULTILINE)
+        if len(found) != 1:
+            raise ValueError('missing or ambiguous corrections-build summary')
+        return dict(zip(('shipped', 'held', 'duplicates'), map(int, found[0]))), True
     if name == 'pfp-leads':
         count = one_count(r'^pfp-leads: (\d+) problems, \d+ leads$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
@@ -1333,10 +1360,10 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     """Files a check writes out of its traces' sight, which its key then
     holds as outputs: `align`'s tes3conv dumps; a build's out folder and
     the assets the `bsa` recipe stages (written by tes3conv, rsync and the
-    archive tool from the recipe's shell, and by the tes3conv
-    tools/build/corrections.py#build starts), with their copies under
-    OPENMW_DATA; a mod layer's dump of its source and its plugin
-    (tools/mods/source.py#tes3conv)."""
+    archive tool from the recipe's shell), with their copies under
+    OPENMW_DATA; the corrections plugin the tes3conv
+    tools/build/corrections.py#build starts writes; a mod layer's dump of
+    its source and its plugin (tools/mods/source.py#tes3conv)."""
     own, _, check = name.rpartition(SEP)
     if own and check == 'mod-source':
         try:
@@ -1349,6 +1376,8 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
         return {str(layout.out(own) / plugin)} if plugin else set()
     if own:
         return set()
+    if check == CORRECTIONS_BUILD:
+        return {str(layout.out(layer) / f'{CORRECTIONS_PLUGIN}.esp')}
     if check == 'align':
         return {str(layout.english(master)) for master in layout.masters(layer)}
     if check != 'build':

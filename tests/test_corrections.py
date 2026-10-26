@@ -1,7 +1,9 @@
 """The base-game corrections log: the generated plugin and its gate (DECISIONS 431)."""
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
 import json
 import tempfile
 import unittest
@@ -14,6 +16,7 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.build import corrections as gen
 from tools.checks import corrections as gate
+from tools.mods import generate
 from tools.tree import align
 
 Record = dict[str, Any]
@@ -48,13 +51,16 @@ def header(*masters: str) -> list[Record]:
 class Fixture(unittest.TestCase):
     """A core layer of two plugins, the English dumps and a log."""
 
+    MODS: tuple[Declared, ...] = ()
+
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.tree = build(self.root, Declared('core', masters=['Morrowind', 'Tribunal'],
                                               plugins=[('Morrowind (es)', 'Morrowind'),
-                                                       ('Tribunal (es)', 'Tribunal')]))
+                                                       ('Tribunal (es)', 'Tribunal')]),
+                          *self.MODS)
         override = layout.override(self.tree)
         override.__enter__()
         self.addCleanup(override.__exit__, None, None, None)
@@ -136,6 +142,8 @@ class GenerateTest(Fixture):
         self.assertEqual(self.problems(), [])
 
     def test_content_lists_the_plugin_last_only_with_a_log_when_shipped(self) -> None:
+        # CORRECTIONS_SHIPPED decides only the release's list; the plugin is
+        # built either way (`SelectTest`).
         self.assertEqual(self.tree.content('core')[-1], 'Tribunal (es).esp')
         self.log(ROW)
         with mock.patch('tools.layout.CORRECTIONS_SHIPPED', True):
@@ -265,6 +273,96 @@ class GateTest(Fixture):
         self.write()
         self.assertEqual([p.detail for p in gate.run('core')[0]],
                          ['the master holds 4, not the was 3 (in Other)'])
+
+
+PFP = Declared('pfp', parent='core', mod='Patch for Purists.esm')
+ROW_2 = 'DialogueInfo\t2\t\tfilters[0].comparison\t"GreaterEqual"\t"Equal"\tw\te'
+
+
+class SelectTest(Fixture):
+    """DEC-0530: the plugin carries only the rows no mod layer's built
+    plugin defines the record of, or the duplicates table lists."""
+
+    MODS = (PFP,)
+
+    def mod(self, *records: Record) -> None:
+        """The mod layer's generated plugin, as its build writes it."""
+        write(generate.built_json(self.tree, 'pfp'), json.dumps([header()[0], *records]))
+
+    def shipped(self) -> tuple[list[str], gen.Selection]:
+        records, chosen = gen.ship('core')
+        return [str(r['id']) for r in records[1:]], chosen
+
+    def test_a_row_ships_until_a_mod_defines_its_record(self) -> None:
+        self.log(ROW, ROW_2)
+        self.mod(topic(), info('2', '1F', []))
+        ids, chosen = self.shipped()
+        self.assertEqual(ids, ['Hello', '1', '1F'])
+        self.assertEqual(chosen.held, {3: ('pfp',)})
+        self.mod(topic(), info('3', '', []))
+        self.assertEqual(self.shipped()[0], ['Hello', '1', '1F', '2'])
+
+    def test_a_mod_holds_only_the_topic_it_defines_an_id_in(self) -> None:
+        # Identity is type, id and topic (DEC-0045), the topic matched
+        # ignoring case as the engine does.
+        self.spanish['Morrowind (es)'] += [topic('Other'), info('0', '', [race(3)])]
+        self.write()
+        self.log('DialogueInfo\t0\tHello\tfilters[0].value.data\t3\t1\tw\te',
+                 'DialogueInfo\t0\tOther\tfilters[0].value.data\t3\t1\tw\te')
+        self.mod(topic('OTHER'), info('0', '', []))
+        ids, chosen = self.shipped()
+        self.assertEqual(ids, ['Hello', '0'])
+        self.assertEqual(chosen.held, {3: ('pfp',)})
+
+    def test_a_mod_defining_only_the_twin_holds_its_male_lines_row(self) -> None:
+        self.log(ROW)
+        self.mod(topic(), info('1F', '1', []))
+        ids, chosen = self.shipped()
+        self.assertEqual(ids, [])
+        self.assertEqual(chosen.held, {2: ('pfp',)})
+        self.assertEqual(chosen.plan.sources(), [])
+
+    def test_a_listed_duplicate_ships(self) -> None:
+        self.log(ROW_2)
+        self.mod(topic(), info('2', '1F', []))
+        write(self.tree.place('core', 'corrections-duplicates'),
+              '# type\tid\ttopic\tlayer\treason\nDialogueInfo\t2\tHello\tpfp\tsame record\n')
+        ids, chosen = self.shipped()
+        self.assertEqual(ids, ['Hello', '2'])
+        self.assertEqual((chosen.held, chosen.duplicates), ({}, {2}))
+
+    def test_the_build_fails_without_a_mods_generated_plugin(self) -> None:
+        # Before it converts anything: no tes3conv runs here.
+        self.log(ROW)
+        stale = self.tree.out('core') / 'Correcciones (es).esp'
+        write(stale, 'old')
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gen.build('core'), 1)
+        self.assertIn('Patch for Purists.json is missing', err.getvalue())
+        self.assertIn('just build pfp', err.getvalue())
+        self.assertFalse(stale.exists())
+
+    def test_a_held_row_is_proved_and_not_unused(self) -> None:
+        # D7: the check proves the whole log, held rows included.
+        self.log(ROW, ROW_2)
+        self.mod(topic(), info('2', '1F', []))
+        self.assertEqual(self.problems(), [])
+        self.log(ROW, 'DialogueInfo\t2\t\tfilters[0].comparison\t"Less"\t"Equal"\tw\te')
+        self.assertEqual(self.problems(), ['core', 'english'])
+
+
+class SelectObjectTest(Fixture):
+    MODS = (PFP,)
+
+    def test_a_mod_defining_an_object_holds_its_row_whatever_the_case(self) -> None:
+        self.objects = {('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}
+        self.write()
+        self.log(NPC_CLASS)
+        write(generate.built_json(self.tree, 'pfp'),
+              json.dumps([header()[0], npc('Fargoth', 'Fargoth')]))
+        records, chosen = gen.ship('core')
+        self.assertEqual((records[1:], chosen.held), ([], {2: ('pfp',)}))
 
 
 def cap(slot: int, value: int = 5, variable: str = 'PCRace') -> str:
