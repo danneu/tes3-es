@@ -2,8 +2,10 @@
 
 A meticulous Spanish translation of Morrowind, Tribunal, Bloodmoon and a growing list of popular plugins.
 
-**OpenMW is required.** The plugins run only on OpenMW, not on the
-original engine (DEV-CORE-2).
+**OpenMW is required (for now).** We translate the text inside scripts
+but don't recompile them. OpenMW compiles scripts from their text, so it
+sees the Spanish; the original engine runs the old compiled English
+(DEV-CORE-2).
 
 ## Goal
 
@@ -33,8 +35,25 @@ You need the English game with both expansions, already set up in OpenMW.
 `LEEME.txt` in the folder gives the same steps in Spanish, with where
 `openmw.cfg` lives. To uninstall, remove the pasted block.
 
-A mod's translation, such as `expansion-delay-es`, installs the same way
-over the English mod, with its block pasted after tes3-es's.
+### Mod translations
+
+Each mod translation (`pfp-es`, `expansion-delay-es`) is its own zip. It
+ships a Spanish plugin under the English mod's file name, so it replaces
+that plugin and mods that depend on it still load. Its `LEEME.txt` has the
+steps; the order is what matters:
+
+1. Remove the English mod's `content=` line from your `openmw.cfg`. The
+   pasted block adds it back in the right place, and OpenMW refuses to
+   start with it twice. For Expansion Delay, delete the English
+   `Expansion Delay.ESP` too, or its English text can come back.
+2. Paste the blocks at the end of `openmw.cfg` in this order: tes3-es,
+   then pfp-es, then expansion-delay-es. A mod block before tes3-es's
+   stops OpenMW from starting. Expansion Delay goes last because its
+   records already carry Patch for Purists' fixes.
+3. Patch for Purists only: keep the English mod's `data=` line, for its
+   meshes and textures, and keep it before tes3-es's `data=` line, so the
+   textures tes3-es translates show in Spanish. Expansion Delay needs
+   nothing from the English download.
 
 ## Status
 
@@ -67,6 +86,8 @@ font ships under the SIL Open Font License. The player notice is the
 "CRÉDITOS Y LICENCIA" section of `layers/core/dist/LEEME.txt` (DEC-0469).
 
 ## Contributing
+
+AI agents:
 
 Read [AGENTS.md](AGENTS.md) first, then
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the layout, setup, tools and
