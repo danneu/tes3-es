@@ -23,48 +23,76 @@ translations.
 
 ## What's translated
 
-| Translation | Author | What it is | Zip |
-|---|---|---|---|
-| Morrowind, Tribunal, Bloodmoon | Bethesda Softworks | The whole game: dialogue, books, journal, menus, maps, voices | `tes3-es` |
-| [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts | `pfp-es` |
-| [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3 | Half11 | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es` |
+| Translation                                                               | Author                                    | What it is                                                                                           | Zip                  |
+| ------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------- |
+| Morrowind, Tribunal, Bloodmoon                                            | Bethesda Softworks                        | The whole game: dialogue, books, journal, menus, maps, voices                                        | `tes3-es`            |
+| [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts                   | `pfp-es`             |
+| [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3     | Half11                                    | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es` |
 
-Each mod translation needs `tes3-es` and replaces the English plugin; see
-[Mod translations](#mod-translations).
+The mod zips are optional. Each needs `tes3-es` and replaces the English
+mod's plugin.
 
 ## Install
 
 You need the English game with both expansions, already set up in OpenMW.
+Download the zips you want from
+[Releases](https://github.com/danneu/tes3-es/releases), then for each:
 
-1. Download `tes3-es-<version>.zip` from
-   [Releases](https://github.com/danneu/tes3-es/releases) and unzip it
-   anywhere.
-2. Paste the contents of `pegar-en-openmw.cfg`, inside the folder, at the
-   end of your `openmw.cfg`.
+1. Unzip it anywhere.
+2. Paste its `pegar-en-openmw.cfg` at the end of your `openmw.cfg`.
 3. In the `data=` line you pasted, put the folder's full path.
 
-`LEEME.txt` in the folder gives the same steps in Spanish, with where
-`openmw.cfg` lives. To uninstall, remove the pasted block.
+Each folder's `LEEME.txt` gives its steps in Spanish. To uninstall, remove
+the pasted block.
 
-### Mod translations
+### With the mods
 
-Each mod translation (`pfp-es`, `expansion-delay-es`) is its own zip. It
-ships a Spanish plugin under the English mod's file name, so it replaces
-that plugin and mods that depend on it still load. Its `LEEME.txt` has the
-steps; the order is what matters:
+`pfp-es` holds only the Spanish `Patch for Purists.esm`. Patch for Purists'
+meshes, textures and icons still come from the English download, so
+install the English mod as usual and keep its `data=` line. Expansion Delay
+is a plugin and nothing else, so `expansion-delay-es` replaces it whole:
+delete the English `Expansion Delay.ESP`.
 
-1. Remove the English mod's `content=` line from your `openmw.cfg`. The
-   pasted block adds it back in the right place, and OpenMW refuses to
-   start with it twice. For Expansion Delay, delete the English
-   `Expansion Delay.ESP` too, or its English text can come back.
-2. Paste the blocks at the end of `openmw.cfg` in this order: tes3-es,
-   then pfp-es, then expansion-delay-es. A mod block before tes3-es's
-   stops OpenMW from starting. Expansion Delay goes last because its
-   records already carry Patch for Purists' fixes.
-3. Patch for Purists only: keep the English mod's `data=` line, for its
-   meshes and textures, and keep it before tes3-es's `data=` line, so the
-   textures tes3-es translates show in Spanish. Expansion Delay needs
-   nothing from the English download.
+With both mods, the data and content lines of your `openmw.cfg` end up in
+this order:
+
+```
+# The English game, as OpenMW's installer set it up
+data="C:\Games\Morrowind\Data Files"
+# The English Patch for Purists from nexusmods.com, for its meshes and textures
+# (https://www.nexusmods.com/morrowind/mods/45096)
+data="C:\Mods\Patch for Purists"
+content=Morrowind.esm
+content=Tribunal.esm
+content=Bloodmoon.esm
+
+# --- tes3-es: inicio ---
+data="C:\Mods\tes3-es"
+content=Morrowind (es).esp
+content=Tribunal (es).esp
+content=Bloodmoon (es).esp
+fallback=...   (every fallback= line of tes3-es's pegar-en-openmw.cfg)
+# --- tes3-es: fin ---
+
+# --- pfp-es: inicio ---
+data="C:\Mods\pfp-es"
+content=Patch for Purists.esm
+# --- pfp-es: fin ---
+
+# --- expansion-delay-es: inicio ---
+data="C:\Mods\expansion-delay-es"
+content=Expansion Delay.ESP
+# --- expansion-delay-es: fin ---
+```
+
+- The English Patch for Purists `data=` line comes before tes3-es's, so
+  the textures tes3-es translates show in Spanish.
+- There is no English `content=Patch for Purists.esm` or
+  `content=Expansion Delay.ESP` line: each block adds its own, and OpenMW
+  won't start with one twice.
+- The blocks go tes3-es, then pfp-es, then expansion-delay-es. Expansion
+  Delay goes last because its records already carry Patch for Purists'
+  fixes.
 
 ## Status
 
@@ -80,25 +108,24 @@ working board is [STATUS.md](STATUS.md).
 
 ## Credits
 
-Upstream is "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
-Morrowind translation was made by Josseh and Eiduk, and the Tribunal and
-Bloodmoon translations by Clan DLAN. The upstream maintainers also made the
-Spanish artwork this project keeps: maps, menu textures and journal buttons.
-Their plugins were a starting point only: `layers/core/plugins/` was unpacked
-from them once and is now the only source (DEC-0348). Git history keeps
-the upstream plugins under `original/` (last in fc08b69d).
+- **Game:** Morrowind, Tribunal and Bloodmoon are Bethesda Softworks'.
+  This project is not affiliated with or endorsed by Bethesda.
+- **Starting translation:** "Ultimate Pack Traducción Morrowind" v2.2.
+  Josseh and Eiduk translated Morrowind; Clan DLAN translated Tribunal and
+  Bloodmoon. Their Spanish maps, menu textures and journal buttons are
+  still in use, but I've replaced just about every line of text.
+- **Mods:** see [What's translated](#whats-translated) for each author.
+- **Voices:** generated with AI (ElevenLabs).
+- **Font:** TES3ES Cards, modified from OpenMW's MysticCards.
 
 ## Licence
 
-The Spanish text this project wrote is under CC BY-NC-SA 4.0
-(https://creativecommons.org/licenses/by-nc-sa/4.0/); the code is under MIT
-(`LICENSE`). Bethesda's game data in the plugins stays Bethesda's, and the
-font ships under the SIL Open Font License. The player notice is the
-"CRÉDITOS Y LICENCIA" section of `layers/core/dist/LEEME.txt` (DEC-0469).
+- Our Spanish text: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Code: MIT ([LICENSE](LICENSE))
+- Font: SIL Open Font License
+- Bethesda's game data in the plugins stays Bethesda's.
 
 ## Contributing
-
-AI agents:
 
 Read [AGENTS.md](AGENTS.md) first, then
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the layout, setup, tools and
