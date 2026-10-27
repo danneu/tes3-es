@@ -14,7 +14,11 @@
 # topics    dialogue topics the player learns first
 # actor     an NPC moved to `ahead` units in front of the player and `left`
 #           units to their left, facing the player
-# mode      the UI mode opened on the actor
+# journal   [quest id, stage] pairs written to the journal, in order
+# item      an item record put in the player's inventory; `mode` opens on
+#           it instead of the actor
+# mode      the UI mode opened on the actor or item
+# windows   the windows `mode` shows, for the Interface mode
 # clicks    points clicked once the scene is up, as fractions of the game
 #           view (0,0 top left)
 # settings  settings.cfg values for this shot, by section
@@ -46,3 +50,27 @@ subtitles = false
 "dialogue y" = 0.3
 "dialogue w" = 0.38
 "dialogue h" = 0.62
+
+[book]
+# La lujuriosa criada argoniana open on its two pages, over the Fargoth
+# spot.
+start = "Seyda Neen"
+position = [-10258.73, -71097.80, 168.17]
+yaw = 2.5371
+pitch = 0.11
+silence = ["chargenjournalmessage", "chargenfatiguebarrel"]
+item = "bk_lustyargonianmaid"
+mode = "Book"
+
+[journal]
+# The journal a few minutes in: the Emperor's orders, Elone's directions
+# and Fargoth's ring.
+start = "Seyda Neen"
+position = [-10258.73, -71097.80, 168.17]
+yaw = 2.5371
+pitch = 0.11
+silence = ["chargenjournalmessage", "chargenfatiguebarrel"]
+journal = [
+    ["a1_1_findspymaster", 1], ["ms_fargothring", 10], ["a1_1_findspymaster", 2],
+]
+mode = "Journal"

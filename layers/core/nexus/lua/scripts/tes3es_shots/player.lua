@@ -45,7 +45,11 @@ return {
                 camera.setPitch(scene.pitch or 0)
                 if scene.mode then
                     local target = scene.actor and findActor(scene.actor.id)
-                    I.UI.addMode(scene.mode, { target = target })
+                    if scene.item then
+                        target = self.type.inventory(self):find(scene.item)
+                        if not target then return fail('no item ' .. scene.item) end
+                    end
+                    I.UI.addMode(scene.mode, { target = target, windows = scene.windows })
                 end
                 opened = now
             elseif opened and now - opened >= SHOW then

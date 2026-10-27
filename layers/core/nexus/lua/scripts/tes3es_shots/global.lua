@@ -1,5 +1,6 @@
 -- Moves the player and the scene's NPC into place for the screenshot
 -- shoot.py wrote to scene.lua.
+local types = require('openmw.types')
 local util = require('openmw.util')
 local world = require('openmw.world')
 local scene = require('scripts.tes3es_shots.scene')
@@ -34,6 +35,12 @@ return {
             silenceAround(cell)
             local yaw = scene.yaw
             e.player:teleport(cell, pos, { rotation = util.transform.rotateZ(yaw), onGround = true })
+            for _, entry in ipairs(scene.journal or {}) do
+                types.Player.quests(e.player)[entry[1]]:addJournalEntry(entry[2])
+            end
+            if scene.item then
+                world.createObject(scene.item, 1):moveInto(types.Actor.inventory(e.player))
+            end
             if e.actor then
                 local fwd = util.vector3(math.sin(yaw), math.cos(yaw), 0)
                 local right = util.vector3(math.cos(yaw), -math.sin(yaw), 0)
