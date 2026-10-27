@@ -125,6 +125,10 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # so both gate at 0 (`metrics`).
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
+        # Every voiced line the mod rewrites on the master's recording is
+        # followed by the parent's `said` table or kept with a reason
+        # (tools/checks/said.py, DEC-0538).
+        'said': ['python3', '-m', 'tools.checks.said', '--layer', layer],
         # The layer's own Spanish (tools/mods/store.py), as core's text is
         # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -266,6 +270,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);
         # ratcheted at 0, deliberate groups in the layer's twins keep file.
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
+        # Each `said` row names a live line and says other English than its
+        # master (tools/checks/said.py, DEC-0538). Reads the aligned table.
+        'said': ['python3', '-m', 'tools.checks.said', '--layer', layer],
         # Every line split by player sex has its twin in place, with the
         # right filters, and neither half changed since the pair was
         # accepted (tools/checks/player_sex.py, DEC-0388).
@@ -883,6 +890,18 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         count = one_count(r'^errata-base: (\d+) problems, \d+ records, \d+ dials$',
                           stdout + '\n' + stderr)
         return {'problems': count}, count == 0
+    if name == 'said':
+        # A mod layer's open rewrites are recorded apart; the root layer's
+        # ratchet holds them (tools/checks/said.py).
+        found = re.search(r'^said: (\d+) problems, (?:(\d+) open, )?\d+ (?:rows|rewrites)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('said summary line not found')
+        problems = int(found.group(1))
+        counts = {'problems': problems}
+        if found.group(2) is not None:
+            counts['open'] = int(found.group(2))
+        return counts, problems == 0
     if name == 'pfp-leads':
         count = one_count(r'^pfp-leads: (\d+) problems, \d+ leads$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

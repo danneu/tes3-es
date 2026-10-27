@@ -4,7 +4,7 @@ import csv
 import json
 from collections.abc import Iterable, Iterator
 from os import PathLike
-from typing import TextIO, TypedDict
+from typing import NotRequired, TextIO, TypedDict
 
 
 class AlignedRow(TypedDict):
@@ -19,6 +19,16 @@ class AlignedRow(TypedDict):
     scope: str
     en_sources: list[str]
     es_sources: list[str]
+    # The English the line's recording says where its record says otherwise
+    # (tools/tree/said.py); empty or absent elsewhere.
+    said: NotRequired[str]
+
+
+def said_english(row: AlignedRow) -> str:
+    """The English a row translates: its recording's words where the `said`
+    table declares them, else the master's text. Translation checks read
+    this; structural ones keep `en`."""
+    return row.get("said") or row["en"]
 
 
 FieldIdentity = tuple[str, str, str, str, str, str]
@@ -45,6 +55,8 @@ def parse_aligned(stream: TextIO, path: str = "alignment snapshot",
             "topic": raw.get("topic", ""), "layer": raw.get("layer", "core"),
             "scope": raw.get("scope", "core"), "en_sources": [], "es_sources": [],
         }
+        if raw.get("said"):
+            row["said"] = raw["said"]
         if core_only and (row["layer"] != "core" or row["scope"] != "core"):
             raise ValueError(f"{path}:{number}: non-core layer/scope requires "
                              "a scoped consumer")

@@ -100,7 +100,8 @@ def core_twins(layout: Tree, parent: str) -> Twins:
             if not row.get('en') or not row.get('es'):
                 continue
             base = mod_store.INDEXED.sub(r'\1', row['field'])
-            en = typography.unescape(row['en'])
+            # Core's line translates what its recording says (tools/tree/said.py).
+            en = typography.unescape(row.get('said') or row['en'])
             key = keys.get(en)
             if key is None:
                 key = keys[en] = twin_key(en)

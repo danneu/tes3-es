@@ -751,7 +751,7 @@ Rejected: translating "s'wit" (it scattered into five Spanish insults). Marking 
 
 ## DEC-0194. Onomatopoeia is Spanish; "deber de" is supposition (2026-09-11)
 
-Rule: A subtitle that writes a sound takes a Spanish onomatopoeia: laughter "ja", a hiss "fsss" or "sssss", the sneeze "¡Ah... ah... AH... ACHÍS!" in every twin, contempt "¡Bah!", assent "Ajá.", pain "¡Ay!", the hit scream "AAAIIEE." "AAAYYYY." in every race's bank; grunts carried over as they are ("¡Ungh!", "¡Umph!") stay. "deber de" marks supposition and plain "deber" obligation. "achís" is on the vosotros stop list of `tools/checks/variety.py`, which reads the -ís ending as a verb.
+Rule: A subtitle that writes a sound takes a Spanish onomatopoeia: laughter "ja", a hiss "fsss" or "sssss", the sneeze "¡Ah... ah... AH... ACHÍS!" in every twin, contempt "¡Bah!", assent "Ajá.", pain "¡Ay!"; grunts carried over as they are ("¡Ungh!", "¡Umph!") stay. "deber de" marks supposition and plain "deber" obligation. "achís" is on the vosotros stop list of `tools/checks/variety.py`, which reads the -ís ending as a verb.
 
 Why: An English sound spelling means something else to a Spanish reader ("Ha" with a silent h, "Uh-huh" read as "Oh-oh").
 
@@ -1616,3 +1616,11 @@ Rule: (1) `Fe de erratas (es)` builds after the mod builds, loads last, and star
 Why: the owner, 2026-10-27: holding rows off mod records shipped 29 of 723; where PfP fixed a slip its own way, its fix stands; per-row judging shipped half fixes.
 
 Rejected: holding rows off mod records; builds with and without PfP; ruling each mod-fixed row; overriding the mod's value; per-variable judging; silent yields for want of slots.
+
+## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
+
+Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared in `layers/core/tables/said.tsv` with their evidence (PfP's transcription, the script comment, the owner's ear). (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry is spelled as the Spanish sound of its recording, also where PfP describes it ("Grunt." over a grunt is "¡Ungh!"; owner, 2026-10-27); a description stays only where vanilla writes one. (4) A line with a Spanish clip changes only by the owner (DEC-0341).
+
+Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
+
+Rejected: leaving the fix to pfp (core-only players read wrong words); following every PfP text change.

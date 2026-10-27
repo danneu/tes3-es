@@ -10,7 +10,9 @@ dumps, and its unpacked Spanish plugin directories, each with the master it
 translates. Records are matched by type and id.
 
 Output columns: type, id, field, en, es, match, topic, layer, scope,
-en_sources, es_sources. Source columns are JSON path lists. Newlines and tabs inside
+en_sources, es_sources, said. `said` is the English a DialogueInfo's recording
+says where the `said` table declares it (tools/tree/said.py), else empty;
+`en` stays the master's text. Source columns are JSON path lists. Newlines and tabs inside
 text are escaped as \\n, \\r, \\t so the file stays one row per field.
 
 `match` says how the English was found: "id" when the two languages use the
@@ -1421,7 +1423,7 @@ def align_tree(layout: Tree, name: str | None
     Spanish plugin directories; a field it leaves unchanged keeps its
     parent's scope. Every master comes from a layer.toml.
     """
-    from tools.tree import provenance
+    from tools.tree import provenance, said
 
     views: dict[str, FieldView] = {}
     english_files: dict[str, list[SourceFile]] = {}
@@ -1449,6 +1451,8 @@ def align_tree(layout: Tree, name: str | None
         views[layer.id], english_files[layer.id] = effective, en_files
         rows.extend(aligned)
         candidates.extend(spare)
+    # A malformed row is the `said` check's to report; align uses the rest.
+    said.apply(rows, said.read(layout, name)[0])
     return rows, candidates, coverage, pairs
 
 
@@ -1468,7 +1472,7 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
     # Stage both files before publishing either. The main table commits last;
     # its hash lets readers reject a sidecar from an interrupted publication.
     columns = ["type", "id", "field", "en", "es", "match", "topic",
-               "layer", "scope", "en_sources", "es_sources"]
+               "layer", "scope", "en_sources", "es_sources", "said"]
     table_hash = hashlib.sha256()
     with atomic_text(args.out) as f, atomic_text(candidates_path(args.out)) as sidecar:
         header = "\t".join(columns) + "\n"
@@ -1479,7 +1483,8 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
                       row["match"], row["topic"], row["layer"], row["scope"]]
             line = "\t".join([esc(v) for v in values] + [
                 json.dumps(sorted(row["en_sources"]), ensure_ascii=False),
-                json.dumps(sorted(row["es_sources"]), ensure_ascii=False)]) + "\n"
+                json.dumps(sorted(row["es_sources"]), ensure_ascii=False),
+                esc(row.get("said") or "")]) + "\n"
             f.write(line)
             table_hash.update(line.encode('utf-8'))
         # Flush both staged files before either context manager replaces a path.

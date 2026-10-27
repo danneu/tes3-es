@@ -124,6 +124,12 @@ earlier owner call go to the owner.
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
+- **Recordings' words** (DEC-0538, TOOL-0539). `pfp:said` lists 539 open
+  PfP rewrites of voiced lines (`tmp/pfp/said-rewrites.tsv`; 246 differ
+  only in spelling or punctuation). Next: a batch that writes `said.tsv`
+  rows and core's Spanish, reusing pfp's own Spanish where it has it,
+  with the lines on a Spanish clip sent to the owner; then move pfp's
+  entries for followed lines into core, a split's halves together.
 - **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
   `Fe de erratas (es)`, is built on the whole set: each record's rows are
   judged together on its last definition, and the record yields whole

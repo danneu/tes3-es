@@ -407,7 +407,8 @@ def english_fields(aligned: Path) -> dict[tuple[str, str, str, str], str]:
         for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
             if row.get('en'):
                 key = (row['type'], row['id'].lower(), row['field'])
-                en = unescape(row['en'])
+                # A line's English is what its recording says (tools/tree/said.py).
+                en = unescape(row.get('said') or row['en'])
                 out[(*key, (row.get('topic') or '').lower())] = en
                 out.setdefault((*key, ''), en)
     return out

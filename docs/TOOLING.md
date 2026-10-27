@@ -975,4 +975,12 @@ Rule: The voice catalog joins each mod layer's pinned English to the recordings 
 
 Why: PfP fixes subtitles to what the actor says, and core voiced Hlo_OM074 from the old words; the pfp build catches that only where pfp also keeps its own Spanish, after a take is used.
 
-Rejected: fill skipping such lines (a spelling or wording change that keeps the meaning would block a line for good); a check over voiced lines (the owner must hear the English, which no check can).
+Rejected: fill skipping such lines (a spelling or wording change that keeps the meaning would block a line for good).
+
+## TOOL-0539. The `said` table and its check (2026-10-27)
+
+Rule: `align` writes each `said.tsv` row's English into the aligned table's `said` column, `en` staying the master's (`tools/tree/said.py`). Translation readers take it (twins, typography, `ctx`, batch extraction, the mod batch's twins); structural ones keep `en`. A mod build matches the parent's Spanish to the mod's English through the table (`tools/mods/generate.py#Generator.half`). The `said` check fails a malformed, orphan or no-op row; for a mod layer it finds each rewrite on the master's recording, fails one no parent line matches by key and a stale keep or sourced row, and counts unjudged ones as `open`, held by the ratchet.
+
+Why: the leads table skips text (`tools/pfp/leads.py#SKIP`), so 542 PfP rewrites went unseen; `twins` grouped by record text and failed when core followed a recording.
+
+Rejected: the recording's words in `en` (`player_sex_scan.py#English.is_paired` and linkmap match the master's text); rows in `pfp-leads.tsv`, whose verdicts tie to errata rows.

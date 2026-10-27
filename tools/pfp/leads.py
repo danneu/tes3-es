@@ -28,7 +28,8 @@ version shows only what moved:
           rows of each `log` item to the errata log with lead `pfp`,
           and marks `own` every lead the log already fixes on its own.
 
-PfP is never evidence (DEC-0433); a lead only says where to look. The
+PfP is never evidence of logic (DEC-0433); a lead only says where to look.
+Its transcriptions of voiced lines are the `said` check's (tools/checks/said.py). The
 check tools/checks/pfp_leads.py ties the table to the log without the ESM.
 
 Usage:

@@ -86,7 +86,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import markers
 from tools.tree import notes
 from tools.tree import protect  # noqa: E402
-from tools.tree.aligned import parse_aligned  # noqa: E402
+from tools.tree.aligned import parse_aligned, said_english  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
@@ -169,7 +169,8 @@ def read_snapshot(path: str | os.PathLike[str]) -> tuple[list[ContextRow], str]:
         sys.exit(f"ctx: {path} is missing; run `just align` first")
     rows: list[ContextRow] = []
     for row in parse_aligned(io.StringIO(data.decode('utf-8')), str(path)):
-        rows.append((row["type"], row["id"], row["field"], unesc(row["en"]),
+        # A line's English is what its recording says (tools/tree/said.py).
+        rows.append((row["type"], row["id"], row["field"], unesc(said_english(row)),
                      unesc(row["es"]), row["match"], row["topic"],
                      row["layer"], row["scope"], row["en_sources"], row["es_sources"]))
     return rows, hashlib.sha256(data).hexdigest()

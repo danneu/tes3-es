@@ -128,6 +128,12 @@ PARTS: dict[str, Part] = {
     # assembled folder, kept by the root layer for the whole tree
     # (tools/build/release.py).
     'releases': Part('tables/releases.tsv'),
+    # What a voiced line's recording says where its record says otherwise:
+    # the English the line translates (tools/tree/said.py, DEC-0538).
+    'said': Part('tables/said.tsv', INHERITED),
+    # A mod layer's rewrites of voiced lines its parent does not follow,
+    # each with why (tools/tree/said.py#keep_rows).
+    'said-keep': Part('keep/said-keep.tsv'),
     # Our verdict on each Patch for Purists lead, so a new PfP version shows
     # what changed (tools/pfp/leads.py, tools/checks/pfp_leads.py).
     'pfp-leads': Part('tables/pfp-leads.tsv'),

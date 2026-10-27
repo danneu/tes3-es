@@ -80,7 +80,7 @@ class TermsCheckerTest(unittest.TestCase):
         for row in rows:
             values = dict(row)
             lines.append("\t".join(json.dumps(values[key]) if key.endswith("_sources")
-                                   else str(values[key]) for key in keys))
+                                   else str(values.get(key, "")) for key in keys))
         self.tsv.write_text("\n".join(lines) + "\n", encoding="utf-8")
         # `check` reads the English dumps the rows cite (glossary.master_texts).
         for path in {Path(source) for row in rows for source in row["en_sources"]}:

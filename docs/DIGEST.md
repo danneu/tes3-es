@@ -175,7 +175,8 @@ its line in its commit; one superseding another deletes it and its cite
 - Never change the text of a line with a generated clip (a `layers/core/voice/provenance.json` key); list it. Say branches playing one recording carry one wording. The owner makes every clip; when line and clip disagree, the text wins and the clip and its provenance entry go. (DEC-0341, DEC-0399)
 - A voiced female twin plays its male line's path (Spanish clip, else English) until the owner voices its own `F` path; only a clip a line owns must say its text. (DEC-0399, DEC-0415)
 - The plain, curt game opening ("Levántate. Eso es.") sets the Spanish audio. A Say subtitle keeps one sentence per English sentence. (DEC-0135)
-- A subtitle writing a sound keeps a Spanish onomatopoeia ("¡Bah!"; "AAAIIEE." is "AAAYYYY."); carried-over grunts stay. A stage direction stays a direction, one Spanish form per English one. On an unvoiced line, English interjections take Spanish forms ("em"). (DEC-0194, DEC-0331, DEC-0360)
+- A voiced line translates what its recording says, declared in `said.tsv` (pfp, comment or ear); every PfP rewrite on the master's recording is followed or kept with why; a cry is the Spanish sound of its recording, even where PfP describes it. (DEC-0538)
+- A subtitle writing a sound keeps a Spanish onomatopoeia ("¡Bah!"); carried-over grunts stay. A stage direction stays a direction, one Spanish form per English one. On an unvoiced line, English interjections take Spanish forms ("em"). (DEC-0194, DEC-0331, DEC-0360)
 
 ## Books
 
@@ -231,6 +232,7 @@ its line in its commit; one superseding another deletes it and its cite
 - `align.py` writes atomically and `ctx` drops a stale candidates sidecar: rerun alignment after an interruption. Spellchecking asks `hunspell -l`, never `-a` (`tools/checks/spell.py#ask`).
 - `just voice-ui` voices lines by tone (a direction is the line's own) and reviews clips, marks and past decisions; `voice-clone` clones a bank or tone, `voice-fill` makes candidates to review (only a used take is published), `voice-stale` tracks edits; a mod's other words show under the English. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537)
 - `voice-text` holds a voiced line to its own clip's text (keeps: `voice-text-keep.tsv`), a twin on its male line's path to nothing, on its own to its `F` clip, twins of one recording to one text; a provenance entry is a mark or `review`ed clip. (DEC-0399, DEC-0415, TOOL-0507)
+- `align` writes `said.tsv`'s English into the `said` column, `en` staying the master's; translation checks and the mod build read it. `said` fails a bad, orphan or no-op row and a stale keep; a mod's unjudged rewrites are ratcheted `open`. (TOOL-0539)
 - `just voice-drop` deletes a clip not saying its line's text. Promoting a twin's clip moves it to its `F` path, deleting back; `player_sex unsplit` drops a removed twin's clip no other line plays. (DEC-0399, TOOL-0508)
 - `rename_topic.py` writes the DELETED stub, refuses a live English id without `--force`, and rewrites `topics.tsv`, `links.tsv` and keep rows (as `rename_cell.py` does) and synced pair hashes, in mod layers below too; `--english` picks one of two sharing an id. (TOOL-0301, TOOL-0369, TOOL-0468, TOOL-0488, TOOL-0502)
 - Batch round trip: links.tsv rules spoken links (`links_new`, `unprotect`; a mod layer drops parent rows by note, rows follow moved text), whole-word `protect` the rest; apply ignores ctx `context`. (TOOL-0325, TOOL-0327, TOOL-0493, TOOL-0496)

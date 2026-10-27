@@ -85,7 +85,7 @@ from tools.mods import (cells, merge, overrides, source as mod_source, store as 
                         topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, MapError, Maps, clip_key as renames_clip_key,
                                 fold, parent_size)
-from tools.tree import align, keeps
+from tools.tree import align, keeps, said as said_table
 from tools.tree.literals import script_literals, sub_script_literals
 
 Record = dict[str, Any]
@@ -681,6 +681,12 @@ class Generator:
                            mod_store.reviewed(layout, self.layer.id))
         self.sources: set[str] = set()
 
+    @cached_property
+    def said(self) -> dict[said_table.Key, said_table.Said]:
+        """The parent's declared recordings; a malformed row is the `said`
+        check's to report."""
+        return said_table.read(self.layout, self.layer.id)[0]
+
     def run(self) -> Generated:
         """The plugin; a refusal stops a layer that is not a draft
         (GenerateError, one line per record), and a draft's header error
@@ -1101,7 +1107,14 @@ class Generator:
                 # through the parent's phrase forms: the engine reads every
                 # content file's `.top` into one map (tools/links/phrase_forms.py),
                 # and `<layer>:phrase-forms` checks the plugin's markers.
-                return str(en_line.record.get('text') or ''), str(parent.get('text') or '')
+                # The parent's line translates what its recording says
+                # (tools/tree/said.py), which a mod's fixed subtitle matches.
+                # Keyed as the aligned table keys the parent's line: its
+                # topic and id, a twin by its line's (tools/tree/said.py).
+                declared = self.said.get((at.topic.lower(), at.twin_of or at.id))
+                english = (declared.english if declared is not None
+                           else str(en_line.record.get('text') or ''))
+                return english, str(parent.get('text') or '')
             out['text'] = pending.take(
                 lambda: self.texts.spanish(at, 'text', str(rec['text']), partner, voice), '')
         self.mapped_fields(out)

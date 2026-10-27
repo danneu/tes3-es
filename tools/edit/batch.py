@@ -230,7 +230,7 @@ from tools.tree import protect  # noqa: E402
 from tools.checks import spell  # noqa: E402
 from tools.checks import typography  # noqa: E402
 from tools.checks import variety  # noqa: E402
-from tools.tree.aligned import read_aligned as aligned_rows  # noqa: E402
+from tools.tree.aligned import read_aligned as aligned_rows, said_english  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
@@ -409,7 +409,8 @@ def read_aligned(path: str | os.PathLike[str]) -> EnglishIndex:
     for row in aligned_rows(path, core_only=True):
         key = (row["type"], row["id"].lower(), row["field"],
                row["topic"].lower())
-        en = unesc(row["en"])
+        # A line translates what its recording says (tools/tree/said.py).
+        en = unesc(said_english(row))
         if key in out and out[key] != en:
             raise ValueError(f"batch: conflicting English copies for {key}")
         out[key] = en

@@ -90,6 +90,14 @@ class VoiceTests(Fixture):
         self.make(self.source(), self.core(), clips=())
         self.assertEqual(self.strings(self.run_build())['k1'][0], generate.CHANGED_STRING)
 
+    def test_a_line_core_says_the_mods_words_for_takes_core(self) -> None:
+        # Core's said row gives k1 the mod's fixed transcript, so core's
+        # Spanish translates the mod's English and the layer needs none.
+        self.make(self.source(), self.core(), clips=())
+        write(self.tree.place('core', 'said'), 'topic\tid\tenglish\tsource\tnote\n'
+              'kept\tk1\tKept one, fixed.\tpfp\t\n')
+        self.assertEqual(self.strings(self.run_build())['k1'], (generate.CORE, 'Uno.'))
+
     def test_owners_that_disagree_refuse_a_new_line(self) -> None:
         self.make(self.source(new='Something new.'), self.core(second='Dos.'))
         made = self.run_build()

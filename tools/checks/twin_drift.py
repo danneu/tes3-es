@@ -169,7 +169,7 @@ from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
-from tools.tree.aligned import AlignedRow, read_aligned  # noqa: E402
+from tools.tree.aligned import AlignedRow, read_aligned, said_english  # noqa: E402
 from tools.tree.english import load as load_english  # noqa: E402
 from tools.tree.literals import script_literals  # noqa: E402
 
@@ -556,7 +556,8 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
     for row in rows:
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
-        en, es = " ".join(row["en"].split()), row["es"].strip()
+        # A line translates what its recording says (tools/tree/said.py).
+        en, es = " ".join(said_english(row).split()), row["es"].strip()
         if "@" in es:  # a substring test first: few lines hold a marker
             es = markers.shown(es)
         speaker = who.get(row["id"].lower(), "")
@@ -1081,7 +1082,10 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
         row: AlignedRow = dict(old) if old is not None else {  # type: ignore[assignment]
             "type": "DialogueInfo", "id": iid, "field": "text", "layer": "core",
             "scope": "core", "en_sources": [], "es_sources": []}
+        # `en` is now the mod's own English, which a parent's `said` row
+        # (tools/tree/said.py) no longer describes.
         row.update(en=en, es=str(rec.get("text") or ""), match=match, topic=topic)
+        row.pop("said", None)
         rows[key] = row
     table = [row for key, row in rows.items() if key[0] not in written or key in alive]
     files: Files = [item.records for item in maps.parent_files] + [live.records]

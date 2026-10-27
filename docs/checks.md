@@ -324,6 +324,20 @@ and **Rule** (the log entry that holds the why).
   owner chooses to hear.
 - Rule: DEC-0399, DEC-0415.
 
+### `said`
+
+- Guards: each row of `layers/<layer>/tables/said.tsv` names a live line
+  and gives it English other than its master's; for a mod layer, each
+  rewrite the mod makes on the master's recording is followed by a row or
+  kept with why.
+- Report: `tmp/<mod layer>/said-rewrites.tsv` (each rewrite and its
+  verdict: said, kept or open).
+- Fix: add or edit the `said.tsv` row (topic, id, english, source, note),
+  or a `layers/<mod layer>/keep/said-keep.tsv` row (topic, id, the mod's
+  english, note). A row on a line with a Spanish clip is the owner's.
+- Keep: `said-keep.tsv`. Open rewrites are held by the ratchet.
+- Rule: DEC-0538, TOOL-0539.
+
 ### `phrase-forms`
 
 - Guards: every `@form#` link sits in a female twin's spoken line and has
@@ -456,7 +470,7 @@ and **Rule** (the log entry that holds the why).
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-parity`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
-`glyphs`, `variety` and `notes` (TOOL-0484, TOOL-0492). Their entries above
+`glyphs`, `variety`, `notes` and `said` (TOOL-0484, TOOL-0492, TOOL-0539). Their entries above
 apply. Its `build` generates the plugin (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. A logic change is a row of
