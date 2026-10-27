@@ -1070,7 +1070,7 @@ def slot_key(rec: Record, slot: int) -> tuple[Any, ...] | None:
             str(item.get('id') or '').lower())
 
 
-APPLIED, NOOP, YIELDED = 'applied', 'no-op', 'yielded'
+APPLIED, NOOP, YIELDED, FINISHED = 'applied', 'no-op', 'yielded', 'finished'
 FilterKey = tuple[str, str, str]
 
 
@@ -1275,6 +1275,9 @@ class Errata:
     listed: list[Problem]  # each yielded record, for the report
     problems: list[Problem]
     rows: list[Row] = field(default_factory=list)  # the whole log
+    # Each record whose base held part of a fix and took the rest, for the
+    # report: a mod may have left the rest out on purpose.
+    finished: list[Problem] = field(default_factory=list)
 
     def carried(self) -> list[Fixed]:
         """The records with an applied row, the only ones the errata carries."""
@@ -1351,11 +1354,15 @@ def halves(made: Plan, records: dict[Key, Last], layer: str) -> list[Halves]:
     return out
 
 
+def line_list(rows: list[Row] | tuple[Row, ...]) -> str:
+    """The log lines of some rows, for a report line."""
+    lines = sorted({r.line for r in rows})
+    return f'line{"s" if len(lines) > 1 else ""} {", ".join(map(str, lines))}'
+
+
 def where(rows: list[Row] | tuple[Row, ...]) -> str:
     """The rows of one record, for a report line."""
-    lines = sorted({r.line for r in rows})
-    return (f'line{"s" if len(lines) > 1 else ""} {", ".join(map(str, lines))} '
-            f'{rows[0].type} {rows[0].id}')
+    return f'{line_list(rows)} {rows[0].type} {rows[0].id}'
 
 
 def keep_key(kind: str, iid: str, topic: str) -> tuple[str, str, str]:
@@ -1433,6 +1440,7 @@ def judge(group: Halves, out: Errata, keep: dict[tuple[str, str, str], str],
         out.fixed += [Fixed(made, base, rec) for made, base, rec, _states in judged]
         return
     holds: dict[int, bool] = {r.line: True for r in rows}
+    finished: list[str] = []
     for made, base, rec, states in judged:
         record = copy.deepcopy(rec)
         used = {f.get('index') for f in record.get('filters') or [] if isinstance(f, dict)}
@@ -1444,10 +1452,15 @@ def judge(group: Halves, out: Errata, keep: dict[tuple[str, str, str], str],
                 continue
             fix(unit, made, record, done, free)
             todo = [r for r in unit.rows if r not in done.done]
+            if done.done:
+                finished.append(f'{rec.get("id")} in {base.layer} holds {line_list(done.done)}, '
+                                f'the errata adds {line_list(todo)}')
             applied += todo
             for row in todo:
                 holds[row.line] = False
         out.fixed.append(Fixed(made, base, record, applied))
+    if finished:
+        out.finished.append(Problem(FINISHED, where(rows), '; '.join(finished)))
     out.applied.update(line for line, fixed in holds.items() if not fixed)
     out.noop.update(line for line, fixed in holds.items() if fixed)
 
@@ -1529,8 +1542,9 @@ class Refused(ErrataError):
 
 
 def report(result: Errata) -> list[str]:
-    """The build's report: each yielded record and failing row, the rows
-    by lead, and last the summary the runner reads
+    """The build's report: each yielded record, each record that took the
+    rest of a fix its base held part of, each failing row, the rows by
+    lead, and last the summary the runner reads
     (tools/checks/runner.py#metrics)."""
     rows = result.rows
     failing = {p.where for p in result.problems}
@@ -1541,7 +1555,7 @@ def report(result: Errata) -> list[str]:
                 f'{sum(1 for r in mine if r.line in result.noop)} no-op, '
                 f'{sum(1 for r in mine if r.line in result.yielded)} yielded, '
                 f'{sum(1 for r in mine if r.where() in failing)} failing')
-    out = [p.line() for p in result.listed + result.problems]
+    out = [p.line() for p in result.listed + result.finished + result.problems]
     out.append('errata: ' + '; '.join(f'lead {lead or "own"}: {counts(lead)}'
                                            for lead in sorted(LEADS)))
     out.append(f'errata: {counts(None)}, {len(rows)} rows')

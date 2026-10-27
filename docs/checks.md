@@ -342,7 +342,9 @@ and **Rule** (the log entry that holds the why).
   way, so its version stands); a missing mod plugin fails it, and so do
   a row it cannot judge and too few free filter slots for a fix.
 - Report: `out/<layer>/Fe de erratas (es).esp`; the log lists each yielded
-  record with what its base holds, and counts the rows by lead.
+  record with what its base holds and each record that took the rest of
+  a fix its base held part of (a mod may have left the rest out on
+  purpose), and counts the rows by lead.
 - Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
   `just mod-fetch`); a refused row: see `errata`; too few slots: the
   owner rules the record (drop a row, or a keep row).

@@ -512,6 +512,11 @@ class RecordTest(ErrataFixture):
         self.assertEqual(records[1]['filters'], [race(1, 'GreaterEqual'),
                                                  race(5, 'Less') | {'index': 1}])
         self.assertEqual((result.applied, result.noop), ({3, 4}, {2}))
+        # The report lists the record, so the owner can see a mod's choice
+        # the errata overrode.
+        self.assertEqual([p.line() for p in result.finished],
+                         ['errata: finished lines 2, 3, 4 DialogueInfo 0 -- 0 in pfp holds line 2, '
+                          'the errata adds lines 3, 4'])
 
     def test_a_twin_a_mod_changed_yields_both_halves(self) -> None:
         self.log(ROW)
