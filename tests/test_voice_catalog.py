@@ -180,6 +180,27 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(catalog.first_text(index["misc/a"]), "spoken")
         self.assertIsNone(catalog.first_text([]))
 
+    def test_a_mods_other_words_for_a_clip_are_listed_once(self) -> None:
+        # A mod that rewrites a vanilla subtitle often writes what the actor
+        # says (PfP's "Curse this weather." on Hlo_OM074, which core had
+        # voiced from "I hate this weather.").
+        vanilla = catalog.sources_from_records(
+            [self.info("1", "vo\\o\\m\\Hlo_OM074.mp3", "I hate this weather.")], "Morrowind")
+        mod = catalog.sources_from_records(
+            [self.info("1", "vo\\o\\m\\Hlo_OM074.mp3", "Curse this weather."),
+             self.info("2", "Vo\\o\\m\\Hlo_OM074.mp3", "Curse this weather."),
+             self.info("3", "vo\\o\\m\\Hlo_OM074.mp3", "I hate this weather!")], "pfp")
+        self.assertEqual(catalog.mod_english(vanilla, mod),
+                         [{"layer": "pfp", "text": "Curse this weather."}])
+
+    def test_a_mods_spelling_fix_is_not_listed(self) -> None:
+        vanilla = catalog.sources_from_records(
+            [self.info("1", "vo\\o\\m\\Hlo_OM096.mp3", "How may I help you, Cyrodil?")],
+            "Morrowind")
+        mod = catalog.sources_from_records(
+            [self.info("1", "vo\\o\\m\\Hlo_OM096.mp3", "How may I help you, Cyrodiil?")], "pfp")
+        self.assertEqual(catalog.mod_english(vanilla, mod), [])
+
     def test_topic_comes_from_the_src_file_name(self) -> None:
         self.assertEqual(catalog.topic_from_filename("0839_Idle.json"), "Idle")
         self.assertEqual(catalog.topic_from_filename("05_Script.json"), "Script")

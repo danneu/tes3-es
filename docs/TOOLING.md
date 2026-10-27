@@ -960,3 +960,19 @@ Rule: After `errata-build`, it rejudges the log itself, without the build's judg
 Why: the build copies records from mod plugins and changes only what it applies; a build that changed more would undo a mod without a word.
 
 Rejected: trusting the build's judging (the proof would share its faults); checking each row's field alone (a value on a mod's comparison passed); reading only the plugin (a dropped record passed); comparing whole DIALs (tes3conv drops notes and `text`).
+
+## TOOL-0536. A mod's own text on a voiced line fails only when it differs (2026-10-27)
+
+Rule: A mod layer's own entry for a line on a Spanish clip (plan D4) is left alone when its Spanish is the text the line resolves to, and fails the build only when it says other words. The failure gives the clip's text and the entry's, and asks for one of two fixes: if the entry fixes what the English recording says, core takes its words and the clip is retaken; else the entry goes (`tools/mods/generate.py#Texts.unused`).
+
+Why: each approved take turned matching entries into build failures, though they agreed with the clip; seven of the first nine were such. The two that differed were real: PfP's "Curse this weather." is what Hlo_OM074 says, and core's line had followed the wrong subtitle.
+
+Rejected: Use in the voice UI deleting the entries (it ties the voice tool to mod stores and deletes real fixes unseen); refusing every entry, as before.
+
+## TOOL-0537. The voice UI shows a mod's other words for a recording (2026-10-27)
+
+Rule: The voice catalog joins each mod layer's pinned English to the recordings and lists, per entry, the texts a mod gives a recording that differ from every vanilla text of it beyond `normalize_voice_text` (`tools/voice/ui/catalog.py#mod_english`). Review and the bank show them under the English. The owner plays the English; if the actor says the mod's words, core's line follows the recording (DEV-CORE-13) before it is voiced. A mod whose source is not fetched is left out with a warning.
+
+Why: PfP fixes subtitles to what the actor says, and core voiced Hlo_OM074 from the old words; the pfp build catches that only where pfp also keeps its own Spanish, after a take is used.
+
+Rejected: fill skipping such lines (a spelling or wording change that keeps the meaning would block a line for good); a check over voiced lines (the owner must hear the English, which no check can).

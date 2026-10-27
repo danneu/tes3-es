@@ -106,6 +106,17 @@ class VoiceTests(Fixture):
         self.assertEqual(self.strings(made)['k1'], (generate.VOICED, 'Uno.'))
         self.assertEqual(len(made.problems), 1)
         self.assertIn("keeps the clip's text (plan D4)", made.problems[0])
+        self.assertIn("'Uno, arreglado.'", made.problems[0])
+
+    def test_our_own_text_that_says_the_clip_is_no_problem(self) -> None:
+        # An entry written before the line was voiced, with the clip's words,
+        # agrees with plan D4; refusing it broke the build after each take.
+        records = self.source()
+        self.make(records, self.core(), store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'k1', {'text': 'Kept one, fixed.'}, text='Uno.', _topic='kept')])
+        made = self.run_build()
+        self.assertEqual(self.strings(made)['k1'], (generate.VOICED, 'Uno.'))
+        self.assertEqual(made.problems, [])
 
     def test_the_strings_list_names_the_voiced_lines(self) -> None:
         self.make(self.source(), self.core())

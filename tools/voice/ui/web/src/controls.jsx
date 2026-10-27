@@ -194,3 +194,21 @@ export function TagButtons(props) {
     </span>
   );
 }
+
+/* ---------- a mod's other words for a recording ---------- */
+
+/* Other words a mod gives this recording (the catalog's mod_english): a mod
+   that fixes a subtitle often writes what the actor says, so the owner plays
+   the English before voicing core's translation of the old words. */
+export function ModEnglish(props) {
+  return (
+    <For each={props.file.mod_english || []}>
+      {(m) => (
+        <div class="mod-english"
+             title="A mod gives this recording other words. Play the English: if the actor says these, fix core's text before voicing">
+          {m.layer} says: {m.text}
+        </div>
+      )}
+    </For>
+  );
+}

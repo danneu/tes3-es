@@ -303,8 +303,9 @@ class Texts:
     format-reviewed file lists the string, or lists the male line a female
     twin copies; else a refusal. A `partner` raises a MapError with the
     reason NEW_STRING when the parent has no text for the string. A line on
-    a Spanish clip (`voice`) never takes our own entry, which stays unused,
-    and takes the clip's text (VOICED) where it would need ours (plan D4).
+    a Spanish clip (`voice`) never takes our own entry, and takes the clip's
+    text (VOICED) where it would need ours (plan D4); an entry that says the
+    text the line got is harmless, and one that says other words is unused.
     Every string is recorded in `strings`."""
 
     def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps) -> None:
@@ -313,8 +314,9 @@ class Texts:
         self.used: set[tuple[Key, str, str]] = set()
         self.used_reviews: set[keeps.Key] = set()
         self.strings: list[Resolved] = []
-        # (key, field) of each voiced string, whose own entry is unused.
-        self.voiced: set[tuple[Key, str]] = set()
+        # (key, field) of each voiced string: the Spanish it resolved to, or
+        # None when refused. An own entry saying other words is unused.
+        self.voiced: dict[tuple[Key, str], str | None] = {}
 
     def spanish(self, at: Where, name: str, english: str, partner: Partner | None,
                 voice: Callable[[], str] | None = None) -> str:
@@ -326,6 +328,8 @@ class Texts:
 
         def done(status: str, spanish: str = '') -> str:
             self.strings.append(Resolved(at, name, english, status, spanish, core_en, core_es))
+            if voice is not None and status in RESOLVED:
+                self.voiced[(at.key, name)] = spanish
             return spanish
 
         def refuse(message: str, reason: str) -> MapError:
@@ -340,7 +344,7 @@ class Texts:
                 failed = error
         digest = mod_store.fingerprint(english)
         if voice is not None:
-            self.voiced.add((at.key, name))
+            self.voiced[(at.key, name)] = None
             own = None
 
         def voiced() -> str:
@@ -393,8 +397,14 @@ class Texts:
             if own.key in excused or (own.key, own.field, own.english) in self.used:
                 continue
             if (own.key, own.field) in self.voiced:
+                said = self.voiced[(own.key, own.field)]
+                if said is not None and own.spanish == said:
+                    continue
                 out.append(f'{own.where}: {own.field} is a line on a Spanish clip, which keeps '
-                           "the clip's text (plan D4); delete the entry")
+                           f"the clip's text (plan D4), {said!r}, not the entry's "
+                           f'{own.spanish!r}: if the entry fixes what the English recording '
+                           'says, give core its words and retake the clip; else delete the '
+                           'entry')
                 continue
             out.append(f'{own.where}: {own.field} names no string of the source'
                        + (f' (English literal {own.english!r})'

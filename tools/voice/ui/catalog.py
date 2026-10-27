@@ -10,11 +10,16 @@ after its male line's, in the same group: its path is the twin path
 (tools/tree/align.py#twin_sound_path), which has no English file, so
 `english_path` names the male line's for playback, loudness and cloning.
 The twin keeps playing the male clip until the owner promotes one for it.
+
+An entry also carries `mod_english`: the other words a mod layer's pinned
+English (tools/mods/source.py) gives a line on the same recording. A mod
+that rewrites a vanilla subtitle often writes what the actor says, so the
+owner sees it before voicing core's translation of the old words.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
 import json
 import os
@@ -26,9 +31,11 @@ from tools.tree import align
 from tools.voice import tones
 
 # The inputs come from tools/layout.py: (master, English dump) pairs and
-# (master, plugin directory) pairs, in load order.
+# (master, plugin directory) pairs, in load order; and (mod layer id, dump
+# of its pinned English source) pairs.
 Dumps = list[tuple[str, Path]]
 Plugins = list[tuple[str, Path]]
+Mods = Sequence[tuple[str, Path]]
 
 RACE_NAMES: dict[str, str] = {
     "a": "Argonian",
@@ -54,7 +61,7 @@ SPECIAL_BANKS: dict[str, str] = {
 AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 # Bumped when an entry's shape changes, so an older cache is rebuilt even
 # when no input is newer than it.
-CATALOG_VERSION: int = 2
+CATALOG_VERSION: int = 3
 
 _TRAILING_INDEX = re.compile(r"[ _-]*[0-9]+[a-z]?$", re.IGNORECASE)
 _SAY_LINE = re.compile(
@@ -288,6 +295,21 @@ def index_sources(sources: Iterable[Source]) -> dict[str, list[Source]]:
     return index
 
 
+def mod_english(english: Iterable[Source], mods: Iterable[Source]) -> list[dict[str, str]]:
+    """The distinct texts `mods` give a recording that differ from every
+    vanilla text of it by more than `normalize_voice_text` folds away (so a
+    spelling fix such as Cyrodil/Cyrodiil is not listed), each with the mod
+    layer that gives it."""
+    seen = {normalize_voice_text(source.text) for source in english}
+    found: list[dict[str, str]] = []
+    for source in mods:
+        said = normalize_voice_text(source.text)
+        if said and said not in seen:
+            seen.add(said)
+            found.append({"layer": source.plugin, "text": source.text.strip()})
+    return found
+
+
 def first_text(sources: Iterable[Source]) -> str | None:
     """Return the first non-empty text among sources, or None."""
     for source in sources:
@@ -325,6 +347,13 @@ def spanish_json_paths(plugins: Plugins) -> list[tuple[str, list[Path]]]:
 def topic_from_filename(name: str) -> str:
     """Return the topic name encoded in a src dialogue file name."""
     return _NUMERIC_PREFIX.sub("", Path(name).stem)
+
+
+def read_records(path: Path) -> list[dict[str, Any]]:
+    """One tes3conv JSON record list."""
+    with path.open(encoding="utf-8") as stream:
+        records: list[dict[str, Any]] = json.load(stream)
+    return records
 
 
 def load_english_sources(dumps: Dumps) -> list[Source]:
@@ -390,9 +419,12 @@ class Catalog:
         return {entry["path"]: entry for entry in self.files}
 
 
-def build(vo_root: Path, dumps: Dumps, plugins: Plugins) -> Catalog:
-    """Build the catalog from the English tree and the two sets of records."""
+def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> Catalog:
+    """Build the catalog from the English tree, the two sets of records and
+    the mod layers' English."""
     english = index_sources(load_english_sources(dumps))
+    modded = index_sources(source for layer, path in mods
+                           for source in sources_from_records(read_records(path), layer))
     loaded = load_spanish_sources(plugins)
     spanish = index_sources(source for source in loaded if not source.twin_of)
     twins: dict[str, list[Source]] = {}
@@ -413,6 +445,7 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins) -> Catalog:
             "english": first_text(en_sources),
             "spanish": first_text(spanish.get(key, [])),
             "sources": [source.as_reference() for source in en_sources],
+            "mod_english": mod_english(en_sources, modded.get(key, [])),
         }
         files.append(entry)
         if key in twins:
@@ -436,6 +469,7 @@ def twin_entry(male: dict[str, Any], twins: list[Source]) -> dict[str, Any]:
         "key": join_key(path),
         "group": male["group"],
         "english": male["english"],
+        "mod_english": male["mod_english"],
         "spanish": first_text(twins),
         "sources": [source.as_reference() for source in twins],
         "english_path": male["path"],
@@ -449,31 +483,33 @@ def english_path(entry: dict[str, Any]) -> str:
     return str(entry.get("english_path") or entry["path"])
 
 
-def input_paths(dumps: Dumps, plugins: Plugins) -> Iterator[Path]:
+def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> Iterator[Path]:
     """Yield every JSON input whose mtime can invalidate the cached catalog."""
     for _plugin, path in english_json_paths(dumps):
         yield path
     for _plugin, files in spanish_json_paths(plugins):
         yield from files
+    for _layer, path in mods:
+        yield path
 
 
-def is_stale(cache: Path, dumps: Dumps, plugins: Plugins) -> bool:
+def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> bool:
     """Report whether the cached catalog is missing or older than any input."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime
-    return any(path.stat().st_mtime > built for path in input_paths(dumps, plugins))
+    return any(path.stat().st_mtime > built for path in input_paths(dumps, plugins, mods))
 
 
 def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
-         rebuild: bool = False) -> Catalog:
+         rebuild: bool = False, mods: Mods = ()) -> Catalog:
     """Return the catalog, rebuilding and caching it when asked or when stale."""
-    if not rebuild and not is_stale(cache, dumps, plugins):
+    if not rebuild and not is_stale(cache, dumps, plugins, mods):
         with cache.open(encoding="utf-8") as stream:
             data = json.load(stream)
         if data.get("version") == CATALOG_VERSION:
             return Catalog.from_json(data)
-    catalog = build(vo_root, dumps, plugins)
+    catalog = build(vo_root, dumps, plugins, mods)
     cache.parent.mkdir(parents=True, exist_ok=True)
     temporary = cache.with_name(cache.name + ".tmp")
     with temporary.open("w", encoding="utf-8") as stream:

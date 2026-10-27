@@ -18,7 +18,8 @@ from typing import Any
 import urllib.parse
 import uuid
 
-from tools.layout import tree
+from tools.layout import Tree, tree
+from tools.mods import source as mod_source
 from tools.voice import clips, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
@@ -156,6 +157,23 @@ class Job:
             }
 
 
+def mod_dumps(layout: Tree) -> list[tuple[str, Path]]:
+    """Each mod layer's dump of its pinned English source, for the catalog's
+    `mod_english`. A layer whose source is not fetched is left out with a
+    warning: the voice UI still serves core, and the mod's own build is
+    what insists on its source."""
+    found: list[tuple[str, Path]] = []
+    for layer in layout.mods():
+        try:
+            pin, path = mod_source.located(layout, layer.id)
+            mod_source.dumped(layout, layer.id, path, pin.sha256)
+        except mod_source.SourceError as error:
+            print(f"voice-ui: no mod English for {layer.id}: {error}", file=sys.stderr)
+            continue
+        found.append((layer.id, mod_source.dump_path(layout, layer.id, pin.sha256)))
+    return found
+
+
 class State:
     """Everything the request handlers share."""
 
@@ -171,6 +189,7 @@ class State:
         self.plugins = [(plugin.master, directory) for plugin, directory in
                         zip(layout.layer(self.layer).plugins, layout.plugin_dirs(self.layer))]
         self.plugin_dirs = [directory for _master, directory in self.plugins]
+        self.mods = mod_dumps(layout)
         self.cache_path = work / "voice-catalog.json"
         self.store = store.Store(work, layout.place(self.layer, "voices"),
                                  layout.place(self.layer, "voice-provenance"))
@@ -190,7 +209,8 @@ class State:
         with self._catalog_lock:
             if self._catalog is None or rebuild:
                 built = catalog.load(
-                    self.cache_path, self.vo_root, self.dumps, self.plugins, rebuild=rebuild
+                    self.cache_path, self.vo_root, self.dumps, self.plugins, rebuild=rebuild,
+                    mods=self.mods,
                 )
                 self._catalog = built
                 self._by_path = built.by_path()
@@ -277,6 +297,9 @@ class State:
             "key": entry["key"],
             "group": entry["group"],
             "english": entry["english"],
+            # Other words a mod gives this recording, which may be what the
+            # actor says (tools/voice/ui/catalog.py#mod_english).
+            "mod_english": entry.get("mod_english") or [],
             "spanish": entry["spanish"],
             "sources": entry["sources"],
             "twin_of": entry.get("twin_of"),

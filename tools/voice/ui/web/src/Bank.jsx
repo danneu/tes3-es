@@ -2,7 +2,7 @@
 // bar and the clone dialog, then one row per line.
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { enc, errText, fmtClock, fmtDur } from "./api.js";
-import { ConfirmButton, PlayButton } from "./controls.jsx";
+import { ConfirmButton, ModEnglish, PlayButton } from "./controls.jsx";
 import { useSearchParams } from "@solidjs/router";
 import { filterParam, filters, selected, setFilters, SORTS } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
@@ -237,7 +237,10 @@ function Row(props) {
             </Show>
           </Show>
         </div>
-        <div class="row-en">{f.english || ""}</div>
+        <div class="row-en">
+          {f.english || ""}
+          <ModEnglish file={f} />
+        </div>
         <div class="row-es">
           <Show when={hasText()} fallback={<div class="row-notextlbl">no text</div>}>
             <textarea value={textFor(f)}

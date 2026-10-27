@@ -1,7 +1,7 @@
 // The review card: a line's takes to use, retake or drop, or a no-speech
 // mark to keep or voice.
 import { For, Show } from "solid-js";
-import { PlayButton, TagButtons } from "./controls.jsx";
+import { ModEnglish, PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
   deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, noSpeech,
@@ -54,6 +54,7 @@ function ClipCard(props) {
       <Show when={(it().suspect || []).length}>
         <div class="rev-suspect">suspect: {it().suspect.join("; ")}</div>
       </Show>
+      <ModEnglish file={f()} />
       <div class="rev-lines">
         <PlayButton label="EN" id={enSound(f())} url={enUrl(f())} />
         <div>{f().english || ""}</div>
