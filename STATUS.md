@@ -119,9 +119,7 @@ earlier owner call go to the owner.
   mod-fetch pfp <download>`.
 - **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
   rewrite of a voiced line (`said.tsv`, brief
-  `docs/briefs/20261027-said-brief.md`). Owner: Hlo_AF070
-  (1423940912733117866, protected hissing line) still says "tiene
-  preguntasss" where its recording says "wants something"; Atk_HF010
+  `docs/briefs/20261027-said-brief.md`). Owner: Atk_HF010
   keeps "AAAAAAYYYY." on its Spanish clip where the English says
   "Hurrragh!". Owner, to hear: the lines bracketed "[Gruñe]",
   "[Sisea]", "[Suspira]" and "[Olfatea]" carry the master's label only,
