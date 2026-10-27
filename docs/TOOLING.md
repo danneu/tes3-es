@@ -995,7 +995,7 @@ Rejected: checking only when drawing (a table edit that is never redrawn goes un
 
 ## TOOL-0541. A direction has one written form (2026-10-27, amends TOOL-0527)
 
-Rule: a line's direction in `voice-tones` is its tags, bracketed or typed, split at commas and joined by bare commas ("gruff,slow"). Every write of the table rewrites each row in that form (`tools/voice/tones.py#plain_direction`), the voice UI's tag picker joins tags the same way, and a unit test fails a committed row in any other.
+Rule: a line's direction in `voice-tones` is its tags, bracketed or typed, split at commas and joined by bare commas ("gruff,slow"). Every write of the table rewrites each row in that form (`tools/voice/tones.py#plain_direction`), the voice UI's tag picker likewise, and a unit test fails a committed row in any other. The send joins the tags with ", " in one bracket ("[gruff, slow]", `tools/voice/ui/eleven.py#directed_text`), as ElevenLabs documents.
 
 Why: the table held "gruff,slow", "gruff, slow" and "haughty, patronizing,shouting" side by side. Typed text kept its spacing, and a write tidied only the row it changed, so one direction read three ways and a search for it missed two.
 

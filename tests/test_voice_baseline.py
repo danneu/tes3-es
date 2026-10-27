@@ -271,9 +271,9 @@ class FillTests(unittest.TestCase):
 
     def test_a_direction_is_sent_and_saved_as_each_lines_own(self) -> None:
         baseline.fill(self.state, ["n/m"], direction="[slow, gruff]")
-        self.assertEqual(sorted(self.sent()), ["[slow,gruff] ¡Fuera, forastera!",
-                                               "[slow,gruff] ¡Fuera, forastero!",
-                                               "[slow,gruff] ¿Qué quieres?"])
+        self.assertEqual(sorted(self.sent()), ["[slow, gruff] ¡Fuera, forastera!",
+                                               "[slow, gruff] ¡Fuera, forastero!",
+                                               "[slow, gruff] ¿Qué quieres?"])
         saved = tones.read_overrides(self.state.tones_path)
         self.assertEqual({row.direction for row in saved.values()}, {"slow,gruff"})
         self.assertEqual(len(saved), 3)

@@ -260,9 +260,11 @@ class ElevenClient:
 def directed_text(direction: str, text: str, model_id: str) -> str:
     """Return the text to synthesize: the line led by its audio-tag direction.
 
-    A direction with no brackets is one tag, so "slow, angry" becomes
+    A direction with no brackets is one tag, so "slow,angry" becomes
     "[slow, angry]" and is never read aloud; the owner never types brackets
-    (`tools/voice/tones.py#plain_direction`). Raises ValueError for a direction,
+    (`tools/voice/tones.py#plain_direction`). Its tags are sent joined by a
+    comma and a space, the form ElevenLabs documents ("[whispering, playful]",
+    TOOL-0541), whatever form the table stores. Raises ValueError for a direction,
     or a line holding brackets of its own ("[Gran bostezo.]"), on a model
     outside TAG_MODELS (plan/261023-0940/I6).
     """
@@ -272,7 +274,8 @@ def directed_text(direction: str, text: str, model_id: str) -> str:
     if not direction:
         return text
     if "[" not in direction:
-        direction = f"[{direction}]"
+        tags = (tag.strip() for tag in direction.split(","))
+        direction = "[" + ", ".join(tag for tag in tags if tag) + "]"
     return f"{direction} {text}"
 
 

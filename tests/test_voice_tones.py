@@ -225,6 +225,11 @@ class PlainDirectionTests(unittest.TestCase):
         self.assertEqual(eleven.directed_text("slow, angry", "¡Fuera!", "eleven_v4"),
                          "[slow, angry] ¡Fuera!")
 
+    def test_the_table_form_is_sent_in_the_documented_form(self) -> None:
+        # The table stores "slow,angry"; ElevenLabs documents "[a, b]".
+        self.assertEqual(eleven.directed_text("slow,angry", "¡Fuera!", "eleven_v4"),
+                         "[slow, angry] ¡Fuera!")
+
 
 if __name__ == "__main__":
     unittest.main()
