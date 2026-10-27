@@ -24,6 +24,9 @@ translation, TOOLING for the scripts. They hold only live entries
 run or older wording. A mod layer changes its mod's logic only by an
 `overrides.tsv` row naming one of its `DEVIATIONS.md` entries.
 
+The Nexus Mods page (title, summary, description, header and screenshots)
+lives in `layers/core/nexus/`; docs/DEVELOPMENT.md lists its files.
+
 ## How work is organized
 
 - The session model is the orchestrator: it thinks, decides and asks. Bulk
