@@ -937,14 +937,6 @@ Why: agents read tool sources to learn the fix for a failure (`tools.edit.notes 
 
 Rejected: a longer README section, which no test holds to the check set; a check of its own in the runner, where a unit test costs nothing.
 
-## TOOL-0531. `corrections-overlap` proves the corrections plugin against the mod plugins (2026-10-26)
-
-Rule: After `corrections-build`, it reads the plugin's JSON and each mod layer's built plugin. (1) A record both carry (DEC-0045's identity, a twin counting as its male line) must be a `corrections-duplicates.tsv` row for that layer. (2) A row must be on a record its layer defines and the plugin carries. (3) A DIAL both define must be equal in what tes3conv writes: notes and `text` left out.
-
-Why: the plugin copies each line's DIAL, so it can share one with a mod where it shares no line; the build's choice needs proof against what it wrote.
-
-Rejected: re-running the plan (slower, and a carried record shows a row ships); keying on the log's topic column (mostly empty); comparing whole DIALs (pfp-es's JSON keeps notes and `text` tes3conv drops).
-
 ## TOOL-0532. `just release` releases every layer and records each clean release (2026-10-26)
 
 Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or the one named) and hashes each folder's files. Core's `releases` table holds one row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing. Only the root layer.toml declares a version, shared by every layer.
@@ -960,3 +952,11 @@ Rule: `just publish --notes-file <notes>` (`tools/build/publish.py`) creates dra
 Why: commits stay in English and need no extra line; one pass per release writes the player's Spanish, where `just term` applies.
 
 Rejected: `Changelog:` commit trailers (a line per commit that git drops silently when wrapped); git-cliff and release-please; publishing without the owner's review.
+
+## TOOL-0535. `corrections-base` proves the errata against the set (2026-10-27)
+
+Rule: After `corrections-build`, it reads the errata's JSON, core's plugins and each mod layer's built plugin. (1) Each record differs from its last definition in the set only in the fields of the rows on it, each such field holds its row's now, and an added filter is one a row adds. (2) A record equal to its base, or with no row on it, fails. (3) Each DIAL equals the topic's last definition in what tes3conv writes: notes and `text` left out.
+
+Why: the build copies records from mod plugins and changes only what it applies; a build that changed more would undo a mod without a word.
+
+Rejected: trusting the build's own judging (the proof would share its faults); comparing whole DIALs (pfp-es's JSON keeps notes and `text` tes3conv drops).

@@ -1340,7 +1340,7 @@ class RunnerTests(Fixture):
                 self.assertEqual(runner.after_of(name, active), ('align', 'ed:build'), name)
 
     def test_the_corrections_plugin_is_built_after_the_mods(self) -> None:
-        # DEC-0530: core's build, then the mod builds, then the corrections
+        # DEC-0534: core's build, then the mod builds, then the errata's
         # build, which reads their plugins, then the corrections checks.
         self.make()
         active = runner.commands_for('core')
@@ -1348,7 +1348,7 @@ class RunnerTests(Fixture):
         self.assertEqual(runner.after_of(runner.CORRECTIONS_BUILD, active), ('build', 'ed:build'))
         self.assertEqual(runner.after_of('corrections', active),
                          ('align', runner.CORRECTIONS_BUILD))
-        self.assertEqual(runner.after_of(runner.CORRECTIONS_OVERLAP, active),
+        self.assertEqual(runner.after_of(runner.CORRECTIONS_BASE, active),
                          (runner.CORRECTIONS_BUILD,))
 
     def test_a_receipt_without_the_mod_checks_does_not_stand(self) -> None:

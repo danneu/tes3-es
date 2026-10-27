@@ -1,11 +1,12 @@
-"""The base-game corrections plugin, generated from core and the log.
+"""The errata, the base-game corrections plugin, generated from the log.
 
 DEC-0431: core stays a translation, and every correction of a vanilla
 mistake is a row of the layer's `corrections` log (tools/layout.py). This
-module reads the log, finds each row's record in the layer's Spanish
-plugins and writes a separate plugin, `tools/layout.py#CORRECTIONS_PLUGIN`,
-that loads after them. No copied record is kept in git: the plugin is
-rebuilt from core's current records on every build.
+module reads the log, proves each row on its record in the layer's Spanish
+plugins (`plan`), then writes a separate plugin,
+`tools/layout.py#CORRECTIONS_PLUGIN`, that loads after the whole set: core
+and every mod layer below it (DEC-0534, `errata`). No copied record is
+kept in git: the plugin is rebuilt from the built plugins on every build.
 
 How the engine merges it (references/openmw f4bec414):
 
@@ -17,9 +18,9 @@ How the engine merges it (references/openmw f4bec414):
   The English master's prev_id would not do: core re-chains the lines
   it split, so the engine would move the line.
 - An INFO is read under the DIAL record before it
-  (apps/openmw/mwworld/esmstore.cpp#ESMStore::load), so each topic's DIAL,
-  copied from the same core plugin, comes first. Reloading a known DIAL
-  keeps its infos.
+  (apps/openmw/mwworld/esmstore.cpp#ESMStore::load), so each topic's DIAL
+  comes first. Reloading a known DIAL keeps its infos, but replaces its
+  type and deleted state, so the copy is the DIAL's last definition.
 - A line split by player sex (DEC-0388) is two records, the male line
   and its twin `<id>F` right after it. A row names the male line and covers
   both; the twin follows its male line in the file.
@@ -44,21 +45,22 @@ How the engine merges it (references/openmw f4bec414):
   may fix only such delimiters (`delimiter_fix`); core holds the script in
   Spanish, so the build replays the fix on core's script (`replay_fix`).
 
-The header masters are the English masters of the core plugins the records
-come from, then those plugins, so the engine refuses to load the plugin
-without them, in the wrong order or both.
+Each record the errata carries starts from its last definition in the set,
+a mod layer's when one defines it, so it keeps the mod's other changes
+and its prev_id; each row is judged there: applied, already fixed, or
+yielded to a mod that changed the field its own way (`judge`). Each topic's DIAL is its own last definition.
+The header names every plugin of the set as a master (`set_header`), so
+the engine refuses the errata without the set, or in another order.
 
-The plugin carries only the rows no mod layer below the layer defines the
-record of, unless the duplicates table lists it (DEC-0530, `ship`), so
-it neither undoes a mod nor is undone by one. The build plans the whole
-log first and fails on any problem; it then reads each mod layer's
-generated plugin, which its build wrote, so it runs after the mod
-builds and fails when one is missing. The `corrections-overlap` check
-(tools/checks/corrections_overlap.py) proves what it wrote against those
-plugins. It checks no tie and reads no English dump. The `corrections` check (tools/checks/corrections.py)
-proves the whole log, held rows included: it passes the dumps, so the
-plan also checks each added filter's tie (`Ties`, DEC-0472), and
-compares the rows with the English masters.
+The build plans the whole log on core first and fails on any problem; it
+then reads each mod layer's generated plugin, which its build wrote, so it
+runs after the mod builds and fails when one is missing. The
+`corrections-base` check (tools/checks/corrections_base.py) proves what it
+wrote against those plugins. The build checks no tie and reads no English
+dump. The `corrections` check (tools/checks/corrections.py) proves the
+whole log on core: it passes the dumps, so the plan also checks each
+added filter's tie (`Ties`, DEC-0472), and compares the rows with the
+English masters.
 
 Usage: python3 -m tools.build.corrections build [--layer <id>]
 """
@@ -80,7 +82,7 @@ from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (
 from tools.layout import CORRECTIONS_PLUGIN, tree
 from tools.tree import align
 from tools.tree import english as english_dumps
-from tools.tree.split import strip_private
+from tools.tree.split import safe_name, strip_private
 
 Record = dict[str, Any]
 Step = str | int
@@ -103,8 +105,8 @@ FORBIDDEN: frozenset[str] = frozenset({'type', 'id', 'prev_id', 'next_id', 'flag
 FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
 STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
 AUTHOR = 'danneu'
-DESCRIPTION = ('Correcciones de errores del juego original (tes3-es). Opcional: '
-               'se carga después de los plugins en español y se puede quitar. '
+DESCRIPTION = ('Fe de erratas de tes3-es: corrige errores del juego original sobre la '
+               'traducción y sus mods. Se carga en último lugar. '
                'https://github.com/danneu/tes3-es')
 
 
@@ -952,25 +954,16 @@ def generate(layer: str | None,
     return plugin_records(made, layer), made
 
 
-# --- what ships (DEC-0530) -----------------------------------------------------------
+# --- the errata: the log on the whole set (DEC-0534) --------------------------------
 
 # A record's identity (DEC-0045): its type, its topic in lower case for a
 # DialogueInfo ('' for an object) and its id in lower case. The engine
 # matches ids and topic names ignoring case.
 Key = tuple[str, str, str]
-DUPLICATE_COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'layer', 'reason')
 
 
 def key_of(kind: str, topic: str, iid: str) -> Key:
     return (kind, topic.lower() if kind == DIALOGUE else '', iid.lower())
-
-
-def line_keys(key: Key) -> list[Key]:
-    """The keys a mod may define a record under and so clash with it: its
-    own and, for a DialogueInfo, its female twin's `<id>F`, so a mod that
-    defines either holds the male line's row, which covers both."""
-    kind, topic, iid = key
-    return [key, key_of(kind, topic, align.twin_id(iid))] if kind == DIALOGUE else [key]
 
 
 def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
@@ -987,14 +980,16 @@ def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
     return out
 
 
-# Each mod layer below a layer, with the records of its generated plugin.
+# Each mod layer below a layer, in load order, with the records of its
+# generated plugin.
 ModPlugins = list[tuple[str, list[Record]]]
 
 
 def mod_plugins(layer: str | None) -> ModPlugins:
-    """The generated plugin of each mod layer below `layer`, as its build
-    last wrote it. A missing plugin is an error: without it, a record the
-    mod defines would ship (DEC-0530(1))."""
+    """The generated plugin of each mod layer below `layer`, in load order
+    (tools/layout.py#Tree.mods), as its build last wrote it. A missing
+    plugin is an error: without it, a row would start from an earlier
+    plugin's record and undo the mod's (DEC-0534(1))."""
     # Here, not at the top: the `corrections` check imports this module and
     # never reads a mod plugin, and the import costs a tenth of a second.
     from tools.mods.generate import built_json
@@ -1010,158 +1005,344 @@ def mod_plugins(layer: str | None) -> ModPlugins:
             for item in mods]
 
 
-def defined_by(mods: ModPlugins) -> dict[Key, list[str]]:
-    """The mod layers whose plugin defines each record (a deleted record
-    counts: the mod still replaces it)."""
-    found: dict[Key, list[str]] = {}
-    for name, records in mods:
-        for key, _rec in keyed(records):
-            found.setdefault(key, []).append(name)
-    return found
-
-
 @dataclass(frozen=True)
-class Duplicate:
-    """One row of the duplicates table."""
-    line: int
-    key: Key
-    layer: str
+class Last:
+    """The last definition of a record or DIAL in the set's load order."""
+    layer: str  # the layer whose plugin defines it
+    record: Record
 
 
-def duplicate_rows(path: Path) -> list[Duplicate]:
-    """The duplicates table's rows; a missing table has none, and a
-    malformed line is an error naming it."""
-    out: list[Duplicate] = []
-    if not path.is_file():
-        return out
-    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
-        if not line.strip() or line.startswith('#'):
-            continue
-        cells = line.split('\t')
-        if len(cells) != len(DUPLICATE_COLUMNS):
-            raise CorrectionsError(f'{path} line {number}: {len(cells)} columns, not '
-                                   f'{len(DUPLICATE_COLUMNS)} ({", ".join(DUPLICATE_COLUMNS)})')
-        kind, iid, topic, layer, reason = cells
-        if not all((kind, iid, layer, reason)) or bool(topic) != (kind == DIALOGUE):
-            raise CorrectionsError(f'{path} line {number}: every column is required, the '
-                                   'topic for a DialogueInfo only')
-        out.append(Duplicate(number, key_of(kind, topic, iid), layer))
+def mod_records(mods: ModPlugins) -> dict[Key, Last]:
+    """The last mod definition of each record, a deleted one included: the
+    mod still replaces it. A plugin may define a record twice; the later
+    one loads last."""
+    out: dict[Key, Last] = {}
+    for name, records in mods:
+        for key, rec in keyed(records):
+            out[key] = Last(name, rec)
     return out
 
 
-def listed_layers(rows: list[Duplicate]) -> dict[Key, set[str]]:
-    """The mod layers the duplicates table lists for each record. The
-    `corrections-overlap` check proves each row is on a record its layer
-    defines and the plugin carries (tools/checks/corrections_overlap.py)."""
-    out: dict[Key, set[str]] = {}
-    for row in rows:
-        out.setdefault(row.key, set()).add(row.layer)
+def mod_dials(mods: ModPlugins) -> dict[str, Last]:
+    """The last mod definition of each DIAL, by its id in lower case."""
+    out: dict[str, Last] = {}
+    for name, records in mods:
+        for rec in records:
+            if rec.get('type') == 'Dialogue':
+                out[str(rec.get('id')).lower()] = Last(name, rec)
     return out
+
+
+def core_dials(dirs: list[Path], layer: str, topics: set[str]) -> dict[str, Last]:
+    """The last core plugin's DIAL of each topic of `topics` (lower case).
+    Only the files whose label (tools/tree/split.py#safe_name) could hold
+    one are read."""
+    labels = {safe_name(t).lower() for t in topics}
+    out: dict[str, Last] = {}
+    for directory in dirs:
+        for path in dialogue_files(directory):
+            if path.stem.partition('_')[2].lower() not in labels:
+                continue
+            for rec in json.loads(path.read_text(encoding='utf-8')):
+                name = str(rec.get('id') or '').lower()
+                if rec.get('type') == 'Dialogue' and name in topics:
+                    out[name] = Last(layer, strip_private(rec))
+    return out
+
+
+def slot_key(rec: Record, slot: int) -> tuple[Any, ...] | None:
+    """What filter `slot` of `rec` tests: its slot, type, function and
+    variable, the variable in lower case as the engine compares it."""
+    filters = rec.get('filters') or []
+    if slot >= len(filters):
+        return None
+    item = filters[slot]
+    return (item.get('index'), item.get('filter_type'), item.get('function'),
+            str(item.get('id') or '').lower())
+
+
+APPLIED, NOOP, YIELDED = 'applied', 'no-op', 'yielded'
+
+
+def tests_of(rec: Record, added: Record) -> list[str]:
+    """How `rec` tests what the filter `added` tests (`filter_key`): each
+    such filter's comparison and value, whatever its slot, sorted."""
+    return sorted(json.dumps([f.get('comparison'), f.get('value')], sort_keys=True)
+                  for f in rec.get('filters') or []
+                  if isinstance(f, dict) and filter_key(f) == filter_key(added))
+
+
+def judge(row: Row, made: Override, record: Record) -> tuple[str, Any, str]:
+    """(outcome, the value to write when APPLIED, why when YIELDED or
+    failing) of the row on `record`, the base as the rows before this one
+    left it (DEC-0534(2)). `made` is core's record with every row applied,
+    which the plan proved.
+
+    APPLIED: the base holds the slip, as core does. NOOP: it holds the fix.
+    YIELDED: the mod changed what the row changes some other way (another
+    value, another test of the filter's variable, another filter in the
+    row's slot, another script, or no record), so the mod's version stands.
+    A filter row's slot must test what core's tests, before or after the
+    rows (`slot_key`). An empty-slot row whose variable the base tests as
+    core does goes in its slot, or the lowest free one when a mod filled
+    it; with none free it yields. A script row replays its delimiter
+    fix on the base's script, and is a no-op when the base's code already
+    reads as the master's fixed one."""
+    if align.deleted(record):
+        return YIELDED, None, 'the base deletes the record'
+    if row.type in objects.TYPES:
+        held = objects.read(row.type, record, row.path)
+        bit = objects.bit_of(row.type, row.path)
+        if bit is not None and objects.flag_problem(get_at(record, bit[0]),
+                                                    objects.BITS[row.type][bit[0]][1]):
+            return '', None, f'{objects.path_text(bit[0])} holds {get_at(record, bit[0])!r}'
+    elif row.path == SCRIPT_FIELD:
+        fixes, _why = delimiter_fix(row.was, row.now)
+        script = record.get('script_text')
+        fixed, why = replay_fix(fixes, row.now, script)
+        if not why:
+            return APPLIED, fixed, ''
+        lines, wanted = str(script or '').split('\n'), row.now.split('\n')
+        if isinstance(script, str) and len(lines) == len(wanted) and all(
+                skeleton(lines[f.line]) == skeleton(wanted[f.line]) for f in fixes):
+            return NOOP, None, ''
+        return YIELDED, None, why
+    elif is_empty_slot(row):
+        theirs, ours = tests_of(record, row.now), tests_of(made.source, row.now)
+        if theirs == sorted(ours + tests_of({'filters': [row.now]}, row.now)):
+            return NOOP, None, ''
+        if theirs != ours:
+            return YIELDED, None, (f'the base tests {"/".join(filter_key(row.now))} as '
+                                   f'{theirs}, core as {ours}')
+        used = {f.get('index') for f in record.get('filters') or []}
+        free = [slot for slot in range(SLOTS) if slot not in used]
+        if row.now['index'] not in used:
+            return APPLIED, row.now, ''
+        if free:
+            return APPLIED, dict(row.now, index=free[0]), ''
+        return YIELDED, None, 'the base uses every filter slot'
+    elif key_field(row):
+        held = record.get(key_field(row))
+    else:
+        if row.path[0] == 'filters' and len(row.path) > 1 and isinstance(row.path[1], int):
+            slot = row.path[1]
+            if slot_key(record, slot) not in (slot_key(made.source, slot),
+                                              slot_key(made.record, slot)):
+                return YIELDED, None, (f'filters[{slot}] tests {slot_key(record, slot)}, not '
+                                       f'core\'s {slot_key(made.source, slot)}')
+        held = get_at(record, row.path)
+    if held is not MISSING and same(held, row.was):
+        return APPLIED, row.now, ''
+    if held is not MISSING and same(held, row.now):
+        return NOOP, None, ''
+    shown = json.dumps(held, ensure_ascii=False) if held is not MISSING else 'nothing'
+    return YIELDED, None, f'the base holds {shown}'
+
+
+def apply(row: Row, record: Record, value: Any) -> None:
+    """Write a row `judge` found APPLIED into `record`."""
+    if row.type in objects.TYPES:
+        objects.write(row.type, record, row.path, value)
+    elif removes_key(row):
+        del record[row.path[0]]
+    elif is_empty_slot(row):
+        record.setdefault('filters', []).append(copy.deepcopy(value))
+    else:
+        set_at(record, row.path, copy.deepcopy(value))
 
 
 @dataclass
-class Selection:
-    """What the plugin carries out of the whole log's plan."""
-    plan: Plan  # the overrides that ship, and their rows' lines in `used`
-    held: dict[int, tuple[str, ...]]  # a held row's line -> the mod layers defining its record
-    duplicates: set[int]  # the lines of rows a mod defines that ship as listed duplicates
+class Fixed:
+    """One record of the errata: its base with the applied rows."""
+    made: Override  # core's record and the rows on it
+    base: Last
+    record: Record
+    applied: list[Row] = field(default_factory=list)
+
+    def topic(self) -> str:
+        return str(self.made.hit.topic.get('id') or '')
+
+
+@dataclass
+class Errata:
+    fixed: list[Fixed]  # every record a row is on, applied or not
+    dials: dict[str, Last]  # the DIAL of each topic the errata carries a line of
+    applied: set[int]  # the lines of the rows applied on some record
+    noop: set[int]  # the lines of the rows every record already holds
+    yielded: list[Problem]  # each record a mod changed otherwise, for the report
+    problems: list[Problem]
     rows: list[Row] = field(default_factory=list)  # the whole log
+
+    def carried(self) -> list[Fixed]:
+        """The records with an applied row, the only ones the errata carries."""
+        return [f for f in self.fixed if f.applied]
+
+    def records(self) -> list[Record]:
+        """The plugin's records after its header: the object records, then
+        each topic's DIAL and its lines, in core's load order and file
+        order."""
+        carried = self.carried()
+        things = sorted((f for f in carried if f.made.source.get('type') != DIALOGUE),
+                        key=lambda f: (f.made.hit.plugin, str(f.made.source.get('type')),
+                                       f.made.hit.pos))
+        lines = sorted((f for f in carried if f.made.source.get('type') == DIALOGUE),
+                       key=lambda f: (f.topic().lower(), f.made.hit.plugin, f.made.hit.pos))
+        out: list[Record] = [strip_private(f.record) for f in things]
+        current = None
+        for item in lines:
+            if item.topic().lower() != current:
+                current = item.topic().lower()
+                out.append(strip_private(self.dials[current].record))
+            out.append(strip_private(item.record))
+        return out
+
+
+def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str) -> Errata:
+    """The log on the whole set (DEC-0534): each record a row is on starts
+    from its last definition, a mod layer's when one defines it, else
+    core's; each row is judged there (`judge`). A split line's twin is a
+    record of its own, its male line's rows judged on it."""
+    records = mod_records(mods)
+    out = Errata([], {}, set(), set(), [], [])
+    outcomes: dict[int, set[str]] = {}
+    for override in made.overrides:
+        kind = str(override.source.get('type'))
+        key = key_of(kind, str(override.hit.topic.get('id') or ''), str(override.source.get('id')))
+        base = records.get(key) or Last(layer, override.source)
+        item = Fixed(override, base, copy.deepcopy(strip_private(base.record)))
+        out.fixed.append(item)
+        for row in override.rows:
+            outcome, value, why = judge(row, override, item.record)
+            outcomes.setdefault(row.line, set()).add(outcome)
+            if outcome == APPLIED:
+                apply(row, item.record, value)
+                item.applied.append(row)
+            elif outcome != NOOP:
+                found = Problem('base' if not outcome else YIELDED, row.where(),
+                                f'{override.source.get("id")} in {base.layer}: {why}')
+                (out.problems if not outcome else out.yielded).append(found)
+    for line, seen in outcomes.items():
+        if APPLIED in seen and '' not in seen:
+            out.applied.add(line)
+        elif seen == {NOOP}:
+            out.noop.add(line)
+    topics = {f.topic().lower() for f in out.carried() if f.made.source.get('type') == DIALOGUE}
+    out.dials = core_dials(dirs, layer, topics)
+    out.dials.update({k: v for k, v in mod_dials(mods).items() if k in topics})
+    return out
+
+
+# --- the plugin of the errata --------------------------------------------------------
+
+def set_header(layer: str | None, count: int) -> Record:
+    """The errata's header (DEC-0534(3)): every plugin of the set as a
+    master, in load order, whether or not a record comes from it: the
+    English masters, core's plugins, then each mod layer's, each with the
+    size of its built file (0 before it is built; the engine compares
+    names only, components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices).
+    The set is fixed, so the errata loads after it and nowhere else."""
+    layout = tree()
+    rank = {f'{m}.esm'.lower(): n for n, m in enumerate(layout.masters(layer))}
+    english: dict[str, Any] = {}
+    base: Record = {}
+    for directory in layout.plugin_dirs(layer):
+        head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]
+        base = base or head
+        for name, size in head.get('masters') or []:
+            if name.lower() in rank:
+                english.setdefault(name, size)
+    masters: list[list[Any]] = [[name, english[name]]
+                                for name in sorted(english, key=lambda n: rank[n.lower()])]
+    built = [layout.out(layer) / f'{d.name}.esp' for d in layout.plugin_dirs(layer)]
+    built += [layout.out(item.id) / str(item.mod) for item in layout.descendants(layer)
+              if item.mod is not None]
+    masters += [[path.name, path.stat().st_size if path.is_file() else 0] for path in built]
+    return {'type': 'Header', 'flags': '', 'version': base.get('version', 1.3),
+            'file_type': 'Esp', 'author': AUTHOR, 'description': DESCRIPTION,
+            'num_objects': count, 'masters': masters}
+
+
+def ship(layer: str | None) -> tuple[list[Record], Errata]:
+    """The errata's records, header first, and how each row fared. A log
+    the plan refuses any row of is an error, so nothing is judged before
+    every row is proved on core."""
+    layout = tree()
+    rows = read(layout.path(layer, 'corrections'))
+    made = plan(rows, layout.plugin_dirs(layer))
+    if made.problems:
+        raise Refused(made.problems)
+    result = errata(made, mod_plugins(layer), layout.plugin_dirs(layer), layout.layer(layer).id)
+    result.rows = rows
+    body = result.records()
+    return [set_header(layer, len(body))] + body, result
 
 
 class Refused(CorrectionsError):
-    """A log the plan refuses a row of: nothing ships from it."""
+    """A log the plan refuses a row of: nothing is built from it."""
 
     def __init__(self, problems: list[Problem]) -> None:
         super().__init__(f'{len(problems)} problems')
         self.problems = problems
 
 
-def select(made: Plan, defined: dict[Key, list[str]],
-           listed: dict[Key, set[str]]) -> Selection:
-    """Drop from `made` each record a mod layer defines, unless the
-    duplicates table lists it for every such layer. A DialogueInfo's topic
-    is the one its core line sits in (`Hit.topic`), whatever the row's
-    topic column says; a mod defining a split line's twin `<id>F` holds
-    the male line's row, which covers both."""
-    out = Selection(Plan(), {}, set())
-    for override in made.overrides:
-        row = override.rows[0]  # every row of an override is on one record
-        topic = str(override.hit.topic.get('id') or '')
-        key = key_of(row.type, topic, row.id)
-        layers = tuple(sorted({name for k in line_keys(key) for name in defined.get(k, [])}))
-        lines = {r.line for r in override.rows}
-        if layers and not set(layers) <= listed.get(key, set()):
-            out.held.update(dict.fromkeys(lines, layers))
-            continue
-        if layers:
-            out.duplicates |= lines
-        out.plan.overrides.append(override)
-        out.plan.used |= lines
-    return out
+def report(result: Errata) -> list[str]:
+    """The build's report: each yielded record and failing row, the rows
+    by lead, and last the summary the runner reads
+    (tools/checks/runner.py#metrics). A row is yielded when no record
+    applies it and a mod changed one otherwise; a row that applies on the
+    male line but yields on its twin counts as applied."""
+    rows = result.rows
+    failing = {p.where for p in result.problems}
+    yielded = {p.where for p in result.yielded} - failing
+    yielded -= {r.where() for r in rows if r.line in result.applied}
 
-
-def ship(layer: str | None) -> tuple[list[Record], Selection]:
-    """The plugin's records, header first, and what was chosen: the whole
-    log's plan less the records a mod layer defines. A log the plan
-    refuses any row of is an error, so nothing is chosen before every row
-    is proved to apply (D7)."""
-    layout = tree()
-    rows = read(layout.path(layer, 'corrections'))
-    made = plan(rows, layout.plugin_dirs(layer))
-    if made.problems:
-        raise Refused(made.problems)
-    chosen = select(made, defined_by(mod_plugins(layer)),
-                    listed_layers(duplicate_rows(layout.place(layer, 'corrections-duplicates'))))
-    chosen.rows = rows
-    return plugin_records(chosen.plan, layer), chosen
-
-
-def report(chosen: Selection) -> list[str]:
-    """The build's report: the rows each mod layer holds, the shipped and
-    held rows by lead, and last the summary the runner reads
-    (tools/checks/runner.py#metrics)."""
-    rows = chosen.rows
-    out = [f'corrections: held by {name}: '
-           f'{sum(1 for layers in chosen.held.values() if name in layers)} rows'
-           for name in sorted({n for layers in chosen.held.values() for n in layers})]
-    out.append('corrections: ' + '; '.join(
-        f'lead {lead or "own"}: {sum(1 for r in rows if r.lead == lead and r.line in chosen.plan.used)} '
-        f'shipped, {sum(1 for r in rows if r.lead == lead and r.line in chosen.held)} held'
-        for lead in sorted(LEADS)))
-    out.append(f'corrections: {len(chosen.plan.used)} shipped, {len(chosen.held)} held, '
-               f'{len(chosen.duplicates)} duplicates, {len(rows)} rows')
+    def counts(lead: str | None) -> str:
+        mine = [r for r in rows if lead is None or r.lead == lead]
+        return (f'{sum(1 for r in mine if r.line in result.applied)} applied, '
+                f'{sum(1 for r in mine if r.line in result.noop)} no-op, '
+                f'{sum(1 for r in mine if r.where() in yielded)} yielded, '
+                f'{sum(1 for r in mine if r.where() in failing)} failing')
+    out = [p.line() for p in result.yielded + result.problems]
+    out.append('corrections: ' + '; '.join(f'lead {lead or "own"}: {counts(lead)}'
+                                           for lead in sorted(LEADS)))
+    out.append(f'corrections: {counts(None)}, {len(rows)} rows')
     return out
 
 
 def plugin_json(layer: str | None) -> Path:
-    """The plugin's tes3conv JSON, which the build converts and the
-    `corrections-overlap` check reads."""
+    """The errata's tes3conv JSON, which the build converts and the
+    `corrections-base` check reads."""
     return tree().tmp(layer) / f'{CORRECTIONS_PLUGIN}.json'
 
 
 def build(layer: str | None) -> int:
-    """Write the layer's corrections plugin to its out folder with
-    tes3conv: the log's rows no mod layer defines the record of (`ship`).
-    The plugin is built whenever the layer keeps a log (DEC-0530); whether
-    its release lists it is `tools/layout.py#CORRECTIONS_SHIPPED`."""
+    """Write the layer's errata to its out folder with tes3conv (`ship`).
+    It is built whenever the layer keeps a log; only the tes3-es-completo
+    bundle ships it (DEC-0534(4))."""
     layout = tree()
     out = layout.out(layer)
     target, source = out / f'{CORRECTIONS_PLUGIN}.esp', plugin_json(layer)
     # No plugin of an earlier build outlives a failed one, nor its JSON,
-    # which the `corrections-overlap` check reads; tes3conv would also
-    # keep a numbered backup of an output it overwrites.
+    # which the `corrections-base` check reads; tes3conv would also keep a
+    # numbered backup of an output it overwrites.
     target.unlink(missing_ok=True)
     source.unlink(missing_ok=True)
     if layout.corrections_plugin(layer) is None:
         print(f'corrections: layer {layout.layer(layer).id} keeps no corrections log')
-        print('corrections: 0 shipped, 0 held, 0 duplicates, 0 rows')
+        print('corrections: 0 applied, 0 no-op, 0 yielded, 0 failing, 0 rows')
         return 0
     try:
-        records, chosen = ship(layer)
+        records, result = ship(layer)
     except CorrectionsError as error:
         for problem in error.problems if isinstance(error, Refused) else []:
             print(problem.line(), file=sys.stderr)
         print(f'corrections: {error}; nothing built', file=sys.stderr)
+        return 1
+    for line in report(result):
+        print(line)
+    if result.problems:
+        print('corrections: a row cannot be judged on its base; nothing built',
+              file=sys.stderr)
         return 1
     out.mkdir(parents=True, exist_ok=True)
     source.parent.mkdir(parents=True, exist_ok=True)
@@ -1170,9 +1351,7 @@ def build(layer: str | None) -> int:
     infos = sum(1 for r in records if r.get('type') == DIALOGUE)
     things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
     print(f'build: {CORRECTIONS_PLUGIN} ({infos} lines and {things} objects from '
-          f'{len(chosen.plan.used)} rows)')
-    for line in report(chosen):
-        print(line)
+          f'{len(result.applied)} rows)')
     return 0
 
 

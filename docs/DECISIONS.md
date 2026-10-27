@@ -1560,7 +1560,7 @@ Rejected: dialogue only (leaves proven slips); sibling and dialogue evidence onl
 
 ## DEC-0477. Patch for Purists becomes the first layer; the corrections plugin waits (2026-10-23, amends DEC-0431, DEC-0433)
 
-Rule: (1) The owner holds permission to translate Patch for Purists; a Spanish PfP layer is the first mod layer and the fix path, investigated now. (2) The corrections plugin is not shipped (`tools/layout.py#CORRECTIONS_SHIPPED`); its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
+Rule: (1) The owner holds permission to translate Patch for Purists; a Spanish PfP layer is the first mod layer and the fix path, investigated now. (2) The corrections plugin ships only as DEC-0534 says; its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
 
 Why: with permission, PfP's fixes can ship in Spanish whole; two plugins replacing the same records cannot both load.
 
@@ -1609,10 +1609,10 @@ Why: "Hail" is the formal, old-fashioned greeting, the one a faction member give
 
 Rejected: "Hola" (loses the register); "Saludos" (merges "Hail" into "Greetings"); "Hola" for the warm Bosmer "Hail, friend." (an exception would bring the split back).
 
-## DEC-0530. The corrections plugin carries only fixes no mod layer makes (2026-10-26, amends DEC-0431(4), DEC-0477(2))
+## DEC-0534. The errata is built on the whole set and ships only in the bundle (2026-10-27, amends DEC-0431(4), DEC-0477(2))
 
-Rule: (1) The corrections plugin is built whenever core keeps a log, after the mod layers' builds, from the log's rows on records no mod layer below core defines (DEC-0045's identity; a mod defining a split line's twin holds its male line's row). A missing mod plugin fails the build. (2) Every row stays in the log, and the `corrections` check proves them all. (3) A record ships in both plugins only as a row of `corrections-duplicates.tsv`, with its reason. (4) `CORRECTIONS_SHIPPED` decides only whether a release lists the plugin; `just play` loads it.
+Rule: (1) `Fe de erratas (es)` is built after the mod builds and loads after the whole set; each record and DIAL starts from its last definition in the set. (2) A row applies where its base holds core's value, is a no-op where it holds the fix, and yields, listed, where a mod changed it otherwise; an added filter whose slot a mod filled takes a free one. (3) Its masters are every plugin of the set. (4) Only the `tes3-es-completo` bundle ships it. (5) Every row stays proved on core.
 
-Why: the owner, 2026-10-26: players should get the fixes PfP does not make, and two plugins replacing one record cannot both load.
+Why: the owner, 2026-10-27: holding rows off mod records shipped 29 of 723; most bugs PfP leaves are on records it changes, and where PfP fixed a slip its own way, its fix stands.
 
-Rejected: deleting the rows PfP covers (a PfP version dropping a fix would lose it); a stored list of PfP's ids (it drifts); the fixes in pfp-es (players without it get none).
+Rejected: holding rows off mod records (most fixes never ship); builds with and without PfP; ruling each mod-fixed row; overriding the mod's value.

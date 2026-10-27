@@ -8,10 +8,10 @@ blocks our releases paste -- and then sets each layer up as a player would
 install it: each mod layer's English source folder
 (`tools/layout.py#Tree.source`, its download unpacked there) before the
 tes3-es data, so core's art wins over the mod's; core's assets and out
-folder with its content and fallback lines, the corrections plugin
-included whether or not a release ships it (`content`); then each mod layer's out
+folder with its content and fallback lines; then each mod layer's out
 folder and plugin, in `tools/layout.py#Tree.mods` order, so the Spanish
-plugin shadows the English file of the same name. Saves go to the
+plugin shadows the English file of the same name; last the errata, which
+masters the whole set (DEC-0534). Saves go to the
 profile's own `userdata/`; `settings.cfg` and `input_v3.xml` are copied
 from the player's config once, so later changes made in the test stay.
 
@@ -60,43 +60,43 @@ def quoted(path: Path) -> str:
     return f'"{path}"'
 
 
-def content(layout: Tree, layer: str) -> list[str]:
-    """A layer's content files as the profile loads them: its release's,
-    plus its corrections plugin whether or not the release ships it
-    (DEC-0530): the profile is for development, so loading the plugin
-    decides no packaging."""
-    files = layout.content(layer)
-    extra = layout.corrections_plugin(layer)
-    return files + ([f'{extra}.esp'] if extra and f'{extra}.esp' not in files else [])
+def errata(layout: Tree) -> list[str]:
+    """Core's errata, when core keeps a log: it masters every plugin of
+    the set, so it loads last (DEC-0534)."""
+    stem = layout.corrections_plugin(layout.ordered()[0].id)
+    return [f'{stem}.esp'] if stem else []
 
 
 def profile(layout: Tree, user_cfg: str, out: Path) -> str:
     core = layout.ordered()[0]
     mods = layout.mods()
-    loaded = {name.lower() for layer in layout.ordered() for name in content(layout, layer.id)}
+    loaded = {name.lower() for layer in layout.ordered() for name in layout.content(layer.id)}
+    loaded |= {name.lower() for name in errata(layout)}
     lines = own_lines(user_cfg, loaded)
     lines += ['', '# --- playtest (tools/build/playtest.py) ---',
               f'user-data={quoted(out / "userdata")}']
     lines += [f'data={quoted(layout.source(layer.id))}' for layer in mods]
     lines += [f'data={quoted(layout.path(core.id, "assets"))}',
               f'data={quoted(layout.out(core.id))}']
-    lines += [f'content={name}' for name in content(layout, core.id)]
+    lines += [f'content={name}' for name in layout.content(core.id)]
     lines += fallback.lines(layout.path(core.id, 'ini-built'), layout.path(core.id, 'font'))
     for layer in mods:
         lines.append(f'data={quoted(layout.out(layer.id))}')
         lines += [f'content={name}' for name in layout.content(layer.id)]
+    lines += [f'content={name}' for name in errata(layout)]
     return '\n'.join(lines) + '\n'
 
 
 def write(layout: Tree, user: Path, out: Path) -> list[str]:
     """Write the profile; return the problems that stop a test."""
     problems = [f'{path} is missing; run `just build {layer.id}`'
-                if path.stem != layout.corrections_plugin(layer.id) else
-                f'{path} is missing; run `python3 -m tools.build.corrections build '
-                f'--layer {layer.id}` after the mod builds'
                 for layer in layout.ordered()
-                for path in [layout.out(layer.id) / name for name in content(layout, layer.id)]
+                for path in [layout.out(layer.id) / name for name in layout.content(layer.id)]
                 if not path.is_file()]
+    problems += [f'{path} is missing; run `python3 -m tools.build.corrections build` after '
+                 'the mod builds'
+                 for path in [layout.out(layout.ordered()[0].id) / n for n in errata(layout)]
+                 if not path.is_file()]
     problems += [f'{layout.source(layer.id)} is missing; '
                  f'run `just mod-fetch {layer.id} <download>`'
                  for layer in layout.mods() if not layout.source(layer.id).is_dir()]

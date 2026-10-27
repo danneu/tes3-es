@@ -18,16 +18,12 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
   `tools/checks/glyphs.py`. Do not edit it by hand.
 - `corrections.tsv` -- the base-game corrections log (DEC-0431): one
   row per field of a vanilla record the game's own data shows is wrong.
-  The corrections plugin is generated from core's records and the rows on
-  records no mod layer defines, after the mod builds
-  (`tools/build/corrections.py`, DEC-0530); the `corrections` check
-  (`tools/checks/corrections.py`) proves each row against the English
-  masters and core. A row whose was is null adds a filter in an empty slot,
-  such as a cap on a ladder's mild rung
-  (`tools/build/corrections.py#empty_slot_problem`).
-- `corrections-duplicates.tsv` -- the records the corrections plugin carries
-  although a mod layer defines them too, each with its reason (DEC-0530);
-  empty until the owner rules what a duplicate may be.
+  The errata is generated after the mod builds, each row judged on its
+  record's last definition in the set (`tools/build/corrections.py`,
+  DEC-0534); the `corrections` check (`tools/checks/corrections.py`)
+  proves each row against the English masters and core. A row whose was
+  is null adds a filter in an empty slot, such as a cap on a ladder's mild
+  rung (`tools/build/corrections.py#empty_slot_problem`).
 - `releases.tsv` -- every clean release of every layer: layer, version,
   the content hash of its assembled folder and the commit it was built from;
   core keeps it for the whole tree. Written only by `just release`

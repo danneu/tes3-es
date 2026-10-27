@@ -114,12 +114,8 @@ PARTS: dict[str, Part] = {
     'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv'),
     # The base-game corrections log: each row one field of a vanilla record
     # the game's own data shows is wrong (DEC-0431). A layer that has
-    # it gets the generated corrections plugin (tools/build/corrections.py).
+    # it gets the generated errata (tools/build/corrections.py).
     'corrections': Part('tables/corrections.tsv'),
-    # The records the corrections plugin carries although a mod layer
-    # defines them too, each with its reason (DEC-0530,
-    # tools/build/corrections.py#select).
-    'corrections-duplicates': Part('tables/corrections-duplicates.tsv'),
     # Every clean release: layer, version and the content hash of its
     # assembled folder, kept by the root layer for the whole tree
     # (tools/build/release.py).
@@ -146,17 +142,12 @@ PARTS: dict[str, Part] = {
     'overrides': Part('overrides.tsv'),
 }
 
-# The stem of the generated plugin a layer's corrections log builds; it
-# loads after the layer's Spanish plugins (DEC-0431), and `content` lists it
-# last. It is no `[[plugins]]` entry of layer.toml: every check would then
-# read it as the translation of a master. Its name is the one exception to
-# TOOL-0370(1).
-CORRECTIONS_PLUGIN = 'Correcciones (es)'
-
-# Whether `content` lists the corrections plugin, so whether the layer's
-# release ships it. The plugin is built whenever the layer keeps a log
-# (DEC-0530); how it ships is the owner's open call, so this stays off.
-CORRECTIONS_SHIPPED = False
+# The stem of the errata, the plugin a layer's corrections log builds; it
+# loads after the whole set, core and every mod layer below it (DEC-0534),
+# and only the tes3-es-completo bundle lists it. It is no `[[plugins]]`
+# entry of layer.toml: every check would then read it as the translation
+# of a master. Its name is the one exception to TOOL-0370(1).
+CORRECTIONS_PLUGIN = 'Fe de erratas (es)'
 
 # The docs a tool reads or writes, relative to the repository root, and the
 # folder of the briefs a batch pass runs against (plan/261020-0900/D3).
@@ -460,22 +451,14 @@ class Tree:
         when the layer keeps no corrections log."""
         return CORRECTIONS_PLUGIN if self.has(name, 'corrections') else None
 
-    def shipped_corrections(self, name: str | None = None) -> str | None:
-        """The stem of the corrections plugin the layer's release lists, or
-        None when the layer keeps no log or the plugin is not shipped
-        (CORRECTIONS_SHIPPED)."""
-        return self.corrections_plugin(name) if CORRECTIONS_SHIPPED else None
-
     def content(self, name: str | None = None) -> list[str]:
-        """The layer's content files in load order: its Spanish plugins,
-        then the corrections plugin when it ships; a mod layer's is its one
-        generated plugin."""
+        """The layer's content files in load order: its Spanish plugins; a
+        mod layer's is its one generated plugin. No layer's lists the
+        errata (DEC-0534(4))."""
         layer = self.layer(name)
         if layer.mod is not None:
             return [layer.mod]
-        files = [f'{plugin.directory}.esp' for plugin in layer.plugins]
-        extra = self.shipped_corrections(name)
-        return files + ([f'{extra}.esp'] if extra else [])
+        return [f'{plugin.directory}.esp' for plugin in layer.plugins]
 
     def mods(self) -> list[Layer]:
         """Every mod layer, in tree order (parents first, a layer after those

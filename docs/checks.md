@@ -335,44 +335,38 @@ and **Rule** (the log entry that holds the why).
 
 ### `corrections-build`
 
-- Guards: the corrections plugin is built after the mod layers' builds,
-  from the log's rows on records no mod layer's plugin defines; a missing
-  mod plugin fails it.
-- Report: `out/<layer>/Correcciones (es).esp`; the log counts the shipped
-  and held rows by mod layer and by lead.
+- Guards: the errata is built after the mod layers' builds, each row
+  judged on its record's last definition in the set: applied, a no-op
+  (the base already holds the fix) or yielded (a mod changed the field
+  another way, so its version stands); a missing mod plugin fails it, and
+  so does a row it cannot judge.
+- Report: `out/<layer>/Fe de erratas (es).esp`; the log lists each yielded
+  record with what its base holds, and counts the rows by lead.
 - Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
   `just mod-fetch`); a refused row: see `corrections`.
-- Keep: a record that must ship though a mod defines it is a row of
-  `layers/<layer>/tables/corrections-duplicates.tsv` (type, id, topic,
-  layer, reason); it stays empty until the owner rules what a duplicate
-  may be.
-- Rule: DEC-0530.
+- Keep: none.
+- Rule: DEC-0534.
 
-### `corrections-overlap`
+### `corrections-base`
 
-- Guards: the plugin `corrections-build` wrote shares an INFO, Npc,
-  Creature or Spell with a mod layer's plugin only where
-  `corrections-duplicates.tsv` lists it for that layer; each listed row is
-  on a record its layer defines (else stale) and the plugin carries (else
-  unused); every DIAL both define is equal.
+- Guards: each record the errata carries differs from its base (its last
+  definition in the set) only in the fields of the rows on it, each such
+  field holds its row's now, a record carries at least one change and has
+  a row on it, and each DIAL equals the topic's last definition.
 - Report: none.
-- Fix: a shared record is a build fault: see
-  `tools/build/corrections.py#select`; an unequal DIAL means a mod changes
-  a topic the plugin copies from core, which no tool settles yet: take it
-  to the owner; a stale or unused row: delete it.
-- Keep: a shared record the owner accepts is a duplicates row (see
-  `corrections-build`).
-- Rule: DEC-0530, TOOL-0531.
+- Fix: a build fault: see `tools/build/corrections.py#errata`.
+- Keep: none.
+- Rule: DEC-0534, TOOL-0535.
 
 ### `corrections`
 
 - Guards: every row of the base-game corrections log holds the masters'
-  value and core's, and the generated plugin differs from core only there.
-  Rows a mod layer holds back are proved too.
+  value and core's, and the plugin made from core differs from core only
+  there. Rows the errata yields to a mod are proved too.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/corrections.tsv`.
 - Keep: none.
-- Rule: DEC-0431, DEC-0530.
+- Rule: DEC-0431, DEC-0534.
 
 ### `pfp-leads`
 

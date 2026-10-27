@@ -311,7 +311,7 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(jobs[1].name, checks.UNIT)
         for job in jobs[1:]:
             if checks.SEP in job.name or job.name in (checks.CORRECTIONS_BUILD, 'corrections',
-                                                     checks.CORRECTIONS_OVERLAP):
+                                                     checks.CORRECTIONS_BASE):
                 # tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
                 # and #RunnerTests.test_the_corrections_plugin_is_built_after_the_mods
                 continue
@@ -448,21 +448,25 @@ class ChecksTests(unittest.TestCase):
                                         ''), ({'problems': 0}, True))
         self.assertFalse(checks.metrics('corrections', 'corrections: 1 problems, 3 rows, 4 lines',
                                         '')[1])
-        # The build records what ships; its exit code is its gate.
+        # The build records how the rows fare; a failing row is its gate.
         self.assertEqual(checks.commands_for('core')[checks.CORRECTIONS_BUILD],
                          ['python3', '-m', 'tools.build.corrections', 'build', '--layer', 'core'])
         self.assertEqual(checks.metrics(checks.CORRECTIONS_BUILD,
-                                        'corrections: held by pfp: 5 rows\n'
-                                        'corrections: 2 shipped, 5 held, 1 duplicates, 7 rows\n',
-                                        ''), ({'shipped': 2, 'held': 5, 'duplicates': 1}, True))
+                                        'corrections: lead own: 1 applied, 0 no-op, 0 yielded, '
+                                        '0 failing; lead pfp: 1 applied, 5 no-op, 0 yielded, '
+                                        '0 failing\n'
+                                        'corrections: 2 applied, 5 no-op, 0 yielded, 0 failing, '
+                                        '7 rows\n', ''),
+                         ({'applied': 2, 'no-op': 5, 'yielded': 0, 'failing': 0}, True))
+        self.assertFalse(checks.metrics(checks.CORRECTIONS_BUILD, 'corrections: 2 applied, 5 '
+                                        'no-op, 0 yielded, 1 failing, 8 rows', '')[1])
         with self.assertRaises(ValueError):
             checks.metrics(checks.CORRECTIONS_BUILD, 'build: done', '')
-        self.assertEqual(checks.metrics(checks.CORRECTIONS_OVERLAP,
-                                        'corrections-overlap: 0 problems, 35 records, 0 shared, '
-                                        '5 dials', ''), ({'problems': 0}, True))
-        self.assertFalse(checks.metrics(checks.CORRECTIONS_OVERLAP,
-                                        'corrections-overlap: 1 problems, 3 records, 1 shared, '
-                                        '0 dials', '')[1])
+        self.assertEqual(checks.metrics(checks.CORRECTIONS_BASE,
+                                        'corrections-base: 0 problems, 35 records, 5 dials', ''),
+                         ({'problems': 0}, True))
+        self.assertFalse(checks.metrics(checks.CORRECTIONS_BASE,
+                                        'corrections-base: 1 problems, 3 records, 0 dials', '')[1])
 
     def test_bookart_is_a_gate_in_the_check_set(self) -> None:
         # The real table's check runs here, not in the unit tests.

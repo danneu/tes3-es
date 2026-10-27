@@ -42,9 +42,9 @@ check reports, one line each:
   unused     a row the plan did not apply.
 Summary: `corrections: N problems, R rows, L lines`. Exit 1 on any problem.
 
-It proves the whole log: a row the build holds back because a mod layer
-defines its record (tools/build/corrections.py#ship, DEC-0530) passes the
-same checks, and is not unused.
+It proves the whole log on core: a row the errata yields to a mod layer
+(tools/build/corrections.py#judge, DEC-0534) passes the same checks, and is
+not unused.
 
 An object row (Npc, Creature, Spell; DEC-0475) passes the same checks as
 a dialogue row against the last master that defines its id, plus `ref`
@@ -94,17 +94,6 @@ def english_records(dumps: list[Path], ids: set[str],
     return found
 
 
-def slot_key(rec: Record, slot: int) -> tuple[Any, ...] | None:
-    """What filter `slot` of `rec` tests: its slot, type, function and
-    variable, the variable in lower case as the engine compares it."""
-    filters = rec.get('filters') or []
-    if slot >= len(filters):
-        return None
-    item = filters[slot]
-    return (item.get('index'), item.get('filter_type'), item.get('function'),
-            str(item.get('id') or '').lower())
-
-
 def english_problems(row: Row, rec: Record, core: Record | None) -> list[tuple[str, str]]:
     """(kind, detail) for each way the English record `rec` disagrees with
     the row: it must hold was; for an empty-slot row, have neither a
@@ -128,9 +117,9 @@ def english_problems(row: Row, rec: Record, core: Record | None) -> list[tuple[s
     if row.path[0] == 'filters' and len(row.path) > 1 and isinstance(row.path[1], int) \
             and core is not None and not gen.is_empty_slot(row):
         slot = row.path[1]
-        if slot_key(core, slot) != slot_key(rec, slot):
-            out.append(('slot', f'filters[{slot}] is {slot_key(core, slot)} in core but '
-                                f'{slot_key(rec, slot)} in the English'))
+        if gen.slot_key(core, slot) != gen.slot_key(rec, slot):
+            out.append(('slot', f'filters[{slot}] is {gen.slot_key(core, slot)} in core but '
+                                f'{gen.slot_key(rec, slot)} in the English'))
     return out
 
 

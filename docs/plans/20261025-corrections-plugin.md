@@ -1,179 +1,212 @@
-# Correcciones (es): base-game fixes no mod layer makes
+# Fe de erratas (es): base-game fixes built on the whole set
 
-Status: reviewed twice and sliced (2026-10-26). The
-owner chose the goal: keep a separate corrections plugin, generated on
-core, for vanilla fixes Patch for Purists does not make, and log any case
-where it deliberately repeats one. Packaging and the duplicate rule stay
-open (section 9); the design must work for either answer.
+Status: redesigned 2026-10-27, after C1 and C2 shipped the first design
+(rows held off every record a mod layer defines). The owner
+chose: the errata plugin is built on top of the whole set it corrects,
+requires every plugin of that set as a master, and ships only in a bundle
+zip with all the layers. Reviewed; the owner chose yielding (D9) on
+2026-10-27.
 
 ## 1. Problem, outcome, evidence
 
-Problem. DEC-0477(2) stopped shipping the corrections plugin, because it
-and pfp-es would replace the same records. That held the whole log back,
-including fixes PfP never makes. Players get none of those, with or
-without pfp-es.
+Problem. The first design holds back every log row on a record a mod layer
+defines. That keeps the plugin safe to load in any order, but at the last
+`just check` it ships 29 of 723 rows. 694 held rows reach no player: 580
+are fixes PfP itself makes, and 114 are slips we found on records PfP
+also carries, which may or may not be fixed there.
 
-Outcome. A `Correcciones (es)` plugin that carries only the log's fixes
-on records no shipped mod layer defines, plus any duplicate the owner
-logs. Loaded with or without pfp-es and Expansion Delay, it neither
-undoes a mod nor is undone by one.
+Outcome. A `Fe de erratas (es).esp` built for one load order: core's
+plugins, then each mod layer's plugin, then the errata last. Each record
+it carries is the last earlier plugin's version of that record with the
+logged fields changed, so it undoes nothing of a mod. It ships in a
+`tes3-es-completo` zip that holds every layer and the errata in one
+folder with one paste block. The other zips stay as they are; none of
+them carries the errata.
 
 Evidence (measured at bb231f10 against the built
 `tmp/pfp/Patch for Purists.json` and `tmp/expansion-delay/Expansion
 Delay.json`; OpenMW f4bec41 in `references/openmw`):
 
 - E1. `layers/core/tables/corrections.tsv` holds 723 rows: 581 with
-  lead `pfp`, 142 the project found itself.
-- E2. 28 own rows sit on records neither built mod plugin defines. 114
-  own rows sit on 106 records pfp-es defines; every pfp-lead row does.
-  Expansion Delay defines none of the logged records. These counts
-  matched by type and id only; D1's topic-qualified identity may shift
-  them (PO5).
+  lead `pfp`, 142 the project found itself. The build ships 29 and holds
+  694 (the `corrections-build` report).
+- E2. 114 own rows sit on 106 records pfp-es defines; every pfp-lead row
+  does. Expansion Delay defines none of the logged records.
 - E3. On at least 38 of those 106 records pfp-es already holds our value
   in every logged field. 59 rows add a filter (`was` null) and were not
   compared; one is a `script_text` row.
 - E4. An INFO of a later plugin keeps its place when its `prev_id`
   equals the one stored for it, and moves otherwise
-  (`components/esm3/infoorder.hpp#InfoOrder::insertInfo`). A record no
-  mod defines is stored from core, so ours (core's `prev_id`) keeps its
-  place even where a mod inserts lines around it.
+  (`components/esm3/infoorder.hpp#InfoOrder::insertInfo`).
 - E5. An INFO, Npc, Creature or Spell of a later plugin replaces the
-  whole record (tools/build/corrections.py). A record both plugins carry
-  is whichever loads last, whole.
-- E6. pfp-es defines 1262 Dialogue records. The corrections plugin copies
-  each corrected line's DIAL before it (tools/build/corrections.py), so
-  the two can share DIALs even when they share no INFO.
+  whole record. A record two plugins carry is whichever loads last, whole.
+- E6. The plugin copies each corrected line's DIAL before it
+  (tools/build/corrections.py), and pfp-es defines 1262 DIALs.
 
 ## 2. Decision
 
-- D1. The shipped set is computed, never stored. A log row ships unless
-  a mod layer descended from core defines its record, or the row is on a
-  logged duplicate. A record's identity is DEC-0045's: type and id, and
-  for a DialogueInfo its topic too (the DIAL it sits under in the mod's
-  generated plugin, which carries core's topic names). A split line's
-  twin `<id>F` counts as its male line, so a mod defining either one
-  holds the row. Rows stay in the log: if a new
-  PfP version drops a fix, its row ships again with no edit, and the
-  leads table (DEC-0477(4)) already flags the changed lead for review.
-- D2. Duplicates are a new keep table beside the log, a `corrections`
-  sibling part of the layout (type, id, topic for a DialogueInfo, mod
-  layer, reason), matched by D1's identity. It is the only way a shared record ships. It starts empty, so
-  until the owner rules (OC2) no shared record ships.
-- D3. The plugin is built after the mod layers it must avoid, from the
-  mod plugins that same build wrote, and its build fails, rather than
-  ships, when a mod layer's generated plugin is missing (a fresh clone
-  without `just mod-fetch`). Today core's build generates it before any
-  mod builds, so its generation moves out of core's build into a step of
-  its own; core's build stays first, since the mod builds wait on it. The
-  order is the guarantee: mod builds, then the corrections build, then
-  the D4 check, as declared dependencies in the check runner and in the
-  same sequence wherever the plugin is built. D4 alone cannot catch a
-  stale input: a mod output that still defines a record the fresh mod
-  dropped holds back a row, and no overlap is left to fail.
-- D6. Building the plugin and listing it in a release are separate.
-  The plugin is built whenever core keeps a log. `CORRECTIONS_SHIPPED`
-  keeps only the second job: whether `Tree.content` lists the plugin, so
-  whether core's release ships it. It stays off until OC1. The `just
-  play` profile loads the plugin whatever the switch says: that profile
-  is for development, so loading it decides no packaging.
-- D7. The existing `corrections` check keeps proving every log row
-  against the English masters and core, held rows included: a row a mod
-  holds back is selected out, not unused. What ships is chosen after
-  that whole-log proof, from its result.
-- D4. A check proves, on every `just check`: the plugin's INFO, Npc,
-  Creature and Spell records meet each mod plugin's only in the
-  duplicates table; each listed duplicate is on a record a mod defines
-  and is used; every shared DIAL is equal in both plugins; and what
-  OC2 requires of a duplicate holds.
-- D5. A new DECISIONS entry amends DEC-0477(2) and DEC-0431(4) in the
-  first commit, with its DIGEST line.
+- D8. Base record. For each row, the errata starts from the record as
+  the last plugin before it in the set's order defines it: a mod layer's
+  generated plugin when one defines it, else core's. Identity is
+  DEC-0045's (type, id, and topic for a DialogueInfo); a split line's
+  twin follows its male line's row. A DIAL the errata copies is resolved
+  the same way on its own: its last-loaded definition, whichever plugin
+  its INFO came from. Starting from the last version keeps a mod's other
+  changes and its `prev_id` (E4, E5).
+- D9. Each row is judged on its base record's field (owner, 2026-10-27,
+  after PO12 found 192 rows a mod fixed its own way):
+  - `was`: the slip is there, and the errata applies `now`;
+  - `now`: an earlier plugin already fixes it, and the row is a no-op;
+  - anything else, or a record the base deleted: the row yields. The mod
+    changed that field its own way, so its version stands; the build
+    lists the record and what its base holds.
+  A row on a filter field counts only when the base's filter in that
+  slot tests the same thing as core's (`slot_key`), before or after the
+  record's logged rows; otherwise it yields. So row 41 (INFO
+  2353436633063728922, `PCRace` to `Random100`) is a no-op on PfP's
+  record, which already tests `Random100`, and row 272 (INFO
+  936319538248841994) yields: core's slot tests `TG_BitterBribe`, PfP's
+  `FG_ElithPalSupply`. An empty-slot row (`was` null) compares how the
+  base and core test its filter's variable, whatever the slot: the base
+  testing it as core plus the row's filter is a no-op, as core does
+  applies (in the row's slot, or the lowest free one when a mod filled
+  it), and otherwise the row yields; with no free slot it yields too. A
+  `script_text` row replays its delimiter fix on the base's script. A row
+  the build cannot judge fails it. The errata carries only records with
+  at least one applied row.
+- D10. Masters. The errata names as masters every plugin of the set it
+  is built on: the English masters, core's plugins and each mod layer's
+  plugin, in load order, whether or not it changes a record of each. The
+  set is fixed, so its place in the load order is too.
+- D11. Packaging. `just release` writes a bundle `tes3-es-completo`:
+  one folder holding every layer's release content and the errata, one
+  `LEEME.txt`, and one `pegar-en-openmw.cfg` whose `content=` lines are
+  the set's order with the errata last. It shares core's version and gets
+  its own `releases.tsv` row (TOOL-0532), and `just publish` uploads it.
+  No other zip lists the errata.
+- D12. The plugin is renamed `Fe de erratas (es)`, the bundle's name for
+  it in `LEEME.txt` and the README's "What's translated".
+- D13. A new DECISIONS entry replaces the first design's (deleting it and its
+  DIGEST cite) and amends DEC-0431(4) in the first commit.
+
+Kept from the first design: the build runs after the mod builds, from
+the plugins that same run wrote, and fails when a mod's generated plugin
+is missing (the C1 runner order and its test). The `corrections` check
+keeps proving every row against the English masters and core. `just
+play` loads the errata after every layer.
 
 ## 3. Invariants
 
-- I1. No record the corrections plugin carries is defined by a mod layer,
-  unless the duplicates table lists it (D4 checks it).
 - I2. The log is the only source of a correction (DEC-0431(3), kept);
-  the shipped set is a function of the log and the built mod plugins.
-- I3. With disjoint records and equal DIALs, the plugin's place relative
-  to a mod layer does not change the game (E4, E5). A duplicate rule
-  that breaks this (OC2, second answer) must add a load-order rule and
-  its check in the same commit.
+  the errata is a function of the log and the built plugins of the set.
+- I4. Every record the errata carries equals its base record (D8) except
+  in the fields of its applied rows. A check proves it on every `just
+  check`, DIALs included.
+- I5. No row is silently dropped: every row is applied, a proved no-op,
+  or yielded and listed in the build's report (D9).
 
 ## 4. Proof obligations
 
-- PO1. A test: a log row on a record a fixture mod plugin defines is left
-  out of the built plugin, and ships once the mod stops defining it. The
-  same id under two topics, the mod defining it under one, holds back
-  only that topic's row. A mod defining only a split line's twin holds
-  back its male line's row.
-- PO2. A test: a listed duplicate ships; an unlisted shared record fails
-  the check; a listed duplicate no mod defines fails it as stale; a
-  listed duplicate that breaks OC2's rule fails it, including a record
-  equal in the logged fields but different in another.
-- PO3. A test: a shared DIAL that differs fails the check.
-- PO4. A test: the build fails when a mod layer's generated plugin is
-  missing. A runner test: the mod builds run before the corrections
-  build, and the corrections build before the corrections check.
-- PO6. A test: a row a mod holds back passes the `corrections` check
-  and is not reported unused; a malformed held row still fails it.
-- PO5. The counts of E2 are reproduced by the build's report (28 own
-  rows shipping at PfP 5.0.7 before any duplicate), or the difference is
-  explained.
+- PO7. A test: a row on a record a fixture mod defines is built from the
+  mod's record, keeping the mod's other fields and `prev_id`; a row on a
+  record no mod defines is built from core's.
+- PO8. A test for each D9 case: `was` applies, `now` is a no-op and
+  leaves the record out, another value yields, a deleted base yields; an
+  empty-slot row whose filter the base holds in another slot is a no-op,
+  whose variable the base tests otherwise yields, and whose slot a mod
+  filled takes a free one; a filter row whose base slot tests another
+  variable yields even when its value equals `was`, and a filter-id row
+  whose base slot already tests the logged `now` is a no-op.
+- PO9. A test: the errata's header lists every plugin of the set as a
+  master, in order, a mod it changes no record of included.
+- PO10. A test of I4: an errata record that differs from its base in a
+  field no applied row names fails the check; so does a DIAL that
+  differs from its own last-loaded definition, including a later
+  plugin's DIAL over a topic whose corrected INFO an earlier plugin
+  defines.
+- PO11. A test: the bundle folder holds every layer's plugins and the
+  errata, and its paste block's `content=` lines are in the set's order
+  with the errata last; a bundle with other content than its row is
+  refused like any layer. The publishing tests prove `just publish`
+  uploads the bundle and checks its release row with the layers'.
+- PO12. Before the D9 gate lands, the build's report gives the applied,
+  no-op, yielded and failing counts at the current pins, and the owner
+  has ruled on what the failing rows show.
 
 ## 5. Done test
 
-1. `just check` passes and reports the shipped and held rows.
-2. In game, with `just play`: one shipped fix plays as corrected with
-   core alone, and again with core, pfp-es and Expansion Delay loaded
-   (e.g. the High Elf "snowman" Attack line no longer fires for an Orc).
-3. A PfP-fixed line plays PfP's way with pfp-es and the corrections
-   plugin both loaded, in either order.
+1. `just check` passes and reports applied, no-op, yielded and failing
+   rows (0 failing).
+2. `just release` writes `tes3-es-completo-<version>.zip` with a clean
+   row.
+3. In game, from that bundle installed as its `LEEME.txt` says: a fix
+   on a record no mod defines plays as corrected (the High Elf "snowman"
+   Attack line no longer fires for an Orc), and one of the own rows on a
+   PfP record plays as corrected with PfP's other change to that line
+   intact.
 
 ## 6. Non-goals, accepted risks, rejected ideas
 
 - OOS1. New corrections. The open leads (STATUS "Base-game corrections")
-  feed the log as before; this plan only changes what ships.
+  feed the log as before.
 - OOS2. Reporting our fixes to the PfP authors. Worth doing; separate.
+- OOS3. A player without PfP gets no errata. The plain tes3-es zip stays
+  a pure translation; the bundle is the fixed game.
 - AR1. A record a mod adds later, between a PfP release and our rebuild,
   is caught only when the mod's new version is fetched and built.
 - RI1. Deleting the log rows PfP covers: a PfP version that drops a fix
-  would then lose it silently (D1 keeps them).
+  would lose it silently. Under D9 such a row turns from no-op to applied
+  with no edit.
 - RI2. A stored list of PfP's record ids: a copy of what the built
   plugin already says, which drifts.
-- RI3. Putting the fixes in pfp-es: it would change PfP's logic beyond
-  PfP, each change a deviation, and players without pfp-es get nothing.
+- RI3. Putting the fixes in pfp-es: each would be a PfP deviation, and
+  the log would split in two.
+- RI4. Two errata builds, one for players with PfP and one without: a
+  partial copy of PfP's own fixes, and a player with the wrong one loaded
+  after pfp-es would undo PfP's records.
+- RI5. Holding rows off mod records (the first design): safe in any order, but it
+  ships 29 of 723 rows.
+- RI6. Failing each row a mod fixed its own way for the owner: a ruling
+  per row, each between two fixes of one bug.
 
 ## 7. Implementation discretion
 
-The report format, the duplicates table's column names, and whether the
-filtering lives in tools/build/corrections.py or a helper it calls.
+The report format; whether D8's lookup reuses the C1 identity code; how
+the bundle folder is assembled from the layers' folders; the bundle's
+`LEEME.txt` wording.
 
 ## 8. Order
 
-1. The DECISIONS entry, the duplicates table (empty), D6, D7 and the
-   filtered build after the mod builds, with PO1, PO4, PO5 and PO6.
-2. The check of D4 but OC2's rule, with PO2 but its OC2 case, and PO3.
-3. Packaging per OC1, the done test. `just release` runs `check` and
-   then `build`, and core's build clears its out folder's plugins, so
-   packaging builds the corrections plugin again after that build.
-4. OC2's rule in the D4 check, and PO2's OC2 case.
+1. D8, D9, D10, D12 and D13 in the build and the I4 check, which
+   replaces the overlap check and deletes `corrections-duplicates.tsv`
+   and `CORRECTIONS_SHIPPED`; PO7 to PO10. PO12 runs first and its
+   failing rows reach the owner before the gate.
+2. D11, the bundle, with PO11 and the done test.
 
 ## 9. Owner calls
 
-- OC1. Packaging. Its own zip and version (like pfp-es), or inside the
-  tes3-es zip as its last content line. Undecided; step 3 waits on it.
-- OC2. What a duplicate may be. Only a record identical to the mod's
-  (order stays free, nothing of PfP's is undone; at least 38 of the 106
-  shared records may qualify, E3), or a record that differs (needs a
-  fixed load order, and whichever loads last wins the whole record).
-  Undecided; step 4 waits on it, and until then the duplicates table
-  stays empty.
+- OC3. Patch for Purists' assets. If its permissions allow including its
+  meshes and textures with credit, the bundle carries them and needs no
+  English download; otherwise its `LEEME.txt` asks for the English PfP,
+  its `data=` line before the bundle's. Step 2 waits on the answer; step
+  1 does not.
 
 ## Commit progress
 
 - [x] C1. feat(corrections): build the plugin from the rows no mod layer defines, after the mod builds
 - [x] C2. feat(checks): prove the corrections plugin shares only listed duplicates with the mod plugins
-- [ ] C3. feat(release): package the corrections plugin
-  - Blocked on OC1.
-- [ ] C4. feat(checks): enforce the owner's rule for a corrections duplicate
-  - Blocked on OC2.
+- [x] C5. feat(corrections): build the errata on the whole set, each row on its last-loaded record
+- [ ] C6. feat(release): ship the errata in a tes3-es-completo bundle
+  - Blocked on OC3.
+
+## Implementation notes
+
+- C5: the empty-slot rule compares how the base and core test the
+  filter's variable, whatever the slot (`tools/build/corrections.py#tests_of`).
+  The first reading, "an equal filter in the base", added a second bound
+  beside a mod's own (row 185: PfP's `MV_BountyHunter < 110`, ours `< 120`)
+  and doubled a filter a mod had added in another slot.
+- C5: `slot_key` moved from the `corrections` check to the build, which
+  both now use.
+- C5 at bb231f10's pins plus this commit: 74 applied, 465 no-op, 184
+  yielded, 0 failing of 723 rows.

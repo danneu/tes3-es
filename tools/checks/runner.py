@@ -154,19 +154,19 @@ def is_draft(layout: Tree, name: str) -> bool:
 EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
 
 
-# The job that builds the corrections plugin: after the mod builds, before
-# the `corrections` check (`after_of`).
+# The job that builds the errata: after the mod builds, before the
+# `corrections` check (`after_of`).
 CORRECTIONS_BUILD = 'corrections-build'
-# The check of what that build wrote against the mod plugins, after it.
-CORRECTIONS_OVERLAP = 'corrections-overlap'
+# The check of what that build wrote against the set, after it.
+CORRECTIONS_BASE = 'corrections-base'
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
     `align` unless it is in BESIDE_ALIGN; the corrections build waits for
     the layer's build and every mod layer's build, and the `corrections`
-    check also for the corrections build, and the corrections overlap
-    check for it alone. A mod layer's `mod-source` waits
+    check also for the corrections build, and the corrections base check
+    for it alone. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build, and its `load-order` and
@@ -176,12 +176,12 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     layer, sep, base = name.rpartition(SEP)
     if name == CORRECTIONS_BUILD:
         # Core's build first, which clears its out folder's plugins, then
-        # every mod build of the run, whose plugins it reads (DEC-0530).
+        # every mod build of the run, whose plugins it reads (DEC-0534).
         wanted: tuple[str, ...] = ('build', *(job for job in active
                                               if base_name(job) == 'build' and SEP in job))
     elif name == 'corrections':
         wanted = ('align', CORRECTIONS_BUILD)
-    elif name == CORRECTIONS_OVERLAP:
+    elif name == CORRECTIONS_BASE:
         wanted = (CORRECTIONS_BUILD,)
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
@@ -287,9 +287,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DEC-0388(2)).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
-        # The corrections plugin from the log's rows no mod layer defines
-        # the record of (tools/build/corrections.py#ship, DEC-0530). It reads
-        # the plugins the mod builds wrote, so it waits for them (`after_of`).
+        # The errata: each row judged on its record's last definition in the
+        # set (tools/build/corrections.py#ship, DEC-0534). It reads the
+        # plugins the mod builds wrote, so it waits for them (`after_of`).
         CORRECTIONS_BUILD: ['python3', '-m', 'tools.build.corrections', 'build',
                             '--layer', layer],
         # Every row of the base-game corrections log holds the English
@@ -297,11 +297,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # core only in the logged fields (tools/checks/corrections.py,
         # DEC-0431). Reads the English dumps `align` writes.
         'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
-        # The plugin that build wrote shares with a mod layer's plugin only
-        # the records the duplicates table lists, and only equal DIALs
-        # (tools/checks/corrections_overlap.py, DEC-0530).
-        CORRECTIONS_OVERLAP: ['python3', '-m', 'tools.checks.corrections_overlap', '--layer',
-                              layer],
+        # Each record that build wrote differs from its last definition in
+        # the set only in its applied rows' fields, and each DIAL equals its
+        # last definition (tools/checks/corrections_base.py, DEC-0534).
+        CORRECTIONS_BASE: ['python3', '-m', 'tools.checks.corrections_base', '--layer', layer],
         # Every corrections row from a Patch for Purists lead has a `log`
         # row in the layer's pfp-leads table, and back (tools/checks/
         # pfp_leads.py). Reads the two tables only.
@@ -872,16 +871,17 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                           stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == CORRECTIONS_BUILD:
-        # Recorded, not gated: which rows ship is the mod plugins' to say,
-        # and any problem already made the build exit 1.
-        found = re.findall(r'^corrections: (\d+) shipped, (\d+) held, (\d+) duplicates, \d+ rows$',
-                           stdout + '\n' + stderr, re.MULTILINE)
+        # How the rows fare on the set is the mod plugins' to say, so only a
+        # failing row (one the build cannot judge) is a gate.
+        found = re.findall(r'^corrections: (\d+) applied, (\d+) no-op, (\d+) yielded, '
+                           r'(\d+) failing, \d+ rows$', stdout + '\n' + stderr, re.MULTILINE)
         if len(found) != 1:
             raise ValueError('missing or ambiguous corrections-build summary')
-        return dict(zip(('shipped', 'held', 'duplicates'), map(int, found[0]))), True
-    if name == CORRECTIONS_OVERLAP:
-        count = one_count(r'^corrections-overlap: (\d+) problems, \d+ records, \d+ shared, '
-                          r'\d+ dials$', stdout + '\n' + stderr)
+        counts = dict(zip(('applied', 'no-op', 'yielded', 'failing'), map(int, found[0])))
+        return counts, counts['failing'] == 0
+    if name == CORRECTIONS_BASE:
+        count = one_count(r'^corrections-base: (\d+) problems, \d+ records, \d+ dials$',
+                          stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'pfp-leads':
         count = one_count(r'^pfp-leads: (\d+) problems, \d+ leads$', stdout + '\n' + stderr)

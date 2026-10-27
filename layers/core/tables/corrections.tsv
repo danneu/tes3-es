@@ -3,9 +3,10 @@
 # sibling record, a pattern every other line follows. Balance, taste and
 # design changes are out, and so is text: a wrong English line is a
 # translation matter. Core keeps the master's value (DEC-0348(3)); the
-# corrections plugin is generated from core's current records and the rows
-# on records no mod layer defines (tools/build/corrections.py, DEC-0530),
-# and the `corrections` check (tools/checks/corrections.py) proves each row.
+# errata, `Fe de erratas (es)`, is generated on the whole set: each row is
+# judged on its record's last definition, a mod layer's when one defines
+# it (tools/build/corrections.py, DEC-0534), and the `corrections` check
+# (tools/checks/corrections.py) proves each row on core.
 #
 # Columns, tab-separated:
 #   type      DialogueInfo, or Npc, Creature or Spell (DEC-0475)

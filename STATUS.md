@@ -124,14 +124,14 @@ earlier owner call go to the owner.
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
-- **Base-game corrections** (DEC-0431, DEC-0477, DEC-0530). C1 and C2 of
-  `docs/plans/20261025-corrections-plugin.md` landed: the plugin is built
-  after the mod builds from the rows no mod layer defines, not shipped
-  yet, and `corrections-overlap` proves it shares only listed records and
-  equal DIALs with them; next packaging (OC1) and the duplicate rule
-  (OC2), both open owner calls. PfP 5.0.7's dialogue
-  leads are all judged (`pfp-leads.tsv`); its NPC, creature and spell
-  leads were reviewed and verified (`tmp/pfp-mine/objects/out/`, 33 log,
+- **Base-game corrections** (DEC-0431, DEC-0477, DEC-0534). The errata,
+  `Fe de erratas (es)`, is built on the whole set: each row is judged on
+  its record's last definition, and yields where a mod fixed the field its
+  own way (`corrections-build` lists them); `corrections-base` proves it.
+  Next: C6 of `docs/plans/20261025-corrections-plugin.md`, the
+  `tes3-es-completo` bundle, waiting on PfP's asset permissions (OC3).
+  PfP 5.0.7's dialogue leads are all judged (`pfp-leads.tsv`); its NPC,
+  creature and spell leads were reviewed and verified (`tmp/pfp-mine/objects/out/`, 33 log,
   44 owner, not imported; brief docs/briefs/20261023-pfp-objects-brief.md).
   Open, not logged (RUN-A395): the Dark Elf "You've betrayed the clan"
   male clip lines on FactionRankDifference; the Imperial female

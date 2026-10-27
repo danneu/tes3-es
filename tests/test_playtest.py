@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import unittest
-from unittest import mock
 
 from tools.build import playtest
 from tools.layout import tree
@@ -48,21 +47,20 @@ class ProfileTests(unittest.TestCase):
                             f'data="{layout.out(core.id)}"']
                          + [f'data="{layout.out(m.id)}"' for m in mods])
         self.assertEqual(content, ['content=Morrowind.esm', 'content=mine.esp', 'content=after.esp']
-                         + [f'content={n}' for n in playtest.content(layout, core.id)]
-                         + [f'content={n}' for m in mods for n in layout.content(m.id)])
+                         + [f'content={n}' for n in layout.content(core.id)]
+                         + [f'content={n}' for m in mods for n in layout.content(m.id)]
+                         + ['content=Fe de erratas (es).esp'])
         self.assertIn('user-data="/p/userdata"', text)
         self.assertNotIn('Old', text)
 
-    def test_the_corrections_plugin_loads_after_core_though_no_release_ships_it(self) -> None:
-        # DEC-0530: the profile is for development; loading the plugin
-        # decides no packaging.
+    def test_the_errata_loads_after_every_mod_and_no_release_lists_it(self) -> None:
+        # DEC-0534: it masters the whole set; only the bundle ships it.
         layout = tree()
-        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', False):
-            self.assertNotIn('Correcciones (es).esp', layout.content(None))
-            self.assertEqual(playtest.content(layout, None),
-                             layout.content(None) + ['Correcciones (es).esp'])
-        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', True):
-            self.assertEqual(playtest.content(layout, None), layout.content(None))
+        content = [line for line in playtest.profile(layout, USER_CFG, Path('/p')).splitlines()
+                   if line.startswith('content=')]
+        self.assertEqual(content[-1], 'content=Fe de erratas (es).esp')
+        self.assertFalse(any('erratas' in n for layer in layout.ordered()
+                             for n in layout.content(layer.id)))
 
     def test_core_font_is_the_last_font_line(self) -> None:
         layout = tree()

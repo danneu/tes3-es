@@ -7,7 +7,6 @@ import io
 import json
 import tempfile
 import unittest
-from unittest import mock
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +15,7 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.build import corrections as gen
 from tools.checks import corrections as gate
-from tools.checks import corrections_overlap as overlap
+from tools.checks import corrections_base as base
 from tools.mods import generate
 from tools.tree import align
 
@@ -142,17 +141,11 @@ class GenerateTest(Fixture):
         self.assertEqual(records[2]['filters'][0]['comparison'], 'Equal')
         self.assertEqual(self.problems(), [])
 
-    def test_content_lists_the_plugin_last_only_with_a_log_when_shipped(self) -> None:
-        # CORRECTIONS_SHIPPED decides only the release's list; the plugin is
-        # built either way (`SelectTest`).
-        self.assertEqual(self.tree.content('core')[-1], 'Tribunal (es).esp')
+    def test_no_layers_content_lists_the_errata(self) -> None:
+        # DEC-0534(4): only the tes3-es-completo bundle ships it.
         self.log(ROW)
-        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', True):
-            self.assertEqual(self.tree.content('core'),
-                             ['Morrowind (es).esp', 'Tribunal (es).esp', 'Correcciones (es).esp'])
-        with mock.patch('tools.layout.CORRECTIONS_SHIPPED', False):
-            self.assertEqual(self.tree.content('core')[-1], 'Tribunal (es).esp')
-            self.assertEqual(self.tree.corrections_plugin('core'), 'Correcciones (es)')
+        self.assertEqual(self.tree.content('core'), ['Morrowind (es).esp', 'Tribunal (es).esp'])
+        self.assertEqual(self.tree.corrections_plugin('core'), 'Fe de erratas (es)')
 
     def test_a_malformed_log_is_a_read_problem(self) -> None:
         self.log('DialogueInfo\t1\t\tfilters[0].value.data\ttwo\t1\tw\te')
@@ -277,175 +270,190 @@ class GateTest(Fixture):
 
 
 PFP = Declared('pfp', parent='core', mod='Patch for Purists.esm')
+ED = Declared('ed', parent='core', mod='Expansion Delay.ESP', after=['pfp'])
 ROW_2 = 'DialogueInfo\t2\t\tfilters[0].comparison\t"GreaterEqual"\t"Equal"\tw\te'
+ROW_ID = 'DialogueInfo\t0\t\tfilters[0].id\t"PCRace"\t"Random100"\tw\te'
 
 
-class SelectTest(Fixture):
-    """DEC-0530: the plugin carries only the rows no mod layer's built
-    plugin defines the record of, or the duplicates table lists."""
+class ErrataFixture(Fixture):
+    """DEC-0534: the errata on the whole set, core then two mod layers."""
 
-    MODS = (PFP,)
+    MODS = (PFP, ED)
 
-    def mod(self, *records: Record) -> None:
-        """The mod layer's generated plugin, as its build writes it."""
-        write(generate.built_json(self.tree, 'pfp'), json.dumps([header()[0], *records]))
+    def setUp(self) -> None:
+        super().setUp()
+        self.mod('pfp')
+        self.mod('ed')
 
-    def shipped(self) -> tuple[list[str], gen.Selection]:
-        records, chosen = gen.ship('core')
-        return [str(r['id']) for r in records[1:]], chosen
+    def mod(self, layer: str, *records: Record) -> None:
+        """A mod layer's generated plugin, as its build writes it."""
+        write(generate.built_json(self.tree, layer), json.dumps([header()[0], *records]))
 
-    def test_a_row_ships_until_a_mod_defines_its_record(self) -> None:
+    def shipped(self) -> tuple[list[Record], gen.Errata]:
+        records, result = gen.ship('core')
+        return records[1:], result
+
+    def ids(self) -> list[str]:
+        return [str(r['id']) for r in self.shipped()[0]]
+
+
+def line_2(**extra: Any) -> Record:
+    """Core's line 2 as a mod redefines it."""
+    return info('2', '1F', [race(0, 'GreaterEqual')]) | extra
+
+
+class ErrataTest(ErrataFixture):
+    def test_a_row_starts_from_the_mods_record_or_cores(self) -> None:
+        # PO7: the mod's other fields and prev_id stay; a record no mod
+        # defines comes from core.
         self.log(ROW, ROW_2)
-        self.mod(topic(), info('2', '1F', []))
-        ids, chosen = self.shipped()
-        self.assertEqual(ids, ['Hello', '1', '1F'])
-        self.assertEqual(chosen.held, {3: ('pfp',)})
-        self.mod(topic(), info('3', '', []))
-        self.assertEqual(self.shipped()[0], ['Hello', '1', '1F', '2'])
+        self.mod('pfp', topic(), line_2(prev_id='X', speaker_race='Nord'))
+        records, result = self.shipped()
+        self.assertEqual([r['id'] for r in records], ['Hello', '1', '1F', '2'])
+        self.assertEqual(records[3], line_2(prev_id='X', speaker_race='Nord')
+                         | {'filters': [race(0)]})
+        self.assertEqual(records[1]['filters'], [race(1), sex(0)])
+        self.assertEqual((result.applied, result.noop, result.problems), ({2, 3}, set(), []))
 
-    def test_a_mod_holds_only_the_topic_it_defines_an_id_in(self) -> None:
-        # Identity is type, id and topic (DEC-0045), the topic matched
-        # ignoring case as the engine does.
-        self.spanish['Morrowind (es)'] += [topic('Other'), info('0', '', [race(3)])]
-        self.write()
-        self.log('DialogueInfo\t0\tHello\tfilters[0].value.data\t3\t1\tw\te',
-                 'DialogueInfo\t0\tOther\tfilters[0].value.data\t3\t1\tw\te')
-        self.mod(topic('OTHER'), info('0', '', []))
-        ids, chosen = self.shipped()
-        self.assertEqual(ids, ['Hello', '0'])
-        self.assertEqual(chosen.held, {3: ('pfp',)})
-
-    def test_a_mod_defining_only_the_twin_holds_its_male_lines_row(self) -> None:
-        self.log(ROW)
-        self.mod(topic(), info('1F', '1', []))
-        ids, chosen = self.shipped()
-        self.assertEqual(ids, [])
-        self.assertEqual(chosen.held, {2: ('pfp',)})
-        self.assertEqual(chosen.plan.sources(), [])
-
-    def test_a_listed_duplicate_ships(self) -> None:
+    def test_the_fix_a_mod_already_makes_is_a_no_op(self) -> None:
         self.log(ROW_2)
-        self.mod(topic(), info('2', '1F', []))
-        write(self.tree.place('core', 'corrections-duplicates'),
-              '# type\tid\ttopic\tlayer\treason\nDialogueInfo\t2\tHello\tpfp\tsame record\n')
-        ids, chosen = self.shipped()
-        self.assertEqual(ids, ['Hello', '2'])
-        self.assertEqual((chosen.held, chosen.duplicates), ({}, {2}))
+        self.mod('pfp', topic(), line_2(filters=[race(0)]))
+        self.assertEqual(self.ids(), [])
+        self.assertEqual(self.shipped()[1].noop, {2})
+
+    def test_a_mods_other_change_yields(self) -> None:
+        # PO8: another value, another filter in the row's slot even with
+        # the was, or a deleted record: the mod's version stands.
+        self.log(ROW_2)
+        for record in (line_2(filters=[race(0, 'Less')]),
+                       line_2(filters=[race(0, 'GreaterEqual') | {'id': 'Random100'}]),
+                       line_2(flags='DELETED')):
+            with self.subTest(record=record):
+                self.mod('pfp', topic(), record)
+                records, result = self.shipped()
+                self.assertEqual((records, result.applied, result.noop, result.problems),
+                                 ([], set(), set(), []))
+                self.assertEqual([p.kind for p in result.yielded], ['yielded'])
+                self.assertIn('0 applied, 0 no-op, 1 yielded, 0 failing, 1 rows',
+                              gen.report(result)[-1])
+
+    def test_a_filter_id_the_mod_already_fixed_is_a_no_op(self) -> None:
+        self.log(ROW_ID)
+        self.mod('pfp', topic(), info('0', '', [race(3) | {'id': 'Random100'}]))
+        self.assertEqual(self.shipped()[1].noop, {2})
+
+    def test_an_added_filter_is_judged_on_what_the_base_tests(self) -> None:
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        added = json.loads(cap(1))
+        # The same filter in another slot: a no-op.
+        self.mod('pfp', topic(), info('0', '', [race(3), added | {'index': 2}]))
+        self.assertEqual(self.shipped()[1].noop, {2})
+        # The variable tested otherwise: the mod's bound stands.
+        self.mod('pfp', topic(), info('0', '', [race(3), added | {'value': {'type': 'Integer',
+                                                                           'data': 7}}]))
+        self.assertEqual([p.kind for p in self.shipped()[1].yielded], ['yielded'])
+        # The slot taken by another filter: the lowest free one.
+        self.mod('pfp', topic(), info('0', '', [race(3), sex(0)]))
+        records, _result = self.shipped()
+        self.assertEqual(records[1]['filters'], [race(3), sex(0), added | {'index': 2}])
+
+    def test_the_header_masters_the_whole_set(self) -> None:
+        # PO9: Expansion Delay's plugin is a master though no row is on it.
+        self.log(ROW)
+        records, _result = gen.ship('core')
+        self.assertEqual(records[0]['masters'],
+                         [['Morrowind.esm', 7], ['Tribunal.esm', 7], ['Morrowind (es).esp', 0],
+                          ['Tribunal (es).esp', 0], ['Patch for Purists.esm', 0],
+                          ['Expansion Delay.ESP', 0]])
+
+    def test_each_dial_is_its_last_definition(self) -> None:
+        # A later mod's DIAL wins over the plugin the line comes from.
+        self.log(ROW_2)
+        self.mod('pfp', topic(), line_2())
+        self.mod('ed', topic() | {'dialogue_type': 'Topic'})
+        records, _result = self.shipped()
+        self.assertEqual(records[0], topic() | {'dialogue_type': 'Topic'})
 
     def test_the_build_fails_without_a_mods_generated_plugin(self) -> None:
         # Before it converts anything: no tes3conv runs here.
         self.log(ROW)
-        stale = self.tree.out('core') / 'Correcciones (es).esp'
+        generate.built_json(self.tree, 'ed').unlink()
+        stale = self.tree.out('core') / 'Fe de erratas (es).esp'
         write(stale, 'old')
         err = io.StringIO()
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(gen.build('core'), 1)
-        self.assertIn('Patch for Purists.json is missing', err.getvalue())
-        self.assertIn('just build pfp', err.getvalue())
+        self.assertIn('Expansion Delay.json is missing', err.getvalue())
+        self.assertIn('just build ed', err.getvalue())
         self.assertFalse(stale.exists())
 
-    def test_a_held_row_is_proved_and_not_unused(self) -> None:
-        # D7: the check proves the whole log, held rows included.
+    def test_a_row_on_a_mod_record_is_still_proved_on_core(self) -> None:
         self.log(ROW, ROW_2)
-        self.mod(topic(), info('2', '1F', []))
+        self.mod('pfp', topic(), line_2(filters=[race(0, 'Less')]))
         self.assertEqual(self.problems(), [])
         self.log(ROW, 'DialogueInfo\t2\t\tfilters[0].comparison\t"Less"\t"Equal"\tw\te')
         self.assertEqual(self.problems(), ['core', 'english'])
 
 
-DUPLICATE_2 = 'DialogueInfo\t2\tHello\tpfp\tsame record\n'
+class BaseCheckTest(ErrataFixture):
+    """PO10, the `corrections-base` check: each record differs from its
+    base only in its applied rows' fields, and each DIAL is its last
+    definition."""
 
-
-class OverlapTest(Fixture):
-    """DEC-0530, the `corrections-overlap` check: the built plugin shares a
-    record with a mod layer only where the duplicates table lists it, each
-    listed record is shared and shipped, and every shared DIAL is equal."""
-
-    MODS = (PFP,)
-    mod = SelectTest.mod
-
-    def built(self) -> None:
-        """The plugin as the build writes it, from the mod as it is now."""
-        records, _chosen = gen.ship('core')
+    def built(self) -> list[Record]:
+        records, _result = gen.ship('core')
         write(gen.plugin_json('core'), json.dumps(records))
+        return records
 
-    def found(self) -> list[str]:
-        return [p.kind for p in overlap.run('core').problems]
+    def found(self, plugin: list[Record] | None = None) -> list[str]:
+        if plugin is not None:
+            write(gen.plugin_json('core'), json.dumps(plugin))
+        return [p.kind for p in base.run('core').problems]
 
-    def duplicates(self, *rows: str) -> None:
-        write(self.tree.place('core', 'corrections-duplicates'), ''.join(rows))
+    def test_what_the_build_writes_passes(self) -> None:
+        self.log(ROW, ROW_2, f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        self.mod('pfp', topic(), line_2(prev_id='X'), info('0', '', [race(3), sex(0)]))
+        self.built()
+        self.assertEqual(self.found(), [])
 
-    def test_a_listed_duplicate_passes(self) -> None:
+    def test_a_field_no_row_logs_fails(self) -> None:
         self.log(ROW_2)
-        self.mod(topic(), info('2', '1F', []))
-        self.duplicates(DUPLICATE_2)
-        self.built()
-        self.assertEqual(self.found(), [])
-        self.assertEqual(overlap.run('core').shared, 1)
+        self.mod('pfp', topic(), line_2(prev_id='X'))
+        plugin = self.built()
+        plugin[2]['prev_id'] = '1F'  # core's, undoing the mod's
+        self.assertEqual(self.found(plugin), ['diff'])
+        plugin = self.built()
+        plugin[2]['filters'][0]['comparison'] = 'Less'
+        self.assertEqual(self.found(plugin), ['diff'])
 
-    def test_a_shared_record_the_table_does_not_list_fails(self) -> None:
-        # A build that chose wrong: the mod defines what the plugin carries.
-        self.log(ROW, ROW_2)
-        self.mod()
-        self.built()
-        self.assertEqual(self.found(), [])
-        self.mod(topic(), info('2', '1F', []))
-        self.assertEqual(self.found(), ['shared'])
-        # A mod defining only a split line's twin shares the male line once.
-        self.mod(topic(), info('1F', '1', []))
-        self.assertEqual([p.where for p in overlap.run('core').problems],
-                         ['DialogueInfo 1 in hello'])
-
-    def test_a_twin_counts_as_its_male_line_whatever_the_male_line_tests_last(self) -> None:
-        # A row may add a filter after the split's PcSex on the copy; the
-        # twin is still its male line's, which the table lists alone.
-        male = info('1', '0', [sex(0), race(2)])
-        twin = info('1F', '1', [sex(1), race(2)])
-        listed = [gen.Duplicate(1, gen.key_of(gen.DIALOGUE, 'Hello', '1'), 'pfp')]
-        found = overlap.overlap([*header(), topic(), male, twin],
-                                [('pfp', [topic(), male, twin])], listed)
-        self.assertEqual((found.problems, found.records, found.shared), ([], 1, 1))
-
-    def test_a_listed_duplicate_its_layer_does_not_define_is_stale(self) -> None:
+    def test_a_record_no_row_applies_on_or_none_is_on_fails(self) -> None:
         self.log(ROW_2)
-        self.mod()
-        self.duplicates(DUPLICATE_2)
-        self.built()
-        self.assertEqual(self.found(), ['stale'])
+        self.mod('pfp', topic(), line_2())
+        plugin = self.built()
+        self.assertEqual(self.found(plugin[:2] + [line_2()]), ['idle'])
+        self.assertEqual(self.found(plugin + [info('0', '', [race(3)])]), ['stray'])
 
-    def test_a_listed_duplicate_no_log_row_is_on_is_unused(self) -> None:
-        self.log(ROW)
-        self.mod(topic(), info('2', '1F', []))
-        self.duplicates(DUPLICATE_2)
-        self.built()
-        self.assertEqual(self.found(), ['unused'])
-
-    def test_a_shared_dial_must_be_equal(self) -> None:
-        # PO3: the plugin copies each line's DIAL, which a mod may define
-        # with no line in common. Editor notes and a DIAL's `text` never
-        # reach the game (tes3conv drops them), so they do not count.
-        self.log(ROW)
-        self.mod(topic() | {'_note': 'n', 'text': ''})
-        self.built()
+    def test_a_dial_that_is_not_the_last_definition_fails(self) -> None:
+        # A later mod's DIAL over a topic whose line an earlier plugin
+        # defines: the errata must carry the later DIAL, not the line's.
+        self.log(ROW_2)
+        self.mod('pfp', topic(), line_2())
+        self.mod('ed', topic() | {'dialogue_type': 'Topic', 'text': 'x', '_note': 'n'})
+        plugin = self.built()
         self.assertEqual(self.found(), [])
-        self.assertEqual(overlap.run('core').dials, 1)
-        self.mod(topic() | {'dialogue_type': 'Topic'})
-        self.assertEqual(self.found(), ['dial'])
-        self.mod(topic() | {'flags': 'DELETED'})
-        self.assertEqual(self.found(), ['dial'])
+        plugin[1] = topic()
+        self.assertEqual(self.found(plugin), ['dial'])
 
 
-class SelectObjectTest(Fixture):
-    MODS = (PFP,)
-
-    def test_a_mod_defining_an_object_holds_its_row_whatever_the_case(self) -> None:
+class ErrataObjectTest(ErrataFixture):
+    def test_a_mods_object_is_the_base_whatever_the_case(self) -> None:
         self.objects = {('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}
         self.write()
         self.log(NPC_CLASS)
-        write(generate.built_json(self.tree, 'pfp'),
-              json.dumps([header()[0], npc('Fargoth', 'Fargoth')]))
-        records, chosen = gen.ship('core')
-        self.assertEqual((records[1:], chosen.held), ([], {2: ('pfp',)}))
+        self.mod('pfp', npc('Fargoth', 'Fargoth', faction='Mages Guild'))
+        records, _result = self.shipped()
+        self.assertEqual(records, [npc('Fargoth', 'Fargoth', faction='Mages Guild',
+                                       **{'class': 'Healer Service'})])
 
 
 def cap(slot: int, value: int = 5, variable: str = 'PCRace') -> str:
