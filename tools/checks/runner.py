@@ -233,9 +233,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # Every character the default font draws is in the shipped font's
         # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOL-0374).
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
-        # The scroll-map table: every label names a place and is large
-        # enough, every map has its texture and a book tag that fits its box
-        # (tools/build/bookart.py#problems, TOOL-0517). It reads every
+        # The scroll-map table: every label names a place, is large enough
+        # and stays on its original map, every map has its texture and a
+        # book tag that fits its box (tools/build/bookart.py#problems,
+        # TOOL-0517, TOOL-0540). It reads every
         # layer's books, so a mod layer needs no run of its own.
         'bookart': ['python3', '-m', 'tools.build.bookart', '--check', '--layer', layer],
         # The written form of the text: marks, spaces, quotes, capitals the

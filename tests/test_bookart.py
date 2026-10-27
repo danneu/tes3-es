@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from tools.build import bookart
+from tools.layout import tree
 
 
 class TableTests(unittest.TestCase):
@@ -77,6 +78,33 @@ class SizeTests(unittest.TestCase):
     def test_the_texture_is_a_power_of_two_twice_the_box(self) -> None:
         self.assertEqual(bookart.texture_size((274, 214)), (1024, 512))
         self.assertEqual(bookart.texture_size((256, 128)), (512, 256))
+
+
+class EdgeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        layout = tree()
+        cls.font = bookart.Font(layout.path(layout.ordered()[0].id, 'font').with_suffix('.ttf'))
+
+    def label(self, x: float, y: float, anchor: str, text: str) -> bookart.Row:
+        return bookart.Row('m', 'label', (x, y, 10, 10), anchor, text, 7)
+
+    def test_a_label_inside_the_map_passes(self) -> None:
+        self.assertEqual(bookart.off_map([self.label(5, 15, 'start', 'Fuerte|Moonmoth')],
+                                         self.font, 100, 50), [])
+
+    def test_a_label_past_any_edge_names_its_line(self) -> None:
+        for row in (self.label(95, 15, 'start', 'Moonmoth'),     # right
+                    self.label(5, 15, 'middle', 'Moonmoth'),     # left
+                    self.label(5, 3, 'start', 'Fuerte'),         # top
+                    self.label(5, 40, 'start', 'Fuerte|Moonmoth')):  # its second line, bottom
+            with self.subTest(row=row):
+                self.assertEqual(bookart.off_map([row], self.font, 100, 50),
+                                 [f'bookart.tsv:7: "{row.text}" runs past the 100x50 map'])
+
+    def test_arrows_and_clearing_rows_are_not_measured(self) -> None:
+        row = bookart.Row('m', 'erase', (90, 40, 120, 60), '', 'to Vivec', 1)
+        self.assertEqual(bookart.off_map([row], self.font, 100, 50), [])
 
 
 class ClearTests(unittest.TestCase):

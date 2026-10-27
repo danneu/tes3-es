@@ -27,10 +27,12 @@ Usage: python3 -m tools.build.bookart [--layer ID] [--check] [--only MAP] [--pre
 and writes only its preview, leaving the layer untouched.
 
 Drawing needs MW_DATA and potrace, rsvg-convert and magick on PATH
-(`nix develop` has the first two). `--check` draws nothing and needs none of
-them: it fails on a bad row, a label that names no place, a label under
-MIN_SIZE, a map file with no rows or not a power of two, and a tag that
-shows a map in a box over MAX_BOX. It ends on a `bookart: N problems, M maps`
+(`nix develop` has the first two). `--check` draws nothing and needs only
+MW_DATA: it fails on a bad row, a label that names no place, a label under
+MIN_SIZE, a label whose letters leave the original's canvas (the crop stops
+at its edge, so they would be cut off; drawing refuses one too), a map file
+with no rows or not a power of two, and a tag that shows a map in a box over
+MAX_BOX. It ends on a `bookart: N problems, M maps`
 line, and runs in `just check` (tools/checks/runner.py#layer_commands).
 """
 from __future__ import annotations
@@ -216,8 +218,8 @@ def tags(files: list[Path], maps: set[str]) -> list[Tag]:
     return out
 
 
-def dds_size(path: Path) -> tuple[int, int]:
-    height, width = struct.unpack('<II', path.read_bytes()[12:20])
+def dds_size(data: bytes) -> tuple[int, int]:
+    height, width = struct.unpack('<II', data[12:20])
     return width, height
 
 
@@ -229,7 +231,10 @@ def textures(folder: Path) -> dict[str, Path]:
     return {path.stem.lower(): path for path in sorted(folder.glob('*.dds'))}
 
 
-def problems(layout: Tree, layer: str, maps: dict[str, list[Row]]) -> list[str]:
+def problems(layout: Tree, layer: str, maps: dict[str, list[Row]],
+             data: Path | None) -> list[str]:
+    """What `--check` fails on. The edge check reads the originals from
+    `data`, the English Data Files."""
     plugins = layout.path(layer, 'plugins')
     names = place_names(plugins, layout.path(layer, 'terms'))
     out: list[str] = []
@@ -242,12 +247,19 @@ def problems(layout: Tree, layer: str, maps: dict[str, list[Row]]) -> list[str]:
                 out.append(f'{where}: "{row.text}" is under the {MIN_SIZE} px a label needs')
             if row.kind == 'label' and place(row.text) not in names:
                 out.append(f'{where}: "{place(row.text)}" is no cell, region, topic or place term')
+    if data is None:
+        out.append('MW_DATA is not set; the edge check reads the original maps')
+    else:
+        font = Font(layout.path(layer, 'font').with_suffix('.ttf'))
+        for stem, rows in maps.items():
+            out += off_map(rows, font, *dds_size(original(data, stem)))
     files = textures(layout.path(layer, 'assets') / 'Bookart')
     for name, path in files.items():
+        size = dds_size(path.read_bytes())
         if name not in maps:
             out.append(f'{path.name} has no rows in bookart.tsv')
-        elif not all(power_of_two(n) for n in dds_size(path)):
-            out.append(f'{path.name} is {dds_size(path)}, not a power of two on each side')
+        elif not all(power_of_two(n) for n in size):
+            out.append(f'{path.name} is {size}, not a power of two on each side')
     out += [f'{name} has rows but no texture' for name in maps if name not in files]
     found = tags(book_files(layout), set(maps))
     for tag in found:
@@ -368,23 +380,49 @@ class Font:
         self.cmap = font.getBestCmap()
         self.upem = font['head'].unitsPerEm
 
-    def line(self, text: str, x: float, y: float, size: float, anchor: str, halo: bool) -> str:
-        from fontTools.pens.svgPathPen import SVGPathPen
+    def placed(self, text: str, anchor: str) -> list[tuple[str, float]]:
+        """Each glyph of a line and its pen position, in font units."""
         names = [self.cmap[ord(c)] for c in text]
         width = sum(self.glyphs[n].width for n in names)
         pen_x = {'start': 0, 'middle': -width / 2, 'end': -width}[anchor]
+        out = []
+        for n in names:
+            out.append((n, pen_x))
+            pen_x += self.glyphs[n].width
+        return out
+
+    def line(self, text: str, x: float, y: float, size: float, anchor: str, halo: bool) -> str:
+        from fontTools.pens.svgPathPen import SVGPathPen
         k = size / self.upem
         parts = []
-        for n in names:
+        for n, pen_x in self.placed(text, anchor):
             pen = SVGPathPen(self.glyphs)
             self.glyphs[n].draw(pen)
             if pen.getCommands():
                 parts.append(f'<path transform="translate({pen_x:.1f} 0)" d="{pen.getCommands()}"/>')
-            pen_x += self.glyphs[n].width
         stroke = (f' stroke="black" stroke-width="{2 * HALO * SCALE / k:.0f}" stroke-linejoin="round"'
                   if halo else '')
         return (f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.5f} {-k:.5f})"{stroke}>'
                 f'{"".join(parts)}</g>')
+
+    def extent(self, row: Row) -> tuple[float, float, float, float]:
+        """The ink of a label's letters, left, top, right and bottom, in
+        original pixels."""
+        from fontTools.pens.boundsPen import BoundsPen
+        x, y, size, leading = row.numbers
+        k = size / self.upem
+        boxes = []
+        for i, text in enumerate(row.lines):
+            for n, pen_x in self.placed(text, row.anchor):
+                pen = BoundsPen(self.glyphs)
+                self.glyphs[n].draw(pen)
+                if pen.bounds:
+                    x0, y0, x1, y1 = pen.bounds
+                    base = y + i * leading
+                    boxes.append((x + (pen_x + x0) * k, base - y1 * k,
+                                  x + (pen_x + x1) * k, base - y0 * k))
+        return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                max(b[2] for b in boxes), max(b[3] for b in boxes))
 
     def label(self, row: Row, halo: bool = False) -> str:
         x, y, size, leading = row.numbers
@@ -399,6 +437,19 @@ class Font:
         return (f'<g fill="{glow}" stroke="{glow}" stroke-width="{HALO * SCALE:.0f}" '
                 f'opacity="0.5" filter="url(#glow)">{self.label(row)}</g>'
                 f'<g fill="{fill}">{self.label(row)}</g>')
+
+
+def off_map(rows: list[Row], font: Font, width: int, height: int) -> list[str]:
+    """The labels whose letters leave the original's canvas: the crop stops
+    at its edge, so they would be cut off."""
+    out = []
+    for row in rows:
+        if row.kind not in ('label', 'text'):
+            continue
+        x0, y0, x1, y1 = font.extent(row)
+        if x0 < 0 or y0 < 0 or x1 > width or y1 > height:
+            out.append(f'bookart.tsv:{row.line}: "{row.text}" runs past the {width}x{height} map')
+    return out
 
 
 def tilted(numbers: tuple[float, ...]) -> tuple[float, float, float, float]:
@@ -535,6 +586,9 @@ def draw(stem: str, rows: list[Row], data: Path, font: Font, target: Path, scrat
     dds.write_bytes(original(data, stem))
     width, height = (int(n) for n in run('magick', 'identify', '-format', '%w %h',
                                          f'{dds}[0]').decode().split())
+    cut = off_map(rows, font, width, height)
+    if cut:
+        raise SystemExit('\n'.join(f'bookart: {line}' for line in cut))
     alpha = bytearray(run('magick', str(dds), '-alpha', 'extract', '-depth', '8', 'gray:-'))
     clear(alpha, width, height, rows)
     body = drawing(rows, trace(alpha, width, height, scratch) + kept(dds, rows, scratch), font,
@@ -571,7 +625,8 @@ def main(argv: list[str] | None = None) -> int:
         # A layer with no table has no maps to check.
         maps = (read_table(args.table or layout.path(layer, 'bookart'))
                 if args.table or layout.has(layer, 'bookart') else {})
-        found = problems(layout, layer, maps) if maps else []
+        data = os.environ.get('MW_DATA', '')
+        found = problems(layout, layer, maps, Path(data) if data else None) if maps else []
         for problem in found:
             print(f'bookart: {problem}', file=sys.stderr)
         print(f'bookart: {len(found)} problems, {len(maps)} maps')

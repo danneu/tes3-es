@@ -153,13 +153,14 @@ and **Rule** (the log entry that holds the why).
 
 ### `bookart`
 
-- Guards: the scroll-map table: labels name places at a legible size, each
-  map has its texture and a book tag that fits.
+- Guards: the scroll-map table: labels name places at a legible size and
+  stay on their original map, each map has its texture and a book tag that
+  fits. Needs `MW_DATA`.
 - Report: none.
 - Fix: edit `layers/core/tables/bookart.tsv`; redraw with
   `nix develop -c python3 -m tools.build.bookart` (needs `MW_DATA`).
 - Keep: none.
-- Rule: TOOL-0517.
+- Rule: TOOL-0517, TOOL-0540.
 
 ### `typography`
 

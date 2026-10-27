@@ -984,3 +984,11 @@ Rule: `align` writes each `said.tsv` row's English into the aligned table's `sai
 Why: the leads table skips text (`tools/pfp/leads.py#SKIP`), so 542 PfP rewrites went unseen; `twins` grouped by record text and failed when core followed a recording.
 
 Rejected: the recording's words in `en` (`player_sex_scan.py#English.is_paired` and linkmap match the master's text); rows in `pfp-leads.tsv`, whose verdicts tie to errata rows.
+
+## TOOL-0540. `bookart` fails a label that leaves the map (2026-10-27, amends TOOL-0517)
+
+Rule: `bookart --check` measures each label's letters with the layer's font and fails one that leaves its original's canvas, read from the English archives under MW_DATA; drawing refuses one too (`tools/build/bookart.py#off_map`). The check reports MW_DATA unset as a problem.
+
+Why: the crop is clamped to the canvas (`tools/build/bookart.py#crop`), so a label set past an edge would ship cut off, and nothing said so; checking a map edit meant opening the scroll in game.
+
+Rejected: checking only when drawing (a table edit that is never redrawn goes unseen); skipping the check without MW_DATA (`align` needs it anyway, so a silent skip would only hide a gap); widening the canvas to fit (the map would change shape for a label that belongs elsewhere).
