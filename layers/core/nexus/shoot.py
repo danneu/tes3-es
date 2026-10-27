@@ -26,7 +26,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
-from frame import render, window_view  # noqa: E402
+from frame import render, window_view, zoomed  # noqa: E402
+from split import split  # noqa: E402
 from tools.build import playtest  # noqa: E402
 from tools.layout import tree  # noqa: E402
 
@@ -36,6 +37,7 @@ OPENMW = os.environ.get("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/o
 TIMEOUT = 120
 TITLE_PT = 32  # macOS title bar, in points
 OUT_W = 1920
+FEMALE_PLAYER = "tes3es_female.esp"
 
 # The nix shell's SDK variables hide Xcode's swift.
 SWIFT = ["env", "-u", "DEVELOPER_DIR", "-u", "SDKROOT", "/usr/bin/swift"]
@@ -93,7 +95,30 @@ def game_height(settings_cfg: str) -> int:
     raise SystemExit("shoot: settings.cfg sets no `resolution y`")
 
 
-def write_profile(scene: dict[str, Any]) -> tuple[Path, int]:
+def records(plugin: Path, kind: str) -> list[dict[str, Any]]:
+    """The records of one type in a plugin directory's split JSON."""
+    path = next(plugin.glob(f"*_{kind}.json"))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_female_player(path: Path) -> None:
+    """A plugin that makes the player's base record female, with a female
+    head and hair, so lines split by player sex (DEC-0388) give her twin.
+    --skip-menu skips character creation, so the player is that record."""
+    plugin = tree().plugin_dirs("core")[0]
+    header = records(plugin, "Header")[0]
+    player = next(r for r in records(plugin, "Npc") if r["id"] == "player")
+    player["npc_flags"] = f"FEMALE | {player['npc_flags']}"
+    for part in ("head", "hair"):
+        player[part] = player[part].replace("_m_", "_f_")
+    header.update(author="tes3es", description="Female player for the Nexus shots",
+                  num_objects=1)
+    source = path.with_suffix(".json")
+    source.write_text(json.dumps([header, player], ensure_ascii=False), encoding="utf-8")
+    subprocess.run(["tes3conv", str(source), str(path)], check=True)
+
+
+def write_profile(scene: dict[str, Any], female: bool) -> tuple[Path, int]:
     """The scene's OpenMW profile and the game view's height in pixels."""
     profile = WORK / "profile"
     # playtest copies settings.cfg only once; each scene starts from the
@@ -107,11 +132,18 @@ def write_profile(scene: dict[str, Any]) -> tuple[Path, int]:
     (profile / "settings.cfg").write_text(cfg, encoding="utf-8")
     data = WORK / "data"
     (data / "scripts" / "tes3es_shots").mkdir(parents=True, exist_ok=True)
-    staged = {k: v for k, v in scene.items() if k not in ("settings", "clicks", "start")}
+    staged = {k: v for k, v in scene.items()
+              if k not in ("settings", "clicks", "start", "split")}
+    staged["female"] = female
     (data / "scripts" / "tes3es_shots" / "scene.lua").write_text(
         f"return {lua(staged)}\n", encoding="utf-8")
+    content = ["tes3es_shots.omwscripts"]
+    if female:
+        write_female_player(data / FEMALE_PLAYER)
+        content.append(FEMALE_PLAYER)
     with (profile / "openmw.cfg").open("a", encoding="utf-8") as f:
-        f.write(f'data="{HERE / "lua"}"\ndata="{data}"\ncontent=tes3es_shots.omwscripts\n')
+        f.write(f'data="{HERE / "lua"}"\ndata="{data}"\n')
+        f.writelines(f"content={name}\n" for name in content)
     return profile, game_height(cfg)
 
 
@@ -122,8 +154,10 @@ def window() -> tuple[str, int, int, int, int]:
     return out[0], int(out[1]), int(out[2]), int(out[3]), int(out[4])
 
 
-def shoot(name: str, scene: dict[str, Any], out: Path) -> bool:
-    profile, game_h = write_profile(scene)
+def capture(name: str, scene: dict[str, Any], female: bool) -> Path | None:
+    """Stage the scene in OpenMW and return the framed game view, or None
+    when it failed."""
+    profile, game_h = write_profile(scene, female)
     raw = WORK / f"{name}-raw.png"
     proc = subprocess.Popen(
         [OPENMW, "--replace=config", "--config", str(profile),
@@ -161,8 +195,26 @@ def shoot(name: str, scene: dict[str, Any], out: Path) -> bool:
                 proc.kill()
     if result:
         print(f"shoot: {name}: {result}; see {WORK / (name + '.log')}", file=sys.stderr)
-        return False
-    render(raw, out, window_view(raw, game_h), OUT_W)
+        return None
+    framed = WORK / f"{name}.png"
+    render(raw, framed, zoomed(window_view(raw, game_h), scene.get("zoom", 1.0)), OUT_W)
+    return framed
+
+
+def shoot(name: str, scene: dict[str, Any], out: Path) -> bool:
+    """Write the scene's shot to out. A split scene is shot once per player
+    sex and the halves set side by side (split.py)."""
+    if "split" not in scene:
+        framed = capture(name, scene, female=False)
+        if framed is None:
+            return False
+        shutil.copyfile(framed, out)
+    else:
+        male = capture(f"{name}-male", scene, female=False)
+        female = capture(f"{name}-female", scene, female=True)
+        if male is None or female is None:
+            return False
+        split(male, female, out, scene)
     print(out)
     return True
 

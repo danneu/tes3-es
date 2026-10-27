@@ -4,6 +4,7 @@ local core = require('openmw.core')
 local camera = require('openmw.camera')
 local nearby = require('openmw.nearby')
 local self = require('openmw.self')
+local types = require('openmw.types')
 local I = require('openmw.interfaces')
 local scene = require('scripts.tes3es_shots.scene')
 
@@ -31,6 +32,9 @@ return {
             local now = core.getRealTime()
             start = start or now
             if not placed and now - start >= SETTLE then
+                if types.NPC.record(self).isMale == scene.female then
+                    return fail('player is not ' .. (scene.female and 'female' or 'male'))
+                end
                 local actor
                 if scene.actor then
                     actor = findActor(scene.actor.id)

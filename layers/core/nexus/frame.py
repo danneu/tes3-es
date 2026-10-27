@@ -13,6 +13,15 @@ LEVEL = "0%,75%,1.2"
 # A box in source pixels: left, top, right, bottom.
 Box = tuple[int, int, int, int]
 
+FONT = Path(__file__).resolve().parent.parent / "assets" / "Fonts" / "TES3ES_Cards.ttf"
+
+# Morrowind's subtitle box. Colors are sampled from the game's own box;
+# TEXT is Morrowind's normal text color.
+TEXT = "#CAA560"
+FILL = "#040302E0"
+BEVEL_LIGHT = "#C3B38E"
+BEVEL_DARK = "#61543C"
+
 
 def magick(*args: str) -> str:
     return subprocess.run(["magick", *args], check=True, capture_output=True,
@@ -24,11 +33,48 @@ def size(path: Path) -> tuple[int, int]:
     return int(w), int(h)
 
 
+def label(text: str, pointsize: int, fill: str = TEXT) -> list[str]:
+    """magick arguments that make `text` in the game font on no background."""
+    return ["-background", "none", "-font", str(FONT), "-pointsize", str(pointsize),
+            "-fill", fill, "-gravity", "center", "-interline-spacing", "2",
+            f"label:{text}"]
+
+
+def box(path: Path, content: list[str], pad_x: int, pad_y: int) -> tuple[int, int]:
+    """Draw the image `content` makes in a Morrowind-style subtitle box to
+    path and return the box's width and height."""
+    content_w, content_h = map(int, magick(*content, "-format", "%w %h", "info:").split())
+    w, h = content_w + 2 * pad_x, content_h + 2 * pad_y
+    magick(
+        "-size", f"{w}x{h}", f"xc:{FILL}",
+        "-fill", "none",
+        "-stroke", BEVEL_LIGHT, "-draw", f"rectangle 0,0 {w - 1},{h - 1}",
+        "-stroke", BEVEL_DARK, "-draw", f"rectangle 1,1 {w - 2},{h - 2}",
+        "(", *content, ")", "-gravity", "center", "-compose", "over", "-composite",
+        str(path),
+    )
+    return w, h
+
+
+def text_box(path: Path, text: str, pointsize: int, pad_x: int, pad_y: int) -> tuple[int, int]:
+    """Draw `text` in a Morrowind-style subtitle box to path and return the
+    box's width and height."""
+    return box(path, label(text, pointsize), pad_x, pad_y)
+
+
 def window_view(path: Path, game_h: int) -> Box:
     """The game view in a `screencapture -o -l` window capture: everything
     under the title bar, which is whatever the game's own height leaves."""
     w, h = size(path)
     return 0, h - game_h, w, h
+
+
+def zoomed(view: Box, factor: float) -> Box:
+    """The middle of `view`, `factor` times smaller each way."""
+    left, top, right, bottom = view
+    dx = round((right - left) * (1 - 1 / factor) / 2)
+    dy = round((bottom - top) * (1 - 1 / factor) / 2)
+    return left + dx, top + dy, right - dx, bottom - dy
 
 
 def render(source: Path, out: Path, view: Box, width: int,

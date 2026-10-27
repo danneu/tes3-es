@@ -21,7 +21,14 @@
 # windows   the windows `mode` shows, for the Interface mode
 # clicks    points clicked once the scene is up, as fractions of the game
 #           view (0,0 top left)
+# zoom      how far to crop in on the middle of the game view (1 keeps it all)
 # settings  settings.cfg values for this shot, by section
+# split     shoot the scene once as a man and once as a woman and set the
+#           two side by side (split.py): each half is the half-width slice
+#           starting at `crop` (a fraction of the width), under its
+#           caption from `captions`, with its form of the dialogue line
+#           `info` called out under the window. Needs the dialogue
+#           window's place in `settings`.
 
 [fargoth]
 # Fargoth with "anillo" open: the player looks through the Seyda Neen dock
@@ -74,3 +81,51 @@ journal = [
     ["a1_1_findspymaster", 1], ["ms_fargothring", 10], ["a1_1_findspymaster", 2],
 ]
 mode = "Journal"
+
+[greeting]
+# Fargoth's first greeting as each player sex hears it: "¿Eres el que bajó
+# de ese barco?" to him, "¿Eres la que bajó...?" to her.
+start = "Seyda Neen"
+position = [-10258.73, -71097.80, 168.17]
+yaw = 2.5371
+pitch = 0.11
+silence = ["chargenjournalmessage", "chargenfatiguebarrel"]
+topics = [
+    "trasfondo", "mi oficio", "últimos rumores", "pequeño consejo",
+    "pequeño secreto", "alguien en particular", "lugar específico", "seyda neen",
+]
+actor = { id = "fargoth", ahead = 190, left = 45 }
+mode = "Dialogue"
+# Empty history, to focus the window and keep the cursor off the links.
+clicks = [[0.55, 0.6]]
+split = { crop = 0.31, info = "31191105114705102", captions = ["Personaje masculino", "Personaje femenino"] }
+
+# Larger text, so the changed word reads at Nexus size.
+[greeting.settings.GUI]
+subtitles = false
+"scaling factor" = 1.3
+
+# A narrow dialogue window just right of Fargoth, so each half holds both.
+[greeting.settings.Windows]
+"dialogue x" = 0.45
+"dialogue y" = 0.2
+"dialogue w" = 0.3
+"dialogue h" = 0.5
+
+[map]
+# The Guía de Balmora scroll open on its region map, whose English labels
+# tools/build/bookart.py redrew in Spanish.
+start = "Seyda Neen"
+position = [-10258.73, -71097.80, 168.17]
+yaw = 2.5371
+pitch = 0.11
+silence = ["chargenjournalmessage", "chargenfatiguebarrel"]
+item = "bk_guide_to_balmora"
+# A scroll record: the book window would cut the map at its page width.
+mode = "Scroll"
+# The scroll scales with the screen, not the GUI scaling factor: crop in
+# so the map's labels read at Nexus size.
+zoom = 1.3
+
+[map.settings.GUI]
+subtitles = false

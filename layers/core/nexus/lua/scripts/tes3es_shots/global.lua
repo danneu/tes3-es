@@ -46,6 +46,7 @@ return {
                 local right = util.vector3(math.cos(yaw), -math.sin(yaw), 0)
                 local at = pos + fwd * scene.actor.ahead - right * scene.actor.left
                 e.actor:teleport(cell, at, { rotation = util.transform.rotateZ(yawOf(pos - at)), onGround = true })
+                e.actor:addScript('scripts/tes3es_shots/actor.lua')
             end
         end,
     },
