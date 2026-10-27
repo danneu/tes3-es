@@ -979,7 +979,7 @@ Rejected: fill skipping such lines (a spelling or wording change that keeps the 
 
 ## TOOL-0539. The `said` table and its check (2026-10-27)
 
-Rule: `align` writes each `said.tsv` row's English into the aligned table's `said` column, `en` staying the master's (`tools/tree/said.py`). Translation readers take it (twins, typography, `ctx`, batch extraction, the mod batch's twins); structural ones keep `en`. A mod build matches the parent's Spanish to the mod's English through the table (`tools/mods/generate.py#Generator.half`). The `said` check fails a malformed, orphan or no-op row; for a mod layer it finds each rewrite on the master's recording, fails one no parent line matches by key and a stale keep or sourced row, and counts unjudged ones as `open`, held by the ratchet.
+Rule: `align` writes each `said.tsv` row's English into the aligned table's `said` column, `en` staying the master's (`tools/tree/said.py`). Translation readers take it; structural ones keep `en`. A mod build matches the parent's Spanish to the mod's English through the table, or the master's where the mod kept it (`tools/mods/generate.py#Generator.half`). The `said` check fails a malformed, orphan or no-op row; for a mod layer it finds each rewrite on the master's recording, fails one no parent line matches by key and a stale keep or sourced row, and counts unjudged ones as `open`, held by the ratchet.
 
 Why: the leads table skips text (`tools/pfp/leads.py#SKIP`), so 542 PfP rewrites went unseen; `twins` grouped by record text and failed when core followed a recording.
 

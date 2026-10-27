@@ -1111,9 +1111,12 @@ class Generator:
                 # (tools/tree/said.py), which a mod's fixed subtitle matches.
                 # Keyed as the aligned table keys the parent's line: its
                 # topic and id, a twin by its line's (tools/tree/said.py).
+                # A mod that kept the master's text kept core's line, so a
+                # row the mod did not write (an `ear` row) still matches it.
                 declared = self.said.get((at.topic.lower(), at.twin_of or at.id))
-                english = (declared.english if declared is not None
-                           else str(en_line.record.get('text') or ''))
+                english = str(en_line.record.get('text') or '')
+                if declared is not None and str(rec['text']) != english:
+                    english = declared.english
                 return english, str(parent.get('text') or '')
             out['text'] = pending.take(
                 lambda: self.texts.spanish(at, 'text', str(rec['text']), partner, voice), '')

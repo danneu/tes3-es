@@ -98,6 +98,14 @@ class VoiceTests(Fixture):
               'kept\tk1\tKept one, fixed.\tpfp\t\n')
         self.assertEqual(self.strings(self.run_build())['k1'], (generate.CORE, 'Uno.'))
 
+    def test_a_line_the_mod_left_as_the_master_takes_core_whatever_core_says(self) -> None:
+        # The owner heard k1's recording (an `ear` row) and the mod kept the
+        # master's text: it is core's line unchanged, so core's Spanish holds.
+        self.make(self.source(k1='Kept one.'), self.core(), clips=())
+        write(self.tree.place('core', 'said'), 'topic\tid\tenglish\tsource\tnote\n'
+              'kept\tk1\tSomething else.\tear\t\n')
+        self.assertEqual(self.strings(self.run_build())['k1'], (generate.CORE, 'Uno.'))
+
     def test_owners_that_disagree_refuse_a_new_line(self) -> None:
         self.make(self.source(new='Something new.'), self.core(second='Dos.'))
         made = self.run_build()
