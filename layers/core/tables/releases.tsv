@@ -1,8 +1,8 @@
-# Every clean release of every layer of the tree (TOOL-0532). `just release`
-# writes a row when it zips a layer's version for the first time from a
-# clean tree, and never edits one: a version that later assembles to other
-# bytes must be bumped, or released with `--dirty` as a `-dirty` zip that
-# leaves no row (tools/build/release.py). Commit the row with the release.
+# Every clean release of every layer of the tree, and of the bundle
+# (TOOL-0532). `just release` writes a row when it zips a layer's or the
+# bundle's version for the first time from a clean tree, and never edits
+# one: a version that later assembles to other bytes must be bumped, or
+# released with `--dirty` as a `-dirty` zip that leaves no row (tools/build/release.py). Commit the row with the release.
 #
 # Columns, tab-separated:
 #   layer    the layer id, or the bundle's name (tools/build/release.py#units)

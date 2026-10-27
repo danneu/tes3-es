@@ -91,8 +91,9 @@ build layer="": (bsa layer)
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
-    # The errata is no part of it: it reads the mod layers' plugins, so it
-    # is built after them (tools/build/errata.py, DEC-0534).
+    # This recipe does not build the errata: the errata reads the mod
+    # layers' plugins, so it is built after them (tools/build/errata.py,
+    # DEC-0534).
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
         cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"
@@ -512,10 +513,11 @@ publish *args:
 export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")
 
 # Builds core once, then each mod layer's plugin onto it (what `just build
-# <mod>` does, less rebuilding core per mod), then the errata, which the
-# profile loads after every layer though only the bundle ships it, writes the profile
-# (tools/build/playtest.py) and starts OpenMW on it; the player's own
-# openmw.cfg is read, never written. Arguments go to OpenMW; with none,
+# <mod>` does, less rebuilding core per mod), then the errata. The profile
+# loads the errata after every layer, though only the bundle ships it.
+# Writes the profile (tools/build/playtest.py) and starts OpenMW on it;
+# the player's own openmw.cfg is read, never written. Arguments go to
+# OpenMW; with none,
 # it starts in Seyda Neen with character creation skipped (`--skip-menu`
 # without `--new-game` bypasses it), and `just play --` opens the menu.
 # Play every layer's fresh build together in OpenMW, in a separate profile

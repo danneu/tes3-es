@@ -360,9 +360,9 @@ and **Rule** (the log entry that holds the why).
 
 ### `errata`
 
-- Guards: every row of the errata log holds the masters'
-  value and core's, and the plugin made from core differs from core only
-  there. Rows the errata yields to a mod are proved too.
+- Guards: every row's old value equals the English masters' and core's,
+  and a plugin built from core plus the log differs from core only in the
+  logged fields. Rows the errata yields to a mod are checked too.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/errata.tsv`.
 - Keep: none.

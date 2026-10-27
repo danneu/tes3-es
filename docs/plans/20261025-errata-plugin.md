@@ -210,7 +210,7 @@ the bundle folder is assembled from the layers' folders; the bundle's
   yielded, 0 failing of 723 rows.
 - C6: the bundle's name is the root layer's release name plus
   `-completo` (`tools/layout.py#Tree.bundle`), and it exists whenever the
-  root layer keeps a errata log. Its `releases.tsv` row is keyed by
+  root layer keeps an errata log. Its `releases.tsv` row is keyed by
   that name in the `layer` column. Only the bare `just release` stages it:
   naming a layer releases that layer alone.
 - C6: done test 2 (a clean `just release`) waits for the next release,

@@ -138,7 +138,8 @@ plugin and the errata, with its own `LEEME.txt`
 (`layers/core/dist/LEEME-completo.txt`) and one paste block that loads
 them all, the errata last (DEC-0534). It ships no Patch for Purists
 assets: we may not redistribute them, so the player keeps the English
-download, its `data=` line before the bundle's.
+download and its `data=` line, before the bundle's, and drops its
+`content=` line.
 
 ## tes3conv round trips
 

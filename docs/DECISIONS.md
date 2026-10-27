@@ -1278,7 +1278,7 @@ Rejected: "tu lord". "de tu facción, %Faction".
 
 ## DEC-0348. The project's scope: vanilla GOTY on its own terms (2026-10-19)
 
-Rule: (1) The target is vanilla Morrowind GOTY (Morrowind, Tribunal, Bloodmoon) as GOG ships it, translated end to end. (2) The upstream translation was a bootstrap with no authority, kept alive nowhere: any term may be replaced; upstream wording that passed review is the project's own. (3) The plugins carry only the translation: every non-text value equals the GOG masters, even in records one master alone defines, except renamed topics and cells with their DELETED stubs, the ids of infos upstream re-created in renamed topics, speaker-sex splits and journal flags. Corrections ship outside core (DEC-0431). (4) Mods come only after vanilla, one 1:1 plugin each.
+Rule: (1) The target is vanilla Morrowind GOTY (Morrowind, Tribunal, Bloodmoon) as GOG ships it, translated end to end. (2) The upstream translation was a bootstrap with no authority, kept alive nowhere: any term may be replaced; upstream wording that passed review is the project's own. (3) The plugins carry only the translation: every non-text value equals the GOG masters, even in records one master alone defines, except renamed topics and cells with their DELETED stubs, the ids of infos upstream re-created in renamed topics, speaker-sex splits and journal flags. The errata ships outside core (DEC-0431). (4) Mods come only after vanilla, one 1:1 plugin each.
 
 Why: a translation differing from the masters only in text is auditable.
 
@@ -1436,9 +1436,9 @@ Why: holding a twin to its male clip's words would stop a voiced line from split
 
 Rejected: making each recording's male and female clips together: it ties every promote to a second clip. A twin on its own path that plays nothing until voiced: she would lose the bark. Holding Voice lines until they are voiced: she reads the masculine for no gain.
 
-## DEC-0431. Errata ship as a separate generated plugin (2026-10-22, amends DEC-0348)
+## DEC-0431. The errata ships as a separate generated plugin (2026-10-22, amends DEC-0348)
 
-Rule: (1) Values the game's own data shows wrong (DEC-0433) are corrected; balance, taste and design are out. (2) Core stays a translation under DEC-0348(3). (3) A fix's only source is a log row beside core (record, field, old and new value, fault, evidence); a row on a split male line covers its twin. (4) `just build` generates a separate plugin from core plus the log, loaded last and droppable; git keeps no copied record. (5) A check proves each old value equals the English master, every row is used, and the plugin differs from core only in logged fields. (6) An errata row changes no text; a wrong English line is a translation matter (DEC-0067(2)).
+Rule: (1) Values the game's own data shows wrong (DEC-0433) are corrected; balance, taste and design are out. (2) Core stays a translation under DEC-0348(3). (3) A fix's only source is a log row beside core (record, field, old and new value, fault, evidence); a row on a split male line covers its twin. (4) The log is built into a separate plugin, loaded last and droppable (DEC-0534); git keeps no copied record. (5) A check proves each old value equals the English master, every row is used, and the plugin differs from core only in logged fields. (6) An errata row changes no text; a wrong English line is a translation matter (DEC-0067(2)).
 
 Why: a correct game, with no fix forgotten.
 

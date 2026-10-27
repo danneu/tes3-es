@@ -145,7 +145,7 @@ stubs, and each PfP release needs another hand merge.
 OpenMW loads content files in the order listed
 (apps/openmw/mwworld/worldimp.cpp#World::loadContentFiles). The merged
 plugin masters the three ESMs, PfP, then the core plugins, and loads
-last. Both it and `Correcciones (es)` replace whole INFOs, so it must
+last. Both it and `Fe de erratas (es)` replace whole INFOs, so it must
 fold in the errata rows PfP misses.
 
 ## Overlap with the errata log
@@ -191,7 +191,7 @@ weather), 90 it misses. The log stays for players without PfP.
    and 3 are settled by the rebase rule for errata rows.
 
 1. The plugin's name ("Patch for Purists (es)" fits TOOL-0370).
-2. Its order relative to `Correcciones (es)` and whether it folds in the
+2. Its order relative to `Fe de erratas (es)` and whether it folds in the
    rows PfP misses.
 3. Rows PfP covers: keep, mark or drop.
 4. A separate release zip or one bundle.

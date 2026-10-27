@@ -1,7 +1,7 @@
 # Mining Patch for Purists' object changes: brief (2026-10-23)
 
 Patch for Purists 5.0.7 (PfP, `references/pfp/`) changes NPC, creature
-and spell records. DEC-0475(1) lets a corrections row change a few fields
+and spell records. DEC-0475(1) lets an errata row change a few fields
 of them; `python3 -m tools.pfp.leads diff --object-chunks <dir>` writes one
 item per record whose PfP change touches those fields. Each item is a lead.
 Decide for each one whether the game's own data proves a slip our log
@@ -162,7 +162,7 @@ A row has the log's columns: `field`, `was`, `now`, `wrong`, `evidence`
 Rules:
 
 - `id` is spelled as the masters and core spell it.
-- The `corrections` check refuses an id the masters lack (the engine
+- The `errata` check refuses an id the masters lack (the engine
   would clear it without a word), a head of another race or sex, a rank
   the faction lacks, a value no master uses in that field, an effect
   argument the effect does not take, and a change the engine ignores.

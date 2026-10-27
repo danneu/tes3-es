@@ -27,8 +27,8 @@ names the pain point it removes.
       Removes the bundle's dependency on PfP: we may not redistribute its
       meshes and textures, so a `tes3-es-completo` player must download
       the English PfP, and our fixes reach players only on top of PfP's
-      records (DEC-0534). The idea: a `errata.tsv` that covers every
-      PfP fix we want, built into an errata on core alone, with pfp-es
+      records (DEC-0534). The idea: an `errata.tsv` that covers every
+      PfP fix we want, built into an errata plugin on core alone, with pfp-es
       dropped from the bundle. PfP's dialogue leads are already judged
       and logged (`layers/core/tables/pfp-leads.tsv`). Open:
       - PfP's fixes the log cannot express yet: scripts, cells, and

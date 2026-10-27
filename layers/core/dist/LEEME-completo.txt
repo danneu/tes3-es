@@ -1,4 +1,4 @@
-tes3-es completo: Morrowind en español para OpenMW, con sus mods y la fe de erratas
+tes3-es-completo: Morrowind en español para OpenMW, con dos mods y la fe de erratas
 Versión @VERSION@
 
 QUÉ ES
@@ -11,8 +11,8 @@ Todo tes3-es en una sola carpeta:
 - Expansion Delay 1.3 en español, de Half11, que retrasa los ataques de la
   Hermandad Oscura de Tribunal y deja los temas de conversación de
   Bloodmoon en boca de unos pocos personajes;
-- Fe de erratas (es), las correcciones de tes3-es a errores del juego
-  original que Patch for Purists deja como estaban.
+- Fe de erratas (es), que corrige errores del juego original que Patch
+  for Purists deja como estaban.
 
 Funciona solo con OpenMW 0.51 o posterior, no con el motor original de
 Morrowind. Necesitas el juego en inglés con las dos expansiones ya
@@ -23,14 +23,14 @@ descarga en inglés.
 
 INSTALACIÓN
 
-1. Si ya tienes tes3-es, pfp-es o expansion-delay-es, borra de tu
-   openmw.cfg sus bloques (todo lo que va de "inicio" a "fin" de cada uno)
-   y sus carpetas: esta carpeta los sustituye.
-
-2. Abre tu openmw.cfg con un editor de texto. Está en:
+1. Abre tu openmw.cfg con un editor de texto. Está en:
      Windows: Documentos\My Games\OpenMW\openmw.cfg
      macOS:   tu carpeta de usuario, Library/Preferences/openmw/openmw.cfg
      Linux:   ~/.config/openmw/openmw.cfg
+
+2. Si ya tienes tes3-es, pfp-es o expansion-delay-es, borra de tu
+   openmw.cfg sus bloques (todo lo que va de "inicio" a "fin" de cada uno)
+   y sus carpetas: esta carpeta los sustituye.
 
 3. Deja instalada la carpeta de Patch for Purists en inglés, con su línea
    data=. Borra su línea content=Patch for Purists.esm: el bloque que vas
@@ -39,7 +39,8 @@ INSTALACIÓN
    inglés: el de esta carpeta lo tapa.
 
 4. Si tenías Expansion Delay en inglés, borra su archivo
-   Expansion Delay.ESP y su línea content=Expansion Delay.ESP.
+   Expansion Delay.ESP y borra de tu openmw.cfg su línea
+   content=Expansion Delay.ESP.
 
 5. Descomprime el zip en cualquier lugar. Se crea la carpeta
    tes3-es-completo.
@@ -75,9 +76,9 @@ LA FE DE ERRATAS
 
 Fe de erratas (es).esp corrige errores del juego original que tes3-es
 encontró y que Patch for Purists no corrige, o no del todo: líneas de
-diálogo que salen a quien no deben, condiciones mal puestas, datos de
+diálogo que dice quien no debe, condiciones mal puestas, datos de
 objetos y personajes. Donde Patch for Purists ya arregló un error a su
-manera, se queda su arreglo. Se hizo para estos archivos exactos, así que
+manera, se mantiene su arreglo. Se hizo para estos archivos exactos, así que
 se carga en último lugar y solo junto con ellos: no lo copies a otra
 instalación.
 

@@ -49,7 +49,9 @@ Download the zips you want from
 3. In the `data=` line you pasted, put the folder's full path.
 
 Each folder's `LEEME.txt` gives its steps in Spanish. To uninstall, remove
-the pasted block.
+the pasted block and the folder. For `pfp-es` or `tes3-es-completo`, also
+put back `content=Patch for Purists.esm` right after
+`content=Bloodmoon.esm`.
 
 ### With the mods
 
@@ -103,7 +105,7 @@ content=Expansion Delay.ESP
 ### The complete zip
 
 `tes3-es-completo` replaces the three zips above: remove their blocks
-first. It still needs the English Patch for Purists for its meshes and
+and folders first. It still needs the English Patch for Purists for its meshes and
 textures, which we may not redistribute. Its one block loads everything,
 the errata last:
 
@@ -126,8 +128,9 @@ fallback=...
 # --- tes3-es-completo: fin ---
 ```
 
-As with `pfp-es`, the English Patch for Purists keeps its `data=` line,
-before the bundle's, and loses its `content=` line.
+As with the mod zips, the English Patch for Purists keeps its `data=`
+line, before the bundle's, and loses its `content=` line. Delete the
+English `Expansion Delay.ESP` and its `content=` line.
 
 ## Status
 

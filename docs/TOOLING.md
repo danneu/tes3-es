@@ -557,7 +557,7 @@ Rejected: citing the PfP version in each row's evidence (rows never cite PfP); k
 
 ## TOOL-0474. Errata: quest flags, variable ties and regenerated ids (2026-10-23)
 
-Rule: (1) A `quest_state` row with a null was adds the flag, and one with a null now removes it; no other row has a null now. (2) A topic tie is the variable: another line of the topic tests it with a filter of any type or names it in a speaker field. A Function is tied by a sibling testing the same function. (3) `just align` writes `<aligned>.ids.tsv`, the core-to-English pairs of regenerated ids, and the corrections check finds a row's English there. The check ignores a slot variable's case and checks every English copy of an id in two topics. (4) `leads.py import` takes a row's topic when its id sits in two core topics.
+Rule: (1) A `quest_state` row with a null was adds the flag, and one with a null now removes it; no other row has a null now. (2) A topic tie is the variable: another line of the topic tests it with a filter of any type or names it in a speaker field. A Function is tied by a sibling testing the same function. (3) `just align` writes `<aligned>.ids.tsv`, the core-to-English pairs of regenerated ids, and the `errata` check finds a row's English there. The check ignores a slot variable's case and checks every English copy of an id in two topics. (4) `leads.py import` takes a row's topic when its id sits in two core topics.
 
 Why: tes3conv omits an absent flag and refuses null; a sibling may test an NPC or faction another way.
 

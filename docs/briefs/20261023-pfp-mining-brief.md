@@ -1,7 +1,7 @@
-# Mining Patch for Purists for base-game corrections: brief (2026-10-23)
+# Mining Patch for Purists for base-game errata: brief (2026-10-23)
 
 Patch for Purists 5.0.7 (PfP, `references/pfp/`) changes the logic of
-about 2,200 vanilla dialogue lines that the corrections log
+about 2,200 vanilla dialogue lines that the errata log
 (`layers/core/tables/errata.tsv`) does not cover yet. Each change is
 a lead. Decide for each one whether the game's own data proves a slip
 that our log should correct (DEC-0431, DEC-0433), and if so, write the
