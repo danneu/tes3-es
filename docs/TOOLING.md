@@ -939,7 +939,7 @@ Rejected: a longer README section, which no test holds to the check set; a check
 
 ## TOOL-0532. `just release` releases every layer and records each clean release (2026-10-26)
 
-Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or the one named) and hashes each folder's files. Core's `releases` table holds one row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing. Only the root layer.toml declares a version, shared by every layer.
+Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or the one named) and hashes each folder's files. Core's `releases` table holds one row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing. Only the root layer.toml declares a version, shared by every layer. The bare form also releases the bundle (DEC-0534(4)), its row keyed by its name.
 
 Why: a version could be zipped twice with different content. A mod layer's plugin carries core's text, so a core edit changes every zip: one version names the set that goes together.
 
@@ -947,7 +947,7 @@ Rejected: hashing the zip (it stores mtimes); a version per layer (one core edit
 
 ## TOOL-0533. `just publish` makes a GitHub draft release with notes written from the commits (2026-10-26)
 
-Rule: `just publish --notes-file <notes>` (`tools/build/publish.py`) creates draft `v<version>` with the clean zips once every row names one commit on `origin/master`, each zip's entries hash to its row (`tools/build/release.py#zip_hash`), and no tag or release disagrees. The notes are written per release from the commits since the previous `v*` tag, Spanish first and English under it; the owner reviews and publishes the draft.
+Rule: `just publish --notes-file <notes>` (`tools/build/publish.py`) creates draft `v<version>` with the clean zips, the bundle's included, once every row names one commit on `origin/master`, each zip's entries hash to its row (`tools/build/release.py#zip_hash`), and no tag or release disagrees. The notes are written per release from the commits since the previous `v*` tag, Spanish first and English under it; the owner reviews and publishes the draft.
 
 Why: commits stay in English and need no extra line; one pass per release writes the player's Spanish, where `just term` applies.
 

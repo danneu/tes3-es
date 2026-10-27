@@ -103,8 +103,8 @@ A pass that edits many records against a written spec runs on
 Only when the owner asks. Every layer shares core's version.
 
 1. Bump `version` in `layers/core/layer.toml`; `just check`; commit.
-2. `just release`: every layer must come out `clean`. Commit the
-   `releases.tsv` rows it writes, and push.
+2. `just release`: every layer and the `tes3-es-completo` bundle must
+   come out `clean`. Commit the `releases.tsv` rows it writes, and push.
 3. Write the notes from `git log v<previous>..`: what a player would
    notice, a section per layer, Spanish first and the English under a
    `---`. Name in-game things as the game does (`just term`). A mod
@@ -132,6 +132,13 @@ font the default (TOOL-0374). What the folder leaves out, and why:
 - No BSA: a loose file overrides any BSA
   (`components/vfs/registerarchives.cpp#VFS::registerArchives`). `just bsa`
   builds one for the custom engine only.
+
+The bundle, `tes3-es-completo`, is core's folder plus each mod layer's
+plugin and the errata, with its own `LEEME.txt`
+(`layers/core/dist/LEEME-completo.txt`) and one paste block that loads
+them all, the errata last (DEC-0534). It ships no Patch for Purists
+assets: we may not redistribute them, so the player keeps the English
+download, its `data=` line before the bundle's.
 
 ## tes3conv round trips
 

@@ -5,7 +5,7 @@
 # leaves no row (tools/build/release.py). Commit the row with the release.
 #
 # Columns, tab-separated:
-#   layer    the layer id
+#   layer    the layer id, or the bundle's name (tools/build/release.py#units)
 #   version  the layer.toml version the zip carries
 #   sha256   the content hash of the assembled folder
 #            (tools/build/release.py#content_hash)

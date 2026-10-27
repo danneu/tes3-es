@@ -72,6 +72,8 @@ PARTS: dict[str, Part] = {
     # Per-line tone and direction overrides (tools/voice/tones.py).
     'voice-tones': Part('voice/tones.tsv'),
     'leeme': Part('dist/LEEME.txt'),
+    # The bundle's player notes (tools/build/release.py#assemble_bundle).
+    'leeme-bundle': Part('dist/LEEME-completo.txt'),
     'coverage-keep': Part('keep/coverage-keep.tsv'),
     'dupes-keep': Part('keep/dupes-keep.tsv'),
     'link-keep': Part('keep/link-keep.tsv'),
@@ -148,6 +150,8 @@ PARTS: dict[str, Part] = {
 # entry of layer.toml: every check would then read it as the translation
 # of a master. Its name is the one exception to TOOL-0370(1).
 CORRECTIONS_PLUGIN = 'Fe de erratas (es)'
+# The bundle's name is the root layer's release name plus this.
+BUNDLE_SUFFIX = '-completo'
 
 # The docs a tool reads or writes, relative to the repository root, and the
 # folder of the briefs a batch pass runs against (plan/261020-0900/D3).
@@ -173,7 +177,8 @@ DOCS: dict[str, str] = {
 # never reused (tools/checks/runner.py#mod_commands), so audio stays here.
 UNCHECKED: frozenset[str] = frozenset({
     'assets', 'ini-built', 'audio', 'voices', 'voice-tones',
-    'voice-progress', 'leeme', 'term-ledger', 'migration-report', 'releases'})
+    'voice-progress', 'leeme', 'leeme-bundle', 'term-ledger', 'migration-report',
+    'releases'})
 
 # The files of a directory part the checks read: the plugin and ini JSON and
 # the l10n YAML.
@@ -450,6 +455,13 @@ class Tree:
         """The stem of the layer's generated corrections plugin, or None
         when the layer keeps no corrections log."""
         return CORRECTIONS_PLUGIN if self.has(name, 'corrections') else None
+
+    def bundle(self) -> str | None:
+        """The name of the bundle that ships every layer with the errata
+        (DEC-0534(4)), or None when the root layer keeps no corrections
+        log."""
+        root = self.layer()
+        return f'{root.release}{BUNDLE_SUFFIX}' if self.corrections_plugin(root.id) else None
 
     def content(self, name: str | None = None) -> list[str]:
         """The layer's content files in load order: its Spanish plugins; a

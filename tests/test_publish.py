@@ -115,6 +115,25 @@ class PublishTests(unittest.TestCase):
                          '## core 1.0.0\n\n- Arreglado el «diario».\n')
         self.assertIn('https://github.com/o/r/releases/tag/v1', out)
 
+    def test_the_bundle_needs_its_row_and_is_uploaded_last(self) -> None:
+        write(self.tree.place('core', 'corrections'), '')
+        self.assertIn('no releases.tsv row for core-completo 1.0.0',
+                      self.refused('--notes-file', self.notes))
+        folder = self.root / 'stage' / 'bundle' / 'core-completo'
+        write(folder / 'a.txt', 'every layer')
+        bundle = self.tree.releases() / release.archive_name('core-completo', '1.0.0')
+        release.write_zip(folder, bundle)
+        with self.table.open('a', encoding='utf-8') as stream:
+            stream.write(f'core-completo\t1.0.0\t{"0" * 64}\t'
+                         f'{release.BUILT_FROM}{self.commit[:12]}\n')
+        self.assertIn('core-completo-1.0.0.zip does not hold what its row records',
+                      self.refused('--notes-file', self.notes))
+        self.rewrite_rows('0' * 64, release.content_hash(folder))
+        code, _, err, fake = self.main('--notes-file', self.notes)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(fake.calls[-1][-3:],
+                         [str(self.zips['core']), str(self.zips['mod']), str(bundle)])
+
     def test_a_tag_on_the_commit_is_no_refusal(self) -> None:
         self.sh('tag', '-a', '-m', 'v', 'v1.0.0', self.commit)
         self.sh('push', '-q', 'origin', 'v1.0.0')

@@ -32,6 +32,12 @@ translations.
 The mod zips are optional. Each needs `tes3-es` and replaces the English
 mod's plugin.
 
+`tes3-es-completo` holds all three in one folder, plus `Fe de erratas
+(es)`: our fixes to bugs in the original game that Patch for Purists
+leaves alone. Where Patch for Purists fixed a bug its own way, its fix
+stays. The errata ships only in this zip, since it is built for exactly
+these plugins.
+
 ## Install
 
 You need the English game with both expansions, already set up in OpenMW.
@@ -93,6 +99,35 @@ content=Expansion Delay.ESP
 - The blocks go tes3-es, then pfp-es, then expansion-delay-es. Expansion
   Delay goes last because its records already carry Patch for Purists'
   fixes.
+
+### The complete zip
+
+`tes3-es-completo` replaces the three zips above: remove their blocks
+first. It still needs the English Patch for Purists for its meshes and
+textures, which we may not redistribute. Its one block loads everything,
+the errata last:
+
+```
+data="C:\Games\Morrowind\Data Files"
+data="C:\Mods\Patch for Purists"
+content=Morrowind.esm
+content=Tribunal.esm
+content=Bloodmoon.esm
+
+# --- tes3-es-completo: inicio ---
+data="C:\Mods\tes3-es-completo"
+content=Morrowind (es).esp
+content=Tribunal (es).esp
+content=Bloodmoon (es).esp
+content=Patch for Purists.esm
+content=Expansion Delay.ESP
+content=Fe de erratas (es).esp
+fallback=...
+# --- tes3-es-completo: fin ---
+```
+
+As with `pfp-es`, the English Patch for Purists keeps its `data=` line,
+before the bundle's, and loses its `content=` line.
 
 ## Status
 

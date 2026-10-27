@@ -4,7 +4,9 @@ Usage: python3 -m tools.build.publish --notes-file <path>
 
 `just publish` passes its arguments here. The version is the root
 layer.toml's. It refuses, naming the reason, unless:
-- every layer has its `releases` row for the version, and every row is
+- every layer, and the bundle when the tree has one
+  (tools/build/release.py#units), has its `releases` row for the version,
+  and every row is
   `built from` one commit, which `git rev-parse` resolves;
 - each `release/<name>-<version>.zip` exists and holds the folder its row
   hashes (`tools/build/release.py#zip_hash`); a `-dirty` zip is never
@@ -70,17 +72,18 @@ def recorded_commit(layout: Tree, version: str, git: Run) -> str:
     """The full commit every layer's row for `version` was built from."""
     table = layout.path(layout.root_id, 'releases')
     rows = release.read_table(table)
-    missing = [item.id for item in layout.ordered() if (item.id, version) not in rows]
+    keys = [key for key, _ in release.units(layout)]
+    missing = [key for key in keys if (key, version) not in rows]
     if missing:
         raise Refused(f'no {table.name} row for {", ".join(missing)} {version}; run '
                       '`just release` and commit its rows')
     shorts: dict[str, str] = {}
-    for item in layout.ordered():
-        note = rows[(item.id, version)].note
+    for key in keys:
+        note = rows[(key, version)].note
         found = BUILT.match(note)
         if found is None:
-            raise Refused(f'the {item.id} {version} row note {note!r} names no commit')
-        shorts[item.id] = found.group(1)
+            raise Refused(f'the {key} {version} row note {note!r} names no commit')
+        shorts[key] = found.group(1)
     if len(set(shorts.values())) > 1:
         named = ', '.join(f'{layer} {short}' for layer, short in shorts.items())
         raise Refused(f'the {version} rows name different commits ({named}); release every '
@@ -93,19 +96,20 @@ def recorded_commit(layout: Tree, version: str, git: Run) -> str:
 
 
 def checked_zips(layout: Tree, version: str) -> list[Path]:
-    """Each layer's clean zip, its content proved against its row."""
+    """Each layer's clean zip and the bundle's, its content proved against
+    its row."""
     rows = release.read_table(layout.path(layout.root_id, 'releases'))
     zips: list[Path] = []
-    for item in layout.ordered():
-        path = layout.releases() / release.archive_name(item.release, version)
+    for key, name in release.units(layout):
+        path = layout.releases() / release.archive_name(name, version)
         shown = f'{layout.releases().name}/{path.name}'
         if not path.is_file():
             raise Refused(f'{shown} is missing; run `just release` from the recorded commit')
         try:
-            digest = release.zip_hash(path, item.release)
+            digest = release.zip_hash(path, name)
         except (OSError, ValueError) as error:
             raise Refused(f'{shown} cannot be read: {error}') from error
-        if digest != rows[(item.id, version)].sha256:
+        if digest != rows[(key, version)].sha256:
             raise Refused(f'{shown} does not hold what its row records; rebuild it with '
                           '`just release` from the recorded commit')
         zips.append(path)

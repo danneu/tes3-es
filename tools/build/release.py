@@ -13,7 +13,11 @@ nothing.
 Then each layer is assembled under its tmp folder: core's plugins with
 their .top files, its tracked assets, `LEEME.txt`, `VERSION` and
 `pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
-from tools/mods/release.py#assemble. The folder's content hash
+from tools/mods/release.py#assemble. The bare form also assembles the
+bundle when the root layer keeps a corrections log (`Tree.bundle`,
+DEC-0534(4)): every layer's plugins and the errata in one folder, with one
+`LEEME.txt` and one paste block (`assemble_bundle`). It is released like a
+layer, its row keyed by its name. The folder's content hash
 (`content_hash`) is compared with the root layer's `releases` table, which
 holds one row per clean release (`decide`):
 
@@ -231,20 +235,50 @@ def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool
     return 0
 
 
+def copy_built(layout: Tree, built: Path, folder: Path) -> None:
+    """Copy one built plugin into `folder`; a missing build is a ValueError."""
+    if not built.is_file():
+        raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
+    shutil.copyfile(built, folder / built.name)
+
+
 def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Write a translation layer's player folder at `folder`, which must not
     exist: the built plugins in load order with their .top files, the
     tracked assets, LEEME.txt, VERSION and pegar-en-openmw.cfg, the block a
     player pastes at the end of openmw.cfg (docs/DEVELOPMENT.md#the-release-folder)."""
     item = layout.layer(layer)
+    copy_translation(layout, item.id, folder)
+    write_notes(layout, item.id, folder, item.release, 'leeme', layout.content(item.id))
+
+
+def assemble_bundle(layout: Tree, folder: Path) -> None:
+    """Write the bundle's player folder at `folder`, which must not exist:
+    the root layer's folder, each mod layer's plugin and the errata, with
+    the bundle's own LEEME.txt and a paste block whose content= lines are
+    the set's order, the errata last (DEC-0534(4))."""
+    root = layout.layer()
+    name, errata = layout.bundle(), layout.corrections_plugin(root.id)
+    if name is None or errata is None:
+        raise ValueError(f'layer {root.id} keeps no corrections log, so there is no bundle')
+    copy_translation(layout, root.id, folder)
+    content = layout.content(root.id)
+    for item in layout.mods():
+        for plugin in layout.content(item.id):
+            copy_built(layout, layout.out(item.id) / plugin, folder)
+            content.append(plugin)
+    copy_built(layout, layout.out(root.id) / f'{errata}.esp', folder)
+    write_notes(layout, root.id, folder, name, 'leeme-bundle', [*content, f'{errata}.esp'])
+
+
+def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
+    """Make `folder` and copy a translation layer's built plugins, their
+    .top files and its tracked assets into it."""
+    item = layout.layer(layer)
     out = layout.out(item.id)
-    content = layout.content(item.id)
     folder.mkdir(parents=True)
-    for plugin in content:
-        built = out / plugin
-        if not built.is_file():
-            raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
-        shutil.copyfile(built, folder / plugin)
+    for plugin in layout.content(item.id):
+        copy_built(layout, out / plugin, folder)
         top = out / f'{Path(plugin).stem}.top'
         if top.is_file():
             shutil.copyfile(top, folder / top.name)
@@ -257,10 +291,16 @@ def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
         if source.is_file():
             (folder / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, folder / name)
-    notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
+
+
+def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: str,
+                content: list[str]) -> None:
+    """Write LEEME.txt from the layer's `notes_part`, VERSION and
+    pegar-en-openmw.cfg for the folder `name`, loading `content` in order."""
+    item = layout.layer(layer)
+    notes = layout.path(item.id, notes_part).read_text(encoding='utf-8')
     (folder / 'LEEME.txt').write_text(notes.replace('@VERSION@', item.version), encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
-    name = item.release
     lines = [
         f'# --- {name}: inicio ---',
         f'# {name} {item.version}: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.',
@@ -284,6 +324,24 @@ def stage(layout: Tree, layer: str) -> Staged:
     else:
         assemble_translation(layout, item.id, folder)
     return Staged(item.id, item.release, item.version, folder, content_hash(folder))
+
+
+def stage_bundle(layout: Tree, name: str) -> Staged:
+    """Assemble the bundle afresh under the root layer's tmp folder and
+    hash it; its row in the `releases` table is keyed by its name."""
+    root = layout.layer()
+    folder = layout.tmp(root.id) / 'release' / name
+    shutil.rmtree(folder, ignore_errors=True)
+    assemble_bundle(layout, folder)
+    return Staged(name, name, root.version, folder, content_hash(folder))
+
+
+def units(layout: Tree) -> list[tuple[str, str]]:
+    """What a bare `just release` ships, as (row key, zip name): every
+    layer, then the bundle when the tree has one."""
+    found = [(item.id, item.release) for item in layout.ordered()]
+    bundle = layout.bundle()
+    return found + ([(bundle, bundle)] if bundle else [])
 
 
 def tree_is_clean(root: Path, table: Path, env: dict[str, str] | None = None) -> bool:
@@ -334,6 +392,9 @@ def main(argv: list[str] | None = None,
             print('release: the check set failed, so nothing was released', file=sys.stderr)
             return 1
         staged = [stage(layout, item.id) for item in selected]
+        bundle = layout.bundle()
+        if bundle and not args.layer:
+            staged.append(stage_bundle(layout, bundle))
         table = layout.path(layout.root_id, 'releases')
         return publish(layout, staged, tree_is_clean(layout.root, table), args.dirty,
                        head(layout.root))

@@ -493,7 +493,8 @@ replace fixes *args:
 # assembles every named layer, compares each folder's hash with the
 # root layer's `releases` table, and only then writes: a clean release's zip and
 # row, or with --dirty a <name>-<version>-dirty.zip and no row. One refused
-# layer writes nothing (TOOL-0532).
+# layer writes nothing (TOOL-0532). The bare form also releases the
+# tes3-es-completo bundle: every layer and the errata in one folder (DEC-0534).
 # Release every layer, or one: `just release [layer] [--dirty]`
 [positional-arguments]
 release *args:

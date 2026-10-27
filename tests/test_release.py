@@ -203,6 +203,89 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('wip 0.0.0 refused', shown.getvalue())
 
 
+class BundleTests(unittest.TestCase):
+    """The bundle: every layer's plugins and the errata in one folder, in
+    the set's order (plan PO11 of docs/plans/20261025-corrections-plugin.md)."""
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.tree = build(self.root,
+                          Declared('core', masters=['M'], plugins=[('M (es)', 'M')],
+                                   version='1.0.0'),
+                          Declared('pfp', parent='core', mod='P.esm'),
+                          Declared('ed', parent='core', mod='E.ESP', after=['pfp']))
+        self.table = write(self.tree.place('core', 'releases'), HEADER)
+        write(self.tree.place('core', 'corrections'), '')
+        for layer in ('core', 'pfp', 'ed'):
+            write(self.tree.place(layer, 'leeme'), f'{layer} @VERSION@\n')
+        write(self.tree.place('core', 'leeme-bundle'), 'completo @VERSION@\n')
+        # The font ships as an asset; the ini is read by fallback.lines,
+        # which the test replaces.
+        write(self.tree.place('core', 'ini-built'), '')
+        write(self.tree.place('core', 'font'), '')
+        for layer, plugin in (('core', 'M (es).esp'), ('core', f'{layout.CORRECTIONS_PLUGIN}.esp'),
+                              ('pfp', 'P.esm'), ('ed', 'E.ESP')):
+            write(self.tree.out(layer) / plugin, plugin)
+        env = isolated_git_env()
+        for args in (['init', '-q'], ['add', '.']):
+            subprocess.run(['git', *args], cwd=self.root, env=env, check=True,
+                           capture_output=True)
+        self.enterContext(patch.dict(os.environ, env, clear=True))
+        self.enterContext(patch.object(release.fallback, 'lines', return_value=['fallback=x']))
+
+    def test_the_bundle_is_named_after_the_root_release(self) -> None:
+        self.assertEqual(self.tree.bundle(), 'core-completo')
+        self.tree.place('core', 'corrections').unlink()
+        self.assertIsNone(self.tree.bundle())
+        self.assertEqual([key for key, _ in release.units(self.tree)], ['core', 'pfp', 'ed'])
+
+    def test_the_folder_holds_every_plugin_and_loads_the_errata_last(self) -> None:
+        item = release.stage_bundle(self.tree, 'core-completo')
+        self.assertEqual((item.layer, item.name, item.version),
+                         ('core-completo', 'core-completo', '1.0.0'))
+        files = sorted(p.relative_to(item.folder).as_posix()
+                       for p in item.folder.rglob('*') if p.is_file())
+        self.assertEqual(files, ['E.ESP', 'Fe de erratas (es).esp', 'Fonts/TES3ES_Cards.omwfont',
+                                 'LEEME.txt',
+                                 'M (es).esp', 'P.esm', 'VERSION', 'pegar-en-openmw.cfg'])
+        self.assertEqual((item.folder / 'LEEME.txt').read_text(), 'completo 1.0.0\n')
+        block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+        self.assertEqual([line for line in block if line.startswith('content=')],
+                         ['content=M (es).esp', 'content=P.esm', 'content=E.ESP',
+                          'content=Fe de erratas (es).esp'])
+        self.assertIn('data="/ruta/completa/a/core-completo"', block)
+        self.assertEqual(block[0], '# --- core-completo: inicio ---')
+
+    def test_a_missing_errata_build_is_an_error(self) -> None:
+        (self.tree.out('core') / f'{layout.CORRECTIONS_PLUGIN}.esp').unlink()
+        with self.assertRaisesRegex(ValueError, 'Fe de erratas'):
+            release.stage_bundle(self.tree, 'core-completo')
+
+    def test_the_bare_form_releases_the_bundle_with_its_own_row(self) -> None:
+        with layout.override(self.tree), patch.object(release, 'tree_is_clean',
+                                                      return_value=True), \
+                patch.object(release, 'head', return_value='abc'), \
+                contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(release.main([], checks=lambda _layer: 0), 0)
+            self.assertEqual(release.main(['core'], checks=lambda _layer: 0), 0)
+        self.assertEqual(sorted(p.name for p in self.tree.releases().iterdir()),
+                         ['core-1.0.0.zip', 'core-completo-1.0.0.zip', 'ed-1.0.0.zip',
+                          'pfp-1.0.0.zip'])
+        self.assertEqual(sorted(key for key, _ in release.read_records(self.table)),
+                         ['core', 'core-completo', 'ed', 'pfp'])
+        self.assertEqual(shown.getvalue().count('core-completo 1.0.0'), 1)
+
+    def test_a_bundle_with_other_content_is_refused(self) -> None:
+        item = release.stage_bundle(self.tree, 'core-completo')
+        with self.table.open('a', encoding='utf-8') as stream:
+            stream.write(f'core-completo\t1.0.0\t{"0" * 64}\tbuilt from x\n')
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(release.publish(self.tree, [item], True, False, 'abc'), 1)
+        self.assertIn('core-completo 1.0.0 refused', shown.getvalue())
+
+
 class CleanTreeTests(unittest.TestCase):
     def test_only_the_release_table_may_be_uncommitted(self) -> None:
         with tempfile.TemporaryDirectory() as name:

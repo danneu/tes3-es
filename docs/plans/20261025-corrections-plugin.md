@@ -185,19 +185,17 @@ the bundle folder is assembled from the layers' folders; the bundle's
 
 ## 9. Owner calls
 
-- OC3. Patch for Purists' assets. If its permissions allow including its
-  meshes and textures with credit, the bundle carries them and needs no
-  English download; otherwise its `LEEME.txt` asks for the English PfP,
-  its `data=` line before the bundle's. Step 2 waits on the answer; step
-  1 does not.
+- OC3. Patch for Purists' assets. Resolved (owner, 2026-10-27): its
+  meshes and textures may not be redistributed, so the bundle carries
+  none. Its `LEEME.txt` asks for the English PfP, its `data=` line before
+  the bundle's and no `content=` line of its own, as `pfp-es` does.
 
 ## Commit progress
 
 - [x] C1. feat(corrections): build the plugin from the rows no mod layer defines, after the mod builds
 - [x] C2. feat(checks): prove the corrections plugin shares only listed duplicates with the mod plugins
 - [x] C5. feat(corrections): build the errata on the whole set, each row on its last-loaded record
-- [ ] C6. feat(release): ship the errata in a tes3-es-completo bundle
-  - Blocked on OC3.
+- [x] C6. feat(release): ship the errata in a tes3-es-completo bundle
 
 ## Implementation notes
 
@@ -210,3 +208,10 @@ the bundle folder is assembled from the layers' folders; the bundle's
   both now use.
 - C5 at bb231f10's pins plus this commit: 74 applied, 465 no-op, 184
   yielded, 0 failing of 723 rows.
+- C6: the bundle's name is the root layer's release name plus
+  `-completo` (`tools/layout.py#Tree.bundle`), and it exists whenever the
+  root layer keeps a corrections log. Its `releases.tsv` row is keyed by
+  that name in the `layer` column. Only the bare `just release` stages it:
+  naming a layer releases that layer alone.
+- C6: done test 2 (a clean `just release`) waits for the next release,
+  which bumps the version; done test 3 is the owner's, in game.

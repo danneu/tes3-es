@@ -128,8 +128,10 @@ earlier owner call go to the owner.
   `Fe de erratas (es)`, is built on the whole set: each row is judged on
   its record's last definition, and yields where a mod fixed the field its
   own way (`corrections-build` lists them); `corrections-base` proves it.
-  Next: C6 of `docs/plans/20261025-corrections-plugin.md`, the
-  `tes3-es-completo` bundle, waiting on PfP's asset permissions (OC3).
+  The `tes3-es-completo` bundle ships it from the next release, with no
+  PfP assets (the player keeps the English download). Open: done test 3 of
+  `docs/plans/20261025-corrections-plugin.md`, in game from that bundle
+  (owner).
   PfP 5.0.7's dialogue leads are all judged (`pfp-leads.tsv`); its NPC,
   creature and spell leads were reviewed and verified (`tmp/pfp-mine/objects/out/`, 33 log,
   44 owner, not imported; brief docs/briefs/20261023-pfp-objects-brief.md).
