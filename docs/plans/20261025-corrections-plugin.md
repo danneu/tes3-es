@@ -215,3 +215,10 @@ the bundle folder is assembled from the layers' folders; the bundle's
   naming a layer releases that layer alone.
 - C6: done test 2 (a clean `just release`) waits for the next release,
   which bumps the version; done test 3 is the owner's, in game.
+- After C6, a review found three gaps, fixed together. An empty-slot row
+  was compared with core before the earlier rows on its record, so a cap
+  after a row on the same variable yielded (rows 269 and 270). A line
+  only a mod splits by player sex got its rows on the male half alone
+  (`tools/build/corrections.py#mod_twin`). And `corrections-base` did not
+  check the value of a `quest_state` or `script_text` row, nor an added
+  filter's slot.

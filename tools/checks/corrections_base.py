@@ -10,8 +10,9 @@ one line each:
   diff     a record that differs from its base (the last definition of
            it, a mod layer's when one defines it, else core's) in a field
            no row on it logs, or a logged field that differs and does not
-           hold its row's now; a filter the record adds that no empty-slot
-           row on it adds;
+           hold its row's now (a script, the base's with the row's fix
+           replayed); a filter the record adds that no empty-slot row on
+           it adds, adds twice, or puts in a slot another filter uses;
   idle     a record equal to its base: no row applies on it;
   stray    a record no row is on;
   dial     a DIAL that differs from the topic's last definition in what
@@ -104,11 +105,32 @@ def record_problems(rec: Record, base: Record, rows: list[gen.Row]) -> list[str]
             out.append(f'{gen.field_text(path)} changed, no row logs it')
     added = (rec.get('filters') or [])[len(base.get('filters') or []):]
     nows = [test(r.now) for r in rows if gen.is_empty_slot(r)]
+    used = [f.get('index') for f in base.get('filters') or [] if isinstance(f, dict)]
     for item in added:
+        shown = json.dumps(item, ensure_ascii=False)
         if test(item) not in nows:
-            out.append(f'adds {json.dumps(item, ensure_ascii=False)}, which no row adds')
+            out.append(f'adds {shown}, which no row adds, or adds it twice')
+        else:
+            nows.remove(test(item))
+        index = item.get('index') if isinstance(item, dict) else None
+        if index in used:
+            out.append(f'adds {shown} in slot {index}, which another filter uses')
+        used.append(index)
     for row in rows:
-        if gen.is_empty_slot(row) or row.path == gen.SCRIPT_FIELD or gen.key_field(row):
+        if gen.is_empty_slot(row):
+            continue
+        if row.path == gen.SCRIPT_FIELD:
+            fixes, _why = gen.delimiter_fix(row.was, row.now)
+            fixed, why = gen.replay_fix(fixes, row.now, base.get('script_text'))
+            if rec.get('script_text') != base.get('script_text') and (
+                    why or rec.get('script_text') != fixed):
+                out.append(f'{row.field} is not the base\'s script with the row\'s fix')
+            continue
+        if gen.key_field(row):
+            field = gen.key_field(row)
+            held, before = rec.get(field), base.get(field)
+            if held != before and held != row.now:
+                out.append(f'{row.field} holds {held!r}, not the now {row.now!r}')
             continue
         held = (gen.objects.read(row.type, rec, row.path) if row.type in gen.objects.TYPES
                 else gen.get_at(rec, row.path))
@@ -126,9 +148,11 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
     rows: dict[gen.Key, list[gen.Row]] = {}
     cores: dict[gen.Key, Record] = {}
     for override in made.overrides:
-        key = gen.key_of(str(override.source.get('type')), str(override.hit.topic.get('id') or ''),
-                         str(override.source.get('id')))
+        key = gen.own_key(override)
         rows[key], cores[key] = override.rows, override.source
+        twin = gen.mod_twin(override, theirs)
+        if twin is not None:
+            rows[twin] = override.rows
     dials = {**core_dials, **{k: v for k, v in gen.mod_dials(mods).items() if k in core_dials}}
     problems: list[Found] = []
     records = 0

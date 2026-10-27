@@ -1072,11 +1072,13 @@ def tests_of(rec: Record, added: Record) -> list[str]:
                   if isinstance(f, dict) and filter_key(f) == filter_key(added))
 
 
-def judge(row: Row, made: Override, record: Record) -> tuple[str, Any, str]:
+def judge(row: Row, made: Override, record: Record, core: Record) -> tuple[str, Any, str]:
     """(outcome, the value to write when APPLIED, why when YIELDED or
     failing) of the row on `record`, the base as the rows before this one
     left it (DEC-0534(2)). `made` is core's record with every row applied,
-    which the plan proved.
+    which the plan proved; `core` is core's record with the rows before
+    this one applied, so an empty-slot row is compared with core as those
+    rows leave it.
 
     APPLIED: the base holds the slip, as core does. NOOP: it holds the fix.
     YIELDED: the mod changed what the row changes some other way (another
@@ -1108,7 +1110,7 @@ def judge(row: Row, made: Override, record: Record) -> tuple[str, Any, str]:
             return NOOP, None, ''
         return YIELDED, None, why
     elif is_empty_slot(row):
-        theirs, ours = tests_of(record, row.now), tests_of(made.source, row.now)
+        theirs, ours = tests_of(record, row.now), tests_of(core, row.now)
         if theirs == sorted(ours + tests_of({'filters': [row.now]}, row.now)):
             return NOOP, None, ''
         if theirs != ours:
@@ -1197,30 +1199,57 @@ class Errata:
         return out
 
 
+def own_key(override: Override) -> Key:
+    """The identity of the record an override changes."""
+    return key_of(str(override.source.get('type')), str(override.hit.topic.get('id') or ''),
+                  str(override.source.get('id')))
+
+
+def mod_twin(override: Override, records: dict[Key, Last]) -> Key | None:
+    """The female twin a mod layer splits off a line core keeps whole, when
+    it does: the line's rows are judged on that twin too, or a fix would
+    reach male players only. A twin core splits is an override of its own."""
+    if override.source.get('type') != DIALOGUE or override.hit.twin() is not None:
+        return None
+    male = records.get(own_key(override))
+    topic = str(override.hit.topic.get('id') or '')
+    key = key_of(DIALOGUE, topic, align.twin_id(str(override.source.get('id'))))
+    twin = records.get(key)
+    if male is None or twin is None or align.pc_sex(male.record) != 0 \
+            or align.pc_sex(twin.record) != 1:
+        return None
+    return key
+
+
 def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str) -> Errata:
     """The log on the whole set (DEC-0534): each record a row is on starts
     from its last definition, a mod layer's when one defines it, else
     core's; each row is judged there (`judge`). A split line's twin is a
-    record of its own, its male line's rows judged on it."""
+    record of its own, its male line's rows judged on it, whether core or
+    a mod layer splits it (`mod_twin`)."""
     records = mod_records(mods)
     out = Errata([], {}, set(), set(), [], [])
     outcomes: dict[int, set[str]] = {}
     for override in made.overrides:
-        kind = str(override.source.get('type'))
-        key = key_of(kind, str(override.hit.topic.get('id') or ''), str(override.source.get('id')))
-        base = records.get(key) or Last(layer, override.source)
-        item = Fixed(override, base, copy.deepcopy(strip_private(base.record)))
-        out.fixed.append(item)
-        for row in override.rows:
-            outcome, value, why = judge(row, override, item.record)
-            outcomes.setdefault(row.line, set()).add(outcome)
-            if outcome == APPLIED:
-                apply(row, item.record, value)
-                item.applied.append(row)
-            elif outcome != NOOP:
-                found = Problem('base' if not outcome else YIELDED, row.where(),
-                                f'{override.source.get("id")} in {base.layer}: {why}')
-                (out.problems if not outcome else out.yielded).append(found)
+        bases = [records.get(own_key(override)) or Last(layer, override.source)]
+        twin = mod_twin(override, records)
+        if twin is not None:
+            bases.append(records[twin])
+        for base in bases:
+            item = Fixed(override, base, copy.deepcopy(strip_private(base.record)))
+            out.fixed.append(item)
+            core = copy.deepcopy(override.source)
+            for row in override.rows:
+                outcome, value, why = judge(row, override, item.record, core)
+                apply(row, core, row.now)
+                outcomes.setdefault(row.line, set()).add(outcome)
+                if outcome == APPLIED:
+                    apply(row, item.record, value)
+                    item.applied.append(row)
+                elif outcome != NOOP:
+                    found = Problem('base' if not outcome else YIELDED, row.where(),
+                                    f'{base.record.get("id")} in {base.layer}: {why}')
+                    (out.problems if not outcome else out.yielded).append(found)
     for line, seen in outcomes.items():
         if APPLIED in seen and '' not in seen:
             out.applied.add(line)

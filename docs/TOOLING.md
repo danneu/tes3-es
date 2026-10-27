@@ -955,7 +955,7 @@ Rejected: `Changelog:` commit trailers (a line per commit that git drops silentl
 
 ## TOOL-0535. `corrections-base` proves the errata against the set (2026-10-27)
 
-Rule: After `corrections-build`, it reads the errata's JSON, core's plugins and each mod layer's built plugin. (1) Each record differs from its last definition in the set only in the fields of the rows on it, each such field holds its row's now, and an added filter is one a row adds. (2) A record equal to its base, or with no row on it, fails. (3) Each DIAL equals the topic's last definition in what tes3conv writes: notes and `text` left out.
+Rule: After `corrections-build`, it reads the errata's JSON, core's plugins and each mod layer's built plugin. (1) Each record differs from its last definition in the set only in the fields of the rows on it, each such field holds its row's now (a script, the base's with the fix replayed), and an added filter is one a row adds, once, in a free slot. (2) A record equal to its base, or with no row on it, fails. (3) Each DIAL equals the topic's last definition in what tes3conv writes: notes and `text` left out.
 
 Why: the build copies records from mod plugins and changes only what it applies; a build that changed more would undo a mod without a word.
 

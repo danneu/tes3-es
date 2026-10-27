@@ -357,6 +357,28 @@ class ErrataTest(ErrataFixture):
         records, _result = self.shipped()
         self.assertEqual(records[1]['filters'], [race(3), sex(0), added | {'index': 2}])
 
+    def test_an_added_filter_follows_the_rows_before_it(self) -> None:
+        # A cap on the variable an earlier row's filter tests is judged
+        # against core as that row leaves it, on core's record and on a
+        # mod's that already holds both.
+        self.log('DialogueInfo\t0\t\tfilters[0].comparison\t"Equal"\t"GreaterEqual"\tw\te',
+                 f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        both = [race(3, 'GreaterEqual'), json.loads(cap(1))]
+        records, result = self.shipped()
+        self.assertEqual(records[1]['filters'], both)
+        self.assertEqual((result.applied, result.yielded), ({2, 3}, []))
+        self.mod('pfp', topic(), info('0', '', both))
+        records, result = self.shipped()
+        self.assertEqual((records, result.noop, result.yielded), ([], {2, 3}, []))
+
+    def test_an_added_filter_yields_with_no_free_slot(self) -> None:
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        full = [race(3)] + [sex(0) | {'index': n} for n in range(1, gen.SLOTS)]
+        self.mod('pfp', topic(), info('0', '', full))
+        records, result = self.shipped()
+        self.assertEqual(records, [])
+        self.assertIn('every filter slot', result.yielded[0].detail)
+
     def test_the_header_masters_the_whole_set(self) -> None:
         # PO9: Expansion Delay's plugin is a master though no row is on it.
         self.log(ROW)
@@ -414,6 +436,32 @@ class BaseCheckTest(ErrataFixture):
         self.log(ROW, ROW_2, f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
         self.mod('pfp', topic(), line_2(prev_id='X'), info('0', '', [race(3), sex(0)]))
         self.built()
+        self.assertEqual(self.found(), [])
+
+    def test_an_added_filter_twice_or_in_a_used_slot_fails(self) -> None:
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        plugin = self.built()
+        self.assertEqual(self.found(), [])
+        plugin[2]['filters'].append(json.loads(cap(2)))
+        self.assertEqual(self.found(plugin), ['diff'])
+        plugin = self.built()
+        plugin[2]['filters'][1]['index'] = 0
+        self.assertEqual(self.found(plugin), ['diff'])
+
+    def test_a_quest_state_that_is_not_the_now_fails(self) -> None:
+        self.log('DialogueInfo\t0\t\tquest_state\tnull\t"Finished"\tw\te')
+        plugin = self.built()
+        self.assertEqual(self.found(), [])
+        plugin[2]['quest_state'] = 'Restart'
+        self.assertEqual(self.found(plugin), ['diff'])
+
+    def test_a_line_only_a_mod_splits_is_fixed_in_both_halves(self) -> None:
+        self.log('DialogueInfo\t0\t\tfilters[0].value.data\t3\t1\tw\te')
+        self.mod('pfp', topic(), info('0', '', [race(3), sex(0)]),
+                 info('0F', '0', [race(3), sex(1)]))
+        plugin = self.built()
+        self.assertEqual([(r['id'], r['filters']) for r in plugin[2:]],
+                         [('0', [race(1), sex(0)]), ('0F', [race(1), sex(1)])])
         self.assertEqual(self.found(), [])
 
     def test_a_field_no_row_logs_fails(self) -> None:
@@ -671,6 +719,16 @@ class ScriptTest(Fixture):
 
     def row(self, was: str, now: str) -> None:
         self.log(f'DialogueInfo\t0\t\tscript_text\t{json.dumps(was)}\t{json.dumps(now)}\tw\te')
+
+    def test_the_base_check_wants_the_replayed_script(self) -> None:
+        self.scripts(MASTER, 'Choice "Dáselo.\' 1 "Quédatelo." 2')
+        self.row(MASTER, FIXED)
+        records, _result = gen.ship('core')
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual(base.run('core').problems, [])
+        records[2]['script_text'] = FIXED  # the English, not core's fixed
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual([p.kind for p in base.run('core').problems], ['diff'])
 
     def test_the_quote_fix_is_replayed_on_the_spanish_script(self) -> None:
         self.scripts(f'; a comment\r\n{MASTER}', '; un comentario\r\nChoice "Dáselo.\' 1 "Quédatelo." 2')
