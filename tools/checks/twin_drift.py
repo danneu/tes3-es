@@ -89,7 +89,7 @@ audit's classification:
     sounds (`is_sound`), such as "Hmph!" or "AAAIIEE.". These are not
     counted: a subtitle writes the sound its own clip makes (DEC-0331).
     A stage direction ("Groan.", "Cough") takes one form per English form
-    (DEC-0360), and a word ("Fool!") reads the same in every copy, so
+    (DEC-0538(3)), and a word ("Fool!") reads the same in every copy, so
     both count; so does a short answer in a spoken topic ("Very well.").
   * gender agreement: variants that differ only in gendered endings or
     articles (o/a, os/as, el/la, un/una ...), which follow a sex or item
@@ -221,7 +221,7 @@ def is_bark(en: str, voice: bool) -> bool:
 
     Its Spanish subtitle writes the sound its own clip makes (DEC-0331), so
     sibling records may differ. A stage direction ("Groan.") is not one: it
-    takes one Spanish form per English form (DEC-0360). Nor is a word
+    takes one Spanish form per English form (DEC-0538(3)). Nor is a word
     ("Fool!", "Go away."), which reads the same in every copy, and only a
     Voice topic has barks: a short line of a spoken topic ("Very well.")
     is an answer.

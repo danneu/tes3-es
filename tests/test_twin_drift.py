@@ -56,7 +56,7 @@ class TwinDriftTests(unittest.TestCase):
         self.assertEqual(found, [])
 
     def test_only_written_sounds_are_barks(self) -> None:
-        """DEC-0331: a subtitle follows its own clip's sound; DEC-0360: a
+        """DEC-0331: a subtitle follows its own clip's sound; DEC-0538(3): a
         stage direction takes one form; a word reads the same in each copy."""
         for sound in ("Hmph!", "Humph.", "Oomph!", "Ungh!", "Arrgh!", "AAAIIEE.", "Hmm.",
                       "Ummm..."):
@@ -703,7 +703,7 @@ class LiteralTests(unittest.TestCase):
         regenerated id) pairs with the English line of its topic that says
         the English align gave it, when that English names one script shape.
         Why it exists: literal_pairs left out every such line, about a third
-        of the result scripts with literals (DEC-0360's twin gaps)."""
+        of the result scripts with literals (the stage-direction twin gaps)."""
         english = [
             {"type": "Dialogue", "id": "rats", "dialogue_type": "Topic"},
             {"type": "DialogueInfo", "id": "1", "text": "Rats!",

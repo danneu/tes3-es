@@ -123,7 +123,10 @@ earlier owner call go to the owner.
   (1423940912733117866, protected hissing line) still says "tiene
   preguntasss" where its recording says "wants something"; Atk_HF010
   keeps "AAAAAAYYYY." on its Spanish clip where the English says
-  "Hurrragh!".
+  "Hurrragh!". Owner, to hear: the lines bracketed "[Gruñe]",
+  "[Sisea]", "[Suspira]" and "[Olfatea]" carry the master's label only,
+  which PfP's transcriptions often contradict; a heard sound gets a
+  `said.tsv` row and its spelling (DEC-0538(3)).
 - **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
   `Fe de erratas (es)`, is built on the whole set: each record's rows are
   judged together on its last definition, and the record yields whole

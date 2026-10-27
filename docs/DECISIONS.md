@@ -1321,14 +1321,6 @@ Rejected:
 - The passive for Restore: with an agent it is a calque.
 - Changing only the batch items: their twins would split.
 
-## DEC-0360. Stage directions stay directions, as in vanilla (2026-10-20)
-
-Rule: Where the English subtitle is a direction for the actor, the Spanish is the same direction, one form per English form, with the English punctuation: Groan "Gemido.", Grunt and Growl "Gruñido.", Growls "Gruñe", Cough "Tos", Yell "Alarido.", Whistle and Whistles "Silbido.", Whistling "Silbando.", Sniff "Olfateo.", Clears or Clearing throat "Se aclara la garganta.", Gasp "Jadeo.", Sigh "Suspiro.", Scream "Grito.", Humm, Humming and Humms "Canturreo.", Hiss "Siseo", Hisses "Sisea", Roar "Rugido", Wheeze "Resuello", Purr "Ronroneo.", Purrs "Ronronea.", Squeak "Chillido". Another direction of that kind follows the pattern. A subtitle that writes a sound keeps its sound (DEC-0194, DEC-0331), and a line with a Spanish clip is listed, not changed.
-
-Why: vanilla's direction is what English players read; a subtitle can only guess at the sound the clip makes.
-
-Rejected: rendering directions as sounds varied across siblings; it guesses, and it splits identical twins ("Gemido." beside "¡Nnngh!" for one speaker).
-
 ## DEC-0364. One English term, one Spanish term: "buscar un sanador", "clase de armadura" (2026-10-20)
 
 Rule: "Find a healer" is "buscar un sanador" in every line, settled per sentence even against verified keeps; "Find healing" is "buscar a alguien que te cure" (the Redguard "curarte"), and the Nord "Get to a healer" is "Ve con un sanador". "Armor Rating" is "clase de armadura", as sArmorRating, lower case mid-sentence. A twin with the same English matches its siblings whole. DetectAnimal lists what counts in the Calm, Frenzy, Demoralize and Rally list words, and "all classes of monsters" is "todos los tipos de monstruos".
@@ -1619,8 +1611,8 @@ Rejected: holding rows off mod records; builds with and without PfP; ruling each
 
 ## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
 
-Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared in `layers/core/tables/said.tsv` with their evidence (PfP's transcription, the script comment, the owner's ear). (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell keeps a bracketed description ("[Silbido]"). (4) A line with a Spanish clip changes only by the owner (DEC-0341).
+Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry or stage direction is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell, or one no transcription confirms, takes a bracketed description ("[Silbido]", "[Gruñe]") until heard. (4) A line with a Spanish clip changes only by the owner (DEC-0341).
 
 Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
 
-Rejected: leaving the fix to pfp (core-only players read wrong words); following every PfP text change; keeping vanilla's descriptions ("Gruñido." reads as a spoken word).
+Rejected: leaving the fix to pfp; following every PfP text change; keeping vanilla's descriptions ("Gruñido." reads as a spoken word).
