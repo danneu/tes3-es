@@ -426,53 +426,6 @@
     "flags": "",
     "id": "10375105981331029861",
     "prev_id": "14583197762507724587F",
-    "next_id": "10375105981331029861F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "eigma",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\n\\f\\Hlo_NF089.mp3",
-    "text": "Hoy es tu día de suerte, forastero, así que te escucho.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "TalkedToPc",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";eigma; Todd - outlander edited from wav, but still in text\r\nForceGreeting"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "10375105981331029861F",
-    "prev_id": "10375105981331029861",
     "next_id": "1556612509587720688",
     "data": {
       "dialogue_type": "Voice",
@@ -488,7 +441,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF089.mp3",
-    "text": "Hoy es tu día de suerte, forastera, así que te escucho.",
+    "text": "Hoy es tu día de suerte, así que te escucho.",
     "filters": [
       {
         "index": 0,
@@ -500,17 +453,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";eigma; Todd - outlander edited from wav, but still in text\r\nForceGreeting"
@@ -519,43 +461,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1556612509587720688",
-    "prev_id": "10375105981331029861F",
-    "next_id": "1556612509587720688F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "eigma",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\n\\f\\Hlo_NF089.mp3",
-    "text": "Hoy es tu día de suerte, forastero, así que te escucho.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";eigma; ; Todd - outlander edited from wav, but still in text"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1556612509587720688F",
-    "prev_id": "1556612509587720688",
+    "prev_id": "10375105981331029861",
     "next_id": "306538261525311006",
     "data": {
       "dialogue_type": "Voice",
@@ -571,74 +477,15 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF089.mp3",
-    "text": "Hoy es tu día de suerte, forastera, así que te escucho.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      }
-    ],
+    "text": "Hoy es tu día de suerte, así que te escucho.",
+    "filters": [],
     "script_text": ";eigma; ; Todd - outlander edited from wav, but still in text"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "306538261525311006",
-    "prev_id": "1556612509587720688F",
-    "next_id": "306538261525311006F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "kar alber",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\n\\f\\Hlo_NF111.mp3",
-    "text": "Estoy preparada para cualquier cosa. Adelante, forastero.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "TalkedToPc",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";Kar Alber; Todd - outlander edited from wav, but still in text\r\nForceGreeting"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "306538261525311006F",
-    "prev_id": "306538261525311006",
+    "prev_id": "1556612509587720688",
     "next_id": "28782151411457219121",
     "data": {
       "dialogue_type": "Voice",
@@ -654,7 +501,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF111.mp3",
-    "text": "Estoy preparada para cualquier cosa. Adelante, forastera.",
+    "text": "Estoy lista para lo que sea. Adelante.",
     "filters": [
       {
         "index": 0,
@@ -666,17 +513,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";Kar Alber; Todd - outlander edited from wav, but still in text\r\nForceGreeting"
@@ -685,43 +521,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28782151411457219121",
-    "prev_id": "306538261525311006F",
-    "next_id": "28782151411457219121F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "kar alber",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\n\\f\\Hlo_NF111.mp3",
-    "text": "Estoy preparada para cualquier cosa. Adelante, forastero.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";Kar Alber; Todd - outlander edited from wav, but still in text"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "28782151411457219121F",
-    "prev_id": "28782151411457219121",
+    "prev_id": "306538261525311006",
     "next_id": "25583182332386728332",
     "data": {
       "dialogue_type": "Voice",
@@ -737,27 +537,15 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF111.mp3",
-    "text": "Estoy preparada para cualquier cosa. Adelante, forastera.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      }
-    ],
+    "text": "Estoy lista para lo que sea. Adelante.",
+    "filters": [],
     "script_text": ";Kar Alber; Todd - outlander edited from wav, but still in text"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "25583182332386728332",
-    "prev_id": "28782151411457219121F",
+    "prev_id": "28782151411457219121",
     "next_id": "3095012048882029465",
     "data": {
       "dialogue_type": "Voice",
@@ -3949,7 +3737,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM113.mp3",
-    "text": "Saludos, muthersera.",
+    "text": "Saludos, muthsera.",
     "filters": [],
     "script_text": ""
   },
@@ -6307,7 +6095,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\m\\Hlo_AM071.mp3",
-    "text": "Disculpa, saer.",
+    "text": "Disculpa, ser.",
     "filters": [],
     "script_text": ";Class=Slave"
   },
@@ -10525,7 +10313,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\a\\m\\Hlo_AM000c.mp3",
-    "text": "Gruñido.",
+    "text": "¡Ungh!",
     "filters": [
       {
         "index": 0,
@@ -15542,7 +15330,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\f\\Hlo_RF049.mp3",
-    "text": "¿Te metiste en una pelea? Parece que perdiste. Ve y consigue una cura.",
+    "text": "¿Te metiste en una pelea? Parece que perdiste. Busca quien te cure.",
     "filters": [
       {
         "index": 0,
@@ -34715,7 +34503,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM006.mp3",
-    "text": "Ah, otro tonto con orejas puntiagudas.",
+    "text": "Ah, otro rey de la nada con orejas puntiagudas.",
     "filters": [
       {
         "index": 0,
@@ -34762,7 +34550,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM006.mp3",
-    "text": "Ah, otra tonta con orejas puntiagudas.",
+    "text": "Ah, otra reina de la nada con orejas puntiagudas.",
     "filters": [
       {
         "index": 0,
@@ -39302,6 +39090,53 @@
     "flags": "",
     "id": "2031424346259410747",
     "prev_id": "27433243979911722",
+    "next_id": "2031424346259410747F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\Hlo_IF115.mp3",
+    "text": "¿De qué se trata, forastero?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2031424346259410747F",
+    "prev_id": "2031424346259410747",
     "next_id": "940216941280823980",
     "data": {
       "dialogue_type": "Voice",
@@ -39317,7 +39152,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF115.mp3",
-    "text": "¿De qué se trata?",
+    "text": "¿De qué se trata, forastera?",
     "filters": [
       {
         "index": 0,
@@ -39329,6 +39164,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -39337,7 +39183,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "940216941280823980",
-    "prev_id": "2031424346259410747",
+    "prev_id": "2031424346259410747F",
     "next_id": "46851633764555279",
     "data": {
       "dialogue_type": "Voice",
@@ -42166,53 +42012,6 @@
     "flags": "",
     "id": "1395210481083328714",
     "prev_id": "1085814486111575821F",
-    "next_id": "1395210481083328714F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Imperial",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\i\\f\\Hlo_IF055.mp3",
-    "text": "Aplaudo tu creatividad, pero las mantas de guar no son para llevarlas puestas, forastero.",
-    "filters": [
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcClothingModifier",
-        "comparison": "LessEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 75
-        }
-      },
-      {
-        "index": 5,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";NPCReputation>=40;ClothingMod>=1000; todd - wav has 'outlander'"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1395210481083328714F",
-    "prev_id": "1395210481083328714",
     "next_id": "24433157161973731524",
     "data": {
       "dialogue_type": "Voice",
@@ -42228,7 +42027,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\f\\Hlo_IF055.mp3",
-    "text": "Aplaudo tu creatividad, pero las mantas de guar no son para llevarlas puestas, forastera.",
+    "text": "Aplaudo tu creatividad, pero las mantas de guar no son para llevarlas puestas.",
     "filters": [
       {
         "index": 1,
@@ -42240,17 +42039,6 @@
           "type": "Integer",
           "data": 75
         }
-      },
-      {
-        "index": 5,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";NPCReputation>=40;ClothingMod>=1000; todd - wav has 'outlander'"
@@ -42259,7 +42047,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24433157161973731524",
-    "prev_id": "1395210481083328714F",
+    "prev_id": "1395210481083328714",
     "next_id": "12741196412521811817",
     "data": {
       "dialogue_type": "Voice",
@@ -49628,7 +49416,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM049.mp3",
-    "text": "Eso se ve mal, forastero. Alguna cura podría ayudarte.",
+    "text": "Eso se ve bastante mal, forastero. Te vendría bien curarte.",
     "filters": [
       {
         "index": 0,
@@ -49675,7 +49463,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\r\\m\\Hlo_RM049.mp3",
-    "text": "Eso se ve mal, forastera. Alguna cura podría ayudarte.",
+    "text": "Eso se ve bastante mal, forastera. Te vendría bien curarte.",
     "filters": [
       {
         "index": 0,
@@ -52031,7 +51819,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM133.mp3",
-    "text": "¡Tápate!",
+    "text": "¡Jajajaja! ¡Tápate!",
     "filters": [
       {
         "index": 0,
@@ -55821,7 +55609,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM073.mp3",
-    "text": "Odio este tiempo.",
+    "text": "Solo los tontos se sienten a gusto con estas tormentas.",
     "filters": [
       {
         "index": 0,
@@ -61437,7 +61225,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF109.mp3",
-    "text": "No tienes que tener miedo. Solo los tontos se ganan mi ira.",
+    "text": "No tienes por qué tener miedo. Te doy la bienvenida. Solo los tontos se ganan mi ira.",
     "filters": [
       {
         "index": 0,
@@ -61617,7 +61405,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF104.mp3",
-    "text": "Qué inquietante, estás herido, amigo. Deberías buscar un sanador.",
+    "text": "Qué inquietante, estás malherido, amigo. Deberías buscar un sanador, rápido.",
     "filters": [
       {
         "index": 0,
@@ -61664,7 +61452,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF104.mp3",
-    "text": "Qué inquietante, estás herida, amiga. Deberías buscar un sanador.",
+    "text": "Qué inquietante, estás malherida, amiga. Deberías buscar un sanador, rápido.",
     "filters": [
       {
         "index": 0,
@@ -63343,7 +63131,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF079.mp3",
-    "text": "Apenas un rasguño.",
+    "text": "Hmmm... apenas un rasguño.",
     "filters": [
       {
         "index": 0,
@@ -66539,7 +66327,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF013.mp3",
-    "text": "Búscate otro lugar para morir.",
+    "text": "¡Ugh! Busca otro lugar donde morir.",
     "filters": [
       {
         "index": 0,
@@ -67357,7 +67145,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\o\\f\\Hlo_OF000c.mp3",
-    "text": "¡Hmph!",
+    "text": "¡Ugh!",
     "filters": [
       {
         "index": 0,
@@ -67605,7 +67393,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF133.mp3",
-    "text": "¿Olvidaste tus ropas?",
+    "text": "¿Se te olvidó la ropa? ¡Jajajajajaja!",
     "filters": [
       {
         "index": 0,
@@ -67995,7 +67783,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF130.mp3",
-    "text": "¡Estás casi muerto! ¡Deberías curarte!",
+    "text": "¡Ugh! ¡Estás casi muerto! ¡Deberías curarte!",
     "filters": [
       {
         "index": 0,
@@ -68042,7 +67830,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF130.mp3",
-    "text": "¡Estás casi muerta! ¡Deberías curarte!",
+    "text": "¡Ugh! ¡Estás casi muerta! ¡Deberías curarte!",
     "filters": [
       {
         "index": 0,
@@ -69495,7 +69283,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF107.mp3",
-    "text": "Estás enfermo. Ve con un sanador, amigo, antes de que nos infectes a todos.",
+    "text": "¡Ugh! ¡Estás enfermo! Ve con un sanador, amigo, antes de que nos infectes a todos.",
     "filters": [
       {
         "index": 0,
@@ -69542,7 +69330,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF107.mp3",
-    "text": "Estás enferma. Ve con un sanador, amiga, antes de que nos infectes a todos.",
+    "text": "¡Ugh! ¡Estás enferma! Ve con un sanador, amiga, antes de que nos infectes a todos.",
     "filters": [
       {
         "index": 0,
@@ -70703,7 +70491,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF086.mp3",
-    "text": "¿Has visto algún elfo?",
+    "text": "¿Has visto algún elfo? ¡Jajajajajaja!",
     "filters": [],
     "script_text": ""
   },
@@ -72120,7 +71908,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF057.mp3",
-    "text": "No te quedes ahí.",
+    "text": "No te quedes ahí. ¡Muévete!",
     "filters": [],
     "script_text": ""
   },
@@ -73543,7 +73331,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\f\\Hlo_NF029.mp3",
-    "text": "¿Estás aquí para retarme? No lo creo.",
+    "text": "¿Vienes a retarme? ¡Je je! No lo creo.",
     "filters": [
       {
         "index": 0,
@@ -74695,7 +74483,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\n\\f\\Hlo_NF000c.mp3",
-    "text": "¡Bah!",
+    "text": "¡Ugh!",
     "filters": [
       {
         "index": 0,
@@ -74874,7 +74662,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM133.mp3",
-    "text": "¿Olvidaste tus ropas?",
+    "text": "¿Se te olvidó la ropa? ¡Jajajajajaja!",
     "filters": [
       {
         "index": 0,
@@ -77962,7 +77750,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM086.mp3",
-    "text": "¿Has visto algún elfo?",
+    "text": "¿Has visto algún elfo? ¡Jajajajajaja!",
     "filters": [],
     "script_text": ""
   },
@@ -80743,7 +80531,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\n\\m\\Hlo_NM029.mp3",
-    "text": "¿Estás aquí para retarme? No lo creo.",
+    "text": "¿Vienes a retarme? ¡Ja! No lo creo.",
     "filters": [
       {
         "index": 0,
@@ -84519,6 +84307,53 @@
     "flags": "",
     "id": "2694137191034629035",
     "prev_id": "229011694229517554",
+    "next_id": "2694137191034629035F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\m\\Hlo_IM132.mp3",
+    "text": "Encantado de conocerte, forastero. ¿Qué pasa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2694137191034629035F",
+    "prev_id": "2694137191034629035",
     "next_id": "746186832101331349",
     "data": {
       "dialogue_type": "Voice",
@@ -84534,7 +84369,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\i\\m\\Hlo_IM132.mp3",
-    "text": "Encantado de conocerte.",
+    "text": "Encantado de conocerte, forastera. ¿Qué pasa?",
     "filters": [
       {
         "index": 0,
@@ -84546,6 +84381,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=40"
@@ -84554,7 +84400,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "746186832101331349",
-    "prev_id": "2694137191034629035",
+    "prev_id": "2694137191034629035F",
     "next_id": "2142238361497612558",
     "data": {
       "dialogue_type": "Voice",
@@ -97265,6 +97111,42 @@
     "flags": "",
     "id": "41213215949195203",
     "prev_id": "176536562214824501",
+    "next_id": "41213215949195203F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 10,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "Apothecary Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\h\\m\\Srv_HM006.mp3",
+    "text": "Pones a prueba mi paciencia, forastero.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=80 Apothecary service"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "41213215949195203F",
+    "prev_id": "41213215949195203",
     "next_id": "894511381898430427",
     "data": {
       "dialogue_type": "Voice",
@@ -97280,15 +97162,27 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\h\\m\\Srv_HM006.mp3",
-    "text": "Pones a prueba mi paciencia.",
-    "filters": [],
+    "text": "Pones a prueba mi paciencia, forastera.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Random100>=80 Apothecary service"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "894511381898430427",
-    "prev_id": "41213215949195203",
+    "prev_id": "41213215949195203F",
     "next_id": "27441813594421757",
     "data": {
       "dialogue_type": "Voice",
@@ -106737,7 +106631,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\h\\f\\Hlo_HF000c.mp3",
-    "text": "¡Hmph!",
+    "text": "¡Ugh!",
     "filters": [
       {
         "index": 0,
@@ -121360,7 +121254,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\d\\f\\Hlo_DF000c.mp3",
-    "text": "Gemido.",
+    "text": "¡Aaagh!",
     "filters": [
       {
         "index": 0,
@@ -145659,7 +145553,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\b\\f\\Hlo_BF019.mp3",
-    "text": "¡Márchate antes de que me contagies!",
+    "text": "¡Puaj! ¡Márchate antes de que me contagies!",
     "filters": [
       {
         "index": 0,
@@ -146027,7 +145921,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\b\\f\\Hlo_BF013.mp3",
-    "text": "Quien te haya dado semejante paliza merece una recompensa.",
+    "text": "Quien te haya dado semejante paliza merece un trago.",
     "filters": [
       {
         "index": 0,
@@ -150243,6 +150137,42 @@
     "flags": "",
     "id": "17721119981176327028",
     "prev_id": "10457199832667418220",
+    "next_id": "17721119981176327028F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 50,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "Savant Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\b\\m\\Srv_BM014.mp3",
+    "text": "Buen día, forastero. ¿Puedo serte de ayuda?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Savant; todd - 'Good day to you, outlander. Can I be of service to you?'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17721119981176327028F",
+    "prev_id": "17721119981176327028",
     "next_id": "24007271921141316012",
     "data": {
       "dialogue_type": "Voice",
@@ -150258,15 +150188,27 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "Vo\\b\\m\\Srv_BM014.mp3",
-    "text": "¿Puedo serte de ayuda?",
-    "filters": [],
+    "text": "Buen día, forastera. ¿Puedo serte de ayuda?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Savant; todd - 'Good day to you, outlander. Can I be of service to you?'"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24007271921141316012",
-    "prev_id": "17721119981176327028",
+    "prev_id": "17721119981176327028F",
     "next_id": "2444316884750616058",
     "data": {
       "dialogue_type": "Voice",
@@ -170782,7 +170724,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF139.mp3",
-    "text": "Sisea",
+    "text": "¡Sssss!",
     "filters": [
       {
         "index": 0,
@@ -172438,7 +172380,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF113.mp3",
-    "text": "Saludos, muthersera.",
+    "text": "Saludos, muthsera.",
     "filters": [],
     "script_text": ""
   },
@@ -177828,7 +177770,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\a\\f\\Hlo_AF021.mp3",
-    "text": "Sisea",
+    "text": "¡Sssss!",
     "filters": [
       {
         "index": 0,

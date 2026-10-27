@@ -1619,8 +1619,8 @@ Rejected: holding rows off mod records; builds with and without PfP; ruling each
 
 ## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
 
-Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared in `layers/core/tables/said.tsv` with their evidence (PfP's transcription, the script comment, the owner's ear). (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry is spelled as the Spanish sound of its recording, also where PfP describes it ("Grunt." over a grunt is "¡Ungh!"; owner, 2026-10-27); a description stays only where vanilla writes one. (4) A line with a Spanish clip changes only by the owner (DEC-0341).
+Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared in `layers/core/tables/said.tsv` with their evidence (PfP's transcription, the script comment, the owner's ear). (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell keeps a bracketed description ("[Silbido]"). (4) A line with a Spanish clip changes only by the owner (DEC-0341).
 
 Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
 
-Rejected: leaving the fix to pfp (core-only players read wrong words); following every PfP text change.
+Rejected: leaving the fix to pfp (core-only players read wrong words); following every PfP text change; keeping vanilla's descriptions ("Gruñido." reads as a spoken word).

@@ -87,13 +87,6 @@ earlier owner call go to the owner.
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.
-- **Hit "Fetcher!" clips to hear** (DEC-0388; owner, from RUN-A375).
-  Five Hit lines say "Fetcher!", but their script comment says the
-  clip does not: i/f/Hit_IF003, o/f/Hit_OF003, h/f/Hit_HF003,
-  b/m/Hit_BM003, a/f/Hit_AF003. RUN-A375 split them ("¡Recadero!" /
-  "¡Recadera!"); none has a Spanish clip. If the owner hears grunts, the
-  male text becomes the grunt and the twins are undone (`player_sex
-  unsplit`).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's clip until the owner makes it its own.
 - **Preferred locale** (owner; not a call). No release file sets
@@ -124,12 +117,13 @@ earlier owner call go to the owner.
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
-- **Recordings' words** (DEC-0538, TOOL-0539). `pfp:said` lists 539 open
-  PfP rewrites of voiced lines (`tmp/pfp/said-rewrites.tsv`; 246 differ
-  only in spelling or punctuation). Next: a batch that writes `said.tsv`
-  rows and core's Spanish, reusing pfp's own Spanish where it has it,
-  with the lines on a Spanish clip sent to the owner; then move pfp's
-  entries for followed lines into core, a split's halves together.
+- **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
+  rewrite of a voiced line (`said.tsv`, brief
+  `docs/briefs/20261027-said-brief.md`). Owner: Hlo_AF070
+  (1423940912733117866, protected hissing line) still says "tiene
+  preguntasss" where its recording says "wants something"; Atk_HF010
+  keeps "AAAAAAYYYY." on its Spanish clip where the English says
+  "Hurrragh!".
 - **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
   `Fe de erratas (es)`, is built on the whole set: each record's rows are
   judged together on its last definition, and the record yields whole
