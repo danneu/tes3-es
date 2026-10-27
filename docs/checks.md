@@ -547,7 +547,9 @@ tools write the data files; edit them by hand only where noted.
   voice.
 - `layers/<layer>/voice/tones.tsv` (path, tone, direction): a line's tone
   override and its own direction; `tools/voice/tones.py#resolve` is the one
-  place a tone is decided (TOOL-0527). Hand edits are fine.
+  place a tone is decided (TOOL-0527). Hand edits are fine; write a
+  direction's tags joined by bare commas ("gruff,slow"), which a unit test
+  checks.
 - `layers/<layer>/voice/provenance.json`: how each file was made, a clip
   with its review state or a no-speech mark (TOOL-0507). Only the tools
   write it.

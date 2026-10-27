@@ -46,13 +46,14 @@ _TAG = re.compile(r"\[([^\]]*)\]")
 
 
 def plain_direction(direction: str) -> str:
-    """A direction as the owner types and reads it: its tags joined by
-    commas, with no brackets. The send adds them
+    """A direction as the owner types and reads it, in its one written form:
+    its tags, bracketed or typed, split at commas and joined by bare commas
+    ("gruff,slow"), with no brackets. The send adds them
     (`tools/voice/ui/eleven.py#directed_text`), since a v3/v4 model reads
     only bracketed words as tags."""
-    tags = [tag.strip() for tag in _TAG.findall(direction)]
-    rest = _TAG.sub(" ", direction).strip(" ,")
-    return ", ".join([tag for tag in tags if tag] + ([" ".join(rest.split())] if rest else []))
+    parts = _TAG.findall(direction) + [_TAG.sub(",", direction)]
+    tags = (" ".join(tag.split()) for part in parts for tag in part.split(","))
+    return ",".join(tag for tag in tags if tag)
 
 
 @dataclass(frozen=True)
@@ -137,7 +138,8 @@ def set_override(table: Path, path: str, tone: str | None = None,
 
 def _set_override(table: Path, path: str, tone: str | None,
                   direction: str | None) -> Override:
-    """`set_override`'s read, change and write, under its lock."""
+    """`set_override`'s read, change and write, under its lock. Every row is
+    written in `plain_direction`'s form, so one write tidies a hand edit."""
     rows: dict[str, tuple[str, Override]] = {}
     if table.is_file():
         with table.open(encoding="utf-8", newline="") as stream:
@@ -145,7 +147,8 @@ def _set_override(table: Path, path: str, tone: str | None,
                 kept = (row.get("path") or "").strip()
                 if kept:
                     rows[kept.casefold()] = (kept, Override(
-                        (row.get("tone") or "").strip(), (row.get("direction") or "").strip()))
+                        (row.get("tone") or "").strip(),
+                        plain_direction(row.get("direction") or "")))
     old = rows.get(path.casefold(), (path, Override()))[1]
     new = Override(
         old.tone if tone is None else tone.strip(),

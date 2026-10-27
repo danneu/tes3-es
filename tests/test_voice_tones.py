@@ -1,11 +1,13 @@
 """A line's tone: prefix rule, per-line override, and the bank's tone voices
 (plan/261023-0940/D1-D3, I4, I6)."""
+import csv
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
 from unittest import mock
 
+from tools.layout import tree
 from tools.voice import tones
 from tools.voice.ui import catalog, eleven, server, store
 
@@ -92,6 +94,13 @@ class OverrideTableTests(unittest.TestCase):
         ])
         tones.set_override(self.table, "d/m/Hlo_DM002.mp3", tone="")
         self.assertNotIn("d/m/hlo_dm002.mp3", tones.read_overrides(self.table))
+
+    def test_a_write_normalizes_every_row(self) -> None:
+        self.table.write_text("path\ttone\tdirection\nd/m/Hlo_DM001.mp3\t\tgruff, slow\n",
+                              encoding="utf-8")
+        tones.set_override(self.table, "d/m/Hlo_DM002.mp3", direction="[angry]")
+        self.assertEqual(self.table.read_text(encoding="utf-8").splitlines()[1],
+                         "d/m/Hlo_DM001.mp3\t\tgruff,slow")
 
     def test_an_unknown_tone_is_refused(self) -> None:
         with self.assertRaises(ValueError):
@@ -197,10 +206,20 @@ class PlainDirectionTests(unittest.TestCase):
     """The owner never types brackets; the send adds them (eleven.directed_text)."""
 
     def test_brackets_come_off_and_tags_join_with_commas(self) -> None:
-        self.assertEqual(tones.plain_direction("[slow, angry]"), "slow, angry")
-        self.assertEqual(tones.plain_direction("[slow][angry]"), "slow, angry")
-        self.assertEqual(tones.plain_direction(" slow,  angry "), "slow, angry")
+        self.assertEqual(tones.plain_direction("[slow, angry]"), "slow,angry")
+        self.assertEqual(tones.plain_direction("[slow][angry]"), "slow,angry")
+        self.assertEqual(tones.plain_direction(" slow,  angry "), "slow,angry")
+        self.assertEqual(tones.plain_direction("gruff, very  slowly,,"), "gruff,very slowly")
         self.assertEqual(tones.plain_direction(""), "")
+
+    def test_the_committed_table_is_in_that_form(self) -> None:
+        # Every write normalizes the table; this catches a hand edit.
+        table = tree().path("core", "voice-tones")
+        with table.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                direction = row.get("direction") or ""
+                with self.subTest(path=row["path"]):
+                    self.assertEqual(direction, tones.plain_direction(direction))
 
     def test_a_plain_direction_is_sent_as_one_tag(self) -> None:
         self.assertEqual(eleven.directed_text("slow, angry", "¡Fuera!", "eleven_v4"),

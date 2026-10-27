@@ -159,7 +159,7 @@ export function TagButtons(props) {
   const parts = () => split(props.value);
   const toggle = (tag) => {
     const now = parts();
-    props.onChange((now.includes(tag) ? now.filter((t) => t !== tag) : [...now, tag]).join(", "));
+    props.onChange((now.includes(tag) ? now.filter((t) => t !== tag) : [...now, tag]).join(","));
   };
   const add = (ev) => {
     if (ev.key !== "Enter") return;
@@ -169,7 +169,7 @@ export function TagButtons(props) {
     const tags = props.tags || [];
     props.onTags([...tags, ...typed.filter((t) => !tags.includes(t))]);
     const now = parts();
-    props.onChange([...now, ...typed.filter((t) => !now.includes(t))].join(", "));
+    props.onChange([...now, ...typed.filter((t) => !now.includes(t))].join(","));
   };
   return (
     <span class="tag-buttons">

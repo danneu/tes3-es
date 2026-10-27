@@ -992,3 +992,11 @@ Rule: `bookart --check` measures each label's letters with the layer's font and 
 Why: the crop is clamped to the canvas (`tools/build/bookart.py#crop`), so a label set past an edge would ship cut off, and nothing said so; checking a map edit meant opening the scroll in game.
 
 Rejected: checking only when drawing (a table edit that is never redrawn goes unseen); skipping the check without MW_DATA (`align` needs it anyway, so a silent skip would only hide a gap); widening the canvas to fit (the map would change shape for a label that belongs elsewhere).
+
+## TOOL-0541. A direction has one written form (2026-10-27, amends TOOL-0527)
+
+Rule: a line's direction in `voice-tones` is its tags, bracketed or typed, split at commas and joined by bare commas ("gruff,slow"). Every write of the table rewrites each row in that form (`tools/voice/tones.py#plain_direction`), the voice UI's tag picker joins tags the same way, and a unit test fails a committed row in any other.
+
+Why: the table held "gruff,slow", "gruff, slow" and "haughty, patronizing,shouting" side by side. Typed text kept its spacing, and a write tidied only the row it changed, so one direction read three ways and a search for it missed two.
+
+Rejected: ", " as the form (the owner's choice is bare commas); tidying the file once (the next write or hand edit drifts again); refusing a non-canonical row on read (a hand edit would stop the voice UI).
