@@ -29,7 +29,7 @@ the better of the draft and core's "es", or write a correction:
    described: "Grunt." or "Groan." over a grunt becomes "¡Ungh!" or
    "¡Aaagh!", not "Gruñido." (DEC-0538(3)). A description stays only
    where the master wrote one (bracketed or not, follow "en"'s form:
-   "[Whistle]" is "[Silbido]").
+   "[Whistle]" is "[Silba]").
 3. Spelled cries follow core's spellings: Spanish sound words ("¡Ja!",
    "¡Jajaja!", "¡Ay!") and the "¡...!" pair for an exclamation.
 4. Twins: lines with identical English and filters get identical Spanish.

@@ -1611,7 +1611,7 @@ Rejected: holding rows off mod records; builds with and without PfP; ruling each
 
 ## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
 
-Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry or stage direction is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell, or one no transcription confirms, takes a bracketed description ("[Silbido]", "[Gruñe]") until heard. (4) A line with a Spanish clip changes only by the owner (DEC-0341).
+Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry or stage direction is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell, or one no transcription confirms, takes a bracketed description ("[Gruñe]", "[Silba]") until heard. (4) A line with a Spanish clip changes only by the owner (DEC-0341).
 
 Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
 
