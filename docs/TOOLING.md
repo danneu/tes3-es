@@ -813,11 +813,11 @@ Rejected: a clone per tone for every bank (30 slots cannot hold them; fear has a
 
 ## TOOL-0514. Fill marks likely nonspeech; the owner confirms in review (2026-10-24)
 
-Rule: a pain line, a line whose English is one word naming a sound ("Sigh."), or one whose Spanish reads as its English is a grunt candidate (`tools/voice/ui/catalog.py#grunt_candidate`); a file no text describes is likely nonspeech too. `just voice-fill` marks each unvoiced, unmarked one no speech with `review: auto` before it spends credits (`tools/voice/baseline.py#auto_mark`). Review plays those marks' English: keep confirms one; voice it swaps it for a candidate, and a line with a candidate or clip is never marked again.
+Rule: a pain line, a bracketed direction ("[Gruñe]", an ElevenLabs tag), a line whose English is one word naming a sound ("Sigh."), or one whose Spanish reads as its English is a grunt candidate (`tools/voice/ui/catalog.py#grunt_candidate`); so is a file no text describes. `just voice-fill` marks each unvoiced, unmarked one no speech (`review: auto`) before spending credits (`tools/voice/baseline.py#auto_mark`). Review plays those marks' English: keep confirms one, voice it swaps it for a candidate; a line with a candidate or clip is never marked again.
 
 Why: the owner wants nonspeech skipped without a hand pass first. Equal text is not proof ("¡No!" is a word, plan/261023-0940/E5), so every mark waits for the owner's ear. A named sound ("Humm." / "Canturreo.") never reads as its English; h/f's fill voiced the word.
 
-Rejected: marks with no review (a word would keep its English unheard); proposing only (plan/261023-0940/D4), a hand pass per bank before every fill.
+Rejected: marks with no review (a word would keep its English unheard); proposing only (plan/261023-0940/D4), a hand pass before every fill.
 
 ## TOOL-0515. `just play` starts every layer's fresh build in a profile of its own (2026-10-24)
 

@@ -94,14 +94,18 @@ SOUND_WORDS: frozenset[str] = frozenset({
 def grunt_candidate(entry: dict[str, Any]) -> bool:
     """Report whether a line with Spanish text is likely a grunt that keeps
     its English audio: a pain line, since those are grunts, groans and
-    screams whose text often names the sound ("Grunt." / "Gruñido."), a line
-    whose English is one word naming a sound (`SOUND_WORDS`), or a line
-    whose Spanish sounds as its English (`grunt_sound`). A few are words
-    ("¡No!", "Fetcher!"), so fill marks them for the owner to confirm in
-    review (`tools/voice/baseline.py#auto_mark`)."""
+    screams whose text often names the sound ("Grunt." / "Gruñido."), a
+    bracketed stage direction ("[Gruñe]", DEC-0538(3)), which ElevenLabs
+    would drop as an audio tag, a line whose English is one word naming a
+    sound (`SOUND_WORDS`), or a line whose Spanish sounds as its English
+    (`grunt_sound`). A few are words ("¡No!", "Fetcher!"), so fill marks
+    them for the owner to confirm in review
+    (`tools/voice/baseline.py#auto_mark`)."""
     spanish = str(entry.get("spanish") or "")
     if not spanish.strip():
         return False
+    if re.fullmatch(r"\[[^\]]*\]", spanish.strip()):
+        return True
     if tones.prefix_tone(str(entry.get("path") or "")) == "pain":
         return True
     english = str(entry.get("english") or "")

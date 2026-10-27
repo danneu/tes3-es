@@ -34,6 +34,15 @@ class GruntCandidateTests(unittest.TestCase):
         # A one-word line that says a word is not.
         self.assertFalse(catalog.grunt_candidate(line("h/f/Idl_HF009.mp3", "Strange.", "Qué raro.")))
 
+    def test_a_bracketed_stage_direction_is_proposed(self) -> None:
+        # DEC-0538(3) brackets a direction; ElevenLabs drops bracketed text
+        # as audio tags, so a take of it sends nothing.
+        self.assertTrue(catalog.grunt_candidate(line("o/m/Idl_OM007.mp3", "Clearing throat.",
+                                                     "[Se aclara la garganta]")))
+        # Words around a bracket are speech.
+        self.assertFalse(catalog.grunt_candidate(line("o/m/Idl_OM008.mp3", "Hmm. Strange.",
+                                                      "[Suspira] Qué raro.")))
+
     def test_a_translated_or_empty_line_is_not(self) -> None:
         self.assertFalse(catalog.grunt_candidate(line("h/f/Fle_HF001.mp3", "Help!", "¡Socorro!")))
         self.assertFalse(catalog.grunt_candidate(line("h/f/Hit_HF002.mp3", "", "")))
