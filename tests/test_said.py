@@ -62,6 +62,7 @@ class TableTests(unittest.TestCase):
     def test_an_id_ending_in_f_is_a_twin_only_when_aligned_as_one(self) -> None:
         self.assertEqual(said.line_key('Hello', '12F', 'id'), ('hello', '12F'))
         self.assertEqual(said.line_key('Hello', '12F', 'player-sex-copy'), ('hello', '12'))
+        self.assertEqual(said.line_key('Hello', '12f', 'player-sex-copy'), ('hello', '12'))
 
 
 class RewriteTests(unittest.TestCase):

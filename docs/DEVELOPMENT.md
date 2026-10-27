@@ -95,7 +95,12 @@ A pass that edits many records against a written spec runs on
    of `docs/briefs/20261016-links-brief-paragraph.md`.
 2. `just run prepare` extracts the batches.
 3. The workflow sends each chunk to a writer, then to an Opus verifier,
-   which fixes clear defects and reports disputes.
+   which fixes clear defects and reports disputes. Where a script already
+   wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass
+   `prewritten: true` and only the verifiers run. A workflow edited in
+   this session runs from its file (`scriptPath`): a launch by name runs
+   the copy read when the session started, and that copy drops an
+   argument it does not know.
 4. The owner decides the disputes.
 5. `just run finish <args> --apply` writes the chunks and the player-sex
    verdicts and runs the checks. Commit with the subject it drafts, which

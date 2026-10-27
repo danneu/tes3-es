@@ -63,7 +63,7 @@ from tools.checks.name_width import NameWidths
 from tools.edit import sentence_case
 from tools.layout import Tree
 from tools.tree import markers
-from tools.tree.aligned import AlignedRow, read_aligned, require_unique
+from tools.tree.aligned import AlignedRow, read_aligned, require_unique, said_english
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
@@ -696,7 +696,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
             explanation, expected_forms, applied_exception, applied_rule))
 
     for row in rows:
-        original = unescape(row["en"])
+        # A voiced line translates what its recording says (DEC-0538).
+        original = unescape(said_english(row))
         # An explicit link `@form#` reads as its form (tools/tree/markers.py).
         english, spanish = fold(original), fold(markers.shown(unescape(row["es"])))
         word_sets: dict[str, set[str]] = {}
@@ -772,7 +773,7 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                 'A name shortened to fit its length limit drops a preposition '
                 'or article; it never writes "d" for "de".', [25]))
         if row["type"] != "Npc":
-            for word in lowered_names(unescape(row["en"]), spanish, people):
+            for word in lowered_names(original, spanish, people):
                 report.findings.append(Diagnostic(
                     "divergence", "shape", LOWERED_NAME_ID, word,
                     word[:1].upper() + word[1:], row, "",

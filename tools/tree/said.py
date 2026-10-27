@@ -123,8 +123,9 @@ def read(layout: Tree, layer: str | None) -> tuple[dict[Key, Said], list[str]]:
 
 def line_key(topic: str, rid: str, match: str) -> Key:
     """The row key an aligned DialogueInfo row takes: a player-sex twin
-    speaks over its line's recording, so it takes its line's row."""
-    if match == 'player-sex-copy' and rid.endswith('F'):
+    speaks over its line's recording, so it takes its line's row. A twin's
+    suffix is `F` or `f`: the aligned table keeps each plugin's spelling."""
+    if match == 'player-sex-copy' and rid[-1:] in ('F', 'f'):
         rid = rid[:-1]
     return (topic.lower(), rid)
 
