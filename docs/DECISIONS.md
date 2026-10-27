@@ -751,7 +751,7 @@ Rejected: translating "s'wit" (it scattered into five Spanish insults). Marking 
 
 ## DEC-0194. Onomatopoeia is Spanish; "deber de" is supposition (2026-09-11)
 
-Rule: A subtitle that writes a sound takes a Spanish onomatopoeia: laughter "ja", a hiss "fsss" or "sssss", the sneeze "¡Ah... ah... AH... ACHÍS!" in every twin, contempt "¡Bah!", assent "Ajá.", pain "¡Ay!"; grunts carried over as they are ("¡Ungh!", "¡Umph!") stay. "deber de" marks supposition and plain "deber" obligation. "achís" is on the vosotros stop list of `tools/checks/variety.py`, which reads the -ís ending as a verb.
+Rule: A subtitle that writes a sound takes a Spanish onomatopoeia: laughter "ja", a hiss "fsss" or "sssss", the sneeze "¡Ah... ah... AH... ACHÍS!" in every twin, contempt "¡Bah!", assent "Ajá.", pain "¡Ay!", the hit scream "AAAIIEE." "AAAYYYY." in every race's bank; grunts carried over as they are ("¡Ungh!", "¡Umph!") stay. "deber de" marks supposition and plain "deber" obligation. "achís" is on the vosotros stop list of `tools/checks/variety.py`, which reads the -ís ending as a verb.
 
 Why: An English sound spelling means something else to a Spanish reader ("Ha" with a silent h, "Uh-huh" read as "Oh-oh").
 
