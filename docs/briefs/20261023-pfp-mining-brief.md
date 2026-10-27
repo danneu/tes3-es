@@ -2,7 +2,7 @@
 
 Patch for Purists 5.0.7 (PfP, `references/pfp/`) changes the logic of
 about 2,200 vanilla dialogue lines that the corrections log
-(`layers/core/tables/corrections.tsv`) does not cover yet. Each change is
+(`layers/core/tables/errata.tsv`) does not cover yet. Each change is
 a lead. Decide for each one whether the game's own data proves a slip
 that our log should correct (DEC-0431, DEC-0433), and if so, write the
 row. PfP's change and its patch notes are never evidence; they tell you
@@ -93,7 +93,7 @@ Several items that are one fix share a `group` label (for example
 ## Rows
 
 A row has the log's columns: `field`, `was`, `now`, `wrong`, `evidence`
-(see the header of `layers/core/tables/corrections.tsv` and its existing
+(see the header of `layers/core/tables/errata.tsv` and its existing
 rows for the style). Also give `shape`:
 
 - `leaf`: one value, such as `filters[0].value.data`,
@@ -104,7 +104,7 @@ rows for the style). Also give `shape`:
 - `empty-slot-cap`: `was` is null and the row adds `filters[N]`, where N
   is core's filter count. The new filter must use a free slot index and
   test what another filter of the same line already tests (a ladder cap;
-  `tools/build/corrections.py#empty_slot_problem`).
+  `tools/build/errata.py#empty_slot_problem`).
 - `new-filter` (DEC-0472): `was` is null and the row adds `filters[N]`
   as above, testing something the line does not test yet. The game's
   data must tie it to the line: a line of the same topic tests it, the

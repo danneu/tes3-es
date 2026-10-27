@@ -16,14 +16,14 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
 - `font-coverage.txt` -- the code points the default font's cmap maps, with
   the .ttf's sha256; written by `tools/build/font.py` (`just font`), read by
   `tools/checks/glyphs.py`. Do not edit it by hand.
-- `corrections.tsv` -- the base-game corrections log (DEC-0431): one
+- `errata.tsv` -- the errata log (DEC-0431): one
   row per field of a vanilla record the game's own data shows is wrong.
   The errata is generated after the mod builds, each row judged on its
-  record's last definition in the set (`tools/build/corrections.py`,
-  DEC-0534); the `corrections` check (`tools/checks/corrections.py`)
+  record's last definition in the set (`tools/build/errata.py`,
+  DEC-0534); the `errata` check (`tools/checks/errata.py`)
   proves each row against the English masters and core. A row whose was
   is null adds a filter in an empty slot, such as a cap on a ladder's mild
-  rung (`tools/build/corrections.py#empty_slot_problem`).
+  rung (`tools/build/errata.py#empty_slot_problem`).
 - `releases.tsv` -- every clean release of every layer: layer, version,
   the content hash of its assembled folder and the commit it was built from;
   core keeps it for the whole tree. Written only by `just release`

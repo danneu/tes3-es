@@ -92,7 +92,7 @@ build layer="": (bsa layer)
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
     # The errata is no part of it: it reads the mod layers' plugins, so it
-    # is built after them (tools/build/corrections.py, DEC-0534).
+    # is built after them (tools/build/errata.py, DEC-0534).
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
         cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"
@@ -531,7 +531,7 @@ play *args:
         python3 -m tools.mods.generate build --layer "$L"
     done
     # After the mod builds, whose plugins it reads (DEC-0534).
-    python3 -m tools.build.corrections build
+    python3 -m tools.build.errata build
     dir=$(python3 -m tools.build.playtest)
     echo "play: $dir/openmw.cfg"
     if [ $# -eq 0 ]; then

@@ -4,7 +4,7 @@ A lead is a vanilla record whose logic PfP changes:
 
 - a DialogueInfo: any field but the text, the result script, the flags,
   the line's order and its sound (`SKIP`);
-- an Npc, Creature or Spell (DEC-0475): only the fields a corrections row
+- an Npc, Creature or Spell (DEC-0475): only the fields an errata row
   may change, tools/build/objects.py#LEAVES and #BITS, one diff per flag
   bit. Stats, AI values, autocalc, meshes, inventories and the rest are
   tuning or wait (DEC-0475(1)), so they are left out by design: a later
@@ -21,11 +21,11 @@ version shows only what moved:
   diff    compares the current leads with the table: new (no row), changed
           (another fingerprint), dropped (PfP no longer changes the record)
           and unchanged. A changed or dropped lead whose verdict is log or
-          own names its corrections rows, which need a second look. With
+          own names its errata rows, which need a second look. With
           --chunks it writes review chunks of the new and changed dialogue
           leads, with --object-chunks those of the object leads.
   import  writes the table rows of a review's verified items, appends the
-          rows of each `log` item to the corrections log with lead `pfp`,
+          rows of each `log` item to the errata log with lead `pfp`,
           and marks `own` every lead the log already fixes on its own.
 
 PfP is never evidence (DEC-0433); a lead only says where to look. The
@@ -49,7 +49,7 @@ import subprocess
 import sys
 from typing import Any
 
-from tools.build import corrections as gen
+from tools.build import errata as gen
 from tools.build import objects
 from tools.layout import tree
 
@@ -93,7 +93,7 @@ REASONS: dict[str, tuple[str, ...]] = {
 }
 FINGERPRINT = re.compile(r'[0-9a-f]{12}')
 FIELD_PATH = gen.FIELD
-OWN_NOTE = 'the corrections log fixed it before PfP was mined'
+OWN_NOTE = 'the errata log fixed it before PfP was mined'
 
 
 class LeadsError(ValueError):
@@ -402,7 +402,7 @@ def compare(leads: list[Lead], entries: list[Entry]) -> Comparison:
 
 
 def second_look(entry: Entry, rows: list[gen.Row]) -> list[gen.Row]:
-    """The corrections rows of a log or own lead."""
+    """The errata rows of a log or own lead."""
     if entry.verdict not in ('log', 'own'):
         return []
     return [row for row in rows if (row.type, row.id) == (entry.type, entry.target)]
@@ -428,7 +428,7 @@ def reason_of(item: Record) -> str:
 @dataclass
 class Imported:
     entries: list[Entry]
-    rows: list[str]  # new corrections lines, lead pfp
+    rows: list[str]  # new errata lines, lead pfp
     kept: int  # rows the log already holds as they are
     own: int  # leads newly marked own
     errors: list[str]
@@ -436,7 +436,7 @@ class Imported:
 
 def import_items(items: list[Record], version: str, leads: list[Lead], entries: list[Entry],
                  log: list[gen.Row], core_topics: dict[str, list[str]]) -> Imported:
-    """The table and the corrections rows after importing verified items.
+    """The table and the errata rows after importing verified items.
 
     `core_topics` holds, for an id the log must name, the Spanish topics
     core holds it in; when there are two, each row must name one of them
@@ -497,7 +497,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
                 continue
             try:
                 gen.parse_field(cells[3])
-            except gen.CorrectionsError as error:
+            except gen.ErrataError as error:
                 errors.append(f'{label}: {error}')
                 continue
             slot = (kind, cells[1], row_topic.lower(), cells[3])
@@ -556,7 +556,7 @@ def current_leads(esm: Path, layer: str | None) -> tuple[list[Lead], int]:
 
 def log_rows(layer: str | None) -> list[gen.Row]:
     layout = tree()
-    return gen.read(layout.path(layer, 'corrections')) if layout.has(layer, 'corrections') else []
+    return gen.read(layout.path(layer, 'errata')) if layout.has(layer, 'errata') else []
 
 
 def core_places(layer: str | None, ids: set[str]) -> dict[str, list[tuple[str, str]]]:
@@ -704,7 +704,7 @@ def diff(esm: Path, version: str, chunks: Path | None, layer: str | None,
 
     def look(entry: Entry) -> None:
         for row in second_look(entry, rows):
-            print(f'    second look: corrections {row.where()}')
+            print(f'    second look: errata {row.where()}')
 
     if result.new:
         print('new:')
@@ -742,7 +742,7 @@ def run_import(esm: Path, version: str, files: list[Path], layer: str | None) ->
     leads, _new = current_leads(esm, layer)
     place = layout.place(layer, 'pfp-leads')
     entries = read_table(place)
-    log_path = layout.path(layer, 'corrections')
+    log_path = layout.path(layer, 'errata')
     rows = gen.read(log_path)
     items: list[Record] = []
     for path in files:
@@ -767,7 +767,7 @@ def run_import(esm: Path, version: str, files: list[Path], layer: str | None) ->
         sep = '' if text.endswith('\n') else '\n'
         log_path.write_text(text + sep + ''.join(r + '\n' for r in done.rows), encoding='utf-8')
     print(f'pfp-leads: {len(items)} items -> {len(done.entries)} table rows; '
-          f'{len(done.rows)} corrections rows added, {done.kept} already logged, '
+          f'{len(done.rows)} errata rows added, {done.kept} already logged, '
           f'{done.own} marked own')
     return 0
 
@@ -794,7 +794,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == 'diff':
             return diff(args.esm, args.version, args.chunks, layer, args.object_chunks)
         return run_import(args.esm, args.version, args.files, layer)
-    except (LeadsError, gen.CorrectionsError) as error:
+    except (LeadsError, gen.ErrataError) as error:
         print(f'pfp-leads: {error}', file=sys.stderr)
         return 1
 

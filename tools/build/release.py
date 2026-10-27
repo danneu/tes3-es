@@ -14,7 +14,7 @@ Then each layer is assembled under its tmp folder: core's plugins with
 their .top files, its tracked assets, `LEEME.txt`, `VERSION` and
 `pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
 from tools/mods/release.py#assemble. The bare form also assembles the
-bundle when the root layer keeps a corrections log (`Tree.bundle`,
+bundle when the root layer keeps a errata log (`Tree.bundle`,
 DEC-0534(4)): every layer's plugins and the errata in one folder, with one
 `LEEME.txt` and one paste block (`assemble_bundle`). It is released like a
 layer, its row keyed by its name. The folder's content hash
@@ -258,9 +258,9 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     the bundle's own LEEME.txt and a paste block whose content= lines are
     the set's order, the errata last (DEC-0534(4))."""
     root = layout.layer()
-    name, errata = layout.bundle(), layout.corrections_plugin(root.id)
+    name, errata = layout.bundle(), layout.errata_plugin(root.id)
     if name is None or errata is None:
-        raise ValueError(f'layer {root.id} keeps no corrections log, so there is no bundle')
+        raise ValueError(f'layer {root.id} keeps no errata log, so there is no bundle')
     copy_translation(layout, root.id, folder)
     content = layout.content(root.id)
     for item in layout.mods():

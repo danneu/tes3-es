@@ -1,25 +1,25 @@
-"""The base-game corrections log against the English masters and core.
+"""The errata log against the English masters and core.
 
-DEC-0431(5). For the layer's `corrections` log (tools/layout.py) this
+DEC-0431(5). For the layer's `errata` log (tools/layout.py) this
 check reports, one line each:
 
   read       the log cannot be read (columns, JSON values, field paths);
   duplicate, type, field, same, missing, twin, core
-             a row the generator cannot apply (tools/build/corrections.py#plan):
+             a row the generator cannot apply (tools/build/errata.py#plan):
              two rows on one field, a type it cannot copy, a field that is
              text or the record's identity, a KEYS value the field cannot
              take or a null now on any other field, was equal to now, no live core line, a row naming a
              female twin, or a core value (male line or twin) other than was,
              which DEC-0348(3) keeps, or a KEYS field a null was would add;
   script     a script_text row that is not a delimiter fix
-             (tools/build/corrections.py#delimiter_fix); a core script
+             (tools/build/errata.py#delimiter_fix); a core script
              without the master's mis-closed string is a core problem
-             (tools/build/corrections.py#replay_fix);
+             (tools/build/errata.py#replay_fix);
   empty      a row whose was is null and that neither adds a field of
-             tools/build/corrections.py#KEYS nor fills an empty filter slot
-             as tools/build/corrections.py#empty_slot_problem defines it, or
+             tools/build/errata.py#KEYS nor fills an empty filter slot
+             as tools/build/errata.py#empty_slot_problem defines it, or
              adds a filter the game's data does not tie to the line
-             (tools/build/corrections.py#tie_problem, DEC-0472);
+             (tools/build/errata.py#tie_problem, DEC-0472);
   english    the English master's value is not was, or the record is not in
              the masters (the last master that defines the record decides;
              an id it holds in two topics must pass in each, `check_english`);
@@ -40,10 +40,10 @@ check reports, one line each:
              bit row's flags string changed in another bit, a split line's
              twin is not generated with it, or a DIAL differs from core's;
   unused     a row the plan did not apply.
-Summary: `corrections: N problems, R rows, L lines`. Exit 1 on any problem.
+Summary: `errata: N problems, R rows, L lines`. Exit 1 on any problem.
 
 It proves the whole log on core: a row the errata yields to a mod layer
-(tools/build/corrections.py#judge, DEC-0534) passes the same checks, and is
+(tools/build/errata.py#judge, DEC-0534) passes the same checks, and is
 not unused.
 
 An object row (Npc, Creature, Spell; DEC-0475) passes the same checks as
@@ -54,7 +54,7 @@ It reads the English dumps `just align` writes, through the parse cache
 (tools/tree/english.py), align's id pairs (<aligned>.ids.tsv,
 tools/tree/align.py#IdPair) and the core files that name a logged id.
 
-Usage: python3 -m tools.checks.corrections [--layer <id>]
+Usage: python3 -m tools.checks.errata [--layer <id>]
 """
 from __future__ import annotations
 
@@ -64,9 +64,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from tools.build import corrections as gen
+from tools.build import errata as gen
 from tools.build import objects
-from tools.build.corrections import Problem, Record, Row
+from tools.build.errata import Problem, Record, Row
 from tools.layout import tree
 from tools.tree import align, english
 
@@ -295,18 +295,18 @@ def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
 def run(layer: str | None) -> tuple[list[Problem], int, int]:
     """(problems, rows, generated lines) for the layer."""
     layout = tree()
-    if layout.corrections_plugin(layer) is None:
+    if layout.errata_plugin(layer) is None:
         return [], 0, 0
     dumps = [layout.english(m) for m in layout.masters(layer)]
     ids = Path(align.id_pairs_path(str(layout.aligned(layer))))
     missing = [str(d) for d in dumps + [ids] if not d.is_file()]
     if missing:
-        raise SystemExit(f'corrections: no {", ".join(missing)}; run `just align`')
+        raise SystemExit(f'errata: no {", ".join(missing)}; run `just align`')
     try:
         records, made = gen.generate(layer, dumps)
-    except gen.CorrectionsError as error:
-        return [Problem('read', str(layout.place(layer, 'corrections')), str(error))], 0, 0
-    rows = gen.read(layout.path(layer, 'corrections'))
+    except gen.ErrataError as error:
+        return [Problem('read', str(layout.place(layer, 'errata')), str(error))], 0, 0
+    rows = gen.read(layout.path(layer, 'errata'))
     logged = {r.id for r in rows if r.type == gen.DIALOGUE}
     pairs = [p for p in align.read_id_pairs(ids) if p['id'] in logged]
     # The masters' object index costs a pass over every record: only for
@@ -333,7 +333,7 @@ def main(argv: list[str] | None = None) -> int:
     problems, rows, lines = run(tree().layer(args.layer).id)
     for problem in problems:
         print(problem.line())
-    print(f'corrections: {len(problems)} problems, {rows} rows, {lines} lines')
+    print(f'errata: {len(problems)} problems, {rows} rows, {lines} lines')
     return 1 if problems else 0
 
 

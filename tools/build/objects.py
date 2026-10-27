@@ -1,6 +1,6 @@
-"""The object records a correction may change: Npc, Creature and Spell.
+"""The object records an errata row may change: Npc, Creature and Spell.
 
-DEC-0475(1) lets a corrections row change a few leaf fields of these
+DEC-0475(1) lets an errata row change a few leaf fields of these
 records; every other field is tuning or waits. `FIELDS` lists them per type
 as tes3conv paths; it is the one list the generator, its check and the
 Patch for Purists leads (tools/pfp/leads.py) read.

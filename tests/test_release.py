@@ -205,7 +205,7 @@ class ReleaseTests(unittest.TestCase):
 
 class BundleTests(unittest.TestCase):
     """The bundle: every layer's plugins and the errata in one folder, in
-    the set's order (plan PO11 of docs/plans/20261025-corrections-plugin.md)."""
+    the set's order (plan PO11 of docs/plans/20261025-errata-plugin.md)."""
 
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -217,7 +217,7 @@ class BundleTests(unittest.TestCase):
                           Declared('pfp', parent='core', mod='P.esm'),
                           Declared('ed', parent='core', mod='E.ESP', after=['pfp']))
         self.table = write(self.tree.place('core', 'releases'), HEADER)
-        write(self.tree.place('core', 'corrections'), '')
+        write(self.tree.place('core', 'errata'), '')
         for layer in ('core', 'pfp', 'ed'):
             write(self.tree.place(layer, 'leeme'), f'{layer} @VERSION@\n')
         write(self.tree.place('core', 'leeme-bundle'), 'completo @VERSION@\n')
@@ -225,7 +225,7 @@ class BundleTests(unittest.TestCase):
         # which the test replaces.
         write(self.tree.place('core', 'ini-built'), '')
         write(self.tree.place('core', 'font'), '')
-        for layer, plugin in (('core', 'M (es).esp'), ('core', f'{layout.CORRECTIONS_PLUGIN}.esp'),
+        for layer, plugin in (('core', 'M (es).esp'), ('core', f'{layout.ERRATA_PLUGIN}.esp'),
                               ('pfp', 'P.esm'), ('ed', 'E.ESP')):
             write(self.tree.out(layer) / plugin, plugin)
         env = isolated_git_env()
@@ -237,7 +237,7 @@ class BundleTests(unittest.TestCase):
 
     def test_the_bundle_is_named_after_the_root_release(self) -> None:
         self.assertEqual(self.tree.bundle(), 'core-completo')
-        self.tree.place('core', 'corrections').unlink()
+        self.tree.place('core', 'errata').unlink()
         self.assertIsNone(self.tree.bundle())
         self.assertEqual([key for key, _ in release.units(self.tree)], ['core', 'pfp', 'ed'])
 
@@ -259,7 +259,7 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
 
     def test_a_missing_errata_build_is_an_error(self) -> None:
-        (self.tree.out('core') / f'{layout.CORRECTIONS_PLUGIN}.esp').unlink()
+        (self.tree.out('core') / f'{layout.ERRATA_PLUGIN}.esp').unlink()
         with self.assertRaisesRegex(ValueError, 'Fe de erratas'):
             release.stage_bundle(self.tree, 'core-completo')
 

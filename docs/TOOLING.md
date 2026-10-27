@@ -230,8 +230,8 @@ Rule: (1) Every Spanish plugin is its English plugin's stem plus " (es)"
 (`Morrowind (es).esp`), so stripping the suffix gives the master. Its
 directory under `layers/<id>/plugins/` and any `.cel`, `.top` or `.mrk`
 companion take the same stem, and `layer.toml` declares it once for every
-tool. (2) The one exception is the generated corrections plugin
-`Correcciones (es)` (`tools/layout.py#CORRECTIONS_PLUGIN`): it translates no
+tool. (2) The one exception is the generated errata
+`Fe de erratas (es)` (`tools/layout.py#ERRATA_PLUGIN`): it translates no
 master but keeps the suffix that marks the file as the project's. (3)
 `content=` lines are written unquoted.
 
@@ -278,7 +278,7 @@ Why: a twin has no English, so tools must see the pair as one line.
 
 Rejected: (1) Stripping every PcSex from signatures: vanilla has its own.
 (2) Keying the strip from the pair table: the twin id is enough. (3) The
-lowest free slot: corrections rows bound lines there. (4) A plugin column in
+lowest free slot: errata rows bound lines there. (4) A plugin column in
 phrase-forms: the engine merges every `.top`, so each carries every row.
 
 ## TOOL-0395. The split tools follow the engine's info order (2026-10-21)
@@ -531,9 +531,9 @@ Why: an audit batch made a pair identical with no note; the dry run passed it an
 
 Rejected: a warning, which a run reads past; reading only the edited half, which misses a male line rewritten into its twin's words.
 
-## TOOL-0467. A corrections row may fix a script's mis-closed string (2026-10-23, extends TOOL-0370)
+## TOOL-0467. An errata row may fix a script's mis-closed string (2026-10-23, extends TOOL-0370)
 
-Rule: a `script_text` row may change only `'` into `"` where the master's `'` sits inside an engine string and, fixed, closes the string its `"` opened (`tools/build/corrections.py#delimiter_fix`). Was is the master's script; `just build` replays the fix on core's Spanish script and refuses a core script that lacks the same swallowed code in the same string, or whose repaired code differs from the master's fixed code (`tools/build/corrections.py#replay_fix`).
+Rule: a `script_text` row may change only `'` into `"` where the master's `'` sits inside an engine string and, fixed, closes the string its `"` opened (`tools/build/errata.py#delimiter_fix`). Was is the master's script; `just build` replays the fix on core's Spanish script and refuses a core script that lacks the same swallowed code in the same string, or whose repaired code differs from the master's fixed code (`tools/build/errata.py#replay_fix`).
 
 Why: the engine ends a string only at `"` (references/openmw f4bec414, `components/compiler/scanner.cpp#Scanner::scanName`), so the forged deed Choice mis-parses; core keeps the master (DEC-0348(3)), and a fix that keeps every character but a delimiter changes no text (DEC-0431(6)).
 
@@ -549,13 +549,13 @@ Rejected: a topic-free male hash, which would miss a line moved to another topic
 
 ## TOOL-0471. PfP leads are tracked by version and fingerprint (2026-10-23)
 
-Rule: `corrections.tsv` has a last column `lead`, empty or `pfp`. `layers/core/tables/pfp-leads.tsv` holds each judged PfP lead: version, record, `core_id` when core regenerated the id, a fingerprint of PfP's logic changes (`tools/pfp/leads.py#fingerprint`; text, order and sound fields left out), verdict and reason. `tools/pfp/leads.py diff` sorts a PfP version's leads into new, changed, dropped and unchanged, and with `--chunks` writes review chunks for the first two; `import` writes the verdicts and appends the `log` rows, all or nothing. The `pfp-leads` check ties each `pfp` row to a `log` lead and back, without PfP's files.
+Rule: `errata.tsv` has a last column `lead`, empty or `pfp`. `layers/core/tables/pfp-leads.tsv` holds each judged PfP lead: version, record, `core_id` when core regenerated the id, a fingerprint of PfP's logic changes (`tools/pfp/leads.py#fingerprint`; text, order and sound fields left out), verdict and reason. `tools/pfp/leads.py diff` sorts a PfP version's leads into new, changed, dropped and unchanged, and with `--chunks` writes review chunks for the first two; `import` writes the verdicts and appends the `log` rows, all or nothing. The `pfp-leads` check ties each `pfp` row to a `log` lead and back, without PfP's files.
 
 Why: DEC-0477(4); a new PfP version should cost a review of what changed, not of every lead.
 
 Rejected: citing the PfP version in each row's evidence (rows never cite PfP); keeping only accepted leads (every out verdict would be reviewed again).
 
-## TOOL-0474. Corrections: quest flags, variable ties and regenerated ids (2026-10-23)
+## TOOL-0474. Errata: quest flags, variable ties and regenerated ids (2026-10-23)
 
 Rule: (1) A `quest_state` row with a null was adds the flag, and one with a null now removes it; no other row has a null now. (2) A topic tie is the variable: another line of the topic tests it with a filter of any type or names it in a speaker field. A Function is tied by a sibling testing the same function. (3) `just align` writes `<aligned>.ids.tsv`, the core-to-English pairs of regenerated ids, and the corrections check finds a row's English there. The check ignores a slot variable's case and checks every English copy of an id in two topics. (4) `leads.py import` takes a row's topic when its id sits in two core topics.
 
@@ -563,9 +563,9 @@ Why: tes3conv omits an absent flag and refuses null; a sibling may test an NPC o
 
 Rejected: matching the filter type in ties; rebuilding the pairing per check.
 
-## TOOL-0476. Corrections take Npc, Creature and Spell fields (2026-10-23, extends TOOL-0471)
+## TOOL-0476. Errata rows take Npc, Creature and Spell fields (2026-10-23, extends TOOL-0471)
 
-Rule: (1) `tools/build/objects.py` lists the fields a row may change per type (DEC-0475(1)). A flag is a bit row, `flags.PERSISTENT` or `ai_data.services.<NAME>`, with boolean was and now: it sets or clears that bit and keeps every other, unknown hex bits included. (2) The plugin carries core's whole record. (3) The `corrections` check also refuses an id, head, rank, enum value or effect argument the masters do not back (`ref`), and a change OpenMW ignores (`inert`). (4) `leads.py` fingerprints only those fields, one diff per bit, skips inert changes, and `--object-chunks` writes object chunks apart.
+Rule: (1) `tools/build/objects.py` lists the fields a row may change per type (DEC-0475(1)). A flag is a bit row, `flags.PERSISTENT` or `ai_data.services.<NAME>`, with boolean was and now: it sets or clears that bit and keeps every other, unknown hex bits included. (2) The plugin carries core's whole record. (3) The `errata` check also refuses an id, head, rank, enum value or effect argument the masters do not back (`ref`), and a change OpenMW ignores (`inert`). (4) `leads.py` fingerprints only those fields, one diff per bit, skips inert changes, and `--object-chunks` writes object chunks apart.
 
 Why: OpenMW replaces a whole record and clears an unknown id without a word; a whole-string flag row could drop a hex bit.
 
@@ -757,7 +757,7 @@ Rejected: folding format into every group's key, which excuses punctuation drift
 
 ## TOOL-0504. Each Spanish plugin masters the Spanish plugins before it (2026-10-24)
 
-Rule: a translation layer's plugin header lists its English masters, then every Spanish content file loaded before it, each with size 0; `tools/checks/headers.py` gates it. `Tribunal (es)` masters `Morrowind (es)`, and `Bloodmoon (es)` both. Mod layers already did this (`tools/mods/generate.py#Generator.header`), as did the corrections plugin.
+Rule: a translation layer's plugin header lists its English masters, then every Spanish content file loaded before it, each with size 0; `tools/checks/headers.py` gates it. `Tribunal (es)` masters `Morrowind (es)`, and `Bloodmoon (es)` both. Mod layers already did this (`tools/mods/generate.py#Generator.header`), as did the errata.
 
 Why: the core plugins restate hundreds of the same lines with different Spanish, and the last loaded wins, so a wrong `content=` order silently played stale copies. OpenMW refuses a plugin whose master is missing or loads later, so the error now shows at startup. The Spanish masters follow the English ones so the cell references' master indices stay put.
 
@@ -953,9 +953,9 @@ Why: commits stay in English and need no extra line; one pass per release writes
 
 Rejected: `Changelog:` commit trailers (a line per commit that git drops silently when wrapped); git-cliff and release-please; publishing without the owner's review.
 
-## TOOL-0535. `corrections-base` proves the errata against the set (2026-10-27)
+## TOOL-0535. `errata-base` proves the errata against the set (2026-10-27)
 
-Rule: After `corrections-build`, it reads the errata's JSON, core's plugins and each mod layer's built plugin. (1) Each record differs from its last definition in the set only in the fields of the rows on it, each such field holds its row's now (a script, the base's with the fix replayed), and an added filter is one a row adds, once, in a free slot. (2) A record equal to its base, or with no row on it, fails. (3) Each DIAL equals the topic's last definition in what tes3conv writes: notes and `text` left out.
+Rule: After `errata-build`, it reads the errata's JSON, core's plugins and each mod layer's built plugin. (1) Each record differs from its last definition in the set only in the fields of the rows on it, each such field holds its row's now (a script, the base's with the fix replayed), and an added filter is one a row adds, once, in a free slot. (2) A record equal to its base, or with no row on it, fails. (3) Each DIAL equals the topic's last definition in what tes3conv writes: notes and `text` left out.
 
 Why: the build copies records from mod plugins and changes only what it applies; a build that changed more would undo a mod without a word.
 

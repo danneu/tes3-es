@@ -1339,17 +1339,17 @@ class RunnerTests(Fixture):
             if name.startswith('ed:') and name not in ('ed:mod-source', 'ed:build'):
                 self.assertEqual(runner.after_of(name, active), ('align', 'ed:build'), name)
 
-    def test_the_corrections_plugin_is_built_after_the_mods(self) -> None:
+    def test_the_errata_plugin_is_built_after_the_mods(self) -> None:
         # DEC-0534: core's build, then the mod builds, then the errata's
-        # build, which reads their plugins, then the corrections checks.
+        # build, which reads their plugins, then the errata checks.
         self.make()
         active = runner.commands_for('core')
         self.assertEqual(runner.after_of('ed:build', active), ('align', 'build', 'ed:mod-source'))
-        self.assertEqual(runner.after_of(runner.CORRECTIONS_BUILD, active), ('build', 'ed:build'))
-        self.assertEqual(runner.after_of('corrections', active),
-                         ('align', runner.CORRECTIONS_BUILD))
-        self.assertEqual(runner.after_of(runner.CORRECTIONS_BASE, active),
-                         (runner.CORRECTIONS_BUILD,))
+        self.assertEqual(runner.after_of(runner.ERRATA_BUILD, active), ('build', 'ed:build'))
+        self.assertEqual(runner.after_of('errata', active),
+                         ('align', runner.ERRATA_BUILD))
+        self.assertEqual(runner.after_of(runner.ERRATA_BASE, active),
+                         (runner.ERRATA_BUILD,))
 
     def test_a_receipt_without_the_mod_checks_does_not_stand(self) -> None:
         self.make()

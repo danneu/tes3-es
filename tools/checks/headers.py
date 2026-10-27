@@ -15,8 +15,8 @@ the layer's own earlier plugins. The engine compares names only
 (components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices), so a
 Spanish master's size is 0. A master's place in the list is its index for
 the cell references (`mast_index`), so the English masters keep their
-places and the Spanish ones follow them. The corrections plugin builds
-its own header (tools/build/corrections.py#header); a mod layer's comes
+places and the Spanish ones follow them. The errata builds
+its own header (tools/build/errata.py#header); a mod layer's comes
 from its source (tools/mods/generate.py#Generator.header).
 
 Prints one line per problem, then `headers: N problems, F plugins`.

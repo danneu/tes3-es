@@ -124,13 +124,13 @@ earlier owner call go to the owner.
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
-- **Base-game corrections** (DEC-0431, DEC-0477, DEC-0534). The errata,
+- **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
   `Fe de erratas (es)`, is built on the whole set: each row is judged on
   its record's last definition, and yields where a mod fixed the field its
-  own way (`corrections-build` lists them); `corrections-base` proves it.
+  own way (`errata-build` lists them); `errata-base` proves it.
   The `tes3-es-completo` bundle ships it from the next release, with no
   PfP assets (the player keeps the English download). Open: done test 3 of
-  `docs/plans/20261025-corrections-plugin.md`, in game from that bundle
+  `docs/plans/20261025-errata-plugin.md`, in game from that bundle
   (owner).
   PfP 5.0.7's dialogue leads are all judged (`pfp-leads.tsv`); its NPC,
   creature and spell leads were reviewed and verified (`tmp/pfp-mine/objects/out/`, 33 log,

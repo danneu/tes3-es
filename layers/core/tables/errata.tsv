@@ -1,12 +1,12 @@
-# The base-game corrections log (DEC-0431). Each row is one field of a
+# The errata log (DEC-0431). Each row is one field of a
 # vanilla record that the game's own data shows is wrong: a script comment, a
 # sibling record, a pattern every other line follows. Balance, taste and
 # design changes are out, and so is text: a wrong English line is a
 # translation matter. Core keeps the master's value (DEC-0348(3)); the
 # errata, `Fe de erratas (es)`, is generated on the whole set: each row is
 # judged on its record's last definition, a mod layer's when one defines
-# it (tools/build/corrections.py, DEC-0534), and the `corrections` check
-# (tools/checks/corrections.py) proves each row on core.
+# it (tools/build/errata.py, DEC-0534), and the `errata` check
+# (tools/checks/errata.py) proves each row on core.
 #
 # Columns, tab-separated:
 #   type      DialogueInfo, or Npc, Creature or Spell (DEC-0475)
@@ -16,7 +16,7 @@
 #   field     a path into the tes3conv JSON, such as filters[0].value.data;
 #             script_text only to close with " a string the master closes
 #             with ', which the build replays on core's Spanish script
-#             (tools/build/corrections.py#delimiter_fix). On an Npc,
+#             (tools/build/errata.py#delimiter_fix). On an Npc,
 #             Creature or Spell only the fields of
 #             tools/build/objects.py#LEAVES, or one bit of a flags string
 #             (#BITS) named after it, such as flags.PERSISTENT or
@@ -26,7 +26,7 @@
 #             adds a filter in an empty slot: the field is filters[N], N the
 #             core line's filter count, and the new filter tests what
 #             another filter of the corrected line tests (a ladder cap;
-#             tools/build/corrections.py#empty_slot_problem)
+#             tools/build/errata.py#empty_slot_problem)
 #   now       the corrected value, as JSON
 #   wrong     what the master's value does wrong
 #   evidence  what in the game's own data shows the right value

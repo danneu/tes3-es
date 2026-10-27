@@ -87,7 +87,7 @@ though it is never a row of the table (`script_coverage`).
 <out>.ids.tsv (topic, id, en_topic, en_id, layer) names, for each Spanish
 entry the fallback paired under another id, the English entry it pairs
 with (`IdPair`). The table keeps only the English text, so this is how
-tools/checks/corrections.py finds the master's record of a regenerated id.
+tools/checks/errata.py finds the master's record of a regenerated id.
 """
 
 from __future__ import annotations
@@ -426,8 +426,8 @@ def pc_sex(rec: dict[str, Any]) -> int | None:
 def free_slot(filters: list[dict[str, Any]]) -> int | None:
     """The highest slot no filter of `filters` uses, or None.
 
-    Highest, so the low slots stay free for a corrections row that bounds
-    the line in an empty slot (tools/build/corrections.py#empty_slot_problem)."""
+    Highest, so the low slots stay free for an errata row that bounds
+    the line in an empty slot (tools/build/errata.py#empty_slot_problem)."""
     used = {f.get("index") for f in filters}
     return next((s for s in reversed(range(FILTER_SLOTS)) if s not in used), None)
 
@@ -1501,7 +1501,7 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
             gaps.write("\t".join(esc(value) for value in (
                 gap["side"], gap["type"], gap["id"], gap["topic"], gap["field"],
                 gap["layer"], gap["source"], gap["text"])) + "\n")
-    # The fallback's id pairs, for tools/checks/corrections.py, which finds
+    # The fallback's id pairs, for tools/checks/errata.py, which finds
     # the English record of a line whose id core regenerated through them.
     with atomic_text(id_pairs_path(args.out)) as ids:
         ids.write("\t".join(IDS_COLUMNS) + "\n")

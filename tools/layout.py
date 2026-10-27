@@ -114,10 +114,10 @@ PARTS: dict[str, Part] = {
     # One verdict per spoken line a player-sex sweep judged
     # (tools/checks/player_sex_review.py).
     'player-sex-reviewed': Part('tables/player-sex-reviewed.tsv'),
-    # The base-game corrections log: each row one field of a vanilla record
+    # The errata log: each row one field of a vanilla record
     # the game's own data shows is wrong (DEC-0431). A layer that has
-    # it gets the generated errata (tools/build/corrections.py).
-    'corrections': Part('tables/corrections.tsv'),
+    # it gets the generated errata (tools/build/errata.py).
+    'errata': Part('tables/errata.tsv'),
     # Every clean release: layer, version and the content hash of its
     # assembled folder, kept by the root layer for the whole tree
     # (tools/build/release.py).
@@ -144,12 +144,12 @@ PARTS: dict[str, Part] = {
     'overrides': Part('overrides.tsv'),
 }
 
-# The stem of the errata, the plugin a layer's corrections log builds; it
+# The stem of the errata, the plugin a layer's errata log builds; it
 # loads after the whole set, core and every mod layer below it (DEC-0534),
 # and only the tes3-es-completo bundle lists it. It is no `[[plugins]]`
 # entry of layer.toml: every check would then read it as the translation
 # of a master. Its name is the one exception to TOOL-0370(1).
-CORRECTIONS_PLUGIN = 'Fe de erratas (es)'
+ERRATA_PLUGIN = 'Fe de erratas (es)'
 # The bundle's name is the root layer's release name plus this.
 BUNDLE_SUFFIX = '-completo'
 
@@ -451,17 +451,17 @@ class Tree:
         base = self.place(name, 'plugins')
         return [base / plugin.directory for plugin in self.layer(name).plugins]
 
-    def corrections_plugin(self, name: str | None = None) -> str | None:
-        """The stem of the layer's generated corrections plugin, or None
-        when the layer keeps no corrections log."""
-        return CORRECTIONS_PLUGIN if self.has(name, 'corrections') else None
+    def errata_plugin(self, name: str | None = None) -> str | None:
+        """The stem of the layer's generated errata, or None
+        when the layer keeps no errata log."""
+        return ERRATA_PLUGIN if self.has(name, 'errata') else None
 
     def bundle(self) -> str | None:
         """The name of the bundle that ships every layer with the errata
-        (DEC-0534(4)), or None when the root layer keeps no corrections
+        (DEC-0534(4)), or None when the root layer keeps no errata
         log."""
         root = self.layer()
-        return f'{root.release}{BUNDLE_SUFFIX}' if self.corrections_plugin(root.id) else None
+        return f'{root.release}{BUNDLE_SUFFIX}' if self.errata_plugin(root.id) else None
 
     def content(self, name: str | None = None) -> list[str]:
         """The layer's content files in load order: its Spanish plugins; a

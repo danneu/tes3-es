@@ -11,7 +11,7 @@ from typing import Any
 from fixture_layers import Declared, build, write
 
 from tools import layout
-from tools.build import corrections as gen
+from tools.build import errata as gen
 from tools.checks import pfp_leads as gate
 from tools.checks import runner
 from tools.pfp import leads as pfp
@@ -388,7 +388,7 @@ class GateTest(unittest.TestCase):
         write(tree.place('core', 'pfp-leads'), head + '\t'.join(entry('1').cells()) + '\nbad\n')
         log = ('# ' + '\t'.join(gen.COLUMNS) + '\n'
                'DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\tw\te\tpfp\n')
-        write(tree.place('core', 'corrections'), log)
+        write(tree.place('core', 'errata'), log)
         problems, count = gate.run('core')
         self.assertEqual(count, 1)
         self.assertEqual([p.split()[0] for p in problems], ['read'])

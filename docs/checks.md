@@ -229,7 +229,7 @@ and **Rule** (the log entry that holds the why).
 - Guards: every non-text value equals the GOG masters, save the excuses
   the code makes, each tied to a DEVIATIONS entry.
 - Report: none.
-- Fix: put the master's value back. A base-game slip is a corrections row,
+- Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
@@ -333,7 +333,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: DEC-0388.
 
-### `corrections-build`
+### `errata-build`
 
 - Guards: the errata is built after the mod layers' builds, each row
   judged on its record's last definition in the set: applied, a no-op
@@ -343,34 +343,34 @@ and **Rule** (the log entry that holds the why).
 - Report: `out/<layer>/Fe de erratas (es).esp`; the log lists each yielded
   record with what its base holds, and counts the rows by lead.
 - Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
-  `just mod-fetch`); a refused row: see `corrections`.
+  `just mod-fetch`); a refused row: see `errata`.
 - Keep: none.
 - Rule: DEC-0534.
 
-### `corrections-base`
+### `errata-base`
 
 - Guards: each record the errata carries differs from its base (its last
   definition in the set) only in the fields of the rows on it, each such
   field holds its row's now, a record carries at least one change and has
   a row on it, and each DIAL equals the topic's last definition.
 - Report: none.
-- Fix: a build fault: see `tools/build/corrections.py#errata`.
+- Fix: a build fault: see `tools/build/errata.py#errata`.
 - Keep: none.
 - Rule: DEC-0534, TOOL-0535.
 
-### `corrections`
+### `errata`
 
-- Guards: every row of the base-game corrections log holds the masters'
+- Guards: every row of the errata log holds the masters'
   value and core's, and the plugin made from core differs from core only
   there. Rows the errata yields to a mod are proved too.
 - Report: none.
-- Fix: edit `layers/<layer>/tables/corrections.tsv`.
+- Fix: edit `layers/<layer>/tables/errata.tsv`.
 - Keep: none.
 - Rule: DEC-0431, DEC-0534.
 
 ### `pfp-leads`
 
-- Guards: every corrections row from a Patch for Purists lead has its row
+- Guards: every errata row from a Patch for Purists lead has its row
   in `pfp-leads.tsv`, and back.
 - Report: none.
 - Fix: `python3 -m tools.pfp.leads diff|import` (see its docstring), or

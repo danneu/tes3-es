@@ -1,10 +1,10 @@
-"""The errata, the base-game corrections plugin, generated from the log.
+"""The errata plugin, generated from the errata log.
 
-DEC-0431: core stays a translation, and every correction of a vanilla
-mistake is a row of the layer's `corrections` log (tools/layout.py). This
+DEC-0431: core stays a translation, and every fix of a vanilla
+mistake is a row of the layer's `errata` log (tools/layout.py). This
 module reads the log, proves each row on its record in the layer's Spanish
 plugins (`plan`), then writes a separate plugin,
-`tools/layout.py#CORRECTIONS_PLUGIN`, that loads after the whole set: core
+`tools/layout.py#ERRATA_PLUGIN`, that loads after the whole set: core
 and every mod layer below it (DEC-0534, `errata`). No copied record is
 kept in git: the plugin is rebuilt from the built plugins on every build.
 
@@ -55,14 +55,14 @@ the engine refuses the errata without the set, or in another order.
 The build plans the whole log on core first and fails on any problem; it
 then reads each mod layer's generated plugin, which its build wrote, so it
 runs after the mod builds and fails when one is missing. The
-`corrections-base` check (tools/checks/corrections_base.py) proves what it
+`errata-base` check (tools/checks/errata_base.py) proves what it
 wrote against those plugins. The build checks no tie and reads no English
-dump. The `corrections` check (tools/checks/corrections.py) proves the
+dump. The `errata` check (tools/checks/errata.py) proves the
 whole log on core: it passes the dumps, so the plan also checks each
 added filter's tie (`Ties`, DEC-0472), and compares the rows with the
 English masters.
 
-Usage: python3 -m tools.build.corrections build [--layer <id>]
+Usage: python3 -m tools.build.errata build [--layer <id>]
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ from typing import Any
 
 from tools.build import objects
 from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (re-exported)
-from tools.layout import CORRECTIONS_PLUGIN, tree
+from tools.layout import ERRATA_PLUGIN, tree
 from tools.tree import align
 from tools.tree import english as english_dumps
 from tools.tree.split import safe_name, strip_private
@@ -110,7 +110,7 @@ DESCRIPTION = ('Fe de erratas de tes3-es: corrige errores del juego original sob
                'https://github.com/danneu/tes3-es')
 
 
-class CorrectionsError(ValueError):
+class ErrataError(ValueError):
     """A log the generator cannot read."""
 
 
@@ -135,7 +135,7 @@ class Row:
 def parse_field(text: str) -> tuple[Step, ...]:
     """`filters[0].value.data` -> ('filters', 0, 'value', 'data')."""
     if not FIELD.fullmatch(text):
-        raise CorrectionsError(f'{text!r} is not a field path such as filters[0].value.data')
+        raise ErrataError(f'{text!r} is not a field path such as filters[0].value.data')
     return tuple(int(m.group(2)) if m.group(2) is not None else m.group(1)
                  for m in STEP.finditer(text))
 
@@ -559,26 +559,26 @@ def read(path: Path) -> list[Row]:
             continue
         cells = line.split('\t')
         if len(cells) != len(COLUMNS):
-            raise CorrectionsError(f'{path} line {number}: {len(cells)} columns, '
+            raise ErrataError(f'{path} line {number}: {len(cells)} columns, '
                                    f'not {len(COLUMNS)} ({", ".join(COLUMNS)})')
         values = dict(zip(COLUMNS, cells))
         for name in ('type', 'id', 'field', 'was', 'now', 'wrong', 'evidence'):
             if not values[name].strip():
-                raise CorrectionsError(f'{path} line {number}: empty {name}')
+                raise ErrataError(f'{path} line {number}: empty {name}')
         parsed: dict[str, Any] = {}
         for name in ('was', 'now'):
             try:
                 parsed[name] = json.loads(values[name])
             except ValueError as error:
-                raise CorrectionsError(f'{path} line {number}: {name} {values[name]!r} '
+                raise ErrataError(f'{path} line {number}: {name} {values[name]!r} '
                                        f'is not JSON ({error})') from error
         if values['lead'] not in LEADS:
-            raise CorrectionsError(f'{path} line {number}: lead {values["lead"]!r} is not '
+            raise ErrataError(f'{path} line {number}: lead {values["lead"]!r} is not '
                                    'empty or pfp')
         try:
             steps = parse_field(values['field'])
-        except CorrectionsError as error:
-            raise CorrectionsError(f'{path} line {number}: {error}') from error
+        except ErrataError as error:
+            raise ErrataError(f'{path} line {number}: {error}') from error
         rows.append(Row(number, values['type'], values['id'], values['topic'], values['field'],
                         steps, parsed['was'], parsed['now'], values['wrong'],
                         values['evidence'], values['lead']))
@@ -670,7 +670,7 @@ class Problem:
     detail: str
 
     def line(self) -> str:
-        return f'corrections: {self.kind} {self.where} -- {self.detail}'
+        return f'errata: {self.kind} {self.where} -- {self.detail}'
 
 
 @dataclass
@@ -813,7 +813,7 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
             plan_object(row, things[(row.type, row.id)], by_record, out)
             continue
         if str(row.path[0]) in FORBIDDEN:
-            problem('field', f'{row.path[0]} is not a field a correction may change '
+            problem('field', f'{row.path[0]} is not a field an errata row may change '
                              '(DEC-0431(6))')
             continue
         if row.was == row.now:
@@ -947,9 +947,9 @@ def generate(layer: str | None,
              dumps: list[Path] | None = None) -> tuple[list[Record], Plan]:
     """The whole log's records, header first, and the plan they come from;
     with the English `dumps`, the plan also checks ties (`plan`). The
-    `corrections` check proves this whole plan; `ship` chooses from it."""
+    `errata` check proves this whole plan; `ship` chooses from it."""
     layout = tree()
-    rows = read(layout.path(layer, 'corrections'))
+    rows = read(layout.path(layer, 'errata'))
     made = plan(rows, layout.plugin_dirs(layer), dumps)
     return plugin_records(made, layer), made
 
@@ -990,7 +990,7 @@ def mod_plugins(layer: str | None) -> ModPlugins:
     (tools/layout.py#Tree.mods), as its build last wrote it. A missing
     plugin is an error: without it, a row would start from an earlier
     plugin's record and undo the mod's (DEC-0534(1))."""
-    # Here, not at the top: the `corrections` check imports this module and
+    # Here, not at the top: the `errata` check imports this module and
     # never reads a mod plugin, and the import costs a tenth of a second.
     from tools.mods.generate import built_json
     layout = tree()
@@ -998,7 +998,7 @@ def mod_plugins(layer: str | None) -> ModPlugins:
     missing = [(item.id, built_json(layout, item.id)) for item in mods
                if not built_json(layout, item.id).is_file()]
     if missing:
-        raise CorrectionsError('; '.join(
+        raise ErrataError('; '.join(
             f'{path.relative_to(layout.root)} is missing: run `just build {name}` (a fresh '
             f'clone first needs `just mod-fetch {name} <download>`)' for name, path in missing))
     return [(item.id, json.loads(built_json(layout, item.id).read_text(encoding='utf-8')))
@@ -1296,7 +1296,7 @@ def ship(layer: str | None) -> tuple[list[Record], Errata]:
     the plan refuses any row of is an error, so nothing is judged before
     every row is proved on core."""
     layout = tree()
-    rows = read(layout.path(layer, 'corrections'))
+    rows = read(layout.path(layer, 'errata'))
     made = plan(rows, layout.plugin_dirs(layer))
     if made.problems:
         raise Refused(made.problems)
@@ -1306,7 +1306,7 @@ def ship(layer: str | None) -> tuple[list[Record], Errata]:
     return [set_header(layer, len(body))] + body, result
 
 
-class Refused(CorrectionsError):
+class Refused(ErrataError):
     """A log the plan refuses a row of: nothing is built from it."""
 
     def __init__(self, problems: list[Problem]) -> None:
@@ -1332,16 +1332,16 @@ def report(result: Errata) -> list[str]:
                 f'{sum(1 for r in mine if r.where() in yielded)} yielded, '
                 f'{sum(1 for r in mine if r.where() in failing)} failing')
     out = [p.line() for p in result.yielded + result.problems]
-    out.append('corrections: ' + '; '.join(f'lead {lead or "own"}: {counts(lead)}'
+    out.append('errata: ' + '; '.join(f'lead {lead or "own"}: {counts(lead)}'
                                            for lead in sorted(LEADS)))
-    out.append(f'corrections: {counts(None)}, {len(rows)} rows')
+    out.append(f'errata: {counts(None)}, {len(rows)} rows')
     return out
 
 
 def plugin_json(layer: str | None) -> Path:
     """The errata's tes3conv JSON, which the build converts and the
-    `corrections-base` check reads."""
-    return tree().tmp(layer) / f'{CORRECTIONS_PLUGIN}.json'
+    `errata-base` check reads."""
+    return tree().tmp(layer) / f'{ERRATA_PLUGIN}.json'
 
 
 def build(layer: str | None) -> int:
@@ -1350,27 +1350,27 @@ def build(layer: str | None) -> int:
     bundle ships it (DEC-0534(4))."""
     layout = tree()
     out = layout.out(layer)
-    target, source = out / f'{CORRECTIONS_PLUGIN}.esp', plugin_json(layer)
+    target, source = out / f'{ERRATA_PLUGIN}.esp', plugin_json(layer)
     # No plugin of an earlier build outlives a failed one, nor its JSON,
-    # which the `corrections-base` check reads; tes3conv would also keep a
+    # which the `errata-base` check reads; tes3conv would also keep a
     # numbered backup of an output it overwrites.
     target.unlink(missing_ok=True)
     source.unlink(missing_ok=True)
-    if layout.corrections_plugin(layer) is None:
-        print(f'corrections: layer {layout.layer(layer).id} keeps no corrections log')
-        print('corrections: 0 applied, 0 no-op, 0 yielded, 0 failing, 0 rows')
+    if layout.errata_plugin(layer) is None:
+        print(f'errata: layer {layout.layer(layer).id} keeps no errata log')
+        print('errata: 0 applied, 0 no-op, 0 yielded, 0 failing, 0 rows')
         return 0
     try:
         records, result = ship(layer)
-    except CorrectionsError as error:
+    except ErrataError as error:
         for problem in error.problems if isinstance(error, Refused) else []:
             print(problem.line(), file=sys.stderr)
-        print(f'corrections: {error}; nothing built', file=sys.stderr)
+        print(f'errata: {error}; nothing built', file=sys.stderr)
         return 1
     for line in report(result):
         print(line)
     if result.problems:
-        print('corrections: a row cannot be judged on its base; nothing built',
+        print('errata: a row cannot be judged on its base; nothing built',
               file=sys.stderr)
         return 1
     out.mkdir(parents=True, exist_ok=True)
@@ -1379,7 +1379,7 @@ def build(layer: str | None) -> int:
     subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)], check=True)
     infos = sum(1 for r in records if r.get('type') == DIALOGUE)
     things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
-    print(f'build: {CORRECTIONS_PLUGIN} ({infos} lines and {things} objects from '
+    print(f'build: {ERRATA_PLUGIN} ({infos} lines and {things} objects from '
           f'{len(result.applied)} rows)')
     return 0
 

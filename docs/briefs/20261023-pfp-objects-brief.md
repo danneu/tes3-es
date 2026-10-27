@@ -5,7 +5,7 @@ and spell records. DEC-0475(1) lets a corrections row change a few fields
 of them; `python3 -m tools.pfp.leads diff --object-chunks <dir>` writes one
 item per record whose PfP change touches those fields. Each item is a lead.
 Decide for each one whether the game's own data proves a slip our log
-(`layers/core/tables/corrections.tsv`) should correct, and if so, write
+(`layers/core/tables/errata.tsv`) should correct, and if so, write
 the rows. PfP's change and its notes are never evidence; they tell you
 where to look. Copy nothing from PfP but the facts the game's data
 confirms; PfP's licence forbids reusing its work.
@@ -142,7 +142,7 @@ renamed.
 ## Rows
 
 A row has the log's columns: `field`, `was`, `now`, `wrong`, `evidence`
-(see the header of `layers/core/tables/corrections.tsv`). Also give
+(see the header of `layers/core/tables/errata.tsv`). Also give
 `shape`:
 
 - `leaf`: one value. Npc: `class`, `faction`, `data.rank`, `script`,

@@ -63,7 +63,7 @@ def quoted(path: Path) -> str:
 def errata(layout: Tree) -> list[str]:
     """Core's errata, when core keeps a log: it masters every plugin of
     the set, so it loads last (DEC-0534)."""
-    stem = layout.corrections_plugin(layout.ordered()[0].id)
+    stem = layout.errata_plugin(layout.ordered()[0].id)
     return [f'{stem}.esp'] if stem else []
 
 
@@ -93,7 +93,7 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
                 for layer in layout.ordered()
                 for path in [layout.out(layer.id) / name for name in layout.content(layer.id)]
                 if not path.is_file()]
-    problems += [f'{path} is missing; run `python3 -m tools.build.corrections build` after '
+    problems += [f'{path} is missing; run `python3 -m tools.build.errata build` after '
                  'the mod builds'
                  for path in [layout.out(layout.ordered()[0].id) / n for n in errata(layout)]
                  if not path.is_file()]

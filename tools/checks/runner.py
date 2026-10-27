@@ -49,7 +49,7 @@ from typing import Any, TypeAlias
 from tools.checks import cache, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import CORRECTIONS_PLUGIN, LAYERS_DIR, Tree, tree
+from tools.layout import ERRATA_PLUGIN, LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -155,17 +155,17 @@ EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
 
 
 # The job that builds the errata: after the mod builds, before the
-# `corrections` check (`after_of`).
-CORRECTIONS_BUILD = 'corrections-build'
+# `errata` check (`after_of`).
+ERRATA_BUILD = 'errata-build'
 # The check of what that build wrote against the set, after it.
-CORRECTIONS_BASE = 'corrections-base'
+ERRATA_BASE = 'errata-base'
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
-    `align` unless it is in BESIDE_ALIGN; the corrections build waits for
-    the layer's build and every mod layer's build, and the `corrections`
-    check also for the corrections build, and the corrections base check
+    `align` unless it is in BESIDE_ALIGN; the errata build waits for
+    the layer's build and every mod layer's build, and the `errata`
+    check also for the errata build, and the errata base check
     for it alone. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
@@ -174,15 +174,15 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     order (tools/layout.py#Tree.mods), whose plugins they read. Only the
     jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
-    if name == CORRECTIONS_BUILD:
+    if name == ERRATA_BUILD:
         # Core's build first, which clears its out folder's plugins, then
         # every mod build of the run, whose plugins it reads (DEC-0534).
         wanted: tuple[str, ...] = ('build', *(job for job in active
                                               if base_name(job) == 'build' and SEP in job))
-    elif name == 'corrections':
-        wanted = ('align', CORRECTIONS_BUILD)
-    elif name == CORRECTIONS_BASE:
-        wanted = (CORRECTIONS_BUILD,)
+    elif name == 'errata':
+        wanted = ('align', ERRATA_BUILD)
+    elif name == ERRATA_BASE:
+        wanted = (ERRATA_BUILD,)
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
     elif base == 'mod-source':
@@ -288,20 +288,20 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # (tools/links/phrase_forms.py, DEC-0388(2)).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
         # The errata: each row judged on its record's last definition in the
-        # set (tools/build/corrections.py#ship, DEC-0534). It reads the
+        # set (tools/build/errata.py#ship, DEC-0534). It reads the
         # plugins the mod builds wrote, so it waits for them (`after_of`).
-        CORRECTIONS_BUILD: ['python3', '-m', 'tools.build.corrections', 'build',
+        ERRATA_BUILD: ['python3', '-m', 'tools.build.errata', 'build',
                             '--layer', layer],
-        # Every row of the base-game corrections log holds the English
+        # Every row of the errata log holds the English
         # master's value and core's, and the generated plugin differs from
-        # core only in the logged fields (tools/checks/corrections.py,
+        # core only in the logged fields (tools/checks/errata.py,
         # DEC-0431). Reads the English dumps `align` writes.
-        'corrections': ['python3', '-m', 'tools.checks.corrections', '--layer', layer],
+        'errata': ['python3', '-m', 'tools.checks.errata', '--layer', layer],
         # Each record that build wrote differs from its last definition in
         # the set only in its applied rows' fields, and each DIAL equals its
-        # last definition (tools/checks/corrections_base.py, DEC-0534).
-        CORRECTIONS_BASE: ['python3', '-m', 'tools.checks.corrections_base', '--layer', layer],
-        # Every corrections row from a Patch for Purists lead has a `log`
+        # last definition (tools/checks/errata_base.py, DEC-0534).
+        ERRATA_BASE: ['python3', '-m', 'tools.checks.errata_base', '--layer', layer],
+        # Every errata row from a Patch for Purists lead has a `log`
         # row in the layer's pfp-leads table, and back (tools/checks/
         # pfp_leads.py). Reads the two tables only.
         'pfp-leads': ['python3', '-m', 'tools.checks.pfp_leads', '--layer', layer],
@@ -866,21 +866,21 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$', text)
         unreviewed = one_count(r'^player-sex-scan: (\d+) unreviewed lines \(.*$', text)
         return {'candidates': count, 'unreviewed': unreviewed}, unreviewed == 0
-    if name == 'corrections':
-        count = one_count(r'^corrections: (\d+) problems, \d+ rows, \d+ lines$',
+    if name == 'errata':
+        count = one_count(r'^errata: (\d+) problems, \d+ rows, \d+ lines$',
                           stdout + '\n' + stderr)
         return {'problems': count}, count == 0
-    if name == CORRECTIONS_BUILD:
+    if name == ERRATA_BUILD:
         # How the rows fare on the set is the mod plugins' to say, so only a
         # failing row (one the build cannot judge) is a gate.
-        found = re.findall(r'^corrections: (\d+) applied, (\d+) no-op, (\d+) yielded, '
+        found = re.findall(r'^errata: (\d+) applied, (\d+) no-op, (\d+) yielded, '
                            r'(\d+) failing, \d+ rows$', stdout + '\n' + stderr, re.MULTILINE)
         if len(found) != 1:
-            raise ValueError('missing or ambiguous corrections-build summary')
+            raise ValueError('missing or ambiguous errata-build summary')
         counts = dict(zip(('applied', 'no-op', 'yielded', 'failing'), map(int, found[0])))
         return counts, counts['failing'] == 0
-    if name == CORRECTIONS_BASE:
-        count = one_count(r'^corrections-base: (\d+) problems, \d+ records, \d+ dials$',
+    if name == ERRATA_BASE:
+        count = one_count(r'^errata-base: (\d+) problems, \d+ records, \d+ dials$',
                           stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name == 'pfp-leads':
@@ -1375,8 +1375,8 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     holds as outputs: `align`'s tes3conv dumps; a build's out folder and
     the assets the `bsa` recipe stages (written by tes3conv, rsync and the
     archive tool from the recipe's shell), with their copies under
-    OPENMW_DATA; the corrections plugin the tes3conv
-    tools/build/corrections.py#build starts writes; a mod layer's dump of
+    OPENMW_DATA; the errata the tes3conv
+    tools/build/errata.py#build starts writes; a mod layer's dump of
     its source and its plugin (tools/mods/source.py#tes3conv)."""
     own, _, check = name.rpartition(SEP)
     if own and check == 'mod-source':
@@ -1390,8 +1390,8 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
         return {str(layout.out(own) / plugin)} if plugin else set()
     if own:
         return set()
-    if check == CORRECTIONS_BUILD:
-        return {str(layout.out(layer) / f'{CORRECTIONS_PLUGIN}.esp')}
+    if check == ERRATA_BUILD:
+        return {str(layout.out(layer) / f'{ERRATA_PLUGIN}.esp')}
     if check == 'align':
         return {str(layout.english(master)) for master in layout.masters(layer)}
     if check != 'build':

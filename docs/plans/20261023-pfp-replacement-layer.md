@@ -191,7 +191,7 @@ Each comes with its check, or a sharper existing one.
 - OOS1. Redistribution rights.
 - OOS2. Other mods that master the English PfP; they keep their own
   text.
-- OOS3. The corrections plugin (DEC-0477).
+- OOS3. The errata (DEC-0477).
 
 ## 9. Accepted risks
 

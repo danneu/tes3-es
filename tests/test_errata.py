@@ -1,4 +1,4 @@
-"""The base-game corrections log: the generated plugin and its gate (DECISIONS 431)."""
+"""The errata log: the generated plugin and its gate (DECISIONS 431)."""
 from __future__ import annotations
 
 import contextlib
@@ -13,9 +13,9 @@ from typing import Any
 from fixture_layers import Declared, build, write
 
 from tools import layout
-from tools.build import corrections as gen
-from tools.checks import corrections as gate
-from tools.checks import corrections_base as base
+from tools.build import errata as gen
+from tools.checks import errata as gate
+from tools.checks import errata_base as base
 from tools.mods import generate
 from tools.tree import align
 
@@ -99,7 +99,7 @@ class Fixture(unittest.TestCase):
               + ''.join('\t'.join(pair + ('core',)) + '\n' for pair in self.pairs))
 
     def log(self, *rows: str) -> None:
-        write(self.tree.place('core', 'corrections'), HEAD + ''.join(r + '\t\n' for r in rows))
+        write(self.tree.place('core', 'errata'), HEAD + ''.join(r + '\t\n' for r in rows))
 
     def problems(self) -> list[str]:
         return [p.kind for p in gate.run('core')[0]]
@@ -145,7 +145,7 @@ class GenerateTest(Fixture):
         # DEC-0534(4): only the tes3-es-completo bundle ships it.
         self.log(ROW)
         self.assertEqual(self.tree.content('core'), ['Morrowind (es).esp', 'Tribunal (es).esp'])
-        self.assertEqual(self.tree.corrections_plugin('core'), 'Fe de erratas (es)')
+        self.assertEqual(self.tree.errata_plugin('core'), 'Fe de erratas (es)')
 
     def test_a_malformed_log_is_a_read_problem(self) -> None:
         self.log('DialogueInfo\t1\t\tfilters[0].value.data\ttwo\t1\tw\te')
@@ -156,15 +156,15 @@ class GenerateTest(Fixture):
         self.assertEqual(self.problems(), ['read'])
 
     def test_the_lead_column_is_empty_or_pfp(self) -> None:
-        place = self.tree.place('core', 'corrections')
+        place = self.tree.place('core', 'errata')
         for lead in ('', 'pfp'):
             write(place, HEAD + ROW + f'\t{lead}\n')
             self.assertEqual([r.lead for r in gen.read(place)], [lead])
         write(place, HEAD + ROW + '\tPfP\n')
-        with self.assertRaisesRegex(gen.CorrectionsError, 'lead'):
+        with self.assertRaisesRegex(gen.ErrataError, 'lead'):
             gen.read(place)
         write(place, HEAD + ROW + '\n')  # eight columns
-        with self.assertRaisesRegex(gen.CorrectionsError, '8 columns'):
+        with self.assertRaisesRegex(gen.ErrataError, '8 columns'):
             gen.read(place)
 
 
@@ -418,7 +418,7 @@ class ErrataTest(ErrataFixture):
 
 
 class BaseCheckTest(ErrataFixture):
-    """PO10, the `corrections-base` check: each record differs from its
+    """PO10, the `errata-base` check: each record differs from its
     base only in its applied rows' fields, and each DIAL is its last
     definition."""
 

@@ -1,14 +1,14 @@
-"""The Patch for Purists lead table against the corrections log.
+"""The Patch for Purists lead table against the errata log.
 
 For the layer's `pfp-leads` table (tools/pfp/leads.py) this check reports,
 one line each:
 
   read     the table or the log cannot be read: a malformed row (columns,
            verdict, reason, fingerprint) or a lead listed twice;
-  unled    a corrections row with lead pfp whose type and id no `log` row
+  unled    an errata row with lead pfp whose type and id no `log` row
            of the table maps to (its core_id, else its id);
-  unlogged a `log` row of the table with no lead-pfp corrections row;
-  own      an `own` row whose id has a lead-pfp corrections row.
+  unlogged a `log` row of the table with no lead-pfp errata row;
+  own      an `own` row whose id has a lead-pfp errata row.
 
 It reads the two tables only, never PfP's ESM, so it runs anywhere.
 Summary: `pfp-leads: N problems, L leads`. Exit 1 on any problem.
@@ -20,7 +20,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from tools.build import corrections as gen
+from tools.build import errata as gen
 from tools.layout import tree
 from tools.pfp.leads import Entry, parse_table
 
@@ -34,13 +34,13 @@ def check(entries: list[Entry], rows: list[gen.Row]) -> list[str]:
     logged = {(e.type, e.target) for e in entries if e.verdict == 'log'}
     for row in pfp:
         if (row.type, row.id) not in logged:
-            out.append(f'unled corrections {row.where()}: no log row of the table maps to it')
+            out.append(f'unled errata {row.where()}: no log row of the table maps to it')
     for entry in entries:
         if entry.verdict == 'log' and (entry.type, entry.target) not in pfp_ids:
-            out.append(f'unlogged {entry.where()}: no corrections row on {entry.target} '
+            out.append(f'unlogged {entry.where()}: no errata row on {entry.target} '
                        'has lead pfp')
         if entry.verdict == 'own' and (entry.type, entry.target) in pfp_ids:
-            out.append(f'own {entry.where()}: {entry.target} has a corrections row with '
+            out.append(f'own {entry.where()}: {entry.target} has an errata row with '
                        'lead pfp')
     return out
 
@@ -55,10 +55,10 @@ def run(layer: str | None) -> tuple[list[str], int]:
         entries, bad = parse_table(place.read_text(encoding='utf-8'), place.name)
         problems += [f'read {why}' for why in bad]
     rows: list[gen.Row] = []
-    if layout.has(layer, 'corrections'):
+    if layout.has(layer, 'errata'):
         try:
-            rows = gen.read(layout.path(layer, 'corrections'))
-        except gen.CorrectionsError as error:
+            rows = gen.read(layout.path(layer, 'errata'))
+        except gen.ErrataError as error:
             problems.append(f'read {error}')
     return problems + check(entries, rows), len(entries)
 

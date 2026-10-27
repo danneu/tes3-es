@@ -8,7 +8,7 @@
 # Columns, tab-separated:
 #   version      the PfP version the lead was judged at, such as 5.0.7
 #   type         DialogueInfo, or Npc, Creature or Spell (DEC-0475; only
-#                the fields a corrections row may change count)
+#                the fields an errata row may change count)
 #   topic        the English topic of an INFO; else empty
 #   id           the vanilla record id
 #   core_id      the core INFO the lead maps to when core regenerated the
@@ -16,7 +16,7 @@
 #   fingerprint  PfP's logic change to the record when judged
 #                (tools/pfp/leads.py#fingerprint); a new one means PfP
 #                changed its fix
-#   verdict      log: corrections.tsv holds the fix, rows with lead pfp;
+#   verdict      log: errata.tsv holds the fix, rows with lead pfp;
 #                owner: a slip waiting for the owner; out: not a slip we
 #                correct; own: the log fixed it before we mined PfP
 #   reason       out: design, tuning, text, pfp-only, no-evidence,
@@ -2237,101 +2237,101 @@
 5.0.7	DialogueInfo	Idle	6090455074102740		7e968b949319	out	tuning	Random100 <= 96 -> 95 on a live rung of the Imperial male Solstheim Idle run; a threshold change alone is tuning (DEC-0433(5)). Core holds the id in Bloodmoon (es) Idle. The <= 96 rung follows <= 90 and precedes the unfiltered yawn, so it is live.
 5.0.7	DialogueInfo	Idle	13703214272414218937		7e968b949319	out	tuning	Random100 <= 96 -> 95 on a live rung of the Imperial male Skaal Village Idle run; a threshold change alone is tuning (DEC-0433(5)). Core holds the id in Bloodmoon (es) Idle. The <= 96 rung follows <= 90 and precedes the unfiltered yawn, so it is live.
 5.0.7	DialogueInfo	Idle	2545724738135049832		7e968b949319	out	tuning	Random100 <= 96 -> 95 on a live rung of the Imperial male Raven Rock Idle run; a threshold change alone is tuning (DEC-0433(5)). Core holds the id in Bloodmoon (es) Idle. The <= 96 rung follows <= 90 and precedes the unfiltered yawn, so it is live.
-5.0.7	DialogueInfo	Hello	2472731393165882736		db10e7baf63f	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1978614598308081579		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	135638152896610022		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	3827285623220426460		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	14229176771973728820		eca1a5755735	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	25113258031935420023		4047865b27f2	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	13755195242855731538		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2935497152068432394		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1291961513532371		751da857aae7	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	31622301543031218297		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1452627269936027494		0bb4b44c7ba4	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	3808111752588121589		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	3138821915607811304		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	20426198213104028103		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1220925689207522757		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2218325766105547705		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2970022611516814472		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	79162379514454044		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1325813489292264986		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	344750332097730980		1e23a0594dd1	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	287852205820437635		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1829420179119584061		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	47553651203113930		621640201f6b	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	20012122119862152		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	14694273568753152		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2220428641184757927		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	98266831758322239		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	28637176291788929543		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	16566315441742813677		14875e466589	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2281243721598832600		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	159243643300279189		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2353436633063728922		9733367b01ba	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	19360860753619013		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	14401843364118506		9733367b01ba	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	20090185371518611628		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	24757150332648318318		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	29332323502603612824		1e23a0594dd1	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1883429165142575421		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	295937765471428980		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	55174483241332445		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	26356265893066725393		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	4726323112609921573		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	212704441828614517		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1962917093108967922		9733367b01ba	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	918184162430515996		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	49286432132565412		6d1ef4e72267	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	32976371313263200		6d1ef4e72267	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1810126583234042623		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	4832241114629138		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	404272181396828744		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1948923302870224776		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	4163281421785426374		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	92942110715057379		494b47a06f71	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	132083801696631084		6d1ef4e72267	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	17609174021929126198		037ab3c425d4	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	267892278338311418		93fe8dba03d4	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2936023460901127956		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	31791208652933026616		93fe8dba03d4	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2928220985176186827		508b06af326e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	18392326101111314715		59edeca7f16c	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	25769197972739712137		82769992d1b1	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	7324245462460320100		b123055160ab	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	13363188561330418509		6d6c63287491	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1191778771210119784		36c7c05cc316	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1761623156148938047		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	12651410050793764		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	22287139623266315014		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	25894249031745127658		ad2705434c7e	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2591227408173299954		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2221212973130215861		286f8b366974	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	29731222031657819580		286f8b366974	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	169117258130628173		286f8b366974	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2610079082154829219		286f8b366974	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2398012492203493483		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	30033120282055314738		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	24218294811410726504		46b5beecd805	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	145229042245307477		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1175934981399817532		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	28973189842167916187		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	31497143222847521775		32c1549609a1	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	6175167642345230562		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2267778023268513996		9733367b01ba	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	1462616270722015092		9733367b01ba	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	5811175371299318931		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2607519674245351072		f6159d2c1332	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	3268897903238210231		1095b3db10d1	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	15278102631861329342		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	3214176133006219366		a79c20906e02	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	192402075287805981		0bb4b44c7ba4	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	259781172748934556		79a9f66b1994	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	2417221022352131888		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hello	232803165253426060		1f03eb92c6d8	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Flee	17483237412278615134		46b5beecd805	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Flee	15586207442259821246		46b5beecd805	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Flee	274822396313351193		46b5beecd805	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Flee	767615343759615282		46b5beecd805	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hit	886519037145528264		aba8be867531	own		the corrections log fixed it before PfP was mined
-5.0.7	DialogueInfo	Hit	17330290842396612179		f0bf9f36fea5	own		the corrections log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2472731393165882736		db10e7baf63f	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1978614598308081579		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	135638152896610022		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	3827285623220426460		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	14229176771973728820		eca1a5755735	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	25113258031935420023		4047865b27f2	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	13755195242855731538		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2935497152068432394		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1291961513532371		751da857aae7	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	31622301543031218297		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1452627269936027494		0bb4b44c7ba4	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	3808111752588121589		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	3138821915607811304		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	20426198213104028103		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1220925689207522757		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2218325766105547705		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2970022611516814472		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	79162379514454044		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1325813489292264986		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	344750332097730980		1e23a0594dd1	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	287852205820437635		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1829420179119584061		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	47553651203113930		621640201f6b	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	20012122119862152		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	14694273568753152		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2220428641184757927		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	98266831758322239		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	28637176291788929543		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	16566315441742813677		14875e466589	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2281243721598832600		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	159243643300279189		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2353436633063728922		9733367b01ba	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	19360860753619013		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	14401843364118506		9733367b01ba	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	20090185371518611628		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	24757150332648318318		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	29332323502603612824		1e23a0594dd1	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1883429165142575421		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	295937765471428980		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	55174483241332445		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	26356265893066725393		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	4726323112609921573		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	212704441828614517		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1962917093108967922		9733367b01ba	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	918184162430515996		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	49286432132565412		6d1ef4e72267	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	32976371313263200		6d1ef4e72267	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1810126583234042623		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	4832241114629138		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	404272181396828744		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1948923302870224776		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	4163281421785426374		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	92942110715057379		494b47a06f71	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	132083801696631084		6d1ef4e72267	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	17609174021929126198		037ab3c425d4	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	267892278338311418		93fe8dba03d4	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2936023460901127956		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	31791208652933026616		93fe8dba03d4	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2928220985176186827		508b06af326e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	18392326101111314715		59edeca7f16c	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	25769197972739712137		82769992d1b1	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	7324245462460320100		b123055160ab	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	13363188561330418509		6d6c63287491	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1191778771210119784		36c7c05cc316	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1761623156148938047		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	12651410050793764		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	22287139623266315014		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	25894249031745127658		ad2705434c7e	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2591227408173299954		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2221212973130215861		286f8b366974	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	29731222031657819580		286f8b366974	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	169117258130628173		286f8b366974	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2610079082154829219		286f8b366974	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2398012492203493483		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	30033120282055314738		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	24218294811410726504		46b5beecd805	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	145229042245307477		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1175934981399817532		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	28973189842167916187		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	31497143222847521775		32c1549609a1	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	6175167642345230562		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2267778023268513996		9733367b01ba	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	1462616270722015092		9733367b01ba	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	5811175371299318931		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2607519674245351072		f6159d2c1332	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	3268897903238210231		1095b3db10d1	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	15278102631861329342		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	3214176133006219366		a79c20906e02	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	192402075287805981		0bb4b44c7ba4	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	259781172748934556		79a9f66b1994	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	2417221022352131888		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hello	232803165253426060		1f03eb92c6d8	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Flee	17483237412278615134		46b5beecd805	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Flee	15586207442259821246		46b5beecd805	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Flee	274822396313351193		46b5beecd805	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Flee	767615343759615282		46b5beecd805	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hit	886519037145528264		aba8be867531	own		the errata log fixed it before PfP was mined
+5.0.7	DialogueInfo	Hit	17330290842396612179		f0bf9f36fea5	own		the errata log fixed it before PfP was mined

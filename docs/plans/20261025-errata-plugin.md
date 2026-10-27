@@ -27,9 +27,9 @@ Evidence (measured at bb231f10 against the built
 `tmp/pfp/Patch for Purists.json` and `tmp/expansion-delay/Expansion
 Delay.json`; OpenMW f4bec41 in `references/openmw`):
 
-- E1. `layers/core/tables/corrections.tsv` holds 723 rows: 581 with
+- E1. `layers/core/tables/errata.tsv` holds 723 rows: 581 with
   lead `pfp`, 142 the project found itself. The build ships 29 and holds
-  694 (the `corrections-build` report).
+  694 (the `errata-build` report).
 - E2. 114 own rows sit on 106 records pfp-es defines; every pfp-lead row
   does. Expansion Delay defines none of the logged records.
 - E3. On at least 38 of those 106 records pfp-es already holds our value
@@ -41,7 +41,7 @@ Delay.json`; OpenMW f4bec41 in `references/openmw`):
 - E5. An INFO, Npc, Creature or Spell of a later plugin replaces the
   whole record. A record two plugins carry is whichever loads last, whole.
 - E6. The plugin copies each corrected line's DIAL before it
-  (tools/build/corrections.py), and pfp-es defines 1262 DIALs.
+  (tools/build/errata.py), and pfp-es defines 1262 DIALs.
 
 ## 2. Decision
 
@@ -91,13 +91,13 @@ Delay.json`; OpenMW f4bec41 in `references/openmw`):
 
 Kept from the first design: the build runs after the mod builds, from
 the plugins that same run wrote, and fails when a mod's generated plugin
-is missing (the C1 runner order and its test). The `corrections` check
+is missing (the C1 runner order and its test). The `errata` check
 keeps proving every row against the English masters and core. `just
 play` loads the errata after every layer.
 
 ## 3. Invariants
 
-- I2. The log is the only source of a correction (DEC-0431(3), kept);
+- I2. The log is the only source of an errata fix (DEC-0431(3), kept);
   the errata is a function of the log and the built plugins of the set.
 - I4. Every record the errata carries equals its base record (D8) except
   in the fields of its applied rows. A check proves it on every `just
@@ -147,7 +147,7 @@ play` loads the errata after every layer.
 
 ## 6. Non-goals, accepted risks, rejected ideas
 
-- OOS1. New corrections. The open leads (STATUS "Base-game corrections")
+- OOS1. New errata rows. The open leads (STATUS "Errata")
   feed the log as before.
 - OOS2. Reporting our fixes to the PfP authors. Worth doing; separate.
 - OOS3. A player without PfP gets no errata. The plain tes3-es zip stays
@@ -200,17 +200,17 @@ the bundle folder is assembled from the layers' folders; the bundle's
 ## Implementation notes
 
 - C5: the empty-slot rule compares how the base and core test the
-  filter's variable, whatever the slot (`tools/build/corrections.py#tests_of`).
+  filter's variable, whatever the slot (`tools/build/errata.py#tests_of`).
   The first reading, "an equal filter in the base", added a second bound
   beside a mod's own (row 185: PfP's `MV_BountyHunter < 110`, ours `< 120`)
   and doubled a filter a mod had added in another slot.
-- C5: `slot_key` moved from the `corrections` check to the build, which
+- C5: `slot_key` moved from the `errata` check to the build, which
   both now use.
 - C5 at bb231f10's pins plus this commit: 74 applied, 465 no-op, 184
   yielded, 0 failing of 723 rows.
 - C6: the bundle's name is the root layer's release name plus
   `-completo` (`tools/layout.py#Tree.bundle`), and it exists whenever the
-  root layer keeps a corrections log. Its `releases.tsv` row is keyed by
+  root layer keeps a errata log. Its `releases.tsv` row is keyed by
   that name in the `layer` column. Only the bare `just release` stages it:
   naming a layer releases that layer alone.
 - C6: done test 2 (a clean `just release`) waits for the next release,
@@ -219,6 +219,6 @@ the bundle folder is assembled from the layers' folders; the bundle's
   was compared with core before the earlier rows on its record, so a cap
   after a row on the same variable yielded (rows 269 and 270). A line
   only a mod splits by player sex got its rows on the male half alone
-  (`tools/build/corrections.py#mod_twin`). And `corrections-base` did not
+  (`tools/build/errata.py#mod_twin`). And `errata-base` did not
   check the value of a `quest_state` or `script_text` row, nor an added
   filter's slot.

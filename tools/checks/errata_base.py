@@ -2,7 +2,7 @@
 
 The build starts each record from its last definition in the set and
 changes only the fields of the rows it applies
-(tools/build/corrections.py#errata). This check proves what the build
+(tools/build/errata.py#errata). This check proves what the build
 wrote, from the errata's JSON, core's plugins and each mod layer's
 generated plugin, so a build that changed more cannot ship. It reports,
 one line each:
@@ -18,13 +18,13 @@ one line each:
   dial     a DIAL that differs from the topic's last definition in what
            tes3conv writes (`dial_fields`);
   read     the errata's JSON or a mod layer's plugin cannot be read.
-Summary: `corrections-base: N problems, R records, D dials`. Exit 1 on any
+Summary: `errata-base: N problems, R records, D dials`. Exit 1 on any
 problem.
 
-It runs after the corrections build (tools/checks/runner.py#after_of),
+It runs after the errata build (tools/checks/runner.py#after_of),
 which runs after the mod builds, so it reads the plugins this run wrote.
 
-Usage: python3 -m tools.checks.corrections_base [--layer <id>]
+Usage: python3 -m tools.checks.errata_base [--layer <id>]
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ import json
 import sys
 from typing import Any
 
-from tools.build import corrections as gen
+from tools.build import errata as gen
 from tools.layout import tree
 from tools.tree.split import strip_private
 
@@ -48,7 +48,7 @@ class Found:
     detail: str
 
     def line(self) -> str:
-        return f'corrections-base: {self.kind} {self.where} -- {self.detail}'
+        return f'errata-base: {self.kind} {self.where} -- {self.detail}'
 
 
 @dataclass
@@ -86,7 +86,7 @@ def allowed(rows: list[gen.Row], base: Record) -> list[tuple[gen.Step, ...]]:
 
 def test(item: Any) -> str:
     """What a filter tests, whatever its slot: the build may move an
-    added filter to a free slot (tools/build/corrections.py#judge)."""
+    added filter to a free slot (tools/build/errata.py#judge)."""
     if not isinstance(item, dict):
         return json.dumps(item)
     return json.dumps([gen.filter_key(item), item.get('comparison'), item.get('value')],
@@ -187,17 +187,17 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
 
 def run(layer: str | None) -> Result:
     layout = tree()
-    if layout.corrections_plugin(layer) is None:
+    if layout.errata_plugin(layer) is None:
         return Result([], 0, 0)
     path = gen.plugin_json(layer)
     if not path.is_file():
         return Result([Found('read', str(path.relative_to(layout.root)),
-                             'missing: the corrections build writes it')], 0, 0)
+                             'missing: the errata build writes it')], 0, 0)
     try:
         mods = gen.mod_plugins(layer)
-        made = gen.plan(gen.read(layout.path(layer, 'corrections')), layout.plugin_dirs(layer))
-    except gen.CorrectionsError as error:
-        return Result([Found('read', 'corrections', str(error))], 0, 0)
+        made = gen.plan(gen.read(layout.path(layer, 'errata')), layout.plugin_dirs(layer))
+    except gen.ErrataError as error:
+        return Result([Found('read', 'errata', str(error))], 0, 0)
     plugin = json.loads(path.read_text(encoding='utf-8'))
     topics = {str(r.get('id')).lower() for r in plugin if r.get('type') == 'Dialogue'}
     dials = gen.core_dials(layout.plugin_dirs(layer), layout.layer(layer).id, topics)
@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     result = run(tree().layer(args.layer).id)
     for problem in result.problems:
         print(problem.line())
-    print(f'corrections-base: {len(result.problems)} problems, {result.records} records, '
+    print(f'errata-base: {len(result.problems)} problems, {result.records} records, '
           f'{result.dials} dials')
     return 1 if result.problems else 0
 

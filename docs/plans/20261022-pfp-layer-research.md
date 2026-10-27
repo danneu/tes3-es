@@ -53,7 +53,7 @@ The rebase takes each record of the merged English base and:
   PfP's filters, result scripts and order;
 - rewrites script sources through core's English-to-Spanish literal
   map and the rename maps, and flags a literal the map lacks;
-- drops a corrections row whose `was` PfP already changed (45 rows
+- drops an errata row whose `was` PfP already changed (45 rows
   today), and flags the one PfP fixes differently.
 
 Why it beats the override plugin:
@@ -146,9 +146,9 @@ OpenMW loads content files in the order listed
 (apps/openmw/mwworld/worldimp.cpp#World::loadContentFiles). The merged
 plugin masters the three ESMs, PfP, then the core plugins, and loads
 last. Both it and `Correcciones (es)` replace whole INFOs, so it must
-fold in the corrections rows PfP misses.
+fold in the errata rows PfP misses.
 
-## Overlap with the corrections log
+## Overlap with the errata log
 
 Against the 136-row log: 45 rows PfP fixes the same way, 1 differently
 (29332323502603612824: PfP disables the line instead of changing the
@@ -181,14 +181,14 @@ weather), 90 it misses. The log stays for players without PfP.
 - P3 (large): dialogue.
 - P4 (medium): scripts. P5 (medium): cells.
 - P6 (large): translation (about 7k new words plus the review), the 27
-  voiced lines, the two assets, trimming nothing from the corrections
+  voiced lines, the two assets, trimming nothing from the errata
   log unless the owner decides otherwise.
 
 ## Owner decisions to take before P0
 
 0. The rebased build or the override plugin (see "Proposed design").
    Under the rebased build, 1 becomes the build's release name, and 2
-   and 3 are settled by the rebase rule for corrections rows.
+   and 3 are settled by the rebase rule for errata rows.
 
 1. The plugin's name ("Patch for Purists (es)" fits TOOL-0370).
 2. Its order relative to `Correcciones (es)` and whether it folds in the

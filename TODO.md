@@ -23,16 +23,16 @@ names the pain point it removes.
 - [x] **Bundle `just ctx` output into each batch file.** Done: each
       DialogueInfo item carries `context`, and the journals sit once in
       `<batch>.journals.json` (TOOL-0327).
-- [ ] **Ship every correction ourselves, without Patch for Purists.**
+- [ ] **Ship all the errata ourselves, without Patch for Purists.**
       Removes the bundle's dependency on PfP: we may not redistribute its
       meshes and textures, so a `tes3-es-completo` player must download
       the English PfP, and our fixes reach players only on top of PfP's
-      records (DEC-0534). The idea: a `corrections.tsv` that covers every
+      records (DEC-0534). The idea: a `errata.tsv` that covers every
       PfP fix we want, built into an errata on core alone, with pfp-es
       dropped from the bundle. PfP's dialogue leads are already judged
       and logged (`layers/core/tables/pfp-leads.tsv`). Open:
       - PfP's fixes the log cannot express yet: scripts, cells, and
-        objects beyond `tools/build/corrections.py#TYPES`;
+        objects beyond `tools/build/errata.py#TYPES`;
       - its asset fixes, which need our own art or permissive sources;
       - crediting PfP for the fixes we take from its leads;
       - whether it replaces the PfP layer or becomes a second bundle.

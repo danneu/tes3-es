@@ -310,10 +310,10 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(jobs[0].name, 'align')
         self.assertEqual(jobs[1].name, checks.UNIT)
         for job in jobs[1:]:
-            if checks.SEP in job.name or job.name in (checks.CORRECTIONS_BUILD, 'corrections',
-                                                     checks.CORRECTIONS_BASE):
+            if checks.SEP in job.name or job.name in (checks.ERRATA_BUILD, 'errata',
+                                                     checks.ERRATA_BASE):
                 # tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
-                # and #RunnerTests.test_the_corrections_plugin_is_built_after_the_mods
+                # and #RunnerTests.test_the_errata_plugin_is_built_after_the_mods
                 continue
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
                              else ('align',), job.name)
@@ -440,33 +440,33 @@ class ChecksTests(unittest.TestCase):
                          ({'problems': 0, 'stale': 0}, True))
         self.assertFalse(checks.metrics('phrase-forms', 'phrase-forms: 0 problems, 1 stale (2 kept)', '')[1])
 
-    def test_corrections_is_a_gate_in_the_check_set(self) -> None:
-        self.assertEqual(checks.commands_for('core')['corrections'],
-                         ['python3', '-m', 'tools.checks.corrections', '--layer', 'core'])
-        self.assertNotIn('corrections', checks.BESIDE_ALIGN)
-        self.assertEqual(checks.metrics('corrections', 'corrections: 0 problems, 3 rows, 6 lines\n',
+    def test_errata_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['errata'],
+                         ['python3', '-m', 'tools.checks.errata', '--layer', 'core'])
+        self.assertNotIn('errata', checks.BESIDE_ALIGN)
+        self.assertEqual(checks.metrics('errata', 'errata: 0 problems, 3 rows, 6 lines\n',
                                         ''), ({'problems': 0}, True))
-        self.assertFalse(checks.metrics('corrections', 'corrections: 1 problems, 3 rows, 4 lines',
+        self.assertFalse(checks.metrics('errata', 'errata: 1 problems, 3 rows, 4 lines',
                                         '')[1])
         # The build records how the rows fare; a failing row is its gate.
-        self.assertEqual(checks.commands_for('core')[checks.CORRECTIONS_BUILD],
-                         ['python3', '-m', 'tools.build.corrections', 'build', '--layer', 'core'])
-        self.assertEqual(checks.metrics(checks.CORRECTIONS_BUILD,
-                                        'corrections: lead own: 1 applied, 0 no-op, 0 yielded, '
+        self.assertEqual(checks.commands_for('core')[checks.ERRATA_BUILD],
+                         ['python3', '-m', 'tools.build.errata', 'build', '--layer', 'core'])
+        self.assertEqual(checks.metrics(checks.ERRATA_BUILD,
+                                        'errata: lead own: 1 applied, 0 no-op, 0 yielded, '
                                         '0 failing; lead pfp: 1 applied, 5 no-op, 0 yielded, '
                                         '0 failing\n'
-                                        'corrections: 2 applied, 5 no-op, 0 yielded, 0 failing, '
+                                        'errata: 2 applied, 5 no-op, 0 yielded, 0 failing, '
                                         '7 rows\n', ''),
                          ({'applied': 2, 'no-op': 5, 'yielded': 0, 'failing': 0}, True))
-        self.assertFalse(checks.metrics(checks.CORRECTIONS_BUILD, 'corrections: 2 applied, 5 '
+        self.assertFalse(checks.metrics(checks.ERRATA_BUILD, 'errata: 2 applied, 5 '
                                         'no-op, 0 yielded, 1 failing, 8 rows', '')[1])
         with self.assertRaises(ValueError):
-            checks.metrics(checks.CORRECTIONS_BUILD, 'build: done', '')
-        self.assertEqual(checks.metrics(checks.CORRECTIONS_BASE,
-                                        'corrections-base: 0 problems, 35 records, 5 dials', ''),
+            checks.metrics(checks.ERRATA_BUILD, 'build: done', '')
+        self.assertEqual(checks.metrics(checks.ERRATA_BASE,
+                                        'errata-base: 0 problems, 35 records, 5 dials', ''),
                          ({'problems': 0}, True))
-        self.assertFalse(checks.metrics(checks.CORRECTIONS_BASE,
-                                        'corrections-base: 1 problems, 3 records, 0 dials', '')[1])
+        self.assertFalse(checks.metrics(checks.ERRATA_BASE,
+                                        'errata-base: 1 problems, 3 records, 0 dials', '')[1])
 
     def test_bookart_is_a_gate_in_the_check_set(self) -> None:
         # The real table's check runs here, not in the unit tests.

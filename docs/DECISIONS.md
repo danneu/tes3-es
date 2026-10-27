@@ -1391,7 +1391,7 @@ Rule: (1) A woman told she is or may be the Nerevarine is "la Nerevarine". (2) A
 
 Why: the twin must read naturally to her without breaking links.
 
-Rejected: a fixed "el Nerevarine": it clashes with "Bienvenida". An editor-only phrase-forms table: unseeded forms fail. Rewording four-way chains. "juntos" on a six-filter line. Freeing a slot with a corrections row, which only bounds an existing test.
+Rejected: a fixed "el Nerevarine": it clashes with "Bienvenida". An editor-only phrase-forms table: unseeded forms fail. Rewording four-way chains. "juntos" on a six-filter line. Freeing a slot with an errata row, which only bounds an existing test.
 
 ## DEC-0393. Rulings from the player-sex run ps-p1 (2026-10-21, extends DEC-0388)
 
@@ -1436,11 +1436,11 @@ Why: holding a twin to its male clip's words would stop a voiced line from split
 
 Rejected: making each recording's male and female clips together: it ties every promote to a second clip. A twin on its own path that plays nothing until voiced: she would lose the bark. Holding Voice lines until they are voiced: she reads the masculine for no gain.
 
-## DEC-0431. Base-game corrections ship as a separate generated plugin (2026-10-22, amends DEC-0348)
+## DEC-0431. Errata ship as a separate generated plugin (2026-10-22, amends DEC-0348)
 
-Rule: (1) Values the game's own data shows wrong (DEC-0433) are corrected; balance, taste and design are out. (2) Core stays a translation under DEC-0348(3). (3) A correction's only source is a log row beside core (record, field, old and new value, fault, evidence); a row on a split male line covers its twin. (4) `just build` generates a separate plugin from core plus the log, loaded last and droppable; git keeps no copied record. (5) A check proves each old value equals the English master, every row is used, and the plugin differs from core only in logged fields. (6) A correction changes no text; a wrong English line is a translation matter (DEC-0067(2)).
+Rule: (1) Values the game's own data shows wrong (DEC-0433) are corrected; balance, taste and design are out. (2) Core stays a translation under DEC-0348(3). (3) A fix's only source is a log row beside core (record, field, old and new value, fault, evidence); a row on a split male line covers its twin. (4) `just build` generates a separate plugin from core plus the log, loaded last and droppable; git keeps no copied record. (5) A check proves each old value equals the English master, every row is used, and the plugin differs from core only in logged fields. (6) An errata row changes no text; a wrong English line is a translation matter (DEC-0067(2)).
 
-Why: a correct game, with no correction forgotten.
+Why: a correct game, with no fix forgotten.
 
 Rejected: fixing core with the log as exception list: it mixes translation and gameplay. A child layer with committed JSON: copies go stale. Leaving the slips.
 
@@ -1450,7 +1450,7 @@ Rule: (1) A slip's evidence is the record's script comment, its run of siblings 
 
 Why: most such comments are stale templates, and a repeated pattern reads as design.
 
-Rejected: logging every comment disagreement. Swapping a shadowed ladder's values: it mismatches the text. A standing finder check: the masters never change, and `corrections` proves every row.
+Rejected: logging every comment disagreement. Swapping a shadowed ladder's values: it mismatches the text. A standing finder check: the masters never change, and `errata` proves every row.
 
 ## DEC-0434. The owner's rulings on repeated base-game slips (2026-10-22, extends DEC-0433)
 
@@ -1534,9 +1534,9 @@ Why: the upstream maintainers cannot be reached for permission, so their art doe
 Rejected: all rights reserved (nobody could continue the translation); CC BY-SA (commercial reuse Bethesda forbids anyway).
 
 
-## DEC-0472. A correction may add a filter the game's data ties to the line (2026-10-23, amends DEC-0433(2))
+## DEC-0472. An errata row may add a filter the game's data ties to the line (2026-10-23, amends DEC-0433(2))
 
-Rule: (1) A row may add a filter in a free slot when the game's data ties it to the line: the line already tests that variable (a cap); a line of the same topic tests it; the line's result script names it; the speaker's other lines set or test that journal; or, for an NPC test, the line's English names that NPC. `tools/build/corrections.py#empty_slot_problem` checks the tie. (2) A tie admits a filter; DEC-0433's evidence still has to prove the slip, and DEC-0433(3) and (4) still hold.
+Rule: (1) A row may add a filter in a free slot when the game's data ties it to the line: the line already tests that variable (a cap); a line of the same topic tests it; the line's result script names it; the speaker's other lines set or test that journal; or, for an NPC test, the line's English names that NPC. `tools/build/errata.py#empty_slot_problem` checks the tie. (2) A tie admits a filter; DEC-0433's evidence still has to prove the slip, and DEC-0433(3) and (4) still hold.
 
 Why: most dialogue slips are a missing condition: a confession heard after the quest ends, a line about Ajira that Ajira can say. Caps alone fix few of them.
 
@@ -1550,7 +1550,7 @@ Why: each follows the game's siblings.
 
 Rejected: capping lines with no fallback (a silent topic).
 
-## DEC-0475. Corrections reach NPC, creature and spell fields (2026-10-23, amends DEC-0431, DEC-0433)
+## DEC-0475. Errata rows reach NPC, creature and spell fields (2026-10-23, amends DEC-0431, DEC-0433)
 
 Rule: (1) A row may change a leaf field of an Npc (services, class, faction, rank, script, head, the PERSISTENT flag), a Creature (sound generator, soul, blood, type, script) or a Spell (cost, effects); the plugin carries core's whole record. Stats, AI values, autocalc, meshes, icons, prices, speeds and weights stay tuning. Item and spell lists, enchantments and travel wait. (2) An object's evidence is its own id, name or mesh; siblings of the same mesh or family; a dialogue line, script or quest naming it; or an engine rule cited from OpenMW's source. A change the engine ignores is no fix. DEC-0433(3) and (4) hold: a repeated pattern goes to the owner.
 
@@ -1558,9 +1558,9 @@ Why: the survey of Patch for Purists' object changes found about forty slips the
 
 Rejected: dialogue only (leaves proven slips); sibling and dialogue evidence only (misses a spell whose effect contradicts its name).
 
-## DEC-0477. Patch for Purists becomes the first layer; the corrections plugin waits (2026-10-23, amends DEC-0431, DEC-0433)
+## DEC-0477. Patch for Purists becomes the first layer; the errata waits (2026-10-23, amends DEC-0431, DEC-0433)
 
-Rule: (1) The owner holds permission to translate Patch for Purists; a Spanish PfP layer is the first mod layer and the fix path, investigated now. (2) The corrections plugin ships only as DEC-0534 says; its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
+Rule: (1) The owner holds permission to translate Patch for Purists; a Spanish PfP layer is the first mod layer and the fix path, investigated now. (2) The errata ships only as DEC-0534 says; its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
 
 Why: with permission, PfP's fixes can ship in Spanish whole; two plugins replacing the same records cannot both load.
 

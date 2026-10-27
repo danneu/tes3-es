@@ -72,7 +72,7 @@ English plugin converted to `tmp/mods/expansion-delay/ed.json`):
     (`components/files/collections.cpp#Collections::getPath`).
 - E4. ED's readme forbids translating or altering the mod without the
   author's permission.
-- E5. A precedent already exists: `tools/build/corrections.py` generates a
+- E5. A precedent already exists: `tools/build/errata.py` generates a
   plugin from tracked data and core's current records at build time. It
   keeps no copied record in git and writes the header masters so the
   engine refuses a wrong order.
@@ -105,7 +105,7 @@ English plugin converted to `tmp/mods/expansion-delay/ed.json`):
 - D2. Generated, never stored. Git holds only what is ours: the source
   pin, the text table and the player notes. The build regenerates the
   plugin from the pinned English mod and core's current records, as the
-  corrections plugin does (E5). A non-text field cannot drift from ED,
+  errata does (E5). A non-text field cannot drift from ED,
   and a later core edit reaches the plugin on the next build.
 - D3. The English source is not ours to commit:
   - It lives Git-ignored under `references/` with the readme beside it.

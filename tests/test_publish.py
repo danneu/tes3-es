@@ -116,7 +116,7 @@ class PublishTests(unittest.TestCase):
         self.assertIn('https://github.com/o/r/releases/tag/v1', out)
 
     def test_the_bundle_needs_its_row_and_is_uploaded_last(self) -> None:
-        write(self.tree.place('core', 'corrections'), '')
+        write(self.tree.place('core', 'errata'), '')
         self.assertIn('no releases.tsv row for core-completo 1.0.0',
                       self.refused('--notes-file', self.notes))
         folder = self.root / 'stage' / 'bundle' / 'core-completo'
