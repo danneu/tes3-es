@@ -148,10 +148,6 @@ working board is [STATUS.md](STATUS.md).
 
 - **Game:** Morrowind, Tribunal and Bloodmoon are Bethesda Softworks'.
   This project is not affiliated with or endorsed by Bethesda.
-- **Starting translation:** "Ultimate Pack Traducción Morrowind" v2.2.
-  Josseh and Eiduk translated Morrowind; Clan DLAN translated Tribunal and
-  Bloodmoon. Their Spanish maps, menu textures and journal buttons are
-  still in use, but I've replaced just about every line of text.
 - **Mods:** see [What's translated](#whats-translated) for each author.
 - **Voices:** generated with AI (ElevenLabs).
 - **Font:** TES3ES Cards, modified from OpenMW's MysticCards.

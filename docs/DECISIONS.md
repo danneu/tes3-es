@@ -1527,9 +1527,9 @@ Rejected:
 
 ## DEC-0469. Release licence and credits (2026-10-23)
 
-Rule: (1) The project's own Spanish text is CC BY-NC-SA 4.0 and its code MIT (`LICENSE`); Bethesda's data and the font keep their terms. (2) The player notice (`layers/core/dist/LEEME.txt`, "CRÉDITOS Y LICENCIA") names Bethesda's ownership and no affiliation, credits the upstream text (Josseh and Eiduk; Clan DLAN), and says the voices are AI-generated (ElevenLabs). (3) Test builds keep the upstream art in `layers/core/assets/`; the public release, on Nexus Mods and GitHub, ships only the project's own art, so it waits for the replacement.
+Rule: (1) The project's own Spanish text is CC BY-NC-SA 4.0 and its code MIT (`LICENSE`); Bethesda's data and the font keep their terms. (2) The player notice (`layers/core/dist/LEEME.txt`, "CRÉDITOS Y LICENCIA") names Bethesda's ownership and no affiliation and says the voices are AI-generated (ElevenLabs). Neither it nor `README.md` credits the upstream translation. (3) The public release, on Nexus Mods and GitHub, ships only the project's own art.
 
-Why: the upstream maintainers cannot be reached for permission, so their art does not ship; the text is reworked enough to credit them as its origin. NC matches Bethesda's ban on selling mods; MIT lets other translation projects reuse the tools. The owner holds ElevenLabs' rights to the cloned voices.
+Why: the upstream maintainers cannot be reached for permission, so their art does not ship; the project's tools now redraw every map and button (TOOL-0516, TOOL-0517). The owner judged the upstream text fully replaced (2026-10-27), so the credit went. NC matches Bethesda's ban on selling mods; MIT lets other translation projects reuse the tools. The owner holds ElevenLabs' rights to the cloned voices.
 
 Rejected: all rights reserved (nobody could continue the translation); CC BY-SA (commercial reuse Bethesda forbids anyway).
 
