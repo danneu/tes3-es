@@ -1000,3 +1000,11 @@ Rule: a line's direction in `voice-tones` is its tags, bracketed or typed, split
 Why: the table held "gruff,slow", "gruff, slow" and "haughty, patronizing,shouting" side by side. Typed text kept its spacing, and a write tidied only the row it changed, so one direction read three ways and a search for it missed two.
 
 Rejected: ", " as the form (the owner's choice is bare commas); tidying the file once (the next write or hand edit drifts again); refusing a non-canonical row on read (a hand edit would stop the voice UI).
+
+## TOOL-0542. The voice UI caches the English voiced lines on their own (2026-10-27)
+
+Rule: the voice UI keeps the English dumps' voiced lines in a cache of their own beside the catalog's (`tools/voice/ui/catalog.py#cached_english_sources`). A stale catalog rebuilds from it and parses the dumps again only when one is newer than that cache, the set of dumps changes, or the owner asks for a rebuild.
+
+Why: any Spanish plugin edit makes the catalog stale, so the first page load after one rebuilt it, and most of a rebuild was parsing the full English masters for their voiced lines. Those rarely change. Measured on the core layer: a rebuild after a Spanish edit went from 2.3 s to 0.8 s, with the same catalog.
+
+Rejected: a cache per Spanish file keyed on its mtime (the Spanish parse that remains is a fraction of a second; more code for little); keeping the catalog cache fresh across Spanish edits (its Spanish text must follow them).

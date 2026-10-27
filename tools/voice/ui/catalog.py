@@ -20,7 +20,7 @@ owner sees it before voicing core's translation of the old words.
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 import json
 import os
 from pathlib import Path
@@ -62,6 +62,8 @@ AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 # Bumped when an entry's shape changes, so an older cache is rebuilt even
 # when no input is newer than it.
 CATALOG_VERSION: int = 3
+# Bumped when `Source` changes shape, so an older English cache is parsed again.
+ENGLISH_VERSION: int = 1
 
 _TRAILING_INDEX = re.compile(r"[ _-]*[0-9]+[a-z]?$", re.IGNORECASE)
 _SAY_LINE = re.compile(
@@ -423,10 +425,14 @@ class Catalog:
         return {entry["path"]: entry for entry in self.files}
 
 
-def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> Catalog:
+def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
+          english_sources: list[Source] | None = None) -> Catalog:
     """Build the catalog from the English tree, the two sets of records and
-    the mod layers' English."""
-    english = index_sources(load_english_sources(dumps))
+    the mod layers' English. `english_sources` is the dumps' parse when the
+    caller already holds it (`cached_english_sources`)."""
+    if english_sources is None:
+        english_sources = load_english_sources(dumps)
+    english = index_sources(english_sources)
     modded = index_sources(source for layer, path in mods
                            for source in sources_from_records(read_records(path), layer))
     loaded = load_spanish_sources(plugins)
@@ -513,10 +519,39 @@ def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
             data = json.load(stream)
         if data.get("version") == CATALOG_VERSION:
             return Catalog.from_json(data)
-    catalog = build(vo_root, dumps, plugins, mods)
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    temporary = cache.with_name(cache.name + ".tmp")
-    with temporary.open("w", encoding="utf-8") as stream:
-        json.dump(catalog.as_json(), stream, ensure_ascii=False)
-    os.replace(temporary, cache)
+    english = cached_english_sources(english_cache(cache), dumps, rebuild)
+    catalog = build(vo_root, dumps, plugins, mods, english_sources=english)
+    write_json(cache, catalog.as_json())
     return catalog
+
+
+def english_cache(cache: Path) -> Path:
+    """The English sources' cache file, beside the catalog's."""
+    return cache.with_name(f"{cache.stem}-english{cache.suffix}")
+
+
+def cached_english_sources(cache: Path, dumps: Dumps, rebuild: bool = False) -> list[Source]:
+    """The English dumps' voiced lines, parsed again only when asked, when a
+    dump is newer than `cache`, or when the dumps differ. Parsing the full
+    masters is most of a rebuild, and a Spanish edit, the usual reason for
+    one, leaves them alone (TOOL-0542)."""
+    found = english_json_paths(dumps)
+    key = {"version": ENGLISH_VERSION, "dumps": [[plugin, str(path)] for plugin, path in found]}
+    if (not rebuild and cache.is_file()
+            and all(path.stat().st_mtime <= cache.stat().st_mtime for _plugin, path in found)):
+        with cache.open(encoding="utf-8") as stream:
+            data = json.load(stream)
+        if data.get("key") == key:
+            return [Source(**source) for source in data["sources"]]
+    sources = load_english_sources(dumps)
+    write_json(cache, {"key": key, "sources": [asdict(source) for source in sources]})
+    return sources
+
+
+def write_json(path: Path, data: Any) -> None:
+    """Write a cache file whole, so a reader never sees half of one."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("w", encoding="utf-8") as stream:
+        json.dump(data, stream, ensure_ascii=False)
+    os.replace(temporary, path)

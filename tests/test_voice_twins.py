@@ -1,6 +1,8 @@
 """Deleting a clip, and the voiced female twin's own path (DECISIONS 399)."""
 import json
+import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from typing import Any
@@ -240,6 +242,32 @@ class CatalogTest(unittest.TestCase):
             (vo / "a" / "x.mp3").write_bytes(b"")
             cache.write_text(json.dumps({"files": [], "groups": []}))
             self.assertEqual(len(catalog.load(cache, vo, [], []).files), 1)
+
+    def test_a_spanish_edit_reuses_the_parsed_english(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, pair())
+            vo = root / "vo"
+            (vo / "n" / "m").mkdir(parents=True)
+            (vo / "n" / "m" / "Hlo_1.mp3").write_bytes(b"")
+            dump = root / "Morrowind.json"
+            dump.write_text(json.dumps(
+                [{"type": "Dialogue", "id": "Hello"}, info("1", "Go away!", "", None)]))
+            cache = root / "work" / "catalog.json"
+
+            def load() -> catalog.Catalog:
+                return catalog.load(cache, vo, [("Morrowind", dump)],
+                                    [("Morrowind", fixture.plugin)])
+
+            load()
+            os.utime(fixture.file, (time.time() + 10, time.time() + 10))
+            with mock.patch.object(catalog, "load_english_sources",
+                                   side_effect=AssertionError("English re-parsed")):
+                self.assertEqual(load().files[0]["english"], "Go away!")
+            dump.write_text(json.dumps(
+                [{"type": "Dialogue", "id": "Hello"}, info("1", "Leave!", "", None)]))
+            os.utime(dump, (time.time() + 20, time.time() + 20))
+            self.assertEqual(load().files[0]["english"], "Leave!")
 
 
 class ServerTest(unittest.TestCase):
