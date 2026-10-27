@@ -1611,8 +1611,8 @@ Rejected: "Hola" (loses the register); "Saludos" (merges "Hail" into "Greetings"
 
 ## DEC-0534. The errata is built on the whole set and ships only in the bundle (2026-10-27, amends DEC-0431(4), DEC-0477(2))
 
-Rule: (1) `Fe de erratas (es)` is built after the mod builds and loads after the whole set; each record and DIAL starts from its last definition in the set. (2) A row applies where its base holds core's value, is a no-op where it holds the fix, and yields, listed, where a mod changed it otherwise; an added filter whose slot a mod filled takes a free one. (3) Its masters are every plugin of the set. (4) Only the `tes3-es-completo` bundle ships it. (5) Every row stays proved on core.
+Rule: (1) `Fe de erratas (es)` builds after the mod builds, loads last, and starts each record and DIAL from its last definition in the set. (2) A record's rows are judged with its twin: where a mod changed any part otherwise, all yield, listed; else it takes the rest of its fix. Filters match by what they test; too few free slots fail unless `errata-keep.tsv` lets it yield. (3) Its masters are every plugin of the set. (4) Only the `tes3-es-completo` bundle ships it. (5) Every row stays proved on core.
 
-Why: the owner, 2026-10-27: holding rows off mod records shipped 29 of 723; most bugs PfP leaves are on records it changes, and where PfP fixed a slip its own way, its fix stands.
+Why: the owner, 2026-10-27: holding rows off mod records shipped 29 of 723; where PfP fixed a slip its own way, its fix stands; per-row judging shipped half fixes.
 
-Rejected: holding rows off mod records (most fixes never ship); builds with and without PfP; ruling each mod-fixed row; overriding the mod's value.
+Rejected: holding rows off mod records; builds with and without PfP; ruling each mod-fixed row; overriding the mod's value; per-variable judging; silent yields for want of slots.

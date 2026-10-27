@@ -47,8 +47,11 @@ How the engine merges it (references/openmw f4bec414):
 
 Each record the errata carries starts from its last definition in the set,
 a mod layer's when one defines it, so it keeps the mod's other changes
-and its prev_id; each row is judged there: applied, already fixed, or
-yielded to a mod that changed the field its own way (`judge`). Each topic's DIAL is its own last definition.
+and its prev_id. A record's rows are judged there together with its
+twin's, never one by one (`judge`): the record takes its whole fix, or
+yields whole, listed, where a mod changed any part of it its own way.
+Filters are matched by what they test, never by list position. Each
+topic's DIAL is its own last definition.
 The header names every plugin of the set as a master (`set_header`), so
 the engine refuses the errata without the set, or in another order.
 
@@ -68,6 +71,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import itertools
 import json
 import os
 from dataclasses import dataclass, field
@@ -797,11 +801,16 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
     hits = find(dirs, {row.id for row in rows if row.type == DIALOGUE})
     things = find_objects(dirs, {(row.type, row.id) for row in rows if row.type in objects.TYPES})
     by_record: dict[tuple[int, int, int], Override] = {}
-    seen: dict[tuple[str, str, str, str], int] = {}
+    seen: dict[tuple[Any, ...], int] = {}
     for row in rows:
         def problem(kind: str, detail: str, row: Row = row) -> None:
             out.problems.append(Problem(kind, row.where(), detail))
-        key = (row.type, row.id, row.topic.lower(), row.field)
+        # The record the row resolves to, so two spellings of one record
+        # (a blank topic and its topic) are one; the field as parsed.
+        found = (choose(row, hits[row.id])[0] if row.type == DIALOGUE
+                 else (things.get((row.type, row.id)) or [None])[-1])
+        key = ((row.type, found.plugin, id(found.records), found.pos) if found is not None
+               else (row.type, row.id, row.topic.lower()), field_text(row.path))
         if key in seen:
             problem('duplicate', f'line {seen[key]} logs the same field')
             continue
@@ -1062,95 +1071,186 @@ def slot_key(rec: Record, slot: int) -> tuple[Any, ...] | None:
 
 
 APPLIED, NOOP, YIELDED = 'applied', 'no-op', 'yielded'
+FilterKey = tuple[str, str, str]
 
 
-def tests_of(rec: Record, added: Record) -> list[str]:
-    """How `rec` tests what the filter `added` tests (`filter_key`): each
-    such filter's comparison and value, whatever its slot, sorted."""
-    return sorted(json.dumps([f.get('comparison'), f.get('value')], sort_keys=True)
-                  for f in rec.get('filters') or []
-                  if isinstance(f, dict) and filter_key(f) == filter_key(added))
+@dataclass(frozen=True)
+class Unit:
+    """One part of a record's fix, judged whole (DEC-0534(2)): the filters
+    that test one of `keys` (`filter_key`), or the one other field its row
+    names. A filter unit holds every filter row whose filter tests one of
+    `keys` before or after the rows, so a row that moves a filter to
+    another variable joins both."""
+    rows: tuple[Row, ...]
+    keys: frozenset[FilterKey] = frozenset()
+
+    def name(self) -> str:
+        if not self.keys:
+            return self.rows[0].field
+        return 'its filters on ' + ', '.join(sorted(k[2] or k[1] for k in self.keys))
 
 
-def judge(row: Row, made: Override, record: Record, core: Record) -> tuple[str, Any, str]:
-    """(outcome, the value to write when APPLIED, why when YIELDED or
-    failing) of the row on `record`, the base as the rows before this one
-    left it (DEC-0534(2)). `made` is core's record with every row applied,
-    which the plan proved; `core` is core's record with the rows before
-    this one applied, so an empty-slot row is compared with core as those
-    rows leave it.
+def is_filter_row(row: Row) -> bool:
+    """Whether the row changes or adds a filter of a line."""
+    return (row.type == DIALOGUE and len(row.path) > 1 and row.path[0] == 'filters'
+            and isinstance(row.path[1], int))
 
-    APPLIED: the base holds the slip, as core does. NOOP: it holds the fix.
-    YIELDED: the mod changed what the row changes some other way (another
-    value, another test of the filter's variable, another filter in the
-    row's slot, another script, or no record), so the mod's version stands.
-    A filter row's slot must test what core's tests, before or after the
-    rows (`slot_key`). An empty-slot row whose variable the base tests as
-    core does goes in its slot, or the lowest free one when a mod filled
-    it; with none free it yields. A script row replays its delimiter
-    fix on the base's script, and is a no-op when the base's code already
-    reads as the master's fixed one."""
-    if align.deleted(record):
-        return YIELDED, None, 'the base deletes the record'
-    if row.type in objects.TYPES:
-        held = objects.read(row.type, record, row.path)
-        bit = objects.bit_of(row.type, row.path)
-        if bit is not None and objects.flag_problem(get_at(record, bit[0]),
-                                                    objects.BITS[row.type][bit[0]][1]):
-            return '', None, f'{objects.path_text(bit[0])} holds {get_at(record, bit[0])!r}'
-    elif row.path == SCRIPT_FIELD:
+
+def units(made: Override) -> list[Unit]:
+    """The units of the rows on core's record `made`."""
+    before = made.source.get('filters') or []
+    after = made.record.get('filters') or []
+    out: list[Unit] = []
+    groups: list[tuple[set[FilterKey], list[Row]]] = []
+    for row in made.rows:
+        if not is_filter_row(row):
+            out.append(Unit((row,)))
+            continue
+        slot = int(row.path[1])
+        keys = {filter_key(f) for f in before[slot:slot + 1] + after[slot:slot + 1]}
+        joined = [g for g in groups if g[0] & keys]
+        for group in joined:
+            groups.remove(group)
+            keys |= group[0]
+        groups.append((keys, sorted([r for g in joined for r in g[1]] + [row],
+                                    key=lambda r: r.line)))
+    return out + [Unit(tuple(rows), frozenset(keys)) for keys, rows in groups]
+
+
+def filter_tests(filters: list[Any], keys: frozenset[FilterKey]) -> list[str]:
+    """What the `filters` on `keys` test: each one's variable, comparison
+    and value, slot and list order ignored, as the engine ignores them
+    (components/esm3/dialoguecondition.cpp#DialogueCondition::load)."""
+    return sorted(json.dumps([list(filter_key(f)), f.get('comparison'), f.get('value')],
+                             sort_keys=True)
+                  for f in filters if isinstance(f, dict) and filter_key(f) in keys)
+
+
+def partly(unit: Unit, made: Override, done: tuple[Row, ...]) -> dict[int, Record] | None:
+    """The unit's filters of core's record with only the rows `done`
+    applied, by their position in core's fixed record; None when a row of
+    `done` edits a filter a row left out adds."""
+    filters = {n: copy.deepcopy(f) for n, f in enumerate(made.source.get('filters') or [])}
+    for row in done:
+        slot = int(row.path[1])
+        if is_empty_slot(row) or len(row.path) == 2:
+            filters[slot] = copy.deepcopy(row.now)
+        elif slot not in filters:
+            return None
+        else:
+            set_at(filters[slot], row.path[2:], row.now)
+    return {n: f for n, f in filters.items() if filter_key(f) in unit.keys}
+
+
+@dataclass(frozen=True)
+class Held:
+    """How a base holds a unit in core's state or on the way to the fix:
+    the unit's rows it already holds (all of them: the fixed state), and
+    for a script the base's script with the fix replayed."""
+    done: tuple[Row, ...]
+    script: Any = None
+
+
+def held(unit: Unit, made: Override, base: Record) -> Held | None:
+    """How `base` holds the unit, or None for another state: a mod's own.
+
+    A filter unit is held when the base's filters on its variables test
+    what core's do with some of the unit's rows applied: none (core's
+    state), all (the fixed state), or some, the rest still to apply. A
+    script is in core's state when the fix replays on it, and fixed when
+    its code already reads as the master's fixed one. Any other field is
+    held when it holds the row's was or now. A deleted base holds nothing."""
+    if align.deleted(base):
+        return None
+    row = unit.rows[0]
+    if unit.keys:
+        theirs = filter_tests(base.get('filters') or [], unit.keys)
+        for size in range(len(unit.rows) + 1):
+            for done in itertools.combinations(unit.rows, size):
+                filters = partly(unit, made, done)
+                if filters is not None and filter_tests(list(filters.values()),
+                                                        unit.keys) == theirs:
+                    return Held(done)
+        return None
+    if row.path == SCRIPT_FIELD:
         fixes, _why = delimiter_fix(row.was, row.now)
-        script = record.get('script_text')
+        script = base.get('script_text')
         fixed, why = replay_fix(fixes, row.now, script)
         if not why:
-            return APPLIED, fixed, ''
+            return Held((), fixed)
         lines, wanted = str(script or '').split('\n'), row.now.split('\n')
         if isinstance(script, str) and len(lines) == len(wanted) and all(
                 skeleton(lines[f.line]) == skeleton(wanted[f.line]) for f in fixes):
-            return NOOP, None, ''
-        return YIELDED, None, why
-    elif is_empty_slot(row):
-        theirs, ours = tests_of(record, row.now), tests_of(core, row.now)
-        if theirs == sorted(ours + tests_of({'filters': [row.now]}, row.now)):
-            return NOOP, None, ''
-        if theirs != ours:
-            return YIELDED, None, (f'the base tests {"/".join(filter_key(row.now))} as '
-                                   f'{theirs}, core as {ours}')
-        used = {f.get('index') for f in record.get('filters') or []}
-        free = [slot for slot in range(SLOTS) if slot not in used]
-        if row.now['index'] not in used:
-            return APPLIED, row.now, ''
-        if free:
-            return APPLIED, dict(row.now, index=free[0]), ''
-        return YIELDED, None, 'the base uses every filter slot'
-    elif key_field(row):
-        held = record.get(key_field(row))
-    else:
-        if row.path[0] == 'filters' and len(row.path) > 1 and isinstance(row.path[1], int):
-            slot = row.path[1]
-            if slot_key(record, slot) not in (slot_key(made.source, slot),
-                                              slot_key(made.record, slot)):
-                return YIELDED, None, (f'filters[{slot}] tests {slot_key(record, slot)}, not '
-                                       f'core\'s {slot_key(made.source, slot)}')
-        held = get_at(record, row.path)
-    if held is not MISSING and same(held, row.was):
-        return APPLIED, row.now, ''
-    if held is not MISSING and same(held, row.now):
-        return NOOP, None, ''
-    shown = json.dumps(held, ensure_ascii=False) if held is not MISSING else 'nothing'
-    return YIELDED, None, f'the base holds {shown}'
+            return Held((row,))
+        return None
+    value = (objects.read(row.type, base, row.path) if row.type in objects.TYPES
+             else base.get(key_field(row), MISSING) if key_field(row)
+             else get_at(base, row.path))
+    if value is not MISSING and same(value, row.was) or value is MISSING and row.was is None:
+        return Held(())
+    if value is not MISSING and same(value, row.now) or value is MISSING and row.now is None:
+        return Held((row,))
+    return None
 
 
-def apply(row: Row, record: Record, value: Any) -> None:
-    """Write a row `judge` found APPLIED into `record`."""
-    if row.type in objects.TYPES:
-        objects.write(row.type, record, row.path, value)
-    elif removes_key(row):
-        del record[row.path[0]]
-    elif is_empty_slot(row):
-        record.setdefault('filters', []).append(copy.deepcopy(value))
-    else:
-        set_at(record, row.path, copy.deepcopy(value))
+def shown(unit: Unit, rec: Record) -> str:
+    """What `rec` holds of the unit, for the report."""
+    if align.deleted(rec):
+        return 'the base deletes the record'
+    if unit.keys:
+        tests = [f'{f.get("id") or f.get("function")} {f.get("comparison")} '
+                 f'{json.dumps((f.get("value") or {}).get("data"), ensure_ascii=False)}'
+                 for f in rec.get('filters') or []
+                 if isinstance(f, dict) and filter_key(f) in unit.keys]
+        return f'{unit.name()} test {", ".join(tests) or "nothing"}'
+    row = unit.rows[0]
+    if row.path == SCRIPT_FIELD:
+        return f'{unit.name()} is another script'
+    value = (objects.read(row.type, rec, row.path) if row.type in objects.TYPES
+             else get_at(rec, row.path))
+    return f'{unit.name()} holds ' + (json.dumps(value, ensure_ascii=False)
+                                      if value is not MISSING else 'nothing')
+
+
+def extra(unit: Unit, made: Override, done: Held) -> list[int]:
+    """The positions in core's fixed record of the unit's filters the base
+    lacks: the build adds them in free slots."""
+    have = partly(unit, made, done.done) or {}
+    return [n for n, f in enumerate(made.record.get('filters') or [])
+            if filter_key(f) in unit.keys and n not in have]
+
+
+def fix(unit: Unit, made: Override, record: Record, done: Held, free: list[int]) -> None:
+    """Give `record` the unit's fixed state. A filter is found by what it
+    tests, never by its list position: each of the base's filters of the
+    unit takes the fixed version of the filter it equals (core's with the
+    rows `done` applied), keeping its own slot, and each filter it lacks
+    takes its own slot when free, else the lowest of `free` (the caller
+    checked there are enough)."""
+    row = unit.rows[0]
+    if not unit.keys:
+        if row.type in objects.TYPES:
+            objects.write(row.type, record, row.path, row.now)
+        elif removes_key(row):
+            del record[row.path[0]]
+        elif row.path == SCRIPT_FIELD:
+            record['script_text'] = done.script
+        else:
+            set_at(record, row.path, row.now)
+        return
+    after = made.record.get('filters') or []
+    have = partly(unit, made, done.done) or {}
+    for item in record.get('filters') or []:
+        if not isinstance(item, dict) or filter_key(item) not in unit.keys:
+            continue
+        n = next(n for n, f in have.items()
+                 if filter_tests([f], unit.keys) == filter_tests([item], unit.keys))
+        del have[n]
+        item.update({k: copy.deepcopy(v) for k, v in after[n].items() if k != 'index'})
+    for n in extra(unit, made, done):
+        slot = after[n].get('index') if after[n].get('index') in free else free[0]
+        free.remove(slot)
+        record.setdefault('filters', []).append(dict(copy.deepcopy(after[n]), index=slot))
 
 
 @dataclass
@@ -1171,7 +1271,8 @@ class Errata:
     dials: dict[str, Last]  # the DIAL of each topic the errata carries a line of
     applied: set[int]  # the lines of the rows applied on some record
     noop: set[int]  # the lines of the rows every record already holds
-    yielded: list[Problem]  # each record a mod changed otherwise, for the report
+    yielded: set[int]  # the lines of the rows yielded to a mod's version
+    listed: list[Problem]  # each yielded record, for the report
     problems: list[Problem]
     rows: list[Row] = field(default_factory=list)  # the whole log
 
@@ -1221,40 +1322,152 @@ def mod_twin(override: Override, records: dict[Key, Last]) -> Key | None:
     return key
 
 
-def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str) -> Errata:
+# One record the log is on, as halves: core's record of each half and the
+# half's base, its last definition in the set.
+Halves = list[tuple[Override, Last]]
+
+
+def halves(made: Plan, records: dict[Key, Last], layer: str) -> list[Halves]:
+    """Each record the log is on with its twin: a line core splits is two
+    overrides, male and twin; a twin only a mod splits is judged against
+    its male line's core record (`mod_twin`)."""
+    place = {(o.hit.plugin, id(o.hit.records), o.hit.pos): o for o in made.overrides}
+    twins: set[int] = set()
+    out: list[Halves] = []
+    for override in made.overrides:
+        if id(override) in twins:
+            continue
+        group = [override]
+        if override.source.get('type') == DIALOGUE and override.hit.twin() is not None:
+            twin = place.get((override.hit.plugin, id(override.hit.records), override.hit.pos + 1))
+            if twin is not None:
+                twins.add(id(twin))
+                group.append(twin)
+        found: Halves = [(o, records.get(own_key(o)) or Last(layer, o.source)) for o in group]
+        key = mod_twin(override, records)
+        if key is not None:
+            found.append((override, records[key]))
+        out.append(found)
+    return out
+
+
+def where(rows: list[Row] | tuple[Row, ...]) -> str:
+    """The rows of one record, for a report line."""
+    lines = sorted({r.line for r in rows})
+    return (f'line{"s" if len(lines) > 1 else ""} {", ".join(map(str, lines))} '
+            f'{rows[0].type} {rows[0].id}')
+
+
+def keep_key(kind: str, iid: str, topic: str) -> tuple[str, str, str]:
+    return (kind, iid, topic.lower())
+
+
+def read_keep(path: Path) -> dict[tuple[str, str, str], str]:
+    """The records the owner let yield for want of filter slots (DEC-0534(2)):
+    (type, id and topic as the log names the record) -> note."""
+    out: dict[tuple[str, str, str], str] = {}
+    if not path.is_file():
+        return out
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) != 4 or not cells[0].strip() or not cells[1].strip() or not cells[3].strip():
+            raise ErrataError(f'{path} line {number}: not type, id, topic and note')
+        out[keep_key(cells[0], cells[1], cells[2])] = cells[3]
+    return out
+
+
+def judge(group: Halves, out: Errata, keep: dict[tuple[str, str, str], str],
+          kept: set[tuple[str, str, str]]) -> None:
+    """Judge one record and its twin whole (DEC-0534(2)) into `out`. Each
+    unit (`units`) of each half's base is held in core's state, the fixed
+    state or on the way to it (`held`), or in another state. Any unit in
+    another state yields every row on every half, listed. Otherwise each
+    half takes the fixed state in each unit it does not hold fixed, and is
+    not carried when it has none; a row every half holds is a no-op. A
+    base whose flags the build cannot read fails the rows, and so do too
+    few free slots for the filters a half adds, unless the owner let the
+    record yield (`keep`)."""
+    rows = group[0][0].rows
+    judged: list[tuple[Override, Last, Record, list[tuple[Unit, Held | None]]]] = []
+    failing: list[Problem] = []
+    for made, base in group:
+        rec = strip_private(base.record)
+        judged.append((made, base, rec, [(u, held(u, made, rec)) for u in units(made)]))
+        for row in made.rows:
+            bit = objects.bit_of(row.type, row.path) if row.type in objects.TYPES else None
+            if bit is not None and objects.flag_problem(get_at(rec, bit[0]),
+                                                        objects.BITS[row.type][bit[0]][1]):
+                failing.append(Problem('base', row.where(), f'{rec.get("id")} in {base.layer}: '
+                                       f'{objects.path_text(bit[0])} holds '
+                                       f'{get_at(rec, bit[0])!r}'))
+    if failing:
+        out.problems += failing
+        return
+    why = [f'{rec.get("id")} in {base.layer}: {shown(u, rec)}'
+           for _made, base, rec, states in judged for u, h in states if h is None]
+    # Each half that lacks the free slots for the filters it adds: its
+    # record, base, free slots, the filters it adds and their rows.
+    short: list[tuple[Record, Last, int, int, list[Row]]] = []
+    for made, base, rec, states in judged:
+        used = {f.get('index') for f in rec.get('filters') or [] if isinstance(f, dict)}
+        free = sum(1 for slot in range(SLOTS) if slot not in used)
+        adds = [(u, extra(u, made, h)) for u, h in states if h is not None and u.keys]
+        need = sum(len(n) for _u, n in adds)
+        if not why and need > free:
+            short.append((rec, base, free, need, [r for u, n in adds if n for r in u.rows]))
+    key = keep_key(rows[0].type, rows[0].id, rows[0].topic)
+    if short and key in keep:
+        kept.add(key)
+        why = [f'{rec.get("id")} in {base.layer}: {free} free filter slots, the fix adds '
+               f'{need}; kept: {keep[key]}' for rec, base, free, need, _rows in short]
+    elif short:
+        out.problems += [Problem('slots', r.where(), f'{rec.get("id")} in {base.layer}: {free} '
+                                 f'free filter slots, the fix adds {need}')
+                         for rec, base, free, need, adds_rows in short for r in adds_rows]
+        return
+    if why:
+        out.listed.append(Problem(YIELDED, where(rows), '; '.join(dict.fromkeys(why))))
+        out.yielded.update(r.line for r in rows)
+        out.fixed += [Fixed(made, base, rec) for made, base, rec, _states in judged]
+        return
+    holds: dict[int, bool] = {r.line: True for r in rows}
+    for made, base, rec, states in judged:
+        record = copy.deepcopy(rec)
+        used = {f.get('index') for f in record.get('filters') or [] if isinstance(f, dict)}
+        free = [slot for slot in range(SLOTS) if slot not in used]
+        applied: list[Row] = []
+        for unit, done in states:
+            assert done is not None
+            if len(done.done) == len(unit.rows):
+                continue
+            fix(unit, made, record, done, free)
+            todo = [r for r in unit.rows if r not in done.done]
+            applied += todo
+            for row in todo:
+                holds[row.line] = False
+        out.fixed.append(Fixed(made, base, record, applied))
+    out.applied.update(line for line, fixed in holds.items() if not fixed)
+    out.noop.update(line for line, fixed in holds.items() if fixed)
+
+
+def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
+           keep: dict[tuple[str, str, str], str] | None = None) -> Errata:
     """The log on the whole set (DEC-0534): each record a row is on starts
     from its last definition, a mod layer's when one defines it, else
-    core's; each row is judged there (`judge`). A split line's twin is a
-    record of its own, its male line's rows judged on it, whether core or
-    a mod layer splits it (`mod_twin`)."""
+    core's, and is judged whole with its twin (`judge`). A `keep` row that
+    lets no record yield is a problem: it went stale."""
     records = mod_records(mods)
-    out = Errata([], {}, set(), set(), [], [])
-    outcomes: dict[int, set[str]] = {}
-    for override in made.overrides:
-        bases = [records.get(own_key(override)) or Last(layer, override.source)]
-        twin = mod_twin(override, records)
-        if twin is not None:
-            bases.append(records[twin])
-        for base in bases:
-            item = Fixed(override, base, copy.deepcopy(strip_private(base.record)))
-            out.fixed.append(item)
-            core = copy.deepcopy(override.source)
-            for row in override.rows:
-                outcome, value, why = judge(row, override, item.record, core)
-                apply(row, core, row.now)
-                outcomes.setdefault(row.line, set()).add(outcome)
-                if outcome == APPLIED:
-                    apply(row, item.record, value)
-                    item.applied.append(row)
-                elif outcome != NOOP:
-                    found = Problem('base' if not outcome else YIELDED, row.where(),
-                                    f'{base.record.get("id")} in {base.layer}: {why}')
-                    (out.problems if not outcome else out.yielded).append(found)
-    for line, seen in outcomes.items():
-        if APPLIED in seen and '' not in seen:
-            out.applied.add(line)
-        elif seen == {NOOP}:
-            out.noop.add(line)
+    out = Errata([], {}, set(), set(), set(), [], [])
+    keep = keep or {}
+    kept: set[tuple[str, str, str]] = set()
+    for group in halves(made, records, layer):
+        judge(group, out, keep, kept)
+    for kind, iid, topic in sorted(set(keep) - kept):
+        out.problems.append(Problem('keep', f'{kind} {iid}' + (f' in {topic}' if topic else ''),
+                                    'the errata keep lets this record yield for want of slots, '
+                                    'but it does not lack them: delete the row'))
     topics = {f.topic().lower() for f in out.carried() if f.made.source.get('type') == DIALOGUE}
     out.dials = core_dials(dirs, layer, topics)
     out.dials.update({k: v for k, v in mod_dials(mods).items() if k in topics})
@@ -1300,7 +1513,8 @@ def ship(layer: str | None) -> tuple[list[Record], Errata]:
     made = plan(rows, layout.plugin_dirs(layer))
     if made.problems:
         raise Refused(made.problems)
-    result = errata(made, mod_plugins(layer), layout.plugin_dirs(layer), layout.layer(layer).id)
+    result = errata(made, mod_plugins(layer), layout.plugin_dirs(layer), layout.layer(layer).id,
+                    read_keep(layout.place(layer, 'errata-keep')))
     result.rows = rows
     body = result.records()
     return [set_header(layer, len(body))] + body, result
@@ -1317,21 +1531,17 @@ class Refused(ErrataError):
 def report(result: Errata) -> list[str]:
     """The build's report: each yielded record and failing row, the rows
     by lead, and last the summary the runner reads
-    (tools/checks/runner.py#metrics). A row is yielded when no record
-    applies it and a mod changed one otherwise; a row that applies on the
-    male line but yields on its twin counts as applied."""
+    (tools/checks/runner.py#metrics)."""
     rows = result.rows
     failing = {p.where for p in result.problems}
-    yielded = {p.where for p in result.yielded} - failing
-    yielded -= {r.where() for r in rows if r.line in result.applied}
 
     def counts(lead: str | None) -> str:
         mine = [r for r in rows if lead is None or r.lead == lead]
         return (f'{sum(1 for r in mine if r.line in result.applied)} applied, '
                 f'{sum(1 for r in mine if r.line in result.noop)} no-op, '
-                f'{sum(1 for r in mine if r.where() in yielded)} yielded, '
+                f'{sum(1 for r in mine if r.line in result.yielded)} yielded, '
                 f'{sum(1 for r in mine if r.where() in failing)} failing')
-    out = [p.line() for p in result.yielded + result.problems]
+    out = [p.line() for p in result.listed + result.problems]
     out.append('errata: ' + '; '.join(f'lead {lead or "own"}: {counts(lead)}'
                                            for lead in sorted(LEADS)))
     out.append(f'errata: {counts(None)}, {len(rows)} rows')

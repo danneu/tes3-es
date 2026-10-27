@@ -1,0 +1,11 @@
+# Records of the errata log the owner lets yield when their base in the set
+# lacks the free filter slots their fix adds (DEC-0534(2)). Without a row
+# here such a record fails the errata build: a lack of room is no sign a
+# mod fixed the slip. A row whose record no longer lacks slots fails the
+# build too (tools/build/errata.py#errata).
+#
+# Columns, tab-separated: type, id and topic as the log names the record,
+# and a required note on why yielding loses nothing.
+# type	id	topic	note
+DialogueInfo	1291253561123713562		Owner, 2026-10-27: Patch for Purists' NotRace Wood Elf and its NotId jolda already keep every NPC our rows name (Jolda; Berwen, Radras and Thaeril are Wood Elves) off this Tel Mora Services line.
+DialogueInfo	322422437341418749		Owner, 2026-10-27: Patch for Purists' NotRace Dark Elf already keeps every NPC our rows name (Ibarnadad Assirnarari, Goldyn Belaram, Verara Rendo and Ranosa Gilvayn are Dark Elves) off this Suran Services line.

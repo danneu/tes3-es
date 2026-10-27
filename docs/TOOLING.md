@@ -955,8 +955,8 @@ Rejected: `Changelog:` commit trailers (a line per commit that git drops silentl
 
 ## TOOL-0535. `errata-base` proves the errata against the set (2026-10-27)
 
-Rule: After `errata-build`, it reads the errata's JSON, core's plugins and each mod layer's built plugin. (1) Each record differs from its last definition in the set only in the fields of the rows on it, each such field holds its row's now (a script, the base's with the fix replayed), and an added filter is one a row adds, once, in a free slot. (2) A record equal to its base, or with no row on it, fails. (3) Each DIAL equals the topic's last definition in what tes3conv writes: notes and `text` left out.
+Rule: After `errata-build`, it rejudges the log itself, without the build's judgment (DEC-0534(2)). (1) A carried record differs from its base only in its rows' parts, a flags field only in logged bits; each part holds the fix (a script, the base's with the fix replayed); each added filter takes a free slot. (2) It walks the log, not the plugin: exactly the records and twins DEC-0534(2) carries are carried. (3) Each DIAL equals its last definition as tes3conv writes it, without notes or `text`.
 
 Why: the build copies records from mod plugins and changes only what it applies; a build that changed more would undo a mod without a word.
 
-Rejected: trusting the build's own judging (the proof would share its faults); comparing whole DIALs (pfp-es's JSON keeps notes and `text` tes3conv drops).
+Rejected: trusting the build's judging (the proof would share its faults); checking each row's field alone (a value on a mod's comparison passed); reading only the plugin (a dropped record passed); comparing whole DIALs (tes3conv drops notes and `text`).

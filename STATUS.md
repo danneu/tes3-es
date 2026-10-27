@@ -125,9 +125,10 @@ earlier owner call go to the owner.
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
 - **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
-  `Fe de erratas (es)`, is built on the whole set: each row is judged on
-  its record's last definition, and yields where a mod fixed the field its
-  own way (`errata-build` lists them); `errata-base` checks each row against the record it lands on.
+  `Fe de erratas (es)`, is built on the whole set: each record's rows are
+  judged together on its last definition, and the record yields whole
+  where a mod changed part of the fix its own way (`errata-build` lists
+  them); `errata-base` rejudges each record from the log.
   The `tes3-es-completo` bundle ships it from the next release, with no
   PfP assets (the player keeps the English download). Open: done test 3 of
   `docs/plans/20261025-errata-plugin.md`, in game from that bundle

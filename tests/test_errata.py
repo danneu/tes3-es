@@ -188,6 +188,11 @@ class GateTest(Fixture):
         self.log(ROW, ROW)
         self.assertIn('duplicate', self.problems())
 
+    def test_two_spellings_of_one_record_are_a_duplicate(self) -> None:
+        # D6: a blank topic and the topic name one record.
+        self.log(ROW, 'DialogueInfo\t1\tHello\tfilters[00].value.data\t2\t1\tw\te')
+        self.assertIn('duplicate', self.problems())
+
     def test_a_row_on_another_slot_than_the_english_is_refused(self) -> None:
         self.english['Morrowind'][3]['filters'] = [sex(0) | {'index': 0}]
         self.english['Morrowind'][3]['filters'][0]['value']['data'] = 2
@@ -333,7 +338,7 @@ class ErrataTest(ErrataFixture):
                 records, result = self.shipped()
                 self.assertEqual((records, result.applied, result.noop, result.problems),
                                  ([], set(), set(), []))
-                self.assertEqual([p.kind for p in result.yielded], ['yielded'])
+                self.assertEqual([p.kind for p in result.listed], ['yielded'])
                 self.assertIn('0 applied, 0 no-op, 1 yielded, 0 failing, 1 rows',
                               gen.report(result)[-1])
 
@@ -351,7 +356,7 @@ class ErrataTest(ErrataFixture):
         # The variable tested otherwise: the mod's bound stands.
         self.mod('pfp', topic(), info('0', '', [race(3), added | {'value': {'type': 'Integer',
                                                                            'data': 7}}]))
-        self.assertEqual([p.kind for p in self.shipped()[1].yielded], ['yielded'])
+        self.assertEqual([p.kind for p in self.shipped()[1].listed], ['yielded'])
         # The slot taken by another filter: the lowest free one.
         self.mod('pfp', topic(), info('0', '', [race(3), sex(0)]))
         records, _result = self.shipped()
@@ -366,18 +371,26 @@ class ErrataTest(ErrataFixture):
         both = [race(3, 'GreaterEqual'), json.loads(cap(1))]
         records, result = self.shipped()
         self.assertEqual(records[1]['filters'], both)
-        self.assertEqual((result.applied, result.yielded), ({2, 3}, []))
+        self.assertEqual((result.applied, result.yielded), ({2, 3}, set()))
         self.mod('pfp', topic(), info('0', '', both))
         records, result = self.shipped()
-        self.assertEqual((records, result.noop, result.yielded), ([], {2, 3}, []))
+        self.assertEqual((records, result.noop, result.yielded), ([], {2, 3}, set()))
 
-    def test_an_added_filter_yields_with_no_free_slot(self) -> None:
+    def test_too_few_free_slots_fail_unless_the_keep_lets_it_yield(self) -> None:
+        # D5: a lack of room is no sign a mod fixed the slip.
         self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
         full = [race(3)] + [sex(0) | {'index': n} for n in range(1, gen.SLOTS)]
         self.mod('pfp', topic(), info('0', '', full))
+        _records, result = self.shipped()
+        self.assertEqual([p.kind for p in result.problems], ['slots'])
+        keep = self.tree.place('core', 'errata-keep')
+        write(keep, 'DialogueInfo\t0\t\tthe mod keeps it off\n')
         records, result = self.shipped()
-        self.assertEqual(records, [])
-        self.assertIn('every filter slot', result.yielded[0].detail)
+        self.assertEqual((records, result.problems, result.yielded), ([], [], {2}))
+        self.assertIn('kept: the mod keeps it off', result.listed[0].detail)
+        # A keep row whose record has room went stale.
+        self.mod('pfp', topic(), info('0', '', [race(3)]))
+        self.assertEqual([p.kind for p in self.shipped()[1].problems], ['keep'])
 
     def test_the_header_masters_the_whole_set(self) -> None:
         # PO9: Expansion Delay's plugin is a master though no row is on it.
@@ -415,6 +428,107 @@ class ErrataTest(ErrataFixture):
         self.assertEqual(self.problems(), [])
         self.log(ROW, 'DialogueInfo\t2\t\tfilters[0].comparison\t"Less"\t"Equal"\tw\te')
         self.assertEqual(self.problems(), ['core', 'english'])
+
+
+def dead(npc: str, slot: int) -> Record:
+    return {'index': slot, 'filter_type': 'Dead', 'function': 'DeadType',
+            'comparison': 'GreaterEqual', 'id': npc, 'value': {'type': 'Integer', 'data': 1}}
+
+
+def row(field: str, was: Any, now: Any, iid: str = '0') -> str:
+    return f'DialogueInfo\t{iid}\t\t{field}\t{json.dumps(was)}\t{json.dumps(now)}\tw\te'
+
+
+# Line 0 widened from PCRace == 3 to >= 1 (E1's shape).
+WIDEN = (row('filters[0].comparison', 'Equal', 'GreaterEqual'), row('filters[0].value.data', 3, 1))
+
+
+class RecordTest(ErrataFixture):
+    """A record's fix lands whole or yields whole, with its twin (plan PO1
+    of docs/plans/20261027-errata-record-judgment.md)."""
+
+    def shipped(self) -> tuple[list[Record], gen.Errata]:
+        """The build's records; `errata-base` passes what it writes."""
+        records, result = gen.ship('core')
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual(base.run('core').problems, [])
+        return records[1:], result
+
+    def test_a_mod_that_changed_part_of_a_filter_otherwise_yields_it_all(self) -> None:
+        # E1: the mod bounds the variable its own way; the value row must
+        # not land on the mod's comparison.
+        self.log(*WIDEN)
+        self.mod('pfp', topic(), info('0', '', [race(3, 'LessEqual'),
+                                                race(1, 'GreaterEqual') | {'index': 1}]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.yielded, result.applied), ([], {2, 3}, set()))
+        self.assertIn('PCRace LessEqual 3', result.listed[0].detail)
+
+    def test_a_filter_the_mod_already_added_is_a_no_op_beside_the_rest(self) -> None:
+        # E2: the mod added one of the two Dead filters, before the widened
+        # one; the widening and the other Dead filter still land.
+        self.log(*WIDEN, row('filters[1]', None, dead('ranes', 1)),
+                 row('filters[2]', None, dead('navil', 2)))
+        self.mod('pfp', topic(), info('0', '', [dead('ranes', 2), race(3)]))
+        records, result = self.shipped()
+        self.assertEqual(records[1]['filters'], [dead('ranes', 2), race(1, 'GreaterEqual'),
+                                                 dead('navil', 1)])
+        self.assertEqual((result.applied, result.noop, result.yielded), ({2, 3, 5}, {4}, set()))
+
+    def test_added_filters_the_mod_already_holds_are_no_ops(self) -> None:
+        # E3: each added filter is judged with every row of its record.
+        self.log(row('filters[1]', None, dead('ranes', 1)), row('filters[2]', None, dead('navil', 2)))
+        self.mod('pfp', topic(), info('0', '', [race(3), dead('navil', 4), dead('ranes', 5)]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.noop, result.yielded), ([], {2, 3}, set()))
+
+    def test_a_reordered_base_takes_the_fix_on_the_filter_it_names(self) -> None:
+        # E4: the row names filters[0], which the mod moved to the end.
+        other = race(5) | {'index': 1, 'id': 'Random100'}
+        self.log(row('filters[0].value.data', 3, 1))
+        self.mod('pfp', topic(), info('0', '', [other, race(3)]))
+        records, _result = self.shipped()
+        self.assertEqual(records[1]['filters'], [other, race(1)])
+
+    def test_a_mod_that_changed_where_a_filter_moves_yields(self) -> None:
+        self.log(ROW_ID)
+        self.mod('pfp', topic(), info('0', '', [race(3), race(5) | {'index': 1,
+                                                                   'id': 'Random100'}]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.yielded), ([], {2}))
+
+    def test_a_mod_that_changed_one_variable_of_the_fix_yields_the_record(self) -> None:
+        self.log(row('filters[0].value.data', 3, 1), row('filters[1]', None, dead('navil', 1)))
+        self.mod('pfp', topic(), info('0', '', [race(3, 'Less')]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.yielded, result.applied), ([], {2, 3}, set()))
+
+    def test_a_mod_that_made_part_of_the_fix_takes_the_rest(self) -> None:
+        # The owner's call: a base that holds core's filters with some of
+        # the record's rows applied gets the others.
+        self.log(*WIDEN, row('filters[1]', None, race(5, 'Less') | {'index': 1}))
+        self.mod('pfp', topic(), info('0', '', [race(3, 'GreaterEqual')]))
+        records, result = self.shipped()
+        self.assertEqual(records[1]['filters'], [race(1, 'GreaterEqual'),
+                                                 race(5, 'Less') | {'index': 1}])
+        self.assertEqual((result.applied, result.noop), ({3, 4}, {2}))
+
+    def test_a_twin_a_mod_changed_yields_both_halves(self) -> None:
+        self.log(ROW)
+        self.mod('pfp', topic(), info('1F', '1', [race(7), sex(1)]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.yielded), ([], {2}))
+        # A twin the mod already fixed: only the male line is carried.
+        self.mod('pfp', topic(), info('1F', '1', [race(1), sex(1)]))
+        records, result = self.shipped()
+        self.assertEqual([r['id'] for r in records], ['Hello', '1'])
+        self.assertEqual(result.applied, {2})
+
+    def test_a_twin_only_a_mod_splits_yields_with_its_male_line(self) -> None:
+        self.log(row('filters[0].value.data', 3, 1))
+        self.mod('pfp', topic(), info('0', '', [race(3), sex(0)]), info('0F', '0', [race(5), sex(1)]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.yielded), ([], {2}))
 
 
 class BaseCheckTest(ErrataFixture):
@@ -476,10 +590,38 @@ class BaseCheckTest(ErrataFixture):
 
     def test_a_record_no_row_applies_on_or_none_is_on_fails(self) -> None:
         self.log(ROW_2)
-        self.mod('pfp', topic(), line_2())
+        self.mod('pfp', topic(), line_2(filters=[race(0)]))
         plugin = self.built()
-        self.assertEqual(self.found(plugin[:2] + [line_2()]), ['idle'])
-        self.assertEqual(self.found(plugin + [info('0', '', [race(3)])]), ['stray'])
+        self.assertEqual(len(plugin), 1)  # the mod holds the fix
+        fixed = [topic(), line_2(filters=[race(0)])]
+        self.assertEqual(self.found(plugin + fixed), ['idle'])
+        self.assertEqual(self.found(plugin + [topic(), info('0', '', [race(3)])]), ['stray'])
+
+    def test_a_record_a_mod_changed_otherwise_must_not_be_carried(self) -> None:
+        # E1 as the per-row build shipped it: the mod's bound with our value.
+        self.log(*WIDEN)
+        mods = info('0', '', [race(3, 'LessEqual'), race(1, 'GreaterEqual') | {'index': 1}])
+        self.mod('pfp', topic(), mods)
+        plugin = self.built()
+        self.assertEqual(self.found(), [])
+        shipped = copy.deepcopy(mods)
+        shipped['filters'][0]['value']['data'] = 1
+        self.assertEqual(self.found(plugin + [topic(), shipped]), ['diff'])
+
+    def test_an_added_filter_outside_the_slots_fails(self) -> None:
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        plugin = self.built()
+        plugin[2]['filters'][1]['index'] = 9
+        self.assertEqual(self.found(plugin), ['diff'])
+
+    def test_a_dropped_record_or_twin_fails(self) -> None:
+        self.log(ROW_2)
+        plugin = self.built()
+        self.assertEqual(self.found(plugin[:1]), ['missing'])
+        self.log(ROW)
+        plugin = self.built()
+        self.assertEqual([r['id'] for r in plugin[2:]], ['1', '1F'])
+        self.assertEqual(self.found(plugin[:3]), ['missing'])
 
     def test_a_dial_that_is_not_the_last_definition_fails(self) -> None:
         # A later mod's DIAL over a topic whose line an earlier plugin
@@ -502,6 +644,19 @@ class ErrataObjectTest(ErrataFixture):
         records, _result = self.shipped()
         self.assertEqual(records, [npc('Fargoth', 'Fargoth', faction='Mages Guild',
                                        **{'class': 'Healer Service'})])
+
+
+    def test_a_flags_bit_no_row_logs_fails(self) -> None:
+        self.objects = {('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}
+        self.write()
+        self.log('Npc\tfargoth\t\tflags.PERSISTENT\tfalse\ttrue\tw\te')
+        records, _result = gen.ship('core')
+        self.assertEqual(records[1]['flags'], 'PERSISTENT | BLOCKED')
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual(base.run('core').problems, [])
+        records[1]['flags'] = 'PERSISTENT'  # BLOCKED cleared beside the logged bit
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual([p.kind for p in base.run('core').problems], ['diff'])
 
 
 def cap(slot: int, value: int = 5, variable: str = 'PCRace') -> str:
@@ -768,6 +923,44 @@ class ScriptTest(Fixture):
         self.scripts(FIXED, 'Choice "Dáselo.\' 1 "Quédatelo." 2')
         self.row(MASTER, FIXED)
         self.assertEqual(self.problems(), ['english'])
+
+
+SPANISH = 'Choice "Dáselo.\' 1 "Quédatelo." 2'
+REPAIRED = 'Choice "Dáselo." 1 "Quédatelo." 2'
+
+
+class ModScriptTest(ErrataFixture):
+    """A script row on a mod's record, beside a filter row that applies
+    (plan PO1 of docs/plans/20261027-errata-record-judgment.md)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.spanish['Morrowind (es)'][1]['script_text'] = f'{SPANISH}\nGoodbye'
+        self.write()
+        self.log(row('script_text', f'{MASTER}\nGoodbye', f'{FIXED}\nGoodbye'),
+                 row('filters[0].value.data', 3, 1))
+
+    def with_script(self, script: str) -> tuple[list[Record], gen.Errata]:
+        self.mod('pfp', topic(), info('0', '', [race(3)]) | {'script_text': script})
+        records, result = gen.ship('core')
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual(base.run('core').problems, [])
+        return records[2:], result
+
+    def test_the_fix_replays_on_the_mods_script_and_keeps_its_other_lines(self) -> None:
+        records, result = self.with_script(f'{SPANISH}\nJournal "X" 10')
+        self.assertEqual(records[0]['script_text'], f'{REPAIRED}\nJournal "X" 10')
+        self.assertEqual(records[0]['filters'], [race(1)])
+        self.assertEqual(result.applied, {2, 3})
+
+    def test_a_script_the_mod_already_fixed_is_a_no_op(self) -> None:
+        records, result = self.with_script(f'{REPAIRED}\nJournal "X" 10')
+        self.assertEqual(records[0]['script_text'], f'{REPAIRED}\nJournal "X" 10')
+        self.assertEqual((result.noop, result.applied), ({2}, {3}))
+
+    def test_a_script_the_mod_changed_otherwise_yields_the_record(self) -> None:
+        records, result = self.with_script('Choice "Otra cosa" 3\nGoodbye')
+        self.assertEqual((records, result.yielded), ([], {2, 3}))
 
 
 def npc(iid: str, name: str, **extra: Any) -> Record:

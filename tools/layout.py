@@ -118,6 +118,9 @@ PARTS: dict[str, Part] = {
     # the game's own data shows is wrong (DEC-0431). A layer that has
     # it gets the generated errata (tools/build/errata.py).
     'errata': Part('tables/errata.tsv'),
+    # The records of the errata log the owner lets yield when their base
+    # lacks the filter slots their fix adds (tools/build/errata.py#judge).
+    'errata-keep': Part('keep/errata-keep.tsv'),
     # Every clean release: layer, version and the content hash of its
     # assembled folder, kept by the root layer for the whole tree
     # (tools/build/release.py).

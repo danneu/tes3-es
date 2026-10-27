@@ -335,24 +335,29 @@ and **Rule** (the log entry that holds the why).
 
 ### `errata-build`
 
-- Guards: the errata is built after the mod layers' builds, each row
-  judged on its record's last definition in the set: applied, a no-op
-  (the base already holds the fix) or yielded (a mod changed the field
-  another way, so its version stands); a missing mod plugin fails it, and
-  so does a row it cannot judge.
+- Guards: the errata is built after the mod layers' builds, each
+  record's rows judged together with its twin on its last definition in
+  the set: the record takes the rest of its fix, its rows already held
+  are no-ops, or it yields whole (a mod changed part of the fix another
+  way, so its version stands); a missing mod plugin fails it, and so do
+  a row it cannot judge and too few free filter slots for a fix.
 - Report: `out/<layer>/Fe de erratas (es).esp`; the log lists each yielded
   record with what its base holds, and counts the rows by lead.
 - Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
-  `just mod-fetch`); a refused row: see `errata`.
-- Keep: none.
+  `just mod-fetch`); a refused row: see `errata`; too few slots: the
+  owner rules the record (drop a row, or a keep row).
+- Keep: `errata-keep.tsv` (type, id, topic, note): a record the owner
+  lets yield for want of filter slots; a row whose record has room
+  fails the build.
 - Rule: DEC-0534.
 
 ### `errata-base`
 
-- Guards: each record the errata carries differs from its base (its last
-  definition in the set) only in the fields of the rows on it, each such
-  field holds its row's now, a record carries at least one change and has
-  a row on it, and each DIAL equals the topic's last definition.
+- Guards: from the log, without the build's judgment: each carried
+  record differs from its base (its last definition in the set) only in
+  its rows' parts and logged bits, holds each part fixed and adds filters
+  in free slots; each record and twin the rules say to carry is carried
+  and no other; each DIAL equals the topic's last definition.
 - Report: none.
 - Fix: a build fault: see `tools/build/errata.py#errata`.
 - Keep: none.
