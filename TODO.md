@@ -37,6 +37,18 @@ names the pain point it removes.
       - crediting PfP for the fixes we take from its leads;
       - whether it replaces the PfP layer or becomes a second bundle.
       Not before the bundle (plan C6) ships.
+- [ ] **One source for the player-facing page text.** The Nexus page
+      (`layers/core/nexus/description.bbcode`), `README.md` and
+      `LEEME.txt` repeat the same features, requirements, install steps,
+      credits and licence, and each change is copied by hand: dropping
+      the upstream credit (DEC-0469) touched README and both LEEMEs, and
+      the Nexus page must follow. The Nexus page and LEEME are Spanish
+      and README is English, so the idea is one structured Spanish source
+      that renders the Nexus BBCode and LEEME's sections, plus a check that
+      fails when README's English sections drift from it (or an English
+      twin of each section in the same source). Open: how much of README
+      is developer text that stays its own; whether LEEME's plain-text
+      layout can come from the same source as BBCode.
 
 ## Owner
 

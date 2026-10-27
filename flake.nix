@@ -72,6 +72,8 @@
               # potrace and librsvg: tools/build/bookart.py traces and renders the maps
               potrace
               librsvg
+              # imagemagick: layers/core/nexus/frame.py frames the Nexus header and screenshots
+              imagemagick
               # node and pnpm: `just voice-ui` builds tools/voice/ui/web with Vite
               nodejs
               pnpm

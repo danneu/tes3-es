@@ -74,6 +74,9 @@ PARTS: dict[str, Part] = {
     'leeme': Part('dist/LEEME.txt'),
     # The bundle's player notes (tools/build/release.py#assemble_bundle).
     'leeme-bundle': Part('dist/LEEME-completo.txt'),
+    # The Nexus Mods page: its text, header and screenshots, and the
+    # scripts that make them.
+    'nexus': Part('nexus'),
     'coverage-keep': Part('keep/coverage-keep.tsv'),
     'dupes-keep': Part('keep/dupes-keep.tsv'),
     'link-keep': Part('keep/link-keep.tsv'),
@@ -180,8 +183,8 @@ DOCS: dict[str, str] = {
 # never reused (tools/checks/runner.py#mod_commands), so audio stays here.
 UNCHECKED: frozenset[str] = frozenset({
     'assets', 'ini-built', 'audio', 'voices', 'voice-tones',
-    'voice-progress', 'leeme', 'leeme-bundle', 'term-ledger', 'migration-report',
-    'releases'})
+    'voice-progress', 'leeme', 'leeme-bundle', 'nexus', 'term-ledger',
+    'migration-report', 'releases'})
 
 # The files of a directory part the checks read: the plugin and ini JSON and
 # the l10n YAML.

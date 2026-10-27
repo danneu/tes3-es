@@ -515,14 +515,8 @@ export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/
 # Builds core once, then each mod layer's plugin onto it (what `just build
 # <mod>` does, less rebuilding core per mod), then the errata. The profile
 # loads the errata after every layer, though only the bundle ships it.
-# Writes the profile (tools/build/playtest.py) and starts OpenMW on it;
-# the player's own openmw.cfg is read, never written. Arguments go to
-# OpenMW; with none,
-# it starts in Seyda Neen with character creation skipped (`--skip-menu`
-# without `--new-game` bypasses it), and `just play --` opens the menu.
-# Play every layer's fresh build together in OpenMW, in a separate profile
-[positional-arguments]
-play *args:
+# Build every layer for a playtest profile
+playtest-build:
     #!/usr/bin/env bash
     set -euo pipefail
     just align
@@ -534,6 +528,17 @@ play *args:
     done
     # After the mod builds, whose plugins it reads (DEC-0534).
     python3 -m tools.build.errata build
+
+# Writes the profile (tools/build/playtest.py) and starts OpenMW on it;
+# the player's own openmw.cfg is read, never written. Arguments go to
+# OpenMW; with none,
+# it starts in Seyda Neen with character creation skipped (`--skip-menu`
+# without `--new-game` bypasses it), and `just play --` opens the menu.
+# Play every layer's fresh build together in OpenMW, in a separate profile
+[positional-arguments]
+play *args: playtest-build
+    #!/usr/bin/env bash
+    set -euo pipefail
     dir=$(python3 -m tools.build.playtest)
     echo "play: $dir/openmw.cfg"
     if [ $# -eq 0 ]; then
@@ -542,6 +547,16 @@ play *args:
         shift
     fi
     "$OPENMW_BIN" --replace=config --config "$dir" "$@"
+
+# Stages each scene of scenes.toml in the core layer's nexus part in
+# OpenMW and writes the part's screenshots/<scene>.png (macOS; hands off
+# the mouse while it runs). Names pick scenes; with none, it takes them all.
+# Take the Nexus screenshots
+[positional-arguments]
+nexus-shots *names: playtest-build
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 "$({{layout}} path core nexus)/shoot.py" "$@"
 
 # Place a mod layer's English source (and its readme) where its pin expects it
 mod-fetch layer file readme="":

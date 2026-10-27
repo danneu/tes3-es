@@ -1,0 +1,48 @@
+# The Nexus screenshots, one table per shot. `shoot.py` stages each in
+# OpenMW and writes screenshots/<name>.png.
+#
+# Positions are game units and angles radians; read a spot in game from
+# the player's Lua console: self.position, self.rotation:getYaw() and
+# camera.getPitch().
+#
+# start     the cell OpenMW starts in; the player must load near `actor`
+# position  where the player stands
+# yaw       which way the player faces
+# pitch     how far the camera looks down
+# silence   local scripts set done = 1 in the 3x3 cells around the player,
+#           so their message boxes stay out of the shot
+# topics    dialogue topics the player learns first
+# actor     an NPC moved to `ahead` units in front of the player and `left`
+#           units to their left, facing the player
+# mode      the UI mode opened on the actor
+# clicks    points clicked once the scene is up, as fractions of the game
+#           view (0,0 top left)
+# settings  settings.cfg values for this shot, by section
+
+[fargoth]
+# Fargoth with "anillo" open: the player looks through the Seyda Neen dock
+# arch at the intro boat, with Fargoth between them.
+start = "Seyda Neen"
+position = [-10258.73, -71097.80, 168.17]
+yaw = 2.5371
+pitch = 0.11
+silence = ["chargenjournalmessage", "chargenfatiguebarrel"]
+topics = [
+    "trasfondo", "mi oficio", "últimos rumores", "pequeño consejo",
+    "pequeño secreto", "alguien en particular", "lugar específico", "seyda neen",
+]
+actor = { id = "fargoth", ahead = 190, left = 45 }
+mode = "Dialogue"
+# Empty history to focus the window, the "anillo" link, empty history
+# again to move the cursor off the link.
+clicks = [[0.736, 0.733], [0.734, 0.378], [0.736, 0.733]]
+
+[fargoth.settings.GUI]
+subtitles = false
+
+# The dialogue window as a right-side panel, clear of Fargoth.
+[fargoth.settings.Windows]
+"dialogue x" = 0.6
+"dialogue y" = 0.3
+"dialogue w" = 0.38
+"dialogue h" = 0.62

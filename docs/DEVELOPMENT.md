@@ -20,6 +20,8 @@ when a check fails. AGENTS.md adds how agents work.
       tables/           hand-kept tables the tools read (docs/tables.md)
       voice/            voice assignments, provenance, progress bar
       dist/             LEEME.txt
+      nexus/            the Nexus Mods page: page.toml (title, summary), description.bbcode,
+                        the header (make_header.py) and screenshots (scenes.toml, shoot.py)
       DEVIATIONS.md     where the plugin departs from its source (DEV- entries)
     out/<id>/, tmp/<id>/  builds and reports (ignored by git)
     release/            zips (ignored by git)
@@ -60,6 +62,7 @@ as `--layer <id>`; the default is `core`.
     just term <form>                # settled terminology
     just build [layer]              # plugins and assets -> out/<layer>/
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
+    just nexus-shots [scene ...]    # the Nexus screenshots, staged in OpenMW (macOS)
     just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
     just check [layer]              # the full check set, with a receipt
     just check-quick [layer]        # reuses unchanged checks; never verifies
