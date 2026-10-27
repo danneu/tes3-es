@@ -55938,53 +55938,6 @@
     "flags": "",
     "id": "2529620357142683859",
     "prev_id": "2305759872581110539F",
-    "next_id": "2529620357142683859F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Orc",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\o\\m\\Hlo_OM071.mp3",
-    "text": "¿Un bosmer?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCRace",
-        "value": {
-          "type": "Integer",
-          "data": 10
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCRace=10[WoodElf]"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2529620357142683859F",
-    "prev_id": "2529620357142683859",
     "next_id": "24369105881973822311",
     "data": {
       "dialogue_type": "Voice",
@@ -56000,7 +55953,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM071.mp3",
-    "text": "¿Una bosmer?",
+    "text": "¿Bosmer?",
     "filters": [
       {
         "index": 0,
@@ -56012,17 +55965,6 @@
           "type": "Integer",
           "data": 10
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCRace=10[WoodElf]"
@@ -56031,7 +55973,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24369105881973822311",
-    "prev_id": "2529620357142683859F",
+    "prev_id": "2529620357142683859",
     "next_id": "24369105881973822311F",
     "data": {
       "dialogue_type": "Voice",
@@ -56143,7 +56085,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM069.mp3",
-    "text": "Dunmer, ¿eh?",
+    "text": "¿Dunmer?",
     "filters": [
       {
         "index": 0,
@@ -56164,53 +56106,6 @@
     "flags": "",
     "id": "463301150181606",
     "prev_id": "2630118080303371861",
-    "next_id": "463301150181606F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Orc",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\o\\m\\Hlo_OM068.mp3",
-    "text": "¿Un altmer?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCRace",
-        "value": {
-          "type": "Integer",
-          "data": 4
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCRace=4[highelf]"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "463301150181606F",
-    "prev_id": "463301150181606",
     "next_id": "121431177120821189",
     "data": {
       "dialogue_type": "Voice",
@@ -56226,7 +56121,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\m\\Hlo_OM068.mp3",
-    "text": "¿Una altmer?",
+    "text": "¿Altmer?",
     "filters": [
       {
         "index": 0,
@@ -56238,17 +56133,6 @@
           "type": "Integer",
           "data": 4
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCRace=4[highelf]"
@@ -56257,7 +56141,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "121431177120821189",
-    "prev_id": "463301150181606F",
+    "prev_id": "463301150181606",
     "next_id": "121431177120821189F",
     "data": {
       "dialogue_type": "Voice",
@@ -63684,53 +63568,6 @@
     "flags": "",
     "id": "1756530893588219335",
     "prev_id": "2258910794102825671",
-    "next_id": "1756530893588219335F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Orc",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\o\\f\\Hlo_OF072.mp3",
-    "text": "¿Un bosmer?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCRace",
-        "value": {
-          "type": "Integer",
-          "data": 10
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCRace=1[Argonian]"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1756530893588219335F",
-    "prev_id": "1756530893588219335",
     "next_id": "2404124879250084401",
     "data": {
       "dialogue_type": "Voice",
@@ -63746,7 +63583,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF072.mp3",
-    "text": "¿Una bosmer?",
+    "text": "¿Bosmer?",
     "filters": [
       {
         "index": 0,
@@ -63758,17 +63595,6 @@
           "type": "Integer",
           "data": 10
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCRace=1[Argonian]"
@@ -63777,7 +63603,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2404124879250084401",
-    "prev_id": "1756530893588219335F",
+    "prev_id": "1756530893588219335",
     "next_id": "2404124879250084401F",
     "data": {
       "dialogue_type": "Voice",
@@ -63889,7 +63715,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF070.mp3",
-    "text": "Dunmer, ¿eh?",
+    "text": "¿Dunmer?",
     "filters": [
       {
         "index": 0,
@@ -63910,53 +63736,6 @@
     "flags": "",
     "id": "161562812084069292",
     "prev_id": "17046142991420125062",
-    "next_id": "161562812084069292F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Orc",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\o\\f\\Hlo_OF069.mp3",
-    "text": "¿Un altmer?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCRace",
-        "value": {
-          "type": "Integer",
-          "data": 4
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCRace=3[darkelf]"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "161562812084069292F",
-    "prev_id": "161562812084069292",
     "next_id": "1271454791457515653",
     "data": {
       "dialogue_type": "Voice",
@@ -63972,7 +63751,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\o\\f\\Hlo_OF069.mp3",
-    "text": "¿Una altmer?",
+    "text": "¿Altmer?",
     "filters": [
       {
         "index": 0,
@@ -63984,17 +63763,6 @@
           "type": "Integer",
           "data": 4
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCRace=3[darkelf]"
@@ -64003,7 +63771,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1271454791457515653",
-    "prev_id": "161562812084069292F",
+    "prev_id": "161562812084069292",
     "next_id": "1271454791457515653F",
     "data": {
       "dialogue_type": "Voice",
