@@ -47,7 +47,10 @@ Each item is the `text` of one voiced line. `flags` holds one entry,
    not "Vaya, hola.", and not "¡Hola, hola!", whose meaning lives in an
    intonation a synthetic voice misses. "How distressing" is cerebral
    concern, "¡Qué preocupante!", not a cry ("¡Ay, no!"): keep the
-   English's register. Interjections carry the most risk ("Well,", "Oh,",
+   English's register. "Ugh" or "Agh" opening a longer line is no Spanish
+   word: drop it ("Vete a morir a otra parte."), or write "Uy" where the
+   line needs the sound (owner, 2026-10-28); a whole-line cry stays as
+   DEC-0538(3) spells it. Interjections carry the most risk ("Well,", "Oh,",
    "Ah,", "Hey,", "Now,", "Look,"): keep one only where Spanish would say
    one, and pick the one a Mexican speaker uses.
 2. **Speakable.** No marker (`@word#`), no bracket a voice would read

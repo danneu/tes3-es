@@ -319,6 +319,20 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(),
                          '7F\n8F@unirte a la Casa Hlaalu\n')
 
+    def test_a_clip_note_the_verifier_did_not_dispute_is_listed(self) -> None:
+        # Regression (RUN-A422): a verifier wrote "clip: G960 recommend ..."
+        # and returned the item as accepted, so the owner never saw it.
+        self.ready()
+        self.write(self.chunks[0].replace('.json', '.verified.json'), [
+            dict(type='DialogueInfo', id='7', field='text', es_new='Oh, saludos.',
+                 note="clip: G960 recommend 'Ah, saludos.'"),
+            dict(type='DialogueInfo', id='8', field='text', es_new='Ah, saludos.',
+                 note='G960 takes the wording recommended in the clip dispute on 7.')])
+        _, out, _ = self.finish()
+        listed = json.loads((self.root / 'tmp/runs/mw-mq-4-5.disputes.json').read_text())
+        self.assertEqual([d['id'] for d in listed], ['7'])
+        self.assertIn("  7: clip: G960 recommend 'Ah, saludos.'", out)
+
     def test_no_unsplit_note_writes_an_empty_list_and_says_0(self) -> None:
         # Regression (STATUS A375): with no "unsplit:" note `finish` wrote no
         # file and printed nothing, so a list an earlier finish wrote stood.

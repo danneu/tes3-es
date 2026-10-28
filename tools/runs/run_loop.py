@@ -354,6 +354,28 @@ def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
     return ids
 
 
+DISPUTE_NOTES = ('clip:', 'said:', 'keep:')
+
+
+def noted_disputes(root: Path, chunks: Sequence[Chunk], listed: set[str]) -> list[JsonObject]:
+    """The verified items whose note opens a dispute (a prefix the voice brief
+    defines, `docs/briefs/20261028-voice-prose-brief.md#output`) that no
+    verifier listed as disputed. A verifier can write the note and still
+    return the item as accepted; the owner must see it either way."""
+    out: list[JsonObject] = []
+    for c in chunks:
+        path = root / c.verified
+        if not path.is_file():
+            continue
+        items: list[JsonObject] = json.loads(path.read_text(encoding='utf-8'))
+        for i in items:
+            note = str(i.get('note') or '').lstrip()
+            if note.lower().startswith(DISPUTE_NOTES) and str(i.get('id')) not in listed:
+                out.append(dict(chunk=c.chunk, id=i.get('id'), es_verifier=i.get('es_new'),
+                                reason=note, source='note'))
+    return out
+
+
 def edited_ids(root: Path, chunks: Sequence[Chunk], unsplit: Sequence[str]) -> list[str]:
     """The DialogueInfo lines the run's verified files edit, as `sync` ids
     (`<id>@<topic>` when the item's meta names its topic), less the pairs
@@ -598,6 +620,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
 
     disputes = [dict(chunk=c.chunk, **d) for c in chunks if c.result
                 for d in c.result.get('disputed', [])]
+    disputes += noted_disputes(root, chunks, {str(d.get('id')) for d in disputes})
     out = root / 'tmp/runs' / f'{name}.disputes.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(disputes, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

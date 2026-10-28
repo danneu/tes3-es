@@ -46,15 +46,11 @@ run. Its unit partition is frozen (written once by `just prose-report
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
 | books | 0 | (done) | required |
-| mw-voice | 143 | mw-voice-001 | required |
-| tr-voice | 21 | tr-voice-01 | required |
-| bm-voice | 25 | bm-voice-01 | required |
+| voice (mw, tr, bm) | 0 | (done) | required |
 
-The voice families run by `just voice-unit`, not by these topic units
-(DEC-0544, TOOL-0545): b/f is done (RUN-A421; it also reviewed 351
-lines of other banks that must match b/f's). In flight: run voice-all,
-every other bank (`just voice-unit all voice-all --skip b/f`), before
-the rest of the banks are voiced. The plan's voice rows stay as they are; the
+Every voiced line is reviewed (DEC-0544, TOOL-0545): b/f in RUN-A421,
+every other bank in RUN-A422 (`just voice-unit all voice-all --skip
+b/f`), not by the plan's topic units. The plan's voice rows stay as they are; the
 table counts are not kept for them.
 
 ## Open owner calls
@@ -89,7 +85,12 @@ earlier owner call go to the owner.
   a/m/Atk_AM003 (24269295112880914218); the Voice-drift run deleted
   b/m/Atk_BM008, a/m/Hlo_AM011, Hlo_AM016, Hlo_AM027, a/f/Hlo_AF011,
   Hlo_AF012 (DEC-0455); the release audit deleted a/m/Atk_AM002
-  (17319245691500610508: the English hisses, the clip growled). Their lines, and 138079613065014340
+  (17319245691500610508: the English hisses, the clip growled);
+  RUN-A422 deleted, for the owner's new wording, a/m/Hlo_AM109,
+  AM109F, AM115, AM132, bIdl_AM002, a/f/Hlo_AF115, AF132,
+  o/m/Atk_OM005, Hlo_OM013, OM050, OM090, o/f/Atk_OF005,
+  n/m/Hlo_NM031 to NM039, bHlo_NM005, h/f/Hlo_HF014, HF014F, HF028,
+  HF087, HF135, HF135F, HF136. Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.

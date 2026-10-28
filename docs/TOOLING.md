@@ -170,16 +170,18 @@ and `just run finish` starts where it ends (`tools/runs/run_loop.py`).
 disk on every call and trusts no journal's dry-run. It writes no phase,
 receipt or ledger. It is the one way to apply a file that carries the
 verifiers' `player_sex` verdicts: `batch apply` refuses such a file
-without `--from-finish`.
+without `--from-finish`. It lists disputes a verifier only noted
+(`run_loop.noted_disputes`).
 
-Why: hand steps lost numbers and verdicts; stored state would need repair.
+Why: hand steps lost numbers and verdicts (a noted dispute, RUN-A422);
+stored state would need repair.
 
 Rejected:
 - One process that also launches the workflow: the Workflow tool belongs
   to the session.
 - The chunk list from the journals: a failed chunk leaves none.
 - Owning the sweeps: judgment, not plumbing.
-- The run-state layer removed in 64144871.
+- A run-state layer (64144871).
 - `batch apply` writing the verdicts: it sees one file, not the writer's
   text in the journals.
 
