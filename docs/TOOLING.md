@@ -1058,3 +1058,11 @@ Rule: `just changed [ref]` (`tools/edit/changed.py`) prints every player-visible
 Why: the owner wants to see side edits before a commit; `git diff` of the JSON buries a changed line among escapes, ids and moved records.
 
 Rejected: a check gate (a changed text is not a fault); `git diff --word-diff` (no record names, and every moved record shows).
+
+## TOOL-0550. A keep row is pinned to the text it judged (2026-10-28)
+
+Rule: `tools/tree/keeps.py#read` takes `pinned` columns: key columns holding the judged text, compared exactly, never case-folded; checkers build keys with `Keeps.key`. An edit leaves the row excusing nothing, so it is stale and the finding returns. `audience-keep` (spanish), `speaker-sex-keep` (spanish, new) and `twins-keep` (variants: the accepted wordings, sorted, " || "-joined as the report prints them, replacing a count) use it.
+
+Why: speaker-sex rows excused a record by key and twins rows by a wording count, so a later rewording stayed excused unseen; judgments must be re-checked when text changes.
+
+Rejected: a hash column (unreadable, and the row no longer shows what was judged); a count beside the wordings (two columns for one fact).

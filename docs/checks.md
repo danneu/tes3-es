@@ -24,8 +24,9 @@ says where to go.
   `layers/<layer>/keep/`. Each file's header names its columns;
   `tools/tree/keeps.py` holds the shared rules: every field is required,
   the last column says why, and a row that excuses nothing is stale and
-  fails its check (TOOL-0181). Delete a stale row in the commit that makes
-  it stale. A keep row is for a finding that is no fault, never for
+  fails its check (TOOL-0181). A pinned column holds the exact text the row
+  judged, so an edit leaves the row stale and the finding is judged afresh
+  (TOOL-0550). Delete a stale row in the commit that makes it stale. A keep row is for a finding that is no fault, never for
   unfinished work.
 - **Notes that cite a deviation.** A row that sanctions a logic change
   (`esm-drift-keep`, `cell-parity-keep`, a fold in `topics.tsv`, an
@@ -267,11 +268,12 @@ and **Rule** (the log entry that holds the why).
 - Keep: `twins-keep.tsv` (kind, who, en, variants, note). Kind `speaker`:
   who is the speaker id; `topic`: who is the Spanish topic id of a group
   with no speaker, Voice groups included; `literal`: who is `any` (or
-  `any [PcSex 1]`). Copy who and en from the report; variants is the
-  number of wordings accepted. A word pair the two halves of a
+  `any [PcSex 1]`). Copy who, en and variants from the report; variants
+  is the wordings accepted, sorted and " || "-joined, so a rewording
+  leaves the row stale. A word pair the two halves of a
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
-- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503.
+- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550.
 
 ### `player-sex`
 
@@ -309,9 +311,10 @@ and **Rule** (the log entry that holds the why).
 - Report: none.
 - Fix: reword neutrally, or split the line into a Male line and a Female
   copy by hand.
-- Keep: `speaker-sex-keep.tsv` (id, Spanish topic, note) for a line whose
-  words are about someone else.
-- Rule: DEC-0274, TOOL-0462.
+- Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
+  line whose words are about someone else; spanish is the exact text
+  judged, and an edit leaves the row stale.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550.
 
 ### `voice-text`
 

@@ -152,11 +152,18 @@ class FindingsTest(unittest.TestCase):
                              [("Morrowind (es)", "1", "oficio", ("Soy apotecario",))])
             keep_path = os.path.join(tmp, "keep.tsv")
             with open(keep_path, "w", encoding="utf-8") as stream:
-                stream.write("# id\ttopic\tnote\n1\toficio\ta fixture\n9\toficio\tstale\n")
-            lines, problems, stale = speaker_sex.report(found, keeps.read(
-                keep_path, speaker_sex.KEEP_COLUMNS))
+                stream.write("# id\ttopic\tspanish\tnote\n"
+                             "1\toficio\tSoy apotecario.\ta fixture\n"
+                             "9\toficio\tSoy apotecario.\tstale\n")
+            lines, problems, stale = speaker_sex.report(found, speaker_sex.read_keep(keep_path))
             self.assertEqual((problems, stale), (0, 1))
             self.assertEqual(lines[-1], "speaker-sex: 0 problems, 1 stale (1 kept)")
+            # The row is pinned to the Spanish judged: a rewording is judged afresh.
+            with open(keep_path, "w", encoding="utf-8") as stream:
+                stream.write("# id\ttopic\tspanish\tnote\n"
+                             "1\toficio\tSoy boticario.\ta fixture\n")
+            lines, problems, stale = speaker_sex.report(found, speaker_sex.read_keep(keep_path))
+            self.assertEqual((problems, stale), (1, 1))
 
 
 if __name__ == "__main__":

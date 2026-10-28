@@ -137,5 +137,44 @@ class StaleTests(unittest.TestCase):
         self.assertEqual(keeps.summary(2, 0), '2 stale (0 kept)')
 
 
+class PinnedTests(unittest.TestCase):
+    """A pinned column holds the text a row judged, compared exactly."""
+
+    PINNED = ('id', 'topic', 'spanish', 'note')
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.path = Path(temporary.name) / 'speaker-sex-keep.tsv'
+        self.path.write_text('# ' + '\t'.join(self.PINNED) + '\n'
+                             'L1\tHello\t¿No eras un servidor?\tsaid of the player\n',
+                             encoding='utf-8')
+        self.keep = keeps.read(str(self.path), self.PINNED, pinned=('spanish',))
+
+    def test_a_row_excuses_its_record_while_the_text_is_the_one_judged(self) -> None:
+        key = self.keep.key('l1', 'HELLO', '¿No eras un servidor?')
+        self.assertEqual(self.keep.match(key), key)
+        self.assertEqual(self.keep.stale({key}), [])
+
+    def test_an_edit_leaves_the_row_stale_and_the_finding_unexcused(self) -> None:
+        """Intent: a row pinned to text excuses nothing once the text changes.
+        Why it exists: rows keyed by id alone kept excusing a reworded line
+        unseen, and no one judged the new words.
+        Scenario: the line is reworded, or only its case changes."""
+        for text in ('¿No eras una servidora?', '¿no eras un servidor?'):
+            with self.subTest(text=text):
+                self.assertIsNone(self.keep.match(self.keep.key('L1', 'Hello', text)))
+                self.assertEqual([row.values for row in self.keep.stale(set())],
+                                 [('L1', 'Hello', '¿No eras un servidor?')])
+
+    def test_a_pinned_column_cannot_take_a_wildcard(self) -> None:
+        with self.assertRaises(ValueError):
+            keeps.read(str(self.path), self.PINNED, ('spanish',), pinned=('spanish',))
+
+    def test_a_pinned_column_must_be_a_key_column(self) -> None:
+        with self.assertRaises(ValueError):
+            keeps.read(str(self.path), self.PINNED, pinned=('words',))
+
+
 if __name__ == '__main__':
     unittest.main()

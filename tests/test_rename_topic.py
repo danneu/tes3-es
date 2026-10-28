@@ -476,9 +476,9 @@ class KeepRowsTests(RenameTopicTest):
     and fail their check."""
 
     KEEPS = {
-        'twins-keep': 'topic\tplan\tHello.\t2\tn\nspeaker\tplan\tHello.\t2\tn\n',
+        'twins-keep': 'topic\tplan\tHello.\tHola. || Buenas.\tn\nspeaker\tplan\tHello.\tHola. || Buenas.\tn\n',
         'link-keep': '1\tplan\tn\n',
-        'speaker-sex-keep': '7\tplan\tn\n8\tplan\tn\n',
+        'speaker-sex-keep': '7\tplan\tHola.\tn\n8\tplan\tHola.\tn\n',
         'dupes-keep': 'line\tplan\t8\tn\ntopic\tscheme\tplan\tn\ntopic\tplan\tplan\tn\n',
     }
 
@@ -500,9 +500,10 @@ class KeepRowsTests(RenameTopicTest):
         self.assertIsNone(code, out)
         # A speaker row's `who` is an NPC, never a topic.
         self.assertEqual(self.keep('twins-keep'),
-                         'topic\tmi plan\tHello.\t2\tn\nspeaker\tplan\tHello.\t2\tn\n')
+                         'topic\tmi plan\tHello.\tHola. || Buenas.\tn\n'
+                         'speaker\tplan\tHello.\tHola. || Buenas.\tn\n')
         self.assertEqual(self.keep('link-keep'), '1\tmi plan\tn\n')
-        self.assertEqual(self.keep('speaker-sex-keep'), '7\tmi plan\tn\n8\tmi plan\tn\n')
+        self.assertEqual(self.keep('speaker-sex-keep'), '7\tmi plan\tHola.\tn\n8\tmi plan\tHola.\tn\n')
         # A topic row's second column is the English topic.
         self.assertEqual(self.keep('dupes-keep'), 'line\tmi plan\t8\tn\n'
                          'topic\tscheme\tmi plan\tn\ntopic\tplan\tmi plan\tn\n')
@@ -518,7 +519,7 @@ class KeepRowsTests(RenameTopicTest):
         # Rows naming only the shared id cannot say which topic they mean.
         self.assertEqual(self.keep('twins-keep'), self.KEEPS['twins-keep'])
         self.assertEqual(self.keep('link-keep'), self.KEEPS['link-keep'])
-        self.assertEqual(self.keep('speaker-sex-keep'), '7\tplan\tn\n8\tmi plan\tn\n')
+        self.assertEqual(self.keep('speaker-sex-keep'), '7\tplan\tHola.\tn\n8\tmi plan\tHola.\tn\n')
         self.assertEqual(self.keep('dupes-keep'), 'line\tmi plan\t8\tn\n'
                          'topic\tscheme\tmi plan\tn\ntopic\tplan\tplan\tn\n')
 

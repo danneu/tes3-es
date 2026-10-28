@@ -38,8 +38,10 @@ the NPC's script; other functions do not narrow the speakers.
 
 A line the words match that does not describe its speaker ("¿no eras un
 servidor...?" said of the player) is a row of the layer's
-`speaker-sex-keep` file (id, topic, note; the Spanish topic id). A row
-that excuses no line is stale and fails (TOOL-0181).
+`speaker-sex-keep` file (id, topic, spanish, note; the Spanish topic id,
+and the exact text judged, a pinned column of tools/tree/keeps.py). An
+edit to the line leaves the row excusing nothing: it is stale and fails
+(TOOL-0181), and the line is judged afresh.
 
 On a mod layer it reads the lines the layer's plugin writes, as the
 engine holds them (`mod_findings`); the parent's keep rows excuse them
@@ -70,7 +72,7 @@ from tools.tree.english import load as load_english
 
 Record = dict[str, Any]
 
-KEEP_COLUMNS: tuple[str, ...] = ("id", "topic", "note")
+KEEP_COLUMNS: tuple[str, ...] = ("id", "topic", "spanish", "note")
 SPOKEN: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion", "Voice"})
 
 # The first person describing itself: a copula or a reflexive verb.
@@ -378,7 +380,11 @@ def mod_findings(layer: str) -> list[Finding]:
 
 
 def read_keep(path: str) -> keeps.Keeps:
-    return keeps.read(path, KEEP_COLUMNS)
+    return keeps.read(path, KEEP_COLUMNS, pinned=("spanish",))
+
+
+def key_of(item: Finding, keep: keeps.Keeps) -> keeps.Key:
+    return keep.key(item.id, item.topic, item.text)
 
 
 def report(found: list[Finding], keep: keeps.Keeps) -> tuple[list[str], int, int]:
@@ -387,7 +393,7 @@ def report(found: list[Finding], keep: keeps.Keeps) -> tuple[list[str], int, int
     used: set[keeps.Key] = set()
     lines: list[str] = []
     for item in found:
-        hit = keep.match((item.id.lower(), item.topic.lower()))
+        hit = keep.match(key_of(item, keep))
         if hit is None:
             lines.append(item.line())
         else:
@@ -404,7 +410,7 @@ def main(argv: list[str]) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--keep", help="lines that do not describe their speaker "
-                                       "(id, topic, note)")
+                                       "(id, topic, spanish, note)")
     args = parser.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
@@ -415,7 +421,7 @@ def main(argv: list[str]) -> int:
         found = mod_findings(layer)
         excused = read_keep(str(layout.path(parent, "speaker-sex-keep")))
         found = [item for item in found
-                 if excused.match((item.id.lower(), item.topic.lower())) is None]
+                 if excused.match(key_of(item, excused)) is None]
         keep = read_keep(args.keep or str(layout.place(layer, "speaker-sex-keep")))
     else:
         keep = read_keep(args.keep or str(layout.path(layer, "speaker-sex-keep")))

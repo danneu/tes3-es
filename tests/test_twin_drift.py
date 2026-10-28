@@ -443,7 +443,7 @@ class KeepTests(unittest.TestCase):
 
     def test_a_kept_group_is_not_counted(self) -> None:
         code, err = self.run_main(
-            "speaker\tEno\tWith this Belt, you are done.\t2\tthe real item\n")
+            "speaker\tEno\tWith this Belt, you are done.\tCon este cinto terminaste. || Con estos zapatos terminaste.\tthe real item\n")
         self.assertEqual(code, 0)
         self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err)
 
@@ -461,7 +461,7 @@ class KeepTests(unittest.TestCase):
                         + row("2", "He's gone.", "Nos dejó.", "stacey"))
             keep = os.path.join(tmp, "keep.tsv")
             with open(keep, "w", encoding="utf-8") as f:
-                f.write(KEEP_HEADER + "topic\tstacey\tHe's gone.\t2\tleft against dead\n")
+                f.write(KEEP_HEADER + "topic\tstacey\tHe's gone.\tNos dejó. || Ya se fue.\tleft against dead\n")
             err = io.StringIO()
             with patch.object(twin_drift, "speakers", lambda _src: {}), \
                     patch.object(twin_drift, "voice_topics", lambda _src: set()), \
@@ -516,29 +516,41 @@ class KeepTests(unittest.TestCase):
                       self.voice_main(""))
 
     def test_a_topic_row_excuses_a_voice_group(self) -> None:
-        err = self.voice_main("topic\tHello\tGo ahead.\t2\tmust differ\n")
+        err = self.voice_main("topic\tHello\tGo ahead.\tAdelante. || Continúa.\tmust differ\n")
         self.assertIn("0 stale (1 kept)", err)
         self.assertIn("0 spoken groups, 0 records; 0 Voice groups, 0 records ->", err)
 
     def test_a_row_that_excuses_nothing_is_stale(self) -> None:
         code, err = self.run_main(
-            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n"
-            "speaker\tvedam\tOnce our business is concluded.\t2\tno longer differs\n")
+            "speaker\teno\tWith this Belt, you are done.\tCon este cinto terminaste. || Con estos zapatos terminaste.\tthe real item\n"
+            "speaker\tvedam\tOnce our business is concluded.\tUno. || Dos.\tno longer differs\n")
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale keep.tsv:3 speaker vedam", err)
         self.assertIn("twin-drift: 0 groups, 0 records, 1 stale (1 kept)", err)
 
     def test_a_third_wording_beside_the_kept_two_is_reported(self) -> None:
         code, err = self.run_main(
-            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n",
+            "speaker\teno\tWith this Belt, you are done.\tCon este cinto terminaste. || Con estos zapatos terminaste.\tthe real item\n",
             row("3", "With this Belt, you are done.", "Con este cinturón terminaste."))
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale keep.tsv:2 speaker eno", err)
         self.assertIn("twin-drift: 1 groups, 3 records, 1 stale (0 kept)", err)
 
+    def test_a_reworded_wording_leaves_the_row_stale(self) -> None:
+        """Intent: a row excuses only the wordings it pinned.
+        Why it exists: a row once held only a count of wordings, so a group
+        whose accepted wording was reworded stayed excused unseen.
+        Scenario: "zapatos" becomes "botas"; the group still has two wordings."""
+        code, err = self.run_main(
+            "speaker\teno\tWith this Belt, you are done.\tCon este cinto terminaste. || "
+            "Con estas botas terminaste.\tthe real item\n")
+        self.assertEqual(code, 1)
+        self.assertIn("twin-drift: stale keep.tsv:2 speaker eno", err)
+        self.assertIn("twin-drift: 1 groups, 2 records, 1 stale (0 kept)", err)
+
     def test_a_sex_word_no_pair_uses_is_stale(self) -> None:
         code, err = self.run_main(
-            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n",
+            "speaker\teno\tWith this Belt, you are done.\tCon este cinto terminaste. || Con estos zapatos terminaste.\tthe real item\n",
             sex_words="monje\tmonja\tmonks\n")
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale words.tsv:2 monje monja monks", err)
@@ -547,20 +559,20 @@ class KeepTests(unittest.TestCase):
     def test_a_literal_row_excuses_a_literal_group(self) -> None:
         pairs = [("Nevermind.", "Olvídalo.", "DialogueInfo:1"),
                  ("Nevermind.", "No me interesa.", "DialogueInfo:2")]
-        belt = "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n"
+        belt = "speaker\teno\tWith this Belt, you are done.\tCon este cinto terminaste. || Con estos zapatos terminaste.\tthe real item\n"
         code, err = self.run_main(belt, literals=pairs)
         self.assertEqual(code, 0)
         self.assertIn("twin-drift literals: 1 groups, 2 records", err)
         code, err = self.run_main(
-            belt + "literal\tany\tNevermind.\t2\tDECISIONS 339\n", literals=pairs)
+            belt + "literal\tany\tNevermind.\tNo me interesa. || Olvídalo.\tDECISIONS 339\n", literals=pairs)
         self.assertEqual(code, 0)
         self.assertIn("twin-drift literals: 0 groups, 0 records", err)
         self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (2 kept)", err)
 
     def test_a_literal_row_that_excuses_nothing_is_stale(self) -> None:
         code, err = self.run_main(
-            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n"
-            "literal\tany\tNevermind.\t2\tDECISIONS 339\n",
+            "speaker\teno\tWith this Belt, you are done.\tCon este cinto terminaste. || Con estos zapatos terminaste.\tthe real item\n"
+            "literal\tany\tNevermind.\tNo me interesa. || Olvídalo.\tDECISIONS 339\n",
             literals=[("Nevermind.", "Olvídalo.", "DialogueInfo:1")])
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale keep.tsv:3 literal any", err)
@@ -776,8 +788,8 @@ class RaceFrameTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("twin-drift races: 1 groups, 2 records ->", err)
         self.assertIn("voice\tHello\tStrange customs, strange ways, <race>\t"
-                      "Costumbres extrañas, modos extraños, <raza> || "
-                      "Costumbres extrañas, formas extrañas, <raza>\t1 2\n", report)
+                      "Costumbres extrañas, formas extrañas, <raza> || "
+                      "Costumbres extrañas, modos extraños, <raza>\t2 1\n", report)
         # Identical English is the speakerless Voice count's, not this one.
         self.assertIn("0 Voice groups", err)
 
@@ -805,11 +817,11 @@ class RaceFrameTests(unittest.TestCase):
     def test_a_topic_row_with_the_frame_excuses_the_group(self) -> None:
         rows = (row("1", "Redguard?", "¿Un guardia rojo?", "Hello")
                 + row("2", "Breton?", "¿Así que bretón?", "Hello"))
-        code, err, _report = self.run_main(rows, "topic\tHello\t<race>?\t2\tmust differ\n")
+        code, err, _report = self.run_main(rows, "topic\tHello\t<race>?\t¿Así que <raza>? || ¿Un <raza>?\tmust differ\n")
         self.assertEqual(code, 0)
         self.assertIn("twin-drift races: 0 groups, 0 records ->", err)
         self.assertIn("0 stale (1 kept)", err)
-        code, err, _report = self.run_main(rows, "topic\tHello\tElf?\t2\tno such frame\n")
+        code, err, _report = self.run_main(rows, "topic\tHello\tElf?\t¿Así que <raza>? || ¿Un <raza>?\tno such frame\n")
         self.assertEqual(code, 1)
         self.assertIn("twin-drift races: 1 groups, 2 records ->", err)
 

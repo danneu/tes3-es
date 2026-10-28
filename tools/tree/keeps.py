@@ -13,14 +13,15 @@ columns and the column a `*` may stand in:
     link-keep                 id, topic, note
     coverage-keep             side, type, id, field, note (`*` field)
     dupes-keep                kind, topic, id, note       (`*` id)
-    twins-keep                kind, who, en, variants, note
+    twins-keep                kind, who, en, variants, note  (pinned variants)
     twins-sex-words           masculine, feminine, note
     cell-refs-keep            record, value, note
     cell-parity-keep          kind, value, note
     esm-drift-keep            type, id, field, note       (`*` field)
     typography-keep           rule, record, note
     voice-text-keep           id, clip, note
-    audience-keep             id, topic, spanish, note
+    audience-keep             id, topic, spanish, note    (pinned spanish)
+    speaker-sex-keep          id, topic, spanish, note    (pinned spanish)
 
 Each checker names its own columns in its `keeps.read` call, which is the
 authority; other TSV files of the tree (the ratchet, read by
@@ -47,7 +48,13 @@ The format is the same in all of them:
   * two rows with the same key are an error, not a silent overwrite.
 
 Keys are compared case-folded, as the checkers compare the ids and topics
-they name. `Keeps.match` returns the key that excuses a finding -- the exact
+they name, save a pinned column. A pinned column holds the text the row
+judged, compared exactly: a row that names a record by its id alone keeps
+excusing it after any rewording, unseen, while a row pinned to the text
+excuses nothing once the text changes, so it goes stale and the finding
+comes back to be judged afresh (as tools/checks/notes.py pins a note). A
+checker builds a finding's key with `Keeps.key`, which folds every column
+but the pinned ones. `Keeps.match` returns the key that excuses a finding -- the exact
 row, else the wildcard rule -- and the caller collects those in a `used`
 set. `Keeps.stale(used)` turns that into the rows nothing used, and
 `summary` writes the standard `K stale (J kept)` fragment of the summary
@@ -92,6 +99,7 @@ class Keeps:
     columns: tuple[str, ...]    # the key columns, the note column dropped
     wildcard: tuple[str, ...]   # the key columns a `*` may stand in
     rows: dict[Key, Row]
+    pinned: tuple[str, ...] = ()  # the key columns compared exactly
 
     def __contains__(self, key: Key) -> bool:
         return key in self.rows
@@ -101,6 +109,14 @@ class Keeps:
 
     def note(self, key: Key) -> str:
         return self.rows[key].note
+
+    def key(self, *values: str) -> Key:
+        """A finding's key: its key columns stripped, as a row's fields are,
+        and case-folded save the pinned."""
+        if len(values) != len(self.columns):
+            raise ValueError(f"{self.path}: a key has {len(self.columns)} columns")
+        return tuple(v.strip() if c in self.pinned else v.strip().lower()
+                     for c, v in zip(self.columns, values))
 
     def match(self, key: Key) -> Key | None:
         """The key that excuses this finding: the exact row, else a rule."""
@@ -119,22 +135,26 @@ class Keeps:
 
 
 def read(path: str, columns: tuple[str, ...], wildcard: tuple[str, ...] = (),
-         choices: dict[str, tuple[str, ...]] | None = None) -> Keeps:
+         choices: dict[str, tuple[str, ...]] | None = None,
+         pinned: tuple[str, ...] = ()) -> Keeps:
     """Read one exception file. A missing file excuses nothing.
 
     `columns` names every column, the note last; `wildcard` names the key
     columns a `*` may stand in; `choices` restricts a column to a fixed set
-    of values (`side`, `kind`).
+    of values (`side`, `kind`); `pinned` names the key columns that hold
+    the judged text, compared exactly.
     """
     if len(columns) < 2 or columns[-1] != "note":
         raise ValueError(f"{path}: the last column must be the note")
     keys = columns[:-1]
-    for column in wildcard:
+    for column in wildcard + pinned:
         if column not in keys:
             raise ValueError(f"{path}: no key column named {column!r}")
+    if set(wildcard) & set(pinned):
+        raise ValueError(f"{path}: a pinned column cannot take *")
     rows: dict[Key, Row] = {}
     if not path or not os.path.exists(path):
-        return Keeps(path, keys, wildcard, rows)
+        return Keeps(path, keys, wildcard, rows, pinned)
     header = False
     with open(path, encoding="utf-8") as stream:
         for number, raw in enumerate(stream, 1):
@@ -163,7 +183,8 @@ def read(path: str, columns: tuple[str, ...], wildcard: tuple[str, ...] = (),
                                      + " or ".join(allowed))
             if not note:
                 raise ValueError(f"{path}:{number}: a row needs a note")
-            key: Key = tuple(v.lower() for v in values)
+            key: Key = tuple(v if c in pinned else v.lower()
+                             for c, v in zip(keys, values))
             if key in rows:
                 raise ValueError(f"{path}:{number}: duplicate row, "
                                  f"already at line {rows[key].line}")
@@ -171,7 +192,7 @@ def read(path: str, columns: tuple[str, ...], wildcard: tuple[str, ...] = (),
     if not header:
         raise ValueError(f"{path}: no `# " + "<TAB>".join(columns)
                          + "` header line")
-    return Keeps(path, keys, wildcard, rows)
+    return Keeps(path, keys, wildcard, rows, pinned)
 
 
 def summary(stale: int, kept: int) -> str:

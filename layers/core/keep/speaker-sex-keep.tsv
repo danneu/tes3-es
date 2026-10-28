@@ -1,3 +1,4 @@
 # Spoken lines whose masculine words describe someone other than their speaker
-# (tools/checks/speaker_sex.py): one row per line, id and Spanish topic id.
-# id	topic	note
+# (tools/checks/speaker_sex.py): one row per line, id, Spanish topic id and
+# the exact Spanish judged; an edit to the line leaves the row stale.
+# id	topic	spanish	note

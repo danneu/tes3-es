@@ -6,10 +6,11 @@
 # them; kind "topic": who is the Spanish topic id of a speakerless group;
 # kind "literal": who is "any" and en a script literal (MessageBox, Choice or
 # Say string), as tmp/core/twin-drift-literals.tsv prints it.
-# variants is the number of Spanish wordings accepted: a group with more (or
-# fewer) is reported, and the row goes stale (tools/checks/twin_drift.py).
+# variants is the Spanish wordings accepted, sorted and " || "-joined as the
+# report prints them, compared exactly: a group whose wordings differ in any
+# way is reported, and the row goes stale (tools/checks/twin_drift.py).
 # `#` comments allowed, note required; a row that excuses no group is stale
 # and fails the check (keeps.py).
 # kind	who	en	variants	note
-speaker	aenar	Very well. I shall start work on it. Come back in two days, and it will be ready.	3	The Stalhrim smith's "it" is the piece ordered, so the participle agrees with it: "estarán listas" for greaves and boots, "estará lista" for a cuirass, "estará listo" for a helm.
-literal	any	No, I don't.	2	Sunel Hlas's buttons answer "¿Crees que hay alguien capaz de compararse con mi Dralasa?", so "No, no lo creo."; the other buttons answer a question a bare "No." fits.
+speaker	aenar	Very well. I shall start work on it. Come back in two days, and it will be ready.	De acuerdo. Manos a la obra. Vuelve en dos días y estará lista. || De acuerdo. Manos a la obra. Vuelve en dos días y estará listo. || De acuerdo. Manos a la obra. Vuelve en dos días y estarán listas.	The Stalhrim smith's "it" is the piece ordered, so the participle agrees with it: "estarán listas" for greaves and boots, "estará lista" for a cuirass, "estará listo" for a helm.
+literal	any	No, I don't.	No, no lo creo. || No.	Sunel Hlas's buttons answer "¿Crees que hay alguien capaz de compararse con mi Dralasa?", so "No, no lo creo."; the other buttons answer a question a bare "No." fits.

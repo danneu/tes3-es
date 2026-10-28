@@ -129,15 +129,16 @@ other must not (DEC-0258: an item word, a topic id only one plugin
 has), is excused by a row of the `twins-keep` file (kind, who, en, variants,
 note; kind "speaker" with the speaker id as who, or "topic" with the
 Spanish topic id of a speakerless group; en the English line; variants the
-number of Spanish wordings the group was accepted with). A group with
-another number of wordings is not excused, so a third wording that drifts
-in beside the accepted two is reported, and the row goes stale with it. A
-row that excuses no group is stale, as in every exception file of the tree
+Spanish wordings the group was accepted with, sorted and " || "-joined as
+the report prints them, a pinned column (tools/tree/keeps.py)). A group
+whose wordings differ in any way, a third one drifting in or an accepted
+one reworded, is not excused and is judged afresh, and the row goes stale
+with it. A row that excuses no group is stale, as in every exception file of the tree
 (keeps.py). A row is keyed by who and English, as the report prints a
 group, not by info id: one group can span several ids and topics, and the
 copies of a line have ids of their own.
 
-Output (TSV, --out): speaker, en, variants (" || "-joined), ids;
+Output (TSV, --out): speaker, en, variants (sorted, " || "-joined), ids;
 (--out-speakerless) kind (spoken or voice), topic, en, variants, ids; and
 (--out-literals) who, en, variants, ids ("Type:id" records); and
 (--out-races) kind (speaker, spoken or voice), who, en, variants, ids.
@@ -946,7 +947,13 @@ def literal_groups(pairs: list[tuple[str, str, str]],
 
 
 def read_keep(path: str) -> keeps.Keeps:
-    return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS})
+    return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS}, pinned=("variants",))
+
+
+def wordings(variants: dict[str, list[str]]) -> str:
+    """A group's Spanish wordings as a keep row pins them and the report
+    prints them: sorted, so file order plays no part, " || "-joined."""
+    return " || ".join(sorted(variants))
 
 
 def read_sex_words(path: str) -> SexWords:
@@ -960,7 +967,7 @@ def excuse(found: list[Group], kind: str, keep: keeps.Keeps,
     left: list[Group] = []
     kept = 0
     for group in found:
-        hit = keep.match((kind, group[0].lower(), group[1].lower(), str(len(group[2]))))
+        hit = keep.match(keep.key(kind, group[0], group[1], wordings(group[2])))
         if hit is None:
             left.append(group)
         else:
@@ -1006,8 +1013,8 @@ def write(path: str, head: str, rows: list[list[str]]) -> None:
 def shown(group: Group) -> list[str]:
     """who, en, variants, ids."""
     who, en, variants = group
-    return [who, en, " || ".join(variants),
-            " ".join(i for ids in variants.values() for i in ids)]
+    return [who, en, wordings(variants),
+            " ".join(i for text in sorted(variants) for i in variants[text])]
 
 
 def records(found: list[Group]) -> int:

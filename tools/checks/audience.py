@@ -146,9 +146,6 @@ class Finding:
     text: str
     heard: tuple[tuple[str, str], ...]  # (build, audience), in build order
 
-    def key(self) -> keeps.Key:
-        return (self.iid.lower(), self.topic.lower(), self.text.lower())
-
     def line(self) -> str:
         return (f'audience: {self.iid}|{self.topic} "{self.text}": '
                 + ', '.join(f'{build} {who}' for build, who in self.heard))
@@ -178,18 +175,22 @@ def findings(builds: list[Build], keys: set[LineKey]) -> list[Finding]:
     return out
 
 
+def read_keep(path: str) -> keeps.Keeps:
+    return keeps.read(path, KEEP_COLUMNS, pinned=('spanish',))
+
+
 def judge(found: list[Finding], kept: keeps.Keeps) -> tuple[list[Finding], list[keeps.Row]]:
     """The findings no keep row excuses, and the rows that excuse none. A
-    row excuses a finding only on its exact Spanish: keys are case-folded
-    (tools/tree/keeps.py), and a change of case is an edit too."""
+    row excuses a finding only on its exact Spanish, a pinned column
+    (tools/tree/keeps.py): a change of case is an edit too."""
     used: set[keeps.Key] = set()
     left: list[Finding] = []
     for finding in found:
-        key = finding.key()
-        if key in kept and kept.rows[key].values[2] == finding.text:
-            used.add(key)
-        else:
+        key = kept.match(kept.key(finding.iid, finding.topic, finding.text))
+        if key is None:
             left.append(finding)
+        else:
+            used.add(key)
     return left, kept.stale(used)
 
 
@@ -343,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     try:
         builds, keys = builds_of(layer)
-        kept = keeps.read(str(layout.place(layer, 'audience-keep')), KEEP_COLUMNS)
+        kept = read_keep(str(layout.place(layer, 'audience-keep')))
     except (gen.ErrataError, ValueError) as error:
         print(f'audience: {error}')
         print(f'audience: 1 problems, {keeps.summary(0, 0)}')

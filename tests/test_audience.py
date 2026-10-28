@@ -119,7 +119,7 @@ class KeepTest(unittest.TestCase):
         with os.fdopen(handle, 'w', encoding='utf-8') as out:
             out.write('# ' + '\t'.join(audience.KEEP_COLUMNS) + '\n')
             out.writelines(row + '\n' for row in rows)
-        return keeps.read(path, audience.KEEP_COLUMNS)
+        return audience.read_keep(path)
 
     def findings(self, text: str) -> list[audience.Finding]:
         return found(build('core', line(text, condition('SameSex', 1))),
