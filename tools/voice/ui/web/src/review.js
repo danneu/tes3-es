@@ -143,10 +143,12 @@ function done() {
     setRv("queue", (q) => q.slice(1));
     setApp("reviewCount", rv.queue.length);
   });
-  /* the bars' yellow share shrinks as the owner hears clips */
-  refreshGroups();
-  loadHistory();
-  showItem();
+  /* the next card first: the counts' fetches would hold up its own on the
+     server. The bars' yellow share shrinks as the owner hears clips. */
+  showItem().finally(() => {
+    refreshGroups();
+    loadHistory();
+  });
 }
 
 /* The queue stays this session's order; only the decision list is fetched again. */

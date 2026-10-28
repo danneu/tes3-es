@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -157,6 +158,38 @@ class Job:
             }
 
 
+class Coalesced:
+    """Runs a function on a thread of its own when asked. Asks that come
+    while it runs add one more run, not one each: a burst of clicks
+    redraws the progress bar twice at most."""
+
+    def __init__(self, fn: Callable[[], None]) -> None:
+        self._fn = fn
+        self._wanted = threading.Event()
+        threading.Thread(target=self._loop, daemon=True).start()
+
+    def request(self) -> None:
+        self._wanted.set()
+
+    def _loop(self) -> None:
+        while True:
+            self._wanted.wait()
+            self._wanted.clear()
+            self._fn()
+
+
+def duration_sources(entries: list[dict[str, Any]], spanish: set[str], vo_root: Path,
+                     spanish_root: Path) -> list[tuple[str, Path]]:
+    """Every clip whose length a bank of these entries shows, keyed as
+    State.file_json reads it, so one parallel pass measures them all."""
+    sources: list[tuple[str, Path]] = []
+    for entry in entries:
+        sources.append((entry["key"], vo_root / catalog.english_path(entry)))
+        if entry["path"].casefold() in spanish:
+            sources.append((f"es:{entry['key']}", spanish_root / entry["path"]))
+    return sources
+
+
 def mod_dumps(layout: Tree) -> list[tuple[str, Path]]:
     """Each mod layer's dump of its pinned English source, for the catalog's
     `mod_english`. A layer whose source is not fetched is left out with a
@@ -201,6 +234,7 @@ class State:
         self._by_path: dict[str, dict[str, Any]] = {}
         self._by_folded: dict[str, str] = {}
         self._catalog_lock = threading.Lock()
+        self.progress_worker: Coalesced | None = None
 
     # --- catalog ----------------------------------------------------------
 
@@ -826,8 +860,29 @@ class State:
             self.run_voice_progress()
         return marked
 
+    def warm_all_durations(self) -> None:
+        """Measure every clip the cache lacks, a group at a time so each
+        group's lengths are saved as soon as they are in. Run at startup in
+        the background, so opening a bank never waits on ffprobe."""
+        built = self.catalog()
+        spanish = self.spanish_paths()
+        by_group: dict[str, list[dict[str, Any]]] = {}
+        for entry in built.files:
+            by_group.setdefault(entry["group"], []).append(entry)
+        for entries in by_group.values():
+            self.audio_cache.warm_durations(
+                duration_sources(entries, spanish, self.vo_root, self.spanish_root))
+
     def run_voice_progress(self) -> None:
-        """Refresh the README progress bar the way the justfile recipe does."""
+        """Refresh the README progress bar: on the server's own thread when
+        main started one, so a click never waits on it, else at once."""
+        if self.progress_worker is not None:
+            self.progress_worker.request()
+        else:
+            self.redraw_progress()
+
+    def redraw_progress(self) -> None:
+        """Redraw the README progress bar the way the justfile recipe does."""
         command = [
             sys.executable,
             "-m",
@@ -1352,10 +1407,9 @@ class Handler(BaseHTTPRequestHandler):
         state = self.state
         group = self.known_group(key)
         entries = [entry for entry in state.catalog().files if entry["group"] == key]
-        state.audio_cache.warm_durations(
-            [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in entries]
-        )
         spanish = state.spanish_paths()
+        state.audio_cache.warm_durations(
+            duration_sources(entries, spanish, state.vo_root, state.spanish_root))
         voices = state.store.voices()
         overrides = state.tone_overrides()
         files = [state.file_json(entry, spanish=spanish, voices=voices, overrides=overrides)
@@ -1396,6 +1450,8 @@ def main() -> None:
         for item in migrated:
             print(f"  {item['path']} {item['number']} -> {item['id']}", flush=True)
     Handler.state = state
+    state.progress_worker = Coalesced(state.redraw_progress)
+    threading.Thread(target=state.warm_all_durations, daemon=True).start()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     server.daemon_threads = True
     print(f"voice UI on http://{HOST}:{PORT}/  (MW_DATA={mw_data})", flush=True)
@@ -1405,6 +1461,7 @@ def main() -> None:
         print("stopping", flush=True)
     finally:
         state.audio_cache.save()
+        state.redraw_progress()
         server.server_close()
 
 
