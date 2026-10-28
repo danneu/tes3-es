@@ -2,9 +2,10 @@
 writers (DEC-0544).
 
 Usage:
-    python3 -m tools.runs.voice_unit <bank> <name> [--layer <id>] [--chunk 40]
+    python3 -m tools.runs.voice_unit <bank|all> <name> [--skip <bank>] [--layer <id>] [--chunk 40]
 
-A run starts from one voice bank's lines (`prose_report.bank_of`) and adds,
+A run starts from one voice bank's lines (`prose_report.bank_of`), or every
+bank's, and adds,
 until nothing more joins, every line that must read the same as one already
 in: the lines of its twins group, the gate's own key (`twin_drift.collect`:
 Spanish topic and English, with no speaker), or of its race frame
@@ -14,7 +15,8 @@ and case aside); the lines that play its sound
 path, the voice-text key; and its player-sex half (`<id>F`). A component is
 one such closed set. A written sound joins nothing and is left out
 (`twin_drift.is_bark`, `voice_text.is_cry`): DEC-0538(3) spells it, and
-its copies may differ. Components are packed whole into chunks of at most
+its copies may differ. `--skip` leaves out the components an earlier
+run took (`pick`). Components are packed whole into chunks of at most
 `--chunk` lines, in the plugins' reading order; a component larger than that
 is one chunk of its own.
 
@@ -92,6 +94,21 @@ def components(rows: list[twin_drift.AlignedRow], files: twin_drift.Files) -> Co
     return found
 
 
+def pick(lines: list[prose_report.Line], found: Components, bank: str, skip: list[str]
+         ) -> list[prose_report.Line]:
+    """The lines of every component holding a line of `bank` ("all": of any
+    bank) and none of a `skip` bank, cries aside. A run reviews whole
+    components, so a skipped bank's run already took each of its components."""
+    def key(name: str) -> str:
+        return name.lower().strip("/")
+    want, done = key(bank), {key(b) for b in skip}
+    seeds = {found.find(line.id.lower()) for line in lines
+             if line.bank and (want == "all" or line.bank == want)}
+    seeds -= {found.find(line.id.lower()) for line in lines if line.bank in done}
+    return [line for line in lines if found.find(line.id.lower()) in seeds
+            and not voice_text.is_cry(line.es)]
+
+
 def chunks(lines: list[prose_report.Line], found: Components, size: int
            ) -> list[list[prose_report.Line]]:
     """The lines packed into chunks of at most `size`, a component never
@@ -129,8 +146,12 @@ def write_report(path: Path, lines: list[prose_report.Line], name: str, found: C
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("bank", help='the voice bank the run starts from, e.g. "b/f"')
+    parser.add_argument("bank", help='the voice bank the run starts from, e.g. "b/f", '
+                                     'or "all" for every bank')
     parser.add_argument("name", help="the run's name: tmp/batches/<name>.NNN.json")
+    parser.add_argument("--skip", action="append", default=[], metavar="BANK",
+                        help="leave out every component holding a line of this bank, "
+                             "one an earlier run reviewed; repeatable")
     parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--chunk", type=int, default=40)
     args = parser.parse_args(argv)
@@ -140,11 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     files: twin_drift.Files = list(align.src_files(src))
     rows = list(twin_drift.read_aligned(str(layout.aligned(layer)), core_only=True))
     found = components(rows, files)
-    bank = args.bank.lower().strip("/")
     lines = prose_report.load_lines(src, variety.read_skip(variety.protected_lists(layer)))
-    seeds = {found.find(line.id.lower()) for line in lines if line.bank == bank}
-    picked = [line for line in lines if found.find(line.id.lower()) in seeds
-              and not voice_text.is_cry(line.es)]
+    picked = pick(lines, found, args.bank, args.skip)
     packed = chunks(picked, found, args.chunk)
 
     paths = sound_paths(files)

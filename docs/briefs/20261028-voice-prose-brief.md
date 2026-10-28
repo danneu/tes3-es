@@ -43,8 +43,11 @@ Each item is the `text` of one voiced line. `flags` holds one entry,
    a Mexican-neutral speaker in that mood would say aloud, in as few words
    as the English uses. A literal greeting, exclamation or idiom is a
    calque even when every word is right. "Well, hello there." at
-   disposition 90 is a pleased, slightly flirty greeting: "¡Hola, hola!",
-   not "Vaya, hola.". Interjections carry the most risk ("Well,", "Oh,",
+   disposition 90 is a pleased, slightly flirty greeting: "¡Ah, hola!",
+   not "Vaya, hola.", and not "¡Hola, hola!", whose meaning lives in an
+   intonation a synthetic voice misses. "How distressing" is cerebral
+   concern, "¡Qué preocupante!", not a cry ("¡Ay, no!"): keep the
+   English's register. Interjections carry the most risk ("Well,", "Oh,",
    "Ah,", "Hey,", "Now,", "Look,"): keep one only where Spanish would say
    one, and pick the one a Mexican speaker uses.
 2. **Speakable.** No marker (`@word#`), no bracket a voice would read
@@ -150,7 +153,7 @@ or two wordings the English supports equally.
 
 ## Running the pass (orchestrator)
 
-1. `just voice-unit <bank> voice-<bank>` writes the chunks
+1. `just voice-unit <bank|all> <name> [--skip <bank>]` writes the chunks
    (`tmp/batches/voice-<bank>.NNN.json`, TOOL-0545) and prints how many
    groups hold a published clip.
 2. Launch translate-batches with the chunks, this brief, writer "opus" (a

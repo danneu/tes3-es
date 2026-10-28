@@ -18,9 +18,9 @@ def info(iid: str, sound: str) -> dict[str, Any]:
     return {"type": "DialogueInfo", "id": iid, "speaker_id": "", "sound_path": sound}
 
 
-def line(iid: str) -> prose_report.Line:
-    return prose_report.Line(type="DialogueInfo", id=iid, field="text", es="x", topic="Hello",
-                             ttype="Voice", plugin="Morrowind", quest="", order=0, bank="b/f")
+def line(iid: str, bank: str = "b/f", es: str = "x") -> prose_report.Line:
+    return prose_report.Line(type="DialogueInfo", id=iid, field="text", es=es, topic="Hello",
+                             ttype="Voice", plugin="Morrowind", quest="", order=0, bank=bank)
 
 
 class ComponentsTest(unittest.TestCase):
@@ -45,6 +45,16 @@ class ComponentsTest(unittest.TestCase):
         self.assertEqual(found.find("7"), found.find("8"))  # format twins
         self.assertNotEqual(found.find("4"), found.find("5"))  # a written sound
         self.assertNotEqual(found.find("1"), found.find("6"))
+
+    def test_pick_all_skips_reviewed_components(self) -> None:
+        found = voice_unit.Components()
+        found.join(["a", "b"])  # a b/m line that must match a b/f line
+        lines = [line("a", "b/m"), line("b", "b/f"), line("c", "b/m"), line("d", "a/f"),
+                 line("e", "")]
+        self.assertEqual([ln.id for ln in voice_unit.pick(lines, found, "all", ["b/f"])],
+                         ["c", "d"])
+        self.assertEqual([ln.id for ln in voice_unit.pick(lines, found, "b/m", [])],
+                         ["a", "b", "c"])
 
     def test_chunks_keep_components_whole(self) -> None:
         found = voice_unit.Components()

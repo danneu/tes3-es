@@ -1607,10 +1607,10 @@ Why: every player hears the same recording; core subtitled 296 lines with words 
 
 Rejected: leaving the fix to pfp; following every PfP text change; keeping vanilla's descriptions ("Gruñido." reads as a spoken word).
 
-## DEC-0544. Voiced lines get the prose pass, one voice bank at a time (2026-10-28)
+## DEC-0544. Voiced lines get the prose pass before they are voiced (2026-10-28)
 
-Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) A run takes one voice bank, before that bank is voiced, with every line that must read the same as the bank's (TOOL-0545). (3) On a line with a Spanish clip, a fix goes to the owner as a dispute (DEC-0538(4)). (4) Regular text gets no full meaning reread.
+Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) One run takes every voiced line not yet reviewed, before the other banks are voiced (TOOL-0545). (3) On a line with a Spanish clip, a fix goes to the owner as a dispute (DEC-0538(4)). (4) Regular text gets no full meaning reread.
 
-Why: the project now voices these lines in Spanish, so every player hears a calque ("Vaya, hola" for "Well, hello there"; owner, 2026-10-28). Units by topic split a clip shared across topics. A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of regular dialogue.
+Why: the project now voices these lines in Spanish, so every player hears a calque ("Vaya, hola" for "Well, hello there"; owner, 2026-10-28). Units by topic split a clip shared across topics. A run per bank rereads lines shared with banks already voiced. A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of regular dialogue.
 
 Rejected: keeping them an optional backlog, on the grounds that only subtitles showed them; fixing calques by hand as voicing meets them; a full reread of about 880,000 words.
