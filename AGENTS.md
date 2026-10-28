@@ -72,9 +72,8 @@ lives in `layers/core/nexus/`; docs/DEVELOPMENT.md lists its files.
   decisions.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
-- Before a commit, run `just check` and see it pass, and read `just
-  changed` for side edits to the text. No hook enforces
-  this: the committer does (TOOL-0526). `just check-quick` is not enough.
+- Before a commit, run `just precommit`, see it pass and confirm what it
+  lists. No hook enforces this: the committer does (TOOL-0526). `just check-quick` is not enough.
 - When a check fails, or before you add a tool, table or exception file,
   read `docs/checks.md` first. Prefer the keep file or tool it names to a
   new one.

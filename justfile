@@ -199,6 +199,15 @@ en a b="" layer="":
 changed ref="HEAD":
     @python3 -m tools.edit.changed "{{ref}}"
 
+# The full check set, then every visible text the working tree (staged and
+# unstaged) changes against HEAD, for the committer to hold against the
+# owner's request; a failed check stops it (TOOL-0549).
+# Run before every commit: `just check`, then `just changed`.
+precommit:
+    just check
+    @python3 -m tools.edit.changed HEAD
+    @echo "precommit: confirm each record listed above is in the owner's request."
+
 # Everything needed to judge one record: `just ctx [<type>] <id> [--full] [--layer <id>]`.
 # English, Spanish, the record's note and its terms' reasons, speaker, topic,
 # filters, audience, journal, neighbours, twins and the phrases a rewrite must keep. Builds the root layer's aligned table if it

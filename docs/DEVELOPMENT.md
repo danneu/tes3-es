@@ -69,6 +69,7 @@ as `--layer <id>`; the default is `core`.
     just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
     just check [layer]              # the full check set, with a receipt
     just check-quick [layer]        # reuses unchanged checks; never verifies
+    just precommit                  # just check, then just changed: run before a commit
     nix develop -c just spell       # 0 unknown words
     just batch-extract / batch-apply    # the reviewed-batch round trip
     just run prepare|finish ...     # a batch run (TOOL-0345)
@@ -84,7 +85,8 @@ with `tools/edit/rename_cell.py`. No script edits a record in
 ## Checks
 
 `just check` runs the whole set (`tools/checks/runner.py#commands_for`) and
-must pass before every commit (TOOL-0526). `just check-quick` is for fast
+must pass before every commit (TOOL-0526); `just precommit` runs it, then
+`just changed`. `just check-quick` is for fast
 feedback only. A reviewed finding is accepted by a row in the layer's
 `keep/`; a row that excuses nothing fails its check.
 
