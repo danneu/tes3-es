@@ -1152,16 +1152,6 @@ Why: DEC-0025's "undo the abbreviation where the name fits" covers the rest of a
 
 Rejected: spelling the side out wherever it fits. Keeping the Gauntlet of Glory pair spelled out as an artifact: its name is a side label like any other.
 
-## DEC-0311. Pass 6 is done without the voice units; no full meaning reread (2026-10-15)
-
-Rule: Pass 6's done test counts only the required batches. The voice units stay in the plan as an optional backlog, run with the same workflow and brief if a later pass reaches them; nothing waits on them. The regular text (dialogue not voiced or keep-listed, books not keep-listed) gets no full meaning reread.
-
-Why: A voice line shows as text only as a subtitle, off by default (references/openmw f4bec41, files/settings-default.cfg). A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of dialogue and none in books, against about 300 in the unreviewed 36 Lessons.
-
-Rejected: Reviewing the voice lines first: about eight runs for rarely seen text that spell, variety, lint and twins already check.
-Dropping the voice rows from the plan: subtitles show them, and the plan hash and progress baseline count them.
-A full reread: about 880,000 English words to find about 66 errors.
-
 ## DEC-0313. The protected books: keep-row scope, house lords, puns, signatures (2026-10-15)
 
 Rule: (1) A keep row protects what its comment names and nothing more (the vosotros/vos of scripture, liturgy and the Daedra, a quoted blessing or incantation, a letter's misspellings); the rest follows the normal rules. (2) The Lord and Lady of a Dunmer house, with no name, are "el señor y la señora". (3) A pun name that cannot carry over stays in English with no invented gloss; a riddle that would lose its pun keeps the literal answer ("plomo") rather than becoming a new riddle. (4) A signature "-- Name" is "—Name". Quoted thoughts and whispers in narration take straight double quotes, period outside; speech followed by narration in one paragraph keeps straight quotes.
@@ -1616,3 +1606,11 @@ Rule: (1) Where a voiced line's record says other words than its recording, core
 Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
 
 Rejected: leaving the fix to pfp; following every PfP text change; keeping vanilla's descriptions ("Gruñido." reads as a spoken word).
+
+## DEC-0544. Voiced lines get the prose pass, one voice bank at a time (2026-10-28)
+
+Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) A run takes one voice bank, before that bank is voiced, so one unit holds every line of a clip. (3) On a line with a Spanish clip, a fix goes to the owner as a dispute (DEC-0538(4)). (4) Regular text gets no full meaning reread.
+
+Why: the project now voices these lines in Spanish, so every player hears a calque ("Vaya, hola" for "Well, hello there"; owner, 2026-10-28). Units by topic split a clip shared across topics. A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of regular dialogue.
+
+Rejected: keeping them an optional backlog, on the grounds that only subtitles showed them; fixing calques by hand as voicing meets them; a full reread of about 880,000 words.

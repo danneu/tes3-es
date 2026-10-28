@@ -46,9 +46,13 @@ run. Its unit partition is frozen (written once by `just prose-report
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
 | books | 0 | (done) | required |
-| mw-voice | 143 | mw-voice-001 | optional |
-| tr-voice | 21 | tr-voice-01 | optional |
-| bm-voice | 25 | bm-voice-01 | optional |
+| mw-voice | 143 | mw-voice-001 | required |
+| tr-voice | 21 | tr-voice-01 | required |
+| bm-voice | 25 | bm-voice-01 | required |
+
+The voice families run by bank, not by these topic units (DEC-0544):
+b/f first, then each bank before it is voiced. Whether the plan's voice
+rows get regrouped by bank is settled after the first run.
 
 ## Open owner calls
 
@@ -76,7 +80,6 @@ earlier owner call go to the owner.
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the project's end.
-- **Voice units** (DEC-0311; owner). Optional, declined 2026-10-16; a later pass uses the same workflow and brief.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted 7 clips
   that did not say their text: a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
   bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
