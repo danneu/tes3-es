@@ -30,3 +30,7 @@
 .side-seg-heard { background: var(--good); }
 .side-seg-silent { background: var(--fg2); }
 .side-seg-wait { background: var(--warn); }
+.side-line-text {
+  color: var(--fg2); font-size: 11px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}

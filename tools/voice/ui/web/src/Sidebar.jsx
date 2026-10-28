@@ -1,7 +1,8 @@
 // The sidebar: server status, the group filter, the review row and one row
 // per group with its progress bar.
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, on, onCleanup, Show } from "solid-js";
 import { useLocation, useNavigate } from "@solidjs/router";
+import { api, enc } from "./api.js";
 import { app, groupHref, selected, view } from "./state.js";
 import "./sidebar.css";
 
@@ -78,9 +79,55 @@ function GroupRow(props) {
   );
 }
 
+/* The filter's text this long or longer also searches every group's lines. */
+const FIND_MIN = 3;
+
+/* A line the search found: its bank opens filtered to its path. */
+function LineRow(props) {
+  const navigate = useNavigate();
+  const m = () => props.match;
+  return (
+    <div class="side-row" title={m().path + " -- in " + m().group}
+         onClick={() => navigate(groupHref(m().group) + "?q=" + enc(m().path))}>
+      <div class="side-label">
+        <span>{m().path.split("/").pop()}</span>
+        <span class="side-n">{m().group}</span>
+      </div>
+      <Show when={m().spanish || m().english}>
+        <div class="side-line-text">{m().spanish || m().english}</div>
+      </Show>
+    </div>
+  );
+}
+
+/* The lines of every group that hold the query (GET /api/find), fetched a
+   moment after typing stops; a late answer to an older query is dropped. */
+function useFind(query) {
+  const [found, setFound] = createSignal(null);
+  let timer = null;
+  let asked = 0;
+  createEffect(on(query, (raw) => {
+    clearTimeout(timer);
+    const q = raw.trim();
+    if (q.length < FIND_MIN) { setFound(null); return; }
+    const ask = ++asked;
+    timer = setTimeout(async () => {
+      try {
+        const r = await api("GET", "/api/find?q=" + enc(q));
+        if (ask === asked) setFound(r);
+      } catch {
+        if (ask === asked) setFound(null);
+      }
+    }, 150);
+  }));
+  onCleanup(() => clearTimeout(timer));
+  return found;
+}
+
 export function Sidebar() {
   const navigate = useNavigate();
   const [query, setQuery] = createSignal("");
+  const found = useFind(query);
   const sections = createMemo(() => {
     const q = query().trim().toLowerCase();
     const banks = [];
@@ -96,7 +143,7 @@ export function Sidebar() {
     <div class="side">
       <Status />
       <div class="side-filter">
-        <input type="search" placeholder="Filter groups" value={query()}
+        <input type="search" placeholder="Filter groups, find lines" value={query()}
                onInput={(ev) => setQuery(ev.currentTarget.value)} />
       </div>
       <div class="side-list">
@@ -119,6 +166,13 @@ export function Sidebar() {
             </>
           )}
         </For>
+        <Show when={found() && found().total}>
+          <div class="side-head">
+            Lines ({found().total > found().matches.length
+              ? found().matches.length + " of " + found().total : found().total})
+          </div>
+          <For each={found().matches}>{(m) => <LineRow match={m} />}</For>
+        </Show>
       </div>
     </div>
   );

@@ -32,6 +32,8 @@ MAX_SAMPLE_FILES: int = 25
 MAX_SAMPLE_SECONDS: float = 600.0
 # How many of the owner's latest review decisions the review view lists.
 REVIEW_HISTORY: int = 10
+# How many lines the sidebar's search lists; it says how many more matched.
+FIND_LIMIT: int = 50
 
 REPO_ROOT: Path = ROOT
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
@@ -176,6 +178,26 @@ class Coalesced:
             self._wanted.wait()
             self._wanted.clear()
             self._fn()
+
+
+def find_lines(files: list[dict[str, Any]], query: str, limit: int) -> dict[str, Any]:
+    """The lines of every group whose path or text holds the query, matched
+    as the bank's own filter matches (web/src/bank.js#refilter), so a hit
+    opens its bank with the same query showing it."""
+    q = query.strip().casefold()
+    if not q:
+        return {"matches": [], "total": 0}
+    matches: list[dict[str, Any]] = []
+    total = 0
+    for entry in files:
+        text = f"{entry['path']} {entry['english'] or ''} {entry['spanish'] or ''}"
+        if q not in text.casefold():
+            continue
+        total += 1
+        if len(matches) < limit:
+            matches.append({"path": entry["path"], "group": entry["group"],
+                            "english": entry["english"], "spanish": entry["spanish"]})
+    return {"matches": matches, "total": total}
 
 
 def duration_sources(entries: list[dict[str, Any]], spanish: set[str], vo_root: Path,
@@ -1105,6 +1127,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         if raw == ["file"]:
             self.send_json(state.file_json(state.entry((query.get("path") or [""])[0])))
+            return
+        if raw == ["find"]:
+            self.send_json(find_lines(state.catalog().files, (query.get("q") or [""])[0],
+                                      FIND_LIMIT))
             return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
