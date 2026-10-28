@@ -11,12 +11,20 @@ back, so a woman never hears silence where no file stands.
 
 Usage:
     python3 -m tools.voice.clips drop [--layer ID] [--dry-run] <target>...
+    python3 -m tools.voice.clips prune [--layer ID] [--dry-run]
 
 A target is a DialogueInfo id (its sound path names the clip) or a clip key
 as the voice-text gate prints it (a/m/Hlo_AM017.mp3). `drop` deletes the
 Spanish file, its provenance entry, the voice UI's candidate the clip was
 promoted from and its cached duration, moves back any twin that sat on the
 clip, and prints the other lines that played it: they lose it too.
+
+`prune` deletes every take waiting in review whose text no longer matches
+any line it could be promoted for, compared as the voice-text gate
+compares (tools/voice/ui/catalog.py#normalize_voice_text): a take says
+its line's old words once the line is edited, and promoting it would fail
+that gate. Run it after any pass that edits voiced lines. A promoted
+take is left to `drop`, and a take of a path no line plays is left alone.
 """
 from __future__ import annotations
 
@@ -204,10 +212,50 @@ def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
     return Dropped(name or key, file, name is not None, removed, moved, others)
 
 
+def line_texts(lines: list[Line]) -> dict[str, set[str]]:
+    """Folded clip key -> the normalized texts a take on that path may say:
+    each line's own path, and a female twin's twin path
+    (align.twin_sound_path), where its own take is made whichever path it
+    plays now."""
+    out: dict[str, set[str]] = {}
+    for line in lines:
+        text = catalog.normalize_voice_text(str(line.rec.get("text") or ""))
+        keys = [line.sound] if line.male is None else [
+            line.sound, align.twin_sound_path(line.male_sound())]
+        for key in keys:
+            out.setdefault(fold(key), set()).add(text)
+    return out
+
+
+def stale_takes(lines: list[Line], clips: store.Store) -> list[tuple[str, str, str]]:
+    """(clip key, candidate id, its text) for every unpromoted take whose
+    text matches no line of its path (module doc)."""
+    texts = line_texts(lines)
+    out: list[tuple[str, str, str]] = []
+    root = clips.candidate_root
+    if not root.is_dir():
+        return out
+    for meta_path in sorted(root.rglob("*.json")):
+        if not store.is_candidate_id(meta_path.stem):
+            continue
+        key = meta_path.parent.relative_to(root).as_posix() + ".mp3"
+        wanted = texts.get(fold(key))
+        if wanted is None:
+            continue
+        meta = store.read_json(meta_path, {})
+        said = meta.get("source_text", meta.get("text"))
+        if not isinstance(said, str):
+            continue
+        promoted = (clips.provenance_for(key) or {}).get("candidate")
+        if meta_path.stem != promoted and catalog.normalize_voice_text(said) not in wanted:
+            out.append((key, meta_path.stem, said))
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    parser.add_argument("command", choices=("drop",))
-    parser.add_argument("targets", nargs="+", help="DialogueInfo ids or clip keys")
+    parser.add_argument("command", choices=("drop", "prune"))
+    parser.add_argument("targets", nargs="*", help="drop: DialogueInfo ids or clip keys")
     parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--dry-run", action="store_true", help="report, change nothing")
     args = parser.parse_args(argv)
@@ -215,15 +263,26 @@ def main(argv: list[str] | None = None) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     lines = voiced_lines(layout.plugin_dirs(layer))
+    work = layout.tmp(layer)
+    clips = store.Store(work, layout.place(layer, "voices"),
+                        layout.place(layer, "voice-provenance"))
+    if args.command == "prune":
+        stale = stale_takes(lines, clips)
+        for key, candidate, said in stale:
+            if not args.dry_run:
+                clips.delete_candidate(key, candidate)
+            print(f"voice clips: {'would delete' if args.dry_run else 'deleted'} "
+                  f"{key} take {candidate}: {said}")
+        print(f"voice clips: {len(stale)} takes no longer match their line")
+        return 0
+    if not args.targets:
+        parser.error("drop needs at least one target")
     try:
         keys = list(dict.fromkeys(resolve(target, lines) for target in args.targets))
     except ValueError as error:
         print(f"voice clips: {error}; nothing changed", file=sys.stderr)
         return 1
     seen: set[str] = set()
-    work = layout.tmp(layer)
-    clips = store.Store(work, layout.place(layer, "voices"),
-                        layout.place(layer, "voice-provenance"))
     cache = audio.AudioCache(work / "voice-audio-cache.json")
     verb = "would drop" if args.dry_run else "dropped"
     for key in keys:

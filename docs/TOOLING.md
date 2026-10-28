@@ -1008,3 +1008,11 @@ Rule: the voice UI keeps the English dumps' voiced lines in a cache of their own
 Why: any Spanish plugin edit makes the catalog stale, so the first page load after one rebuilt it, and most of a rebuild was parsing the full English masters for their voiced lines. Those rarely change. Measured on the core layer: a rebuild after a Spanish edit went from 2.3 s to 0.8 s, with the same catalog.
 
 Rejected: a cache per Spanish file keyed on its mtime (the Spanish parse that remains is a fraction of a second; more code for little); keeping the catalog cache fresh across Spanish edits (its Spanish text must follow them).
+
+## TOOL-0543. One clip, one text; `clips prune` drops takes of old words (2026-10-28, amends TOOL-0507)
+
+Rule: `voice-text` fails lines of any topic that own one sound path and read differently (`tools/checks/voice_text.py#problems`), unless the clip has a no-speech mark or every text is a written cry (`is_cry`). `just voice-prune` deletes each unpromoted take whose text matches no line it could be promoted for (`tools/voice/clips.py#stale_takes`); run it after any pass that edits voiced lines.
+
+Why: Hello and Intruder both play Hlo_AM022 but said "¡Vete!" and "¡Largo!". The owner's take matched the Intruder line, which voice-ui showed, and failed against the Hello line. The twins gate groups by topic and missed it. Takes of edited lines ("señor" on Idl_AM006) sat in review, waiting to be promoted by mistake.
+
+Rejected: twin_drift's `is_sound` for cries (misses "¡Rarrrh!", "¡Oof!"); pruning in the voice UI on load (the owner would lose takes without a command).

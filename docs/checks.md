@@ -316,14 +316,15 @@ and **Rule** (the log entry that holds the why).
 ### `voice-text`
 
 - Guards: every voiced line says the text of the Spanish clip it owns;
-  twins of one recording read the same; every provenance entry has a known
-  shape.
+  twins of one recording read the same, and so do lines of any topic on
+  one sound path (cries and no-speech clips excused); every provenance
+  entry has a known shape.
 - Report: each problem prints the command that fixes it.
 - Fix: the text wins: `just voice-drop [layer] <info-id|clip>...` deletes
   the clip and its provenance entry, and the line plays English again.
 - Keep: `voice-text-keep.tsv` (id, clip, note), only for a mismatch the
   owner chooses to hear.
-- Rule: DEC-0399, DEC-0415.
+- Rule: DEC-0399, DEC-0415, TOOL-0543.
 
 ### `said`
 
@@ -539,6 +540,9 @@ tools write the data files; edit them by hand only where noted.
   (TOOL-0514, TOOL-0528).
 - `just voice-drop [layer] [--dry-run] <info-id|clip>...`: delete a clip
   and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399).
+- `just voice-prune [layer] [--dry-run]`: delete the takes waiting in
+  review that say a line's old words; run it after any edit of voiced
+  lines (TOOL-0543).
 - `just voice-stale [layer] [--out <tsv>]`: list clips whose line changed
   since recording. A report, not a gate; run it after a pass edits voiced
   lines.

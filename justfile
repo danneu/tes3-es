@@ -135,6 +135,11 @@ voice-stale layer="" *args:
 voice-drop layer="" *targets:
     python3 -m tools.voice.clips drop --layer "{{layer}}" {{targets}}
 
+# Delete the takes waiting in review that say a line's old words (TOOL-0543).
+# `just voice-prune [layer] [--dry-run]`
+voice-prune layer="" *flags:
+    python3 -m tools.voice.clips prune --layer "{{layer}}" {{flags}}
+
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
 # Builds the Solid UI first; `pnpm --dir tools/voice/ui/web watch` rebuilds
 # it on every edit while the server runs.

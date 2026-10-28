@@ -61,6 +61,37 @@ class VoiceTextTest(unittest.TestCase):
         self.assertEqual(self.found(records, provenance), [])
 
 
+class SharedClipTest(unittest.TestCase):
+    """Lines of different topics on one sound path read the same: one take
+    says one text."""
+
+    def groups(self, texts: list[str], silent: set[str] = set()) -> list[dict[str, str]]:
+        with tempfile.TemporaryDirectory() as temporary:
+            plugin = Path(temporary) / "p"
+            (plugin / "31_Dialogue").mkdir(parents=True)
+            for n, text in enumerate(texts):
+                head = {"type": "Dialogue", "id": f"T{n}", "dialogue_type": "Voice"}
+                (plugin / "31_Dialogue" / f"000{n}_T{n}.json").write_text(
+                    json.dumps([head, line(str(n), text)], ensure_ascii=False),
+                    encoding="utf-8")
+            _found, split = voice_text.problems([plugin], {}, silent)
+        return [group.texts for group in split]
+
+    def test_two_wordings_on_one_clip_fail_and_punctuation_does_not_count(self) -> None:
+        self.assertEqual(self.groups(["¡Vete!", "¡Largo!"]), [{"0": "¡Vete!", "1": "¡Largo!"}])
+        self.assertEqual(self.groups(["¡Vete! ¡No vuelvas!", "Vete. No vuelvas."]), [])
+
+    def test_cries_and_no_speech_clips_are_excused(self) -> None:
+        self.assertEqual(self.groups(["¡Rarrrh!", "¡Oof!", "¡Ja!", "Juah."]), [])
+        self.assertEqual(self.groups(["¡Vete!", "¡Largo!"], {"a/m/hlo_1.mp3"}), [])
+
+    def test_a_cry_is_told_from_a_word(self) -> None:
+        for cry in ("¡Arrgh!", "¡Aumph!", "¡Hughn!", "¡JA!", "Oooff.", "¡Ejj!"):
+            self.assertTrue(voice_text.is_cry(cry), cry)
+        for word in ("¡Vete!", "¡Largo!", "¡Márchate!", "¡Ahora muere!", "[Gruñe]"):
+            self.assertFalse(voice_text.is_cry(word), word)
+
+
 class ShapeTest(unittest.TestCase):
     """plan/261023-0940/I1: a provenance entry is a no-speech mark or a
     reviewed clip."""
