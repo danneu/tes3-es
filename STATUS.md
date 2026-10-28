@@ -135,8 +135,11 @@ earlier owner call go to the owner.
   `docs/plans/20261025-errata-plugin.md`, in game from that bundle
   (owner).
   PfP 5.0.7's dialogue leads are all judged (`pfp-leads.tsv`); its NPC,
-  creature and spell leads were reviewed and verified (`tmp/pfp-mine/objects/out/`, 33 log,
-  44 owner, not imported; brief docs/briefs/20261023-pfp-objects-brief.md).
+  creature and spell leads are judged too (DEC-0552), but for two whose
+  fix no row shape covers, not imported: Brerama Selas, whom the game's
+  lines call a woman (the FEMALE flag and a female hair), and the corprus
+  spell, which Divayth Fyr says makes the player immune to disease (an
+  added effect). Each needs `tools/build/objects.py` widened; owner.
   Open, not logged (RUN-A395): the Dark Elf "You've betrayed the clan"
   male clip lines on FactionRankDifference; the Imperial female
   disposition-90 2528422419209697394; the Redguard female Attack `== 25`

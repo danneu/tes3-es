@@ -1614,3 +1614,11 @@ Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", 
 Why: the project now voices these lines in Spanish, so every player hears a calque ("Vaya, hola" for "Well, hello there"; owner, 2026-10-28). Units by topic split a clip shared across topics. A run per bank rereads lines shared with banks already voiced. A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of regular dialogue.
 
 Rejected: keeping them an optional backlog, on the grounds that only subtitles showed them; fixing calques by hand as voicing meets them; a full reread of about 880,000 words.
+
+## DEC-0552. The owner's rulings on PfP's object patterns (2026-10-28, extends DEC-0433(4))
+
+Rule: Errata rows fix these 5.0.7 object leads. (1) A Mage or Healer Service NPC gains the services its class "my trade" line promises. (2) Ald Daedroth's Temple Witchhunters become Ordinators, Sorkvild the Raven a Necromancer; Milyn Faram stays a Sorcerer, or two of his lines go unreachable. (3) A creature gains its siblings' disease* script, or the sound its blank field lacks; Dagoth Gares keeps his voice. (4) A Dreamer, cultist or Ministry prisoner whose script answers wrongly gets `nolore`. (5) An NPC lacking the faction its lines or peers need joins it.
+
+Why: the game's own lines, comments or siblings prove each slip, and the owner wants a correct game. PfP made the same fixes; the evidence is the game's.
+
+Rejected: reading each pattern as Bethesda's design, as DEC-0433 reads a repeated pattern.
