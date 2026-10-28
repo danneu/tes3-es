@@ -193,9 +193,15 @@ en a b="" layer="":
         python3 -m tools.edit.en "$({{layout}} aligned "{{layer}}")" "{{a}}"; \
     fi
 
+# Every player-visible text the working tree changes against a git ref
+# (default HEAD), in every layer's plugins and mod stores: record, old, new.
+# Run it before a commit to see side edits (tools/edit/changed.py).
+changed ref="HEAD":
+    @python3 -m tools.edit.changed "{{ref}}"
+
 # Everything needed to judge one record: `just ctx [<type>] <id> [--full] [--layer <id>]`.
 # English, Spanish, the record's note and its terms' reasons, speaker, topic,
-# filters, journal, neighbours, twins and the phrases a rewrite must keep. Builds the root layer's aligned table if it
+# filters, audience, journal, neighbours, twins and the phrases a rewrite must keep. Builds the root layer's aligned table if it
 # is missing.
 [positional-arguments]
 ctx *args:

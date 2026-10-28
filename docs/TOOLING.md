@@ -1050,3 +1050,11 @@ Rule: `just ctx` and each batch item's `context` show a spoken line's `audience`
 Why: RUN-A422 turned "¡Suéltalo, mujer!" into "hombre": its verifier saw only core's SameSex filter, which the errata flips, and `finish` stamped a none verdict. The `audience` gate runs only at check time.
 
 Rejected: grouping builds by built text (a built plugin lags the edit being made, hiding the flip); a ctx-only section (verifiers read batch items, not ctx).
+
+## TOOL-0549. `just changed` lists the text a commit would change (2026-10-28)
+
+Rule: `just changed [ref]` (`tools/edit/changed.py`) prints every player-visible text (text fields, Topic ids, interior cell names, script and store literals) that the working tree changes against `ref` (default HEAD) in every layer's plugins, mod stores and ini source: plugin, record, old text, new text. Records are compared per plugin directory, so a move between files is no change. Read it before a commit.
+
+Why: the owner wants to see side edits before a commit; `git diff` of the JSON buries a changed line among escapes, ids and moved records.
+
+Rejected: a check gate (a changed text is not a fault); `git diff --word-diff` (no record names, and every moved record shows).

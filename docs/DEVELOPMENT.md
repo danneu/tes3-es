@@ -61,6 +61,7 @@ as `--layer <id>`; the default is `core`.
     just en <type> <id>             # its English and Spanish
     just ctx <type> <id>            # all its context: speaker, filters, audience, journals, twins, links
     just term <form>                # settled terminology
+    just changed [ref]              # every visible text changed since HEAD (or ref)
     just build [layer]              # plugins and assets -> out/<layer>/
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
     just nexus-shots [scene ...]    # the Nexus screenshots, staged in OpenMW (macOS)

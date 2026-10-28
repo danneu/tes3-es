@@ -1,0 +1,122 @@
+"""`just changed`: the visible texts the working tree changes against a ref."""
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from typing import Any
+
+from tools.edit import changed
+
+HELLO = 'core/Morrowind (es)/31_Dialogue/0001_Hello.json'
+OTHER = 'core/Morrowind (es)/31_Dialogue/0002_Hello.json'
+STORE = 'pfp/Dialogue.json'
+PLACES = [('core/Morrowind (es)', 'core/Morrowind (es)'),
+          ('pfp', 'pfp')]
+
+
+def info(iid: str, text: str, **more: Any) -> dict[str, Any]:
+    return {'type': 'DialogueInfo', 'id': iid, 'text': text, **more}
+
+
+def topic(name: str) -> dict[str, Any]:
+    return {'type': 'Dialogue', 'id': name, 'dialogue_type': 'Topic'}
+
+
+def shown(old: list[tuple[str, list[dict[str, Any]]]],
+          new: list[tuple[str, list[dict[str, Any]]]]) -> list[list[str]]:
+    return [c.lines() for c in changed.changes(changed.texts_of(old, PLACES),
+                                                changed.texts_of(new, PLACES))]
+
+
+class ChangesTest(unittest.TestCase):
+    def test_a_reworded_line_shows_its_record_old_and_new_text(self) -> None:
+        self.assertEqual(
+            shown([(HELLO, [topic('Hello'), info('1', '¡Suéltalo, mujer!')])],
+                  [(HELLO, [topic('Hello'), info('1', '¡Suéltalo ya!')])]),
+            [['core/Morrowind (es) DialogueInfo Hello 1 text',
+              '  - ¡Suéltalo, mujer!', '  + ¡Suéltalo ya!']])
+
+    def test_a_record_moved_between_files_of_one_plugin_is_no_change(self) -> None:
+        self.assertEqual(shown([(HELLO, [topic('Hello'), info('1', 'Hola.')]), (OTHER, [])],
+                               [(HELLO, []), (OTHER, [topic('Hello'), info('1', 'Hola.')])]),
+                         [])
+
+    def test_an_id_reused_in_two_topics_is_two_lines(self) -> None:
+        old = [(HELLO, [topic('a'), info('1', 'Uno.'), topic('b'), info('1', 'Dos.')])]
+        new = [(HELLO, [topic('a'), info('1', 'Uno.'), topic('b'), info('1', 'Tres.')])]
+        self.assertEqual([lines[0] for lines in shown(old, new)],
+                         ['core/Morrowind (es) DialogueInfo b 1 text'])
+
+    def test_script_and_store_literals_are_visible_text(self) -> None:
+        script = 'Choice "Sí, aquí está." 1 "No." 2'
+        old = [(HELLO, [topic('a'), info('1', 'x', script_text=script)]),
+               (STORE, [topic('a'), {
+                   'type': 'DialogueInfo', 'id': '2',
+                   'literals': {'script_text': {'No, not yet.': 'No, aún no.'}}}])]
+        new = [(HELLO, [topic('a'), info('1', 'x', script_text=script.replace('No.', 'Nunca.'))]),
+               (STORE, [topic('a'), {
+                   'type': 'DialogueInfo', 'id': '2',
+                   'literals': {'script_text': {'No, not yet.': 'Todavía no.'}}}])]
+        self.assertEqual(shown(old, new), [
+            ['core/Morrowind (es) DialogueInfo a 1 script_text literals',
+             '  - Sí, aquí está. | No.', '  + Sí, aquí está. | Nunca.'],
+            ['pfp DialogueInfo a 2 script_text "No, not yet."',
+             '  - No, aún no.', '  + Todavía no.']])
+
+    def test_a_new_and_a_deleted_text_show_one_side(self) -> None:
+        self.assertEqual(
+            shown([(HELLO, [topic('a'), info('1', 'Viejo.')])],
+                  [(HELLO, [topic('a'), info('1', 'Viejo.', flags='DELETED'),
+                            info('2', 'Nuevo.')])]),
+            [['core/Morrowind (es) DialogueInfo a 1 text', '  - Viejo.'],
+             ['core/Morrowind (es) DialogueInfo a 2 text', '  + Nuevo.']])
+
+    def test_a_long_text_shows_only_the_words_around_its_change(self) -> None:
+        words = [f'palabra{n}' for n in range(80)]
+        old, new = ' '.join(words), ' '.join(words[:40] + ['cambio'] + words[41:])
+        before, after = changed.shorten(old, new)
+        self.assertEqual(before, '... ' + ' '.join(words[34:47]) + ' ...')
+        self.assertEqual(after, '... ' + ' '.join(words[34:40] + ['cambio'] + words[41:47])
+                         + ' ...')
+
+
+class GitTest(unittest.TestCase):
+    """The paths and old contents come from git: staged, unstaged, untracked, deleted."""
+
+    def git(self, *args: str) -> None:
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                       cwd=self.root, env=env, check=True, capture_output=True)
+
+    def write(self, path: str, records: list[dict[str, Any]]) -> None:
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text(json.dumps(records, ensure_ascii=False), encoding='utf-8')
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git('init', '-q')
+        self.write(HELLO, [topic('a'), info('1', 'Hola.')])
+        self.write(OTHER, [topic('b'), info('2', 'Adiós.')])
+        self.write('core/tables/x.json', [])
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', 'base')
+
+    def test_every_kind_of_change_is_read_and_its_old_content_found(self) -> None:
+        self.write(HELLO, [topic('a'), info('1', 'Buenas.')])
+        (self.root / OTHER).unlink()
+        self.write(STORE, [topic('a'), info('3', 'Nuevo.')])
+        self.write('core/tables/x.json', [{'type': 'Npc'}])
+        paths = changed.changed_paths(self.root, 'HEAD', PLACES)
+        self.assertEqual(paths, [HELLO, OTHER, STORE])
+        old = changed.at_ref(self.root, 'HEAD', paths)
+        self.assertEqual(sorted(old), [HELLO, OTHER])
+        self.assertEqual(json.loads(old[OTHER]), [topic('b'), info('2', 'Adiós.')])
+
+
+if __name__ == '__main__':
+    unittest.main()
