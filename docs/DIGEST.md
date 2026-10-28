@@ -36,7 +36,7 @@ its line in its commit; one superseding another deletes it and its cite
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless named by `--allow-protected <id>`. (TOOL-0412)
 - `player-sex-reviewed.tsv`, written only by `player_sex_review`, holds a verdict per spoken line of a split kind, the scan's only source; an unreviewed line fails the check set, as does a noteless none verdict where a split twin feminizes a comma-set phrase. (TOOL-0424, TOOL-0463)
 - A pass editing dialogue judges its spoken lines: its verifiers, like the sweep's, follow `docs/briefs/player-sex-verdict.md`; `just run finish` writes verdicts after apply and names lines left unreviewed. (TOOL-0429)
-- Every voiced line gets pass 6's review, in one run before the rest of the banks are voiced, with every line that must match it; a fix to a line with a Spanish clip is a dispute for the owner; regular text gets no full meaning reread. (DEC-0544)
+- Every voiced line gets pass 6's review, in one run before the rest of the banks are voiced, with every line that must match it; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process
 
@@ -172,7 +172,7 @@ its line in its commit; one superseding another deletes it and its cite
 
 ## Voice
 
-- Never change the text of a line with a generated clip (a `layers/core/voice/provenance.json` key); list it. Say branches playing one recording carry one wording. The owner makes every clip; when line and clip disagree, the text wins and the clip and its provenance entry go. (DEC-0341, DEC-0399)
+- A published clip never holds a line back: fix the text and list the line to voice again. Say branches playing one recording carry one wording. The owner makes every clip; when line and clip disagree, the text wins and the clip and its provenance entry go. (DEC-0341, DEC-0399)
 - A voiced female twin plays its male line's path (Spanish clip, else English) until the owner voices its own `F` path; only a clip a line owns must say its text. (DEC-0399, DEC-0415)
 - The plain, curt game opening ("Levántate. Eso es.") sets the Spanish audio. A Say subtitle keeps one sentence per English sentence. (DEC-0135)
 - A voiced line translates what its recording says, declared in `said.tsv` (pfp, comment or ear); every PfP rewrite on the master's recording is followed or kept with why; a cry or stage direction is spelled as the Spanish sound of its recording, one spelling per description, and an unspellable or unheard sound is bracketed ("[Gruñe]", "[Silba]"). (DEC-0538)

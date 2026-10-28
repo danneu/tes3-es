@@ -23,9 +23,8 @@ is one chunk of its own.
 Each chunk is written as a prose report, tmp/prose/<name>.NNN.tsv, and
 extracted to tmp/batches/<name>.NNN.json, so `just run finish` names the run
 <name> from its chunks. Each item's flag names its component (`write_report`). Lines the layer's record lists name are left out, as
-in every scripted pass (`prose_report.load_lines`). The summary counts the
-components that hold a line whose clip is published: a fix there is the
-owner's (DEC-0544(3)).
+in every scripted pass (`prose_report.load_lines`). A published clip does
+not hold a line back (DEC-0399(1)), so the flag does not mark one.
 """
 from __future__ import annotations
 
@@ -129,16 +128,13 @@ def chunks(lines: list[prose_report.Line], found: Components, size: int
 
 
 def write_report(path: Path, lines: list[prose_report.Line], name: str, found: Components,
-                 number: dict[str, int], clipped: set[str]) -> None:
+                 number: dict[str, int]) -> None:
     """A prose report whose match column, the item's flag, names the line's
-    component ("voice-bf:G007") and ends ":clip" on a line whose clip is
-    published."""
+    component ("voice-bf:G007")."""
     with open(path, "w", encoding="utf-8") as out:
         out.write("type\tid\tfield\tcategory\tmatch\tsnippet\n")
         for line in lines:
             tag = f"{name}:G{number[found.find(line.id.lower())]:03d}"
-            if line.id.lower() in clipped:
-                tag += ":clip"
             out.write("\t".join([line.type, line.id, line.field, "prose", tag,
                                  prose_report.snippet(line.es)]) + "\n")
 
@@ -165,12 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     picked = pick(lines, found, args.bank, args.skip)
     packed = chunks(picked, found, args.chunk)
 
-    paths = sound_paths(files)
-    sound = layout.layer(layer).home / "assets" / "Sound" / "Vo"
-    published = {str(p.relative_to(sound)).lower() for p in sound.rglob("*.mp3")}
     roots = Counter(found.find(line.id.lower()) for line in picked)
-    with_clip = {found.find(line.id.lower()) for line in picked
-                 if paths.get(line.id.lower(), "") in published}
     banks = Counter(line.bank or "(none)" for line in picked)
 
     reports, batches = Path("tmp/prose"), Path("tmp/batches")
@@ -180,13 +171,11 @@ def main(argv: list[str] | None = None) -> int:
     number = {root: n for n, root in enumerate(roots, 1)}
     for n, chunk in enumerate(packed):
         report = reports / f"{args.name}.{n:03d}.tsv"
-        write_report(report, chunk, args.name, found, number,
-                     {line.id.lower() for line in chunk
-                      if paths.get(line.id.lower(), "") in published})
+        write_report(report, chunk, args.name, found, number)
         batch.main(["extract", str(report), str(batches / f"{args.name}.{n:03d}.json"),
                     "--layer", layer])
     print(f"voice_unit: {len(picked)} lines in {len(roots)} components, "
-          f"{len(with_clip)} with a published clip, {len(packed)} chunks "
+          f"{len(packed)} chunks "
           f"-> {batches}/{args.name}.NNN.json", file=sys.stderr)
     print("  by bank: " + ", ".join(f"{k} {v}" for k, v in sorted(banks.items())),
           file=sys.stderr)

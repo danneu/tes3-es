@@ -90,7 +90,9 @@ earlier owner call go to the owner.
   AM109F, AM115, AM132, bIdl_AM002, a/f/Hlo_AF115, AF132,
   o/m/Atk_OM005, Hlo_OM013, OM050, OM090, o/f/Atk_OF005,
   n/m/Hlo_NM031 to NM039, bHlo_NM005, h/f/Hlo_HF014, HF014F, HF028,
-  HF087, HF135, HF135F, HF136. Their lines, and 138079613065014340
+  HF087, HF135, HF135F, HF136; DEC-0364's healer wording deleted
+  a/m/Hlo_AM078, AM078F, AM103, AM103F, a/f/Hlo_AF078, AF078F, AF103,
+  AF103F. Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.

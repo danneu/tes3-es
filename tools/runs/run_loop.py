@@ -354,7 +354,7 @@ def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
     return ids
 
 
-DISPUTE_NOTES = ('clip:', 'said:', 'keep:')
+DISPUTE_NOTES = ('said:', 'keep:')
 
 
 def noted_disputes(root: Path, chunks: Sequence[Chunk], listed: set[str]) -> list[JsonObject]:

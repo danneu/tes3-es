@@ -19,7 +19,7 @@ the Spanish.
 ## The batch
 
 Each item is the `text` of one voiced line. `flags` holds one entry,
-`prose:<run>:G###`, sometimes ending `:clip`:
+`prose:<run>:G###`:
 
 - `G###` is the line's group: every line that must read the same as it.
   That is every copy of the same English in the same topic, said by NPCs
@@ -27,8 +27,6 @@ Each item is the `text` of one voiced line. `flags` holds one entry,
   set ("This is fortunate. How do you do, Nord?" ... "..., Orc?"); every
   line that plays the same recording (the `voice-text` gate); and both
   halves of a line split by player sex. The whole group is in your batch.
-- `:clip` marks a line whose Spanish clip is published. See "Spanish
-  clips".
 - `twins` lists other lines with the very same English, in any topic, with
   their current Spanish.
 - `pair` appears on each half of a line split by player sex (DEC-0388):
@@ -73,17 +71,8 @@ Each item is the `text` of one voiced line. `flags` holds one entry,
 
 ## Spanish clips
 
-A line flagged `:clip` has a Spanish clip the owner published. Its text
-changes only with the owner (DEC-0538(4), DEC-0544(3)).
-
-- Keep its `es` as `es_new` unless it holds a clear calque or a meaning
-  error. A preference is not enough: the clip costs the owner a new take.
-- When it does, keep `es_new` equal to `es`, write a note that starts
-  "clip:" with the wording you recommend and why, and write every other
-  line of the group to that recommended wording. The dispute is then the
-  only open point, and the owner decides.
-- Otherwise every other line of the group takes the clip's text, with
-  only the gender changes rule 3 allows.
+A published Spanish clip never holds a line back (DEC-0399(1)). Write the
+best line; the owner voices it again.
 
 ## Lines split by player sex
 
@@ -121,8 +110,7 @@ an item of the batch is a spoken line (Topic, Greeting, Persuasion), follow
 Write `<chunk>.out.json`, a JSON list of `{"type", "id", "field",
 "es_new", "note"}`, one entry per input item and in the same order, with
 python3 (`json.dump(..., ensure_ascii=False)`), never a heredoc. `es_new`
-is the full text. `note` is empty unless the choice was not obvious, a
-clip should change ("clip:"), a pair should be undone ("unsplit:"), the
+is the full text. `note` is empty unless the choice was not obvious, a pair should be undone ("unsplit:"), the
 recording would no longer match ("said:"), the group must differ
 ("keep:"), or a tool missed something ("tooling:"). Name the group
 (`G###`) in a note about a group.
@@ -143,22 +131,19 @@ The verifier checks each group across the batch:
 2. Every line of a group reads the same, except for the differences rule 3
    allows. Each female twin equals its male line apart from the player's
    gender.
-3. A `:clip` line keeps its text. A group whose clip needs a new wording is
-   disputed as "clip:", and only for a clear calque or meaning error.
+3. A line with a published clip is judged as any other.
 4. Nothing feminine was written into a line no `PcSex` filter splits, and
    every pair whose halves would now read the same carries "unsplit:".
 5. The player-sex verdict of each male or unsplit line judges its text as
    the file leaves it (`docs/briefs/player-sex-verdict.md`).
 
-A dispute is a real judgment call: a clip whose text should change, a
-group whose copies must differ, a recording that would no longer match,
+A dispute is a real judgment call: a group whose copies must differ, a recording that would no longer match,
 or two wordings the English supports equally.
 
 ## Running the pass (orchestrator)
 
 1. `just voice-unit <bank|all> <name> [--skip <bank>]` writes the chunks
-   (`tmp/batches/voice-<bank>.NNN.json`, TOOL-0545) and prints how many
-   groups hold a published clip.
+   (`tmp/batches/voice-<bank>.NNN.json`, TOOL-0545).
 2. Launch translate-batches with the chunks, this brief, writer "opus" (a
    judgment pass, DEC-0051) and layer "core".
 3. `just run finish <chunks>`, decide the disputes with the owner and
@@ -167,5 +152,5 @@ or two wordings the English supports equally.
    `docs/briefs/20261021-player-sex-brief.md` says. `pfp:twins` names
    the PfP layer's own copies of a changed line
    (`layers/pfp/plugins/Dialogue.json`); give them core's wording.
-4. `just voice-prune`, then retake the lines whose unpublished takes it
-   deleted.
+4. Drop each clip `voice-text` names (`just voice-drop`), then `just
+   voice-prune`, and list the lines in STATUS to voice again.

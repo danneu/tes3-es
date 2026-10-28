@@ -1393,9 +1393,9 @@ Rejected: the minimal twin "eres un %PCRace de recursos": it says "un Argoniano"
 
 ## DEC-0399. A clip that does not say its line's text is deleted; voiced twins get their own clip (2026-10-21)
 
-Rule: (1) The owner makes every clip; agents never generate audio, and change the text of a line with a Spanish clip only with the owner: they list it. (2) When a voiced line and the clip it owns disagree, the text wins: delete the clip and its provenance entry, not a keep row; the line plays the English recording, listed by `just voice-ui`. (3) A voiced female twin plays its male line's path (DEC-0415 says which clip) until the owner makes its own on the male path plus `F`; `voice-ui` lists it beside its male line.
+Rule: (1) The owner makes every clip; agents never generate audio. A clip never holds a line back: fix the text and list it to voice again (owner, 2026-10-28). (2) When a voiced line and its clip disagree, the text wins: delete the clip and its provenance entry, not a keep row; the line plays the English, listed by `just voice-ui`. (3) A voiced female twin plays its male line's path (DEC-0415 says which clip) until the owner makes its own on the male path plus `F`; `voice-ui` lists it beside its male line.
 
-Why: the reviewed text is the source, and the owner remakes audio anyway. A twin is the same NPC.
+Why: the reviewed text is the source, and a new take is cheap next to a worse line. A twin is the same NPC.
 
 Rejected:
 - Rewording a line to match its clip.
@@ -1601,7 +1601,7 @@ Rejected: holding rows off mod records; builds with and without PfP; ruling each
 
 ## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
 
-Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry or stage direction is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell, or one no transcription confirms, takes a bracketed description ("[Gruñe]", "[Silba]") until heard. (4) A line with a Spanish clip changes only by the owner (DEC-0341).
+Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry or stage direction is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell, or one no transcription confirms, takes a bracketed description ("[Gruñe]", "[Silba]") until heard.
 
 Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
 
@@ -1609,7 +1609,7 @@ Rejected: leaving the fix to pfp; following every PfP text change; keeping vanil
 
 ## DEC-0544. Voiced lines get the prose pass before they are voiced (2026-10-28)
 
-Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) One run takes every voiced line not yet reviewed, before the other banks are voiced (TOOL-0545). (3) On a line with a Spanish clip, a fix goes to the owner as a dispute (DEC-0538(4)). (4) Regular text gets no full meaning reread.
+Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) One run takes every voiced line not yet reviewed, before the other banks are voiced (TOOL-0545). (3) Regular text gets no full meaning reread.
 
 Why: the project now voices these lines in Spanish, so every player hears a calque ("Vaya, hola" for "Well, hello there"; owner, 2026-10-28). Units by topic split a clip shared across topics. A run per bank rereads lines shared with banks already voiced. A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of regular dialogue.
 
