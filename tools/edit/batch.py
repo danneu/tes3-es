@@ -652,8 +652,14 @@ def layer_hearing(args: argparse.Namespace,
     own = {os.path.realpath(d) for d in layout.plugin_dirs(args.layer)}
     if not own <= {os.path.realpath(d) for d in args.src_dirs}:
         return None
+    return hearing_of(args.layer, lines)
+
+
+def hearing_of(layer: str, lines: set[tuple[str, str]]) -> audience.Hearing:
+    """Who hears `lines` of `layer`, a translation or a mod layer, in each
+    shipped build; a build that cannot be read is said on stderr."""
     from tools.checks import audience  # the builds load only for a context
-    found = audience.Hearing(args.layer, lines)
+    found = audience.Hearing(layer, lines)
     if found.error:
         print(f"  audience unknown, a build cannot be read: {found.error}", file=sys.stderr)
     return found

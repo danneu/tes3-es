@@ -326,6 +326,23 @@ class BatchTests(Fixture):
         self.assertIn('  Npc:ann3: Ana C  (en: ann.)', out)
         self.assertNotIn('Npc:anna', out)
 
+    def test_a_line_carries_who_hears_it_in_each_build_the_layer_reaches(self) -> None:
+        self.make(self.records())
+        asked: list[tuple[str, set[tuple[str, str]]]] = []
+
+        class Hearing:
+            def line(self, topic: str, iid: str) -> str | None:
+                return f'ed: female; core: its own text ({topic} {iid})'
+
+        def hearing_of(layer: str, lines: set[tuple[str, str]]) -> Hearing:
+            asked.append((layer, lines))
+            return Hearing()
+        with patch.object(core_batch, 'hearing_of', hearing_of):
+            items = {(i['id'], i['field']): i for i in self.extract('line')}
+        self.assertEqual(items[('k2', 'text')]['context']['audience'],
+                         'ed: female; core: its own text (kept k2)')
+        self.assertEqual(asked, [('ed', {('kept', 'k2')})])
+
     def test_a_text_without_words_is_its_own_twin_key(self) -> None:
         self.assertEqual(mod_batch.twin_key('...'), ('', '...'))
         self.assertNotEqual(mod_batch.twin_key('...'), mod_batch.twin_key('!!!'))
@@ -343,6 +360,23 @@ class CtxTests(Fixture):
         self.assertIn('en (core): Kept two.', out)
         self.assertIn('es (core): Dos.', out)
         self.assertIn('core: just ctx DialogueInfo k2', out)
+
+    def test_ctx_shows_who_hears_a_line_from_the_mod_layer(self) -> None:
+        self.make(self.records())
+        seen: list[tuple[str, set[tuple[str, str]]]] = []
+
+        class Hearing:
+            def __init__(self, layer: str, lines: set[tuple[str, str]]) -> None:
+                seen.append((layer, lines))
+
+            def line(self, _topic: str, _iid: str) -> str:
+                return 'ed: male; core: its own text'
+        with patch('tools.checks.audience.Hearing', Hearing):
+            code, out, _err = self.run_quiet(core_ctx.main,
+                                             ['DialogueInfo', 'k2', '--layer', 'ed'])
+        self.assertEqual(code, 0)
+        self.assertIn('audience: ed: male; core: its own text', out)
+        self.assertEqual(seen, [('ed', {('kept', 'k2')})])
 
 
 class RunTests(Fixture):

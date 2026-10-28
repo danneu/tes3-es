@@ -130,6 +130,27 @@ class HearingTest(unittest.TestCase):
         self.assertEqual(self.heard(core, lagging, owned={'pfp': {('hello', '1')}}),
                          'core: male; pfp: its own text')
 
+    def test_a_mod_layer_sees_the_builds_its_text_reaches(self) -> None:
+        rec = line('¿Sí?', condition('SameSex', 1))
+        flipped = line('¿Sí?', condition('SameSex', 0))
+        builds = [build('core', rec),
+                  audience.Build('pfp', {('hello', '1'): flipped}, {}, NOBODY, ('pfp',)),
+                  audience.Build('bundle', {('hello', '1'): flipped}, {}, NOBODY,
+                                 ('pfp', 'errata'))]
+        owned = {'pfp': {('hello', '1')}}
+        found = audience.hearing(builds, ('hello', '1'), owned, ('pfp',))
+        self.assertEqual(audience.heard_line(found), 'pfp, bundle: female; core: its own text')
+        # A line the mod leaves with core's Spanish is core's text in core too.
+        found = audience.hearing(builds, ('hello', '1'), {}, ('pfp',))
+        self.assertIn(audience.NEITHER, audience.heard_line(found))
+
+    def test_a_line_only_the_mod_has_is_silent_in_core(self) -> None:
+        mod = audience.Build('pfp', {('hello', '1'): line('¿Sí?')}, {}, NOBODY, ('pfp',))
+        core = audience.Build('core', {}, {}, NOBODY)
+        self.assertEqual(audience.heard_line(audience.hearing([core, mod], ('hello', '1'), {},
+                                                              ('pfp',))),
+                         'pfp: either; core: silent')
+
     def test_a_build_that_drops_the_line_is_silent(self) -> None:
         self.assertEqual(self.heard(build('core', line('hermano', condition('PcSex', 0))),
                                     build('pfp', line('hermano', flags='DELETED'))),

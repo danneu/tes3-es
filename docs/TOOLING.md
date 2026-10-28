@@ -1045,7 +1045,7 @@ Rejected: a verdict per build in `player-sex-reviewed.tsv` (blind to builds disa
 
 ## TOOL-0548. A writer sees who hears a line in every build (2026-10-28)
 
-Rule: `just ctx` and each batch item's `context` show a spoken line's `audience`: who hears it in each shipped build (`tools/checks/audience.py#Hearing`). A build says the layer's text unless a mod store owns the line. Where builds differ, the Spanish names neither sex; the briefs judge by `audience`, not filters alone. A batch over other directories than the layer's plugins gets none.
+Rule: `just ctx` and each batch item's `context` show a spoken line's `audience`: who hears it in each shipped build (`tools/checks/audience.py#Hearing`). A build says the layer's text where the same layer's store wins there (`text_owner`): for core, unless a mod store owns the line; for a mod layer's line, in the builds that load it, and core's where it keeps core's Spanish. Where builds differ, the Spanish names neither sex; the briefs judge by `audience`, not filters alone. A core batch over other directories gets none.
 
 Why: RUN-A422 turned "¡Suéltalo, mujer!" into "hombre": its verifier saw only core's SameSex filter, which the errata flips, and `finish` stamped a none verdict. The `audience` gate runs only at check time.
 

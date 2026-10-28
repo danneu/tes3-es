@@ -336,28 +336,39 @@ def owned_lines(layer: str) -> dict[str, set[LineKey]]:
 @dataclass(frozen=True)
 class Heard:
     """One build's audience for one line: `sexes` is empty where the build
-    does not say it, and `own` marks a mod layer's own text."""
+    does not say it, and `own` marks a build that says another layer's
+    text than the viewed one (`hearing`)."""
     build: str
     sexes: frozenset[int]
     own: bool
 
 
-def hearing(builds: list[Build], key: LineKey,
-            owned: dict[str, set[LineKey]]) -> list[Heard]:
-    """Who hears line `key` in each build, or nothing when the layer's
-    line is no spoken line. Whether a build says the layer's text comes
-    from the mod stores, never from the built text: a built plugin lags
-    an edit made since, the very edit a writer is making."""
-    rec = builds[0].lines.get(key) if builds else None
+def text_owner(chain: tuple[str, ...], key: LineKey, owned: dict[str, set[LineKey]]) -> str:
+    """Whose Spanish a build with `chain` says for line `key`: the last
+    mod layer in it whose store owns the line, or '' for the root layer's."""
+    return next((name for name in reversed(chain) if key in owned.get(name, set())), '')
+
+
+def hearing(builds: list[Build], key: LineKey, owned: dict[str, set[LineKey]],
+            view: tuple[str, ...] = ()) -> list[Heard]:
+    """Who hears line `key` in each build, seen from the layer whose build
+    has the chain `view` (() the root layer), or nothing when that build's
+    line is no spoken line. A build says the viewed layer's text when the
+    same layer's Spanish wins in both (`text_owner`): a mod line that keeps
+    core's Spanish is core's text in core's build too. Whose text a build
+    says comes from the mod stores, never from the built text: a built
+    plugin lags an edit made since, the very edit a writer is making."""
+    viewer = next((b for b in builds if b.chain == view), None)
+    rec = viewer.lines.get(key) if viewer is not None else None
     if rec is None or str((rec.get('data') or {}).get('dialogue_type') or '') not in SPLIT_KINDS:
         return []
+    says = text_owner(view, key, owned)
     out: list[Heard] = []
     for build in builds:
         mine = build.lines.get(key)
         sexes = (frozenset() if mine is None or align.deleted(mine)
                  else audience(mine, build.npcs))
-        own = any(key in owned.get(name, set()) for name in build.chain)
-        out.append(Heard(build.name, sexes, own))
+        out.append(Heard(build.name, sexes, text_owner(build.chain, key, owned) != says))
     return out
 
 
@@ -385,14 +396,23 @@ def heard_line(heard: list[Heard]) -> str:
 
 class Hearing:
     """Who hears a few lines in every shipped build, read once: what
-    tools/edit/ctx.py and a batch item show beside a line's filters. A
-    build that cannot be read leaves every line's answer saying why."""
+    tools/edit/ctx.py, tools/mods/ctx.py and a batch item show beside a
+    line's filters. `layer` is the layer whose text the writer edits: a mod
+    layer's lines are seen from its own build, among the builds of the
+    translation layer below it. A build that cannot be read leaves every
+    line's answer saying why."""
 
     def __init__(self, layer: str, keys: set[LineKey]) -> None:
         self.builds: list[Build] = []
         self.owned: dict[str, set[LineKey]] = {}
         self.error = ''
+        self.view: tuple[str, ...] = ()
         try:
+            layout = tree()
+            if layout.layer(layer).mod is not None:
+                self.view = tuple(other.id for other in layout.loads_after(layer)) \
+                    + (layout.layer(layer).id,)
+                layer = [item for item in layout.ancestry(layer) if item.mod is None][-1].id
             self.builds, _keys = builds_of(layer, keys)
             self.owned = owned_lines(layer)
         except (gen.ErrataError, ValueError) as error:
@@ -402,7 +422,7 @@ class Hearing:
         """The audience line of a line, or None for no spoken line."""
         if self.error:
             return f'unknown, a build cannot be read: {self.error}'
-        found = hearing(self.builds, (topic.lower(), iid.lower()), self.owned)
+        found = hearing(self.builds, (topic.lower(), iid.lower()), self.owned, self.view)
         return heard_line(found) if found else None
 
 

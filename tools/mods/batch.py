@@ -29,7 +29,9 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          mod's pin key), `reason`, `core_en` and `core_es`; the workflow
          copies it into its output. `context.source` is the mod's record
          without its text fields (a Script's whole English text instead), so
-         the writer sees what the string belongs to. A Topic, Greeting or
+         the writer sees what the string belongs to; a spoken line's
+         `context.audience` says who hears it in each shipped build
+         (`add_audience`). A Topic, Greeting or
          Persuasion line's text carries `links`, its declared rows in the
          parent's manifest and the layer's own links.tsv
          (tools/links/linkmap.py#mod_spoken), as core's items do.
@@ -266,11 +268,29 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
         items.append(item)
         if limit is not None and len(items) >= limit:
             break
+    if context:
+        add_audience(name, items)
     chunks = write_items(out, items, chunk)
     print(f'batch extract: {len(items)} items -> {out}' + (f', {len(chunks)} chunks' if chunk
                                                           else '')
           + (f'; {missing} rows name no string' if missing else ''))
     return chunks
+
+
+def add_audience(layer: str, items: list[dict[str, Any]]) -> None:
+    """Put into each spoken line's `context` who hears it in each shipped
+    build the layer's text reaches (tools/checks/audience.py#Hearing), as
+    core's items carry it (TOOL-0548); the builds are read once."""
+    lines = {(str(i['meta']['topic']).lower(), str(i['id']).lower())
+             for i in items if i['type'] == 'DialogueInfo'}
+    if not lines:
+        return
+    hearing = edit_batch.hearing_of(layer, lines)
+    for item in items:
+        if item['type'] == 'DialogueInfo':
+            heard = hearing.line(str(item['meta']['topic']), str(item['id']))
+            if heard:
+                item['context']['audience'] = heard
 
 
 def extract(args: argparse.Namespace) -> int:

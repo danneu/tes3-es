@@ -19,6 +19,10 @@ mod id matches (case aside):
     source:              the mod's record without its text fields (a
                          script's whole text); for an INFO, its speaker and
                          filters, and the `just ctx` command for core's line
+    audience:            a spoken line: who hears it in each shipped build
+                         the layer's text reaches, and in core's when the
+                         layer keeps core's Spanish
+                         (tools/checks/audience.py#Hearing)
 """
 from __future__ import annotations
 
@@ -57,6 +61,10 @@ def show(layer: str, want_type: str | None, want_id: str, full: bool) -> int:
     by_record: dict[str, list[generate.Resolved]] = {}
     for item in found:
         by_record.setdefault(item.where.shown, []).append(item)
+    lines = {(s.where.topic.lower(), s.where.id.lower()) for s in found
+             if s.where.type == 'DialogueInfo'}
+    from tools.checks.audience import Hearing  # the builds load only for a line
+    hearing = Hearing(name, lines) if lines else None
     for shown, items in by_record.items():
         where = items[0].where
         print(f'== {shown}  (layer {name}; the mod\'s record {where.record})')
@@ -100,6 +108,9 @@ def show(layer: str, want_type: str | None, want_id: str, full: bool) -> int:
             print('source:')
             print('  ' + body(json.dumps(context, ensure_ascii=False), full))
         if where.type == 'DialogueInfo':
+            heard = hearing.line(where.topic, where.id) if hearing is not None else None
+            if heard:
+                print(f'audience: {heard}')
             print(f'core: just ctx DialogueInfo {where.id}  (topic {where.topic})')
         print()
     return 0
