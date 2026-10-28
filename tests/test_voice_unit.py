@@ -56,6 +56,13 @@ class ComponentsTest(unittest.TestCase):
         self.assertEqual([ln.id for ln in voice_unit.pick(lines, found, "b/m", [])],
                          ["a", "b", "c"])
 
+    def test_pick_only_keeps_components_holding_a_listed_line(self) -> None:
+        found = voice_unit.Components()
+        found.join(["a", "b"])  # b has a clip; a must read the same
+        lines = [line("a", "b/m"), line("b", "b/f"), line("c", "b/m")]
+        self.assertEqual([ln.id for ln in voice_unit.pick(lines, found, "all", [], {"b"})],
+                         ["a", "b"])
+
     def test_chunks_keep_components_whole(self) -> None:
         found = voice_unit.Components()
         found.join(["b", "c"])

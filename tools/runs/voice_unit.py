@@ -2,7 +2,7 @@
 writers (DEC-0544).
 
 Usage:
-    python3 -m tools.runs.voice_unit <bank|all> <name> [--skip <bank>] [--layer <id>] [--chunk 40]
+    python3 -m tools.runs.voice_unit <bank|all> <name> [--skip <bank>] [--clipped] [--layer <id>] [--chunk 40]
 
 A run starts from one voice bank's lines (`prose_report.bank_of`), or every
 bank's, and adds,
@@ -16,7 +16,8 @@ path, the voice-text key; and its player-sex half (`<id>F`). A component is
 one such closed set. A written sound joins nothing and is left out
 (`twin_drift.is_bark`, `voice_text.is_cry`): DEC-0538(3) spells it, and
 its copies may differ. `--skip` leaves out the components an earlier
-run took (`pick`). Components are packed whole into chunks of at most
+run took, and `--clipped` keeps only those holding a line with a published
+clip (`pick`). Components are packed whole into chunks of at most
 `--chunk` lines, in the plugins' reading order; a component larger than that
 is one chunk of its own.
 
@@ -93,10 +94,11 @@ def components(rows: list[twin_drift.AlignedRow], files: twin_drift.Files) -> Co
     return found
 
 
-def pick(lines: list[prose_report.Line], found: Components, bank: str, skip: list[str]
-         ) -> list[prose_report.Line]:
+def pick(lines: list[prose_report.Line], found: Components, bank: str, skip: list[str],
+         only: set[str] | None = None) -> list[prose_report.Line]:
     """The lines of every component holding a line of `bank` ("all": of any
-    bank) and none of a `skip` bank, cries aside. A run reviews whole
+    bank) and none of a `skip` bank, cries aside; with `only` (lower-case
+    ids), just the components holding one of them. A run reviews whole
     components, so a skipped bank's run already took each of its components."""
     def key(name: str) -> str:
         return name.lower().strip("/")
@@ -104,6 +106,8 @@ def pick(lines: list[prose_report.Line], found: Components, bank: str, skip: lis
     seeds = {found.find(line.id.lower()) for line in lines
              if line.bank and (want == "all" or line.bank == want)}
     seeds -= {found.find(line.id.lower()) for line in lines if line.bank in done}
+    if only is not None:
+        seeds &= {found.find(iid) for iid in only}
     return [line for line in lines if found.find(line.id.lower()) in seeds
             and not voice_text.is_cry(line.es)]
 
@@ -148,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip", action="append", default=[], metavar="BANK",
                         help="leave out every component holding a line of this bank, "
                              "one an earlier run reviewed; repeatable")
+    parser.add_argument("--clipped", action="store_true",
+                        help="only the components holding a line with a published clip")
     parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--chunk", type=int, default=40)
     args = parser.parse_args(argv)
@@ -158,7 +164,12 @@ def main(argv: list[str] | None = None) -> int:
     rows = list(twin_drift.read_aligned(str(layout.aligned(layer)), core_only=True))
     found = components(rows, files)
     lines = prose_report.load_lines(src, variety.read_skip(variety.protected_lists(layer)))
-    picked = pick(lines, found, args.bank, args.skip)
+    only = None
+    if args.clipped:
+        sound = layout.layer(layer).home / "assets" / "Sound" / "Vo"
+        published = {str(p.relative_to(sound)).lower() for p in sound.rglob("*.mp3")}
+        only = {rid for rid, path in sound_paths(files).items() if path in published}
+    picked = pick(lines, found, args.bank, args.skip, only)
     packed = chunks(picked, found, args.chunk)
 
     roots = Counter(found.find(line.id.lower()) for line in picked)
