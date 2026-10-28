@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from fixture_layers import isolated_git_env
 from tools import layout
+from tools.checks import audience
 from tools.edit import rename_topic  # noqa: E402
 from tools.links import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
 
@@ -471,6 +472,9 @@ class CaseOnlyTests(RenameTopicTest):
         self.assertIn('R', status.split('0002_plan.json')[0])
 
 
+AUDIENCE_HEADER = '# id\ttopic\tspanish\tnote\n'
+
+
 class KeepRowsTests(RenameTopicTest):
     """The keep rows that name a Spanish topic follow it, or they go stale
     and fail their check."""
@@ -479,6 +483,13 @@ class KeepRowsTests(RenameTopicTest):
         'twins-keep': 'topic\tplan\tHello.\tHola. || Buenas.\tn\nspeaker\tplan\tHello.\tHola. || Buenas.\tn\n',
         'link-keep': '1\tplan\tn\n',
         'speaker-sex-keep': '7\tplan\tHola.\tn\n8\tplan\tHola.\tn\n',
+        # The audience check reads its keep only under its header line.
+        'audience-keep': AUDIENCE_HEADER + '7\tplan\tHola.\tn\n8\tplan\tHola.\tn\n',
+        # A log row with no topic names its line by id alone.
+        'errata': 'DialogueInfo\t7\tplan\tfilters[0]\tnull\t{}\tw\te\t\n'
+                  'DialogueInfo\t8\tplan\tfilters[0]\tnull\t{}\tw\te\t\n'
+                  'DialogueInfo\t9\t\tfilters[0]\tnull\t{}\tw\te\t\n',
+        'errata-keep': 'DialogueInfo\t7\tplan\tn\nDialogueInfo\t8\tplan\tn\n',
         'dupes-keep': 'line\tplan\t8\tn\ntopic\tscheme\tplan\tn\ntopic\tplan\tplan\tn\n',
     }
 
@@ -504,10 +515,25 @@ class KeepRowsTests(RenameTopicTest):
                          'speaker\tplan\tHello.\tHola. || Buenas.\tn\n')
         self.assertEqual(self.keep('link-keep'), '1\tmi plan\tn\n')
         self.assertEqual(self.keep('speaker-sex-keep'), '7\tmi plan\tHola.\tn\n8\tmi plan\tHola.\tn\n')
+        self.assertEqual(self.keep('audience-keep'), AUDIENCE_HEADER + '7\tmi plan\tHola.\tn\n8\tmi plan\tHola.\tn\n')
         # A topic row's second column is the English topic.
         self.assertEqual(self.keep('dupes-keep'), 'line\tmi plan\t8\tn\n'
                          'topic\tscheme\tmi plan\tn\ntopic\tplan\tmi plan\tn\n')
-        self.assertIn('keep rows updated: 7', out)
+        self.assertEqual(self.keep('errata'), self.KEEPS['errata'].replace('\tplan\t', '\tmi plan\t'))
+        self.assertEqual(self.keep('errata-keep'),
+                         'DialogueInfo\t7\tmi plan\tn\nDialogueInfo\t8\tmi plan\tn\n')
+        self.assertIn('keep rows updated: 13', out)
+
+    def test_the_audience_check_still_matches_its_moved_row(self) -> None:
+        """Regression: audience-keep was missing from KEEP_TOPICS, so a
+        rename left its rows on the old topic, stale to the audience check."""
+        self.tree.en_master('Morrowind', [dial('plan', deleted=True)])
+        self.tree.es_file('0002_plan.json', [dial('plan'), info('7'), info('8')])
+        code, out = self.run_main('plan', 'mi plan', str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        kept = audience.read_keep(str(self.tree.layout.place('core', 'audience-keep')))
+        self.assertIsNotNone(kept.match(kept.key('7', 'mi plan', 'Hola.')))
+        self.assertIsNone(kept.match(kept.key('7', 'plan', 'Hola.')))
 
     def test_with_english_only_the_rows_of_its_lines_move(self) -> None:
         self.tree.en_master('Morrowind', [dial('plan'), info('7'), dial('scheme'), info('8')])
@@ -520,8 +546,11 @@ class KeepRowsTests(RenameTopicTest):
         self.assertEqual(self.keep('twins-keep'), self.KEEPS['twins-keep'])
         self.assertEqual(self.keep('link-keep'), self.KEEPS['link-keep'])
         self.assertEqual(self.keep('speaker-sex-keep'), '7\tplan\tHola.\tn\n8\tmi plan\tHola.\tn\n')
+        self.assertEqual(self.keep('audience-keep'), AUDIENCE_HEADER + '7\tplan\tHola.\tn\n8\tmi plan\tHola.\tn\n')
         self.assertEqual(self.keep('dupes-keep'), 'line\tmi plan\t8\tn\n'
                          'topic\tscheme\tmi plan\tn\ntopic\tplan\tplan\tn\n')
+        self.assertEqual(self.keep('errata-keep'),
+                         'DialogueInfo\t7\tplan\tn\nDialogueInfo\t8\tmi plan\tn\n')
 
 
 def store_topic(topic: str) -> Record:

@@ -574,20 +574,26 @@ class KeepTopic:
 
 
 # Each keep file's columns that name a Spanish topic id (the headers of
-# the files say what each column holds).
+# the files say what each column holds). The errata log is no keep file,
+# but its keep rows name a record as the log does (tools/build/errata.py),
+# so the two move together or the build fails both.
 KEEP_TOPICS: tuple[KeepTopic, ...] = (
     KeepTopic('twins-keep', 1, kind='topic'),
     KeepTopic('link-keep', 1),
     KeepTopic('speaker-sex-keep', 1, id_column=0),
+    KeepTopic('audience-keep', 1, id_column=0),
     KeepTopic('dupes-keep', 1, kind='line', id_column=2),
     KeepTopic('dupes-keep', 2, kind='topic', english_column=1),
+    KeepTopic('errata', 2, kind='DialogueInfo', id_column=1),
+    KeepTopic('errata-keep', 2, kind='DialogueInfo', id_column=1),
 )
 
 
 def renamed_keeps(layer: str, old: str, new: str, ids: set[str] | None,
                   english: str | None, dry_run: bool) -> int:
-    """Rename the topic in the layer's keep rows that name it (KEEP_TOPICS),
-    or each would go stale and fail its check; how many rows. Comments and
+    """Rename the topic in the layer's keep rows that name it (KEEP_TOPICS,
+    the errata log's rows too), or each would go stale and fail its check;
+    how many rows. Comments and
     every other row stay as written."""
     layout = tree()
     total = 0

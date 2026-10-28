@@ -369,7 +369,7 @@ and **Rule** (the log entry that holds the why).
   owner rules the record (drop a row, or a keep row).
 - Keep: `errata-keep.tsv` (type, id, topic, note): a record the owner
   lets yield for want of filter slots; a row whose record has room
-  fails the build.
+  fails the build. `rename_topic.py` moves its topic with the log's.
 - Rule: DEC-0534.
 
 ### `errata-base`
@@ -405,7 +405,8 @@ and **Rule** (the log entry that holds the why).
 - Fix: reword the line so it reads right to every player who hears it
   in every build, or split it by player sex.
 - Keep: `audience-keep.tsv` (id, topic, spanish, note): the exact Spanish
-  judged; an edit to the line leaves the row stale.
+  judged; an edit to the line leaves the row stale. `rename_topic.py`
+  moves its topic.
 - Rule: TOOL-0547.
 
 ### `pfp-leads`

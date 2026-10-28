@@ -743,11 +743,11 @@ Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding th
 
 ## TOOL-0502. `rename_topic` carries a rename into mod layers; `rename_cell` takes a case-only change (2026-10-24)
 
-Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`); under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, renames the file of a renamed cell as `split` names it, and moves the keep rows naming the whole cell, in the layer and each mod layer below (`tools/edit/rename_cell.py#KEEP_CELLS`).
+Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`), errata log rows too; under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, renames a renamed cell's file as `split` names it, and moves keep rows naming the whole cell, in the layer and each below (`tools/edit/rename_cell.py#KEEP_CELLS`).
 
-Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6).
+Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6). Audience and errata rows kept an old topic until KEEP_TOPICS listed them.
 
-Rejected: keying a mod layer's store and tables by the mod's English topic, which no rename touches, since every reader would map it back to the Spanish id the plugin emits; a separate command per mod layer after a core rename, a step the caller can forget.
+Rejected: keying a mod layer's store and tables by the mod's English topic, which every reader would map back to the Spanish id; a separate command per mod layer, a step the caller can forget.
 
 ## TOOL-0503. `twins` compares lines that differ only in format (2026-10-24)
 
