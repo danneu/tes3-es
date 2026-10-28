@@ -106,11 +106,13 @@ def audience(rec: Record, npcs: Npcs) -> frozenset[int]:
 @dataclass
 class Build:
     """One shipped build: its name, its lines by key (a DELETED one
-    included), each topic's spelling and its NPCs."""
+    included), each topic's spelling, its NPCs and the plugins laid over
+    the layer's (mod layer ids, then the errata's name), in order."""
     name: str
     lines: dict[LineKey, Record]
     topics: dict[str, str]
     npcs: Npcs
+    chain: tuple[str, ...] = ()
 
 
 def add_lines(records: list[Record], lines: dict[LineKey, Record],
@@ -127,13 +129,13 @@ def add_lines(records: list[Record], lines: dict[LineKey, Record],
             lines[(topic.lower(), str(rec.get('id') or '').lower())] = rec
 
 
-def overlay(name: str, base: Build, plugins: list[list[Record]]) -> Build:
-    """`base` with each plugin's lines and NPCs laid over it, in order."""
+def overlay(name: str, base: Build, plugins: list[tuple[str, list[Record]]]) -> Build:
+    """`base` with each named plugin's lines and NPCs laid over it, in order."""
     lines, topics, npcs = dict(base.lines), dict(base.topics), base.npcs
-    for records in plugins:
+    for _name, records in plugins:
         add_lines(records, lines, topics)
         npcs = npcs.with_records(records)
-    return Build(name, lines, topics, npcs)
+    return Build(name, lines, topics, npcs, tuple(n for n, _r in plugins))
 
 
 @dataclass(frozen=True)
@@ -210,9 +212,12 @@ def core_build(name: str, dirs: list[Path], topics: set[str]) -> Build:
     return Build(name, lines, spelled, Npcs(frozenset(), frozenset()).with_records(people))
 
 
-def builds_of(layer: str) -> tuple[list[Build], set[LineKey]]:
+def builds_of(layer: str, wanted: set[LineKey] | None = None
+              ) -> tuple[list[Build], set[LineKey]]:
     """Every shipped build of `layer`, the layer alone first, and the keys
-    of the lines a mod layer or the errata defines."""
+    of the lines a mod layer or the errata defines. With `wanted`, the
+    layer's own plugins are read only for those lines, and the keys are
+    `wanted`: the cheap path `Hearing` takes for a few lines."""
     layout = tree()
     mods = gen.mod_plugins(layer)
     plugins = dict(mods)
@@ -228,16 +233,106 @@ def builds_of(layer: str) -> tuple[list[Build], set[LineKey]]:
         found: dict[LineKey, Record] = {}
         add_lines(records, found, {})
         keys |= set(found)
+    if wanted is not None:
+        keys = wanted
     base = core_build(layout.layer(layer).id, layout.plugin_dirs(layer), {t for t, _i in keys})
     out = [base]
     for item in layout.descendants(layer):
         if item.mod is not None:
             chain = [other.id for other in layout.loads_after(item.id)] + [item.id]
-            out.append(overlay(item.id, base, [plugins[n] for n in chain]))
+            out.append(overlay(item.id, base, [(n, plugins[n]) for n in chain]))
     bundle = layout.bundle()
     if errata and bundle is not None:
-        out.append(overlay(bundle, base, [r for _n, r in mods] + [errata]))
+        out.append(overlay(bundle, base, mods + [(gen.ERRATA_PLUGIN, errata)]))
     return out, keys
+
+
+def owned_lines(layer: str) -> dict[str, set[LineKey]]:
+    """Each mod layer below `layer` and the lines whose text its store
+    owns (tools/mods/store.py): a build with that layer says its own
+    text there, not the layer's."""
+    from tools.mods import store  # the check itself never reads a store
+    layout = tree()
+    out: dict[str, set[LineKey]] = {}
+    for item in layout.descendants(layer):
+        if item.mod is not None:
+            found = store.read(layout, item.id)
+            out[item.id] = {(key[1], key[2]) for key, name in found.fields
+                            if key[0] == 'DialogueInfo' and name == 'text'}
+    return out
+
+
+@dataclass(frozen=True)
+class Heard:
+    """One build's audience for one line: `sexes` is empty where the build
+    does not say it, and `own` marks a mod layer's own text."""
+    build: str
+    sexes: frozenset[int]
+    own: bool
+
+
+def hearing(builds: list[Build], key: LineKey,
+            owned: dict[str, set[LineKey]]) -> list[Heard]:
+    """Who hears line `key` in each build, or nothing when the layer's
+    line is no spoken line. Whether a build says the layer's text comes
+    from the mod stores, never from the built text: a built plugin lags
+    an edit made since, the very edit a writer is making."""
+    rec = builds[0].lines.get(key) if builds else None
+    if rec is None or str((rec.get('data') or {}).get('dialogue_type') or '') not in SPLIT_KINDS:
+        return []
+    out: list[Heard] = []
+    for build in builds:
+        mine = build.lines.get(key)
+        sexes = (frozenset() if mine is None or align.deleted(mine)
+                 else audience(mine, build.npcs))
+        own = any(key in owned.get(name, set()) for name in build.chain)
+        out.append(Heard(build.name, sexes, own))
+    return out
+
+
+NEITHER = 'the builds differ: the Spanish must name neither sex'
+
+
+def heard_line(heard: list[Heard]) -> str:
+    """One line for a writer: the builds that say the layer's text,
+    grouped by audience, a plain warning where they differ, then the
+    builds that say other text or nothing."""
+    groups: dict[str, list[str]] = {}
+    rest: list[str] = []
+    for item in heard:
+        if item.own:
+            rest.append(f'{item.build}: its own text')
+        elif not item.sexes:
+            rest.append(f'{item.build}: silent')
+        else:
+            groups.setdefault(shown(item.sexes), []).append(item.build)
+    parts = [f'{", ".join(names)}: {who}' for who, names in groups.items()]
+    if len(groups) > 1:
+        parts[-1] += f' -- {NEITHER}'
+    return '; '.join(parts + rest)
+
+
+class Hearing:
+    """Who hears a few lines in every shipped build, read once: what
+    tools/edit/ctx.py and a batch item show beside a line's filters. A
+    build that cannot be read leaves every line's answer saying why."""
+
+    def __init__(self, layer: str, keys: set[LineKey]) -> None:
+        self.builds: list[Build] = []
+        self.owned: dict[str, set[LineKey]] = {}
+        self.error = ''
+        try:
+            self.builds, _keys = builds_of(layer, keys)
+            self.owned = owned_lines(layer)
+        except (gen.ErrataError, ValueError) as error:
+            self.error = str(error)
+
+    def line(self, topic: str, iid: str) -> str | None:
+        """The audience line of a line, or None for no spoken line."""
+        if self.error:
+            return f'unknown, a build cannot be read: {self.error}'
+        found = hearing(self.builds, (topic.lower(), iid.lower()), self.owned)
+        return heard_line(found) if found else None
 
 
 def main(argv: list[str] | None = None) -> int:

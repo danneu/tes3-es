@@ -1042,3 +1042,11 @@ Rule: `audience` (`tools/checks/audience.py`) finds each spoken line a mod layer
 Why: one Spanish text and clip serve every build, and PfP and the errata flip filters: "Out with it, woman!" (2462235541357816465) reached men in core and women in the bundle. `player-sex-scan` judged each layer alone, so nothing caught it.
 
 Rejected: a verdict per build in `player-sex-reviewed.tsv` (it cannot see two builds disagree); a core plus errata build (the errata masters every mod plugin and ships only in the bundle, DEC-0534).
+
+## TOOL-0548. A writer sees who hears a line in every build (2026-10-28)
+
+Rule: `just ctx` and each batch item's `context` show a spoken line's `audience`: who hears it in each shipped build (`tools/checks/audience.py#Hearing`). A build says the layer's text unless a mod store owns the line. Where builds differ, the Spanish names neither sex; the briefs judge by `audience`, not filters alone. A batch over other directories than the layer's plugins gets none.
+
+Why: RUN-A422 turned "¡Suéltalo, mujer!" into "hombre": its verifier saw only core's SameSex filter, which the errata flips, and `finish` stamped a none verdict. The `audience` gate runs only at check time.
+
+Rejected: grouping builds by built text (a built plugin lags the edit being made, hiding the flip); a ctx-only section (verifiers read batch items, not ctx).

@@ -271,6 +271,7 @@ its line in its commit; one superseding another deletes it and its cite
 - `lint` fails a multi-word Npc name's word lowered in a name the English capitalizes; a `proper-nouns.tsv` row fixes it. (TOOL-0459)
 - `speaker-sex` gates at 0 a spoken line a woman can say and reach that describes its speaker in the masculine, save `speaker-sex-keep.tsv` rows; a Not- filter bars only a match. (TOOL-0462, TOOL-0492)
 - `audience` gates at 0 a spoken line two shipped builds (core, core with each mod layer, the bundle) give one text but another player-sex audience; an `audience-keep.tsv` row excuses only the exact Spanish it judged. (TOOL-0547)
+- `just ctx` and batch items show a spoken line's `audience` in each shipped build (`tools/checks/audience.py#Hearing`; a mod store owning the text marks its own); where builds differ, the Spanish names neither sex, and briefs judge by it, not filters alone. (TOOL-0548)
 
 ## Release
 

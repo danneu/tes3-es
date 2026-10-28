@@ -385,7 +385,9 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    the female speaker's twin starts from her own line, so it keeps what
    she says of herself ("Soy plebeya"). The scan's summary lists the lines
    with a twin verdict that a `SameSex` filter already gives to a female
-   player only; those are fixed in place, not split.
+   player only; those are fixed in place, not split, unless `just ctx`
+   shows an `audience` whose builds differ: then the line names neither
+   sex (TOOL-0548).
 3. Make the twins: `cut -f1-3 tmp/core/ps/<run>.tsv > tmp/core/ps/<run>.split.tsv`,
    then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.split.tsv`.
    A row with no text column starts the twin as its male line's text,

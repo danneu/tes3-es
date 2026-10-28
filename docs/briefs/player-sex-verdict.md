@@ -56,6 +56,13 @@ NOT counted:
 Read the English to judge who is meant, and the line's context (speaker,
 filters, neighbours) when the addressee is unclear.
 
+Who hears the line is its context's `audience`, not its filters alone: a
+mod or the errata can flip a `SameSex` or `PcSex` filter on the same text
+(TOOL-0548). Where `audience` says the builds differ, both sexes hear the
+line: a word that names or genders the player ("hombre", "mujer",
+"señora") is wrong for one of them. Reword it to name neither sex; never
+swap it for the other sex's word.
+
 ## The verdict
 
 A verdict judges the whole line: its Spanish text and the Choice labels of

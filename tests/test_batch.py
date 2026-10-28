@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.edit import batch
 from tools.edit import ctx
@@ -574,6 +575,32 @@ class ContextBundleTests(unittest.TestCase):
         self.assertEqual(found.pop("topic"), "contrabando (Topic)")
         found["journals"] = [one["name"] for one in found["journals"]]
         self.assertEqual(item["context"], found)
+
+    def test_a_spoken_line_carries_who_hears_it_in_each_build(self) -> None:
+        self.quest()
+        asked: list[set[tuple[str, str]]] = []
+
+        class Hearing:
+            def line(self, topic: str, iid: str) -> str | None:
+                return f"core: male; bundle: female ({topic} {iid})"
+
+        def hearing(_args: object, lines: set[tuple[str, str]]) -> Hearing:
+            asked.append(lines)
+            return Hearing()
+
+        with mock.patch.object(batch, "layer_hearing", hearing):
+            result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual(item["context"]["audience"], "core: male; bundle: female (contrabando a2)")
+        self.assertEqual(asked, [{("contrabando", "a2")}])
+
+    def test_a_batch_over_other_directories_than_the_layer_s_gets_no_audience(self) -> None:
+        self.quest()
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertNotIn("audience", item["context"])
 
     def test_a_book_gets_no_context_and_no_journals_file(self) -> None:
         self.write_records("30_book.json", [

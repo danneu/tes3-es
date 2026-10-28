@@ -59,7 +59,9 @@ Usage:
 
         A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
         shows about the line beyond the fields above, computed by its
-        `dialogue_context` -- the speaker line, the readable filters, the
+        `dialogue_context` -- the speaker line, the readable filters, for a
+        spoken line its audience (who hears it in each shipped build, and
+        whether the builds differ, tools/checks/audience.py#heard_line), the
         result script, the neighbouring lines, the candidate English lines
         when "en" is empty, and the names of the journals the filters name.
         ctx's topic line is left out, since "meta" has it. Each named journal
@@ -221,7 +223,7 @@ import os
 import re
 import sys
 from collections.abc import Mapping, Sequence
-from typing import Any, TypeAlias, TypedDict
+from typing import TYPE_CHECKING, Any, TypeAlias, TypedDict
 
 from tools.tree import align  # noqa: E402
 from tools.edit import ctx  # noqa: E402
@@ -237,6 +239,9 @@ from tools.links import linkmap  # noqa: E402
 from tools.checks import player_sex  # noqa: E402
 from tools.terms import glossary  # noqa: E402
 from tools.tree import notes  # noqa: E402
+
+if TYPE_CHECKING:  # the builds load only when a context asks who hears a line
+    from tools.checks import audience
 
 # The placeholder tokens and book tags are the `typography` gate's
 # (tools/checks/typography.py#TOKEN, #MARKUP), so the apply and the commit
@@ -638,6 +643,22 @@ def bundle(found: ctx.DialogueContext) -> dict[str, Any]:
     return {k: v for k, v in found.items() if k != "topic"}
 
 
+def layer_hearing(args: argparse.Namespace,
+                  lines: set[tuple[str, str]]) -> audience.Hearing | None:
+    """Who hears `lines` (topic, id, lower case) in each shipped build,
+    or None when the batch reads other directories than the layer's
+    plugins, which the builds are made of."""
+    layout = tree()
+    own = {os.path.realpath(d) for d in layout.plugin_dirs(args.layer)}
+    if not own <= {os.path.realpath(d) for d in args.src_dirs}:
+        return None
+    from tools.checks import audience  # the builds load only for a context
+    found = audience.Hearing(args.layer, lines)
+    if found.error:
+        print(f"  audience unknown, a build cannot be read: {found.error}", file=sys.stderr)
+    return found
+
+
 def extract(args: argparse.Namespace) -> int:
     groups = read_report(args.report)
     skip = variety.read_skip(args.skip if args.skip else variety.protected_lists(args.layer))
@@ -703,6 +724,10 @@ def extract(args: argparse.Namespace) -> int:
     ctx_rows: tuple[ctx.EnglishLookup, str] | None = None
     # The English result scripts, read only when a script item needs one.
     scripts: dict[str, str] | None = None
+    # Who hears each line in every shipped build (tools/checks/audience.py),
+    # read once for every line of the batch when the first context needs it.
+    hearing: audience.Hearing | None = None
+    heard = False
 
     out, missing = [], []
     noted: list[tuple[dict[str, Any], dict[str, Any], str, str | None]] = []
@@ -802,10 +827,14 @@ def extract(args: argparse.Namespace) -> int:
                 if ctx_rows is None:
                     rows, digest = ctx.read_snapshot(args.aligned)
                     ctx_rows = (ctx.english_lookup(rows), digest)
+                if not heard:
+                    heard = True
+                    hearing = layer_hearing(args, {(k[2], k[1]) for k in found
+                                                   if k[0] == "DialogueInfo"})
                 item["context"] = bundle(ctx.dialogue_context(
                     rec, str(rec.get("id", rid)), topics[key][0], en, tree,
                     ctx_rows[0], args.aligned, ctx_rows[1],
-                    paths[key][shown]))
+                    paths[key][shown], hearing))
             out.append(item)
 
     for (item, *_rest), shown_note in zip(noted, notes.notes_shown(

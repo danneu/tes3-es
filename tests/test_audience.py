@@ -67,6 +67,51 @@ class AudienceTest(unittest.TestCase):
         self.assertEqual([f.heard for f in out], [(('pfp', 'female'), ('bundle', 'either'))])
 
 
+class HearingTest(unittest.TestCase):
+    """What ctx and a batch item show a writer: who hears one line in each build."""
+
+    def heard(self, *builds: audience.Build,
+              owned: dict[str, set[audience.LineKey]] | None = None) -> str:
+        found = audience.hearing(list(builds), ('hello', '1'), owned or {})
+        return audience.heard_line(found)
+
+    def test_builds_that_differ_say_the_spanish_must_name_neither_sex(self) -> None:
+        core = build('core', line('¡Suéltalo, mujer!', condition('SameSex', 1)))
+        flipped = line('¡Suéltalo, mujer!', condition('SameSex', 0))
+        pfp = audience.Build('pfp', {('hello', '1'): flipped}, {}, NOBODY, ('pfp',))
+        both = audience.Build('bundle', {('hello', '1'): flipped}, {}, NOBODY,
+                              ('pfp', 'errata'))
+        self.assertEqual(self.heard(core, pfp, both),
+                         'core: male; pfp, bundle: female -- ' + audience.NEITHER)
+
+    def test_builds_that_agree_name_their_one_audience(self) -> None:
+        rec = line('¿Sí?', condition('PcSex', 0))
+        self.assertEqual(self.heard(build('core', rec), build('pfp', rec)), 'core, pfp: male')
+
+    def test_the_store_not_the_built_text_says_whose_text_a_build_says(self) -> None:
+        """Intent: a build says the layer's text unless a mod layer in it owns the line.
+        Why it exists: RUN-A422's verifier could not see the errata flip a line, and a
+        built plugin made before an edit holds the old text, so grouping builds by built
+        text would hide the flip from the writer making that edit.
+        Scenario: core's line was just edited; pfp's build holds the old text."""
+        core = build('core', line('¡Suéltalo, mujer!', condition('SameSex', 1)))
+        lagging = audience.Build('pfp', {('hello', '1'): line('¡Suéltalo!', condition(
+            'SameSex', 0))}, {}, NOBODY, ('pfp',))
+        self.assertIn(audience.NEITHER, self.heard(core, lagging))
+        self.assertEqual(self.heard(core, lagging, owned={'pfp': {('hello', '1')}}),
+                         'core: male; pfp: its own text')
+
+    def test_a_build_that_drops_the_line_is_silent(self) -> None:
+        self.assertEqual(self.heard(build('core', line('hermano', condition('PcSex', 0))),
+                                    build('pfp', line('hermano', flags='DELETED'))),
+                         'core: male; pfp: silent')
+
+    def test_a_line_nobody_speaks_has_no_audience(self) -> None:
+        journal = line('Hablé con él.')
+        journal['data']['dialogue_type'] = 'Journal'
+        self.assertEqual(audience.hearing([build('core', journal)], ('hello', '1'), {}), [])
+
+
 class KeepTest(unittest.TestCase):
     def keep(self, *rows: str) -> keeps.Keeps:
         handle, path = tempfile.mkstemp(suffix='.tsv')

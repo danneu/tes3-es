@@ -28,6 +28,12 @@ have nothing to say are left out.
     topic:               the Dialogue record the entry lives under, and its
                          dialogue_type
     filters:             one readable line per filter
+    audience:            a spoken line: who hears it in each shipped build
+                         (core, core with each mod layer, the bundle with
+                         the errata), as tools/checks/audience.py reads
+                         them; a mod layer or the errata can flip a
+                         player-sex filter, and where the builds differ
+                         the line says the Spanish must name neither sex
     script:              the entry's result script, when it has one
     journal:             every entry of a Journal topic a filter names, so
                          the quest situation the line is said in is visible
@@ -68,8 +74,8 @@ comes from aligned.tsv, which `just align` writes. A mod layer's record is
 shown by tools/mods/ctx.py instead: the mod's English and our own or
 core's Spanish of each string.
 
-The speaker, topic, filters, script, journal, neighbours and candidates
-sections are computed by `dialogue_context` and printed from it;
+The speaker, topic, filters, audience, script, journal, neighbours and
+candidates sections are computed by `dialogue_context` and printed from it;
 `batch.py extract` bundles the same data into each DialogueInfo item's
 `context` (TOOL-0327).
 """
@@ -80,7 +86,7 @@ import io
 import json
 import os
 import sys
-from typing import Any, NamedTuple, Protocol, TypedDict
+from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypedDict
 
 from tools.tree import align  # noqa: E402
 from tools.tree import markers
@@ -94,6 +100,9 @@ from tools.links import linkmap  # noqa: E402
 from tools.links import phrase_forms
 from tools.mods.store import words
 from tools.repo import ROOT  # noqa: E402
+
+if TYPE_CHECKING:  # the builds load only when a line asks who hears it
+    from tools.checks.audience import Hearing
 
 HERE = str(ROOT)
 # The twins cache; None puts it beside the aligned table (a test points it elsewhere).
@@ -484,6 +493,11 @@ def main(argv: list[str] | None = None) -> int:
         rtype = str(rec.get("type"))
         group = topic if rtype == "DialogueInfo" else None
         by_key.setdefault((rtype, group), []).append((path, topic, rec))
+    # Who hears each line in every shipped build, read once for them all.
+    lines = {(str(t or "").lower(), str(r.get("id") or "").lower())
+             for _p, t, r in src.hits if r.get("type") == "DialogueInfo" and t}
+    from tools.checks.audience import Hearing
+    args.hearing = Hearing(layer, lines) if lines else None
     for (rtype, topic), copies in by_key.items():
         # Each file can have its own English counterpart and field scopes.
         for copy in copies:
@@ -634,6 +648,7 @@ class DialogueContext(TypedDict, total=False):
     speaker: str
     topic: str
     filters: list[str]
+    audience: str      # tools/checks/audience.py#heard_line
     script: str
     journals: list[Journal]
     neighbours: dict[str, Neighbour]   # "prev" and "next"
@@ -680,8 +695,10 @@ def entry_index(src: Src, rid: str, topic: str | None,
 def dialogue_context(rec: dict[str, Any], rid: str, topic: str | None, en_text: str,
                      src: Src, en_of: EnglishLookup, tsv: str,
                      tsv_sha256: str | None = None,
-                     source: str | None = None) -> DialogueContext:
-    """Speaker, topic, filters, script, journals, neighbours and candidates."""
+                     source: str | None = None,
+                     hearing: "Hearing | None" = None) -> DialogueContext:
+    """Speaker, topic, filters, audience (with `hearing`), script,
+    journals, neighbours and candidates."""
     out: DialogueContext = {"speaker": speaker_line(rec)}
     at = entry_index(src, rid, topic, source)
     info = src.infos[at] if at is not None else None
@@ -691,6 +708,9 @@ def dialogue_context(rec: dict[str, Any], rid: str, topic: str | None, en_text: 
     filters = rec.get("filters") or []
     if filters:
         out["filters"] = [filter_line(flt) for flt in filters]
+    heard = hearing.line(topic or "", rid) if hearing is not None and topic else None
+    if heard:
+        out["audience"] = heard
     if (rec.get("script_text") or "").strip():
         out["script"] = " ; ".join(rec["script_text"].split("\n"))
 
@@ -727,7 +747,8 @@ def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text:
                       rows: list[ContextRow], src: Src, args: argparse.Namespace,
                       source: str | None = None) -> None:
     found = dialogue_context(rec, rid, topic, en_text, src, args.en_of,
-                             args.aligned, args.aligned_sha256, source)
+                             args.aligned, args.aligned_sha256, source,
+                             getattr(args, "hearing", None))
     show_dialogue(found)
     if args.twins:
         at = entry_index(src, rid, topic, source)
@@ -743,6 +764,8 @@ def show_dialogue(found: DialogueContext) -> None:
         print("filters:")
         for line in found["filters"]:
             print(f"  {line}")
+    if "audience" in found:
+        print("audience: " + found["audience"])
     if "script" in found:
         print("script: " + found["script"])
     for one in found.get("journals", []):

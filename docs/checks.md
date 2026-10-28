@@ -577,7 +577,7 @@ tools write the data files; edit them by hand only where noted.
 - `just find "<text>" [layer]`: find the record of a phrase seen in game.
 - `just en [<type>] <id> [layer]`: a record's English and Spanish.
 - `just ctx [<type>] <id> [--full] [--layer <id>]`: all the context for one
-  record: note, terms, speaker, filters, journal, twins, links.
+  record: note, terms, speaker, filters, audience, journal, twins, links.
 - `just term <form|id> [--layer <id>] [--json]`: the settled rendering and
   its reason; run it before disputing one.
 - `just note pin|set|drop <type> <id> [text] [--topic T]`: write, re-pin or

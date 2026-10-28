@@ -33,7 +33,13 @@ Each item is the `text` of one voiced line. `flags` holds one entry,
   `{"half": "male" | "female", "other_id", "other_es"}`.
 - `context` gives the speaker's race and sex, the filters (disposition,
   weather, health, clothing, `PcSex`) and the neighbours. A Hello line at
-  disposition 90 is warm; at 30 it is cold. Let the filters set the tone.
+  disposition 90 is warm; at 30 it is cold. Let the filters set the tone,
+  but not who hears the line: that is `context.audience`, each shipped
+  build's listener (core, PfP, the bundle with the errata), since a mod or
+  the errata can flip a `SameSex` or `PcSex` filter on one text and clip.
+  Where it says the builds differ, the Spanish must name neither sex: no
+  "hombre", "mujer", "señora" or gendered ending for the player
+  (TOOL-0548).
 
 ## The rule
 
