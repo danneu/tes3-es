@@ -80,19 +80,12 @@ earlier owner call go to the owner.
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the project's end.
 - **Lines to voice again** (DEC-0399; owner). RUN-A350 deleted 7 clips
-  that did not say their text: a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
-  bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022; RUN-A371 deleted
-  a/m/Atk_AM003 (24269295112880914218); the Voice-drift run deleted
-  b/m/Atk_BM008, a/m/Hlo_AM011, Hlo_AM016, Hlo_AM027, a/f/Hlo_AF011,
-  Hlo_AF012 (DEC-0455); the release audit deleted a/m/Atk_AM002
-  (17319245691500610508: the English hisses, the clip growled);
-  RUN-A422 deleted, for the owner's new wording, a/m/Hlo_AM109,
-  AM109F, AM115, AM132, bIdl_AM002, a/f/Hlo_AF115, AF132,
-  o/m/Atk_OM005, Hlo_OM013, OM050, OM090, o/f/Atk_OF005,
-  n/m/Hlo_NM031 to NM039, bHlo_NM005, h/f/Hlo_HF014, HF014F, HF028,
-  HF087, HF135, HF135F, HF136; DEC-0364's healer wording deleted
-  a/m/Hlo_AM078, AM078F, AM103, AM103F, a/f/Hlo_AF078, AF078F, AF103,
-  AF103F; RUN-A423 deleted 356 more, named in its commit. Their lines, and 138079613065014340
+  that did not say their text: n/m/Hlo_NM019, Hlo_NM022; the
+  Voice-drift run deleted b/m/Atk_BM008 (DEC-0455); RUN-A422 deleted,
+  for the owner's new wording, o/m/Atk_OM005, Hlo_OM013, OM050, OM090,
+  o/f/Atk_OF005, n/m/Hlo_NM031 to NM039, bHlo_NM005, h/f/Hlo_HF014,
+  HF014F, HF028, HF087, HF135, HF135F, HF136; RUN-A423 deleted 356
+  more, named in its commit; the Argonian banks are voiced again. Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.
