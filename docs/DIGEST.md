@@ -281,5 +281,6 @@ its line in its commit; one superseding another deletes it and its cite
 - `just bsa` packs the tracked asset overrides for the custom engine only (`justfile#bsa`).
 - A Spanish plugin, its directory and companions take the English plugin's name plus " (es)" (`Morrowind (es).esp`); `content=` lines are unquoted. Each masters the Spanish plugins before it: a wrong order fails to load. (TOOL-0370, TOOL-0504)
 - A mod layer's plugin is its pinned mod on core: logic less `overrides.tsv`; core's order, renames, clones, journal flags; sex splits, its own too; own text else core's (same English, reviewed format, clip); a voiced line's own text must say the clip. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536)
+- A twin whose line a mod moves to another recording plays that path plus F when that is a Spanish clip, and says its text. (TOOL-0546)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
 - The release ships `layers/core/assets/l10n` (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` names Bethesda and the AI voices and credits no upstream translation; a public release ships only own art. (DEC-0469)

@@ -923,15 +923,17 @@ class Generator:
         at = places.get(fold(rid))
         return order[at] if at is not None else None
 
-    @staticmethod
-    def split(out: Record, half: Half, male: Record | None) -> None:
+    def split(self, out: Record, half: Half, male: Record | None) -> None:
         """Add to `out`, the mod's line under a half's id, what the parent's
         split gives that half: its PcSex filter, in the highest slot the
         mod's filters leave free (align.free_slot, as `player_sex split`
         places it), and its speaker sex. A twin keeps the parent's sound
         rule (DEC-0399, DEC-0415): on its male line's path it plays the
         male half's clip, on its own path the male half's path plus F.
-        `male` is the parent's record of the line the half copies."""
+        A twin whose male line the mod moves to another recording follows
+        it to that path plus F when that is a Spanish clip, which says the
+        same words (align.twin_sound_path). `male` is the parent's record
+        of the line the half copies."""
         if half.pc_sex is not None:
             filters = list(out.get('filters') or [])
             if any(f.get('function') == align.PC_SEX for f in filters):
@@ -954,9 +956,14 @@ class Generator:
                                'the parent splits by speaker sex', SPLIT_CLASH)
             data['speaker_sex'] = half.speaker_sex
             out['data'] = data
-        if male is not None and align.twin_sound(half.record, male) == 'own':
-            path = str(out.get('sound_path') or '')
-            if fold(path).replace('\\', '/') != fold(male.get('sound_path')).replace('\\', '/'):
+        if male is None:
+            return
+        path = str(out.get('sound_path') or '')
+        moved = fold(path).replace('\\', '/') != fold(male.get('sound_path')).replace('\\', '/')
+        if moved and path and self.maps.spanish_clip(align.twin_sound_path(path)):
+            out['sound_path'] = align.twin_sound_path(path)
+        elif align.twin_sound(half.record, male) == 'own':
+            if moved:
                 raise MapError(f'its twin {half.id} plays its own clip of '
                                f'{male.get("sound_path")!r}, and the mod plays {path!r}',
                                SPLIT_SOUND)
@@ -1141,10 +1148,14 @@ class Generator:
         the parent's record of the half, while the parent's line plays that
         clip; else that of the parent's lines that own the clip
         (renames.py#Maps.clip_owners), which must agree. A twin of a line
-        that moved onto another line's clip has no such text."""
-        clip = self.maps.spanish_clip(str(rec.get('sound_path') or ''))
+        that moved onto another line's clip plays that clip plus F when it
+        is a Spanish clip (`split`), and takes its owners' text; else it has
+        no such text."""
+        path = str(rec.get('sound_path') or '')
+        clip = self.maps.spanish_clip(path)
         if clip is None:
             return None
+        twin_clip = self.maps.spanish_clip(align.twin_sound_path(path)) if at.twin_of else None
         line = self.parent_line(at.topic, at.twin_of or at.id) if at.topic else None
         here = line.record if line is not None else None
 
@@ -1152,13 +1163,16 @@ class Generator:
             if parent is not None and here is not None and renames_clip_key(
                     str(here.get('sound_path') or '')) == clip:
                 return str(parent.get('text') or '')
+            said = clip
             if at.twin_of:
-                raise MapError(f'its male line plays the clip {clip}, which the parent\'s line '
-                               'does not, so no twin text says it', VOICE_OWNERS)
+                if twin_clip is None:
+                    raise MapError(f'its male line plays the clip {clip}, which the parent\'s '
+                                   'line does not, so no twin text says it', VOICE_OWNERS)
+                said = twin_clip
             texts = list(dict.fromkeys(str(owner.get('text') or '')
-                                       for owner in self.maps.clip_owners.get(clip, [])))
+                                       for owner in self.maps.clip_owners.get(said, [])))
             if len(texts) != 1:
-                raise MapError(f'the parent\'s lines on {clip} say {len(texts)} texts: '
+                raise MapError(f'the parent\'s lines on {said} say {len(texts)} texts: '
                                + ' | '.join(texts), VOICE_OWNERS)
             return texts[0]
         return text

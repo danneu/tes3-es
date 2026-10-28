@@ -1026,3 +1026,11 @@ Rule: `just voice-unit <bank> <name>` (`tools/runs/voice_unit.py`) starts from o
 Why: 209 of 247 b/f lines share topic and English with other banks, and twins holds them to one text, so a bank-only run fails at finish. `extract --chunk` can split a group between two writers.
 
 Rejected: units by topic from `prose-plan.tsv` (split a clip shared by Hello and Intruder); one item per group copied out by script (breaks speaker-sex agreement); runs per bank (reread voiced lines).
+
+## TOOL-0546. A twin follows its line onto another recording (2026-10-28)
+
+Rule: When a mod moves a line the parent splits by player sex onto another recording, the twin plays that path plus F if it is a Spanish clip, and a twin whose text the mod changes says that clip's text (`tools/mods/generate.py#Generator.split`, `#Generator.voice`). With no such clip, a twin that had its own clip still stops the build.
+
+Why: PfP moves the male Breton Hello 306018952344118575 from Hlo_BM050 to Hlo_BM049, which says the same words. Once the owner voiced both twins, the build refused the line, though Hlo_BM049F already said its twin's text.
+
+Rejected: an override keeping the vanilla path (a DEVIATIONS entry for a fix that needs none); the twin playing its male line's clip (a woman hears the masculine).

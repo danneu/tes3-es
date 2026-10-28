@@ -160,6 +160,45 @@ class VoiceTests(Fixture):
         self.assertEqual([(s.where.id, s.english) for s in listed], [('k1', 'Kept one, fixed.')])
 
 
+class MovedTwinTests(Fixture):
+    @staticmethod
+    def core() -> dict[str, list[Record]]:
+        """Core's k1 and k2 each split by player sex, every half on its own
+        Spanish clip: X1, X1F, X2, X2F."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'),
+            fx.info('k1', '', 'Uno.', 'k1F', sound_path=CLIP, filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', sound_path='Vo\\a\\m\\X1F.mp3',
+                    filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.', 'k2F', sound_path='Vo\\a\\m\\X2.mp3',
+                    filters=[fx.pc_sex(0)]),
+            fx.info('k2F', 'k2', 'Dos, ella.', sound_path='Vo\\a\\m\\X2F.mp3',
+                    filters=[fx.pc_sex(1)])]
+        return core
+
+    def test_a_twin_follows_its_line_onto_another_recording(self) -> None:
+        # PfP moves the male Breton Hello 306018952344118575 from Hlo_BM050
+        # to Hlo_BM049, which says the same; its twin, on its own clip of
+        # Hlo_BM050, plays Hlo_BM049F and, where the English changes too,
+        # says what that clip says.
+        records = fx.source()
+        records[8].update(sound_path=CLIP, text='Kept two, fixed.')
+        clips = ('a/m/X1.mp3', 'a/m/X1F.mp3', 'a/m/X2.mp3', 'a/m/X2F.mp3')
+        self.make(records, self.core(), clips=clips)
+        made = self.run_build()
+        lines = {r.get('id'): r for r in made.records}
+        self.assertEqual(lines['k2F']['sound_path'], 'Vo\\a\\m\\X1F.mp3')
+        self.assertEqual((lines['k2']['text'], lines['k2F']['text']), ('Uno.', 'Una.'))
+        self.assertEqual([r.reason for r in made.refused], [])
+
+    def test_a_twin_with_no_clip_on_the_new_recording_is_refused(self) -> None:
+        records = fx.source()
+        records[8]['sound_path'] = CLIP
+        self.make(records, self.core(), clips=('a/m/X1.mp3', 'a/m/X2.mp3', 'a/m/X2F.mp3'))
+        self.assertIn(generate.SPLIT_SOUND, [r.reason for r in self.run_build().refused])
+
+
 class TwinReviewTests(Fixture):
     def test_a_twin_takes_core_once_its_male_lines_format_change_is_reviewed(self) -> None:
         core = fx.core()
