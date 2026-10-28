@@ -134,6 +134,25 @@ class VoiceTests(Fixture):
         self.assertEqual(self.strings(made)['k1'], (generate.VOICED, 'Uno.'))
         self.assertEqual(made.problems, [])
 
+    def test_a_line_kept_whole_on_a_spanish_clip_keeps_the_clip_text(self) -> None:
+        # PfP's Hello 2417221022352131888, which the layer keeps whole
+        # (DEV-PFP-3), moves onto a clip the owner has voiced; refusing it
+        # for want of our own Spanish broke the build after the take.
+        class NoStore:
+            @staticmethod
+            def field(key: Any, name: str) -> None:
+                return None
+
+        texts = generate.Texts(NoStore(), None)  # type: ignore[arg-type]
+        at = generate.Where('DialogueInfo:kept:k1', ('DialogueInfo', 'kept', 'k1'),
+                            'DialogueInfo', 'k1', 'kept', 'Voice', unsplit='DEV-X-1')
+        self.assertEqual(texts.spanish(at, 'text', 'Kept one, fixed.', None,
+                                       voice=lambda: 'Uno.'), 'Uno.')
+        self.assertEqual(texts.strings[-1].status, generate.VOICED)
+        with self.assertRaises(generate.MapError) as raised:
+            texts.spanish(at, 'text', 'Kept one, fixed.', None)
+        self.assertEqual(raised.exception.reason, generate.UNSPLIT_STRING)
+
     def test_the_strings_list_names_the_voiced_lines(self) -> None:
         self.make(self.source(), self.core())
         listed = mod_strings.selected(self.tree, 'ed', mod_strings.Selection(

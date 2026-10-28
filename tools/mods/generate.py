@@ -362,6 +362,10 @@ class Texts:
         if failed is not None and failed.reason != NEW_STRING:
             raise failed
         missing = f'no Spanish of ours for {english!r} (english {digest})'
+        if at.unsplit and voice is not None:
+            # A line the layer keeps whole needs our own Spanish, which a
+            # Spanish clip never takes: it says the clip's text.
+            return voiced()
         if at.unsplit:
             raise refuse(f'{missing}; the layer keeps the split line whole ({at.unsplit}), so '
                          "neither half's Spanish fits", UNSPLIT_STRING)
