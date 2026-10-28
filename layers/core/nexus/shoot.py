@@ -118,8 +118,11 @@ def write_female_player(path: Path) -> None:
     subprocess.run(["tes3conv", str(source), str(path)], check=True)
 
 
-def write_profile(scene: dict[str, Any], female: bool) -> tuple[Path, int]:
-    """The scene's OpenMW profile and the game view's height in pixels."""
+def write_profile(scene: dict[str, Any], female: bool,
+                  kit: str = "tes3es_shots") -> tuple[Path, int]:
+    """The scene's OpenMW profile and the game view's height in pixels. `kit`
+    names the staging scripts in lua/: lua/<kit>.omwscripts, which reads
+    the scene from scripts/<kit>/scene.lua."""
     profile = WORK / "profile"
     # playtest copies settings.cfg only once; each scene starts from the
     # player's own.
@@ -131,13 +134,13 @@ def write_profile(scene: dict[str, Any], female: bool) -> tuple[Path, int]:
                         scene.get("settings", {}))
     (profile / "settings.cfg").write_text(cfg, encoding="utf-8")
     data = WORK / "data"
-    (data / "scripts" / "tes3es_shots").mkdir(parents=True, exist_ok=True)
+    (data / "scripts" / kit).mkdir(parents=True, exist_ok=True)
     staged = {k: v for k, v in scene.items()
               if k not in ("settings", "clicks", "start", "split")}
     staged["female"] = female
-    (data / "scripts" / "tes3es_shots" / "scene.lua").write_text(
+    (data / "scripts" / kit / "scene.lua").write_text(
         f"return {lua(staged)}\n", encoding="utf-8")
-    content = ["tes3es_shots.omwscripts"]
+    content = [f"{kit}.omwscripts"]
     if female:
         write_female_player(data / FEMALE_PLAYER)
         content.append(FEMALE_PLAYER)

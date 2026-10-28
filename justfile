@@ -562,12 +562,28 @@ play *args: playtest-build
 # Stages each scene of scenes.toml in the core layer's nexus part in
 # OpenMW and writes the part's screenshots/<scene>.png (macOS; hands off
 # the mouse while it runs). Names pick scenes; with none, it takes them all.
+# --no-build skips the build when nothing changed since the last one.
 # Take the Nexus screenshots
 [positional-arguments]
-nexus-shots *names: playtest-build
+nexus-shots *names:
     #!/usr/bin/env bash
     set -euo pipefail
+    if [ "${1:-}" = "--no-build" ]; then shift; else just playtest-build; fi
     python3 "$({{layout}} path core nexus)/shoot.py" "$@"
+
+# Records each shot of reel.toml in the core layer's nexus part in OpenMW,
+# with its sound, and writes tmp/nexus-reel/<shot>.mp4 (macOS; hands off
+# the mouse while it runs), then joins every shot's clip into
+# tmp/nexus-reel/reel.mp4. Names pick shots to record; with none, it
+# records them all. --join records nothing and only joins. --no-build
+# skips the build when nothing changed since the last one.
+# Record the Nexus video's shots
+[positional-arguments]
+nexus-reel *names:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "${1:-}" = "--no-build" ]; then shift; else just playtest-build; fi
+    python3 "$({{layout}} path core nexus)/reel.py" "$@"
 
 # Place a mod layer's English source (and its readme) where its pin expects it
 mod-fetch layer file readme="":

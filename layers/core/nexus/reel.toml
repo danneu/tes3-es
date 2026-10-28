@@ -1,0 +1,32 @@
+# The Nexus video, one table per shot, in order. `reel.py` stages each in
+# OpenMW, records the window and its sound, and cuts the shot from the
+# recording between the staging script's markers.
+#
+# start     the cell OpenMW starts in; without it OpenMW starts a new game,
+#           character creation and all
+# speaker   the NPC whose line ends the shot: it ends `tail` seconds after
+#           they stop talking
+# line      the voice file the speaker says `lead` seconds into the shot,
+#           as the game's records name it; reel.py takes its subtitle from
+#           the record that names it. Without it, the shot waits for
+#           whatever line the speaker says.
+# lead      seconds before the speaker says `line`
+# tail      seconds the shot runs on after the line ends
+# script    the speaker's local script variables to set before the shot
+#           starts, to keep the game's own script from interfering
+# look      the camera's pitch eased from `from` to `to` (radians, down is
+#           positive) over `seconds`, starting `after` seconds in
+# limit     seconds before the shot gives up
+# settings  settings.cfg values for this shot, by section, over the reel's
+#           own (reel.py#SETTINGS)
+
+[boat]
+# The game's opening: the player wakes in the prison ship's hold, facing
+# Jiub, who asks their name. The camera stays as the game sets it.
+speaker = "chargen name"  # Jiub
+line = 'Vo\Misc\CharGenName1.wav'
+lead = 1.5
+tail = 1.0
+# CharGenNameNPC has no branch for state 5, so it neither says the line
+# itself nor opens the name menu after it.
+script = { state = 5 }
