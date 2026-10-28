@@ -153,11 +153,12 @@ Cost: a woman hears the male line's words: the English recording, or a
 Spanish clip in the masculine.
 
 ## DEV-CORE-12. Voice lines follow their sex filter, not the English (2026-10-24)
-Source: five Hello lines say "sir" to a woman or "madame" to a man, by
+Source: Hello lines say "sir" to a woman or "madame" to a man, by
 their PcSex or SameSex filter.
-Ours: they say "señora" to her and "señor" to him.
-Records: Hello 480311581823216025, 3375291193212815445, 11541843770315869,
-20085321582321413018 and 10570200281965220368.
+Ours: they say "señora" to her and "señor" to him; a line whose filter
+PfP and the errata flip drops the title, since one clip serves both.
+Records: Hello 480311581823216025 and 3375291193212815445; titleless
+11541843770315869, 20085321582321413018 and 10570200281965220368.
 Why: DEC-0359.
 
 ## DEV-CORE-13. English slips are repaired by their intent (2026-10-24)
