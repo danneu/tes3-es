@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -34,6 +35,8 @@ MAX_SAMPLE_SECONDS: float = 600.0
 REVIEW_HISTORY: int = 10
 # How many lines the sidebar's search lists; it says how many more matched.
 FIND_LIMIT: int = 50
+# How many of a group's most used directions the review card offers.
+TAG_COMBOS: int = 5
 
 REPO_ROOT: Path = ROOT
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
@@ -198,6 +201,29 @@ def find_lines(files: list[dict[str, Any]], query: str, limit: int) -> dict[str,
             matches.append({"path": entry["path"], "group": entry["group"],
                             "english": entry["english"], "spanish": entry["spanish"]})
     return {"matches": matches, "total": total}
+
+
+def tag_combos(files: list[dict[str, Any]], provenance: dict[str, Any], group: str,
+               limit: int) -> list[dict[str, Any]]:
+    """The directions the group's clips in use were made with, most used
+    first, so the owner can reuse one that worked for this voice. A combo is
+    its set of tags: the same tags in another order count together and show
+    in their most used order."""
+    counts: dict[frozenset[str], Counter[str]] = {}
+    for entry in files:
+        if entry["group"] != group:
+            continue
+        made = provenance.get(entry["path"])
+        if not isinstance(made, dict) or "candidate" not in made:
+            continue
+        direction = tones.plain_direction(str(made.get("direction") or ""))
+        if direction:
+            key = frozenset(direction.casefold().split(","))
+            counts.setdefault(key, Counter())[direction] += 1
+    combos = [{"direction": spelled.most_common(1)[0][0], "count": sum(spelled.values())}
+              for spelled in counts.values()]
+    combos.sort(key=lambda combo: (-combo["count"], combo["direction"]))
+    return combos[:limit]
 
 
 def duration_sources(entries: list[dict[str, Any]], spanish: set[str], vo_root: Path,
@@ -464,7 +490,7 @@ class State:
             "voice_id": config.get("voice_id", ""),
             "voice_name": config.get("voice_name", ""),
             "model_id": model_id,
-            "settings": settings,
+            "settings": eleven.applied_settings(settings, model_id),
             "tone": tone.name,
             "text": spoken,
             "source_text": entry["spanish"] or "",
@@ -773,6 +799,9 @@ class State:
                 "tone": tone.name,
                 "reviewed": reviewed,
                 "reason": made.get("reason") if mark else None,
+                # the tags the clip was made with, as the card's direction box reads them
+                "direction": (None if mark
+                              else tones.plain_direction(str(made.get("direction") or ""))),
                 "english": entry["english"],
                 "spanish": entry["spanish"],
             })
@@ -1126,7 +1155,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"queue": state.review_queue(), "history": state.review_history()})
             return
         if raw == ["file"]:
-            self.send_json(state.file_json(state.entry((query.get("path") or [""])[0])))
+            entry = state.entry((query.get("path") or [""])[0])
+            found = state.file_json(entry)
+            found["tag_combos"] = tag_combos(state.catalog().files, state.store.provenance(),
+                                             entry["group"], TAG_COMBOS)
+            self.send_json(found)
             return
         if raw == ["find"]:
             self.send_json(find_lines(state.catalog().files, (query.get("q") or [""])[0],

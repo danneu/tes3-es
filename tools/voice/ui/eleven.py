@@ -28,6 +28,12 @@ MODELS: tuple[str, ...] = (
 # Models that read [bracketed] audio tags as delivery directions; the others
 # would speak them aloud.
 TAG_MODELS: frozenset[str] = frozenset({"eleven_v3", "eleven_v4", "eleven_v4_turbo"})
+# The voice settings a model reads. Eleven v4 takes stability and similarity
+# alone; style, speed and speaker boost are gone, and tags steer pace and mood
+# instead (https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4).
+SETTINGS: tuple[str, ...] = ("stability", "similarity_boost", "style", "use_speaker_boost", "speed")
+V4_MODELS: frozenset[str] = frozenset({"eleven_v4", "eleven_v4_turbo"})
+V4_SETTINGS: tuple[str, ...] = ("stability", "similarity_boost")
 
 _ENVRC_LINE = re.compile(
     r"^\s*(?:export\s+)?" + KEY_NAME + r"\s*=\s*[\"']?([^\"'\s#]+)[\"']?\s*$"
@@ -188,7 +194,7 @@ class ElevenClient:
         body: dict[str, Any] = {
             "text": text,
             "model_id": model_id or DEFAULT_MODEL,
-            "voice_settings": voice_settings(settings),
+            "voice_settings": voice_settings(settings, model_id or DEFAULT_MODEL),
         }
         if seed is not None:
             body["seed"] = seed
@@ -279,17 +285,30 @@ def directed_text(direction: str, text: str, model_id: str) -> str:
     return f"{direction} {text}"
 
 
-def voice_settings(settings: dict[str, Any]) -> dict[str, Any]:
-    """Return the voice_settings body, dropping speed when it is neutral."""
+def model_settings(model_id: str) -> tuple[str, ...]:
+    """The voice settings model_id reads; it ignores the rest."""
+    return V4_SETTINGS if model_id in V4_MODELS else SETTINGS
+
+
+def applied_settings(settings: dict[str, Any], model_id: str) -> dict[str, Any]:
+    """The settings model_id reads, as a take records them."""
+    names = model_settings(model_id)
+    return {name: value for name, value in settings.items() if name in names}
+
+
+def voice_settings(settings: dict[str, Any], model_id: str) -> dict[str, Any]:
+    """Return the voice_settings body: only what model_id reads, and no speed
+    when it is neutral."""
+    names = model_settings(model_id)
     prepared: dict[str, Any] = {}
     for name in ("stability", "similarity_boost", "style"):
         value = settings.get(name)
-        if isinstance(value, (int, float)):
+        if name in names and isinstance(value, (int, float)):
             prepared[name] = float(value)
     boost = settings.get("use_speaker_boost")
-    if isinstance(boost, bool):
+    if "use_speaker_boost" in names and isinstance(boost, bool):
         prepared["use_speaker_boost"] = boost
     speed = settings.get("speed")
-    if isinstance(speed, (int, float)) and float(speed) != 1.0:
+    if "speed" in names and isinstance(speed, (int, float)) and float(speed) != 1.0:
         prepared["speed"] = float(speed)
     return prepared

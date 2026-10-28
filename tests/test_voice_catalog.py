@@ -208,14 +208,23 @@ class RecordTests(unittest.TestCase):
 
 class VoiceSettingsTests(unittest.TestCase):
     def test_neutral_speed_is_not_sent(self) -> None:
-        prepared = eleven.voice_settings(dict(store.DEFAULT_SETTINGS))
+        prepared = eleven.voice_settings(dict(store.DEFAULT_SETTINGS), "eleven_multilingual_v2")
         self.assertNotIn("speed", prepared)
         self.assertEqual(prepared["stability"], 0.5)
         self.assertTrue(prepared["use_speaker_boost"])
 
     def test_a_changed_speed_is_sent(self) -> None:
-        prepared = eleven.voice_settings({**store.DEFAULT_SETTINGS, "speed": 0.9})
+        prepared = eleven.voice_settings({**store.DEFAULT_SETTINGS, "speed": 0.9},
+                                         "eleven_multilingual_v2")
         self.assertEqual(prepared["speed"], 0.9)
+
+    def test_v4_gets_only_stability_and_similarity(self) -> None:
+        settings = {**store.DEFAULT_SETTINGS, "speed": 0.9, "style": 0.3}
+        for model in ("eleven_v4", "eleven_v4_turbo"):
+            self.assertEqual(eleven.voice_settings(settings, model),
+                             {"stability": 0.5, "similarity_boost": 0.75})
+            self.assertEqual(eleven.applied_settings(settings, model),
+                             {"stability": 0.5, "similarity_boost": 0.75})
 
 
 class DirectedTextTests(unittest.TestCase):

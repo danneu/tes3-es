@@ -93,6 +93,21 @@ function ClipCard(props) {
         <TagButtons tags={f().voice_tags} value={direction()} disabled={!!rv.busy}
                     onChange={(value) => setDirection(f().path, value)} onTags={saveTags} />
       </div>
+      {/* the directions this voice's clips in use were made with (server.py#tag_combos) */}
+      <Show when={(f().tag_combos || []).length}>
+        <div class="rev-actions">
+          <span class="rev-lang">used</span>
+          <For each={f().tag_combos}>
+            {(combo) => (
+              <button class="tag-btn" classList={{ "tag-on": combo.direction === direction() }}
+                      title="Use this direction for the retake" disabled={!!rv.busy}
+                      onClick={() => setDirection(f().path, combo.direction)}>
+                {"[" + combo.direction + "] " + combo.count + "x"}
+              </button>
+            )}
+          </For>
+        </div>
+      </Show>
       <Show when={freeTakes(f()).length}>
         <div class="takes">
           <For each={freeTakes(f())}>
@@ -130,6 +145,9 @@ function History() {
                 <PlayButton label="ES" id={esSound(h)} url={() => esUrl(h)} />
               </Show>
               <span class="rev-hist-what">{h.kind === "clip" ? "chose the clip" : "kept English"}</span>
+              <span class="rev-hist-tags" title={h.direction || ""}>
+                {h.direction ? "[" + h.direction + "]" : ""}
+              </span>
               <span class="rev-hist-path">{h.path}</span>
               <span class="rev-hist-text">{h.spanish || h.english || ""}</span>
               <button title="Put it back on the card to decide again: another take, a retake, or no speech"

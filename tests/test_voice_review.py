@@ -209,6 +209,19 @@ class HistoryTests(ReviewCase):
                                           ("d/m/Hlo_DM001.mp3", "clip")])
         self.assertEqual(len(self.state.review_history(limit=2)), 2)
 
+    def test_a_clip_lists_the_tags_it_was_made_with(self) -> None:
+        candidate = store.uuid7()
+        self.state.store.write_candidate("a/f/Hlo_AF002.mp3", candidate, b"raw",
+                                         {"tool": "elevenlabs", "text": "x", "duration": 1.0,
+                                          "candidate": candidate, "direction": "gruff, slow"})
+        self.state.store.candidate_files("a/f/Hlo_AF002.mp3", candidate)[1].write_bytes(b"take")
+        self.decide()
+        self.state.promote("a/f/Hlo_AF002.mp3", candidate)
+        directions = {item["path"]: item["direction"] for item in self.state.review_history()}
+        self.assertEqual(directions["a/f/Hlo_AF002.mp3"], "gruff,slow")
+        self.assertEqual(directions["d/m/Hlo_DM001.mp3"], "")
+        self.assertIsNone(directions["d/m/Atk_DM001.mp3"])
+
     def test_reopening_a_mark_queues_it_again_and_a_clip_stays_put(self) -> None:
         self.decide()
         self.state.reopen("d/m/Atk_DM001.mp3")

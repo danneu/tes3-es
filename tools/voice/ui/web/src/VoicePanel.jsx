@@ -9,6 +9,7 @@ import {
   bank, cancelJob, edits, form, gruntFiles, MODELS, previewVoice, rawFiles, saveVoice, setForm,
   skipGroup, startJob, textlessFiles, voices,
 } from "./bank.js";
+import { modelReads } from "./takes.jsx";
 
 const CAT_ORDER = ["cloned", "professional", "generated", "premade"];
 const catRank = (c) => {
@@ -220,13 +221,16 @@ export function VoicePanel() {
       <div class="vp-row">
         <Slider field="stability" label="stability" min="0" max="1" />
         <Slider field="similarity_boost" label="similarity" min="0" max="1" />
-        <Slider field="style" label="style" min="0" max="1" />
-        <Slider field="speed" label="speed" min="0.5" max="1.2" />
-        <label class="vp-fld">
-          <input type="checkbox" checked={form.settings.use_speaker_boost}
-                 onChange={(ev) => setForm("settings", "use_speaker_boost", ev.currentTarget.checked)} />
-          <span>speaker boost</span>
-        </label>
+        {/* only what the model reads: v4 has no style, speed or speaker boost */}
+        <Show when={modelReads(form.model_id, "style")}>
+          <Slider field="style" label="style" min="0" max="1" />
+          <Slider field="speed" label="speed" min="0.5" max="1.2" />
+          <label class="vp-fld">
+            <input type="checkbox" checked={form.settings.use_speaker_boost}
+                   onChange={(ev) => setForm("settings", "use_speaker_boost", ev.currentTarget.checked)} />
+            <span>speaker boost</span>
+          </label>
+        </Show>
       </div>
       <Tones />
       <div class="vp-row">

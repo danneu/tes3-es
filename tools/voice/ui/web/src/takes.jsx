@@ -48,16 +48,25 @@ export function forgetTake(path, keep) {
   if (lastTake && lastTake.path === path && !keep(lastTake.id)) lastTake = null;
 }
 
-/* what a take was made with: voice, tags, model and settings */
+/* Whether a model reads a voice setting: Eleven v4 reads stability and
+   similarity alone (tools/voice/ui/eleven.py#model_settings). */
+const V4_MODELS = ["eleven_v4", "eleven_v4_turbo"];
+export const modelReads = (model, name) =>
+  !V4_MODELS.includes(model) || name === "stability" || name === "similarity_boost";
+
+/* what a take was made with: voice, tags, model and the settings its model reads */
 export function candInputs(c) {
   const s = c.settings || {};
   const num = (v) => (typeof v === "number" ? v.toFixed(2) : "?");
   const tags = (c.direction || "").replace(/\[([^\]]*)\]/g, "$1, ").replace(/[,\s]+$/, "");
+  const settings = [["speed", "speed"], ["stability", "stability"],
+    ["similarity_boost", "similarity"], ["style", "style"]]
+    .filter(([name]) => modelReads(c.model_id, name))
+    .map(([name, label]) => label + " " + num(s[name])).join(", ");
   return [c.voice_name || c.voice_id || "unknown voice",
     tags ? "tags: " + tags : "no tags",
     c.model_id || "",
-    "speed " + num(s.speed) + ", stability " + num(s.stability) +
-      ", similarity " + num(s.similarity_boost) + ", style " + num(s.style),
+    settings,
     c.text && c.source_text !== undefined && c.text !== c.source_text ? "spoken: " + c.text : ""]
     .filter(Boolean).join("  ·  ");
 }
