@@ -92,7 +92,7 @@ earlier owner call go to the owner.
   n/m/Hlo_NM031 to NM039, bHlo_NM005, h/f/Hlo_HF014, HF014F, HF028,
   HF087, HF135, HF135F, HF136; DEC-0364's healer wording deleted
   a/m/Hlo_AM078, AM078F, AM103, AM103F, a/f/Hlo_AF078, AF078F, AF103,
-  AF103F. Their lines, and 138079613065014340
+  AF103F; RUN-A423 deleted 356 more, named in its commit. Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
   and "boba", so voice-ui refuses one clip until their texts agree.
@@ -128,9 +128,7 @@ earlier owner call go to the owner.
   mod-fetch pfp <download>`.
 - **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
   rewrite of a voiced line (`said.tsv`, brief
-  `docs/briefs/20261027-said-brief.md`). Owner: Atk_HF010
-  keeps "AAAAAAYYYY." on its Spanish clip where the English says
-  "Hurrragh!". Owner, to hear: the lines bracketed "[Gruñe]",
+  `docs/briefs/20261027-said-brief.md`). Owner, to hear: the lines bracketed "[Gruñe]",
   "[Sisea]", "[Suspira]" and "[Olfatea]" carry the master's label only,
   which PfP's transcriptions often contradict; a heard sound gets a
   `said.tsv` row and its spelling (DEC-0538(3)).
