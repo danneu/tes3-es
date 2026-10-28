@@ -41,6 +41,9 @@ Selectors (combined with AND; repeatable ones take several values)
     --type <kind>...          Topic | Greeting | Voice | Persuasion | Journal
     --unattached              only lines with no Journal filter: greetings,
                               topic explanations, services, voice lines
+    --bank <race/sex>         lines whose sound path sits in that voice bank
+                              ("b/f" for vo\\b\\f\\...); a voice run takes
+                              one bank so every line of a clip is one unit
     --books <book id>...      Book records (their "text" field)
     --all-books               every Book record
     --part <i>/<n>            the i-th of n equal ordered slices of whatever
@@ -101,7 +104,7 @@ class Line:
     """One selectable prose field."""
 
     __slots__ = ("type", "id", "field", "es", "topic", "ttype", "plugin",
-                 "quest", "order")
+                 "quest", "order", "bank")
 
     def __init__(self, **kw):
         for k in self.__slots__:
@@ -124,6 +127,13 @@ def first_quest(rec):
         if isinstance(flt, dict) and flt.get("filter_type") == "Journal" and flt.get("id"):
             return flt["id"]
     return ""
+
+
+def bank_of(rec):
+    """The voice bank a line's sound path sits in ("b/f" for
+    `vo\\b\\f\\Hlo_BF117.mp3`), or "" for a line with no clip."""
+    parts = str(rec.get("sound_path") or "").replace("\\", "/").lower().split("/")
+    return "/".join(parts[1:-1]) if len(parts) > 2 and parts[0] == "vo" else ""
 
 
 def load_lines(src_dirs, skip):
@@ -158,7 +168,7 @@ def load_lines(src_dirs, skip):
                           topic=topic_id or "", ttype=ttype or "",
                           plugin=plugin_of(path),
                           quest=first_quest(rec) if rtype == "DialogueInfo" else "",
-                          order=order))
+                          order=order, bank=bank_of(rec)))
         order += 1
     return lines
 
@@ -174,7 +184,7 @@ def select(lines, args):
     # Books join a selection only when asked for; asking only for books
     # leaves the dialogue out.
     want_dialogue = not want_books or bool(
-        quests or topics or types or args.unattached)
+        quests or topics or types or args.unattached or args.bank)
     out = []
     for ln in lines:
         if ln.type == "Book":
@@ -192,6 +202,8 @@ def select(lines, args):
             if types and ln.ttype.lower() not in types:
                 continue
             if args.unattached and ln.quest:
+                continue
+            if args.bank and ln.bank != args.bank.lower():
                 continue
         if args.plugin and ln.plugin.lower() != args.plugin.lower():
             continue
@@ -418,6 +430,7 @@ def add_selectors(p):
     p.add_argument("--plugin", metavar="NAME")
     p.add_argument("--type", nargs="+", metavar="KIND")
     p.add_argument("--unattached", action="store_true")
+    p.add_argument("--bank", metavar="R/S")
     p.add_argument("--books", nargs="+", metavar="ID")
     p.add_argument("--all-books", action="store_true")
     p.add_argument("--part", type=parse_part, metavar="i/n")

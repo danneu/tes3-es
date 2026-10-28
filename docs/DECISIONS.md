@@ -1609,7 +1609,7 @@ Rejected: leaving the fix to pfp; following every PfP text change; keeping vanil
 
 ## DEC-0544. Voiced lines get the prose pass, one voice bank at a time (2026-10-28)
 
-Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) A run takes one voice bank, before that bank is voiced, so one unit holds every line of a clip. (3) On a line with a Spanish clip, a fix goes to the owner as a dispute (DEC-0538(4)). (4) Regular text gets no full meaning reread.
+Rule: (1) Every voiced line gets pass 6's review under GUIDELINES "No calques", as required work. (2) A run takes one voice bank, before that bank is voiced, with every line that must read the same as the bank's (TOOL-0545). (3) On a line with a Spanish clip, a fix goes to the owner as a dispute (DEC-0538(4)). (4) Regular text gets no full meaning reread.
 
 Why: the project now voices these lines in Spanish, so every player hears a calque ("Vaya, hola" for "Well, hello there"; owner, 2026-10-28). Units by topic split a clip shared across topics. A seeded sample (docs/evidence/340/) found about one meaning error per 12,000 English words of regular dialogue.
 

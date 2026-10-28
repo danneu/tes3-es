@@ -140,6 +140,12 @@ voice-drop layer="" *targets:
 voice-prune layer="" *flags:
     python3 -m tools.voice.clips prune --layer "{{layer}}" {{flags}}
 
+# A voice run's chunks: a bank's lines and every line that must read the
+# same, each such set whole in one chunk (TOOL-0545).
+# `just voice-unit b/f voice-bf [--layer <id>] [--chunk 40]`
+voice-unit bank name *flags:
+    python3 -m tools.runs.voice_unit "{{bank}}" "{{name}}" {{flags}}
+
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
 # Builds the Solid UI first; `pnpm --dir tools/voice/ui/web watch` rebuilds
 # it on every edit while the server runs.

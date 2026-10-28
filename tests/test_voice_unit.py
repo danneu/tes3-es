@@ -1,0 +1,54 @@
+"""`voice_unit`: lines join on the twins key, a shared sound path and a
+player-sex half, never on a written sound; chunks never split a component."""
+import unittest
+from typing import Any
+
+from tools.edit import prose_report
+from tools.runs import voice_unit
+from tools.tree.aligned import AlignedRow
+
+
+def row(iid: str, topic: str, en: str, es: str) -> AlignedRow:
+    return AlignedRow(type="DialogueInfo", id=iid, field="text", en=en, es=es, match="",
+                      topic=topic, layer="core", scope="core", en_sources=[], es_sources=[])
+
+
+def info(iid: str, sound: str) -> dict[str, Any]:
+    return {"type": "DialogueInfo", "id": iid, "speaker_id": "", "sound_path": sound}
+
+
+def line(iid: str) -> prose_report.Line:
+    return prose_report.Line(type="DialogueInfo", id=iid, field="text", es="x", topic="Hello",
+                             ttype="Voice", plugin="Morrowind", quest="", order=0, bank="b/f")
+
+
+class ComponentsTest(unittest.TestCase):
+    def test_joins(self) -> None:
+        rows = [row("1", "Hello", "Well, hello there.", "Vaya, hola."),
+                row("2", "Hello", "Well, hello there.", "Vaya, hola."),
+                row("3", "Intruder", "Get out!", "¡Fuera!"),
+                row("4", "Hit", "Ungh!", "¡Ungh!"),
+                row("5", "Hit", "Ungh!", "¡Ungh!"),
+                row("6", "Hello", "Hi.", "Hola.")]
+        files = [[{"type": "Dialogue", "id": "Hello", "dialogue_type": "Voice"},
+                  info("1", "vo\\b\\f\\Hlo_BF117.mp3"), info("2", "vo\\b\\m\\Hlo_BM117.mp3"),
+                  info("3", "vo\\b\\m\\Hlo_BM117.mp3"), info("4", "vo\\b\\f\\Hit_1.mp3"),
+                  info("5", "vo\\b\\m\\Hit_1.mp3"), info("6", "vo\\b\\f\\Hlo_6.mp3"),
+                  info("6F", "vo\\b\\f\\Hlo_6F.mp3")]]
+        found = voice_unit.components(rows, files)
+        self.assertEqual(found.find("1"), found.find("2"))  # twins key
+        self.assertEqual(found.find("2"), found.find("3"))  # one sound path
+        self.assertEqual(found.find("6"), found.find("6f"))  # player-sex half
+        self.assertNotEqual(found.find("4"), found.find("5"))  # a written sound
+        self.assertNotEqual(found.find("1"), found.find("6"))
+
+    def test_chunks_keep_components_whole(self) -> None:
+        found = voice_unit.Components()
+        found.join(["b", "c"])
+        packed = voice_unit.chunks([line("a"), line("b"), line("c"), line("d")], found, 2)
+        self.assertEqual([[ln.id for ln in chunk] for chunk in packed],
+                         [["a"], ["b", "c"], ["d"]])
+
+
+if __name__ == "__main__":
+    unittest.main()

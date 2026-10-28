@@ -85,7 +85,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Protected books, by hand (DEC-0003; run P01, DEC-0313)
 - [x] Every non-voiced batch reviewed once (DEC-0003)
 - [ ] Voiced lines, one voice bank per run, before that bank is voiced
-      (DEC-0544)
+      (DEC-0544, `docs/briefs/20261028-voice-prose-brief.md`)
 - [ ] Done: every voiced line reviewed once
 
 ## 7. Flavor and whimsy

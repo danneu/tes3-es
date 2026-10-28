@@ -36,7 +36,7 @@ its line in its commit; one superseding another deletes it and its cite
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless named by `--allow-protected <id>`. (TOOL-0412)
 - `player-sex-reviewed.tsv`, written only by `player_sex_review`, holds a verdict per spoken line of a split kind, the scan's only source; an unreviewed line fails the check set, as does a noteless none verdict where a split twin feminizes a comma-set phrase. (TOOL-0424, TOOL-0463)
 - A pass editing dialogue judges its spoken lines: its verifiers, like the sweep's, follow `docs/briefs/player-sex-verdict.md`; `just run finish` writes verdicts after apply and names lines left unreviewed. (TOOL-0429)
-- Every voiced line gets pass 6's review, one voice bank per run before it is voiced; a fix to a line with a Spanish clip is a dispute for the owner; regular text gets no full meaning reread. (DEC-0544)
+- Every voiced line gets pass 6's review, one voice bank per run before it is voiced, with every line that must match it; a fix to a line with a Spanish clip is a dispute for the owner; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process
 
@@ -241,6 +241,7 @@ its line in its commit; one superseding another deletes it and its cite
 - A batch script item is never link-checked (OpenMW links no Choice or MessageBox); its "en" is the English script, its `pair.other_es` the other half's (`tools/edit/batch.py#check_item`).
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips an accepted female twin that only scan rows name; `spell-batch` checks a Choice item's shown strings; `just run finish` fails, applying nothing, if it cannot run (`tools/runs/run_loop.py#spell_report`).
 - Every link tool matches topic ids as OpenMW's KeywordSearch does; a reference text counts only its whole-word links. (TOOL-0142)
+- A voice run's chunks come from `just voice-unit <bank> <name>`: the bank's lines and every line that must read the same, each such set whole in one chunk; cries are left out. (TOOL-0545)
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in its own profile, buttons and maps redrawn in our font. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label whose letters leave the original's canvas; drawing refuses one. (TOOL-0540)

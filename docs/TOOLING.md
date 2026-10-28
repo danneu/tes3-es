@@ -1016,3 +1016,11 @@ Rule: `voice-text` fails lines of any topic that own one sound path and read dif
 Why: Hello and Intruder both play Hlo_AM022 but said "¡Vete!" and "¡Largo!". The owner's take matched the Intruder line, which voice-ui showed, and failed against the Hello line. The twins gate groups by topic and missed it. Takes of edited lines ("señor" on Idl_AM006) sat in review, waiting to be promoted by mistake.
 
 Rejected: twin_drift's `is_sound` for cries (misses "¡Rarrrh!", "¡Oof!"); pruning in the voice UI on load (the owner would lose takes without a command).
+
+## TOOL-0545. A voice run takes a bank and every line that must match it (2026-10-28)
+
+Rule: `just voice-unit <bank> <name>` (`tools/runs/voice_unit.py`) starts from one bank's lines (`prose_report --bank`) and adds every line that must read the same: the twins gate's key (topic and English), a shared sound path, a player-sex half. It packs each closed set whole into chunks, `tmp/batches/<name>.NNN.json`, which `just run finish` takes as the run. Written sounds join nothing and are left out.
+
+Why: 209 of 247 b/f lines share topic and English with other banks, and twins holds them to one text, so a bank-only run fails at finish. `extract --chunk` cuts in report order and can split a group between two writers.
+
+Rejected: units by topic from `prose-plan.tsv` (split a clip shared by Hello and Intruder); one item per group copied out by script (breaks speaker-sex agreement).
