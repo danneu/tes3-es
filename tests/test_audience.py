@@ -1,6 +1,9 @@
 """The audience check: one text, one audience by player sex in every build."""
 
+import json
 import os
+from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from typing import Any
@@ -65,6 +68,32 @@ class AudienceTest(unittest.TestCase):
         self.assertEqual(found(core, mod, fixed), [])
         out = found(core, mod, build('bundle', line('Sí, señora.')))
         self.assertEqual([f.heard for f in out], [(('pfp', 'female'), ('bundle', 'either'))])
+
+
+class RedefinedSpeakerTest(unittest.TestCase):
+    """A mod's NPC record can flip the audience of lines it never defines."""
+
+    def builds(self, npc_flags: str) -> list[audience.Finding]:
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        plugin = root / 'Core'
+        (plugin / '02_Dialogue').mkdir(parents=True)
+        spoken = line('¿Sí?', condition('SameSex', 1), sex='')
+        spoken['speaker_id'] = 'Brerama Selas'
+        (plugin / '02_Dialogue' / '0001_Hello.json').write_text(json.dumps(
+            [{'type': 'Dialogue', 'id': 'Hello'}, spoken]), encoding='utf-8')
+        (plugin / '01_Npc.json').write_text(json.dumps(
+            [{'type': 'Npc', 'id': 'Brerama Selas', 'npc_flags': ''}]), encoding='utf-8')
+        mod = [{'type': 'Npc', 'id': 'brerama selas', 'npc_flags': npc_flags}]
+        builds, keys = audience.assemble('core', [plugin], [('pfp', mod)], [('pfp', ['pfp'])])
+        return audience.findings(builds, keys)
+
+    def test_a_mod_npc_that_flips_the_speaker_s_sex_makes_her_line_a_finding(self) -> None:
+        self.assertEqual([(f.iid, f.heard) for f in self.builds('FEMALE')],
+                         [('1', (('core', 'male'), ('pfp', 'female')))])
+
+    def test_a_mod_npc_that_keeps_the_speaker_s_sex_is_no_finding(self) -> None:
+        self.assertEqual(self.builds('AUTO_CALCULATE'), [])
 
 
 class HearingTest(unittest.TestCase):

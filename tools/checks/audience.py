@@ -8,7 +8,8 @@ after), and the bundle: every mod layer, then the errata (DEC-0534(4)).
 A mod layer or the errata can change a line's player-sex filters, so one
 text reaches a male player in one build and a female player in another
 (TOOL-0547). For every Topic, Greeting, Persuasion or Voice line a mod
-layer or the errata defines, this check finds its audience in each build
+layer or the errata defines, or whose speaker's sex an NPC record of one
+sets otherwise (`Npcs.redefined`), this check finds its audience in each build
 where it is live: male, female or either (`audience`: its PcSex filters,
 and a SameSex filter with the speaker's sex,
 tools/checks/player_sex_scan.py#fixed_player_sex). A finding is a line
@@ -40,6 +41,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -81,9 +83,27 @@ class Npcs:
                 iid = str(rec.get('id') or '').lower()
                 every.add(iid)
                 female.discard(iid)
-                if 'FEMALE' in str(rec.get('npc_flags') or ''):
+                if is_female(rec):
                     female.add(iid)
         return Npcs(frozenset(every), frozenset(female))
+
+    def redefined(self, plugins: list[list[Record]]) -> set[str]:
+        """The NPC ids whose sex an NPC record of `plugins` sets otherwise
+        than these NPCs do, or that these NPCs lack: the only NPC facts
+        `audience` reads, so the only speakers whose lines a plugin can
+        flip without defining them."""
+        out: set[str] = set()
+        for records in plugins:
+            for rec in records:
+                if rec.get('type') == 'Npc':
+                    iid = str(rec.get('id') or '').lower()
+                    if iid not in self.every or (iid in self.female) != is_female(rec):
+                        out.add(iid)
+        return out
+
+
+def is_female(npc: Record) -> bool:
+    return 'FEMALE' in str(npc.get('npc_flags') or '')
 
 
 def audience(rec: Record, npcs: Npcs) -> frozenset[int]:
@@ -194,34 +214,94 @@ def judge(found: list[Finding], kept: keeps.Keeps) -> tuple[list[Finding], list[
     return left, kept.stale(used)
 
 
-def core_build(name: str, dirs: list[Path], topics: set[str]) -> Build:
+def dialogue_files(dirs: list[Path]) -> list[Path]:
+    """The topic files of the layer's plugins, in load order."""
+    return [path for directory in dirs for group in sorted(directory.iterdir())
+            if group.is_dir() and group.name.endswith('_Dialogue')
+            for path in sorted(group.glob('*.json'))]
+
+
+def core_npcs(dirs: list[Path]) -> Npcs:
+    """Every NPC of the layer's plugins."""
+    people: list[Record] = []
+    for directory in dirs:
+        for path in sorted(directory.glob('*_Npc.json')):
+            people += align.read_json(str(path))
+    return Npcs(frozenset(), frozenset()).with_records(people)
+
+
+def core_build(name: str, dirs: list[Path], topics: set[str], npcs: Npcs) -> Build:
     """The layer's plugins: the lines of `topics` (lower case), read only
     from the files whose label (tools/tree/split.py#safe_name) could hold
-    one, and every NPC."""
+    one, and `npcs`, its NPCs."""
     labels = {safe_name(t).lower() for t in topics}
     lines: dict[LineKey, Record] = {}
     spelled: dict[str, str] = {}
-    people: list[Record] = []
-    for directory in dirs:
-        for group in sorted(directory.iterdir()):
-            if group.is_dir() and group.name.endswith('_Dialogue'):
-                for path in sorted(group.glob('*.json')):
-                    if path.stem.partition('_')[2].lower() in labels:
-                        add_lines(align.read_json(str(path)), lines, spelled, topics)
-        for path in sorted(directory.glob('*_Npc.json')):
-            people += align.read_json(str(path))
-    return Build(name, lines, spelled, Npcs(frozenset(), frozenset()).with_records(people))
+    for path in dialogue_files(dirs):
+        if path.stem.partition('_')[2].lower() in labels:
+            add_lines(align.read_json(str(path)), lines, spelled, topics)
+    return Build(name, lines, spelled, npcs)
+
+
+def spoken_by(dirs: list[Path], speakers: set[str]) -> set[LineKey]:
+    """The keys of the layer's lines whose speaker is one of `speakers`
+    (lower case). Only the files whose text names one are parsed, which
+    keeps the check from parsing the whole of the layer's dialogue."""
+    out: set[LineKey] = set()
+    if not speakers:
+        return out
+    # Each speaker as the plugin JSON spells it (tools/tree/split.py writes
+    # raw UTF-8); the parse below settles what the text scan only suggests.
+    named = re.compile('"speaker_id": (?:' + '|'.join(
+        re.escape(json.dumps(s, ensure_ascii=False)) for s in sorted(speakers)) + ')',
+        re.IGNORECASE)
+    for path in dialogue_files(dirs):
+        if named.search(path.read_text(encoding='utf-8')):
+            topic = ''
+            for rec in align.read_json(str(path)):
+                if rec.get('type') == 'Dialogue':
+                    topic = str(rec.get('id') or '').lower()
+                elif rec.get('type') == 'DialogueInfo' \
+                        and str(rec.get('speaker_id') or '').lower() in speakers:
+                    out.add((topic, str(rec.get('id') or '').lower()))
+    return out
+
+
+def assemble(name: str, dirs: list[Path], mods: list[tuple[str, list[Record]]],
+             chains: list[tuple[str, list[str]]], wanted: set[LineKey] | None = None
+             ) -> tuple[list[Build], set[LineKey]]:
+    """The builds `builds_of` names, from the layer's plugin `dirs` and the
+    named plugins laid over them (each mod layer's, then the errata's):
+    the layer alone, then each `(build, chain of plugin names)`. The keys
+    are the lines a plugin defines and those whose speaker a plugin's NPC
+    record redefines (`Npcs.redefined`): an NPC that turns female flips
+    the SameSex audience of lines no plugin touches."""
+    keys: set[LineKey] = set()
+    for _n, records in mods:
+        found: dict[LineKey, Record] = {}
+        add_lines(records, found, {})
+        keys |= set(found)
+    npcs = core_npcs(dirs)
+    if wanted is not None:
+        keys = wanted
+    else:
+        keys |= spoken_by(dirs, npcs.redefined([r for _n, r in mods]))
+    base = core_build(name, dirs, {t for t, _i in keys}, npcs)
+    plugins = dict(mods)
+    out = [base]
+    for build, chain in chains:
+        out.append(overlay(build, base, [(n, plugins[n]) for n in chain]))
+    return out, keys
 
 
 def builds_of(layer: str, wanted: set[LineKey] | None = None
               ) -> tuple[list[Build], set[LineKey]]:
     """Every shipped build of `layer`, the layer alone first, and the keys
-    of the lines a mod layer or the errata defines. With `wanted`, the
+    of the lines the check compares (`assemble`). With `wanted`, the
     layer's own plugins are read only for those lines, and the keys are
     `wanted`: the cheap path `Hearing` takes for a few lines."""
     layout = tree()
     mods = gen.mod_plugins(layer)
-    plugins = dict(mods)
     errata: list[Record] = []
     if layout.errata_plugin(layer) is not None:
         path = gen.plugin_json(layer)
@@ -229,23 +309,13 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None
             raise gen.ErrataError(f'{path.relative_to(layout.root)} is missing: the errata '
                                   'build writes it')
         errata = json.loads(path.read_text(encoding='utf-8'))
-    keys: set[LineKey] = set()
-    for records in [r for _n, r in mods] + [errata]:
-        found: dict[LineKey, Record] = {}
-        add_lines(records, found, {})
-        keys |= set(found)
-    if wanted is not None:
-        keys = wanted
-    base = core_build(layout.layer(layer).id, layout.plugin_dirs(layer), {t for t, _i in keys})
-    out = [base]
-    for item in layout.descendants(layer):
-        if item.mod is not None:
-            chain = [other.id for other in layout.loads_after(item.id)] + [item.id]
-            out.append(overlay(item.id, base, [(n, plugins[n]) for n in chain]))
+    chains = [(item.id, [other.id for other in layout.loads_after(item.id)] + [item.id])
+              for item in layout.descendants(layer) if item.mod is not None]
     bundle = layout.bundle()
     if errata and bundle is not None:
-        out.append(overlay(bundle, base, mods + [(gen.ERRATA_PLUGIN, errata)]))
-    return out, keys
+        chains.append((bundle, [n for n, _r in mods] + [gen.ERRATA_PLUGIN]))
+    return assemble(layout.layer(layer).id, layout.plugin_dirs(layer),
+                    mods + [(gen.ERRATA_PLUGIN, errata)], chains, wanted)
 
 
 def owned_lines(layer: str) -> dict[str, set[LineKey]]:

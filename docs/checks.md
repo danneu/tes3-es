@@ -399,7 +399,7 @@ and **Rule** (the log entry that holds the why).
 - Guards: one spoken line, one text, one audience by player sex in every
   shipped build: core, core with each mod layer, and the bundle with the
   errata. A mod or the errata may flip a line's PcSex or SameSex filter
-  while it keeps core's text.
+  while it keeps core's text, or change the sex of the NPC who says it.
 - Report: each finding prints the line, its text and who hears it in each
   build.
 - Fix: reword the line so it reads right to every player who hears it

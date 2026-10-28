@@ -1037,11 +1037,11 @@ Rejected: an override keeping the vanilla path (a DEVIATIONS entry for a fix tha
 
 ## TOOL-0547. One text, one audience in every shipped build (2026-10-28)
 
-Rule: `audience` (`tools/checks/audience.py`) finds each spoken line a mod layer or the errata defines whose player-sex audience (PcSex, or SameSex with the speaker's sex) differs between two shipped builds on one text: core, core with each mod layer, the bundle. A row of `audience-keep.tsv` excuses it only on the exact Spanish judged, so any edit is judged again.
+Rule: `audience` (`tools/checks/audience.py`) finds each spoken line whose player-sex audience (PcSex, or SameSex with the speaker's sex) differs between two shipped builds on one text: core, core with each mod layer, the bundle. It reads the lines a mod layer or the errata defines and those whose speaker's sex an Npc record of one changes. An `audience-keep.tsv` row excuses only the exact Spanish judged.
 
-Why: one Spanish text and clip serve every build, and PfP and the errata flip filters: "Out with it, woman!" (2462235541357816465) reached men in core and women in the bundle. `player-sex-scan` judged each layer alone, so nothing caught it.
+Why: one text serves every build, and PfP and the errata flip filters: "Out with it, woman!" (2462235541357816465) reached men in core and women in the bundle. PfP makes Brerama Selas female, which flips any SameSex line she says untouched.
 
-Rejected: a verdict per build in `player-sex-reviewed.tsv` (it cannot see two builds disagree); a core plus errata build (the errata masters every mod plugin and ships only in the bundle, DEC-0534).
+Rejected: a verdict per build in `player-sex-reviewed.tsv` (blind to builds disagreeing); a core plus errata build (the errata ships only in the bundle, DEC-0534); reading every Npc a mod defines (PfP's 242 cost a second; only sex moves an audience).
 
 ## TOOL-0548. A writer sees who hears a line in every build (2026-10-28)
 
