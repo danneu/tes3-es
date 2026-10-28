@@ -1,5 +1,6 @@
-"""`voice_unit`: lines join on the twins key, a shared sound path and a
-player-sex half, never on a written sound; chunks never split a component."""
+"""`voice_unit`: lines join on the twins key, a format twin, a shared sound
+path and a player-sex half, never on a written sound; chunks never split a
+component."""
 import unittest
 from typing import Any
 
@@ -29,7 +30,9 @@ class ComponentsTest(unittest.TestCase):
                 row("3", "Intruder", "Get out!", "¡Fuera!"),
                 row("4", "Hit", "Ungh!", "¡Ungh!"),
                 row("5", "Hit", "Ungh!", "¡Ungh!"),
-                row("6", "Hello", "Hi.", "Hola.")]
+                row("6", "Hello", "Hi.", "Hola."),
+                row("7", "Hello", "Must you speak with ME?", "¿Tienes que hablar CONMIGO?"),
+                row("8", "Hello", "Must you speak with me?", "¿Tienes que hablar conmigo?")]
         files = [[{"type": "Dialogue", "id": "Hello", "dialogue_type": "Voice"},
                   info("1", "vo\\b\\f\\Hlo_BF117.mp3"), info("2", "vo\\b\\m\\Hlo_BM117.mp3"),
                   info("3", "vo\\b\\m\\Hlo_BM117.mp3"), info("4", "vo\\b\\f\\Hit_1.mp3"),
@@ -39,6 +42,7 @@ class ComponentsTest(unittest.TestCase):
         self.assertEqual(found.find("1"), found.find("2"))  # twins key
         self.assertEqual(found.find("2"), found.find("3"))  # one sound path
         self.assertEqual(found.find("6"), found.find("6f"))  # player-sex half
+        self.assertEqual(found.find("7"), found.find("8"))  # format twins
         self.assertNotEqual(found.find("4"), found.find("5"))  # a written sound
         self.assertNotEqual(found.find("1"), found.find("6"))
 

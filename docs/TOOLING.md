@@ -1019,7 +1019,7 @@ Rejected: twin_drift's `is_sound` for cries (misses "¡Rarrrh!", "¡Oof!"); prun
 
 ## TOOL-0545. A voice run takes a bank and every line that must match it (2026-10-28)
 
-Rule: `just voice-unit <bank> <name>` (`tools/runs/voice_unit.py`) starts from one bank's lines (`prose_report --bank`) and adds every line that must read the same: the twins gate's key (topic and English), a shared sound path, a player-sex half. It packs each closed set whole into chunks, `tmp/batches/<name>.NNN.json`, which `just run finish` takes as the run. Written sounds join nothing and are left out.
+Rule: `just voice-unit <bank> <name>` (`tools/runs/voice_unit.py`) starts from one bank's lines (`prose_report --bank`) and adds every line that must read the same: the twins gate's keys (topic and English, race frame, format frame), a shared sound path, a player-sex half. It packs each closed set whole into chunks, `tmp/batches/<name>.NNN.json`, which `just run finish` takes as the run. Written sounds join nothing and are left out.
 
 Why: 209 of 247 b/f lines share topic and English with other banks, and twins holds them to one text, so a bank-only run fails at finish. `extract --chunk` cuts in report order and can split a group between two writers.
 

@@ -158,6 +158,8 @@ or two wordings the English supports equally.
 3. `just run finish <chunks>`, decide the disputes with the owner and
    patch the verified files, then `just run finish <chunks> --apply
    --decided`. Undo the "unsplit:" pairs as step 9 of
-   `docs/briefs/20261021-player-sex-brief.md` says.
+   `docs/briefs/20261021-player-sex-brief.md` says. `pfp:twins` names
+   the PfP layer's own copies of a changed line
+   (`layers/pfp/plugins/Dialogue.json`); give them core's wording.
 4. `just voice-prune`, then retake the lines whose unpublished takes it
    deleted.

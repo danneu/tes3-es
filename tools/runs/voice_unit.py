@@ -8,7 +8,9 @@ A run starts from one voice bank's lines (`prose_report.bank_of`) and adds,
 until nothing more joins, every line that must read the same as one already
 in: the lines of its twins group, the gate's own key (`twin_drift.collect`:
 Spanish topic and English, with no speaker), or of its race frame
-(`twin_drift.race_slots`: the English with "<race>" for the name); the lines that play its sound
+(`twin_drift.race_slots`: the English with "<race>" for the name), or of
+its format frame (`twin_drift.FormatFrame`: the English's words, punctuation
+and case aside); the lines that play its sound
 path, the voice-text key; and its player-sex half (`<id>F`). A component is
 one such closed set. A written sound joins nothing and is left out
 (`twin_drift.is_bark`, `voice_text.is_cry`): DEC-0538(3) spells it, and
@@ -72,7 +74,8 @@ def components(rows: list[twin_drift.AlignedRow], files: twin_drift.Files) -> Co
     who, voices = twin_drift.speakers(files), twin_drift.voice_topics(files)
     table, _, _ = twin_drift.collect(rows, who, voices, True)
     frames, _, _ = twin_drift.collect(rows, who, voices, True, twin_drift.race_slots(rows))
-    for (_, en), variants in [*table.items(), *frames.items()]:
+    formats, _, _ = twin_drift.collect(rows, who, voices, True, twin_drift.FormatFrame())
+    for (_, en), variants in [*table.items(), *frames.items(), *formats.items()]:
         if not twin_drift.is_bark(en, True):
             found.join([i.lower() for ids in variants.values() for i in ids])
     by_path: dict[str, list[str]] = {}
