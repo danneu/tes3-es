@@ -1034,3 +1034,11 @@ Rule: When a mod moves a line the parent splits by player sex onto another recor
 Why: PfP moves the male Breton Hello 306018952344118575 from Hlo_BM050 to Hlo_BM049, which says the same words. Once the owner voiced both twins, the build refused the line, though Hlo_BM049F already said its twin's text.
 
 Rejected: an override keeping the vanilla path (a DEVIATIONS entry for a fix that needs none); the twin playing its male line's clip (a woman hears the masculine).
+
+## TOOL-0547. One text, one audience in every shipped build (2026-10-28)
+
+Rule: `audience` (`tools/checks/audience.py`) finds each spoken line a mod layer or the errata defines whose player-sex audience (PcSex, or SameSex with the speaker's sex) differs between two shipped builds on one text: core, core with each mod layer, the bundle. A row of `audience-keep.tsv` excuses it only on the exact Spanish judged, so any edit is judged again.
+
+Why: one Spanish text and clip serve every build, and PfP and the errata flip filters: "Out with it, woman!" (2462235541357816465) reached men in core and women in the bundle. `player-sex-scan` judged each layer alone, so nothing caught it.
+
+Rejected: a verdict per build in `player-sex-reviewed.tsv` (it cannot see two builds disagree); a core plus errata build (the errata masters every mod plugin and ships only in the bundle, DEC-0534).

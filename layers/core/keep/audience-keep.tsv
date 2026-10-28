@@ -1,0 +1,42 @@
+# Spoken lines whose audience differs between shipped builds on one text
+# (tools/checks/audience.py): each Spanish reads right to every player who
+# hears it in every build. The spanish column is the exact text judged; an
+# edit to the line leaves the row stale, and the line must be judged again.
+# id	topic	spanish	note
+10570200281965220368	Hello	Es un placer, de verdad.	no address or gendered word; core gives it to men, PfP and the bundle to women (madame line)
+11541843770315869	Hello	Adelante. Estoy a tu servicio.	no address or gendered word; core gives it to men, PfP and the bundle to women (madame line)
+20085321582321413018	Hello	¿Sí? ¿Qué deseas?	no address or gendered word; core gives it to men, PfP and the bundle to women (madame line)
+2462235541357816465	Hello	¡Suéltalo ya!	the English 'woman' is left out; core gives it to men, PfP and the bundle to women
+28495188601722110995	Hello	Largo de aquí.	the English 'mister' is left out; core gives it to women, PfP and the bundle to men
+28582320332862625538	Hello	Creo que tienes alma de ladrón, porque me robaste el corazón.	'alma de ladrón' describes a soul, not the player; core gives it to men, PfP and the bundle to women
+3375291193212815445	Hello	¿Qué ordenas?	the English 'sir' is left out; core gives it to women, PfP and the bundle to men
+470941732607226126	Hello	Pocas veces he visto tanta belleza. Por favor, pregúntame lo que quieras.	'tanta belleza' praises without a gendered word; core gives it to women, PfP and the bundle to men
+480311581823216025	Hello	¿Sí? Dime.	the English 'sir' is left out; core gives it to women, PfP and the bundle to men
+1237023896741614258	Hello	Khajiita hace trabajo de elfo. ¿Qué haces tú?	no gendered word about the player; PfP swaps its SameSex and SameRace tests
+1404649841717813165	Hello	Te doy una cálida bienvenida, sera.	'sera' is an honorific for either sex; PfP drops the SameSex test
+1869225672702830203	Hello	Te doy una cálida bienvenida, sera.	'sera' is an honorific for either sex; PfP drops the SameSex test
+1458115252082030261	Hello	Vaya, ¿qué tenemos aquí?	no gendered word about the player; PfP flips its SameSex test
+6831156281039119705	Hello	Vaya, ¿qué tenemos aquí?	no gendered word about the player; PfP flips its SameSex test
+15111159132569367	Hello	Bueno, ¿de qué se trata?	no gendered word about the player; PfP narrows it to men of the speaker's race
+179443485614619698	Hello	¿No tiene amo?	about the player's master, no gendered word for the player; PfP swaps its SameSex and SameRace tests
+906435552289930557	informe	Sí, ¿cómo lo supiste? Se supone que tengo que llevar esto al fuerte, pero... pero la verdad no tengo ganas de ir. Ahí afuera hay lobos y osos y quién sabe qué más, ¿sabes? Me sentiría mucho más seguro con un escolta. ¿No querrías acompañarme? De veras necesito llegar pronto.	'seguro' is the male speaker; 'un escolta' names the role, not the player; PfP gives it to men only
+131842002764323137	pequeño consejo	La maestra Dratha prefiere a las mujeres entre los mercenarios y aventureros. Habla con ella; quizá tenga algún trabajo para ti.	speaks of Dratha's taste, not the player's sex; PfP gives it to women only, core to anyone
+31547111551104617198	el Udyrfrykte	¡Me inclino ante ti, mi líder! Has acabado con el Udyrfrykte y has reclamado Thirsk como tuyo. ¡Solo el más grande de los guerreros podría matar a una bestia tan antigua!	'mi líder' fits either sex and 'el más grande de los guerreros' is a general claim; PfP gives it to men and adds a copy with the same English for women
+11800258661872830224	Attack	¡Que no escape!	names no one; core gives it to either sex, PfP and the bundle to one
+139111512786077437	Attack	¡Que no escape!	names no one; core gives it to either sex, PfP and the bundle to one
+14678132842958317388	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+2067228669307577223	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+2388914350212125949	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+2880516751509525513	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+2961783381109120	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+71555092110919762	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+888428696225341310	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+94154013542920554	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+10315118832596728914	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+1830228218393629428	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+1948420299961729983	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+239692698910327045	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+2430330161309726969	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+3517105712285530289	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+747080062137314274	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one
+90313251225842454	Idle	¿Qué se traerá entre manos?	the English HE/SHE is left out; core gives it to either sex, PfP and the bundle to one

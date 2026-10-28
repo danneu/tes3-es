@@ -1,0 +1,266 @@
+"""Who hears each spoken line in each shipped build, against its one text.
+
+Usage: python3 -m tools.checks.audience [--layer <id>]
+
+One Spanish text (and one clip) serves every build we ship: the layer
+alone, the layer with each mod layer (after the mod layers it loads
+after), and the bundle: every mod layer, then the errata (DEC-0534(4)).
+A mod layer or the errata can change a line's player-sex filters, so one
+text reaches a male player in one build and a female player in another
+(TOOL-0547). For every Topic, Greeting, Persuasion or Voice line a mod
+layer or the errata defines, this check finds its audience in each build
+where it is live: male, female or either (`audience`: its PcSex filters,
+and a SameSex filter with the speaker's sex,
+tools/checks/player_sex_scan.py#fixed_player_sex). A finding is a line
+two builds give one text but a different audience; a line a mod gives
+its own text is compared only with the builds that give it that text.
+
+Each build is the layer's plugins with each later plugin's records laid
+over them by key (topic and id, case aside), as tools/build/errata.py
+reads the set; a DELETED record is no line. Line order plays no part.
+
+A finding that reads right to every player who hears it is a row of the
+layer's `audience-keep` file (id, topic, spanish, note). The Spanish is
+the exact text judged, so an edit to the line leaves the row excusing
+nothing: the row is stale and fails (TOOL-0181), and the line returns to
+be judged afresh.
+
+It runs after the errata build (tools/checks/runner.py#after_of), which
+runs after every mod build, and reads the plugins they wrote.
+
+Output, one line per finding, then the summary the check runner reads:
+    audience: <id>|<topic> "<text>": <build> male, <build> either, ...
+    audience: N problems, S stale (K kept)
+Exit 1 on a finding or a stale row.
+"""
+from __future__ import annotations
+
+import argparse
+from collections.abc import Callable
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+from tools.build import errata as gen
+from tools.checks.player_sex_scan import SPLIT_KINDS, fixed_player_sex
+from tools.layout import tree
+from tools.tree import align, keeps
+from tools.tree.split import safe_name
+
+Record = dict[str, Any]
+# A line's identity: its topic and id, lower case, as the engine matches them.
+LineKey = tuple[str, str]
+MALE, FEMALE = 0, 1
+EVERYONE: frozenset[int] = frozenset({MALE, FEMALE})
+KEEP_COLUMNS: tuple[str, ...] = ('id', 'topic', 'spanish', 'note')
+COMPARE: dict[str, Callable[[float, float], bool]] = {
+    'Equal': lambda a, b: a == b, 'NotEqual': lambda a, b: a != b,
+    'Greater': lambda a, b: a > b, 'GreaterEqual': lambda a, b: a >= b,
+    'Less': lambda a, b: a < b, 'LessEqual': lambda a, b: a <= b}
+
+
+def shown(sexes: frozenset[int]) -> str:
+    return {EVERYONE: 'either', frozenset({MALE}): 'male',
+            frozenset({FEMALE}): 'female'}.get(sexes, 'nobody')
+
+
+@dataclass(frozen=True)
+class Npcs:
+    """Every NPC id of a build and the female ones, lower case: the
+    speaker's sex a SameSex filter needs."""
+    every: frozenset[str]
+    female: frozenset[str]
+
+    def with_records(self, records: list[Record]) -> Npcs:
+        """These NPCs with a plugin's NPC records laid over them."""
+        every, female = set(self.every), set(self.female)
+        for rec in records:
+            if rec.get('type') == 'Npc':
+                iid = str(rec.get('id') or '').lower()
+                every.add(iid)
+                female.discard(iid)
+                if 'FEMALE' in str(rec.get('npc_flags') or ''):
+                    female.add(iid)
+        return Npcs(frozenset(every), frozenset(female))
+
+
+def audience(rec: Record, npcs: Npcs) -> frozenset[int]:
+    """The player sexes a line can fire for: those its PcSex filters pass,
+    narrowed by a SameSex filter where the speaker's sex fixes it."""
+    sexes = set(EVERYONE)
+    for f in rec.get('filters') or []:
+        value = f.get('value') or {}
+        test = COMPARE.get(str(f.get('comparison')))
+        data = value.get('data')
+        if f.get('function') == align.PC_SEX and test is not None \
+                and isinstance(data, (int, float)) and not isinstance(data, bool):
+            sexes = {s for s in sexes if test(s, data)}
+    fixed = fixed_player_sex(rec, npcs.female, npcs.every)
+    if fixed is not None:
+        sexes &= {fixed}
+    return frozenset(sexes)
+
+
+@dataclass
+class Build:
+    """One shipped build: its name, its lines by key (a DELETED one
+    included), each topic's spelling and its NPCs."""
+    name: str
+    lines: dict[LineKey, Record]
+    topics: dict[str, str]
+    npcs: Npcs
+
+
+def add_lines(records: list[Record], lines: dict[LineKey, Record],
+              topics: dict[str, str], only: set[str] | None = None) -> None:
+    """Lay a plugin's DialogueInfos over `lines`, each under the DIAL
+    before it, a later one winning; with `only`, just those topics."""
+    topic = ''
+    for rec in records:
+        kind = rec.get('type')
+        if kind == 'Dialogue':
+            topic = str(rec.get('id') or '')
+            topics.setdefault(topic.lower(), topic)
+        elif kind == 'DialogueInfo' and (only is None or topic.lower() in only):
+            lines[(topic.lower(), str(rec.get('id') or '').lower())] = rec
+
+
+def overlay(name: str, base: Build, plugins: list[list[Record]]) -> Build:
+    """`base` with each plugin's lines and NPCs laid over it, in order."""
+    lines, topics, npcs = dict(base.lines), dict(base.topics), base.npcs
+    for records in plugins:
+        add_lines(records, lines, topics)
+        npcs = npcs.with_records(records)
+    return Build(name, lines, topics, npcs)
+
+
+@dataclass(frozen=True)
+class Finding:
+    """A line two builds give one text but a different audience."""
+    iid: str
+    topic: str
+    text: str
+    heard: tuple[tuple[str, str], ...]  # (build, audience), in build order
+
+    def key(self) -> keeps.Key:
+        return (self.iid.lower(), self.topic.lower(), self.text.lower())
+
+    def line(self) -> str:
+        return (f'audience: {self.iid}|{self.topic} "{self.text}": '
+                + ', '.join(f'{build} {who}' for build, who in self.heard))
+
+
+def findings(builds: list[Build], keys: set[LineKey]) -> list[Finding]:
+    """Each line of `keys` whose audience differs between two builds that
+    give it the same text; a build where it is deleted, is no spoken
+    line or fires for nobody does not count."""
+    out: list[Finding] = []
+    for key in sorted(keys):
+        by_text: dict[str, list[tuple[str, frozenset[int], Record]]] = {}
+        for build in builds:
+            rec = build.lines.get(key)
+            if rec is None or align.deleted(rec) \
+                    or str((rec.get('data') or {}).get('dialogue_type') or '') not in SPLIT_KINDS:
+                continue
+            heard = audience(rec, build.npcs)
+            if heard:
+                by_text.setdefault(str(rec.get('text') or ''), []).append(
+                    (build.name, heard, rec))
+        for text, seen in by_text.items():
+            if len({heard for _b, heard, _r in seen}) > 1:
+                topic = next((b.topics[key[0]] for b in builds if key[0] in b.topics), key[0])
+                out.append(Finding(str(seen[0][2].get('id') or ''), topic, text,
+                                   tuple((b, shown(h)) for b, h, _r in seen)))
+    return out
+
+
+def judge(found: list[Finding], kept: keeps.Keeps) -> tuple[list[Finding], list[keeps.Row]]:
+    """The findings no keep row excuses, and the rows that excuse none. A
+    row excuses a finding only on its exact Spanish: keys are case-folded
+    (tools/tree/keeps.py), and a change of case is an edit too."""
+    used: set[keeps.Key] = set()
+    left: list[Finding] = []
+    for finding in found:
+        key = finding.key()
+        if key in kept and kept.rows[key].values[2] == finding.text:
+            used.add(key)
+        else:
+            left.append(finding)
+    return left, kept.stale(used)
+
+
+def core_build(name: str, dirs: list[Path], topics: set[str]) -> Build:
+    """The layer's plugins: the lines of `topics` (lower case), read only
+    from the files whose label (tools/tree/split.py#safe_name) could hold
+    one, and every NPC."""
+    labels = {safe_name(t).lower() for t in topics}
+    lines: dict[LineKey, Record] = {}
+    spelled: dict[str, str] = {}
+    people: list[Record] = []
+    for directory in dirs:
+        for group in sorted(directory.iterdir()):
+            if group.is_dir() and group.name.endswith('_Dialogue'):
+                for path in sorted(group.glob('*.json')):
+                    if path.stem.partition('_')[2].lower() in labels:
+                        add_lines(align.read_json(str(path)), lines, spelled, topics)
+        for path in sorted(directory.glob('*_Npc.json')):
+            people += align.read_json(str(path))
+    return Build(name, lines, spelled, Npcs(frozenset(), frozenset()).with_records(people))
+
+
+def builds_of(layer: str) -> tuple[list[Build], set[LineKey]]:
+    """Every shipped build of `layer`, the layer alone first, and the keys
+    of the lines a mod layer or the errata defines."""
+    layout = tree()
+    mods = gen.mod_plugins(layer)
+    plugins = dict(mods)
+    errata: list[Record] = []
+    if layout.errata_plugin(layer) is not None:
+        path = gen.plugin_json(layer)
+        if not path.is_file():
+            raise gen.ErrataError(f'{path.relative_to(layout.root)} is missing: the errata '
+                                  'build writes it')
+        errata = json.loads(path.read_text(encoding='utf-8'))
+    keys: set[LineKey] = set()
+    for records in [r for _n, r in mods] + [errata]:
+        found: dict[LineKey, Record] = {}
+        add_lines(records, found, {})
+        keys |= set(found)
+    base = core_build(layout.layer(layer).id, layout.plugin_dirs(layer), {t for t, _i in keys})
+    out = [base]
+    for item in layout.descendants(layer):
+        if item.mod is not None:
+            chain = [other.id for other in layout.loads_after(item.id)] + [item.id]
+            out.append(overlay(item.id, base, [plugins[n] for n in chain]))
+    bundle = layout.bundle()
+    if errata and bundle is not None:
+        out.append(overlay(bundle, base, [r for _n, r in mods] + [errata]))
+    return out, keys
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    args = parser.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    try:
+        builds, keys = builds_of(layer)
+        kept = keeps.read(str(layout.place(layer, 'audience-keep')), KEEP_COLUMNS)
+    except (gen.ErrataError, ValueError) as error:
+        print(f'audience: {error}')
+        print(f'audience: 1 problems, {keeps.summary(0, 0)}')
+        return 1
+    left, stale = judge(findings(builds, keys), kept)
+    for finding in left:
+        print(finding.line())
+    for row in stale:
+        print(row.stale_line('audience'))
+    print(f'audience: {len(left)} problems, {keeps.summary(len(stale), len(kept))}')
+    return 1 if left or stale else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

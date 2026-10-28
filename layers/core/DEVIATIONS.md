@@ -152,13 +152,16 @@ Why: DEC-0399, DEC-0415.
 Cost: a woman hears the male line's words: the English recording, or a
 Spanish clip in the masculine.
 
-## DEV-CORE-12. Voice lines follow their sex filter, not the English (2026-10-24)
-Source: Hello lines say "sir" to a woman or "madame" to a man, by
-their PcSex or SameSex filter.
-Ours: they say "señora" to her and "señor" to him; a line whose filter
-PfP and the errata flip drops the title, since one clip serves both.
-Records: Hello 480311581823216025 and 3375291193212815445; titleless
-11541843770315869, 20085321582321413018 and 10570200281965220368.
+## DEV-CORE-12. Voice lines whose words and sex filter disagree name neither sex (2026-10-28)
+Source: Hello lines address the sex their PcSex or SameSex filter
+does not pick: "sir" to a woman, "madame" or "woman" to a man, a flirt
+written for the other sex.
+Ours: PfP or the errata flips each such filter, and one clip serves
+every build, so the Spanish drops every word that names the player's sex.
+Records: Hello 11541843770315869, 20085321582321413018,
+10570200281965220368, 480311581823216025, 3375291193212815445,
+28495188601722110995, 28582320332862625538, 470941732607226126 and
+2462235541357816465.
 Why: DEC-0359.
 
 ## DEV-CORE-13. English slips are repaired by their intent (2026-10-24)

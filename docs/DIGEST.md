@@ -270,6 +270,7 @@ its line in its commit; one superseding another deletes it and its cite
 - A script literal also matches a Journal, GameSetting or Book that repeats its English as a line or quote; lines differing only by a race name agree outside it, only in format in words. (TOOL-0460, TOOL-0501, TOOL-0503)
 - `lint` fails a multi-word Npc name's word lowered in a name the English capitalizes; a `proper-nouns.tsv` row fixes it. (TOOL-0459)
 - `speaker-sex` gates at 0 a spoken line a woman can say and reach that describes its speaker in the masculine, save `speaker-sex-keep.tsv` rows; a Not- filter bars only a match. (TOOL-0462, TOOL-0492)
+- `audience` gates at 0 a spoken line two shipped builds (core, core with each mod layer, the bundle) give one text but another player-sex audience; an `audience-keep.tsv` row excuses only the exact Spanish it judged. (TOOL-0547)
 
 ## Release
 

@@ -311,7 +311,7 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(jobs[1].name, checks.UNIT)
         for job in jobs[1:]:
             if checks.SEP in job.name or job.name in (checks.ERRATA_BUILD, 'errata',
-                                                     checks.ERRATA_BASE):
+                                                     checks.ERRATA_BASE, checks.AUDIENCE):
                 # tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
                 # and #RunnerTests.test_the_errata_plugin_is_built_after_the_mods
                 continue
@@ -467,6 +467,11 @@ class ChecksTests(unittest.TestCase):
                          ({'problems': 0}, True))
         self.assertFalse(checks.metrics(checks.ERRATA_BASE,
                                         'errata-base: 1 problems, 3 records, 0 dials', '')[1])
+        self.assertEqual(checks.metrics(checks.AUDIENCE,
+                                        'audience: 0 problems, 0 stale (4 kept)', ''),
+                         ({'problems': 0, 'stale': 0}, True))
+        self.assertFalse(checks.metrics(checks.AUDIENCE,
+                                        'audience: 0 problems, 1 stale (4 kept)', '')[1])
 
     def test_bookart_is_a_gate_in_the_check_set(self) -> None:
         # The real table's check runs here, not in the unit tests.

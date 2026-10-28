@@ -91,6 +91,10 @@ PARTS: dict[str, Part] = {
     # Voiced lines knowingly left saying other words than their Spanish clip
     # (tools/checks/voice_text.py).
     'voice-text-keep': Part('keep/voice-text-keep.tsv'),
+    # Lines whose audience differs between shipped builds on one text, each
+    # judged to read right to every player who hears it
+    # (tools/checks/audience.py).
+    'audience-keep': Part('keep/audience-keep.tsv'),
     'ratchet': Part('keep/ratchet.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),

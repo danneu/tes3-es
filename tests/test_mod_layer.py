@@ -1350,6 +1350,7 @@ class RunnerTests(Fixture):
                          ('align', runner.ERRATA_BUILD))
         self.assertEqual(runner.after_of(runner.ERRATA_BASE, active),
                          (runner.ERRATA_BUILD,))
+        self.assertEqual(runner.after_of(runner.AUDIENCE, active), (runner.ERRATA_BUILD,))
 
     def test_a_receipt_without_the_mod_checks_does_not_stand(self) -> None:
         self.make()

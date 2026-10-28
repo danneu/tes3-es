@@ -163,14 +163,17 @@ EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
 ERRATA_BUILD = 'errata-build'
 # The check of what that build wrote against the set, after it.
 ERRATA_BASE = 'errata-base'
+# Who hears each line in each shipped build, which reads every build's
+# plugins, so it waits for the errata build too (tools/checks/audience.py).
+AUDIENCE = 'audience'
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
     `align` unless it is in BESIDE_ALIGN; the errata build waits for
     the layer's build and every mod layer's build, and the `errata`
-    check also for the errata build, and the errata base check
-    for it alone. A mod layer's `mod-source` waits
+    check also for the errata build, and the errata base and audience
+    checks for it alone. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build, and its `load-order` and
@@ -185,7 +188,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
                                               if base_name(job) == 'build' and SEP in job))
     elif name == 'errata':
         wanted = ('align', ERRATA_BUILD)
-    elif name == ERRATA_BASE:
+    elif name in (ERRATA_BASE, AUDIENCE):
         wanted = (ERRATA_BUILD,)
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
@@ -309,6 +312,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # the set only in its applied rows' fields, and each DIAL equals its
         # last definition (tools/checks/errata_base.py, DEC-0534).
         ERRATA_BASE: ['python3', '-m', 'tools.checks.errata_base', '--layer', layer],
+        # A line two shipped builds give one text but a different audience
+        # by player sex, unless its keep row judged that exact text
+        # (tools/checks/audience.py, TOOL-0547). It reads every build's
+        # plugins, so it waits for the errata build (`after_of`).
+        AUDIENCE: ['python3', '-m', 'tools.checks.audience', '--layer', layer],
         # Every errata row from a Patch for Purists lead has a `log`
         # row in the layer's pfp-leads table, and back (tools/checks/
         # pfp_leads.py). Reads the two tables only.
@@ -719,7 +727,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         names = one_count(r'^typography names: (\d+) problems$', stdout + '\n' + stderr)
         return ({'problems': problems, 'stale': stale, 'names': names},
                 problems == 0 and stale == 0 and (names == 0 or not layered))
-    if name in ('cell-parity', 'phrase-forms', 'voice-text'):
+    if name in ('cell-parity', 'phrase-forms', 'voice-text', AUDIENCE):
         found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:

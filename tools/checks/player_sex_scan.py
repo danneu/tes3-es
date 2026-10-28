@@ -98,6 +98,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -149,7 +150,8 @@ def for_female_player(rec: Record) -> bool:
 SAME_SEX = 'SameSex'
 
 
-def fixed_player_sex(rec: Record, female_npcs: set[str], npcs: set[str]) -> int | None:
+def fixed_player_sex(rec: Record, female_npcs: AbstractSet[str],
+                     npcs: AbstractSet[str]) -> int | None:
     """The player sex a line fires for, 0 male or 1 female, when a `SameSex`
     filter and the speaker's known sex fix it; None otherwise.
 

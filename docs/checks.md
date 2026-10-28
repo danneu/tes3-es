@@ -391,6 +391,20 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: DEC-0431, DEC-0534.
 
+### `audience`
+
+- Guards: one spoken line, one text, one audience by player sex in every
+  shipped build: core, core with each mod layer, and the bundle with the
+  errata. A mod or the errata may flip a line's PcSex or SameSex filter
+  while it keeps core's text.
+- Report: each finding prints the line, its text and who hears it in each
+  build.
+- Fix: reword the line so it reads right to every player who hears it
+  in every build, or split it by player sex.
+- Keep: `audience-keep.tsv` (id, topic, spanish, note): the exact Spanish
+  judged; an edit to the line leaves the row stale.
+- Rule: TOOL-0547.
+
 ### `pfp-leads`
 
 - Guards: every errata row from a Patch for Purists lead has its row
