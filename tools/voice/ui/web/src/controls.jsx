@@ -43,8 +43,11 @@ const [playing, setPlaying] = createSignal(null);
 const [played, setPlayed] = createSignal(0);
 export const isPlaying = createSelector(playing);
 let anonymous = 0;
+/* What plays next when the sound ends by itself; any stop drops it. */
+let afterEnd = null;
 
 export function stopAudio() {
+  afterEnd = null;
   try { audio.pause(); } catch { /* ignore */ }
   audio.removeAttribute("src");
   setPlaying(null);
@@ -60,10 +63,12 @@ function track(id) {
 }
 
 /* Play url; playing the id that plays already stops it. Without an id the
-   sound has no button and never toggles. */
-export function play(url, id) {
+   sound has no button and never toggles. onEnd runs only if the sound plays
+   to its end, so a click or a new card cuts a chain of sounds short. */
+export function play(url, id, onEnd) {
   if (id && playing() === id) { stopAudio(); return; }
   stopAudio();
+  afterEnd = onEnd || null;
   const token = id || "anon:" + ++anonymous;
   setPlaying(token);
   audio.src = url;
@@ -80,7 +85,11 @@ export function play(url, id) {
   }
 }
 
-audio.addEventListener("ended", stopAudio);
+audio.addEventListener("ended", () => {
+  const next = afterEnd;
+  stopAudio();
+  if (next) next();
+});
 audio.addEventListener("error", () => {
   if (!audio.getAttribute("src")) return;
   if (audio.error && audio.error.code === 1) return; /* aborted by a switch */

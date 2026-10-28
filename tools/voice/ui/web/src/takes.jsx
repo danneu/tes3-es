@@ -32,9 +32,9 @@ function noteTake(f, c) {
   lastTake = { path: f.path, id: candId(c) };
 }
 
-export function playTake(f, c) {
+export function playTake(f, c, onEnd) {
   noteTake(f, c);
-  play(candUrl(f, c), takeSound(f, c));
+  play(candUrl(f, c), takeSound(f, c), onEnd);
 }
 
 export const lastPlayedTake = () => lastTake;

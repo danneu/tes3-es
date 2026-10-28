@@ -64,19 +64,44 @@ function replay(url, id) {
 
 /* The takes the card lists: all but the one in use. */
 export const freeTakes = (f) => (f.candidates || []).filter((c) => !isPromoted(f, c));
-/* The take a card starts with: the first one the owner has not heard. */
 const firstUnheard = (f) => (f.candidates || []).find((c) => c.unheard) || null;
 
-/* A new card plays what waits for the owner: a mark's English, else the
-   line's first unheard take, else its clip. */
+/* What a new card plays: `first` is "en" or "es", and `both` plays the
+   other right after. A per-browser choice, so kept in localStorage. */
+const AUTOPLAY_KEY = "voice-ui.review.autoplay";
+const AUTOPLAY_DEFAULT = { first: "en", both: true };
+
+function savedAutoplay() {
+  try {
+    const v = JSON.parse(localStorage.getItem(AUTOPLAY_KEY) || "null");
+    if (v && (v.first === "en" || v.first === "es")) return { first: v.first, both: !!v.both };
+  } catch { /* no storage, or a bad value */ }
+  return { ...AUTOPLAY_DEFAULT };
+}
+
+export const [autoplay, setAutoplayStore] = createStore(savedAutoplay());
+
+export function setAutoplay(field, value) {
+  setAutoplayStore(field, value);
+  try { localStorage.setItem(AUTOPLAY_KEY, JSON.stringify(autoplay)); } catch { /* ignore */ }
+}
+
+/* A new card plays the English and the Spanish in the order the header
+   picks, or only the first. The Spanish is what put the line in the queue:
+   its first unheard take, else its clip, else its first take. A mark, or a
+   line with neither, plays its English alone. */
 function playCard(shown, f) {
-  if (shown.kind === "mark") return replay(enUrl(f), enSound(f));
-  const c = firstUnheard(f);
-  if (c) {
-    stopAudio();
-    return playTake(f, c);
+  stopAudio();
+  const en = (next) => play(enUrl(f), enSound(f), next);
+  let es = null;
+  if (shown.kind !== "mark") {
+    const take = firstUnheard(f) || (f.has_spanish ? null : (f.candidates || [])[0]);
+    if (take) es = (next) => playTake(f, take, next);
+    else if (f.has_spanish) es = (next) => play(esUrl(f), esSound(f), next);
   }
-  if (f.has_spanish) replay(esUrl(f), esSound(f));
+  if (!es) return en();
+  const [first, second] = autoplay.first === "es" ? [es, en] : [en, es];
+  first(autoplay.both ? () => { if (item() === shown) second(); } : undefined);
 }
 
 export async function openReview() {

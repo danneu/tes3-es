@@ -4,8 +4,8 @@ import { For, Show } from "solid-js";
 import { ModEnglish, PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
-  deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, noSpeech,
-  reopen, REVIEW_KEYS, retake, rv, saveTags, setDirection, setSpoken, spokenText, useTake, voiceMark,
+  autoplay, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, noSpeech,
+  reopen, REVIEW_KEYS, retake, rv, saveTags, setAutoplay, setDirection, setSpoken, spokenText, useTake, voiceMark,
 } from "./review.js";
 import "./review.css";
 
@@ -142,6 +142,26 @@ function History() {
   );
 }
 
+/* What a new card plays first, and whether the other language follows. */
+function AutoplayPicker() {
+  return (
+    <div class="rev-autoplay">
+      <span class="rev-lang">autoplay</span>
+      {/* each select lets go of the focus, which would hold the shortcut keys */}
+      <select value={autoplay.first}
+              onChange={(ev) => { setAutoplay("first", ev.currentTarget.value); ev.currentTarget.blur(); }}>
+        <option value="en">English first</option>
+        <option value="es">Spanish first</option>
+      </select>
+      <select value={autoplay.both ? "both" : "one"}
+              onChange={(ev) => { setAutoplay("both", ev.currentTarget.value === "both"); ev.currentTarget.blur(); }}>
+        <option value="both">then the other</option>
+        <option value="one">only that one</option>
+      </select>
+    </div>
+  );
+}
+
 export function Review() {
   return (
     <>
@@ -150,6 +170,7 @@ export function Review() {
           <div class="rev-sub">{rv.error ? "could not load the review queue: " + rv.error : "Loading the review queue..."}</div>
         }>
           <h1>Review</h1>
+          <AutoplayPicker />
           <div class="rev-sub">{rv.queue.length + " left  --  " + REVIEW_KEYS}</div>
         </Show>
       </div>
