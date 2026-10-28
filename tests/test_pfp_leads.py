@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 import tempfile
 import unittest
@@ -392,6 +393,28 @@ class GateTest(unittest.TestCase):
         problems, count = gate.run('core')
         self.assertEqual(count, 1)
         self.assertEqual([p.split()[0] for p in problems], ['read'])
+
+    def test_a_note_quoting_spanish_its_line_no_longer_says_is_a_problem(self) -> None:
+        """Intent: a note's quote of core's Spanish must match the line's current text.
+        Why it exists: pfp-leads reasons quoted "Largo de aquí, señora." as evidence,
+        and nothing noticed when the line became "Largo de aquí.".
+        Scenario: one row quotes the old text, one an excerpt, one the topic id."""
+        def note(iid: str, text: str, name: str = 'Hello') -> pfp.Entry:
+            return dataclasses.replace(entry(iid, 'out', 'text', name=name), note=text)
+        lines = {('hello', '1'): 'Largo de aquí.',
+                 ('hello', '2'): 'Creo que tienes alma de ladrón, porque me robaste el corazón.',
+                 ('escritor anónimo', '3'): 'Sí.'}
+        entries = [note('1', "Core's Spanish 'Largo de aquí, señora.' names a woman; "
+                         "the English 'Hit the road, mister.' a man."),
+                   note('2', "Core's Spanish ('Creo que tienes alma de ladrón...') is neutral."),
+                   note('3', "The core topic is 'escritor anónimo'.", name='anonymous writer'),
+                   note('1', "Core's Spanish 'Largo de aqui.' after the rewording.")]
+        problems = gate.stale_quotes(entries, {'anonymous writer': 'escritor anónimo'}, lines)
+        self.assertEqual(problems, [
+            "quote line 0 DialogueInfo Hello|1: 'Largo de aquí, señora.' is not in its "
+            "line's Spanish (\"Largo de aquí.\")",
+            "quote line 0 DialogueInfo Hello|1: 'Largo de aqui.' is not in its "
+            "line's Spanish (\"Largo de aquí.\")"])
 
     def test_it_is_a_gate_beside_align(self) -> None:
         self.assertEqual(runner.commands_for('core')['pfp-leads'],

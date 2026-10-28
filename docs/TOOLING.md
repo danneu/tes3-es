@@ -1066,3 +1066,11 @@ Rule: `tools/tree/keeps.py#read` takes `pinned` columns: key columns holding the
 Why: speaker-sex rows excused a record by key and twins rows by a wording count, so a later rewording stayed excused unseen; judgments must be re-checked when text changes.
 
 Rejected: a hash column (unreadable, and the row no longer shows what was judged); a count beside the wordings (two columns for one fact).
+
+## TOOL-0551. A lead note may not quote stale Spanish (2026-10-28)
+
+Rule: `pfp-leads` fails a `pfp-leads.tsv` row whose note quotes Spanish its line no longer says (`tools/checks/pfp_leads.py#stale_quotes`). A Spanish quote is a single-quoted span, its quotes at word edges, holding a Spanish-only character or following "Spanish"; it must appear in the mapped INFO's current text or be its Spanish topic id, "..." marking an excerpt.
+
+Why: notes quoted core's Spanish as evidence ("Largo de aquí, señora."), and nothing noticed when the text changed. On the table before 45e18bdc the rule flags all 7 stale quotes; on today's, none of 14.
+
+Rejected: every single-quoted span (English quotes and apostrophes, hundreds of false hits); a hash of the line in each row (rows without a quote need none).

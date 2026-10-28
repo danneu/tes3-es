@@ -411,12 +411,15 @@ and **Rule** (the log entry that holds the why).
 ### `pfp-leads`
 
 - Guards: every errata row from a Patch for Purists lead has its row
-  in `pfp-leads.tsv`, and back.
+  in `pfp-leads.tsv`, and back; a note's quote of Spanish ('...' with a
+  Spanish-only character, or after "Spanish") is still in its line's
+  current text or names its topic.
 - Report: none.
 - Fix: `python3 -m tools.pfp.leads diff|import` (see its docstring), or
-  edit the table.
+  edit the table; a stale quote: re-read the lead against the line and
+  quote its current text.
 - Keep: none.
-- Rule: TOOL-0471.
+- Rule: TOOL-0471, TOOL-0551.
 
 ### `notes`
 
