@@ -50,9 +50,11 @@ run. Its unit partition is frozen (written once by `just prose-report
 | tr-voice | 21 | tr-voice-01 | required |
 | bm-voice | 25 | bm-voice-01 | required |
 
-The voice families run by bank, not by these topic units (DEC-0544):
-b/f first, then each bank before it is voiced. Whether the plan's voice
-rows get regrouped by bank is settled after the first run.
+The voice families run by bank, not by these topic units (DEC-0544),
+with `just voice-unit` (TOOL-0545): b/f is done (RUN-A421; it also
+reviewed 351 lines of other banks that must match b/f's). Next, each
+bank before it is voiced. The plan's voice rows stay as they are; the
+table counts are not kept for them.
 
 ## Open owner calls
 
