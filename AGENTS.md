@@ -44,11 +44,12 @@ lives in `layers/core/nexus/`; docs/DEVELOPMENT.md lists its files.
   whole relevant quest or book before recommending a rendering, and include
   the decisive English evidence and record IDs. Missing research is not a
   taste dispute to pass to the owner.
-- Change only the records the owner's request covers, and the records a
-  check makes follow them (a line on the same clip, a twin, a mod's copy).
-  When a check fails on any other record, add the keep row the check names
-  or ask; never reword that record to clear the check. List every record a
-  commit changes beyond the request in your report and the commit body.
+- Change only the records the owner's request covers, and those the game
+  makes follow them: a line on the same clip, a mod's copy of the line.
+  When a check only prefers two texts to match (a twin, a race copy), add
+  the keep row it names or ask, as the Wood Elf rows of twins-keep do;
+  never reword a record to clear a check. List every record a commit
+  changes beyond the request in your report and the commit body.
 - A claim about what a build, record or check does names the command or
   check output that showed it. "I looked" is not evidence: run the check,
   or the comparison, before you say there is no problem.
