@@ -2,18 +2,27 @@
 # OpenMW, records the window and its sound, and cuts the shot from the
 # recording between the staging script's markers.
 #
+# Positions are game units [x, y, z] and angles radians, yaw clockwise
+# from north; read a spot in game from the player's Lua console:
+# self.position and self.rotation:getYaw().
+#
 # start     the cell OpenMW starts in; without it OpenMW starts a new game,
 #           character creation and all
-# speaker   the NPC whose line ends the shot: it ends `tail` seconds after
-#           they stop talking
-# line      the voice file the speaker says `lead` seconds into the shot,
-#           as the game's records name it; reel.py takes its subtitle from
-#           the record that names it. Without it, the shot waits for
-#           whatever line the speaker says.
-# lead      seconds before the speaker says `line`
-# tail      seconds the shot runs on after the line ends
-# script    the speaker's local script variables to set before the shot
-#           starts, to keep the game's own script from interfering
+# position  where the player stands when the shot starts (with `yaw`, which
+#           way they face); without it they stay where the game put them
+# actors    the NPCs the shot uses, by record id. Each stands still (no AI
+#           packages); `position` and `yaw` move it, and `script` sets its
+#           local script variables, to keep the game's own script from
+#           talking or opening a menu
+# steps     what happens, in order, each when the one before ends:
+#             wait = seconds
+#             face = actor, seconds = turn time: the player turns to them
+#             walk = [[x, y], ...]: the player walks through each point
+#             say = voice file, by = actor: the actor says it; reel.py
+#               takes the subtitle from the record that names the file.
+#               It starts once no one is talking and ends with the line;
+#               with async = true the next step starts with it
+#           The shot ends when the last step does.
 # look      the camera's pitch eased from `from` to `to` (radians, down is
 #           positive) over `seconds`, starting `after` seconds in
 # limit     seconds before the shot gives up
@@ -23,10 +32,40 @@
 [boat]
 # The game's opening: the player wakes in the prison ship's hold, facing
 # Jiub, who asks their name. The camera stays as the game sets it.
-speaker = "chargen name"  # Jiub
-line = 'Vo\Misc\CharGenName1.wav'
-lead = 1.5
-tail = 1.0
 # CharGenNameNPC has no branch for state 5, so it neither says the line
 # itself nor opens the name menu after it.
-script = { state = 5 }
+actors = [{ id = "chargen name", script = { state = 5 } }]  # Jiub
+steps = [
+    { wait = 1.5 },
+    { say = 'Vo\Misc\CharGenName1.wav', by = "chargen name" },
+    { wait = 1.0 },
+]
+
+[dock]
+# On the ship's deck, the player walks in a straight line from the far
+# side of the ship, down the plank, to the dock guard. The guard by the
+# plank sends them down to the dock as they pass; the dock guard greets
+# them as they reach him. The line runs through the plank, from its top
+# on deck (-8593, -73295) to its foot, where the dock guard stands.
+#
+# CharGenBoatNPC says its first line at state 0 and repeats a second one
+# while its timer runs; state 10 and a timer far below zero keep it
+# quiet. He stands just off the line, a little further out than the game
+# puts him so the player passes him, facing the way they come.
+# CharGenRaceNPC has no branch for state 5, so the dock guard neither
+# walks out nor opens the race menu; he stands where that script would
+# walk him, at the foot of the plank, facing the boat.
+start = "Seyda Neen"
+position = [-8186, -73551, 320]
+yaw = -1.009
+actors = [
+    { id = "chargen boat guard 1", position = [-8359, -73336, 221], yaw = 2.46, script = { state = 10, timer = -9999 } },
+    { id = "chargen dock guard", position = [-8914, -73093, 126], yaw = 2.13, script = { state = 5 } },
+]
+steps = [
+    { wait = 1.0 },
+    { say = 'vo\Misc\CharGenBoat1.wav', by = "chargen boat guard 1", async = true },
+    { walk = [[-8813, -73156]] },
+    { say = 'Vo\Misc\CharGenDock1.wav', by = "chargen dock guard" },
+    { wait = 1.0 },
+]

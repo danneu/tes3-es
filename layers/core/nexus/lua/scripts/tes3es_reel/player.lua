@@ -1,18 +1,26 @@
--- Plays the reel shot reel.py wrote to scene.lua and prints the markers it
--- cuts the recording by: TES3ES_REEL_START when the shot starts,
--- TES3ES_REEL_END `tail` seconds after the speaker stops talking. The game
--- loads faster than the recorder starts, so the world stays paused for
--- HOLD seconds from the first frame before the shot starts; the speaker is
--- prepared inside it.
+-- Plays the reel shot reel.py wrote to scene.lua: its steps, in order
+-- (reel.toml says what each does). Prints the markers reel.py cuts the
+-- recording by: TES3ES_REEL_START when the shot starts, TES3ES_REEL_END
+-- when its last step ends. The game loads faster than the recorder
+-- starts, so the world stays paused for HOLD seconds from the first
+-- frame; the player and the shot's NPCs are put in place inside it.
 local camera = require('openmw.camera')
 local core = require('openmw.core')
 local nearby = require('openmw.nearby')
+local self = require('openmw.self')
+local util = require('openmw.util')
 local vfs = require('openmw.vfs')
+local I = require('openmw.interfaces')
 local scene = require('scripts.tes3es_reel.scene')
 
-local HOLD = 3  -- seconds; the recorder starts well inside it
+local HOLD = 3      -- seconds; the recorder starts well inside it
+local ARRIVE = 40   -- units from a walk point that count as reaching it
+local TURN = 1.5    -- radians a second the player turns at most while walking
 
-local held, start, speaker, prepared, said, spoke, quiet, done
+local held, start, last, prepared, done
+local actors = {}   -- record id -> the NPC
+local speakers = {} -- the NPCs told to say a line, so later lines wait for them
+local index, began, state = 0, nil, nil  -- the step running, when it began, its own data
 
 local function findActor(id)
     for _, actor in ipairs(nearby.actors) do
@@ -26,9 +34,106 @@ local function ease(t, after, seconds)
     return x * x * (3 - 2 * x)
 end
 
+-- An angle as the shortest turn, in [-pi, pi).
+local function wrap(a)
+    return (a + math.pi) % (2 * math.pi) - math.pi
+end
+
+local function yawTo(pos)
+    local d = pos - self.position
+    return math.atan2(d.x, d.y)
+end
+
 local function finish(marker)
+    self.controls.movement = 0
+    self.controls.yawChange = 0
     print(marker)
     done = true
+end
+
+-- Each step kind: called every frame with the seconds since the step
+-- began and since the last frame; returns true once the step is over.
+local run = {}
+
+function run.wait(step, t)
+    return t >= step.wait
+end
+
+function run.face(step, t)
+    state = state or { from = self.rotation:getYaw(), to = yawTo(actors[step.face].position) }
+    local want = state.from + wrap(state.to - state.from) * ease(t, 0, step.seconds)
+    self.controls.yawChange = wrap(want - self.rotation:getYaw())
+    return t >= step.seconds
+end
+
+function run.walk(step, _, dt)
+    state = state or { point = 1 }
+    local p = step.walk[state.point]
+    local target = util.vector3(p[1], p[2], self.position.z)
+    if (target - self.position):length() < ARRIVE then
+        state.point = state.point + 1
+        if state.point > #step.walk then
+            self.controls.movement = 0
+            self.controls.yawChange = 0
+            return true
+        end
+        return false
+    end
+    local turn = wrap(yawTo(target) - self.rotation:getYaw())
+    self.controls.yawChange = math.min(math.max(turn, -TURN * dt), TURN * dt)
+    self.controls.movement = 1
+    return false
+end
+
+local function anyoneTalking()
+    for _, actor in ipairs(speakers) do
+        if core.sound.isSayActive(actor) then return true end
+    end
+    return false
+end
+
+function run.say(step)
+    local actor = actors[step.by]
+    if not state then
+        if anyoneTalking() then return false end
+        core.sendGlobalEvent('TES3ES_ReelSay', { actor = actor, file = step.say.file, text = step.say.text })
+        table.insert(speakers, actor)
+        state = {}
+        if step.async then return true end
+    end
+    if core.sound.isSayActive(actor) then
+        state.spoke = true
+    end
+    return state.spoke and not core.sound.isSayActive(actor)
+end
+
+local function kind(step)
+    for name in pairs(run) do
+        if step[name] then return name end
+    end
+end
+
+-- Records name voice files .wav; the game ships .mp3.
+local function checkFiles()
+    for _, step in ipairs(scene.steps) do
+        if step.say and not vfs.fileExists(step.say.file) then
+            local mp3 = step.say.file:gsub('%.wav$', '.mp3')
+            if not vfs.fileExists(mp3) then return 'no file ' .. step.say.file end
+            step.say.file = mp3
+        end
+    end
+end
+
+-- Find every NPC of the shot and put it in place; true once all are.
+local function prepare()
+    for _, spec in ipairs(scene.actors or {}) do
+        actors[spec.id] = actors[spec.id] or findActor(spec.id)
+        if not actors[spec.id] then return false end
+    end
+    for _, spec in ipairs(scene.actors or {}) do
+        core.sendGlobalEvent('TES3ES_ReelPrepare', { actor = actors[spec.id], spec = spec })
+    end
+    return true
 end
 
 return {
@@ -36,51 +141,47 @@ return {
         onFrame = function()
             if done then return end
             local now = core.getRealTime()
+            local dt = now - (last or now)
+            last = now
             local look = scene.look
             if not held then
                 held = now
                 core.sendGlobalEvent('TES3ES_ReelHold')
-                if scene.line and not vfs.fileExists(scene.line.file) then
-                    -- Records name voice files .wav; the game ships .mp3.
-                    local mp3 = scene.line.file:gsub('%.wav$', '.mp3')
-                    if not vfs.fileExists(mp3) then
-                        return finish('TES3ES_REEL_FAIL no file ' .. scene.line.file)
-                    end
-                    scene.line.file = mp3
-                end
+                local missing = checkFiles()
+                if missing then return finish('TES3ES_REEL_FAIL ' .. missing) end
             end
-            speaker = speaker or findActor(scene.speaker)
-            if speaker and not prepared then
-                core.sendGlobalEvent('TES3ES_ReelPrepare', { actor = speaker, variables = scene.script })
+            -- The player moves only once the NPCs' scripts are set: one
+            -- that talks when the player comes near would otherwise talk
+            -- first, and stopping it leaves its subtitle up.
+            if not prepared and prepare() then
                 prepared = true
+                if scene.position then
+                    core.sendGlobalEvent('TES3ES_ReelPlace',
+                        { player = self.object, position = scene.position, yaw = scene.yaw })
+                end
             end
             if not start then
                 -- The camera takes the shot's first pitch during the hold,
                 -- so it doesn't jump there when the shot starts.
                 if look then camera.setPitch(look.from) end
                 if now - held < HOLD then return end
-                if not prepared then return finish('TES3ES_REEL_FAIL no speaker ' .. scene.speaker) end
+                if not prepared then return finish('TES3ES_REEL_FAIL an actor of the shot is not nearby') end
+                -- The steps move the player; input doesn't.
+                I.Controls.overrideMovementControls(true)
+                self.controls.run = false
                 start = now
                 core.sendGlobalEvent('TES3ES_ReelGo')
                 print('TES3ES_REEL_START')
             end
-            local t = now - start
             if look then
-                camera.setPitch(look.from + (look.to - look.from) * ease(t, look.after, look.seconds))
+                camera.setPitch(look.from + (look.to - look.from) * ease(now - start, look.after, look.seconds))
             end
-            if scene.line and not said and t >= (scene.lead or 0) then
-                core.sendGlobalEvent('TES3ES_ReelSay', {
-                    actor = speaker, file = scene.line.file, text = scene.line.text })
-                said = true
+            if index == 0 or run[kind(scene.steps[index])](scene.steps[index], now - began, dt) then
+                index, began, state = index + 1, now, nil
+                if index > #scene.steps then return finish('TES3ES_REEL_END') end
             end
-            if core.sound.isSayActive(speaker) then
-                spoke = true
-            elseif spoke then
-                quiet = quiet or now
-                if now - quiet >= (scene.tail or 0) then return finish('TES3ES_REEL_END') end
-            end
-            if t > (scene.limit or 15) then
-                finish('TES3ES_REEL_FAIL no line ended')
+            if now - start > (scene.limit or 60) then
+                finish('TES3ES_REEL_FAIL step ' .. index .. ' did not end')
             end
         end,
     },

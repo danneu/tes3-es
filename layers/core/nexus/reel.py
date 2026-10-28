@@ -31,7 +31,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
 from frame import LEVEL  # noqa: E402
-from shoot import OPENMW, Settings, records, write_profile  # noqa: E402
+from shoot import Settings, records, start_openmw, write_profile  # noqa: E402
 from shoot import WORK as SHOOT_WORK  # noqa: E402
 from tools.layout import tree  # noqa: E402
 
@@ -43,10 +43,10 @@ PLUGIN = "tes3es_reel.esp"
 FADE = 0.6  # seconds of fade from and to black at each end of a shot
 
 # The reel's settings.cfg values under each shot's own: a 1080p window
-# and the UI drawn at twice its size, so subtitles read on a phone.
+# with subtitles on and the UI at its own size.
 SETTINGS: Settings = {
     "Video": {"resolution x": 1920, "resolution y": 1080, "window mode": 2},
-    "GUI": {"scaling factor": 2.0, "subtitles": True},
+    "GUI": {"scaling factor": 1.0, "subtitles": True},
 }
 
 # The nix shell's SDK variables hide Xcode's swiftc.
@@ -89,12 +89,15 @@ def subtitle(line: str) -> str:
 
 def staged(shot: dict[str, Any]) -> dict[str, Any]:
     """The shot as player.lua reads it: settings merged over the reel's,
-    and `line` as its file in the game's file system and its subtitle."""
-    out = {**shot, "settings": merged(shot)}
-    if "line" in shot:
-        file = "sound/" + shot["line"].replace("\\", "/").lower()
-        out["line"] = {"file": file, "text": subtitle(shot["line"])}
-    return out
+    and each `say` step's voice file as its path in the game's file system
+    and its subtitle."""
+    steps = []
+    for step in shot["steps"]:
+        if "say" in step:
+            file = "sound/" + step["say"].replace("\\", "/").lower()
+            step = {**step, "say": {"file": file, "text": subtitle(step["say"])}}
+        steps.append(step)
+    return {**shot, "settings": merged(shot), "steps": steps}
 
 
 def merged(shot: dict[str, Any]) -> Settings:
@@ -151,9 +154,7 @@ def record(name: str, shot: dict[str, Any]) -> tuple[Path, float, float, int] | 
     add_plugin(profile / "openmw.cfg")
     raw = WORK / f"{name}-raw.mov"
     start = ["--start", shot["start"]] if "start" in shot else ["--new-game"]
-    game = subprocess.Popen(
-        [OPENMW, "--replace=config", "--config", str(profile), "--skip-menu", *start],
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    game = start_openmw(["--replace=config", "--config", str(profile), "--skip-menu", *start])
     assert game.stdout is not None
     lines: queue.Queue[tuple[float, str]] = queue.Queue()
     threading.Thread(target=timed_lines, args=(game.stdout, lines), daemon=True).start()

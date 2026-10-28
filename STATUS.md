@@ -156,8 +156,8 @@ earlier owner call go to the owner.
   review (TOOL-0528).
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
-  `just nexus-reel`). The boat opening with Jiub is recorded and waits
-  for the owner's look; the next shots are not chosen yet.
+  `just nexus-reel`). Recorded: the boat opening with Jiub and the walk
+  down to the Seyda Neen dock; the next shots are not chosen yet.
 
 ## Conventions worth remembering
 

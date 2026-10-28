@@ -150,6 +150,23 @@ def write_profile(scene: dict[str, Any], female: bool,
     return profile, game_height(cfg)
 
 
+def start_openmw(args: list[str]) -> "subprocess.Popen[str]":
+    """Start OpenMW with `args`, its output piped, after a notification and
+    a second's wait: OpenMW takes the mouse and keyboard, so the user gets
+    a moment to let go of them."""
+    message = "OpenMW starts in 1 s: hands off the mouse and keyboard"
+    if shutil.which("terminal-notifier"):
+        subprocess.run(["terminal-notifier", "-title", "tes3-es", "-message", message],
+                       check=False)
+    else:
+        subprocess.run(["osascript", "-e",
+                        f'display notification "{message}" with title "tes3-es"'], check=False)
+    time.sleep(1.0)
+    return subprocess.Popen(
+        [OPENMW, *args],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+
+
 def window() -> tuple[str, int, int, int, int]:
     """The OpenMW window's id and bounds in global points."""
     out = subprocess.run([*SWIFT, str(HERE / "macos" / "winid.swift")], check=True,
@@ -162,10 +179,8 @@ def capture(name: str, scene: dict[str, Any], female: bool) -> Path | None:
     when it failed."""
     profile, game_h = write_profile(scene, female)
     raw = WORK / f"{name}-raw.png"
-    proc = subprocess.Popen(
-        [OPENMW, "--replace=config", "--config", str(profile),
-         "--skip-menu", "--start", scene["start"], "--no-sound"],
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    proc = start_openmw(["--replace=config", "--config", str(profile),
+                         "--skip-menu", "--start", scene["start"], "--no-sound"])
     assert proc.stdout is not None
     deadline = time.monotonic() + TIMEOUT
     result = "timed out"
