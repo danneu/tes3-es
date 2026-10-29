@@ -37,8 +37,9 @@ How the engine merges it (references/openmw f4bec414):
 - An Npc, Creature or Spell of a later plugin replaces the whole record
   too, so the generated record is core's whole record with the logged
   fields changed; only the fields of tools/build/objects.py may change
-  (DEC-0475(1)), and a flag bit row sets or clears one bit. Object records
-  come before the topics; their order is free.
+  (DEC-0475(1)), a flag bit row sets or clears one bit, and an append row
+  adds one whole spell effect after core's last. Object records come
+  before the topics; their order is free.
 - A string in a script ends only at `"`
   (components/compiler/scanner.cpp#Scanner::scanName), so a `"` string the
   master closes with `'` swallows the code after it. A `script_text` row
@@ -189,8 +190,9 @@ def key_problem(row: 'Row') -> str:
 
 def is_empty_slot(row: 'Row') -> bool:
     """Whether the row fills an empty filter slot (EMPTY): was is null on
-    any field but a `KEYS` one, where a null was adds the field."""
-    return row.was is None and not adds_key(row)
+    any field of a line but a `KEYS` one, where a null was adds the field.
+    An object row with a null was appends an item (objects.py#ITEMS)."""
+    return row.type == DIALOGUE and row.was is None and not adds_key(row)
 
 
 def filter_key(item: Any) -> tuple[str, str, str]:
@@ -766,21 +768,29 @@ def plan_object(row: Row, hits: list[Hit], by_record: dict[tuple[int, int, int],
         problem('missing', f'no live {row.type} with this id in core (as core spells it)')
         return
     hit = hits[-1]
-    held = objects.read(row.type, hit.rec, row.path)
-    if held is MISSING:
-        problem('field', f'{row.id} has no {row.field}')
-        return
-    if not same(held, row.was):
-        problem('core', f'{row.id} holds {json.dumps(held)}, not the was {json.dumps(row.was)} '
-                        '(core keeps the master, DEC-0348(3))')
-        return
+    index = (hit.plugin, id(hit.records), hit.pos)
+    if objects.item_of(row.type, row.path) is not None:
+        # Against core's record: one append per list, which the build can
+        # judge on a base alone (`held`).
+        why = objects.append_problem(row.type, hit.rec, row.path)
+        if why:
+            problem('core', why)
+            return
+    else:
+        held = objects.read(row.type, hit.rec, row.path)
+        if held is MISSING:
+            problem('field', f'{row.id} has no {row.field}')
+            return
+        if not same(held, row.was):
+            problem('core', f'{row.id} holds {json.dumps(held)}, not the was '
+                            f'{json.dumps(row.was)} (core keeps the master, DEC-0348(3))')
+            return
     bit = objects.bit_of(row.type, row.path)
     if bit is not None:
         why = objects.flag_problem(get_at(hit.rec, bit[0]), objects.BITS[row.type][bit[0]][1])
         if why:
             problem('core', f'{row.id} {objects.path_text(bit[0])}: {why}')
             return
-    index = (hit.plugin, id(hit.records), hit.pos)
     if index not in by_record:
         source = strip_private(hit.rec)
         by_record[index] = Override(hit, source, copy.deepcopy(source))
@@ -1183,6 +1193,13 @@ def held(unit: Unit, made: Override, base: Record) -> Held | None:
                 skeleton(lines[f.line]) == skeleton(wanted[f.line]) for f in fixes):
             return Held((row,))
         return None
+    if row.type in objects.TYPES and objects.item_of(row.type, row.path) is not None:
+        # An append: core's state only when the item is the base's next
+        # one, so the fix appends it; the base's own item there is the
+        # fixed state or another.
+        if not objects.append_problem(row.type, base, row.path):
+            return Held(())
+        return Held((row,)) if same(get_at(base, row.path), row.now) else None
     value = (objects.read(row.type, base, row.path) if row.type in objects.TYPES
              else base.get(key_field(row), MISSING) if key_field(row)
              else get_at(base, row.path))

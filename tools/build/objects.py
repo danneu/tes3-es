@@ -9,13 +9,20 @@ Two kinds of row:
 
 - A leaf row (`class`, `data.rank`, `effects[0].attribute`) takes the
   master's value as was and a value of the same JSON type as now.
-- A bit row (`flags.PERSISTENT`, `ai_data.services.OFFERS_SPELLS`) names
-  one bit of a flags string, with booleans for was and now. It sets or
-  clears that bit only, so every other bit, an unknown hex one included,
-  stays as core has it: correct by construction, where a whole-string row
-  could drop a bit by mistake. tes3conv reads a flags string in any order
-  and writes it in bit order with unknown bits last as hex, so `with_bit`
-  writes that order too.
+- A bit row (`flags.PERSISTENT`, `ai_data.services.OFFERS_SPELLS`,
+  `npc_flags.FEMALE`) names one bit of a flags string, with booleans for
+  was and now. It sets or clears that bit only, so every other bit, an
+  unknown hex one included, stays as core has it: correct by construction,
+  where a whole-string row could drop a bit by mistake. tes3conv reads a
+  flags string in any order and writes it in bit order with unknown bits
+  last as hex, so `with_bit` writes that order too.
+- An append row (`effects[7]`, `ITEMS`) adds one whole item at the end of
+  a list: was is null, now holds exactly the item's keys, and N is the
+  list's length, so no other item moves (`append_problem`).
+
+An NPC's sex, head and hair go together: once a row changes any of them,
+the record as all its rows leave it must wear a head and a hair of its
+race and sex (`body_problems`).
 
 The engine facts behind the checks (references/openmw f4bec414):
 
@@ -62,18 +69,30 @@ SERVICES: tuple[str, ...] = (
     'BARTERS_APPARATUS', 'BARTERS_REPAIR_ITEMS', 'BARTERS_MISC_ITEMS', 'OFFERS_SPELLS',
     'BARTERS_ENCHANTED_ITEMS', 'BARTERS_ALCHEMY', 'OFFERS_TRAINING', 'OFFERS_SPELLMAKING',
     'OFFERS_ENCHANTING', 'OFFERS_REPAIRS')
+# The NPC flags in bit order (components/esm3/loadnpc.hpp, Female 0x01 to
+# Autocalc 0x10), as tes3conv names them.
+NPC_FLAGS: tuple[str, ...] = ('FEMALE', 'ESSENTIAL', 'RESPAWN', 'IS_BASE', 'AUTO_CALCULATE')
 # A flags string's path, the bits a row may change and every bit tes3conv
 # names there, in bit order.
 BITS: dict[str, dict[tuple[Step, ...], tuple[tuple[str, ...], tuple[str, ...]]]] = {
     'Npc': {('flags',): (('PERSISTENT',), RECORD_FLAGS),
-            ('ai_data', 'services'): (SERVICES, SERVICES)},
+            ('ai_data', 'services'): (SERVICES, SERVICES),
+            ('npc_flags',): (('FEMALE',), NPC_FLAGS)},
 }
-EFFECT_KEYS: tuple[str, ...] = ('magic_effect', 'skill', 'attribute', 'range', 'area',
-                                'duration', 'min_magnitude', 'max_magnitude')
+# An effect's keys: its text keys name a value of a fixed list (`ENUMS`),
+# the rest are counts.
+EFFECT_TEXT: tuple[str, ...] = ('magic_effect', 'skill', 'attribute', 'range')
+EFFECT_KEYS: tuple[str, ...] = EFFECT_TEXT + ('area', 'duration', 'min_magnitude',
+                                              'max_magnitude')
+# The lists a row may append one whole item to, per type, with the item's
+# keys (`append_problem`).
+ITEMS: dict[str, dict[tuple[Step, ...], tuple[str, ...]]] = {
+    'Spell': {('effects',): EFFECT_KEYS},
+}
 # The leaf fields a row may change, per type (DEC-0475(1)); the bit rows of
-# `BITS` come on top.
+# `BITS` and the append rows of `ITEMS` come on top.
 LEAVES: dict[str, tuple[tuple[Step, ...], ...]] = {
-    'Npc': (('class',), ('faction',), ('data', 'rank'), ('script',), ('head',)),
+    'Npc': (('class',), ('faction',), ('data', 'rank'), ('script',), ('head',), ('hair',)),
     'Creature': (('sound',), ('data', 'soul'), ('blood_type',), ('data', 'creature_type'),
                  ('script',)),
     'Spell': (('data', 'cost'),) + tuple(('effects', INDEX, k) for k in EFFECT_KEYS),
@@ -83,15 +102,20 @@ TYPES: frozenset[str] = frozenset(LEAVES)
 REFS: dict[tuple[str, tuple[Step, ...]], str] = {
     ('Npc', ('class',)): 'Class', ('Npc', ('faction',)): 'Faction',
     ('Npc', ('script',)): 'Script', ('Npc', ('head',)): 'Bodypart',
+    ('Npc', ('hair',)): 'Bodypart',
     ('Creature', ('script',)): 'Script', ('Creature', ('sound',)): 'Creature',
 }
 # The fields whose value is one of a fixed list: now must be a value the
 # masters hold there.
 ENUMS: frozenset[tuple[str, tuple[Step, ...]]] = frozenset(
     {('Creature', ('data', 'creature_type')), ('Creature', ('blood_type',))}
-    | {('Spell', ('effects', INDEX, k)) for k in ('magic_effect', 'skill', 'attribute', 'range')})
+    | {('Spell', ('effects', INDEX, k)) for k in EFFECT_TEXT})
 # Fields a row may leave empty: no id is brought in.
 OPTIONAL: frozenset[tuple[Step, ...]] = frozenset({('faction',), ('script',), ('sound',)})
+# An NPC's body parts, by field, with the part each must be (`body_problems`),
+# and the bit row that sets its sex.
+BODY: dict[tuple[Step, ...], str] = {('head',): 'Head', ('hair',): 'Hair'}
+SEX: tuple[Step, ...] = ('npc_flags', 'FEMALE')
 HEX = re.compile(r'0x[0-9a-fA-F]+')
 
 
@@ -150,8 +174,17 @@ def bit_of(kind: str, path: tuple[Step, ...]) -> tuple[tuple[Step, ...], str] | 
     return (path[:-1], path[-1]) if allowed and path[-1] in allowed[0] else None
 
 
+def item_of(kind: str, path: tuple[Step, ...]) -> tuple[Step, ...] | None:
+    """The list's path when `path` names one whole item of a list a row of
+    `kind` may append to (`ITEMS`), else None."""
+    if len(path) < 2 or not isinstance(path[-1], int) or isinstance(path[-1], bool):
+        return None
+    return path[:-1] if path[:-1] in ITEMS.get(kind, {}) else None
+
+
 def allowed(kind: str, path: tuple[Step, ...]) -> bool:
-    return pattern(path) in LEAVES.get(kind, ()) or bit_of(kind, path) is not None
+    return (pattern(path) in LEAVES.get(kind, ()) or bit_of(kind, path) is not None
+            or item_of(kind, path) is not None)
 
 
 def fields_text(kind: str) -> str:
@@ -159,7 +192,18 @@ def fields_text(kind: str) -> str:
     out = [path_text(p).replace(f'[{INDEX}]', '[N]') for p in LEAVES[kind]]
     out += [f'{path_text(p)}.<{"|".join(bits) if len(bits) < 4 else "bit"}>'
             for p, (bits, _order) in BITS.get(kind, {}).items()]
+    out += [f'{path_text(p)}[N] (append, was null)' for p in ITEMS.get(kind, {})]
     return ', '.join(out)
+
+
+def append_problem(kind: str, rec: Record, path: tuple[Step, ...]) -> str:
+    """Why an append row's `path` is not the next item of `rec`'s list, or ""."""
+    items = get_at(rec, path[:-1])
+    count = len(items) if isinstance(items, list) else 0
+    if path[-1] != count:
+        return (f'{rec.get("id")} has {count} {path_text(path[:-1])}; an append row adds '
+                f'{path_text(path[:-1])}[{count}]')
+    return ''
 
 
 def tokens(flags: Any) -> list[str]:
@@ -208,6 +252,21 @@ def value_problem(kind: str, path: tuple[Step, ...], was: Any, now: Any) -> str:
         if not isinstance(was, bool) or not isinstance(now, bool):
             return 'a flag bit row holds true or false in was and now'
         return ''
+    item = item_of(kind, path)
+    if item is not None:
+        keys = ITEMS[kind][item]
+        if was is not None:
+            return f'an append row on {path_text(item)} has a null was'
+        if not isinstance(now, dict) or set(now) != set(keys):
+            return f'now must be a whole item ({", ".join(keys)})'
+        for key in keys:
+            value = now[key]
+            if key in EFFECT_TEXT:
+                if not isinstance(value, str):
+                    return f'now.{key} {value!r} is not a string'
+            elif not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                return f'now.{key} {value!r} is not a count'
+        return ''
     if was is None or now is None:
         return 'an object row changes a value: was and now are not null'
     if type(was) is not type(now):
@@ -232,7 +291,8 @@ class Masters:
     master: dict[tuple[str, str], str] = field(default_factory=dict)  # which master
     ids: dict[str, set[str]] = field(default_factory=dict)  # by type
     ranks: dict[str, int] = field(default_factory=dict)  # faction -> rank count
-    heads: dict[str, tuple[str, bool]] = field(default_factory=dict)  # head -> race, female
+    # body part -> part (Head, Hair), race, female; skin parts only
+    parts: dict[str, tuple[str, str, bool]] = field(default_factory=dict)
     creatures: list[str] = field(default_factory=list)  # in load order
     sound_gens: set[str] = field(default_factory=set)  # creatures with sound generators
     values: dict[tuple[str, tuple[Step, ...]], set[Any]] = field(default_factory=dict)
@@ -248,11 +308,11 @@ class Masters:
             self.ranks[iid] = max((n + 1 for n, r in enumerate(names) if r), default=0)
         elif kind == 'Bodypart':
             data = rec.get('data') or {}
-            if data.get('part') == 'Head' and data.get('bodypart_type') == 'Skin':
-                self.heads[iid] = (str(rec.get('race') or '').lower(),
+            if data.get('part') in BODY.values() and data.get('bodypart_type') == 'Skin':
+                self.parts[iid] = (str(data.get('part')), str(rec.get('race') or '').lower(),
                                    'FEMALE' in tokens(data.get('flags')))
             else:
-                self.heads.pop(iid, None)
+                self.parts.pop(iid, None)
         elif kind == 'SoundGen' and rec.get('creature'):
             self.sound_gens.add(str(rec['creature']).lower())
         if kind in ('Spell', 'Enchanting'):
@@ -334,32 +394,52 @@ def inert(kind: str, before: Record, after: Record, path: tuple[Step, ...],
     return ''
 
 
+def body_problems(rec: Record, masters: Masters) -> list[str]:
+    """Why the NPC `rec` wears a head or hair that is not a part of that
+    kind, race and sex in the masters, or nothing. Every NPC of the
+    masters passes, so a row that changes the sex, the head or the hair
+    must leave all three agreeing."""
+    out: list[str] = []
+    race = str(rec.get('race') or '').lower()
+    female = 'FEMALE' in tokens(rec.get('npc_flags'))
+    sex = 'female' if female else 'male'
+    for path, part in BODY.items():
+        value = str(get_at(rec, path) or '')
+        found = masters.parts.get(value.lower())
+        name = path_text(path)
+        if found is None or found[0] != part:
+            out.append(f'{name} {value!r} is no {part.lower()} body part of the masters')
+        elif found[1:] != (race, female):
+            out.append(f'{name} {value!r} is a {"female" if found[2] else "male"} {found[1]} '
+                       f'{part.lower()}, not a {sex} {race} one')
+    return out
+
+
 def ref_problems(kind: str, rec: Record, paths: list[tuple[Step, ...]],
                  masters: Masters) -> list[str]:
-    """Why the record as the rows leave it names something the masters do
-    not hold, for the fields at `paths` (the rows'), or nothing: an id the
-    engine would clear (`REFS`), a head of another race or sex, a rank the
+    """Why the record as all its rows leave it names something the masters
+    do not hold, for the fields at `paths` (the rows'), or nothing: an id
+    the engine would clear (`REFS`), a head or hair of another race or sex
+    (`body_problems`, once a row changes the sex or a part), a rank the
     faction lacks, an enum value no master uses, an effect argument the
-    effect does not take."""
+    effect does not take. An append row's item is judged key by key."""
     out: list[str] = []
+    leaves: list[tuple[Step, ...]] = []
     for path in paths:
+        item = item_of(kind, path)
+        leaves += [path + (k,) for k in ITEMS[kind][item]] if item is not None else [path]
+    for path in leaves:
         key = (kind, pattern(path))
         value = get_at(rec, path)
         target = REFS.get(key)
-        if target is not None and not (value == '' and path in OPTIONAL):
+        if target is not None and target != 'Bodypart' \
+                and not (value == '' and path in OPTIONAL):
             if not isinstance(value, str) or not masters.has(target, value):
                 out.append(f'{path_text(path)} {value!r} is no {target} of the masters')
-            elif target == 'Bodypart':
-                head = masters.heads.get(value.lower())
-                race = str(rec.get('race') or '').lower()
-                female = 'FEMALE' in tokens(rec.get('npc_flags'))
-                if head is None:
-                    out.append(f'head {value!r} is no head body part of the masters')
-                elif head != (race, female):
-                    out.append(f'head {value!r} is a {"female" if head[1] else "male"} '
-                               f'{head[0]} head, not a {"female" if female else "male"} {race} one')
         if key in ENUMS and value not in masters.values.get(key, set()):
             out.append(f'{path_text(path)} {value!r} is a value no master uses there')
+    if kind == 'Npc' and any(p in BODY or p == SEX for p in paths):
+        out += body_problems(rec, masters)
     if kind == 'Npc' and any(p in (('faction',), ('data', 'rank')) for p in paths):
         faction = str(rec.get('faction') or '').lower()
         rank = (rec.get('data') or {}).get('rank')
@@ -379,4 +459,3 @@ def ref_problems(kind: str, rec: Record, paths: list[tuple[Step, ...]],
                                f'{"takes" if takes else "takes no"} {key}, but the {key} is '
                                f'{effect.get(key)!r}')
     return out
-

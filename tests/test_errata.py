@@ -974,7 +974,8 @@ def npc(iid: str, name: str, **extra: Any) -> Record:
                    'ai_data': {'hello': 30, 'fight': 30, 'flee': 30, 'alarm': 0,
                                'services': 'BARTERS_WEAPONS | 0xa00000'},
                    'race': 'Wood Elf', 'class': 'Pauper', 'faction': '',
-                   'head': 'b_n_wood elf_m_head_01', 'hair': 'h', 'npc_flags': 'IS_BASE',
+                   'head': 'b_n_wood elf_m_head_01', 'hair': 'b_n_wood elf_m_hair_01',
+                   'npc_flags': 'IS_BASE',
                    'data': {'level': 2, 'disposition': 50, 'reputation': 0, 'rank': 0,
                             'gold': 0, 'stats': {'health': 10}}}
     rec.update(extra)
@@ -1008,9 +1009,9 @@ def gen_record(creature_id: str) -> Record:
             'sound_gen_type': 'Roar', 'creature': creature_id, 'sound': 's'}
 
 
-def head(iid: str, race: str = 'Wood Elf', flags: str = '') -> Record:
+def head(iid: str, race: str = 'Wood Elf', flags: str = '', part: str = 'Head') -> Record:
     return {'type': 'Bodypart', 'flags': '', 'id': iid, 'race': race, 'mesh': 'm',
-            'data': {'part': 'Head', 'vampire': False, 'flags': flags, 'bodypart_type': 'Skin'}}
+            'data': {'part': part, 'vampire': False, 'flags': flags, 'bodypart_type': 'Skin'}}
 
 
 class ObjectFixture(Fixture):
@@ -1039,6 +1040,8 @@ class ObjectFixture(Fixture):
                     head('b_n_wood elf_m_head_01'), head('b_n_wood elf_m_head_02'),
                     head('b_n_wood elf_f_head_01', flags='FEMALE'),
                     head('b_n_nord_m_head_01', race='Nord'),
+                    head('b_n_wood elf_m_hair_01', part='Hair'),
+                    head('b_n_wood elf_f_hair_01', flags='FEMALE', part='Hair'),
                     gen_record('rat'), gen_record('bear'),
                     spell('fortify', 'F', effects=[effect('FortifySkill', 'None', 'Alchemy'),
                                                    effect(attribute='Luck')])]
@@ -1160,9 +1163,134 @@ class ObjectTest(ObjectFixture):
                          ['name changed, no row logs it'])
 
 
+FEMALE = 'Npc\tfargoth\t\tnpc_flags.FEMALE\tfalse\ttrue\tw\te'
+FEMALE_HEAD = 'Npc\tfargoth\t\thead\t"b_n_wood elf_m_head_01"\t"b_n_wood elf_f_head_01"\tw\te'
+FEMALE_HAIR = 'Npc\tfargoth\t\thair\t"b_n_wood elf_m_hair_01"\t"b_n_wood elf_f_hair_01"\tw\te'
+
+
+class SexTest(ObjectFixture):
+    """An NPC's sex, head and hair are judged together, once the rows of
+    the record all apply."""
+
+    def test_the_sex_bit_with_a_female_head_and_hair_passes(self) -> None:
+        self.log(FEMALE, FEMALE_HEAD, FEMALE_HAIR)
+        records, _made = gen.generate('core')
+        self.assertEqual((records[1]['npc_flags'], records[1]['head'], records[1]['hair']),
+                         ('FEMALE | IS_BASE', 'b_n_wood elf_f_head_01', 'b_n_wood elf_f_hair_01'))
+        self.assertEqual(self.problems(), [])
+
+    def test_a_sex_head_or_hair_that_disagrees_is_refused(self) -> None:
+        cases = {
+            'the sex bit alone': (FEMALE,),
+            'the sex bit and a female head, a male hair': (FEMALE, FEMALE_HEAD),
+            'a female hair without the sex bit': (FEMALE_HAIR,),
+            'a head part as hair': (FEMALE, FEMALE_HEAD,
+                                    'Npc\tfargoth\t\thair\t"b_n_wood elf_m_hair_01"\t'
+                                    '"b_n_wood elf_f_head_01"\tw\te'),
+        }
+        for name, rows in cases.items():
+            with self.subTest(name):
+                # Judged on the record, not on each row: one problem per
+                # part that disagrees.
+                self.assertEqual(set(self.kinds(*rows)), {'ref'})
+
+    def test_the_sex_bit_holds_booleans(self) -> None:
+        self.assertEqual(self.kinds('Npc\tfargoth\t\tnpc_flags.FEMALE\t"no"\t"yes"\tw\te'),
+                         ['field'])
+        self.assertEqual(self.kinds('Npc\tfargoth\t\tnpc_flags.ESSENTIAL\tfalse\ttrue\tw\te'),
+                         ['field'])
+
+
+def added(**extra: Any) -> str:
+    """A whole effect, as a log cell."""
+    return json.dumps(effect(attribute='Luck') | extra)
+
+
+APPEND = f'Spell\tabsorb luck\t\teffects[1]\tnull\t{added()}\tw\te'
+
+
+class AppendTest(ObjectFixture):
+    """A row whose was is null appends one whole effect to a spell."""
+
+    def test_the_effect_is_added_after_cores_last(self) -> None:
+        self.log(APPEND)
+        records, _made = gen.generate('core')
+        self.assertEqual(records[1]['effects'], [effect(), effect(attribute='Luck')])
+        self.assertEqual(self.problems(), [])
+
+    def test_only_the_next_index_and_a_whole_effect(self) -> None:
+        cases = {
+            'a later index': (f'Spell\tabsorb luck\t\teffects[2]\tnull\t{added()}\tw\te',
+                              ['core', 'english']),
+            'an extra key': (f'Spell\tabsorb luck\t\teffects[1]\tnull\t{added(cost=1)}\tw\te',
+                             ['field']),
+            'a missing key': ('Spell\tabsorb luck\t\teffects[1]\tnull\t'
+                              + json.dumps({k: v for k, v in effect().items() if k != 'area'})
+                              + '\tw\te', ['field']),
+            'a count below 0': (f'Spell\tabsorb luck\t\teffects[1]\tnull\t{added(area=-1)}'
+                                '\tw\te', ['field']),
+            'a was': (f'Spell\tabsorb luck\t\teffects[1]\t{added()}\t{added()}\tw\te',
+                      ['field']),
+            'an effect no master uses': (f'Spell\tabsorb luck\t\teffects[1]\tnull\t'
+                                         f'{added(magic_effect="Levitate")}\tw\te', ['ref']),
+            'an attribute on a skill effect': (f'Spell\tabsorb luck\t\teffects[1]\tnull\t'
+                                               f'{added(magic_effect="FortifySkill")}\tw\te',
+                                               ['ref']),
+            'a creature': (f'Creature\trat\t\teffects[0]\tnull\t{added()}\tw\te', ['field']),
+        }
+        for name, (row, kinds) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(sorted(set(self.kinds(row))), kinds)
+
+
+class ErrataAppendTest(ErrataFixture):
+    """An append and a sex fix judged on a mod's record (DEC-0534)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.objects = {('Morrowind (es)', '11_Spell.json'): [spell('absorb luck', 'Absorber')],
+                        ('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}
+        self.write()
+
+    def test_a_base_in_cores_state_takes_the_effect_and_passes_the_base_check(self) -> None:
+        self.log(APPEND)
+        self.mod('pfp', spell('absorb luck', 'Absorber PfP'))
+        records, result = gen.ship('core')
+        self.assertEqual(records[1]['effects'], [effect(), effect(attribute='Luck')])
+        self.assertEqual(records[1]['name'], 'Absorber PfP')
+        self.assertEqual(result.applied, {2})
+        write(gen.plugin_json('core'), json.dumps(records))
+        self.assertEqual(base.run('core').problems, [])
+
+    def test_a_base_that_holds_the_effect_is_a_no_op(self) -> None:
+        self.log(APPEND)
+        self.mod('pfp', spell('absorb luck', 'Absorber', effects=[effect(), effect(attribute='Luck')]))
+        records, result = self.shipped()
+        self.assertEqual((records, result.noop), ([], {2}))
+
+    def test_a_base_with_other_effects_yields(self) -> None:
+        self.log(APPEND)
+        for effects in ([], [effect(), effect(attribute='Speed')]):
+            with self.subTest(len(effects)):
+                self.mod('pfp', spell('absorb luck', 'Absorber', effects=effects))
+                records, result = self.shipped()
+                self.assertEqual((records, result.yielded), ([], {2}))
+                write(gen.plugin_json('core'), json.dumps([header()[0]]))
+                self.assertEqual(base.run('core').problems, [])
+
+    def test_a_mod_that_made_the_npc_female_its_own_way_yields_it_whole(self) -> None:
+        self.log(FEMALE, FEMALE_HEAD, FEMALE_HAIR)
+        self.mod('pfp', npc('fargoth', 'Fargoth', npc_flags='FEMALE | IS_BASE',
+                            head='b_n_wood elf_f_head_02', hair='b_n_wood elf_f_hair_01'))
+        records, result = self.shipped()
+        self.assertEqual((records, result.yielded), ([], {2, 3, 4}))
+
+
 class BitTest(unittest.TestCase):
     def test_with_bit_keeps_every_other_part_in_tes3convs_order(self) -> None:
         from tools.build import objects
+        self.assertEqual(objects.with_bit('IS_BASE | AUTO_CALCULATE', 'FEMALE', True,
+                                          objects.NPC_FLAGS), 'FEMALE | IS_BASE | AUTO_CALCULATE')
         self.assertEqual(objects.with_bit('BLOCKED', 'PERSISTENT', True, objects.RECORD_FLAGS),
                          'PERSISTENT | BLOCKED')
         self.assertEqual(objects.with_bit('PERSISTENT | BLOCKED', 'PERSISTENT', False,

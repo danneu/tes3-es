@@ -19,14 +19,19 @@
 #             (tools/build/errata.py#delimiter_fix). On an Npc,
 #             Creature or Spell only the fields of
 #             tools/build/objects.py#LEAVES, or one bit of a flags string
-#             (#BITS) named after it, such as flags.PERSISTENT or
-#             ai_data.services.OFFERS_SPELLS, with was and now true or
-#             false: the bit changes, every other bit stays
+#             (#BITS) named after it, such as flags.PERSISTENT,
+#             ai_data.services.OFFERS_SPELLS or npc_flags.FEMALE, with was
+#             and now true or false: the bit changes, every other bit
+#             stays. An NPC's sex, head and hair must agree once all its
+#             rows apply (#body_problems)
 #   was       the English master's value, as JSON (2, "GreaterEqual"); null
 #             adds a filter in an empty slot: the field is filters[N], N the
 #             core line's filter count, and the new filter tests what
 #             another filter of the corrected line tests (a ladder cap;
-#             tools/build/errata.py#empty_slot_problem)
+#             tools/build/errata.py#empty_slot_problem); on a Spell, null
+#             appends one whole effect: the field is effects[N], N the
+#             spell's effect count in core and the master, and now holds
+#             exactly an effect's keys (tools/build/objects.py#ITEMS)
 #   now       the corrected value, as JSON
 #   wrong     what the master's value does wrong
 #   evidence  what in the game's own data shows the right value

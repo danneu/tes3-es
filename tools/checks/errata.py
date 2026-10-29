@@ -25,11 +25,13 @@ check reports, one line each:
              an id it holds in two topics must pass in each, `check_english`);
              for an empty-slot row, the master has a filter at that place or
              in that slot; for a row adding a KEYS field, the master has it;
-  ref        an Npc, Creature or Spell row whose record, as the rows leave
+             for an append row, its index is not the master's item count;
+  ref        an Npc, Creature or Spell record that, as all its rows leave
              it, names an id the masters lack, which the engine would clear
-             without a word, a head of another race or sex, a rank its
-             faction lacks, an enum value or effect argument no master uses
-             that way (tools/build/objects.py#ref_problems);
+             without a word, a head or hair of another race or sex once a
+             row changes the sex or a part, a rank its faction lacks, an
+             enum value or effect argument no master uses that way
+             (tools/build/objects.py#ref_problems), reported once per record;
   inert      an object row the engine ignores, so it fixes nothing
              (DEC-0475(2), tools/build/objects.py#inert);
   slot       a row inside `filters[N]` whose slot tests another variable
@@ -178,12 +180,13 @@ def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]
 
 def check_objects(rows: list[Row], made: gen.Plan, masters: objects.Masters) -> list[Problem]:
     """Each object row against the last master defining its id (was is the
-    master's value), and the record the rows make against the masters
-    (`ref`) and the engine (`inert`)."""
+    master's value; an append's index is the master's item count), and the
+    record all its rows make against the masters (`ref`, judged once per
+    record, so a sex row and a head row are judged together) and the
+    engine (`inert`)."""
     out: list[Problem] = []
     made_by = {row.line: o for o in made.overrides for row in o.rows
                if o.source.get('type') in objects.TYPES}
-    seen: set[tuple[str, str, str]] = set()
     for row in rows:
         # A row the plan refuses for its field or values says nothing of
         # the master.
@@ -194,22 +197,29 @@ def check_objects(rows: list[Row], made: gen.Plan, masters: objects.Masters) -> 
         if rec is None:
             out.append(Problem('english', row.where(), 'not in the English masters'))
             continue
-        held = objects.read(row.type, rec, row.path)
-        if not gen.same(held, row.was):
-            shown = json.dumps(held) if held is not gen.MISSING else 'nothing'
-            out.append(Problem('english', row.where(),
-                               f'the master holds {shown}, not the was {json.dumps(row.was)}'))
+        if objects.item_of(row.type, row.path) is not None:
+            why = objects.append_problem(row.type, rec, row.path)
+            if why:
+                out.append(Problem('english', row.where(), f'in the master, {why}'))
+        else:
+            held = objects.read(row.type, rec, row.path)
+            if not gen.same(held, row.was):
+                shown = json.dumps(held) if held is not gen.MISSING else 'nothing'
+                out.append(Problem('english', row.where(),
+                                   f'the master holds {shown}, not the was {json.dumps(row.was)}'))
         override = made_by.get(row.line)
         if override is None:
             continue
         why = objects.inert(row.type, override.source, override.record, row.path, masters)
         if why:
             out.append(Problem('inert', row.where(), why))
-        for why in objects.ref_problems(row.type, override.record, [row.path], masters):
-            # A faction row and a rank row see the same rank once.
-            if (row.type, row.id, why) not in seen:
-                seen.add((row.type, row.id, why))
-                out.append(Problem('ref', row.where(), why))
+    for override in made.overrides:
+        kind = str(override.source.get('type'))
+        if kind not in objects.TYPES or not override.rows:
+            continue
+        out += [Problem('ref', gen.where(override.rows), why)
+                for why in objects.ref_problems(kind, override.record,
+                                                [r.path for r in override.rows], masters)]
     return out
 
 

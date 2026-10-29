@@ -567,11 +567,11 @@ Rejected: matching the filter type in ties; rebuilding the pairing per check.
 
 ## TOOL-0476. Errata rows take Npc, Creature and Spell fields (2026-10-23, extends TOOL-0471)
 
-Rule: (1) `tools/build/objects.py` lists the fields a row may change per type (DEC-0475(1)). A flag is a bit row, `flags.PERSISTENT` or `ai_data.services.<NAME>`, with boolean was and now: it sets or clears that bit and keeps every other, unknown hex bits included. (2) The plugin carries core's whole record. (3) The `errata` check also refuses an id, head, rank, enum value or effect argument the masters do not back (`ref`), and a change OpenMW ignores (`inert`). (4) `leads.py` fingerprints only those fields, one diff per bit, skips inert changes, and `--object-chunks` writes object chunks apart.
+Rule: (1) `tools/build/objects.py` lists each type's fields a row may change (DEC-0475(1)). A bit row (`flags.PERSISTENT`, `npc_flags.FEMALE`, `ai_data.services.<NAME>`) sets or clears one bit (booleans), keeping every other. An append row, `effects[N]` with null was, adds one whole effect at the next index. (2) The plugin carries core's whole record. (3) The `errata` check judges each record as all its rows leave it: an id, rank, enum or effect argument the masters lack, or a head or hair off the NPC's race and sex once a row changes one of the three, fails (`ref`), as does a change OpenMW ignores (`inert`). (4) `leads.py` fingerprints only those fields, one diff per bit, skipping inert changes.
 
-Why: OpenMW replaces a whole record and clears an unknown id without a word; a whole-string flag row could drop a hex bit.
+Why: OpenMW replaces a whole record and silently clears an unknown id; a whole-string flag row could drop a hex bit.
 
-Rejected: whole-string flag rows; fingerprinting every field (a tuning change would ask again).
+Rejected: whole-string flag rows; fingerprinting every field; a whole effects list row (could drop an effect).
 
 ## TOOL-0478. esm-reverts compares script ids (2026-10-23, extends esm-reverts)
 

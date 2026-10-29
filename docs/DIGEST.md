@@ -17,7 +17,7 @@ its line in its commit; one superseding another deletes it and its cite
 
 - Target: GOG's vanilla Morrowind GOTY, translated end to end; mods only after, each its own 1:1 plugin. Upstream was only a bootstrap. (DEC-0348)
 - The plugins carry only the translation: every non-text value equals the masters, save DEC-0348(3)'s exceptions; info order is fixed only where a prev_id contradicts the English. (DEC-0348, DEC-0351)
-- Base-game slips are `errata.tsv` rows built as `Fe de erratas (es).esp`, never core edits. An Npc, Creature or Spell row takes only `objects.py`'s fields, one flag bit per row, its old value tied to the master; unknown ids and inert changes fail. No row changes text. (DEC-0431, TOOL-0476)
+- Base-game slips are `errata.tsv` rows built as `Fe de erratas (es).esp`, never core edits. An Npc, Creature or Spell row takes only `objects.py`'s fields, one flag bit or appended spell effect per row, its old value tied to the master; unknown ids, inert changes and an NPC whose sex, head and hair disagree fail. No row changes text. (DEC-0431, TOOL-0476)
 - A slip's evidence: its script comment, sibling run or other races' clips, read against the setting scripts and first-match rule; for an object field, its id, name, mesh, siblings, a naming line or engine rule. No row makes a line unreachable; a repeated pattern goes to the owner. (DEC-0433, DEC-0475)
 - PfP object patterns the owner ruled slips: service NPCs offer what their trade line promises; Ald Daedroth Ordinators; Sorkvild a Necromancer; siblings' disease scripts and sounds; nolore for lore-blind cultists and prisoners; factions an NPC's lines or peers need. (DEC-0552)
 - Nude-player greetings that a race's disposition-0 nude line shadows stay unreachable; no row moves them. (DEC-0553)

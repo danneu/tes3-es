@@ -186,6 +186,14 @@ def state(part: Part, override: gen.Override, base: Record) -> str:
     if is_script(part):
         return script_state(part.rows[0], base.get('script_text'))[0]
     held = value(part, base)
+    row = part.rows[0]
+    if not part.keys and row.type in gen.objects.TYPES \
+            and gen.objects.item_of(row.type, row.path) is not None:
+        # An append is in core's state only when its item is the base's
+        # next one.
+        if not gen.objects.append_problem(row.type, base, row.path):
+            return CORE
+        return FIXED if gen.same(held, row.now) else OTHER
     if gen.same(held, value(part, override.source)):
         return CORE
     if gen.same(held, value(part, override.record)):

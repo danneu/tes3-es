@@ -179,8 +179,8 @@ def object_diffs(kind: str, vanilla: Record, pfp: Record,
     """PfP's changes to the fields a row may change on an object record
     (tools/build/objects.py#LEAVES, one diff per flag bit of #BITS),
     sorted by path, without those the engine ignores (#inert). An effects
-    list of another length is one diff: no row adds or removes an effect,
-    but the reviewer sees it."""
+    list of another length is one diff the reviewer sees: a row may append
+    one effect (#ITEMS) but never removes one."""
     out: list[Diff] = []
     for path in objects.LEAVES[kind]:
         if objects.INDEX not in path:
