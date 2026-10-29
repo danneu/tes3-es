@@ -138,16 +138,9 @@ earlier owner call go to the owner.
   (`pfp-leads.tsv`, DEC-0552); Brerama Selas (female) and the corprus
   spell (disease immunity) are logged on the owner's ruling of
   2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
-  effect. Open: DEC-0475(1) still lists the old Npc and Spell fields
-  (owner); `leads diff` shows the `out` leads Larienna Macrina, mendel
+  effect (DEC-0475(1)). Open: `leads diff` shows the `out` leads Larienna Macrina, mendel
   eves and hels_assassin1 as changed, since their hair and sex now count
   (re-verify, then re-import).
-  Found, not judged (RUN-A395 leftovers, 2026-10-28): Hello runs whose
-  Random100 rungs are out of order (Dark Elf, High Elf and Imperial
-  female; Nord male, whose `>= 20` "Cough" opens it, so no cap splits
-  it); Khajiit disposition-90 lines shadowed by the unfiltered
-  "Greetings." (KF134, KM134); Redguard and Imperial male disease lines
-  shadowed by disposition-0 catch-alls.
 - **Voice baseline** (owner; draft plan
   `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
   for every spoken line by tone, then use or retake each in voice-ui's
