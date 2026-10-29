@@ -138,9 +138,7 @@ earlier owner call go to the owner.
   (`pfp-leads.tsv`, DEC-0552); Brerama Selas (female) and the corprus
   spell (disease immunity) are logged on the owner's ruling of
   2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
-  effect (DEC-0475(1)). Open: `leads diff` shows the `out` leads Larienna Macrina, mendel
-  eves and hels_assassin1 as changed, since their hair and sex now count
-  (re-verify, then re-import).
+  effect (DEC-0475(1)).
 - **Voice baseline** (owner; draft plan
   `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
   for every spoken line by tone, then use or retake each in voice-ui's
