@@ -8,11 +8,9 @@ files `just ctx` shows (tools/tree/reasons.py), and fails, one line each:
   * an errata-log row with an empty `wrong` or `evidence`;
   * a pfp-leads row with an empty note;
   * a keep row with an empty note: a table's `note` column, a record
-    list's text after `#`. A keep table whose header names no `note`
-    column fails too, since its reasons cannot be read.
+    list's or word list's text after `#`. A keep table whose header names
+    no `note` column fails too, since its reasons cannot be read.
 
-The word list `spell-allow` is left out (`WORD_LISTS`): a row there accepts
-a word, not a judgment on a record, and the file predates the rule.
 A DEC- or TOOL- cite in these files that names no live entry is the
 `cites` check's. Prints `reasons: N problems, R rows` last; exits 1 on any
 problem.
@@ -27,9 +25,6 @@ from tools.build import errata
 from tools.layout import Tree, keep_parts, tree
 from tools.pfp import leads
 from tools.tree import reasons
-
-# Keep parts whose rows accept a word rather than judge a record.
-WORD_LISTS: frozenset[str] = frozenset({'spell-allow'})
 
 
 def errata_problems(path: Path, rel: str) -> tuple[list[str], int]:
@@ -71,7 +66,7 @@ def check(layout: Tree) -> tuple[list[str], int]:
     count = 0
     for layer in layout.ordered():
         for part in ('errata', 'pfp-leads', *keep_parts()):
-            if part in WORD_LISTS or not layout.has(layer.id, part):
+            if not layout.has(layer.id, part):
                 continue
             path = layout.place(layer.id, part)
             if not path.is_file():

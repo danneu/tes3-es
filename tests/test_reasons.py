@@ -168,11 +168,11 @@ class CheckTest(unittest.TestCase):
         write(self.tree.place('core', 'errata'), ERRATA)
         write(self.tree.place('core', 'pfp-leads'), LEADS)
         write(self.tree.place('core', 'variety-keep'), 'DialogueInfo:100 # archaic\n')
-        write(self.tree.place('core', 'spell-allow'), 'palabra\n')  # a word list: not gated
+        write(self.tree.place('core', 'spell-allow'), 'palabra # valid Spanish word\n')
 
     def test_a_tree_whose_rows_all_say_why_passes(self) -> None:
         from tools.checks import reasons as gate
-        self.assertEqual(gate.check(self.tree), ([], 6))
+        self.assertEqual(gate.check(self.tree), ([], 7))
 
     def test_each_kind_of_missing_reason_fails(self) -> None:
         from tools.checks import reasons as gate
@@ -184,6 +184,8 @@ class CheckTest(unittest.TestCase):
         write(self.tree.place('mod', 'clash-keep'),
               '# layer\trecord\tnote\ncore\tDialogueInfo:hello:100\t \n')
         write(self.tree.place('core', 'link-keep'), '100\tHello\twhy\n')
+        write(self.tree.place('core', 'spell-allow'), 'palabra\n')
+        write(self.tree.place('mod', 'spell-allow'), 'vocablo #\n')
         problems, _rows = gate.check(self.tree)
         def rel(layer: str, part: str) -> str:
             return str(self.tree.place(layer, part).relative_to(self.tree.root))
@@ -194,6 +196,8 @@ class CheckTest(unittest.TestCase):
             f'{rel("core", "pfp-leads")}:3: Npc some npc: empty note',
             f'{rel("core", "link-keep")}: 1 rows before any header naming a `note` column',
             f'{rel("core", "variety-keep")}:1: DialogueInfo:100: empty note',
+            f'{rel("core", "spell-allow")}:1: palabra: empty note',
+            f'{rel("mod", "spell-allow")}:1: vocablo: empty note',
             f'{rel("mod", "clash-keep")}:2: core DialogueInfo:hello:100: empty note'])
 
     def test_the_runner_gates_on_the_count(self) -> None:

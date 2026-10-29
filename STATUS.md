@@ -98,11 +98,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Unexplained spell-allow words** (TOOL-0555). 201 words of
-  `layers/core/keep/spell-allow.txt` have no `# reason`, so `reasons`
-  leaves the word list out. Give each its reason and gate the file, or
-  rule that a word list needs none.
-
 - **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
   line and player-visible script fixed 724 verified findings; a fix to a
   finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.

@@ -426,8 +426,9 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: every judgment says why: each layer's errata rows have `wrong`
   and `evidence`, each pfp-leads row a note, each keep row its note (a
-  record list's text after `#`). The word list `spell-allow` is left out.
-  A dead cite in these files is the `cites` check's.
+  record list's or word list's text after `#`, so each `spell-allow`
+  word says why it is accepted). A dead cite in these files is the
+  `cites` check's.
 - Report: none.
 - Fix: write the reason the judgment was made for; never invent one. Ask
   the owner when it is unknown.

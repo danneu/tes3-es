@@ -1085,8 +1085,8 @@ Rejected: a search per section (each table re-read); matching every keep column 
 
 ## TOOL-0555. `reasons` fails a judgment that does not say why (2026-10-28)
 
-Rule: The `reasons` check (`tools/checks/reasons.py`) reads every layer's errata log, pfp-leads table and keep files and fails an errata row with an empty `wrong` or `evidence`, a pfp-leads row with an empty note, a keep row with an empty note (a record list's text after `#`), and a keep table whose header names no `note` column. The word list `spell-allow` is left out. A dead cite stays the `cites` check's.
+Rule: The `reasons` check (`tools/checks/reasons.py`) reads every layer's errata log, pfp-leads table and keep files and fails an errata row with an empty `wrong` or `evidence`, a pfp-leads row with an empty note, a keep row with an empty note (a record list's or word list's text after `#`), and a keep table whose header names no `note` column. A dead cite stays the `cites` check's.
 
-Why: the owner wants every item to carry its reasons. Five readers skipped the rule: pfp-leads asked for a note only for reason other, and `variety-lexicon` and the three record lists dropped an empty reason silently.
+Why: the owner wants every item to carry its reasons, every accepted word included. Five readers skipped the rule: pfp-leads asked for a note only for reason other, and `variety-lexicon` and the three record lists dropped an empty reason silently.
 
-Rejected: the rule in each reader (five places, and a new keep file would need its own); gating `spell-allow`, whose 201 words without a reason wait for the owner.
+Rejected: the rule in each reader (five places, and a new keep file would need its own); leaving `spell-allow` out as a word list, which let 201 words in without a reason.
