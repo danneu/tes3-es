@@ -487,8 +487,9 @@ class State:
         if direction != tone.direction:
             tones.set_override(self.tones_path, real_path, direction=direction)
         seed = random.randint(0, 2**31 - 1)
+        language = eleven.language_code(model_id)
         payload = self.client.text_to_speech(
-            str(config["voice_id"]), sent, model_id, settings, seed
+            str(config["voice_id"]), sent, model_id, settings, seed, language
         )
         candidate_id = store.uuid7()
         meta: dict[str, Any] = {
@@ -507,6 +508,8 @@ class State:
         }
         if direction:
             meta["direction"] = direction
+        if language:
+            meta["language_code"] = language
         self.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
         target = self.audio_cache.loudness(

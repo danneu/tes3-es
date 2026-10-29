@@ -1,6 +1,7 @@
 """Behavioral coverage for the voice catalog's pure functions."""
 
 from pathlib import Path
+import json
 import os
 import re
 import sys
@@ -658,6 +659,26 @@ class MultipartTests(unittest.TestCase):
         self.assertIn(b"\r\n\r\ntrue\r\n", data)
         self.assertIn(b"AUDIO", data)
         self.assertTrue(data.endswith(("--" + boundary + "--\r\n").encode("ascii")))
+
+    def test_text_to_speech_sends_the_language_code(self) -> None:
+        client = eleven.ElevenClient("k")
+        bodies: list[dict[str, object]] = []
+
+        def fake_send(
+            method: str, path: str, data: bytes | None, content_type: str | None
+        ) -> tuple[bytes, str]:
+            bodies.append(json.loads(data or b"{}"))
+            return b"MP3", "audio/mpeg"
+
+        with mock.patch.object(client, "_send", fake_send):
+            client.text_to_speech("V1", "¿Y bien?", "eleven_v4", {}, 7, "es")
+            client.text_to_speech("V1", "¿Y bien?", "eleven_multilingual_v2", {}, 7, None)
+        self.assertEqual(bodies[0]["language_code"], "es")
+        self.assertNotIn("language_code", bodies[1])
+
+    def test_multilingual_v2_detects_the_language_itself(self) -> None:
+        self.assertEqual(eleven.language_code("eleven_v4"), "es")
+        self.assertIsNone(eleven.language_code("eleven_multilingual_v2"))
 
     def test_a_response_without_a_voice_id_is_an_error(self) -> None:
         client = eleven.ElevenClient("k")

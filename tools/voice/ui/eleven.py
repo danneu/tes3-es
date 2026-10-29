@@ -34,6 +34,11 @@ TAG_MODELS: frozenset[str] = frozenset({"eleven_v3", "eleven_v4", "eleven_v4_tur
 SETTINGS: tuple[str, ...] = ("stability", "similarity_boost", "style", "use_speaker_boost", "speed")
 V4_MODELS: frozenset[str] = frozenset({"eleven_v4", "eleven_v4_turbo"})
 V4_SETTINGS: tuple[str, ...] = ("stability", "similarity_boost")
+# Every line is Spanish. Left to guess, a model now and then reads a short or
+# name-heavy line as another language. Multilingual v2 does not take the code
+# (https://elevenlabs.io/docs/api-reference/text-to-speech/convert).
+LANGUAGE_CODE: str = "es"
+NO_LANGUAGE_MODELS: frozenset[str] = frozenset({"eleven_multilingual_v2"})
 
 _ENVRC_LINE = re.compile(
     r"^\s*(?:export\s+)?" + KEY_NAME + r"\s*=\s*[\"']?([^\"'\s#]+)[\"']?\s*$"
@@ -189,6 +194,7 @@ class ElevenClient:
         model_id: str,
         settings: dict[str, Any],
         seed: int | None = None,
+        language_code: str | None = None,
     ) -> bytes:
         """Synthesize one line and return the mp3 bytes as the API sent them."""
         body: dict[str, Any] = {
@@ -198,6 +204,8 @@ class ElevenClient:
         }
         if seed is not None:
             body["seed"] = seed
+        if language_code:
+            body["language_code"] = language_code
         query = urllib.parse.urlencode({"output_format": OUTPUT_FORMAT})
         path = f"/v1/text-to-speech/{urllib.parse.quote(voice_id)}?{query}"
         payload, content_type = self._request("POST", path, body)
@@ -283,6 +291,11 @@ def directed_text(direction: str, text: str, model_id: str) -> str:
         tags = (tag.strip() for tag in direction.split(","))
         direction = "[" + ", ".join(tag for tag in tags if tag) + "]"
     return f"{direction} {text}"
+
+
+def language_code(model_id: str) -> str | None:
+    """The language code a take on model_id is sent with, or None to let it detect."""
+    return None if model_id in NO_LANGUAGE_MODELS else LANGUAGE_CODE
 
 
 def model_settings(model_id: str) -> tuple[str, ...]:
