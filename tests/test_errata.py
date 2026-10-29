@@ -20,7 +20,7 @@ from tools.mods import generate
 from tools.tree import align
 
 Record = dict[str, Any]
-HEAD = '# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\tlead\n'
+HEAD = '# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\tlead\tpfp\n'
 
 
 def race(value: int, comparison: str = 'Equal') -> Record:
@@ -99,7 +99,7 @@ class Fixture(unittest.TestCase):
               + ''.join('\t'.join(pair + ('core',)) + '\n' for pair in self.pairs))
 
     def log(self, *rows: str) -> None:
-        write(self.tree.place('core', 'errata'), HEAD + ''.join(r + '\t\n' for r in rows))
+        write(self.tree.place('core', 'errata'), HEAD + ''.join(r + '\t\t\n' for r in rows))
 
     def problems(self) -> list[str]:
         return [p.kind for p in gate.run('core')[0]]
@@ -158,13 +158,23 @@ class GenerateTest(Fixture):
     def test_the_lead_column_is_empty_or_pfp(self) -> None:
         place = self.tree.place('core', 'errata')
         for lead in ('', 'pfp'):
-            write(place, HEAD + ROW + f'\t{lead}\n')
+            write(place, HEAD + ROW + f'\t{lead}\t\n')
             self.assertEqual([r.lead for r in gen.read(place)], [lead])
-        write(place, HEAD + ROW + '\tPfP\n')
+        write(place, HEAD + ROW + '\tPfP\t\n')
         with self.assertRaisesRegex(gen.ErrataError, 'lead'):
             gen.read(place)
         write(place, HEAD + ROW + '\n')  # eight columns
         with self.assertRaisesRegex(gen.ErrataError, '8 columns'):
+            gen.read(place)
+
+    def test_the_pfp_column_is_empty_or_a_judgment(self) -> None:
+        # TOOL-0556: empty until `just errata-pfp --write` judges the row.
+        place = self.tree.place('core', 'errata')
+        for value in ('', 'same', 'differs', 'ours'):
+            write(place, HEAD + ROW + f'\t\t{value}\n')
+            self.assertEqual([r.pfp for r in gen.read(place)], [value])
+        write(place, HEAD + ROW + '\t\tSame\n')
+        with self.assertRaisesRegex(gen.ErrataError, 'pfp'):
             gen.read(place)
 
 
@@ -421,6 +431,42 @@ class ErrataTest(ErrataFixture):
         self.assertIn('Expansion Delay.json is missing', err.getvalue())
         self.assertIn('just build ed', err.getvalue())
         self.assertFalse(stale.exists())
+
+    def test_the_pfp_column_is_each_row_judged_on_pfp_alone(self) -> None:
+        # TOOL-0556: PfP holds the fix (same), changed the record its own
+        # way (differs) or leaves it at the master's (ours); a later mod
+        # that yields a row on the set does not change the column.
+        self.log(ROW, ROW_2, ROW_ID)
+        self.mod('pfp', topic(), info('0', '', [race(3, 'Less')]), line_2(filters=[race(0)]))
+        self.mod('ed', topic(), info('1', '0F', [race(5), sex(0)], 'argoniano'))
+        _records, result = self.shipped()
+        self.assertEqual(result.pfp, {2: 'ours', 3: 'same', 4: 'differs'})
+        self.assertEqual((result.yielded, result.noop), ({2, 4}, {3}))
+        report = gen.report(result)
+        self.assertIn('errata: pfp line 2 DialogueInfo 1: the column says nothing, PfP alone '
+                      'judges ours', report)
+        self.assertIn('errata: pfp: 3 stale; 1 same, 1 differs, 1 ours', report)
+        self.assertIn('0 applied, 1 no-op, 2 yielded, 0 failing, 3 rows', report[-1])
+
+    def test_the_writer_rewrites_only_the_pfp_cells(self) -> None:
+        self.log(ROW, ROW_2)
+        self.mod('pfp', topic(), line_2(filters=[race(0)]))
+        place = self.tree.place('core', 'errata')
+        write(place, '# a comment\n' + place.read_text(encoding='utf-8')
+              .replace(ROW_2 + '\t\t', ROW_2 + '\tpfp\tdiffers'))
+        before = place.read_text(encoding='utf-8')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(gen.main(['pfp']), 1)
+        self.assertIn('the column says differs, PfP alone judges same', out.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gen.main(['pfp', '--write']), 0)
+        self.assertEqual(place.read_text(encoding='utf-8'),
+                         before.replace(ROW + '\t\t', ROW + '\t\tours')
+                         .replace(ROW_2 + '\tpfp\tdiffers', ROW_2 + '\tpfp\tsame'))
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(gen.main(['pfp']), 0)
+        self.assertIn('errata: pfp: 0 stale; 1 same, 0 differs, 1 ours', out.getvalue())
 
     def test_a_row_on_a_mod_record_is_still_proved_on_core(self) -> None:
         self.log(ROW, ROW_2)

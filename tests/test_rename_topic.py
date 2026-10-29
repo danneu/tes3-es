@@ -486,7 +486,7 @@ class KeepRowsTests(RenameTopicTest):
         # The audience check reads its keep only under its header line.
         'audience-keep': AUDIENCE_HEADER + '7\tplan\tHola.\tn\n8\tplan\tHola.\tn\n',
         # A log row with no topic names its line by id alone.
-        'errata': 'DialogueInfo\t7\tplan\tfilters[0]\tnull\t{}\tw\te\t\n'
+        'errata': 'DialogueInfo\t7\tplan\tfilters[0]\tnull\t{}\tw\te\t\t\n'
                   'DialogueInfo\t8\tplan\tfilters[0]\tnull\t{}\tw\te\t\n'
                   'DialogueInfo\t9\t\tfilters[0]\tnull\t{}\tw\te\t\n',
         'errata-keep': 'DialogueInfo\t7\tplan\tn\nDialogueInfo\t8\tplan\tn\n',

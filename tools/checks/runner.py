@@ -891,13 +891,16 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return {'problems': count}, count == 0
     if name == ERRATA_BUILD:
         # How the rows fare on the set is the mod plugins' to say, so only a
-        # failing row (one the build cannot judge) is a gate.
+        # failing row (one the build cannot judge) is a gate, and a row
+        # whose `pfp` column says otherwise than PfP alone judges (TOOL-0556).
+        text = stdout + '\n' + stderr
         found = re.findall(r'^errata: (\d+) applied, (\d+) no-op, (\d+) yielded, '
-                           r'(\d+) failing, \d+ rows$', stdout + '\n' + stderr, re.MULTILINE)
+                           r'(\d+) failing, \d+ rows$', text, re.MULTILINE)
         if len(found) != 1:
             raise ValueError('missing or ambiguous errata-build summary')
         counts = dict(zip(('applied', 'no-op', 'yielded', 'failing'), map(int, found[0])))
-        return counts, counts['failing'] == 0
+        counts['pfp-stale'] = one_count(r'^errata: pfp: (\d+) stale; .*$', text)
+        return counts, counts['failing'] == 0 and counts['pfp-stale'] == 0
     if name == ERRATA_BASE:
         count = one_count(r'^errata-base: (\d+) problems, \d+ records, \d+ dials$',
                           stdout + '\n' + stderr)

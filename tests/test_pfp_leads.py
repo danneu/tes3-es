@@ -208,7 +208,7 @@ class ObjectLeadTest(unittest.TestCase):
                                   'reason': 'not-a-bug'}],
                                 '5.0.7', leads, [], [], {})
         self.assertEqual(done.errors, [])
-        self.assertEqual(done.rows, ['Npc\tworker\t\tflags.PERSISTENT\tfalse\ttrue\tw\te\tpfp'])
+        self.assertEqual(done.rows, ['Npc\tworker\t\tflags.PERSISTENT\tfalse\ttrue\tw\te\tpfp\t'])
         self.assertEqual([(e.type, e.topic, e.id) for e in done.entries],
                          [('Npc', '', 'worker'), ('Spell', '', 'absorb')])
         self.assertEqual(pfp.compare(leads, done.entries).new, [])
@@ -316,7 +316,7 @@ class ImportTest(unittest.TestCase):
                                 item('3', 'out', reason='tuning', rows=ROWS)], [])
         self.assertEqual(done.errors, [])
         self.assertEqual(done.rows, ['DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\t'
-                                     'It tests 2.\tIts comment says 1.\tpfp'])
+                                     'It tests 2.\tIts comment says 1.\tpfp\t'])
         self.assertEqual([(e.id, e.verdict, e.reason) for e in done.entries],
                          [('1', 'log', ''), ('3', 'out', 'tuning')])
         self.assertEqual(done.entries[0].fingerprint, self.leads[0].fingerprint)
@@ -388,7 +388,7 @@ class GateTest(unittest.TestCase):
         head = '# ' + '\t'.join(pfp.COLUMNS) + '\n'
         write(tree.place('core', 'pfp-leads'), head + '\t'.join(entry('1').cells()) + '\nbad\n')
         log = ('# ' + '\t'.join(gen.COLUMNS) + '\n'
-               'DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\tw\te\tpfp\n')
+               'DialogueInfo\t1\t\tfilters[0].value.data\t2\t1\tw\te\tpfp\t\n')
         write(tree.place('core', 'errata'), log)
         problems, count = gate.run('core')
         self.assertEqual(count, 1)

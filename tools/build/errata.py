@@ -66,7 +66,13 @@ whole log on core: it passes the dumps, so the plan also checks each
 added filter's tie (`Ties`, DEC-0472), and compares the rows with the
 English masters.
 
+The log's `pfp` column records how each row relates to Patch for
+Purists (TOOL-0556): the build also judges the log on core and PfP alone
+(`against_pfp`) and reports each row whose column says otherwise; the
+`pfp` command lists them, and with --write rewrites the column.
+
 Usage: python3 -m tools.build.errata build [--layer <id>]
+       python3 -m tools.build.errata pfp [--write] [--layer <id>]
 """
 from __future__ import annotations
 
@@ -93,10 +99,17 @@ Record = dict[str, Any]
 Step = str | int
 
 COLUMNS: tuple[str, ...] = ('type', 'id', 'topic', 'field', 'was', 'now', 'wrong', 'evidence',
-                           'lead')
+                           'lead', 'pfp')
 # Where a row came from: '' for a slip the project found itself, `pfp` for
 # a lead of Patch for Purists (tools/pfp/leads.py).
 LEADS: frozenset[str] = frozenset({'', 'pfp'})
+# How a row relates to Patch for Purists' own fix (TOOL-0556): the row's
+# fate when the log is judged on core and PfP alone (`against_pfp`). ''
+# is a row not judged yet, which the build reports as stale.
+SAME, DIFFERS, OURS = 'same', 'differs', 'ours'
+PFP_VALUES: frozenset[str] = frozenset({'', SAME, DIFFERS, OURS})
+# The plugin of the mod layer the `pfp` column compares with, in lower case.
+PFP_PLUGIN = 'patch for purists.esm'
 DIALOGUE = 'DialogueInfo'
 # The record types the generator can copy; another type needs its own
 # placement rules first. The object types take only the fields
@@ -132,6 +145,7 @@ class Row:
     wrong: str
     evidence: str
     lead: str = ''
+    pfp: str = ''
 
     def where(self) -> str:
         return f'line {self.line} {self.type} {self.id} {self.field}'
@@ -581,13 +595,16 @@ def read(path: Path) -> list[Row]:
         if values['lead'] not in LEADS:
             raise ErrataError(f'{path} line {number}: lead {values["lead"]!r} is not '
                                    'empty or pfp')
+        if values['pfp'] not in PFP_VALUES:
+            raise ErrataError(f'{path} line {number}: pfp {values["pfp"]!r} is not empty, '
+                              f'{SAME}, {DIFFERS} or {OURS}')
         try:
             steps = parse_field(values['field'])
         except ErrataError as error:
             raise ErrataError(f'{path} line {number}: {error}') from error
         rows.append(Row(number, values['type'], values['id'], values['topic'], values['field'],
                         steps, parsed['was'], parsed['now'], values['wrong'],
-                        values['evidence'], values['lead']))
+                        values['evidence'], values['lead'], values['pfp']))
     return rows
 
 
@@ -1295,6 +1312,10 @@ class Errata:
     # Each record whose base held part of a fix and took the rest, for the
     # report: a mod may have left the rest out on purpose.
     finished: list[Problem] = field(default_factory=list)
+    # Each row's `pfp` value by line, the log judged on core and PfP alone
+    # (`against_pfp`); a row that judgment cannot judge is missing. None
+    # when no PfP layer is below the log's layer.
+    pfp: dict[int, str] | None = None
 
     def carried(self) -> list[Fixed]:
         """The records with an applied row, the only ones the errata carries."""
@@ -1483,11 +1504,12 @@ def judge(group: Halves, out: Errata, keep: dict[tuple[str, str, str], str],
 
 
 def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
-           keep: dict[tuple[str, str, str], str] | None = None) -> Errata:
+           keep: dict[tuple[str, str, str], str] | None = None, dials: bool = True) -> Errata:
     """The log on the whole set (DEC-0534): each record a row is on starts
     from its last definition, a mod layer's when one defines it, else
     core's, and is judged whole with its twin (`judge`). A `keep` row that
-    lets no record yield is a problem: it went stale."""
+    lets no record yield is a problem: it went stale. Without `dials` the
+    carried topics' DIALs are not read: the result only judges."""
     records = mod_records(mods)
     out = Errata([], {}, set(), set(), set(), [], [])
     keep = keep or {}
@@ -1498,10 +1520,90 @@ def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
         out.problems.append(Problem('keep', f'{kind} {iid}' + (f' in {topic}' if topic else ''),
                                     'the errata keep lets this record yield for want of slots, '
                                     'but it does not lack them: delete the row'))
+    if not dials:
+        return out
     topics = {f.topic().lower() for f in out.carried() if f.made.source.get('type') == DIALOGUE}
     out.dials = core_dials(dirs, layer, topics)
     out.dials.update({k: v for k, v in mod_dials(mods).items() if k in topics})
     return out
+
+
+# --- the `pfp` column: each row against Patch for Purists alone (TOOL-0556) ----------
+
+def pfp_layer(layer: str | None) -> str | None:
+    """The mod layer below `layer` that ships Patch for Purists (its
+    plugin is PFP_PLUGIN), or None."""
+    for item in tree().descendants(layer):
+        if item.mod is not None and str(item.mod).lower() == PFP_PLUGIN:
+            return item.id
+    return None
+
+
+def against_pfp(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
+                keep: dict[tuple[str, str, str], str], name: str) -> dict[int, str]:
+    """Each row's `pfp` value by line: the log judged as the build judges
+    it (`errata`), on core and the PfP layer `name` alone. A row PfP
+    already holds is SAME (a no-op), one on a record PfP changed its own
+    way is DIFFERS (yielded, a slot yield the keep allows included), one
+    PfP leaves at the master's value is OURS (applied). A row that judgment
+    cannot judge (too few slots on PfP's record) is missing. Its keep
+    problems are dropped: the keep serves the whole set, not PfP alone.
+
+    Rejected: judging on the whole set (Expansion Delay or another later
+    mod would decide a row, and the column would no longer say how it
+    relates to PfP); reusing the set's judgment when no other mod's base
+    shows (a mod's twin can change which halves exist without becoming
+    any half's base, and this judgment costs a quarter of a second)."""
+    alone = errata(made, [m for m in mods if m[0] == name], dirs, layer, keep, dials=False)
+    out = {line: OURS for line in alone.applied}
+    out.update({line: SAME for line in alone.noop})
+    out.update({line: DIFFERS for line in alone.yielded})
+    return out
+
+
+def pfp_stale(result: Errata) -> list[str]:
+    """One report line per row whose `pfp` column differs from what PfP
+    alone judges (`against_pfp`), an empty one included."""
+    if result.pfp is None:
+        return []
+    out: list[str] = []
+    for row in result.rows:
+        value = result.pfp.get(row.line)
+        if value is None:
+            out.append(f'errata: pfp line {row.line} {row.type} {row.id}: PfP alone cannot '
+                       'judge it (too few filter slots on its record)')
+        elif value != row.pfp:
+            out.append(f'errata: pfp line {row.line} {row.type} {row.id}: the column says '
+                       f'{row.pfp or "nothing"}, PfP alone judges {value}')
+    return out
+
+
+def pfp_summary(result: Errata) -> str:
+    """The `pfp` column's summary line, which the runner reads
+    (tools/checks/runner.py#metrics)."""
+    if result.pfp is None:
+        return 'errata: pfp: 0 stale; no Patch for Purists layer to judge against'
+    values = [result.pfp.get(row.line, '') for row in result.rows]
+    return (f'errata: pfp: {len(pfp_stale(result))} stale; '
+            + ', '.join(f'{values.count(v)} {v}' for v in (SAME, DIFFERS, OURS)))
+
+
+def write_pfp(path: Path, values: dict[int, str]) -> int:
+    """Rewrite the `pfp` cell, the last, of each row of the log at `path`
+    whose line is in `values`; every other byte stays. Returns the number
+    of cells changed."""
+    lines = path.read_text(encoding='utf-8').split('\n')
+    changed = 0
+    for number, value in values.items():
+        cells = lines[number - 1].split('\t')
+        if len(cells) != len(COLUMNS):
+            raise ErrataError(f'{path} line {number}: {len(cells)} columns, not {len(COLUMNS)}')
+        if cells[-1] != value:
+            cells[-1] = value
+            lines[number - 1] = '\t'.join(cells)
+            changed += 1
+    path.write_text('\n'.join(lines), encoding='utf-8')
+    return changed
 
 
 # --- the plugin of the errata --------------------------------------------------------
@@ -1535,17 +1637,22 @@ def set_header(layer: str | None, count: int) -> Record:
 
 
 def ship(layer: str | None) -> tuple[list[Record], Errata]:
-    """The errata's records, header first, and how each row fared. A log
-    the plan refuses any row of is an error, so nothing is judged before
-    every row is proved on core."""
+    """The errata's records, header first, and how each row fared, on the
+    set and against PfP alone (`against_pfp`). A log the plan refuses any
+    row of is an error, so nothing is judged before every row is proved on
+    core."""
     layout = tree()
     rows = read(layout.path(layer, 'errata'))
     made = plan(rows, layout.plugin_dirs(layer))
     if made.problems:
         raise Refused(made.problems)
-    result = errata(made, mod_plugins(layer), layout.plugin_dirs(layer), layout.layer(layer).id,
-                    read_keep(layout.place(layer, 'errata-keep')))
+    mods, dirs, name = mod_plugins(layer), layout.plugin_dirs(layer), layout.layer(layer).id
+    keep = read_keep(layout.place(layer, 'errata-keep'))
+    result = errata(made, mods, dirs, name, keep)
     result.rows = rows
+    pfp = pfp_layer(layer)
+    if pfp is not None:
+        result.pfp = against_pfp(made, mods, dirs, name, keep, pfp)
     body = result.records()
     return [set_header(layer, len(body))] + body, result
 
@@ -1560,9 +1667,9 @@ class Refused(ErrataError):
 
 def report(result: Errata) -> list[str]:
     """The build's report: each yielded record, each record that took the
-    rest of a fix its base held part of, each failing row, the rows by
-    lead, and last the summary the runner reads
-    (tools/checks/runner.py#metrics)."""
+    rest of a fix its base held part of, each failing row, each row whose
+    `pfp` column is stale and that column's summary, the rows by lead, and
+    last the summary the runner reads (tools/checks/runner.py#metrics)."""
     rows = result.rows
     failing = {p.where for p in result.problems}
 
@@ -1573,6 +1680,8 @@ def report(result: Errata) -> list[str]:
                 f'{sum(1 for r in mine if r.line in result.yielded)} yielded, '
                 f'{sum(1 for r in mine if r.where() in failing)} failing')
     out = [p.line() for p in result.listed + result.finished + result.problems]
+    out += pfp_stale(result)
+    out.append(pfp_summary(result))
     out.append('errata: ' + '; '.join(f'lead {lead or "own"}: {counts(lead)}'
                                            for lead in sorted(LEADS)))
     out.append(f'errata: {counts(None)}, {len(rows)} rows')
@@ -1599,6 +1708,7 @@ def build(layer: str | None) -> int:
     source.unlink(missing_ok=True)
     if layout.errata_plugin(layer) is None:
         print(f'errata: layer {layout.layer(layer).id} keeps no errata log')
+        print('errata: pfp: 0 stale; no log')
         print('errata: 0 applied, 0 no-op, 0 yielded, 0 failing, 0 rows')
         return 0
     try:
@@ -1610,6 +1720,11 @@ def build(layer: str | None) -> int:
         return 1
     for line in report(result):
         print(line)
+    if pfp_stale(result):
+        # The plugin is still built: the column only records the overlap,
+        # and the `errata-build` check gates it (TOOL-0556).
+        print('errata: the pfp column is stale; `just errata-pfp --write` rewrites it',
+              file=sys.stderr)
     if result.problems:
         print('errata: a row cannot be judged on its base; nothing built',
               file=sys.stderr)
@@ -1625,12 +1740,47 @@ def build(layer: str | None) -> int:
     return 0
 
 
+def pfp_column(layer: str | None, write: bool) -> int:
+    """Judge the log as the build does and list each row whose `pfp`
+    column is stale; with `write`, rewrite the column (`write_pfp`). No
+    plugin is written."""
+    layout = tree()
+    try:
+        _records, result = ship(layer)
+    except ErrataError as error:
+        for problem in error.problems if isinstance(error, Refused) else []:
+            print(problem.line(), file=sys.stderr)
+        print(f'errata: {error}', file=sys.stderr)
+        return 1
+    if result.pfp is None:
+        print(pfp_summary(result), file=sys.stderr)
+        return 1
+    stale = pfp_stale(result)
+    if write:
+        changed = write_pfp(layout.path(layer, 'errata'), result.pfp)
+        unjudged = [line for line in stale if 'cannot judge' in line]
+        for line in unjudged:
+            print(line, file=sys.stderr)
+        print(f'errata: pfp: {changed} cells rewritten, {len(unjudged)} rows not judged')
+        return 1 if unjudged else 0
+    for line in stale:
+        print(line)
+    print(pfp_summary(result))
+    return 1 if stale else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('command', choices=('build',))
+    parser.add_argument('command', choices=('build', 'pfp'),
+                        help='build the errata, or check the log\'s pfp column (TOOL-0556)')
     parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    parser.add_argument('--write', action='store_true',
+                        help='pfp: rewrite the column from the judgment')
     args = parser.parse_args(argv)
-    return build(tree().layer(args.layer).id)
+    layer = tree().layer(args.layer).id
+    if args.command == 'pfp':
+        return pfp_column(layer, args.write)
+    return build(layer)
 
 
 if __name__ == '__main__':

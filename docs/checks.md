@@ -359,18 +359,24 @@ and **Rule** (the log entry that holds the why).
   the set: the record takes the rest of its fix, its rows already held
   are no-ops, or it yields whole (a mod changed part of the fix another
   way, so its version stands); a missing mod plugin fails it, and so do
-  a row it cannot judge and too few free filter slots for a fix.
+  a row it cannot judge and too few free filter slots for a fix. Each
+  row's `pfp` column must say how the build judges it on core and Patch
+  for Purists alone: `same`, `differs` or `ours`; a stale or empty one
+  fails it, the plugin still built.
 - Report: `out/<layer>/Fe de erratas (es).esp`; the log lists each yielded
   record with what its base holds and each record that took the rest of
   a fix its base held part of (a mod may have left the rest out on
-  purpose), and counts the rows by lead.
+  purpose), each stale `pfp` cell, and counts the rows by lead and by
+  `pfp` value.
 - Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
   `just mod-fetch`); a refused row: see `errata`; too few slots: the
-  owner rules the record (drop a row, or a keep row).
+  owner rules the record (drop a row, or a keep row); a stale `pfp` cell,
+  after a new row or a new PfP version: `just errata-pfp --write`, which
+  rewrites only that column.
 - Keep: `errata-keep.tsv` (type, id, topic, note): a record the owner
   lets yield for want of filter slots; a row whose record has room
   fails the build. `rename_topic.py` moves its topic with the log's.
-- Rule: DEC-0534.
+- Rule: DEC-0534, TOOL-0556.
 
 ### `errata-base`
 

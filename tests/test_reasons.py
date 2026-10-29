@@ -11,12 +11,13 @@ from fixture_layers import Declared, build, write
 from tools.edit import ctx
 from tools.tree import reasons
 
-ERRATA = ('# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\tlead\n'
+ERRATA = ('# type\tid\ttopic\tfield\twas\tnow\twrong\tevidence\tlead\tpfp\n'
           'Npc\tsome npc\t\tnpc_flags.FEMALE\tfalse\ttrue\tShe is called he.\t'
-          'Line 7 says she (DEC-0002(1)).\tpfp\n'
-          'DialogueInfo\t100\t\tfilters[0].value.data\t0\t1\tTests 0.\tIts comment says 1.\t\n'
+          'Line 7 says she (DEC-0002(1)).\tpfp\tsame\n'
+          'DialogueInfo\t100\t\tfilters[0].value.data\t0\t1\tTests 0.\tIts comment says 1.'
+          '\t\tours\n'
           'DialogueInfo\t200\tOther\tfilters[0].value.data\t0\t1\tTests 0 there.\t'
-          'Only in Other.\t\n')
+          'Only in Other.\t\t\n')
 LEADS = ('# version\ttype\ttopic\tid\tcore_id\tfingerprint\tverdict\treason\tnote\n'
          '5.0.7\tDialogueInfo\tHello\t999\t100\t16f1e696d80f\tlog\t\tMapped to 100 (TOOL-0003).\n'
          '5.0.7\tNpc\t\tsome npc\t\t16f1e696d80f\tlog\t\tThe owner ruled it.\n')
@@ -150,6 +151,18 @@ class ReasonsTest(unittest.TestCase):
         out = reasons.bundle(found, self.found.cites(found.texts()))
         self.assertEqual(sorted(out), ['cites', 'errata', 'keeps', 'pfp_leads'])
         self.assertEqual([c['token'] for c in out['cites']], ['TOOL-0003', 'DEC-0009'])
+        self.assertEqual([row['pfp'] for row in out['errata']], ['ours'])
+
+    def test_an_errata_row_shows_how_it_relates_to_pfp(self) -> None:
+        # TOOL-0556: the `pfp` column, and an empty one as not judged.
+        shown = {iid: next(line for line in reasons.lines(self.found.of(kind, iid, topic), [])
+                           if 'errata.tsv' in line)
+                 for kind, iid, topic in (('Npc', 'some npc', ''),
+                                          ('DialogueInfo', '100', 'Hello'),
+                                          ('DialogueInfo', '200', 'Other'))}
+        self.assertIn('lead pfp  PfP: same fix)', shown['some npc'])
+        self.assertIn('PfP: no fix, ours applies)', shown['100'])
+        self.assertIn('PfP: not judged yet)', shown['200'])
 
 
 if __name__ == '__main__':

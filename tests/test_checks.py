@@ -452,14 +452,25 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(checks.commands_for('core')[checks.ERRATA_BUILD],
                          ['python3', '-m', 'tools.build.errata', 'build', '--layer', 'core'])
         self.assertEqual(checks.metrics(checks.ERRATA_BUILD,
+                                        'errata: pfp: 0 stale; 5 same, 0 differs, 2 ours\n'
                                         'errata: lead own: 1 applied, 0 no-op, 0 yielded, '
                                         '0 failing; lead pfp: 1 applied, 5 no-op, 0 yielded, '
                                         '0 failing\n'
                                         'errata: 2 applied, 5 no-op, 0 yielded, 0 failing, '
                                         '7 rows\n', ''),
-                         ({'applied': 2, 'no-op': 5, 'yielded': 0, 'failing': 0}, True))
-        self.assertFalse(checks.metrics(checks.ERRATA_BUILD, 'errata: 2 applied, 5 '
-                                        'no-op, 0 yielded, 1 failing, 8 rows', '')[1])
+                         ({'applied': 2, 'no-op': 5, 'yielded': 0, 'failing': 0,
+                           'pfp-stale': 0}, True))
+        self.assertFalse(checks.metrics(checks.ERRATA_BUILD, 'errata: pfp: 0 stale; no log\n'
+                                        'errata: 2 applied, 5 no-op, 0 yielded, 1 failing, '
+                                        '8 rows', '')[1])
+        # A `pfp` column PfP no longer bears out is a gate too (TOOL-0556).
+        self.assertFalse(checks.metrics(checks.ERRATA_BUILD,
+                                        'errata: pfp: 1 stale; 5 same, 0 differs, 2 ours\n'
+                                        'errata: 2 applied, 5 no-op, 0 yielded, 0 failing, '
+                                        '7 rows', '')[1])
+        with self.assertRaises(ValueError):
+            checks.metrics(checks.ERRATA_BUILD, 'errata: 2 applied, 5 no-op, 0 yielded, '
+                           '0 failing, 7 rows', '')
         with self.assertRaises(ValueError):
             checks.metrics(checks.ERRATA_BUILD, 'build: done', '')
         self.assertEqual(checks.metrics(checks.ERRATA_BASE,

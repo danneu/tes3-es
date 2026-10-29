@@ -1090,3 +1090,11 @@ Rule: The `reasons` check (`tools/checks/reasons.py`) reads every layer's errata
 Why: the owner wants every item to carry its reasons, every accepted word included. Five readers skipped the rule: pfp-leads asked for a note only for reason other, and `variety-lexicon` and the three record lists dropped an empty reason silently.
 
 Rejected: the rule in each reader (five places, and a new keep file would need its own); leaving `spell-allow` out as a word list, which let 201 words in without a reason.
+
+## TOOL-0556. Each errata row says how it relates to PfP (2026-10-29)
+
+Rule: The errata log's last column `pfp` is a row's fate when `errata-build` also judges the log on core and PfP alone (`tools/build/errata.py#against_pfp`): `same` (no-op: PfP holds our value), `differs` (yielded: PfP changed the record its own way, a kept slot yield included) or `ours` (applied: PfP leaves the master's value). A misstated or empty value fails the check; `just errata-pfp [--write]` lists or rewrites them.
+
+Why: the owner keeps every row as proof and backup should PfP drop a fix (DEC-0477, DEC-0534), and wants the overlap readable in the file, not only in a passing build report. The second judgment reuses the plan and plugins (+0.05 s).
+
+Rejected: the fate on the whole set (Expansion Delay could decide a row; today it decides none); reusing that judgment when no other mod's base shows (a mod's twin can change halves unseen); a separate generated table (unseen beside the log).

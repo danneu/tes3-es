@@ -401,6 +401,14 @@ note *args:
     @[ -f "$({{layout}} aligned)" ] || just align
     @python3 -m tools.edit.notes "$@"
 
+# The errata log's `pfp` column against Patch for Purists' own fixes, judged
+# as the errata build judges them (tools/build/errata.py#against_pfp,
+# TOOL-0556); it reads the mod layers' built plugins, so build them first.
+# List or rewrite the column: `just errata-pfp [--write] [--layer <id>]`
+[positional-arguments]
+errata-pfp *args:
+    python3 -m tools.build.errata pfp "$@"
+
 # Rewrite the layer's default font, its licence and its coverage table from
 # the pinned MysticCards in references/openmw (tools/build/font.py, TOOL-0374)
 font layer="":

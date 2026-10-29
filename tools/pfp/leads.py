@@ -25,8 +25,10 @@ version shows only what moved:
           --chunks it writes review chunks of the new and changed dialogue
           leads, with --object-chunks those of the object leads.
   import  writes the table rows of a review's verified items, appends the
-          rows of each `log` item to the errata log with lead `pfp`,
-          and marks `own` every lead the log already fixes on its own.
+          rows of each `log` item to the errata log with lead `pfp` and
+          an empty `pfp` column for `just errata-pfp --write` to fill
+          (TOOL-0556), and marks `own` every lead the log already fixes
+          on its own.
 
 PfP is never evidence of logic (DEC-0433); a lead only says where to look.
 Its transcriptions of voiced lines are the `said` check's (tools/checks/said.py). The
@@ -491,7 +493,7 @@ def import_items(items: list[Record], version: str, leads: list[Lead], entries: 
             cells = [kind, entry.target, row_topic, str(row.get('field') or ''),
                      json.dumps(row.get('was'), ensure_ascii=False),
                      json.dumps(row.get('now'), ensure_ascii=False),
-                     one_line(row.get('wrong')), one_line(row.get('evidence')), 'pfp']
+                     one_line(row.get('wrong')), one_line(row.get('evidence')), 'pfp', '']
             label = f'{where} {cells[3]}'
             if not all(cells[3:8]):
                 errors.append(f'{label}: a row needs field, wrong and evidence')

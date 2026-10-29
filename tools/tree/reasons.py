@@ -4,7 +4,8 @@ A judgment keeps its reason where it was made (DEC-0447), so one record's
 reasons sit in several files:
 
   * the errata log of each layer that has one (layout part `errata`): a
-    row's `wrong` and `evidence`, and its `lead`;
+    row's `wrong` and `evidence`, its `lead`, and its `pfp`: how it
+    relates to Patch for Purists' own fix (TOOL-0556);
   * the Patch for Purists verdicts (part `pfp-leads`): a row's verdict,
     reason and note, matched on the core INFO it maps to (`Entry.target`);
   * the keep files (`KEEPS`): each row's note;
@@ -396,7 +397,8 @@ def lines(found: Found, cites: list[Cite], full: bool = False) -> list[str]:
         for row, path in zip(found.errata, found.errata_files):
             where = f'{path}:{row.line}' + (f'  topic {row.topic}' if row.topic else '')
             out.append(f'  {row.field}: {errata_value(row.was)} -> {errata_value(row.now)}'
-                       f'  ({where}{"  lead " + row.lead if row.lead else ""})')
+                       f'  ({where}{"  lead " + row.lead if row.lead else ""}'
+                       f'  {PFP_SHOWN.get(row.pfp, "PfP: not judged yet")})')
             out += wrap('wrong: ', row.wrong)
             out += wrap('evidence: ', row.evidence)
     if found.leads:
@@ -426,6 +428,14 @@ def lines(found: Found, cites: list[Cite], full: bool = False) -> list[str]:
     return out
 
 
+# How ctx shows an errata row's `pfp` column (tools/build/errata.py#against_pfp).
+PFP_SHOWN: dict[str, str] = {
+    errata.SAME: 'PfP: same fix',
+    errata.DIFFERS: 'PfP: its own fix, ours yields',
+    errata.OURS: 'PfP: no fix, ours applies',
+}
+
+
 def errata_value(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False)
 
@@ -435,7 +445,8 @@ def bundle(found: Found, cites: list[Cite]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     if found.errata:
         out['errata'] = [{'field': row.field, 'was': row.was, 'now': row.now,
-                          'wrong': row.wrong, 'evidence': row.evidence, 'lead': row.lead}
+                          'wrong': row.wrong, 'evidence': row.evidence, 'lead': row.lead,
+                          'pfp': row.pfp}
                          for row in found.errata]
     if found.leads:
         out['pfp_leads'] = [{'version': e.version, 'verdict': e.verdict, 'reason': e.reason,

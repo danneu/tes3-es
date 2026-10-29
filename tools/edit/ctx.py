@@ -25,7 +25,8 @@ have nothing to say are left out.
                          (tools/terms/glossary.py#term_reasons)
     errata:              each errata-log row on the record, any layer's
                          (a female twin shows its male line's): field,
-                         was -> now, file and lead, wrong and evidence
+                         was -> now, file, lead and how it relates to
+                         Patch for Purists (TOOL-0556), wrong and evidence
     pfp-lead:            the record's pfp-leads rows: version, verdict,
                          reason and note
     keep:                every keep-file row that names the record, with
