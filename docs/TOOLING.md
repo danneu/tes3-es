@@ -1074,3 +1074,11 @@ Rule: `pfp-leads` fails a `pfp-leads.tsv` row whose note quotes Spanish its line
 Why: notes quoted core's Spanish as evidence ("Largo de aquí, señora."), and nothing noticed when the text changed. On the table before 45e18bdc the rule flags all 7 stale quotes; on today's, none of 14.
 
 Rejected: every single-quoted span (English quotes and apostrophes, hundreds of false hits); a hash of the line in each row (rows without a quote need none).
+
+## TOOL-0554. `ctx` shows every reason recorded about a record (2026-10-28)
+
+Rule: `just ctx` adds `errata:` (each layer's rows: field, was -> now, wrong, evidence, lead), `pfp-lead:` (verdict, reason, note), `keep:` (each keep row naming the record, with file, line and note) and `cites:` (each DEC-/TOOL- entry the note and those rows cite: title, the cited Rule items, Rejected; a dead cite says so). A female twin shows its male line's rows. `tools/tree/reasons.py` reads each file once, indexed by id; its `KEEPS` says how each keep file names a record, and a test fails a keep part it lacks. Batch items carry the same as `reasons`.
+
+Why: a record's reasons sat in five places, so judging it meant searching them all.
+
+Rejected: a search per section (each table re-read); matching every keep column (a rule name can equal an id).

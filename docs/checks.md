@@ -587,7 +587,8 @@ tools write the data files; edit them by hand only where noted.
   HEAD (or ref), old and new. `just precommit` runs `just check` and then
   it, before a commit (TOOL-0549).
 - `just ctx [<type>] <id> [--full] [--layer <id>]`: all the context for one
-  record: note, terms, speaker, filters, audience, journal, twins, links.
+  record: note, terms, its errata, pfp-leads and keep rows with the entries
+  they cite, speaker, filters, audience, journal, twins, links.
 - `just term <form|id> [--layer <id>] [--json]`: the settled rendering and
   its reason; run it before disputing one.
 - `just note pin|set|drop <type> <id> [text] [--topic T]`: write, re-pin or

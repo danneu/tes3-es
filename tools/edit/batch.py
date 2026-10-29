@@ -75,7 +75,10 @@ Usage:
         own or, for a copy of a line, its owner's (tools/tree/notes.py);
         "term_reasons" lists each term whose matching accepts "en", with its
         rationale and rejected forms (tools/terms/glossary.py#term_reasons).
-        Both are read-only context, present only when not empty.
+        "reasons" holds the record's errata rows, pfp-leads rows, keep rows
+        and the DEC-/TOOL- entries its note and those rows cite
+        (tools/tree/reasons.py#bundle), as ctx shows them.
+        All three are read-only context, present only when not empty.
 
         "meta" carries what a
         translator needs to judge register: for DialogueInfo the speaker,
@@ -235,10 +238,12 @@ from tools.checks import variety  # noqa: E402
 from tools.tree.aligned import read_aligned as aligned_rows, said_english  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
+from tools.layout import tree as layout_tree  # extract's `tree` is ctx's Src
 from tools.links import linkmap  # noqa: E402
 from tools.checks import player_sex  # noqa: E402
 from tools.terms import glossary  # noqa: E402
 from tools.tree import notes  # noqa: E402
+from tools.tree import reasons as record_reasons  # extract names term reasons `reasons`
 
 if TYPE_CHECKING:  # the builds load only when a context asks who hears a line
     from tools.checks import audience
@@ -843,10 +848,19 @@ def extract(args: argparse.Namespace) -> int:
                     paths[key][shown], hearing))
             out.append(item)
 
-    for (item, *_rest), shown_note in zip(noted, notes.notes_shown(
+    # The errata, pfp-leads and keep rows of the tree, read once for the batch.
+    found_in = record_reasons.Reasons(layout_tree()) if noted else None
+    for (item, _rec, _path, topic), shown_note in zip(noted, notes.notes_shown(
             [(rec, path, topic) for _item, rec, path, topic in noted], args.aligned)):
         if shown_note is not None:
             item["record_note"] = {"owner": shown_note[0], "note": shown_note[1]}
+        if found_in is not None:
+            pair = item.get("pair")
+            male = pair["other_id"] if pair and pair["half"] == "female" else None
+            why = found_in.of(item["type"], str(item["id"]), topic, male)
+            cited = found_in.cites(([shown_note[1]] if shown_note else []) + why.texts())
+            if why or cited:
+                item["reasons"] = record_reasons.bundle(why, cited)
 
     for key in set(by_record) - {k[:2] for k in found}:
         missing.append(f"{key[0]}:{key[1]} (no record in src)")

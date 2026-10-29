@@ -268,6 +268,36 @@ class NoteBatchTests(unittest.TestCase):
         item, = json.loads(out.read_text())
         self.assertEqual(item["record_note"], {"owner": "m", "note": "A reason."})
 
+    def test_extract_bundles_the_reasons_of_a_twins_male_line(self) -> None:
+        from tools.tree import reasons
+        report = self.root / "report.tsv"
+        report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                          "DialogueInfo\tmF\ttext\tprose\t\t\n", encoding="utf-8")
+        row = reasons.KeepRow("core", "audience-keep", "keep.tsv", 3, ("m",), "Kept (DEC-0001).")
+        asked: list[tuple[Any, ...]] = []
+
+        class Index:
+            def __init__(self, _layout: Any) -> None:
+                pass
+
+            def of(self, *key: Any) -> reasons.Found:
+                asked.append(key)
+                return reasons.Found(keeps=[row])
+
+            def cites(self, texts: list[str]) -> list[reasons.Cite]:
+                return [reasons.Cite("DEC-0001", (), None)] if any("DEC-" in t for t in texts) else []
+        with unittest.mock.patch.object(batch.record_reasons, "Reasons", Index):
+            result, output = self.run_batch(
+                "extract", report, self.root / "out.json", self.src, "--aligned",
+                self.aligned, "--lexicon", self.lexicon, "--skip", self.skip,
+                "--pairs", self.root / "pairs.tsv", "--map", self.map, "--no-context")
+        self.assertEqual(result, 0, output)
+        self.assertEqual(asked, [("DialogueInfo", "mF", "Tema", "m")])
+        item, = json.loads((self.root / "out.json").read_text())
+        self.assertEqual(item["reasons"], {
+            "keeps": [{"file": "keep.tsv:3", "note": "Kept (DEC-0001)."}],
+            "cites": [{"token": "DEC-0001", "items": [], "title": None, "rule": None}]})
+
     def test_extract_reads_the_aligned_table_for_notes_once(self) -> None:
         # Review of C4: each extracted line of a noted file re-read the
         # whole table (80 s for 500 lines of the Thirsk greetings).

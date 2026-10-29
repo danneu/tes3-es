@@ -23,6 +23,19 @@ have nothing to say are left out.
     terms:               each term whose matching accepts the English, with
                          its rationale and rejected forms
                          (tools/terms/glossary.py#term_reasons)
+    errata:              each errata-log row on the record, any layer's
+                         (a female twin shows its male line's): field,
+                         was -> now, file and lead, wrong and evidence
+    pfp-lead:            the record's pfp-leads rows: version, verdict,
+                         reason and note
+    keep:                every keep-file row that names the record, with
+                         its file, line and note
+                         (tools/tree/reasons.py#KEEPS)
+    cites:               each DEC-/TOOL- entry the note and the rows above
+                         cite, once: title, Rule (only the cited items
+                         when a cite names some) and Rejected, cut at
+                         reasons.CITE_TRIM characters unless --full; a cite
+                         no live entry heads prints as dead
     speaker:            DialogueInfo: speaker id, race, class, faction,
                          cell, sex and rank, as far as they are set
     topic:               the Dialogue record the entry lives under, and its
@@ -85,6 +98,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypedDict
 
@@ -92,6 +106,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import markers
 from tools.tree import notes
 from tools.tree import protect  # noqa: E402
+from tools.tree import reasons
 from tools.tree.aligned import parse_aligned, said_english  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
@@ -185,18 +200,16 @@ def read_snapshot(path: str | os.PathLike[str]) -> tuple[list[ContextRow], str]:
     return rows, hashlib.sha256(data).hexdigest()
 
 
+ESCAPE = re.compile(r"\\(.)", re.S)
+CODES = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\"}
+
+
 def unesc(s):
-    """Undo align.esc()."""
-    out, i = [], 0
-    codes = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\"}
-    while i < len(s):
-        if s[i] == "\\" and i + 1 < len(s) and s[i + 1] in codes:
-            out.append(codes[s[i + 1]])
-            i += 2
-        else:
-            out.append(s[i])
-            i += 1
-    return "".join(out)
+    """Undo align.esc(): a known escape becomes its character, any other
+    backslash stays. Most text has none, so it is returned as is."""
+    if "\\" not in s:
+        return s
+    return ESCAPE.sub(lambda m: CODES.get(m.group(1), m.group(0)), s)
 
 
 def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
@@ -482,6 +495,8 @@ def main(argv: list[str] | None = None) -> int:
     rows, args.aligned_sha256 = read_snapshot(args.aligned)
     args.en_of = english_lookup(rows)
     args.links = Links(args.map, dirs, args.aligned)
+    # Every errata, pfp-leads and keep row of the tree, read once for all hits.
+    args.reasons = reasons.Reasons(layout)
     src = Src(dirs, (want_type, want_id.lower()))
     if not src.hits:
         sys.exit(f"ctx: no record matching {' '.join(args.what)} in the plugins")
@@ -551,6 +566,7 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
         print("note:" if owner.lower() == rid.lower() else f"note (of {owner}, whose copy this is):")
         print(f"  {note}")
     show_terms(aligned, args.layer)
+    show_reasons(args.reasons, rtype, rid, topic, src, shown[1] if shown else None, args.full)
 
     if dialogue:
         matches = aligned.get("text", [])
@@ -580,6 +596,23 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
         for name, kind in found:
             print(f"  {kind:5s} {name}")
     print()
+
+
+def male_of(src: Src, rtype: str, rid: str, topic: str | None) -> str | None:
+    """The male line of a female twin, whose errata rows and lead cover it."""
+    if rtype != "DialogueInfo":
+        return None
+    pair = src.pair_of(rid, topic)
+    return pair["other_id"] if pair is not None and pair["half"] == "female" else None
+
+
+def show_reasons(found_in: reasons.Reasons, rtype: str, rid: str, topic: str | None,
+                 src: Src, note: str | None, full: bool) -> None:
+    """The errata, pfp-lead, keep and cites sections (tools/tree/reasons.py)."""
+    found = found_in.of(rtype, rid, topic, male_of(src, rtype, rid, topic))
+    cites = found_in.cites(([note] if note else []) + found.texts())
+    for line in reasons.lines(found, cites, full):
+        print(line)
 
 
 def term_reasons(aligned: dict[str, list[ContextRow]], layer: str) -> list[dict[str, Any]]:

@@ -159,6 +159,15 @@ PARTS: dict[str, Part] = {
     # DEV entry (tools/mods/overrides.py).
     'overrides': Part('overrides.tsv'),
 }
+# The folder of a layer's keep files: findings a check accepts, each row
+# with its reason (tools/tree/reasons.py#KEEPS).
+KEEP_DIR = 'keep'
+
+
+def keep_parts() -> list[str]:
+    """The parts that are keep files, in PARTS order."""
+    return [name for name, part in PARTS.items() if part.path.split('/')[0] == KEEP_DIR]
+
 
 # The stem of the errata, the plugin a layer's errata log builds; it
 # loads after the whole set, core and every mod layer below it (DEC-0534),

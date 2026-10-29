@@ -59,7 +59,7 @@ as `--layer <id>`; the default is `core`.
 
     just find "text seen in game"   # find the record
     just en <type> <id>             # its English and Spanish
-    just ctx <type> <id>            # all its context: speaker, filters, audience, journals, twins, links
+    just ctx <type> <id>            # all its context and every reason recorded on it
     just term <form>                # settled terminology
     just changed [ref]              # every visible text changed since HEAD (or ref)
     just build [layer]              # plugins and assets -> out/<layer>/
