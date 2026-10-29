@@ -1622,3 +1622,11 @@ Rule: Errata rows fix these 5.0.7 object leads. (1) A Mage or Healer Service NPC
 Why: the game's own lines, comments or siblings prove each slip, and the owner wants a correct game. PfP made the same fixes; the evidence is the game's.
 
 Rejected: reading each pattern as Bethesda's design, as DEC-0433 reads a repeated pattern.
+
+## DEC-0553. Dead nude-player greetings stay dead (2026-10-28, extends DEC-0433(3))
+
+Rule: The nude-player Hello lines (PcClothingModifier <= 0) at disposition 10, 30 or 90 that each race's disposition-0 nude line shadows stay as the masters have them. No errata row moves or caps them.
+
+Why: the disposition-0 blocks read as deliberate. The Breton female block reuses a dead disposition-30 clip, and the Orc male block holds all three of its nude clips. No record gives another value (owner, 2026-10-28).
+
+Rejected: moving the friendly *133 lines to disposition 90 on clip number and tone alone.

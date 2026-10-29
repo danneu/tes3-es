@@ -140,12 +140,12 @@ earlier owner call go to the owner.
   lines call a woman (the FEMALE flag and a female hair), and the corprus
   spell, which Divayth Fyr says makes the player immune to disease (an
   added effect). Each needs `tools/build/objects.py` widened; owner.
-  Open, not logged (RUN-A395): the Dark Elf "You've betrayed the clan"
-  male clip lines on FactionRankDifference; the Imperial female
-  disposition-90 2528422419209697394; the Redguard female Attack `== 25`
-  / `== 15` rungs; the Dark Elf and Breton female disposition-30 clothing
-  ladders; the Dark Elf crime runs; the same-threshold duplicates no cap
-  can split; the Random100 ladders still out of order.
+  Found, not judged (RUN-A395 leftovers, 2026-10-28): Hello runs whose
+  Random100 rungs are out of order (Dark Elf, High Elf and Imperial
+  female; Nord male, whose `>= 20` "Cough" opens it, so no cap splits
+  it); Khajiit disposition-90 lines shadowed by the unfiltered
+  "Greetings." (KF134, KM134); Redguard and Imperial male disease lines
+  shadowed by disposition-0 catch-alls.
 - **Voice baseline** (owner; draft plan
   `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
   for every spoken line by tone, then use or retake each in voice-ui's
