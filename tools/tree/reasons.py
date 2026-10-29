@@ -111,10 +111,11 @@ class KeepRow:
         return f'{self.file}:{self.line}'
 
 
-def read_keep(path: Path, rel: str, layer: str, part: str) -> list[KeepRow]:
-    """A keep file's rows. A record list (`.txt`) is `key # reason`; a table's
-    header is the first line naming a `note` column, with or without `#`.
-    A table without that header yields no row: its own check refuses it."""
+def read_keep(path: Path, rel: str, layer: str,
+              part: str) -> tuple[list[KeepRow], list[str]]:
+    """A keep file's rows, and its problem when a table's reasons cannot be
+    read. A record list (`.txt`) is `key # reason`; a table's header is the
+    first line naming a `note` column, with or without `#`."""
     rows: list[KeepRow] = []
     text = path.read_text(encoding='utf-8')
     if path.suffix == '.txt':
@@ -123,8 +124,9 @@ def read_keep(path: Path, rel: str, layer: str, part: str) -> list[KeepRow]:
                 continue
             key, _hash, reason = line.partition('#')
             rows.append(KeepRow(layer, part, rel, number, (key.strip(),), reason.strip()))
-        return rows
+        return rows, []
     header: list[str] | None = None
+    unread = 0
     for number, line in enumerate(text.split('\n'), 1):
         if not line.strip():
             continue
@@ -133,13 +135,17 @@ def read_keep(path: Path, rel: str, layer: str, part: str) -> list[KeepRow]:
         if header is None:
             if NOTE in cells:
                 header = cells
+            elif not comment:
+                unread += 1
             continue
         if comment:
             continue
         at = header.index(NOTE)
         note = cells[at] if at < len(cells) else ''
         rows.append(KeepRow(layer, part, rel, number, tuple(cells), note))
-    return rows
+    if unread:
+        return rows, [f'{rel}: {unread} rows before any header naming a `{NOTE}` column']
+    return rows, []
 
 
 def named(cell: str) -> tuple[str | None, str | None, str]:
@@ -220,22 +226,42 @@ def cites_in(texts: list[str], logs: Logs) -> list[Cite]:
     return [Cite(token, tuple(items), logs.entries.get(token)) for token, items in found.items()]
 
 
+def numbered_items(rule: str) -> dict[int, str]:
+    """A rule's items `(1) ...`, `(2) ...`, found in order: each item ends
+    where the next number starts after a space, so another entry's
+    sub-item inside it (`DEC-0433(3) and (4) hold`) never splits it. Empty
+    when the rule does not start its items at (1)."""
+    starts: list[tuple[int, int]] = []   # (number, where its text starts)
+    at = 0
+    while True:
+        n = len(starts) + 1
+        m = re.compile(r'(?:^|(?<=\s))\(' + str(n) + r'\) ').search(rule, at)
+        if m is None:
+            break
+        starts.append((n, m.start()))
+        at = m.end()
+    items: dict[int, str] = {}
+    for i, (n, start) in enumerate(starts):
+        end = starts[i + 1][1] if i + 1 < len(starts) else len(rule)
+        items[n] = rule[start:end].strip()
+    return items
+
+
 def rule_items(rule: str, items: tuple[str, ...]) -> str:
-    """The numbered items `(N) ...` of a rule that a cite names; the whole
-    rule when it names none or the rule has no such item."""
+    """The numbered items of a rule that a cite names; the whole rule when
+    it names none, or any it names is not one of the rule's items."""
     if not items:
         return rule
-    parts = re.split(r'(?:(?<=\s)|^)\((\d{1,2})\) ', rule)
-    numbered = {parts[i]: parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
+    numbered = numbered_items(rule)
     wanted: list[str] = []
     for item in items:
         low, _dash, high = item.replace('–', '-').partition('-')
         for n in range(int(low), int(high or low) + 1):
-            if str(n) in numbered:
-                shown = f'({n}) {numbered[str(n)]}'
-                if shown not in wanted:
-                    wanted.append(shown)
-    return ' '.join(wanted) if wanted else rule
+            if n not in numbered:
+                return rule
+            if numbered[n] not in wanted:
+                wanted.append(numbered[n])
+    return ' '.join(wanted)
 
 
 @dataclass
@@ -294,7 +320,9 @@ class Reasons:
                 path = layout.place(layer.id, part)
                 if not path.is_file():
                     continue
-                for row in read_keep(path, str(path.relative_to(root)), layer.id, part):
+                rows, problems = read_keep(path, str(path.relative_to(root)), layer.id, part)
+                self.problems += problems
+                for row in rows:
                     self.index_keep(shape, row)
 
     def index_keep(self, shape: KeepShape, row: KeepRow) -> None:

@@ -22,6 +22,7 @@ LEADS = ('# version\ttype\ttopic\tid\tcore_id\tfingerprint\tverdict\treason\tnot
          '5.0.7\tNpc\t\tsome npc\t\t16f1e696d80f\tlog\t\tThe owner ruled it.\n')
 LOGS = ('## DEC-0002. Two (2026-01-01)\n\nRule: (1) First item. (2) Second item.\n\n'
         'Why: because.\n\nRejected: the other way.\n\n'
+        '## DEC-0005. Mixed (2026-01-01)\n\nRule: (1) One. (2) Two; DEC-0002(1) and (4) hold.\n\n'
         '## DEC-0004. Long (2026-01-01)\n\nRule: ' + 'word ' * 100 + '\n\nRejected: none.\n')
 TOOLING = '## TOOL-0003. Three (2026-01-01)\n\nRule: map it.\n\nRejected: by hand.\n'
 
@@ -123,6 +124,12 @@ class ReasonsTest(unittest.TestCase):
         self.assertIn('Rejected: the other way.', text)
         self.assertIn('DEC-0009: dead', text)
 
+    def test_another_entrys_item_number_does_not_split_a_rule(self) -> None:
+        rule = self.found.logs.entries['DEC-0005'].rule
+        self.assertEqual(reasons.rule_items(rule, ('2',)), '(2) Two; DEC-0002(1) and (4) hold.')
+        self.assertEqual(reasons.rule_items(rule, ('4',)), rule)
+        self.assertEqual(reasons.rule_items('No items here.', ('1',)), 'No items here.')
+
     def test_long_rules_are_cut_unless_full(self) -> None:
         cites = self.found.cites(['DEC-0004'])
         short = '\n'.join(reasons.lines(reasons.Found(), cites))
@@ -147,3 +154,51 @@ class ReasonsTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CheckTest(unittest.TestCase):
+    """The `reasons` gate (tools/checks/reasons.py)."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.tree = build(Path(temporary.name),
+                          Declared('core', masters=['M'], plugins=[('core-es', 'M')]),
+                          Declared('mod', parent='core', mod='Mod.esp'))
+        write(self.tree.place('core', 'errata'), ERRATA)
+        write(self.tree.place('core', 'pfp-leads'), LEADS)
+        write(self.tree.place('core', 'variety-keep'), 'DialogueInfo:100 # archaic\n')
+        write(self.tree.place('core', 'spell-allow'), 'palabra\n')  # a word list: not gated
+
+    def test_a_tree_whose_rows_all_say_why_passes(self) -> None:
+        from tools.checks import reasons as gate
+        self.assertEqual(gate.check(self.tree), ([], 6))
+
+    def test_each_kind_of_missing_reason_fails(self) -> None:
+        from tools.checks import reasons as gate
+        write(self.tree.place('core', 'errata'),
+              ERRATA.replace('Its comment says 1.', ' ').replace('Tests 0 there.', ''))
+        write(self.tree.place('core', 'pfp-leads'),
+              LEADS.replace('The owner ruled it.', ''))
+        write(self.tree.place('core', 'variety-keep'), 'DialogueInfo:100\n')
+        write(self.tree.place('mod', 'clash-keep'),
+              '# layer\trecord\tnote\ncore\tDialogueInfo:hello:100\t \n')
+        write(self.tree.place('core', 'link-keep'), '100\tHello\twhy\n')
+        problems, _rows = gate.check(self.tree)
+        def rel(layer: str, part: str) -> str:
+            return str(self.tree.place(layer, part).relative_to(self.tree.root))
+        errata = rel('core', 'errata')
+        self.assertEqual([p.split(': ', 1)[1] for p in problems], [
+            f'{errata}:3: DialogueInfo 100 filters[0].value.data: empty evidence',
+            f'{errata}:4: DialogueInfo 200 filters[0].value.data: empty wrong',
+            f'{rel("core", "pfp-leads")}:3: Npc some npc: empty note',
+            f'{rel("core", "link-keep")}: 1 rows before any header naming a `note` column',
+            f'{rel("core", "variety-keep")}:1: DialogueInfo:100: empty note',
+            f'{rel("mod", "clash-keep")}:2: core DialogueInfo:hello:100: empty note'])
+
+    def test_the_runner_gates_on_the_count(self) -> None:
+        from tools.checks import runner
+        self.assertEqual(runner.metrics('reasons', 'reasons: 0 problems, 6 rows\n', ''),
+                         ({'problems': 0}, True))
+        self.assertFalse(runner.metrics('reasons', 'reasons: 2 problems, 6 rows\n', '')[1])
+        self.assertIn('reasons', runner.commands_for('core'))

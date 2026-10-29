@@ -422,6 +422,18 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: TOOL-0471, TOOL-0551.
 
+### `reasons`
+
+- Guards: every judgment says why: each layer's errata rows have `wrong`
+  and `evidence`, each pfp-leads row a note, each keep row its note (a
+  record list's text after `#`). The word list `spell-allow` is left out.
+  A dead cite in these files is the `cites` check's.
+- Report: none.
+- Fix: write the reason the judgment was made for; never invent one. Ask
+  the owner when it is unknown.
+- Keep: none.
+- Rule: TOOL-0555.
+
 ### `notes`
 
 - Guards: every record note is pinned to the text of the lines that show
