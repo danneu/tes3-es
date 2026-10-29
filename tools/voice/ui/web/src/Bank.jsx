@@ -37,6 +37,18 @@ function Counts() {
   return <div class="bank-sub">{text()}</div>;
 }
 
+/* the single tags this group's clips in use were made with (server.py#tag_counts) */
+function TagCounts() {
+  const tags = () => (bank.detail && bank.detail.tag_counts) || [];
+  return (
+    <Show when={tags().length}>
+      <div class="bank-sub" title="The tags most used by this group's promoted clips">
+        {"top tags in use: " + tags().map((t) => t.tag + " " + t.count).join(", ")}
+      </div>
+    </Show>
+  );
+}
+
 const FILTER_BOXES = [
   ["missing", "missing Spanish only"],
   ["spanish", "has Spanish only"],
@@ -365,6 +377,7 @@ export function Bank() {
           }>
             <h1>{bank.detail.label || bank.key}</h1>
             <Counts />
+            <TagCounts />
             <VoicePanel />
           </Show>
         </div>

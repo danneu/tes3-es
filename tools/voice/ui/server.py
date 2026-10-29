@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -37,6 +37,8 @@ REVIEW_HISTORY: int = 10
 FIND_LIMIT: int = 50
 # How many of a group's most used directions the review card offers.
 TAG_COMBOS: int = 5
+# How many of a group's most used single tags the bank header lists.
+TAG_COUNTS: int = 5
 
 REPO_ROOT: Path = ROOT
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
@@ -203,13 +205,11 @@ def find_lines(files: list[dict[str, Any]], query: str, limit: int) -> dict[str,
     return {"matches": matches, "total": total}
 
 
-def tag_combos(files: list[dict[str, Any]], provenance: dict[str, Any], group: str,
-               limit: int) -> list[dict[str, Any]]:
-    """The directions the group's clips in use were made with, most used
-    first, so the owner can reuse one that worked for this voice. A combo is
-    its set of tags: the same tags in another order count together and show
-    in their most used order."""
-    counts: dict[frozenset[str], Counter[str]] = {}
+def promoted_directions(files: list[dict[str, Any]], provenance: dict[str, Any],
+                        group: str) -> Iterator[str]:
+    """The direction each of the group's clips in use was made with, in its
+    plain form (tools/voice/tones.py#plain_direction); a clip with none is
+    left out."""
     for entry in files:
         if entry["group"] != group:
             continue
@@ -218,12 +218,39 @@ def tag_combos(files: list[dict[str, Any]], provenance: dict[str, Any], group: s
             continue
         direction = tones.plain_direction(str(made.get("direction") or ""))
         if direction:
-            key = frozenset(direction.casefold().split(","))
-            counts.setdefault(key, Counter())[direction] += 1
+            yield direction
+
+
+def tag_combos(files: list[dict[str, Any]], provenance: dict[str, Any], group: str,
+               limit: int) -> list[dict[str, Any]]:
+    """The directions the group's clips in use were made with, most used
+    first, so the owner can reuse one that worked for this voice. A combo is
+    its set of tags: the same tags in another order count together and show
+    in their most used order."""
+    counts: dict[frozenset[str], Counter[str]] = {}
+    for direction in promoted_directions(files, provenance, group):
+        key = frozenset(direction.casefold().split(","))
+        counts.setdefault(key, Counter())[direction] += 1
     combos = [{"direction": spelled.most_common(1)[0][0], "count": sum(spelled.values())}
               for spelled in counts.values()]
     combos.sort(key=lambda combo: (-combo["count"], combo["direction"]))
     return combos[:limit]
+
+
+def tag_counts(files: list[dict[str, Any]], provenance: dict[str, Any], group: str,
+               limit: int) -> list[dict[str, Any]]:
+    """The single tags the group's clips in use were made with, most used
+    first, for the bank header. A clip counts each tag once, whatever its
+    case; a tag shows in its most used spelling."""
+    counts: dict[str, Counter[str]] = {}
+    for direction in promoted_directions(files, provenance, group):
+        once = {tag.casefold(): tag for tag in direction.split(",")}
+        for key, tag in once.items():
+            counts.setdefault(key, Counter())[tag] += 1
+    tags = [{"tag": spelled.most_common(1)[0][0], "count": sum(spelled.values())}
+            for spelled in counts.values()]
+    tags.sort(key=lambda tag: (-tag["count"], tag["tag"]))
+    return tags[:limit]
 
 
 def duration_sources(entries: list[dict[str, Any]], spanish: set[str], vo_root: Path,
@@ -1493,6 +1520,8 @@ class Handler(BaseHTTPRequestHandler):
             "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
             "stale": sum(1 for entry in files if entry["voice_stale"]),
             "grunt_candidates": sum(1 for entry in files if entry["grunt_candidate"]),
+            "tag_counts": tag_counts(state.catalog().files, state.store.provenance(), key,
+                                     TAG_COUNTS),
             "files": files,
         }
 
