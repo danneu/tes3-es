@@ -548,7 +548,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Shishi es una torre velothiana en medio del Foyada Bani-Dad, al noroeste de Maar Gan. Ve a Maar Gan, sigue al este pasando el zancador de ciénagas y luego remonta el Foyada hacia el norte y el oeste hasta que la veas. Está justo en el centro del Foyada. El jefe de la expedición con quien debes hablar es Brerama Selas.",
+    "text": "Shishi es una torre velothiana en medio del Foyada Bani-Dad, al noroeste de Maar Gan. Ve a Maar Gan, sigue al este pasando el zancador de ciénagas y luego remonta el Foyada hacia el norte y el oeste hasta que la veas. Está justo en el centro del Foyada. La jefa de la expedición con quien debes hablar es Brerama Selas.",
     "filters": [
       {
         "index": 3,
@@ -562,6 +562,8 @@
         }
       }
     ],
-    "script_text": "Journal HR_ShishiReport 10\r\nStartScript ShishiOdirniranFights"
+    "script_text": "Journal HR_ShishiReport 10\r\nStartScript ShishiOdirniranFights",
+    "_note": "Owner ruling (2026-10-28): \"La jefa\". The game's lines call Brerama Selas \"she\" (\"Cuando esté muerta\"); PfP and the errata make her NPC female (DEC-0475(1)).",
+    "_note_pin": "28abc2b3a00d"
   }
 ]
