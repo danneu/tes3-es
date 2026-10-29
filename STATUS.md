@@ -145,6 +145,9 @@ earlier owner call go to the owner.
   `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
   for every spoken line by tone, then use or retake each in voice-ui's
   review (TOOL-0528).
+- **Voice pronunciations** (plan `docs/plans/impl/261029-0945-voice-pronunciations.md`):
+  new takes respell invented names (TOOL-0558); C2, the queue of published
+  clips to hear against the table, is next.
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
   `just nexus-reel`). Recorded: the boat opening with Jiub and the walk

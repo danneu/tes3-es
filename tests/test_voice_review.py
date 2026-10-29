@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
+from tools.voice import pronounce
 from tools.voice.ui import catalog, server, store
 
 PROMOTED = "2026-01-10T00:00:00Z"
@@ -27,6 +28,7 @@ class ReviewCase(unittest.TestCase):
         state = object.__new__(server.State)
         state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
         state.tones_path = root / "tones.tsv"
+        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
         state.spanish_root = root / "es"
         state.vo_root = root / "vo"
         state.plugin_dirs = []

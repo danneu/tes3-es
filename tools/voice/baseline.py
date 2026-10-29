@@ -348,11 +348,13 @@ def unfilled(state: server.State, entries: list[dict[str, Any]],
 
 def sent_text(state: server.State, entry: dict[str, Any], direction: str | None = None) -> str:
     """The text a take of this line sends, direction included: the given
-    one, else the line's own."""
+    one, else the line's own, and the words respelled as
+    `server.State.generate` sends them."""
     tone = state.line_tone(entry)
     model = str(tone.voice.get("model_id") or eleven.DEFAULT_MODEL)
     chosen = tone.direction if direction is None else tones.plain_direction(direction)
-    return eleven.directed_text(chosen, (entry["spanish"] or "").strip(), model)
+    words = state.pronunciations.respell((entry["spanish"] or "").strip())
+    return eleven.directed_text(chosen, words, model)
 
 
 def take(state: server.State, entry: dict[str, Any],

@@ -22,7 +22,7 @@ import uuid
 
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
-from tools.voice import clips, tones
+from tools.voice import clips, pronounce, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -275,6 +275,7 @@ class State:
         self.store = store.Store(work, layout.place(self.layer, "voices"),
                                  layout.place(self.layer, "voice-provenance"))
         self.tones_path = layout.place(self.layer, "voice-tones")
+        self.pronunciations = pronounce.Table(layout.place(self.layer, "voice-pronunciations"))
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
         self.audio_cache = audio.AudioCache(work / "voice-audio-cache.json")
         self.jobs: dict[str, Job] = {}
@@ -457,6 +458,10 @@ class State:
         line's override, so a retake and the next batch agree
         (plan/261023-0940/D3). The metadata keeps the direction apart from
         `text`, so staleness still compares the words alone.
+
+        The words sent are respelled by the layer's pronunciation table
+        (tools/voice/pronounce.py); `text` keeps the words and `sent` the
+        respelled ones (plan/261029-0945/I1).
         """
         entry = self.entry(path)
         real_path = entry["path"]
@@ -474,8 +479,9 @@ class State:
         settings: dict[str, Any] = {**store.DEFAULT_SETTINGS, **dict(config.get("settings") or {})}
         model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
         direction = tone.direction if direction is None else tones.plain_direction(direction)
+        respelled = self.pronunciations.respell(spoken)
         try:
-            sent = eleven.directed_text(direction, spoken, model_id)
+            sent = eleven.directed_text(direction, respelled, model_id)
         except ValueError as error:
             raise ApiError(str(error), status=400) from error
         if direction != tone.direction:
@@ -493,6 +499,7 @@ class State:
             "settings": eleven.applied_settings(settings, model_id),
             "tone": tone.name,
             "text": spoken,
+            "sent": respelled,
             "source_text": entry["spanish"] or "",
             "seed": seed,
             "created": store.now_stamp(),

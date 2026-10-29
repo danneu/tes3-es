@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
+from tools.voice import pronounce
 from tools.voice.ui import catalog, server, store
 
 
@@ -60,6 +61,7 @@ class ServerFlagTests(unittest.TestCase):
         state = object.__new__(server.State)
         state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
         state.tones_path = root / "tones.tsv"
+        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
         state.spanish_root = root / "es"
         state.run_voice_progress = mock.MagicMock()
         state.audio_cache = mock.MagicMock()

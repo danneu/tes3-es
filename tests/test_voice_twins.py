@@ -10,7 +10,7 @@ from unittest import mock
 
 from tools.checks import player_sex, voice_text
 from tools.tree import align
-from tools.voice import clips, voice_progress
+from tools.voice import clips, pronounce, voice_progress
 from tools.voice.ui import audio, catalog, server, store
 from tools.voice.voice_stale import recorded_texts
 
@@ -278,6 +278,7 @@ class ServerTest(unittest.TestCase):
         state = object.__new__(server.State)
         state.store = fixture.store
         state.tones_path = fixture.plugin.parent / "tones.tsv"
+        state.pronunciations = pronounce.Table(fixture.plugin.parent / "pronunciations.tsv")
         state.spanish_root = fixture.audio
         state.audio_cache = fixture.cache
         state.plugin_dirs = [fixture.plugin]

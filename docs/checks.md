@@ -329,6 +329,16 @@ and **Rule** (the log entry that holds the why).
   owner chooses to hear.
 - Rule: DEC-0399, DEC-0415, TOOL-0543.
 
+### `voice-pronunciations`
+
+- Guards: every row of `layers/core/voice/pronunciations.tsv` has all three fields,
+  changes its word, is the only row for its written form, and names a
+  word some voiced line says.
+- Report: none.
+- Fix: edit or delete the row.
+- Keep: none.
+- Rule: TOOL-0558.
+
 ### `said`
 
 - Guards: each row of `layers/<layer>/tables/said.tsv` names a live line
@@ -594,6 +604,9 @@ tools write the data files; edit them by hand only where noted.
   place a tone is decided (TOOL-0527). Hand edits are fine; write a
   direction's tags joined by bare commas ("gruff,slow"), which a unit test
   checks.
+- `layers/<layer>/voice/pronunciations.tsv` (written, spoken, source): an
+  invented name respelled in the words sent to ElevenLabs, never in the
+  record (TOOL-0558). Hand edits are fine; a running voice-ui rereads it.
 - `layers/<layer>/voice/provenance.json`: how each file was made, a clip
   with its review state or a no-speech mark (TOOL-0507). Only the tools
   write it.

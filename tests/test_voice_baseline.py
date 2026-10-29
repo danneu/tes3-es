@@ -7,7 +7,7 @@ from typing import Any
 from unittest import mock
 
 import test_voice_twins
-from tools.voice import baseline, tones
+from tools.voice import baseline, pronounce, tones
 from tools.voice.ui import audio, catalog, server, store
 
 DURATIONS: dict[str, float] = {
@@ -42,6 +42,7 @@ class CloneTests(unittest.TestCase):
             english.write_bytes(b"mp3")
         state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
         state.tones_path = root / "tones.tsv"
+        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
         state.audio_cache = mock.MagicMock()
         state.audio_cache.duration.side_effect = lambda key, path: DURATIONS[key]
         state.client = mock.MagicMock()
@@ -183,6 +184,7 @@ class FillTests(unittest.TestCase):
         state.store = self.fixture.store
         state.store.set_voice("n/m", {"voice_id": "V1", "voice_name": "Nord"})
         state.tones_path = self.root / "tones.tsv"
+        state.pronunciations = pronounce.Table(self.root / "pronunciations.tsv")
         state.spanish_root = self.fixture.audio
         state.vo_root = vo
         state.plugin_dirs = [self.fixture.plugin]

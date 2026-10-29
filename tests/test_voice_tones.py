@@ -8,7 +8,7 @@ from typing import Any
 from unittest import mock
 
 from tools.layout import tree
-from tools.voice import tones
+from tools.voice import pronounce, tones
 from tools.voice.ui import catalog, eleven, server, store
 
 BANK: dict[str, Any] = {
@@ -164,6 +164,7 @@ class GenerateTests(unittest.TestCase):
         state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
         state.store.set_voice("d/m", BANK)
         state.tones_path = root / "tones.tsv"
+        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
         state.vo_root = root / "vo"
         state.audio_cache = mock.MagicMock()
         state.audio_cache.loudness.return_value = -20.0

@@ -71,6 +71,8 @@ PARTS: dict[str, Part] = {
     'voice-progress': Part('voice/progress.svg'),
     # Per-line tone and direction overrides (tools/voice/tones.py).
     'voice-tones': Part('voice/tones.tsv'),
+    # Invented names respelled for synthesis (tools/voice/pronounce.py).
+    'voice-pronunciations': Part('voice/pronunciations.tsv'),
     'leeme': Part('dist/LEEME.txt'),
     # The bundle's player notes (tools/build/release.py#assemble_bundle).
     'leeme-bundle': Part('dist/LEEME-completo.txt'),

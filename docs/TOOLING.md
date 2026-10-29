@@ -1098,3 +1098,11 @@ Rule: The errata log's last column `pfp` is a row's fate when `errata-build` als
 Why: the owner keeps every row as proof and backup should PfP drop a fix (DEC-0477, DEC-0534), and wants the overlap readable in the file, not only in a passing build report. The second judgment reuses the plan and plugins (+0.05 s).
 
 Rejected: the fate on the whole set (Expansion Delay could decide a row; today it decides none); reusing that judgment when no other mod's base shows (a mod's twin can change halves unseen); a separate generated table (unseen beside the log).
+
+## TOOL-0558. The voice tools respell invented names for synthesis (2026-10-29)
+
+Rule: `layers/<layer>/voice/pronunciations.tsv` (written, spoken, source) maps a written form to the form sent to ElevenLabs (`tools/voice/pronounce.py`). `server.State.generate` respells the words it sends, typed spoken text included, matching whole words, ignoring case and keeping the capital; `baseline.sent_text` counts the same. A take's `text` keeps the words and `sent` the respelled ones, so records, subtitles and staleness never see the table. The table is reread when the file changes. `voice-pronunciations` fails an empty field, a no-op or duplicate row, and a row no voiced line says. (DEC-0557, plan/261029-0945)
+
+Why: Spanish rules misread the game's invented names (Redoran as re-DO-ran), and a respelling typed per take slips across banks.
+
+Rejected: ElevenLabs pronunciation dictionaries (account state, not every model); respelling the record text (the subtitle would change); a respelling per take only.

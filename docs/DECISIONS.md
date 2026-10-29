@@ -1630,3 +1630,11 @@ Rule: The nude-player Hello lines (PcClothingModifier <= 0) at disposition 10, 3
 Why: the disposition-0 blocks read as deliberate. The Breton female block reuses a dead disposition-30 clip, and the Orc male block holds all three of its nude clips. No record gives another value (owner, 2026-10-28).
 
 Rejected: moving the friendly *133 lines to disposition 90 on clip number and tone alone.
+
+## DEC-0557. Invented names keep the English stress in the Spanish voice (2026-10-29)
+
+Rule: (1) An invented name Spanish has not adapted keeps the stress and sounds of the English recordings, as Spanish does with an unadopted foreign place name (Michigan). (2) Where the plain Spanish reading differs, a row of `layers/core/voice/pronunciations.tsv` respells it for synthesis only, citing the English clips heard or the owner's ear; the record and subtitle keep the written form (TOOL-0558). (3) A name whose plain reading matches (Telvanni), or that no voiced line says, gets no row. Khajiit forms take the Spanish jota.
+
+Why: ElevenLabs reads by Spanish rules: "Redoran" came out re-DO-ran, the English says re-do-RAN. A respelling typed per take slips across banks, and players would hear two pronunciations (owner, 2026-10-29).
+
+Rejected: the plain Spanish reading for every name; respelling the record text (the subtitle would change); ElevenLabs pronunciation dictionaries (account state).

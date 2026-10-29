@@ -294,6 +294,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # twins of one recording read the same (tools/checks/voice_text.py);
         # exceptions in the layer's voice-text-keep file.
         'voice-text': ['python3', '-m', 'tools.checks.voice_text', '--layer', layer],
+        # The pronunciation table is well formed and every row names a word
+        # some voiced line says (tools/checks/voice_pronunciations.py).
+        'voice-pronunciations': ['python3', '-m', 'tools.checks.voice_pronunciations',
+                                 '--layer', layer],
         # Every `@form#` explicit link sits in a female twin's spoken line and
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DEC-0388(2)).
@@ -363,6 +367,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
+    'voice-pronunciations',
     'phrase-forms', 'pfp-leads', 'reasons', 'digest', 'doc-paths', 'cites', 'deviations',
     'sizes', 'orphans', 'headers'})
 # The environment variable that turns off Python's cyclic garbage collector
@@ -947,6 +952,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
         'notes': ('problems', r'^notes: (\d+) problems, \d+ notes$'),
         'bookart': ('problems', r'^bookart: (\d+) problems, \d+ maps$'),
+        'voice-pronunciations': ('problems', r'^voice-pronunciations: (\d+) problems, \d+ rows$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)
