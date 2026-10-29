@@ -8188,7 +8188,9 @@
         }
       }
     ],
-    "script_text": ";Health Percent>=25;Random>=80"
+    "script_text": ";Health Percent>=25;Random>=80",
+    "_note": "Never plays: last in its run, behind the <= 25 band's bare cap. A cap (DEC-0434(3)) cannot reach it and the errata cannot move a line; the same text still plays from the >= 60 rung. Left (2026-10-28).",
+    "_note_pin": "3d002706ce65"
   },
   {
     "type": "DialogueInfo",
@@ -13093,7 +13095,9 @@
         }
       }
     ],
-    "script_text": ";Health Percent>=25;Random>=80"
+    "script_text": ";Health Percent>=25;Random>=80",
+    "_note": "Never plays: last in its run, behind the <= 25 band's bare cap. A cap (DEC-0434(3)) cannot reach it and the errata cannot move a line; the same text still plays from the >= 60 rung. Left (2026-10-28).",
+    "_note_pin": "190238b3274f"
   },
   {
     "type": "DialogueInfo",

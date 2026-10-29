@@ -19323,7 +19323,9 @@
     "sound_path": "vo\\k\\f\\Hlo_KF134.mp3",
     "text": "Saludos.",
     "filters": [],
-    "script_text": ";PCClothingModifier<=0[naked]"
+    "script_text": ";PCClothingModifier<=0[naked]",
+    "_note": "Never plays at d90: the PCRace lines for every other race and the SameRace == 1 pair before it match every player (RaceCheck sets PCRace 1-10), so a filter on KF134 revives nothing. Left (2026-10-28).",
+    "_note_pin": "89cb5a738fca"
   },
   {
     "type": "DialogueInfo",
@@ -19359,7 +19361,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Never plays at d90: the PCRace lines for every other race and the SameRace == 1 pair before it match every player (RaceCheck sets PCRace 1-10), so a filter on KF134 revives nothing. Left (2026-10-28).",
+    "_note_pin": "30e79f11ab3a"
   },
   {
     "type": "DialogueInfo",
@@ -27967,7 +27971,9 @@
     "sound_path": "vo\\k\\m\\Hlo_KM134.mp3",
     "text": "Saludos.",
     "filters": [],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Never plays at d90: the PCRace lines for every other race and the SameRace == 1 pair before it match every player (RaceCheck sets PCRace 1-10), so a filter on KF134 revives nothing. Left (2026-10-28).",
+    "_note_pin": "70865552a2be"
   },
   {
     "type": "DialogueInfo",
@@ -28003,7 +28009,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Never plays at d90: the PCRace lines for every other race and the SameRace == 1 pair before it match every player (RaceCheck sets PCRace 1-10), so a filter on KF134 revives nothing. Left (2026-10-28).",
+    "_note_pin": "9d8063618689"
   },
   {
     "type": "DialogueInfo",
@@ -44363,7 +44371,9 @@
         }
       }
     ],
-    "script_text": ";PCCommonDisease=0"
+    "script_text": ";PCCommonDisease=0",
+    "_note": "At d0 this heads the male Redguard disease lines, so RM107 (125159195308529674) and RM052 (1782724973490225313) never play. Clip 020 is d10 in the other 16 runs, but at d10 it still comes first, so no row revives them. Left (2026-10-28).",
+    "_note_pin": "4bf60afb8d99"
   },
   {
     "type": "DialogueInfo",
@@ -46352,7 +46362,9 @@
         }
       }
     ],
-    "script_text": ";PCCommonDisease=0"
+    "script_text": ";PCCommonDisease=0",
+    "_note": "Never plays: the d0 disease line 18042172187184160 (Hlo_RM020) answers every diseased player first, and no row revives this line. Left (2026-10-28).",
+    "_note_pin": "1d9304445191"
   },
   {
     "type": "DialogueInfo",
@@ -49110,7 +49122,9 @@
         }
       }
     ],
-    "script_text": ";PCCommonDisease=0"
+    "script_text": ";PCCommonDisease=0",
+    "_note": "Never plays: the d0 disease line 18042172187184160 (Hlo_RM020) answers every diseased player first, and no row revives this line. Left (2026-10-28).",
+    "_note_pin": "760839fd0c12"
   },
   {
     "type": "DialogueInfo",
@@ -81673,7 +81687,9 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "",
+    "_note": "Owner ruling (2026-10-28): stays at d0, no row. The d0 block reuses this IM142 recording for a corprus line, and the male run lacks the female d30/d50 disease lines; moving it to d70 would send the d10 insult to d30-69 NPCs.",
+    "_note_pin": "8c195886496a"
   },
   {
     "type": "DialogueInfo",
@@ -88918,7 +88934,7 @@
       }
     ],
     "script_text": "",
-    "_note": "Format twins (DEC-0455): one wording for \"Away from me, you diseased thing!\"; \"criatura enferma\" says \"diseased thing\" without the added insult of \"engendro\"; each line keeps its English punctuation.",
+    "_note": "Format twins (DEC-0455): one wording for \"Away from me, you diseased thing!\"; \"criatura enferma\" says \"diseased thing\" without the added insult of \"engendro\"; each line keeps its English punctuation. Never plays: the d0 3228914564268047559 answers every diseased player first (owner, 2026-10-28).",
     "_note_pin": "bc9acd78f4f9"
   },
   {
@@ -111401,7 +111417,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "86a1f87f9261"
   },
   {
     "type": "DialogueInfo",
@@ -111495,7 +111513,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=1000"
+    "script_text": ";PCCrimeLevel>=1000",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "0473a4b03e85"
   },
   {
     "type": "DialogueInfo",
@@ -113688,7 +113708,9 @@
         }
       }
     ],
-    "script_text": ";Class=Caravaner"
+    "script_text": ";Class=Caravaner",
+    "_note": "Never plays: the d0 caravaner run at the top of Hello ends on an unfiltered \"Where would you like to go?\" and says the same two texts. No row splits them without moving lines (DEC-0433); only a second recording is lost. Left (2026-10-28).",
+    "_note_pin": "8357d2811ed3"
   },
   {
     "type": "DialogueInfo",
@@ -113712,7 +113734,9 @@
     "sound_path": "vo\\d\\f\\Hlo_DF131.mp3",
     "text": "¿Adónde te gustaría ir?",
     "filters": [],
-    "script_text": ";Class=Caravaner"
+    "script_text": ";Class=Caravaner",
+    "_note": "Never plays: the d0 caravaner run at the top of Hello ends on an unfiltered \"Where would you like to go?\" and says the same two texts. No row splits them without moving lines (DEC-0433); only a second recording is lost. Left (2026-10-28).",
+    "_note_pin": "c4e231477334"
   },
   {
     "type": "DialogueInfo",
@@ -117645,7 +117669,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "f9cc562a643a"
   },
   {
     "type": "DialogueInfo",
@@ -117692,7 +117718,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=1000"
+    "script_text": ";PCCrimeLevel>=1000",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "a93abc5cca33"
   },
   {
     "type": "DialogueInfo",
@@ -119948,7 +119976,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "8c112e5dc1a6"
   },
   {
     "type": "DialogueInfo",
@@ -119995,7 +120025,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=1000"
+    "script_text": ";PCCrimeLevel>=1000",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "f8f0f13d682a"
   },
   {
     "type": "DialogueInfo",
@@ -128017,7 +128049,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "f664b307cfc0"
   },
   {
     "type": "DialogueInfo",
@@ -128111,7 +128145,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=1000"
+    "script_text": ";PCCrimeLevel>=1000",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "5d18f3263dda"
   },
   {
     "type": "DialogueInfo",
@@ -132016,7 +132052,9 @@
         }
       }
     ],
-    "script_text": ";Class=Caravaner"
+    "script_text": ";Class=Caravaner",
+    "_note": "Never plays: the d0 caravaner run at the top of Hello ends on an unfiltered \"Where would you like to go?\" and says the same two texts. No row splits them without moving lines (DEC-0433); only a second recording is lost. Left (2026-10-28).",
+    "_note_pin": "a8eed17a2e87"
   },
   {
     "type": "DialogueInfo",
@@ -132040,7 +132078,9 @@
     "sound_path": "vo\\d\\m\\Hlo_DM131.mp3",
     "text": "¿Adónde te gustaría ir?",
     "filters": [],
-    "script_text": ";Class=Caravaner"
+    "script_text": ";Class=Caravaner",
+    "_note": "Never plays: the d0 caravaner run at the top of Hello ends on an unfiltered \"Where would you like to go?\" and says the same two texts. No row splits them without moving lines (DEC-0433); only a second recording is lost. Left (2026-10-28).",
+    "_note_pin": "4d8e1cdfc6c3"
   },
   {
     "type": "DialogueInfo",
@@ -134791,7 +134831,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=100"
+    "script_text": ";PCCrimeLevel>=100",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "1a6466e82f95"
   },
   {
     "type": "DialogueInfo",
@@ -134838,7 +134880,9 @@
         }
       }
     ],
-    "script_text": ";PCCrimeLevel>=1000"
+    "script_text": ";PCCrimeLevel>=1000",
+    "_note": "Left as is (2026-10-28): the comments swap \">=100\" and \">=1000\", but the filters order the pair >= 1000 then >= 100, so both rungs play, and other races say this text at >= 1000 too. A stale template comment (DEC-0433(6)); no row.",
+    "_note_pin": "082224feab50"
   },
   {
     "type": "DialogueInfo",
