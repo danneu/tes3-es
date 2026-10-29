@@ -15,7 +15,10 @@ import urllib.request
 
 BASE_URL: str = "https://api.elevenlabs.io"
 KEY_NAME: str = "ELEVENLABS_API_KEY"
-OUTPUT_FORMAT: str = "mp3_44100_64"
+# audio.normalize re-encodes every take at the game's bitrate, so a take
+# fetched at that bitrate would be encoded lossy twice. Credits are per
+# character, not per format.
+OUTPUT_FORMAT: str = "mp3_44100_128"
 DEFAULT_MODEL: str = "eleven_v4"
 MODELS: tuple[str, ...] = (
     "eleven_v4",

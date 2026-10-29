@@ -663,16 +663,19 @@ class MultipartTests(unittest.TestCase):
     def test_text_to_speech_sends_the_language_code(self) -> None:
         client = eleven.ElevenClient("k")
         bodies: list[dict[str, object]] = []
+        paths: list[str] = []
 
         def fake_send(
             method: str, path: str, data: bytes | None, content_type: str | None
         ) -> tuple[bytes, str]:
+            paths.append(path)
             bodies.append(json.loads(data or b"{}"))
             return b"MP3", "audio/mpeg"
 
         with mock.patch.object(client, "_send", fake_send):
             client.text_to_speech("V1", "¿Y bien?", "eleven_v4", {}, 7, "es")
             client.text_to_speech("V1", "¿Y bien?", "eleven_multilingual_v2", {}, 7, None)
+        self.assertTrue(paths[0].endswith("?output_format=mp3_44100_128"))
         self.assertEqual(bodies[0]["language_code"], "es")
         self.assertNotIn("language_code", bodies[1])
 
