@@ -55,9 +55,13 @@ steps = [
 # CharGenRaceNPC has no branch for state 5, so the dock guard neither
 # walks out nor opens the race menu; he stands where that script would
 # walk him, at the foot of the plank, facing the boat.
+#
+# The camera tilts down a little as the walk starts, so the dock guard,
+# below the deck, stands above the subtitles instead of behind them.
 start = "Seyda Neen"
 position = [-8186, -73551, 320]
 yaw = -1.009
+look = { from = 0.0, to = 0.25, after = 1.0, seconds = 2.0 }
 actors = [
     { id = "chargen boat guard 1", position = [-8359, -73336, 221], yaw = 2.46, script = { state = 10, timer = -9999 } },
     { id = "chargen dock guard", position = [-8914, -73093, 126], yaw = 2.13, script = { state = 5 } },
