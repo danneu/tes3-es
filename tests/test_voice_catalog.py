@@ -683,6 +683,26 @@ class MultipartTests(unittest.TestCase):
         self.assertEqual(eleven.language_code("eleven_v4"), "es")
         self.assertIsNone(eleven.language_code("eleven_multilingual_v2"))
 
+    def test_each_call_logs_method_url_and_body_but_never_the_key(self) -> None:
+        client = eleven.ElevenClient("SECRET")
+        lines: list[str] = []
+        client.log = lines.append
+        with mock.patch.object(eleven.urllib.request, "urlopen", side_effect=OSError):
+            with self.assertRaises(OSError):
+                client.text_to_speech("V1", "¿Qué?", "eleven_v4", {}, 7, "es")
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].startswith(
+            "elevenlabs POST https://api.elevenlabs.io/v1/text-to-speech/V1?output_format="))
+        self.assertIn('"text": "¿Qué?"', lines[0])
+        self.assertIn('"language_code": "es"', lines[0])
+        self.assertNotIn("SECRET", lines[0])
+
+    def test_a_multipart_call_logs_only_its_type_and_size(self) -> None:
+        self.assertEqual(
+            eleven.request_line("POST", "https://x/v1/voices/add", b"12345",
+                                "multipart/form-data; boundary=b"),
+            "elevenlabs POST https://x/v1/voices/add <multipart/form-data, 5 bytes>")
+
     def test_a_response_without_a_voice_id_is_an_error(self) -> None:
         client = eleven.ElevenClient("k")
         with mock.patch.object(

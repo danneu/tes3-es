@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 import json
 import os
 from pathlib import Path
@@ -105,6 +106,18 @@ def multipart_body(
     return bytes(out)
 
 
+def request_line(method: str, url: str, data: bytes | None, content_type: str | None) -> str:
+    """One log line for an API call: method, URL with its query, and the JSON
+    body. A multipart body (a voice clone) carries audio, so only its type and
+    size show. The key travels in a header and never appears."""
+    line = f"elevenlabs {method} {url}"
+    if data is None:
+        return line
+    if content_type == "application/json":
+        return f"{line} {json.dumps(json.loads(data), ensure_ascii=False)}"
+    return f"{line} <{(content_type or '').split(';')[0]}, {len(data)} bytes>"
+
+
 class ElevenClient:
     """Talks to the ElevenLabs REST API and caches the voice list in memory."""
 
@@ -114,6 +127,8 @@ class ElevenClient:
         self.base_url = base_url.rstrip("/")
         self._lock = threading.Lock()
         self._voices: list[dict[str, Any]] | None = None
+        # Called with one line per API call (request_line); voice-ui sets it.
+        self.log: Callable[[str], None] | None = None
 
     @property
     def has_key(self) -> bool:
@@ -131,6 +146,8 @@ class ElevenClient:
         """Perform one API call and return (payload, content type)."""
         if not self.key:
             raise ElevenError(f"{KEY_NAME} is not set", status=400)
+        if self.log is not None:
+            self.log(request_line(method, self.base_url + path, data, content_type))
         request = urllib.request.Request(self.base_url + path, data=data, method=method)
         request.add_header("xi-api-key", self.key)
         request.add_header("accept", "*/*")

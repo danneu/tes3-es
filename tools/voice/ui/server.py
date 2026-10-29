@@ -1542,6 +1542,7 @@ def main() -> None:
     mw_data = mw_data_dir()
     layer = sys.argv[1] if len(sys.argv) > 1 else None
     state = State(REPO_ROOT, mw_data, layer)
+    state.client.log = lambda line: print(line, file=sys.stderr, flush=True)
     migrated = state.store.migrate_candidates()
     if migrated:
         print(f"migrated {len(migrated)} numbered candidates to uuid7 ids", flush=True)
