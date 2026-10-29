@@ -134,12 +134,14 @@ earlier owner call go to the owner.
   PfP assets (the player keeps the English download). Open: done test 3 of
   `docs/plans/20261025-errata-plugin.md`, in game from that bundle
   (owner).
-  PfP 5.0.7's dialogue leads are all judged (`pfp-leads.tsv`); its NPC,
-  creature and spell leads are judged too (DEC-0552), but for two whose
-  fix no row shape covers, not imported: Brerama Selas, whom the game's
-  lines call a woman (the FEMALE flag and a female hair), and the corprus
-  spell, which Divayth Fyr says makes the player immune to disease (an
-  added effect). Each needs `tools/build/objects.py` widened; owner.
+  PfP 5.0.7's dialogue, NPC, creature and spell leads are all judged
+  (`pfp-leads.tsv`, DEC-0552); Brerama Selas (female) and the corprus
+  spell (disease immunity) are logged on the owner's ruling of
+  2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
+  effect. Open: DEC-0475(1) still lists the old Npc and Spell fields
+  (owner); `leads diff` shows the `out` leads Larienna Macrina, mendel
+  eves and hels_assassin1 as changed, since their hair and sex now count
+  (re-verify, then re-import).
   Found, not judged (RUN-A395 leftovers, 2026-10-28): Hello runs whose
   Random100 rungs are out of order (Dark Elf, High Elf and Imperial
   female; Nord male, whose `>= 20` "Cough" opens it, so no cap splits
