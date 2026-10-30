@@ -120,6 +120,15 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: TOOL-0559.
 
+### `script-lines`
+
+- Guards: no Script or DialogueInfo script line is longer than the
+  Construction Set compiles, so vanilla runs the whole line.
+- Report: none.
+- Fix: shorten the line, or split a MessageBox in two.
+- Keep: none.
+- Rule: TOOL-0560.
+
 ### `spell`
 
 - Guards: hunspell es_ES knows every word of the layer's Spanish.

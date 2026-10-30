@@ -1106,3 +1106,11 @@ Rule: a translation layer's plugin header lists the layer's English masters up t
 Why: the last plugin loaded wins, so a wrong `content=` order silently played stale lines; OpenMW refuses a plugin whose master is missing or loads later. The Spanish masters follow the English ones so reference master indices stay put. The Construction Set compares sizes, warned on size 0, and reported `Bloodmoon (es)`'s references missing while it skipped `Tribunal.esm` (research/1/F1).
 
 Rejected: a LEEME warning alone, which nothing enforces; built sizes in the source, which change every build.
+
+## TOOL-0560. No script line is longer than 512 bytes (2026-10-29)
+
+Rule: the `script-lines` check (`tools/checks/script_lines.py`) fails a Script `text` or DialogueInfo `script_text` line longer than its `MAX_BYTES` past the leading spaces and tabs, counted in Windows-1252. A mod layer's JSON holds only its scripts' strings, so the check reads core's plugins.
+
+Why: the Construction Set drops the rest of a longer line. In `vampdreamScript` the cut fell inside a MessageBox's quotes, so the script shipped with no compiled data; in `VampireCheck` it dropped the button (research/1/F1). OpenMW compiles the whole line, so no playtest showed either.
+
+Rejected: counting UTF-8 bytes, which flags lines that fit; a warning only, since vanilla runs a cut line silently.
