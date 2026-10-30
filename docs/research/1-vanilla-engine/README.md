@@ -4,7 +4,11 @@ Research started: 2026-10-29.
 
 Parked by the owner on 2026-10-30: vanilla support waits until the
 OpenMW translation is polished and has players, then the owner decides
-whether it is worth taking up. Nothing here is in progress. On resuming,
+whether it is worth taking up. Nothing here is in progress or blocks
+other work, and the VM agent cancelled its vm-es3 and vm-es4 Construction
+Set runs, so no results are pending. What is built (the headers, the
+master flag, the link fix, the vanilla font) stays: it is correct either
+way and costs OpenMW nothing. On resuming,
 start with the open roadmap slices, D4, D5 and D8's follow-up for
 Á Í Ó Ú.
 

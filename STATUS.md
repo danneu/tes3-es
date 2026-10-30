@@ -57,7 +57,9 @@ table counts are not kept for them.
 
 ROADMAP pass 8, owned by `docs/research/1-vanilla-engine/`. Parked by
 the owner on 2026-10-30 until the OpenMW translation is polished and has
-players; its index row names where to resume. The 31-byte name rule is deferred by
+players; its index row names where to resume. It is not a goal while
+parked: its open items (D7 B, B2, the game run, D4, D5) block nothing.
+The 31-byte name rule is deferred by
 the owner (`research/1/D4`). Script recompiling goes through a
 command-line tool in `danmw` (`research/1/D3`, roadmap B).
 `docs/VANILLA.md` lists each vanilla change and how to reverse it.
