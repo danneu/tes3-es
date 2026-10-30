@@ -8,14 +8,16 @@ master is missing or loads later
 lists every Spanish plugin loaded before it turns a wrong order into a
 refusal at startup.
 
-For each plugin of the layer, its header masters must be its English
-masters (the layer's, tools/layout.py#Tree.masters), then every content
-file loaded before it: the ancestry's (tools/layout.py#Tree.content), then
-the layer's own earlier plugins. The engine compares names only
-(components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices), so a
-Spanish master's size is 0. A master's place in the list is its index for
-the cell references (`mast_index`), so the English masters keep their
-places and the Spanish ones follow them. The errata builds
+For each plugin of the layer, its header masters must be the layer's
+English masters (tools/layout.py#Tree.masters) up to the one it
+translates, none skipped, then every content file loaded before it: the
+ancestry's (tools/layout.py#Tree.content), then the layer's own earlier
+plugins. The Construction Set misreads the references of a plugin that
+skips one (TOOL-0559). A Spanish master's size is 0 in the source, since
+it changes on every build; `just build` writes the built size
+(tools/build/master_sizes.py), which vanilla compares. A master's place in
+the list is its index for the cell references (`mast_index`), so the
+English masters keep their places and the Spanish ones follow them. The errata builds
 its own header (tools/build/errata.py#header); a mod layer's comes
 from its source (tools/mods/generate.py#Generator.header).
 
@@ -34,12 +36,15 @@ from tools.layout import Tree, tree
 
 
 def problems(names: list[str], english: list[str], spanish: list[str]) -> list[str]:
-    """Why a header that lists `names` is not `english` (any English master
-    of the layer, in load order) followed by `spanish` (in load order)."""
+    """Why a header that lists `names` is not `english` (the English masters
+    the plugin loads on, in load order) followed by `spanish` (in load order)."""
     folded = [n.lower() for n in names]
     known = [n.lower() for n in english]
     head = [n for n in folded if n in known]
     out: list[str] = []
+    absent = [n for n in english if n.lower() not in head]
+    if absent:
+        out.append(f'misses the English masters {absent}, which load before it')
     if head != [n for n in known if n in head]:
         out.append(f'English masters {head} are out of load order')
     tail = folded[len(head):]
@@ -58,15 +63,20 @@ def problems(names: list[str], english: list[str], spanish: list[str]) -> list[s
     return out
 
 
-def expected(layout: Tree, layer: str) -> list[tuple[Path, list[str]]]:
-    """Each plugin directory of the layer with the Spanish content files
-    loaded before it."""
+def expected(layout: Tree, layer: str) -> list[tuple[Path, list[str], list[str]]]:
+    """Each plugin directory of the layer with the English masters it loads
+    on (the layer's, up to the one it translates) and the Spanish content
+    files loaded before it."""
     item = layout.layer(layer)
+    english = [f'{m}.esm' for m in layout.masters(layer)]
+    translates = {p.directory: f'{p.master}.esm' for p in item.plugins}
     before = [name for other in layout.ancestry(layer) if other.id != item.id
               for name in layout.content(other.id)]
-    out: list[tuple[Path, list[str]]] = []
+    out: list[tuple[Path, list[str], list[str]]] = []
     for directory in layout.plugin_dirs(layer):
-        out.append((directory, list(before)))
+        own = translates.get(directory.name)
+        upto = english[:english.index(own) + 1] if own in english else english
+        out.append((directory, upto, list(before)))
         before.append(f'{directory.name}.esp')
     return out
 
@@ -77,10 +87,9 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
-    english = [f'{m}.esm' for m in layout.masters(layer)]
     found: list[str] = []
     plugins = expected(layout, layer)
-    for directory, spanish in plugins:
+    for directory, english, spanish in plugins:
         head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]
         names = [str(m[0]) for m in head.get('masters') or []]
         found += [f'{directory.name}: {why}' for why in problems(names, english, spanish)]

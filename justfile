@@ -86,6 +86,8 @@ build layer="": (bsa layer)
         name=$(basename "$dir")
         echo "build: $name"
         {{split}} join "$dir" "$tmp/$name.json"
+        # The Spanish masters' built sizes, which vanilla compares.
+        python3 -m tools.build.master_sizes "$tmp/$name.json" "$out"
         "{{tes3conv}}" "$tmp/$name.json" "$out/$name.esp"
     done < <({{layout}} plugins "$L")
     # One <plugin>.top per plugin from the phrase-forms table, for the

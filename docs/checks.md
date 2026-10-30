@@ -112,12 +112,13 @@ and **Rule** (the log entry that holds the why).
 
 ### `headers`
 
-- Guards: each Spanish plugin's header masters every Spanish plugin loaded
-  before it, so the engine refuses a wrong load order.
+- Guards: each Spanish plugin's header masters every English master up to
+  its own and every Spanish plugin loaded before it, so the engine refuses a
+  wrong load order and the Construction Set reads its references right.
 - Report: none.
 - Fix: edit `masters` in `layers/<layer>/plugins/<plugin>/00_Header.json`.
 - Keep: none.
-- Rule: TOOL-0504.
+- Rule: TOOL-0559.
 
 ### `spell`
 

@@ -757,14 +757,6 @@ Why: A mod layer matched core's twins by words since TOOL-0495, and core's own t
 
 Rejected: folding format into every group's key, which excuses punctuation drift between identical English lines; comparing the Spanish exactly, which fails a line following its own English's punctuation.
 
-## TOOL-0504. Each Spanish plugin masters the Spanish plugins before it (2026-10-24)
-
-Rule: a translation layer's plugin header lists its English masters, then every Spanish content file loaded before it, each with size 0; `tools/checks/headers.py` gates it. `Tribunal (es)` masters `Morrowind (es)`, and `Bloodmoon (es)` both. Mod layers already did this (`tools/mods/generate.py#Generator.header`), as did the errata.
-
-Why: the core plugins restate hundreds of the same lines with different Spanish, and the last loaded wins, so a wrong `content=` order silently played stale copies. OpenMW refuses a plugin whose master is missing or loads later, so the error now shows at startup. The Spanish masters follow the English ones so the cell references' master indices stay put.
-
-Rejected: a warning in LEEME alone, which nothing enforces; the built file sizes, which change on every build while the engine compares names only.
-
 ## TOOL-0505. A `variety-keep` row keeps only the archaic register (2026-10-24)
 
 Rule: `just variety` counts a kept record's archaic-register hits as kept, vosotros and each lexicon rule whose `register` column is `archaic` (`tools/checks/variety.py#KEPT`), and reports its other lexicon hits; a row with none left is stale. `batch-apply`'s variety gate takes the same rule for a record the layer's `variety-keep` names. The list still names the records no script edits (DEC-0003).
@@ -1106,3 +1098,11 @@ Rule: `layers/<layer>/voice/pronunciations.tsv` (written, spoken, source) maps a
 Why: Spanish rules misread the game's invented names (Redoran as re-DO-ran), and a respelling typed per take slips across banks.
 
 Rejected: ElevenLabs pronunciation dictionaries (account state, not every model); respelling the record text (the subtitle would change); a respelling per take only.
+
+## TOOL-0559. Each Spanish plugin masters every plugin before it, with its built size (2026-10-29)
+
+Rule: a translation layer's plugin header lists the layer's English masters up to the one it translates, none skipped, then every Spanish content file loaded before it; `tools/checks/headers.py` gates it. A Spanish master has size 0 in the source; `just build` writes the built size (`tools/build/master_sizes.py`), as the mod and errata builds already did.
+
+Why: the last plugin loaded wins, so a wrong `content=` order silently played stale lines; OpenMW refuses a plugin whose master is missing or loads later. The Spanish masters follow the English ones so reference master indices stay put. The Construction Set compares sizes, warned on size 0, and reported `Bloodmoon (es)`'s references missing while it skipped `Tribunal.esm` (research/1/F1).
+
+Rejected: a LEEME warning alone, which nothing enforces; built sizes in the source, which change every build.

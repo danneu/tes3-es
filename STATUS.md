@@ -18,7 +18,7 @@ DEC-0147).
 Release 0.0.6 (`tes3-es`, `pfp-es` and `expansion-delay-es` zips, one
 shared version since TOOL-0532) is private, for testers. 0.0.5 added the
 sharp buttons in our own font (TOOL-0516), the chained plugin headers
-(TOOL-0504) and the text fixes since (TOOL-0503, TOOL-0505).
+(TOOL-0559) and the text fixes since (TOOL-0503, TOOL-0505).
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
