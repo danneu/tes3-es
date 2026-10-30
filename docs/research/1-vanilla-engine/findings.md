@@ -310,3 +310,32 @@
   master of an `.esm`. The duplicate-reference box may come from the
   English masters.
 - Uncertainty: no game run, so H4 is untested in play.
+
+### F15 -- T11: the two Voice cell boxes come from run 2's load order
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: `rg` for each name as a
+  `speaker_cell`, and in the run logs of F14; `just ctx DialogueInfo
+  193419224975110833`; the English record read from
+  `tmp/en/Bloodmoon.json`.
+- Measurements or examples:
+  - Each box names an info of `Bloodmoon (es)`'s `Hello`, a Voice topic:
+    `193419224975110833` (Gualtierus Spurius, cell `Tierra Salvaje`;
+    English `Wilderness`) and `1097260391359021977` (cell `Caverna del
+    Encarnado`; English `Cavern of the Incarnate`).
+  - `Morrowind (es)` alone defines both names: `Caverna del Encarnado` is
+    its cell, and `Tierra salvaje` is its `sDefaultCellname`, the name of
+    every unnamed exterior cell.
+  - Run 1 holds no "not found for dialogue" box. In run 2 the boxes fall
+    among `Bloodmoon (es)`'s, which loaded before `Morrowind (es)` (F14).
+  - The `Morrowind (es)` infos with cell `Caverna del Encarnado` raise no
+    box in either run.
+- Observation: the boxes appear only when `Bloodmoon (es)` loads before
+  `Morrowind (es)`.
+- Inference: the info conditions are right; the cause is PfP's reversed
+  master order, so T9's fix should clear them too.
+- Uncertainty: the condition reads `Tierra Salvaje` and the setting
+  `Tierra salvaje`. Both engines are said to match cell names without
+  case, and run 1 raised no box, so this is not the cause; the case
+  differs from sentence case (DEC-0026) all the same, so the condition
+  now reads `Tierra salvaje`.

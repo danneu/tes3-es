@@ -121,9 +121,9 @@ plugins. Rejected if it loads after them.
 - RESEARCH: T10. Choose how info texts fit in 512 bytes: 575 core infos
   are over (F14), and PfP has more. Gate: an owner decision (D5), since
   shortening is prose work and OpenMW has no such limit.
-- TODO: T11. Find the two Voice infos whose cells the CS cannot find
-  (`Tierra Salvaje`, `Caverna del Encarnado`, F14) and whether the cell
-  names or the conditions are wrong.
+- DONE: T11. The two Voice cell boxes come from run 2's reversed load
+  order, not from the infos: both cells are defined in `Morrowind (es)`,
+  which loaded after `Bloodmoon (es)` (F15). T9 covers them.
 
 ## Rejected
 
