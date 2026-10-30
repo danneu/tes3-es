@@ -272,13 +272,25 @@ class FillTests(unittest.TestCase):
         self.assertEqual((report.filled, self.sent()), ({"n/m": 1}, ["¿Qué quieres?"]))
 
     def test_a_direction_is_sent_and_saved_as_each_lines_own(self) -> None:
-        baseline.fill(self.state, ["n/m"], direction="[slow, gruff]")
+        baseline.fill(self.state, ["n/m"], directions=["[slow, gruff]"])
         self.assertEqual(sorted(self.sent()), ["[slow, gruff] ¡Fuera, forastera!",
                                                "[slow, gruff] ¡Fuera, forastero!",
                                                "[slow, gruff] ¿Qué quieres?"])
         saved = tones.read_overrides(self.state.tones_path)
         self.assertEqual({row.direction for row in saved.values()}, {"slow,gruff"})
         self.assertEqual(len(saved), 3)
+
+    def test_each_direction_makes_its_own_take_and_the_last_is_saved(self) -> None:
+        report = baseline.fill(self.state, ["n/m"], directions=["", "cold,snob"])
+        self.assertEqual(report.filled, {"n/m": 3})
+        self.assertEqual(sorted(self.sent()), ["[cold, snob] ¡Fuera, forastera!",
+                                               "[cold, snob] ¡Fuera, forastero!",
+                                               "[cold, snob] ¿Qué quieres?",
+                                               "¡Fuera, forastera!", "¡Fuera, forastero!",
+                                               "¿Qué quieres?"])
+        self.assertEqual(len(self.takes("n/m/Hlo_2.mp3")), 2)
+        saved = tones.read_overrides(self.state.tones_path)
+        self.assertEqual({row.direction for row in saved.values()}, {"cold,snob"})
 
     def line(self, path: str) -> dict[str, Any]:
         return next(entry for entry in self.state._catalog.files if entry["path"] == path)

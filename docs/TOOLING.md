@@ -917,9 +917,9 @@ Rejected: a clone per bank and tone (too many slots); a tone direction a line ca
 
 ## TOOL-0528. Fill makes candidates; only the take the owner uses is published (2026-10-25)
 
-Rule: `just voice-fill` gives each line with Spanish text, no clip, no no-speech mark and no unheard candidate one candidate in its tone and its own direction, its free checks and suspects in the candidate's metadata, and publishes nothing (`tools/voice/baseline.py#fill`). Review's queue, derived on every load, holds each line with an unheard candidate (any whole one if the line has no clip, else one newer than the clip's promote or review stamp: `tools/voice/ui/server.py#unheard`), each stale clip and each tool's mark still `auto`; suspects first. Use promotes a take as `approved`, keep stamps a clip or mark as the owner's, a retake adds a take. The credit floor stands (plan/261023-0940/E3).
+Rule: `just voice-fill` gives each line with Spanish text, no clip, no no-speech mark and no unheard candidate one candidate in its tone and its own direction, its free checks and suspects in the candidate's metadata, and publishes nothing (`tools/voice/baseline.py#fill`). Each `--direction` (`""` for none) makes a take; the last is saved (`tools/voice/baseline.py#takes`). Review's queue, derived on every load, holds each line with an unheard candidate (`tools/voice/ui/server.py#unheard`), each stale clip and each tool's mark still `auto`; suspects first. Use promotes a take as `approved`, keep stamps a clip or mark as the owner's, a retake adds a take. The credit floor stands (plan/261023-0940/E3).
 
-Why: the owner reviews fast and wants no unheard audio published; an `auto` clip shipped until someone heard it.
+Why: the owner reviews fast and wants no unheard audio published; an `auto` clip shipped until someone heard it. The owner wants a plain take beside a directed one.
 
 Rejected: publishing as `auto`, then approving; a stored queue, which drifts from the files.
 

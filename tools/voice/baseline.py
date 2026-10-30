@@ -24,7 +24,9 @@ unheard candidate (`tools/voice/ui/server.py#unheard`). Female twins whose
 texts differ are skipped and reported: one clip cannot serve them, so
 promoting it is refused. Each take is the line's tone and its own direction
 (`tools/voice/tones.py#resolve`); `--direction` saves one as the direction
-of each line it takes. `--tone` takes only lines of one tone, `--limit` at
+of each line it takes. Given more than once, each makes its own take of a
+line, in order, `""` one with no direction; the last stays the line's
+saved direction. `--tone` takes only lines of one tone, `--limit` at
 most that many lines over the run, spread over each bank. It never
 overwrites a clip, a no-speech mark, a candidate or a voice.
 
@@ -52,7 +54,7 @@ Both commands run the voice UI's own code in-process
 Usage:
     python3 -m tools.voice.baseline clone <bank> [--layer ID] [--tone TONE] [--dry-run]
     python3 -m tools.voice.baseline fill <bank>... [--layer ID] [--floor PCT]
-        [--rate CREDITS] [--tone TONE] [--limit N] [--direction TEXT] [--dry-run]
+        [--rate CREDITS] [--tone TONE] [--limit N] [--direction TEXT]... [--dry-run]
 """
 from __future__ import annotations
 
@@ -373,6 +375,23 @@ def take(state: server.State, entry: dict[str, Any],
     return meta, checks
 
 
+Outcome = tuple[dict[str, Any], dict[str, Any]] | Exception
+
+
+def takes(state: server.State, entry: dict[str, Any],
+          directions: list[str | None]) -> list[Outcome]:
+    """One take per direction, in order, so the last stays the line's saved
+    direction; a failed take is returned, not raised, so the ones made
+    before it still count."""
+    out: list[Outcome] = []
+    for direction in directions:
+        try:
+            out.append(take(state, entry, direction))
+        except (server.ApiError, eleven.ElevenError, RuntimeError, OSError) as error:
+            out.append(error)
+    return out
+
+
 def suspicions(checks: dict[str, Any], norm: float) -> list[str]:
     """The checks a take fails (plan/261023-0940/D12)."""
     found: list[str] = []
@@ -420,9 +439,11 @@ def spread(items: list[Any], limit: int | None) -> list[Any]:
 
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
               dry_run: bool, limit: int | None = None, tone: str | None = None,
-              direction: str | None = None) -> bool:
-    """Give one bank's lines a candidate each, or only limit of them, or
-    only the lines of one tone; return False when the run must stop."""
+              directions: list[str] | None = None) -> bool:
+    """Give one bank's lines a candidate each, one per direction if given,
+    or only limit of them, or only the lines of one tone; return False when
+    the run must stop."""
+    chosen: list[str | None] = list(directions) if directions else [None]
     entries = bank_entries(state, bank)
     if tone is not None:
         voice = state.store.voice_for(bank) or {}
@@ -435,39 +456,43 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     todo = spread(waiting, limit)
     start = budget.characters
     ratios = bank_ratios(state, bank)
-    made = suspects = failures = 0
+    lines = made = suspects = failures = 0
     going = True
-    pending: list[tuple[dict[str, Any], Future[tuple[dict[str, Any], dict[str, Any]]]]] = []
+    pending: list[tuple[dict[str, Any], Future[list[Outcome]]]] = []
 
-    def settle(entry: dict[str, Any],
-               done: Future[tuple[dict[str, Any], dict[str, Any]]]) -> None:
-        nonlocal made, suspects, failures, going
-        try:
-            meta, checks = done.result()
-        except (server.ApiError, eleven.ElevenError, RuntimeError, OSError) as error:
-            report.failed.append((entry["path"], str(error)))
-            failures += 1
-            if failures >= MAX_FAILURES:
-                report.stopped = f"{failures} takes failed in a row"
-                going = False
-            return
-        failures = 0
-        norm = statistics.median(ratios) if len(ratios) >= NORM_MIN else DEFAULT_RATIO
-        suspect = suspicions(checks, norm)
-        record_checks(state, entry, meta, checks, suspect)
-        if isinstance(checks.get("ratio"), float):
-            ratios.append(checks["ratio"])
-        made += 1
-        suspects += bool(suspect)
-        if made % 50 == 0:
-            print(f"{bank}: {made} candidates, {budget.characters} characters sent", flush=True)
+    def settle(entry: dict[str, Any], done: Future[list[Outcome]]) -> None:
+        nonlocal lines, made, suspects, failures, going
+        took = False
+        for outcome in done.result():
+            if isinstance(outcome, Exception):
+                report.failed.append((entry["path"], str(outcome)))
+                failures += 1
+                if failures >= MAX_FAILURES:
+                    report.stopped = f"{failures} takes failed in a row"
+                    going = False
+                continue
+            meta, checks = outcome
+            failures = 0
+            norm = statistics.median(ratios) if len(ratios) >= NORM_MIN else DEFAULT_RATIO
+            suspect = suspicions(checks, norm)
+            record_checks(state, entry, meta, checks, suspect)
+            if isinstance(checks.get("ratio"), float):
+                ratios.append(checks["ratio"])
+            made += 1
+            took = True
+            suspects += bool(suspect)
+            if made % 50 == 0:
+                print(f"{bank}: {made} candidates, {budget.characters} characters sent",
+                      flush=True)
+        lines += took
 
     with ThreadPoolExecutor(max_workers=server.JOB_WORKERS) as pool:
         for entry in todo:
             if not going:
                 break
             try:
-                characters = len(sent_text(state, entry, direction))
+                characters = sum(len(sent_text(state, entry, direction))
+                                 for direction in chosen)
             except ValueError as error:
                 report.failed.append((entry["path"], str(error)))
                 continue
@@ -476,17 +501,17 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
                 going = False
                 break
             if dry_run:
-                made += 1
+                lines += 1
                 continue
-            pending.append((entry, pool.submit(take, state, entry, direction)))
+            pending.append((entry, pool.submit(takes, state, entry, chosen)))
             while len(pending) > server.JOB_WORKERS:
                 settle(*pending.pop(0))
         for entry, done in pending:
             settle(entry, done)
-    report.filled[bank] = made
+    report.filled[bank] = lines
     if dry_run:
-        print(f"{bank}: {len(marked)} to mark no speech, {made} lines to take, "
-              f"{budget.characters - start} characters")
+        print(f"{bank}: {len(marked)} to mark no speech, {lines} lines to take, "
+              f"{lines * len(chosen)} takes, {budget.characters - start} characters")
         return going
     state.audio_cache.save()
     if marked:
@@ -494,17 +519,17 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     report.marked[bank] = len(marked)
     report.suspects[bank] = suspects
     print(f"{bank}: {len(marked)} marked no speech, {made} candidates, {suspects} suspect, "
-          f"{len(waiting) - made} left", flush=True)
+          f"{len(waiting) - lines} left", flush=True)
     return going
 
 
 def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
          rate: float = BOUND_RATE, dry_run: bool = False, limit: int | None = None,
-         tone: str | None = None, direction: str | None = None) -> Report:
+         tone: str | None = None, directions: list[str] | None = None) -> Report:
     """Give the named banks' lines a candidate each, in order, under the
     credit floor; with a limit, at most that many lines over the run, for a
-    trial; with a tone, only that tone's lines; with a direction, saved as
-    the direction of each line taken."""
+    trial; with a tone, only that tone's lines; with directions, one take
+    per direction, the last saved as the direction of each line taken."""
     if tone is not None and tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
     for bank in banks:
@@ -530,7 +555,7 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
         left = None if limit is None else limit - sum(report.filled.values())
         if left is not None and left <= 0:
             break
-        if not fill_bank(state, bank, budget, report, dry_run, left, tone, direction):
+        if not fill_bank(state, bank, budget, report, dry_run, left, tone, directions):
             break
     if report.split_twins:
         print(f"skipped {len(report.split_twins)} female twins whose texts differ: "
@@ -572,8 +597,10 @@ def main(argv: list[str] | None = None) -> int:
     filling.add_argument("--limit", type=int,
                          help="take at most this many lines over the run, spread over each bank")
     filling.add_argument("--tone", choices=tones.TONES, help="take only the lines of this tone")
-    filling.add_argument("--direction",
-                         help="save this direction as each taken line's own and send it")
+    filling.add_argument("--direction", action="append", dest="directions",
+                         help="send this direction and save it as each taken line's own; "
+                              "repeat for one take per direction, \"\" for none, the last "
+                              "saved")
     args = parser.parse_args(argv)
     state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer)
     try:
@@ -581,7 +608,7 @@ def main(argv: list[str] | None = None) -> int:
             clone(state, args.bank, args.dry_run, args.tone)
         else:
             report = fill(state, args.banks, args.floor, args.rate, args.dry_run, args.limit,
-                          args.tone, args.direction)
+                          args.tone, args.directions)
             if report.failed or report.stopped:
                 return 1
     except (BaselineError, server.ApiError, eleven.ElevenError) as error:
