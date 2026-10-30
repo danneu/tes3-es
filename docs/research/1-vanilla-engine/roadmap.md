@@ -56,6 +56,11 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
   difference on every built plugin, for all 326 core scripts and the mod
   scripts; README's "OpenMW is required" note and the
   `--no-scripts` notice in `tools/edit/rename_cell.py` are gone.
+  The recompile changes a file's size, so each plugin is recompiled
+  before the next one records its masters' sizes (A2): in the build
+  loop, right after its own tes3conv, with the plugins built before it
+  as `--load` files. Observable as well: every built header's master
+  sizes still match the files, read back with tes3conv.
 
 ## C. Names (D4; F4)
 
