@@ -339,3 +339,67 @@
   case, and run 1 raised no box, so this is not the cause; the case
   differs from sentence case (DEC-0026) all the same, so the condition
   now reads `Tierra salvaje`.
+
+### F16 -- T9: PfP's 660 references are sound; three variants to test
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: the F12 build's files, copied from
+  the VM agent to `tmp/vm-es2/files/`, read with tes3conv; variants
+  written to `tmp/t9/`.
+- Measurements or examples:
+  - The 660 PfP references with master index 4 to 6 (497, 24 and 139)
+    each name a reference the Spanish master owns (index 0), in a cell of
+    the same name; 2 change its object id. They sit in cells the
+    Spanish plugins renamed, whose references are their own copies (F9).
+  - No core plugin references an object a Spanish master owns: the
+    references of `Tribunal (es)` and `Bloodmoon (es)` use index 0 or an
+    English master. So run 1 of F14 did not test such references.
+  - tes3conv sets the file type from the output's extension, not from
+    the JSON's `file_type`.
+- Observation: PfP is the only shipped plugin whose references point at
+  objects an `.esp` master owns, and its data matches its masters.
+- Inference: three explanations remain, each with a variant. V1, the CS
+  maps a master index by load position: PfP lists the Spanish masters in
+  the order the CS loaded them, with indices 4 and 6 swapped (636
+  references). V2, the CS mishandles an `.esm` with `.esp` masters: PfP
+  built as `Patch for Purists.esp`. V3, the CS never resolves an object
+  an `.esp` master owns: the three Spanish plugins flagged as masters
+  (one header byte), PfP unchanged.
+- Competing interpretations: V1 is the weakest. Under a reversed
+  mapping, index 5 still names `Tribunal (es)`, yet its 24 references
+  failed too.
+- Uncertainty: each variant differs from the F12 file only where named,
+  and keeps its size: a round trip of the unchanged PfP is byte-identical.
+- Next action: the VM agent loads each variant on the English masters.
+
+### F17 -- T8: the vanilla lengths in every built plugin
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: the F12 build's files in
+  `tmp/vm-es2/files/`, read with tes3conv; a scratch measure counting
+  cp1252 bytes: an object's name over 31 (cells, regions, settings,
+  dialogue and scripts left out), an info's text over 512, and a script
+  line over 512 past its indentation, counting the `\r` (F14).
+- Measurements or examples:
+
+  | Plugin | Names over 31 | Infos over 512 | Script lines over 512 (longest) |
+  | --- | --- | --- | --- |
+  | `Morrowind (es)` | 430 | 523 | 0 (504) |
+  | `Tribunal (es)` | 12 | 23 | 0 (471) |
+  | `Bloodmoon (es)` | 28 | 29 | 0 (427) |
+  | `Patch for Purists.esm` | 108 | 196 | 0 (504) |
+  | `Expansion Delay.ESP` | 0 | 0 | 0 (50) |
+  | `Fe de erratas (es).esp` | 0 | 1 | 0 (none) |
+
+- Observation: the core infos match F14's boxes by plugin (523, 23, 29).
+  The core names total 470 against F14's 471 boxes; the one left is a
+  region (one `REGN` box in run 1), which the measure skips. So region
+  names are cut at 31 bytes too. PfP's own
+  counts are about half of F14's PfP boxes (224 and 389).
+- Inference: F14 assigned a box to the last loaded file holding the id,
+  so PfP's boxes include core records it overrides. The counts here are
+  each file's own. No mod or errata script line is over the limit, so
+  T8's plan to move `script-lines` into the mod generator is not needed;
+  B2's `danmw-vanilla` step gates the built mod plugins anyway.
+- Uncertainty: D5 now covers 576 core and errata
+  infos and 196 in PfP.

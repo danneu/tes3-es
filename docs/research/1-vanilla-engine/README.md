@@ -92,10 +92,9 @@ plugins. Rejected if it loads after them.
   sizes (F2), script line lengths (F3), name lengths (F4).
 - DONE: Take stock of the OpenMW-only setup (F5).
 - DONE: Check what the mod plugins share with the core findings (F6).
-- TODO: T8. Run F3's and F4's measures on the built mod plugins and the
-  errata plugin, and record the counts. If a mod line is long, move the
-  `script-lines` rule into the mod generator, which sees the full lines
-  (F11).
+- DONE: T8. Measured names, infos and script lines in every built
+  plugin (F17). No mod script line is long; PfP holds 108 long names and
+  196 long infos of its own, and the errata plugin 1 info.
 - DONE: T3. Decide how the build reaches `vanilla_bytecode` (F7): a
   command-line tool in `danmw`, pinned in this repo's flake (D3 A).
 - RESEARCH: T4. Choose a name rule for vanilla's 31-byte limit. Gate: D4,
@@ -115,12 +114,14 @@ plugins. Rejected if it loads after them.
   already holds (F10), whether vanilla's fonts draw ¿ ¡ ñ and the accented
   letters, and what replaces the `l10n` files and the `.omwfont`.
 
-- TODO: T9. Find why PfP's references into the Spanish plugins do not
-  resolve (F14): test a PfP whose masters are listed in the order the CS
-  loads them, and one built as an `.esp`. Record which loads clean.
-- RESEARCH: T10. Choose how info texts fit in 512 bytes: 575 core infos
-  are over (F14), and PfP has more. Gate: an owner decision (D5), since
-  shortening is prose work and OpenMW has no such limit.
+- ACTIVE: T9. Find why PfP's references into the Spanish plugins do not
+  resolve (F14). Ran: a check that each target exists (it does), and
+  three variants built in `tmp/t9/` (F16). Next: the VM agent loads V1,
+  V2 and V3 on the English masters and reports PfP's "missing in master
+  file" count and load order for each.
+- RESEARCH: T10. Choose how info texts fit in 512 bytes (F14, F17).
+  Gate: D5, deferred by the owner on 2026-10-29 with D4: both limits are
+  known vanilla limits, not blockers, until vanilla support is decided.
 - DONE: T11. The two Voice cell boxes come from run 2's reversed load
   order, not from the infos: both cells are defined in `Morrowind (es)`,
   which loaded after `Bloodmoon (es)` (F15). T9 covers them.

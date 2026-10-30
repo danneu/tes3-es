@@ -77,3 +77,21 @@
   against the project's goal.
 - Recommendation: A, by DEC-0025's existing rungs for shortening.
 - Direction review: deferred.
+
+### D5 -- the 512-byte info text limit
+
+- Status: deferred by the owner on 2026-10-29, as a known vanilla limit
+  rather than a blocker. The owner is not ready to shorten content for
+  vanilla and has not yet decided to support it. Relayed by the VM agent.
+  The same applies to D4's names.
+- Evidence used: F14, F17.
+- Candidate solutions:
+  - A. Shorten each info over 512 bytes, in both engines, with a check.
+  - B. A vanilla-only build that shortens them.
+  - C. Accept that vanilla cuts them.
+- Tradeoffs and correctness risks: 773 infos are over (575 core, 196 in
+  PfP, 1 in the errata plugin); many share one text across speakers. A
+  is prose work through a batch run and changes the OpenMW text too. B
+  keeps two texts in step. C drops each text's tail, often mid-word.
+- Recommendation: A, when vanilla support is taken up.
+- Direction review: deferred.

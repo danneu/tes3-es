@@ -72,8 +72,8 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
 - [ ] Renamed cells in vanilla. T5 found the risk real but untested in
   play (H4, F9, F14).
 - [ ] PfP's references into the Spanish plugins resolve. Waits on T9.
-- [ ] No info text over 512 bytes, and a check holds the limit. Waits on
-  T10 (D5).
+- [ ] No info text over 512 bytes, and a check holds the limit. Gated
+  on D5, deferred; a known vanilla limit until then.
 - [ ] ~~The two Voice infos' cells.~~ Dropped: the load order causes
   them, which T9 covers (F15).
 - [ ] Dialogue link fixes and a link check. Waits on T6.
