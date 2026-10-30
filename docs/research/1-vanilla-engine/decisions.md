@@ -163,3 +163,37 @@
   `dangling_links` finds the 558 on the unfixed plugins (557 `next_id`,
   1 `prev_id`) and none after; `esm-reverts` reports 0 drift, so
   OpenMW's order is unchanged.
+
+### D8 -- the vanilla font
+
+- Status: A selected and built; the follow-up is parked with the doc.
+- Evidence used: F20, F21.
+- Candidate solutions:
+  - A. Draw a vanilla bitmap font (`.fnt` and `.tex`) from
+    `TES3ES_Cards.ttf` at build time, with each glyph in the slot vanilla
+    reads, and have the vanilla install name it in `[Fonts]`.
+  - B. Ship no vanilla font, and list the missing ¿ ¡ Ñ and capitals as
+    a known vanilla limit.
+  - C. Drop ¿ and ¡ from a vanilla-only text. Rejected by TOOL-0374:
+    the RAE requires them.
+- Tradeoffs and correctness risks: A needs F20's slot question settled
+  first, by one VM screenshot, and a tool that writes the format
+  `FontLoader::loadBitmapFont` reads. It reuses the font OpenMW already
+  ships, so both engines draw the same letters, and the `glyphs` check
+  covers both. B costs nothing now but shows broken text in most lines.
+- Recommendation: A, after the screenshot.
+- Direction review: the owner chose A on 2026-10-30. F21 then settled
+  the slots offline, so A no longer waits on a screenshot, and it limits
+  A: Á Í Ó Ú show as plain A I O U whatever the font draws, short of
+  patching Morrowind.exe.
+- Selected direction: A.
+- Behavioral verification: `just font` writes
+  `TES3ES_Cards_Vanilla.fnt` and `.tex`, rebuilt byte for byte by
+  `tests/test_font.py`. A scratch render of a test sentence through
+  F21's table and the new glyph table shows ¿ ¡ Ñ ª where the stock font
+  shows gaps. Not yet seen in the game (T12).
+- Follow-up for Á Í Ó Ú, not taken: patch the four table entries in
+  Morrowind.exe to free slots the font fills, or a vanilla-only build
+  that writes them as spare bytes whose entries already point at unique
+  slots (¤ to 0x0F, § to 0x15). The owner leans to the vanilla-only
+  build, if vanilla is taken up again.

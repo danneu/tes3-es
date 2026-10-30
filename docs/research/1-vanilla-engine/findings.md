@@ -482,3 +482,60 @@
 - Uncertainty: what the vanilla game, not the CS, does with a `next_id`
   that names nothing; OpenMW ignores it.
 - Next action: D7.
+
+### F20 -- T7: what vanilla needs in place of the OpenMW setup
+
+- Date and investigator: 2026-10-30, orchestrator session.
+- Commit and worktree state: 873def9e, clean.
+- Commands, inputs, or reproduction: scratch scripts parsed the GOTY
+  `Data Files/Fonts/*.fnt` and their `.tex` with the layout of
+  `references/openmw/components/fontloader/fontloader.cpp#FontLoader::loadBitmapFont`
+  and counted the inked pixels in each glyph slot; counted the missing
+  characters in `layers/core/plugins`; compared each shipped `l10n`
+  key with OpenMW's `files/data-mw/l10n/<Context>/gmst.yaml`.
+- Measurements or examples:
+  - Fonts. `Magic_Cards_Regular` and `century_gothic_font_regular` are
+    laid out in CP437 order. Their CP437 slots hold á é í ó ú ü ñ É Ü.
+    Nothing is drawn for ¿ ¡ Ñ ª º « », and CP437 has no slot for
+    Á Í Ó Ú. OpenMW's loader comment lists the same gaps. Our plugins use
+    ¿ 13,465 times, ¡ 6,336, Ñ 22, Á Í Ó Ú 558 together, and ª º 21; the
+    ini text uses ¿ in 35 values.
+  - `Morrowind.ini`. Vanilla reads the text from the ini itself, and
+    `layers/core/assets/Morrowind.ini` holds every `fallback.TEXT_KEYS`
+    value translated. Its `[Fonts]` section names the stock fonts. The
+    release ships no ini, so it does not overwrite the player's
+    (`tools/build/fallback.py`).
+  - `l10n`. Interface has 47 of 58 keys from a GameSetting and Calendar
+    15 of 35; vanilla reads those GameSettings from our plugins. The
+    rest (durations, weekdays, date format, Copy, Move, Mouse, Reset,
+    N/D) and every OMW* context are OpenMW's own UI.
+- Observation: the stock fonts would show no ¿ or ¡ in most questions
+  and exclamations.
+- Inference: vanilla needs a bitmap font with these glyphs, and the ini
+  text and a `[Fonts]` line in the player's own `Morrowind.ini`. It
+  needs no replacement for `l10n`. `TES3ES_Cards.ttf` already draws every
+  character (`just glyphs`), so the font can be drawn from it.
+- Uncertainty: which slot vanilla draws for a cp1252 byte. If it reads
+  the byte as the slot, á shows the ß glyph that sits there; OpenMW's
+  loader instead maps through CP437 and says it follows Morrowind.
+  Strings the exe holds itself were not checked. A VM screenshot of a
+  line with á ¿ ¡ settles the first. Settled by F21.
+- Next action: D8.
+
+### F21 -- Morrowind.exe maps cp1252 bytes to CP437 font slots
+
+- Date and investigator: 2026-10-30, orchestrator session.
+- Commands, inputs, or reproduction: a scratch script searched the GOTY
+  `Morrowind.exe` for a table whose entries for á é ñ ü are their CP437
+  slots (0xA0 0x82 0xA4 0x81).
+- Measurements or examples: one hit, a 128-byte table at file offset
+  0x375ABC giving the slot for each byte 0x80 to 0xFF. ¿ goes to 0xA8,
+  ¡ 0xAD, Ñ 0xA5, ª 0xA6, º 0xA7, « 0xAE, » 0xAF, É 0x90, Ü 0x9A. Á Í Ó
+  Ú go to 0x41 0x49 0x4F 0x55, the plain capitals. Its substitutions
+  match the ones `FontLoader::loadBitmapFont` copies (Á to A, † to +).
+- Inference: vanilla draws each letter from its CP437 slot, as OpenMW
+  does, so a font that fills the CP437 slots draws ¿ ¡ Ñ ª º. No font
+  can draw Á Í Ó Ú apart from A I O U; our text uses them 558 times.
+- Uncertainty: that the text renderer reads this table is inferred from
+  its contents and OpenMW's match, not traced in the code. T12's
+  screenshot, on the new font, confirms it.

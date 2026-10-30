@@ -82,5 +82,11 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
   TOOL-0562.
 - [ ] Count the CS's remaining Previous/Following boxes on the fixed
   build; derive `next_id` at build only if they come from it (D7 B).
-- [ ] Vanilla install: `Morrowind.ini` settings, fonts, LEEME steps.
-  Waits on T7.
+- [x] A vanilla bitmap font drawn from TES3ES Cards, so vanilla shows
+  ¿ ¡ Ñ ª º. Á Í Ó Ú stay plain: Morrowind.exe sends them to the plain
+  capitals' slots (D8, F21). TOOL-0563.
+- [ ] Á Í Ó Ú in vanilla, by D8's follow-up: a vanilla-only build or an
+  exe patch. Not decided.
+- [ ] Vanilla install: the ini text and a `[Fonts]` line for the
+  player's own `Morrowind.ini`, without overwriting it, and LEEME steps.
+  No `l10n` step (F20). Waits on the font slice.

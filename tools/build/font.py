@@ -38,6 +38,7 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from tools.build import vanilla_font
 from tools.layout import tree
 from tools.repo import ROOT
 
@@ -227,12 +228,14 @@ def build_omwfont(text: str, source: str) -> str:
 def licence(original: str, stem: str) -> str:
     """The modification notice, then the original licence verbatim."""
     notice = (
-        f'{FAMILY} ({stem}.ttf, {stem}.omwfont) is a Modified Version of the\n'
+        f'{FAMILY} ({stem}.ttf, {stem}.omwfont, and the bitmap\n'
+        f'{stem}{vanilla_font.SUFFIX}.fnt and .tex) is a Modified Version of the\n'
         f'MysticCards font that OpenMW ships ({SOURCE_TAG},\n'
         'files/data/fonts/MysticCards.ttf), made by the tes3-es project in 2026.\n'
         'Changes: the font is renamed, as the licence requires for the Reserved\n'
         'Font Names "MysticCards" and "Pelagiad", and it adds the ordinal\n'
         'indicators U+00AA and U+00BA, each built from the font\'s own "a" or "o".\n'
+        'The bitmap draws the modified font for the vanilla Morrowind engine.\n'
         'It is distributed under the SIL Open Font License, Version 1.1, below,\n'
         'with the original copyright notices.\n'
         '\n'
@@ -263,7 +266,11 @@ def build(source: Path, omwfont: Path, table: Path) -> list[Path]:
     if any(reserved in stem.lower() for reserved in RESERVED):
         raise ValueError(f'{stem} uses a Reserved Font Name')
     ttf, codes = build_ttf(inputs[f'{SOURCE_STEM}.ttf'])
+    bitmap = f'{stem}{vanilla_font.SUFFIX}'
+    vanilla_fnt, vanilla_tex = vanilla_font.draw(ttf, set(codes), bitmap)
     outputs: dict[Path, bytes] = {
+        omwfont.with_name(f'{bitmap}.fnt'): vanilla_fnt,
+        omwfont.with_name(f'{bitmap}.tex'): vanilla_tex,
         omwfont.with_suffix('.ttf'): ttf,
         omwfont: build_omwfont(inputs[f'{SOURCE_STEM}.omwfont'].decode('utf-8'),
                                f'{stem}.ttf').encode('utf-8'),

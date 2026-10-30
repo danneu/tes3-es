@@ -65,6 +65,16 @@ OpenMW's sake costs only vanilla.
     English master's link, and `esm-reverts` fails a new one (TOOL-0562,
     research/1/D7).
   - Reverse: nothing to gain; the links cost OpenMW nothing.
+- [x] **A bitmap font that draws ¿ ¡ Ñ.**
+  - Vanilla: draws text only from `.fnt` bitmap fonts, mapping each
+    byte to a CP437 slot; the game's fonts have no ¿ ¡ Ñ ª º, and
+    Á Í Ó Ú map to the plain capitals (research/1/F20, F21).
+  - OpenMW: draws our TrueType TES3ES Cards.
+  - We: `just font` also draws TES3ES Cards as
+    `TES3ES_Cards_Vanilla.fnt` and `.tex` (TOOL-0563, research/1/D8).
+    No install step names it yet.
+  - Reverse: drop the `vanilla_font.draw` call from
+    `tools/build/font.py#build`, delete the pair, and rerun `just font`.
 
 ## Planned
 
@@ -107,6 +117,8 @@ up.
   English order in both engines. Deriving every `next_id` at build is
   the next step only if a CS run shows these boxes come from `next_id`
   (research/1/D7 B).
-- [ ] **The vanilla install.** `Morrowind.ini` settings in place of
-  OpenMW's fallbacks, fonts that draw the Spanish letters, and what
-  replaces the `l10n` files (research/1 T7).
+- [ ] **The vanilla install.** The player's own `Morrowind.ini` needs
+  our ini text and a `[Fonts]` line naming the vanilla font; `l10n` needs
+  no replacement (research/1/F20).
+- [ ] **Á Í Ó Ú.** Vanilla shows them as A I O U whatever the font; a
+  vanilla-only build or an exe patch could fix it (research/1/D8).

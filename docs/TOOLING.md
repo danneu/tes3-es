@@ -1130,3 +1130,11 @@ Rule: each `prev_id` and `next_id` of a core plugin info names an info of the sa
 Why: folding Correccion Quests dropped its quest-name infos and left 558 links naming them (research/1/F19). OpenMW reads only `prev_id` and puts an info whose `prev_id` it cannot find last, so the order check passed by luck and never saw `next_id`; the Construction Set reports both.
 
 Rejected: deriving every `next_id` at build, which rewrites thousands of links with no evidence it changes the Construction Set's boxes; reopen it if a CS run shows boxes from `next_id` (research/1/D7). Leaving the links bad.
+
+## TOOL-0563. The default font also ships as a vanilla bitmap (2026-10-30)
+
+Rule: `just font` also draws TES3ES Cards as `TES3ES_Cards_Vanilla.fnt` and `.tex` (`tools/build/vanilla_font.py`), each CP437 slot holding its CP437 character, in the layout OpenMW's bitmap loader reads. Its stem differs from the TrueType font's, which OpenMW would otherwise load as a bitmap. The byte-for-byte rebuild test covers it.
+
+Why: vanilla draws only bitmap fonts, and Morrowind.exe maps each byte to a CP437 slot; the game's fonts have no ¿ ¡ Ñ (research/1/F20, F21).
+
+Rejected: patching the game's font (Bethesda's licence, TOOL-0374). Drawing Á Í Ó Ú apart from A I O U, which needs an exe patch or a vanilla-only build (research/1/D8).

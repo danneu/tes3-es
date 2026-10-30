@@ -2,6 +2,12 @@
 
 Research started: 2026-10-29.
 
+Parked by the owner on 2026-10-30: vanilla support waits until the
+OpenMW translation is polished and has players, then the owner decides
+whether it is worth taking up. Nothing here is in progress. On resuming,
+start with the open roadmap slices, D4, D5 and D8's follow-up for
+Á Í Ó Ú.
+
 - [findings.md](findings.md) -- the append-only evidence chain.
 - [decisions.md](decisions.md) -- the auditable decision log.
 - [roadmap.md](roadmap.md) -- the provisional order of implementation slices.
@@ -117,10 +123,13 @@ the master flag.
   upstream (F19): 558 name no info, all left by the Correccion Quests
   fold; OpenMW's order is unaffected. D7 A fixed them; TOOL-0562 holds
   it.
-- TODO: T7. Check what the vanilla engine needs in place of the OpenMW
-  setup in F5: which `fallback=` settings `layers/core/assets/Morrowind.ini`
-  already holds (F10), whether vanilla's fonts draw ¿ ¡ ñ and the accented
-  letters, and what replaces the `l10n` files and the `.omwfont`.
+- DONE: T7. What vanilla needs in place of the OpenMW setup (F20): the
+  shipped ini holds every text value; `l10n` needs no replacement; the
+  stock fonts lack ¿ ¡ Ñ and most accented capitals. D8 chooses the
+  font.
+- PARKED: T12. Ask the VM agent for an in-game screenshot of a line with
+  á ¿ ¡ Ñ under the new vanilla font, to confirm F21's slots. Needs the
+  owner's OK for the game run.
 
 - DONE: T9. The Spanish plugins' master flag resolves all 660 PfP
   references and fixes the order; reordering and an `.esp` PfP do not

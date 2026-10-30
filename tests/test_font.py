@@ -1,7 +1,7 @@
 """The derived default font (tools/build/font.py).
 
-The pure parts run everywhere. Rebuilding the font needs fontTools (the
-nix dev shell) and the pinned references/openmw checkout; without them
+The pure parts run everywhere. Rebuilding the font needs fontTools and
+Pillow (the nix dev shell) and the pinned references/openmw checkout; without them
 those tests skip.
 """
 from __future__ import annotations
@@ -16,7 +16,8 @@ from tools import layout
 from tools.build import font
 from tools.checks import glyphs
 
-HAS_FONTTOOLS = importlib.util.find_spec('fontTools') is not None
+HAS_FONTTOOLS = (importlib.util.find_spec('fontTools') is not None
+                 and importlib.util.find_spec('PIL') is not None)
 HAS_SOURCE = all((font.SOURCE_DIR / name).is_file() for name in font.PINS)
 
 SOURCE = """<MyGUI type="Resource" version="1.1">
@@ -63,7 +64,7 @@ class PureTest(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_FONTTOOLS and HAS_SOURCE,
-                     'needs fontTools (nix develop) and references/openmw')
+                     'needs fontTools and Pillow (nix develop) and references/openmw')
 class BuildTest(unittest.TestCase):
     def test_a_rebuild_is_byte_identical_to_the_shipped_files(self) -> None:
         tree = layout.checkout()
