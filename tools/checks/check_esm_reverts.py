@@ -40,7 +40,8 @@ What is compared:
              against the English order; an info with no English partner
              that is not a Female copy or a female twin (the `PcSex 0` a split
              adds to its male line is excused); a Journal index a script writes
-             that no journal defines.
+             that no journal defines; a prev_id or next_id naming no info
+             of its topic in any master or plugin (`dangling_links`).
 
 One script and one keep file serve every kind, so the check has one
 receipt row. A String GameSetting is text unless its id ends in `ID`;
@@ -920,6 +921,29 @@ def split_order(infos: list[Record]) -> list[Finding]:
     return out
 
 
+def dangling_links(masters: list[Layer], plugins: list[Layer]) -> list[Finding]:
+    """Each plugin info link naming no info of its topic in any file.
+
+    OpenMW orders by prev_id alone, and puts an info whose prev_id it cannot
+    find last, so the order check can pass by luck; it never reads next_id.
+    The Construction Set reports both (research/1/F19, TOOL-0562).
+    """
+    known: set[Key] = set()
+    for layer in list(masters) + list(plugins):
+        for topic, infos in topic_infos(layer).items():
+            known.update((topic, iid) for iid in infos)
+    out: list[Finding] = []
+    for layer in plugins:
+        for topic, infos in topic_infos(layer).items():
+            for iid, rec in infos.items():
+                for f in ("prev_id", "next_id"):
+                    link = str(rec.get(f) or "")
+                    if link and (topic, link) not in known:
+                        out.append(Finding("DialogueInfo", iid, f".{f}(link)", show(link),
+                                           "names no info in its topic"))
+    return out
+
+
 def check_dialogue(masters: list[Layer], plugins: list[Layer],
                    refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]],
                    cells: frozenset[tuple[str, str]] = frozenset(),
@@ -1055,6 +1079,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                     if (name, index) not in theirs and name in journal_index and index not in journal_index[name]:
                         out.append(Finding("Script", str(rec.get("id")), ".text(journal)",
                                            f"{name} {index}", "no such journal index"))
+    out.extend(dangling_links(masters, plugins))
     # order
     refit_by_id: dict[Key, tuple[str, str]] = {}
     for layer in plugins:

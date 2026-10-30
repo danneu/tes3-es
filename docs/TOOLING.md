@@ -1122,3 +1122,11 @@ Rule: a translation layer's plugin header says `file_type` Esm, and the plugin k
 Why: the Construction Set resolves a reference into a master only when the master carries the flag. Unflagged, all 660 of PfP's references into the Spanish plugins went missing, in any order and as an `.esp` too; flagged, none did (research/1/F18). Vanilla also loads master files before plugins, in their master-list order. OpenMW reads the flag but nothing uses it, and orders by `content=`.
 
 Rejected: renaming the plugins `.esm`, which changes every master list, `content=` line and saved load order; leaving PfP's edits missing in vanilla.
+
+## TOOL-0562. Every dialogue link names an info (2026-10-30)
+
+Rule: each `prev_id` and `next_id` of a core plugin info names an info of the same topic in an English master or a core plugin; `esm-reverts` fails one that does not (`tools/checks/check_esm_reverts.py#dangling_links`). A broken link is fixed to the English master's link for that info.
+
+Why: folding Correccion Quests dropped its quest-name infos and left 558 links naming them (research/1/F19). OpenMW reads only `prev_id` and puts an info whose `prev_id` it cannot find last, so the order check passed by luck and never saw `next_id`; the Construction Set reports both.
+
+Rejected: deriving every `next_id` at build, which rewrites thousands of links with no evidence it changes the Construction Set's boxes; reopen it if a CS run shows boxes from `next_id` (research/1/D7). Leaving the links bad.

@@ -66,6 +66,10 @@ explanation: our own tools (renames, errata) dropped or rewrote a link.
 The T6 audit tells the two apart by comparing each link with the
 upstream plugin.
 
+Settled by F19, in a mixed form: the odd links are Correccion Quests',
+and folding it in (DEC-0202) dropped the quest-name infos 558 of them
+named.
+
 ### H4 -- renamed cells play differently in vanilla
 
 `Bloodmoon (es)` gives each renamed interior cell new copies of its
@@ -109,10 +113,10 @@ the master flag.
 - DONE: T5. The Construction Set load of the F12 build, core and all
   nine files (F14). It confirms H1, confirms H5 in a reversed form, and
   finds two new limits: names over 31 bytes and infos over 512 bytes.
-- TODO: T6. Audit dialogue links in the repo: list each info whose
-  previous or next id exists in no loaded file, and each order change
-  that no later file restores. Compare each with its upstream record to
-  test H3. Record it as a finding and draft a check from it.
+- DONE: T6. Audited the dialogue links against the English masters and
+  upstream (F19): 558 name no info, all left by the Correccion Quests
+  fold; OpenMW's order is unaffected. D7 A fixed them; TOOL-0562 holds
+  it.
 - TODO: T7. Check what the vanilla engine needs in place of the OpenMW
   setup in F5: which `fallback=` settings `layers/core/assets/Morrowind.ini`
   already holds (F10), whether vanilla's fonts draw ¿ ¡ ñ and the accented

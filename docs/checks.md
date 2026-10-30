@@ -241,13 +241,15 @@ and **Rule** (the log entry that holds the why).
 ### `esm-reverts`
 
 - Guards: every non-text value equals the GOG masters, save the excuses
-  the code makes, each tied to a DEVIATIONS entry.
+  the code makes, each tied to a DEVIATIONS entry; every info's `prev_id`
+  and `next_id` names an info of its topic.
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
-  never a core edit.
+  never a core edit. A `(link)` finding takes the English master's link
+  for that info.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
-- Rule: DEC-0348, TOOL-0478, TOOL-0486.
+- Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562.
 
 ### `cell-stubs`
 

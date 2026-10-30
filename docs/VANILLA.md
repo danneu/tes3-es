@@ -56,6 +56,15 @@ OpenMW's sake costs only vanilla.
     `tools/checks/headers.py#MASTER`, and let the `build` recipe write
     `.esp` directly. PfP's edits to those objects then go missing in
     vanilla. A vanilla save made with the flag may not carry over.
+- [x] **Every dialogue link names an info.**
+  - Vanilla: the Construction Set reports a previous or next link that
+    names no info (research/1/F19).
+  - OpenMW: reads only the previous link, and puts an info whose previous
+    link it cannot find last; it never reads the next link.
+  - We: the 558 links the Correccion Quests fold left dangling take the
+    English master's link, and `esm-reverts` fails a new one (TOOL-0562,
+    research/1/D7).
+  - Reverse: nothing to gain; the links cost OpenMW nothing.
 
 ## Planned
 
@@ -92,8 +101,12 @@ up.
 - [ ] **Renamed interior cells.** Vanilla knows a cell by its name, so a
   renamed cell is a new cell with its own copies of the objects. A save
   made before may lose their state (research/1 H4).
-- [ ] **Dialogue links.** The Construction Set reports infos whose
-  previous or next link differs from the master's (research/1/F14, T6).
+- [ ] **Dialogue links that differ from the master's.** The Construction
+  Set still reports infos whose previous or next link differs from the
+  master's (research/1/F14, F19). They name real infos and keep the
+  English order in both engines. Deriving every `next_id` at build is
+  the next step only if a CS run shows these boxes come from `next_id`
+  (research/1/D7 B).
 - [ ] **The vanilla install.** `Morrowind.ini` settings in place of
   OpenMW's fallbacks, fonts that draw the Spanish letters, and what
   replaces the `l10n` files (research/1 T7).

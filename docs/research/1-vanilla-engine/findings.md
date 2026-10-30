@@ -433,3 +433,52 @@
   English masters' or the core plugins', not PfP's.
 - Uncertainty: no game run; how the game treats a flagged `.esp` in a
   save is untested. "Active File Warning" did not appear in V3.
+
+### F19 -- T6: the dialogue links, and where the odd ones came from
+
+- Date and investigator: 2026-10-30, orchestrator session.
+- Commit and worktree state: 57e66dab, clean; built plugins dumped to
+  `tmp/t6/`. Upstream plugins from git: the three at fc08b69d
+  (`original/`) and `Espanol - Correccion Quests.esp` at 281b116a^, the
+  plugin DEC-0202 folded into ours. Dumped to `tmp/t6/up/`.
+- Commands, inputs, or reproduction: scratch scripts compared each
+  info's `prev_id` and `next_id` with the same (topic, id) in its English
+  master, then traced each differing link to the upstream plugin that
+  holds the same link on the same info. Run 1's log
+  (`tmp/vm-es2/run1-warnings.log`) holds 782 Previous and 732 Following
+  boxes.
+- Measurements or examples (links that differ from the English master):
+
+  | Plugin | Names an id no file holds | Names an id the plugin's masters lack | Other upstream layouts | Our own inserts |
+  | --- | --- | --- | --- | --- |
+  | `Morrowind (es)` | 556 next, from Correccion Quests | 172, Tribunal.esm infos, from Correccion Quests | 20, upstream Morrowind | 4,409 |
+  | `Tribunal (es)` | 0 | 0 | 1,137, upstream Tribunal and Correccion Quests | 618 |
+  | `Bloodmoon (es)` | 1 next (Correccion Quests), 1 prev (ours) | 0 | 0 | 305 |
+
+  Example, `A1_2_AntabolisInformant`: Correccion Quests added two quest
+  name infos to the journal, one under Tribunal's id 5255489245623642 and
+  one under its own 128602051931931990. The fold dropped them from
+  `Morrowind (es)` but kept their neighbours' links, so the first entry
+  links to Tribunal's info and the last to an id no file holds. F1's
+  `VA_VampMarara` link is one of the 556.
+- Observation: every link to a missing id is a Correccion Quests
+  quest-name info the fold dropped. The one dangling `prev_id`
+  (`A1_SleepersAwake` info 10139324673011720337 in `Bloodmoon (es)`)
+  sends that info last in OpenMW, which is where the English puts it, so
+  `esm-reverts` passes. The CS does not box a link to an info the plugin
+  itself adds.
+- Inference: H3 is settled in a mixed form: the odd links are upstream's
+  (Correccion Quests), and our fold made 558 of them dangle by dropping
+  the infos they named. No other tool of ours broke a link. OpenMW reads
+  only `prev_id`, so it plays every topic in the English order; the
+  Tribunal links keep that order in vanilla too, which loads every
+  English master first.
+- Competing interpretations: four offline models of the CS's comparison
+  (each link against the master's record, against the plugin's own
+  masters, against the merged list as each file loads, and after each
+  whole file loads) match at most 1,438 of the 1,514 boxes, each with
+  thousands of extra mismatches. The CS checks something narrower that
+  this did not pin down, so the box count after a fix needs a CS run.
+- Uncertainty: what the vanilla game, not the CS, does with a `next_id`
+  that names nothing; OpenMW ignores it.
+- Next action: D7.

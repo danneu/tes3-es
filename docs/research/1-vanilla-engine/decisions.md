@@ -127,3 +127,39 @@
   changed in `Bloodmoon (es)`. OpenMW reads the type in
   `components/esm3/loadtes3.cpp#Header::load` and nothing in the game
   reads it after.
+
+### D7 -- the dialogue links that name no info
+
+- Status: selected (A) by the owner on 2026-10-30; implemented as
+  TOOL-0562.
+- Evidence used: F19.
+- Candidate solutions:
+  - A. Point each of the 558 links that name no info at what the English
+    master links there, and add a check that fails a link naming no info
+    in its topic in the English masters or the core plugins. The check
+    covers future edits; the fix is a one-time source edit.
+  - B. Have the build derive every `next_id` from the merged order, so no
+    source link can drift. It rewrites thousands of links, and F19 could
+    not show that it changes the CS's boxes.
+  - C. Leave them: OpenMW ignores `next_id`, and the one dangling
+    `prev_id` already lands where the English puts it.
+- Tradeoffs and correctness risks: A changes no order in OpenMW: a
+  `next_id` is unread, and the `prev_id` it fixes names the info OpenMW
+  already places it after, so `esm-reverts` is unchanged. A leaves the
+  172 Tribunal links and the other upstream layouts, which keep the
+  English order in both engines but may still raise CS boxes. B is
+  general but not needed for the order and hard to verify. C keeps a
+  known bad link and lets more appear.
+- Recommendation: A, then a CS run to count what boxes remain.
+- Direction review: the owner asked whether B would make the links
+  correct by construction. B derives only `next_id`, so the check stays
+  for `prev_id` either way, and A's fixed values are the ones B would
+  compute. B is reopened only if the CS run after A shows boxes from
+  `next_id` disagreeing with the order.
+- Selected direction: A.
+- Behavioral verification: a one-time script set each of the 558 links
+  to its English master's link (554 empty `next_id`, two `next_id` and
+  one `prev_id` naming the English neighbour; 558 one-line changes).
+  `dangling_links` finds the 558 on the unfixed plugins (557 `next_id`,
+  1 `prev_id`) and none after; `esm-reverts` reports 0 drift, so
+  OpenMW's order is unchanged.

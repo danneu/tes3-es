@@ -111,6 +111,7 @@ each change against OpenMW and how to reverse it.
       TOOL-0560)
 - [x] The Spanish plugins flagged as master files (research/1/D6;
       TOOL-0561)
+- [x] Every dialogue link names an info (research/1/D7; TOOL-0562)
 - [ ] Compiled script bytes (research/1 roadmap B)
 - [ ] Names within 31 bytes (research/1 roadmap C)
 - [ ] Dialogue links and the vanilla install

@@ -77,6 +77,10 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
   on D5, deferred; a known vanilla limit until then.
 - [ ] ~~The two Voice infos' cells.~~ Dropped: the load order causes
   them, which T9 covers (F15).
-- [ ] Dialogue link fixes and a link check. Waits on T6.
+- [x] The 558 links that name no info point where the English links,
+  and a check fails any new one; `esm-reverts` unchanged (D7, F19).
+  TOOL-0562.
+- [ ] Count the CS's remaining Previous/Following boxes on the fixed
+  build; derive `next_id` at build only if they come from it (D7 B).
 - [ ] Vanilla install: `Morrowind.ini` settings, fonts, LEEME steps.
   Waits on T7.

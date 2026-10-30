@@ -363,6 +363,31 @@ class DialogueTests(unittest.TestCase):
         found = run_dialogue(en, es)
         self.assertIn(('DialogueInfo', '1', '.script_text(journal)'), fields(found))
 
+    def test_a_link_naming_no_info_is_flagged(self) -> None:
+        # research/1/F19: the Correccion Quests fold dropped quest-name infos
+        # and left their neighbours' links naming them.
+        en = [topic('t'), info('1', next_id='2'), info('2', '1')]
+        cases = {'next_id': [info('1', next_id='2'), info('2', '1', next_id='9')],
+                 'prev_id': [info('1', next_id='2'), info('2', '9')]}
+        for f, es in cases.items():
+            with self.subTest(f):
+                found = run_dialogue(en, [topic('t')] + es)
+                self.assertIn(('DialogueInfo', '2', f'.{f}(link)'), fields(found))
+
+    def test_a_link_into_another_topic_is_flagged(self) -> None:
+        en = [topic('a'), info('1'), topic('b'), info('2')]
+        es = [topic('a'), info('1', next_id='2'), topic('b'), info('2')]
+        self.assertEqual(fields(run_dialogue(en, es)), [('DialogueInfo', '1', '.next_id(link)')])
+
+    def test_a_link_to_a_later_masters_info_is_not_flagged(self) -> None:
+        # Morrowind (es) links to infos Tribunal.esm adds, which load first in
+        # both engines (F19).
+        en = [topic('t'), info('1')]
+        tr = [topic('t'), info('3', '1')]
+        masters = [master('Morrowind.esm', en), master('Tribunal.esm', tr, ['Morrowind.esm'])]
+        found = drift.check_dialogue(masters, [plugin([topic('t'), info('1', next_id='3')])], {}, {})
+        self.assertNotIn('.next_id(link)', [f.field for f in found])
+
     def test_info_without_english_partner_is_flagged(self) -> None:
         found = run_dialogue([topic('t'), info('1')], [topic('t'), info('1'), info('2', '1')])
         self.assertEqual(fields(found), [('DialogueInfo', '2', '<info>')])
