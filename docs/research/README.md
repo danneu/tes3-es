@@ -31,7 +31,7 @@ the new doc and the successor from the old doc. Do not reopen the old doc.
 
 | # | Doc | Owns | Next |
 | --- | --- | --- | --- |
-| 1 | [vanilla-engine](1-vanilla-engine/README.md) | Making every shipped plugin load in the Construction Set and run in the vanilla engine | A clean load of a fresh build in the VM (T5) while `danmw` builds the compile tool (B1) |
+| 1 | [vanilla-engine](1-vanilla-engine/README.md) | Making every shipped plugin load in the Construction Set and run in the vanilla engine | The VM's Construction Set results on the fresh build (T5), and the compile step in the build once `danmw` is pushed (B2) |
 
 ## Closed
 

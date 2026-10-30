@@ -43,12 +43,13 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
 
 ## B. Compiled scripts (D3; F1, F7)
 
-- [ ] B1. In `danmw`, a command-line tool around `vanilla_bytecode`:
+- [x] B1. In `danmw`, a command-line tool around `vanilla_bytecode`:
   given a load order and a plugin, it rewrites the plugin's compiled
   script data, or with a check flag reports the scripts whose bytes
   differ. It fails on a compile error and prints the compiler's warnings.
   Observable: on the GOTY masters it reports no difference; on release
   0.0.6's `Morrowind (es).esp` it reports the 187 scripts of F1 item 1.
+  Built as `danmw-vanilla` (F13); B2 waits on `danmw` being pushed.
 - [ ] B2. This repo's flake builds the tool at a pinned `danmw` revision,
   and `just build` runs it on each core, mod and errata plugin after
   tes3conv writes it (F6). Observable: the tool's check flag reports no

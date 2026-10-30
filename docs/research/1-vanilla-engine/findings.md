@@ -223,3 +223,36 @@
 - Inference: if so, vanilla loads our `Patch for Purists.esm` before
   the Spanish plugins it masters. H5 states this as a test.
 - Uncertainty: the vanilla load-order rule is not checked here.
+
+### F13 -- `danmw-vanilla` recompiles the core scripts as the CS does
+
+- Date and investigator: 2026-10-29, the VM agent, by message to the
+  orchestrator session. Its counts are claims until B2 reproduces them
+  in this repo's build.
+- Commit and worktree state: `danmw` master, not pushed yet; the core
+  plugins of `48aa2068`, copied to a scratch folder.
+- Commands, inputs, or reproduction: `danmw-vanilla check|recompile
+  [--json] [--load FILE]... PLUGIN...`. The `--load` files, then the
+  PLUGINs, are the load order; only the PLUGINs are rewritten, in place,
+  keeping their modification times. For the core build:
+  `--load` each English master, then the three Spanish plugins.
+- Measurements or examples:
+  - On the GOTY masters, `check` exits 0 with no changes.
+  - On release 0.0.6, `check` reports 187 changed scripts and errors at
+    `VampireCheck:31` and `vampdreamScript:65`; `recompile` writes
+    nothing.
+  - On the `48aa2068` build, `recompile` rewrites 187 scripts with 0
+    errors, and a second `check` reports 0 changes. 32 warnings remain,
+    each one vanilla compiles the same way.
+  - On 0.0.6, the rewritten records equal, byte for byte, the 326 script
+    records the Construction Set saved in the VM.
+- Observation: the tool's interface differs from the brief: the load
+  order is explicit, there is no output path, and a line the CS would
+  cut is an error. Like the CS, it drops the trailing NUL tes3conv
+  writes after the script text.
+- Inference: roadmap B1 is met (F1 item 1, F7), and A3's line fixes
+  hold in the compiler. H2 is confirmed in mechanism: the shipped
+  bytecode differs from what the text compiles to for 187 scripts.
+- Uncertainty: the mod and errata plugins were not run. The build
+  machine needs SSH read access to the private `danmw` and `dannet`.
+- Next action: B2, once `danmw` is pushed and a revision can be pinned.
