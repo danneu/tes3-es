@@ -7,7 +7,7 @@ import { batch } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 import { api, enc, errText } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
-import { refreshGroups, setApp } from "./state.js";
+import { coalesced, refreshGroups, setApp } from "./state.js";
 import { setModal, stopJobPolling } from "./bank.js";
 import { candId, enSound, esSound, forgetTake, forgetTakes, isPromoted, lastPlayedTake, playTake } from "./takes.jsx";
 
@@ -176,14 +176,15 @@ function done() {
   });
 }
 
-/* The queue stays this session's order; only the decision list is fetched again. */
-async function loadHistory() {
+/* The queue stays this session's order; only the decision list is fetched
+   again, one fetch at a time however fast the owner decides. */
+const loadHistory = coalesced(async () => {
   try {
     setRv("history", reconcile((await api("GET", "/api/review")).history || []));
   } catch (e) {
     toast(errText(e));
   }
-}
+});
 
 /* Show a past decision on the card, where the card's own actions change it.
    A mark goes back to the server's queue; a clip is never unheard, so it

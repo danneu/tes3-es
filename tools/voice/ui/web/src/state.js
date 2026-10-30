@@ -38,6 +38,8 @@ export async function loadGroups() {
   } catch (e) {
     toast("could not load groups: " + errText(e));
   }
+  /* Review counts its own queue (review.js#done); /api/review is slow. */
+  if (view() === "review") return;
   try {
     setApp("reviewCount", ((await api("GET", "/api/review")).queue || []).length);
   } catch {
@@ -45,14 +47,42 @@ export async function loadGroups() {
   }
 }
 
+/* Run fn now or, while a run is in flight, once more after it: calls during
+   a run share that one rerun, so a server slower than the owner's keys
+   never has more than one of these fetches queued. */
+export function coalesced(fn) {
+  let running = null;
+  let again = false;
+  const run = () => {
+    if (running) {
+      again = true;
+      return running;
+    }
+    running = (async () => {
+      try {
+        await fn();
+      } finally {
+        running = null;
+        if (again) {
+          again = false;
+          run();
+        }
+      }
+    })();
+    return running;
+  };
+  return run;
+}
+
 /* The sidebar's counts and bars follow every change to a line; actions call
    this after they write, and calls close together share one refetch. */
+const reloadGroups = coalesced(loadGroups);
 let groupsTimer = null;
 export function refreshGroups() {
   if (groupsTimer) return;
   groupsTimer = setTimeout(() => {
     groupsTimer = null;
-    loadGroups();
+    reloadGroups();
   }, 150);
 }
 
