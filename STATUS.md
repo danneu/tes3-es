@@ -59,6 +59,7 @@ ROADMAP pass 8, owned by `docs/research/1-vanilla-engine/`: its index
 row's `Next` names the next step. The 31-byte name rule is deferred by
 the owner (`research/1/D4`). Script recompiling goes through a
 command-line tool in `danmw` (`research/1/D3`, roadmap B).
+`docs/VANILLA.md` lists each vanilla change and how to reverse it.
 
 ## Open owner calls
 

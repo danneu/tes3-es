@@ -116,7 +116,7 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 # the nix store is its path; any other is keyed on its content.
 PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
                              'mkdir', 'dirname', 'paste', 'rsync', 'dream_archivetool', 'rm',
-                             'chmod', 'cp', 'basename', 'tail', 'head')
+                             'chmod', 'cp', 'mv', 'basename', 'tail', 'head')
 STORE = '/nix/store/'
 ENV_SKIP: frozenset[str] = frozenset({TRACE})
 # Repository files every key holds: `just` and bash read the justfile.

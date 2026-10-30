@@ -403,3 +403,33 @@
   B2's `danmw-vanilla` step gates the built mod plugins anyway.
 - Uncertainty: D5 now covers 576 core and errata
   infos and 196 in PfP.
+
+### F18 -- T9: the master flag on the Spanish plugins resolves PfP
+
+- Date and investigator: 2026-10-29, the VM agent, by message to the
+  orchestrator session. Box counts from the Construction Set; nothing
+  saved, the game not started.
+- Commands, inputs, or reproduction: each F16 variant loaded on the
+  English masters, Expansion Delay and the errata plugin left out. Logs
+  copied to `tmp/vm-es2/v1-warnings.log`, `v2-warnings.log` and
+  `v3-warnings.log`.
+- Measurements or examples:
+
+  | Variant | Load order of the Spanish plugins | Missing in master | Duplicates removed | Voice boxes |
+  | --- | --- | --- | --- | --- |
+  | V1, masters reversed | MW, TR, BM, then PfP | 660 | 199 | none |
+  | V2, PfP as `.esp` | MW, TR, BM (by mtime), then PfP | 660 | not reached | none |
+  | V3, Spanish plugins flagged | MW, TR, BM, then PfP | 0 | 1 | none |
+
+  `rg -c "missing in master file"` on the three logs gives 660, 660 and
+  none. V3 raised no master-version box. Its dialogue boxes rose to
+  1,044 Previous and 890 Following, PfP's own on top of run 1's.
+- Observation: the CS loads an `.esm`'s `.esp` masters in reverse of its
+  master list, which explains run 2's order. Order alone clears the Voice
+  boxes (V1, V2) but not the references.
+- Inference: the CS resolves a reference into a master only when that
+  master carries the master flag. H5 is settled: the order was a
+  symptom, and the flag fixes both. The run 1 duplicate box is the
+  English masters' or the core plugins', not PfP's.
+- Uncertainty: no game run; how the game treats a flagged `.esp` in a
+  save is untested. "Active File Warning" did not appear in V3.

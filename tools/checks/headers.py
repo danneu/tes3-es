@@ -17,7 +17,10 @@ skips one (TOOL-0559). A Spanish master's size is 0 in the source, since
 it changes on every build; `just build` writes the built size
 (tools/build/master_sizes.py), which vanilla compares. A master's place in
 the list is its index for the cell references (`mast_index`), so the
-English masters keep their places and the Spanish ones follow them. The errata builds
+English masters keep their places and the Spanish ones follow them. Each
+plugin is a master file (`file_type` Esm) under its `.esp` name: the
+Construction Set resolves a reference into a master only when that master
+carries the flag (TOOL-0561). The errata builds
 its own header (tools/build/errata.py#header); a mod layer's comes
 from its source (tools/mods/generate.py#Generator.header).
 
@@ -31,8 +34,12 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from tools.layout import Tree, tree
+
+# The header file type of every plugin the layer builds.
+MASTER = 'Esm'
 
 
 def problems(names: list[str], english: list[str], spanish: list[str]) -> list[str]:
@@ -60,6 +67,19 @@ def problems(names: list[str], english: list[str], spanish: list[str]) -> list[s
             out.append(f'lists {extra}, which do not load before it')
         if not missing and not extra:
             out.append(f'lists the Spanish masters out of load order: {names[len(head):]}')
+    return out
+
+
+def header_problems(head: dict[str, Any], english: list[str], spanish: list[str]) -> list[str]:
+    """Why the source header `head` breaks a rule: its masters, a Spanish
+    master's size or its file type."""
+    masters = head.get('masters') or []
+    out = problems([str(m[0]) for m in masters], english, spanish)
+    folded = {s.lower() for s in spanish}
+    out += [f'master {m[0]} has size {m[1]}, not 0'
+            for m in masters if str(m[0]).lower() in folded and m[1] != 0]
+    if head.get('file_type') != MASTER:
+        out.append(f'file_type is {head.get("file_type")}, not {MASTER}')
     return out
 
 
@@ -91,11 +111,7 @@ def main(argv: list[str]) -> int:
     plugins = expected(layout, layer)
     for directory, english, spanish in plugins:
         head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]
-        names = [str(m[0]) for m in head.get('masters') or []]
-        found += [f'{directory.name}: {why}' for why in problems(names, english, spanish)]
-        found += [f'{directory.name}: master {m[0]} has size {m[1]}, not 0'
-                  for m in head.get('masters') or []
-                  if str(m[0]).lower() in {s.lower() for s in spanish} and m[1] != 0]
+        found += [f'{directory.name}: {why}' for why in header_problems(head, english, spanish)]
     for line in found:
         print(line)
     print(f'headers: {len(found)} problems, {len(plugins)} plugins')

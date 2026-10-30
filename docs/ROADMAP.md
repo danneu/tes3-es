@@ -104,10 +104,13 @@ Names where 1:1 is flat and a bolder rendering fits the world.
 
 Every shipped plugin loads in the Construction Set and plays in the
 vanilla engine, with OpenMW unchanged. The slices and their evidence live
-in `docs/research/1-vanilla-engine/roadmap.md`.
+in `docs/research/1-vanilla-engine/roadmap.md`; `docs/VANILLA.md` lists
+each change against OpenMW and how to reverse it.
 
 - [x] Plugin headers and script lines (research/1 roadmap A; TOOL-0559,
       TOOL-0560)
+- [x] The Spanish plugins flagged as master files (research/1/D6;
+      TOOL-0561)
 - [ ] Compiled script bytes (research/1 roadmap B)
 - [ ] Names within 31 bytes (research/1 roadmap C)
 - [ ] Dialogue links and the vanilla install

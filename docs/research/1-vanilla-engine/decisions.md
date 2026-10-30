@@ -95,3 +95,35 @@
   keeps two texts in step. C drops each text's tail, often mid-word.
 - Recommendation: A, when vanilla support is taken up.
 - Direction review: deferred.
+
+### D6 -- the master flag on the three Spanish plugins
+
+- Status: selected (A) by the owner on 2026-10-30; implemented as
+  TOOL-0561.
+- Evidence used: F16, F18.
+- Candidate solutions:
+  - A. Flag `Morrowind (es)`, `Tribunal (es)` and `Bloodmoon (es)` as
+    master files, keeping their `.esp` names. The source headers say
+    `Esm`, and the build keeps it: tes3conv takes the type from the
+    output's extension, so it writes `<name>.esm` and renames it.
+  - B. Rename them to `.esm`. Every master list that names them, the
+    OpenMW `content=` lines, the zips and the install steps change.
+  - C. Leave PfP's references unresolved in vanilla.
+- Tradeoffs and correctness risks: A changes one header byte per plugin
+  and no name, and V3 loaded clean. B changes names the players' load
+  orders and saves already hold. C leaves 660 PfP edits missing in
+  vanilla. Under A, a vanilla save may treat the plugins' references as
+  a master's; no game run has tested it. OpenMW orders by `content=`, so
+  A is not expected to change it; a playtest build would show it.
+- Recommendation: A, checked by `headers.py` and an OpenMW playtest.
+- Direction review: the owner asked whether anything argues against A.
+  The risks named were an untested game run, saves made before the flip,
+  vanilla loading the plugins ahead of every `.esp`, and the CS not
+  opening a master as its active file. None was a blocker.
+- Selected direction: A.
+- Behavioral verification: `headers` fails a plugin whose `file_type`
+  is not Esm. The built core plugins carry type 1 with every master size
+  matching, and equal the V3 files byte for byte, save the one byte F15
+  changed in `Bloodmoon (es)`. OpenMW reads the type in
+  `components/esm3/loadtes3.cpp#Header::load` and nothing in the game
+  reads it after.

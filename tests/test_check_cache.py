@@ -247,7 +247,7 @@ class RecipeProgramTests(unittest.TestCase):
     DECLARED: dict[str, frozenset[str]] = {
         'align': frozenset({'tes3conv'}),
         'build': frozenset({'tes3conv', 'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
-                            'cp', 'basename', 'tail', 'head'})}
+                            'cp', 'mv', 'basename', 'tail', 'head'})}
     # Shell words that lead into a command, and builtins that start none.
     WORDS = frozenset({'if', 'then', 'else', 'fi', 'while', 'do', 'done', 'for', 'in',
                        '!', '{', '}'})

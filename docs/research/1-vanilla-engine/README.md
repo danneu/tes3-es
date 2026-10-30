@@ -83,6 +83,10 @@ any `.esp`, it loads PfP before its own masters. Confirmed if the
 Construction Set or the game refuses PfP, or puts it ahead of the Spanish
 plugins. Rejected if it loads after them.
 
+Settled by F14 and F18: the CS loads the Spanish plugins first, in
+reverse, and resolves PfP's references into them only when they carry
+the master flag.
+
 ## Task ledger
 
 ### Phase 1 -- establish evidence
@@ -114,11 +118,9 @@ plugins. Rejected if it loads after them.
   already holds (F10), whether vanilla's fonts draw ¿ ¡ ñ and the accented
   letters, and what replaces the `l10n` files and the `.omwfont`.
 
-- ACTIVE: T9. Find why PfP's references into the Spanish plugins do not
-  resolve (F14). Ran: a check that each target exists (it does), and
-  three variants built in `tmp/t9/` (F16). Next: the VM agent loads V1,
-  V2 and V3 on the English masters and reports PfP's "missing in master
-  file" count and load order for each.
+- DONE: T9. The Spanish plugins' master flag resolves all 660 PfP
+  references and fixes the order; reordering and an `.esp` PfP do not
+  (F18). D6 selected the flag; TOOL-0561 sets it.
 - RESEARCH: T10. Choose how info texts fit in 512 bytes (F14, F17).
   Gate: D5, deferred by the owner on 2026-10-29 with D4: both limits are
   known vanilla limits, not blockers, until vanilla support is decided.

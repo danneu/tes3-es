@@ -31,7 +31,7 @@ the new doc and the successor from the old doc. Do not reopen the old doc.
 
 | # | Doc | Owns | Next |
 | --- | --- | --- | --- |
-| 1 | [vanilla-engine](1-vanilla-engine/README.md) | Making every shipped plugin load in the Construction Set and run in the vanilla engine | PfP's master order from the VM's variant loads (T9), and the compile step once `danmw` is pushed (B2) |
+| 1 | [vanilla-engine](1-vanilla-engine/README.md) | Making every shipped plugin load in the Construction Set and run in the vanilla engine | The compile step once `danmw` is pushed (B2), then the dialogue link audit (T6) |
 
 ## Closed
 

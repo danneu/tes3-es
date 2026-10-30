@@ -1,6 +1,6 @@
 import unittest
 
-from tools.checks.headers import problems
+from tools.checks.headers import header_problems, problems
 
 ENGLISH = ['Morrowind.esm', 'Tribunal.esm', 'Bloodmoon.esm']
 
@@ -40,6 +40,25 @@ class ProblemsTests(unittest.TestCase):
         # It would shift the English masters' cell reference indices.
         found = problems(['Morrowind (es).esp', 'Tribunal.esm'], ENGLISH[1:2], ['Morrowind (es).esp'])
         self.assertIn('a Spanish master comes before an English one', found)
+
+
+class HeaderProblemsTests(unittest.TestCase):
+    def header(self, file_type: str, size: int = 0) -> dict[str, object]:
+        return {'type': 'Header', 'file_type': file_type,
+                'masters': [['Morrowind.esm', 79837557], ['Morrowind (es).esp', size]]}
+
+    def test_a_master_file_passes(self) -> None:
+        self.assertEqual(header_problems(self.header('Esm'), ENGLISH[:1], ['Morrowind (es).esp']), [])
+
+    def test_a_plugin_file_is_reported(self) -> None:
+        # The Construction Set resolves no reference into an unflagged
+        # master (research/1/F18).
+        found = header_problems(self.header('Esp'), ENGLISH[:1], ['Morrowind (es).esp'])
+        self.assertEqual(found, ['file_type is Esp, not Esm'])
+
+    def test_a_spanish_master_size_is_reported(self) -> None:
+        found = header_problems(self.header('Esm', 38657986), ENGLISH[:1], ['Morrowind (es).esp'])
+        self.assertEqual(found, ['master Morrowind (es).esp has size 38657986, not 0'])
 
 
 if __name__ == '__main__':

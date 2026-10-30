@@ -1114,3 +1114,11 @@ Rule: the `script-lines` check (`tools/checks/script_lines.py`) fails a Script `
 Why: the Construction Set drops the rest of a longer line. In `vampdreamScript` the cut fell inside a MessageBox's quotes, so the script shipped with no compiled data; in `VampireCheck` it dropped the button (research/1/F1). OpenMW compiles the whole line, so no playtest showed either.
 
 Rejected: counting UTF-8 bytes, which flags lines that fit; a warning only, since vanilla runs a cut line silently.
+
+## TOOL-0561. Each Spanish plugin is a master file under its .esp name (2026-10-30)
+
+Rule: a translation layer's plugin header says `file_type` Esm, and the plugin keeps its `.esp` name; `tools/checks/headers.py` gates it. tes3conv takes the file type from the output's extension, so `just build` writes the plugin as `.esm` and renames it.
+
+Why: the Construction Set resolves a reference into a master only when the master carries the flag. Unflagged, all 660 of PfP's references into the Spanish plugins went missing, in any order and as an `.esp` too; flagged, none did (research/1/F18). Vanilla also loads master files before plugins, in their master-list order. OpenMW reads the flag but nothing uses it, and orders by `content=`.
+
+Rejected: renaming the plugins `.esm`, which changes every master list, `content=` line and saved load order; leaving PfP's edits missing in vanilla.

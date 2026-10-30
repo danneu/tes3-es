@@ -88,7 +88,11 @@ build layer="": (bsa layer)
         {{split}} join "$dir" "$tmp/$name.json"
         # The Spanish masters' built sizes, which vanilla compares.
         python3 -m tools.build.master_sizes "$tmp/$name.json" "$out"
-        "{{tes3conv}}" "$tmp/$name.json" "$out/$name.esp"
+        # tes3conv takes the file type from the output's extension, not the
+        # header, so the master file is written as .esm and keeps its .esp
+        # name (TOOL-0561).
+        "{{tes3conv}}" --overwrite "$tmp/$name.json" "$tmp/$name.esm"
+        mv "$tmp/$name.esm" "$out/$name.esp"
     done < <({{layout}} plugins "$L")
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
