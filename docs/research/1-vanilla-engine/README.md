@@ -75,6 +75,14 @@ over, and objects may show twice. Confirmed if a vanilla save made
 before entering a renamed cell, then loaded with the plugin, shows lost
 state or doubled objects. Rejected if it plays as in OpenMW.
 
+### H5 -- vanilla loads our PfP before the Spanish plugins it masters
+
+Our `Patch for Purists.esm` is a master file whose masters include the
+three Spanish `.esp` plugins (F12). If vanilla loads every `.esm` before
+any `.esp`, it loads PfP before its own masters. Confirmed if the
+Construction Set or the game refuses PfP, or puts it ahead of the Spanish
+plugins. Rejected if it loads after them.
+
 ## Task ledger
 
 ### Phase 1 -- establish evidence
@@ -100,7 +108,8 @@ state or doubled objects. Rejected if it plays as in OpenMW.
   warning log. Then do the same for the `pfp-es` and
   `expansion-delay-es` plugins and the errata plugin, each on top of the
   core plugins. Also open one renamed cell, such as `Roca del Cuervo,
-  Bar`, and its English twin, and report what each shows (tests H4). The first run stopped after 28 minutes, so `Morrowind (es)`
+  Bar`, and its English twin, and report what each shows (tests H4).
+  Report where PfP lands in the load order (tests H5). The build is F12. The first run stopped after 28 minutes, so `Morrowind (es)`
   and `Tribunal (es)` have not been checked. Record it as the next
   finding; it tests H1.
 - TODO: T6. Audit dialogue links in the repo: list each info whose

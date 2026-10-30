@@ -204,3 +204,22 @@
 - Uncertainty: a mod layer's JSON holds only its scripts' strings, so no
   check reads the mod plugins' full lines yet. T5 tests the fixes in the
   Construction Set.
+
+### F12 -- the T5 build, and PfP as a master with plugin masters
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commit and worktree state: `48aa2068` on `worktree-aaa`, clean.
+- Commands, inputs, or reproduction: `just playtest-build`, then each
+  built plugin's header read back with tes3conv.
+- Measurements or examples: every Spanish master's recorded size matches
+  its built file: `Morrowind (es).esp` 38657986, `Tribunal (es).esp`
+  4256735, `Bloodmoon (es).esp` 3968965, `Patch for Purists.esm` 6096769,
+  `Expansion Delay.ESP` 10565. The built `Patch for Purists.esm` has file
+  type Esm and lists the three English masters, then the three Spanish
+  `.esp` plugins. `Expansion Delay.ESP` is an Esp.
+- Observation: OpenMW loads content files in `content=` order. The
+  vanilla engine is said to load every master file (`.esm`) before any
+  plugin (`.esp`).
+- Inference: if so, vanilla loads our `Patch for Purists.esm` before
+  the Spanish plugins it masters. H5 states this as a test.
+- Uncertainty: the vanilla load-order rule is not checked here.
