@@ -256,3 +256,57 @@
 - Uncertainty: the mod and errata plugins were not run. The build
   machine needs SSH read access to the private `danmw` and `dannet`.
 - Next action: B2, once `danmw` is pushed and a revision can be pinned.
+
+### F14 -- T5: the Construction Set loads the 48aa2068 build
+
+- Date and investigator: 2026-10-29, the VM agent, by message to the
+  orchestrator session. Copies only; nothing saved or recompiled.
+- Commit and worktree state: the build of F12.
+- Commands, inputs, or reproduction: run 1 loads the English masters and
+  the three core plugins; run 2 loads all nine files. Each box of the
+  whole load was answered; an earlier driver stopped partway, so the
+  0.0.6 counts of F1 were incomplete. The box texts sit in the VM
+  agent's scratchpad (`vm-es2/run1-warnings.log`,
+  `vm-es2/run2-warnings.log`), outside the repo. Boxes are assigned to a
+  plugin offline: the last loaded file that holds the quoted id.
+- Measurements, run 1:
+  - No master-version box, and no "missing in master file" box for
+    `Bloodmoon (es)`; all 380 Raven Rock references use index 3.
+  - One "1 duplicate references were removed" box, naming no file; 0.0.6
+    had it too, and no English-only load was run.
+  - 471 "Chunk size N too big in chunk FNAM ... Max size is 32" boxes:
+    the CS cuts each name over 31 bytes (F4).
+  - 575 "Infostring is too long" boxes. The English masters hold infos
+    of exactly 512 characters and raise none. Reproduced in this repo:
+    575 core infos are over 512 cp1252 bytes (523, 23 and 29 by plugin),
+    and 596 are 512 or more.
+  - 782 "String is different" Previous boxes and 738 Following.
+  - The `danmw-vanilla` count of both script lines differs from F11 by
+    the `\r` the CS counts; both lines compile.
+  - `Bloodmoon (es)` deletes the cell `Raven Rock, Bar` and its 380
+    references; `Roca del Cuervo, Bar` holds 380 new ones with the same
+    object ids. Nothing shows twice.
+- Measurements, run 2:
+  - The CS accepts PfP and loads its masters as `Morrowind.esm`,
+    `Tribunal.esm`, `Bloodmoon.esm`, `Bloodmoon (es)`, `Tribunal (es)`,
+    `Morrowind (es)`, then PfP, then the other plugins.
+  - 660 "missing in master file" boxes for PfP in 157 cells: exactly
+    every PfP reference into a Spanish master (indices 4 to 6). Its
+    references into the English masters resolve.
+  - "199 duplicate references were removed"; two Voice infos name cells
+    the CS cannot find, `Tierra Salvaje` and `Caverna del Encarnado`.
+  - PfP's own: 224 chunk-size, 389 infostring, 171 Previous and 55
+    Following boxes. Errata: 3 Previous and 1 Following, all in `Hello`.
+    Expansion Delay: none.
+- Observation: H1 is confirmed. F1's master blockers and both script
+  lines are gone. Two limits are new: an info text holds at most 512
+  bytes, and a name is cut at 31.
+- Inference: H5 is confirmed in a new form: the CS loads the Spanish
+  plugins before PfP, but in reverse, so PfP's master indices 4 to 6 no
+  longer name the plugins they meant. H4's risk looks real: a save's
+  state for the bar's old references points at deleted ones.
+- Competing interpretations: the PfP references may fail for another
+  reason than the reversed order, such as how the CS maps an `.esp`
+  master of an `.esm`. The duplicate-reference box may come from the
+  English masters.
+- Uncertainty: no game run, so H4 is untested in play.

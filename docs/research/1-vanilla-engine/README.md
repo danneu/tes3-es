@@ -103,15 +103,9 @@ plugins. Rejected if it loads after them.
 
 ### Phase 2 -- after roadmap A1 and A2 land
 
-- TODO: T5. Ask the VM agent to load a fresh build of all three plugins
-  through to the end of the reference checks, and send back the full
-  warning log. Then do the same for the `pfp-es` and
-  `expansion-delay-es` plugins and the errata plugin, each on top of the
-  core plugins. Also open one renamed cell, such as `Roca del Cuervo,
-  Bar`, and its English twin, and report what each shows (tests H4).
-  Report where PfP lands in the load order (tests H5). The build is F12. The first run stopped after 28 minutes, so `Morrowind (es)`
-  and `Tribunal (es)` have not been checked. Record it as the next
-  finding; it tests H1.
+- DONE: T5. The Construction Set load of the F12 build, core and all
+  nine files (F14). It confirms H1, confirms H5 in a reversed form, and
+  finds two new limits: names over 31 bytes and infos over 512 bytes.
 - TODO: T6. Audit dialogue links in the repo: list each info whose
   previous or next id exists in no loaded file, and each order change
   that no later file restores. Compare each with its upstream record to
@@ -120,6 +114,16 @@ plugins. Rejected if it loads after them.
   setup in F5: which `fallback=` settings `layers/core/assets/Morrowind.ini`
   already holds (F10), whether vanilla's fonts draw ¿ ¡ ñ and the accented
   letters, and what replaces the `l10n` files and the `.omwfont`.
+
+- TODO: T9. Find why PfP's references into the Spanish plugins do not
+  resolve (F14): test a PfP whose masters are listed in the order the CS
+  loads them, and one built as an `.esp`. Record which loads clean.
+- RESEARCH: T10. Choose how info texts fit in 512 bytes: 575 core infos
+  are over (F14), and PfP has more. Gate: an owner decision (D5), since
+  shortening is prose work and OpenMW has no such limit.
+- TODO: T11. Find the two Voice infos whose cells the CS cannot find
+  (`Tierra Salvaje`, `Caverna del Encarnado`, F14) and whether the cell
+  names or the conditions are wrong.
 
 ## Rejected
 
@@ -130,7 +134,10 @@ None yet.
 - F3 measures `vampdreamScript` line 65 at 516 bytes; F1 says 519. Both
   are over the limit, but the gap may mean the VM agent counts tabs or
   the line ending differently. Settle it before the check's limit is
-  fixed.
+  fixed. Settled by F14: the CS counts the `\r` of each line ending.
+  `script-lines` does not, so it may pass a line one byte too long; no
+  core line is within 9 bytes of the limit, and B2's `danmw-vanilla`
+  step fails on such a line.
 - The release zips and the built `.esp` files may differ from the source
   JSON; F2 to F4 read the source only.
 

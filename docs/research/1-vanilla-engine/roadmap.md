@@ -64,7 +64,12 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
 
 ## Unscoped
 
-- [ ] Renamed cells in vanilla. Waits on T5 (H4, F9).
+- [ ] Renamed cells in vanilla. T5 found the risk real but untested in
+  play (H4, F9, F14).
+- [ ] PfP's references into the Spanish plugins resolve. Waits on T9.
+- [ ] No info text over 512 bytes, and a check holds the limit. Waits on
+  T10 (D5).
+- [ ] The two Voice infos' cells. Waits on T11.
 - [ ] Dialogue link fixes and a link check. Waits on T6.
 - [ ] Vanilla install: `Morrowind.ini` settings, fonts, LEEME steps.
   Waits on T7.
