@@ -181,6 +181,17 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(catalog.first_text(index["misc/a"]), "spoken")
         self.assertIsNone(catalog.first_text([]))
 
+    def test_a_dialogue_line_wins_over_a_say_subtitle(self) -> None:
+        sources = catalog.sources_from_records(
+            [
+                {"type": "Script", "id": "s", "text": 'Say "Vo\\D\\M\\Flw_DM003.mp3" "Thank you."\n'},
+                self.info("1", "Vo\\d\\m\\Flw_DM003.mp3", "Careful with that, friend!"),
+            ],
+            "Morrowind",
+        )
+        index = catalog.index_sources(sources)
+        self.assertEqual(catalog.first_text(index["d/m/flw_dm003"]), "Careful with that, friend!")
+
     def test_a_mods_other_words_for_a_clip_are_listed_once(self) -> None:
         # A mod that rewrites a vanilla subtitle often writes what the actor
         # says (PfP's "Curse this weather." on Hlo_OM074, which core had

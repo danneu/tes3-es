@@ -317,8 +317,12 @@ def mod_english(english: Iterable[Source], mods: Iterable[Source]) -> list[dict[
 
 
 def first_text(sources: Iterable[Source]) -> str | None:
-    """Return the first non-empty text among sources, or None."""
-    for source in sources:
+    """Return the first non-empty text among sources, or None. A dialogue
+    line wins over a script's Say subtitle: the dialogue text is what the
+    voice-text check holds a clip to, and a Say subtitle can name the wrong
+    clip (devalFollow says "Thank you." on the Hit line Flw_DM003)."""
+    ordered = sorted(sources, key=lambda source: source.kind != "info")
+    for source in ordered:
         text = source.text.strip()
         if text:
             return text
