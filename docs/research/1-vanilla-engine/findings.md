@@ -1,0 +1,206 @@
+# Findings
+
+### F1 -- Construction Set report on release 0.0.6
+
+- Status: reported by the VM agent; F2 to F4 check parts of it.
+- Date and investigator: 2026-10-29, the agent that runs the Construction
+  Set in a VM, relayed by the owner.
+- Commands, inputs, or reproduction: release 0.0.6 loaded in the
+  Construction Set. The run stopped 28 minutes in, during the reference
+  checks.
+- Observation, as reported:
+  1. The Construction Set rewrote 187 of the 326 Spanish scripts when it
+     recompiled them. The agent's `vanilla_bytecode` reproduces the
+     Construction Set's bytes on all 326.
+  2. `vampdreamScript` line 65 is refused: the 512-byte cut falls inside
+     the message's quotes, so the saved script has no bytecode.
+     `VampireCheck` line 31 compiles, but the cut drops `, "Aceptar"` and
+     the message shows no button.
+  3. `Bloodmoon (es)` lists no `Tribunal.esm`; 11,005 of its references
+     point at master 2. The Construction Set reported each reference it
+     checked as "missing in master file".
+  4. The headers record size 0 for the Spanish masters. The Construction
+     Set warns "One or more plugins could not find the correct versions
+     of the master files".
+  5. 471 names are cut at 31 bytes, for example "Habilidad desatada:
+     cuerpo a cu".
+  6. Hundreds of "Previous/Following string is different" warnings. In
+     `VA_VampMarara` (Morrowind (es)) one line's next id,
+     `11318314972648532137`, is in no file.
+  7. Only the end of the warning log was seen, all from `Bloodmoon (es)`.
+- Inference: items 1 to 5 block or break vanilla; item 6 may hold real
+  bugs; item 7 leaves the other two plugins unchecked.
+- Uncertainty: the cause in item 3 is the agent's inference, not tested.
+- Next action: check items 2 to 5 in the repo (F2 to F4); T5 tests item 3.
+
+### F2 -- master lists and sizes in the source headers
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commit and worktree state: branch `worktree-aaa` from `origin/master`,
+  clean.
+- Commands, inputs, or reproduction: read `masters` from each
+  `layers/core/plugins/<plugin>/00_Header.json`.
+- Measurements or examples:
+  - `Morrowind (es)`: `Morrowind.esm` 79837557.
+  - `Tribunal (es)`: `Morrowind.esm` 79837557, `Tribunal.esm` 4565686,
+    `Morrowind (es).esp` 0.
+  - `Bloodmoon (es)`: `Morrowind.esm` 79837557, `Bloodmoon.esm` 9631798,
+    `Morrowind (es).esp` 0, `Tribunal (es).esp` 0.
+- Observation: F1 items 3 and 4 hold. The size 0 entries follow
+  the size rule then in force, which chose 0 because "the engine compares names only".
+  That is true of OpenMW, not of the Construction Set.
+- Inference: that size rule needs a vanilla-safe replacement (TOOL-0559
+  replaced it). The build
+  already writes real sizes for the errata plugin
+  (`tools/build/errata.py`), so the code exists.
+
+### F3 -- script lines over 512 bytes
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: split each Script record's `text` on
+  `\r\n`, strip leading spaces and tabs, and count cp1252 bytes.
+- Measurements or examples: `VampireCheck` line 31, 523 bytes;
+  `vampdreamScript` line 65, 516 bytes. No other line in the three
+  plugins is over 512.
+- Observation: F1 item 2 holds; only these two lines need fixing.
+- Uncertainty: F1 gives 519 bytes for `vampdreamScript`. See the README's
+  open questions.
+
+### F4 -- names over 31 bytes
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: count cp1252 bytes in every record's
+  `name`, skipping Cell and Header records.
+- Measurements or examples:
+  - `Morrowind (es)`: 430 (Alchemy 174, Book 91, Spell 59, MiscItem 35,
+    Clothing 24, Armor 20, Weapon 13, Activator 6, Container 3,
+    Ingredient 3, Door 1, Apparatus 1).
+  - `Tribunal (es)`: 12 (Armor 8, Spell 1, Weapon 1, Npc 1, Book 1).
+  - `Bloodmoon (es)`: 29 (Armor 12, Weapon 7, Book 6, Region 1, Spell 1,
+    Container 1, Clothing 1).
+  - Counted in UTF-8 instead, the totals would be 510, 18 and 33.
+- Observation: F1 item 5's 471 matches the cp1252 count, so the agent
+  counted bytes as the engine stores them.
+- Inference: DEC-0025 allows these names. Vanilla needs a new rule or
+  shorter names (D4).
+
+### F5 -- the OpenMW-only setup
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: listed `layers/core/assets` and
+  searched the repo for the OpenMW config.
+- Observation: OpenMW reads `layers/core/assets/Fonts/TES3ES_Cards.omwfont`
+  and the `l10n` folder; the README tells players to paste `fallback=`
+  lines into `openmw.cfg`. The repo also holds
+  `layers/core/assets/Morrowind.ini` and `layers/core/ini/Morrowind.json`.
+- Uncertainty: not checked whether that `Morrowind.ini` is what vanilla
+  needs, or what vanilla's fonts can draw. T7 covers this.
+
+### F6 -- the mod plugins share the header and script problems
+
+- Date and investigator: 2026-10-29, orchestrator session, prompted by a
+  side agent's note that F1 covered only the core zip.
+- Commands, inputs, or reproduction: read `layers/pfp/plugins/Header.json`,
+  `layers/expansion-delay/plugins/Header.json` and
+  `layers/pfp/plugins/Script.json`.
+- Observation: the mod headers in the repo hold only a description;
+  `tools/mods/generate.py#Generator.header` writes the masters at build
+  time, with size 0 for the Spanish ones, by the size rule then in force. `pfp` translates 51
+  Script records, and none stores bytecode in the layer JSON.
+- Inference: F1 items 3 and 4 likely apply to the mod plugins too. Their
+  scripts likely ship the mod's original bytes, as the core ones do (F1
+  item 1). Superseded for item 4 by F8: the mod headers already carry
+  built sizes.
+- Uncertainty: no mod or errata plugin has been loaded in the
+  Construction Set, and the built mod headers were not read. T5 and T8
+  cover this.
+
+### F7 -- where `vanilla_bytecode` lives and what it offers
+
+- Date and investigator: 2026-10-29, orchestrator session; location from
+  the owner.
+- Commands, inputs, or reproduction: read
+  the crate `~/Code/tes3-browser/rs/crates/vanilla_bytecode/`: its
+  `Cargo.toml`, its library root and `compile::Names`, and its git log; read this repo's
+  `flake.nix` and `justfile`.
+- Observation: the crate is committed in the `danmw` repo (GitHub
+  `danneu/danmw`, checked out at `~/Code/tes3-browser`), last at
+  `6273ef3a`. It is a library only, with no binary. `compile(text, names)`
+  needs a `Names` that answers for every global, record id and script
+  local in the whole load order, because the bytes depend on the kind of
+  record an argument names. It documents that a clean compile can repeat
+  the Construction Set's own mistakes, and returns a `Warning` for them.
+  This repo already builds tes3conv from GitHub with
+  `rustPlatform.buildRustPackage` in `flake.nix` and calls it from the
+  `justfile`.
+- Inference: the build needs a command it can call on a built plugin and
+  its load order. The tes3conv pattern, a pinned flake package, fits.
+- Uncertainty: the crate's API may change while its repo is active; a
+  pinned revision guards that. Not checked: how fast it compiles all
+  scripts.
+
+### F8 -- only the core headers wrote size 0
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: read
+  `tools/mods/generate.py#Generator.header`, `tools/mods/renames.py#parent_size`,
+  `tools/build/errata.py#header` and `#set_header`.
+- Observation: the mod generator writes each Spanish master's built size
+  and refuses to run before the parent is built. The errata writes built
+  sizes, falling back to 0 only for a plugin not yet built, and it is
+  built last. The old size rule's text said mod layers wrote 0; the code did not.
+- Inference: F1 item 4 was a core-only problem. Roadmap A2 needs only the
+  core build.
+
+### F9 -- renamed cells carry new copies of their objects
+
+- Date and investigator: 2026-10-29, orchestrator session; raised by a side
+  agent's note.
+- Commands, inputs, or reproduction: counted `"mast_index"` values in
+  `layers/core/plugins/Bloodmoon (es)/23_Cell/`.
+- Measurements or examples: before roadmap A1, 11,005 references had
+  index 2 (`Bloodmoon.esm`) and 10,921 had index 0 (the plugin's own).
+  The same counts sit in pairs of cells, for example `Raven Rock, Bar`
+  and `Roca del Cuervo, Bar` with 380 each.
+- Observation: an interior cell is known by its name, so a renamed cell
+  is a new cell. `tools/edit/rename_cell.py` keeps the English cell's
+  references and gives the Spanish cell its own copies.
+- Inference: OpenMW plays this as intended. Vanilla is unchecked: a save
+  made before the rename may lose the state of the objects it moved, and
+  objects might show twice if the English cell stays reachable.
+- Uncertainty: not checked in vanilla or the Construction Set. H4 and T5
+  cover this.
+
+### F10 -- `Morrowind.ini` is already translated
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: read `tools/build/ini_text.py`.
+- Observation: the layer keeps the player-facing `Morrowind.ini` strings
+  (the character questions, the level-up messages) as records, and
+  `just build` packs them into `layers/core/assets/Morrowind.ini`, the
+  file the release ships and openmw-iniimporter reads.
+- Inference: the vanilla engine reads that file directly, so the
+  `fallback=` part of F5 may already be done. T7 checks whether the
+  shipped ini covers every `fallback=` line.
+
+### F11 -- roadmap A in the tree
+
+- Date and investigator: 2026-10-29, orchestrator session.
+- Commands, inputs, or reproduction: `just build core`, then tes3conv
+  back to JSON on each built plugin; `python3 -m tools.checks.headers`;
+  `python3 -m tools.checks.script_lines`.
+- Measurements or examples:
+  - `Bloodmoon (es)`'s built header lists `Morrowind.esm`, `Tribunal.esm`,
+    `Bloodmoon.esm`, `Morrowind (es).esp` 38658027 and
+    `Tribunal (es).esp` 4256735; `Tribunal (es)`'s lists
+    `Morrowind (es).esp` 38658027. Each matches the built file's size.
+  - 11,005 references moved from master index 2 to 3; no other index
+    changed.
+  - `VampireCheck` line 31 is 503 bytes and `vampdreamScript` line 65 is
+    480. The longest core script line is now 503 bytes; 24 lines are
+    over 450.
+- Observation: the master lists and sizes F1 items 3 and 4 named are
+  fixed in the build, and `script-lines` gates F1 item 2.
+- Uncertainty: a mod layer's JSON holds only its scripts' strings, so no
+  check reads the mod plugins' full lines yet. T5 tests the fixes in the
+  Construction Set.

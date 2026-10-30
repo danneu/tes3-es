@@ -4,7 +4,7 @@ Work is organized as passes. Each pass has its own tooling and a "done"
 test and is finished before the next starts, so later passes build on
 settled text. The in-game loop (see a bad line, `just find`, edit, `just
 build`) runs alongside every pass; its fixes go wherever they belong.
-Every numbered pass is closed. Background:
+Passes 1 to 7 are closed; pass 8 is open. Background:
 `docs/evidence/191/20260903-project-status.md`; details of each item are in
 its entry and in git history.
 
@@ -99,6 +99,20 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       (DEC-0158)
 - [x] Each change recorded in `layers/core/terms/`; `just lint` clean
       (DEC-0159)
+
+## 8. Vanilla engine
+
+Every shipped plugin loads in the Construction Set and plays in the
+vanilla engine, with OpenMW unchanged. The slices and their evidence live
+in `docs/research/1-vanilla-engine/roadmap.md`.
+
+- [x] Plugin headers and script lines (research/1 roadmap A; TOOL-0559,
+      TOOL-0560)
+- [ ] Compiled script bytes (research/1 roadmap B)
+- [ ] Names within 31 bytes (research/1 roadmap C)
+- [ ] Dialogue links and the vanilla install
+- [ ] Done: each shipped plugin loads in the Construction Set with no
+      master, script or reference warning the plugin causes
 
 ## Deferred
 
