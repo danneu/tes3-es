@@ -346,24 +346,22 @@ class State:
 
     def spanish_paths(self) -> set[str]:
         """Return the casefolded relative paths that already have Spanish audio."""
-        root = self.spanish_root
-        if not root.is_dir():
-            return set()
-        return {
-            path.relative_to(root).as_posix().casefold()
-            for path in root.rglob("*")
-            if path.is_file() and path.suffix.casefold() == ".mp3"
-        }
+        root = str(self.spanish_root)
+        found: set[str] = set()
+        for directory, listing in self.store.dirs.walk(root):
+            relative = Path(os.path.relpath(directory, root)).as_posix()
+            prefix = "" if relative == "." else relative + "/"
+            found.update((prefix + name).casefold() for name in listing.files
+                         if name.casefold().endswith(".mp3"))
+        return found
 
     def candidate_paths(self) -> set[str]:
         """Return the casefolded relative paths that have at least one candidate."""
-        root = self.store.candidate_root
-        if not root.is_dir():
-            return set()
+        root = str(self.store.candidate_root)
         found: set[str] = set()
-        for meta in root.rglob("*.json"):
-            if store.is_candidate_id(meta.stem):
-                relative = meta.parent.relative_to(root).as_posix()
+        for directory, listing in self.store.dirs.walk(root):
+            if directory != root and store.candidate_ids_in(listing):
+                relative = Path(os.path.relpath(directory, root)).as_posix()
                 found.add(f"{relative}.mp3".casefold())
         return found
 

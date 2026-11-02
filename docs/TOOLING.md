@@ -1138,3 +1138,11 @@ Rule: `just font` also draws TES3ES Cards as `TES3ES_Cards_Vanilla.fnt` and `.te
 Why: vanilla draws only bitmap fonts, and Morrowind.exe maps each byte to a CP437 slot; the game's fonts have no ¿ ¡ Ñ (research/1/F20, F21).
 
 Rejected: patching the game's font (Bethesda's licence, TOOL-0374). Drawing Á Í Ó Ú apart from A I O U, which needs an exe patch or a vanilla-only build (research/1/D8).
+
+## TOOL-0564. The voice UI lists its trees once per change (2026-11-02)
+
+Rule: the voice UI reads the Spanish clips and the candidates through `tools/voice/ui/dircache.py#DirCache`, which keeps each directory's listing, and the metadata read from it, under the directory's mtime; a directory changed within `RACY_NS` is read afresh. Writers replace files whole, so every change moves an mtime.
+
+Why: each review decision refetched the queue and the sidebar counts, which walked every clip and candidate file: 7 s and 9 s, and the server's threads share one interpreter, so the next Use waited. They now take 0.2 s.
+
+Rejected: an index updated by the server's own writes, which goes stale when git or a CLI tool changes the files; refetching only the changed counts, which leaves every other request slow.

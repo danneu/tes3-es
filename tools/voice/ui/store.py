@@ -18,6 +18,7 @@ import uuid
 from tools.tree.atomic import atomic_binary
 from tools.voice import tones
 from tools.voice.ui import eleven
+from tools.voice.ui.dircache import DirCache, Listing
 
 
 CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
@@ -155,6 +156,12 @@ def prepare_tones(given: object) -> dict[str, dict[str, Any]]:
     return prepared
 
 
+def candidate_ids_in(listing: Listing) -> list[str]:
+    """Return the candidate ids a candidate directory's listing holds, oldest first."""
+    return [name[: -len(".json")] for name in listing.files
+            if name.endswith(".json") and is_candidate_id(name[: -len(".json")])]
+
+
 class SkipConflict(Exception):
     """Raised when a file that already has Spanish audio is marked as no speech."""
 
@@ -176,6 +183,9 @@ class Store:
         # for several entries per line, and parsing the file each time made
         # opening a large bank take seconds.
         self._provenance_cache: tuple[tuple[int, int, int], dict[str, Any]] | None = None
+        # The candidate tree and the Spanish clips, listed once per change:
+        # the review queue and the counts read every line's candidates.
+        self.dirs = DirCache()
 
     # --- voices.json ------------------------------------------------------
 
@@ -344,14 +354,8 @@ class Store:
 
     def candidate_ids(self, path: str) -> list[str]:
         """Return the candidate ids present for a voice file, oldest first."""
-        directory = self.candidate_dir(path)
-        if not directory.is_dir():
-            return []
-        ids: list[str] = []
-        for entry in directory.iterdir():
-            if entry.suffix == ".json" and is_candidate_id(entry.stem):
-                ids.append(entry.stem)
-        return sorted(ids)
+        found = self.dirs.listing(str(self.candidate_dir(path)))
+        return candidate_ids_in(found) if found is not None else []
 
     def candidate_files(self, path: str, candidate_id: str) -> tuple[Path, Path, Path]:
         """Return the (raw mp3, normalized mp3, metadata) paths of a candidate."""
@@ -366,16 +370,21 @@ class Store:
 
     def candidates(self, path: str) -> list[dict[str, Any]]:
         """Return the metadata of every candidate for a voice file."""
-        promoted = self.provenance_for(path) or {}
-        found: list[dict[str, Any]] = []
-        for candidate_id in self.candidate_ids(path):
-            _raw, normalized, meta_path = self.candidate_files(path, candidate_id)
-            meta = read_json(meta_path, {})
-            meta["candidate"] = candidate_id
-            meta["exists"] = normalized.is_file()
-            meta["promoted"] = promoted.get("candidate") == candidate_id
-            found.append(meta)
-        return found
+        directory = self.candidate_dir(path)
+
+        def read(listing: Listing) -> list[dict[str, Any]]:
+            metas: list[dict[str, Any]] = []
+            for candidate_id in candidate_ids_in(listing):
+                meta = read_json(directory / f"{candidate_id}.json", {})
+                meta["candidate"] = candidate_id
+                meta["exists"] = f"{candidate_id}.mp3" in listing.files
+                metas.append(meta)
+            return metas
+
+        promoted = (self.provenance_for(path) or {}).get("candidate")
+        found = self.dirs.derive(str(directory), "candidates", read) or []
+        return [{**copy.deepcopy(meta), "promoted": promoted == meta["candidate"]}
+                for meta in found]
 
     def write_candidate(
         self, path: str, candidate_id: str, raw: bytes, meta: dict[str, Any]
