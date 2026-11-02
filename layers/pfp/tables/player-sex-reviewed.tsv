@@ -1616,7 +1616,7 @@ Patch for Purists.esm	306538261525311006	Hello	Voice	c1db391751ef	none	pfp-sweep
 Patch for Purists.esm	310036810164644754	Hello	Voice	547b3d35ad78	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
 Patch for Purists.esm	316024808127337158	Hello	Voice	8a3f1ed90f60	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
 Patch for Purists.esm	394776111405613358	Hello	Voice	4391ebc29ca8	twin	pfp-p5-1-999	caballero	address	The legionary addresses the player by the Legion rank Knight; a female player is "caballera", as core's split twins have it.
-Patch for Purists.esm	400128951413329415	Hello	Voice	d344aa2812e5	none	voice-clipped			takes the clip's "Buenos días, ciudadano."; six filters leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7))
+Patch for Purists.esm	400128951413329415	Hello	Voice	d344aa2812e5	none	voice-clipped			takes the clip's "Buenos días, ciudadano."; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7)); owner ruling 2026-11-02
 Patch for Purists.esm	511813397160725122	Hello	Voice	5511579a6688	none	pfp-sweep-1			
 Patch for Purists.esm	579512033279598835	Hello	Voice	4585c61b1584	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	601818622925914408	Hello	Voice	c686235c891d	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
@@ -1768,7 +1768,7 @@ Patch for Purists.esm	3152928352849928005	Hello	Voice	345056945060	none	pfp-p5-1
 Patch for Purists.esm	3164828765132991183	Hello	Voice	452d6f14fc60	twin	pfp-p5-1-999	forastero	address	The NPC addresses the player as an outlander; a female player is 'forastera'.
 Patch for Purists.esm	3172196521357826842	Hello	Voice	7e52275cf55d	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	3181268402198810719	Hello	Voice	189f2498d83c	twin	pfp-p5-1-999	Nuestro buen amigo	third person	The Khajiit greets the approaching player as "our good friend"; a female player is "Nuestra buena amiga", as core's twins split it.
-Patch for Purists.esm	3187032021168338085	Hello	Voice	f500b0795bb7	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
+Patch for Purists.esm	3187032021168338085	Hello	Voice	1496cc1b73bf	none	voice-clipped			takes core's reviewed wording on its clip; no word genders the player
 Patch for Purists.esm	3206715736209571494	Hello	Voice	8d983ea243a9	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	3219116488220613922	Hello	Voice	511aceb55ff4	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	3227219824225171598	Hello	Voice	1603c0644086	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
@@ -1863,7 +1863,7 @@ Patch for Purists.esm	20802324313187026090	Hello	Voice	0b56d2264cc5	none	pfp-p5-
 Patch for Purists.esm	21160225191022830390	Hello	Voice	d320270ca5e7	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	21963287313116215245	Hello	Voice	156a7bf33ef2	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	22209208291370625010	Hello	Voice	8b0b2444ef2d	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
-Patch for Purists.esm	22631196693193331427	Hello	Voice	6c79791b8016	none	pfp-sweep-1			
+Patch for Purists.esm	22631196693193331427	Hello	Voice	425a6c0d598d	none	voice-clipped			takes the clip's "ciudadano"; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7)); owner ruling 2026-11-02
 Patch for Purists.esm	23094276101811824373	Hello	Voice	3e2da1be8f9e	twin	pfp-p5-1-999	Bienvenido, amigo	address	The greeting welcomes the player as a friend; a female player is 'Bienvenida, amiga'.
 Patch for Purists.esm	23619288203059514507	Hello	Voice	452d6f14fc60	twin	pfp-p5-1-999	forastero	address	The Dunmer greets the player as "outlander"; forastero becomes forastera for a female player.
 Patch for Purists.esm	23760160842104216771	Hello	Voice	baed96f400ca	twin	pfp-p5-1-999	forastero	address	The NPC addresses the player as an outlander; a female player is 'forastera'.
@@ -1874,7 +1874,7 @@ Patch for Purists.esm	24172299772232625404	Hello	Voice	40cd17e378e7	none	pfp-p5-
 Patch for Purists.esm	24524271201166732754	Hello	Voice	99193a9786fa	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	24637219612423518261	Hello	Voice	aa9d979341e8	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	24757150332648318318	Hello	Voice	569006f5e084	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
-Patch for Purists.esm	25213172192161325476	Hello	Voice	a3c4850c74cc	none	pfp-sweep-1			
+Patch for Purists.esm	25213172192161325476	Hello	Voice	fa569f388b21	none	voice-clipped			takes the clip's "ciudadano"; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7)); owner ruling 2026-11-02
 Patch for Purists.esm	25327295751085123013	Hello	Voice	4924b6e628ec	none	voice-clipped			takes core's reviewed wording; no word genders the player (sirviente/sirvienta is the speaker)
 Patch for Purists.esm	25401106312916119510	Hello	Voice	e95a6b5ec8ad	none	owner			Takes core's wording on its Spanish clip; nothing in it genders the player.
 Patch for Purists.esm	25792325082521632533	Hello	Voice	91e55090f056	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
