@@ -32,7 +32,7 @@ import argparse
 import json
 import sys
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -152,6 +152,9 @@ class Dropped:
     candidate: bool
     moved: list[Line]
     others: list[Line]
+    # Twins on the clip a mod layer's build placed: its next build moves
+    # them back (tools/mods/generate.py#Generator.split).
+    rebuilt: list[Line] = field(default_factory=list)
 
 
 def resolve(target: str, lines: list[Line]) -> str:
@@ -186,10 +189,12 @@ def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
     own = [line for line in users if line.male is not None
            and align.twin_sound(line.rec, line.male) == "own"]
     others = [line for line in users if line not in own]
+    rebuilt = [line for line in own if not line.writable]
+    own = [line for line in own if line.writable]
     if dry_run:
         kept = (name is not None and store.is_candidate_id(candidate)
                 and clips.candidate_files(name, candidate)[2].is_file())
-        return Dropped(name or key, file, name is not None, kept, own, others)
+        return Dropped(name or key, file, name is not None, kept, own, others, rebuilt)
     if file is not None:
         file.unlink()
         for parent in file.parents:
@@ -207,7 +212,7 @@ def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
     moved: list[Line] = []
     for male in dict.fromkeys(line.male_sound() for line in own):
         moved += move_twins(lines, male, own=False)
-    return Dropped(name or key, file, name is not None, removed, moved, others)
+    return Dropped(name or key, file, name is not None, removed, moved, others, rebuilt)
 
 
 def line_texts(lines: list[Line]) -> dict[str, set[str]]:
@@ -302,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  twin {line.id} back on {line.male_sound()}")
         for line in done.others:
             print(f"  plays English again: {line.id}")
+        for line in done.rebuilt:
+            print(f"  twin {line.id}: run `just build {layer}` to move it back")
     cache.save()
     return 0
 

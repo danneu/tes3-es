@@ -70,6 +70,37 @@ Patch for Purists changes the sound path of 140 vanilla lines
   own audio holds that clip, as it does for core's; that moves the path
   only, never the text, so no cycle forms.
 
+- D8. One voice UI and one fill serve every layer. `just voice-ui`
+  lists each layer's catalog together (core's as now, a mod layer's
+  owned paths), every entry carrying its layer; a bank holds all its
+  layers' lines, shown with a layer badge and a layer filter. A line's
+  own state (its clip, mark, candidates, provenance, direction, cached
+  audio) is read and written through the store of the layer that owns
+  its path; a bank's state (its voice and tags, the tag and direction
+  history of its clips in use) spans every layer, so a PfP take is made
+  with core's history in view. A mod layer whose build is stale lists
+  its lines read-only with the rebuild command; the other layers work.
+  `just voice-fill <bank>` fills every layer's lines of the bank;
+  `--layer` narrows it. The README bar stays core's.
+- D9. The unified catalog lists each path once, under its owning layer.
+  Core's catalog lists every English recording, so a mod layer's owned
+  entry replaces core's entry for that key in place (core's order and
+  group kept; a mod twin entry after its male). Two layers owning one
+  key (sibling mod layers, which subtract only their ancestors) are
+  refused, naming both. Core's existing marks on mod-owned paths (46 for
+  PfP, the no-text marks of RI5) stay in core's file but are never shown
+  or rewritten.
+- D10. The server holds one bundle per layer (store, audio root, tones,
+  pronunciations, audio cache, catalog cache, voiced lines, stale
+  message) and resolves each entry's bundle by the entry's layer; a
+  line's action uses only that bundle, a bank's action (voice, tags,
+  samples, clone) only core's. Read views (review queue, history, bank
+  header) read the layers' provenance and directions merged by path,
+  which D9 makes safe. URLs and front-end keys stay path-only. A stale
+  mod layer lists its cached catalog read-only (a write is refused with
+  the rebuild command); with no cache its lines are left out and core's
+  entries for its keys show instead.
+
 ## Invariants
 
 - I1. D1 never moves a line whose words differ from the master's, nor
@@ -83,6 +114,10 @@ Patch for Purists changes the sound path of 140 vanilla lines
   core's, and the bundle's staging refuses a file both would write.
 - I4. No voice tool or check reads a mod layer's built records older
   than their inputs (D4).
+- I5. The unified catalog lists each path once, under its owning layer
+  (D9), and the voice UI and fill never write another layer's parts for
+  it. Core's files may hold marks on a mod-owned path from before (D9);
+  nothing reads or writes them.
 
 ## Proof obligations
 
@@ -102,7 +137,17 @@ Patch for Purists changes the sound path of 140 vanilla lines
 - PO6. The pfp zip, the bundle and the play profile contain the layer's
   clips, and the bundle refuses a path core and the mod both ship (a
   staging test).
-- PO7. Core is unchanged by C2 and C3: core's voice-text, voice-ui list
+- PO8. On a fixture with a core and a mod layer: one bank lists both
+  layers' lines with their layer; promoting, marking and directing a mod
+  line writes only the mod layer's parts, a core line only core's; the
+  bank's tag history, direction combos and ratios count both layers'
+  clips; a core mark on a mod-owned key is neither shown nor rewritten
+  by a bank-wide no-speech; two mod layers owning one key are refused;
+  a stale mod build lists its cached lines read-only (a write is
+  refused) or, with no cache, none; search returns each hit's layer;
+  fill covers both layers and `--layer` narrows it.
+- PO7. Core is unchanged by C2 and C3 (C6 to C9 change what the UI
+  lists, by D9): core's voice-text, voice-ui list
   and zip give the same output before and after.
 
 ## Out of scope
@@ -129,6 +174,20 @@ Patch for Purists changes the sound path of 140 vanilla lines
   voice UI cannot write built records), PO5.
 - [x] C4. feat(release): ship a mod layer's clips (D6). Zip, bundle with
   its collision refusal, play profile, PO6.
+- [x] C6. fix(voice): deleting a mod twin's clip leaves the twin to the
+  build. `tools/voice/clips.py#drop` skips a twin it may not write and
+  says the rebuild moves it back, instead of raising after the file and
+  provenance are gone; a test.
+- [ ] C7. refactor(voice): one bundle per layer in the voice server
+  (D10) with a single layer, no change in behavior; the existing tests
+  pass.
+- [ ] C8. feat(voice): one voice UI for every layer (D8, D9, D10, I5).
+  The merged catalog, the layer badge and filter, bank views across
+  layers, read-only stale layers, the PO8 cases of the UI. Replaces
+  `just voice-ui <layer>`.
+- [ ] C9. feat(voice): fill every layer's lines of a bank (D8);
+  `--layer` narrows it, `clone --layer` is refused; the PO8 cases of
+  fill.
 - [ ] C5. feat(voice): record the PfP-only lines. `just voice-fill
   <bank> --layer pfp` for each bank with a voice (cries marked no
   speech), the owner's review in voice-ui, the clips committed.
@@ -158,6 +217,15 @@ Patch for Purists changes the sound path of 140 vanilla lines
   every PfP-only line would lose its own Spanish and fail with
   `VOICE_OWNERS`, and the text would follow a clip recorded from that
   same text, a cycle.
+- RI7. Keep one voice UI per layer and have a mod layer also read
+  core's provenance for the bank's tag history. It fixes the missing
+  history, but the owner's review stays split across UIs and queues, one
+  more per mod layer (owner's choice, 2026-11-03).
+- RI8. A composite store that routes by path. It would not cover the
+  audio roots, tones, pronunciations, voiced lines or caches, which a
+  line's actions also use (D10).
+- RI9. One server per layer, merged in the front end. The review queue
+  and search would be computed twice and merged by hand.
 
 ## Implementation notes
 

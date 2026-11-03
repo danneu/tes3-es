@@ -14,8 +14,8 @@ from fixture_layers import write
 from test_mod_voice import CLIP, Fixture
 from tools.checks import voice_text
 from tools.mods import generate
-from tools.voice import baseline, lines
-from tools.voice.ui import server
+from tools.voice import baseline, clips, lines
+from tools.voice.ui import server, store
 
 Record = dict[str, Any]
 NEW = 'Vo\\a\\m\\X9.mp3'
@@ -215,3 +215,17 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(twin(), moved)
         write(self.tree.place('ed', 'audio') / 'b/m/X9F.mp3', 'mp3')
         self.assertEqual(twin(), 'Vo\\b\\m\\X9F.mp3')
+
+        # Deleting that clip leaves the twin to the next build, which puts
+        # it back on its male line's path.
+        made = self.run_build()
+        write(generate.built_json(self.tree, 'ed'), json.dumps(made.records, ensure_ascii=False))
+        write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed, ensure_ascii=False))
+        self.provenance({'b/m/X9F.mp3': self.clip('Una.')})
+        clips_store = store.Store(self.tree.tmp('ed'), self.tree.place('ed', 'voices'),
+                                  self.tree.place('ed', 'voice-provenance'))
+        found = clips.voiced_lines(lines.record_files(self.tree, 'ed'))
+        done = clips.drop('b/m/X9F.mp3', found, self.tree.place('ed', 'audio'), clips_store)
+        self.assertEqual([line.id for line in done.rebuilt], ['k1F'])
+        self.assertFalse((self.tree.place('ed', 'audio') / 'b/m/X9F.mp3').exists())
+        self.assertEqual(twin(), moved)

@@ -45,7 +45,10 @@ class ProfileTests(unittest.TestCase):
                          + [f'data="{layout.source(m.id)}"' for m in mods]
                          + [f'data="{layout.path(core.id, "assets")}"',
                             f'data="{layout.out(core.id)}"']
-                         + [f'data="{layout.out(m.id)}"' for m in mods])
+                         + [line for m in mods for line in (
+                             [f'data="{layout.place(m.id, "assets")}"']
+                             if layout.place(m.id, 'audio').is_dir() else []
+                         ) + [f'data="{layout.out(m.id)}"']])
         self.assertEqual(content, ['content=Morrowind.esm', 'content=mine.esp', 'content=after.esp']
                          + [f'content={n}' for n in layout.content(core.id)]
                          + [f'content={n}' for m in mods for n in layout.content(m.id)]
