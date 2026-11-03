@@ -1638,3 +1638,11 @@ Rule: (1) An invented name Spanish has not adapted keeps the stress and sounds o
 Why: ElevenLabs reads by Spanish rules: "Redoran" came out re-DO-ran, the English says re-do-RAN. A respelling typed per take slips across banks, and players would hear two pronunciations (owner, 2026-10-29).
 
 Rejected: the plain Spanish reading for every name; respelling the record text (the subtitle would change); ElevenLabs pronunciation dictionaries (account state).
+
+## DEC-0571. A Khajiit's "Khajiit" for itself is bare "Khajiita" (2026-11-03)
+
+Rule: Where a Khajiit's "Khajiit" (no article) means the speaker, as in the generic greetings, the Spanish is capitalized, article-less singular "Khajiita" with a third-person singular verb, agreeing with the speaker's sex ("Eres un problema. Khajiita lo sabe."; "Khajiita no es una sanadora"). Where it means the people, it stays "los khajiitas": lore, non-Khajiit speakers, and named Khajiit, who speak of themselves by name ("Jobasha"), so their bare "Khajiit" is the race.
+
+Why: the English speaker refers to itself in the third person, the way Elmo says "Elmo loves you"; "Los khajiitas lo saben" turned a speaker's claim about itself into a claim about its people (owner, 2026-11-03).
+
+Rejected: "Este khajiita" (adds a demonstrative the English lacks); first person (loses the speech pattern).
