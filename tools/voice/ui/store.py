@@ -178,7 +178,10 @@ class Store:
         (tools/layout.py), kept under `work_root` when not given.
         `inherited_voices` are the ancestors' voices files, root first: a
         bank they define and the layer's own file does not speaks with
-        theirs (plan/261103-1304/D5); writes go to the layer's own file."""
+        theirs (plan/261103-1304/D5). Only the root layer, which has none,
+        clones or tunes a voice (`own_voices`): a voice made under a mod
+        layer would serve its lines alone and spend a second slot when core
+        needs the same bank."""
         self.voices_path = voices_path or work_root / "voices.json"
         self.inherited_voices = list(inherited_voices)
         self.provenance_path = provenance_path or work_root / "provenance.json"
@@ -205,6 +208,12 @@ class Store:
                 merged.update(groups)
         return merged
 
+    def own_voices(self) -> None:
+        """Raise ValueError unless this layer may write voices (`__init__`)."""
+        if self.inherited_voices:
+            raise ValueError("voices are core's: clone or change one in core (no --layer), "
+                             "and every layer speaks with it")
+
     def voice_for(self, group_key: str) -> dict[str, Any] | None:
         """Return the voice config assigned to a group key, or None."""
         config = self.voices().get(group_key)
@@ -216,6 +225,7 @@ class Store:
         A config without `tones` or `tags` keeps the group's saved ones, so
         saving or re-cloning the base voice never drops them
         (tools/voice/tones.py)."""
+        self.own_voices()
         prepared: dict[str, Any] = {
             "voice_id": str(config.get("voice_id") or ""),
             "voice_name": str(config.get("voice_name") or ""),
@@ -254,12 +264,13 @@ class Store:
         """Replace only a bank's `tags` and return them as stored, so the
         review page can add and drop tags while it nudges retakes. A group
         with no voice yet has nothing to tag and raises ValueError."""
+        self.own_voices()
         with self._lock:
             data = read_json(self.voices_path, {"groups": {}})
             groups = data.get("groups")
             bank = groups.get(group_key) if isinstance(groups, dict) else None
             if not isinstance(groups, dict) or not isinstance(bank, dict):
-                raise ValueError(f"{group_key} has no voice of this layer's own to tag")
+                raise ValueError(f"{group_key} has no voice to tag")
             tags = prepare_tags(given)
             if tags:
                 bank["tags"] = tags

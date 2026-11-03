@@ -191,6 +191,10 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
     tone's lines then speak with it, and one test take of the tone is made."""
     if tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
+    try:
+        state.store.own_voices()
+    except ValueError as error:
+        raise BaselineError(str(error)) from error
     entries = bank_entries(state, bank)
     base = state.store.voice_for(bank) or {}
     own = tone != tones.DEFAULT_TONE

@@ -171,6 +171,15 @@ class ModVoiceUiTests(ModLayer):
             {'groups': {'a/m': {'voice_id': 'OWN', 'voice_name': 'Argonian'}}}))
         self.assertEqual((state.store.voice_for('a/m') or {}).get('voice_id'), 'OWN')
 
+    def test_only_core_clones_or_changes_a_voice(self) -> None:
+        state = self.state()
+        state.client = mock.MagicMock()
+        with self.assertRaisesRegex(baseline.BaselineError, "voices are core's"):
+            baseline.clone(state, 'a/m')
+        with self.assertRaisesRegex(ValueError, "voices are core's"):
+            state.store.set_voice('a/m', {'voice_id': 'NEW'})
+        state.client.add_voice.assert_not_called()
+
     def test_fill_takes_only_the_owned_lines(self) -> None:
         state = self.state()
         report = baseline.Report()

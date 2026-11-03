@@ -57,8 +57,8 @@ Patch for Purists changes the sound path of 140 vanilla lines
   paths it owns, with its built lines' English and Spanish.
 - D5. A mod layer speaks with its ancestors' voices. `voices` and
   `voice-pronunciations` are read along the layer chain, the nearest
-  layer that defines an entry winning; writes go to the layer's own
-  file. So a Khajiit in a PfP line sounds like the same Khajiit in core.
+  layer that defines an entry winning; only core clones or changes a
+  voice, so a bank core lacks is cloned once, for every layer. So a Khajiit in a PfP line sounds like the same Khajiit in core.
   `voice-provenance` and `voice-tones` stay the layer's own: they are
   keyed by path, and a mod layer's paths are its own (D3).
 - D6. A mod layer's clips ship wherever its plugin does: its zip, the

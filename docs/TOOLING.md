@@ -1173,11 +1173,11 @@ Rejected: one rule for every layer (core's CharGen quiz clips have no line); the
 
 ## TOOL-0568. A mod layer is voiced in core's voices (2026-11-03)
 
-Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; writes go to the layer's own file. On a mod layer, `just voice-ui <layer>` and `voice-fill --layer <layer>` list only the paths it owns (TOOL-0567), with its built lines' Spanish and the mod's English, and refuse a stale build; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
+Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; only core clones or changes a voice (`tools/voice/ui/store.py#Store.own_voices`), checked before a clone spends a slot. On a mod layer, `just voice-ui <layer>` and `voice-fill --layer <layer>` list only the paths it owns (TOOL-0567), with its built lines' Spanish and the mod's English, and refuse a stale build; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
 
 Why: a PfP Khajiit should sound like core's Khajiit, and its clips need the same review loop (plan/261103-1304/D5, D6).
 
-Rejected: cloning per mod layer (spends voice slots, and voices drift); copying core's voices file (goes stale).
+Rejected: cloning per mod layer (a second slot for a bank core needs too, and the two would drift); copying core's voices file (goes stale).
 
 ## TOOL-0569. A mod layer's clips ship with its plugin (2026-11-03)
 

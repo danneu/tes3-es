@@ -620,6 +620,10 @@ class State:
         name = (name or "").strip()
         if not name:
             raise ApiError("the new voice needs a name")
+        try:
+            self.store.own_voices()  # before the clone spends a voice slot
+        except ValueError as error:
+            raise ApiError(str(error)) from error
         mp3, meta_path = self.store.sample_files(group_key, sample_id)
         if not mp3.is_file():
             raise ApiError(f"sample {sample_id} has no audio", status=404)
