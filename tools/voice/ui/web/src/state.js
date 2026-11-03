@@ -19,6 +19,7 @@ export const NO_FILTERS = {
   q: "", missing: false, spanish: false, cands: false,
   skipped: false, mismatch: false, stale: false, grunts: false,
   sort: "", // "" in file order; SORTS names the others
+  layer: "", // "" for every layer's lines, else one layer's (plan/261103-1304/D8)
 };
 /* The bank's row orders besides file order, by their `sort` param. */
 export const SORTS = { recent: "latest change first" };
@@ -86,6 +87,12 @@ export function refreshGroups() {
   }, 150);
 }
 
+/* A line's layer when it is not the root layer's, for its badge; null else. */
+export function otherLayer(layer) {
+  const root = app.status && app.status.root_layer;
+  return layer && root && layer !== root ? layer : null;
+}
+
 export function groupByKey(key) {
   return app.groups.find((g) => g.key === key) || null;
 }
@@ -95,7 +102,7 @@ export function groupByKey(key) {
    The URL carries the open view and the bank's filters (main.jsx holds
    the routes):
      #/review
-     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1&sort=recent]
+     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1&sort=recent&layer=<id>]
    so a reload or a shared link restores the view. The routes set `view`
    and `selected`, and copy the search params into `filters`. */
 
@@ -108,6 +115,7 @@ export const groupHref = (key) => "/g/" + enc(key);
 export function filtersFrom(search) {
   const f = { ...NO_FILTERS, q: typeof search.q === "string" ? search.q : "" };
   if (Object.hasOwn(SORTS, search.sort)) f.sort = search.sort;
+  if (typeof search.layer === "string") f.layer = search.layer;
   for (const name of FLAGS) {
     const v = search[name];
     f[name] = v === "" || v === "1" || v === "true";
@@ -117,6 +125,6 @@ export function filtersFrom(search) {
 
 /* The search param that sets one filter; a cleared filter leaves the URL. */
 export function filterParam(name, value) {
-  if (name === "q" || name === "sort") return { [name]: value || undefined };
+  if (name === "q" || name === "sort" || name === "layer") return { [name]: value || undefined };
   return { [name]: value ? "1" : undefined };
 }

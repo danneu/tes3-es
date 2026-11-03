@@ -1,7 +1,8 @@
 // Controls every view shares: toasts, the shared audio player and its play
-// buttons, the two-click confirm, and a voice's tag buttons.
+// buttons, the two-click confirm, a voice's tag buttons and a line's layer.
 import { createSignal, createSelector, For, onCleanup, Show } from "solid-js";
 import { errText } from "./api.js";
+import { otherLayer } from "./state.js";
 
 /* ---------- toasts ---------- */
 
@@ -201,6 +202,26 @@ export function TagButtons(props) {
                disabled={props.disabled} onKeyDown={add} />
       </Show>
     </span>
+  );
+}
+
+/* ---------- a line's layer ---------- */
+
+/* The mod layer that owns a line's path (plan/261103-1304/D9); a line of
+   the root layer has none. While the layer's build is stale its lines are
+   read-only, and the badge says how to rebuild it. */
+export function LayerBadge(props) {
+  return (
+    <Show when={otherLayer(props.layer)}>
+      {(layer) => (
+        <span class="layer-badge" classList={{ "layer-badge-ro": !!props.readOnly }}
+              title={props.readOnly
+                ? "read-only until its build is current: " + props.readOnly
+                : "This path's clip is the " + layer() + " layer's"}>
+          {layer() + (props.readOnly ? " (read-only)" : "")}
+        </span>
+      )}
+    </Show>
   );
 }
 

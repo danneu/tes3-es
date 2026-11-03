@@ -167,7 +167,7 @@ def main() -> None:
     layer = layout.layer(args.layer).id
     if layout.layer(layer).mod is not None:
         # The README's bar is core's; a mod layer's clips are counted by
-        # its voice-ui alone (plan/261103-1304/D4).
+        # the voice UI alone (plan/261103-1304/D8).
         raise SystemExit(f"voice progress: {layer} is a mod layer; the bar is core's")
     args.spanish = args.spanish or layout.path(layer, "audio")
     args.svg = args.svg or layout.place(layer, "voice-progress")

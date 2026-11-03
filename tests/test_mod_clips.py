@@ -145,23 +145,180 @@ class ModClipTests(ModLayer):
 
 
 class ModVoiceUiTests(ModLayer):
-    """plan/261103-1304/D4, D5, D6: the voice tools on a mod layer."""
+    """plan/261103-1304/D4, D5, D6, D8 to D10: the voice tools on core and a
+    mod layer at once, the PO8 cases of the voice UI."""
 
-    def state(self) -> server.State:
+    def state(self, only: str | None = None) -> server.State:
         mw_data = self.root / 'mw'
-        for name in ('X1.mp3', 'X8.mp3', 'X9.mp3'):
+        for name in ('X1.mp3', 'X7.mp3', 'X8.mp3', 'X9.mp3'):
             write(mw_data / 'Sound/Vo/a/m' / name, '')
-        write(self.tree.place('core', 'voices'), json.dumps(
-            {'groups': {'a/m': {'voice_id': 'CORE', 'voice_name': 'Argonian'}}}))
+        if not self.tree.place('core', 'voices').exists():
+            write(self.tree.place('core', 'voices'), json.dumps(
+                {'groups': {'a/m': {'voice_id': 'CORE', 'voice_name': 'Argonian'}}}))
         write(self.tree.place('core', 'voice-pronunciations'),
               'written\tspoken\tsource\nnuevo\tnuevvo\tcore\n')
         with mock.patch.object(server.eleven, 'api_key', return_value=None):
-            return server.State(self.root, mw_data, 'ed')
+            state = server.State(self.root, mw_data, only)
+        state.run_voice_progress = mock.MagicMock()  # type: ignore[method-assign]
+        return state
+
+    def stub_audio(self) -> None:
+        """No ffmpeg: every clip lasts a second at one loudness, and a
+        normalized take is written where the real one would be."""
+        self.enterContext(mock.patch.object(server.audio.AudioCache, 'duration', return_value=1.0))
+        self.enterContext(mock.patch.object(server.audio.AudioCache, 'loudness', return_value=-20.0))
+        self.enterContext(mock.patch.object(server.audio.AudioCache, 'warm_durations'))
+        self.enterContext(mock.patch.object(server.audio, 'probe_duration', return_value=1.0))
+        self.enterContext(mock.patch.object(
+            server.audio, 'normalize', side_effect=lambda _raw, out, _target: write(out, 'mp3')))
+
+    def parts(self, layer: str) -> dict[str, str]:
+        """A layer's line parts, as their files hold them."""
+        found: dict[str, str] = {}
+        for part in ('voice-provenance', 'voice-tones'):
+            path = self.tree.place(layer, part)
+            found[part] = path.read_text(encoding='utf-8') if path.exists() else ''
+        audio = self.tree.place(layer, 'audio')
+        found['audio'] = ' '.join(sorted(str(p.relative_to(audio)) for p in audio.rglob('*.mp3'))
+                                  if audio.is_dir() else [])
+        return found
+
+    def bank(self, state: server.State) -> list[Record]:
+        handler = object.__new__(server.Handler)
+        handler.state = state
+        return list(handler.group_json('a/m')['files'])
 
     def test_the_catalog_lists_only_the_owned_paths_with_the_built_spanish(self) -> None:
-        state = self.state()
+        state = self.state('ed')
         files = {entry['path']: entry['spanish'] for entry in state.catalog().files}
         self.assertEqual(files, {'a/m/X8.mp3': self.said(), 'a/m/X9.mp3': self.text_of('n1')})
+
+    def test_one_bank_lists_both_layers_lines_with_their_layer(self) -> None:
+        self.stub_audio()
+        shown = [(entry['path'], entry['layer'], entry['spanish'])
+                 for entry in self.bank(self.state())]
+        self.assertEqual(shown, [('a/m/X1.mp3', 'core', 'Uno.'),
+                                 ('a/m/X7.mp3', 'core', None),
+                                 ('a/m/X8.mp3', 'ed', self.said()),
+                                 ('a/m/X9.mp3', 'ed', self.text_of('n1'))])
+
+    def test_a_mod_twin_follows_its_male_line(self) -> None:
+        self.build(fx.info('n1F', 'n1', 'Something new, her.', sound_path=NEW,
+                           filters=[fx.pc_sex(1)]), split=True)
+        paths = [(entry['path'], entry['layer']) for entry in self.state().catalog().files]
+        self.assertEqual(paths[-2:], [('a/m/X9.mp3', 'ed'), ('a/m/X9F.mp3', 'ed')])
+
+    def test_a_mod_lines_actions_write_only_the_mod_layers_parts(self) -> None:
+        self.stub_audio()
+        state = self.state()
+        state.client = mock.MagicMock()
+        state.client.text_to_speech.return_value = b'mp3'
+        core = self.parts('core')
+        take = state.generate('a/m/X9.mp3', direction='slow')
+        state.promote('a/m/X9.mp3', str(take['candidate']))
+        state.mark_skip('a/m/X8.mp3', None)
+        self.assertEqual(self.parts('core'), core)
+        ed = self.parts('ed')
+        self.assertIn('a/m/X9.mp3', ed['voice-provenance'])
+        self.assertIn('a/m/X8.mp3', ed['voice-provenance'])
+        self.assertIn('slow', ed['voice-tones'])
+        self.assertEqual(ed['audio'], 'a/m/X9.mp3')
+        self.assertEqual(state.bundles['ed'].store.candidates('a/m/X9.mp3')[0]['candidate'],
+                         take['candidate'])
+
+    def test_a_core_lines_actions_write_only_cores_parts(self) -> None:
+        self.stub_audio()
+        state = self.state()
+        state.client = mock.MagicMock()
+        state.client.text_to_speech.return_value = b'mp3'
+        take = state.generate('a/m/X1.mp3', direction='slow')
+        state.promote('a/m/X1.mp3', str(take['candidate']))
+        state.mark_skip('a/m/X7.mp3', None)
+        self.assertEqual(self.parts('ed'), {'voice-provenance': '', 'voice-tones': '', 'audio': ''})
+        core = self.parts('core')
+        self.assertIn('a/m/X1.mp3', core['voice-provenance'])
+        self.assertIn('a/m/X7.mp3', core['voice-provenance'])
+        self.assertIn('slow', core['voice-tones'])
+
+    def test_a_banks_history_counts_both_layers_clips(self) -> None:
+        def made(direction: str, ratio: float) -> Record:
+            return {'tool': 'elevenlabs', 'candidate': store.uuid7(), 'direction': direction,
+                    'checks': {'ratio': ratio}}
+        write(self.tree.place('core', 'voice-provenance'),
+              json.dumps({'a/m/X1.mp3': made('slow,calm', 1.1)}))
+        self.provenance({'a/m/X9.mp3': made('Calm,slow', 1.3)})
+        state = self.state('ed')
+        files, provenance = state.merged().files, state.provenance()
+        self.assertEqual(server.tag_combos(files, provenance, 'a/m', 5),
+                         [{'direction': 'slow,calm', 'count': 2}])
+        self.assertEqual(server.tag_counts(files, provenance, 'a/m', 5),
+                         [{'tag': 'calm', 'count': 2}, {'tag': 'slow', 'count': 2}])
+        self.assertEqual(sorted(baseline.bank_ratios(state, 'a/m')), [1.1, 1.3])
+
+    def test_cores_mark_on_a_mod_path_is_neither_shown_nor_rewritten(self) -> None:
+        # n3 says a grunt on X7, a path only the mod plays; core marked X7
+        # no speech before the mod owned it (plan/261103-1304/D9).
+        self.build(fx.info('n3', 'n1', 'Hmph.', sound_path='Vo\\a\\m\\X7.mp3'))
+        core_marks = self.tree.place('core', 'voice-provenance')
+        write(core_marks, json.dumps({'a/m/X7.mp3': {
+            'tool': 'none', 'reason': 'no text; keeps the English', 'review': 'auto'}}))
+        before = core_marks.read_text(encoding='utf-8')
+        state = self.state()
+        entry = state.entry('a/m/X7.mp3')
+        self.assertEqual(entry['layer'], 'ed')
+        self.assertFalse(state.file_json(entry, with_duration=False)['skipped'])
+        self.assertNotIn('a/m/X7.mp3', state.skipped_paths())
+        self.assertNotIn('a/m/X7.mp3', state.provenance())
+        self.assertEqual([item['path'] for item in state.review_queue()], [])
+        self.assertEqual(state.skip_group('a/m', None, grunts=True), 1)
+        self.assertEqual(core_marks.read_text(encoding='utf-8'), before)
+        self.assertTrue(state.bundles['ed'].store.is_skipped('a/m/X7.mp3'))
+        self.assertTrue(state.file_json(entry, with_duration=False)['skipped'])
+
+    def test_two_mod_layers_owning_one_path_are_refused(self) -> None:
+        def listing(*paths: str) -> server.catalog.Catalog:
+            return server.catalog.Catalog(files=[
+                {'path': path, 'key': server.catalog.join_key(path), 'group': 'a/m'}
+                for path in paths], groups=[{'key': 'a/m', 'label': 'A', 'kind': 'bank'}])
+        core = listing('a/m/X1.mp3', 'a/m/X9.mp3')
+        with self.assertRaisesRegex(server.catalog.LayerConflict, 'both ed and other'):
+            server.catalog.merge('core', core, [('ed', listing('a/m/X9.mp3')),
+                                                ('other', listing('a/m/X9.mp3'))])
+
+    def stale(self) -> None:
+        later = generate.built_json(self.tree, 'ed').stat().st_mtime + 10
+        os.utime(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json', (later, later))
+
+    def test_a_stale_build_lists_its_cached_lines_read_only(self) -> None:
+        self.state().catalog()  # the layer's catalog cache, from a current build
+        self.stale()
+        state = self.state()
+        entry = state.entry('a/m/X9.mp3')
+        self.assertEqual((entry['layer'], entry['spanish']), ('ed', self.text_of('n1')))
+        self.assertIn('run `just build ed`', state.file_json(entry, with_duration=False)['read_only'])
+        before = self.parts('ed')
+        with self.assertRaisesRegex(server.ApiError, 'run `just build ed`'):
+            state.mark_skip('a/m/X9.mp3', None)
+        # Core's lines keep working: the bank's no speech marks core's
+        # textless X7 and leaves the layer's lines as they are.
+        self.assertEqual(state.skip_group('a/m', None, grunts=False), 1)
+        self.assertTrue(state.bundles['core'].store.is_skipped('a/m/X7.mp3'))
+        self.assertEqual(self.parts('ed'), before)
+
+    def test_a_stale_build_with_no_cache_lists_cores_entries(self) -> None:
+        self.stale()
+        state = self.state()
+        self.assertEqual({entry['path']: entry['layer'] for entry in state.catalog().files},
+                         {'a/m/X1.mp3': 'core', 'a/m/X7.mp3': 'core', 'a/m/X8.mp3': 'core',
+                          'a/m/X9.mp3': 'core'})
+        self.assertEqual(self.state('ed').catalog().files, [])
+
+    def test_search_returns_each_hits_layer(self) -> None:
+        files = self.state().catalog().files
+        found = server.find_lines(files, 'a/m/X', 50)['matches']
+        self.assertEqual({hit['path']: hit['layer'] for hit in found},
+                         {'a/m/X1.mp3': 'core', 'a/m/X7.mp3': 'core', 'a/m/X8.mp3': 'ed',
+                          'a/m/X9.mp3': 'ed'})
 
     def test_a_mod_layer_speaks_with_cores_voice_and_respellings(self) -> None:
         ed = self.state().bundles['ed']
@@ -171,26 +328,31 @@ class ModVoiceUiTests(ModLayer):
             {'groups': {'a/m': {'voice_id': 'OWN', 'voice_name': 'Argonian'}}}))
         self.assertEqual((ed.store.voice_for('a/m') or {}).get('voice_id'), 'OWN')
 
-    def test_only_core_clones_or_changes_a_voice(self) -> None:
+    def test_a_banks_sample_and_clone_go_to_core(self) -> None:
+        # A bank's voice is core's, whichever layer's lines make its sample
+        # (plan/261103-1304/D5, D10).
+        self.stub_audio()
+        self.enterContext(mock.patch.object(
+            server.audio, 'concat_with_gaps', side_effect=lambda _src, out, _gap: write(out, 'mp3')))
+        write(self.tree.place('core', 'voices'), json.dumps({'groups': {}}))
         state = self.state()
         state.client = mock.MagicMock()
-        with self.assertRaisesRegex(baseline.BaselineError, "voices are core's"):
-            baseline.clone(state, 'a/m')
+        state.client.add_voice.return_value = {'voice_id': 'NEW', 'requires_verification': False}
+        state.client.voices.return_value = []
+        sample = state.build_sample('a/m', ['a/m/X9.mp3', 'a/m/X1.mp3'])
+        self.assertEqual(state.bundles['ed'].store.samples('a/m'), [])
+        state.create_voice('a/m', str(sample['sample']), 'Argonian')
+        self.assertEqual(state.core().layer, 'core')
+        self.assertEqual((state.core().store.voice_for('a/m') or {}).get('voice_id'), 'NEW')
+        self.assertFalse(self.tree.place('ed', 'voices').exists())
         with self.assertRaisesRegex(ValueError, "voices are core's"):
-            state.bundles['ed'].store.set_voice('a/m', {'voice_id': 'NEW'})
-        state.client.add_voice.assert_not_called()
+            state.bundles['ed'].store.set_voice('a/m', {'voice_id': 'OTHER'})
 
     def test_fill_takes_only_the_owned_lines(self) -> None:
-        state = self.state()
+        state = self.state('ed')
         report = baseline.Report()
         found = baseline.unfilled(state, baseline.bank_entries(state, 'a/m'), report)
         self.assertEqual(sorted(entry['path'] for entry in found), ['a/m/X8.mp3', 'a/m/X9.mp3'])
-
-    def test_a_stale_build_stops_the_voice_tools(self) -> None:
-        later = generate.built_json(self.tree, 'ed').stat().st_mtime + 10
-        os.utime(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json', (later, later))
-        with self.assertRaises(lines.StaleBuild):
-            self.state().catalog()
 
     def test_the_build_moves_a_twin_onto_the_layers_own_clip(self) -> None:
         # Core splits k1 by player sex on X1; the mod moves k1 to another

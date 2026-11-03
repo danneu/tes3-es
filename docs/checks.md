@@ -591,10 +591,14 @@ has:
 The Spanish clips live in `layers/<layer>/assets/Sound/Vo/`. The voice
 tools write the data files; edit them by hand only where noted.
 
-- `just voice-ui [layer]`: the local browser tool
+- `just voice-ui`: the local browser tool
   (`tools/voice/ui/server.py`). It pairs each English file with its Spanish
   line, makes candidates through ElevenLabs, and its Review queue (suspects
-  first) is the only way a take is published: Use promotes it.
+  first) is the only way a take is published: Use promotes it. It serves
+  every layer at once: a mod layer's lines show in their bank with the
+  layer's badge, and a line's clip, mark and takes are written to its own
+  layer (plan/261103-1304/D8). A mod layer whose build is stale lists its
+  lines read-only until `just build <layer>`.
 - `just voice-clone <bank> [--layer ID] [--tone TONE] [--dry-run]`: clone a
   bank's voice from its longest neutral lines and make one test line per
   tone to audition (TOOL-0509, TOOL-0513).

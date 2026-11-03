@@ -62,7 +62,7 @@ const roots = createRoot(() => {
   const shownFiles = createMemo(() => viewPaths().slice(0, shown()).map(fileByPath).filter(Boolean));
   const isCursor = createSelector(cursor);
   createEffect(on(() => [filters.q, filters.missing, filters.spanish, filters.cands,
-    filters.skipped, filters.mismatch, filters.stale, filters.grunts, filters.sort], refilter,
+    filters.skipped, filters.mismatch, filters.stale, filters.grunts, filters.sort, filters.layer], refilter,
   { defer: true }));
   return { indexByPath, shownFiles, isCursor };
 });
@@ -78,6 +78,7 @@ export function refilter() {
   const q = filters.q.trim().toLowerCase();
   const out = [];
   for (const f of unwrap(bank).files) {
+    if (filters.layer && f.layer !== filters.layer) continue;
     if (filters.missing && f.has_spanish) continue;
     if (filters.spanish && !f.has_spanish) continue;
     if (filters.skipped && !f.skipped) continue;

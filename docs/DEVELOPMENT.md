@@ -79,7 +79,7 @@ as `--layer <id>`; the default is `core`.
     just run prepare|finish ...     # a batch run (TOOL-0345)
     just release [layer] [--dirty]  # checked, recorded zips (TOOL-0532)
     just publish --notes-file <notes>   # the zips as a GitHub draft (TOOL-0533)
-    just voice-ui                   # voice lines in a local browser tool
+    just voice-ui                   # every layer's voice lines in a local browser tool
     just voice-progress             # redraw the README progress bar
 
 Rename topic ids only with `tools/edit/rename_topic.py` and cell names only

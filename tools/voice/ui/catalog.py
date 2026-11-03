@@ -13,8 +13,9 @@ The twin keeps playing the male clip until the owner promotes one for it.
 
 A mod layer's catalog lists only the paths the layer owns
 (tools/voice/lines.py#owned), with the Spanish of its built records
-(`spanish_sources`), so its voice UI and fill voice those paths alone
-(plan/261103-1304/D4).
+(`spanish_sources`), so the voice tools voice those paths alone in it
+(plan/261103-1304/D4). The voice UI lists every layer's catalog as one
+(`merge`): each path once, under the layer that owns it (D9).
 
 An entry also carries `mod_english`: the other words a mod layer's pinned
 English (tools/mods/source.py) gives a line on the same recording. A mod
@@ -478,11 +479,52 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
         if key in twins and (owned is None
                              or join_key(align.twin_sound_path(relative)) in owned):
             files.append(twin_entry(entry, twins[key]))
-    groups = [
-        {"key": key, "label": labels[key], "kind": group_kind(key)}
-        for key in sorted(labels, key=lambda item: (group_kind(item) == "misc", item.casefold()))
-    ]
-    return Catalog(files=files, groups=groups)
+    groups = [{"key": key, "label": labels[key], "kind": group_kind(key)} for key in labels]
+    return Catalog(files=files, groups=sorted(groups, key=group_order))
+
+
+def group_order(group: dict[str, str]) -> tuple[bool, str]:
+    """The sidebar's group order: the voice banks first, then by key."""
+    return group_kind(group["key"]) == "misc", group["key"].casefold()
+
+
+class LayerConflict(ValueError):
+    """Two mod layers own one sound path (plan/261103-1304/D9)."""
+
+
+def merge(root: str, core: Catalog, mods: Sequence[tuple[str, Catalog]]) -> Catalog:
+    """One catalog of every layer's lines (plan/261103-1304/D9), each entry
+    carrying its `layer`. The root layer's catalog lists every English
+    recording; a mod layer's entry replaces the root's entry of its key in
+    place, so the root's order and group hold, and a mod's twin entry that
+    the root lacks goes right after its male line's. Two mod layers owning
+    one key are refused, naming both: sibling layers subtract only their
+    ancestors' lines (tools/voice/lines.py#owned)."""
+    owner: dict[str, str] = {}
+    replacing: dict[str, dict[str, Any]] = {}
+    for layer, built in mods:
+        for entry in built.files:
+            key = entry["key"]
+            if key in owner:
+                raise LayerConflict(f"{entry['path']} is owned by both {owner[key]} and {layer}; "
+                                    "one sound path can have only one layer's clip")
+            owner[key] = layer
+            replacing[key] = {**entry, "layer": layer}
+    keys = {entry["key"] for entry in core.files}
+    after: dict[str, list[dict[str, Any]]] = {}
+    for key, entry in list(replacing.items()):
+        if key not in keys and entry.get("twin_of"):
+            after.setdefault(str(entry["twin_of"]).casefold(), []).append(replacing.pop(key))
+    files: list[dict[str, Any]] = []
+    for entry in core.files:
+        files.append(replacing.pop(entry["key"], None) or {**entry, "layer": root})
+        files += after.pop(entry["path"].casefold(), [])
+    # A mod entry with no root entry to sit at: not expected, since both
+    # list the same English tree, but never dropped.
+    files += list(replacing.values()) + [entry for left in after.values() for entry in left]
+    groups = {group["key"]: group for built in (core, *(built for _layer, built in mods))
+              for group in built.groups}
+    return Catalog(files=files, groups=sorted(groups.values(), key=group_order))
 
 
 def twin_entry(male: dict[str, Any], twins: list[Source]) -> dict[str, Any]:
@@ -545,16 +587,26 @@ def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
     stale. A mod layer passes `mod_lines` and its built records as
     `extra`."""
     if not rebuild and not is_stale(cache, dumps, plugins, mods, extra):
-        with cache.open(encoding="utf-8") as stream:
-            data = json.load(stream)
-        if data.get("version") == CATALOG_VERSION:
-            return Catalog.from_json(data)
+        found = cached(cache)
+        if found is not None:
+            return found
     english = cached_english_sources(english_cache(cache), dumps, rebuild)
     spanish, owned = mod_lines() if mod_lines is not None else (None, None)
     catalog = build(vo_root, dumps, plugins, mods, english_sources=english,
                     spanish_sources=spanish, owned=owned)
     write_json(cache, catalog.as_json())
     return catalog
+
+
+def cached(cache: Path) -> Catalog | None:
+    """The catalog a cache file holds, however old, or None when there is
+    none of this shape: a stale mod layer lists it read-only
+    (plan/261103-1304/D10)."""
+    if not cache.is_file():
+        return None
+    with cache.open(encoding="utf-8") as stream:
+        data = json.load(stream)
+    return Catalog.from_json(data) if data.get("version") == CATALOG_VERSION else None
 
 
 def english_cache(cache: Path) -> Path:

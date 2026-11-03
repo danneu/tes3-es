@@ -70,3 +70,11 @@ a { color: var(--accent); }
 .tag-drop { font-size: 11px; padding: 1px 4px; color: var(--fg2); }
 .tag-add { font-size: 11px; width: 110px; }
 .mod-english { color: var(--warn); }
+/* the mod layer that owns a line's path; amber while its build is stale */
+.layer-badge {
+  display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 3px;
+  border: 1px solid #40587f; background: var(--accent2); color: var(--accent);
+  font-family: inherit; font-size: 10px; line-height: 15px; vertical-align: 1px;
+  word-break: normal; white-space: nowrap;
+}
+.layer-badge-ro { border-color: var(--warn); background: none; color: var(--warn); }

@@ -152,13 +152,14 @@ voice-prune layer="" *flags:
 voice-unit bank name *flags:
     python3 -m tools.runs.voice_unit "{{bank}}" "{{name}}" {{flags}}
 
-# Local UI for generating and promoting Spanish voice files (ElevenLabs).
-# Builds the Solid UI first; `pnpm --dir tools/voice/ui/web watch` rebuilds
-# it on every edit while the server runs.
-voice-ui layer="":
+# Local UI for generating and promoting Spanish voice files (ElevenLabs),
+# every layer's lines at once (plan/261103-1304/D8). Builds the Solid UI
+# first; `pnpm --dir tools/voice/ui/web watch` rebuilds it on every edit
+# while the server runs.
+voice-ui:
     pnpm --dir tools/voice/ui/web install --frozen-lockfile --loglevel error
     pnpm --dir tools/voice/ui/web build --logLevel warn
-    python3 -m tools.voice.ui.server {{layer}}
+    python3 -m tools.voice.ui.server
 
 # Clone a voice bank's voice from its longest neutral lines, save its tones and
 # generate one test line per tone to audition in voice-ui.

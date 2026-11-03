@@ -68,6 +68,7 @@ import string
 import sys
 from typing import Any
 
+from tools.layout import tree
 from tools.voice import lines as layer_lines, tones
 from tools.voice.ui import audio, catalog, eleven, server, store
 
@@ -325,7 +326,7 @@ def auto_mark(state: server.State, entries: list[dict[str, Any]],
                 or folded in with_candidates):
             continue
         if not dry_run:
-            bundle = state.bundle_for(entry)
+            bundle = state.writer(entry)
             bundle.store.mark_skip(path, reason, bundle.spanish_root, review=store.REVIEW_AUTO)
         marked.append(path)
     return marked
@@ -613,7 +614,9 @@ def main(argv: list[str] | None = None) -> int:
                               "repeat for one take per direction, \"\" for none, the last "
                               "saved")
     args = parser.parse_args(argv)
-    state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer)
+    # The voice server lists every layer's lines; a run takes one layer's,
+    # the root's unless --layer names another.
+    state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer or tree().root_id)
     try:
         if args.command == "clone":
             clone(state, args.bank, args.dry_run, args.tone)

@@ -181,7 +181,7 @@ Patch for Purists changes the sound path of 140 vanilla lines
 - [x] C7. refactor(voice): one bundle per layer in the voice server
   (D10) with a single layer, no change in behavior; the existing tests
   pass.
-- [ ] C8. feat(voice): one voice UI for every layer (D8, D9, D10, I5).
+- [x] C8. feat(voice): one voice UI for every layer (D8, D9, D10, I5).
   The merged catalog, the layer badge and filter, bank views across
   layers, read-only stale layers, the PO8 cases of the UI. Replaces
   `just voice-ui <layer>`.
@@ -261,3 +261,11 @@ Patch for Purists changes the sound path of 140 vanilla lines
   The merged read views take every bundle's entries; C8 still has to hide
   core's marks on mod-owned keys (I5). `test_only_core_clones_or_changes_a_voice`
   passes because `State.core` is the started bundle; C8 must make it core's.
+- C8: a mod layer's staleness is read once, when the catalog loads, not on
+  each write (owner's choice, 2026-11-03): a core promote makes a mod build
+  stale by `tools/voice/lines.py#fresh`, yet it never changes a line on a
+  mod-owned path; a write that reads built records still refuses a stale
+  build. The Refresh rebuild forces only core's catalog; a mod layer's
+  cache is rechecked, since forcing costs 20-25 s a layer.
+- C8: voice-fill keeps its one-layer listing through `State(only=...)`
+  until C9 makes fill span the bank.

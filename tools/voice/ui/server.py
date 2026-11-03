@@ -202,6 +202,7 @@ def find_lines(files: list[dict[str, Any]], query: str, limit: int) -> dict[str,
         total += 1
         if len(matches) < limit:
             matches.append({"path": entry["path"], "group": entry["group"],
+                            "layer": entry.get("layer"),
                             "english": entry["english"], "spanish": entry["spanish"]})
     return {"matches": matches, "total": total}
 
@@ -388,20 +389,40 @@ def layer_bundle(layout: Tree, layer: str, mods: list[tuple[str, Path]]) -> Bund
     )
 
 
-class State:
-    """Everything the request handlers share. The layers' own parts are in
-    `bundles` (plan/261103-1304/D10); for now it holds the one layer the
-    server was started with."""
+def voiced_layers(layout: Tree) -> list[str]:
+    """The layers the voice tools serve, root first: the root layer, which
+    lists every English recording, and each mod layer, which lists the
+    paths it owns (plan/261103-1304/D3). A mod layer that owns none lists
+    nothing and costs one cached read, so none is left out by hand: one
+    that gains a voiced line shows it with no change here."""
+    return [layout.root_id, *(layer.id for layer in layout.mods())]
 
-    def __init__(self, repo_root: Path, mw_data: Path, layer: str | None = None) -> None:
+
+class State:
+    """Everything the request handlers share. Each layer's own parts are
+    in `bundles`, root first (plan/261103-1304/D10), and the catalog lists
+    every layer's lines as one (D9). `only` narrows the listed lines to one
+    layer's, for voice-fill's `--layer`; the merged views still read every
+    layer, so a bank's history spans them (D8)."""
+
+    # Set by `catalog`; a State the tests build by hand starts without them.
+    only: str | None = None
+    _merged: catalog.Catalog | None = None
+    _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
+
+    def __init__(self, repo_root: Path, mw_data: Path, only: str | None = None) -> None:
         layout = tree()
         self.repo_root = repo_root
         self.mw_data = mw_data
         self.vo_root = mw_data / "Sound" / "Vo"
         self.mods = mod_dumps(layout)
         self.layout = layout
-        started = layer_bundle(layout, layout.layer(layer).id, self.mods)
-        self.bundles: dict[str, Bundle] = {started.layer: started}
+        self.bundles: dict[str, Bundle] = {
+            name: layer_bundle(layout, name, self.mods) for name in voiced_layers(layout)}
+        self.only = layout.layer(only).id if only else None
+        if self.only is not None and self.only not in self.bundles:
+            raise ApiError(f"{self.only} has no voice lines of its own; voice it in "
+                           f"{layout.root_id}")
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
         self.jobs: dict[str, Job] = {}
         self._catalog: catalog.Catalog | None = None
@@ -412,21 +433,28 @@ class State:
 
     # --- bundles (plan/261103-1304/D10) -------------------------------------
 
-    def _one(self) -> Bundle:
-        """The one bundle the server holds until it serves every layer."""
-        (only,) = self.bundles.values()
-        return only
-
     def core(self) -> Bundle:
-        """The bundle a bank's action uses: its voice, tags, samples and
-        clone, and the README bar."""
-        return self._one()
+        """The root layer's bundle, which a bank's action uses: its voice,
+        tags, samples and clone, and the README bar."""
+        return next(iter(self.bundles.values()))
 
     def bundle_for(self, entry: dict[str, Any]) -> Bundle:
-        """The bundle of the layer that owns a catalog entry's path, which
-        the line's own state (clip, mark, takes, provenance, direction,
-        cached audio) is read and written through."""
-        return self._one()
+        """The bundle of the layer that owns a catalog entry's path
+        (`catalog.merge` names it), which the line's own state (clip, mark,
+        takes, provenance, direction, cached audio) is read through. An
+        entry that names no layer is the root's."""
+        layer = entry.get("layer")
+        return self.bundles[layer] if layer else self.core()
+
+    def writer(self, entry: dict[str, Any]) -> Bundle:
+        """`bundle_for` for an action that writes the line's state; a line of
+        a mod layer whose build is stale is refused with the rebuild
+        command (plan/261103-1304/D10)."""
+        bundle = self.bundle_for(entry)
+        if entry.get("read_only"):
+            raise ApiError(f"{entry['path']} is {bundle.layer}'s, read-only until its build "
+                           f"is current: {entry['read_only']}", status=409)
+        return bundle
 
     def partition(self, entries: list[dict[str, Any]]
                   ) -> list[tuple[Bundle, list[dict[str, Any]]]]:
@@ -437,55 +465,123 @@ class State:
             found.setdefault(bundle.layer, (bundle, []))[1].append(entry)
         return list(found.values())
 
-    # The read views below merge the bundles by path (D10), which D9 makes
-    # safe: each path is listed under one layer.
+    # The read views below merge the bundles by path (D10). Each takes a
+    # bundle's data only on the paths the merged catalog lists under its
+    # layer (`listed`), so core's old marks on a mod's path are never read
+    # (plan/261103-1304/I5).
+
+    def listed(self) -> dict[str, set[str]]:
+        """The casefolded paths the merged catalog lists under each layer."""
+        built = self.merged()
+        if self._listed_memo is None or self._listed_memo[0] is not built:
+            found: dict[str, set[str]] = {name: set() for name in self.bundles}
+            for entry in built.files:
+                found[self.bundle_for(entry).layer].add(entry["path"].casefold())
+            self._listed_memo = (built, found)
+        return self._listed_memo[1]
 
     def spanish_paths(self) -> set[str]:
         """Return the casefolded relative paths that already have Spanish audio."""
+        listed = self.listed()
         found: set[str] = set()
         for bundle in self.bundles.values():
-            found |= bundle.spanish_paths()
+            found |= bundle.spanish_paths() & listed[bundle.layer]
         return found
 
     def candidate_paths(self) -> set[str]:
         """Return the casefolded relative paths that have at least one candidate."""
+        listed = self.listed()
         found: set[str] = set()
         for bundle in self.bundles.values():
-            found |= bundle.candidate_paths()
+            found |= bundle.candidate_paths() & listed[bundle.layer]
         return found
 
     def skipped_paths(self) -> set[str]:
         """Return the paths with a no-speech mark."""
+        listed = self.listed()
         found: set[str] = set()
         for bundle in self.bundles.values():
-            found |= bundle.store.skipped_paths()
+            found |= {path for path in bundle.store.skipped_paths()
+                      if path.casefold() in listed[bundle.layer]}
         return found
 
     def provenance(self) -> dict[str, Any]:
         """Return how each clip or mark was made, by path."""
+        listed = self.listed()
         merged: dict[str, Any] = {}
         for bundle in self.bundles.values():
-            merged.update(bundle.store.provenance())
+            merged.update((path, made) for path, made in bundle.store.provenance().items()
+                          if path.casefold() in listed[bundle.layer])
         return merged
 
     def tone_overrides(self) -> dict[str, tones.Override]:
         """Return the per-line tone and direction overrides."""
+        listed = self.listed()
         merged: dict[str, tones.Override] = {}
         for bundle in self.bundles.values():
-            merged.update(bundle.tone_overrides())
+            merged.update((path, override) for path, override in bundle.tone_overrides().items()
+                          if path.casefold() in listed[bundle.layer])
         return merged
 
     # --- catalog ----------------------------------------------------------
 
     def catalog(self, rebuild: bool = False) -> catalog.Catalog:
-        """Return the catalog, building it on first use or when asked."""
+        """Return the catalog every layer's lines make (`catalog.merge`),
+        narrowed to `only`'s, loading it on first use or when asked."""
         with self._catalog_lock:
             if self._catalog is None or rebuild:
-                built = self._one().load_catalog(self.vo_root, self.mods, rebuild=rebuild)
+                merged = self.load_layers(rebuild)
+                built = merged
+                if self.only is not None:
+                    files = [entry for entry in merged.files if entry["layer"] == self.only]
+                    used = {entry["group"] for entry in files}
+                    built = catalog.Catalog(
+                        files=files, groups=[g for g in merged.groups if g["key"] in used])
+                self._merged = merged
                 self._catalog = built
                 self._by_path = built.by_path()
                 self._by_folded = {path.casefold(): path for path in self._by_path}
             return self._catalog
+
+    def merged(self) -> catalog.Catalog:
+        """Every layer's lines, whatever `only` narrows the catalog to."""
+        built = self.catalog()
+        return self._merged or built
+
+    def load_layers(self, rebuild: bool) -> catalog.Catalog:
+        """Load each layer's catalog from its cache and merge them. `rebuild`
+        rebuilds the root's. A mod layer's cache follows its built records,
+        so it is rebuilt once `just build` rewrites them and is not forced
+        here: that reads the built records again, for seconds
+        (tools/voice/lines.py#built).
+
+        A mod layer whose build is stale (tools/voice/lines.py#fresh) lists
+        its cached catalog read-only, each entry carrying the rebuild
+        command as `read_only`; with no cache its lines are left out, and
+        the root's entries for those paths show (plan/261103-1304/D10)."""
+        core = self.core()
+        root = core.load_catalog(self.vo_root, self.mods, rebuild=rebuild)
+        mods: list[tuple[str, catalog.Catalog]] = []
+        for bundle in self.bundles.values():
+            if bundle is core:
+                continue
+            try:
+                mods.append((bundle.layer, bundle.load_catalog(self.vo_root, self.mods)))
+                continue
+            except (lines.StaleBuild, mod_source.SourceError) as error:
+                # an unfetched source leaves the build unverifiable, as stale
+                stale = str(error)
+            found = catalog.cached(bundle.cache_path)
+            if found is None:
+                print(f"voice-ui: {bundle.layer}'s lines are left out: {stale}",
+                      file=sys.stderr, flush=True)
+                continue
+            print(f"voice-ui: {bundle.layer}'s lines are read-only: {stale}",
+                  file=sys.stderr, flush=True)
+            for entry in found.files:
+                entry["read_only"] = stale
+            mods.append((bundle.layer, found))
+        return catalog.merge(core.layer, root, mods)
 
     def entry(self, path: str) -> dict[str, Any]:
         """Return the catalog entry for a path, rejecting anything unknown."""
@@ -547,6 +643,10 @@ class State:
             "path": path,
             "key": entry["key"],
             "group": entry["group"],
+            # The layer that owns the path (plan/261103-1304/D9), and the
+            # rebuild command while its stale build keeps it read-only (D10).
+            "layer": bundle.layer,
+            "read_only": entry.get("read_only"),
             "english": entry["english"],
             # Other words a mod gives this recording, which may be what the
             # actor says (tools/voice/ui/catalog.py#mod_english).
@@ -601,7 +701,7 @@ class State:
         """Override a line's tone; an empty tone goes back to the prefix rule."""
         entry = self.entry(path)
         try:
-            tones.set_override(self.bundle_for(entry).tones_path, entry["path"], tone=tone)
+            tones.set_override(self.writer(entry).tones_path, entry["path"], tone=tone)
         except ValueError as error:
             raise ApiError(str(error)) from error
         return self.file_json(entry)
@@ -627,7 +727,7 @@ class State:
         """
         entry = self.entry(path)
         real_path = entry["path"]
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         if self.core().store.voice_for(entry["group"]) is None:
             raise ApiError(f"no voice configured for group {entry['group']}", status=400)
         tone = self.line_tone(entry)
@@ -786,7 +886,7 @@ class State:
         skipped = {path.casefold() for path in self.skipped_paths()}
         paths: list[str] = []
         for entry in self.catalog().files:
-            if entry["group"] != group_key:
+            if entry["group"] != group_key or entry.get("read_only"):
                 continue
             if not (entry["spanish"] or "").strip():
                 continue
@@ -829,7 +929,7 @@ class State:
         and suspects come along with the rest of its metadata."""
         entry = self.entry(path)
         real_path = entry["path"]
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         _raw, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
         if not normalized.is_file():
             raise ApiError(f"candidate {candidate_id} of {real_path} has no audio", status=404)
@@ -858,7 +958,7 @@ class State:
         """Acknowledge that existing audio still represents the current line."""
         entry = self.entry(path)
         real_path = entry["path"]
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         if not (bundle.spanish_root / real_path).is_file():
             raise ApiError(f"no Spanish audio to keep for {real_path}", status=409)
         made = bundle.store.provenance_for(real_path)
@@ -893,6 +993,7 @@ class State:
                     queue.append({
                         "path": path,
                         "group": entry["group"],
+                        "layer": self.bundle_for(entry).layer,
                         "kind": "mark",
                         "tone": tone.name,
                         "reason": made.get("reason"),
@@ -913,6 +1014,7 @@ class State:
             queue.append({
                 "path": path,
                 "group": entry["group"],
+                "layer": self.bundle_for(entry).layer,
                 "kind": "clip",
                 "tone": tone.name,
                 "has_spanish": has_spanish,
@@ -932,7 +1034,7 @@ class State:
         does. Nothing new is published."""
         entry = self.entry(path)
         real_path = entry["path"]
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         mark = bundle.store.provenance_for(real_path)
         if mark is not None and mark.get("tool") == store.SKIP_TOOL:
             if mark.get("review") != store.REVIEW_AUTO:
@@ -978,6 +1080,7 @@ class State:
             history.append({
                 "path": path,
                 "group": entry["group"],
+                "layer": self.bundle_for(entry).layer,
                 "kind": "mark" if mark else "clip",
                 "tone": tone.name,
                 "reviewed": reviewed,
@@ -999,7 +1102,7 @@ class State:
         where a retake, an older take, keep or no speech decides it again."""
         entry = self.entry(path)
         real_path = entry["path"]
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         made = bundle.store.provenance_for(real_path)
         if made is None or not made.get(store.REVIEWED):
             raise ApiError(f"{real_path} has no review decision to reopen", status=409)
@@ -1017,7 +1120,7 @@ class State:
         take, and with a candidate (later a clip) no fill marks it again."""
         entry = self.entry(path)
         real_path = entry["path"]
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         mark = bundle.store.provenance_for(real_path)
         if (mark is None or mark.get("tool") != store.SKIP_TOOL
                 or mark.get("review") != store.REVIEW_AUTO):
@@ -1034,7 +1137,7 @@ class State:
     def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
         entry = self.entry(path)
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
@@ -1047,7 +1150,7 @@ class State:
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
         entry = self.entry(path)
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
@@ -1057,7 +1160,7 @@ class State:
     def mark_skip(self, path: str, reason: str | None) -> dict[str, Any]:
         """Mark a file as having no spoken words, so it needs no Spanish override."""
         entry = self.entry(path)
-        bundle = self.bundle_for(entry)
+        bundle = self.writer(entry)
         try:
             bundle.store.mark_skip(
                 entry["path"], reason or store.DEFAULT_SKIP_REASON, bundle.spanish_root
@@ -1070,7 +1173,7 @@ class State:
     def unmark_skip(self, path: str) -> dict[str, Any]:
         """Drop a file's no-speech mark."""
         entry = self.entry(path)
-        if not self.bundle_for(entry).store.unmark_skip(entry["path"]):
+        if not self.writer(entry).store.unmark_skip(entry["path"]):
             raise ApiError(f"{entry['path']} is not marked as no speech", status=404)
         self.run_voice_progress()
         return self.file_json(entry)
@@ -1090,8 +1193,11 @@ class State:
             elif (entry["english"] or "").strip() or (entry["spanish"] or "").strip():
                 continue
             path = entry["path"]
-            # Each mark is the line's own, in its layer (plan/261103-1304/D10).
-            bundle = self.bundle_for(entry)
+            # Each mark is the line's own, in its layer (plan/261103-1304/D10);
+            # a stale layer's lines are left as they are.
+            if entry.get("read_only"):
+                continue
+            bundle = self.writer(entry)
             if path.casefold() in spanish or bundle.store.is_skipped(path):
                 continue
             default = store.GRUNT_SKIP_REASON if grunts else store.DEFAULT_SKIP_REASON
@@ -1125,10 +1231,8 @@ class State:
 
     def redraw_progress(self) -> None:
         """Redraw the README progress bar the way the justfile recipe does;
-        the bar is core's, so a mod layer draws none."""
+        the bar is the root layer's (plan/261103-1304/D8)."""
         core = self.core()
-        if core.mod:
-            return
         command = [
             sys.executable,
             "-m",
@@ -1282,6 +1386,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error_json(str(error), error.status)
         except eleven.ElevenError as error:
             self.send_error_json(str(error), error.status)
+        except lines.StaleBuild as error:
+            # A write that reads a mod layer's built records after its build
+            # went stale (tools/voice/clips.py#drop): the message names the
+            # rebuild.
+            self.send_error_json(str(error), HTTPStatus.CONFLICT)
         except BrokenPipeError:
             return
         except Exception as error:  # last resort, keep the server alive
@@ -1326,6 +1435,9 @@ class Handler(BaseHTTPRequestHandler):
                     "catalog_built": state.catalog_built(),
                     "tones": list(tones.TONES),
                     "grunt_reason": store.GRUNT_SKIP_REASON,
+                    # the bank's layer filter; a line of the root needs no badge
+                    "layers": list(state.bundles),
+                    "root_layer": state.core().layer,
                 }
             )
             return
@@ -1495,13 +1607,13 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "candidates"]:
             body = self.body()
             entry = state.entry(str(body.get("path") or ""))
-            state.bundle_for(entry).store.delete_candidate(entry["path"], self.candidate_id(body))
+            state.writer(entry).store.delete_candidate(entry["path"], self.candidate_id(body))
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "candidates", "others"]:
             body = self.body()
             entry = state.entry(str(body.get("path") or ""))
-            state.bundle_for(entry).store.delete_other_candidates(entry["path"])
+            state.writer(entry).store.delete_other_candidates(entry["path"])
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "samples"]:
@@ -1704,15 +1816,15 @@ def mw_data_dir() -> Path:
 def main() -> None:
     """Start the server and print its URL."""
     mimetypes.init()
+    if len(sys.argv) > 1:
+        sys.exit("voice-ui serves every layer's lines (plan/261103-1304/D8); "
+                 "it takes no layer: use the layer filter in the bank view")
     mw_data = mw_data_dir()
-    layer = sys.argv[1] if len(sys.argv) > 1 else None
-    state = State(REPO_ROOT, mw_data, layer)
-    for bundle in state.bundles.values():
-        if bundle.mod:
-            try:
-                lines.fresh(state.layout, bundle.layer)
-            except lines.StaleBuild as error:
-                sys.exit(f"voice-ui: {error}")
+    state = State(REPO_ROOT, mw_data)
+    try:
+        state.catalog()
+    except catalog.LayerConflict as error:
+        sys.exit(f"voice-ui: {error}")
     state.client.log = lambda line: print(line, file=sys.stderr, flush=True)
     for bundle in state.bundles.values():
         migrated = bundle.store.migrate_candidates()

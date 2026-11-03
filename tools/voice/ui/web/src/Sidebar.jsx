@@ -3,7 +3,8 @@
 import { createEffect, createMemo, createSignal, For, on, onCleanup, Show } from "solid-js";
 import { useLocation, useNavigate } from "@solidjs/router";
 import { api, enc } from "./api.js";
-import { app, groupHref, selected, view } from "./state.js";
+import { app, groupHref, otherLayer, selected, view } from "./state.js";
+import { LayerBadge } from "./controls.jsx";
 import "./sidebar.css";
 
 function Status() {
@@ -87,10 +88,11 @@ function LineRow(props) {
   const navigate = useNavigate();
   const m = () => props.match;
   return (
-    <div class="side-row" title={m().path + " -- in " + m().group}
+    <div class="side-row" title={m().path + " -- in " + m().group +
+           (otherLayer(m().layer) ? ", the " + m().layer + " layer's" : "")}
          onClick={() => navigate(groupHref(m().group) + "?q=" + enc(m().path))}>
       <div class="side-label">
-        <span>{m().path.split("/").pop()}</span>
+        <span>{m().path.split("/").pop()}<LayerBadge layer={m().layer} /></span>
         <span class="side-n">{m().group}</span>
       </div>
       <Show when={m().spanish || m().english}>

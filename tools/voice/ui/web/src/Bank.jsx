@@ -2,7 +2,7 @@
 // bar and the clone dialog, then one row per line.
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { enc, errText, fmtClock, fmtDur } from "./api.js";
-import { ConfirmButton, ModEnglish, PlayButton } from "./controls.jsx";
+import { ConfirmButton, LayerBadge, ModEnglish, PlayButton } from "./controls.jsx";
 import { useSearchParams } from "@solidjs/router";
 import { filterParam, filters, selected, setFilters, SORTS } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
@@ -62,6 +62,7 @@ const FILTER_BOXES = [
 
 function Filters() {
   const [, setSearch] = useSearchParams();
+  const layers = () => (app.status && app.status.layers) || [];
   /* the box shows the change at once; the route then reads the same back */
   const set = (name, value) => {
     setFilters(name, value);
@@ -79,6 +80,13 @@ function Filters() {
           </label>
         )}
       </For>
+      <Show when={layers().length > 1}>
+        <select title="The layer whose lines show; each path is one layer's"
+                value={filters.layer} onChange={(ev) => set("layer", ev.currentTarget.value)}>
+          <option value="">all layers</option>
+          <For each={layers()}>{(layer) => <option value={layer}>{layer}</option>}</For>
+        </select>
+      </Show>
       <select title="Row order; the latest change is a clip's promotion, a mark, or a review decision"
               value={filters.sort} onChange={(ev) => set("sort", ev.currentTarget.value)}>
         <option value="">file order</option>
@@ -235,6 +243,7 @@ function Row(props) {
         </div>
         <div class="row-path">
           <span>{f.path}</span>
+          <LayerBadge layer={f.layer} readOnly={f.read_only} />
           <Show when={(f.sources || []).length}>
             <span class="row-src">{sourceText(f.sources[0])}</span>
           </Show>
