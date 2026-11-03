@@ -188,7 +188,7 @@ Patch for Purists changes the sound path of 140 vanilla lines
 - [x] C9. feat(voice): fill every layer's lines of a bank (D8);
   `--layer` narrows it, `clone --layer` is refused; the PO8 cases of
   fill.
-- [ ] C5. feat(voice): record the PfP-only lines. `just voice-fill
+- [x] C5. feat(voice): record the PfP-only lines. `just voice-fill
   <bank> --layer pfp` for each bank with a voice (cries marked no
   speech), the owner's review in voice-ui, the clips committed.
 

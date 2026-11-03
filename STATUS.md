@@ -129,9 +129,10 @@ earlier owner call go to the owner.
   (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
-  mod-fetch pfp <download>`. Open: C5 of
-  `docs/plans/impl/261103-1304-pfp-mod-clips.md`, recording the clips for the paths
-  only PfP lines play (English audio under Spanish text until then).
+  mod-fetch pfp <download>`. Open: the PfP-only lines
+  (9 to take, 16 no-speech marks) in the banks core has not cloned (n/f, r/f, r/m, w/f, w/m) keep the
+  English until those banks are cloned in core (owner's call); then
+  `just voice-fill <bank>` takes them with core's lines.
 - **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
   rewrite of a voiced line (`said.tsv`, brief
   `docs/briefs/20261027-said-brief.md`). Owner, to hear: the lines bracketed "[Gruñe]",
