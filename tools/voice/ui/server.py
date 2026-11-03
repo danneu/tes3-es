@@ -285,6 +285,9 @@ def mod_dumps(layout: Tree) -> list[tuple[str, Path]]:
 class State:
     """Everything the request handlers share."""
 
+    # Whether the layer is a mod layer (set in __init__).
+    mod: bool = False
+
     def __init__(self, repo_root: Path, mw_data: Path, layer: str | None = None) -> None:
         layout = tree()
         self.layer = layout.layer(layer).id
@@ -298,11 +301,22 @@ class State:
                         zip(layout.layer(self.layer).plugins, layout.plugin_dirs(self.layer))]
         self.plugin_dirs = [directory for _master, directory in self.plugins]
         self.mods = mod_dumps(layout)
+        # A mod layer voices only the paths it owns, from its built records,
+        # with the mod's own English after the masters' (plan/261103-1304/D4).
+        self.mod = layout.layer(self.layer).mod is not None
+        if self.mod:
+            self.dumps += [(name, path) for name, path in self.mods if name == self.layer]
+        self.layout = layout
         self.cache_path = work / "voice-catalog.json"
-        self.store = store.Store(work, layout.place(self.layer, "voices"),
-                                 layout.place(self.layer, "voice-provenance"))
+        ancestors = layout.ancestry(self.layer)[:-1]
+        self.store = store.Store(
+            work, layout.place(self.layer, "voices"),
+            layout.place(self.layer, "voice-provenance"),
+            [layout.place(each.id, "voices") for each in ancestors])
         self.tones_path = layout.place(self.layer, "voice-tones")
-        self.pronunciations = pronounce.Table(layout.place(self.layer, "voice-pronunciations"))
+        self.pronunciations = pronounce.Table(
+            layout.place(self.layer, "voice-pronunciations"),
+            [layout.place(each.id, "voice-pronunciations") for each in ancestors])
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
         self.audio_cache = audio.AudioCache(work / "voice-audio-cache.json")
         self.jobs: dict[str, Job] = {}
@@ -314,6 +328,8 @@ class State:
 
     def voiced_lines(self) -> list[clips.Line]:
         """The layer's voiced lines, read afresh (tools/voice/clips.py#voiced_lines)."""
+        if self.mod:
+            return clips.voiced_lines(lines.record_files(self.layout, self.layer))
         return clips.voiced_lines(lines.plugin_files(self.plugin_dirs))
 
     # --- catalog ----------------------------------------------------------
@@ -325,6 +341,9 @@ class State:
                 built = catalog.load(
                     self.cache_path, self.vo_root, self.dumps, self.plugins, rebuild=rebuild,
                     mods=self.mods,
+                    mod_lines=(lambda: lines.mod_sources(self.layout, self.layer))
+                    if self.mod else None,
+                    extra=[lines.fresh(self.layout, self.layer)] if self.mod else (),
                 )
                 self._catalog = built
                 self._by_path = built.by_path()
@@ -705,9 +724,10 @@ class State:
         record[store.REVIEWED] = record["promoted"]
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
-        if twin_of:
+        if twin_of and not self.mod:
             # The twins now have a clip of their own: move them onto it
-            # (DEC-0399(3)).
+            # (DEC-0399(3)). A mod layer's build moves its own
+            # (tools/mods/generate.py#Generator.split).
             clips.move_twins(self.voiced_lines(), twin_of, own=True)
         self.run_voice_progress()
         return self.file_json(entry)
@@ -972,7 +992,10 @@ class State:
             self.redraw_progress()
 
     def redraw_progress(self) -> None:
-        """Redraw the README progress bar the way the justfile recipe does."""
+        """Redraw the README progress bar the way the justfile recipe does;
+        the bar is core's, so a mod layer draws none."""
+        if self.mod:
+            return
         command = [
             sys.executable,
             "-m",
@@ -1544,6 +1567,11 @@ def main() -> None:
     mw_data = mw_data_dir()
     layer = sys.argv[1] if len(sys.argv) > 1 else None
     state = State(REPO_ROOT, mw_data, layer)
+    if state.mod:
+        try:
+            lines.fresh(state.layout, state.layer)
+        except lines.StaleBuild as error:
+            sys.exit(f"voice-ui: {error}")
     state.client.log = lambda line: print(line, file=sys.stderr, flush=True)
     migrated = state.store.migrate_candidates()
     if migrated:

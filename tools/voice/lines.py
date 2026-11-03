@@ -40,6 +40,8 @@ Record = dict[str, Any]
 
 # Most dialogue files hold no voiced line; this skips them before parsing.
 VOICED = re.compile(r'"sound_path"\s*:\s*"[^"]')
+# A record type's `Source.kind` (tools/voice/ui/catalog.py#Source).
+KINDS: dict[str, str] = {"DialogueInfo": "info", "Script": "script"}
 # The checked parts (tools/layout.py#UNCHECKED) no build reads: promoting a
 # clip writes them, which must not make the build stale.
 VOICE_PARTS: tuple[str, ...] = ('voice-provenance', 'voice-pronunciations', 'voice-text-keep')
@@ -77,13 +79,16 @@ def plugin_files(dirs: Iterable[Path]) -> Iterator[RecordFile]:
             yield RecordFile(path, json.loads(path.read_text(encoding="utf-8")))
 
 
-def built(layout: Tree, layer: str) -> list[RecordFile]:
-    """A mod layer's built records as the engine holds them (module doc),
-    its dialogue first and then the rest, refused when missing or older
+def fresh(layout: Tree, layer: str) -> Path:
+    """A mod layer's built records file, refused when missing or older
     than any file its build reads: the layer's inputs along its ancestry,
-    the mod's English source, and its ancestors' audio, whose clips decide
-    which lines take the parent's text (tools/mods/renames.py#Maps.spanish_clips).
-    A folder's time counts too, so a deleted clip makes the build stale."""
+    the mod's English source, its ancestors' audio, whose clips decide
+    which lines take the parent's text (tools/mods/renames.py#Maps.spanish_clips),
+    and its own twin clips, which move a twin (Maps.own_clips). An
+    ancestor's folder time counts too, so a deleted clip makes the build
+    stale; the layer's own folders do not, so promoting one of its other
+    clips leaves the build current (a twin left on a deleted clip fails
+    voice-text instead)."""
     path = generate.built_json(layout, layer)
     shown = path.relative_to(layout.root)
     rebuild = f"run `just build {layer}`"
@@ -95,10 +100,21 @@ def built(layout: Tree, layer: str) -> list[RecordFile]:
     audio = [found for each in layout.ancestry(layer)[:-1]
              for root in [layout.place(each.id, "audio")] if root.is_dir()
              for found in (root, *root.rglob("*"))]
-    for input_path in (*(p for p in layout.inputs(layer) if p not in voice), source, *audio):
+    own = layout.place(layer, "audio")
+    twins = [found for found in (own.rglob("*") if own.is_dir() else ())
+             if found.is_file() and found.stem.endswith(align.TWIN_SUFFIX)]
+    for input_path in (*(p for p in layout.inputs(layer) if p not in voice), source,
+                       *audio, *twins):
         if input_path.stat().st_mtime > made:
             raise StaleBuild(f"{shown} is older than "
                              f"{input_path.relative_to(layout.root)}; {rebuild}")
+    return path
+
+
+def built(layout: Tree, layer: str) -> list[RecordFile]:
+    """A mod layer's built records as the engine holds them (module doc),
+    its dialogue first and then the rest, once `fresh`."""
+    path = fresh(layout, layer)
     from tools.checks import load_order
     live = load_order.live_dialogue(layout, layer)
     rest = [rec for rec in generate.read_built(layout, layer)
@@ -162,3 +178,18 @@ def owned(layout: Tree, layer: str,
     for ancestor in layout.ancestry(layer)[:-1]:
         theirs |= played(record_files(layout, ancestor.id))
     return played(files if files is not None else record_files(layout, layer)) - theirs
+
+
+def mod_sources(layout: Tree, layer: str) -> tuple[list[catalog.Source], set[str]]:
+    """A mod layer's voiced lines as the voice catalog reads them, its own
+    records only, and the join keys it owns
+    (tools/voice/ui/catalog.py#load's `mod_lines`)."""
+    files = record_files(layout, layer)
+    found: list[catalog.Source] = []
+    plugin = str(layout.layer(layer).mod)
+    for item in files:
+        mine = {(KINDS.get(str(rec.get("type")), ""), str(rec.get("id") or ""))
+                for rec in item.records if item.own(rec)}
+        found += [source for source in catalog.sources_from_records(item.records, plugin)
+                  if (source.kind, source.id) in mine]
+    return found, owned(layout, layer, files) or set()

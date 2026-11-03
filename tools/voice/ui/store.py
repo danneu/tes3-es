@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 import copy
 from datetime import datetime, timezone
 import json
@@ -170,11 +171,16 @@ class Store:
     """Owns the checked-in JSON state and the throwaway candidate files."""
 
     def __init__(self, work_root: Path, voices_path: Path | None = None,
-                 provenance_path: Path | None = None) -> None:
+                 provenance_path: Path | None = None,
+                 inherited_voices: Sequence[Path] = ()) -> None:
         """`work_root` holds the throwaway candidates and samples (the layer's
         tmp folder); the two JSON files are the layer's voice parts
-        (tools/layout.py), kept under `work_root` when not given."""
+        (tools/layout.py), kept under `work_root` when not given.
+        `inherited_voices` are the ancestors' voices files, root first: a
+        bank they define and the layer's own file does not speaks with
+        theirs (plan/261103-1304/D5); writes go to the layer's own file."""
         self.voices_path = voices_path or work_root / "voices.json"
+        self.inherited_voices = list(inherited_voices)
         self.provenance_path = provenance_path or work_root / "provenance.json"
         self.candidate_root = work_root / "voice-candidates"
         self.sample_root = work_root / "voice-samples"
@@ -190,10 +196,14 @@ class Store:
     # --- voices.json ------------------------------------------------------
 
     def voices(self) -> dict[str, dict[str, Any]]:
-        """Return the group -> voice config mapping."""
-        data = read_json(self.voices_path, {"groups": {}})
-        groups = data.get("groups")
-        return groups if isinstance(groups, dict) else {}
+        """Return the group -> voice config mapping, the layer's own over
+        its ancestors'."""
+        merged: dict[str, dict[str, Any]] = {}
+        for path in (*self.inherited_voices, self.voices_path):
+            groups = read_json(path, {"groups": {}}).get("groups")
+            if isinstance(groups, dict):
+                merged.update(groups)
+        return merged
 
     def voice_for(self, group_key: str) -> dict[str, Any] | None:
         """Return the voice config assigned to a group key, or None."""
@@ -223,7 +233,7 @@ class Store:
             groups = data.get("groups")
             if not isinstance(groups, dict):
                 groups = {}
-            previous = groups.get(group_key)
+            previous = groups.get(group_key) or self.voices().get(group_key)
             given = config.get("tones")
             if given is None and isinstance(previous, dict):
                 given = previous.get("tones")
@@ -249,7 +259,7 @@ class Store:
             groups = data.get("groups")
             bank = groups.get(group_key) if isinstance(groups, dict) else None
             if not isinstance(groups, dict) or not isinstance(bank, dict):
-                raise ValueError(f"{group_key} has no voice to tag")
+                raise ValueError(f"{group_key} has no voice of this layer's own to tag")
             tags = prepare_tags(given)
             if tags:
                 bank["tags"] = tags

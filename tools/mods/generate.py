@@ -967,8 +967,9 @@ class Generator:
         male half's clip, on its own path the male half's path plus F.
         A twin whose male line the mod moves to another recording follows
         it to that path plus F when that is a Spanish clip, which says the
-        same words (align.twin_sound_path). `male` is the parent's record
-        of the line the half copies."""
+        same words (align.twin_sound_path), or a clip of the layer's own
+        (plan/261103-1304/D6), which moves the path and never the text.
+        `male` is the parent's record of the line the half copies."""
         if half.pc_sex is not None:
             filters = list(out.get('filters') or [])
             if any(f.get('function') == align.PC_SEX for f in filters):
@@ -995,8 +996,10 @@ class Generator:
             return
         path = str(out.get('sound_path') or '')
         moved = fold(path).replace('\\', '/') != fold(male.get('sound_path')).replace('\\', '/')
-        if moved and path and self.maps.spanish_clip(align.twin_sound_path(path)):
-            out['sound_path'] = align.twin_sound_path(path)
+        twin = align.twin_sound_path(path)
+        if moved and path and (self.maps.spanish_clip(twin)
+                               or renames_clip_key(twin) in self.maps.own_clips):
+            out['sound_path'] = twin
         elif align.twin_sound(half.record, male) == 'own':
             if moved:
                 raise MapError(f'its twin {half.id} plays its own clip of '

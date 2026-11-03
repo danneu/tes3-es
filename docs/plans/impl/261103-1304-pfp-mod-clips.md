@@ -122,7 +122,7 @@ Patch for Purists changes the sound path of 140 vanilla lines
   I4). The lines reader, mod-layer ownership, voice-text (with `Say`
   lines) on it and in `mod_commands`, PO3, PO4, PO7. A TOOLING entry and
   its DIGEST line.
-- [ ] C3. feat(voice): voice a mod layer with its ancestors' voices
+- [x] C3. feat(voice): voice a mod layer with its ancestors' voices
   (D5). Chain-read `voices` and `voice-pronunciations`, the mod
   catalog, voice-fill, voice-ui and voice-progress on a mod layer, the
   build's twin rule of D6 (a promoted mod twin clip moves the twin; the
@@ -181,4 +181,10 @@ Patch for Purists changes the sound path of 140 vanilla lines
   build gives a twin its male line's anchor as `prev_id`
   (44421990189006511F follows 896560421721311145, not its male line), so
   pairing by `prev_id` misses the twin; the merge is what pairs them.
+- C3: voice-progress refuses a mod layer rather than drawing one: the
+  README's bar is core's, and a mod layer has no README of its own.
+- C3: the build's twin rule reads the layer's own twin clips, so the
+  freshness test counts those files (a twin clip moves a twin); the
+  layer's folders and other clips stay out, so a promote does not make
+  the build stale.
 

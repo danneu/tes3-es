@@ -11,6 +11,11 @@ after its male line's, in the same group: its path is the twin path
 `english_path` names the male line's for playback, loudness and cloning.
 The twin keeps playing the male clip until the owner promotes one for it.
 
+A mod layer's catalog lists only the paths the layer owns
+(tools/voice/lines.py#owned), with the Spanish of its built records
+(`spanish_sources`), so its voice UI and fill voice those paths alone
+(plan/261103-1304/D4).
+
 An entry also carries `mod_english`: the other words a mod layer's pinned
 English (tools/mods/source.py) gives a line on the same recording. A mod
 that rewrites a vanilla subtitle often writes what the actor says, so the
@@ -19,7 +24,7 @@ owner sees it before voicing core's translation of the old words.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass, field
 import json
 import os
@@ -430,16 +435,20 @@ class Catalog:
 
 
 def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
-          english_sources: list[Source] | None = None) -> Catalog:
+          english_sources: list[Source] | None = None,
+          spanish_sources: list[Source] | None = None,
+          owned: set[str] | None = None) -> Catalog:
     """Build the catalog from the English tree, the two sets of records and
     the mod layers' English. `english_sources` is the dumps' parse when the
-    caller already holds it (`cached_english_sources`)."""
+    caller already holds it (`cached_english_sources`); `spanish_sources`
+    replaces the plugins' for a mod layer, whose `owned` join keys are the
+    only entries kept (module doc)."""
     if english_sources is None:
         english_sources = load_english_sources(dumps)
     english = index_sources(english_sources)
     modded = index_sources(source for layer, path in mods
                            for source in sources_from_records(read_records(path), layer))
-    loaded = load_spanish_sources(plugins)
+    loaded = spanish_sources if spanish_sources is not None else load_spanish_sources(plugins)
     spanish = index_sources(source for source in loaded if not source.twin_of)
     twins: dict[str, list[Source]] = {}
     for source in loaded:
@@ -450,6 +459,9 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
     for relative in english_files(vo_root):
         key = join_key(relative)
         group_key, group_label = group_for(relative)
+        if owned is not None and key not in owned and not (
+                key in twins and join_key(align.twin_sound_path(relative)) in owned):
+            continue
         labels.setdefault(group_key, group_label)
         en_sources = english.get(key, [])
         entry: dict[str, Any] = {
@@ -461,8 +473,10 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
             "sources": [source.as_reference() for source in en_sources],
             "mod_english": mod_english(en_sources, modded.get(key, [])),
         }
-        files.append(entry)
-        if key in twins:
+        if owned is None or key in owned:
+            files.append(entry)
+        if key in twins and (owned is None
+                             or join_key(align.twin_sound_path(relative)) in owned):
             files.append(twin_entry(entry, twins[key]))
     groups = [
         {"key": key, "label": labels[key], "kind": group_kind(key)}
@@ -497,7 +511,8 @@ def english_path(entry: dict[str, Any]) -> str:
     return str(entry.get("english_path") or entry["path"])
 
 
-def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> Iterator[Path]:
+def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
+                extra: Sequence[Path] = ()) -> Iterator[Path]:
     """Yield every JSON input whose mtime can invalidate the cached catalog."""
     for _plugin, path in english_json_paths(dumps):
         yield path
@@ -505,26 +520,39 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> Iterator[Pat
         yield from files
     for _layer, path in mods:
         yield path
+    yield from extra
 
 
-def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = ()) -> bool:
+def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
+             extra: Sequence[Path] = ()) -> bool:
     """Report whether the cached catalog is missing or older than any input."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime
-    return any(path.stat().st_mtime > built for path in input_paths(dumps, plugins, mods))
+    return any(path.stat().st_mtime > built
+               for path in input_paths(dumps, plugins, mods, extra))
+
+
+# A mod layer's Spanish sources and owned keys (`build`), loaded only when
+# the cache is stale: reading the built records costs seconds.
+ModLines = Callable[[], tuple[list[Source], set[str]]]
 
 
 def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
-         rebuild: bool = False, mods: Mods = ()) -> Catalog:
-    """Return the catalog, rebuilding and caching it when asked or when stale."""
-    if not rebuild and not is_stale(cache, dumps, plugins, mods):
+         rebuild: bool = False, mods: Mods = (), mod_lines: ModLines | None = None,
+         extra: Sequence[Path] = ()) -> Catalog:
+    """Return the catalog, rebuilding and caching it when asked or when
+    stale. A mod layer passes `mod_lines` and its built records as
+    `extra`."""
+    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra):
         with cache.open(encoding="utf-8") as stream:
             data = json.load(stream)
         if data.get("version") == CATALOG_VERSION:
             return Catalog.from_json(data)
     english = cached_english_sources(english_cache(cache), dumps, rebuild)
-    catalog = build(vo_root, dumps, plugins, mods, english_sources=english)
+    spanish, owned = mod_lines() if mod_lines is not None else (None, None)
+    catalog = build(vo_root, dumps, plugins, mods, english_sources=english,
+                    spanish_sources=spanish, owned=owned)
     write_json(cache, catalog.as_json())
     return catalog
 

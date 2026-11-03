@@ -1170,3 +1170,12 @@ Rule: a mod layer owns a sound path one of its built lines plays (dialogue, `Say
 Why: PfP lines on paths no core line plays keep English audio under Spanish text; their clips must never shadow core's (plan/261103-1304).
 
 Rejected: one rule for every layer (core's CharGen quiz clips have no line); the mod's file order (twins precede their male lines).
+
+## TOOL-0568. A mod layer is voiced in core's voices (2026-11-03)
+
+Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; writes go to the layer's own file. On a mod layer, `just voice-ui <layer>` and `voice-fill --layer <layer>` list only the paths it owns (TOOL-0567), with its built lines' Spanish and the mod's English, and refuse a stale build; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
+
+Why: a PfP Khajiit should sound like core's Khajiit, and its clips need the same review loop (plan/261103-1304/D5, D6).
+
+Rejected: cloning per mod layer (spends voice slots, and voices drift); copying core's voices file (goes stale).
+

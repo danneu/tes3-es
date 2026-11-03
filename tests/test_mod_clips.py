@@ -7,20 +7,23 @@ import io
 import json
 import os
 from typing import Any
+from unittest import mock
 
 import mod_fixture as fx
 from fixture_layers import write
 from test_mod_voice import CLIP, Fixture
 from tools.checks import voice_text
 from tools.mods import generate
-from tools.voice import lines
+from tools.voice import baseline, lines
+from tools.voice.ui import server
 
 Record = dict[str, Any]
 NEW = 'Vo\\a\\m\\X9.mp3'
 SAID = 'Vo\\a\\m\\X8.mp3'
 
 
-class ModClipTests(Fixture):
+class ModLayer(Fixture):
+    """The fixture: a mod layer whose lines play paths core's do not."""
     def setUp(self) -> None:
         super().setUp()
         self.build()
@@ -68,6 +71,8 @@ class ModClipTests(Fixture):
             code = voice_text.main(['--layer', 'ed'])
         return code, out.getvalue()
 
+
+class ModClipTests(ModLayer):
     def test_a_mod_owns_the_paths_only_its_lines_play(self) -> None:
         self.assertEqual(lines.owned(self.tree, 'ed'), {'a/m/x9', 'a/m/x8'})
         self.assertIsNone(lines.owned(self.tree, 'core'))
@@ -137,3 +142,67 @@ class ModClipTests(Fixture):
         with self.assertRaises(lines.StaleBuild):
             lines.record_files(self.tree, 'ed')
 
+
+
+class ModVoiceUiTests(ModLayer):
+    """plan/261103-1304/D4, D5, D6: the voice tools on a mod layer."""
+
+    def state(self) -> server.State:
+        mw_data = self.root / 'mw'
+        for name in ('X1.mp3', 'X8.mp3', 'X9.mp3'):
+            write(mw_data / 'Sound/Vo/a/m' / name, '')
+        write(self.tree.place('core', 'voices'), json.dumps(
+            {'groups': {'a/m': {'voice_id': 'CORE', 'voice_name': 'Argonian'}}}))
+        write(self.tree.place('core', 'voice-pronunciations'),
+              'written\tspoken\tsource\nnuevo\tnuevvo\tcore\n')
+        with mock.patch.object(server.eleven, 'api_key', return_value=None):
+            return server.State(self.root, mw_data, 'ed')
+
+    def test_the_catalog_lists_only_the_owned_paths_with_the_built_spanish(self) -> None:
+        state = self.state()
+        files = {entry['path']: entry['spanish'] for entry in state.catalog().files}
+        self.assertEqual(files, {'a/m/X8.mp3': self.said(), 'a/m/X9.mp3': self.text_of('n1')})
+
+    def test_a_mod_layer_speaks_with_cores_voice_and_respellings(self) -> None:
+        state = self.state()
+        self.assertEqual((state.store.voice_for('a/m') or {}).get('voice_id'), 'CORE')
+        self.assertEqual(state.pronunciations.respell('Algo nuevo.'), 'Algo nuevvo.')
+        write(self.tree.place('ed', 'voices'), json.dumps(
+            {'groups': {'a/m': {'voice_id': 'OWN', 'voice_name': 'Argonian'}}}))
+        self.assertEqual((state.store.voice_for('a/m') or {}).get('voice_id'), 'OWN')
+
+    def test_fill_takes_only_the_owned_lines(self) -> None:
+        state = self.state()
+        report = baseline.Report()
+        found = baseline.unfilled(state, baseline.bank_entries(state, 'a/m'), report)
+        self.assertEqual(sorted(entry['path'] for entry in found), ['a/m/X8.mp3', 'a/m/X9.mp3'])
+
+    def test_a_stale_build_stops_the_voice_tools(self) -> None:
+        later = generate.built_json(self.tree, 'ed').stat().st_mtime + 10
+        os.utime(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json', (later, later))
+        with self.assertRaises(lines.StaleBuild):
+            self.state().catalog()
+
+    def test_the_build_moves_a_twin_onto_the_layers_own_clip(self) -> None:
+        # Core splits k1 by player sex on X1; the mod moves k1 to another
+        # voice's X9, a path only it plays (plan/261103-1304/D1 keeps a move
+        # within one voice). Its twin follows to X9F once the layer holds it.
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'),
+            fx.info('k1', '', 'Uno.', 'k1F', sound_path=CLIP, filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', sound_path=CLIP, filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.')]
+        moved = 'Vo\\b\\m\\X9.mp3'
+        records = fx.source()[:8] + [fx.info('k1', '', 'Kept one.', 'k2', sound_path=moved)]
+        self.make(records, core)
+        english = fx.english()
+        english[-2]['sound_path'] = CLIP
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+
+        def twin() -> str:
+            return next(str(r.get('sound_path')) for r in self.run_build().records
+                        if r.get('id') == 'k1F')
+        self.assertEqual(twin(), moved)
+        write(self.tree.place('ed', 'audio') / 'b/m/X9F.mp3', 'mp3')
+        self.assertEqual(twin(), 'Vo\\b\\m\\X9F.mp3')

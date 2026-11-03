@@ -15,6 +15,7 @@ where a typed respelling no longer holds the written form
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 import csv
 from dataclasses import dataclass
 from pathlib import Path
@@ -65,23 +66,32 @@ def respell(text: str, rows: list[Row]) -> str:
 
 
 class Table:
-    """A layer's table, read again when the file changes, so an edit takes
-    effect in a running voice-ui without a restart."""
+    """A layer's table, read again when a file changes, so an edit takes
+    effect in a running voice-ui without a restart. `inherited` are the
+    ancestors' tables, root first; a nearer layer's row for a written
+    form wins (plan/261103-1304/D5)."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, inherited: Sequence[Path] = ()) -> None:
         self.path = path
-        self._stamp: tuple[int, int] | None = None
+        self.paths = [*inherited, path]
+        self._stamp: list[tuple[int, int] | None] | None = None
         self._rows: list[Row] = []
 
     def rows(self) -> list[Row]:
-        try:
-            info = self.path.stat()
-            stamp: tuple[int, int] | None = (info.st_mtime_ns, info.st_size)
-        except FileNotFoundError:
-            stamp = None
-        if stamp != self._stamp:
-            self._rows = read_rows(self.path) if stamp is not None else []
-            self._stamp = stamp
+        stamps: list[tuple[int, int] | None] = []
+        for path in self.paths:
+            try:
+                info = path.stat()
+                stamps.append((info.st_mtime_ns, info.st_size))
+            except FileNotFoundError:
+                stamps.append(None)
+        if stamps != self._stamp:
+            rows: dict[str, Row] = {}
+            for path, stamp in zip(self.paths, stamps):
+                if stamp is not None:
+                    rows.update((row.written.casefold(), row) for row in read_rows(path))
+            self._rows = list(rows.values())
+            self._stamp = stamps
         return self._rows
 
     def respell(self, text: str) -> str:

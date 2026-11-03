@@ -538,6 +538,17 @@ class Maps:
                            if path.is_file() and path.suffix.lower() in AUDIO_SUFFIXES)
         return frozenset(out)
 
+    @cached_property
+    def own_clips(self) -> frozenset[str]:
+        """The folded clip keys of the clips the layer's own `audio` holds
+        (plan/261103-1304/D6). They decide where a twin plays, never a
+        line's text: each was recorded from the built text."""
+        base = self.layout.place(self.layer.id, 'audio')
+        if not base.is_dir():
+            return frozenset()
+        return frozenset(path.relative_to(base).as_posix().lower() for path in base.rglob('*')
+                         if path.is_file() and path.suffix.lower() in AUDIO_SUFFIXES)
+
     def spanish_clip(self, sound_path: str) -> str | None:
         """The folded clip key a sound path plays when it is a Spanish clip
         of the parent's, else None."""

@@ -68,7 +68,7 @@ import string
 import sys
 from typing import Any
 
-from tools.voice import tones
+from tools.voice import lines as layer_lines, tones
 from tools.voice.ui import audio, catalog, eleven, server, store
 
 # Credits charged per character sent until PO2 measures v4
@@ -611,7 +611,7 @@ def main(argv: list[str] | None = None) -> int:
                           args.tone, args.directions)
             if report.failed or report.stopped:
                 return 1
-    except (BaselineError, server.ApiError, eleven.ElevenError) as error:
+    except (BaselineError, server.ApiError, eleven.ElevenError, layer_lines.StaleBuild) as error:
         print(f"voice-{args.command}: {error}", file=sys.stderr)
         return 1
     return 0
