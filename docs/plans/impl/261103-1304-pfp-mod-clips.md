@@ -127,7 +127,7 @@ Patch for Purists changes the sound path of 140 vanilla lines
   catalog, voice-fill, voice-ui and voice-progress on a mod layer, the
   build's twin rule of D6 (a promoted mod twin clip moves the twin; the
   voice UI cannot write built records), PO5.
-- [ ] C4. feat(release): ship a mod layer's clips (D6). Zip, bundle with
+- [x] C4. feat(release): ship a mod layer's clips (D6). Zip, bundle with
   its collision refusal, play profile, PO6.
 - [ ] C5. feat(voice): record the PfP-only lines. `just voice-fill
   <bank> --layer pfp` for each bank with a voice (cries marked no

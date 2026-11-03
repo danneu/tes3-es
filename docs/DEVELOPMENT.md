@@ -150,8 +150,11 @@ font the default (TOOL-0374). What the folder leaves out, and why:
   (`components/vfs/registerarchives.cpp#VFS::registerArchives`). `just bsa`
   builds one for the custom engine only.
 
+A mod layer's folder holds its plugin and its own voice clips, on paths
+only its lines play, so none overrides one of core's (TOOL-0569).
+
 The bundle, `tes3-es-completo`, is core's folder plus each mod layer's
-plugin and the errata, with its own `LEEME.txt`
+plugin and clips and the errata, with its own `LEEME.txt`
 (`layers/core/dist/LEEME-completo.txt`) and one paste block that loads
 them all, the errata last (DEC-0534). It ships no Patch for Purists
 assets: we may not redistribute them, so the player keeps the English

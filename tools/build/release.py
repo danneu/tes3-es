@@ -254,7 +254,8 @@ def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
 
 def assemble_bundle(layout: Tree, folder: Path) -> None:
     """Write the bundle's player folder at `folder`, which must not exist:
-    the root layer's folder, each mod layer's plugin and the errata, with
+    the root layer's folder, each mod layer's plugin and clips
+    (tools/mods/release.py#copy_audio) and the errata, with
     the bundle's own LEEME.txt and a paste block whose content= lines are
     the set's order, the errata last (DEC-0534(4))."""
     root = layout.layer()
@@ -267,6 +268,7 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
         for plugin in layout.content(item.id):
             copy_built(layout, layout.out(item.id) / plugin, folder)
             content.append(plugin)
+        mod_release.copy_audio(layout, item.id, folder)
     copy_built(layout, layout.out(root.id) / f'{errata}.esp', folder)
     write_notes(layout, root.id, folder, name, 'leeme-bundle', [*content, f'{errata}.esp'])
 

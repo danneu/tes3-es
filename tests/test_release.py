@@ -13,7 +13,7 @@ import zipfile
 
 from fixture_layers import Declared, build, isolated_git_env, write
 from tools import layout
-from tools.build import release
+from tools.build import playtest, release
 
 HEADER = '# layer\tversion\tsha256\tnote\n'
 
@@ -257,6 +257,29 @@ class BundleTests(unittest.TestCase):
                           'content=Fe de erratas (es).esp'])
         self.assertIn('data="/ruta/completa/a/core-completo"', block)
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
+
+    def add_clip(self, layer: str, clip: str = 'a/m/X9.mp3') -> None:
+        write(self.tree.place(layer, 'audio') / clip, clip)
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True, capture_output=True)
+
+    def test_a_mod_layers_clips_ship_in_its_folder_the_bundle_and_play(self) -> None:
+        # plan/261103-1304/D6: the clips only the layer's lines play.
+        self.add_clip('pfp')
+        clip = 'Sound/Vo/a/m/X9.mp3'
+        self.assertTrue((release.stage(self.tree, 'pfp').folder / clip).is_file())
+        self.assertTrue((release.stage_bundle(self.tree, 'core-completo').folder / clip).is_file())
+        with patch.object(playtest.fallback, 'lines', return_value=[]):
+            data = [line for line in playtest.profile(self.tree, '', self.root / 'p').splitlines()
+                    if line.startswith('data=')]
+        self.assertLess(data.index(f'data="{self.tree.place("core", "assets")}"'),
+                        data.index(f'data="{self.tree.place("pfp", "assets")}"'))
+        self.assertNotIn(f'data="{self.tree.place("ed", "assets")}"', data)
+
+    def test_a_clip_two_layers_ship_stops_the_bundle(self) -> None:
+        self.add_clip('core')
+        self.add_clip('pfp')
+        with self.assertRaisesRegex(ValueError, 'shipped by layer pfp and another'):
+            release.stage_bundle(self.tree, 'core-completo')
 
     def test_a_missing_errata_build_is_an_error(self) -> None:
         (self.tree.out('core') / f'{layout.ERRATA_PLUGIN}.esp').unlink()

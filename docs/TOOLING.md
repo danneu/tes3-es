@@ -1179,3 +1179,11 @@ Why: a PfP Khajiit should sound like core's Khajiit, and its clips need the same
 
 Rejected: cloning per mod layer (spends voice slots, and voices drift); copying core's voices file (goes stale).
 
+## TOOL-0569. A mod layer's clips ship with its plugin (2026-11-03)
+
+Rule: a mod layer's zip, the bundle and `just play`'s profile carry the tracked files of the layer's `audio` part as loose files (`tools/mods/release.py#copy_audio`; in the profile the layer's `assets` folder after core's). The bundle refuses a clip two layers ship.
+
+Why: a mod's clips sit on paths only its lines play (TOOL-0567), so they load wherever its plugin does and never override core's; the bundle's single folder would otherwise let one copy silently replace another (plan/261103-1304/D6).
+
+Rejected: a BSA per mod layer (a loose file wins anyway, and `just bsa` serves the custom engine only); shipping them in core's zip (core would ship clips no core line plays).
+

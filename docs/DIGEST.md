@@ -281,7 +281,7 @@ its line in its commit; one superseding another deletes it and its cite
 
 ## Release
 
-- `just release` ships loose files, no BSA or `openmw.cfg`: `LEEME.txt` (OpenMW 0.51 minimum) and `pegar-en-openmw.cfg`, a marked `data=`, `content=` and `fallback=` block pasted at openmw.cfg's end, no `config=` chaining (docs/DEVELOPMENT.md#the-release-folder). `fallback=` lines cover only the ini text keys (`tools/build/fallback.py#TEXT_KEYS`); a missing one fails the build.
+- `just release` ships loose files, no BSA or `openmw.cfg`: `LEEME.txt` (OpenMW 0.51+) and `pegar-en-openmw.cfg`, a marked `data=`, `content=`, `fallback=` block pasted at openmw.cfg's end, no `config=` chaining (docs/DEVELOPMENT.md#the-release-folder); a mod's clips ship with its plugin (TOOL-0569). `fallback=` covers the ini text keys only (`tools/build/fallback.py#TEXT_KEYS`), each required.
 - The default font is `layers/core/assets/Fonts/TES3ES_Cards.*` (last pasted `fallback=`) and its vanilla bitmap `*_Vanilla.*`, rebuilt by `just font`; `just glyphs` needs each text character outside Daedric spans in cmap and Codes. Never drop "¿" or "¡". (TOOL-0374, TOOL-0563)
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, its folder unversioned. (TOOL-0369)
 - Bare `just release` releases every layer and the bundle. A version's first release from a clean tree writes its zip and a row of core's `releases.tsv` (folder hash); a matching row is `unchanged`; other content or a dirty tree is refused, or with `--dirty` zipped as `-dirty`, no row. One refusal writes nothing. Every layer shares core's version. (TOOL-0532)
