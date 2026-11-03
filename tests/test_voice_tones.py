@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
+import test_voice_twins
 from tools.layout import tree
-from tools.voice import pronounce, tones
+from tools.voice import tones
 from tools.voice.ui import catalog, eleven, server, store
 
 BANK: dict[str, Any] = {
@@ -161,13 +162,11 @@ class GenerateTests(unittest.TestCase):
         entry = {"path": "d/m/Atk_DM001.mp3", "key": "d/m/atk_dm001", "group": "d/m",
                  "english": "Die!", "spanish": "¡Muere!", "sources": []}
         state = object.__new__(server.State)
-        state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
-        state.store.set_voice("d/m", BANK)
-        state.tones_path = root / "tones.tsv"
-        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
+        self.bundle = test_voice_twins.bundle(root)
+        self.bundle.store.set_voice("d/m", BANK)
+        self.bundle.audio_cache.loudness.return_value = -20.0
+        state.bundles = {"core": self.bundle}
         state.vo_root = root / "vo"
-        state.audio_cache = mock.MagicMock()
-        state.audio_cache.loudness.return_value = -20.0
         state.client = mock.MagicMock()
         state.client.text_to_speech.return_value = b"mp3"
         state._catalog = catalog.Catalog(files=[entry], groups=[])
@@ -186,7 +185,7 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual(self.sent(), "¡Muere!")
         self.assertEqual(meta["tone"], "aggressive")
         self.assertNotIn("direction", meta)
-        self.assertEqual(tones.read_overrides(self.state.tones_path), {})
+        self.assertEqual(tones.read_overrides(self.bundle.tones_path), {})
 
     def test_a_typed_direction_is_saved_for_the_next_take(self) -> None:
         self.state.generate("d/m/Atk_DM001.mp3", direction="[sneering]")
@@ -194,10 +193,10 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual(self.sent(), "[sneering] ¡Muere!")
         self.state.generate("d/m/Atk_DM001.mp3", direction="")
         self.assertEqual(self.sent(), "¡Muere!")
-        self.assertEqual(tones.read_overrides(self.state.tones_path), {})
+        self.assertEqual(tones.read_overrides(self.bundle.tones_path), {})
 
     def test_an_overridden_tone_picks_its_voice(self) -> None:
-        tones.set_override(self.state.tones_path, "d/m/Atk_DM001.mp3", tone="fear")
+        tones.set_override(self.bundle.tones_path, "d/m/Atk_DM001.mp3", tone="fear")
         self.state.generate("d/m/Atk_DM001.mp3")
         self.assertEqual(self.state.client.text_to_speech.call_args.args[0], "afraid")
         self.assertEqual(self.sent(), "¡Muere!")

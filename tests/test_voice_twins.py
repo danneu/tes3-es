@@ -9,6 +9,7 @@ from typing import Any
 from unittest import mock
 
 from tools.checks import player_sex, voice_text
+from tools.layout import tree
 from tools.tree import align
 from tools.voice import clips, lines, pronounce, voice_progress
 from tools.voice.ui import audio, catalog, server, store
@@ -16,6 +17,20 @@ from tools.voice.voice_stale import recorded_texts
 
 MALE = "Vo\\n\\m\\Hlo_1.mp3"
 OWN = "Vo\\n\\m\\Hlo_1F.mp3"
+
+
+def bundle(root: Path, **given: Any) -> server.Bundle:
+    """A core bundle for a State built by hand: its parts under root, the
+    audio cache a mock, unless given."""
+    parts: dict[str, Any] = {
+        "layer": "core", "mod": False, "layout": tree(),
+        "store": store.Store(root / "work", root / "voices.json", root / "provenance.json"),
+        "spanish_root": root / "es", "tones_path": root / "tones.tsv",
+        "pronunciations": pronounce.Table(root / "pronunciations.tsv"),
+        "audio_cache": mock.MagicMock(), "cache_path": root / "voice-catalog.json",
+        "dumps": [], "plugins": []}
+    parts.update(given)
+    return server.Bundle(**parts)
 
 
 def pc(value: int) -> list[dict[str, Any]]:
@@ -276,12 +291,9 @@ class ServerTest(unittest.TestCase):
 
     def state(self, fixture: Fixture, built: catalog.Catalog) -> server.State:
         state = object.__new__(server.State)
-        state.store = fixture.store
-        state.tones_path = fixture.plugin.parent / "tones.tsv"
-        state.pronunciations = pronounce.Table(fixture.plugin.parent / "pronunciations.tsv")
-        state.spanish_root = fixture.audio
-        state.audio_cache = fixture.cache
-        state.plugin_dirs = [fixture.plugin]
+        state.bundles = {"core": bundle(
+            fixture.plugin.parent, store=fixture.store, spanish_root=fixture.audio,
+            audio_cache=fixture.cache, plugins=[("Morrowind", fixture.plugin)])}
         state._catalog = built
         state._by_path = built.by_path()
         state._by_folded = {path.casefold(): path for path in state._by_path}

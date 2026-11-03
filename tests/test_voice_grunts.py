@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from tools.voice import pronounce
+import test_voice_twins
 from tools.voice.ui import catalog, server, store
 
 
@@ -59,12 +59,9 @@ class ServerFlagTests(unittest.TestCase):
         self.words = line("h/f/Fle_HF001.mp3", "Help!", "¡Socorro!")
         files = [self.entry, self.groan, self.words]
         state = object.__new__(server.State)
-        state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
-        state.tones_path = root / "tones.tsv"
-        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
-        state.spanish_root = root / "es"
+        self.bundle = test_voice_twins.bundle(root)
+        state.bundles = {"core": self.bundle}
         state.run_voice_progress = mock.MagicMock()
-        state.audio_cache = mock.MagicMock()
         state.vo_root = root / "vo"
         state._catalog = catalog.Catalog(files=files, groups=[])
         state._by_path = {entry["path"]: entry for entry in files}
@@ -77,26 +74,26 @@ class ServerFlagTests(unittest.TestCase):
 
     def test_a_candidate_stays_unmarked_until_the_owner_marks_it(self) -> None:
         self.assertTrue(self.flag())
-        self.assertEqual(self.state.store.provenance(), {})
+        self.assertEqual(self.bundle.store.provenance(), {})
         self.state.mark_skip(self.entry["path"], store.GRUNT_SKIP_REASON)
         self.assertFalse(self.flag())
-        self.assertEqual(self.state.store.skip_reason(self.entry["path"]),
+        self.assertEqual(self.bundle.store.skip_reason(self.entry["path"]),
                          store.GRUNT_SKIP_REASON)
 
     def test_the_bank_click_marks_every_candidate_and_no_other_line(self) -> None:
-        clip = self.state.spanish_root / self.entry["path"]
+        clip = self.bundle.spanish_root / self.entry["path"]
         clip.parent.mkdir(parents=True)
         clip.write_bytes(b"mp3")
         self.assertEqual(self.state.skip_group("h/f", None, grunts=True), 1)
-        self.assertEqual(self.state.store.skip_reason(self.groan["path"]),
+        self.assertEqual(self.bundle.store.skip_reason(self.groan["path"]),
                          store.GRUNT_SKIP_REASON)
         # A voiced candidate keeps its clip; a translated line is no candidate.
-        self.assertIsNone(self.state.store.skip_reason(self.entry["path"]))
-        self.assertIsNone(self.state.store.skip_reason(self.words["path"]))
+        self.assertIsNone(self.bundle.store.skip_reason(self.entry["path"]))
+        self.assertIsNone(self.bundle.store.skip_reason(self.words["path"]))
 
     def test_a_line_names_the_voice_its_tone_speaks_with(self) -> None:
         # Voice-ui checks a take against this voice, not the bank's base voice.
-        self.state.store.set_voice("h/f", {"voice_id": "BASE",
+        self.bundle.store.set_voice("h/f", {"voice_id": "BASE",
                                            "tones": {"fear": {"voice_id": "FEAR"}}})
         shown = self.state.file_json(self.entry, with_duration=False)
         self.assertEqual(shown["tone_voice_id"], "FEAR")
@@ -104,7 +101,7 @@ class ServerFlagTests(unittest.TestCase):
         self.assertEqual(shown["tone_voice_id"], "BASE")
 
     def test_a_voiced_line_is_no_candidate(self) -> None:
-        clip = self.state.spanish_root / self.entry["path"]
+        clip = self.bundle.spanish_root / self.entry["path"]
         clip.parent.mkdir(parents=True)
         clip.write_bytes(b"mp3")
         self.assertFalse(self.flag())

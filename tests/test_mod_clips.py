@@ -164,12 +164,12 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(files, {'a/m/X8.mp3': self.said(), 'a/m/X9.mp3': self.text_of('n1')})
 
     def test_a_mod_layer_speaks_with_cores_voice_and_respellings(self) -> None:
-        state = self.state()
-        self.assertEqual((state.store.voice_for('a/m') or {}).get('voice_id'), 'CORE')
-        self.assertEqual(state.pronunciations.respell('Algo nuevo.'), 'Algo nuevvo.')
+        ed = self.state().bundles['ed']
+        self.assertEqual((ed.store.voice_for('a/m') or {}).get('voice_id'), 'CORE')
+        self.assertEqual(ed.pronunciations.respell('Algo nuevo.'), 'Algo nuevvo.')
         write(self.tree.place('ed', 'voices'), json.dumps(
             {'groups': {'a/m': {'voice_id': 'OWN', 'voice_name': 'Argonian'}}}))
-        self.assertEqual((state.store.voice_for('a/m') or {}).get('voice_id'), 'OWN')
+        self.assertEqual((ed.store.voice_for('a/m') or {}).get('voice_id'), 'OWN')
 
     def test_only_core_clones_or_changes_a_voice(self) -> None:
         state = self.state()
@@ -177,7 +177,7 @@ class ModVoiceUiTests(ModLayer):
         with self.assertRaisesRegex(baseline.BaselineError, "voices are core's"):
             baseline.clone(state, 'a/m')
         with self.assertRaisesRegex(ValueError, "voices are core's"):
-            state.store.set_voice('a/m', {'voice_id': 'NEW'})
+            state.bundles['ed'].store.set_voice('a/m', {'voice_id': 'NEW'})
         state.client.add_voice.assert_not_called()
 
     def test_fill_takes_only_the_owned_lines(self) -> None:

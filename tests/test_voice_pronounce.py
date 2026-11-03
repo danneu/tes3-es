@@ -53,7 +53,7 @@ class GenerateTests(unittest.TestCase):
         test_voice_tones.GenerateTests.setUp(self)  # type: ignore[arg-type]
         entry = self.state._by_path["d/m/Atk_DM001.mp3"]
         entry["spanish"] = "¡Muere, khajiita de Redoran!"
-        write(self.state.pronunciations.path, ROWS)
+        write(self.bundle.pronunciations.path, ROWS)
 
     def sent(self) -> str:
         return str(self.state.client.text_to_speech.call_args.args[1])

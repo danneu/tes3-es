@@ -7,7 +7,7 @@ from typing import Any
 from unittest import mock
 
 import test_voice_twins
-from tools.voice import baseline, pronounce, tones
+from tools.voice import baseline, tones
 from tools.voice.ui import audio, catalog, server, store
 
 DURATIONS: dict[str, float] = {
@@ -40,11 +40,9 @@ class CloneTests(unittest.TestCase):
             english = state.vo_root / catalog.english_path(entry)
             english.parent.mkdir(parents=True, exist_ok=True)
             english.write_bytes(b"mp3")
-        state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
-        state.tones_path = root / "tones.tsv"
-        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
-        state.audio_cache = mock.MagicMock()
-        state.audio_cache.duration.side_effect = lambda key, path: DURATIONS[key]
+        self.bundle = test_voice_twins.bundle(root)
+        self.bundle.audio_cache.duration.side_effect = lambda key, path: DURATIONS[key]
+        state.bundles = {"core": self.bundle}
         state.client = mock.MagicMock()
         state.client.has_key = True
         state.client.subscription.return_value = {"voice_limit": 30, "voice_slots_used": 29}
@@ -57,8 +55,8 @@ class CloneTests(unittest.TestCase):
         state._by_folded = {path.casefold(): path for path in state._by_path}
         state._catalog_lock = mock.MagicMock()
         state.build_sample = mock.MagicMock(return_value={"sample": store.uuid7()})
-        state.store.write_sample("d/m", state.build_sample.return_value["sample"],
-                                 {}).write_bytes(b"mp3")
+        self.bundle.store.write_sample("d/m", state.build_sample.return_value["sample"],
+                                       {}).write_bytes(b"mp3")
         state.generate = mock.MagicMock(side_effect=lambda path: {"candidate": f"c-{path}"})
         self.state = state
         self.enterContext(mock.patch("builtins.print"))
@@ -103,7 +101,7 @@ class CloneTests(unittest.TestCase):
 
     def test_a_clone_saves_the_tones_and_auditions_one_line_each(self) -> None:
         takes = baseline.clone(self.state, "d/m")
-        saved = self.state.store.voice_for("d/m") or {}
+        saved = self.bundle.store.voice_for("d/m") or {}
         self.assertEqual(saved["voice_id"], "V1")
         self.assertEqual(saved["voice_name"], "Dark Elf, male (auto, neutral)")
         # A tone has no direction to seed (TOOL-0527).
@@ -114,10 +112,10 @@ class CloneTests(unittest.TestCase):
             ("fear", "d/m/Fle_DM001.mp3")])
 
     def test_a_tone_clone_gives_that_tone_its_own_voice(self) -> None:
-        self.state.store.set_voice("d/m", {"voice_id": "BASE", "voice_name": "base",
+        self.bundle.store.set_voice("d/m", {"voice_id": "BASE", "voice_name": "base",
                                            "tones": {"aggressive": {"direction": "[gruff]"}}})
         takes = baseline.clone(self.state, "d/m", tone="aggressive")
-        saved = self.state.store.voice_for("d/m") or {}
+        saved = self.bundle.store.voice_for("d/m") or {}
         self.assertEqual(saved["voice_id"], "BASE")
         self.assertEqual(saved["tones"]["aggressive"], {
             "voice_id": "V1", "voice_name": "Dark Elf, male (auto, aggressive)"})
@@ -127,7 +125,7 @@ class CloneTests(unittest.TestCase):
     def test_a_tone_clone_needs_a_base_voice_and_no_voice_of_its_own(self) -> None:
         with self.assertRaisesRegex(baseline.BaselineError, "no voice yet"):
             baseline.clone(self.state, "d/m", tone="fear")
-        self.state.store.set_voice("d/m", {"voice_id": "BASE",
+        self.bundle.store.set_voice("d/m", {"voice_id": "BASE",
                                            "tones": {"fear": {"voice_id": "FEAR"}}})
         with self.assertRaisesRegex(baseline.BaselineError, "already has its own voice"):
             baseline.clone(self.state, "d/m", tone="fear")
@@ -136,14 +134,14 @@ class CloneTests(unittest.TestCase):
     def test_a_dry_run_clones_nothing(self) -> None:
         self.assertEqual(baseline.clone(self.state, "d/m", dry_run=True), [])
         self.state.client.add_voice.assert_not_called()
-        self.assertIsNone(self.state.store.voice_for("d/m"))
+        self.assertIsNone(self.bundle.store.voice_for("d/m"))
 
     def test_a_full_account_stops_before_cloning(self) -> None:
         self.state.client.subscription.return_value = {"voice_limit": 30, "voice_slots_used": 30}
         with self.assertRaises(baseline.BaselineError):
             baseline.clone(self.state, "d/m")
         self.state.client.add_voice.assert_not_called()
-        self.assertIsNone(self.state.store.voice_for("d/m"))
+        self.assertIsNone(self.bundle.store.voice_for("d/m"))
 
     def test_a_voice_left_by_an_interrupted_clone_stops_a_second_clone(self) -> None:
         self.state.client.voices.return_value = [
@@ -151,15 +149,15 @@ class CloneTests(unittest.TestCase):
         with self.assertRaisesRegex(baseline.BaselineError, "ORPHAN"):
             baseline.clone(self.state, "d/m")
         self.state.client.add_voice.assert_not_called()
-        self.assertIsNone(self.state.store.voice_for("d/m"))
+        self.assertIsNone(self.bundle.store.voice_for("d/m"))
 
     def test_a_bank_with_a_voice_or_a_misc_group_is_refused(self) -> None:
-        self.state.store.set_voice("d/m", {"voice_id": "OLD"})
+        self.bundle.store.set_voice("d/m", {"voice_id": "OLD"})
         with self.assertRaises(baseline.BaselineError):
             baseline.clone(self.state, "d/m")
         with self.assertRaises(baseline.BaselineError):
             baseline.clone(self.state, "Misc/x")
-        self.assertEqual((self.state.store.voice_for("d/m") or {})["voice_id"], "OLD")
+        self.assertEqual((self.bundle.store.voice_for("d/m") or {})["voice_id"], "OLD")
         self.state.client.add_voice.assert_not_called()
 
 
@@ -181,14 +179,12 @@ class FillTests(unittest.TestCase):
             (vo / "n" / "m" / name).write_bytes(b"")
         built = catalog.build(vo, [], [("Morrowind", self.fixture.plugin)])
         state = object.__new__(server.State)
-        state.store = self.fixture.store
-        state.store.set_voice("n/m", {"voice_id": "V1", "voice_name": "Nord"})
-        state.tones_path = self.root / "tones.tsv"
-        state.pronunciations = pronounce.Table(self.root / "pronunciations.tsv")
-        state.spanish_root = self.fixture.audio
+        self.bundle = test_voice_twins.bundle(
+            self.root, store=self.fixture.store, spanish_root=self.fixture.audio,
+            audio_cache=self.fixture.cache, plugins=[("Morrowind", self.fixture.plugin)])
+        self.bundle.store.set_voice("n/m", {"voice_id": "V1", "voice_name": "Nord"})
+        state.bundles = {"core": self.bundle}
         state.vo_root = vo
-        state.plugin_dirs = [self.fixture.plugin]
-        state.audio_cache = self.fixture.cache
         for entry in built.files:
             self.fixture.cache.put(entry["key"], duration=2.0, loudness=-20.0)
         state.client = mock.MagicMock()
@@ -214,13 +210,13 @@ class FillTests(unittest.TestCase):
         return [str(call.args[1]) for call in self.state.client.text_to_speech.call_args_list]
 
     def takes(self, path: str) -> list[dict[str, Any]]:
-        return self.state.store.candidates(path)
+        return self.bundle.store.candidates(path)
 
     def test_a_fill_makes_one_take_per_line_and_publishes_none(self) -> None:
         report = baseline.fill(self.state, ["n/m"])
         self.assertEqual(report.filled, {"n/m": 3})
         self.assertIn("¡Fuera, forastera!", self.sent())
-        self.assertEqual(self.state.store.provenance(), {})
+        self.assertEqual(self.bundle.store.provenance(), {})
         self.assertFalse(self.fixture.audio.exists())
         self.assertEqual(self.takes("n/m/Hlo_1.mp3")[0]["checks"]["ratio"], 1.2)
         # The twin keeps playing the male clip until the owner uses its take.
@@ -243,21 +239,21 @@ class FillTests(unittest.TestCase):
 
     def test_a_take_a_kill_cut_off_is_made_again(self) -> None:
         # The metadata is written before the audio, the duration after it.
-        self.state.store.write_candidate("n/m/Hlo_2.mp3", store.uuid7(), b"raw", {"text": "x"})
+        self.bundle.store.write_candidate("n/m/Hlo_2.mp3", store.uuid7(), b"raw", {"text": "x"})
         baseline.fill(self.state, ["n/m"])
         self.assertIn("¿Qué quieres?", self.sent())
 
     def test_a_fill_never_overwrites_a_clip_a_mark_or_a_voice(self) -> None:
         self.fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
-        self.state.store.mark_skip("n/m/Hlo_2.mp3", "grunt", self.fixture.audio)
-        before = self.state.store.provenance()
-        voice = self.state.store.voice_for("n/m")
+        self.bundle.store.mark_skip("n/m/Hlo_2.mp3", "grunt", self.fixture.audio)
+        before = self.bundle.store.provenance()
+        voice = self.bundle.store.voice_for("n/m")
         baseline.fill(self.state, ["n/m"])
         self.assertEqual(self.sent(), ["¡Fuera, forastera!"])
-        self.assertEqual(self.state.store.provenance(), before)
+        self.assertEqual(self.bundle.store.provenance(), before)
         self.assertEqual((self.fixture.audio / "n/m/Hlo_1.mp3").read_bytes(), b"mp3")
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
-        self.assertEqual(self.state.store.voice_for("n/m"), voice)
+        self.assertEqual(self.bundle.store.voice_for("n/m"), voice)
 
     def test_a_trial_takes_at_most_its_limit_spread_over_the_bank(self) -> None:
         report = baseline.fill(self.state, ["n/m"], limit=2)
@@ -267,7 +263,7 @@ class FillTests(unittest.TestCase):
         self.assertEqual(baseline.spread([1, 2], 5), [1, 2])
 
     def test_a_tone_takes_only_its_own_lines(self) -> None:
-        tones.set_override(self.state.tones_path, "n/m/Hlo_2.mp3", tone="fear")
+        tones.set_override(self.bundle.tones_path, "n/m/Hlo_2.mp3", tone="fear")
         report = baseline.fill(self.state, ["n/m"], tone="fear")
         self.assertEqual((report.filled, self.sent()), ({"n/m": 1}, ["¿Qué quieres?"]))
 
@@ -276,7 +272,7 @@ class FillTests(unittest.TestCase):
         self.assertEqual(sorted(self.sent()), ["[slow, gruff] ¡Fuera, forastera!",
                                                "[slow, gruff] ¡Fuera, forastero!",
                                                "[slow, gruff] ¿Qué quieres?"])
-        saved = tones.read_overrides(self.state.tones_path)
+        saved = tones.read_overrides(self.bundle.tones_path)
         self.assertEqual({row.direction for row in saved.values()}, {"slow,gruff"})
         self.assertEqual(len(saved), 3)
 
@@ -289,7 +285,7 @@ class FillTests(unittest.TestCase):
                                                "¡Fuera, forastera!", "¡Fuera, forastero!",
                                                "¿Qué quieres?"])
         self.assertEqual(len(self.takes("n/m/Hlo_2.mp3")), 2)
-        saved = tones.read_overrides(self.state.tones_path)
+        saved = tones.read_overrides(self.bundle.tones_path)
         self.assertEqual({row.direction for row in saved.values()}, {"cold,snob"})
 
     def line(self, path: str) -> dict[str, Any]:
@@ -301,7 +297,7 @@ class FillTests(unittest.TestCase):
         self.assertNotIn("Grrrr.", self.sent())
         self.assertEqual(report.marked, {"n/m": 1})
         self.assertEqual(report.filled, {"n/m": 2})
-        mark = self.state.store.provenance()["n/m/Hlo_2.mp3"]
+        mark = self.bundle.store.provenance()["n/m/Hlo_2.mp3"]
         self.assertEqual((mark["tool"], mark["reason"], mark["review"]),
                          ("none", store.GRUNT_SKIP_REASON, "auto"))
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
@@ -310,13 +306,13 @@ class FillTests(unittest.TestCase):
     def test_a_fill_marks_a_line_no_text_describes(self) -> None:
         self.line("n/m/Hlo_2.mp3").update(english="", spanish="")
         baseline.fill(self.state, ["n/m"])
-        self.assertEqual(self.state.store.skip_reason("n/m/Hlo_2.mp3"),
+        self.assertEqual(self.bundle.store.skip_reason("n/m/Hlo_2.mp3"),
                          store.NO_TEXT_SKIP_REASON)
 
     def test_a_dry_run_marks_nothing(self) -> None:
         self.line("n/m/Hlo_2.mp3").update(english="Grrr.", spanish="Grrrr.")
         report = baseline.fill(self.state, ["n/m"], dry_run=True)
-        self.assertEqual(self.state.store.provenance(), {})
+        self.assertEqual(self.bundle.store.provenance(), {})
         self.assertEqual(report.marked, {})
         self.assertEqual(report.filled, {"n/m": 2})
         self.state.client.text_to_speech.assert_not_called()
@@ -327,10 +323,10 @@ class FillTests(unittest.TestCase):
         self.line("n/m/Hlo_2.mp3").update(english="Grrr.", spanish="Grrrr.")
         self.line("n/m/Hlo_1.mp3").update(english="Hmph.", spanish="Hmph.")
         self.fixture.clip("n/m/Hlo_2.mp3", "Grrrr.")
-        self.state.store.write_candidate("n/m/Hlo_1.mp3", store.uuid7(), b"raw", {"text": "x"})
+        self.bundle.store.write_candidate("n/m/Hlo_1.mp3", store.uuid7(), b"raw", {"text": "x"})
         baseline.fill(self.state, ["n/m"])
-        self.assertFalse(self.state.store.is_skipped("n/m/Hlo_2.mp3"))
-        self.assertFalse(self.state.store.is_skipped("n/m/Hlo_1.mp3"))
+        self.assertFalse(self.bundle.store.is_skipped("n/m/Hlo_2.mp3"))
+        self.assertFalse(self.bundle.store.is_skipped("n/m/Hlo_1.mp3"))
 
     def test_the_run_stops_before_the_floor_when_the_counter_has_not_moved(self) -> None:
         # 1000 credits, 10% kept: 900 to spend. The counter never moves, so
@@ -348,7 +344,7 @@ class FillTests(unittest.TestCase):
         self.assertEqual(self.state.review_queue()[0]["suspect"], ["a 1.8 s pause"])
 
     def test_a_bank_without_a_voice_stops_before_spending(self) -> None:
-        self.state.store.set_voice("n/m", {"voice_id": ""})
+        self.bundle.store.set_voice("n/m", {"voice_id": ""})
         with self.assertRaises(baseline.BaselineError):
             baseline.fill(self.state, ["n/m"])
         self.state.client.text_to_speech.assert_not_called()

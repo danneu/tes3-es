@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -282,49 +283,33 @@ def mod_dumps(layout: Tree) -> list[tuple[str, Path]]:
     return found
 
 
-class State:
-    """Everything the request handlers share."""
+@dataclass(frozen=True)
+class Bundle:
+    """One layer's voice parts (plan/261103-1304/D10): where its clips,
+    takes, marks, directions and caches live, and how its lines are read.
+    A line's action uses the bundle of the layer that owns its path, a
+    bank's action core's (`State.bundle_for`, `State.core`)."""
 
-    # Whether the layer is a mod layer (set in __init__).
-    mod: bool = False
+    layer: str
+    # A mod layer voices only the paths it owns, from its built records
+    # (plan/261103-1304/D4).
+    mod: bool
+    layout: Tree
+    store: store.Store
+    # The layer's Spanish clips.
+    spanish_root: Path
+    tones_path: Path
+    pronunciations: pronounce.Table
+    audio_cache: audio.AudioCache
+    # The layer's catalog cache file (tools/voice/ui/catalog.py#load).
+    cache_path: Path
+    dumps: list[tuple[str, Path]]
+    plugins: list[tuple[str, Path]]
 
-    def __init__(self, repo_root: Path, mw_data: Path, layer: str | None = None) -> None:
-        layout = tree()
-        self.layer = layout.layer(layer).id
-        work = layout.tmp(self.layer)
-        self.repo_root = repo_root
-        self.mw_data = mw_data
-        self.vo_root = mw_data / "Sound" / "Vo"
-        self.spanish_root = layout.place(self.layer, "audio")
-        self.dumps = [(m, layout.english(m)) for m in layout.masters(self.layer)]
-        self.plugins = [(plugin.master, directory) for plugin, directory in
-                        zip(layout.layer(self.layer).plugins, layout.plugin_dirs(self.layer))]
-        self.plugin_dirs = [directory for _master, directory in self.plugins]
-        self.mods = mod_dumps(layout)
-        # A mod layer voices only the paths it owns, from its built records,
-        # with the mod's own English after the masters' (plan/261103-1304/D4).
-        self.mod = layout.layer(self.layer).mod is not None
-        if self.mod:
-            self.dumps += [(name, path) for name, path in self.mods if name == self.layer]
-        self.layout = layout
-        self.cache_path = work / "voice-catalog.json"
-        ancestors = layout.ancestry(self.layer)[:-1]
-        self.store = store.Store(
-            work, layout.place(self.layer, "voices"),
-            layout.place(self.layer, "voice-provenance"),
-            [layout.place(each.id, "voices") for each in ancestors])
-        self.tones_path = layout.place(self.layer, "voice-tones")
-        self.pronunciations = pronounce.Table(
-            layout.place(self.layer, "voice-pronunciations"),
-            [layout.place(each.id, "voice-pronunciations") for each in ancestors])
-        self.client = eleven.ElevenClient(eleven.api_key(repo_root))
-        self.audio_cache = audio.AudioCache(work / "voice-audio-cache.json")
-        self.jobs: dict[str, Job] = {}
-        self._catalog: catalog.Catalog | None = None
-        self._by_path: dict[str, dict[str, Any]] = {}
-        self._by_folded: dict[str, str] = {}
-        self._catalog_lock = threading.Lock()
-        self.progress_worker: Coalesced | None = None
+    @property
+    def plugin_dirs(self) -> list[Path]:
+        """The layer's plugin folders."""
+        return [directory for _master, directory in self.plugins]
 
     def voiced_lines(self) -> list[clips.Line]:
         """The layer's voiced lines, read afresh (tools/voice/clips.py#voiced_lines)."""
@@ -332,40 +317,16 @@ class State:
             return clips.voiced_lines(lines.record_files(self.layout, self.layer))
         return clips.voiced_lines(lines.plugin_files(self.plugin_dirs))
 
-    # --- catalog ----------------------------------------------------------
-
-    def catalog(self, rebuild: bool = False) -> catalog.Catalog:
-        """Return the catalog, building it on first use or when asked."""
-        with self._catalog_lock:
-            if self._catalog is None or rebuild:
-                built = catalog.load(
-                    self.cache_path, self.vo_root, self.dumps, self.plugins, rebuild=rebuild,
-                    mods=self.mods,
-                    mod_lines=(lambda: lines.mod_sources(self.layout, self.layer))
-                    if self.mod else None,
-                    extra=[lines.fresh(self.layout, self.layer)] if self.mod else (),
-                )
-                self._catalog = built
-                self._by_path = built.by_path()
-                self._by_folded = {path.casefold(): path for path in self._by_path}
-            return self._catalog
-
-    def entry(self, path: str) -> dict[str, Any]:
-        """Return the catalog entry for a path, rejecting anything unknown."""
-        self.catalog()
-        resolved = self._by_folded.get(path.replace("\\", "/").casefold())
-        if resolved is None:
-            raise ApiError(f"unknown voice path: {path}", status=404)
-        return self._by_path[resolved]
-
-    def catalog_built(self) -> str | None:
-        """Return when the catalog cache was written, or None."""
-        if not self.cache_path.is_file():
-            return None
-        stamp = datetime.fromtimestamp(self.cache_path.stat().st_mtime, tz=timezone.utc)
-        return stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    # --- derived state ----------------------------------------------------
+    def load_catalog(self, vo_root: Path, mods: list[tuple[str, Path]],
+                     rebuild: bool = False) -> catalog.Catalog:
+        """The layer's catalog, from its cache unless asked to rebuild."""
+        return catalog.load(
+            self.cache_path, vo_root, self.dumps, self.plugins, rebuild=rebuild,
+            mods=mods,
+            mod_lines=(lambda: lines.mod_sources(self.layout, self.layer))
+            if self.mod else None,
+            extra=[lines.fresh(self.layout, self.layer)] if self.mod else (),
+        )
 
     def spanish_paths(self) -> set[str]:
         """Return the casefolded relative paths that already have Spanish audio."""
@@ -388,6 +349,163 @@ class State:
                 found.add(f"{relative}.mp3".casefold())
         return found
 
+    def tone_overrides(self) -> dict[str, tones.Override]:
+        """Return the layer's per-line tone and direction overrides."""
+        try:
+            return tones.read_overrides(self.tones_path)
+        except ValueError as error:
+            raise ApiError(str(error), status=500) from error
+
+
+def layer_bundle(layout: Tree, layer: str, mods: list[tuple[str, Path]]) -> Bundle:
+    """Build one layer's bundle. `mods` are the mod dumps (`mod_dumps`): a
+    mod layer reads its own English after the masters' (plan/261103-1304/D4).
+    Voices and pronunciations read along the layer's chain (D5)."""
+    work = layout.tmp(layer)
+    mod = layout.layer(layer).mod is not None
+    dumps = [(m, layout.english(m)) for m in layout.masters(layer)]
+    if mod:
+        dumps += [(name, path) for name, path in mods if name == layer]
+    ancestors = layout.ancestry(layer)[:-1]
+    return Bundle(
+        layer=layer,
+        mod=mod,
+        layout=layout,
+        store=store.Store(
+            work, layout.place(layer, "voices"),
+            layout.place(layer, "voice-provenance"),
+            [layout.place(each.id, "voices") for each in ancestors]),
+        spanish_root=layout.place(layer, "audio"),
+        tones_path=layout.place(layer, "voice-tones"),
+        pronunciations=pronounce.Table(
+            layout.place(layer, "voice-pronunciations"),
+            [layout.place(each.id, "voice-pronunciations") for each in ancestors]),
+        audio_cache=audio.AudioCache(work / "voice-audio-cache.json"),
+        cache_path=work / "voice-catalog.json",
+        dumps=dumps,
+        plugins=[(plugin.master, directory) for plugin, directory in
+                 zip(layout.layer(layer).plugins, layout.plugin_dirs(layer))],
+    )
+
+
+class State:
+    """Everything the request handlers share. The layers' own parts are in
+    `bundles` (plan/261103-1304/D10); for now it holds the one layer the
+    server was started with."""
+
+    def __init__(self, repo_root: Path, mw_data: Path, layer: str | None = None) -> None:
+        layout = tree()
+        self.repo_root = repo_root
+        self.mw_data = mw_data
+        self.vo_root = mw_data / "Sound" / "Vo"
+        self.mods = mod_dumps(layout)
+        self.layout = layout
+        started = layer_bundle(layout, layout.layer(layer).id, self.mods)
+        self.bundles: dict[str, Bundle] = {started.layer: started}
+        self.client = eleven.ElevenClient(eleven.api_key(repo_root))
+        self.jobs: dict[str, Job] = {}
+        self._catalog: catalog.Catalog | None = None
+        self._by_path: dict[str, dict[str, Any]] = {}
+        self._by_folded: dict[str, str] = {}
+        self._catalog_lock = threading.Lock()
+        self.progress_worker: Coalesced | None = None
+
+    # --- bundles (plan/261103-1304/D10) -------------------------------------
+
+    def _one(self) -> Bundle:
+        """The one bundle the server holds until it serves every layer."""
+        (only,) = self.bundles.values()
+        return only
+
+    def core(self) -> Bundle:
+        """The bundle a bank's action uses: its voice, tags, samples and
+        clone, and the README bar."""
+        return self._one()
+
+    def bundle_for(self, entry: dict[str, Any]) -> Bundle:
+        """The bundle of the layer that owns a catalog entry's path, which
+        the line's own state (clip, mark, takes, provenance, direction,
+        cached audio) is read and written through."""
+        return self._one()
+
+    def partition(self, entries: list[dict[str, Any]]
+                  ) -> list[tuple[Bundle, list[dict[str, Any]]]]:
+        """The entries grouped by `bundle_for`, in order."""
+        found: dict[str, tuple[Bundle, list[dict[str, Any]]]] = {}
+        for entry in entries:
+            bundle = self.bundle_for(entry)
+            found.setdefault(bundle.layer, (bundle, []))[1].append(entry)
+        return list(found.values())
+
+    # The read views below merge the bundles by path (D10), which D9 makes
+    # safe: each path is listed under one layer.
+
+    def spanish_paths(self) -> set[str]:
+        """Return the casefolded relative paths that already have Spanish audio."""
+        found: set[str] = set()
+        for bundle in self.bundles.values():
+            found |= bundle.spanish_paths()
+        return found
+
+    def candidate_paths(self) -> set[str]:
+        """Return the casefolded relative paths that have at least one candidate."""
+        found: set[str] = set()
+        for bundle in self.bundles.values():
+            found |= bundle.candidate_paths()
+        return found
+
+    def skipped_paths(self) -> set[str]:
+        """Return the paths with a no-speech mark."""
+        found: set[str] = set()
+        for bundle in self.bundles.values():
+            found |= bundle.store.skipped_paths()
+        return found
+
+    def provenance(self) -> dict[str, Any]:
+        """Return how each clip or mark was made, by path."""
+        merged: dict[str, Any] = {}
+        for bundle in self.bundles.values():
+            merged.update(bundle.store.provenance())
+        return merged
+
+    def tone_overrides(self) -> dict[str, tones.Override]:
+        """Return the per-line tone and direction overrides."""
+        merged: dict[str, tones.Override] = {}
+        for bundle in self.bundles.values():
+            merged.update(bundle.tone_overrides())
+        return merged
+
+    # --- catalog ----------------------------------------------------------
+
+    def catalog(self, rebuild: bool = False) -> catalog.Catalog:
+        """Return the catalog, building it on first use or when asked."""
+        with self._catalog_lock:
+            if self._catalog is None or rebuild:
+                built = self._one().load_catalog(self.vo_root, self.mods, rebuild=rebuild)
+                self._catalog = built
+                self._by_path = built.by_path()
+                self._by_folded = {path.casefold(): path for path in self._by_path}
+            return self._catalog
+
+    def entry(self, path: str) -> dict[str, Any]:
+        """Return the catalog entry for a path, rejecting anything unknown."""
+        self.catalog()
+        resolved = self._by_folded.get(path.replace("\\", "/").casefold())
+        if resolved is None:
+            raise ApiError(f"unknown voice path: {path}", status=404)
+        return self._by_path[resolved]
+
+    def catalog_built(self) -> str | None:
+        """Return when a catalog cache was last written, or None."""
+        written = [bundle.cache_path.stat().st_mtime for bundle in self.bundles.values()
+                   if bundle.cache_path.is_file()]
+        if not written:
+            return None
+        stamp = datetime.fromtimestamp(max(written), tz=timezone.utc)
+        return stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # --- derived state ----------------------------------------------------
+
     def file_json(
         self,
         entry: dict[str, Any],
@@ -397,15 +515,17 @@ class State:
         overrides: dict[str, tones.Override] | None = None,
     ) -> dict[str, Any]:
         """Return the API shape of one file entry."""
+        bundle = self.bundle_for(entry)
         path = entry["path"]
         folded = path.casefold()
-        has_spanish = folded in (spanish if spanish is not None else self.spanish_paths())
-        skip_reason = self.store.skip_reason(path)
-        config = (voices if voices is not None else self.store.voices()).get(entry["group"]) or {}
+        has_spanish = folded in (spanish if spanish is not None else bundle.spanish_paths())
+        skip_reason = bundle.store.skip_reason(path)
+        config = (voices if voices is not None
+                  else self.core().store.voices()).get(entry["group"]) or {}
         tone = tones.resolve(path, config,
-                             overrides if overrides is not None else self.tone_overrides())
-        made = self.store.provenance_for(path) or {}
-        candidates = self.store.candidates(path)
+                             overrides if overrides is not None else bundle.tone_overrides())
+        made = bundle.store.provenance_for(path) or {}
+        candidates = bundle.store.candidates(path)
         waiting = {str(candidate["candidate"])
                    for candidate in unheard(candidates, made, has_spanish)}
         for candidate in candidates:
@@ -417,11 +537,11 @@ class State:
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
-            duration_en = self.audio_cache.duration(
+            duration_en = bundle.audio_cache.duration(
                 entry["key"], self.vo_root / catalog.english_path(entry))
             if has_spanish:
-                duration_es = self.audio_cache.duration(
-                    f"es:{entry['key']}", self.spanish_root / path
+                duration_es = bundle.audio_cache.duration(
+                    f"es:{entry['key']}", bundle.spanish_root / path
                 )
         return {
             "path": path,
@@ -471,23 +591,17 @@ class State:
 
     # --- tones --------------------------------------------------------------
 
-    def tone_overrides(self) -> dict[str, tones.Override]:
-        """Return the layer's per-line tone and direction overrides."""
-        try:
-            return tones.read_overrides(self.tones_path)
-        except ValueError as error:
-            raise ApiError(str(error), status=500) from error
-
     def line_tone(self, entry: dict[str, Any]) -> tones.Tone:
-        """Return the tone a catalog entry is generated with (plan/261023-0940/I4)."""
-        config = self.store.voice_for(entry["group"]) or {}
-        return tones.resolve(entry["path"], config, self.tone_overrides())
+        """Return the tone a catalog entry is generated with (plan/261023-0940/I4):
+        the bank's voice and the line's own override."""
+        config = self.core().store.voice_for(entry["group"]) or {}
+        return tones.resolve(entry["path"], config, self.bundle_for(entry).tone_overrides())
 
     def set_tone(self, path: str, tone: str) -> dict[str, Any]:
         """Override a line's tone; an empty tone goes back to the prefix rule."""
         entry = self.entry(path)
         try:
-            tones.set_override(self.tones_path, entry["path"], tone=tone)
+            tones.set_override(self.bundle_for(entry).tones_path, entry["path"], tone=tone)
         except ValueError as error:
             raise ApiError(str(error)) from error
         return self.file_json(entry)
@@ -513,7 +627,8 @@ class State:
         """
         entry = self.entry(path)
         real_path = entry["path"]
-        if self.store.voice_for(entry["group"]) is None:
+        bundle = self.bundle_for(entry)
+        if self.core().store.voice_for(entry["group"]) is None:
             raise ApiError(f"no voice configured for group {entry['group']}", status=400)
         tone = self.line_tone(entry)
         config = tone.voice
@@ -527,13 +642,13 @@ class State:
         settings: dict[str, Any] = {**store.DEFAULT_SETTINGS, **dict(config.get("settings") or {})}
         model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
         direction = tone.direction if direction is None else tones.plain_direction(direction)
-        respelled = self.pronunciations.respell(spoken)
+        respelled = bundle.pronunciations.respell(spoken)
         try:
             sent = eleven.directed_text(direction, respelled, model_id)
         except ValueError as error:
             raise ApiError(str(error), status=400) from error
         if direction != tone.direction:
-            tones.set_override(self.tones_path, real_path, direction=direction)
+            tones.set_override(bundle.tones_path, real_path, direction=direction)
         seed = random.randint(0, 2**31 - 1)
         language = eleven.language_code(model_id)
         payload = self.client.text_to_speech(
@@ -558,12 +673,12 @@ class State:
             meta["direction"] = direction
         if language:
             meta["language_code"] = language
-        self.store.write_candidate(real_path, candidate_id, payload, meta)
-        raw_path, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
-        target = self.audio_cache.loudness(
+        bundle.store.write_candidate(real_path, candidate_id, payload, meta)
+        raw_path, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
+        target = bundle.audio_cache.loudness(
             entry["key"], self.vo_root / catalog.english_path(entry))
         audio.normalize(raw_path, normalized, target)
-        self.audio_cache.save()
+        bundle.audio_cache.save()
         meta["loudness_target"] = target
         meta["duration"] = audio.probe_duration(normalized)
         store.write_json(meta_path, meta)
@@ -577,13 +692,14 @@ class State:
 
     def build_sample(self, group_key: str, paths: list[str]) -> dict[str, Any]:
         """Concatenate the chosen English files into one voice-cloning sample."""
+        core = self.core()
         entries = [self.entry(path) for path in paths]
         total = 0.0
         for entry in entries:
-            measured = self.audio_cache.duration(
+            measured = core.audio_cache.duration(
                 entry["key"], self.vo_root / catalog.english_path(entry))
             total += measured or 0.0
-        self.audio_cache.save()
+        core.audio_cache.save()
         check_sample_limits(len(entries), total)
         sources = [self.vo_root / catalog.english_path(entry) for entry in entries]
         for source in sources:
@@ -597,15 +713,15 @@ class State:
             "paths": real_paths,
             "created": store.now_stamp(),
         }
-        destination = self.store.write_sample(group_key, sample_id, meta)
+        destination = core.store.write_sample(group_key, sample_id, meta)
         try:
             audio.concat_with_gaps(sources, destination, audio.GAP_SECONDS)
         except (RuntimeError, ValueError) as error:
-            self.store.delete_sample(group_key, sample_id)
+            core.store.delete_sample(group_key, sample_id)
             raise ApiError(str(error), status=500) from error
         duration = audio.probe_duration(destination)
         meta["duration"] = duration
-        self.store.write_sample(group_key, sample_id, meta)
+        core.store.write_sample(group_key, sample_id, meta)
         return {"sample": sample_id, "duration": duration, "paths": real_paths}
 
     def create_voice(
@@ -620,11 +736,12 @@ class State:
         name = (name or "").strip()
         if not name:
             raise ApiError("the new voice needs a name")
+        core = self.core()
         try:
-            self.store.own_voices()  # before the clone spends a voice slot
+            core.store.own_voices()  # before the clone spends a voice slot
         except ValueError as error:
             raise ApiError(str(error)) from error
-        mp3, meta_path = self.store.sample_files(group_key, sample_id)
+        mp3, meta_path = core.store.sample_files(group_key, sample_id)
         if not mp3.is_file():
             raise ApiError(f"sample {sample_id} has no audio", status=404)
         meta = store.read_json(meta_path, {})
@@ -641,7 +758,7 @@ class State:
         for voice in voices:
             if voice.get("voice_id") == created["voice_id"]:
                 entry = voice
-        previous = self.store.voice_for(group_key) or {}
+        previous = core.store.voice_for(group_key) or {}
         config: dict[str, Any] = {
             "voice_id": created["voice_id"],
             "voice_name": name,
@@ -655,7 +772,7 @@ class State:
         }
         if previous.get("note"):
             config["note"] = str(previous["note"])
-        saved = self.store.set_voice(group_key, config)
+        saved = core.store.set_voice(group_key, config)
         return {
             "group": saved,
             "voice": entry,
@@ -666,7 +783,7 @@ class State:
     def start_job(self, group_key: str, only_without_spanish: bool) -> str:
         """Queue a background generate-missing run for a group."""
         spanish = self.spanish_paths()
-        skipped = {path.casefold() for path in self.store.skipped_paths()}
+        skipped = {path.casefold() for path in self.skipped_paths()}
         paths: list[str] = []
         for entry in self.catalog().files:
             if entry["group"] != group_key:
@@ -712,27 +829,28 @@ class State:
         and suspects come along with the rest of its metadata."""
         entry = self.entry(path)
         real_path = entry["path"]
-        _raw, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
+        bundle = self.bundle_for(entry)
+        _raw, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
         if not normalized.is_file():
             raise ApiError(f"candidate {candidate_id} of {real_path} has no audio", status=404)
         meta = store.read_json(meta_path, {})
         twin_of = entry.get("twin_of")
         if twin_of:
             refuse_split_twins(entry)
-        self.store.promote(real_path, candidate_id, self.spanish_root)
+        bundle.store.promote(real_path, candidate_id, bundle.spanish_root)
         record = {key: value for key, value in meta.items() if key != "created"}
         record.setdefault("source_text", entry["spanish"] or "")
         record["candidate"] = candidate_id
         record["promoted"] = store.now_stamp()
         record["review"] = store.REVIEW_APPROVED
         record[store.REVIEWED] = record["promoted"]
-        self.store.set_provenance(real_path, record)
-        self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
-        if twin_of and not self.mod:
+        bundle.store.set_provenance(real_path, record)
+        bundle.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
+        if twin_of and not bundle.mod:
             # The twins now have a clip of their own: move them onto it
             # (DEC-0399(3)). A mod layer's build moves its own
             # (tools/mods/generate.py#Generator.split).
-            clips.move_twins(self.voiced_lines(), twin_of, own=True)
+            clips.move_twins(bundle.voiced_lines(), twin_of, own=True)
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -740,13 +858,14 @@ class State:
         """Acknowledge that existing audio still represents the current line."""
         entry = self.entry(path)
         real_path = entry["path"]
-        if not (self.spanish_root / real_path).is_file():
+        bundle = self.bundle_for(entry)
+        if not (bundle.spanish_root / real_path).is_file():
             raise ApiError(f"no Spanish audio to keep for {real_path}", status=409)
-        made = self.store.provenance_for(real_path)
+        made = bundle.store.provenance_for(real_path)
         if made is None or not isinstance(made.get("text"), str):
             raise ApiError(f"no generated-text provenance for {real_path}", status=409)
         made["source_text"] = entry["spanish"] or ""
-        self.store.set_provenance(real_path, made)
+        bundle.store.set_provenance(real_path, made)
         return self.file_json(entry)
 
     # --- review (TOOL-0528, plan/261023-0940/D6, D12) ----------------------
@@ -759,8 +878,8 @@ class State:
         flag in the group view, not a reason to queue."""
         spanish = self.spanish_paths()
         with_candidates = self.candidate_paths()
-        provenance = self.store.provenance()
-        voices = self.store.voices()
+        provenance = self.provenance()
+        voices = self.core().store.voices()
         overrides = self.tone_overrides()
         queue: list[dict[str, Any]] = []
         for entry in self.catalog().files:
@@ -786,7 +905,7 @@ class State:
             has_spanish = folded in spanish
             stale = voice_stale(has_spanish, entry["spanish"] or "",
                                 made.get("source_text", made.get("text")))
-            waiting = (unheard(self.store.candidates(path), made, has_spanish)
+            waiting = (unheard(self.bundle_for(entry).store.candidates(path), made, has_spanish)
                        if folded in with_candidates else [])
             if not stale and not waiting:
                 continue
@@ -813,26 +932,27 @@ class State:
         does. Nothing new is published."""
         entry = self.entry(path)
         real_path = entry["path"]
-        mark = self.store.provenance_for(real_path)
+        bundle = self.bundle_for(entry)
+        mark = bundle.store.provenance_for(real_path)
         if mark is not None and mark.get("tool") == store.SKIP_TOOL:
             if mark.get("review") != store.REVIEW_AUTO:
                 raise ApiError(f"{real_path}'s no-speech mark is already the owner's",
                                status=409)
             mark["review"] = store.REVIEW_APPROVED
             mark[store.REVIEWED] = store.now_stamp()
-            self.store.set_provenance(real_path, mark)
+            bundle.store.set_provenance(real_path, mark)
             self.run_voice_progress()
             return self.file_json(entry)
-        if not (self.spanish_root / real_path).is_file():
+        if not (bundle.spanish_root / real_path).is_file():
             raise ApiError(f"no Spanish audio to keep for {real_path}; use a take", status=409)
-        made = self.store.provenance_for(real_path)
+        made = bundle.store.provenance_for(real_path)
         if made is None or made.get("tool") not in store.CLIP_TOOLS:
             raise ApiError(f"no clip provenance for {real_path}", status=409)
         made["review"] = store.REVIEW_APPROVED
         made[store.REVIEWED] = store.now_stamp()
         if voice_stale(True, entry["spanish"] or "", made.get("source_text", made.get("text"))):
             made["source_text"] = entry["spanish"] or ""
-        self.store.set_provenance(real_path, made)
+        bundle.store.set_provenance(real_path, made)
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -840,8 +960,8 @@ class State:
         """The owner's latest review decisions, newest first: each clip or mark
         whose provenance carries a review stamp, in the queue's item shape."""
         self.catalog()
-        provenance = self.store.provenance()
-        voices = self.store.voices()
+        provenance = self.provenance()
+        voices = self.core().store.voices()
         overrides = self.tone_overrides()
         stamped = sorted(((str(made.get(store.REVIEWED)), path)
                           for path, made in provenance.items()
@@ -879,14 +999,15 @@ class State:
         where a retake, an older take, keep or no speech decides it again."""
         entry = self.entry(path)
         real_path = entry["path"]
-        made = self.store.provenance_for(real_path)
+        bundle = self.bundle_for(entry)
+        made = bundle.store.provenance_for(real_path)
         if made is None or not made.get(store.REVIEWED):
             raise ApiError(f"{real_path} has no review decision to reopen", status=409)
         if made.get("tool") != store.SKIP_TOOL:
             raise ApiError(f"{real_path} is a clip; reopen it on the review card", status=409)
         made["review"] = store.REVIEW_AUTO
         del made[store.REVIEWED]
-        self.store.set_provenance(real_path, made)
+        bundle.store.set_provenance(real_path, made)
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -896,15 +1017,16 @@ class State:
         take, and with a candidate (later a clip) no fill marks it again."""
         entry = self.entry(path)
         real_path = entry["path"]
-        mark = self.store.provenance_for(real_path)
+        bundle = self.bundle_for(entry)
+        mark = bundle.store.provenance_for(real_path)
         if (mark is None or mark.get("tool") != store.SKIP_TOOL
                 or mark.get("review") != store.REVIEW_AUTO):
             raise ApiError(f"{real_path} has no no-speech mark awaiting review", status=409)
-        self.store.unmark_skip(real_path)
+        bundle.store.unmark_skip(real_path)
         try:
             self.generate(real_path)
         except (ApiError, eleven.ElevenError, RuntimeError, OSError):
-            self.store.set_provenance(real_path, mark)
+            bundle.store.set_provenance(real_path, mark)
             raise
         self.run_voice_progress()
         return self.file_json(entry)
@@ -912,30 +1034,33 @@ class State:
     def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
         entry = self.entry(path)
-        clips.drop(entry["path"], self.voiced_lines(), self.spanish_root,
-                   self.store, self.audio_cache)
-        self.audio_cache.save()
+        bundle = self.bundle_for(entry)
+        clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
+                   bundle.store, bundle.audio_cache)
+        bundle.audio_cache.save()
         self.mark_skip(entry["path"], reason)
-        mark = self.store.provenance_for(entry["path"]) or {}
+        mark = bundle.store.provenance_for(entry["path"]) or {}
         mark[store.REVIEWED] = mark.get("marked") or store.now_stamp()
-        self.store.set_provenance(entry["path"], mark)
+        bundle.store.set_provenance(entry["path"], mark)
         return self.file_json(entry)
 
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
         entry = self.entry(path)
-        clips.drop(entry["path"], self.voiced_lines(), self.spanish_root,
-                   self.store, self.audio_cache)
-        self.audio_cache.save()
+        bundle = self.bundle_for(entry)
+        clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
+                   bundle.store, bundle.audio_cache)
+        bundle.audio_cache.save()
         self.run_voice_progress()
         return self.file_json(entry)
 
     def mark_skip(self, path: str, reason: str | None) -> dict[str, Any]:
         """Mark a file as having no spoken words, so it needs no Spanish override."""
         entry = self.entry(path)
+        bundle = self.bundle_for(entry)
         try:
-            self.store.mark_skip(
-                entry["path"], reason or store.DEFAULT_SKIP_REASON, self.spanish_root
+            bundle.store.mark_skip(
+                entry["path"], reason or store.DEFAULT_SKIP_REASON, bundle.spanish_root
             )
         except store.SkipConflict as error:
             raise ApiError(str(error), status=409) from error
@@ -945,7 +1070,7 @@ class State:
     def unmark_skip(self, path: str) -> dict[str, Any]:
         """Drop a file's no-speech mark."""
         entry = self.entry(path)
-        if not self.store.unmark_skip(entry["path"]):
+        if not self.bundle_for(entry).store.unmark_skip(entry["path"]):
             raise ApiError(f"{entry['path']} is not marked as no speech", status=404)
         self.run_voice_progress()
         return self.file_json(entry)
@@ -965,10 +1090,12 @@ class State:
             elif (entry["english"] or "").strip() or (entry["spanish"] or "").strip():
                 continue
             path = entry["path"]
-            if path.casefold() in spanish or self.store.is_skipped(path):
+            # Each mark is the line's own, in its layer (plan/261103-1304/D10).
+            bundle = self.bundle_for(entry)
+            if path.casefold() in spanish or bundle.store.is_skipped(path):
                 continue
             default = store.GRUNT_SKIP_REASON if grunts else store.DEFAULT_SKIP_REASON
-            self.store.mark_skip(path, reason or default, self.spanish_root)
+            bundle.store.mark_skip(path, reason or default, bundle.spanish_root)
             marked += 1
         if marked:
             self.run_voice_progress()
@@ -984,8 +1111,9 @@ class State:
         for entry in built.files:
             by_group.setdefault(entry["group"], []).append(entry)
         for entries in by_group.values():
-            self.audio_cache.warm_durations(
-                duration_sources(entries, spanish, self.vo_root, self.spanish_root))
+            for bundle, owned in self.partition(entries):
+                bundle.audio_cache.warm_durations(
+                    duration_sources(owned, spanish, self.vo_root, bundle.spanish_root))
 
     def run_voice_progress(self) -> None:
         """Refresh the README progress bar: on the server's own thread when
@@ -998,7 +1126,8 @@ class State:
     def redraw_progress(self) -> None:
         """Redraw the README progress bar the way the justfile recipe does;
         the bar is core's, so a mod layer draws none."""
-        if self.mod:
+        core = self.core()
+        if core.mod:
             return
         command = [
             sys.executable,
@@ -1006,9 +1135,9 @@ class State:
             "tools.voice.voice_progress",
             str(self.vo_root),
             "--layer",
-            self.layer,
+            core.layer,
             "--provenance",
-            str(self.store.provenance_path),
+            str(core.store.provenance_path),
         ]
         subprocess.run(command, cwd=self.repo_root, capture_output=True, text=True, check=False)
 
@@ -1212,7 +1341,7 @@ class Handler(BaseHTTPRequestHandler):
         if len(raw) == 2 and raw[0] == "samples":
             key = urllib.parse.unquote(raw[1])
             self.known_group(key)
-            self.send_json(state.store.samples(key))
+            self.send_json(state.core().store.samples(key))
             return
         if len(raw) == 2 and raw[0] == "jobs":
             self.send_json(self.job(raw[1]).snapshot())
@@ -1223,7 +1352,7 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["file"]:
             entry = state.entry((query.get("path") or [""])[0])
             found = state.file_json(entry)
-            found["tag_combos"] = tag_combos(state.catalog().files, state.store.provenance(),
+            found["tag_combos"] = tag_combos(state.catalog().files, state.provenance(),
                                              entry["group"], TAG_COMBOS)
             self.send_json(found)
             return
@@ -1240,7 +1369,7 @@ class Handler(BaseHTTPRequestHandler):
             key = urllib.parse.unquote(raw[2])
             self.known_group(key)
             try:
-                self.send_json(self.state.store.set_voice(key, self.body()))
+                self.send_json(self.state.core().store.set_voice(key, self.body()))
             except ValueError as error:
                 raise ApiError(str(error)) from error
             return
@@ -1251,7 +1380,8 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(tags, list):
                 raise ApiError("tags must be a list of audio tags")
             try:
-                self.send_json({"tags": self.state.store.set_tags(key, [str(t) for t in tags])})
+                self.send_json({"tags": self.state.core().store.set_tags(
+                    key, [str(t) for t in tags])})
             except ValueError as error:
                 raise ApiError(str(error)) from error
             return
@@ -1365,21 +1495,21 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "candidates"]:
             body = self.body()
             entry = state.entry(str(body.get("path") or ""))
-            state.store.delete_candidate(entry["path"], self.candidate_id(body))
+            state.bundle_for(entry).store.delete_candidate(entry["path"], self.candidate_id(body))
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "candidates", "others"]:
             body = self.body()
             entry = state.entry(str(body.get("path") or ""))
-            state.store.delete_other_candidates(entry["path"])
+            state.bundle_for(entry).store.delete_other_candidates(entry["path"])
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "samples"]:
             body = self.body()
             key = str(body.get("key") or "")
             self.known_group(key)
-            state.store.delete_sample(key, self.sample_id(body))
-            self.send_json(state.store.samples(key))
+            state.core().store.delete_sample(key, self.sample_id(body))
+            self.send_json(state.core().store.samples(key))
             return
         if raw == ["api", "spanish"]:
             body = self.body()
@@ -1402,14 +1532,15 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "en":
                 self.send_file(state.vo_root / catalog.english_path(entry), "audio/mpeg")
             else:
-                self.send_file(state.spanish_root / entry["path"], "audio/mpeg")
+                self.send_file(state.bundle_for(entry).spanish_root / entry["path"],
+                               "audio/mpeg")
             return
         if kind == "sample" and len(raw) >= 3:
             sample_id = urllib.parse.unquote(raw[-1])
             key = urllib.parse.unquote("/".join(raw[1:-1]))
             self.known_group(key)
             try:
-                mp3, _meta = state.store.sample_files(key, sample_id)
+                mp3, _meta = state.core().store.sample_files(key, sample_id)
             except ValueError as error:
                 raise ApiError(str(error), status=400) from error
             self.send_file(mp3, "audio/mpeg")
@@ -1418,8 +1549,8 @@ class Handler(BaseHTTPRequestHandler):
             # The audio a voice was cloned from, as ElevenLabs keeps it, so
             # the owner can judge a clone against its source.
             try:
-                mp3 = state.store.training_audio(urllib.parse.unquote(raw[1]),
-                                                 state.client.training_audio)
+                mp3 = state.core().store.training_audio(urllib.parse.unquote(raw[1]),
+                                                        state.client.training_audio)
             except ValueError as error:
                 raise ApiError(str(error), status=400) from error
             self.send_file(mp3, "audio/mpeg")
@@ -1428,7 +1559,8 @@ class Handler(BaseHTTPRequestHandler):
             candidate_id = urllib.parse.unquote(raw[-1])
             entry = state.entry(urllib.parse.unquote("/".join(raw[1:-1])))
             try:
-                _raw, normalized, _meta = state.store.candidate_files(entry["path"], candidate_id)
+                _raw, normalized, _meta = state.bundle_for(entry).store.candidate_files(
+                    entry["path"], candidate_id)
             except ValueError as error:
                 raise ApiError(str(error), status=400) from error
             self.send_file(normalized, "audio/mpeg")
@@ -1471,9 +1603,9 @@ class Handler(BaseHTTPRequestHandler):
         built = state.catalog(rebuild=rebuild)
         spanish = state.spanish_paths()
         candidates = state.candidate_paths()
-        skipped = {path.casefold() for path in state.store.skipped_paths()}
-        provenance = state.store.provenance()
-        voices = state.store.voices()
+        skipped = {path.casefold() for path in state.skipped_paths()}
+        provenance = state.provenance()
+        voices = state.core().store.voices()
         counts: dict[str, dict[str, int]] = {
             group["key"]: {
                 "files": 0,
@@ -1509,7 +1641,8 @@ class Handler(BaseHTTPRequestHandler):
             # is stale or has a take since, a tool's mark, or a line with
             # no clip and a take.
             waiting = folded in candidates and bool(
-                unheard(state.store.candidates(entry["path"]), made, folded in spanish))
+                unheard(state.bundle_for(entry).store.candidates(entry["path"]), made,
+                        folded in spanish))
             if folded in spanish and (waiting or stale):
                 row["clips_to_review"] += 1
             elif folded in skipped and made.get("review") == store.REVIEW_AUTO:
@@ -1533,13 +1666,16 @@ class Handler(BaseHTTPRequestHandler):
         group = self.known_group(key)
         entries = [entry for entry in state.catalog().files if entry["group"] == key]
         spanish = state.spanish_paths()
-        state.audio_cache.warm_durations(
-            duration_sources(entries, spanish, state.vo_root, state.spanish_root))
-        voices = state.store.voices()
+        owned = state.partition(entries)
+        for bundle, mine in owned:
+            bundle.audio_cache.warm_durations(
+                duration_sources(mine, spanish, state.vo_root, bundle.spanish_root))
+        voices = state.core().store.voices()
         overrides = state.tone_overrides()
         files = [state.file_json(entry, spanish=spanish, voices=voices, overrides=overrides)
                  for entry in entries]
-        state.audio_cache.save()
+        for bundle, _mine in owned:
+            bundle.audio_cache.save()
         return {
             "key": key,
             "label": group["label"],
@@ -1549,7 +1685,7 @@ class Handler(BaseHTTPRequestHandler):
             "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
             "stale": sum(1 for entry in files if entry["voice_stale"]),
             "grunt_candidates": sum(1 for entry in files if entry["grunt_candidate"]),
-            "tag_counts": tag_counts(state.catalog().files, state.store.provenance(), key,
+            "tag_counts": tag_counts(state.catalog().files, state.provenance(), key,
                                      TAG_COUNTS),
             "files": files,
         }
@@ -1571,17 +1707,19 @@ def main() -> None:
     mw_data = mw_data_dir()
     layer = sys.argv[1] if len(sys.argv) > 1 else None
     state = State(REPO_ROOT, mw_data, layer)
-    if state.mod:
-        try:
-            lines.fresh(state.layout, state.layer)
-        except lines.StaleBuild as error:
-            sys.exit(f"voice-ui: {error}")
+    for bundle in state.bundles.values():
+        if bundle.mod:
+            try:
+                lines.fresh(state.layout, bundle.layer)
+            except lines.StaleBuild as error:
+                sys.exit(f"voice-ui: {error}")
     state.client.log = lambda line: print(line, file=sys.stderr, flush=True)
-    migrated = state.store.migrate_candidates()
-    if migrated:
-        print(f"migrated {len(migrated)} numbered candidates to uuid7 ids", flush=True)
-        for item in migrated:
-            print(f"  {item['path']} {item['number']} -> {item['id']}", flush=True)
+    for bundle in state.bundles.values():
+        migrated = bundle.store.migrate_candidates()
+        if migrated:
+            print(f"migrated {len(migrated)} numbered candidates to uuid7 ids", flush=True)
+            for item in migrated:
+                print(f"  {item['path']} {item['number']} -> {item['id']}", flush=True)
     Handler.state = state
     state.progress_worker = Coalesced(state.redraw_progress)
     threading.Thread(target=state.warm_all_durations, daemon=True).start()
@@ -1593,7 +1731,8 @@ def main() -> None:
     except KeyboardInterrupt:
         print("stopping", flush=True)
     finally:
-        state.audio_cache.save()
+        for bundle in state.bundles.values():
+            bundle.audio_cache.save()
         state.redraw_progress()
         server.server_close()
 

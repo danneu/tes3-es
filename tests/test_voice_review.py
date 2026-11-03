@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from tools.voice import pronounce
+import test_voice_twins
 from tools.voice.ui import catalog, server, store
 
 PROMOTED = "2026-01-10T00:00:00Z"
@@ -26,13 +26,9 @@ class ReviewCase(unittest.TestCase):
                       line("a/f/Hlo_AF001.mp3", "Buenas."), line("a/f/Hlo_AF002.mp3", "Adiós."),
                       line("a/f/Hlo_AF003.mp3", "Sin clip.")]
         state = object.__new__(server.State)
-        state.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
-        state.tones_path = root / "tones.tsv"
-        state.pronunciations = pronounce.Table(root / "pronunciations.tsv")
-        state.spanish_root = root / "es"
+        self.bundle = test_voice_twins.bundle(root)
+        state.bundles = {"core": self.bundle}
         state.vo_root = root / "vo"
-        state.plugin_dirs = []
-        state.audio_cache = mock.MagicMock()
         state.run_voice_progress = mock.MagicMock()
         state._catalog = catalog.Catalog(files=self.files, groups=[])
         state._by_path = {entry["path"]: entry for entry in self.files}
@@ -49,10 +45,10 @@ class ReviewCase(unittest.TestCase):
         self.af3 = self.take("a/f/Hlo_AF003.mp3", BEFORE)
 
     def clip(self, path: str, text: str) -> None:
-        file = self.state.spanish_root / path
+        file = self.bundle.spanish_root / path
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(b"mp3")
-        self.state.store.set_provenance(path, {
+        self.bundle.store.set_provenance(path, {
             "tool": "elevenlabs", "review": "approved", "text": text, "source_text": text,
             "promoted": PROMOTED})
 
@@ -67,9 +63,9 @@ class ReviewCase(unittest.TestCase):
             meta["duration"] = 1.0
         if suspect:
             meta["suspect"] = suspect
-        self.state.store.write_candidate(path, candidate, b"raw", meta)
+        self.bundle.store.write_candidate(path, candidate, b"raw", meta)
         if whole:
-            self.state.store.candidate_files(path, candidate)[1].write_bytes(b"take")
+            self.bundle.store.candidate_files(path, candidate)[1].write_bytes(b"take")
         return candidate
 
     def queue(self) -> list[str]:
@@ -93,8 +89,8 @@ class ReviewTests(ReviewCase):
     def test_using_a_take_publishes_it_heard_and_ends_the_wait(self) -> None:
         self.take("a/f/Hlo_AF003.mp3", BEFORE)
         self.state.promote("a/f/Hlo_AF003.mp3", self.af3)
-        self.assertEqual((self.state.spanish_root / "a/f/Hlo_AF003.mp3").read_bytes(), b"take")
-        made = self.state.store.provenance_for("a/f/Hlo_AF003.mp3") or {}
+        self.assertEqual((self.bundle.spanish_root / "a/f/Hlo_AF003.mp3").read_bytes(), b"take")
+        made = self.bundle.store.provenance_for("a/f/Hlo_AF003.mp3") or {}
         self.assertEqual((made["review"], made["reviewed"]), ("approved", made["promoted"]))
         # The other take is older than the owner's pick, so it is passed over.
         self.assertNotIn("a/f/Hlo_AF003.mp3", self.queue())
@@ -107,7 +103,7 @@ class ReviewTests(ReviewCase):
     def test_keeping_the_clip_passes_over_the_takes_since(self) -> None:
         self.state.keep("d/m/Hlo_DM001.mp3")
         self.assertNotIn("d/m/Hlo_DM001.mp3", self.queue())
-        self.assertEqual((self.state.spanish_root / "d/m/Hlo_DM001.mp3").read_bytes(), b"mp3")
+        self.assertEqual((self.bundle.spanish_root / "d/m/Hlo_DM001.mp3").read_bytes(), b"mp3")
 
     def test_a_line_without_a_clip_cannot_be_kept(self) -> None:
         with self.assertRaises(server.ApiError):
@@ -125,7 +121,7 @@ class ReviewTests(ReviewCase):
         self.assertIn("a/f/Hlo_AF002.mp3", self.queue())
         self.state.keep("a/f/Hlo_AF002.mp3")
         self.assertNotIn("a/f/Hlo_AF002.mp3", self.queue())
-        self.assertEqual(self.state.store.provenance_for("a/f/Hlo_AF002.mp3")["source_text"],
+        self.assertEqual(self.bundle.store.provenance_for("a/f/Hlo_AF002.mp3")["source_text"],
                          "Hasta luego.")
         self.files[3]["spanish"] = "Nos vemos."
         self.assertIn("a/f/Hlo_AF002.mp3", self.queue())
@@ -134,16 +130,16 @@ class ReviewTests(ReviewCase):
         self.files.append(line("d/m/Hit_DM001.mp3", "¡Ay!"))
         self.state._by_path["d/m/Hit_DM001.mp3"] = self.files[-1]
         self.state._by_folded["d/m/hit_dm001.mp3"] = "d/m/Hit_DM001.mp3"
-        self.state.store.mark_skip("d/m/Hit_DM001.mp3", "grunt", self.state.spanish_root,
+        self.bundle.store.mark_skip("d/m/Hit_DM001.mp3", "grunt", self.bundle.spanish_root,
                                    review="auto")
         item = next(item for item in self.state.review_queue()
                     if item["path"] == "d/m/Hit_DM001.mp3")
         self.assertEqual((item["kind"], item["reason"]), ("mark", "grunt"))
         self.state.keep("d/m/Hit_DM001.mp3")
         self.assertNotIn("d/m/Hit_DM001.mp3", self.queue())
-        self.assertEqual(self.state.store.provenance_for("d/m/Hit_DM001.mp3")["review"],
+        self.assertEqual(self.bundle.store.provenance_for("d/m/Hit_DM001.mp3")["review"],
                          "approved")
-        self.assertTrue(self.state.store.is_skipped("d/m/Hit_DM001.mp3"))
+        self.assertTrue(self.bundle.store.is_skipped("d/m/Hit_DM001.mp3"))
 
     def test_the_owners_own_mark_neither_queues_nor_takes_a_keep(self) -> None:
         # The take Hlo_DM001 waited on no longer counts once it is no speech.
@@ -153,8 +149,8 @@ class ReviewTests(ReviewCase):
             self.state.keep("d/m/Hlo_DM001.mp3")
 
     def mark_af3(self) -> None:
-        self.state.store.delete_candidate("a/f/Hlo_AF003.mp3", self.af3)
-        self.state.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.state.spanish_root,
+        self.bundle.store.delete_candidate("a/f/Hlo_AF003.mp3", self.af3)
+        self.bundle.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.bundle.spanish_root,
                                    review="auto")
 
     def test_turning_a_mark_down_makes_a_take_and_publishes_nothing(self) -> None:
@@ -163,9 +159,9 @@ class ReviewTests(ReviewCase):
             side_effect=lambda path: {"candidate": self.take(path, AFTER)})
         self.state.promote = mock.MagicMock()
         self.state.voice_mark("a/f/Hlo_AF003.mp3")
-        self.assertFalse(self.state.store.is_skipped("a/f/Hlo_AF003.mp3"))
+        self.assertFalse(self.bundle.store.is_skipped("a/f/Hlo_AF003.mp3"))
         self.state.promote.assert_not_called()
-        self.assertFalse((self.state.spanish_root / "a/f/Hlo_AF003.mp3").exists())
+        self.assertFalse((self.bundle.spanish_root / "a/f/Hlo_AF003.mp3").exists())
         item = next(item for item in self.state.review_queue()
                     if item["path"] == "a/f/Hlo_AF003.mp3")
         self.assertEqual((item["kind"], item["has_spanish"], item["unheard"]), ("clip", False, 1))
@@ -175,19 +171,19 @@ class ReviewTests(ReviewCase):
         self.state.generate = mock.MagicMock(side_effect=server.ApiError("no text"))
         with self.assertRaises(server.ApiError):
             self.state.voice_mark("a/f/Hlo_AF003.mp3")
-        self.assertEqual(self.state.store.provenance_for("a/f/Hlo_AF003.mp3")["review"],
+        self.assertEqual(self.bundle.store.provenance_for("a/f/Hlo_AF003.mp3")["review"],
                          "auto")
 
     def test_only_a_tools_mark_can_be_turned_down(self) -> None:
-        self.state.store.delete_candidate("a/f/Hlo_AF003.mp3", self.af3)
-        self.state.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.state.spanish_root)
+        self.bundle.store.delete_candidate("a/f/Hlo_AF003.mp3", self.af3)
+        self.bundle.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.bundle.spanish_root)
         with self.assertRaises(server.ApiError):
             self.state.voice_mark("a/f/Hlo_AF003.mp3")
 
     def test_no_speech_replaces_the_clip_with_a_mark(self) -> None:
         self.state.clip_to_no_speech("d/m/Atk_DM001.mp3", "grunt")
-        self.assertFalse((self.state.spanish_root / "d/m/Atk_DM001.mp3").exists())
-        self.assertEqual(self.state.store.skip_reason("d/m/Atk_DM001.mp3"), "grunt")
+        self.assertFalse((self.bundle.spanish_root / "d/m/Atk_DM001.mp3").exists())
+        self.assertEqual(self.bundle.store.skip_reason("d/m/Atk_DM001.mp3"), "grunt")
         self.assertNotIn("d/m/Atk_DM001.mp3", self.queue())
 
 
@@ -213,10 +209,10 @@ class HistoryTests(ReviewCase):
 
     def test_a_clip_lists_the_tags_it_was_made_with(self) -> None:
         candidate = store.uuid7()
-        self.state.store.write_candidate("a/f/Hlo_AF002.mp3", candidate, b"raw",
+        self.bundle.store.write_candidate("a/f/Hlo_AF002.mp3", candidate, b"raw",
                                          {"tool": "elevenlabs", "text": "x", "duration": 1.0,
                                           "candidate": candidate, "direction": "gruff, slow"})
-        self.state.store.candidate_files("a/f/Hlo_AF002.mp3", candidate)[1].write_bytes(b"take")
+        self.bundle.store.candidate_files("a/f/Hlo_AF002.mp3", candidate)[1].write_bytes(b"take")
         self.decide()
         self.state.promote("a/f/Hlo_AF002.mp3", candidate)
         directions = {item["path"]: item["direction"] for item in self.state.review_history()}

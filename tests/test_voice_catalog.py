@@ -864,7 +864,7 @@ class SampleAudioRouteTests(unittest.TestCase):
     def run_route(self, tmp: Path, sample_id: str) -> "SampleAudioRouteTests.FakeHandler":
         (tmp / "voice").mkdir(exist_ok=True)
         state = mock.Mock()
-        state.store = store.Store(tmp)
+        state.core.return_value.store = store.Store(tmp)
         handler = self.FakeHandler(state)
         server.Handler.route_audio(handler, ["sample", "b", "m", sample_id])
         return handler

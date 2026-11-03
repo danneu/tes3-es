@@ -178,7 +178,7 @@ Patch for Purists changes the sound path of 140 vanilla lines
   build. `tools/voice/clips.py#drop` skips a twin it may not write and
   says the rebuild moves it back, instead of raising after the file and
   provenance are gone; a test.
-- [ ] C7. refactor(voice): one bundle per layer in the voice server
+- [x] C7. refactor(voice): one bundle per layer in the voice server
   (D10) with a single layer, no change in behavior; the existing tests
   pass.
 - [ ] C8. feat(voice): one voice UI for every layer (D8, D9, D10, I5).
@@ -255,4 +255,9 @@ Patch for Purists changes the sound path of 140 vanilla lines
   freshness test counts those files (a twin clip moves a twin); the
   layer's folders and other clips stay out, so a promote does not make
   the build stale.
-
+- C7: `skip_group` and `auto_mark` are bank-wide, but each mark they write
+  is a line's own, so each write goes to the line's bundle. A sample's
+  English durations use core's audio cache, since a sample is the bank's.
+  The merged read views take every bundle's entries; C8 still has to hide
+  core's marks on mod-owned keys (I5). `test_only_core_clones_or_changes_a_voice`
+  passes because `State.core` is the started bundle; C8 must make it core's.

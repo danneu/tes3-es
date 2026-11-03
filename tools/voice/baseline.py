@@ -123,15 +123,16 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]],
     toned = [entry for entry in entries
              if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == tone
              and (entry["english"] or "").strip() and not catalog.grunt_candidate(entry)]
+    cache = state.core().audio_cache  # a clone sample is the bank's (plan/261103-1304/D10)
     sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in toned]
-    state.audio_cache.warm_durations([item for item in sources if item[1].is_file()])
+    cache.warm_durations([item for item in sources if item[1].is_file()])
     timed: list[tuple[float, dict[str, Any]]] = []
     for entry, (key, path) in zip(toned, sources):
         if path.is_file():
-            seconds = state.audio_cache.duration(key, path)
+            seconds = cache.duration(key, path)
             if seconds:
                 timed.append((seconds, entry))
-    state.audio_cache.save()
+    cache.save()
     picked: list[dict[str, Any]] = []
     said: list[list[str]] = []
     total = 0.0
@@ -191,12 +192,13 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
     tone's lines then speak with it, and one test take of the tone is made."""
     if tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
+    core = state.core()
     try:
-        state.store.own_voices()
+        core.store.own_voices()
     except ValueError as error:
         raise BaselineError(str(error)) from error
     entries = bank_entries(state, bank)
-    base = state.store.voice_for(bank) or {}
+    base = core.store.voice_for(bank) or {}
     own = tone != tones.DEFAULT_TONE
     if not own and base.get("voice_id"):
         raise BaselineError(f"{bank} already has a voice; re-clone it by hand in voice-ui")
@@ -205,8 +207,8 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
     if own and ((base.get("tones") or {}).get(tone) or {}).get("voice_id"):
         raise BaselineError(f"{bank}'s {tone} tone already has its own voice")
     picked = pick_sample(state, entries, tone)
-    seconds = sum(state.audio_cache.duration(entry["key"],
-                                             state.vo_root / catalog.english_path(entry)) or 0.0
+    seconds = sum(core.audio_cache.duration(entry["key"],
+                                            state.vo_root / catalog.english_path(entry)) or 0.0
                   for entry in picked)
     print(f"{bank}: sample of {len(picked)} {tone} lines, {seconds:.1f} s")
     for entry in picked:
@@ -230,7 +232,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
                             f"assign it to {bank} in voice-ui, then run this again")
     sample = state.build_sample(bank, [entry["path"] for entry in picked])
     if own:
-        mp3, _meta = state.store.sample_files(bank, sample["sample"])
+        mp3, _meta = core.store.sample_files(bank, sample["sample"])
         made = state.client.add_voice(
             name=name, sample_name=f"{bank.replace('/', '_')}-{sample['sample']}.mp3",
             sample=mp3.read_bytes(), description="",
@@ -240,7 +242,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
         own_tone = dict(voice["tones"].get(tone) or {})
         own_tone.update(voice_id=made["voice_id"], voice_name=name)
         voice["tones"][tone] = own_tone
-        state.store.set_voice(bank, voice)
+        core.store.set_voice(bank, voice)
         print(f"{bank}: {tone} voice {made['voice_id']} saved")
         names: tuple[str, ...] = (tone,)
     else:
@@ -312,7 +314,7 @@ def auto_mark(state: server.State, entries: list[dict[str, Any]],
     nothing. A mark the owner turned down left a candidate, and later a
     clip (`server.State.voice_mark`), so it is never marked again."""
     spanish = state.spanish_paths()
-    skipped = {path.casefold() for path in state.store.skipped_paths()}
+    skipped = {path.casefold() for path in state.skipped_paths()}
     with_candidates = state.candidate_paths()
     marked: list[str] = []
     for entry in entries:
@@ -323,7 +325,8 @@ def auto_mark(state: server.State, entries: list[dict[str, Any]],
                 or folded in with_candidates):
             continue
         if not dry_run:
-            state.store.mark_skip(path, reason, state.spanish_root, review=store.REVIEW_AUTO)
+            bundle = state.bundle_for(entry)
+            bundle.store.mark_skip(path, reason, bundle.spanish_root, review=store.REVIEW_AUTO)
         marked.append(path)
     return marked
 
@@ -334,7 +337,7 @@ def unfilled(state: server.State, entries: list[dict[str, Any]],
     and no unheard candidate. Female twins whose texts differ are left out
     and reported."""
     spanish = state.spanish_paths()
-    skipped = {path.casefold() for path in state.store.skipped_paths()}
+    skipped = {path.casefold() for path in state.skipped_paths()}
     with_candidates = state.candidate_paths()
     out: list[dict[str, Any]] = []
     for entry in entries:
@@ -342,8 +345,9 @@ def unfilled(state: server.State, entries: list[dict[str, Any]],
         folded = path.casefold()
         if not (entry["spanish"] or "").strip() or folded in spanish or folded in skipped:
             continue
+        owner = state.bundle_for(entry).store
         if folded in with_candidates and server.unheard(
-                state.store.candidates(path), state.store.provenance_for(path) or {}, False):
+                owner.candidates(path), owner.provenance_for(path) or {}, False):
             continue
         if entry.get("twin_of") and catalog.differing_texts(entry.get("twin_texts") or []):
             report.split_twins.append(path)
@@ -359,18 +363,19 @@ def sent_text(state: server.State, entry: dict[str, Any], direction: str | None 
     tone = state.line_tone(entry)
     model = str(tone.voice.get("model_id") or eleven.DEFAULT_MODEL)
     chosen = tone.direction if direction is None else tones.plain_direction(direction)
-    words = state.pronunciations.respell((entry["spanish"] or "").strip())
+    words = state.bundle_for(entry).pronunciations.respell((entry["spanish"] or "").strip())
     return eleven.directed_text(chosen, words, model)
 
 
 def take(state: server.State, entry: dict[str, Any],
          direction: str | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """Generate one candidate and measure it: (candidate metadata, checks)."""
+    bundle = state.bundle_for(entry)
     meta = state.generate(entry["path"], direction=direction)
-    _raw, normalized, _meta = state.store.candidate_files(entry["path"], meta["candidate"])
+    _raw, normalized, _meta = bundle.store.candidate_files(entry["path"], meta["candidate"])
     spanish = float(meta.get("duration") or 0.0)
-    english = state.audio_cache.duration(entry["key"],
-                                         state.vo_root / catalog.english_path(entry)) or 0.0
+    english = bundle.audio_cache.duration(entry["key"],
+                                          state.vo_root / catalog.english_path(entry)) or 0.0
     pause, volume = audio.silence_profile(normalized, spanish)
     checks: dict[str, Any] = {"pause": pause, "mean_volume": volume}
     if english:
@@ -412,9 +417,10 @@ def suspicions(checks: dict[str, Any], norm: float) -> list[str]:
 
 
 def bank_ratios(state: server.State, bank: str) -> list[float]:
-    """The length ratios already recorded for a bank's clips."""
+    """The length ratios already recorded for a bank's clips, in every layer
+    (plan/261103-1304/D8)."""
     prefix = bank.casefold() + "/"
-    return [float(entry["checks"]["ratio"]) for path, entry in state.store.provenance().items()
+    return [float(entry["checks"]["ratio"]) for path, entry in state.provenance().items()
             if path.casefold().startswith(prefix) and isinstance(entry, dict)
             and isinstance(entry.get("checks"), dict)
             and isinstance(entry["checks"].get("ratio"), (int, float))]
@@ -424,8 +430,8 @@ def record_checks(state: server.State, entry: dict[str, Any], meta: dict[str, An
                   checks: dict[str, Any], suspect: list[str]) -> None:
     """Store a take's checks, and its suspects if any, in the candidate's
     metadata, where review reads them and a promote copies them."""
-    _raw, _normalized, meta_path = state.store.candidate_files(entry["path"],
-                                                               str(meta["candidate"]))
+    _raw, _normalized, meta_path = state.bundle_for(entry).store.candidate_files(
+        entry["path"], str(meta["candidate"]))
     saved = store.read_json(meta_path, {})
     saved["checks"] = checks
     if suspect:
@@ -450,7 +456,7 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     chosen: list[str | None] = list(directions) if directions else [None]
     entries = bank_entries(state, bank)
     if tone is not None:
-        voice = state.store.voice_for(bank) or {}
+        voice = state.core().store.voice_for(bank) or {}
         overrides = state.tone_overrides()
         entries = [entry for entry in entries
                    if tones.resolve(entry["path"], voice, overrides).name == tone]
@@ -517,7 +523,8 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
         print(f"{bank}: {len(marked)} to mark no speech, {lines} lines to take, "
               f"{lines * len(chosen)} takes, {budget.characters - start} characters")
         return going
-    state.audio_cache.save()
+    for bundle in state.bundles.values():
+        bundle.audio_cache.save()
     if marked:
         state.run_voice_progress()
     report.marked[bank] = len(marked)
@@ -538,7 +545,7 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
     for bank in banks:
         bank_entries(state, bank)
-        if not dry_run and not (state.store.voice_for(bank) or {}).get("voice_id"):
+        if not dry_run and not (state.core().store.voice_for(bank) or {}).get("voice_id"):
             raise BaselineError(f"{bank} has no voice; run `just voice-clone {bank}` first")
     report = Report()
     used: int | None = None
