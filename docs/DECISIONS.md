@@ -1601,7 +1601,7 @@ Rejected: holding rows off mod records; builds with and without PfP; ruling each
 
 ## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
 
-Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry or stage direction is spelled as its sound, one spelling per English description ("Grunt." is "¡Ungh!"; owner, 2026-10-27); a sound Spanish cannot spell, or one no transcription confirms, takes a bracketed description ("[Gruñe]", "[Silba]") until heard.
+Rule: (1) Where a voiced line's record says other words than its recording, core translates the recording's words, declared with its evidence in `layers/core/tables/said.tsv`. (2) Every PfP rewrite on the master's recording is followed there or kept in `layers/pfp/keep/said-keep.tsv` with why; logic, new lines, moved clips and unvoiced edits stay in pfp. (3) A cry is subtitled as DEC-0572 says.
 
 Why: every player hears the same recording; core subtitled 296 lines with words the actor never says, and one "AAAYYYY." over many cries.
 
@@ -1646,3 +1646,11 @@ Rule: Where a Khajiit's "Khajiit" (no article) means the speaker, as in the gene
 Why: the English speaker refers to itself in the third person, the way Elmo says "Elmo loves you"; "Los khajiitas lo saben" turned a speaker's claim about itself into a claim about its people (owner, 2026-11-03).
 
 Rejected: "Este khajiita" (adds a demonstrative the English lacks); first person (loses the speech pattern).
+
+## DEC-0572. A cry is a short Spanish interjection or a bracket (2026-11-03, amends DEC-0538)
+
+Rule: A cry is spelled only as a short Spanish interjection, letters stretched as heard ("¡Agh!", "¡Arrgh!", "¡Ugh!", "¡Uf!", "¡Ja!"; "Grunt." stays "¡Ungh!", owner, 2026-10-27). English-only onomatopoeia takes its Spanish match: Oof and Oomph are "¡Uf!", Hrmph "¡Mmf!". A longer or mixed sound, or one no transcription confirms, takes a bracketed description ("[Gime]", "[Grita]", "[Gruñe]", "[Sisea]", "[Tose]"). A Spanish word for a sound stays ("Miau.", "Hmmm."). One English description takes one form.
+
+Why: core had copied PfP's English transcriptions ("Sssgrrargh.") letter for letter, which a Spanish player reads as nonsense (owner, 2026-11-03).
+
+Rejected: a bracket for every cry (it drops readable spellings and the "¡Ungh!" call); bracketing every growl that opens on H or R (combat subtitles would turn mostly into brackets).

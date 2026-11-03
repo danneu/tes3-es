@@ -179,7 +179,7 @@ its line in its commit; one superseding another deletes it and its cite
 - A published clip never holds a line back: fix the text and list the line to voice again. Say branches playing one recording carry one wording. The owner makes every clip; when line and clip disagree, the text wins and the clip and its provenance entry go. (DEC-0341, DEC-0399)
 - A voiced female twin plays its male line's path (Spanish clip, else English) until the owner voices its own `F` path; only a clip a line owns must say its text. (DEC-0399, DEC-0415)
 - The plain, curt game opening ("Levántate. Eso es.") sets the Spanish audio. A Say subtitle keeps one sentence per English sentence. (DEC-0135)
-- A voiced line translates what its recording says, declared in `said.tsv` (pfp, comment or ear); every PfP rewrite on the master's recording is followed or kept with why; a cry or stage direction is spelled as its recording's Spanish sound, one spelling per description, and an unspellable or unheard sound is bracketed ("[Gruñe]", "[Silba]"). (DEC-0538)
+- A voiced line translates what its recording says, declared in `said.tsv` (pfp, comment or ear); every PfP rewrite on the master's recording is followed or kept with why; a cry is a short Spanish interjection ("¡Arrgh!", "¡Uf!"), else bracketed ("[Gime]", "[Sisea]"), one form per description. (DEC-0538, DEC-0572)
 - A subtitle writing a sound keeps a Spanish onomatopoeia ("¡Bah!"); carried-over grunts stay. On an unvoiced line, English interjections take Spanish forms ("em"). (DEC-0194, DEC-0331)
 
 ## Books
