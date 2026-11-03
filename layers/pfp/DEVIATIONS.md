@@ -183,3 +183,14 @@ its own lines (DEV-CORE-8); each is a `split` row of
 Records: the lines those rows name and their twins.
 Why: DEC-0388; a line that genders the player is split so she hears her
 own form.
+
+## DEV-PFP-14. A line PfP moves within one voice keeps its own clip (2026-11-03)
+Source: PfP moves some vanilla lines onto another recording of the same
+voice and keeps their words, where vanilla's English audio is crossed: the
+Khajiit female "The Argonian speaks?" and "The Bosmer speaks?" swap
+Hlo_KF101 and Hlo_KF102.
+Ours: such a line keeps the master's sound path, whose Spanish clip records
+its own words (tools/mods/generate.py#own_clip).
+Records: the lines `own_clip` keeps; `esm-reverts` counts them as
+`own-clip`.
+Why: TOOL-0566.

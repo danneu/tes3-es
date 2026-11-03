@@ -3,6 +3,8 @@ a Spanish clip of core's keeps the clip's text; and a female twin's
 format-only change is cleared by its male line's review."""
 from __future__ import annotations
 
+import collections
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +13,7 @@ from typing import Any
 import mod_fixture as fx
 from fixture_layers import write
 from tools import layout
+from tools.checks import check_esm_reverts
 from tools.mods import generate, store as mod_store, strings as mod_strings
 from tools.mods.renames import Maps, clip_key
 
@@ -179,9 +182,9 @@ class MovedTwinTests(Fixture):
 
     def test_a_twin_follows_its_line_onto_another_recording(self) -> None:
         # PfP moves the male Breton Hello 306018952344118575 from Hlo_BM050
-        # to Hlo_BM049, which says the same; its twin, on its own clip of
-        # Hlo_BM050, plays Hlo_BM049F and, where the English changes too,
-        # says what that clip says.
+        # to Hlo_BM049, which says the same (kept since by own_clip, as its
+        # words stay). A twin on its own clip follows its line to the new
+        # path plus F and, where the English changes, says what it says.
         records = fx.source()
         records[8].update(sound_path=CLIP, text='Kept two, fixed.')
         clips = ('a/m/X1.mp3', 'a/m/X1F.mp3', 'a/m/X2.mp3', 'a/m/X2F.mp3')
@@ -197,6 +200,61 @@ class MovedTwinTests(Fixture):
         records[8]['sound_path'] = CLIP
         self.make(records, self.core(), clips=('a/m/X1.mp3', 'a/m/X2.mp3', 'a/m/X2F.mp3'))
         self.assertIn(generate.SPLIT_SOUND, [r.reason for r in self.run_build().refused])
+
+
+class OwnClipTests(Fixture):
+    """plan/261103-1304/D1: a line the mod moves onto another recording of
+    one voice, keeping its words, keeps its own clip."""
+    X2 = 'Vo\\a\\m\\X2.mp3'
+
+    def make_swap(self, k1: str = 'Kept one.', k1_path: str = X2) -> generate.Generated:
+        # The master's k1 and k2 play X1 and X2; the mod swaps them, as PfP
+        # swaps Hlo_KF101 and Hlo_KF102 because vanilla's English is crossed.
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2', sound_path=CLIP),
+            fx.info('k2', 'k1', 'Dos.', sound_path=self.X2)]
+        records = fx.source()[:8] + [
+            fx.info('k1', '', k1, 'k2', sound_path=k1_path),
+            fx.info('k2', 'k1', 'Kept two.', sound_path=CLIP)]
+        self.make(records, core, clips=('a/m/X1.mp3', 'a/m/X2.mp3'))
+        english = fx.english()
+        english[-2]['sound_path'], english[-1]['sound_path'] = CLIP, self.X2
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+        return self.run_build()
+
+    @staticmethod
+    def played(made: generate.Generated) -> dict[str, tuple[str, str]]:
+        return {str(r.get('id')): (str(r.get('sound_path')), str(r.get('text')))
+                for r in made.records if r.get('type') == 'DialogueInfo'
+                and str(r.get('id')) in ('k1', 'k2')}
+
+    def test_a_swap_that_keeps_the_words_keeps_each_line_on_its_own_clip(self) -> None:
+        made = self.make_swap()
+        self.assertEqual(self.played(made), {'k1': (CLIP, 'Uno.'), 'k2': (self.X2, 'Dos.')})
+        write(generate.built_json(self.tree, 'ed'), json.dumps(made.records, ensure_ascii=False))
+        write(generate.refusal_report(self.tree, 'ed'),
+              generate.report_text(fx.MOD, len(made.records), made.refused, made.problems))
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        self.assertEqual(tally['own-clip'], 2)
+        # With no entry behind it, the excuse fails.
+        self.assertTrue(check_esm_reverts.undeclared('ED', tally, frozenset()))
+
+    def test_a_move_with_new_words_takes_the_other_clip(self) -> None:
+        # Plan D4: the line says what the clip it moved onto says.
+        self.assertEqual(self.played(self.make_swap(k1='Kept two.'))['k1'], (self.X2, 'Dos.'))
+
+    def test_a_move_to_another_voice_keeps_the_mods_path(self) -> None:
+        # A speaker fix: the line belongs in the other voice.
+        other = 'Vo\\b\\m\\X1.mp3'
+        self.assertEqual(self.played(self.make_swap(k1_path=other))['k1'][0], other)
+
+    def test_a_voice_is_its_folder_and_file_stem(self) -> None:
+        self.assertEqual(generate.voice_of('vo\\k\\f\\Hlo_KF101.mp3'), ('vo/k/f', 'hlo_kf'))
+        self.assertEqual(generate.voice_of('Vo\\i\\m\\Hlo_IM000d.mp3'), ('vo/i/m', 'hlo_im'))
+        self.assertNotEqual(generate.voice_of('vo/v/cratk_vhm001.mp3'),
+                            generate.voice_of('vo/v/cratk_vdm001.mp3'))
 
 
 class TwinReviewTests(Fixture):

@@ -220,6 +220,41 @@ def emitted_key(rec: Record, dial: Record | None) -> Key:
     return merge.flat_key(rec) or (kind, fold(rec.get('id')))
 
 
+# A voice's recordings share a folder and a file stem; the trailing number
+# (and a letter after it, as `Hlo_IM000d`) tells one line from the next.
+VOICE_STEM = re.compile(r'\d+[a-z]?$')
+
+
+def voice_of(path: str) -> tuple[str, str]:
+    """(folder, file stem) of a sound path, case-folded: one voice's lines."""
+    folder, _, name = fold(path).replace('\\', '/').rpartition('/')
+    return folder, VOICE_STEM.sub('', name.rpartition('.')[0])
+
+
+def own_clip(maps: Maps, rec: Record, dial: Record) -> str | None:
+    """The master's sound path for a vanilla line the mod moves onto another
+    recording of the same voice while keeping its words (plan/261103-1304/D1,
+    DEV-PFP-14), else None. Such a move fixes English audio vanilla crossed;
+    our Spanish clips record each line's own words at its own path, so the
+    line keeps that path. A move with new words takes the other clip's
+    (plan D4), and a move to another voice is a speaker fix; both keep the
+    mod's path."""
+    path = str(rec.get('sound_path') or '')
+    found = maps.english_state.topics.get(fold(dial.get('id')))
+    line = found.order.lines.get(fold(rec.get('id'))) if found is not None else None
+    if not path or line is None or line.deleted:
+        return None
+    master = str(line.record.get('sound_path') or '')
+    if not master or renames_clip_key(master) == renames_clip_key(path):
+        return None
+    if voice_of(master) != voice_of(path):
+        return None
+    if mod_store.words(str(rec.get('text') or '')) != mod_store.words(
+            str(line.record.get('text') or '')):
+        return None
+    return master
+
+
 def show_key(key: Key) -> str:
     return ':'.join(key)
 
@@ -996,6 +1031,9 @@ class Generator:
             # The layer's declared changes (tools/mods/overrides.py): the
             # mod's filters less the slots a row drops.
             rec = dict(rec, filters=maps.overrides.filters(key, rec))
+        kept = own_clip(maps, rec, dial) if not merge.deleted(rec) else None
+        if kept is not None:
+            rec = dict(rec, sound_path=kept)
         whole = maps.overrides.unsplit(key)
         if whole is not None and not any(align.pc_sex(half) is not None for half, _ in chain):
             raise overrides.OverrideError(f'{whole.where}: {key}: the parent does not split the '

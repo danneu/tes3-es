@@ -123,6 +123,7 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "clone-ref": ("DEV-PFP-7",),        # a renamed interior's reference on the clone's RefNum
         "topic-rename": ("DEV-PFP-6",),
         "journal-flags": ("DEV-PFP-10",),   # core's quest flag on PfP's entry
+        "own-clip": ("DEV-PFP-14",),        # a line kept on its own clip of one voice
     },
     # Expansion Delay names no renamed topic or cell; one that appears fails
     # as undeclared until the layer states it.
@@ -1361,6 +1362,12 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
                     count(tally, f"override {row.dev}")
                 if maps.overrides.split(pin) is not None:
                     own_split.update(keys)
+            # A line the mod moves within one voice keeping its words stays
+            # on the master's clip (generate.own_clip).
+            kept = generate.own_clip(maps, rec, dial) if not merge.deleted(rec) else None
+            if kept is not None:
+                rec = dict(rec, sound_path=kept)
+                count(tally, "own-clip")
             if not merge.deleted(rec):
                 dropped.update(key for key, gone in states if gone)
         partners.update((key, rec) for key in keys)

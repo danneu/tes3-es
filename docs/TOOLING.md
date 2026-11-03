@@ -1154,3 +1154,11 @@ Rule: `spell` runs only when the current shell's hunspell and DICPATH are the de
 Why: when garbage collection deleted the shell's `tes3conv` and dictionaries, each of the three spell checks entered `nix develop` and rebuilt the shell from source in parallel; a precommit ran 18 minutes before it was stopped, and every other check had already failed on the missing `tes3conv`.
 
 Rejected: entering `nix develop` for the run (a shell without the pinned tools lacks the build's too, so the run fails anyway); comparing tool names, not store paths (a different hunspell or dictionary version would pass); nix-direnv alone (it roots the shell only for direnv users).
+
+## TOOL-0566. A mod line moved within one voice keeps its own clip (2026-11-03)
+
+Rule: when a mod moves a vanilla line onto another recording of the same voice (the same folder and file stem, the number aside) and keeps the master's words, the mod layer's line keeps the master's sound path (`tools/mods/generate.py#own_clip`); `esm-reverts` applies the same function and counts each as `own-clip` under the layer's deviation entry (DEV-PFP-14).
+
+Why: such a move fixes English audio vanilla crossed. Our Spanish clips record each core line's words at its own path, so following it made PfP's Argonian line play and read "bosmer" and its Wood Elf line "argoniano" (plan/261103-1304).
+
+Rejected: a sound-path row per line in `overrides.tsv` (a rule the data decides would drift as PfP changes); retaking the clip without the race (rewords core to suit a mod); a mod-owned clip (a second recording of core's words); applying it to a move into another voice, which is a speaker fix.
