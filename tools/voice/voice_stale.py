@@ -22,7 +22,6 @@ lines.
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import sys
 from pathlib import Path
@@ -56,7 +55,7 @@ def main() -> int:
     parser.add_argument("provenance", type=Path, nargs="?",
                         help="the voice provenance file (default: the layer's)")
     parser.add_argument("src_globs", nargs="*",
-                        help="plugin directories (default: the layer's own)")
+                        help="plugin directories (default: the records the layer ships)")
     parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--out", type=Path, help="write a TSV instead of stdout")
     args = parser.parse_args()
@@ -64,7 +63,9 @@ def main() -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     args.provenance = args.provenance or layout.path(layer, "voice-provenance")
-    args.src_globs = args.src_globs or [str(d) for d in layout.plugin_dirs(layer)]
+    from tools.voice import lines as layer_lines
+    files = (list(layer_lines.plugin_files(Path(d) for d in args.src_globs)) if args.src_globs
+             else layer_lines.record_files(layout, layer))
 
     with args.provenance.open(encoding="utf-8") as stream:
         provenance: dict[str, dict[str, object]] = json.load(stream)
@@ -72,30 +73,27 @@ def main() -> int:
 
     stale: list[tuple[str, str, str, str]] = []
     seen: set[str] = set()
-    for src_dir in args.src_globs:
-        for file in sorted(glob.glob(str(Path(src_dir) / "*Dialogue" / "*.json"))):
-            with open(file, encoding="utf-8") as stream:
-                records = json.load(stream)
-            before: dict[str, object] | None = None
-            for record in records:
-                prev, before = before, (record if record.get("type") == "DialogueInfo"
-                                        else None)
-                if record.get("type") != "DialogueInfo" or not record.get("sound_path"):
-                    continue
-                if (align.player_sex_copy_of(record, prev) is not None
-                        and align.twin_sound(record, prev) != "own"):
-                    continue  # it plays its male line's clip
-                key = clip_key(record["sound_path"])
-                if key.lower() not in by_key:
-                    continue
-                current = record["text"]
-                compared, generated = by_key[key.lower()]
-                if (
-                    normalize_voice_text(current) != normalize_voice_text(compared)
-                    and key not in seen
-                ):
-                    seen.add(key)
-                    stale.append((key, record["id"], generated, current))
+    for item in files:
+        before: dict[str, object] | None = None
+        for record in item.records:
+            prev, before = before, (record if record.get("type") == "DialogueInfo"
+                                    else None)
+            if record.get("type") != "DialogueInfo" or not record.get("sound_path"):
+                continue
+            if (align.player_sex_copy_of(record, prev) is not None
+                    and align.twin_sound(record, prev) != "own"):
+                continue  # it plays its male line's clip
+            key = clip_key(record["sound_path"])
+            if key.lower() not in by_key:
+                continue
+            current = record["text"]
+            compared, generated = by_key[key.lower()]
+            if (
+                normalize_voice_text(current) != normalize_voice_text(compared)
+                and key not in seen
+            ):
+                seen.add(key)
+                stale.append((key, record["id"], generated, current))
 
     lines = ["clip\tid\tgenerated_text\tcurrent_text"]
     lines += ["\t".join(row) for row in stale]

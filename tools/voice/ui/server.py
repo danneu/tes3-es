@@ -22,7 +22,7 @@ import uuid
 
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
-from tools.voice import clips, pronounce, tones
+from tools.voice import clips, lines, pronounce, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -311,6 +311,10 @@ class State:
         self._by_folded: dict[str, str] = {}
         self._catalog_lock = threading.Lock()
         self.progress_worker: Coalesced | None = None
+
+    def voiced_lines(self) -> list[clips.Line]:
+        """The layer's voiced lines, read afresh (tools/voice/clips.py#voiced_lines)."""
+        return clips.voiced_lines(lines.plugin_files(self.plugin_dirs))
 
     # --- catalog ----------------------------------------------------------
 
@@ -704,7 +708,7 @@ class State:
         if twin_of:
             # The twins now have a clip of their own: move them onto it
             # (DEC-0399(3)).
-            clips.move_twins(clips.voiced_lines(self.plugin_dirs), twin_of, own=True)
+            clips.move_twins(self.voiced_lines(), twin_of, own=True)
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -884,7 +888,7 @@ class State:
     def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
         entry = self.entry(path)
-        clips.drop(entry["path"], clips.voiced_lines(self.plugin_dirs), self.spanish_root,
+        clips.drop(entry["path"], self.voiced_lines(), self.spanish_root,
                    self.store, self.audio_cache)
         self.audio_cache.save()
         self.mark_skip(entry["path"], reason)
@@ -896,7 +900,7 @@ class State:
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
         entry = self.entry(path)
-        clips.drop(entry["path"], clips.voiced_lines(self.plugin_dirs), self.spanish_root,
+        clips.drop(entry["path"], self.voiced_lines(), self.spanish_root,
                    self.store, self.audio_cache)
         self.audio_cache.save()
         self.run_voice_progress()

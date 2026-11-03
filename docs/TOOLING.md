@@ -1162,3 +1162,11 @@ Rule: when a mod moves a vanilla line onto another recording of the same voice (
 Why: such a move fixes English audio vanilla crossed. Our Spanish clips record each core line's words at its own path, so following it made PfP's Argonian line play and read "bosmer" and its Wood Elf line "argoniano" (plan/261103-1304).
 
 Rejected: a sound-path row per line in `overrides.tsv` (a rule the data decides would drift as PfP changes); retaking the clip without the race (rewords core to suit a mod); a mod-owned clip (a second recording of core's words); applying it to a move into another voice, which is a speaker fix.
+
+## TOOL-0567. A mod layer's clips sit on the paths it owns (2026-11-03)
+
+Rule: a mod layer owns a sound path one of its built lines plays (dialogue, `Say` or twin path) and no line of its parent's game does (`tools/voice/lines.py#owned`). Its `voice-text` reads the build's records as the engine merges them, refused when older than an input; holds every line to the clips of its layer chain; fails a clip or mark of its own on a path it does not own; and counts shared-clip groups only on owned paths. A clip only a `Say` plays is held to the subtitle, in every layer.
+
+Why: PfP lines on paths no core line plays keep English audio under Spanish text; their clips must never shadow core's (plan/261103-1304).
+
+Rejected: one rule for every layer (core's CharGen quiz clips have no line); the mod's file order (twins precede their male lines).

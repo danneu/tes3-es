@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.checks import voice_text
+from tools.voice import lines
 from tools.voice.voice_stale import recorded_texts
 
 
@@ -30,7 +31,7 @@ class VoiceTextTest(unittest.TestCase):
             head = {"type": "Dialogue", "id": "Hello", "dialogue_type": "Voice"}
             (plugin / "31_Dialogue" / "0001_Hello.json").write_text(
                 json.dumps([head] + records, indent=2, ensure_ascii=False), encoding="utf-8")
-            found = voice_text.mismatches([plugin], recorded_texts(provenance))
+            found = voice_text.mismatches(lines.plugin_files([plugin]), recorded_texts(provenance))
         return [(m.id, m.clip) for m in found]
 
     def test_the_lookup_folds_case_and_slashes_and_the_voice_tool_normalizes(self) -> None:
@@ -74,7 +75,7 @@ class SharedClipTest(unittest.TestCase):
                 (plugin / "31_Dialogue" / f"000{n}_T{n}.json").write_text(
                     json.dumps([head, line(str(n), text)], ensure_ascii=False),
                     encoding="utf-8")
-            _found, split = voice_text.problems([plugin], {}, silent)
+            _found, split = voice_text.problems(lines.plugin_files([plugin]), {}, silent)
         return [group.texts for group in split]
 
     def test_two_wordings_on_one_clip_fail_and_punctuation_does_not_count(self) -> None:

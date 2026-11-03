@@ -129,6 +129,10 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # followed by the parent's `said` table or kept with a reason
         # (tools/checks/said.py, DEC-0538).
         'said': ['python3', '-m', 'tools.checks.said', '--layer', layer],
+        # Every clip of the layer's own sits on a path it owns and says the
+        # built text of the lines that play it (plan/261103-1304/I3,
+        # tools/checks/voice_text.py).
+        'voice-text': ['python3', '-m', 'tools.checks.voice_text', '--layer', layer],
         # The layer's own Spanish (tools/mods/store.py), as core's text is
         # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],

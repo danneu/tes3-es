@@ -129,8 +129,8 @@ earlier owner call go to the owner.
   (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
-  mod-fetch pfp <download>`. Open: C2 of
-  `docs/plans/wip/261103-1304-pfp-mod-clips.md`, clips for the 94 paths
+  mod-fetch pfp <download>`. Open: C3 to C5 of
+  `docs/plans/impl/261103-1304-pfp-mod-clips.md`, clips for the paths
   only PfP lines play (English audio under Spanish text until then).
 - **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
   rewrite of a voiced line (`said.tsv`, brief

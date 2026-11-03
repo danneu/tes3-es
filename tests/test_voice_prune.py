@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.voice import clips
+from tools.voice import lines as layer_lines
 from tools.voice.ui import store
 
 OLD, NEW, KEEP, OTHER = (f"01a18000-0000-7000-8000-00000000000{n}" for n in range(4))
@@ -37,7 +38,7 @@ class PruneTest(unittest.TestCase):
             clip_store.provenance_path.write_text(json.dumps(
                 {"a/m/Idl_1.mp3": {"candidate": KEEP, "text": "El señor hizo bien."}}),
                 encoding="utf-8")
-            lines = clips.voiced_lines([plugin])
+            lines = clips.voiced_lines(layer_lines.plugin_files([plugin]))
             self.assertEqual([(key, candidate) for key, candidate, _ in
                               clips.stale_takes(lines, clip_store)],
                              [("a/m/Idl_1.mp3", OLD)])

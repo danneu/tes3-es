@@ -335,13 +335,14 @@ and **Rule** (the log entry that holds the why).
 - Guards: every voiced line says the text of the Spanish clip it owns;
   twins of one recording read the same, and so do lines of any topic on
   one sound path (cries and no-speech clips excused); every provenance
-  entry has a known shape.
+  entry has a known shape. On a mod layer it reads the built records,
+  and each of the layer's clips sits on a path it owns.
 - Report: each problem prints the command that fixes it.
 - Fix: the text wins: `just voice-drop [layer] <info-id|clip>...` deletes
   the clip and its provenance entry, and the line plays English again.
 - Keep: `voice-text-keep.tsv` (id, clip, note), only for a mismatch the
   owner chooses to hear.
-- Rule: DEC-0399, DEC-0415, TOOL-0543.
+- Rule: DEC-0399, DEC-0415, TOOL-0543, TOOL-0567.
 
 ### `voice-pronunciations`
 

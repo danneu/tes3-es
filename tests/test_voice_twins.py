@@ -10,7 +10,7 @@ from unittest import mock
 
 from tools.checks import player_sex, voice_text
 from tools.tree import align
-from tools.voice import clips, pronounce, voice_progress
+from tools.voice import clips, lines, pronounce, voice_progress
 from tools.voice.ui import audio, catalog, server, store
 from tools.voice.voice_stale import recorded_texts
 
@@ -64,7 +64,7 @@ class Fixture:
         return json.loads(self.file.read_text(encoding="utf-8"))
 
     def lines(self) -> list[clips.Line]:
-        return clips.voiced_lines([self.plugin])
+        return clips.voiced_lines(lines.plugin_files([self.plugin]))
 
 
 class TwinPathTest(unittest.TestCase):
@@ -157,7 +157,7 @@ class GateTest(unittest.TestCase):
               provenance: dict[str, dict[str, object]]) -> list[voice_text.Mismatch]:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = Fixture(Path(temporary), records)
-            return voice_text.mismatches([fixture.plugin], recorded_texts(provenance))
+            return voice_text.mismatches(lines.plugin_files([fixture.plugin]), recorded_texts(provenance))
 
     def test_the_failure_names_the_deletion(self) -> None:
         found = self.found(pair(), {"n/m/Hlo_1.mp3": {"text": "¡Fuera de aquí!"}})
@@ -174,7 +174,7 @@ class GateTest(unittest.TestCase):
     def groups(self, records: list[dict[str, Any]]) -> list[voice_text.TwinGroup]:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = Fixture(Path(temporary), records)
-            return voice_text.problems([fixture.plugin], {})[1]
+            return voice_text.problems(lines.plugin_files([fixture.plugin]), {})[1]
 
     def test_twins_of_one_recording_must_read_the_same(self) -> None:
         # Intent: twins of male lines on one recording will share one clip
@@ -343,7 +343,7 @@ class ServerTest(unittest.TestCase):
             state.promote(male, candidate)
         self.assertEqual(fixture.store.provenance()[male]["source_text"], "¡Fuera, forastero!")
         self.assertEqual(fixture.records()[2]["sound_path"], MALE)
-        self.assertEqual(voice_text.problems([fixture.plugin],
+        self.assertEqual(voice_text.problems(lines.plugin_files([fixture.plugin]),
                                              recorded_texts(fixture.store.provenance())),
                          ([], []))
 

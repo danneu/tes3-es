@@ -50,8 +50,16 @@ Rejected: making `voice-stale` the gate (it lists clips to regenerate,
 one row per clip), and comparing with the synthesis `text` alone (a
 respelled word would read as a mismatch).
 
+A clip no dialogue line plays, only a script `Say`, is held to the `Say`
+subtitle (`say_mismatches`).
+
+A mod layer is checked on the records its build writes
+(tools/voice/lines.py#record_files), and each of its clips and marks must
+sit on a path it owns (plan/261103-1304/I3, `unowned`): a later data
+folder wins in OpenMW, so a mod's clip on core's path would shadow core's.
+
 Usage: python3 -m tools.checks.voice_text [--layer ID]
-Reads the layer's own plugin directories, its voice provenance and its
+Reads the records the layer ships, its voice provenance and its
 `voice-text-keep` file (id, clip, note: a line knowingly left saying other
 words than its clip). Prints one line per mismatch, per group of twins
 that differ and per stale keep row, then
@@ -64,18 +72,19 @@ import argparse
 import json
 import re
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from tools.tree import align, keeps
+from tools.voice import lines
+from tools.voice.lines import RecordFile
 from tools.voice.ui import store
-from tools.voice.ui.catalog import differing_texts, normalize_voice_text
+from tools.voice.ui.catalog import differing_texts, join_key, normalize_voice_text, parse_say_lines
 from tools.voice.voice_stale import clip_key, recorded_texts
 
 KEEP_COLUMNS: tuple[str, ...] = ("id", "clip", "note")
-# Most dialogue files hold no voiced line; this skips them before parsing.
-VOICED = re.compile(r'"sound_path"\s*:\s*"[^"]')
 # A written cry's word: a cluster no Spanish word ends or holds ("¡Arrgh!",
 # "¡Oof!", "¡Aumph!", "Juah."), or a laugh of vowels and h ("¡Ja!", j read as h).
 CRY_WORD = re.compile(r"\w*(?:gh|rr|ff|hh|mph)\w*|\w*[hf]|[aeiouh]+")
@@ -92,7 +101,15 @@ class Mismatch:
     text: str
     recorded: str | None
 
-    def line(self, layer: str) -> str:
+    def line(self, layer: str, owned: set[str] | None = None) -> str:
+        """The report; on a mod layer's line held to an ancestor's clip
+        (not in `owned`) the fix is the build's: it gives such a line the
+        clip's text (tools/mods/generate.py#Generator.voice)."""
+        if self.recorded is not None and owned is not None and join_key(self.clip) not in owned:
+            return (f"voice-text: {self.id} {self.clip}\n  text  {self.text}\n"
+                    f"  clip  {self.recorded}\n  the clip is a parent layer's\n"
+                    f"  fix: run `just build {layer}`; if this stays, the build broke "
+                    f"its rule that a voiced line says its clip")
         if self.recorded is None:
             return (f"voice-text: {self.id} {self.clip}\n  a female twin on its own path with "
                     f"no clip there plays nothing\n  fix: promote its clip in `just voice-ui`, "
@@ -110,6 +127,10 @@ class TwinGroup:
     male: str
     texts: dict[str, str] = field(default_factory=dict)
 
+    def path(self) -> str:
+        """The path their one clip will take."""
+        return align.twin_sound_path(self.male)
+
     def line(self) -> str:
         shown = "\n".join(f"  {iid}  {text}" for iid, text in self.texts.items())
         return (f"voice-text: the female twins of {self.male} say different things\n{shown}\n"
@@ -123,6 +144,10 @@ class ClipGroup:
     its text."""
     clip: str
     texts: dict[str, str] = field(default_factory=dict)
+
+    def path(self) -> str:
+        """The path their one clip takes."""
+        return self.clip
 
     def line(self) -> str:
         shown = "\n".join(f"  {iid}  {text}" for iid, text in self.texts.items())
@@ -178,12 +203,40 @@ def file_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
     return out
 
 
-def problems(dirs: list[Path], recorded: dict[str, tuple[str, str]],
-             silent: set[str] = frozenset()  # type: ignore[assignment]
+def say_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
+                   owners: dict[str, ClipGroup]) -> list[Mismatch]:
+    """The script `Say` lines of `records` whose subtitle differs from a
+    recorded clip that no dialogue line owns (`owners`, as `problems`
+    fills it): such a clip is recorded from the `Say` text, the only line
+    that plays it. Where a dialogue line owns the path its text is the
+    clip's (tools/voice/ui/catalog.py#first_text), and a `Say` subtitle
+    may name the wrong clip."""
+    out: list[Mismatch] = []
+    for rec in records:
+        if rec.get("type") != "Script":
+            continue
+        for sound, said in parse_say_lines(str(rec.get("text") or "")):
+            key = clip_key(sound)
+            found = recorded.get(key.lower())
+            if found is None or key.lower() in owners or not said.strip():
+                continue
+            if normalize_voice_text(said) != normalize_voice_text(found[0]):
+                out.append(Mismatch(str(rec.get("id") or ""), key, said, found[0]))
+    return out
+
+
+def problems(files: Iterable[RecordFile], recorded: dict[str, tuple[str, str]],
+             silent: set[str] = frozenset(),  # type: ignore[assignment]
+             owned: set[str] | None = None,
              ) -> tuple[list[Mismatch], list[TwinGroup | ClipGroup]]:
-    """The mismatches of every voiced line of `dirs`, once per id and clip,
-    and the groups of twins on one recording, or of lines on one sound
-    path, that say different things. The
+    """The mismatches of every voiced line of `files`
+    (tools/voice/lines.py#record_files), once per id and clip, and the
+    groups of twins on one recording, or of lines on one sound path, that
+    say different things. A mod layer's groups count only on a path it
+    owns (`owned`, tools/voice/lines.py#owned): on a parent's path the
+    mod's build gives a line the parent's text once a Spanish clip is
+    there (tools/mods/generate.py#Generator.voice), so a group there can
+    never be voiced apart. The
     provenance stands for the file: promoting writes both and
     `tools/voice/clips.py#drop` deletes both, and a receipt hashes only the
     provenance. Rejected: checking the clip file on disk, which no receipt
@@ -192,26 +245,45 @@ def problems(dirs: list[Path], recorded: dict[str, tuple[str, str]],
     seen: set[tuple[str, str]] = set()
     twins: dict[str, TwinGroup] = {}
     owners: dict[str, ClipGroup] = {}
-    for directory in dirs:
-        for path in sorted(directory.glob("*_Dialogue/*.json")):
-            raw = path.read_text(encoding="utf-8")
-            if not VOICED.search(raw):
-                continue
-            for found in file_mismatches(json.loads(raw), recorded, twins, owners):
-                if (found.id.lower(), found.clip.lower()) not in seen:
-                    seen.add((found.id.lower(), found.clip.lower()))
-                    out.append(found)
+    scripts: list[list[Record]] = []
+    for item in files:
+        scripts.append(item.records)
+        for found in file_mismatches(item.records, recorded, twins, owners):
+            if (found.id.lower(), found.clip.lower()) not in seen:
+                seen.add((found.id.lower(), found.clip.lower()))
+                out.append(found)
+    for records in scripts:
+        for found in say_mismatches(records, recorded, owners):
+            if (found.id.lower(), found.clip.lower()) not in seen:
+                seen.add((found.id.lower(), found.clip.lower()))
+                out.append(found)
     shared = [group for key, group in owners.items() if key not in silent
               and not all(is_cry(text) for text in group.texts.values())]
     split: list[TwinGroup | ClipGroup] = [
         group for group in [*twins.values(), *shared]
-        if differing_texts(group.texts.values())]
+        if differing_texts(group.texts.values())
+        and (owned is None or join_key(group.path()) in owned)]
     return out, split
 
 
-def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[Mismatch]:
+def mismatches(files: Iterable[RecordFile],
+               recorded: dict[str, tuple[str, str]]) -> list[Mismatch]:
     """The mismatches of `problems`, without the twin groups."""
-    return problems(dirs, recorded)[0]
+    return problems(files, recorded)[0]
+
+
+def unowned(provenance: dict[str, Any], audio: Path, owned: set[str]) -> list[str]:
+    """One line per clip or mark of a mod layer on a path it does not own
+    (plan/261103-1304/I3): its provenance entries and the files of its
+    audio. Such a clip would shadow core's, or play under no line of the
+    layer."""
+    keys = set(provenance)
+    if audio.is_dir():
+        keys |= {path.relative_to(audio).as_posix() for path in audio.rglob("*")
+                 if path.is_file()}
+    return [f"voice-text: {key}\n  the layer owns no line on this path; only a path its lines "
+            f"play and no parent's line does is its own (plan/261103-1304/D3)\n"
+            f"  fix: delete it" for key in sorted(keys) if join_key(key) not in owned]
 
 
 def shape_problems(provenance: dict[str, Any]) -> list[str]:
@@ -245,20 +317,40 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
-    provenance = layout.place(layer, "voice-provenance")
+    try:
+        files = lines.record_files(layout, layer)
+        owned = lines.owned(layout, layer, files)
+    except lines.StaleBuild as error:
+        print(f"voice-text: {error}")
+        print("voice-text: 1 problems, 0 stale (0 kept)")
+        return 1
+    # A mod layer's lines also play its ancestors' clips (core's twin
+    # paths, the clips its build follows), so every layer of the chain is
+    # read, the nearer one winning; on a path the layer owns only its own
+    # entries count, and an ancestor's mark there decides nothing.
+    data: dict[str, Any] = {}
     recorded: dict[str, tuple[str, str]] = {}
-    shapes: list[str] = []
-    if provenance.is_file():
+    silent: set[str] = set()
+    for each in layout.ancestry(layer):
+        provenance = layout.place(each.id, "voice-provenance")
+        if not provenance.is_file():
+            continue
         with provenance.open(encoding="utf-8") as stream:
             data = json.load(stream)
-        recorded = recorded_texts(data)
-        shapes = shape_problems(data)
+        if each.id != layer and owned is not None:
+            data = {key: entry for key, entry in data.items() if join_key(key) not in owned}
+        recorded |= recorded_texts(data)
+        silent |= {key.lower() for key, entry in data.items() if isinstance(entry, dict)
+                   and entry.get("tool") == store.SKIP_TOOL}
+    if not layout.place(layer, "voice-provenance").is_file():
+        data = {}
+    shapes = shape_problems(data)
     kept = keeps.read(str(layout.place(layer, "voice-text-keep")), KEEP_COLUMNS)
     used: set[keeps.Key] = set()
     left: list[Mismatch] = []
-    silent = {key.lower() for key, entry in data.items() if isinstance(entry, dict)
-              and entry.get("tool") == store.SKIP_TOOL} if provenance.is_file() else set()
-    found_all, split = problems(list(layout.plugin_dirs(layer)), recorded, silent)
+    if owned is not None:
+        shapes += unowned(data, layout.place(layer, "audio"), owned)
+    found_all, split = problems(files, recorded, silent, owned)
     for found in found_all:
         hit = kept.match((found.id.lower(), found.clip.lower()))
         if hit is None:
@@ -267,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
             used.add(hit)
     stale = kept.stale(used)
     for found in left:
-        print(found.line(layer))
+        print(found.line(layer, owned))
     for group in split:
         print(group.line())
     for row in stale:

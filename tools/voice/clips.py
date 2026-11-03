@@ -31,13 +31,15 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from tools.tree import align
 from tools.tree.atomic import atomic_text
+from tools.voice import lines as layer_lines
+from tools.voice.lines import RecordFile
 from tools.voice.ui import audio, catalog, store
 from tools.voice.voice_stale import clip_key
 
@@ -56,6 +58,7 @@ class Line:
     records: list[Record]
     pos: int
     male: Record | None
+    writable: bool = True
 
     @property
     def rec(self) -> Record:
@@ -73,19 +76,12 @@ class Line:
         return str(self.male.get("sound_path") or "") if self.male is not None else ""
 
 
-def dialogue_files(dirs: Iterable[Path]) -> Iterator[Path]:
-    for directory in dirs:
-        yield from sorted(directory.glob("*_Dialogue/*.json"))
-
-
-def voiced_lines(dirs: Iterable[Path]) -> list[Line]:
-    """Every live DialogueInfo of `dirs` that has a sound path."""
+def voiced_lines(files: Iterable[RecordFile]) -> list[Line]:
+    """Every live DialogueInfo of `files` (tools/voice/lines.py#record_files)
+    that has a sound path."""
     out: list[Line] = []
-    for path in dialogue_files(dirs):
-        raw = path.read_text(encoding="utf-8")
-        if '"sound_path": "' not in raw.replace('"sound_path": ""', ""):
-            continue
-        records: list[Record] = json.loads(raw)
+    for item in files:
+        path, records = item.path, item.records
         prev: Record | None = None
         for pos, rec in enumerate(records):
             if rec.get("type") != "DialogueInfo":
@@ -93,7 +89,7 @@ def voiced_lines(dirs: Iterable[Path]) -> list[Line]:
                 continue
             if rec.get("sound_path") and not align.deleted(rec):
                 male = prev if align.player_sex_copy_of(rec, prev) is not None else None
-                out.append(Line(path, records, pos, male))
+                out.append(Line(path, records, pos, male, item.writable))
             prev = rec
     return out
 
@@ -116,6 +112,8 @@ def move_twins(lines: list[Line], male_key: str, own: bool) -> list[Line]:
             continue
         target = align.twin_sound_path(line.male_sound()) if own else line.male_sound()
         if line.sound != target:
+            if not line.writable:
+                raise ValueError(f"{line.id} is a mod layer's line; its build places its twin")
             line.rec["sound_path"] = target
             moved.append(line)
     for path in dict.fromkeys(line.file for line in moved):
@@ -262,7 +260,11 @@ def main(argv: list[str] | None = None) -> int:
     from tools.layout import tree
     layout = tree()
     layer = layout.layer(args.layer).id
-    lines = voiced_lines(layout.plugin_dirs(layer))
+    try:
+        lines = voiced_lines(layer_lines.record_files(layout, layer))
+    except layer_lines.StaleBuild as error:
+        print(f"voice clips: {error}; nothing changed", file=sys.stderr)
+        return 1
     work = layout.tmp(layer)
     clips = store.Store(work, layout.place(layer, "voices"),
                         layout.place(layer, "voice-provenance"))

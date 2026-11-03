@@ -21,7 +21,7 @@ import json
 from pathlib import Path
 import sys
 
-from tools.checks.voice_text import VOICED
+from tools.voice.lines import VOICED
 from tools.voice import pronounce
 
 
