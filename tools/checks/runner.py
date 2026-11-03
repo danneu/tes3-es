@@ -232,8 +232,8 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # No script line is longer than the Construction Set compiles
         # (tools/checks/script_lines.py).
         'script-lines': ['python3', '-m', 'tools.checks.script_lines', '--layer', layer],
-        # In the flake's dev shell, entered only when the current shell's
-        # hunspell or DICPATH differ from it (tools/checks/spell_env.py).
+        # Fails unless the current shell's hunspell and DICPATH are the
+        # flake dev shell's (tools/checks/spell_env.py).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
         'variety': ['just', 'variety', layer],
         # Every character the default font draws is in the shipped font's

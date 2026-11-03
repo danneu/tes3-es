@@ -1,4 +1,4 @@
-"""Spell runs outside `nix develop` only when the shell already is the pinned one."""
+"""Spell runs only when the shell already is the pinned one, and never enters `nix develop` to run."""
 import contextlib
 import io
 from pathlib import Path
@@ -12,9 +12,6 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import spell_env, zygote
 
-DICT = '/nix/store/aaa-hunspell-dict-es-es/share/hunspell'
-
-
 class SpellEnvTest(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -24,7 +21,9 @@ class SpellEnvTest(unittest.TestCase):
         write(self.root / 'flake.nix', '{ }\n')
         write(self.root / 'flake.lock', '{}\n')
         self.hunspell = write(self.root / 'store' / 'hunspell', '')
-        self.shell = {'hunspell': str(self.hunspell), 'dicpath': DICT}
+        self.dict = str(self.root / 'store' / 'dict')
+        Path(self.dict).mkdir()
+        self.shell = {'hunspell': str(self.hunspell), 'dicpath': self.dict}
         self.calls: list[list[str]] = []
 
     def fake_run(self, command: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
@@ -32,36 +31,48 @@ class SpellEnvTest(unittest.TestCase):
         out = f"{self.shell['hunspell']}\n{self.shell['dicpath']}"
         return subprocess.CompletedProcess(command, 0, stdout=out)
 
-    def run_spell(self, hunspell: Path, dicpath: str) -> list[str]:
-        """The command spell_env runs last, with the shell's own values."""
+    def run_spell(self, hunspell: Path, dicpath: str, code: int = 0) -> str:
+        """spell_env's stderr, run with the shell's own values."""
+        err = io.StringIO()
         with layout.override(self.tree), \
                 patch.object(spell_env.subprocess, 'run', self.fake_run), \
                 patch.object(spell_env.shutil, 'which', lambda _name: str(hunspell)), \
                 patch.dict(spell_env.os.environ, {'DICPATH': dicpath}), \
                 patch.object(zygote, 'recipes', lambda _root: (None, {})), \
-                contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(spell_env.main(['spell_env', 'core']), 0)
-        return self.calls[-1]
+                contextlib.redirect_stderr(err):
+            self.assertEqual(spell_env.main(['spell_env', 'core']), code)
+        return err.getvalue()
+
+    def probes(self) -> int:
+        return len([c for c in self.calls if c[:2] == ['nix', 'develop']])
 
     def test_the_pinned_shell_runs_spell_directly_and_probes_once(self) -> None:
-        self.assertEqual(self.run_spell(self.hunspell, DICT), ['just', 'spell', 'core'])
-        self.assertEqual(self.run_spell(self.hunspell, DICT), ['just', 'spell', 'core'])
-        probes = [c for c in self.calls if c[:2] == ['nix', 'develop']]
-        self.assertEqual(len(probes), 1)
+        self.run_spell(self.hunspell, self.dict)
+        self.run_spell(self.hunspell, self.dict)
+        self.assertEqual(self.calls[-1], ['just', 'spell', 'core'])
+        self.assertEqual(self.probes(), 1)
 
-    def test_another_hunspell_or_dictionary_path_enters_the_dev_shell(self) -> None:
+    def test_another_hunspell_or_dictionary_path_fails_without_nix_develop(self) -> None:
         other = write(self.root / 'other' / 'hunspell', '')
-        nix = ['nix', 'develop', '-c', 'just', 'spell', 'core']
-        self.assertEqual(self.run_spell(other, DICT), nix)
-        self.assertEqual(self.run_spell(self.hunspell, DICT + ':/usr/share/hunspell'), nix)
+        self.assertIn('enter `nix develop`', self.run_spell(other, self.dict, 1))
+        self.run_spell(self.hunspell, self.dict + ':/usr/share/hunspell', 1)
+        self.assertEqual(self.probes(), 1)
+        self.assertNotIn(['just', 'spell', 'core'], self.calls)
+
+    def test_a_collected_store_path_fails(self) -> None:
+        # Garbage collection deleted the pinned dictionary the shell still names.
+        Path(self.dict).rmdir()
+        self.assertIn('no longer exist', self.run_spell(self.hunspell, self.dict, 1))
+        self.assertNotIn(['just', 'spell', 'core'], self.calls)
 
     def test_a_changed_flake_probes_the_shell_again(self) -> None:
-        self.run_spell(self.hunspell, DICT)
-        self.shell = {'hunspell': str(self.hunspell), 'dicpath': '/nix/store/bbb/share/hunspell'}
+        self.run_spell(self.hunspell, self.dict)
+        new = str(self.root / 'store' / 'dict2')
+        Path(new).mkdir()
+        self.shell = {'hunspell': str(self.hunspell), 'dicpath': new}
         write(self.root / 'flake.lock', '{"changed": true}\n')
-        self.assertEqual(self.run_spell(self.hunspell, DICT)[:2], ['nix', 'develop'])
-        probes = [c for c in self.calls if c[:3] == ['nix', 'develop', '-c'] and 'sh' in c]
-        self.assertEqual(len(probes), 2)
+        self.run_spell(self.hunspell, new)
+        self.assertEqual(self.probes(), 2)
 
     def test_a_plain_recipe_runs_in_this_process(self) -> None:
         # A forked check keeps the loader's parse: no `just` subprocess.
@@ -76,7 +87,7 @@ class SpellEnvTest(unittest.TestCase):
         with layout.override(self.tree), \
                 patch.object(spell_env.subprocess, 'run', self.fake_run), \
                 patch.object(spell_env.shutil, 'which', lambda _name: str(self.hunspell)), \
-                patch.dict(spell_env.os.environ, {'DICPATH': DICT}), \
+                patch.dict(spell_env.os.environ, {'DICPATH': self.dict}), \
                 patch.object(spell_env.os, 'chdir', lambda _path: None), \
                 patch.object(zygote, 'recipes', lambda _root: ({}, {'EXPORTED': 'yes'})), \
                 patch.object(zygote, 'plan', lambda command, _root, _recipes:

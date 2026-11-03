@@ -1,16 +1,19 @@
-"""Run `just spell` with the hunspell and dictionaries the flake pins, entering
-`nix develop` only when the current shell does not already provide them.
+"""Run `just spell` with the hunspell and dictionaries the flake pins, and
+fail when the current shell does not provide them.
 
 Usage: python3 -m tools.checks.spell_env [layer]
 
-`nix develop` costs a second or more per run, and several on a dirty tree,
-where nix copies the checkout into the store first. Spelling depends on the
-dev shell for exactly two things: the `hunspell` binary and DICPATH, which
-finds es_ES. The shell's values for them are cached under tmp/, keyed by the
-files that define the shell (flake.nix, flake.lock, nix/); when the current
-shell resolves both to the same store paths, spell runs directly. Any
-difference, or a cache that does not match the flake files, takes the dev
-shell, as before.
+Spelling depends on the dev shell for exactly two things: the `hunspell`
+binary and DICPATH, which finds es_ES. The shell's values for them are
+cached under tmp/, keyed by the files that define the shell (flake.nix,
+flake.lock, nix/); a cache that does not match them probes the dev shell
+once. When the current shell resolves both to those store paths, and they
+still exist, spell runs; otherwise it fails and says to enter the dev shell.
+
+Rejected: entering `nix develop` for the run. A shell that lacks the pinned
+tools lacks the build's too, so the run fails anyway; and when garbage
+collection had deleted the shell's tools, each spell check rebuilt the whole
+dev shell from source, in parallel, for many minutes.
 
 In the current shell, the `just spell` recipe runs in this process, the way
 the check runner's loader runs a plain recipe (tools/checks/zygote.py#plan):
@@ -66,6 +69,12 @@ def pinned(root: Path, cache: Path) -> dict[str, str | None]:
     return shell
 
 
+def missing(shell: dict[str, str | None]) -> list[str]:
+    """The pinned paths that no longer exist, as garbage collection leaves them."""
+    paths = [shell['hunspell'] or 'hunspell', *(shell['dicpath'] or '').split(':')]
+    return [path for path in paths if path and not os.path.exists(path)]
+
+
 def in_process(root: Path, layer: str) -> int | None:
     """`just spell layer` run here, echoing its lines as `just` would; None
     when the recipe is not one the loader may run itself."""
@@ -83,16 +92,19 @@ def main(argv: list[str]) -> int:
     layout = tree()
     layer = layout.layer(argv[1] if len(argv) > 1 and argv[1] else None).id
     here = resolved(shutil.which('hunspell'), os.environ.get('DICPATH', ''))
-    direct = here == pinned(layout.root, layout.root / TMP / 'spell-shell.json')
-    command = ['just', 'spell', layer] if direct else ['nix', 'develop', '-c', 'just',
-                                                         'spell', layer]
-    print(f"spell-env: {'the current shell' if direct else 'nix develop'}", file=sys.stderr,
-          flush=True)
-    if direct:
-        code = in_process(layout.root, layer)
-        if code is not None:
-            return code
-    return subprocess.run(command, cwd=layout.root).returncode
+    shell = pinned(layout.root, layout.root / TMP / 'spell-shell.json')
+    gone = missing(shell)
+    if here != shell or gone:
+        why = (f'{", ".join(gone)} no longer exist' if gone and here == shell
+               else f'this shell has hunspell {here["hunspell"]} and DICPATH '
+                    f'{here["dicpath"]!r}, not the dev shell\'s')
+        print(f'spell-env: {why}; enter `nix develop` (docs/DEVELOPMENT.md#setup)',
+              file=sys.stderr, flush=True)
+        return 1
+    code = in_process(layout.root, layer)
+    if code is not None:
+        return code
+    return subprocess.run(['just', 'spell', layer], cwd=layout.root).returncode
 
 
 if __name__ == '__main__':

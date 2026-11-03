@@ -1146,3 +1146,11 @@ Rule: the voice UI reads the Spanish clips and the candidates through `tools/voi
 Why: each review decision refetched the queue and the sidebar counts, which walked every clip and candidate file: 7 s and 9 s, and the server's threads share one interpreter, so the next Use waited. They now take 0.2 s.
 
 Rejected: an index updated by the server's own writes, which goes stale when git or a CLI tool changes the files; refetching only the changed counts, which leaves every other request slow.
+
+## TOOL-0565. Spell fails outside the pinned dev shell (2026-11-03)
+
+Rule: `spell` runs only when the current shell's hunspell and DICPATH are the dev shell's pinned store paths and those paths still exist (`tools/checks/spell_env.py#main`); otherwise it fails and says to enter `nix develop`. The dev shell holds a GC root at `tmp/dev-profile` (docs/DEVELOPMENT.md#setup), so garbage collection keeps its tools.
+
+Why: when garbage collection deleted the shell's `tes3conv` and dictionaries, each of the three spell checks entered `nix develop` and rebuilt the shell from source in parallel; a precommit ran 18 minutes before it was stopped, and every other check had already failed on the missing `tes3conv`.
+
+Rejected: entering `nix develop` for the run (a shell without the pinned tools lacks the build's too, so the run fails anyway); comparing tool names, not store paths (a different hunspell or dictionary version would pass); nix-direnv alone (it roots the shell only for direnv users).

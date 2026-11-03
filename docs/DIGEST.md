@@ -249,7 +249,7 @@ its line in its commit; one superseding another deletes it and its cite
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in its own profile, buttons and maps redrawn in our font. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label whose letters leave the original's canvas; drawing refuses one. (TOOL-0540)
-- Nix pins the Rust CLIs; `nix develop` is the only setup step (`docs/DEVELOPMENT.md#setup`).
+- `nix develop` (GC root `tmp/dev-profile`) has each CLI; spell fails outside it. (TOOL-0565)
 - A variety lexicon row needs no code change (`tools/checks/literals.py#required` derives each prefilter); "achís" is on the vosotros stop list. (DEC-0194)
 - `tools/edit/sentence_case.py#sign_names` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`; lint fails a `name` row matching no Spanish name. (DEC-0333, TOOL-0181)
 - `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>" and refuses a pair left alike unless a note starts "unsplit:" or "identical:". (TOOL-0465, TOOL-0466)

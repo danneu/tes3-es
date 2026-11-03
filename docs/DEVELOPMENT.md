@@ -38,6 +38,10 @@ editor-only; `"_note"` says why a record reads as it does (DEC-0006).
 
 - `nix develop` gives every tool (it needs flakes enabled). With direnv,
   copy `.envrc.example` to `.envrc`; the real one stays untracked.
+- Run `nix develop --profile tmp/dev-profile` once, and again after a
+  flake change: the profile is a GC root, so garbage collection keeps the
+  shell's tools. Without it, a collection deletes `tes3conv` and the
+  dictionaries, and every check that needs them fails (TOOL-0565).
 - Set `MW_DATA` to the English game's `Data Files`. Alignment, most checks
   and the voice tools stop without it.
 - The masters are GOG's Morrowind GOTY 1.6.0.1820. Check them with `md5`:
