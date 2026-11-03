@@ -185,7 +185,7 @@ Patch for Purists changes the sound path of 140 vanilla lines
   The merged catalog, the layer badge and filter, bank views across
   layers, read-only stale layers, the PO8 cases of the UI. Replaces
   `just voice-ui <layer>`.
-- [ ] C9. feat(voice): fill every layer's lines of a bank (D8);
+- [x] C9. feat(voice): fill every layer's lines of a bank (D8);
   `--layer` narrows it, `clone --layer` is refused; the PO8 cases of
   fill.
 - [ ] C5. feat(voice): record the PfP-only lines. `just voice-fill
@@ -269,3 +269,12 @@ Patch for Purists changes the sound path of 140 vanilla lines
   cache is rechecked, since forcing costs 20-25 s a layer.
 - C8: voice-fill keeps its one-layer listing through `State(only=...)`
   until C9 makes fill span the bank.
+- C9: a mod layer that cannot be read (a stale build, an unfetched
+  source) and has no catalog cache stops voice-ui and voice-fill until it
+  is rebuilt (owner's choice, 2026-11-03). Listing core's entries for its
+  keys, as D10 said, would let a fill or bank-wide no-speech write core
+  marks on the mod's paths, which I5 forbids. With a cache the layer is
+  still listed read-only.
+- C9: `--layer` narrows fill in `tools/voice/baseline.py#bank_entries`;
+  C8's `State(only=...)` is gone, so the server always holds the merged
+  catalog.

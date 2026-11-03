@@ -233,7 +233,7 @@ its line in its commit; one superseding another deletes it and its cite
 - The Spanish plugins in `layers/core/layer.toml` are the core layer; a child layer declares one parent; a changed field takes the child's term scope. (TOOL-0369)
 - Source filenames keep Spanish letters (`tools/tree/split.py#safe_name`); the Morrowind.ini text is `Ini` records in `layers/core/ini/Morrowind.json`, packed back by the build (`tools/build/ini_text.py`).
 - `align.py` writes atomically, `ctx` drops a stale candidates sidecar; rerun a cut `align`. Spellchecking asks `hunspell -l`, never `-a` (`tools/checks/spell.py#ask`).
-- One `just voice-ui` for all layers (mod lines badged in core's banks) voices by tone, one direction a line; reviews clips, marks, history; `voice-clone` clones a bank or tone, `voice-fill` makes takes, `voice-stale` lists edits; a mod's other words sit under English. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570)
+- One `voice-ui` for all layers (mod lines badged in core's banks) voices by tone, one direction a line; reviews clips, marks, history; `voice-clone` clones a bank or tone, `voice-fill` fills all layers, `voice-stale` lists edits; a mod's other words sit under English. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570)
 - The voice UI caches English lines and folder lists; a Spanish edit rebuilds its catalog, not the masters. (TOOL-0542, TOOL-0564)
 - A `voice-tones` direction is written "gruff,slow" (each write rewrites rows so), sent as "[gruff, slow]". (TOOL-0541)
 - Invented names keep the English stress; `voice-pronunciations` respells sent words only. (DEC-0557, TOOL-0558)

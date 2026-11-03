@@ -14,7 +14,12 @@ slot: the tools never delete an ElevenLabs voice, and freeing a slot is the
 owner's call (plan/261023-0940/I5).
 
 `fill` gives every line of the named banks, in the order given, one
-candidate for the owner to review (TOOL-0528). It never publishes: a take
+candidate for the owner to review (TOOL-0528). A bank holds every layer's
+lines (plan/261103-1304/D8): each take is written to the layer that owns
+its line's path, with core's voice for the bank; `--layer` fills only that
+layer's lines. A stale mod layer's lines are read-only
+(`tools/voice/ui/server.py#State.writer`): fill skips them and reports how
+many with the rebuild command, and the run goes on. It never publishes: a take
 reaches the game only when the owner clicks Use on it in voice-ui's review
 queue (`tools/voice/ui/server.py#State.review_queue`). It first marks no
 speech, as `auto`, each unvoiced line that is likely nonspeech
@@ -30,7 +35,7 @@ saved direction. `--tone` takes only lines of one tone, `--limit` at
 most that many lines over the run, spread over each bank. It never
 overwrites a clip, a no-speech mark, a candidate or a voice.
 
-A kill loses at most the takes in flight: a take lives in the layer's tmp
+A kill loses at most the takes in flight: a take lives in its layer's tmp
 folder, and only a whole candidate (`tools/voice/ui/server.py#complete`)
 counts, so the next run makes a line again whose take a kill cut off. A
 kill between a take and its checks leaves a candidate with no suspect
@@ -50,9 +55,11 @@ first.
 
 Both commands run the voice UI's own code in-process
 (`tools/voice/ui/server.py#State`), so `just voice-ui` need not be running.
+`clone` takes no layer: voices are core's, and a mod layer speaks with them
+(TOOL-0568).
 
 Usage:
-    python3 -m tools.voice.baseline clone <bank> [--layer ID] [--tone TONE] [--dry-run]
+    python3 -m tools.voice.baseline clone <bank> [--tone TONE] [--dry-run]
     python3 -m tools.voice.baseline fill <bank>... [--layer ID] [--floor PCT]
         [--rate CREDITS] [--tone TONE] [--limit N] [--direction TEXT]... [--dry-run]
 """
@@ -68,7 +75,6 @@ import string
 import sys
 from typing import Any
 
-from tools.layout import tree
 from tools.voice import lines as layer_lines, tones
 from tools.voice.ui import audio, catalog, eleven, server, store
 
@@ -104,14 +110,17 @@ class Audition:
     candidate: str
 
 
-def bank_entries(state: server.State, bank: str) -> list[dict[str, Any]]:
-    """Return a voice bank's catalog entries; refuse a key that is no bank."""
+def bank_entries(state: server.State, bank: str,
+                 layer: str | None = None) -> list[dict[str, Any]]:
+    """Return a voice bank's catalog entries, every layer's or only those
+    of one layer; refuse a key that is no bank."""
     built = state.catalog()
     kinds = {group["key"]: group["kind"] for group in built.groups}
     if kinds.get(bank) != "bank":
         raise BaselineError(f"{bank} is not a voice bank; the banks are race/sex keys "
                             f"such as d/m (Misc groups get a voice by hand)")
-    return [entry for entry in built.files if entry["group"] == bank]
+    return [entry for entry in built.files if entry["group"] == bank
+            and (layer is None or state.bundle_for(entry).layer == layer)]
 
 
 def pick_sample(state: server.State, entries: list[dict[str, Any]],
@@ -288,13 +297,35 @@ class Budget:
 @dataclass
 class Report:
     """What one fill did, per bank: `filled` counts the lines given a
-    candidate (in a dry run, to be given one)."""
+    candidate (in a dry run, to be given one), and `layers` splits that
+    count by the layer each line is written to. `read_only` counts, per
+    layer, the lines a stale build kept fill from taking or marking, and
+    `rebuild` holds that layer's message, which names the rebuild command."""
     filled: dict[str, int] = field(default_factory=dict)
+    layers: dict[str, dict[str, int]] = field(default_factory=dict)
     suspects: dict[str, int] = field(default_factory=dict)
     marked: dict[str, int] = field(default_factory=dict)
+    read_only: dict[str, int] = field(default_factory=dict)
+    rebuild: dict[str, str] = field(default_factory=dict)
     split_twins: list[str] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
     stopped: str = ""
+
+
+def per_layer(state: server.State, entries: list[dict[str, Any]]) -> dict[str, int]:
+    """How many of the entries each layer owns."""
+    found: dict[str, int] = {}
+    for entry in entries:
+        layer = state.bundle_for(entry).layer
+        found[layer] = found.get(layer, 0) + 1
+    return found
+
+
+def shown(state: server.State, counts: dict[str, int]) -> str:
+    """A per-layer split for a report line, in layer order, e.g.
+    " (core 3, pfp 2)"; empty when there is nothing to split."""
+    split = [f"{layer} {counts[layer]}" for layer in state.bundles if counts.get(layer)]
+    return f" ({', '.join(split)})" if split else ""
 
 
 def nonspeech_reason(entry: dict[str, Any]) -> str | None:
@@ -448,19 +479,40 @@ def spread(items: list[Any], limit: int | None) -> list[Any]:
     return [items[index * len(items) // limit] for index in range(limit)]
 
 
+def skip_read_only(state: server.State, entries: list[dict[str, Any]],
+                   report: Report) -> list[dict[str, Any]]:
+    """Return the entries fill may write. A stale mod layer's lines are
+    read-only (`server.State.writer`): those fill would have taken or
+    marked are counted in the report under their layer, not written."""
+    locked = [entry for entry in entries if entry.get("read_only")]
+    if not locked:
+        return entries
+    marked = auto_mark(state, locked, dry_run=True)  # a dry run only lists them
+    waiting = [entry for entry in unfilled(state, locked, Report())
+               if entry["path"] not in marked]
+    held = {entry["path"] for entry in waiting} | set(marked)
+    for entry in locked:
+        if entry["path"] in held:
+            layer = state.bundle_for(entry).layer
+            report.read_only[layer] = report.read_only.get(layer, 0) + 1
+            report.rebuild[layer] = str(entry["read_only"])
+    return [entry for entry in entries if not entry.get("read_only")]
+
+
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
               dry_run: bool, limit: int | None = None, tone: str | None = None,
-              directions: list[str] | None = None) -> bool:
+              directions: list[str] | None = None, layer: str | None = None) -> bool:
     """Give one bank's lines a candidate each, one per direction if given,
-    or only limit of them, or only the lines of one tone; return False when
-    the run must stop."""
+    or only limit of them, or only the lines of one tone or one layer;
+    return False when the run must stop."""
     chosen: list[str | None] = list(directions) if directions else [None]
-    entries = bank_entries(state, bank)
+    entries = bank_entries(state, bank, layer)
     if tone is not None:
         voice = state.core().store.voice_for(bank) or {}
         overrides = state.tone_overrides()
         entries = [entry for entry in entries
                    if tones.resolve(entry["path"], voice, overrides).name == tone]
+    entries = skip_read_only(state, entries, report)
     marked = auto_mark(state, entries, dry_run)
     waiting = [entry for entry in unfilled(state, entries, report)
                if entry["path"] not in marked]
@@ -468,6 +520,7 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     start = budget.characters
     ratios = bank_ratios(state, bank)
     lines = made = suspects = failures = 0
+    taken: dict[str, int] = {}
     going = True
     pending: list[tuple[dict[str, Any], Future[list[Outcome]]]] = []
 
@@ -496,6 +549,9 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
                 print(f"{bank}: {made} candidates, {budget.characters} characters sent",
                       flush=True)
         lines += took
+        if took:
+            owner = state.bundle_for(entry).layer
+            taken[owner] = taken.get(owner, 0) + 1
 
     with ThreadPoolExecutor(max_workers=server.JOB_WORKERS) as pool:
         for entry in todo:
@@ -513,6 +569,8 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
                 break
             if dry_run:
                 lines += 1
+                owner = state.bundle_for(entry).layer
+                taken[owner] = taken.get(owner, 0) + 1
                 continue
             pending.append((entry, pool.submit(takes, state, entry, chosen)))
             while len(pending) > server.JOB_WORKERS:
@@ -520,9 +578,13 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
         for entry, done in pending:
             settle(entry, done)
     report.filled[bank] = lines
+    report.layers[bank] = taken
+    by_path = {entry["path"]: entry for entry in entries}
+    marks = shown(state, per_layer(state, [by_path[path] for path in marked]))
     if dry_run:
-        print(f"{bank}: {len(marked)} to mark no speech, {lines} lines to take, "
-              f"{lines * len(chosen)} takes, {budget.characters - start} characters")
+        print(f"{bank}: {len(marked)} to mark no speech{marks}, {lines} lines to take"
+              f"{shown(state, taken)}, {lines * len(chosen)} takes, "
+              f"{budget.characters - start} characters")
         return going
     for bundle in state.bundles.values():
         bundle.audio_cache.save()
@@ -530,20 +592,26 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
         state.run_voice_progress()
     report.marked[bank] = len(marked)
     report.suspects[bank] = suspects
-    print(f"{bank}: {len(marked)} marked no speech, {made} candidates, {suspects} suspect, "
+    print(f"{bank}: {len(marked)} marked no speech{marks}, {lines} lines taken"
+          f"{shown(state, taken)}, {made} candidates, {suspects} suspect, "
           f"{len(waiting) - lines} left", flush=True)
     return going
 
 
 def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
          rate: float = BOUND_RATE, dry_run: bool = False, limit: int | None = None,
-         tone: str | None = None, directions: list[str] | None = None) -> Report:
+         tone: str | None = None, directions: list[str] | None = None,
+         layer: str | None = None) -> Report:
     """Give the named banks' lines a candidate each, in order, under the
-    credit floor; with a limit, at most that many lines over the run, for a
-    trial; with a tone, only that tone's lines; with directions, one take
-    per direction, the last saved as the direction of each line taken."""
+    credit floor: every layer's lines, or only one layer's; with a limit, at
+    most that many lines over the run, for a trial; with a tone, only that
+    tone's lines; with directions, one take per direction, the last saved as
+    the direction of each line taken."""
     if tone is not None and tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
+    if layer is not None and layer not in state.bundles:
+        raise BaselineError(f"{layer} has no voice lines of its own; the voiced layers are "
+                            f"{', '.join(state.bundles)}")
     for bank in banks:
         bank_entries(state, bank)
         if not dry_run and not (state.core().store.voice_for(bank) or {}).get("voice_id"):
@@ -567,8 +635,10 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
         left = None if limit is None else limit - sum(report.filled.values())
         if left is not None and left <= 0:
             break
-        if not fill_bank(state, bank, budget, report, dry_run, left, tone, directions):
+        if not fill_bank(state, bank, budget, report, dry_run, left, tone, directions, layer):
             break
+    for name, count in report.read_only.items():
+        print(f"skipped {count} read-only lines of {name}: {report.rebuild[name]}")
     if report.split_twins:
         print(f"skipped {len(report.split_twins)} female twins whose texts differ: "
               + ", ".join(report.split_twins))
@@ -591,7 +661,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     cloning = commands.add_parser("clone", help="clone a bank's voice and audition its tones")
     cloning.add_argument("bank", help="a voice bank key, e.g. d/m")
-    cloning.add_argument("--layer", help="the layer (default: the root layer)")
+    cloning.add_argument("--layer", help=argparse.SUPPRESS)  # refused: voices are core's
     cloning.add_argument("--tone", default=tones.DEFAULT_TONE, choices=tones.TONES,
                          help="clone this tone its own voice, for a bank that has its "
                               "base voice (default: the base voice)")
@@ -599,7 +669,8 @@ def main(argv: list[str] | None = None) -> int:
                          help="print the sample it would clone, and stop")
     filling = commands.add_parser("fill", help="give every line of the banks one candidate")
     filling.add_argument("banks", nargs="+", help="voice bank keys, filled in this order")
-    filling.add_argument("--layer", help="the layer (default: the root layer)")
+    filling.add_argument("--layer", help="fill only this layer's lines (default: every "
+                                          "layer's lines of the banks)")
     filling.add_argument("--floor", type=float, default=FLOOR_PERCENT,
                          help="the percent of the month's credits to leave unspent")
     filling.add_argument("--rate", type=float, default=BOUND_RATE,
@@ -614,15 +685,18 @@ def main(argv: list[str] | None = None) -> int:
                               "repeat for one take per direction, \"\" for none, the last "
                               "saved")
     args = parser.parse_args(argv)
-    # The voice server lists every layer's lines; a run takes one layer's,
-    # the root's unless --layer names another.
-    state = server.State(server.REPO_ROOT, server.mw_data_dir(), args.layer or tree().root_id)
+    if args.command == "clone" and args.layer is not None:
+        print(f"voice-clone: voices are core's (TOOL-0568); every layer's lines of a bank "
+              f"speak with core's voice, so clone {args.bank} without --layer",
+              file=sys.stderr)
+        return 1
+    state = server.State(server.REPO_ROOT, server.mw_data_dir())
     try:
         if args.command == "clone":
             clone(state, args.bank, args.dry_run, args.tone)
         else:
             report = fill(state, args.banks, args.floor, args.rate, args.dry_run, args.limit,
-                          args.tone, args.directions)
+                          args.tone, args.directions, args.layer)
             if report.failed or report.stopped:
                 return 1
     except (BaselineError, server.ApiError, eleven.ElevenError, layer_lines.StaleBuild) as error:

@@ -598,15 +598,19 @@ tools write the data files; edit them by hand only where noted.
   every layer at once: a mod layer's lines show in their bank with the
   layer's badge, and a line's clip, mark and takes are written to its own
   layer (plan/261103-1304/D8). A mod layer whose build is stale lists its
-  lines read-only until `just build <layer>`.
-- `just voice-clone <bank> [--layer ID] [--tone TONE] [--dry-run]`: clone a
+  lines read-only until `just build <layer>`; with no cached catalog,
+  voice-ui and voice-fill stop until then.
+- `just voice-clone <bank> [--tone TONE] [--dry-run]`: clone a
   bank's voice from its longest neutral lines and make one test line per
-  tone to audition (TOOL-0509, TOOL-0513).
-- `just voice-fill <bank>... [--tone TONE] [--limit N] [--direction TEXT]
-  [--dry-run]`:
+  tone to audition (TOOL-0509, TOOL-0513). It takes no layer: voices are
+  core's (TOOL-0568).
+- `just voice-fill <bank>... [--layer ID] [--tone TONE] [--limit N]
+  [--direction TEXT] [--dry-run]`:
   one candidate per unvoiced line, stopping before the month's credits run
   low; it marks likely nonspeech for review and publishes nothing
-  (TOOL-0514, TOOL-0528).
+  (TOOL-0514, TOOL-0528). It fills every layer's lines of the bank, each
+  in its own layer, unless `--layer` names one; it skips a stale mod
+  layer's lines and names the rebuild.
 - `just voice-drop [layer] [--dry-run] <info-id|clip>...`: delete a clip
   and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399).
 - `just voice-prune [layer] [--dry-run]`: delete the takes waiting in

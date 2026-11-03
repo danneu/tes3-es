@@ -61,6 +61,16 @@ class ApiError(Exception):
         self.status = status
 
 
+class LayerUnreadable(ApiError):
+    """A mod layer whose lines can be neither read nor shown from a cache:
+    the voice tools stop until it is rebuilt or fetched, since without its
+    lines the root's entries would stand on its paths (plan/261103-1304/I5)."""
+
+    def __init__(self, layer: str, reason: str) -> None:
+        super().__init__(f"{layer}'s lines cannot be read and have no cached catalog "
+                         f"to show read-only: {reason}", status=409)
+
+
 def check_sample_limits(count: int, total_seconds: float) -> None:
     """Refuse a voice sample that ElevenLabs instant cloning would not accept."""
     if count <= 0:
@@ -401,16 +411,12 @@ def voiced_layers(layout: Tree) -> list[str]:
 class State:
     """Everything the request handlers share. Each layer's own parts are
     in `bundles`, root first (plan/261103-1304/D10), and the catalog lists
-    every layer's lines as one (D9). `only` narrows the listed lines to one
-    layer's, for voice-fill's `--layer`; the merged views still read every
-    layer, so a bank's history spans them (D8)."""
+    every layer's lines as one (D9), so a bank's history spans them (D8)."""
 
-    # Set by `catalog`; a State the tests build by hand starts without them.
-    only: str | None = None
-    _merged: catalog.Catalog | None = None
+    # Set by `listed`; a State the tests build by hand starts without it.
     _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
 
-    def __init__(self, repo_root: Path, mw_data: Path, only: str | None = None) -> None:
+    def __init__(self, repo_root: Path, mw_data: Path) -> None:
         layout = tree()
         self.repo_root = repo_root
         self.mw_data = mw_data
@@ -419,10 +425,6 @@ class State:
         self.layout = layout
         self.bundles: dict[str, Bundle] = {
             name: layer_bundle(layout, name, self.mods) for name in voiced_layers(layout)}
-        self.only = layout.layer(only).id if only else None
-        if self.only is not None and self.only not in self.bundles:
-            raise ApiError(f"{self.only} has no voice lines of its own; voice it in "
-                           f"{layout.root_id}")
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
         self.jobs: dict[str, Job] = {}
         self._catalog: catalog.Catalog | None = None
@@ -472,7 +474,7 @@ class State:
 
     def listed(self) -> dict[str, set[str]]:
         """The casefolded paths the merged catalog lists under each layer."""
-        built = self.merged()
+        built = self.catalog()
         if self._listed_memo is None or self._listed_memo[0] is not built:
             found: dict[str, set[str]] = {name: set() for name in self.bundles}
             for entry in built.files:
@@ -527,26 +529,14 @@ class State:
 
     def catalog(self, rebuild: bool = False) -> catalog.Catalog:
         """Return the catalog every layer's lines make (`catalog.merge`),
-        narrowed to `only`'s, loading it on first use or when asked."""
+        loading it on first use or when asked."""
         with self._catalog_lock:
             if self._catalog is None or rebuild:
-                merged = self.load_layers(rebuild)
-                built = merged
-                if self.only is not None:
-                    files = [entry for entry in merged.files if entry["layer"] == self.only]
-                    used = {entry["group"] for entry in files}
-                    built = catalog.Catalog(
-                        files=files, groups=[g for g in merged.groups if g["key"] in used])
-                self._merged = merged
+                built = self.load_layers(rebuild)
                 self._catalog = built
                 self._by_path = built.by_path()
                 self._by_folded = {path.casefold(): path for path in self._by_path}
             return self._catalog
-
-    def merged(self) -> catalog.Catalog:
-        """Every layer's lines, whatever `only` narrows the catalog to."""
-        built = self.catalog()
-        return self._merged or built
 
     def load_layers(self, rebuild: bool) -> catalog.Catalog:
         """Load each layer's catalog from its cache and merge them. `rebuild`
@@ -557,8 +547,9 @@ class State:
 
         A mod layer whose build is stale (tools/voice/lines.py#fresh) lists
         its cached catalog read-only, each entry carrying the rebuild
-        command as `read_only`; with no cache its lines are left out, and
-        the root's entries for those paths show (plan/261103-1304/D10)."""
+        command as `read_only` (plan/261103-1304/D10). With no cache it
+        raises `LayerUnreadable`: the root's entries would show on its paths,
+        and a write there would land in the root (owner's choice, 2026-11-03)."""
         core = self.core()
         root = core.load_catalog(self.vo_root, self.mods, rebuild=rebuild)
         mods: list[tuple[str, catalog.Catalog]] = []
@@ -573,9 +564,7 @@ class State:
                 stale = str(error)
             found = catalog.cached(bundle.cache_path)
             if found is None:
-                print(f"voice-ui: {bundle.layer}'s lines are left out: {stale}",
-                      file=sys.stderr, flush=True)
-                continue
+                raise LayerUnreadable(bundle.layer, stale)
             print(f"voice-ui: {bundle.layer}'s lines are read-only: {stale}",
                   file=sys.stderr, flush=True)
             for entry in found.files:
@@ -1823,7 +1812,7 @@ def main() -> None:
     state = State(REPO_ROOT, mw_data)
     try:
         state.catalog()
-    except catalog.LayerConflict as error:
+    except (catalog.LayerConflict, LayerUnreadable) as error:
         sys.exit(f"voice-ui: {error}")
     state.client.log = lambda line: print(line, file=sys.stderr, flush=True)
     for bundle in state.bundles.values():

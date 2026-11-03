@@ -28,10 +28,12 @@ class ModLayer(Fixture):
         super().setUp()
         self.build()
 
-    def build(self, *extra: Record, split: bool = False) -> None:
+    def build(self, *extra: Record, split: bool = False,
+              clips: tuple[str, ...] = ('a/m/X1.mp3',)) -> None:
         """Core's k1 plays X1; the mod adds n1 on X9, which no core line
         plays, and a script that says X8; `extra` are more mod lines after
-        n1, each with Spanish, and `split` makes n1 a male line by player sex."""
+        n1, each with Spanish, `split` makes n1 a male line by player sex,
+        and `clips` are core's Spanish clips."""
         core = fx.core()
         core['04_Dialogue/0002_kept.json'] = [
             fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2', sound_path=CLIP),
@@ -45,7 +47,7 @@ class ModLayer(Fixture):
         store = [fx.header_own(records)] + [
             fx.own('DialogueInfo', str(rec['id']), {'text': str(rec['text'])},
                    text=f"Es: {rec['text']}", _topic='kept') for rec in added]
-        self.make(records, core, store=store)
+        self.make(records, core, store=store, clips=clips)
         made = self.run_build()
         write(generate.built_json(self.tree, 'ed'), json.dumps(made.records, ensure_ascii=False))
         write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed, ensure_ascii=False))
@@ -148,7 +150,7 @@ class ModVoiceUiTests(ModLayer):
     """plan/261103-1304/D4, D5, D6, D8 to D10: the voice tools on core and a
     mod layer at once, the PO8 cases of the voice UI."""
 
-    def state(self, only: str | None = None) -> server.State:
+    def state(self) -> server.State:
         mw_data = self.root / 'mw'
         for name in ('X1.mp3', 'X7.mp3', 'X8.mp3', 'X9.mp3'):
             write(mw_data / 'Sound/Vo/a/m' / name, '')
@@ -158,7 +160,7 @@ class ModVoiceUiTests(ModLayer):
         write(self.tree.place('core', 'voice-pronunciations'),
               'written\tspoken\tsource\nnuevo\tnuevvo\tcore\n')
         with mock.patch.object(server.eleven, 'api_key', return_value=None):
-            state = server.State(self.root, mw_data, only)
+            state = server.State(self.root, mw_data)
         state.run_voice_progress = mock.MagicMock()  # type: ignore[method-assign]
         return state
 
@@ -189,8 +191,9 @@ class ModVoiceUiTests(ModLayer):
         return list(handler.group_json('a/m')['files'])
 
     def test_the_catalog_lists_only_the_owned_paths_with_the_built_spanish(self) -> None:
-        state = self.state('ed')
-        files = {entry['path']: entry['spanish'] for entry in state.catalog().files}
+        state = self.state()
+        files = {entry['path']: entry['spanish'] for entry in state.catalog().files
+                 if entry['layer'] == 'ed'}
         self.assertEqual(files, {'a/m/X8.mp3': self.said(), 'a/m/X9.mp3': self.text_of('n1')})
 
     def test_one_bank_lists_both_layers_lines_with_their_layer(self) -> None:
@@ -247,8 +250,8 @@ class ModVoiceUiTests(ModLayer):
         write(self.tree.place('core', 'voice-provenance'),
               json.dumps({'a/m/X1.mp3': made('slow,calm', 1.1)}))
         self.provenance({'a/m/X9.mp3': made('Calm,slow', 1.3)})
-        state = self.state('ed')
-        files, provenance = state.merged().files, state.provenance()
+        state = self.state()
+        files, provenance = state.catalog().files, state.provenance()
         self.assertEqual(server.tag_combos(files, provenance, 'a/m', 5),
                          [{'direction': 'slow,calm', 'count': 2}])
         self.assertEqual(server.tag_counts(files, provenance, 'a/m', 5),
@@ -305,13 +308,26 @@ class ModVoiceUiTests(ModLayer):
         self.assertTrue(state.bundles['core'].store.is_skipped('a/m/X7.mp3'))
         self.assertEqual(self.parts('ed'), before)
 
-    def test_a_stale_build_with_no_cache_lists_cores_entries(self) -> None:
+    def test_a_stale_build_with_no_cache_stops_the_voice_tools(self) -> None:
+        # Without the layer's lines core's entries would stand on its paths,
+        # and a fill would mark them in core (owner's choice, 2026-11-03).
         self.stale()
-        state = self.state()
-        self.assertEqual({entry['path']: entry['layer'] for entry in state.catalog().files},
-                         {'a/m/X1.mp3': 'core', 'a/m/X7.mp3': 'core', 'a/m/X8.mp3': 'core',
-                          'a/m/X9.mp3': 'core'})
-        self.assertEqual(self.state('ed').catalog().files, [])
+        refused = "ed's lines cannot be read and have no cached catalog.*run `just build ed`"
+        with self.assertRaisesRegex(server.LayerUnreadable, refused):
+            self.state().catalog()
+        with mock.patch.object(server, 'State', return_value=self.state()), \
+                mock.patch.object(server, 'mw_data_dir'), \
+                mock.patch.object(server.sys, 'argv', ['voice-ui']), \
+                self.assertRaisesRegex(SystemExit, 'voice-ui: ' + refused):
+            server.main()
+        core = self.parts('core')
+        err = io.StringIO()
+        with mock.patch.object(server, 'State', return_value=self.filler()), \
+                mock.patch.object(server, 'mw_data_dir'), contextlib.redirect_stderr(err):
+            code = baseline.main(['fill', 'a/m'])
+        self.assertEqual(code, 1)
+        self.assertRegex(err.getvalue(), 'voice-fill: ' + refused)
+        self.assertEqual(self.parts('core'), core)
 
     def test_search_returns_each_hits_layer(self) -> None:
         files = self.state().catalog().files
@@ -348,11 +364,86 @@ class ModVoiceUiTests(ModLayer):
         with self.assertRaisesRegex(ValueError, "voices are core's"):
             state.bundles['ed'].store.set_voice('a/m', {'voice_id': 'OTHER'})
 
-    def test_fill_takes_only_the_owned_lines(self) -> None:
-        state = self.state('ed')
-        report = baseline.Report()
-        found = baseline.unfilled(state, baseline.bank_entries(state, 'a/m'), report)
-        self.assertEqual(sorted(entry['path'] for entry in found), ['a/m/X8.mp3', 'a/m/X9.mp3'])
+    def without_cores_clip(self) -> None:
+        """Delete core's clip on X1 and build again, so core's k1 waits for
+        a take too."""
+        (self.tree.place('core', 'audio') / 'a/m/X1.mp3').unlink()
+        self.build(clips=())
+
+    def filler(self) -> server.State:
+        """A state for voice-fill: the API and ffmpeg stubbed, a month of
+        credits to spend."""
+        self.stub_audio()
+        self.enterContext(mock.patch.object(
+            baseline.audio, 'silence_profile', return_value=(0.0, -20.0)))
+        state = self.state()
+        state.client = mock.MagicMock()
+        state.client.has_key = True
+        state.client.subscription.return_value = {'character_count': 0,
+                                                  'character_limit': 100000}
+        state.client.text_to_speech.return_value = b'mp3'
+        return state
+
+    @staticmethod
+    def fill(state: server.State, **options: Any) -> tuple[baseline.Report, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            report = baseline.fill(state, ['a/m'], **options)
+        return report, out.getvalue()
+
+    def takes(self, state: server.State, layer: str) -> list[str]:
+        """The paths with a take in a layer's store."""
+        return sorted(path for path in ('a/m/X1.mp3', 'a/m/X7.mp3', 'a/m/X8.mp3', 'a/m/X9.mp3')
+                      if state.bundles[layer].store.candidates(path))
+
+    def test_fill_takes_every_layers_lines_each_into_its_own_layer(self) -> None:
+        self.without_cores_clip()
+        state = self.filler()
+        _report, out = self.fill(state, dry_run=True)
+        self.assertIn('a/m: 1 to mark no speech (core 1), 3 lines to take (core 1, ed 2)', out)
+        report, out = self.fill(state)
+        self.assertEqual((report.filled, report.layers), ({'a/m': 3}, {'a/m': {'core': 1, 'ed': 2}}))
+        self.assertIn('3 lines taken (core 1, ed 2)', out)
+        self.assertEqual(self.takes(state, 'core'), ['a/m/X1.mp3'])
+        self.assertEqual(self.takes(state, 'ed'), ['a/m/X8.mp3', 'a/m/X9.mp3'])
+        self.assertTrue(state.bundles['core'].store.is_skipped('a/m/X7.mp3'))
+        # Every take speaks with core's voice for the bank (D5).
+        self.assertEqual({call.args[0] for call in state.client.text_to_speech.call_args_list},
+                         {'CORE'})
+
+    def test_fill_with_a_layer_takes_only_its_lines(self) -> None:
+        self.without_cores_clip()
+        state = self.filler()
+        core = self.parts('core')
+        report, _out = self.fill(state, layer='ed')
+        self.assertEqual(report.layers, {'a/m': {'ed': 2}})
+        self.assertEqual(self.takes(state, 'core'), [])
+        self.assertEqual(self.takes(state, 'ed'), ['a/m/X8.mp3', 'a/m/X9.mp3'])
+        self.assertEqual(self.parts('core'), core)
+        with self.assertRaisesRegex(baseline.BaselineError, 'no voice lines of its own'):
+            self.fill(state, layer='nope')
+
+    def test_fill_skips_a_stale_layers_lines_and_goes_on(self) -> None:
+        self.without_cores_clip()
+        self.state().catalog()  # the layer's catalog cache, from a current build
+        self.stale()
+        state = self.filler()
+        before = self.parts('ed')
+        report, out = self.fill(state)
+        self.assertEqual((report.layers, report.read_only), ({'a/m': {'core': 1}}, {'ed': 2}))
+        self.assertEqual((report.failed, report.stopped), ([], ''))
+        self.assertRegex(out, r'skipped 2 read-only lines of ed: .*run `just build ed`')
+        self.assertEqual(self.takes(state, 'core'), ['a/m/X1.mp3'])
+        self.assertEqual(self.parts('ed'), before)
+        self.assertEqual(self.takes(state, 'ed'), [])
+
+    def test_clone_with_a_layer_is_refused(self) -> None:
+        err = io.StringIO()
+        with mock.patch.object(server, 'State') as made, contextlib.redirect_stderr(err):
+            code = baseline.main(['clone', 'a/m', '--layer', 'ed'])
+        self.assertEqual(code, 1)
+        self.assertIn("voices are core's", err.getvalue())
+        made.assert_not_called()
 
     def test_the_build_moves_a_twin_onto_the_layers_own_clip(self) -> None:
         # Core splits k1 by player sex on X1; the mod moves k1 to another

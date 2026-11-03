@@ -1173,7 +1173,7 @@ Rejected: one rule for every layer (core's CharGen quiz clips have no line); the
 
 ## TOOL-0568. A mod layer is voiced in core's voices (2026-11-03)
 
-Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; only core clones or changes a voice (`tools/voice/ui/store.py#Store.own_voices`), checked before a clone spends a slot. On a mod layer, `voice-fill --layer <layer>` lists only the paths it owns (TOOL-0567), with its built lines' Spanish and the mod's English, and refuses a stale build; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
+Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; only core clones or changes a voice (`tools/voice/ui/store.py#Store.own_voices`), checked before a clone spends a slot. A mod layer lists only its owned paths (TOOL-0567), with its built Spanish and the mod's English. `voice-fill` fills a bank's lines in every layer, each into its own (`--layer` narrows it), skipping a stale layer's; `voice-clone` takes no layer; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
 
 Why: a PfP Khajiit should sound like core's Khajiit, and its clips need the same review loop (plan/261103-1304/D5, D6).
 
@@ -1189,7 +1189,7 @@ Rejected: a BSA per mod layer (a loose file wins anyway, and `just bsa` serves t
 
 ## TOOL-0570. One voice UI serves every layer (2026-11-03)
 
-Rule: `just voice-ui` lists every layer's catalog as one (`tools/voice/ui/catalog.py#merge`): a mod layer's owned entry replaces core's for that key in place, each entry names its layer, and two mod layers owning one key are refused. A line's clip, mark, takes and direction live in its own layer (`tools/voice/ui/server.py#State.bundle_for`); a bank's voice, tags, samples and clone are core's. The merged views take each layer's data only on the paths it lists, so core's old marks on a mod's paths stay hidden. A mod layer stale at load lists its cached lines read-only with the rebuild command, or none without a cache.
+Rule: `just voice-ui` lists every layer's catalog as one (`tools/voice/ui/catalog.py#merge`): a mod layer's owned entry replaces core's for that key in place, each entry names its layer, and two mod layers owning one key are refused. A line's clip, mark, takes and direction live in its own layer (`tools/voice/ui/server.py#State.bundle_for`); a bank's voice, tags, samples and clone are core's. The merged views take each layer's data only on the paths it lists, so core's old marks on a mod's paths stay hidden. A mod layer stale at load lists its cached lines read-only with the rebuild command; without a cache the voice tools stop until it is rebuilt.
 
 Why: the owner reviews a mod's clips with core's tag and direction history in view (plan/261103-1304/D8).
 

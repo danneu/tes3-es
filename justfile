@@ -163,13 +163,14 @@ voice-ui:
 
 # Clone a voice bank's voice from its longest neutral lines, save its tones and
 # generate one test line per tone to audition in voice-ui.
-# `just voice-clone <bank> [--layer ID] [--tone TONE] [--dry-run]`
+# `just voice-clone <bank> [--tone TONE] [--dry-run]`; voices are core's, so no layer.
 voice-clone bank *args: _need-mw-data
     python3 -m tools.voice.baseline clone "{{bank}}" {{args}}
 
 # Give every line of the banks, in order, one candidate to review in
 # voice-ui (nothing is published until the owner uses one), and stop before
-# the month's credits fall below the floor; rerun to go on.
+# the month's credits fall below the floor; rerun to go on. Every layer's lines
+# of a bank are filled unless --layer names one.
 # `just voice-fill <bank>... [--layer ID] [--floor PCT] [--rate N] [--tone TONE]
 #   [--limit N] [--direction TEXT]... [--dry-run]`; quote a direction with spaces.
 # Each --direction makes its own take of a line; `--direction ""` one with none.
