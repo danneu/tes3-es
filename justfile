@@ -67,6 +67,10 @@ build layer="": (bsa layer)
     # A mod layer's plugin is generated onto its parent's build (tools/mods/generate.py).
     if [ -n "$({{layout}} mod "$L")" ]; then
         parent=$({{layout}} ancestry "$L" | tail -n 2 | head -n 1)
+        # The mod's records carry the moment this chain began reading
+        # inputs, so a change landing meanwhile leaves the layer stale; a
+        # caller's own start wins (tools/build/outputs.py#started_ns).
+        export BUILD_STARTED_NS=$(python3 -m tools.build.outputs started --layer "$L")
         just align "$parent"
         just build "$parent"
         python3 -m tools.checks.mod_source --layer "$L"

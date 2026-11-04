@@ -22,10 +22,16 @@ whole dump, old or new.
 `archive` packs a folder into a TES3 BSA and verifies it before it
 replaces the old archive.
 
+`started` prints the moment a mod layer's build chain begins reading its
+inputs (plan/261104-1610/D4): `just build` exports it as `BUILD_STARTED_NS` before
+the parent's alignment and build, and the mod's records carry it as their
+mtime (tools/mods/generate.py#publish).
+
 Usage:
     python3 -m tools.build.outputs plugins --layer ID
     python3 -m tools.build.outputs convert <source> <target>
     python3 -m tools.build.outputs archive <tool> <folder> <archive>
+    python3 -m tools.build.outputs started --layer ID
 """
 from __future__ import annotations
 
@@ -44,6 +50,9 @@ from tools.tree import split
 
 # The stage folder under the layer's tmp folder.
 STAGE = 'plugins-stage'
+# The environment variable that carries a build chain's start, in
+# nanoseconds on the file system's clock (`started_ns`).
+STARTED = 'BUILD_STARTED_NS'
 
 
 class StepFailed(RuntimeError):
@@ -105,6 +114,29 @@ def archive(tool: str, folder: Path, target: Path) -> None:
         os.replace(part, target)
 
 
+def clock_ns(folder: Path) -> int:
+    """The file system's clock now, in nanoseconds: the mtime of a file
+    made in `folder`. A file written later gets a time no earlier, which
+    `time.time_ns()` does not promise: a file system may stamp files from
+    a coarser clock that lags it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=folder, prefix='.clock-') as probe:
+        return os.fstat(probe.fileno()).st_mtime_ns
+
+
+def started_ns(layout: Tree, layer: str) -> int:
+    """When the build of mod layer `layer` began reading its inputs: the
+    chain's start that `STARTED` carries when a caller set it, or now on
+    the clock of its tmp folder's file system."""
+    value = os.environ.get(STARTED, '')
+    if not value:
+        return clock_ns(layout.tmp(layer))
+    try:
+        return int(value)
+    except ValueError:
+        raise StepFailed(f'{STARTED}={value!r} is not a time in nanoseconds') from None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     commands = parser.add_subparsers(dest='command', required=True)
@@ -117,10 +149,15 @@ def main(argv: list[str] | None = None) -> int:
     packed.add_argument('tool')
     packed.add_argument('folder', type=Path)
     packed.add_argument('target', type=Path)
+    began = commands.add_parser('started', help="a mod layer's build chain's start")
+    began.add_argument('--layer', default='', help='the mod layer')
     args = parser.parse_args(argv)
     try:
         if args.command == 'plugins':
             plugins(tree(), args.layer)
+        elif args.command == 'started':
+            layout = tree()
+            print(started_ns(layout, layout.layer(args.layer).id))
         elif args.command == 'convert':
             mod_source.tes3conv(args.source, args.target)
         else:

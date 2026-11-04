@@ -771,6 +771,26 @@ class VoiceSampleAudioTests(unittest.TestCase):
             self.assertIn("concat=n=5:v=0:a=1[out]", complex_filter)
 
 
+class CatalogCacheTests(unittest.TestCase):
+    """The cached catalog follows a mod layer's built records, whose mtime
+    is their build's start, not their write (plan/261104-1610/D4)."""
+
+    def test_records_written_after_the_cache_but_stamped_before_it_are_newer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / "voice-catalog.json"
+            catalog.write_json(cache, {})
+            built = root / "ed.json"
+            built.write_text("[]")
+            self.assertTrue(catalog.is_stale(cache, [], [], extra=[built]))
+            # The records' ctime still shows the write.
+            stamp = cache.stat().st_mtime_ns - 1_000_000_000
+            os.utime(built, ns=(stamp, stamp))
+            self.assertTrue(catalog.is_stale(cache, [], [], extra=[built]))
+            catalog.write_json(cache, {})
+            self.assertFalse(catalog.is_stale(cache, [], [], extra=[built]))
+
+
 class VoiceMismatchTests(unittest.TestCase):
     """A promoted file is mismatched when its voice is not the group's voice."""
 

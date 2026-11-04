@@ -1204,10 +1204,10 @@ Why: PfP re-adds vanilla lines under new ids; own Spanish drifted, and a publish
 
 Rejected: matching by English alone; pairing by the donor's id; picking among disagreeing donors (plan/261104-1048/RI1, RI2, RI6).
 
-## TOOL-0575. A build step replaces its output only once it is complete (2026-11-04)
+## TOOL-0575. A build step replaces its output only once complete; a mod's records date from the chain's start (2026-11-04)
 
-Rule: Each `just build` step makes its output beside the target and moves it into place by rename once it is complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`). A layer's plugins are all converted into a stage folder before any replaces the out folder's; a mod's plugin is in place before its records JSON, so an interrupted build leaves the layer stale; `just align` replaces each English dump whole.
+Rule: Each `just build` step writes beside its target and renames into place once complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`); a layer's plugins all convert in a stage folder first, a mod's plugin lands before its records, and `just align` replaces each English dump whole. A mod build takes its chain's start, on the disk's clock, before the parent steps (`outputs.py#started_ns`, `BUILD_STARTED_NS`) as its records' mtime; `tools/voice/lines.py#fresh` counts an input stamped at or after it as newer, and `tools/voice/ui/catalog.py#is_stale` adds ctime.
 
-Why: a failed or interrupted step left a layer with no plugins, no archive, or new records beside a missing plugin that looked fresh, and voice-ui could read a half-written dump (plan/261104-1610/D5, D7).
+Why: a failed step left no plugins, no archive, or fresh-looking records beside no plugin, or a half-read dump; a change made mid-build was missed (plan/261104-1610/D4, D5, D7).
 
-Rejected: deleting the old outputs first so a failure is visible: it loses the last good build.
+Rejected: deleting old outputs first (loses the last build); a stamp file (can disagree with its records); `time.time_ns()` (can run ahead of file stamps).

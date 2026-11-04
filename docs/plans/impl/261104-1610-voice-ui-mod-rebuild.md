@@ -165,7 +165,7 @@ a hand-run build racing them may leave.
 
 - [x] C1. fix(build): a failed or interrupted build step keeps its
   previous output, and each English dump is replaced whole (D5, D7).
-- [ ] C2. fix(build): stamp a mod layer's build with the moment its whole
+- [x] C2. fix(build): stamp a mod layer's build with the moment its whole
   chain began reading inputs (D4).
 - [ ] C3. feat(voice): voice-fill rebuilds the stale mod layers it fills,
   one rebuild at a time and never installing (D1, D3, D6).

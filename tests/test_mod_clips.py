@@ -6,14 +6,20 @@ import contextlib
 import io
 import json
 import os
+from pathlib import Path
+import shutil
+import subprocess
 from typing import Any
+import unittest
 from unittest import mock
 
 import mod_fixture as fx
 from fixture_layers import write
 from test_mod_voice import CLIP, Fixture
+from tools.build import outputs
 from tools.checks import voice_text
 from tools.mods import generate
+from tools.repo import ROOT
 from tools.voice import baseline, clips, lines
 from tools.voice.ui import server, store
 
@@ -161,12 +167,28 @@ class ModBuildTests(ModLayer):
         os.utime(clip, (old + 50, old + 50))
         self.old_json = self.json.read_bytes()
 
-    def run_generate(self, converter: str) -> tuple[int, str]:
+    def run_generate(self, converter: str, started: int | None = None) -> tuple[int, str]:
+        """Run the mod's generation alone, or as the last step of a chain
+        that began at `started` (plan/261104-1610/D4)."""
         err = io.StringIO()
-        with mock.patch.dict(os.environ, {'TES3CONV': converter}), \
+        env = {'TES3CONV': converter}
+        if started is not None:
+            env[outputs.STARTED] = str(started)
+        with mock.patch.dict(os.environ, env), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            if started is None:
+                os.environ.pop(outputs.STARTED, None)
             code = generate.build(self.tree, 'ed')
         return code, err.getvalue()
+
+    def now(self) -> int:
+        return outputs.clock_ns(self.tree.tmp('ed'))
+
+    def touch_core(self, ns: int | None = None) -> None:
+        """A core clip published at `ns`, or now."""
+        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
+        stamp = self.now() if ns is None else ns
+        os.utime(clip, ns=(stamp, stamp))
 
     def test_a_failed_conversion_keeps_the_old_records_and_plugin(self) -> None:
         code, err = self.run_generate('false')
@@ -200,6 +222,93 @@ class ModBuildTests(ModLayer):
         self.assertEqual(self.run_generate('cp')[0], 0)
         self.assertEqual(self.plugin.read_text(), self.json.read_text())
         self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
+
+    def test_a_chain_with_no_change_after_its_start_is_fresh_and_stamped_with_it(self) -> None:
+        # plan/261104-1610/D4: the records carry the chain's start, not
+        # their write time.
+        started = self.now()
+        self.assertEqual(self.run_generate('cp', started)[0], 0)
+        self.assertEqual(self.json.stat().st_mtime_ns, started)
+        self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
+
+    def test_a_core_change_after_the_chain_began_leaves_the_layer_stale(self) -> None:
+        # plan/261104-1610/PO1: a publish while the parent aligned or built,
+        # before the mod's generation started.
+        started = self.now()
+        self.touch_core()
+        self.assertEqual(self.run_generate('cp', started)[0], 0)
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+
+    def test_a_core_change_while_generation_runs_leaves_the_layer_stale(self) -> None:
+        # plan/261104-1610/PO1: a publish after the generator read its
+        # inputs, before it wrote the records; no chain start is passed.
+        real = generate.generate
+
+        def then_publish(layout: Any, layer: str) -> generate.Generated:
+            made = real(layout, layer)
+            self.touch_core()
+            return made
+        with mock.patch.object(generate, 'generate', side_effect=then_publish):
+            self.assertEqual(self.run_generate('cp')[0], 0)
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+
+    def test_a_core_change_stamped_at_the_start_counts_as_after_it(self) -> None:
+        # The clock cannot order the two, so the layer is stale (lines.fresh).
+        started = self.now()
+        self.touch_core(started)
+        self.assertEqual(self.run_generate('cp', started)[0], 0)
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+
+    def test_a_start_that_is_no_time_builds_nothing(self) -> None:
+        with mock.patch.dict(os.environ, {outputs.STARTED: 'soon'}), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(generate.build(self.tree, 'ed'), 1)
+        self.assertIn("BUILD_STARTED_NS='soon'", err.getvalue())
+        self.assertEqual(self.json.read_bytes(), self.old_json)
+
+    @unittest.skipUnless(shutil.which('just'), 'just is required for the recipe test')
+    def test_the_recipe_stamps_the_records_with_the_start_before_the_parent_steps(self) -> None:
+        # plan/261104-1610/PO1 for the hand-run recipe: `just build ed`
+        # takes the start once, its nested `just align` and `just build` of
+        # the parent inherit it, and a core publish during them leaves the
+        # layer stale. A stand-in `just` on PATH plays the parent's steps.
+        shutil.copy(ROOT / 'justfile', self.root / 'justfile')
+        (self.root / '.git').mkdir()
+        shutil.copytree(ROOT / 'tools', self.root / 'tools', ignore=lambda folder, names: [
+            name for name in names if name in ('__pycache__', 'node_modules')
+            or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
+        bin_dir = self.root / 'bin'
+        steps = self.root / 'steps.log'
+        write(bin_dir / 'just', '#!/bin/sh\n'
+              'echo "$1 $2 $BUILD_STARTED_NS" >> "$STEPS"\n'
+              '[ -z "$PUBLISH" ] || touch "$PUBLISH"\n').chmod(0o755)
+        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
+        env = {**os.environ, 'PATH': f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+               'TES3CONV': 'cp', 'MW_DATA': str(self.root), 'STEPS': str(steps)}
+        env.pop(outputs.STARTED, None)
+        command = [str(shutil.which('just')), '--no-deps', 'build', 'ed']
+
+        def run(**extra: str) -> list[str]:
+            steps.write_text('')
+            result = subprocess.run(command, cwd=self.root, capture_output=True, text=True,
+                                    env={**env, **extra})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            found = steps.read_text().split()
+            self.assertEqual(found[0::3], ['align', 'build'])
+            self.assertEqual(found[1::3], ['core', 'core'])
+            self.assertEqual(found[2], found[5])
+            self.assertEqual(self.json.stat().st_mtime_ns, int(found[2]))
+            return found
+        run(PUBLISH=str(clip))
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+        run(PUBLISH='')
+        self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
+        # A caller that began the chain itself keeps its own start.
+        self.assertEqual(run(PUBLISH='', BUILD_STARTED_NS='123')[2], '123')
 
 
 

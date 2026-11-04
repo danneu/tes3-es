@@ -88,13 +88,19 @@ def fresh(layout: Tree, layer: str) -> Path:
     ancestor's folder time counts too, so a deleted clip makes the build
     stale; the layer's own folders do not, so promoting one of its other
     clips leaves the build current (a twin left on a deleted clip fails
-    voice-text instead)."""
+    voice-text instead).
+
+    The records' mtime is the moment their build chain began reading
+    inputs (tools/mods/generate.py#publish), so an input changed while it
+    ran counts as newer (plan/261104-1610/D4). An input stamped that same
+    moment counts too: the clock cannot tell whether it changed before the
+    chain read it or after, and a needless rebuild is the safe guess."""
     path = generate.built_json(layout, layer)
     shown = path.relative_to(layout.root)
     rebuild = f"run `just build {layer}`"
     if not path.is_file():
         raise StaleBuild(f"{shown} is missing; {rebuild}")
-    made = path.stat().st_mtime
+    made = path.stat().st_mtime_ns
     _pin, source = mod_source.located(layout, layer)
     voice = {layout.place(each.id, part) for each in layout.ancestry(layer) for part in VOICE_PARTS}
     audio = [found for each in layout.ancestry(layer)[:-1]
@@ -105,7 +111,7 @@ def fresh(layout: Tree, layer: str) -> Path:
              if found.is_file() and found.stem.endswith(align.TWIN_SUFFIX)]
     for input_path in (*(p for p in layout.inputs(layer) if p not in voice), source,
                        *audio, *twins):
-        if input_path.stat().st_mtime > made:
+        if input_path.stat().st_mtime_ns >= made:
             raise StaleBuild(f"{shown} is older than "
                              f"{input_path.relative_to(layout.root)}; {rebuild}")
     return path

@@ -89,6 +89,7 @@ import sys
 import tempfile
 from typing import Any
 
+from tools.build import outputs
 from tools.checks import cell_refs
 from tools.checks.check_esm_reverts import ADDTOPIC, header_masters, line_ids
 from tools.layout import Tree, tree
@@ -2003,13 +2004,17 @@ def emitted_source(layout: Tree, layer: str,
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused]
 
 
-def publish(records: list[Record], built: Path, target: Path) -> None:
+def publish(records: list[Record], built: Path, target: Path, started_ns: int) -> None:
     """Write the plugin `target` and its records `built`, each replaced
     whole, the records last (plan/261104-1610/D5): the records are new
     JSON beside the old until the plugin converted from them is in place.
     A failed conversion leaves both old files, and an interruption before
     the records move leaves the old records, older than the inputs that
-    made the layer stale (tools/voice/lines.py#fresh), so it stays stale."""
+    made the layer stale (tools/voice/lines.py#fresh), so it stays stale.
+
+    The records' mtime is `started_ns`, when the build began reading its
+    inputs, not when they were written (plan/261104-1610/D4): an input
+    changed in between is newer than them, so the layer stays stale."""
     built.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=built.parent) as scratch:
         # tes3conv reads the file type from the name, so the new records
@@ -2018,6 +2023,8 @@ def publish(records: list[Record], built: Path, target: Path) -> None:
         new.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
                        encoding='utf-8')
         mod_source.tes3conv(new, target)
+        # Stamped before the move, so the records never show their write time.
+        os.utime(new, ns=(new.stat().st_atime_ns, started_ns))
         os.replace(new, built)
 
 
@@ -2028,6 +2035,11 @@ def build(layout: Tree, layer: str) -> int:
     plugin = layout.layer(name).mod
     if plugin is None:
         print(f'generate: layer {name} is no mod layer', file=sys.stderr)
+        return 1
+    try:
+        started = outputs.started_ns(layout, name)
+    except outputs.StepFailed as error:
+        print(f'generate: {error}', file=sys.stderr)
         return 1
     report = refusal_report(layout, name)
     report.unlink(missing_ok=True)
@@ -2043,7 +2055,8 @@ def build(layout: Tree, layer: str) -> int:
         print(f'generate: nothing built', file=sys.stderr)
         return 1
     try:
-        publish(made.records, built_json(layout, name), layout.out(name) / plugin)
+        publish(made.records, built_json(layout, name), layout.out(name) / plugin,
+                started)
     except mod_source.SourceError as error:
         print(f'generate: {error}', file=sys.stderr)
         print('generate: nothing built; the previous plugin is kept', file=sys.stderr)
