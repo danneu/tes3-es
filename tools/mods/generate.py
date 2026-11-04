@@ -82,9 +82,11 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from functools import cached_property
 import json
+import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 from typing import Any
 
 from tools.checks import cell_refs
@@ -2001,6 +2003,24 @@ def emitted_source(layout: Tree, layer: str,
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused]
 
 
+def publish(records: list[Record], built: Path, target: Path) -> None:
+    """Write the plugin `target` and its records `built`, each replaced
+    whole, the records last (plan/261104-1610/D5): the records are new
+    JSON beside the old until the plugin converted from them is in place.
+    A failed conversion leaves both old files, and an interruption before
+    the records move leaves the old records, older than the inputs that
+    made the layer stale (tools/voice/lines.py#fresh), so it stays stale."""
+    built.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=built.parent) as scratch:
+        # tes3conv reads the file type from the name, so the new records
+        # keep the built file's name.
+        new = Path(scratch) / built.name
+        new.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
+                       encoding='utf-8')
+        mod_source.tes3conv(new, target)
+        os.replace(new, built)
+
+
 def build(layout: Tree, layer: str) -> int:
     """Write the layer's plugin to its out folder with tes3conv, and a
     draft's refusal report."""
@@ -2022,14 +2042,12 @@ def build(layout: Tree, layer: str) -> int:
             print(f'generate: {line}', file=sys.stderr)
         print(f'generate: nothing built', file=sys.stderr)
         return 1
-    source = built_json(layout, name)
-    source.parent.mkdir(parents=True, exist_ok=True)
-    source.write_text(json.dumps(made.records, indent=2, ensure_ascii=False) + '\n',
-                      encoding='utf-8')
-    target = layout.out(name) / plugin
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.unlink(missing_ok=True)
-    mod_source.tes3conv(source, target)
+    try:
+        publish(made.records, built_json(layout, name), layout.out(name) / plugin)
+    except mod_source.SourceError as error:
+        print(f'generate: {error}', file=sys.stderr)
+        print('generate: nothing built; the previous plugin is kept', file=sys.stderr)
+        return 1
     listed.write_text(strings_text(made.strings), encoding='utf-8')
     print(f'build: {plugin} ({len(made.records) - 1} records, masters '
           + ', '.join(str(m[0]) for m in made.records[0]['masters']) + ')')

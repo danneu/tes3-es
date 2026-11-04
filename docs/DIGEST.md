@@ -232,7 +232,7 @@ its line in its commit; one superseding another deletes it and its cite
 - `layers/core/plugins/` is the only source; git (fc08b69d) holds the upstream plugins; parity is with the GOG masters. (TOOL-0358)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids under a second topic. (DEC-0045)
 - The Spanish plugins in `layers/core/layer.toml` are the core layer; a child layer declares one parent; a changed field takes the child's term scope. (TOOL-0369)
-- Source filenames keep Spanish letters (`tools/tree/split.py#safe_name`); the Morrowind.ini text is `Ini` records in `layers/core/ini/Morrowind.json`, packed back by the build (`tools/build/ini_text.py`).
+- Source filenames keep Spanish letters (`tools/tree/split.py#safe_name`); ini text is `Ini` records in `layers/core/ini/Morrowind.json`, packed at build (`tools/build/ini_text.py`); a build step's output lands only whole. (TOOL-0575)
 - `align.py` writes atomically, `ctx` drops a stale candidates sidecar; rerun a cut `align`. Spellchecking asks `hunspell -l`, never `-a` (`tools/checks/spell.py#ask`).
 - One `voice-ui` for all layers (mods badged in banks) voices by tone, one direction a line; reviews clips, marks, history; `voice-clone` clones a bank or tone, `voice-fill` fills all layers, `voice-stale` lists edits; a mod's other words sit under English. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570)
 - The voice UI caches English lines and folder lists; a Spanish edit rebuilds its catalog, not the masters. (TOOL-0542, TOOL-0564)

@@ -217,7 +217,10 @@ def tes3conv(source: Path, target: Path) -> None:
             subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(part)],
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         except (OSError, subprocess.CalledProcessError) as error:
-            raise SourceError(f'tes3conv {source}: {error}') from error
+            said = ''
+            if isinstance(error, subprocess.CalledProcessError) and error.stderr:
+                said = ': ' + error.stderr.decode(errors='replace').strip()
+            raise SourceError(f'tes3conv {source}: {error}{said}') from error
         os.replace(part, target)
 
 

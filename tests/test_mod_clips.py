@@ -145,6 +145,63 @@ class ModClipTests(ModLayer):
             lines.record_files(self.tree, 'ed')
 
 
+class ModBuildTests(ModLayer):
+    """plan/261104-1610/PO2: a failed or interrupted mod build keeps the
+    last complete records and plugin, and the layer stays stale."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.json = generate.built_json(self.tree, 'ed')
+        self.plugin = self.tree.out('ed') / fx.MOD
+        write(self.plugin, 'old plugin')
+        # A core clip published after the last build: the layer is stale.
+        old = self.json.stat().st_mtime - 100
+        os.utime(self.json, (old, old))
+        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
+        os.utime(clip, (old + 50, old + 50))
+        self.old_json = self.json.read_bytes()
+
+    def run_generate(self, converter: str) -> tuple[int, str]:
+        err = io.StringIO()
+        with mock.patch.dict(os.environ, {'TES3CONV': converter}), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = generate.build(self.tree, 'ed')
+        return code, err.getvalue()
+
+    def test_a_failed_conversion_keeps_the_old_records_and_plugin(self) -> None:
+        code, err = self.run_generate('false')
+        self.assertEqual(code, 1)
+        self.assertIn('the previous plugin is kept', err)
+        self.assertEqual(self.json.read_bytes(), self.old_json)
+        self.assertEqual(self.plugin.read_text(), 'old plugin')
+        self.assertEqual(sorted(p.name for p in self.json.parent.iterdir()
+                                if p.name.startswith('tmp')), [])
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+
+    def test_an_interruption_before_the_records_move_leaves_the_layer_stale(self) -> None:
+        real = os.replace
+
+        def interrupt(src: Any, dst: Any) -> None:
+            if str(dst) == str(self.json):
+                raise KeyboardInterrupt
+            real(src, dst)
+        with mock.patch('os.replace', side_effect=interrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            self.run_generate('cp')
+        # The plugin is the new one, whole; the records are the old ones.
+        self.assertNotEqual(self.plugin.read_text(), 'old plugin')
+        json.loads(self.plugin.read_text())
+        self.assertEqual(self.json.read_bytes(), self.old_json)
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+
+    def test_a_finished_build_replaces_both_and_is_fresh(self) -> None:
+        self.assertEqual(self.run_generate('cp')[0], 0)
+        self.assertEqual(self.plugin.read_text(), self.json.read_text())
+        self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
+
+
 
 class ModVoiceUiTests(ModLayer):
     """plan/261103-1304/D4, D5, D6, D8 to D10: the voice tools on core and a

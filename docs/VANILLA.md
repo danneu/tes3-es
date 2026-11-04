@@ -30,8 +30,8 @@ OpenMW's sake costs only vanilla.
   - OpenMW: ignores the size.
   - We: the source records 0; `just build` writes each Spanish master's
     built size (`tools/build/master_sizes.py`, TOOL-0559).
-  - Reverse: drop the `master_sizes` step from the `build` recipe in
-    `justfile`. A step that changes a plugin's size after it is
+  - Reverse: drop the `master_sizes` step from
+    `tools/build/outputs.py#plugins`. A step that changes a plugin's size after it is
     recorded, such as a script recompile, must run before the next
     plugin records it.
 - [x] **Script lines of at most 512 bytes.**

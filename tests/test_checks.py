@@ -738,18 +738,24 @@ class ChecksTests(unittest.TestCase):
         converter = self.root / 'failing-tes3conv'
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)
+        # plan/261104-1610/PO2: the failure keeps the previous plugins.
+        old = write(tree.out('core') / 'first.esp', 'old first')
         # --no-deps skips the archive, which needs a git checkout of the assets.
         command = ['just', '--no-deps', f'tes3conv={converter}', 'build']
         result = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 17, result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('returned non-zero exit status 17', result.stderr)
+        self.assertIn('the previous output is kept', result.stderr)
         self.assertIn('build: first', result.stdout)
         self.assertNotIn('build: second', result.stdout)
+        self.assertEqual(old.read_text(), 'old first')
         write(first / 'records.json', 'invalid json')
         result = subprocess.run(command, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('build: first', result.stdout)
         self.assertNotIn('build: second', result.stdout)
         self.assertIn('records.json', result.stderr)
+        self.assertEqual(old.read_text(), 'old first')
 
 
 

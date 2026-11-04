@@ -16,9 +16,10 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-tes3conv := "tes3conv"
+tes3conv := env_var_or_default("TES3CONV", "tes3conv")
+# The tools that convert plugins read it (tools/mods/source.py#tes3conv).
+export TES3CONV := tes3conv
 archive_tool := "dream_archivetool"
-split    := "python3 -m tools.tree.split"
 layout   := "python3 -m tools.layout"
 
 # OpenMW data directory to install built plugins into. Leave unset to only
@@ -35,7 +36,8 @@ fetch-references:
 # The archive is for the custom engine, which loads Morrowind-style
 # layered archives; the OpenMW release ships loose files instead
 # (docs/DEVELOPMENT.md#the-release-folder). Staging prevents untracked files (such as
-# .DS_Store) and OpenMW-only l10n files from entering the archive.
+# .DS_Store) and OpenMW-only l10n files from entering the archive. A
+# failed pack keeps the old archive (tools/build/outputs.py).
 # Pack a layer's tracked game assets into a TES3 BSA for the custom engine
 bsa layer="":
     #!/usr/bin/env bash
@@ -53,10 +55,7 @@ bsa layer="":
     # --ignore-missing-args lets the copy pass without it.
     (cd "$art" && git ls-files -z Bookart Sound Textures) \
         | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$tmp/bsa-data/"
-    rm -f "$archive"
-    "{{archive_tool}}" create "$archive" "$tmp/bsa-data" --format tes3
-    chmod 0644 "$archive"
-    "{{archive_tool}}" verify "$archive" --read-payloads
+    python3 -m tools.build.outputs archive "{{archive_tool}}" "$tmp/bsa-data" "$archive"
 
 # Packs the layer's ini source into its built ini text first (see
 # tools/build/ini_text.py), joins each plugin directory into <name>.esp in the
@@ -79,21 +78,9 @@ build layer="": (bsa layer)
     mkdir -p "$tmp" "$out"
     python3 -m tools.build.ini_text pack "$({{layout}} path "$L" ini-source)" \
         "$({{layout}} path "$L" ini-built)"
-    # tes3conv keeps a numbered backup (name.000.esp) when it overwrites an
-    # existing output; clear the layer's plugins so those do not pile up.
-    rm -f "${out:?}"/*.esp
-    while IFS= read -r dir; do
-        name=$(basename "$dir")
-        echo "build: $name"
-        {{split}} join "$dir" "$tmp/$name.json"
-        # The Spanish masters' built sizes, which vanilla compares.
-        python3 -m tools.build.master_sizes "$tmp/$name.json" "$out"
-        # tes3conv takes the file type from the output's extension, not the
-        # header, so the master file is written as .esm and keeps its .esp
-        # name (TOOL-0561).
-        "{{tes3conv}}" --overwrite "$tmp/$name.json" "$tmp/$name.esm"
-        mv "$tmp/$name.esm" "$out/$name.esp"
-    done < <({{layout}} plugins "$L")
+    # Every plugin is converted before any replaces the out folder's
+    # (tools/build/outputs.py).
+    python3 -m tools.build.outputs plugins --layer "$L"
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
@@ -187,7 +174,8 @@ align layer="": _need-mw-data
     paste <({{layout}} masters "$L") <({{layout}} english "$L") \
         | while IFS=$'\t' read -r master dump; do
             mkdir -p "$(dirname "$dump")"
-            "{{tes3conv}}" --overwrite "$MW_DATA/$master.esm" "$dump"
+            # Replaced whole, for a reader such as voice-ui (tools/build/outputs.py).
+            python3 -m tools.build.outputs convert "$MW_DATA/$master.esm" "$dump"
         done
     mkdir -p "$({{layout}} tmp "$L")"
     python3 -m tools.tree.align "$({{layout}} aligned "$L")" --layer "$L"

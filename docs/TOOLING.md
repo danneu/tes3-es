@@ -1203,3 +1203,11 @@ Rule: A mod line with no partner by id, or whose English left its partner's and 
 Why: PfP re-adds vanilla lines under new ids; own Spanish drifted, and a published clip failed the build (plan/261104-1048).
 
 Rejected: matching by English alone; pairing by the donor's id; picking among disagreeing donors (plan/261104-1048/RI1, RI2, RI6).
+
+## TOOL-0575. A build step replaces its output only once it is complete (2026-11-04)
+
+Rule: Each `just build` step makes its output beside the target and moves it into place by rename once it is complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`). A layer's plugins are all converted into a stage folder before any replaces the out folder's; a mod's plugin is in place before its records JSON, so an interrupted build leaves the layer stale; `just align` replaces each English dump whole.
+
+Why: a failed or interrupted step left a layer with no plugins, no archive, or new records beside a missing plugin that looked fresh, and voice-ui could read a half-written dump (plan/261104-1610/D5, D7).
+
+Rejected: deleting the old outputs first so a failure is visible: it loses the last good build.
