@@ -6240,47 +6240,50 @@
     "voice_name": "Argonian, male (auto, neutral)"
   },
   "a/m/Atk_AM002.mp3": {
-    "candidate": "01a1844f-b1c4-7037-a85e-92a7011def27",
-    "direction": "scratchy,evil",
-    "duration": 2.8,
+    "candidate": "01a1a6d1-11e2-74bc-a1eb-47ccc8e24140",
+    "checks": {
+      "english": 4.624,
+      "mean_volume": -20.5,
+      "pause": 0.0,
+      "ratio": 0.623
+    },
+    "duration": 2.88,
+    "language_code": "es",
     "loudness_target": -19.02,
     "model_id": "eleven_v4",
-    "promoted": "2026-10-28T20:59:41Z",
+    "promoted": "2026-11-04T13:55:12Z",
     "review": "approved",
-    "reviewed": "2026-10-28T20:59:41Z",
-    "seed": 1695539195,
+    "reviewed": "2026-11-04T13:55:12Z",
+    "seed": 285619701,
+    "sent": "[Sisea] ¡Aquí termina tu vida, orco!",
     "settings": {
       "similarity_boost": 0.75,
-      "speed": 1.0,
-      "stability": 0.5,
-      "style": 0.0,
-      "use_speaker_boost": true
+      "stability": 0.5
     },
-    "source_text": "[¡Ssss!] ¡Aquí termina tu vida, orco!",
-    "text": "¡Aquí termina tu vida, orco!",
+    "source_text": "[Sisea] ¡Aquí termina tu vida, orco!",
+    "text": "[Sisea] ¡Aquí termina tu vida, orco!",
     "tone": "aggressive",
     "tool": "elevenlabs",
     "voice_id": "cgHlFHNgJUiF2rFlZFnP",
     "voice_name": "Argonian, male (auto, neutral)"
   },
   "a/m/Atk_AM002F.mp3": {
-    "candidate": "01a1844f-d0c0-7541-9a68-db620e8a31d1",
+    "candidate": "01a1a6d7-d9f3-73e6-9a08-c2e799d1cf3c",
     "direction": "scratchy,evil",
     "duration": 2.8,
+    "language_code": "es",
     "loudness_target": -19.02,
     "model_id": "eleven_v4",
-    "promoted": "2026-10-28T20:59:48Z",
+    "promoted": "2026-11-04T13:55:30Z",
     "review": "approved",
-    "reviewed": "2026-10-28T20:59:48Z",
-    "seed": 2141907619,
+    "reviewed": "2026-11-04T13:55:30Z",
+    "seed": 1529593525,
+    "sent": "¡Aquí termina tu vida, orca!",
     "settings": {
       "similarity_boost": 0.75,
-      "speed": 1.0,
-      "stability": 0.5,
-      "style": 0.0,
-      "use_speaker_boost": true
+      "stability": 0.5
     },
-    "source_text": "[¡Ssss!] ¡Aquí termina tu vida, orca!",
+    "source_text": "[Sisea] ¡Aquí termina tu vida, orca!",
     "text": "¡Aquí termina tu vida, orca!",
     "tone": "aggressive",
     "tool": "elevenlabs",
@@ -89422,22 +89425,22 @@
     "voice_name": "Imperial, female (auto, neutral)"
   },
   "i/f/tIdl_IF007.mp3": {
-    "candidate": "01a19e5a-239b-7222-908b-8982c656cd9b",
-    "direction": "joking",
-    "duration": 5.04,
+    "candidate": "01a19e59-4ef7-77fe-b1c9-9f64bf79219e",
+    "direction": "snob",
+    "duration": 3.92,
     "language_code": "es",
     "loudness_target": -24.35,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-02T22:21:46Z",
+    "promoted": "2026-11-04T13:54:48Z",
     "review": "approved",
-    "reviewed": "2026-11-02T22:21:46Z",
-    "seed": 1755207329,
+    "reviewed": "2026-11-04T14:05:01Z",
+    "seed": 1923329199,
     "sent": "[Tos, tos, tos.] Perdona. Me tragué un bicho.",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "[Ughk-ughk.] Perdona. Me tragué un bicho.",
+    "source_text": "[Tose] Perdona. Me tragué un bicho.",
     "text": "[Tos, tos, tos.] Perdona. Me tragué un bicho.",
     "tone": "neutral",
     "tool": "elevenlabs",
@@ -105674,29 +105677,23 @@
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF021.mp3": {
-    "candidate": "01a1a353-0d6b-74bc-b23c-7e635dfeee28",
-    "checks": {
-      "english": 1.881,
-      "mean_volume": -21.1,
-      "pause": 0.304,
-      "ratio": 1.404
-    },
-    "direction": "sly",
+    "candidate": "01a1a6c4-71cf-70ba-b490-998e0c0b11fe",
+    "direction": "deadpan",
     "duration": 2.64,
     "language_code": "es",
     "loudness_target": -19.18,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T21:32:54Z",
+    "promoted": "2026-11-04T13:34:21Z",
     "review": "approved",
-    "reviewed": "2026-11-03T21:32:54Z",
-    "seed": 202814616,
-    "sent": "Se irá. Ahora mismo.",
+    "reviewed": "2026-11-04T13:34:21Z",
+    "seed": 789565622,
+    "sent": "Eso se larga. Ahora mismo.",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "Se irá. Ahora mismo.",
-    "text": "Se irá. Ahora mismo.",
+    "source_text": "Eso se larga. Ahora mismo.",
+    "text": "Eso se larga. Ahora mismo.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
@@ -106601,23 +106598,23 @@
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF044.mp3": {
-    "candidate": "01a1a361-5599-72e3-95cc-a27c2b795dfd",
-    "direction": "sly",
-    "duration": 3.2,
+    "candidate": "01a1a6c3-b298-727f-8cda-773176248330",
+    "direction": "deadpan,snob,disgust",
+    "duration": 2.08,
     "language_code": "es",
     "loudness_target": -18.33,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T21:47:44Z",
+    "promoted": "2026-11-04T13:33:30Z",
     "review": "approved",
-    "reviewed": "2026-11-03T21:47:44Z",
-    "seed": 358018661,
-    "sent": "[large cat growl] ¿Por qué se acerca?",
+    "reviewed": "2026-11-04T13:33:30Z",
+    "seed": 1755716331,
+    "sent": "¿Por qué se acerca eso?",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "¿Por qué se acerca?",
-    "text": "[large cat growl] ¿Por qué se acerca?",
+    "source_text": "¿Por qué se acerca eso?",
+    "text": "¿Por qué se acerca eso?",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
@@ -106768,102 +106765,87 @@
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF050.mp3": {
-    "candidate": "01a1a353-17e2-71ee-8048-4125dba7116f",
+    "candidate": "01a1a3d7-19b1-75bc-86d0-365847c03894",
     "checks": {
       "english": 2.142,
-      "mean_volume": -19.3,
+      "mean_volume": -21.3,
       "pause": 0.0,
-      "ratio": 0.934
+      "ratio": 0.971
     },
     "direction": "sly",
-    "duration": 2.0,
+    "duration": 2.08,
     "language_code": "es",
     "loudness_target": -19.09,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T21:33:16Z",
+    "promoted": "2026-11-04T13:34:36Z",
     "review": "approved",
-    "reviewed": "2026-11-03T21:33:16Z",
-    "seed": 688383910,
-    "sent": "No tiene ropa.",
+    "reviewed": "2026-11-04T13:34:36Z",
+    "seed": 654657998,
+    "sent": "Eso no tiene ropa.",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "No tiene ropa.",
-    "text": "No tiene ropa.",
+    "source_text": "Eso no tiene ropa.",
+    "text": "Eso no tiene ropa.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF051.mp3": {
-    "candidate": "01a1a37a-9413-724d-a9e1-ca228b283b2e",
-    "duration": 1.68,
+    "candidate": "01a1a3d8-bfcd-72af-9300-04ded1623773",
+    "checks": {
+      "english": 1.724,
+      "mean_volume": -22.1,
+      "pause": 0.0,
+      "ratio": 1.253
+    },
+    "direction": "sly",
+    "duration": 2.16,
     "language_code": "es",
     "loudness_target": -19.04,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T22:14:50Z",
+    "promoted": "2026-11-04T13:34:52Z",
     "review": "approved",
-    "reviewed": "2026-11-03T22:14:50Z",
-    "seed": 1155859073,
-    "sent": "Está enfermo.",
+    "reviewed": "2026-11-04T13:34:52Z",
+    "seed": 973123115,
+    "sent": "Eso está enfermo.",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "Está enfermo.",
-    "text": "Está enfermo.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "egKTmuM1i489f6z1GmdG",
-    "voice_name": "Khajiit, female (auto, neutral)"
-  },
-  "k/f/Hlo_KF051F.mp3": {
-    "candidate": "01a1a37a-c58f-703d-b026-b89663ee9f78",
-    "duration": 1.68,
-    "language_code": "es",
-    "loudness_target": -19.04,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-03T22:15:01Z",
-    "review": "approved",
-    "reviewed": "2026-11-03T22:15:01Z",
-    "seed": 222146322,
-    "sent": "Está enferma.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Está enferma.",
-    "text": "Está enferma.",
+    "source_text": "Eso está enfermo.",
+    "text": "Eso está enfermo.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF052.mp3": {
-    "candidate": "01a1a358-6b8f-77a8-a891-b33932f6ec3f",
+    "candidate": "01a1a3d7-1a97-7071-a170-c403df6374cd",
     "checks": {
       "english": 3.187,
-      "mean_volume": -26.6,
-      "pause": 0.455,
-      "ratio": 0.828
+      "mean_volume": -26.1,
+      "pause": 0.308,
+      "ratio": 0.904
     },
     "direction": "sly",
-    "duration": 2.64,
+    "duration": 2.88,
     "language_code": "es",
     "loudness_target": -19.96,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T21:39:29Z",
+    "promoted": "2026-11-04T13:34:59Z",
     "review": "approved",
-    "reviewed": "2026-11-03T21:39:29Z",
-    "seed": 386644788,
-    "sent": "Se acerca. ¿Qué quiere?",
+    "reviewed": "2026-11-04T13:34:59Z",
+    "seed": 872843892,
+    "sent": "Eso se acerca. ¿Qué quiere?",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "Se acerca. ¿Qué quiere?",
-    "text": "Se acerca. ¿Qué quiere?",
+    "source_text": "Eso se acerca. ¿Qué quiere?",
+    "text": "Eso se acerca. ¿Qué quiere?",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
@@ -107677,29 +107659,23 @@
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF072.mp3": {
-    "candidate": "01a1a358-779e-75b4-ac0c-584c4f4267e1",
-    "checks": {
-      "english": 1.385,
-      "mean_volume": -19.7,
-      "pause": 0.0,
-      "ratio": 1.213
-    },
+    "candidate": "01a1a6c5-4656-704a-984d-7c1d0b8f3e2e",
     "direction": "sly",
-    "duration": 1.68,
+    "duration": 2.0,
     "language_code": "es",
     "loudness_target": -19.04,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T21:41:16Z",
+    "promoted": "2026-11-04T13:35:11Z",
     "review": "approved",
-    "reviewed": "2026-11-03T21:41:16Z",
-    "seed": 329561357,
-    "sent": "¿No tiene amo?",
+    "reviewed": "2026-11-04T13:35:11Z",
+    "seed": 1156954887,
+    "sent": "¿No tiene amo eso?",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "¿No tiene amo?",
-    "text": "¿No tiene amo?",
+    "source_text": "¿No tiene amo, eso?",
+    "text": "¿No tiene amo eso?",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
@@ -107872,58 +107848,29 @@
     "voice_name": "Khajiit, female (auto, neutral)"
   },
   "k/f/Hlo_KF079.mp3": {
-    "candidate": "01a1a353-22d9-75c1-92f5-1c3109af8021",
+    "candidate": "01a1a3d7-2267-72a4-8ec3-c628b45ea3c2",
     "checks": {
       "english": 1.829,
-      "mean_volume": -19.0,
+      "mean_volume": -19.1,
       "pause": 0.0,
-      "ratio": 1.181
+      "ratio": 1.225
     },
     "direction": "sly",
-    "duration": 2.16,
+    "duration": 2.24,
     "language_code": "es",
     "loudness_target": -17.52,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T21:33:37Z",
+    "promoted": "2026-11-04T13:35:14Z",
     "review": "approved",
-    "reviewed": "2026-11-03T21:33:37Z",
-    "seed": 1239404493,
-    "sent": "Este tiene heridas.",
+    "reviewed": "2026-11-04T13:35:14Z",
+    "seed": 775122061,
+    "sent": "Eso tiene heridas.",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "Este tiene heridas.",
-    "text": "Este tiene heridas.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "egKTmuM1i489f6z1GmdG",
-    "voice_name": "Khajiit, female (auto, neutral)"
-  },
-  "k/f/Hlo_KF079F.mp3": {
-    "candidate": "01a1a35f-d326-76ef-b30b-12f91020cb1b",
-    "checks": {
-      "english": 1.829,
-      "mean_volume": -18.7,
-      "pause": 0.0,
-      "ratio": 1.137
-    },
-    "direction": "sly",
-    "duration": 2.08,
-    "language_code": "es",
-    "loudness_target": -17.52,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-03T22:16:26Z",
-    "review": "approved",
-    "reviewed": "2026-11-03T22:16:26Z",
-    "seed": 1263214226,
-    "sent": "Esta tiene heridas.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Esta tiene heridas.",
-    "text": "Esta tiene heridas.",
+    "source_text": "Eso tiene heridas.",
+    "text": "Eso tiene heridas.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "egKTmuM1i489f6z1GmdG",
@@ -111151,6 +111098,93 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Atk_KM002F.mp3": {
+    "candidate": "01a1a3bd-e8d9-71f5-b40a-48000e0720bb",
+    "checks": {
+      "english": 3.762,
+      "mean_volume": -23.3,
+      "pause": 0.0,
+      "ratio": 1.021
+    },
+    "direction": "sly",
+    "duration": 3.84,
+    "language_code": "es",
+    "loudness_target": -21.71,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:59Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:59Z",
+    "seed": 1905466466,
+    "sent": "Morirás como una rata, guardia roja.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Morirás como una rata, guardia roja.",
+    "text": "Morirás como una rata, guardia roja.",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Atk_KM003.mp3": {
+    "candidate": "01a1a3c2-c39b-7494-af9b-3f17c7b316af",
+    "checks": {
+      "english": 2.403,
+      "mean_volume": -21.8,
+      "pause": 0.0,
+      "ratio": 1.531
+    },
+    "direction": "sly",
+    "duration": 3.68,
+    "language_code": "es",
+    "loudness_target": -20.03,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:56:26Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:56:26Z",
+    "seed": 915024,
+    "sent": "Somos demasiado rápidos para ti, bruto.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Somos demasiado rápidos para ti, bruto.",
+    "text": "Somos demasiado rápidos para ti, bruto.",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Atk_KM003F.mp3": {
+    "candidate": "01a1a3c2-c3e5-7369-8091-7742ea80e9b5",
+    "checks": {
+      "english": 2.403,
+      "mean_volume": -21.9,
+      "pause": 0.0,
+      "ratio": 1.631
+    },
+    "direction": "sly",
+    "duration": 3.92,
+    "language_code": "es",
+    "loudness_target": -20.03,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:56:27Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:56:27Z",
+    "seed": 1500135553,
+    "sent": "Somos demasiado rápidos para ti, bruta.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Somos demasiado rápidos para ti, bruta.",
+    "text": "Somos demasiado rápidos para ti, bruta.",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Atk_KM004.mp3": {
     "candidate": "01a1a21c-0cd3-7045-b347-0f0068790802",
     "duration": 2.96,
@@ -111194,6 +111228,93 @@
     "reviewed": "2026-11-03T22:44:37Z",
     "tool": "none"
   },
+  "k/m/Atk_KM008.mp3": {
+    "candidate": "01a1a3c2-c2ef-7664-9d40-b898687fe840",
+    "checks": {
+      "english": 2.821,
+      "mean_volume": -26.0,
+      "pause": 0.0,
+      "ratio": 0.936
+    },
+    "direction": "sly",
+    "duration": 2.64,
+    "language_code": "es",
+    "loudness_target": -23.88,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:56:46Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:57:06Z",
+    "seed": 977303508,
+    "sent": "¡Esclavista! ¡Muere!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Esclavista! ¡Muere!",
+    "text": "¡Esclavista! ¡Muere!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Atk_KM009F.mp3": {
+    "candidate": "01a1a3c2-cec6-70d5-b1df-f01f64a79128",
+    "checks": {
+      "english": 3.239,
+      "mean_volume": -24.1,
+      "pause": 0.0,
+      "ratio": 1.284
+    },
+    "direction": "sly",
+    "duration": 4.16,
+    "language_code": "es",
+    "loudness_target": -22.79,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:57:10Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:57:10Z",
+    "seed": 1994666596,
+    "sent": "Me daré un buen festín contigo, argoniana.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Me daré un buen festín contigo, argoniana.",
+    "text": "Me daré un buen festín contigo, argoniana.",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Atk_KM010.mp3": {
+    "candidate": "01a1a3bd-ea1d-7312-8fa9-9bb2024f54e4",
+    "checks": {
+      "english": 4.415,
+      "mean_volume": -28.3,
+      "pause": 0.0,
+      "ratio": 1.142
+    },
+    "direction": "sly",
+    "duration": 5.04,
+    "language_code": "es",
+    "loudness_target": -27.52,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:32:06Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:32:06Z",
+    "seed": 727955034,
+    "sent": "Tan pequeño y sabroso. Disfrutaré comiéndote.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Tan pequeño y sabroso. Disfrutaré comiéndote.",
+    "text": "Tan pequeño y sabroso. Disfrutaré comiéndote.",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Atk_KM012.mp3": {
     "marked": "2026-11-03T22:41:35Z",
     "reason": "grunt; keeps the English",
@@ -111208,12 +111329,93 @@
     "reviewed": "2026-11-03T22:44:39Z",
     "tool": "none"
   },
+  "k/m/Atk_KM015.mp3": {
+    "candidate": "01a1a3c2-ce63-7271-a6a0-56ef75524194",
+    "checks": {
+      "english": 2.299,
+      "mean_volume": -24.3,
+      "pause": 0.0,
+      "ratio": 1.079
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -16.13,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:57:17Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:57:17Z",
+    "seed": 1939947564,
+    "sent": "¡Este ya está acabado!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Este ya está acabado!",
+    "text": "¡Este ya está acabado!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/CrAtk_KM001.mp3": {
     "marked": "2026-11-03T22:41:35Z",
     "reason": "grunt; keeps the English",
     "review": "approved",
     "reviewed": "2026-11-03T22:44:40Z",
     "tool": "none"
+  },
+  "k/m/Fle_KM001.mp3": {
+    "candidate": "01a1a6da-c1b9-7151-9277-4a4e893feb0c",
+    "direction": "sly,shout",
+    "duration": 1.68,
+    "language_code": "es",
+    "loudness_target": -19.68,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:47Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:47Z",
+    "seed": 1249538449,
+    "sent": "¡Que alguien me ayude!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Que alguien me ayude!",
+    "text": "¡Que alguien me ayude!",
+    "tone": "fear",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Fle_KM002.mp3": {
+    "candidate": "01a1a3bd-f528-7546-a3fd-b2281fb6c960",
+    "checks": {
+      "english": 2.664,
+      "mean_volume": -28.7,
+      "pause": 0.0,
+      "ratio": 0.721
+    },
+    "direction": "sly",
+    "duration": 1.92,
+    "language_code": "es",
+    "loudness_target": -25.74,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:33:03Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:33:03Z",
+    "seed": 2141134327,
+    "sent": "¡Aquí! ¡Me atacan!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Aquí! ¡Me atacan!",
+    "text": "¡Aquí! ¡Me atacan!",
+    "tone": "fear",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
   },
   "k/m/Fle_KM003.mp3": {
     "candidate": "01a1a393-5069-7724-993b-4ab747687316",
@@ -111243,12 +111445,99 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Fle_KM004.mp3": {
+    "candidate": "01a1a3c2-e16f-7633-bbe0-d6869bdba742",
+    "checks": {
+      "english": 1.776,
+      "mean_volume": -28.3,
+      "pause": 0.0,
+      "ratio": 1.396
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -26.48,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:53Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:53Z",
+    "seed": 9869916,
+    "sent": "¡Ya tuviste tu oportunidad!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Ya tuviste tu oportunidad!",
+    "text": "¡Ya tuviste tu oportunidad!",
+    "tone": "fear",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Flw_KM001.mp3": {
     "marked": "2026-11-03T15:52:02Z",
     "reason": "no text; keeps the English",
     "review": "approved",
     "reviewed": "2026-11-03T15:59:01Z",
     "tool": "none"
+  },
+  "k/m/Flw_KM002.mp3": {
+    "candidate": "01a1a3c2-e8ed-710d-8af5-c6e0ad9e814b",
+    "checks": {
+      "english": 2.403,
+      "mean_volume": -27.3,
+      "pause": 0.0,
+      "ratio": 0.965
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -25.57,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:36:55Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:36:55Z",
+    "seed": 600811548,
+    "sent": "Cuidado con eso, amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Cuidado con eso, amigo.",
+    "text": "Cuidado con eso, amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Flw_KM003.mp3": {
+    "candidate": "01a1a3c2-ecf1-756b-8efd-33eb0ae9f148",
+    "checks": {
+      "english": 1.724,
+      "mean_volume": -22.5,
+      "pause": 0.0,
+      "ratio": 1.16
+    },
+    "direction": "sly",
+    "duration": 2.0,
+    "language_code": "es",
+    "loudness_target": -19.46,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:36:57Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:36:57Z",
+    "seed": 1143853042,
+    "sent": "Muchas gracias.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Muchas gracias.",
+    "text": "Muchas gracias.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
   },
   "k/m/Hit_KM001.mp3": {
     "marked": "2026-11-03T22:41:35Z",
@@ -111401,6 +111690,238 @@
     "reviewed": "2026-11-03T23:17:39Z",
     "tool": "none"
   },
+  "k/m/Hlo_KM002.mp3": {
+    "candidate": "01a1a3c2-ee13-759b-b1e1-98f7d576041c",
+    "checks": {
+      "english": 2.508,
+      "mean_volume": -23.9,
+      "pause": 0.0,
+      "ratio": 1.116
+    },
+    "direction": "sly",
+    "duration": 2.8,
+    "language_code": "es",
+    "loudness_target": -20.08,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:00Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:00Z",
+    "seed": 2031659076,
+    "sent": "¿Qué quieres, carne de goblin?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué quieres, carne de goblin?",
+    "text": "¿Qué quieres, carne de goblin?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM003.mp3": {
+    "candidate": "01a1a3bd-f707-7490-859a-dba5ba34266c",
+    "checks": {
+      "english": 4.963,
+      "mean_volume": -25.3,
+      "pause": 0.406,
+      "ratio": 0.79
+    },
+    "direction": "sly",
+    "duration": 3.92,
+    "language_code": "es",
+    "loudness_target": -23.99,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:29:53Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:29:53Z",
+    "seed": 1259659908,
+    "sent": "¿Qué es ese olor? Ah, es un orco.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué es ese olor? Ah, es un orco.",
+    "text": "¿Qué es ese olor? Ah, es un orco.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM004.mp3": {
+    "candidate": "01a1a3c2-f336-7314-ad71-10ebc3475879",
+    "checks": {
+      "english": 4.127,
+      "mean_volume": -20.7,
+      "pause": 0.0,
+      "ratio": 1.047
+    },
+    "direction": "sly",
+    "duration": 4.32,
+    "language_code": "es",
+    "loudness_target": -18.98,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:05Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:05Z",
+    "seed": 2017374085,
+    "sent": "Te derretirías en nuestros desiertos, muñeco de nieve.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Te derretirías en nuestros desiertos, muñeco de nieve.",
+    "text": "Te derretirías en nuestros desiertos, muñeco de nieve.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM005.mp3": {
+    "candidate": "01a1a3c2-f481-73a7-aac8-ed8f772aadc5",
+    "checks": {
+      "english": 2.9,
+      "mean_volume": -22.6,
+      "pause": 0.0,
+      "ratio": 0.966
+    },
+    "direction": "sly",
+    "duration": 2.8,
+    "language_code": "es",
+    "loudness_target": -21.35,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:08Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:08Z",
+    "seed": 49474164,
+    "sent": "Déjame almidonarte la camisa.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Déjame almidonarte la camisa.",
+    "text": "Déjame almidonarte la camisa.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM006F.mp3": {
+    "candidate": "01a1a3c2-f7e2-745d-b5bf-a6e0ce454e24",
+    "checks": {
+      "english": 4.598,
+      "mean_volume": -25.5,
+      "pause": 0.0,
+      "ratio": 1.096
+    },
+    "direction": "sly",
+    "duration": 5.04,
+    "language_code": "es",
+    "loudness_target": -24.05,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:14Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:14Z",
+    "seed": 903950868,
+    "sent": "Ah, otra reina de la nada con orejas puntiagudas.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Ah, otra reina de la nada con orejas puntiagudas.",
+    "text": "Ah, otra reina de la nada con orejas puntiagudas.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM007.mp3": {
+    "candidate": "01a1a3bd-ff6b-77dd-a10c-75341a585c90",
+    "checks": {
+      "english": 2.429,
+      "mean_volume": -22.7,
+      "pause": 0.0,
+      "ratio": 1.219
+    },
+    "direction": "sly,scratchy",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -20.49,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:09Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:09Z",
+    "seed": 2093994285,
+    "sent": "Aléjate de mí, esclavista.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Aléjate de mí, esclavista.",
+    "text": "Aléjate de mí, esclavista.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM009.mp3": {
+    "candidate": "01a1a3c2-fc81-73a1-905e-32c86cad8f9c",
+    "checks": {
+      "english": 2.612,
+      "mean_volume": -23.5,
+      "pause": 0.0,
+      "ratio": 0.949
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -21.89,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:17Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:17Z",
+    "seed": 1168964310,
+    "sent": "Abraza un árbol por mí.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Abraza un árbol por mí.",
+    "text": "Abraza un árbol por mí.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM010F.mp3": {
+    "candidate": "01a1a3c2-fe04-7748-8c51-57aa73a9567e",
+    "checks": {
+      "english": 2.691,
+      "mean_volume": -22.5,
+      "pause": 0.0,
+      "ratio": 1.159
+    },
+    "direction": "sly",
+    "duration": 3.12,
+    "language_code": "es",
+    "loudness_target": -21.92,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:20Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:20Z",
+    "seed": 384371979,
+    "sent": "Vuelve al pantano, lagarta.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Vuelve al pantano, lagarta.",
+    "text": "Vuelve al pantano, lagarta.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM011.mp3": {
     "candidate": "01a1a21c-5708-7489-a279-b136ba933486",
     "checks": {
@@ -111429,6 +111950,64 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM012.mp3": {
+    "candidate": "01a1a3c3-0212-7142-81f8-9772983e7282",
+    "checks": {
+      "english": 3.265,
+      "mean_volume": -24.4,
+      "pause": 0.0,
+      "ratio": 0.907
+    },
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -22.46,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:25Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:25Z",
+    "seed": 1258400598,
+    "sent": "¡Medio muerto! ¡Lárgate ya!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Medio muerto! ¡Lárgate ya!",
+    "text": "¡Medio muerto! ¡Lárgate ya!",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM013.mp3": {
+    "candidate": "01a1a3be-0196-77ef-9d02-1fe1a5629dfe",
+    "checks": {
+      "english": 2.638,
+      "mean_volume": -19.7,
+      "pause": 0.0,
+      "ratio": 1.243
+    },
+    "direction": "sly",
+    "duration": 3.28,
+    "language_code": "es",
+    "loudness_target": -17.83,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:19Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:19Z",
+    "seed": 111567866,
+    "sent": "Ve a sangrar a otra parte, presa.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Ve a sangrar a otra parte, presa.",
+    "text": "Ve a sangrar a otra parte, presa.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM014.mp3": {
     "candidate": "01a1a394-53a3-763b-815e-1cf50a84aad5",
     "direction": "scratchy,sly",
@@ -111447,6 +112026,267 @@
     },
     "source_text": "¿Riqueza? ¿Fama? ¿De qué sirven?",
     "text": "¿Riqueza? ¿Fama? ¿De qué sirven?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM015.mp3": {
+    "candidate": "01a1a3c3-0611-72f3-93cb-3014ca6c24bf",
+    "checks": {
+      "english": 3.056,
+      "mean_volume": -24.7,
+      "pause": 0.0,
+      "ratio": 0.916
+    },
+    "direction": "sly",
+    "duration": 2.8,
+    "language_code": "es",
+    "loudness_target": -18.9,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:28Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:28Z",
+    "seed": 46358811,
+    "sent": "¿Cómo puedes cazar con esa ropa?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Cómo puedes cazar con esa ropa?",
+    "text": "¿Cómo puedes cazar con esa ropa?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM017.mp3": {
+    "candidate": "01a1a3c3-0883-7428-b2db-328b36d9e223",
+    "checks": {
+      "english": 4.911,
+      "mean_volume": -28.1,
+      "pause": 0.0,
+      "ratio": 0.603
+    },
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -26.61,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:31Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:31Z",
+    "seed": 1885376,
+    "sent": "¿Quiere probar las garras cajitas?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Quiere probar las garras khajiitas?",
+    "text": "¿Quiere probar las garras khajiitas?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM019.mp3": {
+    "candidate": "01a1a3c3-0d4c-73d3-a1b6-d2e7f684d96c",
+    "checks": {
+      "english": 3.292,
+      "mean_volume": -22.1,
+      "pause": 0.0,
+      "ratio": 1.045
+    },
+    "direction": "sly",
+    "duration": 3.44,
+    "language_code": "es",
+    "loudness_target": -20.54,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:35Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:35Z",
+    "seed": 990658234,
+    "sent": "Eres un problema. Cajita lo sabe.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Eres un problema. Khajiita lo sabe.",
+    "text": "Eres un problema. Khajiita lo sabe.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM021.mp3": {
+    "candidate": "01a1a3d8-e0ca-72d3-8db3-e33aab2f1021",
+    "checks": {
+      "english": 3.527,
+      "mean_volume": -24.3,
+      "pause": 0.0,
+      "ratio": 0.862
+    },
+    "direction": "sly",
+    "duration": 3.04,
+    "language_code": "es",
+    "loudness_target": -23.23,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:21Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:21Z",
+    "seed": 1554204852,
+    "sent": "Eso se larga. Ahora mismo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Eso se larga. Ahora mismo.",
+    "text": "Eso se larga. Ahora mismo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM022.mp3": {
+    "candidate": "01a1a3be-0b0b-72c7-bd3e-042e308d83e7",
+    "checks": {
+      "english": 2.56,
+      "mean_volume": -28.0,
+      "pause": 0.39,
+      "ratio": 1.031
+    },
+    "direction": "sly,scratchy",
+    "duration": 2.64,
+    "language_code": "es",
+    "loudness_target": -26.21,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:28Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:28Z",
+    "seed": 1116364128,
+    "sent": "¡Vete! ¡No vuelvas!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Vete! ¡No vuelvas!",
+    "text": "¡Vete! ¡No vuelvas!",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM024.mp3": {
+    "candidate": "01a1a3c3-11d9-7352-8942-3b9b1806863d",
+    "checks": {
+      "english": 3.709,
+      "mean_volume": -24.9,
+      "pause": 0.0,
+      "ratio": 0.604
+    },
+    "direction": "sly",
+    "duration": 2.24,
+    "language_code": "es",
+    "loudness_target": -22.79,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:37:40Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:37:40Z",
+    "seed": 47855246,
+    "sent": "Hablas demasiado.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Hablas demasiado.",
+    "text": "Hablas demasiado.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM025F.mp3": {
+    "candidate": "01a1a3c3-1759-70b3-a5f5-fce3ea1a4f9a",
+    "checks": {
+      "english": 4.101,
+      "mean_volume": -22.4,
+      "pause": 0.0,
+      "ratio": 0.819
+    },
+    "direction": "sly",
+    "duration": 3.36,
+    "language_code": "es",
+    "loudness_target": -21.14,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:38:19Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:38:19Z",
+    "seed": 493477896,
+    "sent": "La que viene de lejos habla demasiado.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "La que viene de lejos habla demasiado.",
+    "text": "La que viene de lejos habla demasiado.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM027.mp3": {
+    "candidate": "01a1a3c3-1847-72b9-9074-fe88a59747fe",
+    "checks": {
+      "english": 3.814,
+      "mean_volume": -20.3,
+      "pause": 0.462,
+      "ratio": 0.881
+    },
+    "direction": "sly",
+    "duration": 3.36,
+    "language_code": "es",
+    "loudness_target": -19.05,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:38:23Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:38:23Z",
+    "seed": 617669261,
+    "sent": "¿Saludarte? ¿O comerte?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Saludarte? ¿O comerte?",
+    "text": "¿Saludarte? ¿O comerte?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM028.mp3": {
+    "candidate": "01a1a3be-0548-7779-a6c6-26ddd5343a2c",
+    "checks": {
+      "english": 2.847,
+      "mean_volume": -23.3,
+      "pause": 0.0,
+      "ratio": 1.124
+    },
+    "direction": "sly",
+    "duration": 3.2,
+    "language_code": "es",
+    "loudness_target": -22.34,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:32Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:32Z",
+    "seed": 1334211462,
+    "sent": "Cajita no tiene nada que decirte.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Khajiita no tiene nada que decirte.",
+    "text": "Khajiita no tiene nada que decirte.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111480,6 +112320,122 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM031.mp3": {
+    "candidate": "01a1a3c3-1bfc-7216-9482-73246283e962",
+    "checks": {
+      "english": 4.127,
+      "mean_volume": -28.1,
+      "pause": 0.512,
+      "ratio": 1.124
+    },
+    "direction": "sly",
+    "duration": 4.64,
+    "language_code": "es",
+    "loudness_target": -27.0,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:38:27Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:38:27Z",
+    "seed": 1599659128,
+    "sent": "¿El guardia rojo sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿El guardia rojo sabe hablar? ¿Puede articular palabras?",
+    "text": "¿El guardia rojo sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM031F.mp3": {
+    "candidate": "01a1a3c3-236b-7684-907f-8b1151a4da6d",
+    "checks": {
+      "english": 4.127,
+      "mean_volume": -28.3,
+      "pause": 0.562,
+      "ratio": 1.124
+    },
+    "direction": "sly",
+    "duration": 4.64,
+    "language_code": "es",
+    "loudness_target": -27.0,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:26Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:26Z",
+    "seed": 52266668,
+    "sent": "¿La guardia roja sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La guardia roja sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La guardia roja sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM032F.mp3": {
+    "candidate": "01a1a3c3-22ee-77e2-9396-04999cae8c7e",
+    "checks": {
+      "english": 3.605,
+      "mean_volume": -26.1,
+      "pause": 0.597,
+      "ratio": 1.198
+    },
+    "direction": "sly",
+    "duration": 4.32,
+    "language_code": "es",
+    "loudness_target": -24.62,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:29Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:29Z",
+    "seed": 1105345094,
+    "sent": "¿La orca sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La orca sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La orca sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM033F.mp3": {
+    "candidate": "01a1a3be-0ea1-71a8-bd63-194dac7769eb",
+    "checks": {
+      "english": 3.501,
+      "mean_volume": -25.3,
+      "pause": 0.565,
+      "ratio": 1.211
+    },
+    "direction": "sly",
+    "duration": 4.24,
+    "language_code": "es",
+    "loudness_target": -24.39,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:37Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:37Z",
+    "seed": 1758218112,
+    "sent": "¿La nórdica sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La nórdica sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La nórdica sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM034.mp3": {
     "candidate": "01a1a394-7cf6-73c4-b6df-67452556a5ba",
     "direction": "scratchy,sly",
@@ -111498,6 +112454,209 @@
     },
     "source_text": "¿El imperial sabe hablar? ¿Puede articular palabras?",
     "text": "¿El imperial sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM034F.mp3": {
+    "candidate": "01a1a3c3-277b-7464-8be0-35462f46a7da",
+    "checks": {
+      "english": 3.814,
+      "mean_volume": -25.1,
+      "pause": 0.538,
+      "ratio": 1.175
+    },
+    "direction": "sly",
+    "duration": 4.48,
+    "language_code": "es",
+    "loudness_target": -24.36,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:31Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:31Z",
+    "seed": 1169275460,
+    "sent": "¿La imperial sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La imperial sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La imperial sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM035F.mp3": {
+    "candidate": "01a1a3c3-2f1d-72f0-8a19-4b090dd2afe3",
+    "checks": {
+      "english": 3.788,
+      "mean_volume": -23.7,
+      "pause": 0.531,
+      "ratio": 1.14
+    },
+    "direction": "sly",
+    "duration": 4.32,
+    "language_code": "es",
+    "loudness_target": -22.87,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:33Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:33Z",
+    "seed": 1357180820,
+    "sent": "¿La áltmer sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La altmer sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La altmer sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM036F.mp3": {
+    "candidate": "01a1a3c3-2fef-74c0-8ab6-c6dc9226b7f4",
+    "checks": {
+      "english": 3.866,
+      "mean_volume": -23.3,
+      "pause": 0.525,
+      "ratio": 1.159
+    },
+    "direction": "sly",
+    "duration": 4.48,
+    "language_code": "es",
+    "loudness_target": -22.88,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:35Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:35Z",
+    "seed": 103208899,
+    "sent": "¿La dúnmer sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La dunmer sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La dunmer sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM037F.mp3": {
+    "candidate": "01a1a3c3-314f-7738-9cc5-3415aed0bc8c",
+    "checks": {
+      "english": 3.892,
+      "mean_volume": -23.9,
+      "pause": 0.524,
+      "ratio": 1.11
+    },
+    "direction": "sly",
+    "duration": 4.32,
+    "language_code": "es",
+    "loudness_target": -23.06,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:36Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:36Z",
+    "seed": 1387694369,
+    "sent": "¿La bretona sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿La bretona sabe hablar? ¿Puede articular palabras?",
+    "text": "¿La bretona sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM038.mp3": {
+    "candidate": "01a1a3be-11b5-7115-bacc-75f21307fda5",
+    "checks": {
+      "english": 3.605,
+      "mean_volume": -25.8,
+      "pause": 0.482,
+      "ratio": 1.154
+    },
+    "direction": "sly",
+    "duration": 4.16,
+    "language_code": "es",
+    "loudness_target": -24.96,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:43Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:43Z",
+    "seed": 354428657,
+    "sent": "¿El bosmer sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿El bosmer sabe hablar? ¿Puede articular palabras?",
+    "text": "¿El bosmer sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM039.mp3": {
+    "candidate": "01a1a3c3-3b72-76af-bf94-dc84b6b4c06c",
+    "checks": {
+      "english": 4.18,
+      "mean_volume": -24.7,
+      "pause": 0.567,
+      "ratio": 1.033
+    },
+    "direction": "sly",
+    "duration": 4.32,
+    "language_code": "es",
+    "loudness_target": -23.23,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:38Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:38Z",
+    "seed": 1037363919,
+    "sent": "¿El argoniano sabe hablar? ¿Puede articular palabras?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿El argoniano sabe hablar? ¿Puede articular palabras?",
+    "text": "¿El argoniano sabe hablar? ¿Puede articular palabras?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM040.mp3": {
+    "candidate": "01a1a3c3-3d1a-7511-851c-f196c2215df9",
+    "checks": {
+      "english": 2.377,
+      "mean_volume": -25.7,
+      "pause": 0.0,
+      "ratio": 1.043
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -21.39,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:42Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:42Z",
+    "seed": 1820327116,
+    "sent": "¿Hablas de nuestro clan?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Hablas de nuestro clan?",
+    "text": "¿Hablas de nuestro clan?",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111531,24 +112690,343 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
-  "k/m/Hlo_KM051F.mp3": {
-    "candidate": "01a1a394-a127-741c-ab6f-43777d956fb2",
-    "direction": "scratchy,sly",
-    "duration": 2.16,
+  "k/m/Hlo_KM043.mp3": {
+    "candidate": "01a1a3c3-3d9d-7564-90ec-02f140c6ee7a",
+    "checks": {
+      "english": 1.959,
+      "mean_volume": -24.1,
+      "pause": 0.0,
+      "ratio": 0.939
+    },
+    "direction": "sly",
+    "duration": 1.84,
     "language_code": "es",
-    "loudness_target": -22.23,
+    "loudness_target": -17.83,
     "model_id": "eleven_v4",
-    "promoted": "2026-11-03T22:43:12Z",
+    "promoted": "2026-11-04T13:35:45Z",
     "review": "approved",
-    "reviewed": "2026-11-03T22:43:12Z",
-    "seed": 854271696,
-    "sent": "Está enferma.",
+    "reviewed": "2026-11-04T13:35:45Z",
+    "seed": 1306888227,
+    "sent": "Tanta charla.",
     "settings": {
       "similarity_boost": 0.75,
       "stability": 0.5
     },
-    "source_text": "Está enferma.",
-    "text": "Está enferma.",
+    "source_text": "Tanta charla.",
+    "text": "Tanta charla.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM044.mp3": {
+    "candidate": "01a1a3d8-e106-7100-bd15-ecd69a02d6c7",
+    "checks": {
+      "english": 3.527,
+      "mean_volume": -28.1,
+      "pause": 0.0,
+      "ratio": 0.612
+    },
+    "direction": "sly",
+    "duration": 2.16,
+    "language_code": "es",
+    "loudness_target": -24.86,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:34:04Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:34:04Z",
+    "seed": 1359568693,
+    "sent": "¿Por qué se acerca eso?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Por qué se acerca eso?",
+    "text": "¿Por qué se acerca eso?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM045.mp3": {
+    "candidate": "01a1a3c3-49f8-7381-a85f-b5481922596c",
+    "checks": {
+      "english": 3.605,
+      "mean_volume": -28.4,
+      "pause": 0.0,
+      "ratio": 1.11
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -26.23,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:48Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:48Z",
+    "seed": 1560388083,
+    "sent": "Cajita no asesina... para dejarse atrapar.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Khajiita no asesina... para dejarse atrapar.",
+    "text": "Khajiita no asesina... para dejarse atrapar.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM047.mp3": {
+    "candidate": "01a1a3c3-4b49-77f0-8206-553b1fb1f5f0",
+    "checks": {
+      "english": 2.873,
+      "mean_volume": -21.7,
+      "pause": 0.0,
+      "ratio": 1.281
+    },
+    "direction": "sly",
+    "duration": 3.68,
+    "language_code": "es",
+    "loudness_target": -19.98,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:49Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:49Z",
+    "seed": 691249176,
+    "sent": "Necesitas un sanador, no un cajita.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Necesitas un sanador, no un khajiita.",
+    "text": "Necesitas un sanador, no un khajiita.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM049.mp3": {
+    "candidate": "01a1a3c3-4b44-747e-a8c0-2fdaed885167",
+    "checks": {
+      "english": 2.403,
+      "mean_volume": -24.3,
+      "pause": 0.0,
+      "ratio": 1.199
+    },
+    "direction": "sly",
+    "duration": 2.88,
+    "language_code": "es",
+    "loudness_target": -21.82,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:52Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:52Z",
+    "seed": 1666337672,
+    "sent": "Búscate otro lugar donde morir.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Búscate otro lugar donde morir.",
+    "text": "Búscate otro lugar donde morir.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM051.mp3": {
+    "candidate": "01a1a3d8-e16e-760a-8cf1-e22b90407a03",
+    "checks": {
+      "english": 1.829,
+      "mean_volume": -25.2,
+      "pause": 0.0,
+      "ratio": 1.225
+    },
+    "direction": "sly",
+    "duration": 2.24,
+    "language_code": "es",
+    "loudness_target": -22.23,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:35:58Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:35:58Z",
+    "seed": 1132002589,
+    "sent": "Eso está enfermo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Eso está enfermo.",
+    "text": "Eso está enfermo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM052.mp3": {
+    "candidate": "01a1a6c6-25c1-75f2-b0f5-357a9cb34f38",
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -20.33,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:08Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:08Z",
+    "seed": 2073577868,
+    "sent": "Eso se acerca. ¿Qué quiere?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Eso se acerca. ¿Qué quiere?",
+    "text": "Eso se acerca. ¿Qué quiere?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM054.mp3": {
+    "candidate": "01a1a3c3-5a83-77f6-8f75-99d3e5d5a295",
+    "checks": {
+      "english": 1.776,
+      "mean_volume": -26.4,
+      "pause": 0.391,
+      "ratio": 1.892
+    },
+    "direction": "sly",
+    "duration": 3.36,
+    "language_code": "es",
+    "loudness_target": -25.48,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:12Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:12Z",
+    "seed": 530251515,
+    "sent": "Si tienes que preguntar, pregunta.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Si tienes que preguntar, pregunta.",
+    "text": "Si tienes que preguntar, pregunta.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM056.mp3": {
+    "candidate": "01a1a3c3-58f9-729c-b88e-4bb9d66a0648",
+    "checks": {
+      "english": 1.829,
+      "mean_volume": -23.2,
+      "pause": 0.0,
+      "ratio": 0.787
+    },
+    "direction": "sly",
+    "duration": 1.44,
+    "language_code": "es",
+    "loudness_target": -20.49,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:13Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:13Z",
+    "seed": 736532474,
+    "sent": "¿Quieres algo?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Quieres algo?",
+    "text": "¿Quieres algo?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM058.mp3": {
+    "candidate": "01a1a3be-1e2e-7626-8280-0959f27708b0",
+    "checks": {
+      "english": 1.855,
+      "mean_volume": -22.0,
+      "pause": 0.0,
+      "ratio": 0.992
+    },
+    "direction": "sly",
+    "duration": 1.84,
+    "language_code": "es",
+    "loudness_target": -19.17,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:51Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:51Z",
+    "seed": 39149504,
+    "sent": "¿Tienes preguntas?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Tienes preguntas?",
+    "text": "¿Tienes preguntas?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM059.mp3": {
+    "candidate": "01a1a3c3-625d-7532-a672-8f31f3676465",
+    "checks": {
+      "english": 2.717,
+      "mean_volume": -25.7,
+      "pause": 0.0,
+      "ratio": 1.06
+    },
+    "direction": "sly",
+    "duration": 2.88,
+    "language_code": "es",
+    "loudness_target": -24.54,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:15Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:15Z",
+    "seed": 824079101,
+    "sent": "Cajita no tiene tiempo para ti.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Khajiita no tiene tiempo para ti.",
+    "text": "Khajiita no tiene tiempo para ti.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM061.mp3": {
+    "candidate": "01a1a3c3-6109-734a-8a6d-185e85ed0f99",
+    "checks": {
+      "english": 1.829,
+      "mean_volume": -23.7,
+      "pause": 0.0,
+      "ratio": 0.919
+    },
+    "direction": "sly",
+    "duration": 1.68,
+    "language_code": "es",
+    "loudness_target": -22.17,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:16Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:16Z",
+    "seed": 990976212,
+    "sent": "¿Qué necesitas?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesitas?",
+    "text": "¿Qué necesitas?",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111582,6 +113060,209 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM063.mp3": {
+    "candidate": "01a1a3c3-62ab-760d-a02e-2670b7429ad3",
+    "checks": {
+      "english": 2.194,
+      "mean_volume": -23.8,
+      "pause": 0.0,
+      "ratio": 1.057
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -21.83,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:18Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:18Z",
+    "seed": 668972965,
+    "sent": "¿Qué necesita el orco?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el orco?",
+    "text": "¿Qué necesita el orco?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM063F.mp3": {
+    "candidate": "01a1a3c3-6740-71a8-9498-e3c10375af28",
+    "checks": {
+      "english": 2.194,
+      "mean_volume": -23.8,
+      "pause": 0.0,
+      "ratio": 1.057
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -21.83,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:19Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:19Z",
+    "seed": 1292495840,
+    "sent": "¿Qué necesita la orca?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita la orca?",
+    "text": "¿Qué necesita la orca?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM064F.mp3": {
+    "candidate": "01a1a3be-2056-73d9-b03e-bc3d2377b10e",
+    "checks": {
+      "english": 2.325,
+      "mean_volume": -23.1,
+      "pause": 0.0,
+      "ratio": 1.032
+    },
+    "direction": "sly",
+    "duration": 2.4,
+    "language_code": "es",
+    "loudness_target": -21.29,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:53Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:53Z",
+    "seed": 1026182209,
+    "sent": "¿Qué necesita la nórdica?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita la nórdica?",
+    "text": "¿Qué necesita la nórdica?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM065.mp3": {
+    "candidate": "01a1a3c3-6803-75e2-ba4d-b841c6448219",
+    "checks": {
+      "english": 2.351,
+      "mean_volume": -22.9,
+      "pause": 0.0,
+      "ratio": 1.055
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -21.01,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:22Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:22Z",
+    "seed": 689363970,
+    "sent": "¿Qué necesita el imperial?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el imperial?",
+    "text": "¿Qué necesita el imperial?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM066.mp3": {
+    "candidate": "01a1a3c3-6895-7042-b137-f1bf9085fede",
+    "checks": {
+      "english": 2.351,
+      "mean_volume": -28.2,
+      "pause": 0.0,
+      "ratio": 1.021
+    },
+    "direction": "sly",
+    "duration": 2.4,
+    "language_code": "es",
+    "loudness_target": -26.02,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:23Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:23Z",
+    "seed": 530043865,
+    "sent": "¿Qué necesita el áltmer?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el altmer?",
+    "text": "¿Qué necesita el altmer?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM067.mp3": {
+    "candidate": "01a1a3c3-6ddb-7186-ac89-6359b8a25d63",
+    "checks": {
+      "english": 2.273,
+      "mean_volume": -25.0,
+      "pause": 0.0,
+      "ratio": 1.091
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -23.04,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:24Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:24Z",
+    "seed": 1688151724,
+    "sent": "¿Qué necesita el dúnmer?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el dunmer?",
+    "text": "¿Qué necesita el dunmer?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM068.mp3": {
+    "candidate": "01a1a3be-27e4-7351-9cef-668b11f89266",
+    "checks": {
+      "english": 2.09,
+      "mean_volume": -24.2,
+      "pause": 0.0,
+      "ratio": 1.148
+    },
+    "direction": "sly",
+    "duration": 2.4,
+    "language_code": "es",
+    "loudness_target": -22.34,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:30:57Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:30:57Z",
+    "seed": 213872840,
+    "sent": "¿Qué necesita el bretón?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el bretón?",
+    "text": "¿Qué necesita el bretón?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM068F.mp3": {
     "candidate": "01a1a394-bc06-7584-9a9f-7943de8a3fcf",
     "direction": "scratchy,sly",
@@ -111600,6 +113281,122 @@
     },
     "source_text": "¿Qué necesita la bretona?",
     "text": "¿Qué necesita la bretona?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM069.mp3": {
+    "candidate": "01a1a3c3-6f11-7730-bf10-f7f781a7eba9",
+    "checks": {
+      "english": 2.168,
+      "mean_volume": -25.7,
+      "pause": 0.0,
+      "ratio": 1.07
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -23.72,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:26Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:26Z",
+    "seed": 78585256,
+    "sent": "¿Qué necesita el bosmer?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el bosmer?",
+    "text": "¿Qué necesita el bosmer?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM070.mp3": {
+    "candidate": "01a1a3c3-6ee0-719e-8417-31a71b61b59e",
+    "checks": {
+      "english": 2.403,
+      "mean_volume": -23.0,
+      "pause": 0.0,
+      "ratio": 1.032
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -20.99,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:27Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:27Z",
+    "seed": 1763269597,
+    "sent": "¿Qué necesita el argoniano?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué necesita el argoniano?",
+    "text": "¿Qué necesita el argoniano?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM071.mp3": {
+    "candidate": "01a1a3c3-7828-7029-8863-fcbddf1b965f",
+    "checks": {
+      "english": 7.785,
+      "mean_volume": -25.1,
+      "pause": 0.4,
+      "ratio": 0.904
+    },
+    "direction": "sly",
+    "duration": 7.04,
+    "language_code": "es",
+    "loudness_target": -23.32,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:32Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:32Z",
+    "seed": 86771902,
+    "sent": "Cajita mejor que lagarto. Trabajamos duro. No robamos. Te hacemos feliz.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Khajiita mejor que lagarto. Trabajamos duro. No robamos. Te hacemos feliz.",
+    "text": "Khajiita mejor que lagarto. Trabajamos duro. No robamos. Te hacemos feliz.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM073.mp3": {
+    "candidate": "01a1a3be-295b-74c2-a860-2e974476fbb9",
+    "checks": {
+      "english": 3.945,
+      "mean_volume": -22.1,
+      "pause": 0.346,
+      "ratio": 0.953
+    },
+    "direction": "sly",
+    "duration": 3.76,
+    "language_code": "es",
+    "loudness_target": -20.54,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:02Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:02Z",
+    "seed": 1830384055,
+    "sent": "Cajita hace trabajo de elfo. ¿Qué haces tú?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Khajiita hace trabajo de elfo. ¿Qué haces tú?",
+    "text": "Khajiita hace trabajo de elfo. ¿Qué haces tú?",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111628,6 +113425,238 @@
     },
     "source_text": "La enfermedad viene con el viento de la montaña.",
     "text": "La enfermedad viene con el viento de la montaña.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM075.mp3": {
+    "candidate": "01a1a3c3-755a-766c-9a61-54ba10431e09",
+    "checks": {
+      "english": 2.978,
+      "mean_volume": -21.8,
+      "pause": 0.0,
+      "ratio": 1.021
+    },
+    "direction": "sly",
+    "duration": 3.04,
+    "language_code": "es",
+    "loudness_target": -21.17,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:34Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:34Z",
+    "seed": 241710366,
+    "sent": "La arena roja frena el paso.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "La arena roja frena el paso.",
+    "text": "La arena roja frena el paso.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM077.mp3": {
+    "candidate": "01a1a3c3-772a-74cb-8844-69c7894922bf",
+    "checks": {
+      "english": 4.232,
+      "mean_volume": -23.2,
+      "pause": 0.439,
+      "ratio": 1.059
+    },
+    "direction": "sly",
+    "duration": 4.48,
+    "language_code": "es",
+    "loudness_target": -22.6,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:38Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:38Z",
+    "seed": 1583038443,
+    "sent": "Pelaje seco. Sin ceniza. Un buen día.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Pelaje seco. Sin ceniza. Un buen día.",
+    "text": "Pelaje seco. Sin ceniza. Un buen día.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM078.mp3": {
+    "candidate": "01a1a3c3-7c69-70b6-a7bf-9454d39abb3c",
+    "checks": {
+      "english": 2.769,
+      "mean_volume": -22.2,
+      "pause": 0.0,
+      "ratio": 1.185
+    },
+    "direction": "sly",
+    "duration": 3.28,
+    "language_code": "es",
+    "loudness_target": -20.42,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:40Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:40Z",
+    "seed": 45819514,
+    "sent": "Descansa y cúrate las heridas.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Descansa y cúrate las heridas.",
+    "text": "Descansa y cúrate las heridas.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM081.mp3": {
+    "candidate": "01a1a3be-29ca-70cb-9f77-7134e7f61d04",
+    "checks": {
+      "english": 2.743,
+      "mean_volume": -22.0,
+      "pause": 0.0,
+      "ratio": 0.846
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -19.62,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:05Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:05Z",
+    "seed": 1006022639,
+    "sent": "No conozco su olor.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "No conozco su olor.",
+    "text": "No conozco su olor.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM082.mp3": {
+    "candidate": "01a1a3c3-7fc9-757c-873a-078b80743d30",
+    "checks": {
+      "english": 2.456,
+      "mean_volume": -25.3,
+      "pause": 0.0,
+      "ratio": 1.075
+    },
+    "direction": "sly",
+    "duration": 2.64,
+    "language_code": "es",
+    "loudness_target": -22.87,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:41Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:41Z",
+    "seed": 2116409208,
+    "sent": "¿Qué puede hacer Cajita por ti?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué puede hacer Khajiita por ti?",
+    "text": "¿Qué puede hacer Khajiita por ti?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM084.mp3": {
+    "candidate": "01a1a3c3-8211-753a-a67e-ee0a5396ca21",
+    "checks": {
+      "english": 1.724,
+      "mean_volume": -24.1,
+      "pause": 0.0,
+      "ratio": 0.882
+    },
+    "direction": "sly",
+    "duration": 1.52,
+    "language_code": "es",
+    "loudness_target": -17.96,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:42Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:42Z",
+    "seed": 1650855,
+    "sent": "¿Qué quieres?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué quieres?",
+    "text": "¿Qué quieres?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM086.mp3": {
+    "candidate": "01a1a3c3-83a2-73e3-b248-23b4da0e5545",
+    "checks": {
+      "english": 1.515,
+      "mean_volume": -21.5,
+      "pause": 0.0,
+      "ratio": 0.845
+    },
+    "direction": "sly",
+    "duration": 1.28,
+    "language_code": "es",
+    "loudness_target": -18.27,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:44Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:44Z",
+    "seed": 2085981644,
+    "sent": "¿Amigo?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Amigo?",
+    "text": "¿Amigo?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM087.mp3": {
+    "candidate": "01a1a3be-31aa-747f-b758-9d353b561f21",
+    "checks": {
+      "english": 1.802,
+      "mean_volume": -23.3,
+      "pause": 0.0,
+      "ratio": 1.11
+    },
+    "direction": "sly",
+    "duration": 2.0,
+    "language_code": "es",
+    "loudness_target": -19.8,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:07Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:07Z",
+    "seed": 742599929,
+    "sent": "Buena caza.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Buena caza.",
+    "text": "Buena caza.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111692,6 +113721,64 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM091.mp3": {
+    "candidate": "01a1a3c3-85dd-71c4-ab24-ef9032f4c5bd",
+    "checks": {
+      "english": 2.821,
+      "mean_volume": -19.7,
+      "pause": 0.0,
+      "ratio": 1.021
+    },
+    "direction": "sly",
+    "duration": 2.88,
+    "language_code": "es",
+    "loudness_target": -17.99,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:45Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:45Z",
+    "seed": 225701592,
+    "sent": "¿Quieres un poco de azúcar, amiga?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Quieres un poco de azúcar, amiga?",
+    "text": "¿Quieres un poco de azúcar, amiga?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM093.mp3": {
+    "candidate": "01a1a3c3-87e6-7408-a253-265a7078cb83",
+    "checks": {
+      "english": 3.03,
+      "mean_volume": -24.7,
+      "pause": 0.0,
+      "ratio": 0.871
+    },
+    "direction": "sly",
+    "duration": 2.64,
+    "language_code": "es",
+    "loudness_target": -23.45,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:48Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:48Z",
+    "seed": 1696788164,
+    "sent": "No hay que tenerle miedo a este.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "No hay que tenerle miedo a este.",
+    "text": "No hay que tenerle miedo a este.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM094F.mp3": {
     "candidate": "01a1a21c-65d3-75a0-9a28-dc731c20670b",
     "checks": {
@@ -111720,6 +113807,325 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM095.mp3": {
+    "candidate": "01a1a3c3-8a76-75cf-95db-11ae87323fd2",
+    "checks": {
+      "english": 3.344,
+      "mean_volume": -23.7,
+      "pause": 0.422,
+      "ratio": 1.196
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -22.53,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:49Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:49Z",
+    "seed": 779981377,
+    "sent": "Un cálido saludo. ¿El orco quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿El orco quiere hablar?",
+    "text": "Un cálido saludo. ¿El orco quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM096.mp3": {
+    "candidate": "01a1a3be-34e1-75a0-a98e-fd329f253e59",
+    "checks": {
+      "english": 3.344,
+      "mean_volume": -21.2,
+      "pause": 0.392,
+      "ratio": 1.244
+    },
+    "direction": "sly",
+    "duration": 4.16,
+    "language_code": "es",
+    "loudness_target": -19.9,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:10Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:10Z",
+    "seed": 1610556600,
+    "sent": "Un cálido saludo. ¿El nórdico quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿El nórdico quiere hablar?",
+    "text": "Un cálido saludo. ¿El nórdico quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM096F.mp3": {
+    "candidate": "01a1a3c3-8cf8-72a8-a546-3ab7f4a85b7c",
+    "checks": {
+      "english": 3.344,
+      "mean_volume": -21.2,
+      "pause": 0.353,
+      "ratio": 1.244
+    },
+    "direction": "sly",
+    "duration": 4.16,
+    "language_code": "es",
+    "loudness_target": -19.9,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:50Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:50Z",
+    "seed": 1090648615,
+    "sent": "Un cálido saludo. ¿La nórdica quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿La nórdica quiere hablar?",
+    "text": "Un cálido saludo. ¿La nórdica quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM097.mp3": {
+    "candidate": "01a1a3c3-8ed4-7103-af66-79654c4fab83",
+    "checks": {
+      "english": 3.762,
+      "mean_volume": -22.9,
+      "pause": 0.519,
+      "ratio": 1.085
+    },
+    "direction": "sly",
+    "duration": 4.08,
+    "language_code": "es",
+    "loudness_target": -21.7,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:52Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:52Z",
+    "seed": 1357390043,
+    "sent": "Un cálido saludo. ¿El imperial quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿El imperial quiere hablar?",
+    "text": "Un cálido saludo. ¿El imperial quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM098.mp3": {
+    "candidate": "01a1a3c3-9227-73c1-967f-61b7f6cd084c",
+    "checks": {
+      "english": 3.474,
+      "mean_volume": -25.2,
+      "pause": 0.502,
+      "ratio": 1.151
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -24.4,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:53Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:53Z",
+    "seed": 143889721,
+    "sent": "Un cálido saludo. ¿El áltmer quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿El altmer quiere hablar?",
+    "text": "Un cálido saludo. ¿El altmer quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM099.mp3": {
+    "candidate": "01a1a3c3-947a-77cd-85b0-232d21440bc0",
+    "checks": {
+      "english": 3.553,
+      "mean_volume": -27.8,
+      "pause": 0.413,
+      "ratio": 0.991
+    },
+    "direction": "sly",
+    "duration": 3.52,
+    "language_code": "es",
+    "loudness_target": -26.84,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:55Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:55Z",
+    "seed": 110760964,
+    "sent": "Buenas. ¿El dúnmer desea hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Buenas. ¿El dunmer desea hablar?",
+    "text": "Buenas. ¿El dunmer desea hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM100.mp3": {
+    "candidate": "01a1a3be-35e0-7184-9240-c75fc6a16c0e",
+    "checks": {
+      "english": 3.292,
+      "mean_volume": -23.3,
+      "pause": 0.494,
+      "ratio": 1.191
+    },
+    "direction": "sly",
+    "duration": 3.92,
+    "language_code": "es",
+    "loudness_target": -22.94,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:12Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:12Z",
+    "seed": 746158707,
+    "sent": "Un cálido saludo. ¿El bretón quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿El bretón quiere hablar?",
+    "text": "Un cálido saludo. ¿El bretón quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM100F.mp3": {
+    "candidate": "01a1a3c3-96e2-759e-8769-c0e522408100",
+    "checks": {
+      "english": 3.292,
+      "mean_volume": -24.1,
+      "pause": 0.0,
+      "ratio": 1.215
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -22.94,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:36:57Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:36:57Z",
+    "seed": 1198128417,
+    "sent": "Un cálido saludo. ¿La bretona quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿La bretona quiere hablar?",
+    "text": "Un cálido saludo. ¿La bretona quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM101F.mp3": {
+    "candidate": "01a1a3c3-99ef-7241-b783-d0d60b4ee680",
+    "checks": {
+      "english": 3.37,
+      "mean_volume": -23.0,
+      "pause": 0.456,
+      "ratio": 1.187
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -22.31,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:00Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:00Z",
+    "seed": 1197574715,
+    "sent": "Un cálido saludo. ¿La bosmer quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿La bosmer quiere hablar?",
+    "text": "Un cálido saludo. ¿La bosmer quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM102F.mp3": {
+    "candidate": "01a1a3c3-9c82-7136-bb1d-825c5f7df0cf",
+    "checks": {
+      "english": 3.344,
+      "mean_volume": -25.3,
+      "pause": 0.384,
+      "ratio": 1.22
+    },
+    "direction": "sly",
+    "duration": 4.08,
+    "language_code": "es",
+    "loudness_target": -24.22,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:02Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:02Z",
+    "seed": 147841384,
+    "sent": "Un cálido saludo. ¿La argoniana quiere hablar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo. ¿La argoniana quiere hablar?",
+    "text": "Un cálido saludo. ¿La argoniana quiere hablar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM104.mp3": {
+    "candidate": "01a1a3be-3bd6-727e-9e66-2f5bf9daf972",
+    "checks": {
+      "english": 2.847,
+      "mean_volume": -24.1,
+      "pause": 0.36,
+      "ratio": 1.04
+    },
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -21.43,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:16Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:16Z",
+    "seed": 1104826396,
+    "sent": "Estás herido. Busca un sanador.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Estás herido. Busca un sanador.",
+    "text": "Estás herido. Busca un sanador.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM104F.mp3": {
     "candidate": "01a1a395-3c7f-717a-bf47-bfa43138c311",
     "direction": "scratchy,sly",
@@ -111738,6 +114144,35 @@
     },
     "source_text": "Estás herida. Busca un sanador.",
     "text": "Estás herida. Busca un sanador.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM105.mp3": {
+    "candidate": "01a1a3c3-9f49-70c2-a08d-a1332f56d28e",
+    "checks": {
+      "english": 3.239,
+      "mean_volume": -21.1,
+      "pause": 0.0,
+      "ratio": 0.988
+    },
+    "direction": "sly",
+    "duration": 3.2,
+    "language_code": "es",
+    "loudness_target": -19.51,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:04Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:04Z",
+    "seed": 904627585,
+    "sent": "Estás herido. Deberías descansar.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Estás herido. Deberías descansar.",
+    "text": "Estás herido. Deberías descansar.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111771,12 +114206,331 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM107.mp3": {
+    "candidate": "01a1a3c3-a28b-7188-98be-8a85b89cdd35",
+    "checks": {
+      "english": 3.945,
+      "mean_volume": -23.0,
+      "pause": 0.38,
+      "ratio": 1.278
+    },
+    "direction": "sly",
+    "duration": 5.04,
+    "language_code": "es",
+    "loudness_target": -20.99,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:08Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:08Z",
+    "seed": 547740087,
+    "sent": "Tienes las garras afiladas. Cortas muchas bolsas.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Tienes las garras afiladas. Cortas muchas bolsas.",
+    "text": "Tienes las garras afiladas. Cortas muchas bolsas.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM108a.mp3": {
     "marked": "2026-11-03T15:52:03Z",
     "reason": "no text; keeps the English",
     "review": "approved",
     "reviewed": "2026-11-03T16:00:05Z",
     "tool": "none"
+  },
+  "k/m/Hlo_KM109.mp3": {
+    "candidate": "01a1a3c3-a23e-72d6-94e4-a3f58ec47a41",
+    "checks": {
+      "english": 1.254,
+      "mean_volume": -20.8,
+      "pause": 0.0,
+      "ratio": 1.021
+    },
+    "direction": "sly",
+    "duration": 1.28,
+    "language_code": "es",
+    "loudness_target": -18.6,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:09Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:09Z",
+    "seed": 591827659,
+    "sent": "¿Amigo?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Amigo?",
+    "text": "¿Amigo?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM109F.mp3": {
+    "candidate": "01a1a3c3-a47a-77a0-9728-252dcbc6bf99",
+    "checks": {
+      "english": 1.254,
+      "mean_volume": -21.2,
+      "pause": 0.0,
+      "ratio": 1.085
+    },
+    "direction": "sly",
+    "duration": 1.36,
+    "language_code": "es",
+    "loudness_target": -18.6,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:10Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:10Z",
+    "seed": 1910222403,
+    "sent": "¿Amiga?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Amiga?",
+    "text": "¿Amiga?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM110.mp3": {
+    "candidate": "01a1a3be-40b6-7242-996c-89b498c3613e",
+    "checks": {
+      "english": 1.489,
+      "mean_volume": -22.9,
+      "pause": 0.0,
+      "ratio": 1.612
+    },
+    "direction": "sly",
+    "duration": 2.4,
+    "language_code": "es",
+    "loudness_target": -15.07,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:19Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:19Z",
+    "seed": 526387656,
+    "sent": "Habla con confianza.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Habla con confianza.",
+    "text": "Habla con confianza.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM112.mp3": {
+    "candidate": "01a1a3c3-a789-71ea-984d-ac7849f27a3d",
+    "checks": {
+      "english": 2.038,
+      "mean_volume": -24.8,
+      "pause": 0.0,
+      "ratio": 1.138
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -19.12,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:12Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:12Z",
+    "seed": 2141567763,
+    "sent": "Saludos, amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos, amigo.",
+    "text": "Saludos, amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM113.mp3": {
+    "candidate": "01a1a3c3-a982-73a3-ad2d-dd30bb8c20a3",
+    "checks": {
+      "english": 2.664,
+      "mean_volume": -22.6,
+      "pause": 0.0,
+      "ratio": 1.051
+    },
+    "direction": "sly",
+    "duration": 2.8,
+    "language_code": "es",
+    "loudness_target": -21.37,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:14Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:14Z",
+    "seed": 365409207,
+    "sent": "¿Qué trae a mi amigo por aquí?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué trae a mi amigo por aquí?",
+    "text": "¿Qué trae a mi amigo por aquí?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM114.mp3": {
+    "candidate": "01a1a3c3-aa33-7313-8136-ee82bdbd721d",
+    "checks": {
+      "english": 1.829,
+      "mean_volume": -23.3,
+      "pause": 0.0,
+      "ratio": 1.181
+    },
+    "direction": "sly",
+    "duration": 2.16,
+    "language_code": "es",
+    "loudness_target": -22.01,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:15Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:15Z",
+    "seed": 1994600861,
+    "sent": "¿Qué pasa, amigo?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué pasa, amigo?",
+    "text": "¿Qué pasa, amigo?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM114F.mp3": {
+    "candidate": "01a1a3be-415d-76ea-a9c8-e94c3d4d0535",
+    "checks": {
+      "english": 1.829,
+      "mean_volume": -23.3,
+      "pause": 0.0,
+      "ratio": 1.268
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -22.01,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:21Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:21Z",
+    "seed": 412622802,
+    "sent": "¿Qué pasa, amiga?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué pasa, amiga?",
+    "text": "¿Qué pasa, amiga?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM116.mp3": {
+    "candidate": "01a1a3c3-ad6c-77f6-8951-501400bb82d1",
+    "checks": {
+      "english": 1.855,
+      "mean_volume": -23.4,
+      "pause": 0.0,
+      "ratio": 1.509
+    },
+    "direction": "sly",
+    "duration": 2.8,
+    "language_code": "es",
+    "loudness_target": -21.4,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:17Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:17Z",
+    "seed": 1979932237,
+    "sent": "Que tu caza sea veloz, amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Que tu caza sea veloz, amigo.",
+    "text": "Que tu caza sea veloz, amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM117.mp3": {
+    "candidate": "01a1a3c3-af44-7731-9937-6b4268d17fcc",
+    "checks": {
+      "english": 1.776,
+      "mean_volume": -21.2,
+      "pause": 0.0,
+      "ratio": 1.396
+    },
+    "direction": "sly",
+    "duration": 2.48,
+    "language_code": "es",
+    "loudness_target": -19.87,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:18Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:18Z",
+    "seed": 2120476709,
+    "sent": "Bienvenido, amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Bienvenido, amigo.",
+    "text": "Bienvenido, amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM118.mp3": {
+    "candidate": "01a1a3c3-afeb-72c4-a539-b42816cfafc4",
+    "checks": {
+      "english": 2.534,
+      "mean_volume": -23.1,
+      "pause": 0.0,
+      "ratio": 1.073
+    },
+    "direction": "sly",
+    "duration": 2.72,
+    "language_code": "es",
+    "loudness_target": -21.97,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:19Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:19Z",
+    "seed": 1473816193,
+    "sent": "Ahí viene nuestro buen amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Ahí viene nuestro buen amigo.",
+    "text": "Ahí viene nuestro buen amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
   },
   "k/m/Hlo_KM119.mp3": {
     "candidate": "01a1a21c-6d65-7652-abe2-45f21086d0a3",
@@ -111806,6 +114560,35 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM120.mp3": {
+    "candidate": "01a1a3be-478e-77c8-891c-d00f8c8cedbf",
+    "checks": {
+      "english": 3.474,
+      "mean_volume": -20.8,
+      "pause": 0.461,
+      "ratio": 1.174
+    },
+    "direction": "sly",
+    "duration": 4.08,
+    "language_code": "es",
+    "loudness_target": -19.89,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:24Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:24Z",
+    "seed": 1559692826,
+    "sent": "Bienvenido, amigo. ¿Compartimos algo de azúcar?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Bienvenido, amigo. ¿Compartimos algo de azúcar?",
+    "text": "Bienvenido, amigo. ¿Compartimos algo de azúcar?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM121.mp3": {
     "candidate": "01a1a395-6876-725b-9e7a-1f8ae104bd57",
     "direction": "scratchy,sly",
@@ -111824,6 +114607,325 @@
     },
     "source_text": "Saludos a mi buen amigo, el guardia rojo.",
     "text": "Saludos a mi buen amigo, el guardia rojo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM121F.mp3": {
+    "candidate": "01a1a3c3-b49c-7470-975d-6f35d4c54347",
+    "checks": {
+      "english": 3.945,
+      "mean_volume": -26.4,
+      "pause": 0.0,
+      "ratio": 1.156
+    },
+    "direction": "sly",
+    "duration": 4.56,
+    "language_code": "es",
+    "loudness_target": -25.42,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:21Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:21Z",
+    "seed": 404564282,
+    "sent": "Saludos a mi buena amiga, la guardia roja.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buena amiga, la guardia roja.",
+    "text": "Saludos a mi buena amiga, la guardia roja.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM122F.mp3": {
+    "candidate": "01a1a3c3-b5f2-77b8-af19-3bafee9657b5",
+    "checks": {
+      "english": 3.37,
+      "mean_volume": -22.2,
+      "pause": 0.0,
+      "ratio": 1.187
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -21.31,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:23Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:23Z",
+    "seed": 2071899496,
+    "sent": "Saludos a mi buena amiga, la orca.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buena amiga, la orca.",
+    "text": "Saludos a mi buena amiga, la orca.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM123.mp3": {
+    "candidate": "01a1a3c3-b6cb-70d5-b9ec-061567232bd0",
+    "checks": {
+      "english": 3.474,
+      "mean_volume": -21.0,
+      "pause": 0.0,
+      "ratio": 1.151
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -19.32,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:24Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:24Z",
+    "seed": 501861847,
+    "sent": "Saludos a mi buen amigo, el nórdico.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buen amigo, el nórdico.",
+    "text": "Saludos a mi buen amigo, el nórdico.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM124.mp3": {
+    "candidate": "01a1a3c3-bd0c-7161-871a-be5647acb3fb",
+    "checks": {
+      "english": 3.762,
+      "mean_volume": -21.8,
+      "pause": 0.0,
+      "ratio": 0.999
+    },
+    "direction": "sly",
+    "duration": 3.76,
+    "language_code": "es",
+    "loudness_target": -20.75,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:28Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:28Z",
+    "seed": 880494102,
+    "sent": "Saludos a mi buen amigo, el imperial.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buen amigo, el imperial.",
+    "text": "Saludos a mi buen amigo, el imperial.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM124F.mp3": {
+    "candidate": "01a1a3be-4b49-75fb-8925-200acec168e7",
+    "checks": {
+      "english": 3.762,
+      "mean_volume": -21.8,
+      "pause": 0.0,
+      "ratio": 1.042
+    },
+    "direction": "sly",
+    "duration": 3.92,
+    "language_code": "es",
+    "loudness_target": -20.75,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:26Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:35Z",
+    "seed": 421407526,
+    "sent": "Saludos a mi buena amiga, la imperial.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buena amiga, la imperial.",
+    "text": "Saludos a mi buena amiga, la imperial.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM125F.mp3": {
+    "candidate": "01a1a3c3-be74-77d4-9c1a-7e6c4a7f3090",
+    "checks": {
+      "english": 3.501,
+      "mean_volume": -24.6,
+      "pause": 0.0,
+      "ratio": 1.188
+    },
+    "direction": "sly",
+    "duration": 4.16,
+    "language_code": "es",
+    "loudness_target": -23.46,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:29Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:29Z",
+    "seed": 353464049,
+    "sent": "Saludos a mi buena amiga, la áltmer.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buena amiga, la altmer.",
+    "text": "Saludos a mi buena amiga, la altmer.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM126F.mp3": {
+    "candidate": "01a1a3c3-be2c-7196-b256-aad30baa7c83",
+    "checks": {
+      "english": 3.239,
+      "mean_volume": -25.2,
+      "pause": 0.0,
+      "ratio": 1.284
+    },
+    "direction": "sly",
+    "duration": 4.16,
+    "language_code": "es",
+    "loudness_target": -24.1,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:35Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:35Z",
+    "seed": 1945647903,
+    "sent": "Saludos a mi buena amiga, la dúnmer.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buena amiga, la dunmer.",
+    "text": "Saludos a mi buena amiga, la dunmer.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM127F.mp3": {
+    "candidate": "01a1a3c3-c566-7787-a643-3df1cec09f53",
+    "checks": {
+      "english": 3.579,
+      "mean_volume": -21.9,
+      "pause": 0.0,
+      "ratio": 1.073
+    },
+    "direction": "sly",
+    "duration": 3.84,
+    "language_code": "es",
+    "loudness_target": -20.81,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:38Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:38Z",
+    "seed": 1446491404,
+    "sent": "Saludos a mi buena amiga, la bretona.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buena amiga, la bretona.",
+    "text": "Saludos a mi buena amiga, la bretona.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM128.mp3": {
+    "candidate": "01a1a3be-4c03-7451-a3f9-27ec60146af1",
+    "checks": {
+      "english": 3.37,
+      "mean_volume": -21.9,
+      "pause": 0.0,
+      "ratio": 1.068
+    },
+    "direction": "sly",
+    "duration": 3.6,
+    "language_code": "es",
+    "loudness_target": -20.58,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:40Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:40Z",
+    "seed": 1970807853,
+    "sent": "Saludos a mi buen amigo, el bosmer.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buen amigo, el bosmer.",
+    "text": "Saludos a mi buen amigo, el bosmer.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM129.mp3": {
+    "candidate": "01a1a3c3-c5af-751e-8140-5780b3c48cee",
+    "checks": {
+      "english": 3.448,
+      "mean_volume": -25.6,
+      "pause": 0.0,
+      "ratio": 1.16
+    },
+    "direction": "sly",
+    "duration": 4.0,
+    "language_code": "es",
+    "loudness_target": -24.11,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:40Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:40Z",
+    "seed": 1764398810,
+    "sent": "Saludos a mi buen amigo, el argoniano.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos a mi buen amigo, el argoniano.",
+    "text": "Saludos a mi buen amigo, el argoniano.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM130.mp3": {
+    "candidate": "01a1a3c3-c5ce-7004-aee5-6b195e98e672",
+    "checks": {
+      "english": 4.023,
+      "mean_volume": -23.0,
+      "pause": 0.0,
+      "ratio": 0.895
+    },
+    "direction": "sly",
+    "duration": 3.6,
+    "language_code": "es",
+    "loudness_target": -21.41,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:44Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:44Z",
+    "seed": 302010887,
+    "sent": "¡Vaya heridas! Preocupas a tus amigos.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Vaya heridas! Preocupas a tus amigos.",
+    "text": "¡Vaya heridas! Preocupas a tus amigos.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111857,6 +114959,64 @@
     "voice_id": "HHSi58s36bjSzww2yoTn",
     "voice_name": "Khajiit, male (auto, neutral)"
   },
+  "k/m/Hlo_KM132.mp3": {
+    "candidate": "01a1a3c3-cc86-706f-84c0-e4ff49091a2d",
+    "checks": {
+      "english": 2.273,
+      "mean_volume": -22.6,
+      "pause": 0.0,
+      "ratio": 0.985
+    },
+    "direction": "sly",
+    "duration": 2.24,
+    "language_code": "es",
+    "loudness_target": -21.44,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:46Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:46Z",
+    "seed": 951292815,
+    "sent": "¿Qué deseas, amo?",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¿Qué deseas, amo?",
+    "text": "¿Qué deseas, amo?",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM133.mp3": {
+    "candidate": "01a1a3be-52f5-70d1-921d-ebf5de249940",
+    "checks": {
+      "english": 3.083,
+      "mean_volume": -27.3,
+      "pause": 0.0,
+      "ratio": 0.96
+    },
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -25.61,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:44Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:44Z",
+    "seed": 472305362,
+    "sent": "Nuestro azúcar es tuyo, amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Nuestro azúcar es tuyo, amigo.",
+    "text": "Nuestro azúcar es tuyo, amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/Hlo_KM133F.mp3": {
     "candidate": "01a1a395-8677-744e-b79f-ae427d800c8a",
     "direction": "scratchy,sly",
@@ -111875,6 +115035,187 @@
     },
     "source_text": "Nuestro azúcar es tuyo, amiga.",
     "text": "Nuestro azúcar es tuyo, amiga.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM134.mp3": {
+    "candidate": "01a1a3c3-cc5c-7299-b6cb-48435916c051",
+    "checks": {
+      "english": 1.437,
+      "mean_volume": -25.3,
+      "pause": 0.0,
+      "ratio": 1.169
+    },
+    "direction": "sly",
+    "duration": 1.68,
+    "language_code": "es",
+    "loudness_target": -14.5,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:47Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:47Z",
+    "seed": 486842618,
+    "sent": "Saludos.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Saludos.",
+    "text": "Saludos.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM135.mp3": {
+    "candidate": "01a1a3c3-cdbd-7378-9ec6-3879a4c5a1b7",
+    "checks": {
+      "english": 2.717,
+      "mean_volume": -23.0,
+      "pause": 0.0,
+      "ratio": 1.119
+    },
+    "direction": "sly",
+    "duration": 3.04,
+    "language_code": "es",
+    "loudness_target": -22.17,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:48Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:48Z",
+    "seed": 287671128,
+    "sent": "Que tengas un día cálido, amigo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Que tengas un día cálido, amigo.",
+    "text": "Que tengas un día cálido, amigo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM136.mp3": {
+    "candidate": "01a1a3c3-d314-7016-9418-fd5805af12bf",
+    "checks": {
+      "english": 4.415,
+      "mean_volume": -22.5,
+      "pause": 0.0,
+      "ratio": 0.67
+    },
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -18.74,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:50Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:50Z",
+    "seed": 131012174,
+    "sent": "Mi buen amigo, es un honor.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Mi buen amigo, es un honor.",
+    "text": "Mi buen amigo, es un honor.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM137.mp3": {
+    "candidate": "01a1a3c3-d3a5-77c3-a169-8a255466512e",
+    "checks": {
+      "english": 2.795,
+      "mean_volume": -23.5,
+      "pause": 0.0,
+      "ratio": 1.088
+    },
+    "direction": "sly",
+    "duration": 3.04,
+    "language_code": "es",
+    "loudness_target": -22.24,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:51Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:51Z",
+    "seed": 104878507,
+    "sent": "Que camines sobre arenas cálidas.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Que camines sobre arenas cálidas.",
+    "text": "Que camines sobre arenas cálidas.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM138.mp3": {
+    "candidate": "01a1a3be-578f-757b-881d-669da1d49a85",
+    "checks": {
+      "english": 3.762,
+      "mean_volume": -26.8,
+      "pause": 0.415,
+      "ratio": 0.936
+    },
+    "direction": "sly",
+    "duration": 3.52,
+    "language_code": "es",
+    "loudness_target": -25.66,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:47Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:47Z",
+    "seed": 573673340,
+    "sent": "Un cálido saludo, amigo. Bienvenido.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Un cálido saludo, amigo. Bienvenido.",
+    "text": "Un cálido saludo, amigo. Bienvenido.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Hlo_KM139.mp3": {
+    "marked": "2026-11-03T23:28:12Z",
+    "reason": "grunt; keeps the English",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:49Z",
+    "tool": "none"
+  },
+  "k/m/Idl_KM001.mp3": {
+    "candidate": "01a1a3c3-d40a-7738-829c-4c42ed2f4b14",
+    "checks": {
+      "english": 2.873,
+      "mean_volume": -21.4,
+      "pause": 0.0,
+      "ratio": 0.78
+    },
+    "direction": "sly",
+    "duration": 2.24,
+    "language_code": "es",
+    "loudness_target": -18.46,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:52Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:52Z",
+    "seed": 1857304495,
+    "sent": "Dulce skooma.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Dulce skooma.",
+    "text": "Dulce skooma.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -111900,6 +115241,93 @@
     "review": "approved",
     "reviewed": "2026-11-03T16:00:15Z",
     "tool": "none"
+  },
+  "k/m/Idl_KM006.mp3": {
+    "candidate": "01a1a3c3-d96f-74df-9e63-a02efbbadda1",
+    "checks": {
+      "english": 1.489,
+      "mean_volume": -21.3,
+      "pause": 0.0,
+      "ratio": 1.021
+    },
+    "direction": "sly",
+    "duration": 1.52,
+    "language_code": "es",
+    "loudness_target": -19.31,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:54Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:54Z",
+    "seed": 1737220898,
+    "sent": "Oí algo.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Oí algo.",
+    "text": "Oí algo.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Idl_KM008.mp3": {
+    "candidate": "01a1a3c3-d9bd-73e7-acbd-f63721119f55",
+    "checks": {
+      "english": 2.116,
+      "mean_volume": -22.5,
+      "pause": 0.0,
+      "ratio": 1.096
+    },
+    "direction": "sly",
+    "duration": 2.32,
+    "language_code": "es",
+    "loudness_target": -20.09,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:37:56Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:37:56Z",
+    "seed": 644280805,
+    "sent": "Hay mucho que aprender.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Hay mucho que aprender.",
+    "text": "Hay mucho que aprender.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Idl_KM009.mp3": {
+    "candidate": "01a1a3be-57da-77f7-b2a8-06636eb5c54f",
+    "checks": {
+      "english": 4.493,
+      "mean_volume": -20.4,
+      "pause": 0.0,
+      "ratio": 0.677
+    },
+    "direction": "sly",
+    "duration": 3.04,
+    "language_code": "es",
+    "loudness_target": -19.06,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:31:54Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:31:54Z",
+    "seed": 1252155280,
+    "sent": "Dulce azúcar lunar.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Dulce azúcar lunar.",
+    "text": "Dulce azúcar lunar.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
   },
   "k/m/Srv_KM001.mp3": {
     "marked": "2026-11-03T15:52:04Z",
@@ -111964,6 +115392,174 @@
     "reviewed": "2026-11-03T16:00:21Z",
     "tool": "none"
   },
+  "k/m/Thf_KM001F.mp3": {
+    "candidate": "01a1a6d9-a6e7-727e-8cb8-17118957beec",
+    "direction": "sly,fuerte",
+    "duration": 3.36,
+    "language_code": "es",
+    "loudness_target": -19.06,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:57:32Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:57:32Z",
+    "seed": 1266426566,
+    "sent": "Ladrona. ¡No! ¡Ladrona!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Ladrona. ¡No! ¡Ladrona!",
+    "text": "Ladrona. ¡No! ¡Ladrona!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Thf_KM002F.mp3": {
+    "candidate": "01a1a3c3-df2f-70bc-8f91-e950a2f9ec08",
+    "checks": {
+      "english": 1.463,
+      "mean_volume": -29.8,
+      "pause": 0.325,
+      "ratio": 1.258
+    },
+    "direction": "sly",
+    "duration": 1.84,
+    "language_code": "es",
+    "loudness_target": -27.37,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:01Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:01Z",
+    "seed": 1381168409,
+    "sent": "¡Alto! ¡Ladrona!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Alto! ¡Ladrona!",
+    "text": "¡Alto! ¡Ladrona!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/Thf_KM004.mp3": {
+    "candidate": "01a1a3c3-e07a-70cc-acf5-f9b3cc951751",
+    "checks": {
+      "english": 1.698,
+      "mean_volume": -22.5,
+      "pause": 0.0,
+      "ratio": 1.413
+    },
+    "direction": "sly",
+    "duration": 2.4,
+    "language_code": "es",
+    "loudness_target": -18.22,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:06Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:06Z",
+    "seed": 333636699,
+    "sent": "¡No puedes escapar!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡No puedes escapar!",
+    "text": "¡No puedes escapar!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/bAtk_KM001.mp3": {
+    "candidate": "01a1a3c2-ce1d-7322-aece-4ab9e09c5b88",
+    "checks": {
+      "english": 2.612,
+      "mean_volume": -22.9,
+      "pause": 0.0,
+      "ratio": 0.827
+    },
+    "direction": "sly",
+    "duration": 2.16,
+    "language_code": "es",
+    "loudness_target": -20.44,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:11Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:11Z",
+    "seed": 986804208,
+    "sent": "¡Muerte a la bestia!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Muerte a la bestia!",
+    "text": "¡Muerte a la bestia!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/bAtk_KM003.mp3": {
+    "candidate": "01a1a3c2-d726-72bf-b539-cc160af5dbc6",
+    "checks": {
+      "english": 4.206,
+      "mean_volume": -24.6,
+      "pause": 0.366,
+      "ratio": 0.818
+    },
+    "direction": "sly",
+    "duration": 3.44,
+    "language_code": "es",
+    "loudness_target": -23.17,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:20Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:20Z",
+    "seed": 34201717,
+    "sent": "Tengo un hueso para ti. ¡Ven por él!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Tengo un hueso para ti. ¡Ven por él!",
+    "text": "Tengo un hueso para ti. ¡Ven por él!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/bAtk_KM004.mp3": {
+    "candidate": "01a1a3bd-e977-74a2-b079-8181d5f4032c",
+    "checks": {
+      "english": 4.806,
+      "mean_volume": -24.7,
+      "pause": 0.0,
+      "ratio": 0.732
+    },
+    "direction": "sly",
+    "duration": 3.52,
+    "language_code": "es",
+    "loudness_target": -22.93,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-03T23:32:50Z",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:32:50Z",
+    "seed": 1078582326,
+    "sent": "¡He peleado contra guars más feroces que tú!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡He peleado contra guars más feroces que tú!",
+    "text": "¡He peleado contra guars más feroces que tú!",
+    "tone": "aggressive",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
   "k/m/bFle_KM001.mp3": {
     "candidate": "01a1a21c-12a9-7256-9ec5-331d987ec8ca",
     "duration": 2.4,
@@ -111981,6 +115577,35 @@
     },
     "source_text": "¡Socorro! ¡Una bestia!",
     "text": "¡Socorro! ¡Una bestia!",
+    "tone": "fear",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/bFle_KM003.mp3": {
+    "candidate": "01a1a3c2-d8bd-7120-a806-822e1eaa88fc",
+    "checks": {
+      "english": 4.676,
+      "mean_volume": -24.8,
+      "pause": 0.0,
+      "ratio": 0.633
+    },
+    "direction": "sly",
+    "duration": 2.96,
+    "language_code": "es",
+    "loudness_target": -20.68,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:58:56Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:58:56Z",
+    "seed": 399159366,
+    "sent": "¡Vete! ¡No tengo golosinas!",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "¡Vete! ¡No tengo golosinas!",
+    "text": "¡Vete! ¡No tengo golosinas!",
     "tone": "fear",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -112012,6 +115637,29 @@
       "length ratio 0.58 against the bank's 1.20"
     ],
     "text": "¡Rápido, rápido! ¡Último barco a Solstheim! Hasta que salga el siguiente. Ja, ja, ja.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "HHSi58s36bjSzww2yoTn",
+    "voice_name": "Khajiit, male (auto, neutral)"
+  },
+  "k/m/bIdl_KM002.mp3": {
+    "candidate": "01a1a6d8-92e5-7572-b1a4-8ad9ec562dd8",
+    "direction": "sly",
+    "duration": 7.04,
+    "language_code": "es",
+    "loudness_target": -20.24,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-04T13:56:21Z",
+    "review": "approved",
+    "reviewed": "2026-11-04T13:56:21Z",
+    "seed": 427929234,
+    "sent": "[Wet loogie spit] ¡Toma! Trágate eso, pececito carnicero. Un bonito regalo de S'virr.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "[Carraspea y escupe] ¡Toma! Trágate eso, pececito carnicero. Un bonito regalo de S'virr.",
+    "text": "[Wet loogie spit] ¡Toma! Trágate eso, pececito carnicero. Un bonito regalo de S'virr.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "HHSi58s36bjSzww2yoTn",
@@ -112064,6 +115712,13 @@
     "reason": "no text; keeps the English",
     "review": "approved",
     "reviewed": "2026-11-03T22:44:47Z",
+    "tool": "none"
+  },
+  "k/m/int_OP009.mp3": {
+    "marked": "2026-11-03T23:28:13Z",
+    "reason": "no text; keeps the English",
+    "review": "approved",
+    "reviewed": "2026-11-03T23:32:52Z",
     "tool": "none"
   },
   "n/m/Atk_NM001.mp3": {

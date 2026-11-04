@@ -1654,3 +1654,11 @@ Rule: A cry is spelled only as a short Spanish interjection, letters stretched a
 Why: core had copied PfP's English transcriptions ("Sssgrrargh.") letter for letter, which a Spanish player reads as nonsense (owner, 2026-11-03).
 
 Rejected: a bracket for every cry (it drops readable spellings and the "¡Ungh!" call); bracketing every growl that opens on H or R (combat subtitles would turn mostly into brackets).
+
+## DEC-0573. A Khajiit calls the player "it" with neuter "eso" (2026-11-03)
+
+Rule: Where a Khajiit speaks of the player it faces as "it", the Spanish names the player with neuter "eso" and its masculine agreement, which fits a player of either sex ("Eso tiene heridas.", "Eso está enfermo.", "¿Por qué se acerca eso?"). Pick a verb that cannot read as a remark about a situation: "It will leave. Now." is "Eso se larga. Ahora mismo."
+
+Why: the English denies the player personhood; with the subject dropped the Spanish read as polite "usted" or as talk of someone else, and "Este" or "enfermo" alone assumed a male player (owner, 2026-11-03, after a second opinion).
+
+Rejected: "esto" (points at something by the speaker); "esa cosa" or "el bicho" (add a noun the English lacks); "Eso se va" or "se irá" (heard as "that will pass"); subjectless lines (the insult is lost).

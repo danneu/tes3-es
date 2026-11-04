@@ -21890,53 +21890,6 @@
     "flags": "",
     "id": "1452627269936027494",
     "prev_id": "19737846666220601",
-    "next_id": "1452627269936027494F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Khajiit",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\k\\f\\Hlo_KF079.mp3",
-    "text": "Este tiene heridas.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcHealth",
-        "comparison": "LessEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCHealth=>50"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1452627269936027494F",
-    "prev_id": "1452627269936027494",
     "next_id": "2114312152750030343",
     "data": {
       "dialogue_type": "Voice",
@@ -21951,8 +21904,8 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\f\\Hlo_KF079F.mp3",
-    "text": "Esta tiene heridas.",
+    "sound_path": "vo\\k\\f\\Hlo_KF079.mp3",
+    "text": "Eso tiene heridas.",
     "filters": [
       {
         "index": 0,
@@ -21964,17 +21917,6 @@
           "type": "Integer",
           "data": 50
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCHealth=>50"
@@ -21983,7 +21925,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2114312152750030343",
-    "prev_id": "1452627269936027494F",
+    "prev_id": "1452627269936027494",
     "next_id": "1127795083269724760",
     "data": {
       "dialogue_type": "Voice",
@@ -22226,7 +22168,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF072.mp3",
-    "text": "¿No tiene amo?",
+    "text": "¿No tiene amo, eso?",
     "filters": [
       {
         "index": 0,
@@ -23443,7 +23385,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF052.mp3",
-    "text": "Se acerca. ¿Qué quiere?",
+    "text": "Eso se acerca. ¿Qué quiere?",
     "filters": [
       {
         "index": 0,
@@ -23464,53 +23406,6 @@
     "flags": "",
     "id": "2194027697350028081",
     "prev_id": "421425465259092219",
-    "next_id": "2194027697350028081F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Female",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Khajiit",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\k\\f\\Hlo_KF051.mp3",
-    "text": "Está enfermo.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcCommonDisease",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCCommonDisease=0"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2194027697350028081F",
-    "prev_id": "2194027697350028081",
     "next_id": "83197591824310686",
     "data": {
       "dialogue_type": "Voice",
@@ -23525,24 +23420,13 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\f\\Hlo_KF051F.mp3",
-    "text": "Está enferma.",
+    "sound_path": "vo\\k\\f\\Hlo_KF051.mp3",
+    "text": "Eso está enfermo.",
     "filters": [
       {
         "index": 0,
         "filter_type": "Function",
         "function": "PcCommonDisease",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {
@@ -23557,7 +23441,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "83197591824310686",
-    "prev_id": "2194027697350028081F",
+    "prev_id": "2194027697350028081",
     "next_id": "254381028201944371",
     "data": {
       "dialogue_type": "Voice",
@@ -23573,7 +23457,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF050.mp3",
-    "text": "No tiene ropa.",
+    "text": "Eso no tiene ropa.",
     "filters": [
       {
         "index": 0,
@@ -23811,7 +23695,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF044.mp3",
-    "text": "¿Por qué se acerca?",
+    "text": "¿Por qué se acerca eso?",
     "filters": [
       {
         "index": 1,
@@ -25173,7 +25057,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\f\\Hlo_KF021.mp3",
-    "text": "Se irá. Ahora mismo.",
+    "text": "Eso se larga. Ahora mismo.",
     "filters": [
       {
         "index": 0,
@@ -27263,7 +27147,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM127.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM127F.mp3",
     "text": "Saludos a mi buena amiga, la bretona.",
     "filters": [
       {
@@ -27357,7 +27241,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM126.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM126F.mp3",
     "text": "Saludos a mi buena amiga, la dunmer.",
     "filters": [
       {
@@ -27451,7 +27335,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM125.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM125F.mp3",
     "text": "Saludos a mi buena amiga, la altmer.",
     "filters": [
       {
@@ -27545,7 +27429,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM124.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM124F.mp3",
     "text": "Saludos a mi buena amiga, la imperial.",
     "filters": [
       {
@@ -27733,7 +27617,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM122.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM122F.mp3",
     "text": "Saludos a mi buena amiga, la orca.",
     "filters": [
       {
@@ -27827,7 +27711,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM121.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM121F.mp3",
     "text": "Saludos a mi buena amiga, la guardia roja.",
     "filters": [
       {
@@ -28339,7 +28223,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM114.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM114F.mp3",
     "text": "¿Qué pasa, amiga?",
     "filters": [
       {
@@ -28671,7 +28555,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM109.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM109F.mp3",
     "text": "¿Amiga?",
     "filters": [
       {
@@ -29085,7 +28969,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM102.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM102F.mp3",
     "text": "Un cálido saludo. ¿La argoniana quiere hablar?",
     "filters": [
       {
@@ -29179,7 +29063,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM101.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM101F.mp3",
     "text": "Un cálido saludo. ¿La bosmer quiere hablar?",
     "filters": [
       {
@@ -29273,7 +29157,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM100.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM100F.mp3",
     "text": "Un cálido saludo. ¿La bretona quiere hablar?",
     "filters": [
       {
@@ -29649,7 +29533,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM096.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM096F.mp3",
     "text": "Un cálido saludo. ¿La nórdica quiere hablar?",
     "filters": [
       {
@@ -30466,53 +30350,6 @@
     "flags": "",
     "id": "1272166101854514945",
     "prev_id": "12382650354912561",
-    "next_id": "1272166101854514945F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Khajiit",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM079.mp3",
-    "text": "Este tiene heridas.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcHealthPercent",
-        "comparison": "LessEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCHealth=>50"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1272166101854514945F",
-    "prev_id": "1272166101854514945",
     "next_id": "14186272332610210169",
     "data": {
       "dialogue_type": "Voice",
@@ -30528,7 +30365,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM079.mp3",
-    "text": "Esta tiene heridas.",
+    "text": "Eso tiene heridas.",
     "filters": [
       {
         "index": 0,
@@ -30540,17 +30377,6 @@
           "type": "Integer",
           "data": 50
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";PCHealth=>50"
@@ -30559,7 +30385,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14186272332610210169",
-    "prev_id": "1272166101854514945F",
+    "prev_id": "1272166101854514945",
     "next_id": "314571565735429552",
     "data": {
       "dialogue_type": "Voice",
@@ -30804,7 +30630,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM072.mp3",
-    "text": "¿No tiene amo?",
+    "text": "¿No tiene amo, eso?",
     "filters": [
       {
         "index": 0,
@@ -31485,7 +31311,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM064.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM064F.mp3",
     "text": "¿Qué necesita la nórdica?",
     "filters": [
       {
@@ -31579,7 +31405,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM063.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM063F.mp3",
     "text": "¿Qué necesita la orca?",
     "filters": [
       {
@@ -32021,7 +31847,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM052.mp3",
-    "text": "Se acerca. ¿Qué quiere?",
+    "text": "Eso se acerca. ¿Qué quiere?",
     "filters": [
       {
         "index": 0,
@@ -32042,53 +31868,6 @@
     "flags": "",
     "id": "2817228302854432675",
     "prev_id": "1627915676300336372",
-    "next_id": "2817228302854432675F",
-    "data": {
-      "dialogue_type": "Voice",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Male",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "Khajiit",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM051.mp3",
-    "text": "Está enfermo.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcCommonDisease",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";PCCommonDisease=0"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2817228302854432675F",
-    "prev_id": "2817228302854432675",
     "next_id": "708719557757518168",
     "data": {
       "dialogue_type": "Voice",
@@ -32103,24 +31882,13 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM051F.mp3",
-    "text": "Está enferma.",
+    "sound_path": "vo\\k\\m\\Hlo_KM051.mp3",
+    "text": "Eso está enfermo.",
     "filters": [
       {
         "index": 0,
         "filter_type": "Function",
         "function": "PcCommonDisease",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
         "comparison": "Equal",
         "id": "",
         "value": {
@@ -32135,7 +31903,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "708719557757518168",
-    "prev_id": "2817228302854432675F",
+    "prev_id": "2817228302854432675",
     "next_id": "4432132602500219929",
     "data": {
       "dialogue_type": "Voice",
@@ -32151,7 +31919,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM050.mp3",
-    "text": "¿No tiene ropa?",
+    "text": "¿Eso no tiene ropa?",
     "filters": [
       {
         "index": 0,
@@ -32389,7 +32157,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM044.mp3",
-    "text": "¿Por qué se acerca?",
+    "text": "¿Por qué se acerca eso?",
     "filters": [
       {
         "index": 1,
@@ -32791,7 +32559,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM037.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM037F.mp3",
     "text": "¿La bretona sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -32885,7 +32653,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM036.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM036F.mp3",
     "text": "¿La dunmer sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -32979,7 +32747,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM035.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM035F.mp3",
     "text": "¿La altmer sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -33073,7 +32841,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM034.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM034F.mp3",
     "text": "¿La imperial sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -33167,7 +32935,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM033.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM033F.mp3",
     "text": "¿La nórdica sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -33261,7 +33029,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM032.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM032F.mp3",
     "text": "¿La orca sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -33355,7 +33123,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM031.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM031F.mp3",
     "text": "¿La guardia roja sabe hablar? ¿Puede articular palabras?",
     "filters": [
       {
@@ -33606,7 +33374,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM025.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM025F.mp3",
     "text": "La que viene de lejos habla demasiado.",
     "filters": [
       {
@@ -33751,7 +33519,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "vo\\k\\m\\Hlo_KM021.mp3",
-    "text": "Se irá. Ahora mismo.",
+    "text": "Eso se larga. Ahora mismo.",
     "filters": [
       {
         "index": 0,
@@ -34251,7 +34019,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM010.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM010F.mp3",
     "text": "Vuelve al pantano, lagarta.",
     "filters": [
       {
@@ -34453,7 +34221,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "vo\\k\\m\\Hlo_KM006.mp3",
+    "sound_path": "vo\\k\\m\\Hlo_KM006F.mp3",
     "text": "Ah, otra reina de la nada con orejas puntiagudas.",
     "filters": [
       {

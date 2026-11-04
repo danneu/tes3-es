@@ -415,9 +415,12 @@ class State:
 
     # Set by `listed`; a State the tests build by hand starts without it.
     _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
+    # Names the command in what it prints; set again by `__init__`.
+    tool: str = "voice-ui"
 
-    def __init__(self, repo_root: Path, mw_data: Path) -> None:
+    def __init__(self, repo_root: Path, mw_data: Path, tool: str = "voice-ui") -> None:
         layout = tree()
+        self.tool = tool
         self.repo_root = repo_root
         self.mw_data = mw_data
         self.vo_root = mw_data / "Sound" / "Vo"
@@ -565,7 +568,7 @@ class State:
             found = catalog.cached(bundle.cache_path)
             if found is None:
                 raise LayerUnreadable(bundle.layer, stale)
-            print(f"voice-ui: {bundle.layer}'s lines are read-only: {stale}",
+            print(f"{self.tool}: {bundle.layer}'s lines are read-only: {stale}",
                   file=sys.stderr, flush=True)
             for entry in found.files:
                 entry["read_only"] = stale

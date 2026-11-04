@@ -243,6 +243,13 @@ class FillTests(unittest.TestCase):
         baseline.fill(self.state, ["n/m"])
         self.assertIn("¿Qué quieres?", self.sent())
 
+    def test_a_take_of_an_old_text_is_made_again(self) -> None:
+        self.bundle.store.write_candidate("n/m/Hlo_2.mp3", store.uuid7(), b"raw",
+                                          {"text": "¿Qué querías?", "source_text": "¿Qué querías?",
+                                           "duration": 2.0})
+        baseline.fill(self.state, ["n/m"])
+        self.assertIn("¿Qué quieres?", self.sent())
+
     def test_a_fill_never_overwrites_a_clip_a_mark_or_a_voice(self) -> None:
         self.fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
         self.bundle.store.mark_skip("n/m/Hlo_2.mp3", "grunt", self.fixture.audio)

@@ -366,8 +366,9 @@ def auto_mark(state: server.State, entries: list[dict[str, Any]],
 def unfilled(state: server.State, entries: list[dict[str, Any]],
              report: Report) -> list[dict[str, Any]]:
     """The bank's lines to take: Spanish text, no clip, no no-speech mark
-    and no unheard candidate. Female twins whose texts differ are left out
-    and reported."""
+    and no unheard candidate of the line's current text: a take made before
+    the text changed says the old words. Female twins whose texts differ are
+    left out and reported."""
     spanish = state.spanish_paths()
     skipped = {path.casefold() for path in state.skipped_paths()}
     with_candidates = state.candidate_paths()
@@ -378,8 +379,11 @@ def unfilled(state: server.State, entries: list[dict[str, Any]],
         if not (entry["spanish"] or "").strip() or folded in spanish or folded in skipped:
             continue
         owner = state.bundle_for(entry).store
-        if folded in with_candidates and server.unheard(
-                owner.candidates(path), owner.provenance_for(path) or {}, False):
+        text = entry["spanish"].strip()
+        if folded in with_candidates and any(
+                (candidate.get("source_text") or text).strip() == text
+                for candidate in server.unheard(
+                    owner.candidates(path), owner.provenance_for(path) or {}, False)):
             continue
         if entry.get("twin_of") and catalog.differing_texts(entry.get("twin_texts") or []):
             report.split_twins.append(path)
@@ -690,7 +694,7 @@ def main(argv: list[str] | None = None) -> int:
               f"speak with core's voice, so clone {args.bank} without --layer",
               file=sys.stderr)
         return 1
-    state = server.State(server.REPO_ROOT, server.mw_data_dir())
+    state = server.State(server.REPO_ROOT, server.mw_data_dir(), tool=f"voice-{args.command}")
     try:
         if args.command == "clone":
             clone(state, args.bank, args.dry_run, args.tone)
