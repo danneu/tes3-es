@@ -16,7 +16,7 @@ the strings, so a list is never older than the store:
            Spanish clip whose owners disagree), own, core, reviewed,
            voiced (a line on a Spanish clip that keeps the clip's text
            though the mod's English differs, plan D4: the layer's
-           DEVIATIONS.md names them by this reason), inherited (a new line
+           DEVIATIONS.md names them by this reason), inherited (a line
            that takes the Spanish of core's lines on its clip with its
            English, tools/mods/generate.py#clip_donors), and the refusals
            of such a line, partners (they disagree), audience (they fit no

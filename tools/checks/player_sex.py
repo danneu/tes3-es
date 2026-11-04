@@ -903,8 +903,9 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     whole (tools/mods/overrides.py) is no pair: `mod_unsplit` judges it. A
     line the layer splits itself (`split`), or splits as the parent splits
     its donors (tools/mods/generate.py#Generator.donor_split, the twins the
-    strings report names with their donors), is an accepted pair of its own.
-    `maps` is the layer's, when the caller has loaded them."""
+    strings report names with their donors), is an accepted pair of its own,
+    in place of any parent row for its id; one its donors keep whole
+    (generate.py#donor_whole) is no pair. `maps` is the layer's, when the caller has loaded them."""
     from tools.checks import load_order  # noqa: E402
     from tools.mods import generate  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
@@ -919,10 +920,15 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     index.renamed = renamed_topics(layout.place(parent, "topics"))
     pairs = read_table(str(layout.place(parent, "player-sex-pairs")))
     whole = maps.unsplit_lines()
+    strings = generate.read_strings(layout, name)
+    # A line that takes its donors' Spanish has their shape, not its
+    # partner's: split as they are (`donor_twins`, below) or kept whole.
+    donated = donor_lines(strings)
     rows: list[PairRow] = []
     for row in pairs.rows:
         found = index.find(live.plugin, row.male_id, row.dialogue)
-        if len(found) != 1 or (found[0].topic.lower(), row.male_id.lower()) in whole:
+        if len(found) != 1 or (found[0].topic.lower(), row.male_id.lower()) in whole \
+                or (found[0].topic.lower(), row.male_id.lower()) in donated:
             continue
         twin = found[0].after() or {}
         rows.append(PairRow(live.plugin, row.male_id, row.dialogue,
@@ -939,7 +945,7 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
                             "accepted", f"split by {override.where} ({override.dev})"))
     # The lines split as the parent splits their donors: their twins take
     # the donor twins' text, so the pair is the parent's, accepted there.
-    for topic, pid, donors in donor_twins(generate.read_strings(layout, name)):
+    for topic, pid, donors in donor_twins(strings):
         found = [item for item in index.find(live.plugin, pid, "")
                  if item.topic.lower() == topic.lower()]
         male = found[0] if len(found) == 1 else None

@@ -73,14 +73,16 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     gone = {(fold(item.topic), fold(rid)) for item in placed if merge.deleted(item.record)
             for rid in [item.id] + [str(rec.get('id'))
                                     for rec, _of in maps.copies(item.topic, item.id)]}
-    # A line the layer keeps whole (tools/mods/overrides.py) deletes its copies.
+    # A line the layer keeps whole (tools/mods/overrides.py), or its donors
+    # keep whole (generate.py#donor_whole), deletes its copies.
+    from tools.mods.generate import donor_split, donor_whole  # noqa: E402
     gone |= {(fold(item.topic), fold(rec.get('id'))) for item in placed
              if maps.unsplit(topic, item.record) is not None
+             or donor_whole(maps, item.record, item.topic, item.id)
              for rec, _of in maps.copies(item.topic, item.id)}
     # A line the layer splits by player sex (tools/mods/overrides.py), or
     # splits as the parent splits its donors (generate.py#donor_split), takes
     # its twin right after it.
-    from tools.mods.generate import donor_split  # noqa: E402
     split = {(fold(item.topic), fold(item.id)) for item in placed
              if not merge.deleted(item.record) and (
                  maps.split(topic, item.record) is not None

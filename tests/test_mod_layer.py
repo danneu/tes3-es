@@ -1699,6 +1699,94 @@ class DonorSplitTests(Fixture):
                       self.error())
 
 
+class MovedLineCheckTests(Fixture):
+    """docs/plans/impl/261104-1048-pfp-clip-partners.md D4(b): the checks on a
+    line paired by id that follows its donors' split, not its partner's
+    (PO11)."""
+
+    def setup_line(self, k1_split: bool, k2_split: bool, change: str = '',
+                   store: list[Record] | None = None) -> list[Record]:
+        """Core as tests/test_mod_voice.py#MovedLineTests has it; the mod
+        moves k2 onto k1's clip with k1's English, and `change` declares an
+        override row on it."""
+        import test_mod_voice as voice
+        records = voice.MovedLineTests.source()
+        self.make(records=records, core_files=voice.MovedLineTests.core(k1_split, k2_split),
+                  store=[fx.header_own(records)] + (store or []))
+        if k2_split:
+            write(self.tree.place('core', 'player-sex-pairs'), '\n'.join(
+                player_sex.HEAD + [f'{fx.PLUGIN_DIR}\tk2\t\tm\tf\taccepted\tSplit for "ella".'])
+                + '\n')
+        if change:
+            write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+            write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+                  + '\t'.join(('DialogueInfo:kept:k2', change, overrides.filters_fingerprint([]),
+                               'DEV-ED-1: a test row')) + '\n')
+        return records
+
+    def test_an_unsplit_partner_over_split_donors_splits_and_passes(self) -> None:
+        records = self.setup_line(True, False)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['text'], lines[r]['filters']) for r in ('k2', 'k2F')],
+                         [('Uno.', [fx.pc_sex(0)]), ('Una.', [fx.pc_sex(1)])])
+        self.assertEqual(generate.mapped_keys(Maps(self.tree, 'ed'), records[8], records[7]),
+                         [('DialogueInfo', 'kept', 'k2'), ('DialogueInfo', 'kept', 'k2f')])
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k1F', 'k2', 'k2F'])
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([(row.male_id, row.state, row.note) for row in table.rows],
+                         [('k2', 'accepted', 'split as its donors are (kept:k1F)')])
+        self.assertEqual(player_sex.check(table, index), [])
+
+    def test_its_own_split_row_is_redundant_and_pruned(self) -> None:
+        twin = fx.own('DialogueInfo', 'k2F', {'text': 'Kept one.'}, text='Una, nuestra.',
+                      _topic='kept')
+        self.setup_line(True, False, 'split', [twin])
+        self.assertIn('the split row is redundant', self.error())
+        done = generate.prune(self.tree, 'ed')
+        self.assertEqual((done.splits, done.fields),
+                         (['DialogueInfo:kept:k2'], ['DialogueInfo:kept:k2f text']))
+        self.assertEqual(overrides.read(self.tree, 'ed').rows, {})
+        self.assertEqual(self.by_id(self.passes())['k2F']['text'], 'Una.')
+        again = generate.prune(self.tree, 'ed')
+        self.assertEqual((again.splits, again.fields), ([], []))
+
+    def test_a_split_partner_over_unsplit_donors_stays_whole_and_passes(self) -> None:
+        # Its copy goes as under an `unsplit` row, and core's pair row for it
+        # asks for no twin.
+        records = self.setup_line(False, True)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual((lines['k2']['text'], lines['k2']['filters'], lines['k2F']['flags']),
+                         ('Uno.', [], 'DELETED'))
+        self.assertEqual(generate.mapped_states(Maps(self.tree, 'ed'), records[8], records[7]),
+                         [(('DialogueInfo', 'kept', 'k2'), False),
+                          (('DialogueInfo', 'kept', 'k2f'), True)])
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k2'])
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual(table.rows, [])
+        self.assertEqual(player_sex.check(table, index), [])
+
+    def test_its_unsplit_row_is_redundant_and_pruned(self) -> None:
+        self.setup_line(False, True, 'unsplit')
+        self.assertIn('the unsplit row is redundant', self.error())
+        done = generate.prune(self.tree, 'ed')
+        self.assertEqual(done.splits, ['DialogueInfo:kept:k2'])
+        self.assertEqual(overrides.read(self.tree, 'ed').rows, {})
+        self.passes()
+        self.assertEqual(generate.prune(self.tree, 'ed').splits, [])
+
+    def test_a_split_partner_over_split_donors_keeps_one_pair_row(self) -> None:
+        self.setup_line(True, True)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([lines[r]['text'] for r in ('k2', 'k2F')], ['Uno.', 'Una.'])
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([(row.male_id, row.state, row.note) for row in table.rows],
+                         [('k2', 'accepted', 'split as its donors are (kept:k1F)')])
+        self.assertEqual(player_sex.check(table, index), [])
+
+
 class RunnerTests(Fixture):
     """PO9 and PO4: the root run holds each mod layer's set, in order, and
     a receipt vouches for the mod source it read."""

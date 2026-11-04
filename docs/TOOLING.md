@@ -1196,10 +1196,10 @@ Why: the owner reviews a mod's clips with core's tag and direction history in vi
 
 Rejected: one UI per layer (RI7); checking staleness on every write (each core promote would lock the mod's lines until a rebuild; owner's choice).
 
-## TOOL-0574. A new mod line takes the Spanish of the parent's lines on its clip with its English (2026-11-04)
+## TOOL-0574. A mod line takes the Spanish of the parent's lines on its clip with its English (2026-11-04)
 
-Rule: A voiced mod line with no partner by id takes its donors' Spanish: the parent's live lines on its clip whose master text or `said` English is its own (`tools/mods/generate.py#clip_donors`). Donors must agree per PcSex audience; the line takes its sex's or the only one, else is refused. Donors split by player sex split it too, its twin `<id>F` taking their female Spanish and twin sound rule; an `unsplit` row keeps it whole. Its own entries and `split` rows are unused unless an `own-text` row keeps one; `generate prune` deletes them and its verdict rows, save `full-slots`. The scan reads the winning donors' rows. No mod layer can be a parent yet.
+Rule: A mod line with no partner by id, or whose English left its partner's and `said` row's, takes its donors' Spanish: the parent's other live lines on its clip whose master text or `said` English is its own (`tools/mods/generate.py#clip_donors`). Donors must agree per PcSex audience; the line takes its sex's or the only one. It follows their player-sex split: twin `<id>F` takes their female Spanish and sound; over unsplit donors a split partner's copies go deleted; an `unsplit` row keeps it whole. Own entries and rows repeating that split are unused (`own-text` keeps one); `generate prune` deletes them and verdicts, save `full-slots`. The scan reads winning donors' rows. No mod parent yet.
 
-Why: PfP re-adds vanilla lines under new ids; their own Spanish drifted, and a published clip failed the build (plan/261104-1048).
+Why: PfP re-adds vanilla lines under new ids; own Spanish drifted, and a published clip failed the build (plan/261104-1048).
 
 Rejected: matching by English alone; pairing by the donor's id; picking among disagreeing donors (plan/261104-1048/RI1, RI2, RI6).

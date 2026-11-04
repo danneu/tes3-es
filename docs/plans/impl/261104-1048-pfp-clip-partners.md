@@ -91,10 +91,13 @@ not committed; C1's report gives the numbers the tool computes.
   - (a) Donors split by core, mod line with `PcSex Equal 0` or `Equal 1`:
     the line takes that half's text and gets no twin. With `Equal 1`, it
     also plays the donor twin's sound, as below.
-  - (b) The partner's halves by id (`Maps.copies`) set the audience. A
-    split partner needs split donors and an unsplit partner needs
-    unsplit donors; any other pairing is refused (R2). Each half takes
-    its own group's text.
+  - (b) The donors set the audience, not the partner's halves (owner,
+    Q4). Over split donors the line splits as in (a): the twin is
+    `align.twin_id(<partner id>)`, refused if taken (R5), and a `split`
+    row there is redundant. Over unsplit donors, a split partner's
+    copies go out deleted, as under an `unsplit` row, and the line takes
+    the donors' one text. A split partner over split donors needs their
+    twin sound rule. Each half takes its own group's text.
   - Sound, in every case: a female half plays the donor twin's rule
     applied to the mod's path. That means path plus F where the donor
     twin has its own clip, else the male path. The rule holds whether or
@@ -225,8 +228,14 @@ string refusal (`STRING_REASONS`) where it is one.
   (`CLIP_PARTNERS`).
 - R2. The audience does not fit: unsplit donors whose groups the line
   cannot pick from; split donors mixed with unsplit ones; twin sound
-  rules that differ; or, in case (b), a partner split that the donors do
-  not match (`CLIP_AUDIENCE`).
+  rules that differ; or, in case (b), a split partner over split donors
+  with another twin sound rule (`CLIP_AUDIENCE`).
+- R2b. Case (b), a split partner over unsplit donors whose live twin
+  (the winning version of each copy) differs from its male half in
+  filters other than PcSex, result script or quest flags, or whose
+  Choice labels or script literals differ by player sex. Deleting that
+  twin would lose behavior or wording, so the line is refused.
+  `align._shared_with_twin` ignores literals and is not enough here.
 - R3. Split donors, and the mod tests PcSex other than `Equal 0` or
   `Equal 1` (`SPLIT_CLASH`).
 - R4. Split donors, no free slot and no `unsplit` row (`SPLIT_FULL`).
@@ -303,8 +312,14 @@ These are fixture tests in `tests/test_mod_voice.py` (text) and
   - Once the clip is published, the clip's words win.
 - PO11. Case (b): a moved line with the donor's English inherits before
   and after publication. A split partner's halves take their groups'
-  texts. A split partner over unsplit donors, or over donors with
-  another twin sound rule, is refused.
+  texts. An unsplit partner over split donors splits, with twin
+  `<partner id>F`, and its own `split` row is pruned. A split partner
+  over unsplit donors is kept whole: its copies are deleted, and
+  `mapped_states`, `topic_order`, `esm-reverts` and `mod_pairs` count
+  that as they count an `unsplit` row, with no doubled pair row. R2b
+  refuses a twin replaced on its own by a later parent file with its own
+  script, and one whose Choice labels differ. A split partner over donors
+  with another twin sound rule is refused.
 - PO12. `full-slots` is checked as follows.
   - It passes on a line occupying slots 0 to 5 whose published clip
     says its text.
@@ -360,7 +375,7 @@ The commits land in the order listed. Every commit passes
   - The body lists the records changed beyond the request: the 18 twin
     texts and the twins now on core's `F` clips. The orchestrator amends
     the TOOLING entry.
-- [ ] C3. feat(mods): the same rule for a line paired by id
+- [x] C3. feat(mods): the same rule for a line paired by id
   (D1(b), D4(b)).
   - Prunes the 92 E5 entries.
   - PO11, and the time again.
@@ -372,8 +387,8 @@ The commits land in the order listed. Every commit passes
   ancestor's built plugin (`generate.read_built`), and the English side
   takes its pinned source. Then C1's refusal goes.
 - [ ] FU2. Time `python3 -m tools.mods.generate build --layer pfp`, best
-  of three, at dfc37826 and after C1, once the owner says the machine is
-  idle.
+  of three, at dfc37826 and after each of C1, C2 and C3, once the owner
+  says the machine is idle.
 - [ ] FU3. `tools/mods/batch.py#shown_es` shows an empty Spanish for an
   inherited or voiced string, whose `core_es` is None.
 
@@ -384,6 +399,10 @@ The commits land in the order listed. Every commit passes
   DECISIONS, and the implementer edits DEVIATIONS.md.
 - Q2. An inherited line takes its donor's player-sex verdict (D8).
 - Q3. Yes: lines paired by id are in the contract (D1(b), C3).
+- Q4. A moved line whose partner's split differs from its donors' follows
+  the donors (C3, D4(b)). The partner-shape rule would refuse 22 crime
+  greetings that today hold their right shape only by 11 `split` and 11
+  `unsplit` rows of their own.
 
 ## Rejected ideas
 
@@ -488,3 +507,27 @@ C2:
 - Shipped changes: 51 twins of the E2 lines move from the male path to
   its `F` path, and 19 twin texts take core's Spanish. The plan said
   about 18. No male half or other record changed.
+
+C3:
+
+- The tool finds 106 D1(b) lines, not E5's 199, and their 92 own
+  entries. 84 have donors of their partner's shape. 11 unsplit partners
+  have split donors, and 11 split partners have unsplit donors. The 2
+  lines whose English differs from their partner's in format only stay
+  out (Q4's decision).
+- The 11 split partners over unsplit donors already carried `unsplit`
+  rows (DEV-PFP-3), so their female halves shipped DELETED. The female
+  halves were never live with the old line, contrary to the first C3
+  report. Those rows now repeat the donors' shape, so they are
+  redundant like a `split` row (D6), and prune deletes them.
+- R2b's refusal is `generate.py#LIVE_TWIN`, a record-level reason. It
+  compares the twin's live version with its male line in filters other
+  than PcSex, the whole result script and the quest flags. No pfp line
+  hits it.
+- `mod_pairs` drops the parent's pair row for any line with donors. The
+  build's shape wins: either a `donor_twins` row or no pair.
+- Prune removed 110 store entries, 97 verdict rows, 11 `split` rows and
+  11 `unsplit` rows. The entries are the 92 and 18 twin entries: 11 of
+  the own splits and 7 of split partners over split donors.
+- Shipped changes: 9 twins of the unsplit partners move to core's `F`
+  path, and 2 of them take core's Spanish. No other record changed.

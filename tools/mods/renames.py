@@ -97,7 +97,8 @@ class Maps:
     PARENT_ONLY: tuple[str, ...] = (
         'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
         'english_files', 'parent_plugins', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
-        'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners', 'clip_partners')
+        'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners', 'clip_partners',
+        'parent_said')
 
     def sibling(self, layer: str) -> Maps:
         """The maps of another layer of the same parent, sharing every cache
@@ -584,6 +585,12 @@ class Maps:
         return dict(out)
 
     @cached_property
+    def parent_said(self) -> dict[said_table.Key, said_table.Said]:
+        """The parent's `said` rows (tools/tree/said.py): what the recording
+        of each of its lines says; a malformed row is the `said` check's."""
+        return said_table.read(self.layout, self.parent)[0]
+
+    @cached_property
     def clip_partners(self) -> dict[tuple[str, str], list[ClipPartner]]:
         """(folded clip key, English) -> the parent's live lines that play
         that recording and translate that English: the donors a new mod
@@ -595,7 +602,7 @@ class Maps:
         also that of the parent's `said` row for it (tools/tree/said.py),
         so the words its recording says match too. A line with no English
         of its own (a twin) is no donor: it comes with its line."""
-        said = said_table.read(self.layout, self.parent)[0]
+        said = self.parent_said
         out: dict[tuple[str, str], list[ClipPartner]] = defaultdict(list)
         for found in self.parent_state.topics.values():
             topic = str(found.record.get('id'))

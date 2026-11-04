@@ -50,11 +50,14 @@ A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
 layer's format-reviewed file clears it (`Texts`, plan D3). A script
 literal's partner is the parent's same literal, else its one literal of the
-same words (`parent_literal`). A line with no partner by id that plays the
-clip of parent lines with its English takes their Spanish instead, its
-donors' (`clip_donors`), and their split by player sex where the parent
-splits them (`Generator.donor_split`); own Spanish for it is unused unless
-an `own-text` row keeps it, and so is a `split` row; `prune` deletes them.
+same words (`parent_literal`). A line that plays the clip of parent lines
+with its English takes their Spanish instead, its donors' (`clip_donors`):
+one with no partner by id, or one whose English is no longer its
+partner's (`moved_donors`). It follows their split by player sex, splitting
+where the parent splits them (`Generator.donor_split`) and staying whole
+where it does not (`donor_whole`); own Spanish for it is unused unless an
+`own-text` row keeps it, and so is a `split` or `unsplit` row; `prune`
+deletes them.
 
 Any other class, a missed lookup, a string with neither, a stale own string
 and an own string or review row the source does not need all stop the
@@ -143,6 +146,9 @@ SPLIT_UNPAIRED = "the parent's split line has no English partner"
 CLIP_TWIN_ID = "the twin id of the split its donors give is taken"
 OWN_TEXT_SPLIT = "an own-text row on a line whose donors the parent splits by player sex"
 SPLIT_ROW = "a split row on a line whose donors the parent does not split"
+# A line paired by id with a split partner whose donors are unsplit, where
+# the partner's live copy changes more than player sex (`moved_donors`).
+LIVE_TWIN = "the partner's live twin changes more than player sex"
 # How a string that resolves got its Spanish.
 OWN = 'own'
 CORE = 'core'
@@ -150,8 +156,9 @@ REVIEWED = 'core, format reviewed'
 # A line on a Spanish clip whose English the mod changes or adds: the text
 # of the parent's line that owns the clip (plan D4), not the mod's words.
 VOICED = 'core, voiced'
-# A line with no partner by id on the clip of parent lines with its English:
-# their Spanish (`clip_donors`), whatever the layer's store holds.
+# A line on the clip of parent lines with its English, with no partner by id
+# or with English its partner's is not: their Spanish (`clip_donors`,
+# `moved_donors`), whatever the layer's store holds.
 INHERITED = 'core, same clip'
 RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED})
 
@@ -194,10 +201,11 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
 def mapped_states(maps: Maps, rec: Record, dial: Record | None) -> list[tuple[Key, bool]]:
     """Each of `mapped_keys` with whether the plugin deletes it: every key
     of a DELETED record, and the parent's copies of a line the layer keeps
-    whole (tools/mods/overrides.py)."""
+    whole (tools/mods/overrides.py) or its donors do (`donor_whole`)."""
     keys = mapped_keys(maps, rec, dial)
     whole = (rec.get('type') == 'DialogueInfo' and dial is not None
-             and maps.unsplit(str(dial['id']), rec) is not None)
+             and (maps.unsplit(str(dial['id']), rec) is not None
+                  or donor_whole(maps, rec, keys[0][1], keys[0][2])))
     return [(key, merge.deleted(rec) or (whole and n > 0)) for n, key in enumerate(keys)]
 
 
@@ -329,22 +337,29 @@ def audience(rec: Record) -> str:
     return ANY_SEX
 
 
-def clip_donors(maps: Maps, rec: Record) -> Inheritance | None:
+def clip_donors(maps: Maps, rec: Record,
+                exclude: tuple[str, str] | None = None) -> Inheritance | None:
     """The Spanish a mod line takes from the parent's lines on its clip with
     its English (renames.py#Maps.clip_partners), or None when it has no
-    such donors. `rec` is the mod's line, with no partner by id. Donors are
+    such donors. `rec` is the mod's line, with no partner by id unless
+    `exclude` names it (`moved_donors`). Donors are
     grouped by audience (`audience`), and each group must give one Spanish
     (CLIP_PARTNERS). A line restricted to one sex takes that sex's group
     and the any-sex group, which must agree; an unrestricted line takes the
     one group there is; any other mix is CLIP_AUDIENCE. A donor split by
     speaker sex is CLIP_SPEAKER_SEX (DEC-0274), and split and unsplit
     donors mixed are CLIP_AUDIENCE. Donors the parent all splits by player
-    sex give both halves (`split_donors`)."""
+    sex give both halves (`split_donors`). `exclude`, (Spanish topic, id),
+    is a line that is never a donor: the partner by id of a line that has
+    one (`moved_donors`)."""
     path = str(rec.get('sound_path') or '')
     text = str(rec.get('text') or '')
     if not path or not text or merge.deleted(rec):
         return None
     found = maps.clip_partners.get((renames_clip_key(path), text))
+    if found and exclude is not None:
+        found = [partner for partner in found if (fold(partner.topic), fold(partner.id))
+                 != (fold(exclude[0]), fold(exclude[1]))]
     if not found:
         return None
     named = ', '.join(partner.shown for partner in found)
@@ -424,22 +439,130 @@ def split_donors(found: list[ClipPartner], split: list[list[Half]], rec: Record,
                    'player sex, and the mod tests PcSex other than Equal 0 or 1', SPLIT_CLASH)
 
 
+def moved_donors(maps: Maps, rec: Record, topic: str, rid: str) -> Inheritance | None:
+    """What the mod's line `rec`, paired by id with the parent's line `rid`
+    under the Spanish `topic`, takes from donors (plan D1(b) of
+    docs/plans/impl/261104-1048-pfp-clip-partners.md), or None: a line whose
+    English is its partner's master text or `said` row, or differs from
+    either only in format (`Texts`), keeps today's rule, and so does one with
+    no donors. The partner is never a donor (`clip_donors`). The donors,
+    not the partner's halves, set its audience (plan Q4): over unsplit
+    donors a split partner's copies go (`donor_whole`), and over split
+    donors an unsplit partner splits (`donor_split`). A split partner over
+    split donors keeps its halves, which must be one player-sex twin with
+    the donor twins' sound rule (CLIP_AUDIENCE), on a line that tests no
+    PcSex (SPLIT_CLASH). A partner split by speaker sex is CLIP_AUDIENCE."""
+    path = str(rec.get('sound_path') or '')
+    text = str(rec.get('text') or '')
+    if not path or not text or merge.deleted(rec) \
+            or not maps.clip_partners.get((renames_clip_key(path), text)):
+        return None
+    order, places = maps.parent_order(topic)
+    at = places.get(fold(rid))
+    english = maps.english_of(topic, rid) if at is not None else None
+    en_topic = maps.english_state.topics.get(fold(english[0])) if english is not None else None
+    en_line = en_topic.order.lines.get(fold(english[1])) if en_topic is not None else None
+    if at is None or en_line is None:
+        return None
+    master = str(en_line.record.get('text') or '')
+    # Keyed by the parent's own spelling of the id, as the said table is.
+    declared = maps.parent_said.get((topic.lower(), str(order[at].record.get('id'))))
+    core_en = declared.english if declared is not None and text != master else master
+    if text == master or text == core_en or mod_store.format_only(core_en, text):
+        return None
+    found = clip_donors(maps, rec, (topic, rid))
+    chain = maps.copies(topic, rid)
+    if found is None or not chain:
+        return found
+    partner = order[at].record
+    parts = halves(partner, en_line.record, chain)
+    named = f'{topic}:{rid}'
+    if any(half.speaker_sex is not None for half in parts):
+        raise MapError(f'its partner {named} is split by speaker sex, which the lines on its '
+                       f'clip with its English ({found.shown}) are not', CLIP_AUDIENCE)
+    if not found.split:
+        for copied, _of in chain:
+            at_copy = places.get(fold(copied.get('id')))
+            live = order[at_copy].record if at_copy is not None else copied
+            why = twin_logic(live, partner)
+            if why:
+                raise MapError(f'its partner {named} is split by player sex and the lines on its '
+                               f'clip with its English ({found.shown}) are not, but its live '
+                               f'copy {live.get("id")} differs from it in {why}, which deleting '
+                               'the copy would lose', LIVE_TWIN)
+        return found
+    if found.twin is None:
+        raise MapError(f'its partner {named} and the lines on its clip with its English '
+                       f'({found.shown}) are split by player sex, and the mod tests PcSex',
+                       SPLIT_CLASH)
+    rule = align.twin_sound(parts[-1].record, partner) if len(parts) == 2 else None
+    if parts[-1].pc_sex is None or rule != found.twin.sound:
+        raise MapError(f'its partner {named} is split by player sex, with a twin playing '
+                       f'{rule or "no one"} clip, and the twins of the lines on its clip with '
+                       f'its English ({found.shown}) play {found.twin.sound} clips', CLIP_AUDIENCE)
+    return found
+
+
+def twin_logic(twin: Record, male: Record) -> str:
+    """What the parent's live `twin` changes of its `male` line beyond the
+    PcSex test of a player-sex split, or '' for nothing: its other filters,
+    its result script (so its Choice labels and script literals too) or its
+    quest flags. A copy that changes any of them cannot simply go
+    (`moved_donors`); `align._shared_with_twin` ignores literals, so it is
+    not this test."""
+    def others(rec: Record) -> list[Record]:
+        return [{k: v for k, v in item.items() if k != 'index'}
+                for item in rec.get('filters') or [] if item.get('function') != align.PC_SEX]
+    out = [name for name, differs in (
+        ('filters', others(twin) != others(male)),
+        ('result script', str(twin.get('script_text') or '') != str(male.get('script_text') or '')),
+        ('quest flags', twin.get('quest_state') != male.get('quest_state'))) if differs]
+    return ', '.join(out)
+
+
+def line_donors(maps: Maps, rec: Record, topic: str, rid: str) -> Inheritance | None:
+    """What the mod's INFO `rec`, which lands on the parent's Spanish
+    `topic` as `rid`, takes from donors: `clip_donors` for a line with no
+    partner by id, `moved_donors` for one with a partner."""
+    if fold(rid) in maps.parent_order(topic)[1]:
+        return moved_donors(maps, rec, topic, rid)
+    return clip_donors(maps, rec)
+
+
 def donor_split(maps: Maps, rec: Record, english_topic: str, topic: str, rid: str) -> bool:
     """Whether the build splits the mod's INFO `rec` of `english_topic`,
     which lands on the parent's Spanish `topic` as `rid`, by player sex as
-    the parent splits its donors (`clip_donors`, `Generator.donor_split`):
-    a live line with no partner by id, no `unsplit` row and no PcSex test,
-    over donors the parent splits. A line whose donors refuse is no split:
-    its record is refused."""
+    the parent splits its donors (`line_donors`, `Generator.donor_split`),
+    adding a twin the parent lacks: a live line with no `unsplit` row and no
+    PcSex test, over donors the parent splits, whose partner by id, if any,
+    the parent does not split. A line whose donors refuse is no split: its
+    record is refused."""
     if merge.deleted(rec) or not rec.get('text') or not rec.get('sound_path'):
         return False
-    if fold(rid) in maps.parent_order(topic)[1] or maps.unsplit(english_topic, rec) is not None:
+    if maps.unsplit(english_topic, rec) is not None:
+        return False
+    if fold(rid) in maps.parent_order(topic)[1] and maps.copies(topic, rid):
         return False
     try:
-        found = clip_donors(maps, rec)
+        found = line_donors(maps, rec, topic, rid)
     except MapError:
         return False
     return found is not None and found.twin is not None
+
+
+def donor_whole(maps: Maps, rec: Record, topic: str, rid: str) -> bool:
+    """Whether the build keeps the mod's INFO `rec`, paired by id with the
+    parent's split line `rid` under the Spanish `topic`, whole because its
+    donors are not split (`moved_donors`): the partner's copies go out
+    deleted, as under an `unsplit` row."""
+    if merge.deleted(rec) or fold(rid) not in maps.parent_order(topic)[1] \
+            or not maps.copies(topic, rid):
+        return False
+    try:
+        found = moved_donors(maps, rec, topic, rid)
+    except MapError:
+        return False
+    return found is not None and not found.split
 
 
 def show_key(key: Key) -> str:
@@ -944,7 +1067,8 @@ class Generator:
                            mod_store.reviewed(layout, self.layer.id))
         self.sources: set[str] = set()
         # The layer's `split` rows on lines its donors split already
-        # (`donor_split`), which `emit` reports and `prune` deletes.
+        # (`donor_split`), and its `unsplit` rows on lines its donors keep
+        # whole (`donor_whole`), which `emit` reports and `prune` deletes.
         self.redundant_splits: list[overrides.Override] = []
 
     @cached_property
@@ -1048,10 +1172,13 @@ class Generator:
             errors.append(f'Header: {error}')
             header = {}
         problems += self.texts.unused(excused)
-        problems += [f'{row.where}: {row.record}: the split row is redundant: the parent splits '
-                     'its donors, the lines on its clip with its English, by player sex, so the '
-                     'build splits it as they are; delete it with `python3 -m '
-                     'tools.mods.generate prune`' for row in self.redundant_splits]
+        problems += [f'{row.where}: {row.record}: the {row.change} row is redundant: the parent '
+                     + ('splits its donors, the lines on its clip with its English, by player '
+                        'sex, so the build splits it as they are' if row.change == overrides.SPLIT
+                        else 'does not split its donors, the lines on its clip with its English, '
+                        'by player sex, so the build keeps it whole as they are')
+                     + '; delete it with `python3 -m tools.mods.generate prune`'
+                     for row in self.redundant_splits]
         # A declared change no record took is an error even in a draft: its
         # entry describes a plugin that no longer exists.
         errors += self.maps.overrides.unused()
@@ -1284,16 +1411,22 @@ class Generator:
         kept = own_clip(maps, rec, dial) if not merge.deleted(rec) else None
         if kept is not None:
             rec = dict(rec, sound_path=kept)
-        # A line with no partner by id may take its donors' text
-        # (`clip_donors`); a refusal waits for its text, so a draft places it.
+        # A line may take its donors' text (`clip_donors`, `moved_donors`); a
+        # refusal waits for its text, so a draft places it.
         donated: Inheritance | None = None
         failed: MapError | None = None
-        if line is None and not merge.deleted(rec):
+        if not merge.deleted(rec):
             try:
-                donated = clip_donors(maps, rec)
+                donated = (clip_donors(maps, rec) if line is None
+                           else moved_donors(maps, rec, topic, rid))
             except MapError as error:
                 failed = error
         halved = donated is not None and donated.twin is not None
+        # A split partner over unsplit donors: its copies go, as under an
+        # `unsplit` row (`donor_whole`), which is then redundant.
+        dropped = bool(chain) and donated is not None and not donated.split
+        if dropped and maps.overrides.unsplit(key) is not None:
+            self.redundant_splits.append(maps.overrides.unsplit(key))
         kept_text = maps.overrides.own_text(key)
         if kept_text is not None and donated is not None and donated.split:
             # Own Spanish for one half would be checked against the other
@@ -1302,7 +1435,7 @@ class Generator:
             raise MapError(f'{kept_text.where}: an own-text row, but the parent splits its donors '
                            f'({donated.shown}) by player sex, so each half takes theirs',
                            OWN_TEXT_SPLIT)
-        whole = maps.overrides.unsplit(key)
+        whole = maps.overrides.unsplit(key) if not dropped else None
         if whole is not None and not halved and failed is None \
                 and not any(align.pc_sex(half) is not None for half, _ in chain):
             raise overrides.OverrideError(f'{whole.where}: {key}: the parent does not split the '
@@ -1354,15 +1487,15 @@ class Generator:
                            'partner', SPLIT_UNPAIRED)
         if own_split is not None:
             return self.own_split(rec, key, topic, rid, kind, line, en_line, own_split.dev)
-        if halved and whole is None:
+        if halved and whole is None and not chain:
             assert donated is not None
-            return self.donor_split(rec, key, topic, rid, kind, donated)
+            return self.donor_split(rec, key, topic, rid, kind, donated, line, en_line)
         # A line kept whole over split donors takes the male half alone.
         given = donated.male if donated is not None and whole is not None else donated
-        inherit = self.inherit(key, given, failed) if line is None and not merge.deleted(rec) \
-            else None
+        inherit = self.inherit(key, given, failed) if not merge.deleted(rec) else None
         parts = (halves(line.record, en_line.record, chain)
-                 if line is not None and en_line is not None and whole is None else [])
+                 if line is not None and en_line is not None and whole is None and not dropped
+                 else [])
         parents = {fold(half.id): half.record for half in parts}
         pending = Pending()
         mark = len(self.texts.strings)
@@ -1370,17 +1503,26 @@ class Generator:
         for half in parts or [None]:
             parent = half.record if half is not None else (line.record if line else None)
             hid = half.id if half is not None else rid
+            # A split partner over split donors (`moved_donors`): each half
+            # takes its donors' half, and the twin their sound rule.
+            mine = (donated.twin if half.twin_of else donated.male) \
+                if half is not None and halved and donated is not None else None
             out_rec = self.half(rec, Where(
                 key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
                 half.twin_of if half is not None else '', whole.dev if whole else ''),
-                parent, en_line, pending, inherit)
-            if half is not None:
+                parent, en_line, pending,
+                self.inherit(key, mine, None) if mine is not None else inherit)
+            if half is not None and mine is not None:
+                self.split(out_rec, half, None)
+                if out_rec.get('sound_path'):
+                    out_rec['sound_path'] = mine.sound_path(str(out_rec['sound_path']))
+            elif half is not None:
                 self.split(out_rec, half, parents.get(fold(half.twin_of)))
             elif given is not None and out_rec.get('sound_path'):
                 # A `PcSex Equal 1` line over split donors plays as their twins.
                 out_rec['sound_path'] = given.sound_path(str(out_rec['sound_path']))
             lines.append(Line(rec, topic, out_rec, True, half.twin_of if half else ''))
-        if whole is not None:
+        if whole is not None or dropped:
             # Each of the parent's copies goes, in its place, so only the
             # whole line is live.
             for copied, of in chain:
@@ -1422,16 +1564,19 @@ class Generator:
         return lines
 
     def donor_split(self, rec: Record, key: str, topic: str, rid: str, kind: str,
-                    donated: Inheritance) -> list[Line]:
-        """The two halves of a line with no partner by id whose donors the
-        parent splits by player sex (plan D4 of
+                    donated: Inheritance, line: merge.Line | None = None,
+                    en_line: merge.Line | None = None) -> list[Line]:
+        """The two halves of a line with no partner by id, or an unsplit one,
+        whose donors the parent splits by player sex (plan D4 of
         docs/plans/impl/261104-1048-pfp-clip-partners.md), placed as
         `own_split` places a split: the line under its id with `PcSex 0` in
         its highest free slot, then its twin `<id>F` with `PcSex 1`. Each
         half takes its donors' half's text (`donated`), and the twin plays
         the donor twins' sound rule applied to the line's path, whether or
         not a clip is published. A twin id another line of the mod or the
-        parent holds in the topic is CLIP_TWIN_ID."""
+        parent holds in the topic is CLIP_TWIN_ID. A line paired by id with
+        the parent's unsplit `line` (`moved_donors`), whose English line is
+        `en_line`, keeps its partner's flags and literals on both halves."""
         twin = align.twin_id(rid)
         if self.parent_line(topic, twin) is not None or (fold(topic), fold(twin)) in \
                 self.source_lines:
@@ -1444,7 +1589,8 @@ class Generator:
         for hid, twin_of, value, given in ((rid, '', 0, donated.male), (twin, rid, 1, donated.twin)):
             out_rec = self.half(rec, Where(
                 key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
-                twin_of), None, None, pending, self.inherit(key, given, None))
+                twin_of), line.record if line is not None else None, en_line, pending,
+                self.inherit(key, given, None))
             try:
                 self.split(out_rec, Half(out_rec, twin_of, pc_sex_filter(value), None), None)
             except MapError as error:
@@ -1520,8 +1666,8 @@ class Generator:
 
     def inherit(self, key: str, found: Inheritance | None,
                 failed: MapError | None) -> Callable[[], Inheritance] | None:
-        """How a half of the mod line of pin key `key`, with no partner by
-        id, takes its donors' text: what `clip_donors` gave it (`found`), or
+        """How a half of the mod line of pin key `key` takes its donors'
+        text: what `clip_donors` or `moved_donors` gave it (`found`), or
         the refusal it raised (`failed`); None for a line with no donors,
         whose text resolves as before. An `own-text` row of the line
         (tools/mods/overrides.py) keeps the store's Spanish instead, and
@@ -1902,9 +2048,9 @@ def build(layout: Tree, layer: str) -> int:
 @dataclass
 class Pruned:
     """What `prune` deleted: the own fields, the records left owning
-    nothing, the verdict rows, the redundant `split` rows, and the notes of
-    the records it changed that still own something, which a reader checks
-    still fit."""
+    nothing, the verdict rows, the redundant `split` and `unsplit` rows,
+    and the notes of the records it changed that still own something, which
+    a reader checks still fit."""
     fields: list[str] = field(default_factory=list)
     records: list[str] = field(default_factory=list)
     verdicts: list[str] = field(default_factory=list)
@@ -1918,8 +2064,8 @@ def prune(layout: Tree, layer: str) -> Pruned:
     record left owning nothing with its note, a topic record left with no
     lines, the layer's player-sex verdict rows of inherited lines, whose
     verdict is their donors' (tools/checks/player_sex_scan.py#mod_scan), and
-    each `split` row on a line its donors split already
-    (`Generator.redundant_splits`). Literals, the entries an `own-text` row
+    each `split` row on a line its donors split already and `unsplit` row on
+    one its donors keep whole (`Generator.redundant_splits`). Literals, the entries an `own-text` row
     keeps and a `full-slots` verdict, which a line kept whole needs of its
     own, are not redundant, so they stay. A second run finds nothing. A
     build that fails before it checks the store raises GenerateError."""
@@ -1977,11 +2123,12 @@ def prune(layout: Tree, layer: str) -> Pruned:
         review.write(table, [row for row in found.rows if id(row) not in gone_rows])
     if gen.redundant_splits:
         out.splits = [row.record for row in gen.redundant_splits]
-        redundant = {row.record.lower() for row in gen.redundant_splits}
+        redundant = {(row.record.lower(), row.change) for row in gen.redundant_splits}
         path = layout.place(name, 'overrides')
         kept_rows = [line for line in path.read_text(encoding='utf-8').splitlines(keepends=True)
-                     if not ((cells := line.split('\t'))[1:2] == [overrides.SPLIT]
-                             and cells[0].lower() in redundant)]
+                     if (cells := line.split('\t') + [''])[1] not in (overrides.SPLIT,
+                                                                     overrides.UNSPLIT)
+                     or (cells[0].lower(), cells[1]) not in redundant]
         path.write_text(''.join(kept_rows), encoding='utf-8')
     return out
 
@@ -1999,7 +2146,7 @@ def prune_main(layout: Tree, layer: str) -> int:
         print(f'prune: kept the note of {note}')
     print(f'prune: {len(done.fields)} own fields of inherited strings, {len(done.records)} '
           f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines, '
-          f'{len(done.splits)} split rows its donors make')
+          f'{len(done.splits)} split or unsplit rows its donors make')
     return 0
 
 

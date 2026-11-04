@@ -559,6 +559,131 @@ class DonorSplitTests(Fixture):
         self.assertNotIn('n1', self.lines(made))
 
 
+class MovedLineTests(Fixture):
+    """Plan D1(b) and D4(b) of docs/plans/impl/261104-1048-pfp-clip-partners.md:
+    a line paired by id whose English moves to that of core's line on its
+    new clip takes that line's Spanish, and follows its split, not its
+    partner's (PO11)."""
+    CLIP_2 = 'Vo\\a\\m\\X2.mp3'
+
+    @staticmethod
+    def core(k1_split: bool, k2_split: bool, k2_twin_sound: str = 'Vo\\a\\m\\X2F.mp3',
+             k2_twin: Record | None = None, k2_script: str = '') -> dict[str, list[Record]]:
+        """Core's k1 says "Uno." on X1 and k2 "Dos." on X2 with the result
+        script `k2_script`; each split by player sex as asked, k1's twin on
+        its own clip, k2's on `k2_twin_sound`. `k2_twin` replaces k2's twin
+        record."""
+        core = fx.core()
+        lines = [fx.topic('kept')]
+        if k1_split:
+            lines += [fx.info('k1', '', 'Uno.', 'k1F', sound_path=CLIP, filters=[fx.pc_sex(0)]),
+                      fx.info('k1F', 'k1', 'Una.', 'k2', sound_path='Vo\\a\\m\\X1F.mp3',
+                              filters=[fx.pc_sex(1)])]
+        else:
+            lines += [fx.info('k1', '', 'Uno.', 'k2', sound_path=CLIP)]
+        prev = 'k1F' if k1_split else 'k1'
+        if k2_split:
+            lines += [fx.info('k2', prev, 'Dos.', 'k2F', sound_path=MovedLineTests.CLIP_2,
+                              filters=[fx.pc_sex(0)], script_text=k2_script),
+                      k2_twin or fx.info('k2F', 'k2', 'Dos, ella.', sound_path=k2_twin_sound,
+                                         filters=[fx.pc_sex(1)])]
+        else:
+            lines += [fx.info('k2', prev, 'Dos.', sound_path=MovedLineTests.CLIP_2)]
+        core['04_Dialogue/0002_kept.json'] = lines
+        return core
+
+    @staticmethod
+    def source(text: str = 'Kept one.') -> list[Record]:
+        """The mod moves k2 onto k1's recording with k1's English."""
+        records = fx.source()
+        records[-1] = fx.info('k2', 'k1', text, sound_path='vo/a/m/x1.MP3',
+                              speaker_class='Scout')
+        return records
+
+    def lines(self, made: generate.Generated) -> dict[str, Record]:
+        return {str(r.get('id')): r for r in made.records if str(r.get('id')).startswith('k2')}
+
+    def found(self, made: generate.Generated) -> list[tuple[str, str, str]]:
+        return [(s.where.id, s.status, s.spanish) for s in made.strings
+                if s.where.id.startswith('k2') and s.field == 'text']
+
+    def test_a_moved_line_inherits_before_and_after_publication(self) -> None:
+        for clips in ((), ('a/m/X1.mp3',)):
+            with self.subTest(clips=clips):
+                self.make(self.source(), self.core(False, False), clips=clips)
+                made = self.run_build()
+                self.assertEqual((made.refused, made.problems), ([], []))
+                self.assertEqual(self.found(made), [('k2', generate.INHERITED, 'Uno.')])
+                self.assertEqual([s.donors for s in made.strings if s.where.id == 'k2'],
+                                 [(('kept', 'k1'),)])
+                line = self.lines(made)['k2']
+                # The partner's logic stays: the mod's speaker class, and its path.
+                self.assertEqual((line['speaker_class'], line['sound_path']),
+                                 ('Scout', 'vo/a/m/x1.MP3'))
+
+    def test_english_its_partners_in_format_only_keeps_todays_rule(self) -> None:
+        self.make(self.source('Kept one'), self.core(False, False), clips=())
+        self.assertNotEqual(self.found(self.run_build())[0][1], generate.INHERITED)
+
+    def test_a_split_partner_over_split_donors_takes_their_halves(self) -> None:
+        for clips in ((), ('a/m/X1.mp3', 'a/m/X1F.mp3')):
+            with self.subTest(clips=clips):
+                self.make(self.source(), self.core(True, True), clips=clips)
+                made = self.run_build()
+                self.assertEqual((made.refused, made.problems), ([], []))
+                self.assertEqual(self.found(made), [('k2', generate.INHERITED, 'Uno.'),
+                                                    ('k2F', generate.INHERITED, 'Una.')])
+                lines = self.lines(made)
+                self.assertEqual([(lines[r]['sound_path'], lines[r]['filters'])
+                                  for r in ('k2', 'k2F')],
+                                 [('vo/a/m/x1.MP3', [fx.pc_sex(0)]),
+                                  ('vo/a/m/x1F.MP3', [fx.pc_sex(1)])])
+
+    def test_a_split_partner_over_donors_with_another_twin_sound_refuses(self) -> None:
+        # R2: k2's twin plays its male line's clip, k1's its own.
+        self.make(self.source(), self.core(True, True, k2_twin_sound=self.CLIP_2), clips=())
+        made = self.run_build()
+        self.assertIn(('DialogueInfo:kept:k2', generate.CLIP_AUDIENCE),
+                      [(r.record, r.reason) for r in made.refused])
+
+    def test_an_unsplit_partner_over_split_donors_splits(self) -> None:
+        self.make(self.source(), self.core(True, False), clips=())
+        made = self.run_build()
+        self.assertEqual((made.refused, made.problems), ([], []))
+        self.assertEqual(self.found(made), [('k2', generate.INHERITED, 'Uno.'),
+                                            ('k2F', generate.INHERITED, 'Una.')])
+        lines = self.lines(made)
+        self.assertEqual([(lines[r]['sound_path'], lines[r]['filters']) for r in ('k2', 'k2F')],
+                         [('vo/a/m/x1.MP3', [fx.pc_sex(0)]), ('vo/a/m/x1F.MP3', [fx.pc_sex(1)])])
+
+    def test_a_split_partner_over_unsplit_donors_stays_whole(self) -> None:
+        self.make(self.source(), self.core(False, True), clips=())
+        made = self.run_build()
+        self.assertEqual((made.refused, made.problems), ([], []))
+        self.assertEqual(self.found(made), [('k2', generate.INHERITED, 'Uno.')])
+        lines = self.lines(made)
+        self.assertEqual((lines['k2']['filters'], lines['k2F']['flags']), ([], 'DELETED'))
+
+    def test_a_twin_that_changes_more_than_player_sex_refuses(self) -> None:
+        # R2b: a later core file replaces the twin alone with a script of its
+        # own, or the twin's Choice labels differ.
+        twin = fx.info('k2F', 'k2', 'Dos, ella.', sound_path='Vo\\a\\m\\X2F.mp3',
+                       filters=[fx.pc_sex(1)])
+        labels = dict(twin, script_text='Choice "Sí, ella" 1')
+        for later, record, script in ((dict(twin, script_text='Journal "q" 10'), None, ''),
+                                      (None, labels, 'Choice "Sí" 1')):
+            with self.subTest(later=later is not None):
+                self.make(self.source(), self.core(False, True, k2_twin=record,
+                                                   k2_script=script), clips=())
+                if later is not None:
+                    write(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0003_kept.json',
+                          json.dumps([fx.topic('kept'), later]))
+                made = self.run_build()
+                detail = [r for r in made.refused if r.record == 'DialogueInfo:kept:k2']
+                self.assertEqual([r.reason for r in detail], [generate.LIVE_TWIN])
+                self.assertIn('result script', detail[0].detail)
+
+
 class PruneTests(Fixture):
     """Plan D6 and D9: an own entry on an inherited string is unused, even
     one that says the same, and `prune` deletes it (PO6)."""
