@@ -169,4 +169,4 @@ a hand-run build racing them may leave.
   chain began reading inputs (D4).
 - [x] C3. feat(voice): voice-fill rebuilds the stale mod layers it fills,
   one rebuild at a time and never installing (D1, D3, D6).
-- [ ] C4. feat(voice): a "Rebuild mods" action in voice-ui (D2).
+- [x] C4. feat(voice): a "Rebuild mods" action in voice-ui (D2).

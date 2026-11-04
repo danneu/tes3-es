@@ -618,8 +618,9 @@ tools write the data files; edit them by hand only where noted.
   every layer at once: a mod layer's lines show in their bank with the
   layer's badge, and a line's clip, mark and takes are written to its own
   layer (plan/261103-1304/D8). A mod layer whose build is stale lists its
-  lines read-only until `just build <layer>`; with no cached catalog,
-  voice-ui and voice-fill stop until then.
+  lines read-only until the sidebar's "Rebuild mods" (TOOL-0577) or
+  `just build <layer>`; with no cached catalog, voice-ui and voice-fill
+  stop until then.
 - `just voice-clone <bank> [--tone TONE] [--dry-run]`: clone a
   bank's voice from its longest neutral lines and make one test line per
   tone to audition (TOOL-0509, TOOL-0513). It takes no layer: voices are

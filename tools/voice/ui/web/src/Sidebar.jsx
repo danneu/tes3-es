@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from "@solidjs/router";
 import { api, enc } from "./api.js";
 import { app, groupHref, otherLayer, selected, view } from "./state.js";
 import { LayerBadge } from "./controls.jsx";
+import { startRebuild } from "./rebuild.js";
 import "./sidebar.css";
 
 function Status() {
@@ -39,6 +40,42 @@ function Status() {
         </Show>
       </Show>
     </div>
+  );
+}
+
+/* "Rebuild mods" (rebuild.js), shown while a mod layer is read-only for
+   its stale build, while the rebuild runs, and after one fails, with the
+   build's error. */
+function RebuildMods() {
+  const r = () => app.rebuild;
+  const stale = () => Object.keys(r().read_only || {});
+  const job = () => r().job;
+  const running = () => !!(job() && job().running);
+  const failed = () => (job() && !job().running && job().error) || null;
+  return (
+    <Show when={stale().length || running() || failed()}>
+      <div class="side-rebuild">
+        <Show when={running()} fallback={
+          <Show when={stale().length}>
+            <div class="side-bad" title={stale().map((l) => l + ": " + r().read_only[l]).join("\n")}>
+              {stale().join(", ")}: read-only, the build is stale
+            </div>
+          </Show>
+        }>
+          <div>Rebuilding {(job().layers || []).join(", ") || "mods"}...</div>
+          <Show when={(job().notes || []).length}>
+            <div class="side-n">{job().notes[job().notes.length - 1]}</div>
+          </Show>
+        </Show>
+        <Show when={failed()}>
+          <pre class="side-rebuild-error">{failed()}</pre>
+        </Show>
+        <button disabled={running()} onClick={startRebuild}
+                title="Rebuild every stale mod layer here, as `just build` does but installing nothing, then reload its lines">
+          {running() ? "Rebuilding..." : "Rebuild mods"}
+        </button>
+      </div>
+    </Show>
   );
 }
 
@@ -144,6 +181,7 @@ export function Sidebar() {
   return (
     <div class="side">
       <Status />
+      <RebuildMods />
       <div class="side-filter">
         <input type="search" placeholder="Filter groups, find lines" value={query()}
                onInput={(ev) => setQuery(ev.currentTarget.value)} />

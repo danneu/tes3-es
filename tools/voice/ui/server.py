@@ -23,7 +23,7 @@ import uuid
 
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
-from tools.voice import clips, lines, pronounce, tones
+from tools.voice import clips, lines, pronounce, rebuild as mod_rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -173,6 +173,39 @@ class Job:
                 "failed": list(self.failed),
                 "running": self.running,
                 "cancelled": self.cancelled.is_set(),
+            }
+
+
+class RebuildJob:
+    """A background "Rebuild mods" run (plan/261104-1610/D2): it rebuilds
+    the stale mod layers, then reloads the catalog. `layers` are the ones
+    read-only when it started; `error` is the failed build's message."""
+
+    def __init__(self, job_id: str, layers: list[str]) -> None:
+        self.id = job_id
+        self.layers = layers
+        self.rebuilt: list[str] = []
+        self.notes: list[str] = []
+        self.error: str | None = None
+        self.running = True
+        self.lock = threading.Lock()
+
+    def note(self, text: str) -> None:
+        """Keep a progress line of the rebuild (tools/voice/rebuild.py#rebuild)."""
+        with self.lock:
+            self.notes.append(text)
+
+    def snapshot(self) -> dict[str, Any]:
+        """Return the JSON status of the job."""
+        with self.lock:
+            return {
+                "id": self.id,
+                "kind": "rebuild",
+                "layers": list(self.layers),
+                "rebuilt": list(self.rebuilt),
+                "notes": list(self.notes),
+                "error": self.error,
+                "running": self.running,
             }
 
 
@@ -429,11 +462,13 @@ class State:
         self.bundles: dict[str, Bundle] = {
             name: layer_bundle(layout, name, self.mods) for name in voiced_layers(layout)}
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
-        self.jobs: dict[str, Job] = {}
+        self.jobs: dict[str, Job | RebuildJob] = {}
         self._catalog: catalog.Catalog | None = None
         self._by_path: dict[str, dict[str, Any]] = {}
         self._by_folded: dict[str, str] = {}
         self._catalog_lock = threading.Lock()
+        self.rebuild_job: RebuildJob | None = None
+        self._rebuild_lock = threading.Lock()
         self.progress_worker: Coalesced | None = None
 
     # --- bundles (plan/261103-1304/D10) -------------------------------------
@@ -454,11 +489,16 @@ class State:
     def writer(self, entry: dict[str, Any]) -> Bundle:
         """`bundle_for` for an action that writes the line's state; a line of
         a mod layer whose build is stale is refused with the rebuild
-        command (plan/261103-1304/D10)."""
+        command (plan/261103-1304/D10), or as rebuilding while "Rebuild
+        mods" runs (plan/261104-1610/D2)."""
         bundle = self.bundle_for(entry)
         if entry.get("read_only"):
+            if self.rebuilding():
+                raise ApiError(f"{entry['path']} is {bundle.layer}'s, read-only while it is "
+                               f"rebuilding; try again once Rebuild mods is done", status=409)
             raise ApiError(f"{entry['path']} is {bundle.layer}'s, read-only until its build "
-                           f"is current: {entry['read_only']}", status=409)
+                           f"is current: {entry['read_only']}, or use Rebuild mods",
+                           status=409)
         return bundle
 
     def partition(self, entries: list[dict[str, Any]]
@@ -915,6 +955,62 @@ class State:
         finally:
             with job.lock:
                 job.running = False
+
+    # --- rebuild mods (plan/261104-1610/D2) ---------------------------------
+
+    def read_only_layers(self) -> dict[str, str]:
+        """The mod layers the catalog lists read-only, each with why
+        (`load_layers`), in catalog order."""
+        found: dict[str, str] = {}
+        for entry in self.catalog().files:
+            if entry.get("read_only"):
+                found.setdefault(self.bundle_for(entry).layer, entry["read_only"])
+        return found
+
+    def rebuilding(self) -> bool:
+        """Whether a "Rebuild mods" run is going."""
+        job = self.rebuild_job
+        return job is not None and job.snapshot()["running"]
+
+    def start_rebuild(self) -> RebuildJob:
+        """Start a background rebuild of the stale mod layers, or return the
+        one running: a second click never starts a second build."""
+        with self._rebuild_lock:
+            if self.rebuild_job is not None and self.rebuilding():
+                return self.rebuild_job
+            job = RebuildJob(uuid.uuid4().hex[:12], list(self.read_only_layers()))
+            self.rebuild_job = job
+            self.jobs[job.id] = job
+        threading.Thread(target=self._run_rebuild, args=(job,), daemon=True).start()
+        return job
+
+    def _run_rebuild(self, job: RebuildJob) -> None:
+        """Rebuild every stale mod layer (tools/voice/rebuild.py#rebuild,
+        which holds the voice tools' lock), then reload the catalog so the
+        rebuilt layers' lines are writable. The build holds no catalog
+        lock: core's lines stay usable. A failure keeps the build's error,
+        and the reload still runs, so a layer rebuilt before it is
+        writable and the failed one stays read-only."""
+        error: str | None = None
+        rebuilt: list[str] = []
+        try:
+            rebuilt = mod_rebuild.rebuild(
+                self.layout, [name for name, bundle in self.bundles.items() if bundle.mod],
+                note=job.note)
+        except mod_rebuild.RebuildError as failed:
+            error = str(failed)
+        except Exception as failed:  # report, never kill the server
+            error = f"{type(failed).__name__}: {failed}"
+        try:
+            self.catalog(reload=True)
+        except Exception as failed:
+            error = "\n".join(filter(None, [error, f"reloading the catalog: {failed}"]))
+        if error:
+            print(f"{self.tool}: rebuild mods failed: {error}", file=sys.stderr, flush=True)
+        with job.lock:
+            job.rebuilt = rebuilt
+            job.error = error
+            job.running = False
 
     def promote(self, path: str, candidate_id: str) -> dict[str, Any]:
         """Publish a candidate as the Spanish voice file and record its
@@ -1452,6 +1548,13 @@ class Handler(BaseHTTPRequestHandler):
         if len(raw) == 2 and raw[0] == "jobs":
             self.send_json(self.job(raw[1]).snapshot())
             return
+        if raw == ["rebuild"]:
+            # The read-only mod layers and the last "Rebuild mods" run, which
+            # the page polls under /api/jobs (plan/261104-1610/D2).
+            job = state.rebuild_job
+            self.send_json({"read_only": state.read_only_layers(),
+                            "job": job.snapshot() if job is not None else None})
+            return
         if raw == ["review"]:
             self.send_json({"queue": state.review_queue(), "history": state.review_history()})
             return
@@ -1542,8 +1645,13 @@ class Handler(BaseHTTPRequestHandler):
             job_id = state.start_job(key, bool(body.get("only_without_spanish")))
             self.send_json({"job_id": job_id})
             return
+        if raw == ["api", "rebuild"]:
+            self.send_json({"job_id": state.start_rebuild().id})
+            return
         if len(raw) == 4 and raw[:2] == ["api", "jobs"] and raw[3] == "cancel":
             job = self.job(raw[2])
+            if isinstance(job, RebuildJob):
+                raise ApiError("a rebuild cannot be cancelled", status=409)
             job.cancelled.set()
             self.send_json(job.snapshot())
             return
@@ -1689,7 +1797,7 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(f"sample must be a uuid7 id, got {value!r}")
         return value
 
-    def job(self, job_id: str) -> Job:
+    def job(self, job_id: str) -> Job | RebuildJob:
         """Return a live job by id."""
         job = self.state.jobs.get(job_id)
         if job is None:

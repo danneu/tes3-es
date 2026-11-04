@@ -1219,3 +1219,11 @@ Rule: Before reading the catalog, `voice-fill` rebuilds each stale mod layer in 
 Why: each publish made PfP and Expansion Delay stale, and fills skipped their lines until the owner rebuilt by hand (plan/261104-1610/D1, D3, D6).
 
 Rejected: `just build <mod>` per layer (rebuilds core once per mod, may install; RI4); rebuilding in a dry run (minutes of build for a count).
+
+## TOOL-0577. voice-ui rebuilds stale mod layers on a click (2026-11-04)
+
+Rule: While the catalog lists a mod layer read-only for staleness, voice-ui's sidebar offers "Rebuild mods" (`tools/voice/ui/server.py#State.start_rebuild`): a background job runs `tools/voice/rebuild.py#rebuild` over every mod layer, then reloads the catalog, so rebuilt lines are writable with no restart. The page polls it under `/api/jobs` as it polls generate-missing; a second click joins the running job. While it runs, read-only lines say "rebuilding" and refuse writes, and core's lines stay writable: the build holds no catalog lock. A failed job keeps the build's error, which the sidebar shows, and the reload leaves the failed layers read-only.
+
+Why: the owner hit a read-only PfP line mid-review and had to leave the tool to rebuild (plan/261104-1610/D2, E3).
+
+Rejected: rebuilding on the request thread (every request would wait behind minutes of build); a rebuild after each write or quiet period (plan/261104-1610/RI1, RI3).

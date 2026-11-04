@@ -9,6 +9,15 @@
 }
 .side-bad { color: var(--bad); }
 .side-good { color: var(--good); }
+.side-rebuild {
+  padding: 6px 10px; border-bottom: 1px solid var(--line);
+  font-size: 11px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px;
+}
+.side-rebuild button { align-self: flex-start; }
+.side-rebuild-error {
+  margin: 0; max-height: 120px; overflow: auto; white-space: pre-wrap;
+  color: var(--bad); font-size: 10px;
+}
 .side-filter { padding: 6px 8px; border-bottom: 1px solid var(--line); }
 .side-filter input { width: 100%; }
 .side-list { flex: 1; overflow-y: auto; }

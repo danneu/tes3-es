@@ -13,6 +13,7 @@ import {
 } from "./state.js";
 import { bankKey, loadBank, modal } from "./bank.js";
 import { openReview, reviewKey } from "./review.js";
+import { watch as watchRebuild } from "./rebuild.js";
 import "./base.css";
 
 /* The routes render once the groups are in, since every route needs them. */
@@ -88,3 +89,4 @@ document.addEventListener("keydown", (ev) => {
 
 await loadStatus();
 await loadGroups();
+watchRebuild(); // a page opened while "Rebuild mods" runs follows it
