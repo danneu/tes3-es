@@ -343,9 +343,9 @@ letting `--force` pass a listed item.
 
 ## TOOL-0424. The verdict table is the one source of which lines gender the player (2026-10-22)
 
-Rule: (1) `player-sex-reviewed.tsv` holds one verdict, twin or none, per
-spoken line of a split kind, hashed on its text and Choice labels; it is the
-scan's only source. (2) An unreviewed line
+Rule: (1) `player-sex-reviewed.tsv` holds one verdict per spoken line of a
+split kind (twin, none, or a checked `full-slots`, DEC-0390(4)), hashed on
+its text and Choice labels; it is the scan's only source. (2) An unreviewed line
 (`tools/checks/player_sex_scan.py#classify`) fails the check set,
 unratcheted; the scan exits 0, so sweeps list it. (3) Only
 `player_sex_review` commands write rows, from the line as it stands, all or
@@ -401,7 +401,8 @@ Rejected:
 ## TOOL-0448. Gates hold the doc rules, in the commit that breaks them (2026-10-22, extends DEC-0447)
 
 Rule: Each doc rule of DEC-0447 is a check in the check set, not a later
-sweep: `just cites` fails a cite that is not one live token, `just digest`
+sweep: `just cites` fails a cite that is not one live token or names a
+missing Rule item, `just digest`
 an entry the digest misses, `just orphans` an evidence file, brief or plan
 nothing live cites, and `just sizes` a doc over its fixed size cap.
 A commit that deletes or moves an entry, plan, brief or evidence file

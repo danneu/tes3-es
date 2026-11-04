@@ -38,22 +38,29 @@ Records: `Nerevarine` 2656232161960827852 and its twin 2656232161960827852F.
 Why: the line fires for the same players as PfP's, and the split keeps
 core's female text for a female player (owner, 2026-10-24).
 
-## DEV-PFP-2. Three greetings give up core's player-sex split (2026-10-24)
+## DEV-PFP-2. Lines with all six filter slots give up core's player-sex split (2026-10-24)
 Source: PfP's `Greeting 1` lines of Divayth Fyr 11810145313201124359,
 Crassius Curio 1698115947203317463 and Athyn Sarethi 8310196942002629898
-fill all six filter slots.
+fill all six filter slots, and so do its `Hello` lines Hlo_IF083 to
+Hlo_IF085 (400128951413329415, 22631196693193331427,
+25213172192161325476), which play the clips of core lines core splits.
 Ours: a concession. Core splits each line by player sex, but no slot is
-left for its PcSex filter, so each stays one line with PfP's six filters
-under core's id, and core's female twin (`<id>F`) is emitted DELETED
-(`layers/pfp/overrides.tsv`). Its Spanish is our own and speaks to either
-sex: "eres Nerevarine" for "eres el Nerevarine", and Crassius's "sentir
-vergüenza" for "ser tímido".
-Records: those three lines and their deleted twins.
+left for its PcSex filter, so each stays one line with PfP's six filters.
+The three greetings keep core's id, core's female twin (`<id>F`) is
+emitted DELETED (`layers/pfp/overrides.tsv`), and their Spanish is our
+own and speaks to either sex: "eres Nerevarine" for "eres el Nerevarine",
+and Crassius's "sentir vergüenza" for "ser tímido". The three `Hello`
+lines play core's published clip, so they keep the clip's words,
+"ciudadano", and carry the `full-slots` verdict in
+`layers/pfp/tables/player-sex-reviewed.tsv`, which the scan checks
+against their slots and clip (DEC-0390(4)).
+Records: those six lines and the greetings' deleted twins.
 Why: the owner (2026-10-24) kept PfP's filters over the split; a slot
 could only come from dropping a condition PfP added or one of vanilla's
-PcReputation and PcLevel gates.
+PcReputation and PcLevel gates. A line on a shared clip cannot be
+reworded without a retake of core's line (DEC-0390(4)).
 Cost: a female player hears neutral wording instead of core's "la
-Nerevarine" and "tímida".
+Nerevarine" and "tímida", and "ciudadano" instead of core's "ciudadana".
 
 ## DEV-PFP-3. Core's sex splits carry over to PfP's lines (2026-10-24)
 Source: PfP has one line where core has split a vanilla line in two by

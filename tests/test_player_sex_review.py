@@ -66,6 +66,13 @@ class ReadTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'words is required'):
             review.read(bad)
 
+    def test_a_full_slots_row_needs_its_note(self) -> None:
+        ok = self.table(f'{PLUGIN}\t1\tHello\tVoice\tabc\tfull-slots\teditor\t\t\tDEC-0390(4)\n')
+        self.assertEqual([r.verdict for r in review.read(ok).rows], [review.FULL_SLOTS])
+        bad = self.table(f'{PLUGIN}\t1\tHello\tVoice\tabc\tfull-slots\teditor\t\t\t\n')
+        with self.assertRaisesRegex(ValueError, 'note is required'):
+            review.read(bad)
+
     def test_a_second_row_for_one_line_and_a_bad_verdict_fail(self) -> None:
         line = f'{PLUGIN}\t1\tHello\tVoice\tabc\tnone\taudit\t\t\t\n'
         with self.assertRaisesRegex(ValueError, 'duplicate row'):

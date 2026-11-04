@@ -306,14 +306,20 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: every spoken line has a current verdict in
   `player-sex-reviewed.tsv`; an edit to a judged line makes it unreviewed.
-  The candidates (twin verdicts not yet split) are ratcheted.
+  The candidates (twin verdicts not yet split) are ratcheted. A
+  `full-slots` verdict (a line kept whole for want of a slot, DEC-0390(4))
+  fails once its line as built tests PcSex, leaves a slot index free, or
+  plays no published clip that says its text.
 - Report: `tmp/<layer>/player-sex-candidates.tsv`; the log names the
-  unreviewed lines.
+  unreviewed lines and the full-slots verdicts that do not hold.
 - Fix: judge each named line with
   `python3 -m tools.checks.player_sex_review none --ids <id>[@<topic>]...
   --source editor --note "<why>"` or `... twin --ids ... --words <words>
-  --shape <shape> --source editor --note "<why>"`; many lines go through
-  the `.claude/workflows/sweep-player-sex.js` workflow. A candidate is split
+  --shape <shape> --source editor --note "<why>"`, or `... full-slots --ids ...
+  --source editor --note "<why>"`, which refuses a line the verdict does
+  not hold for; many lines go through
+  the `.claude/workflows/sweep-player-sex.js` workflow. A full-slots verdict
+  that no longer holds wants the split, or a fix to the line or its clip. A candidate is split
   with `python3 -m tools.checks.player_sex split <in.tsv>`.
 - Keep: the verdict table is the record; never type a row by hand.
 - Rule: TOOL-0424, TOOL-0463.
@@ -498,10 +504,12 @@ and **Rule** (the log entry that holds the why).
 ### `cites`
 
 - Guards: every `DEC-`, `TOOL-`, `RUN-` and `DEV-` cite in a live file is
-  one well-formed token naming a live entry.
+  one well-formed token naming a live entry, and a sub-item (`DEC-0390(4)`,
+  `DEC-0390(4-6)`) names items its entry's Rule defines: an `(n)` that
+  opens the Rule, a line or a sentence.
 - Report: none.
-- Fix: correct the token; `python3 -m tools.edit.rename_cites` rewrites
-  retired spellings.
+- Fix: correct the token, reading the entry for the item meant;
+  `python3 -m tools.edit.rename_cites` rewrites retired spellings.
 - Keep: text between `<!-- history-note -->` markers is exempt.
 - Rule: TOOL-0448.
 

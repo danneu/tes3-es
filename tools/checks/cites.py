@@ -6,7 +6,10 @@ docs/DECISIONS.md is cited as `DEC-NNNN`, one of docs/TOOLING.md as
 `RUN-A###` (an A and the run's number), and an entry of a layer's
 DEVIATIONS.md as `DEV-<TAG>-N` (tools/checks/deviations.py). A problem is:
 - malformed: a `DEC-`, `TOOL-`, `RUN-` or `DEV-` token not of that shape;
-- dead: a well-formed `DEC-`/`TOOL-`/`DEV-` token that heads no live entry;
+- dead: a well-formed `DEC-`/`TOOL-`/`DEV-` token that heads no live entry,
+  or whose sub-item names an item its entry's Rule does not define: a
+  missing item, a range with a gap, or a range written high to low
+  (`Entries.parse` reads the definitions);
 - old: a spelling the rename of tools/edit/rename_cites.py retired (the
   log's name or "STATUS" before a number or run, an untokened log heading,
   and in the digest a one-letter cite);
@@ -30,7 +33,7 @@ Prints `cites: <file>:<line> <kind> <token>` per problem, then
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 import re
 import sys
@@ -44,6 +47,14 @@ Kind = Literal['DEC', 'TOOL']
 # Each log's token prefix, by its doc name in tools/layout.py.
 LOGS: dict[Kind, str] = {'DEC': 'decisions', 'TOOL': 'tooling'}
 HEADING = re.compile(r'^## (DEC|TOOL)-(\d{4})\. ', re.MULTILINE)
+# An entry's Rule: from `Rule:` up to the next `Why:` or `Rejected:` line.
+RULE = re.compile(r'^Rule:(.*?)(?=^(?:Why|Rejected):|\Z)', re.MULTILINE | re.DOTALL)
+# A Rule item's definition: an `(n)` that opens the Rule, a line, a list
+# item or a sentence. An `(n)` inside a sentence ("see (2)") defines
+# nothing, and a parenthesis that is not a bare number ("(DEC-0265)") is
+# no item.
+ITEM = re.compile(r'(?:^(?:- )?|(?<=[.:;!?]\s)|(?<=[.:;!?]["\')]\s))\((\d{1,2})\)',
+                  re.MULTILINE)
 OLD_HEADING = re.compile(r'^## \d+\. ', re.MULTILINE)
 MARKED = re.compile(r'<!-- history-note -->.*?<!-- /history-note -->', re.DOTALL)
 # What follows a token's prefix, up to the first space or prose mark, with
@@ -53,7 +64,7 @@ ENTRY_TOKEN = re.compile(r'\b(DEC|TOOL)-([\w#-]*(?:\([^)\s]*\))?)')
 RUN_TOKEN = re.compile(r'\bRUN-([\w#-]*)')
 DEV_TOKEN = re.compile(r'\bDEV-([\w#-]*)')
 DEV_SHAPE = re.compile(r'[A-Z][A-Z0-9]*-[1-9]\d*')
-ENTRY_SHAPE = re.compile(r'(\d{4}|NNNN)(?:\(\d{1,2}(?:[-–]\d{1,2})?\))?')
+ENTRY_SHAPE = re.compile(r'(\d{4}|NNNN)(?:\((\d{1,2})(?:[-–](\d{1,2}))?\))?')
 # These stand for any token, and a bare prefix (`DEC-` alone) names the kind.
 PLACEHOLDERS: frozenset[str] = frozenset({'NNNN', 'A###', 'TAG-N'})
 # Bare spellings the rename turned into tokens: a run id (two or three
@@ -84,18 +95,35 @@ DATA_SUFFIXES: tuple[str, ...] = ('.tsv', '.txt', '.toml')
 
 @dataclass(frozen=True)
 class Entries:
-    """The entry numbers each log heads, and the live DEV ids without
-    their prefix (`PFP-1`)."""
+    """The entry numbers each log heads, the item numbers each entry's
+    Rule defines (`ITEM`), and the live DEV ids without their prefix
+    (`PFP-1`)."""
     numbers: dict[Kind, frozenset[int]]
     devs: frozenset[str] = frozenset()
+    items: dict[tuple[Kind, int], frozenset[int]] = field(default_factory=dict)
 
     @classmethod
     def parse(cls, logs: dict[Kind, str]) -> Entries:
-        return cls({kind: frozenset(int(n) for k, n in HEADING.findall(text) if k == kind)
-                    for kind, text in logs.items()})
+        numbers: dict[Kind, frozenset[int]] = {}
+        items: dict[tuple[Kind, int], frozenset[int]] = {}
+        for kind, text in logs.items():
+            heads = [m for m in HEADING.finditer(text) if m.group(1) == kind]
+            numbers[kind] = frozenset(int(m.group(2)) for m in heads)
+            for m, after in zip(heads, heads[1:] + [None]):
+                body = text[m.end():after.start() if after else len(text)]
+                rule = RULE.search(body)
+                items[(kind, int(m.group(2)))] = frozenset(
+                    int(n) for n in ITEM.findall(rule.group(1).strip())) if rule else frozenset()
+        return cls(numbers, items=items)
 
     def has(self, kind: Kind, number: int) -> bool:
         return number in self.numbers.get(kind, frozenset())
+
+    def has_items(self, kind: Kind, number: int, first: int, last: int) -> bool:
+        """Whether the Rule of entry `number` defines every item from
+        `first` to `last`, written low to high."""
+        defined = self.items.get((kind, number), frozenset())
+        return first <= last and all(n in defined for n in range(first, last + 1))
 
     def unique(self, number: int) -> bool:
         """Whether exactly one log heads `number`."""
@@ -152,8 +180,11 @@ def problems_in(text: str, entries: Entries, *, digest: bool = False,
             continue
         if shape is None:
             found.append((line(m.start()), 'malformed', m.group(0)))
-        elif (shape.group(1) != 'NNNN'
-              and not entries.has(kind, int(shape.group(1)))):  # type: ignore[arg-type]
+        elif shape.group(1) != 'NNNN' and not (
+                entries.has(kind, int(shape.group(1)))  # type: ignore[arg-type]
+                and (shape.group(2) is None or entries.has_items(
+                    kind, int(shape.group(1)), int(shape.group(2)),  # type: ignore[arg-type]
+                    int(shape.group(3) or shape.group(2))))):
             found.append((line(m.start()), 'dead', m.group(0)))
     for m in DEV_TOKEN.finditer(text) if 'DEV-' in text else ():
         rest = m.group(1)

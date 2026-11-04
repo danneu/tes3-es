@@ -22,7 +22,8 @@ import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source,
-                          player_sex, runner, speaker_sex)
+                          player_sex, player_sex_review as review, player_sex_scan as scan,
+                          runner, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import release
 from tools.mods import (generate, merge, overrides, source as mod_source_lib,
@@ -973,6 +974,99 @@ class OverrideTests(Fixture):
         self.assertEqual([p.detail for p in player_sex.mod_unsplit('ed', index)],
                          ["it says 'Dos ella', which one half of the parent's split says and "
                           'the other does not'])
+
+    def full_slots_line(self, text: str) -> list[Record]:
+        """The unsplit k2 with six filters in slots 0 to 5, voiced, saying
+        `text`; core's clip on its path says `text` too, and the layer's
+        `full-slots` verdict is current. Returns the built plugin."""
+        records = fx.source()
+        records[8]['filters'] = copy.deepcopy(self.SIX)
+        whole = fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos, para todos.',
+                       _topic='kept')
+        self.make(records=records, core_files=SexSplitTests.core(),
+                  store=[fx.header_own(records), whole])
+        self.declare('unsplit', self.SIX)
+        write(self.tree.place('core', 'player-sex-pairs'), '\n'.join(
+            player_sex.HEAD + [f'{fx.PLUGIN_DIR}\tk2\t\tm\tf\taccepted\tSplit for "ella".'])
+            + '\n')
+        built = self.passes()
+        line = self.by_id(built)['k2']
+        line['text'], line['sound_path'] = text, 'Vo\\x\\k2.mp3'
+        self.write_built(built)
+        self.clip(text)
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(
+            review.HEAD + ['\t'.join((fx.MOD, 'k2', 'kept', 'Topic',
+                                      review.review_hash(text, []), review.FULL_SLOTS,
+                                      'editor', '', '', 'DEC-0390(4)'))]) + '\n')
+        return built
+
+    def clip(self, text: str | None) -> None:
+        """Core's published clip on k2's path saying `text`, or none."""
+        write(self.tree.place('core', 'voice-provenance'),
+              json.dumps({} if text is None else {'x/k2.mp3': {'text': text}}))
+
+    def full_slots_problems(self) -> list[str]:
+        found = scan.scan('ed', set())
+        if not found.full_slots:
+            self.assertEqual(found.classes[scan.FULL_SLOTS], 1)
+        return found.full_slots
+
+    def test_a_full_slots_verdict_holds_only_on_full_slots_and_a_clip_that_says_it(
+            self) -> None:
+        """PO12 of docs/plans/impl/261104-1048-pfp-clip-partners.md: slot
+        indices count, not filters, and the verdict is checked before a
+        PcSex line is passed by, so a slot that frees fails it again."""
+        built = self.full_slots_line('Dos, ella.')
+        self.assertEqual(self.full_slots_problems(), [])
+        line = self.by_id(built)['k2']
+        where = f'{fx.MOD}|k2|kept: '
+        for filters, why in (
+                (self.SIX[:5] + [dict(self.SIX[5], index=4)],
+                 'filter slot 5 is free, so the line can be split'),
+                (self.SIX[:5], 'filter slot 5 is free, so the line can be split'),
+                (self.SIX[:5] + [fx.pc_sex(0)], 'it tests PcSex')):
+            with self.subTest(why=why, filters=len(filters)):
+                line['filters'] = filters
+                self.write_built(built)
+                self.assertEqual(self.full_slots_problems(), [where + why])
+        line['filters'] = self.SIX
+        self.write_built(built)
+        self.clip(None)
+        self.assertEqual(self.full_slots_problems(),
+                         [where + f"no published clip on {line['sound_path']!r}"])
+        self.clip('Dos, para todos.')
+        self.assertEqual(self.full_slots_problems(), [where + "its clip says 'Dos, para todos.'"])
+
+    def test_the_full_slots_tool_refuses_a_line_the_verdict_does_not_hold_for(self) -> None:
+        self.full_slots_line('Dos, ella.')
+        self.clip(None)
+        with contextlib.redirect_stderr(io.StringIO()) as err, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(review.main(['full-slots', '--ids', 'k2@kept', '--source', 'editor',
+                                          '--note', 'DEC-0390(4)', '--layer', 'ed']), 1)
+        self.assertIn('no published clip', err.getvalue())
+        self.clip('Dos, ella.')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(review.main(['full-slots', '--ids', 'k2@kept', '--source', 'editor',
+                                          '--note', 'DEC-0390(4)', '--layer', 'ed']), 0)
+        rows = review.read(str(self.tree.place('ed', 'player-sex-reviewed'))).rows
+        self.assertEqual([(r.id, r.verdict, r.note) for r in rows],
+                         [('k2', review.FULL_SLOTS, 'DEC-0390(4)')])
+
+    def test_a_valid_full_slots_verdict_excuses_words_that_tell_the_halves_apart(
+            self) -> None:
+        """PO12: `mod_unsplit` fails "ella" in a line kept whole, unless a
+        current full-slots verdict holds for it."""
+        self.full_slots_line('Dos, ella.')
+        _table, index = player_sex.mod_pairs('ed')
+        self.assertEqual(player_sex.mod_unsplit('ed', index), [])
+        failing = ["it says 'Dos ella', which one half of the parent's split says and the "
+                   'other does not']
+        self.clip(None)
+        self.assertEqual([p.detail for p in player_sex.mod_unsplit('ed', index)], failing)
+        self.clip('Dos, ella.')
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n')
+        self.assertEqual([p.detail for p in player_sex.mod_unsplit('ed', index)], failing)
 
     def test_unsplit_refuses_a_line_the_parent_does_not_split(self) -> None:
         self.make()

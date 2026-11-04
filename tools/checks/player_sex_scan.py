@@ -26,6 +26,9 @@ exactly one class (`classify`), in this order:
                a female player: fixed in place, not split; the summary
                lists those ids;
   none         a current none verdict;
+  full slots   a current full-slots verdict: the line stays one line, every
+               filter slot taken, its published clip speaking for it
+               (DEC-0390(4));
   unreviewed   anything else: no row, a row whose hash is for another
                text (a twin row too), or a none row with no note on a line
                that addresses the player as some split twin makes
@@ -43,7 +46,11 @@ candidates and excused false hits are retired (RUN-A389), so a line
 genders the player only by its verdict.
 
 The scan exits 1 on a table row that names no line (on a scan of every
-topic; a row whose line is split stays), and on a female twin whose
+topic; a row whose line is split stays); on a full-slots row whose line,
+as built, tests PcSex, leaves a filter slot index free, or plays no
+published clip that says its text (`review.full_slots_problem`), checked
+before a split line is passed by, so a slot that frees later fails the
+row; and on a female twin whose
 Choice labels still equal its male line's though the male line's twin
 verdict is about them: its shape is "choice label", or a piece of its
 words occurs in a label (`twin_labels_unchanged`). `split` copies the male
@@ -122,9 +129,10 @@ VANILLA_PAIR = 'English half of a vanilla PcSex pair'
 CANDIDATE = 'candidate (current twin verdict)'
 FEMALE_ONLY = 'female player only (SameSex), fix in place'
 NONE = 'current none verdict'
+FULL_SLOTS = 'current full-slots verdict'
 UNREVIEWED = 'unreviewed'
 CLASSES: tuple[str, ...] = (SPLIT, MALE_ONLY, VANILLA_PAIR, CANDIDATE, FEMALE_ONLY, NONE,
-                            UNREVIEWED)
+                            FULL_SLOTS, UNREVIEWED)
 
 
 def choices(script: str) -> list[str]:
@@ -198,6 +206,8 @@ def classify(rec: Record, fixed: int | None, paired: bool, row: review.Row | Non
         return UNREVIEWED
     if row.verdict == review.TWIN:
         return FEMALE_ONLY if fixed == 1 else CANDIDATE
+    if row.verdict == review.FULL_SLOTS:
+        return FULL_SLOTS
     if doubted and not row.note.strip():
         return UNREVIEWED
     return NONE
@@ -491,14 +501,16 @@ class Scan:
     """What one scan found: the candidates, how many lines fell in each
     class of CLASSES, the ids of the twin-verdict lines that fire for a
     female player only, the female twins whose Choice labels its male
-    line's verdict wants changed but which equal the male line's, the lines
-    no current verdict covers, and the reviewed table's rows naming no line
+    line's verdict wants changed but which equal the male line's, the
+    full-slots rows that do not hold (`check_full_slots`), the lines no
+    current verdict covers, and the reviewed table's rows naming no line
     (only on a scan of every topic).
     """
     candidates: list[Candidate]
     classes: Counter[str]
     female_only: list[str] = field(default_factory=list)
     twin_choices: list[str] = field(default_factory=list)
+    full_slots: list[str] = field(default_factory=list)
     unreviewed: list[Unreviewed] = field(default_factory=list)
     stale_reviewed: list[review.Row] = field(default_factory=list)
 
@@ -516,6 +528,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
     english = read_english([layout.english(m) for m in layout.layer(layer).masters])
     aligned, sex_copies = read_aligned(layout.aligned(layer))
     clips = read_clips(layout.place(layer, 'voice-provenance'))
+    published = review.published_texts(layer)
     reviewed = review.read(str(layout.place(layer, 'player-sex-reviewed')))
     found = Scan([], Counter())
     plugins: list[tuple[str, list[tuple[str, list[Record], int]], Counter[str]]] = []
@@ -551,6 +564,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
             # Looked up for every line, a split one too, so the rows of
             # split lines are used and only a row naming no line is stale.
             row = reviewed.find(plugin, iid, topic, reused)
+            check_full_slots(found, plugin, topic, rec, row, published)
             if tests_pc_sex(rec):
                 found.classes[SPLIT] += 1
                 stem = iid[:-len(align.TWIN_SUFFIX)]
@@ -648,6 +662,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
                     and records[pos - 1].get('id') == iid[:-len(align.TWIN_SUFFIX)]:
                 feminized |= twin_addresses(str(records[pos - 1].get('text') or ''),
                                             str(rec.get('text') or ''))
+    published = review.published_texts(name)
     found = Scan([], Counter())
     plugin = live.plugin
     seen: Counter[str] = Counter(str(r.get('id') or '').lower() for r in live.records
@@ -672,6 +687,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
                               if (r := core.find(p, iid, topic, reused)) is not None
                               and r.hash == current), None)
             row = inherited or row
+        check_full_slots(found, plugin, topic, rec, row, published)
         if tests_pc_sex(rec):
             found.classes[SPLIT] += 1
             continue
@@ -706,6 +722,18 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     if not topics:
         found.stale_reviewed = own.stale()
     return found
+
+
+def check_full_slots(found: Scan, plugin: str, topic: str, rec: Record,
+                     row: review.Row | None, published: dict[str, tuple[str, str]]) -> None:
+    """Note in `found` a full-slots row that does not hold for its line as
+    built (`review.full_slots_problem`), whatever its hash: the row is the
+    ruling, and a stale hash only asks for it again."""
+    if row is None or row.verdict != review.FULL_SLOTS:
+        return
+    why = review.full_slots_problem(rec, published)
+    if why:
+        found.full_slots.append(f"{plugin}|{rec.get('id')}|{topic}: {why}")
 
 
 def verdict_match(row: review.Row) -> str:
@@ -781,6 +809,8 @@ def main(argv: list[str] | None = None) -> int:
     for line in found.twin_choices:
         print("player-sex-scan: a female twin's Choice labels equal its male line's, "
               f"though its verdict is about them: {line}")
+    for line in found.full_slots:
+        print(f"player-sex-scan: a full-slots verdict does not hold: {line}")
     print(f"player-sex-scan: {len(found.unreviewed)} unreviewed lines ("
           + ', '.join(f'{k} {n}' for k, n in
                       Counter(u.kind for u in found.unreviewed).most_common())
@@ -789,7 +819,7 @@ def main(argv: list[str] | None = None) -> int:
         print(line)
     for stale in found.stale_reviewed:
         print(stale.stale_line('player-sex-scan'))
-    return 1 if found.twin_choices or found.stale_reviewed else 0
+    return 1 if found.twin_choices or found.full_slots or found.stale_reviewed else 0
 
 
 # How many unreviewed lines `unreviewed_lines` names one by one.

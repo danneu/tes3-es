@@ -74,11 +74,18 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(scan.classify({}, None, False, noted, self.HASH, True), scan.NONE)
         self.assertEqual(scan.classify({}, None, False, none, self.HASH, False), scan.NONE)
 
+    def test_a_current_full_slots_verdict_is_its_own_class(self) -> None:
+        # Whether it holds is the scan's check (`check_full_slots`), not the class's.
+        self.assertEqual(self.cls({}, None, False, verdict(review.FULL_SLOTS)), scan.FULL_SLOTS)
+        self.assertEqual(self.cls({}, None, False, verdict(review.FULL_SLOTS, "Hola, amiga.")),
+                         scan.UNREVIEWED)
+
     def test_the_classes_are_exactly_these(self) -> None:
         # A new class is a new way past the verdicts: add it here on purpose.
+        # FULL_SLOTS is one (plan/261104-1048-pfp-clip-partners D12).
         self.assertEqual(scan.CLASSES, (scan.SPLIT, scan.MALE_ONLY, scan.VANILLA_PAIR,
                                         scan.CANDIDATE, scan.FEMALE_ONLY, scan.NONE,
-                                        scan.UNREVIEWED))
+                                        scan.FULL_SLOTS, scan.UNREVIEWED))
 
 
 class TwinLabelsTest(unittest.TestCase):

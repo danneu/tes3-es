@@ -13,7 +13,10 @@ whether it genders the player and so needs a female twin:
     type     Topic, Greeting, Persuasion or Voice
     hash     `review_hash` of what the reader judged: the Spanish text and
              its result script's Choice labels
-    verdict  twin (it genders the player; split it) or none (it does not)
+    verdict  twin (it genders the player; split it), none (it does not), or
+             full-slots (it genders the player but stays one line: every
+             filter slot is taken and its published clip speaks for it,
+             DEC-0390(4); `full_slots_problem` says when that holds)
     source   who judged it: audit, critic, grep (the RUN-A380 sweep and its
              checks), scan (a line the retired regex rules flagged, read by
              a run), keep (a ruling of the retired player-sex-keep list),
@@ -23,7 +26,7 @@ whether it genders the player and so needs a female twin:
              any other parenthesis are asides (`pieces`)
     shape    twin rows: what kind of reference it is ("address noun",
              "third person", "copula+adj")
-    note     why; required on a twin row
+    note     why; required on a twin or full-slots row
 
 `tools/checks/player_sex_scan.py` reads it, and it is the scan's only
 source: a current twin row on an unsplit line is a candidate, and a line
@@ -47,7 +50,8 @@ already had:
 A none row's note is `--note`, never a slice field: the slices are the
 scan's output, and a reader's note there would mix with the scan's own.
 
-`none` and `twin` record a one-off ruling, a row per line named, with
+`none`, `twin` and `full-slots` record a one-off ruling, a row per line
+named, with
 plugin, id, topic, type and hash taken from the line as it stands
 (`locate`, `line_items`), so nobody types or slices a row by hand (RUN-A385:
 four hand-typed rows of RUN-A382 named the wrong topic of a reused id):
@@ -57,6 +61,12 @@ four hand-typed rows of RUN-A382 named the wrong topic of a reused id):
     python3 -m tools.checks.player_sex_review twin --ids <line>... \
         [--ids-file <path>] --words <words> --shape <shape> --source <name> \
         --note <why> [--layer <id>]
+    python3 -m tools.checks.player_sex_review full-slots --ids <line>... \
+        [--ids-file <path>] --source <name> --note <why> [--layer <id>]
+
+`full-slots` refuses a line the verdict does not hold for
+(`full_slots_problem`), and the scan fails such a row later, so a slot
+that frees or a clip that changes asks again.
 
 A line is `<id>`, `<id>@<topic>` or `plugin|id|topic`; an id the plugin
 uses in two topics needs its topic. A twin id that names no line names
@@ -98,16 +108,23 @@ from typing import Any
 
 from tools.checks import player_sex
 from tools.tree import align
+from tools.voice.ui.catalog import normalize_voice_text
+from tools.voice.voice_stale import clip_key, recorded_texts
 
 Record = dict[str, Any]
 
 COLUMNS: tuple[str, ...] = ('plugin', 'id', 'topic', 'type', 'hash', 'verdict', 'source',
                             'words', 'shape', 'note')
-TWIN, NONE = 'twin', 'none'
-VERDICTS: tuple[str, ...] = (TWIN, NONE)
+TWIN, NONE, FULL_SLOTS = 'twin', 'none', 'full-slots'
+VERDICTS: tuple[str, ...] = (TWIN, NONE, FULL_SLOTS)
+# The verdicts a batch run's verifier may give (`verdict_problem`):
+# `full-slots` is a ruling on the line's slots and clip, which `full-slots`
+# checks as it writes.
+RUN_VERDICTS: tuple[str, ...] = (TWIN, NONE)
 REQUIRED: tuple[str, ...] = ('plugin', 'id', 'topic', 'type', 'hash', 'verdict', 'source')
-# Required on a twin row as well.
+# Required on a twin row as well, and on a full-slots row its note.
 TWIN_REQUIRED: tuple[str, ...] = ('words', 'shape', 'note')
+FULL_SLOTS_REQUIRED: tuple[str, ...] = ('note',)
 # The shape of a twin row whose words are in a Choice label, not the text.
 CHOICE_SHAPE = 'choice label'
 # A reader's aside in a twin row's words: "(x2)", "(address)".
@@ -132,6 +149,44 @@ def review_hash(text: str, labels: list[str]) -> str:
     prev_id: a split next door moves a line's prev_id, and its verdict
     still holds."""
     return player_sex.digest([text, labels])
+
+
+def published_texts(layer: str) -> dict[str, tuple[str, str]]:
+    """The Spanish clips a layer shares with its parent, as
+    tools/voice/voice_stale.py#recorded_texts keys them: the voice
+    provenance of each ancestor, the nearer one winning. The layer's own
+    clips are left out, so a root layer has none: DEC-0390(4) excuses only a
+    mod line on its parent's clip."""
+    from tools.layout import tree
+    layout = tree()
+    out: dict[str, tuple[str, str]] = {}
+    for item in layout.ancestry(layer)[:-1]:
+        path = layout.place(item.id, 'voice-provenance')
+        if path.is_file():
+            with path.open(encoding='utf-8') as stream:
+                out |= recorded_texts(json.load(stream))
+    return out
+
+
+def full_slots_problem(rec: Record, published: dict[str, tuple[str, str]]) -> str:
+    """Why a `full-slots` verdict does not hold for a line as built, or "":
+    it holds when the line's filters take every slot index (`align.free_slot`;
+    six filters with a slot doubled leave one free), none of them tests
+    PcSex, and the published clip on its sound path (`published`, as
+    `published_texts` keys it) says its text (DEC-0390(4))."""
+    filters = rec.get('filters') or []
+    if any(f.get('function') == align.PC_SEX for f in filters):
+        return 'it tests PcSex'
+    free = align.free_slot(filters)
+    if free is not None:
+        return f'filter slot {free} is free, so the line can be split'
+    sound = str(rec.get('sound_path') or '')
+    found = published.get(clip_key(sound).lower()) if sound else None
+    if found is None:
+        return f'no published clip on {sound!r}' if sound else 'it plays no sound'
+    if normalize_voice_text(str(rec.get('text') or '')) != normalize_voice_text(found[0]):
+        return f'its clip says {found[0]!r}'
+    return ''
 
 
 @dataclass(slots=True, eq=False)
@@ -161,8 +216,10 @@ HEAD: list[str] = [
     "# One row per spoken line a player-sex sweep judged (RUN-A380),",
     "# read by tools/checks/player_sex_scan.py; the columns are explained in",
     "# tools/checks/player_sex_review.py. verdict twin: the line genders the",
-    "# player and wants a female twin; none: it does not. A row whose hash no",
-    "# longer matches the line is unreviewed again.",
+    "# player and wants a female twin; none: it does not; full-slots: it stays",
+    "# one line, every filter slot taken and its published clip speaking for",
+    "# it (DEC-0390(4)). A row whose hash no longer matches the line is",
+    "# unreviewed again.",
     "# " + "\t".join(COLUMNS),
 ]
 
@@ -217,8 +274,10 @@ def read(path: str) -> Reviewed:
                 raise ValueError(f"{path}:{number}: need " + "<TAB>".join(COLUMNS))
             values = dict(zip(COLUMNS, parts))
             if values['verdict'] not in VERDICTS:
-                raise ValueError(f"{path}:{number}: verdict must be twin or none")
-            needed = REQUIRED + (TWIN_REQUIRED if values['verdict'] == TWIN else ())
+                raise ValueError(f"{path}:{number}: verdict must be "
+                                 + ', '.join(VERDICTS[:-1]) + f" or {VERDICTS[-1]}")
+            needed = REQUIRED + {TWIN: TWIN_REQUIRED, FULL_SLOTS: FULL_SLOTS_REQUIRED}.get(
+                values['verdict'], ())
             for name in needed:
                 if not values[name]:
                     raise ValueError(f"{path}:{number}: {name} is required")
@@ -381,10 +440,11 @@ def read_slices(paths: list[str]) -> list[dict[str, Any]]:
 
 def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, Any]],
           source: str, note: str = '',
-          reused: Collection[tuple[str, str]] = frozenset()) -> tuple[list[Row], Counter[str]]:
+          reused: Collection[tuple[str, str]] = frozenset(),
+          other: str = NONE) -> tuple[list[Row], Counter[str]]:
     """The table with a row per slice line: `twin` with the twins entry's
-    words, shape and why where one names the line, `none` (with `note`)
-    otherwise. A line's old row goes, matched as `Reviewed.find` matches:
+    words, shape and why where one names the line, `other` (`none` unless
+    given, with `note`) otherwise. A line's old row goes, matched as `Reviewed.find` matches:
     by plugin and id, and by topic only where the table or the slices hold
     the id twice or the plugin uses it in two topics (`reused`, lowercased
     (plugin, id) pairs, `reused_ids`): one row of such an id belongs to its
@@ -436,7 +496,7 @@ def merge(rows: list[Row], slices: list[dict[str, Any]], twins: list[dict[str, A
                            shape_bucket(str(entry['shape'])), one_line(str(entry['why']))))
         else:
             new.append(Row(item['plugin'], item['id'], item['topic'], item['type'], item['hash'],
-                           NONE, source, '', '', one_line(note)))
+                           other, source, '', '', one_line(note)))
         counts[new[-1].verdict] += 1
     return sorted(kept + new, key=order_key), counts
 
@@ -536,6 +596,18 @@ def line_items(index: player_sex.Index, specs: list[str]) -> list[dict[str, Any]
     return items
 
 
+def full_slots_refusals(index: player_sex.Index, specs: list[str],
+                        published: dict[str, tuple[str, str]]) -> list[str]:
+    """`spec: why` for each line `specs` names that a `full-slots` verdict
+    does not hold for (`full_slots_problem`)."""
+    out: list[str] = []
+    for spec in specs:
+        why = full_slots_problem(locate(index, spec).rec, published)
+        if why:
+            out.append(f"{spec}: {why}")
+    return out
+
+
 # --- a batch run's verdicts -----------------------------------------------------
 
 # The DialogueInfo fields a batch item may edit that `review_hash` reads.
@@ -582,7 +654,7 @@ def verdict_problem(verdict: Any) -> str:
     """Why a verdict cannot become a row, or ""."""
     if not isinstance(verdict, dict):
         return 'no verdict'
-    if verdict.get('verdict') not in VERDICTS:
+    if verdict.get('verdict') not in RUN_VERDICTS:
         return f"verdict {verdict.get('verdict')!r} is neither twin nor none"
     if verdict['verdict'] == TWIN:
         lacking = [n for n in ('words', 'shape', 'why') if not one_line(str(verdict.get(n) or ''))]
@@ -695,6 +767,8 @@ def report_run(plan: RunPlan, layer: str, applied: bool) -> None:
             print(line)
         for stale in found.stale_reviewed:
             print(stale.stale_line('player-sex-review'))
+        for line in found.full_slots:
+            print(f"player-sex-review: a full-slots verdict does not hold: {line}")
 
 
 def report_unreviewed(layer: str) -> None:
@@ -713,6 +787,8 @@ def report_unreviewed(layer: str) -> None:
         print(line)
     for stale in found.stale_reviewed:
         print(stale.stale_line('player-sex-review'))
+    for line in found.full_slots:
+        print(f"player-sex-review: a full-slots verdict does not hold: {line}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -724,7 +800,11 @@ def main(argv: list[str] | None = None) -> int:
     two = commands.add_parser('twin', allow_abbrev=False,
                               help='record a one-off ruling: these lines gender the player and '
                                    'want a twin')
-    for sub in (one, two):
+    full = commands.add_parser('full-slots', allow_abbrev=False,
+                               help='record a one-off ruling: these lines stay one line, '
+                                    'every filter slot taken, and their published clip '
+                                    'speaks for them (DEC-0390(4))')
+    for sub in (one, two, full):
         sub.add_argument('--ids', nargs='+', default=[],
                          help='the lines: <id>, <id>@<topic> or plugin|id|topic')
         sub.add_argument('--ids-file', help='also the lines of this file, one per line ("#" '
@@ -739,6 +819,7 @@ def main(argv: list[str] | None = None) -> int:
                      help='the kind of reference ("address", "choice label", ...); bucketed '
                           'as `import` buckets it')
     two.add_argument('--note', required=True, help='why the lines want a twin')
+    full.add_argument('--note', required=True, help='why the lines keep their clip\'s words')
     imp = commands.add_parser('import', allow_abbrev=False,
                               help="record a sweep's verdicts in the table")
     imp.add_argument('--slices', required=True,
@@ -775,7 +856,7 @@ def main(argv: list[str] | None = None) -> int:
             rows, counts = merge(reviewed.rows, plan.lines, plan.twins, args.source,
                                  RUN_NOTE, reused_ids(index))
             what = f"{len(plan.lines)} lines of the run ({plan.current} keep a current row)"
-        elif args.command in ('none', 'twin'):
+        elif args.command in ('none', 'twin', FULL_SLOTS):
             specs = list(args.ids) + (player_sex.read_ids(args.ids_file) if args.ids_file
                                       else [])
             if not specs:
@@ -783,14 +864,19 @@ def main(argv: list[str] | None = None) -> int:
             if not one_line(args.note):
                 raise ValueError("no note")
             lines = line_items(index, specs)
+            if args.command == FULL_SLOTS:
+                refused = full_slots_refusals(index, specs, published_texts(layer))
+                if refused:
+                    raise ValueError('the verdict does not hold: ' + '; '.join(refused))
             twins: list[dict[str, Any]] = []
             if args.command == 'twin':
                 twins = [{'plugin': item['plugin'], 'id': item['id'], 'topic': item['topic'],
                           'words': args.words, 'shape': args.shape, 'why': args.note}
                          for item in lines]
             rows, counts = merge(read(path).rows, lines, twins, args.source,
-                                 args.note if args.command == 'none' else '',
-                                 reused_ids(index))
+                                 args.note if args.command != 'twin' else '',
+                                 reused_ids(index),
+                                 FULL_SLOTS if args.command == FULL_SLOTS else NONE)
             what = f"{len(lines)} lines"
         else:
             paths = sorted(glob.glob(args.slices))
@@ -811,7 +897,9 @@ def main(argv: list[str] | None = None) -> int:
     if not dry:
         write(path, rows)
     print(f"player-sex-review: {what}: "
-          f"{counts[TWIN]} twin, {counts[NONE]} none; {counts['replaced']} replace a row, "
+          f"{counts[TWIN]} twin, {counts[NONE]} none"
+          + (f", {counts[FULL_SLOTS]} full-slots" if counts[FULL_SLOTS] else '')
+          + f"; {counts['replaced']} replace a row, "
           f"{counts['added']} are new; {len(rows)} rows "
           + ("(dry run, nothing written)" if dry else f"-> {path}"))
     if args.command == 'run':

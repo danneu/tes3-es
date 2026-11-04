@@ -17,7 +17,10 @@ DECISIONS = ''.join(f'## {n}. Entry {n} (2026-09-03)\n\nText.\n\n'
 TOOLING = ''.join(f'## {n}. Tool {n} (2026-09-03)\n\n' for n in (84, 154, 325, 402))
 LOGS = rc.Logs.parse(DECISIONS, TOOLING)
 ENTRIES = cites.Entries({'DEC': frozenset({6, 25, 41, 84, 390, 399, 417}),
-                         'TOOL': frozenset({84, 325})})
+                         'TOOL': frozenset({84, 325})},
+                        items={('DEC', 390): frozenset(range(1, 7)),
+                               ('DEC', 399): frozenset({1, 2, 3}),
+                               ('DEC', 417): frozenset({1, 3})})
 
 
 def rewrite(text: str, mode: str = 'doc', log: cites.Kind | None = None) -> tuple[str, rc.Report]:
@@ -140,7 +143,27 @@ class GateTest(unittest.TestCase):
         self.assertCountEqual(self.problems('DEC--0417, DEC-0417(bogus), TOOL-0325(x)'),
                               [('malformed', 'DEC--0417'), ('malformed', 'DEC-0417(bogus)'),
                                ('malformed', 'TOOL-0325(x)')])
-        self.assertEqual(self.problems('DEC-0417(3), DEC-0390(5-7), `DEC-NNNN(2)`, (RUN-)'), [])
+        self.assertEqual(self.problems('DEC-0417(3), DEC-0390(4-6), `DEC-NNNN(2)`, (RUN-)'), [])
+
+    def test_a_sub_item_must_be_one_its_entrys_rule_defines(self) -> None:
+        """PO13 of docs/plans/impl/261104-1048-pfp-clip-partners.md: a
+        missing item, a range with a gap and a reversed range are dead."""
+        self.assertEqual(self.problems('DEC-0390(4), DEC-0390(1-6), DEC-0399(2–3)'), [])
+        self.assertCountEqual(self.problems('DEC-0390(7), DEC-0390(5-7), DEC-0417(1-3), '
+                                            'DEC-0390(4-2), DEC-0006(1), TOOL-0325(1)'),
+                              [('dead', 'DEC-0390(7)'), ('dead', 'DEC-0390(5-7)'),
+                               ('dead', 'DEC-0417(1-3)'), ('dead', 'DEC-0390(4-2)'),
+                               ('dead', 'DEC-0006(1)'), ('dead', 'TOOL-0325(1)')])
+
+    def test_rule_items_are_the_numbers_that_open_the_rule_or_a_sentence(self) -> None:
+        log = ('## DEC-0390. Rulings (2026-10-21)\n\n'
+               'Rule: (1) One. (2) Two, reworded neutrally (DEC-0265), as (9) says;\n'
+               '(3) three.\n- (4) A list item. "Quoted." (5) Five.\n\n'
+               'Why: (6) not a rule item.\n\nRejected: (7) nor this.\n\n'
+               '## DEC-0265. Plain (2026-10-01)\n\nRule: No items (1) here.\n')
+        entries = cites.Entries.parse({'DEC': log, 'TOOL': ''})
+        self.assertEqual(entries.items, {('DEC', 390): frozenset({1, 2, 3, 4, 5}),
+                                         ('DEC', 265): frozenset()})
 
     def test_bare_runs_and_sub_items_fail_where_the_rename_reads_them(self) -> None:
         # Regression (review of C2): the spellings the rename converts
@@ -203,6 +226,14 @@ class GateTreeTest(unittest.TestCase):
                          [f'cites: {rel(plugin)}:3 dead DEC-0009',
                           f'cites: {rel(self.tree.place("core", "terms"))}:1 dead DEC-0002',
                           'cites: tools/a.py:1 old TOOLING 9'])
+
+    def test_a_tables_note_column_is_checked_for_sub_items(self) -> None:
+        """PO13: a note of a layer table cites a Rule item that exists."""
+        self.put(self.tree.doc('decisions'), '## DEC-0001. One\n\nRule: (1) A. (2) B.\n')
+        table = self.tree.place('core', 'player-sex-reviewed')
+        self.put(table, '# plugin\tid\tnote\np\t1\tper DEC-0001(2)\np\t2\tper DEC-0001(3)\n')
+        self.assertEqual(cites.check(self.tree, self.files),
+                         [f'cites: {table.relative_to(self.root)}:3 dead DEC-0001(3)'])
 
     def test_a_log_with_no_entry_heading_fails(self) -> None:
         self.put(self.tree.doc('tooling'), '## 2. Two\n')

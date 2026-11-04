@@ -1,8 +1,10 @@
 # One row per spoken line a player-sex sweep judged (RUN-A380),
 # read by tools/checks/player_sex_scan.py; the columns are explained in
 # tools/checks/player_sex_review.py. verdict twin: the line genders the
-# player and wants a female twin; none: it does not. A row whose hash no
-# longer matches the line is unreviewed again.
+# player and wants a female twin; none: it does not; full-slots: it stays
+# one line, every filter slot taken and its published clip speaking for
+# it (DEC-0390(4)). A row whose hash no longer matches the line is
+# unreviewed again.
 # plugin	id	topic	type	hash	verdict	source	words	shape	note
 Patch for Purists.esm	1838726766581023787	Greeting 0	Greeting	9ef2e3186e42	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	1970915763165106390	Greeting 0	Greeting	087375ff9eea	none	editor			a bracketed stage direction (DEC-0538(3)): no word for the player
@@ -1636,7 +1638,7 @@ Patch for Purists.esm	306538261525311006	Hello	Voice	c1db391751ef	none	pfp-sweep
 Patch for Purists.esm	310036810164644754	Hello	Voice	547b3d35ad78	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
 Patch for Purists.esm	316024808127337158	Hello	Voice	8a3f1ed90f60	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
 Patch for Purists.esm	394776111405613358	Hello	Voice	4391ebc29ca8	twin	pfp-p5-1-999	caballero	address	The legionary addresses the player by the Legion rank Knight; a female player is "caballera", as core's split twins have it.
-Patch for Purists.esm	400128951413329415	Hello	Voice	d344aa2812e5	none	voice-clipped			takes the clip's "Buenos días, ciudadano."; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7)); owner ruling 2026-11-02
+Patch for Purists.esm	400128951413329415	Hello	Voice	d344aa2812e5	full-slots	voice-clipped			takes the clip's "Buenos días, ciudadano."; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) fill slots 0 to 5, so no PcSex split, and the line keeps the published clip's masculine (DEC-0390(4)); owner ruling 2026-11-02
 Patch for Purists.esm	511813397160725122	Hello	Voice	5511579a6688	none	pfp-sweep-1			
 Patch for Purists.esm	579512033279598835	Hello	Voice	4585c61b1584	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	601818622925914408	Hello	Voice	5ef338066d24	none	voice-clipped			takes the clip's "No veo nada con este tiempo."; nothing addresses or describes the player
@@ -1884,7 +1886,7 @@ Patch for Purists.esm	20802324313187026090	Hello	Voice	0b56d2264cc5	none	pfp-p5-
 Patch for Purists.esm	21160225191022830390	Hello	Voice	129c42f66265	none	pfp-core-wording			takes core's wording of the same English on the same clip; nothing addresses or describes the player
 Patch for Purists.esm	21963287313116215245	Hello	Voice	156a7bf33ef2	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	22209208291370625010	Hello	Voice	cbd4b90fef12	none	pfp-core-wording			takes core's wording of the same English on the same clip; nothing addresses or describes the player
-Patch for Purists.esm	22631196693193331427	Hello	Voice	425a6c0d598d	none	voice-clipped			takes the clip's "ciudadano"; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7)); owner ruling 2026-11-02
+Patch for Purists.esm	22631196693193331427	Hello	Voice	425a6c0d598d	full-slots	voice-clipped			takes the clip's "ciudadano"; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) fill slots 0 to 5, so no PcSex split, and the line keeps the published clip's masculine (DEC-0390(4)); owner ruling 2026-11-02
 Patch for Purists.esm	23094276101811824373	Hello	Voice	3e2da1be8f9e	twin	pfp-p5-1-999	Bienvenido, amigo	address	The greeting welcomes the player as a friend; a female player is 'Bienvenida, amiga'.
 Patch for Purists.esm	23619288203059514507	Hello	Voice	452d6f14fc60	twin	pfp-p5-1-999	forastero	address	The Dunmer greets the player as "outlander"; forastero becomes forastera for a female player.
 Patch for Purists.esm	23760160842104216771	Hello	Voice	baed96f400ca	twin	pfp-p5-1-999	forastero	address	The NPC addresses the player as an outlander; a female player is 'forastera'.
@@ -1895,7 +1897,7 @@ Patch for Purists.esm	24172299772232625404	Hello	Voice	40cd17e378e7	none	pfp-p5-
 Patch for Purists.esm	24524271201166732754	Hello	Voice	99193a9786fa	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	24637219612423518261	Hello	Voice	aa9d979341e8	none	pfp-p5-1-999			a run's verifier judged the line as the run left it
 Patch for Purists.esm	24757150332648318318	Hello	Voice	569006f5e084	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.
-Patch for Purists.esm	25213172192161325476	Hello	Voice	fa569f388b21	none	voice-clipped			takes the clip's "ciudadano"; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) leave no slot for a PcSex split, so the line keeps the masculine (DEC-0390(7)); owner ruling 2026-11-02
+Patch for Purists.esm	25213172192161325476	Hello	Voice	fa569f388b21	full-slots	voice-clipped			takes the clip's "ciudadano"; six filters (Weather, two GameHour, SameFaction, Random100, PcExpelled) fill slots 0 to 5, so no PcSex split, and the line keeps the published clip's masculine (DEC-0390(4)); owner ruling 2026-11-02
 Patch for Purists.esm	25327295751085123013	Hello	Voice	4924b6e628ec	none	voice-clipped			takes core's reviewed wording; no word genders the player (sirviente/sirvienta is the speaker)
 Patch for Purists.esm	25401106312916119510	Hello	Voice	e95a6b5ec8ad	none	owner			Takes core's wording on its Spanish clip; nothing in it genders the player.
 Patch for Purists.esm	25792325082521632533	Hello	Voice	91e55090f056	none	voice-all			Takes its core group's wording from run voice-all; nothing in it genders the player.

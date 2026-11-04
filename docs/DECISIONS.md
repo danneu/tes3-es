@@ -1369,11 +1369,11 @@ Rejected: a silent AddTopic: no link for her. Masculine Voice. Build-time swaps:
 
 ## DEC-0390. Rulings from the player-sex pilot (2026-10-21, extends DEC-0388)
 
-Rule: (1) A woman told she is or may be the Nerevarine is "la Nerevarine". (2) A writer may append a missing phrase-forms row; the gate catches an unused or doubled row. (3) Speaker-sex pairs split through the four-way chain. (4) A line using all six filter slots is reworded neutrally (DEC-0265), losing a topic link only when the topic stays learnable on the same path (a `links.tsv` row). (5) A feminine that is disputed or changes meaning ("orca") is the editor's call. (6) The rank a %PCRank tag prints keeps its one form in both halves (DEC-0444).
+Rule: (1) A woman told she is or may be the Nerevarine is "la Nerevarine". (2) A writer may add a missing phrase-forms row; the gate catches unused or doubled rows. (3) Speaker-sex pairs split through four-way chains. (4) A six-slot line is reworded neutrally (DEC-0265), dropping a topic link only if a `links.tsv` row keeps it learnable on that path; a mod line on a published parent clip keeps its words, marked `full-slots` (TOOL-0536). (5) A feminine that is disputed or changes meaning ("orca") is the editor's call. (6) The rank a %PCRank tag prints keeps its one form in both halves (DEC-0444).
 
 Why: the twin must read naturally to her without breaking links.
 
-Rejected: a fixed "el Nerevarine": it clashes with "Bienvenida". An editor-only phrase-forms table: unseeded forms fail. Rewording four-way chains. "juntos" on a six-filter line. Freeing a slot with an errata row, which only bounds an existing test.
+Rejected: a fixed "el Nerevarine": it clashes with "Bienvenida". An editor-only phrase-forms table: unseeded forms fail. Rewording four-way chains. "juntos" on a six-filter line. Freeing a slot by errata: it only bounds an existing test.
 
 ## DEC-0393. Rulings from the player-sex run ps-p1 (2026-10-21, extends DEC-0388)
 

@@ -963,13 +963,33 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
     splits them by player sex (tools/mods/overrides.py): each is live once
     in the plugin with no PcSex filter, its twins are not live, and its text
     says none of the words that tell the parent's two halves apart, so it
-    reads the same to either sex. `index` is `mod_pairs`'s, and `maps` the
+    reads the same to either sex. The one excuse for such words is a
+    current `full-slots` verdict of the layer's that holds for the line
+    (tools/checks/player_sex_review.py#full_slots_problem, DEC-0390(4)): its
+    published clip speaks for it. `index` is `mod_pairs`'s, and `maps` the
     layer's, when the caller has loaded them."""
+    from tools.checks import player_sex_review as review  # noqa: E402
+    from tools.checks.player_sex_scan import choices  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
-    maps = maps or Maps(layout, layout.layer(layer).id)
+    name = layout.layer(layer).id
+    maps = maps or Maps(layout, name)
     plugin = index.plugins[0]
     out: list[Problem] = []
+    reviewed: review.Reviewed | None = None
+    published: dict[str, tuple[str, str]] = {}
+
+    def full_slots(rec: Record, topic: str) -> bool:
+        nonlocal reviewed, published
+        if reviewed is None:
+            reviewed = review.read(str(layout.place(name, "player-sex-reviewed")))
+            published = review.published_texts(name)
+        row = reviewed.find(plugin, str(rec.get("id") or ""), topic, False)
+        current = review.review_hash(str(rec.get("text") or ""),
+                                     choices(str(rec.get("script_text") or "")))
+        return (row is not None and row.verdict == review.FULL_SLOTS and row.hash == current
+                and not review.full_slots_problem(rec, published))
+
     for (topic, pid), row in sorted(maps.unsplit_lines().items()):
         where = f"{plugin} {pid} ({row.dev})"
         found = [item for item in index.find(plugin, pid, "") if item.topic.lower() == topic]
@@ -990,12 +1010,15 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
             out.append(Problem("unsplit", where, "the parent splits it by player sex no more"))
             continue
         text = str(rec.get("text") or "")
-        for phrase in gendered_phrases(str(male.get("text") or ""),
-                                       str(twins[0].get("text") or "")):
-            if phrase and says(text, phrase):
-                out.append(Problem("unsplit", where,
-                                   f"it says {' '.join(phrase)!r}, which one half of the "
-                                   "parent's split says and the other does not"))
+        phrases = [phrase for phrase in gendered_phrases(str(male.get("text") or ""),
+                                                         str(twins[0].get("text") or ""))
+                   if phrase and says(text, phrase)]
+        if phrases and full_slots(rec, found[0].topic):
+            continue
+        for phrase in phrases:
+            out.append(Problem("unsplit", where,
+                               f"it says {' '.join(phrase)!r}, which one half of the "
+                               "parent's split says and the other does not"))
     return out
 
 
