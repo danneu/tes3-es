@@ -98,8 +98,7 @@ earlier owner call go to the owner.
   HF014F, HF028, HF087, HF135, HF135F, HF136; RUN-A423 deleted 356
   more, named in its commit; the Argonian banks are voiced again. Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
-  `just voice-ui` lists them. The twins of n/f/bIdl_NF007 say "tonta"
-  and "boba", so voice-ui refuses one clip until their texts agree.
+  `just voice-ui` lists them.
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's clip until the owner makes it its own.
 - **Preferred locale** (owner; not a call). No release file sets
