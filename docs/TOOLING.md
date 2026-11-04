@@ -1198,8 +1198,8 @@ Rejected: one UI per layer (RI7); checking staleness on every write (each core p
 
 ## TOOL-0574. A new mod line takes the Spanish of the parent's lines on its clip with its English (2026-11-04)
 
-Rule: A mod line with no partner by id, a sound path and a text takes its donors' Spanish: the parent's live lines on the same clip whose master text or `said` English is the mod's (`tools/mods/generate.py#clip_donors`). Donors are grouped by PcSex audience, each group agreeing; the line takes its sex's group or the only one, else it is refused. Donors split by player sex keep today's rule. An own entry on such a line is unused even when it matches, unless an `own-text` override row keeps it. `python3 -m tools.mods.generate prune` deletes it and its verdict rows; the scan reads the donors'. No mod layer can be a parent yet.
+Rule: A voiced mod line with no partner by id takes its donors' Spanish: the parent's live lines on its clip whose master text or `said` English is its own (`tools/mods/generate.py#clip_donors`). Donors must agree per PcSex audience; the line takes its sex's or the only one, else is refused. Donors split by player sex split it too, its twin `<id>F` taking their female Spanish and twin sound rule; an `unsplit` row keeps it whole. Its own entries and `split` rows are unused unless an `own-text` row keeps one; `generate prune` deletes them and its verdict rows, save `full-slots`. The scan reads the winning donors' rows. No mod layer can be a parent yet.
 
 Why: PfP re-adds vanilla lines under new ids; their own Spanish drifted, and a published clip failed the build (plan/261104-1048).
 
-Rejected: matching by English alone; pairing with the donor's id; picking one of disagreeing donors (plan/261104-1048/RI1, RI2, RI6).
+Rejected: matching by English alone; pairing by the donor's id; picking among disagreeing donors (plan/261104-1048/RI1, RI2, RI6).

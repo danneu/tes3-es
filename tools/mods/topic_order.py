@@ -19,8 +19,9 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             parent line before it. So a line the parent splits by sex keeps
             its copies right after it, and a DELETED one, or one the layer
             keeps whole (tools/mods/overrides.py), deletes them. A line the
-            layer splits by player sex itself has its female twin right
-            after it (`Maps.split`).
+            layer splits by player sex itself (`Maps.split`), or as the
+            parent splits its donors (tools/mods/generate.py#donor_split),
+            has its female twin right after it.
 
 A placed INFO is one the plugin carries for its order: emitted, or refused
 only for a string (its place is proven while P5 translates it, see
@@ -76,10 +77,14 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
     gone |= {(fold(item.topic), fold(rec.get('id'))) for item in placed
              if maps.unsplit(topic, item.record) is not None
              for rec, _of in maps.copies(item.topic, item.id)}
-    # A line the layer splits by player sex (tools/mods/overrides.py) takes
+    # A line the layer splits by player sex (tools/mods/overrides.py), or
+    # splits as the parent splits its donors (generate.py#donor_split), takes
     # its twin right after it.
+    from tools.mods.generate import donor_split  # noqa: E402
     split = {(fold(item.topic), fold(item.id)) for item in placed
-             if not merge.deleted(item.record) and maps.split(topic, item.record) is not None}
+             if not merge.deleted(item.record) and (
+                 maps.split(topic, item.record) is not None
+                 or donor_split(maps, item.record, topic, item.topic, item.id))}
     spanish: dict[str, list[str]] = {fold(s): [] for s in maps.topics_of(topic, kind)}
     for item in placed:
         spanish.setdefault(fold(item.topic), [])

@@ -312,7 +312,8 @@ and **Rule** (the log entry that holds the why).
   plays no published clip that says its text. A mod line that takes the
   Spanish of core's lines on its clip has no row of its own: it takes
   their verdict while every donor's row is current for its text and Choice
-  labels and all agree.
+  labels and all agree. One kept whole over donors core splits keeps its
+  own `full-slots` row.
 - Report: `tmp/<layer>/player-sex-candidates.tsv`; the log names the
   unreviewed lines and the full-slots verdicts that do not hold.
 - Fix: judge each named line with
@@ -575,9 +576,10 @@ has:
 - Fix: write the layer's own Spanish through `just batch-extract` and
   `just batch-apply` with `--layer`, which write `layers/<layer>/plugins/`.
   A new line on the clip of core's lines with its English takes their
-  Spanish (`tools/mods/generate.py#clip_donors`), so an own entry for it
-  is unused: `python3 -m tools.mods.generate prune --layer ID` deletes
-  those entries and the lines' verdict rows.
+  Spanish (`tools/mods/generate.py#clip_donors`), and their split by
+  player sex where core splits them, so an own entry or a `split` row for
+  it is unused: `python3 -m tools.mods.generate prune --layer ID` deletes
+  those entries, rows and the lines' verdict rows.
 - Keep: a format-only string that may take core's Spanish is a
   `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
   fingerprint, note). Own Spanish for a line with donors is an `own-text`

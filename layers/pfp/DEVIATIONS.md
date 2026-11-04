@@ -50,10 +50,11 @@ The three greetings keep core's id, core's female twin (`<id>F`) is
 emitted DELETED (`layers/pfp/overrides.tsv`), and their Spanish is our
 own and speaks to either sex: "eres Nerevarine" for "eres el Nerevarine",
 and Crassius's "sentir vergüenza" for "ser tímido". The three `Hello`
-lines play core's published clip, so they keep the clip's words,
-"ciudadano", and carry the `full-slots` verdict in
-`layers/pfp/tables/player-sex-reviewed.tsv`, which the scan checks
-against their slots and clip (DEC-0390(4)).
+lines have no partner by id: an `unsplit` row keeps each whole with the
+male half of the core lines it takes its Spanish from (DEV-PFP-3), the
+words of core's published clip it plays, "ciudadano". Each carries the
+`full-slots` verdict in `layers/pfp/tables/player-sex-reviewed.tsv`,
+which the scan checks against its slots and clip (DEC-0390(4)).
 Records: those six lines and the greetings' deleted twins.
 Why: the owner (2026-10-24) kept PfP's filters over the split; a slot
 could only come from dropping a condition PfP added or one of vanilla's
@@ -71,8 +72,15 @@ male line's clip or its own path plus F, as in core; a moved line takes its
 copies along and a DELETED one deletes them. Where PfP's English drops the
 word the split turns on ("outlander", "thief", a "Fetcher!" bark), the line
 stays whole as PfP has it and core's twin is emitted DELETED (`unsplit` rows
-of `layers/pfp/overrides.tsv` that name this entry).
-Records: every PfP line core splits (tools/mods/renames.py#Maps.copies).
+of `layers/pfp/overrides.tsv` that name this entry). A new PfP line on the
+clip of core lines with its English that core splits is split as they are:
+it keeps its id with PcSex 0 in the highest free slot, and a twin `<id>F`
+with PcSex 1 takes core's female Spanish and plays its path plus F where
+core's twins have their own clip, else its path
+(tools/mods/generate.py#Generator.donor_split).
+Records: every PfP line core splits (tools/mods/renames.py#Maps.copies),
+and every new line split as its donors are (`esm-reverts` counts both as
+`sex-split`).
 Why: TOOL-0484; a split of a line that genders no one would show both sexes
 one text.
 
@@ -181,8 +189,9 @@ Why: PfP's name is a copy-paste slip that shows the player the wrong skill;
 the name follows the effect (orchestrator, owner-authorized, 2026-10-24).
 
 ## DEV-PFP-13. PfP's lines that gender the player are split by player sex (2026-10-24)
-Source: a PfP line core does not split (a new line, or one whose English or
-Spanish now genders the player) is one line for either sex.
+Source: a PfP line core does not split (a new line with no donors core
+splits, DEV-PFP-3, or one whose English or Spanish now genders the player)
+is one line for either sex.
 Ours: the line takes `PcSex 0` in its highest free slot and a female twin
 `<id>F` follows it with `PcSex 1`, on the line's sound path, as core splits
 its own lines (DEV-CORE-8); each is a `split` row of

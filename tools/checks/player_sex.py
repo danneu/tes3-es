@@ -901,9 +901,12 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     halves from one line and refuses a half whose Spanish alone is ours
     (tools/mods/generate.py#Generator.halves_agree). A line the layer keeps
     whole (tools/mods/overrides.py) is no pair: `mod_unsplit` judges it. A
-    line the layer splits itself (`split`) is an accepted pair of its own.
+    line the layer splits itself (`split`), or splits as the parent splits
+    its donors (tools/mods/generate.py#Generator.donor_split, the twins the
+    strings report names with their donors), is an accepted pair of its own.
     `maps` is the layer's, when the caller has loaded them."""
     from tools.checks import load_order  # noqa: E402
+    from tools.mods import generate  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
@@ -934,7 +937,38 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
                             male_hash(male.rec, male.topic) if male else "",
                             female_hash(male.after() or {}) if male else "",
                             "accepted", f"split by {override.where} ({override.dev})"))
+    # The lines split as the parent splits their donors: their twins take
+    # the donor twins' text, so the pair is the parent's, accepted there.
+    for topic, pid, donors in donor_twins(generate.read_strings(layout, name)):
+        found = [item for item in index.find(live.plugin, pid, "")
+                 if item.topic.lower() == topic.lower()]
+        male = found[0] if len(found) == 1 else None
+        rows.append(PairRow(live.plugin, str(male.rec.get("id")) if male else pid, "",
+                            male_hash(male.rec, male.topic) if male else "",
+                            female_hash(male.after() or {}) if male else "",
+                            "accepted", f"split as its donors are ({donors})"))
     return Table(pairs.path, pairs.head, rows), index
+
+
+def donor_twins(strings: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
+    """(Spanish topic, male id, donors shown) of each line a mod layer's
+    build splits as the parent splits its donors: each twin in its strings
+    report (tools/mods/generate.py#strings_report) that takes its text from
+    donors."""
+    return sorted({(str(row["topic"]), str(row["twin_of"]),
+                    ", ".join(f"{t}:{i}" for t, i in row["donors"]))
+                   for row in strings if row.get("donors") and row.get("twin_of")
+                   and row["type"] == "DialogueInfo" and row["field"] == "text"})
+
+
+def donor_lines(strings: list[dict[str, Any]]) -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """(folded Spanish topic, folded id) -> its donors, (Spanish topic,
+    parent id), of each line of a mod layer's strings report that takes its
+    text from donors (tools/mods/generate.py#clip_donors)."""
+    return {(str(row["topic"]).lower(), str(row["id"]).lower()):
+            [(str(t), str(i)) for t, i in row["donors"]]
+            for row in strings if row.get("donors") and row["type"] == "DialogueInfo"
+            and row["field"] == "text"}
 
 
 def gendered_phrases(male: str, twin: str) -> list[list[str]]:
@@ -966,10 +1000,13 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
     reads the same to either sex. The one excuse for such words is a
     current `full-slots` verdict of the layer's that holds for the line
     (tools/checks/player_sex_review.py#full_slots_problem, DEC-0390(4)): its
-    published clip speaks for it. `index` is `mod_pairs`'s, and `maps` the
-    layer's, when the caller has loaded them."""
+    published clip speaks for it. A line with no partner by id whose donors
+    the parent splits (tools/mods/generate.py#clip_donors) gives up its
+    donors' split. `index` is `mod_pairs`'s, and `maps` the layer's, when
+    the caller has loaded them."""
     from tools.checks import player_sex_review as review  # noqa: E402
     from tools.checks.player_sex_scan import choices  # noqa: E402
+    from tools.mods import generate  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
@@ -990,7 +1027,9 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
         return (row is not None and row.verdict == review.FULL_SLOTS and row.hash == current
                 and not review.full_slots_problem(rec, published))
 
-    for (topic, pid), row in sorted(maps.unsplit_lines().items()):
+    whole = maps.unsplit_lines()
+    donated = donor_lines(generate.read_strings(layout, name)) if whole else {}
+    for (topic, pid), row in sorted(whole.items()):
         where = f"{plugin} {pid} ({row.dev})"
         found = [item for item in index.find(plugin, pid, "") if item.topic.lower() == topic]
         if len(found) != 1:
@@ -1001,7 +1040,19 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
             out.append(Problem("unsplit", where, "it still tests PcSex"))
         male = maps.split_line(topic, pid)
         copies = maps.copies(topic, pid)
-        for twin, _of in copies:
+        # The split given up by a line with no partner by id is the one of
+        # its donors, which agree; their copies stay live, as core's.
+        own = male is not None or bool(copies)
+        for donor_topic, donor in [] if own else donated.get((topic, pid.lower()), []):
+            male = maps.split_line(donor_topic, donor)
+            if male is not None:
+                copies = maps.copies(donor_topic, donor)
+                twin = align.twin_id(pid)
+                if [item for item in index.find(plugin, twin, "")
+                        if item.topic.lower() == topic]:
+                    out.append(Problem("unsplit", where, f"its twin {twin} is live"))
+                break
+        for twin, _of in copies if own else []:
             if [item for item in index.find(plugin, str(twin.get("id")), "")
                     if item.topic.lower() == topic]:
                 out.append(Problem("unsplit", where, f"its copy {twin.get('id')} is live"))

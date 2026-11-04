@@ -618,7 +618,9 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     keeps core's text and Choice labels keeps core's verdict. A line that
     takes its donors' Spanish (tools/mods/generate.py#clip_donors, named in
     the strings report) has no row of its own: its verdict is the one its
-    donors' rows give (`donor_verdict`). Only the layer's rows can be
+    donors' rows give (`donor_verdict`), each half its donors' half's, but
+    for a line kept whole over split donors, whose verdict is its own
+    `full-slots` row (DEC-0390(4)). Only the layer's rows can be
     stale. The English is the mod's: the masters with the mod merged over
     them, so a pair the mod makes or keeps counts."""
     from tools.checks import load_order  # noqa: E402
@@ -666,9 +668,10 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
                 feminized |= twin_addresses(str(records[pos - 1].get('text') or ''),
                                             str(rec.get('text') or ''))
     published = review.published_texts(name)
-    donors: dict[tuple[str, str], list[tuple[str, str]]] = {
+    donors: dict[tuple[str, str], list[tuple[str, str, str]]] = {
         (str(row['topic']).lower(), str(row['id']).lower()): [
-            (str(topic), str(rid)) for topic, rid in row['donors']]
+            (str(topic), str(rid), str(file)) for (topic, rid), file in zip(
+                row['donors'], row.get('donor_files') or [''] * len(row['donors']))]
         for row in generate.read_strings(layout, name)
         if row.get('donors') and row['type'] == 'DialogueInfo' and row['field'] == 'text'}
     found = Scan([], Counter())
@@ -690,7 +693,13 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
         reused = seen[iid.lower()] > 1
         current = review.review_hash(text, labels)
         gave = donors.get((topic.lower(), iid.lower()))
-        if gave is not None:
+        if gave is not None and any(r.verdict == review.FULL_SLOTS and r.topic.lower()
+                                    == topic.lower() for r in own.by_id.get(
+                                        (plugin.lower(), iid.lower()), [])):
+            # Kept whole over donors the parent splits: no donor's verdict
+            # fits, so the line's own full-slots row is its verdict.
+            row = own.find(plugin, iid, topic, reused)
+        elif gave is not None:
             row = donor_verdict(core, core_plugins, gave, current)
         elif (row := own.find(plugin, iid, topic, reused)) is None or row.hash != current:
             inherited = next((r for p in core_plugins
@@ -734,19 +743,23 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     return found
 
 
-def donor_verdict(core: review.Reviewed, plugins: list[str], donors: list[tuple[str, str]],
-                  current: str) -> review.Row | None:
+def donor_verdict(core: review.Reviewed, plugins: list[str],
+                  donors: list[tuple[str, str, str]], current: str) -> review.Row | None:
     """The verdict an inherited line takes from its donors, each a
-    (Spanish topic, parent id) of `core`'s plugins (`plugins`): the donors'
+    (Spanish topic, parent id, the content file its live record wins from)
+    of `core`'s plugins (`plugins`, by directory name, which is the file's
+    stem): the row of the winning plugin, never an earlier one's of the
+    same id, and none when the file names no plugin. The donors'
     row when every donor has one for the line's `review_hash` (`current`:
     its text, which is theirs, and its own Choice labels, which stay the
     mod's) and all of them give the same verdict; else None, so the line is
     unreviewed. The scan still checks a full-slots row on the line itself
     (`check_full_slots`)."""
     rows: list[review.Row] = []
-    for topic, rid in donors:
-        row = next((r for p in plugins if (r := core.find(p, rid, topic, False)) is not None),
-                   None)
+    for topic, rid, file in donors:
+        stem = file.rsplit('.', 1)[0] if file.lower().endswith(('.esp', '.esm')) else file
+        won = next((p for p in plugins if p.lower() == stem.lower()), None)
+        row = core.find(won, rid, topic, False) if won is not None else None
         if row is None or row.hash != current:
             return None
         rows.append(row)

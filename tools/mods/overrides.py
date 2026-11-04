@@ -15,12 +15,17 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               `unsplit`: the build keeps the mod's line whole
               under the parent's id of the line the parent splits by player
               sex, emits each of the parent's copies DELETED, and takes the
-              line's text from the layer's own Spanish alone; or `split`:
-              the build splits by player sex a line the parent does not
-              split, as `player_sex split` splits one of the parent's
-              (DEC-0388): the line takes `PcSex 0` in its highest free slot
-              and a female twin `<id>F` follows it with `PcSex 1`, on the
-              line's sound path, both halves' text the layer's own; or
+              line's text from the layer's own Spanish alone, or keeps a
+              new line whole whose donors the parent splits
+              (tools/mods/generate.py#clip_donors), with their male half's
+              text; or `split`: the build splits by player sex a line the
+              parent does not split, as `player_sex split` splits one of the
+              parent's (DEC-0388): the line takes `PcSex 0` in its highest
+              free slot and a female twin `<id>F` follows it with `PcSex 1`,
+              on the line's sound path, both halves' text the layer's own
+              (a line whose donors the parent splits is split as they are,
+              so a row on it is redundant, and one on a line whose donors
+              the parent does not split is refused); or
               `own-text`: a line with donors, the parent's lines on its
               clip with its English (tools/mods/generate.py#clip_donors),
               keeps the layer's own Spanish instead of theirs;

@@ -612,6 +612,7 @@ class Maps:
                 if copied is not None and head is not None and (
                         fold(rid) == fold(align.twin_id(copied)) or english is None):
                     head.chain.append((rec, copied))
+                    head.chain_files.append(line.file)
                     continue
                 head = None
                 if english is None:
@@ -620,7 +621,7 @@ class Maps:
                 en_line = en_topic.order.lines.get(fold(english[1])) if en_topic else None
                 if en_line is None:
                     continue
-                head = ClipPartner(topic, rec, en_line.record, [])
+                head = ClipPartner(topic, rec, en_line.record, [], line.file)
                 heads.append(head)
             for partner in heads:
                 key = clip_key(str(partner.record.get('sound_path') or ''))
@@ -640,11 +641,15 @@ class ClipPartner:
     """One of the parent's lines on a clip (`Maps.clip_partners`): its
     Spanish topic, its live record, its English line's record, and the sex
     copies that follow it in the parent's merged order, each with the id
-    of the line it copies (as `Maps.copies` gives them)."""
+    of the line it copies (as `Maps.copies` gives them); and the content
+    file each of the line and its copies wins from (`merge.Line.file`), so
+    a check reads that plugin's verdict of it, not an earlier one's."""
     topic: str
     record: Record
     english: Record
     chain: list[tuple[Record, str]] = field(default_factory=list)
+    file: str = ''
+    chain_files: list[str] = field(default_factory=list)
 
     @property
     def id(self) -> str:

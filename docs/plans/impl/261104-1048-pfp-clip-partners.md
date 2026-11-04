@@ -350,7 +350,7 @@ The commits land in the order listed. Every commit passes
     within noise; the numbers go in the body.
   - The orchestrator writes the TOOLING entry and its DIGEST line, and
     narrows TOOL-0536 to lines with no donor.
-- [ ] C2. feat(mods): reproduce core's player-sex split on such a line.
+- [x] C2. feat(mods): reproduce core's player-sex split on such a line.
   - Covers D4 splits, R3 to R5, R7 and D12's `mod_unsplit` part.
   - Prunes the 51 redundant `split` rows and their twin entries.
   - Gives Hlo_IF083 to Hlo_IF085 `unsplit` rows (DEV-PFP-2).
@@ -467,3 +467,24 @@ C1:
 - To stay under the size caps, the DIGEST's `just bsa` and TOOL-0546
   lines were reworded with the same meaning. The "Mod plugin" line lost
   "reviewed" and "words kept", which TOOL-0503 and TOOL-0566 still hold.
+
+C2:
+
+- Prune keeps a line's own `full-slots` row, and the scan reads that row
+  before any donor lookup. D9 as written would have deleted the
+  Hlo_IF083 to Hlo_IF085 exception (a Codex review of C1).
+- `donor_verdict` reads the row of the donor's winning plugin, which
+  `donor_files` names in the strings report. A file that resolves to no
+  plugin leaves the line unreviewed. C1 took the first plugin's row
+  (the same Codex review).
+- An `own-text` row on a line over split donors is refused
+  (`OWN_TEXT_SPLIT`). The twin would otherwise be checked against the
+  male clip. `own-text` bypasses only string refusals.
+- R5 and R7 are record-level refusals (`CLIP_TWIN_ID`, `SPLIT_ROW`), not
+  string refusals.
+- `mod_unsplit` skips the "its copy is live" test for donor copies,
+  which are core's, and checks instead that the line's own twin id is
+  not live.
+- Shipped changes: 51 twins of the E2 lines move from the male path to
+  its `F` path, and 19 twin texts take core's Spanish. The plan said
+  about 18. No male half or other record changed.

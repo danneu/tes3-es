@@ -1486,6 +1486,32 @@ class InheritedTests(Fixture):
                                                 ('o1', 'other', 'Uno.', verdict)])
                 self.assertEqual([u.rec['id'] for u in self.scanned().unreviewed], unreviewed)
 
+    def test_a_donor_s_verdict_is_its_winning_plugin_s(self) -> None:
+        # Two successive versions of one donor id: the strings report names
+        # the file the live record wins from, and only that plugin's row
+        # counts, stale or with another verdict in the earlier plugin.
+        self.setup_line()
+        self.write_built(self.generate())
+        rows = [r for r in generate.read_strings(self.tree, 'ed') if r['id'] == 'n1']
+        self.assertEqual(rows[0]['donor_files'], [f'{fx.PLUGIN_DIR}.esp'])
+        current = review.review_hash('Uno.', [])
+
+        def row(plugin: str, digest: str, verdict: str) -> review.Row:
+            return review.Row(plugin, 'k1', 'kept', 'Topic', digest, verdict, 'sweep', '', '', '')
+        donors = [('kept', 'k1', 'Later (es).esp')]
+        plugins = ['Earlier (es)', 'Later (es)']
+        # A file that names no plugin leaves the line unreviewed.
+        both = review.Reviewed('', [row('Earlier (es)', current, review.NONE)])
+        self.assertIsNone(scan.donor_verdict(both, plugins, [('kept', 'k1', 'Other.esp')],
+                                             current))
+        for earlier, verdict in ((row('Earlier (es)', 'stale', review.NONE), review.NONE),
+                                 (row('Earlier (es)', current, review.TWIN), review.NONE)):
+            with self.subTest(earlier=earlier.hash, verdict=earlier.verdict):
+                table = review.Reviewed('', [earlier, row('Later (es)', current, review.NONE)])
+                found = scan.donor_verdict(table, plugins, donors, current)
+                self.assertEqual((found.plugin, found.verdict) if found else None,
+                                 ('Later (es)', verdict))
+
     def declare(self, *rows: tuple[str, str, list[Record] | None]) -> None:
         """The layer's overrides: (change, filters, note) rows of n1."""
         write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + self.ENTRY)
@@ -1535,6 +1561,142 @@ class InheritedTests(Fixture):
         clip.write_bytes(b'mp3')
         error = self.error()
         self.assertIn("keeps the clip's text (plan D4), 'Uno.'", error)
+
+
+class DonorSplitTests(Fixture):
+    """docs/plans/impl/261104-1048-pfp-clip-partners.md D4 to D6: the checks
+    on a new line split as core splits its donors (PO5 to PO7, PO12)."""
+    CLIP = InheritedTests.CLIP
+    SIX = OverrideTests.SIX
+
+    def setup_line(self, filters: list[Record] | None = None,
+                   store: list[Record] | None = None, split: bool = True,
+                   donor: bool = False) -> list[Record]:
+        """Core splits k1 ("Uno." / "Una." on CLIP, the twin on its own
+        clip), or with `split` False has k1 alone; the mod adds n1 on that
+        recording with k1's English, and with `donor` carries k1 too, so its
+        plugin writes core's twin k1F."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'),
+            fx.info('k1', '', 'Uno.', 'k1F', sound_path=self.CLIP, filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', sound_path='Vo\\a\\m\\X1F.mp3',
+                    filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.')] if split else [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2', sound_path=self.CLIP),
+            fx.info('k2', 'k1', 'Dos.')]
+        records = fx.source() + [fx.info('n1', 'k2', 'Kept one.', sound_path=self.CLIP,
+                                         filters=copy.deepcopy(filters or []))]
+        if donor:
+            records.insert(8, fx.info('k1', '', 'Kept one.', 'k2', sound_path=self.CLIP))
+        self.make(records=records, core_files=core,
+                  store=[fx.header_own(records)] + (store or []))
+        return records
+
+    def declare(self, change: str, filters: list[Record] | None) -> None:
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join(('DialogueInfo:kept:n1', change,
+                           overrides.filters_fingerprint(filters), 'DEV-ED-1: a test row'))
+              + '\n')
+
+    def test_the_split_passes_the_checks(self) -> None:
+        # PO7: mapped_keys, load-order, esm-reverts and mod_pairs.
+        records = self.setup_line()
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['text'], lines[r]['filters']) for r in ('n1', 'n1F')],
+                         [('Uno.', [fx.pc_sex(0)]), ('Una.', [fx.pc_sex(1)])])
+        self.assertEqual(generate.mapped_keys(Maps(self.tree, 'ed'), records[-1], records[7]),
+                         [('DialogueInfo', 'kept', 'n1'), ('DialogueInfo', 'kept', 'n1f')])
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k1F', 'k2', 'n1', 'n1F'])
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        # Each half's PcSex, and the twin's path plus F.
+        self.assertEqual(tally['sex-split'], 3)
+        table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([(row.male_id, row.state, row.note) for row in table.rows],
+                         [('n1', 'accepted', 'split as its donors are (kept:k1F)')])
+        self.assertEqual(player_sex.check(table, index), [])
+
+    def test_full_slots_refuse_unless_the_line_is_kept_whole(self) -> None:
+        # R4, and an `unsplit` row lifts it: one line with the male half.
+        self.setup_line(self.SIX)
+        error = self.error()
+        self.assertIn("its donors (kept:k1) are split by player sex, but the mod's filters fill "
+                      'all 6 slots', error)
+        self.assertIn('an `unsplit` row', error)
+        self.declare('unsplit', self.SIX)
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertNotIn('n1F', lines)
+        self.assertEqual((lines['n1']['text'], lines['n1']['filters']), ('Uno.', self.SIX))
+        strings = [s for s in generate.Generator(self.tree, 'ed').run().strings
+                   if s.where.id == 'n1']
+        self.assertEqual([(s.status, s.donors) for s in strings],
+                         [(generate.INHERITED, (('kept', 'k1'),))])
+
+    def test_a_line_kept_whole_needs_its_full_slots_verdict(self) -> None:
+        # PO12: `mod_unsplit` takes core's split of the donors as the split
+        # given up, and passes "Uno." only under a valid full-slots verdict.
+        # The donor's twin, live in the plugin too, is core's, not the line's.
+        self.setup_line(self.SIX, donor=True)
+        self.declare('unsplit', self.SIX)
+        self.passes()
+        failing = ["it says 'Uno', which one half of the parent's split says and the other "
+                   'does not']
+        _table, index = player_sex.mod_pairs('ed')
+        self.assertEqual([p.detail for p in player_sex.mod_unsplit('ed', index)], failing)
+        write(self.tree.place('core', 'voice-provenance'),
+              json.dumps({'a/m/X1.mp3': {'text': 'Uno.'}}))
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(
+            review.HEAD + ['\t'.join((fx.MOD, 'n1', 'kept', 'Topic',
+                                      review.review_hash('Uno.', []), review.FULL_SLOTS,
+                                      'editor', '', '', 'DEC-0390(4)'))]) + '\n')
+        self.assertEqual(player_sex.mod_unsplit('ed', index), [])
+        # A live twin of the line's own would split it after all.
+        built = self.generate()
+        at = next(n for n, r in enumerate(built) if r.get('id') == 'n1')
+        built.insert(at + 1, dict(copy.deepcopy(built[at]), id='n1F', prev_id='n1'))
+        self.write_built(built)
+        _table, twinned = player_sex.mod_pairs('ed')
+        self.assertIn('its twin n1F is live',
+                      [p.detail for p in player_sex.mod_unsplit('ed', twinned)])
+        self.write_built(self.generate())
+        # The scan reads the line's own row, which prune keeps.
+        found = scan.scan('ed', set())
+        self.assertNotIn('n1', [u.rec['id'] for u in found.unreviewed])
+        self.assertEqual((found.full_slots, found.classes[scan.FULL_SLOTS]), ([], 1))
+        self.assertEqual(generate.prune(self.tree, 'ed').verdicts, [])
+
+    def test_a_split_row_is_redundant_over_split_donors_and_refused_over_others(
+            self) -> None:
+        # D6, R7 and prune: the row goes, with our twin's entry.
+        twin = fx.own('DialogueInfo', 'n1F', {'text': 'Kept one.'}, text='Una, nuestra.',
+                      _topic='kept')
+        self.setup_line(store=[twin])
+        self.declare('split', None)
+        error = self.error()
+        self.assertIn('the split row is redundant', error)
+        self.assertIn("takes the Spanish of the parent's lines on its clip", error)
+        done = generate.prune(self.tree, 'ed')
+        self.assertEqual((done.splits, done.fields), (['DialogueInfo:kept:n1'],
+                                                      ['DialogueInfo:kept:n1f text']))
+        self.assertEqual(overrides.read(self.tree, 'ed').rows, {})
+        self.assertEqual(self.by_id(self.passes())['n1F']['text'], 'Una.')
+        again = generate.prune(self.tree, 'ed')
+        self.assertEqual((again.splits, again.fields), ([], []))
+        # An own-text row is refused over split donors, naming them.
+        self.setup_line(store=[twin])
+        self.declare('own-text', None)
+        error = self.error()
+        self.assertIn('an own-text row, but the parent splits its donors (kept:k1)', error)
+        self.assertNotIn('has no donors', error)
+        # Over donors core does not split, the row is refused.
+        self.setup_line(split=False)
+        self.declare('split', None)
+        self.assertIn('a split row, but the parent does not split its donors (kept:k1)',
+                      self.error())
 
 
 class RunnerTests(Fixture):
