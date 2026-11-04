@@ -343,6 +343,16 @@ class BatchTests(Fixture):
                          'ed: female; core: its own text (kept k2)')
         self.assertEqual(asked, [('ed', {('kept', 'k2')})])
 
+    def test_a_strings_shown_spanish_is_what_the_build_resolved(self) -> None:
+        """tools/mods/batch.py#shown_es: an inherited or voiced string has no
+        `core_es`, yet the plugin ships its Spanish."""
+        where = generate.Where('DialogueInfo', ('Hello', 'n1'), 'DialogueInfo', 'n1', 'Hello')
+        def found(status: str, spanish: str) -> generate.Resolved:
+            return generate.Resolved(where, 'text', 'One.', status, spanish, None, None)
+        self.assertEqual(mod_batch.shown_es(found(generate.INHERITED, 'Uno.')), 'Uno.')
+        self.assertEqual(mod_batch.shown_es(found(generate.VOICED, 'Uno.')), 'Uno.')
+        self.assertEqual(mod_batch.shown_es(found(generate.NEW_STRING, '')), '')
+
     def test_a_text_without_words_is_its_own_twin_key(self) -> None:
         self.assertEqual(mod_batch.twin_key('...'), ('', '...'))
         self.assertNotEqual(mod_batch.twin_key('...'), mod_batch.twin_key('!!!'))

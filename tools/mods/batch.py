@@ -141,9 +141,10 @@ def context_of(rec: Record | None) -> dict[str, Any]:
 
 
 def shown_es(found: generate.Resolved) -> str:
-    """A string's Spanish as the plugin has it now: our own, else the
-    parent partner's, else empty."""
-    return found.spanish if found.status == generate.OWN else (found.core_es or '')
+    """A string's Spanish as the plugin has it now: what the build resolved
+    it to (own, the partner's, the clip's or its donors'), else for a refused
+    one the parent partner's, else empty."""
+    return found.spanish if not found.refused else (found.core_es or '')
 
 
 Halves = dict[tuple[str, str, str, str], generate.Resolved]

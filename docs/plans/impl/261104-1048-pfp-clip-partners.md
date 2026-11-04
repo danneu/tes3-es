@@ -389,7 +389,7 @@ The commits land in the order listed. Every commit passes
 - [ ] FU2. Time `python3 -m tools.mods.generate build --layer pfp`, best
   of three, at dfc37826 and after each of C1, C2 and C3, once the owner
   says the machine is idle.
-- [ ] FU3. `tools/mods/batch.py#shown_es` shows an empty Spanish for an
+- [x] FU3. `tools/mods/batch.py#shown_es` shows an empty Spanish for an
   inherited or voiced string, whose `core_es` is None.
 
 ## Owner decisions (2026-11-04)
