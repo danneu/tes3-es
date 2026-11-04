@@ -1409,6 +1409,134 @@ class CoverageTests(Fixture):
         self.assertIn('the plugin holds Script:stray, which no source record maps to', problems)
 
 
+class InheritedTests(Fixture):
+    """docs/plans/impl/261104-1048-pfp-clip-partners.md: the checks on a new
+    line that takes the Spanish of core's lines on its clip with its English
+    (PO7 and PO10 without splits)."""
+    CLIP = 'Vo\\a\\m\\X1.mp3'
+    ENTRY = OverrideTests.ENTRY
+
+    def setup_line(self, text: str = 'Kept one.', k1: str = 'Uno.', choice: bool = False,
+                   store: list[Record] | None = None, filters: list[Record] | None = None,
+                   o1: str | None = None) -> list[Record]:
+        """Core's k1 says `k1` on CLIP; the mod adds n1 on that recording,
+        saying `text`, with a Choice "Sure" when `choice` and our Spanish
+        literal for it. With `o1`, core's o1 of a topic `other` says k1's
+        English on CLIP in `o1`."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', k1, 'k2', sound_path=self.CLIP),
+            fx.info('k2', 'k1', 'Dos.')]
+        if o1 is not None:
+            core['04_Dialogue/0003_other.json'] = [
+                fx.topic('other'), fx.info('o1', '', o1, sound_path=self.CLIP)]
+        records = fx.source() + [fx.info('n1', 'k2', text, sound_path=self.CLIP,
+                                         filters=filters or [],
+                                         script_text='Choice "Sure" 1' if choice else '')]
+        own = [fx.own('DialogueInfo', 'n1', literals={'script_text': {'Sure': 'Claro'}},
+                      _topic='kept')] if choice else []
+        self.make(records=records, core_files=core,
+                  store=[fx.header_own(records)] + own + (store or []))
+        if o1 is not None:
+            english = fx.english() + [fx.topic('other'), fx.info('o1', '', 'Kept one.')]
+            write(self.tree.english(fx.MASTER), json.dumps(english))
+            topics = self.tree.place('core', 'topics')
+            write(topics, topics.read_text(encoding='utf-8')
+                  + f'{fx.MASTER}\tTopic\tother\tother\t\n')
+        return records
+
+    def verdicts(self, rows: list[tuple[str, str, str, str]]) -> None:
+        """Core's verdict rows: (id, topic, text, verdict)."""
+        write(self.tree.place('core', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n' + ''.join(
+            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(text, [])}\t{verdict}'
+            '\tsweep\t' + ('ella\taddress noun\tfor her' if verdict == review.TWIN else '\t\t')
+            + '\n' for iid, topic, text, verdict in rows))
+
+    CORE_ROWS = [('k2', 'kept', 'Dos.', review.NONE), ('A2', 'rumores', 'Rumor A es.', review.NONE),
+                 ('b', 'rumores', 'Rumor B es.', review.NONE)]
+
+    def scanned(self) -> scan.Scan:
+        self.write_built(self.passes())
+        return scan.scan('ed', set())
+
+    def test_the_line_passes_the_checks_and_takes_its_donors_verdict(self) -> None:
+        self.setup_line()
+        self.verdicts(self.CORE_ROWS + [('k1', 'kept', 'Uno.', review.NONE)])
+        found = self.scanned()
+        self.assertEqual((found.classes[scan.NONE], found.unreviewed), (4, []))
+        # The line has no row of its own: one is stale.
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
+              + f'{fx.MOD}\tn1\tkept\tTopic\t{review.review_hash("Uno.", [])}\tnone\tsweep'
+              '\t\t\t\n')
+        self.assertEqual([row.id for row in scan.scan('ed', set()).stale_reviewed], ['n1'])
+
+    def test_the_scan_asks_again_when_the_donor_or_the_labels_change(self) -> None:
+        self.setup_line(k1='Uno, otra vez.')
+        self.verdicts(self.CORE_ROWS + [('k1', 'kept', 'Uno.', review.NONE)])
+        self.assertEqual([u.rec['id'] for u in self.scanned().unreviewed], ['n1'])
+        self.setup_line(choice=True)
+        self.verdicts(self.CORE_ROWS + [('k1', 'kept', 'Uno.', review.NONE)])
+        self.assertEqual([u.rec['id'] for u in self.scanned().unreviewed], ['n1'])
+
+    def test_the_donors_must_agree_on_the_verdict(self) -> None:
+        for verdict, unreviewed in ((review.NONE, []), (review.TWIN, ['n1'])):
+            with self.subTest(verdict=verdict):
+                self.setup_line(o1='Uno.')
+                self.verdicts(self.CORE_ROWS + [('k1', 'kept', 'Uno.', review.NONE),
+                                                ('o1', 'other', 'Uno.', verdict)])
+                self.assertEqual([u.rec['id'] for u in self.scanned().unreviewed], unreviewed)
+
+    def declare(self, *rows: tuple[str, str, list[Record] | None]) -> None:
+        """The layer's overrides: (change, filters, note) rows of n1."""
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + self.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + ''.join('\t'.join(('DialogueInfo:kept:n1', change,
+                                   overrides.filters_fingerprint(filters), note)) + '\n'
+                        for change, filters, note in rows))
+
+    OURS = fx.own('DialogueInfo', 'n1', {'text': 'Kept one.'}, text='Uno, nuestro.',
+                  _topic='kept')
+
+    def test_an_own_text_row_keeps_our_spanish(self) -> None:
+        # PO10: no D6 problem, and prune leaves it.
+        self.setup_line(store=[self.OURS])
+        self.declare(('own-text', None, 'DEV-ED-1: our words for it'))
+        self.assertEqual(self.by_id(self.passes())['n1']['text'], 'Uno, nuestro.')
+        done = generate.prune(self.tree, 'ed')
+        self.assertEqual((done.fields, done.records), ([], []))
+        self.assertIn((('DialogueInfo', 'kept', 'n1'), 'text'),
+                      mod_store.read(self.tree, 'ed').fields)
+
+    def test_an_own_text_row_with_no_donors_is_unused_beside_another_row(self) -> None:
+        # PO10: the drop-filter row of the same record is used; this one is not.
+        six = [dict(fx.pc_sex(0, 0), function='PcLevel', comparison='Greater')]
+        ours = dict(self.OURS, _english={'text': mod_store.fingerprint('Something new.')})
+        self.setup_line(text='Something new.', store=[ours], filters=six)
+        self.declare(('drop-filter 0', six, 'DEV-ED-1: a test row'),
+                     ('own-text', six, 'DEV-ED-1: our words for it'))
+        error = self.error()
+        self.assertIn('DialogueInfo:kept:n1 has no donors', error)
+        self.assertNotIn('names no record', error)
+
+    def test_an_own_text_row_needs_a_live_entry_and_current_english(self) -> None:
+        self.setup_line(store=[self.OURS])
+        self.declare(('own-text', None, 'DEV-ED-2: our words for it'))
+        self.assertIn('DEV-ED-2 is no live entry', self.error())
+        stale = dict(self.OURS, _english={'text': mod_store.fingerprint('Kept one, once.')})
+        self.setup_line(store=[stale])
+        self.declare(('own-text', None, 'DEV-ED-1: our words for it'))
+        self.assertIn('stale own string', self.error())
+
+    def test_once_the_clip_is_published_its_words_win(self) -> None:
+        self.setup_line(store=[self.OURS])
+        self.declare(('own-text', None, 'DEV-ED-1: our words for it'))
+        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
+        clip.parent.mkdir(parents=True, exist_ok=True)
+        clip.write_bytes(b'mp3')
+        error = self.error()
+        self.assertIn("keeps the clip's text (plan D4), 'Uno.'", error)
+
+
 class RunnerTests(Fixture):
     """PO9 and PO4: the root run holds each mod layer's set, in order, and
     a receipt vouches for the mod source it read."""

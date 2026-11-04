@@ -615,9 +615,12 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     each sorted as `scan` sorts core's. A line's verdict is the layer's own
     row (its plugin's file name as `plugin`), else a row of the parent's
     table for the same id and topic whose hash is the line's: a line that
-    keeps core's text and Choice labels keeps core's verdict. Only the
-    layer's rows can be stale. The English is the mod's: the masters with
-    the mod merged over them, so a pair the mod makes or keeps counts."""
+    keeps core's text and Choice labels keeps core's verdict. A line that
+    takes its donors' Spanish (tools/mods/generate.py#clip_donors, named in
+    the strings report) has no row of its own: its verdict is the one its
+    donors' rows give (`donor_verdict`). Only the layer's rows can be
+    stale. The English is the mod's: the masters with the mod merged over
+    them, so a pair the mod makes or keeps counts."""
     from tools.checks import load_order  # noqa: E402
     from tools.mods import merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
@@ -663,6 +666,11 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
                 feminized |= twin_addresses(str(records[pos - 1].get('text') or ''),
                                             str(rec.get('text') or ''))
     published = review.published_texts(name)
+    donors: dict[tuple[str, str], list[tuple[str, str]]] = {
+        (str(row['topic']).lower(), str(row['id']).lower()): [
+            (str(topic), str(rid)) for topic, rid in row['donors']]
+        for row in generate.read_strings(layout, name)
+        if row.get('donors') and row['type'] == 'DialogueInfo' and row['field'] == 'text'}
     found = Scan([], Counter())
     plugin = live.plugin
     seen: Counter[str] = Counter(str(r.get('id') or '').lower() for r in live.records
@@ -681,8 +689,10 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
         iid = str(rec.get('id') or '')
         reused = seen[iid.lower()] > 1
         current = review.review_hash(text, labels)
-        row = own.find(plugin, iid, topic, reused)
-        if row is None or row.hash != current:
+        gave = donors.get((topic.lower(), iid.lower()))
+        if gave is not None:
+            row = donor_verdict(core, core_plugins, gave, current)
+        elif (row := own.find(plugin, iid, topic, reused)) is None or row.hash != current:
             inherited = next((r for p in core_plugins
                               if (r := core.find(p, iid, topic, reused)) is not None
                               and r.hash == current), None)
@@ -722,6 +732,26 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     if not topics:
         found.stale_reviewed = own.stale()
     return found
+
+
+def donor_verdict(core: review.Reviewed, plugins: list[str], donors: list[tuple[str, str]],
+                  current: str) -> review.Row | None:
+    """The verdict an inherited line takes from its donors, each a
+    (Spanish topic, parent id) of `core`'s plugins (`plugins`): the donors'
+    row when every donor has one for the line's `review_hash` (`current`:
+    its text, which is theirs, and its own Choice labels, which stay the
+    mod's) and all of them give the same verdict; else None, so the line is
+    unreviewed. The scan still checks a full-slots row on the line itself
+    (`check_full_slots`)."""
+    rows: list[review.Row] = []
+    for topic, rid in donors:
+        row = next((r for p in plugins if (r := core.find(p, rid, topic, False)) is not None),
+                   None)
+        if row is None or row.hash != current:
+            return None
+        rows.append(row)
+    verdicts = {(r.verdict, r.words, r.shape) for r in rows}
+    return rows[0] if rows and len(verdicts) == 1 else None
 
 
 def check_full_slots(found: Scan, plugin: str, topic: str, rec: Record,

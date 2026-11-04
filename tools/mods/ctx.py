@@ -80,6 +80,10 @@ def show(layer: str, want_type: str | None, want_id: str, full: bool) -> int:
                 print(f'  es (core): {body(item.core_es, full)}')
             if item.status == generate.OWN:
                 print(f'  es (ours): {body(item.spanish, full)}')
+            if item.donors:
+                print('  donors (core\'s lines on its clip with its English): '
+                      + ', '.join(f'{topic}:{rid}' for topic, rid in item.donors))
+                print(f'  es (donors): {body(item.spanish, full)}')
         note = store.notes.get(where.key)
         if note:
             print('note:')

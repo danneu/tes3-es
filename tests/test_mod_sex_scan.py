@@ -33,6 +33,7 @@ class ModScanTests(unittest.TestCase):
         write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed))
         write(generate.refusal_report(self.tree, 'ed'),
               generate.report_text(fx.MOD, len(records) - 1, made.refused))
+        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(made.strings))
 
     def core_row(self, text: str) -> None:
         """Core's verdicts: k2's on `text`, and the rumors lines' on theirs."""

@@ -20,7 +20,10 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               split, as `player_sex split` splits one of the parent's
               (DEC-0388): the line takes `PcSex 0` in its highest free slot
               and a female twin `<id>F` follows it with `PcSex 1`, on the
-              line's sound path, both halves' text the layer's own;
+              line's sound path, both halves' text the layer's own; or
+              `own-text`: a line with donors, the parent's lines on its
+              clip with its English (tools/mods/generate.py#clip_donors),
+              keeps the layer's own Spanish instead of theirs;
     filters   the fingerprint of the mod's filters the row was written
               against (`filters_fingerprint`), so a new pin that changes
               them refuses the row until someone looks again;
@@ -28,9 +31,10 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               brief reason for this row, so the file reads on its own.
 
 A row whose DEV entry is not live, whose fingerprint is not the mod's,
-whose slot holds no filter (no cell filter, for `cell`), or that no record
-of the source uses stops the build. Only INFO filters and player-sex splits
-are covered: a layer needs nothing else yet.
+whose slot holds no filter (no cell filter, for `cell`), or that the build
+never applies stops the build: an `own-text` row counts only where its line
+has donors, whatever other rows its record has. Only INFO filters, player-sex
+splits and a line's own text are covered: a layer needs nothing else yet.
 
 Usage: python3 -m tools.mods.overrides rows --layer ID --change CHANGE
            --note '<DEV id>: why' [--write] ID[@English topic]...
@@ -62,6 +66,7 @@ CELL = re.compile(r'cell ([0-5]) (\S.*)')
 CELL_ENGLISH = '_override_english'
 UNSPLIT = 'unsplit'
 SPLIT = 'split'
+OWN_TEXT = 'own-text'
 
 
 class OverrideError(ValueError):
@@ -94,13 +99,13 @@ def filters_fingerprint(filters: list[Record] | None) -> str:
 
 
 class Overrides:
-    """One layer's rows, by folded pin key; `used` collects the keys a build applied."""
+    """One layer's rows, by folded pin key; `used` collects the rows a build applied."""
 
     def __init__(self, rows: list[Override]) -> None:
         self.rows: dict[str, list[Override]] = {}
         for row in rows:
             self.rows.setdefault(row.record.lower(), []).append(row)
-        self.used: set[str] = set()
+        self.used: set[Override] = set()
 
     def __bool__(self) -> bool:
         return bool(self.rows)
@@ -116,8 +121,19 @@ class Overrides:
         """The row that splits the line of pin key `key` by player sex, if any."""
         return next((row for row in self.of(key) if row.change == SPLIT), None)
 
+    def own_text(self, key: str) -> Override | None:
+        """The row that keeps the layer's own Spanish for the line of pin key
+        `key` though it has donors, if any; the build marks it used (`use`)
+        only where it applies."""
+        return next((row for row in self.of(key) if row.change == OWN_TEXT), None)
+
+    def use(self, row: Override) -> None:
+        self.used.add(row)
+
     def check(self, key: str, rec: Record) -> None:
-        """Refuse a row of `key` written against other filters than the mod's."""
+        """Refuse a row of `key` written against other filters than the
+        mod's, and mark its rows used but an `own-text` one, which the build
+        marks where it applies."""
         rows = self.of(key)
         if not rows:
             return
@@ -127,7 +143,7 @@ class Overrides:
                 raise OverrideError(f'{row.where}: {row.record}: the mod\'s filters are now '
                                     f'{digest}, the row was written against {row.filters}; '
                                     f'check {row.dev} again')
-        self.used.add(key.lower())
+        self.used.update(row for row in rows if row.change != OWN_TEXT)
 
     def filters(self, key: str, rec: Record) -> list[Record]:
         """The filters the plugin writes for the mod's INFO `rec`: the mod's,
@@ -156,14 +172,17 @@ class Overrides:
         return filters
 
     def unused(self) -> list[str]:
-        """A problem line for each row no record of the source used."""
-        return [f'{row.where}: {row.record} names no record of the source'
-                for key, rows in self.rows.items() if key not in self.used for row in rows]
+        """A problem line for each row the build never applied."""
+        return [f'{row.where}: {row.record} ' + (
+                    'has no donors, the parent\'s lines on its clip with its English, so it '
+                    'has no text to keep' if row.change == OWN_TEXT else
+                    'names no record of the source')
+                for rows in self.rows.values() for row in rows if row not in self.used]
 
 
 def read(layout: Tree, layer: str) -> Overrides:
     """The layer's rows; a missing file has none. A row whose change is not
-    one of the four, whose note is not a DEV id and its reason, or whose entry
+    one `read` knows, whose note is not a DEV id and its reason, or whose entry
     is not a live one of this layer is an error."""
     path = layout.place(layer, 'overrides')
     try:
@@ -177,10 +196,11 @@ def read(layout: Tree, layer: str) -> Overrides:
     for row in found.rows.values():
         record, change, digest = row.values
         where = row.where()
-        if change not in (UNSPLIT, SPLIT) and not DROP.fullmatch(change) \
+        if change not in (UNSPLIT, SPLIT, OWN_TEXT) and not DROP.fullmatch(change) \
                 and not CELL.fullmatch(change):
             raise OverrideError(f'{where}: change must be `drop-filter <slot>`, '
-                                f'`cell <slot> <value>`, `unsplit` or `split`, not {change!r}')
+                                f'`cell <slot> <value>`, `unsplit`, `split` or `own-text`, '
+                                f'not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
             raise OverrideError(f'{where}: {problem}')

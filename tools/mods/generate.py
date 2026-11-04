@@ -50,7 +50,10 @@ A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
 layer's format-reviewed file clears it (`Texts`, plan D3). A script
 literal's partner is the parent's same literal, else its one literal of the
-same words (`parent_literal`).
+same words (`parent_literal`). A line with no partner by id that plays the
+clip of parent lines with its English takes their Spanish instead, its
+donors' (`clip_donors`), and own Spanish for it is unused unless an
+`own-text` row keeps it; `prune` deletes such entries.
 
 Any other class, a missed lookup, a string with neither, a stale own string
 and an own string or review row the source does not need all stop the
@@ -63,6 +66,8 @@ visible string the build resolves or refuses is written beside it as well
 (`strings_report`), which the text gates, `just ctx` and batch-extract read.
 
 Usage: python3 -m tools.mods.generate build --layer ID
+       python3 -m tools.mods.generate prune --layer ID   (deletes the store's
+           entries and verdict rows of inherited strings, `prune`)
 """
 from __future__ import annotations
 
@@ -83,8 +88,8 @@ from tools.checks.check_esm_reverts import ADDTOPIC, header_masters, line_ids
 from tools.layout import Tree, tree
 from tools.mods import (cells, merge, overrides, source as mod_source, store as mod_store,
                         topic_order)
-from tools.mods.renames import (LITERALS, NEW_TOPIC, MapError, Maps, clip_key as renames_clip_key,
-                                fold, parent_size)
+from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
+                                clip_key as renames_clip_key, fold, parent_size)
 from tools.tree import align, keeps, said as said_table
 from tools.tree.literals import script_literals, sub_script_literals
 
@@ -116,11 +121,17 @@ UNSPLIT_STRING = 'own Spanish needed: the layer keeps the split line whole'
 # A line that plays a Spanish clip of the parent's keeps the clip's text
 # (plan D4), and refuses when the parent's lines on that clip disagree.
 VOICE_OWNERS = "the parent's lines on its Spanish clip say different things"
+# A new line on the clip of parent lines with its English takes their Spanish
+# (`clip_donors`), and refuses when they disagree or fit no audience of it.
+CLIP_PARTNERS = "the parent's lines on its clip with its English give different Spanish"
+CLIP_AUDIENCE = "the parent's lines on its clip with its English do not fit its audience"
+CLIP_SPEAKER_SEX = 'a parent line on its clip with its English is split by speaker sex'
 UNSUPPORTED = 'kind not supported'
 # The refusals of one string: the record's other strings still resolve, so
 # every string that needs our Spanish is listed (`Texts.strings`).
 STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN,
-                                            HALF_OWNED, UNSPLIT_STRING, VOICE_OWNERS})
+                                            HALF_OWNED, UNSPLIT_STRING, VOICE_OWNERS,
+                                            CLIP_PARTNERS, CLIP_AUDIENCE, CLIP_SPEAKER_SEX})
 # The refusals of a line the parent splits by sex (`Generator.split`).
 SPLIT_FULL = 'no filter slot for the sex split'
 SPLIT_CLASH = 'the mod sets the sex the parent splits the line by'
@@ -133,7 +144,10 @@ REVIEWED = 'core, format reviewed'
 # A line on a Spanish clip whose English the mod changes or adds: the text
 # of the parent's line that owns the clip (plan D4), not the mod's words.
 VOICED = 'core, voiced'
-RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED})
+# A line with no partner by id on the clip of parent lines with its English:
+# their Spanish (`clip_donors`), whatever the layer's store holds.
+INHERITED = 'core, same clip'
+RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED})
 
 
 @dataclass(frozen=True)
@@ -255,6 +269,91 @@ def own_clip(maps: Maps, rec: Record, dial: Record) -> str | None:
     return master
 
 
+@dataclass(frozen=True)
+class Inheritance:
+    """What a mod line takes from its donors (`clip_donors`): their Spanish,
+    and each donor whose text it is, as (Spanish topic, parent id)."""
+    spanish: str
+    donors: tuple[tuple[str, str], ...]
+
+    @property
+    def shown(self) -> str:
+        return ', '.join(f'{topic}:{rid}' for topic, rid in self.donors)
+
+
+# A line's audience by player sex (`audience`).
+ANY_SEX, MALE_PLAYER, FEMALE_PLAYER = 'any sex', 'PcSex 0', 'PcSex 1'
+
+
+def audience(rec: Record) -> str:
+    """Who a line speaks to by player sex: ANY_SEX, MALE_PLAYER or
+    FEMALE_PLAYER from its PcSex filter, whichever slot holds it, vanilla's
+    or the parent's own; an unusual test is a group of its own."""
+    for item in rec.get('filters') or []:
+        if item.get('function') != align.PC_SEX:
+            continue
+        value = (item.get('value') or {}).get('data')
+        comparison = item.get('comparison')
+        if value in (0, 1) and comparison in ('Equal', 'NotEqual'):
+            return (MALE_PLAYER, FEMALE_PLAYER)[value if comparison == 'Equal' else 1 - value]
+        return f'PcSex {comparison} {value}'
+    return ANY_SEX
+
+
+def clip_donors(maps: Maps, rec: Record) -> Inheritance | None:
+    """The Spanish a mod line takes from the parent's lines on its clip with
+    its English (renames.py#Maps.clip_partners), or None when it has no
+    such donors. `rec` is the mod's line, with no partner by id. Donors are
+    grouped by audience (`audience`), and each group must give one Spanish
+    (CLIP_PARTNERS). A line restricted to one sex takes that sex's group
+    and the any-sex group, which must agree; an unrestricted line takes the
+    one group there is; any other mix is CLIP_AUDIENCE. A donor split by
+    speaker sex is CLIP_SPEAKER_SEX (DEC-0274), and split and unsplit
+    donors mixed are CLIP_AUDIENCE. Donors the parent all splits by player
+    sex give None for now: such a line keeps the store's Spanish."""
+    path = str(rec.get('sound_path') or '')
+    text = str(rec.get('text') or '')
+    if not path or not text or merge.deleted(rec):
+        return None
+    found = maps.clip_partners.get((renames_clip_key(path), text))
+    if not found:
+        return None
+    named = ', '.join(partner.shown for partner in found)
+    split = 0
+    for partner in found:
+        parts = halves(partner.record, partner.english, partner.chain)
+        if any(half.speaker_sex is not None for half in parts):
+            raise MapError(f"its clip's parent line {partner.shown} with its English is split "
+                           f'by speaker sex (donors {named})', CLIP_SPEAKER_SEX)
+        split += bool(parts)
+    if split:
+        if split != len(found):
+            raise MapError(f"the parent's lines on its clip with its English ({named}) mix "
+                           'lines split by player sex with lines that are not', CLIP_AUDIENCE)
+        return None
+    groups: dict[str, list[ClipPartner]] = {}
+    for partner in found:
+        groups.setdefault(audience(partner.record), []).append(partner)
+    for name, members in groups.items():
+        texts = list(dict.fromkeys(str(p.record.get('text') or '') for p in members))
+        if len(texts) > 1:
+            raise MapError(f"the parent's lines on its clip with its English for {name} ("
+                           + ', '.join(p.shown for p in members) + ') say ' + ' | '.join(texts)
+                           + f' (donors {named})', CLIP_PARTNERS)
+    want = audience(rec)
+    if want == ANY_SEX:
+        chosen = next(iter(groups.values())) if len(groups) == 1 else None
+    else:
+        chosen = groups.get(want, []) + groups.get(ANY_SEX, [])
+        if len({str(p.record.get('text') or '') for p in chosen}) > 1:
+            chosen = None
+    if not chosen:
+        raise MapError(f"the parent's lines on its clip with its English ({named}) speak to "
+                       + ', '.join(sorted(groups)) + f', and the line to {want}', CLIP_AUDIENCE)
+    return Inheritance(str(chosen[0].record.get('text') or ''),
+                       tuple((p.topic, p.id) for p in chosen))
+
+
 def show_key(key: Key) -> str:
     return ':'.join(key)
 
@@ -316,18 +415,23 @@ class Resolved:
     spanish: str
     core_en: str | None
     core_es: str | None
+    # Of an INHERITED string, its donors (`Inheritance.donors`).
+    donors: tuple[tuple[str, str], ...] = ()
 
     @property
     def refused(self) -> bool:
         return self.status not in RESOLVED
 
     def row(self) -> dict[str, Any]:
-        return {'record': self.where.record, 'key': mod_store.show_key(self.where.key),
-                'type': self.where.type, 'id': self.where.id, 'topic': self.where.topic,
-                'dialogue_type': self.where.dialogue_type, 'twin_of': self.where.twin_of,
-                'field': self.field,
-                'english': self.english, 'status': self.status, 'spanish': self.spanish,
-                'core_en': self.core_en, 'core_es': self.core_es}
+        out = {'record': self.where.record, 'key': mod_store.show_key(self.where.key),
+               'type': self.where.type, 'id': self.where.id, 'topic': self.where.topic,
+               'dialogue_type': self.where.dialogue_type, 'twin_of': self.where.twin_of,
+               'field': self.field,
+               'english': self.english, 'status': self.status, 'spanish': self.spanish,
+               'core_en': self.core_en, 'core_es': self.core_es}
+        if self.donors:
+            out['donors'] = [list(donor) for donor in self.donors]
+        return out
 
 
 class Texts:
@@ -341,7 +445,10 @@ class Texts:
     a Spanish clip (`voice`) never takes our own entry, and takes the clip's
     text (VOICED) where it would need ours (plan D4); an entry that says the
     text the line got is harmless, and one that says other words is unused.
-    Every string is recorded in `strings`."""
+    A string with donors (`inherit`, `clip_donors`) takes theirs before all
+    of that (INHERITED), and any own entry on it is unused, even one that
+    says the same: `prune` deletes it. Every string is recorded in
+    `strings`."""
 
     def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps) -> None:
         self.store = store
@@ -352,17 +459,24 @@ class Texts:
         # (key, field) of each voiced string: the Spanish it resolved to, or
         # None when refused. An own entry saying other words is unused.
         self.voiced: dict[tuple[Key, str], str | None] = {}
+        # (key, field) of each inherited string: what it took, or None when
+        # refused. Any own entry on one is unused (`redundant`).
+        self.inherited: dict[tuple[Key, str], Inheritance | None] = {}
+        # The own entries on inherited strings, which `unused` lists.
+        self.redundant: list[mod_store.Own] = []
 
     def spanish(self, at: Where, name: str, english: str, partner: Partner | None,
-                voice: Callable[[], str] | None = None) -> str:
+                voice: Callable[[], str] | None = None,
+                inherit: Callable[[], Inheritance] | None = None) -> str:
         literal = name.endswith(mod_store.LITERAL)
         own = (self.store.literal(at.key, name.removesuffix(mod_store.LITERAL), english)
                if literal else self.store.field(at.key, name))
         core_en: str | None = None
         core_es: str | None = None
 
-        def done(status: str, spanish: str = '') -> str:
-            self.strings.append(Resolved(at, name, english, status, spanish, core_en, core_es))
+        def done(status: str, spanish: str = '', donors: tuple[tuple[str, str], ...] = ()) -> str:
+            self.strings.append(Resolved(at, name, english, status, spanish, core_en, core_es,
+                                         donors))
             if voice is not None and status in RESOLVED:
                 self.voiced[(at.key, name)] = spanish
             return spanish
@@ -371,6 +485,14 @@ class Texts:
             done(reason)
             return MapError(f'{name}: {message}', reason)
 
+        if inherit is not None:
+            self.inherited[(at.key, name)] = None
+            try:
+                got = inherit()
+            except MapError as error:
+                raise refuse(str(error), error.reason or CLIP_PARTNERS) from error
+            self.inherited[(at.key, name)] = got
+            return done(INHERITED, got.spanish, got.donors)
         failed: MapError | None = None
         if partner is not None:
             try:
@@ -432,8 +554,19 @@ class Texts:
         """The store's entries and review rows that name no string the build
         resolved, less those of a record refused for another reason."""
         out: list[str] = []
+        self.redundant = []
         for own in self.store.owned():
             if own.key in excused or (own.key, own.field, own.english) in self.used:
+                continue
+            if (own.key, own.field) in self.inherited:
+                got = self.inherited[(own.key, own.field)]
+                if got is None:
+                    continue  # refused: the refusal names the fault, which is the parent's
+                self.redundant.append(own)
+                out.append(f"{own.where}: {own.field} takes the Spanish of the parent's lines "
+                           f'on its clip with its English ({got.shown}), {got.spanish!r}, so '
+                           'the entry is unused: delete it with `python3 -m tools.mods.generate '
+                           'prune`, or keep it with an `own-text` row (tools/mods/overrides.py)')
                 continue
             if (own.key, own.field) in self.voiced:
                 said = self.voiced[(own.key, own.field)]
@@ -1146,9 +1279,14 @@ class Generator:
         if parent is not None and en_line is not None:
             carry_quest_state(out, rec, en_line.record, parent)
         if rec.get('text'):
+            # A line with no partner by id may have donors, whose text wins
+            # over the clip's (`clip_donors`). The layer's own split keeps
+            # its own Spanish for now.
+            inherit = self.inherit(rec, at) if parent is None and not at.split else None
             # The twin of the layer's own split speaks over its line's clip:
             # no clip says its text (DEC-0399).
-            voice = None if at.split and at.twin_of else self.voice(rec, at, parent)
+            voice = None if (at.split and at.twin_of) or inherit is not None else self.voice(
+                rec, at, parent)
 
             def partner() -> tuple[str, str]:
                 if parent is None:
@@ -1171,7 +1309,8 @@ class Generator:
                     english = declared.english
                 return english, str(parent.get('text') or '')
             out['text'] = pending.take(
-                lambda: self.texts.spanish(at, 'text', str(rec['text']), partner, voice), '')
+                lambda: self.texts.spanish(at, 'text', str(rec['text']), partner, voice, inherit),
+                '')
         self.mapped_fields(out)
         if rec.get('script_text'):
             def literals() -> dict[str, str]:
@@ -1182,6 +1321,31 @@ class Generator:
             out['script_text'] = script_text(self.texts, self.maps, at, 'script_text',
                                              str(rec['script_text']), literals, pending)
         return out
+
+    def inherit(self, rec: Record, at: Where) -> Callable[[], Inheritance] | None:
+        """How a mod line with no partner by id takes its donors' text
+        (`clip_donors`), or None for a line with none, whose text resolves
+        as before. An `own-text` row of the line (tools/mods/overrides.py)
+        keeps the store's Spanish instead, and counts as used only here,
+        where the line has donors (or donors that refuse)."""
+        row = self.maps.overrides.own_text(at.record)
+        try:
+            found = clip_donors(self.maps, rec)
+        except MapError as error:
+            if row is not None:
+                self.maps.overrides.use(row)
+                return None
+            failed = error
+
+            def refused() -> Inheritance:
+                raise failed
+            return refused
+        if found is None:
+            return None
+        if row is not None:
+            self.maps.overrides.use(row)
+            return None
+        return lambda: found
 
     def voice(self, rec: Record, at: Where, parent: Record | None) -> Callable[[], str] | None:
         """How a line on a Spanish clip of the parent's finds its text
@@ -1535,13 +1699,105 @@ def build(layout: Tree, layer: str) -> int:
     return 0
 
 
+@dataclass
+class Pruned:
+    """What `prune` deleted: the own fields, the records left owning
+    nothing, the verdict rows, and the notes of the records it changed that
+    still own something, which a reader checks still fit."""
+    fields: list[str] = field(default_factory=list)
+    records: list[str] = field(default_factory=list)
+    verdicts: list[str] = field(default_factory=list)
+    kept_notes: list[str] = field(default_factory=list)
+
+
+def prune(layout: Tree, layer: str) -> Pruned:
+    """Delete what the build reports redundant for inherited strings
+    (`Texts.redundant`): each own field and its `_english` entry, a store
+    record left owning nothing with its note, a topic record left with no
+    lines, and the layer's player-sex verdict rows of inherited lines, whose
+    verdict is their donors' (tools/checks/player_sex_scan.py#mod_scan).
+    Literals and the entries an `own-text` row keeps are not redundant, so
+    they stay. A second run finds nothing. A build that fails before it
+    checks the store raises GenerateError."""
+    from tools.checks import player_sex_review as review  # noqa: E402
+    name = layout.layer(layer).id
+    gen = Generator(layout, name)
+    try:
+        gen.run()
+    except GenerateError:
+        if not gen.texts.redundant:
+            raise
+    out = Pruned()
+    store = gen.texts.store
+    by_key: dict[Key, Record] = {}
+    for _path, topic, rec in store.records:
+        if rec.get('type') != 'Dialogue':
+            by_key[mod_store.store_key(rec, topic)] = rec
+    changed: dict[int, Record] = {}
+    for own in gen.texts.redundant:
+        rec = by_key[own.key]
+        rec.pop(own.field, None)
+        english = rec.get(mod_store.ENGLISH) or {}
+        english.pop(own.field, None)
+        if not english:
+            rec.pop(mod_store.ENGLISH, None)
+        changed[id(rec)] = rec
+        out.fields.append(f'{mod_store.show_key(own.key)} {own.field}')
+    gone: set[int] = set()
+    for rec in changed.values():
+        if not rec.get(mod_store.ENGLISH) and not rec.get(mod_store.LITERALS):
+            gone.add(id(rec))
+            out.records.append(f'{rec.get("type")}:{rec.get("id")}')
+        elif rec.get(mod_store.NOTE):
+            out.kept_notes.append(f'{rec.get("type")}:{rec.get("id")}: {rec[mod_store.NOTE]}')
+    for path in {path for path, _topic, rec in store.records if id(rec) in changed}:
+        kept = [rec for p, _topic, rec in store.records if p == path and id(rec) not in gone]
+        # A topic record with no line after it goes too.
+        kept = [rec for n, rec in enumerate(kept) if rec.get('type') != 'Dialogue'
+                or (n + 1 < len(kept) and kept[n + 1].get('type') == 'DialogueInfo')]
+        if not any(rec.get('type') != 'Dialogue' for rec in kept):
+            path.unlink(missing_ok=True)
+        else:
+            path.write_text(json.dumps(kept, indent=2, ensure_ascii=False) + '\n',
+                            encoding='utf-8')
+    plugin = str(layout.layer(name).mod)
+    lines = {(fold(item.where.topic), fold(item.where.id)) for item in gen.texts.strings
+             if item.status == INHERITED and item.where.type == 'DialogueInfo'}
+    table = str(layout.place(name, 'player-sex-reviewed'))
+    found = review.read(table)
+    dropped = [row for row in found.rows if row.plugin.lower() == plugin.lower()
+               and (fold(row.topic), fold(row.id)) in lines]
+    if dropped:
+        out.verdicts = [f'{row.id} ({row.topic})' for row in dropped]
+        gone_rows = {id(row) for row in dropped}
+        review.write(table, [row for row in found.rows if id(row) not in gone_rows])
+    return out
+
+
+def prune_main(layout: Tree, layer: str) -> int:
+    try:
+        done = prune(layout, layer)
+    except (GenerateError, MapError, mod_store.StoreError, mod_source.SourceError) as error:
+        for line in str(error).splitlines():
+            print(f'prune: {line}', file=sys.stderr)
+        print('prune: nothing pruned; the build fails before it checks the store',
+              file=sys.stderr)
+        return 1
+    for note in done.kept_notes:
+        print(f'prune: kept the note of {note}')
+    print(f'prune: {len(done.fields)} own fields of inherited strings, {len(done.records)} '
+          f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines')
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('command', choices=('build',))
+    parser.add_argument('command', choices=('build', 'prune'))
     parser.add_argument('--layer', required=True, help='the mod layer')
     args = parser.parse_args(argv)
     layout = tree()
-    return build(layout, layout.layer(args.layer).id)
+    name = layout.layer(args.layer).id
+    return prune_main(layout, name) if args.command == 'prune' else build(layout, name)
 
 
 if __name__ == '__main__':

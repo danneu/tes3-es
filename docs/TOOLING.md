@@ -958,7 +958,7 @@ Rejected: trusting the build's judging (the proof would share its faults); check
 
 ## TOOL-0536. A mod's own text on a voiced line fails only when it differs (2026-10-27)
 
-Rule: A mod layer's own entry for a line on a Spanish clip (plan D4) is left alone when its Spanish is the text the line resolves to, and fails the build only when it says other words. The failure gives the clip's text and the entry's, and asks for one of two fixes: if the entry fixes what the English recording says, core takes its words and the clip is retaken; else the entry goes (`tools/mods/generate.py#Texts.unused`).
+Rule: A mod layer's own entry for a line on a Spanish clip (plan D4) with no donor (TOOL-0574) is left alone when its Spanish is the text the line resolves to, and fails the build only when it says other words. The failure gives both texts and asks for one of two fixes: if the entry fixes what the English recording says, core takes its words and the clip is retaken; else the entry goes (`tools/mods/generate.py#Texts.unused`).
 
 Why: each approved take turned matching entries into build failures, though they agreed with the clip; seven of the first nine were such. The two that differed were real: PfP's "Curse this weather." is what Hlo_OM074 says, and core's line had followed the wrong subtitle.
 
@@ -1195,3 +1195,11 @@ Rule: `just voice-ui` lists every layer's catalog as one (`tools/voice/ui/catalo
 Why: the owner reviews a mod's clips with core's tag and direction history in view (plan/261103-1304/D8).
 
 Rejected: one UI per layer (RI7); checking staleness on every write (each core promote would lock the mod's lines until a rebuild; owner's choice).
+
+## TOOL-0574. A new mod line takes the Spanish of the parent's lines on its clip with its English (2026-11-04)
+
+Rule: A mod line with no partner by id, a sound path and a text takes its donors' Spanish: the parent's live lines on the same clip whose master text or `said` English is the mod's (`tools/mods/generate.py#clip_donors`). Donors are grouped by PcSex audience, each group agreeing; the line takes its sex's group or the only one, else it is refused. Donors split by player sex keep today's rule. An own entry on such a line is unused even when it matches, unless an `own-text` override row keeps it. `python3 -m tools.mods.generate prune` deletes it and its verdict rows; the scan reads the donors'. No mod layer can be a parent yet.
+
+Why: PfP re-adds vanilla lines under new ids; their own Spanish drifted, and a published clip failed the build (plan/261104-1048).
+
+Rejected: matching by English alone; pairing with the donor's id; picking one of disagreeing donors (plan/261104-1048/RI1, RI2, RI6).

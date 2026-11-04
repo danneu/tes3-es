@@ -13,10 +13,14 @@ the strings, so a list is never older than the store:
            English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
            layer keeps whole, tools/mods/overrides.py), voice (a line on a
-           Spanish clip whose owners disagree), own, core, reviewed, and
+           Spanish clip whose owners disagree), own, core, reviewed,
            voiced (a line on a Spanish clip that keeps the clip's text
            though the mod's English differs, plan D4: the layer's
-           DEVIATIONS.md names them by this reason).
+           DEVIATIONS.md names them by this reason), inherited (a new line
+           that takes the Spanish of core's lines on its clip with its
+           English, tools/mods/generate.py#clip_donors), and the refusals
+           of such a line, partners (they disagree), audience (they fit no
+           audience of it) and speaker-sex (one is split by speaker sex).
   review   the format-only strings no review has cleared, as JSON with
            core's English, the mod's English and core's Spanish: the input
            of the Opus review of plan D3. A cleared string becomes a row of
@@ -55,7 +59,9 @@ REASONS: dict[str, str] = {
     generate.FORMAT_ONLY: 'format', generate.STALE_OWN: 'stale',
     generate.UNSPLIT_STRING: 'unsplit', generate.VOICE_OWNERS: 'voice',
     generate.OWN: 'own', generate.CORE: 'core', generate.REVIEWED: 'reviewed',
-    generate.VOICED: 'voiced'}
+    generate.VOICED: 'voiced', generate.INHERITED: 'inherited',
+    generate.CLIP_PARTNERS: 'partners', generate.CLIP_AUDIENCE: 'audience',
+    generate.CLIP_SPEAKER_SEX: 'speaker-sex'}
 # The reasons a list selects by default: the strings that need our Spanish.
 NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit', 'voice')
 COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',

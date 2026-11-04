@@ -338,7 +338,7 @@ The commits land in the order listed. Every commit passes
 
   It lands first because it stands alone and C2 needs it. The Imperial
   lines are one line today, so the verdict holds already.
-- [ ] C1. feat(mods): a new mod line takes the Spanish of the parent's
+- [x] C1. feat(mods): a new mod line takes the Spanish of the parent's
   lines on its clip with its English.
   - Covers D1(a), D2, D3, D4 without splits, D5 to D11; R1, R2 and R6.
   - Lines with split donors keep today's path until C2.
@@ -371,6 +371,11 @@ The commits land in the order listed. Every commit passes
 - FU1. Let a mod layer be a parent. `Maps.parent_plugins` takes the mod
   ancestor's built plugin (`generate.read_built`), and the English side
   takes its pinned source. Then C1's refusal goes.
+- [ ] FU2. Time `python3 -m tools.mods.generate build --layer pfp`, best
+  of three, at dfc37826 and after C1, once the owner says the machine is
+  idle.
+- [ ] FU3. `tools/mods/batch.py#shown_es` shows an empty Spanish for an
+  inherited or voiced string, whose `core_es` is None.
 
 ## Owner decisions (2026-11-04)
 
@@ -449,3 +454,16 @@ C4:
 - To stay under the size caps, DEC-0390(2), (3) and Rejected were
   reworded with the same meaning, and the DIGEST TOOL-0389 line dropped
   its pointer to `tools/tree/markers.py` (TOOLING keeps it).
+
+C1:
+
+- Split and unsplit donors that meet on one line are refused (R2)
+  already in C1, not in C2. No pfp line meets such donors.
+- E3's 31 counts every line that has a donor reached through `said`.
+  22 of them match only through `said`. No `said` match is missed.
+- Timing is deferred: the owner said to skip it until the machine is
+  idle. C1's subagent and reviewer timed CPU only: `clip_partners` adds
+  0.24 s to the 4.26 s of views the build already loads.
+- To stay under the size caps, the DIGEST's `just bsa` and TOOL-0546
+  lines were reworded with the same meaning. The "Mod plugin" line lost
+  "reviewed" and "words kept", which TOOL-0503 and TOOL-0566 still hold.

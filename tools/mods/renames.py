@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterator
+from dataclasses import dataclass, field
 from functools import cached_property
 import os
 from pathlib import Path
@@ -40,7 +41,7 @@ from tools.layout import Tree
 from tools.links import topics as topic_registry
 from tools.mods import merge, overrides as overrides_module
 from tools.mods.source import record_key
-from tools.tree import align
+from tools.tree import align, said as said_table
 from tools.tree.english import load as load_english
 from tools.tree.literals import script_literals
 
@@ -83,6 +84,12 @@ class Maps:
         if self.layer.parent is None:
             raise MapError(f'layer {self.layer.id} has no parent')
         self.parent = self.layer.parent
+        if layout.layer(self.parent).mod is not None:
+            # A mod layer declares no plugin and no master, so every view
+            # here (`parent_plugins`, `english_files`) would miss its records
+            # (plan D10 of docs/plans/impl/261104-1048-pfp-clip-partners.md).
+            raise MapError(f'layer {self.layer.id}: its parent {self.parent} is a mod layer, '
+                           'which a mod layer cannot build on yet')
         self.masters: list[str] = layout.masters(self.parent)
         self._orders: dict[str, tuple[list[merge.Line], dict[str, int]]] = {}
 
@@ -90,7 +97,7 @@ class Maps:
     PARENT_ONLY: tuple[str, ...] = (
         'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
         'english_files', 'parent_plugins', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
-        'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners')
+        'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners', 'clip_partners')
 
     def sibling(self, layer: str) -> Maps:
         """The maps of another layer of the same parent, sharing every cache
@@ -575,6 +582,77 @@ class Maps:
                     continue
                 out[key].append(rec)
         return dict(out)
+
+    @cached_property
+    def clip_partners(self) -> dict[tuple[str, str], list[ClipPartner]]:
+        """(folded clip key, English) -> the parent's live lines that play
+        that recording and translate that English: the donors a new mod
+        line on the clip with those words takes its Spanish from
+        (tools/mods/generate.py#clip_donors). Read from the parent's merged
+        state (`parent_order`), so a line a later file re-records or
+        deletes counts as the engine holds it; each with the sex copies
+        that follow it there. A line's English is its master's text, and
+        also that of the parent's `said` row for it (tools/tree/said.py),
+        so the words its recording says match too. A line with no English
+        of its own (a twin) is no donor: it comes with its line."""
+        said = said_table.read(self.layout, self.parent)[0]
+        out: dict[tuple[str, str], list[ClipPartner]] = defaultdict(list)
+        for found in self.parent_state.topics.values():
+            topic = str(found.record.get('id'))
+            heads: list[ClipPartner] = []
+            head: ClipPartner | None = None
+            lines = self.parent_order(topic)[0]
+            for n, line in enumerate(lines):
+                rec = line.record
+                rid = str(rec.get('id'))
+                prev = lines[n - 1].record if n else None
+                before = lines[n - 2].record if n > 1 else None
+                english = self.english_of(topic, rid)
+                copied = align.sex_copy_of(rec, prev, before)
+                if copied is not None and head is not None and (
+                        fold(rid) == fold(align.twin_id(copied)) or english is None):
+                    head.chain.append((rec, copied))
+                    continue
+                head = None
+                if english is None:
+                    continue
+                en_topic = self.english_state.topics.get(fold(english[0]))
+                en_line = en_topic.order.lines.get(fold(english[1])) if en_topic else None
+                if en_line is None:
+                    continue
+                head = ClipPartner(topic, rec, en_line.record, [])
+                heads.append(head)
+            for partner in heads:
+                key = clip_key(str(partner.record.get('sound_path') or ''))
+                if not key:
+                    continue
+                texts = {str(partner.english.get('text') or '')}
+                row = said.get((topic.lower(), partner.id))
+                if row is not None:
+                    texts.add(row.english)
+                for text in sorted(texts - {''}):
+                    out[(key, text)].append(partner)
+        return dict(out)
+
+
+@dataclass
+class ClipPartner:
+    """One of the parent's lines on a clip (`Maps.clip_partners`): its
+    Spanish topic, its live record, its English line's record, and the sex
+    copies that follow it in the parent's merged order, each with the id
+    of the line it copies (as `Maps.copies` gives them)."""
+    topic: str
+    record: Record
+    english: Record
+    chain: list[tuple[Record, str]] = field(default_factory=list)
+
+    @property
+    def id(self) -> str:
+        return str(self.record.get('id'))
+
+    @property
+    def shown(self) -> str:
+        return f'{self.topic}:{self.id}'
 
 
 def plugin_files(plugin: Layer) -> Iterator[tuple[str, list[Record]]]:

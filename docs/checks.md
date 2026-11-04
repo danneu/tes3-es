@@ -309,7 +309,10 @@ and **Rule** (the log entry that holds the why).
   The candidates (twin verdicts not yet split) are ratcheted. A
   `full-slots` verdict (a line kept whole for want of a slot, DEC-0390(4))
   fails once its line as built tests PcSex, leaves a slot index free, or
-  plays no published clip that says its text.
+  plays no published clip that says its text. A mod line that takes the
+  Spanish of core's lines on its clip has no row of its own: it takes
+  their verdict while every donor's row is current for its text and Choice
+  labels and all agree.
 - Report: `tmp/<layer>/player-sex-candidates.tsv`; the log names the
   unreviewed lines and the full-slots verdicts that do not hold.
 - Fix: judge each named line with
@@ -571,9 +574,15 @@ has:
   `tmp/<layer>/`.
 - Fix: write the layer's own Spanish through `just batch-extract` and
   `just batch-apply` with `--layer`, which write `layers/<layer>/plugins/`.
+  A new line on the clip of core's lines with its English takes their
+  Spanish (`tools/mods/generate.py#clip_donors`), so an own entry for it
+  is unused: `python3 -m tools.mods.generate prune --layer ID` deletes
+  those entries and the lines' verdict rows.
 - Keep: a format-only string that may take core's Spanish is a
   `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
-  fingerprint, note).
+  fingerprint, note). Own Spanish for a line with donors is an `own-text`
+  row of `layers/<layer>/overrides.tsv`, which changes what the build
+  emits.
 - Rule: TOOL-0482, TOOL-0495.
 
 ### `load-order`
