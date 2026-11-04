@@ -17,9 +17,12 @@ owner's call (plan/261023-0940/I5).
 candidate for the owner to review (TOOL-0528). A bank holds every layer's
 lines (plan/261103-1304/D8): each take is written to the layer that owns
 its line's path, with core's voice for the bank; `--layer` fills only that
-layer's lines. A stale mod layer's lines are read-only
-(`tools/voice/ui/server.py#State.writer`): fill skips them and reports how
-many with the rebuild command, and the run goes on. It never publishes: a take
+layer's lines. Before it reads the catalog it rebuilds every stale mod
+layer it fills (`tools/voice/rebuild.py`; none with `--layer core`), so
+their lines are writable; a failed rebuild, or a layer still read-only
+after it, stops the run before it spends a credit (plan/261104-1610/D1).
+A dry run rebuilds nothing: it names the layers a run would rebuild and
+counts their lines from their last build. It never publishes: a take
 reaches the game only when the owner clicks Use on it in voice-ui's review
 queue (`tools/voice/ui/server.py#State.review_queue`). It first marks no
 speech, as `auto`, each unvoiced line that is likely nonspeech
@@ -75,7 +78,7 @@ import string
 import sys
 from typing import Any
 
-from tools.voice import lines as layer_lines, tones
+from tools.voice import lines as layer_lines, rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, server, store
 
 # Credits charged per character sent until PO2 measures v4
@@ -298,15 +301,13 @@ class Budget:
 class Report:
     """What one fill did, per bank: `filled` counts the lines given a
     candidate (in a dry run, to be given one), and `layers` splits that
-    count by the layer each line is written to. `read_only` counts, per
-    layer, the lines a stale build kept fill from taking or marking, and
-    `rebuild` holds that layer's message, which names the rebuild command."""
+    count by the layer each line is written to. `rebuilt` names the mod
+    layers rebuilt first (in a dry run, to be rebuilt)."""
     filled: dict[str, int] = field(default_factory=dict)
     layers: dict[str, dict[str, int]] = field(default_factory=dict)
     suspects: dict[str, int] = field(default_factory=dict)
     marked: dict[str, int] = field(default_factory=dict)
-    read_only: dict[str, int] = field(default_factory=dict)
-    rebuild: dict[str, str] = field(default_factory=dict)
+    rebuilt: list[str] = field(default_factory=list)
     split_twins: list[str] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
     stopped: str = ""
@@ -483,26 +484,6 @@ def spread(items: list[Any], limit: int | None) -> list[Any]:
     return [items[index * len(items) // limit] for index in range(limit)]
 
 
-def skip_read_only(state: server.State, entries: list[dict[str, Any]],
-                   report: Report) -> list[dict[str, Any]]:
-    """Return the entries fill may write. A stale mod layer's lines are
-    read-only (`server.State.writer`): those fill would have taken or
-    marked are counted in the report under their layer, not written."""
-    locked = [entry for entry in entries if entry.get("read_only")]
-    if not locked:
-        return entries
-    marked = auto_mark(state, locked, dry_run=True)  # a dry run only lists them
-    waiting = [entry for entry in unfilled(state, locked, Report())
-               if entry["path"] not in marked]
-    held = {entry["path"] for entry in waiting} | set(marked)
-    for entry in locked:
-        if entry["path"] in held:
-            layer = state.bundle_for(entry).layer
-            report.read_only[layer] = report.read_only.get(layer, 0) + 1
-            report.rebuild[layer] = str(entry["read_only"])
-    return [entry for entry in entries if not entry.get("read_only")]
-
-
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
               dry_run: bool, limit: int | None = None, tone: str | None = None,
               directions: list[str] | None = None, layer: str | None = None) -> bool:
@@ -516,7 +497,6 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
         overrides = state.tone_overrides()
         entries = [entry for entry in entries
                    if tones.resolve(entry["path"], voice, overrides).name == tone]
-    entries = skip_read_only(state, entries, report)
     marked = auto_mark(state, entries, dry_run)
     waiting = [entry for entry in unfilled(state, entries, report)
                if entry["path"] not in marked]
@@ -610,17 +590,36 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
     credit floor: every layer's lines, or only one layer's; with a limit, at
     most that many lines over the run, for a trial; with a tone, only that
     tone's lines; with directions, one take per direction, the last saved as
-    the direction of each line taken."""
+    the direction of each line taken. It first rebuilds the stale mod
+    layers it fills (module doc)."""
     if tone is not None and tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
     if layer is not None and layer not in state.bundles:
         raise BaselineError(f"{layer} has no voice lines of its own; the voiced layers are "
                             f"{', '.join(state.bundles)}")
     for bank in banks:
-        bank_entries(state, bank)
         if not dry_run and not (state.core().store.voice_for(bank) or {}).get("voice_id"):
             raise BaselineError(f"{bank} has no voice; run `just voice-clone {bank}` first")
     report = Report()
+    mods = [name for name, bundle in state.bundles.items()
+            if bundle.mod and layer in (None, name)]
+    if mods and dry_run:
+        report.rebuilt = rebuild.stale(state.layout, mods)
+        if report.rebuilt:
+            print(f"a run would rebuild {', '.join(report.rebuilt)} first; these counts read "
+                  f"the last build", flush=True)
+    elif mods:
+        report.rebuilt = rebuild.rebuild(
+            state.layout, mods, note=lambda text: print(f"{state.tool}: {text}", flush=True))
+        if report.rebuilt:
+            state.catalog(reload=True)
+    for bank in banks:
+        # A layer read-only here went stale after its rebuild (plan/261104-1610/I4).
+        locked = next((entry for entry in bank_entries(state, bank, layer)
+                       if entry.get("read_only")), None)
+        if locked is not None and not dry_run:
+            raise BaselineError(f"{state.bundle_for(locked).layer}'s lines are read-only, so "
+                                f"nothing was spent: {locked['read_only']}; run again")
     used: int | None = None
     if state.client.has_key:
         counter = state.client.subscription()
@@ -641,8 +640,6 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
             break
         if not fill_bank(state, bank, budget, report, dry_run, left, tone, directions, layer):
             break
-    for name, count in report.read_only.items():
-        print(f"skipped {count} read-only lines of {name}: {report.rebuild[name]}")
     if report.split_twins:
         print(f"skipped {len(report.split_twins)} female twins whose texts differ: "
               + ", ".join(report.split_twins))
@@ -703,7 +700,8 @@ def main(argv: list[str] | None = None) -> int:
                           args.tone, args.directions, args.layer)
             if report.failed or report.stopped:
                 return 1
-    except (BaselineError, server.ApiError, eleven.ElevenError, layer_lines.StaleBuild) as error:
+    except (BaselineError, server.ApiError, eleven.ElevenError, layer_lines.StaleBuild,
+            rebuild.RebuildError) as error:
         print(f"voice-{args.command}: {error}", file=sys.stderr)
         return 1
     return 0

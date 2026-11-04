@@ -9,7 +9,9 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-from typing import Any
+import threading
+from types import SimpleNamespace
+from typing import Any, Callable, cast
 import unittest
 from unittest import mock
 
@@ -18,9 +20,10 @@ from fixture_layers import write
 from test_mod_voice import CLIP, Fixture
 from tools.build import outputs
 from tools.checks import voice_text
-from tools.mods import generate
+from tools.layout import Tree
+from tools.mods import generate, renames
 from tools.repo import ROOT
-from tools.voice import baseline, clips, lines
+from tools.voice import baseline, clips, lines, rebuild
 from tools.voice.ui import server, store
 
 Record = dict[str, Any]
@@ -78,6 +81,54 @@ class ModLayer(Fixture):
         with contextlib.redirect_stdout(out):
             code = voice_text.main(['--layer', 'ed'])
         return code, out.getvalue()
+
+    def age(self) -> None:
+        """Make the layer stale by a core edit after its last build, both
+        in the past, so a rebuild now makes it current."""
+        built = generate.built_json(self.tree, 'ed')
+        old = built.stat().st_mtime - 100
+        os.utime(built, (old, old))
+        os.utime(self.core_file(), (old + 50, old + 50))
+
+    def core_file(self) -> Path:
+        return self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json'
+
+    def publish_core(self) -> None:
+        """A core edit now, as a twin's move to its own path."""
+        stamp = outputs.clock_ns(self.tree.tmp('ed'))
+        os.utime(self.core_file(), ns=(stamp, stamp))
+
+
+class Builds:
+    """A stand-in for the rebuild's steps (tools/voice/rebuild.py#Runner):
+    it records each command and its environment and runs the mod's
+    generation in-process; the parent's steps do nothing. A step whose
+    command contains `fail` fails, and `during` runs in the parent's
+    alignment, as a publish landing mid-rebuild."""
+
+    def __init__(self, tree: Tree, fail: str = '',
+                 during: Callable[[], None] | None = None) -> None:
+        self.tree = tree
+        self.fail = fail
+        self.during = during
+        self.calls: list[tuple[list[str], dict[str, str]]] = []
+
+    def __call__(self, command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, str]:
+        self.calls.append((command, env))
+        if self.fail and self.fail in ' '.join(command):
+            return 1, 'build: boom\nbuild: the previous output is kept\n'
+        if self.during is not None and command[:2] == ['just', 'align']:
+            self.during()
+        if 'tools.mods.generate' not in command:
+            return 0, ''
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {**env, 'TES3CONV': 'cp'}, clear=True), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = generate.build(self.tree, command[-1])
+        return code, out.getvalue()
+
+    def commands(self) -> list[str]:
+        return [' '.join(command) for command, _env in self.calls]
 
 
 class ModClipTests(ModLayer):
@@ -312,6 +363,106 @@ class ModBuildTests(ModLayer):
 
 
 
+class ModRebuildTests(ModLayer):
+    """plan/261104-1610/D3, D6: the voice tools' rebuild step."""
+
+    def test_two_rebuilds_at_once_run_one_after_the_other(self) -> None:
+        # plan/261104-1610/PO5: the second waits for the first, then finds
+        # nothing left to build.
+        self.age()
+        first_in, go, second_waits = threading.Event(), threading.Event(), threading.Event()
+        builds = Builds(self.tree)
+
+        def hold(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, str]:
+            if not first_in.is_set():
+                first_in.set()
+                go.wait(10)
+            return builds(command, env, cwd)
+
+        def waiting(text: str) -> None:
+            if text.startswith('waiting'):
+                second_waits.set()
+        done: dict[str, list[str]] = {}
+        first = threading.Thread(target=lambda: done.update(
+            first=rebuild.rebuild(self.tree, ['ed'], run=hold)))
+        second = threading.Thread(target=lambda: done.update(
+            second=rebuild.rebuild(self.tree, ['ed'], run=builds, note=waiting)))
+        first.start()
+        self.assertTrue(first_in.wait(10))
+        second.start()
+        self.assertTrue(second_waits.wait(10))
+        self.assertEqual(len(builds.calls), 0)  # the first is held in its first step
+        go.set()
+        first.join(10)
+        second.join(10)
+        self.assertEqual(done, {'first': ['ed'], 'second': []})
+        self.assertEqual(len(builds.calls), 4)
+        self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
+
+    def test_a_current_layer_is_not_rebuilt(self) -> None:
+        builds = Builds(self.tree)
+        self.assertEqual(rebuild.rebuild(self.tree, ['ed'], run=builds), [])
+        self.assertEqual(builds.calls, [])
+
+    def test_a_mod_parent_is_refused_before_any_step(self) -> None:
+        # plan/261104-1610/OOS5: the refusal of tools/mods/renames.py#Maps.
+        self.age()
+        builds = Builds(self.tree)
+        refused = renames.MapError('layer ed: its parent x is a mod layer, which a mod layer '
+                                   'cannot build on yet')
+        with mock.patch.object(rebuild.renames, 'Maps', side_effect=refused), \
+                self.assertRaisesRegex(rebuild.RebuildError, 'cannot rebuild ed: .*mod layer'):
+            rebuild.rebuild(self.tree, ['ed'], run=builds)
+        self.assertEqual(builds.calls, [])
+
+    def test_two_mods_share_one_parent_build_and_one_start_and_never_install(self) -> None:
+        # plan/261104-1610/D3, PO6: every step runs with no install folder
+        # and the chain's start, taken once before the parent's steps.
+        root = self.root / 'stub'
+        stub = cast(Tree, SimpleNamespace(
+            root=root, tmp=lambda name: root / 'tmp' / name,
+            layer=lambda name: SimpleNamespace(id=name, parent='core')))
+        calls: list[tuple[list[str], dict[str, str]]] = []
+
+        def record(command: list[str], env: dict[str, str], _cwd: Path) -> tuple[int, str]:
+            calls.append((command, env))
+            return 0, ''
+        outside = self.root / 'Data Files'
+        with mock.patch.dict(os.environ, {'OPENMW_DATA': str(outside)}), \
+                mock.patch.object(rebuild, 'stale', side_effect=[['pfp', 'ed'], []]), \
+                mock.patch.object(rebuild.renames, 'Maps'):
+            before = outputs.clock_ns(self.tree.tmp('ed'))
+            self.assertEqual(rebuild.rebuild(stub, ['pfp', 'ed'], run=record), ['pfp', 'ed'])
+        self.assertEqual([' '.join(command) for command, _env in calls], [
+            'just align core', 'just build core',
+            'python3 -m tools.checks.mod_source --layer pfp',
+            'python3 -m tools.mods.generate build --layer pfp',
+            'python3 -m tools.checks.mod_source --layer ed',
+            'python3 -m tools.mods.generate build --layer ed'])
+        envs = [env for _command, env in calls]
+        self.assertTrue(all('OPENMW_DATA' not in env for env in envs))
+        self.assertEqual(len({env[outputs.STARTED] for env in envs}), 1)
+        self.assertGreaterEqual(int(envs[0][outputs.STARTED]), before)
+        self.assertFalse(outside.exists())
+
+    @unittest.skipUnless(shutil.which('just'), 'just is required for the recipe test')
+    def test_the_justfile_installs_nothing_in_a_rebuilds_environment(self) -> None:
+        # plan/261104-1610/PO6: `just build` installs only when OPENMW_DATA
+        # is set, and a rebuild's steps see it empty.
+        with mock.patch.dict(os.environ, {'OPENMW_DATA': str(self.root / 'Data Files')}):
+            env = rebuild.child_env(1)
+        shown = subprocess.run([str(shutil.which('just')), '--justfile', str(ROOT / 'justfile'),
+                                '--evaluate', 'OPENMW_DATA'], cwd=ROOT, env=env,
+                               capture_output=True, text=True, check=True)
+        self.assertEqual(shown.stdout, '')
+
+    def test_a_step_returns_its_exit_and_its_whole_output(self) -> None:
+        code, output = rebuild.run_step(['sh', '-c', 'echo out; echo "$X" >&2; exit 3'],
+                                        {**os.environ, 'X': 'err'}, self.root)
+        self.assertEqual((code, output), (3, 'out\nerr\n'))
+        self.assertEqual(rebuild.run_step([str(self.root / 'none')], {}, self.root)[0], 127)
+
+
 class ModVoiceUiTests(ModLayer):
     """plan/261103-1304/D4, D5, D6, D8 to D10: the voice tools on core and a
     mod layer at once, the PO8 cases of the voice UI."""
@@ -489,8 +640,10 @@ class ModVoiceUiTests(ModLayer):
         core = self.parts('core')
         err = io.StringIO()
         with mock.patch.object(server, 'State', return_value=self.filler()), \
-                mock.patch.object(server, 'mw_data_dir'), contextlib.redirect_stderr(err):
-            code = baseline.main(['fill', 'a/m'])
+                mock.patch.object(server, 'mw_data_dir'), contextlib.redirect_stderr(err), \
+                contextlib.redirect_stdout(io.StringIO()):
+            # A dry run rebuilds nothing (a run would rebuild first).
+            code = baseline.main(['fill', 'a/m', '--dry-run'])
         self.assertEqual(code, 1)
         self.assertRegex(err.getvalue(), 'voice-fill: ' + refused)
         self.assertEqual(self.parts('core'), core)
@@ -589,19 +742,75 @@ class ModVoiceUiTests(ModLayer):
         with self.assertRaisesRegex(baseline.BaselineError, 'no voice lines of its own'):
             self.fill(state, layer='nope')
 
-    def test_fill_skips_a_stale_layers_lines_and_goes_on(self) -> None:
+    def stale_filler(self, builds: Builds) -> server.State:
+        """A voice-fill state over a stale layer with a catalog cache from
+        its last build, the rebuild's steps played by `builds`."""
         self.without_cores_clip()
-        self.state().catalog()  # the layer's catalog cache, from a current build
-        self.stale()
-        state = self.filler()
-        before = self.parts('ed')
+        self.state().catalog()
+        self.age()
+        self.enterContext(mock.patch.object(rebuild, 'run_step', builds))
+        return self.filler()
+
+    def test_fill_rebuilds_a_stale_layer_and_takes_its_lines(self) -> None:
+        # plan/261104-1610/PO3; a dry run only names the rebuild.
+        builds = Builds(self.tree)
+        state = self.stale_filler(builds)
+        report, out = self.fill(state, dry_run=True)
+        self.assertEqual((builds.calls, report.rebuilt), ([], ['ed']))
+        self.assertIn('a run would rebuild ed first', out)
+        self.assertIn('3 lines to take (core 1, ed 2)', out)
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')
+        # The same state: the run reloads the catalog the dry run read.
         report, out = self.fill(state)
-        self.assertEqual((report.layers, report.read_only), ({'a/m': {'core': 1}}, {'ed': 2}))
-        self.assertEqual((report.failed, report.stopped), ([], ''))
-        self.assertRegex(out, r'skipped 2 read-only lines of ed: .*run `just build ed`')
+        self.assertEqual(report.rebuilt, ['ed'])
+        self.assertEqual(builds.commands()[-1], 'python3 -m tools.mods.generate build --layer ed')
+        self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
+        self.assertEqual(report.layers, {'a/m': {'core': 1, 'ed': 2}})
+        self.assertIn('voice-ui: rebuilt ed', out)
+        self.assertEqual(self.takes(state, 'ed'), ['a/m/X8.mp3', 'a/m/X9.mp3'])
+
+    def assert_nothing_spent(self, state: server.State, ed: dict[str, str]) -> None:
+        state.client.text_to_speech.assert_not_called()
+        self.assertEqual((self.takes(state, 'core'), self.takes(state, 'ed')), ([], []))
+        self.assertEqual(self.parts('ed'), ed)
+
+    def test_a_failing_rebuild_stops_the_fill_before_spending(self) -> None:
+        state = self.stale_filler(Builds(self.tree, fail='just build core'))
+        before = self.parts('ed')
+        with self.assertRaisesRegex(rebuild.RebuildError,
+                                    r'rebuilding ed: `just build core` failed \(exit 1\):\n'
+                                    r'build: boom') as caught:
+            self.fill(state)
+        self.assertEqual(caught.exception.layers, ['ed'])
+        self.assert_nothing_spent(state, before)
+
+    def test_a_publish_during_the_rebuild_stops_the_fill_before_spending(self) -> None:
+        state = self.stale_filler(Builds(self.tree, during=self.publish_core))
+        before = self.parts('ed')
+        with self.assertRaisesRegex(rebuild.StillStale, 'ed went stale again'):
+            self.fill(state)
+        self.assert_nothing_spent(state, before)
+
+    def test_a_publish_after_the_rebuild_stops_the_fill_before_spending(self) -> None:
+        # The catalog finds the layer read-only once the rebuild is done.
+        state = self.stale_filler(Builds(self.tree))
+        before = self.parts('ed')
+        with mock.patch.object(rebuild, 'rebuild', return_value=['ed']), \
+                self.assertRaisesRegex(baseline.BaselineError,
+                                       "ed's lines are read-only, so nothing was spent"):
+            self.fill(state)
+        self.assert_nothing_spent(state, before)
+
+    def test_fill_of_core_alone_rebuilds_nothing(self) -> None:
+        builds = Builds(self.tree)
+        state = self.stale_filler(builds)
+        before = self.parts('ed')
+        report, _out = self.fill(state, layer='core')
+        self.assertEqual((builds.calls, report.rebuilt), ([], []))
+        self.assertEqual(report.layers, {'a/m': {'core': 1}})
         self.assertEqual(self.takes(state, 'core'), ['a/m/X1.mp3'])
-        self.assertEqual(self.parts('ed'), before)
-        self.assertEqual(self.takes(state, 'ed'), [])
+        self.assertEqual((self.takes(state, 'ed'), self.parts('ed')), ([], before))
 
     def test_clone_with_a_layer_is_refused(self) -> None:
         err = io.StringIO()

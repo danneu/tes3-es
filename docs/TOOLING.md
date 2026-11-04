@@ -1174,7 +1174,7 @@ Rejected: one rule for every layer (core's CharGen quiz clips have no line); the
 
 ## TOOL-0568. A mod layer is voiced in core's voices (2026-11-03)
 
-Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; only core clones or changes a voice (`tools/voice/ui/store.py#Store.own_voices`), checked before a clone spends a slot. A mod layer lists only its owned paths (TOOL-0567), with its built Spanish and the mod's English. `voice-fill` fills a bank's lines in every layer, each into its own (`--layer` narrows it), skipping a stale layer's; `voice-clone` takes no layer; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
+Rule: `voices` and `voice-pronunciations` are read along the layer chain, the nearer layer winning per bank or written form; only core clones or changes a voice (`tools/voice/ui/store.py#Store.own_voices`), checked before a clone spends a slot. A mod layer lists only its owned paths (TOOL-0567), with its built Spanish and the mod's English. `voice-fill` fills a bank's lines in every layer, each into its own (`--layer` narrows it), rebuilding stale ones (TOOL-0576); `voice-clone` takes no layer; voice-progress draws no bar (the README's is core's). The build moves a twin whose male line the mod moved onto the layer's own twin clip (`tools/mods/generate.py#Generator.split`); its text never follows the clip.
 
 Why: a PfP Khajiit should sound like core's Khajiit, and its clips need the same review loop (plan/261103-1304/D5, D6).
 
@@ -1211,3 +1211,11 @@ Rule: Each `just build` step writes beside its target and renames into place onc
 Why: a failed step left no plugins, no archive, or fresh-looking records beside no plugin, or a half-read dump; a change made mid-build was missed (plan/261104-1610/D4, D5, D7).
 
 Rejected: deleting old outputs first (loses the last build); a stamp file (can disagree with its records); `time.time_ns()` (can run ahead of file stamps).
+
+## TOOL-0576. voice-fill rebuilds the stale mod layers it fills (2026-11-04)
+
+Rule: Before reading the catalog, `voice-fill` rebuilds each stale mod layer in its `--layer` scope (`tools/voice/rebuild.py#rebuild`); a failed step, or a layer stale or read-only again after it, stops the run before a credit is spent. A dry run names the rebuild and builds nothing. A rebuild runs `just build`'s mod chain with each shared parent aligned and built once, one `BUILD_STARTED_NS` for every step and `OPENMW_DATA` cleared; the voice tools' rebuilds hold one lock file, and a waiting one rebuilds only what is still stale.
+
+Why: each publish made PfP and Expansion Delay stale, and fills skipped their lines until the owner rebuilt by hand (plan/261104-1610/D1, D3, D6).
+
+Rejected: `just build <mod>` per layer (rebuilds core once per mod, may install; RI4); rebuilding in a dry run (minutes of build for a count).

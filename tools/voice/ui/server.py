@@ -530,11 +530,13 @@ class State:
 
     # --- catalog ----------------------------------------------------------
 
-    def catalog(self, rebuild: bool = False) -> catalog.Catalog:
+    def catalog(self, rebuild: bool = False, reload: bool = False) -> catalog.Catalog:
         """Return the catalog every layer's lines make (`catalog.merge`),
-        loading it on first use or when asked."""
+        loading it on first use or when asked: `reload` reads each layer's
+        again, as after a mod layer's rebuild (tools/voice/rebuild.py), and
+        `rebuild` also rebuilds the root's."""
         with self._catalog_lock:
-            if self._catalog is None or rebuild:
+            if self._catalog is None or rebuild or reload:
                 built = self.load_layers(rebuild)
                 self._catalog = built
                 self._by_path = built.by_path()

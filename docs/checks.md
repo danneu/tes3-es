@@ -629,8 +629,9 @@ tools write the data files; edit them by hand only where noted.
   one candidate per unvoiced line, stopping before the month's credits run
   low; it marks likely nonspeech for review and publishes nothing
   (TOOL-0514, TOOL-0528). It fills every layer's lines of the bank, each
-  in its own layer, unless `--layer` names one; it skips a stale mod
-  layer's lines and names the rebuild.
+  in its own layer, unless `--layer` names one; it first rebuilds a
+  stale mod layer it fills, and stops before spending if that fails
+  (TOOL-0576).
 - `just voice-drop [layer] [--dry-run] <info-id|clip>...`: delete a clip
   and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399).
 - `just voice-prune [layer] [--dry-run]`: delete the takes waiting in
