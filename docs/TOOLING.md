@@ -1315,3 +1315,11 @@ Rule: `outputs convert` (`tools/build/outputs.py#convert`) keeps a dump when a n
 Why: every voice-tool rebuild re-ran tes3conv (0.9 s), which made every mod catalog parse the 217 MB of dumps again (2 to 4 s each).
 
 Rejected: hashing the master (a read adds its install path to every record); keeping the mtime rule (a dump stamped older passed).
+
+## TOOL-0590. Plugin parses are kept by the bytes read (2026-11-05, extends TOOL-0405)
+
+Rule: `tools/tree/shared.py#read_json` keeps each parse of a file under `layers/` in `tmp/parsed/`, named by the sha256 of the bytes read, Python and marshal versions. A reader still reads and hashes every file, so its trace records it. An entry is written once, so a chain's record holds it as a source; a chain step takes only an entry made before the chain began, as a later one reads to the seal as changed. Only a process no trace records writes or prunes; pruning, past `KEEP`, spares every entry a record under `tmp/` names.
+
+Why: a voice-tool rebuild of both mods parsed core's 8,626 files five times; JSON decoding was 63% of a mod catalog's build (6.6 s profiled).
+
+Rejected: a path, size and mtime key (TOOL-0405); untraced entries, like byte code (a bad one passes unseen).

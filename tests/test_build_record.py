@@ -669,9 +669,21 @@ class EntryTests(Chain):
         self.assert_plugin_current()
         self.by_hand(steps=())
         self.assert_current()
+        # TOOL-0590: no chain writes the parse cache. An untraced reader,
+        # as the voice UI is, fills it; the next chain takes parses from it,
+        # so they are its sources.
+        cache = self.root / 'tmp/parsed'
+        self.assertFalse(cache.exists())
+        subprocess.run([sys.executable, '-c',
+                        'from tools.layout import tree\nfrom tools.tree import shared\n'
+                        "[shared.read_json(p) for d in tree().plugin_dirs('core') "
+                        "for p in sorted(d.rglob('*.json'))]"],
+                       cwd=self.root, env=self.env, check=True)
+        self.assertTrue(any(cache.iterdir()))
         record.record_path(self.tree, 'ed').unlink()
         self.assertEqual(self.by_rebuild(), ['ed'])
         self.assert_current()
+        self.assertTrue(any(path.startswith('tmp/parsed/') for path in self.sealed()['files']))
         # The same records again: the plugin packed from them still holds.
         self.assert_plugin_current()
         self.by_hand(steps=())

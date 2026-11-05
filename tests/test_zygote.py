@@ -1,6 +1,7 @@
 """The loader process: which commands fork, and that a forked check's
 logs, exit and end match a subprocess's (tools/checks/zygote.py)."""
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -16,7 +17,9 @@ from typing import Any, TypeAlias
 from unittest.mock import patch
 
 from fixture_layers import Declared, build, write
+from tools.build import outputs
 from tools.checks import runner, zygote
+from tools.layout import LAYERS_DIR
 from tools.tree import shared
 from tools.repo import ROOT
 
@@ -206,6 +209,149 @@ class SharedStoreTests(unittest.TestCase):
         self.assertEqual(shared.stored(), [])
         with self.assertRaises(ValueError):
             shared.parsed(self.path)
+
+
+class ParseCacheTests(unittest.TestCase):
+    """TOOL-0590: a plugin file's parse is kept by the sha256 of its bytes,
+    so a hit is what `json.loads` of the bytes read gives, and an edit is a
+    miss."""
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.path = write(self.root / LAYERS_DIR / 'core/plugins/P/01_A.json',
+                          '[{"id": "a", "n": 1.5, "t": "año"}]\n')
+        self.cache = self.root / 'tmp/parsed'
+        for patcher in (patch.object(shared, 'LAYERS', str(self.root / LAYERS_DIR) + os.sep),
+                        patch.dict(os.environ, {shared.trace.BUILD_ENV: ''}),
+                        patch.object(shared, 'CACHE', self.cache),
+                        patch.object(shared, '_PRUNED', False),
+                        patch.object(shared.trace, 'RECORDER', None)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def entries(self) -> list[str]:
+        return sorted(p.name for p in self.cache.glob('*.marshal'))
+
+    def test_a_hit_is_the_parse_of_the_bytes_read(self) -> None:
+        data = self.path.read_bytes()
+        first = shared.read_json(self.path)
+        self.assertEqual(self.entries(), [shared.entry(data).name])
+        self.assertTrue(shared.entry(data).name.startswith(hashlib.sha256(data).hexdigest()))
+        with patch.object(shared.json, 'loads', side_effect=AssertionError('parsed again')):
+            again = shared.read_json(self.path)
+        self.assertEqual(again, json.loads(data))
+        self.assertEqual(again, first)
+        # Each call is a fresh object a caller may change.
+        again.append('changed by the caller')
+        self.assertEqual(shared.read_json(self.path), json.loads(data))
+
+    def test_an_edited_file_misses(self) -> None:
+        shared.read_json(self.path)
+        self.path.write_text('[{"id": "b"}]')
+        self.assertEqual(shared.read_json(self.path), [{'id': 'b'}])
+        self.assertEqual(len(self.entries()), 2)
+
+    def test_a_file_outside_the_layers_is_not_kept(self) -> None:
+        other = write(self.root / 'elsewhere.json', '[1]')
+        self.assertEqual(shared.read_json(other), [1])
+        self.assertFalse(self.cache.exists())
+
+    def test_a_broken_entry_is_parsed_again(self) -> None:
+        data = self.path.read_bytes()
+        shared.read_json(self.path)
+        shared.entry(data).write_bytes(b'not marshal')
+        self.assertEqual(shared.read_json(self.path), json.loads(data))
+
+    def test_a_broken_file_raises_as_json_load_does(self) -> None:
+        self.path.write_text('[')
+        with self.assertRaises(ValueError):
+            shared.read_json(self.path)
+        self.assertEqual(self.entries(), [])
+
+    def test_pruning_keeps_every_entry_a_live_record_names(self) -> None:
+        names = []
+        for n in range(6):
+            data = f'[{n}]'.encode()
+            shared.save(shared.entry(data), [n])
+            old = time.time() - 1000 + n
+            os.utime(shared.entry(data), (old, old))
+            names.append(shared.entry(data).name)
+        # The oldest is one a mod's record read; the next oldest none is.
+        write(self.root / 'tmp/ed/Ed.record.json', json.dumps(
+            {'files': {f'tmp/parsed/{names[0]}': ['sha', None]}}))
+        with patch.object(shared, 'KEEP', 4):
+            self.path.write_text('[{"id": "new"}]')
+            shared.read_json(self.path)
+        kept = self.entries()
+        self.assertIn(names[0], kept)
+        self.assertNotIn(names[1], kept)
+        self.assertIn(shared.entry(self.path.read_bytes()).name, kept)
+        self.assertLessEqual(len(kept), 4)
+
+    def test_a_chain_step_takes_only_an_entry_older_than_the_chain(self) -> None:
+        # Regression: the check runner's loader wrote entries beside the
+        # build jobs, and a step that read one could not vouch for it
+        # (the seal saw a source made during the chain).
+        self.assertEqual(shared.STARTED, outputs.STARTED)
+        data = self.path.read_bytes()
+        expected = json.loads(data)
+        shared.read_json(self.path)
+        made = shared.entry(data).stat()
+        chain = {shared.trace.BUILD_ENV: str(self.root / 'trace')}
+        loads = patch.object(shared.json, 'loads', side_effect=shared.json.loads)
+        with patch.dict(os.environ, {**chain, shared.STARTED: str(made.st_ctime_ns + 1)}), \
+                loads as parsed:
+            self.assertEqual(shared.read_json(self.path), expected)
+            self.assertEqual(parsed.call_count, 0)
+        with patch.dict(os.environ, {**chain, shared.STARTED: str(made.st_ctime_ns)}), \
+                loads as parsed:
+            self.assertEqual(shared.read_json(self.path), expected)
+            self.assertEqual(parsed.call_count, 1)
+        after = shared.entry(data).stat()
+        self.assertEqual((after.st_ino, after.st_ctime_ns), (made.st_ino, made.st_ctime_ns))
+
+    def test_a_build_step_never_writes_lists_or_prunes_the_cache(self) -> None:
+        # Regression (Codex review of TOOL-0590): the build recorder is no
+        # `trace.RECORDER`, so a chain step that missed pruned: its record
+        # held the cache's listing and, past `KEEP`, every build record.
+        for n in range(3):
+            shared.save(shared.entry(f'[{n}]'.encode()), [n])
+        before = self.entries()
+        write(self.root / 'tmp/ed/Ed.record.json', json.dumps({'files': {}}))
+        folder = self.root / 'trace'
+        folder.mkdir()
+        script = ('import sys\nfrom pathlib import Path\nfrom tools.tree import shared\n'
+                  'shared.LAYERS, shared.CACHE, shared.KEEP = sys.argv[1], Path(sys.argv[2]), 0\n'
+                  'print(shared.read_json(sys.argv[3]))\n')
+        env = {**os.environ, shared.trace.BUILD_ENV: str(folder),
+               shared.STARTED: str(time.time_ns())}
+        env.pop('TES3ES_TRACE', None)
+        done = subprocess.run([sys.executable, '-c', script, shared.LAYERS, str(self.cache),
+                               str(self.path)], cwd=ROOT, env=env, capture_output=True,
+                              text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.entries(), before)
+        (made,) = [json.loads(p.read_text()) for p in folder.glob('*.json')]
+        cache = str(self.cache)
+        touched = [path for kind in ('listed', 'writes', 'made', 'removed', 'saw')
+                   for path in made.get(kind, {}) if path.startswith(cache)]
+        self.assertEqual(touched, [])
+        self.assertFalse([path for path in made['reads'] if path.endswith('record.json')])
+
+    def test_a_check_process_never_writes_or_prunes(self) -> None:
+        for n in range(6):
+            shared.save(shared.entry(f'[{n}]'.encode()), [n])
+        before = self.entries()
+
+        class Recorder:
+            def mark(self, kind: str, path: str) -> None:
+                pass
+        with patch.object(shared, 'KEEP', 2), \
+                patch.object(shared.trace, 'RECORDER', Recorder()):
+            self.assertEqual(shared.read_json(self.path), json.loads(self.path.read_bytes()))
+        self.assertEqual(self.entries(), before)
 
 
 class FixtureRoot(unittest.TestCase):

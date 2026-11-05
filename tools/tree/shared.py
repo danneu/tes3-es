@@ -14,14 +14,34 @@ any later ask, or a changed file, reads the file again, so a caller may
 change what it gets, as with `json.load`. Each stored value a child takes
 counts as a read of its file in the child's trace (tools/checks/trace.py),
 exactly as the open it replaces would have.
+
+Every read of a plugin file under the root's layers folder keeps its parse
+(`read_json`, TOOL-0590): a marshal file in `CACHE`, named by the sha256 of
+the bytes read and the Python and marshal versions, as the English dumps'
+(tools/tree/english.py). A reader still reads and hashes each file, so a
+trace records it, and an entry can only hold what those bytes parse to: an
+edit is a new name, never a stale hit. An entry is written once and never
+rewritten, so a build chain's record holds it as a source by digest. Only
+a process no trace records writes or prunes entries (`traced`): a write
+or the listing pruning takes would enter its record. A step of a chain
+takes only an entry made before the chain began: one another process
+wrote since (the voice UI) would read to the seal as a source that
+changed during the chain. Pruning keeps every entry a record under the
+tmp folder names.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import marshal
 import os
+from pathlib import Path
+import sys
 from typing import Any, Callable, TypeAlias
 
 from tools.checks import trace
+from tools.layout import LAYERS_DIR, TMP
+from tools.repo import ROOT
 
 Signature: TypeAlias = tuple[int, int, int, int]
 
@@ -30,6 +50,20 @@ _PLUGINS: dict[str, tuple[Signature, Any]] = {}
 _ENGLISH: dict[str, tuple[Signature, Any]] = {}
 # The paths whose stored value this process has handed out.
 _TAKEN: set[str] = set()
+
+# The files whose parse `read_json` keeps, and where it keeps them.
+LAYERS = str(ROOT / LAYERS_DIR) + os.sep
+CACHE = ROOT / TMP / 'parsed'
+# The parse an entry stands for; a new Python or marshal format is a new name.
+VERSION = f'py{sys.version_info.major}.{sys.version_info.minor}-m{marshal.version}'
+# The entries past which `prune` drops the oldest no record names, down to
+# half: a few versions of the whole core tree.
+KEEP = 40_000
+# Whether this process has pruned once already.
+_PRUNED = False
+# The variable that carries a build chain's start: tools/build/outputs.py#STARTED,
+# which this module cannot import (outputs imports the readers).
+STARTED = 'BUILD_STARTED_NS'
 
 
 def signature(path: str) -> Signature | None:
@@ -45,9 +79,105 @@ def key(path: str | os.PathLike[str]) -> str:
 
 
 def read_json(path: str | os.PathLike[str]) -> Any:
-    """`json.load` of a file, as every plugin reader did before."""
-    with open(path, encoding='utf-8') as handle:
-        return json.load(handle)
+    """`json.load` of a file, as every plugin reader did before; for a file
+    under the layers folder, from its kept parse when there is one (module
+    doc). Every call returns a fresh object."""
+    with open(path, 'rb') as handle:
+        data = handle.read()
+    if not key(path).startswith(LAYERS):
+        return json.loads(data.decode('utf-8'))
+    kept = entry(data)
+    # A stat first: a chain that read a missing entry, or one another
+    # process wrote after the chain began, could not vouch for it.
+    try:
+        made: int | None = os.stat(kept).st_ctime_ns
+    except OSError:
+        made = None
+    started = chain_start()
+    if made is not None and (started is None or made < started):
+        try:
+            return marshal.loads(kept.read_bytes())
+        except (OSError, EOFError, ValueError, TypeError):
+            pass
+    value = json.loads(data.decode('utf-8'))
+    if not traced():
+        prune()
+        save(kept, value)
+    return value
+
+
+def building() -> bool:
+    """Whether this process is a step of a build chain, which records
+    through its own recorder, not `trace.RECORDER`
+    (tools/checks/trace.py#install_build)."""
+    return bool(os.environ.get(trace.BUILD_ENV))
+
+
+def traced() -> bool:
+    """Whether any trace records this process: a build chain's or a
+    check's. A traced process never writes or prunes the cache, so its
+    record never holds the cache's listing or a write to it."""
+    return building() or trace.RECORDER is not None
+
+
+def chain_start() -> int | None:
+    """The start of the build chain this process is a step of
+    (tools/build/outputs.py#STARTED), or None outside one."""
+    if not building():
+        return None
+    try:
+        return int(os.environ.get(STARTED, ''))
+    except ValueError:
+        return 0  # an unplaceable start: no entry is old enough
+
+
+def entry(data: bytes) -> Path:
+    """Where the parse of a plugin file whose bytes are `data` is kept."""
+    return CACHE / f'{hashlib.sha256(data).hexdigest()}-{VERSION}.marshal'
+
+
+def save(kept: Path, value: Any) -> None:
+    """Write one entry whole; a failure leaves the cache as it was, since
+    it only saves time."""
+    temporary = kept.with_name(f'.{kept.name}.{os.getpid()}.tmp')
+    try:
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        temporary.write_bytes(marshal.dumps(value))
+        os.replace(temporary, kept)
+    except OSError:
+        temporary.unlink(missing_ok=True)
+
+
+def prune() -> None:
+    """Once per process with no trace (`traced`), past `KEEP` entries: drop
+    the oldest that no record under the tmp folder names, down to half of
+    `KEEP`."""
+    global _PRUNED
+    if _PRUNED or traced():
+        return
+    _PRUNED = True
+    try:
+        found = list(os.scandir(CACHE))
+    except OSError:
+        return
+    entries = [e for e in found if e.name.endswith('.marshal')]
+    if len(entries) <= KEEP:
+        return
+    named: set[str] = set()
+    for path in CACHE.parent.glob('*/*record.json'):
+        try:
+            held = json.loads(path.read_text(encoding='utf-8')).get('files', {})
+        except (OSError, ValueError, AttributeError):
+            return  # a record it cannot read may name any entry
+        named.update(os.path.basename(p) for p in held
+                     if os.path.basename(os.path.dirname(p)) == CACHE.name)
+    left = len(entries)
+    for old in sorted(entries, key=lambda e: e.stat().st_mtime_ns):
+        if left <= KEEP // 2:
+            break
+        if old.name not in named:
+            Path(old.path).unlink(missing_ok=True)
+            left -= 1
 
 
 def _take(store: dict[str, tuple[Signature, Any]], path: str | os.PathLike[str]) -> tuple[bool, Any]:

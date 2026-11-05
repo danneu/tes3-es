@@ -12,9 +12,10 @@ returns a fresh object, so a caller may change what it gets.
 
 Only the English dumps go through here, and only by name: a size
 threshold on every JSON read would be implicit and would write caches
-for any large JSON a test reads. The plugin files are small and many,
-and reading them costs more than parsing. The cache sits beside its
-dump, not in one place for every checkout, so it goes with the dump.
+for any large JSON a test reads. The plugin files keep their parse in a
+cache of their own (tools/tree/shared.py#read_json). This cache sits
+beside its dump, not in one place for every checkout, so it goes with the
+dump.
 """
 from __future__ import annotations
 
@@ -24,7 +25,6 @@ import json
 import marshal
 import os
 from pathlib import Path
-import sys
 from typing import Any
 
 from tools.tree import shared
@@ -34,7 +34,7 @@ FOLDER = '.parsed'
 KEEP = 8
 # The parse a cached entry stands for; a new Python or marshal format is a
 # new name.
-VERSION = f'py{sys.version_info.major}.{sys.version_info.minor}-m{marshal.version}'
+VERSION = shared.VERSION
 
 
 def entry(path: Path, data: bytes) -> Path:
