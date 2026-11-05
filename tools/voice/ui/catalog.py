@@ -27,6 +27,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass, field
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,6 +35,7 @@ import re
 import threading
 from typing import Any
 
+from tools.checks import cache as check_cache
 from tools.tree import align
 from tools.voice import tones
 
@@ -69,8 +71,9 @@ AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 # Bumped when an entry's shape changes, so an older cache is rebuilt even
 # when no input is newer than it.
 CATALOG_VERSION: int = 3
-# Bumped when `Source` changes shape, so an older English cache is parsed again.
-ENGLISH_VERSION: int = 1
+# Bumped when `Source` or the English cache changes shape, so an older
+# English cache is parsed again.
+ENGLISH_VERSION: int = 2
 
 _TRAILING_INDEX = re.compile(r"[ _-]*[0-9]+[a-z]?$", re.IGNORECASE)
 _SAY_LINE = re.compile(
@@ -375,13 +378,52 @@ def read_records(path: Path) -> list[dict[str, Any]]:
 
 def load_english_sources(dumps: Dumps) -> list[Source]:
     """Load the English plugin dumps one at a time and keep only the voiced lines."""
+    return english_with_states(dumps)[0]
+
+
+# A dump as the English cache holds it: the digest of the bytes parsed and
+# the stat those bytes had, None when the file changed while it was read.
+DumpState = tuple[str, list[int] | None]
+
+
+def signature(path: Path) -> list[int]:
+    found = path.stat()
+    return [found.st_ino, found.st_size, found.st_mtime_ns, found.st_ctime_ns]
+
+
+def file_sha(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def english_with_states(dumps: Dumps) -> tuple[list[Source], list[DumpState]]:
+    """`load_english_sources`, with each dump's state (`DumpState`)."""
     per_plugin: list[tuple[str, list[Source]]] = []
+    states: list[DumpState] = []
     for plugin, path in english_json_paths(dumps):
-        with path.open(encoding="utf-8") as stream:
-            records: list[dict[str, Any]] = json.load(stream)
+        before = signature(path)
+        raw = path.read_bytes()
+        states.append((hashlib.sha256(raw).hexdigest(),
+                       before if signature(path) == before else None))
+        records: list[dict[str, Any]] = json.loads(raw)
+        del raw
         per_plugin.append((plugin, sources_from_records(records, plugin)))
         del records
-    return resolve_sources(per_plugin)
+    return resolve_sources(per_plugin), states
+
+
+def same_dump(path: Path, held: DumpState, written: int) -> bool:
+    """Whether a dump is still the one the English cache written at
+    `written` parsed: its stat as held, older than the cache by the racy
+    window (tools/checks/cache.py#RACY_NS), or else its bytes' digest."""
+    sha, sig = held
+    try:
+        now = signature(path)
+    except OSError:
+        return False
+    if now == sig and max(now[2], now[3]) < written - check_cache.RACY_NS:
+        return True
+    return file_sha(path) == sha
 
 
 def load_spanish_sources(plugins: Plugins) -> list[Source]:
@@ -621,20 +663,25 @@ def english_cache(cache: Path) -> Path:
 
 
 def cached_english_sources(cache: Path, dumps: Dumps, rebuild: bool = False) -> list[Source]:
-    """The English dumps' voiced lines, parsed again only when asked, when a
-    dump is newer than `cache`, or when the dumps differ. Parsing the full
-    masters is most of a rebuild, and a Spanish edit, the usual reason for
-    one, leaves them alone (TOOL-0542)."""
+    """The English dumps' voiced lines, parsed again only when asked, when
+    the dumps differ, or when a dump's bytes are no longer those parsed
+    (`same_dump`): a rewrite of the same bytes keeps the cache. Parsing the
+    full masters is most of a rebuild, and a Spanish edit, the usual reason
+    for one, leaves them alone (TOOL-0542, TOOL-0589)."""
     found = english_json_paths(dumps)
     key = {"version": ENGLISH_VERSION, "dumps": [[plugin, str(path)] for plugin, path in found]}
-    if (not rebuild and cache.is_file()
-            and all(path.stat().st_mtime <= cache.stat().st_mtime for _plugin, path in found)):
+    if not rebuild and cache.is_file():
+        written = cache.stat().st_mtime_ns
         with cache.open(encoding="utf-8") as stream:
             data = json.load(stream)
-        if data.get("key") == key:
+        held = data.get("states")
+        if (data.get("key") == key and isinstance(held, list) and len(held) == len(found)
+                and all(same_dump(path, (sha, sig), written)
+                        for (_plugin, path), (sha, sig) in zip(found, held))):
             return [Source(**source) for source in data["sources"]]
-    sources = load_english_sources(dumps)
-    write_json(cache, {"key": key, "sources": [asdict(source) for source in sources]})
+    sources, states = english_with_states(dumps)
+    write_json(cache, {"key": key, "states": [list(state) for state in states],
+                       "sources": [asdict(source) for source in sources]})
     return sources
 
 

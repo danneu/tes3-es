@@ -276,12 +276,22 @@ class CatalogTest(unittest.TestCase):
 
             load()
             os.utime(fixture.file, (time.time() + 10, time.time() + 10))
-            with mock.patch.object(catalog, "load_english_sources",
-                                   side_effect=AssertionError("English re-parsed")):
+            parsed = mock.patch.object(catalog, "english_with_states",
+                                       side_effect=AssertionError("English re-parsed"))
+            with parsed:
                 self.assertEqual(load().files[0]["english"], "Go away!")
+            # TOOL-0589: a dump written again with the same bytes, as an
+            # alignment that converts again leaves it, keeps the parse.
+            same = root / "same.json"
+            same.write_bytes(dump.read_bytes())
+            os.replace(same, dump)
+            os.utime(dump, (time.time() + 20, time.time() + 20))
+            with parsed:
+                self.assertEqual(load().files[0]["english"], "Go away!")
+            # Other bytes stamped older than the cache are still other bytes.
             dump.write_text(json.dumps(
                 [{"type": "Dialogue", "id": "Hello"}, info("1", "Leave!", "", None)]))
-            os.utime(dump, (time.time() + 20, time.time() + 20))
+            os.utime(dump, (time.time() - 3600, time.time() - 3600))
             self.assertEqual(load().files[0]["english"], "Leave!")
 
 

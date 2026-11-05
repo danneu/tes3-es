@@ -272,6 +272,38 @@ class RecordTests(ModLayer):
                     undo()
                     self.record_build()
 
+    def test_a_kept_english_dump_is_a_source_the_record_holds(self) -> None:
+        # TOOL-0589: a chain that keeps the parent's dump reads it and its
+        # note, so both are sources held by digest, and the master is
+        # still held by name alone; a chain that converts writes the dump,
+        # its own product.
+        data = self.root / 'mw'
+        master = write(data / f'{fx.MASTER}.esm', json.dumps(fx.english()))
+        dump = self.tree.english(fx.MASTER)
+        real = outputs.clock_ns
+
+        def convert() -> None:
+            # The master was written just now; the clock reads late enough
+            # to trust its stat.
+            with mock.patch.object(outputs, 'clock_ns',
+                                   lambda folder: real(folder) + 10 * outputs.RACY_NS):
+                outputs.convert(master, dump)
+        shown = str(dump.relative_to(self.root))
+        with mock.patch.dict(os.environ, {'MW_DATA': str(data), 'TES3CONV': 'cp'}):
+            self.record_build(inside=convert)
+            self.assertNotIn(shown, self.sealed()['files'])
+            before = dump.stat().st_ino
+            self.record_build(inside=convert)
+            self.assertEqual(dump.stat().st_ino, before)
+            files = self.sealed()['files']
+            self.assertIn(shown, files)
+            self.assertTrue(any(f'/{outputs.CONVERTED}/' in path for path in files))
+            self.assertFalse(any(path.endswith('.esm') for path in files))
+            self.assertEqual(list(self.sealed()['masters']), [fx.MASTER])
+            self.assert_current()
+            dump.write_text(dump.read_text() + '\n')
+            self.assert_stale(f'{re.escape(shown)} changed')
+
     def test_masters_and_programs_resolve_again_at_each_check(self) -> None:
         # A check takes MW_DATA and TES3CONV from its own environment: the
         # same bytes elsewhere are the same master; a store program is its

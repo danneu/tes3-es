@@ -17,7 +17,17 @@ changed.
 
 `convert` is one tes3conv run (tools/mods/source.py#tes3conv): `just align`
 dumps the English masters through it, so a reader such as voice-ui sees a
-whole dump, old or new.
+whole dump, old or new. It keeps a dump that is already the master's
+(TOOL-0589): a note in `CONVERTED` beside it, named by the master's
+trusted stat, what tes3conv resolves to and the dump's stat, holds the
+dump's digest. A dump is kept only when such a note exists and its bytes
+still have that digest, so readers that key a cache on its time keep their
+cache. It never opens the master: a build chain's record holds the master
+by name and digest (tools/build/record.py#Sealer.masters), and a read
+would add its install path. It opens a dump only to keep it: a chain that
+reads a file and then rewrites it cannot vouch for it, so a dump whose
+bytes left its note's digest leaves that record unverified, as any change
+during a chain does.
 
 `archive` packs a folder into a TES3 BSA and verifies it before it
 replaces the old archive.
@@ -37,6 +47,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import glob
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -53,6 +66,14 @@ STAGE = 'plugins-stage'
 # The environment variable that carries a build chain's start, in
 # nanoseconds on the file system's clock (`started_ns`).
 STARTED = 'BUILD_STARTED_NS'
+# The folder beside the dumps that holds each one's note (`convert`).
+CONVERTED = '.converted'
+# A stat this close to now may not show a second change in the same clock
+# tick; tools/checks/cache.py#RACY_NS, which a chain step does not import
+# (each module a step imports is an input of the chain's record).
+RACY_NS = 2_000_000_000
+# Where a program found outside the nix store lives (tools/checks/cache.py#STORE).
+STORE = '/nix/store/'
 
 
 class StepFailed(RuntimeError):
@@ -103,6 +124,88 @@ def publish(stage: Path, out: Path) -> list[Path]:
         if path.name not in names:
             path.unlink()
     return [out / path.name for path in made]
+
+
+def steady(path: Path, now: int) -> list[int] | None:
+    """A file's stat as a note may trust it, or None when it is missing or
+    too recent (tools/build/record.py#steady)."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    if max(st.st_mtime_ns, st.st_ctime_ns) >= now - RACY_NS:
+        return None
+    return [st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+
+
+def converter(now: int) -> str | None:
+    """What tes3conv resolves to: its store path, or a path elsewhere with
+    its trusted stat; None when it cannot be trusted."""
+    found = shutil.which(os.environ.get('TES3CONV') or 'tes3conv')
+    if found is None:
+        return None
+    real = os.path.realpath(found)
+    if real.startswith(STORE):
+        return real
+    sig = steady(Path(real), now)
+    return None if sig is None else f'{real} {sig}'
+
+
+def note_path(source: Path, target: Path, now: int) -> Path | None:
+    """The note that would vouch for `target` as `source`'s dump now, or
+    None when an input is missing or too recent to trust by its stat."""
+    master = steady(source, now)
+    program = converter(now)
+    try:
+        dumped = os.stat(target)
+    except OSError:
+        return None
+    if master is None or program is None:
+        return None
+    sig = [dumped.st_ino, dumped.st_size, dumped.st_mtime_ns, dumped.st_ctime_ns]
+    key = json.dumps([os.path.realpath(source), master, program, sig])
+    name = f'{target.name}.{hashlib.sha256(key.encode()).hexdigest()[:32]}.json'
+    return target.parent / CONVERTED / name
+
+
+def file_sha(path: Path) -> str:
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def convert(source: Path, target: Path) -> bool:
+    """Dump `source` to `target` with tes3conv unless a note vouches that
+    `target` is its dump already (module doc); return whether it ran."""
+    folder = target.parent / CONVERTED
+    note = note_path(source, target, clock_ns(target.parent))
+    if note is not None and note.is_file():
+        try:
+            held = json.loads(note.read_text(encoding='utf-8'))['dump']
+        except (OSError, ValueError, KeyError, TypeError):
+            held = None
+        if held is not None and file_sha(target) == held:
+            return False
+    # The master and converter as tes3conv will read them: a note may name
+    # them only if they are trusted now and unchanged once it has run.
+    began = clock_ns(target.parent)
+    read = (steady(source, began), converter(began))
+    mod_source.tes3conv(source, target)
+    # The note names the stats seen before and after the digest, so it holds
+    # the digest of the bytes those stats describe.
+    now = clock_ns(target.parent)
+    note = note_path(source, target, now)
+    made = file_sha(target)
+    if (None in read or (steady(source, now), converter(now)) != read
+            or note is None or note_path(source, target, clock_ns(target.parent)) != note):
+        return True
+    for old in folder.glob(f'{glob.escape(target.name)}.*.json') if folder.is_dir() else ():
+        if old != note:
+            old.unlink(missing_ok=True)
+    folder.mkdir(exist_ok=True)
+    part = folder / f'.{note.name}.{os.getpid()}.tmp'
+    part.write_text(json.dumps({'dump': made}) + '\n', encoding='utf-8')
+    os.replace(part, note)
+    return True
 
 
 def archive(tool: str, folder: Path, target: Path) -> None:
@@ -166,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
             layout = tree()
             print(started_ns(layout, layout.layer(args.layer).id))
         elif args.command == 'convert':
-            mod_source.tes3conv(args.source, args.target)
+            convert(args.source, args.target)
         else:
             archive(args.tool, args.folder, args.target)
     except (mod_source.SourceError, StepFailed) as error:

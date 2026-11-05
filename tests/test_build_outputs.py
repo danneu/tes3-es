@@ -15,6 +15,7 @@ from unittest import mock
 
 from fixture_layers import Declared, build, write
 from tools.build import outputs
+from tools.checks import cache
 
 
 def tool(path: Path, body: str) -> str:
@@ -148,6 +149,114 @@ class DumpTests(Temp):
         self.assertEqual(json.loads(self.dump.read_text()), [{'new': True}])
         # A rename: a reader that opened the old file keeps reading it whole.
         self.assertNotEqual(self.dump.stat().st_ino, old_inode)
+
+
+class KeptDumpTests(Temp):
+    """TOOL-0589: a dump whose master and converter are the ones it was
+    converted from is kept, so its time and inode hold for every reader
+    that keys a cache on them."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.master = write(self.root / 'mw/Morrowind.esm', '[{"id": "master"}]')
+        self.dump = self.root / 'dumps/Morrowind.json'
+        self.runs = self.root / 'runs'
+        self.converter = tool(self.root / 'bin/tes3conv', f'echo x >> "{self.runs}"; cp "$1" "$2"')
+        # By default the clock reads far enough ahead that every input's
+        # stat is old enough to trust (`steady`).
+        self.ahead = 10 * outputs.RACY_NS
+
+    def convert(self) -> int:
+        """Run `convert` and return how many times tes3conv has run in all."""
+        real = outputs.clock_ns
+        with mock.patch.dict(os.environ, {'TES3CONV': self.converter}), \
+                mock.patch.object(outputs, 'clock_ns', lambda folder: real(folder) + self.ahead):
+            self.assertEqual(self.quiet(outputs.main, ['convert', str(self.master),
+                                                       str(self.dump)]), 0)
+        return len(self.runs.read_text().splitlines())
+
+    def test_the_racy_window_is_the_cache_one(self) -> None:
+        self.assertEqual(outputs.RACY_NS, cache.RACY_NS)
+        self.assertEqual(outputs.STORE, cache.STORE)
+
+    def test_an_unchanged_master_keeps_the_dump_untouched(self) -> None:
+        self.assertEqual(self.convert(), 1)
+        before = self.dump.stat()
+        self.assertEqual(self.convert(), 1)
+        after = self.dump.stat()
+        self.assertEqual((after.st_ino, after.st_mtime_ns, after.st_ctime_ns),
+                         (before.st_ino, before.st_mtime_ns, before.st_ctime_ns))
+
+    def test_each_input_of_the_dump_converts_it_again(self) -> None:
+        self.assertEqual(self.convert(), 1)
+        changes = {
+            'the master': lambda: self.master.write_text('[{"id": "patched"}]'),
+            'the converter': lambda: tool(Path(self.converter),
+                                          f'echo x >> "{self.runs}"; cp "$1" "$2"; :'),
+            'the dump': lambda: self.dump.write_text('[{"id": "edited"}]'),
+            'a missing dump': self.dump.unlink,
+        }
+        runs = 1
+        for name, change in changes.items():
+            with self.subTest(name):
+                change()
+                runs += 1
+                self.assertEqual(self.convert(), runs)
+                self.assertEqual(json.loads(self.dump.read_text()),
+                                 json.loads(self.master.read_text()))
+                self.assertEqual(self.convert(), runs)
+
+    def test_a_dump_whose_bytes_left_its_note_is_converted_again(self) -> None:
+        # Every stat trusted, as when a rewrite keeps the dump's size and
+        # times: the note's digest still tells.
+        with mock.patch.object(outputs, 'steady', lambda path, now: [0]), \
+                mock.patch.object(os, 'stat', self.frozen(os.stat)):
+            self.assertEqual(self.convert(), 1)
+            self.dump.write_text('[{"id": "MASTER"}]')
+            self.assertEqual(self.convert(), 2)
+            self.assertEqual(json.loads(self.dump.read_text()), [{'id': 'master'}])
+
+    def test_a_master_changed_while_it_converts_leaves_no_note(self) -> None:
+        # Regression (Codex review of TOOL-0589): the master changes after
+        # tes3conv read it, and the conversion ends after the racy window,
+        # so the new stat already looks trusted. A note would tie the old
+        # dump to the new master for good.
+        tool(Path(self.converter),
+             f'echo x >> "{self.runs}"; cp "$1" "$2"; echo \'[{{"id": "new"}}]\' > "$1"')
+        self.assertEqual(self.convert(), 1)
+        self.assertEqual(json.loads(self.dump.read_text()), [{'id': 'master'}])
+        self.assertFalse((self.dump.parent / outputs.CONVERTED).exists())
+        tool(Path(self.converter), f'echo x >> "{self.runs}"; cp "$1" "$2"')
+        self.assertEqual(self.convert(), 2)
+        self.assertEqual(json.loads(self.dump.read_text()), [{'id': 'new'}])
+
+    def test_an_input_changed_just_now_is_not_trusted_by_its_stat(self) -> None:
+        self.ahead = 0
+        self.assertEqual(self.convert(), 1)
+        self.assertEqual(self.convert(), 2)
+        self.assertFalse((self.dump.parent / outputs.CONVERTED).exists())
+
+    def test_one_note_per_dump_is_left(self) -> None:
+        self.convert()
+        self.master.write_text('[{"id": "patched"}]')
+        self.convert()
+        notes = sorted(p.name for p in (self.dump.parent / outputs.CONVERTED).iterdir())
+        self.assertEqual(len(notes), 1)
+        self.assertTrue(notes[0].startswith('Morrowind.json.'))
+
+    def frozen(self, real: Any) -> Any:
+        """`os.stat` with the dump's identity fixed, as if no rewrite showed."""
+        dump = str(self.dump)
+
+        def stat_of(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+            found = real(path, *args, **kwargs)
+            if os.fspath(path) != dump:
+                return found
+            values = list(found)
+            values[stat.ST_INO] = values[stat.ST_SIZE] = 1
+            values[stat.ST_MTIME] = values[stat.ST_CTIME] = 1
+            return os.stat_result(values, {'st_mtime_ns': 1, 'st_ctime_ns': 1})
+        return stat_of
 
 
 if __name__ == '__main__':

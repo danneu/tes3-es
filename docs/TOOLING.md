@@ -998,7 +998,7 @@ Rejected: ", " as the form (the owner's choice is bare commas); tidying the file
 
 ## TOOL-0542. The voice UI caches the English voiced lines on their own (2026-10-27)
 
-Rule: the voice UI keeps the English dumps' voiced lines in a cache of their own beside the catalog's (`tools/voice/ui/catalog.py#cached_english_sources`). A stale catalog rebuilds from it and parses the dumps again only when one is newer than that cache, the set of dumps changes, or the owner asks for a rebuild.
+Rule: the voice UI keeps the English dumps' voiced lines in a cache of their own beside the catalog's (`tools/voice/ui/catalog.py#cached_english_sources`). A stale catalog rebuilds from it and parses the dumps again only when a dump's bytes change (TOOL-0589), the set of dumps changes, or the owner asks for a rebuild.
 
 Why: any Spanish plugin edit makes the catalog stale, so the first page load after one rebuilt it, and most of a rebuild was parsing the full English masters for their voiced lines. Those rarely change. Measured on the core layer: a rebuild after a Spanish edit went from 2.3 s to 0.8 s, with the same catalog.
 
@@ -1307,3 +1307,11 @@ Rule: a mod build makes two products, each with a record (`tools/build/record.py
 Why: each voice-tool rebuild waited 18 to 28 s for core's plugin build, which the records never read (plan/261105-0615/E4).
 
 Rejected: predicting the parent's size; size 0 in the shipped header (plan/261105-0615/RI2, RI3).
+
+## TOOL-0589. Alignment keeps an English dump its master made (2026-11-05, amends TOOL-0542)
+
+Rule: `outputs convert` (`tools/build/outputs.py#convert`) keeps a dump when a note in `tmp/en/.converted/`, named by the master's trusted stat, what tes3conv resolves to and the dump's stat, holds the dump's current digest. It never opens the master, so records hold it by name and digest alone; a kept dump and its note are read sources of each mod's record. The voice UI's English cache holds each dump's digest and stat (`catalog.py#same_dump`), so a rewrite of the same bytes keeps it.
+
+Why: every voice-tool rebuild re-ran tes3conv (0.9 s), which made every mod catalog parse the 217 MB of dumps again (2 to 4 s each).
+
+Rejected: hashing the master (a read adds its install path to every record); keeping the mtime rule (a dump stamped older passed).
