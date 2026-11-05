@@ -5,8 +5,11 @@ A file the chain wrote and then read is its product, not a source
 (tools/build/record.py), so its record holds no stat or digest of it. Yet
 the file sits at a shared path: a hand-run `just align` that began
 earlier, on older inputs, may replace the parent's aligned tables or an
-English dump after the chain wrote it and before a later step reads it.
-The record would then vouch for records made from another alignment.
+English dump after the chain wrote it and before a later step reads it,
+and a hand-run source check may replace a mod's source dump with other
+bytes for the same records, which its pin cannot tell apart
+(tools/mods/source.py#load). The record would then vouch for records made
+from another alignment or another dump.
 
 So in a chain's step (one `trace.BUILD_ENV` names), each writer of a
 product a later step reads notes the sha256 of the bytes it wrote, taken

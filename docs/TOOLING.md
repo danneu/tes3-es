@@ -1334,8 +1334,8 @@ Rejected: always merging every sibling's digests (loads more records on every se
 
 ## TOOL-0592. A chain's step checks the bytes of a product another step wrote (2026-11-05, extends TOOL-0578)
 
-Rule: in a build chain, align's tables and each English dump it converts note the sha256 of the bytes their writer made, before replacing the shared path, in the chain's `products` folder beside its traces (`tools/build/products.py`). A step that reads one hashes the bytes it parses and fails on any other (`products.bound`). The seal refuses a read of a noted product no check covers, and keeps that folder out of records.
+Rule: in a build chain, align's tables, converted English dumps and a mod's source dumps note the sha256 of the bytes written, before replacing the shared path, in the chain's `products` folder beside its traces (`tools/build/products.py`). A reader hashes the bytes it parses and fails on any other (`products.bound`). The seal refuses an unchecked read of a noted product, and keeps that folder out of records.
 
-Why: a product is the chain's own write, so its record holds no digest. A hand-run `just align` begun earlier could replace `aligned.ids.tsv` before the generation read it, and the mod vouched for another alignment.
+Why: a product is the chain's own write, so its record holds no digest. A hand-run `just align` begun earlier could replace `aligned.ids.tsv` before the generation read it, and the mod vouched for another alignment; a source dump's pin catches other records, not other bytes.
 
-Rejected: private copies (the dumps are 217 MB, and align names their paths in its rows); hashing the shared paths at the seal (replaced and restored unseen).
+Rejected: private copies (217 MB of dumps, whose paths align's rows name); hashing shared paths at the seal (replaced and restored unseen).

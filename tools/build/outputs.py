@@ -194,8 +194,7 @@ def convert(source: Path, target: Path) -> bool:
     # the dump: another writer may replace it after (tools/build/products.py).
     with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
         part = Path(scratch) / target.name
-        mod_source.tes3conv(source, part)
-        made = file_sha(part)
+        made = mod_source.tes3conv(source, part)
         os.replace(part, target)
     products.made(target, made)
     # The note names the stats seen before and after, and a keep hashes the

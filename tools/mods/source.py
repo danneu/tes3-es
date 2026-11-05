@@ -36,6 +36,7 @@ import tomllib
 from typing import Any
 import zipfile
 
+from tools.build import products
 from tools.layout import Tree, tree
 
 Record = dict[str, Any]
@@ -208,8 +209,10 @@ def located(layout: Tree, layer: str) -> tuple[Pin, Path]:
     return pin, path
 
 
-def tes3conv(source: Path, target: Path) -> None:
-    """Convert a plugin to tes3conv JSON (or back), atomically."""
+def tes3conv(source: Path, target: Path) -> str:
+    """Convert a plugin to tes3conv JSON (or back), atomically; return the
+    sha256 of the bytes it put at `target`, taken before they replaced it
+    (tools/build/products.py)."""
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
         part = Path(scratch) / target.name
@@ -221,7 +224,9 @@ def tes3conv(source: Path, target: Path) -> None:
             if isinstance(error, subprocess.CalledProcessError) and error.stderr:
                 said = ': ' + error.stderr.decode(errors='replace').strip()
             raise SourceError(f'tes3conv {source}: {error}{said}') from error
+        made = file_sha(part)
         os.replace(part, target)
+    return made
 
 
 def dump_path(layout: Tree, layer: str, sha: str) -> Path:
@@ -230,7 +235,11 @@ def dump_path(layout: Tree, layer: str, sha: str) -> Path:
 
 
 def read_dump(path: Path) -> list[Record]:
-    data = json.loads(path.read_text(encoding='utf-8'))
+    """The records of a dump; in a build chain whose step wrote it, its
+    bytes must be the ones written (tools/build/products.py#bound)."""
+    raw = path.read_bytes()
+    products.bound(path, products.digest_of(raw))
+    data = json.loads(raw.decode('utf-8'))
     if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
         raise SourceError(f'{path}: not a tes3conv record list')
     return data
@@ -240,7 +249,7 @@ def dumped(layout: Tree, layer: str, path: Path, sha: str) -> list[Record]:
     """The records of the file at `path` (sha256 `sha`), dumped once."""
     dump = dump_path(layout, layer, sha)
     if not dump.is_file():
-        tes3conv(path, dump)
+        products.made(dump, tes3conv(path, dump))
     return read_dump(dump)
 
 

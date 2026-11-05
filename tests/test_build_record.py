@@ -885,6 +885,39 @@ class EntryTests(Chain):
         self.assert_stale('0001_rumores.json changed')
         self.converged(ids)
 
+    def test_a_source_dump_replaced_after_the_source_check_fails_a_rebuild(self) -> None:
+        # TOOL-0592: the source check dumps the mod's pinned file once
+        # (tools/mods/source.py#dumped) and the generation reads that dump.
+        # Another writer, say a hand-run source check with another
+        # tes3conv, replaces it in between with other bytes. The pin's
+        # record fingerprints catch other records, not other bytes for the
+        # same ones, so only the chain's note can tell these apart.
+        self.by_hand()
+        dumps = sorted((self.tree.tmp('ed') / 'source').glob('*.json'))
+        self.assertEqual(len(dumps), 1)
+        dump = dumps[0]
+        theirs = json.dumps(json.loads(dump.read_text()), indent=2)
+        self.assertNotEqual(theirs, dump.read_text())
+        dump.unlink()
+
+        def run(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, str]:
+            done = rebuild.run_step(command, env, cwd)
+            if 'tools.checks.mod_source' in command:
+                part = dump.with_name(dump.name + '.part')
+                part.write_text(theirs)
+                os.replace(part, dump)
+            return done
+
+        self.steps.write_text('')
+        with mock.patch.dict(os.environ, self.env, clear=True), \
+                self.assertRaisesRegex(rebuild.RebuildError, 'another process replaced it'):
+            rebuild.rebuild(self.tree, ['ed'], run=run)
+        self.assert_stale('went missing|changed')
+        dump.unlink()
+        self.assertEqual(self.by_rebuild(), ['ed'])
+        self.assert_current()
+        self.assertNotEqual(theirs, dump.read_text())
+
     def test_only_a_name_that_could_shadow_a_module_changes_the_root(self) -> None:
         # The import system lists the root; a Finder file or a new folder
         # there is no input, a module that could shadow one imported is.
