@@ -1311,8 +1311,11 @@ class State:
         """The lines that wait for the owner, derived on every call: each
         line with an unheard candidate (the module's `unheard`), each stale
         clip, and each tool's no-speech mark whose review says `auto`.
-        Suspects first, then by bank, tone and path. A voice mismatch is a
-        flag in the group view, not a reason to queue."""
+        Suspects first, then by bank; within a bank core's lines before a
+        mod layer's, then by tone and path. A core publish stales the mods
+        and starts their rebuild (TOOL-0577), so the bank's core lines give
+        it time before a mod card waits on it. A voice mismatch is a flag
+        in the group view, not a reason to queue."""
         spanish = self.spanish_paths()
         with_candidates = self.candidate_paths()
         provenance = self.provenance()
@@ -1359,7 +1362,8 @@ class State:
                 "unheard": len(waiting),
                 "suspect": suspects(waiting),
             })
-        queue.sort(key=lambda item: (not item["suspect"], item["group"],
+        root = self.core().layer
+        queue.sort(key=lambda item: (not item["suspect"], item["group"], item["layer"] != root,
                                      tones.TONES.index(item["tone"]), item["path"]))
         return queue
 

@@ -53,9 +53,11 @@ class ReviewCase(unittest.TestCase):
             "promoted": PROMOTED})
 
     def take(self, path: str, created: str, suspect: list[str] | None = None,
-             whole: bool = True) -> str:
-        """A candidate as State.generate leaves it; `whole` False is one a kill
-        cut off before its normalized audio."""
+             whole: bool = True, into: server.Bundle | None = None) -> str:
+        """A candidate as State.generate leaves it, in core's store unless
+        `into`; `whole` False is one a kill cut off before its normalized
+        audio."""
+        layer = into or self.bundle
         candidate = store.uuid7()
         meta: dict[str, Any] = {"tool": "elevenlabs", "text": "x", "created": created,
                                 "candidate": candidate}
@@ -63,9 +65,9 @@ class ReviewCase(unittest.TestCase):
             meta["duration"] = 1.0
         if suspect:
             meta["suspect"] = suspect
-        self.bundle.store.write_candidate(path, candidate, b"raw", meta)
+        layer.store.write_candidate(path, candidate, b"raw", meta)
         if whole:
-            self.bundle.store.candidate_files(path, candidate)[1].write_bytes(b"take")
+            layer.store.candidate_files(path, candidate)[1].write_bytes(b"take")
         return candidate
 
     def queue(self) -> list[str]:
@@ -81,6 +83,24 @@ class ReviewTests(ReviewCase):
         first = self.state.review_queue()[0]
         self.assertEqual((first["kind"], first["has_spanish"], first["unheard"], first["suspect"]),
                          ("clip", True, 1, ["a 1.8 s pause"]))
+
+    def test_a_mod_layers_lines_come_after_cores_in_each_bank(self) -> None:
+        # A core publish starts the mods' rebuild, which a mod card waits
+        # on; the bank's core lines come first and give it time. Suspects
+        # still lead, and each bank keeps its place.
+        mod = test_voice_twins.bundle(Path(self.enterContext(tempfile.TemporaryDirectory())),
+                                      layer="pfp", mod=True)
+        self.state.bundles["pfp"] = mod
+        for path, suspect in (("a/f/Hlo_AF000.mp3", ["a clipped end"]),
+                              ("d/m/Hlo_DM000.mp3", None)):
+            entry = {**line(path, "Del mod."), "layer": "pfp"}
+            self.files.append(entry)
+            self.state._by_path[path] = entry
+            self.state._by_folded[path.casefold()] = path
+            self.take(path, AFTER, suspect=suspect, into=mod)
+        self.assertEqual(self.queue(), ["a/f/Hlo_AF001.mp3", "a/f/Hlo_AF000.mp3",
+                                        "a/f/Hlo_AF003.mp3", "d/m/Hlo_DM001.mp3",
+                                        "d/m/Hlo_DM000.mp3"])
 
     def test_a_take_cut_off_by_a_kill_queues_nothing(self) -> None:
         self.take("a/f/Hlo_AF002.mp3", AFTER, whole=False)
