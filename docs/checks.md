@@ -146,6 +146,20 @@ and **Rule** (the log entry that holds the why).
   call, in danmw.
 - Rule: TOOL-0584.
 
+### `merge-order`
+
+- Guards: our dialogue merge (`tools/mods/merge.py`), which the mod checks
+  and the generator rest on, leaves the topics and each topic's live
+  lines in the order OpenMW does (`danmw-inspect order`): core's build,
+  each mod layer's, and the errata over the whole set, read from the
+  built plugins.
+- Report: each difference names the build, the topic and the first line
+  where the two orders part.
+- Fix: a fault in `tools/mods/merge.py`, never in the records; see its
+  docstring for the engine source it models.
+- Keep: none.
+- Rule: TOOL-0586.
+
 ### `spell`
 
 - Guards: hunspell es_ES knows every word of the layer's Spanish.
@@ -571,8 +585,8 @@ and **Rule** (the log entry that holds the why).
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-parity`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
-`glyphs`, `variety`, `notes`, `said` and `script-compile` (TOOL-0484,
-TOOL-0492, TOOL-0539, TOOL-0584). Their entries above
+`glyphs`, `variety`, `notes`, `said`, `script-compile` and `merge-order`
+(TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584, TOOL-0586). Their entries above
 apply. Its `build` generates the plugin (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are

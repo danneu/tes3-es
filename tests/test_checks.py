@@ -315,12 +315,12 @@ class ChecksTests(unittest.TestCase):
                 # tests/test_mod_layer.py#RunnerTests.test_mod_jobs_wait_for_their_inputs
                 # and #RunnerTests.test_the_errata_plugin_is_built_after_the_mods
                 continue
-            if job.name == checks.SCRIPT_COMPILE:
+            if job.name in (checks.SCRIPT_COMPILE, checks.MERGE_ORDER):
                 # It reads the built plugins and the errata, which masters every mod.
                 self.assertEqual(job.after, ('align', 'build', checks.ERRATA_BUILD))
                 continue
             if job.name == 'speaker-sex':
-                # It reads the locals of the built plugins.
+                # Each reads the built plugins.
                 self.assertEqual(job.after, ('align', 'build'))
                 continue
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}

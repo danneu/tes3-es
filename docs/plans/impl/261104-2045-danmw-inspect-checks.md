@@ -198,7 +198,7 @@ conversation.
     the owner pushes it, and this commit pins that revision (D2, PO2).
 - [x] C3. feat(checks): a translated script or result must compile where its English does
 - [x] C4. fix(checks): the speaker-sex check reads script locals as OpenMW does
-- [ ] C5. feat(checks): our merged dialogue order matches OpenMW's
+- [x] C5. feat(checks): our merged dialogue order matches OpenMW's
 
 ## Implementation notes
 
@@ -252,3 +252,28 @@ conversation.
 - C4: on the real tree the master-declared locals let a woman reach 69
   more of core's lines with a Local filter, none with a masculine word
   about the speaker: core, PfP and Expansion Delay find nothing new.
+- C5: D5 is a new check, `merge-order`, in core's set and each mod
+  layer's, rather than part of `load-order`: that check runs on mod
+  layers alone and judges what the layer means, while this one judges our
+  merge model against the engine's, core's build included.
+- C5: our side merges what the build converted: the English dumps, each
+  translation layer's joined plugin JSON (`tools/build/outputs.py#plugins`)
+  and a mod's built JSON, never a draft's placed records. Rejected:
+  converting the built plugins back with tes3conv (seconds a run, and the
+  same records), and the plugin directories (the build's input, not its
+  output).
+- C5: topics and ids compare folded by ASCII, as the engine's, so two
+  topics only Python's `lower` joins would show as a difference.
+- C5: the errata is compared as its own build, as `script-compile` judges
+  it (the orchestrator's call, by I4's "every build"): the masters, core,
+  every mod in tree order and the errata, our side adding each mod's built
+  JSON and the errata's. So core's `merge-order` waits for the errata
+  build too.
+- C5: on the real tree core, the errata, PfP and Expansion Delay agree
+  with danmw on every topic; no merge fix was needed.
+
+## Follow Up
+
+- [ ] FU1. PO2 on Linux: build the dev shell on x86_64-linux and aarch64-linux (`nix develop -c danmw-inspect`); only aarch64-darwin was shown.
+- [ ] FU2. PO7: time `just check` before and after the danmw checks, with the owner's go-ahead. The runner's per-check times so far: script-compile 3.6 s, merge-order 5.7 s, speaker-sex 4.1 s on core.
+- [ ] FU3. danmw grammar mode reports a source past the script crate's safety caps (1,024 locals, nesting depth 64, expression height 256) as a plain refusal; marking or lifting them is the owner's call in danmw.

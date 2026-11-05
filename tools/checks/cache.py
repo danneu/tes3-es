@@ -102,11 +102,13 @@ SPAWNS: dict[str, frozenset[str]] = {
     'errata-build': frozenset({'tes3conv'}),
     'script-compile': frozenset({'danmw-inspect'}),
     'speaker-sex': frozenset({'danmw-inspect'}),
+    'merge-order': frozenset({'danmw-inspect'}),
 }
 # The checks that hand danmw-inspect plugin files, by the module whose
 # `load_orders` names them (tools/checks/inspector.py).
 INSPECTS: dict[str, str] = {'script-compile': 'tools.checks.script_compile',
-                            'speaker-sex': 'tools.checks.speaker_sex'}
+                            'speaker-sex': 'tools.checks.speaker_sex',
+                            'merge-order': 'tools.checks.merge_order'}
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.
 ENV_NAMES: tuple[str, ...] = ('MW_DATA', 'OPENMW_DATA', 'DICPATH', 'DICTIONARY', 'WORDLIST',

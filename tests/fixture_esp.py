@@ -53,13 +53,30 @@ def scripts(records: list[dict[str, object]]) -> list[Text]:
             if r.get('type') == 'Script' and 'DELETED' not in str(r.get('flags', ''))]
 
 
+def dialogue(records: list[dict[str, object]]) -> list['Dialogue | Line']:
+    """The Dialogue and DialogueInfo records of a tes3conv dump, in order,
+    as plugin records: each line's id, links, result and deletion."""
+    out: list[Dialogue | Line] = []
+    for r in records:
+        gone = 'DELETED' in str(r.get('flags', ''))
+        if r.get('type') == 'Dialogue':
+            out.append(Dialogue(str(r['id']), str(r.get('dialogue_type') or 'Topic'), gone))
+        elif r.get('type') == 'DialogueInfo':
+            out.append(Line(str(r['id']), str(r.get('prev_id') or ''), str(r.get('next_id') or ''),
+                            str(r.get('script_text') or ''), str(r.get('text') or '') or 'Hm.',
+                            gone))
+    return out
+
+
 @dataclass(frozen=True)
 class Dialogue:
     id: str
     kind: str = 'Topic'
+    deleted: bool = False
 
     def encode(self) -> bytes:
-        return record(b'DIAL', sub(b'NAME', z(self.id)) + sub(b'DATA', bytes([KINDS[self.kind]])))
+        body = sub(b'NAME', z(self.id)) + sub(b'DATA', bytes([KINDS[self.kind]]))
+        return record(b'DIAL', body + (sub(b'DELE', bytes(4)) if self.deleted else b''))
 
 
 @dataclass(frozen=True)
@@ -70,6 +87,7 @@ class Line:
     next: str = ''
     result: str = ''
     text: str = 'Hm.'
+    deleted: bool = False
 
     def encode(self) -> bytes:
         data = struct.pack('<ii', 0, 0) + bytes([0xff, 0xff, 0xff, 0])
@@ -78,6 +96,8 @@ class Line:
                 + sub(b'NAME', self.text.encode('cp1252')))
         if self.result:
             body += sub(b'BNAM', self.result.encode('cp1252'))
+        if self.deleted:
+            body += sub(b'DELE', bytes(4))
         return record(b'INFO', body)
 
 

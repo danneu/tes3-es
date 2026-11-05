@@ -1283,3 +1283,11 @@ Rule: `speaker-sex` takes each script's locals from `danmw-inspect locals` over 
 Why: a regex read only the plugins' own scripts, so a Local filter on a master's script core does not carry never passed, and a mod that saved it again made the line look new (plan/261104-2045/D4, E2).
 
 Rejected: keeping the regex as a fallback (two readings of one fact); adding the masters' scripts to the regex (QuickFileParser's rules, not ours).
+
+## TOOL-0586. Our merged dialogue order is OpenMW's (2026-11-05)
+
+Rule: `merge-order` (`tools/checks/merge_order.py`) merges each build with `tools/mods/merge.py` (core's, each mod layer's, and the errata's over masters, core and every mod) and fails unless its topics and each topic's live INFO ids, in order, equal `danmw-inspect order` over the same plugins. Links are not compared. Our side reads what the build converted (dumps, joined, built and errata JSON), never a draft's placed records. Ids fold by ASCII, as the engine's. A difference names the build, topic and first parting line.
+
+Why: every mod check and the generator rest on our merge, and nothing held it to an independent port (plan/261104-2045/D5, E3).
+
+Rejected: folding it into `load-order` (mod layers only, and it judges the layer's intent, not the model); reading the placed records (they hold refused lines); converting the plugins back with tes3conv (seconds, and the same records).

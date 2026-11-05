@@ -149,6 +149,11 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # Every Script and result the plugin wins compiles where its source
         # record does in the English mod (tools/checks/script_compile.py).
         SCRIPT_COMPILE: ['python3', '-m', 'tools.checks.script_compile', '--layer', layer],
+        # Our merged dialogue order is OpenMW's for every topic of the
+        # build, by danmw-inspect (tools/checks/merge_order.py,
+        # plan/261104-2045/D5), the errata's build too. It reads the built
+        # plugins (`after_of`).
+        MERGE_ORDER: ['python3', '-m', 'tools.checks.merge_order', '--layer', layer],
     }
     return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
 
@@ -180,6 +185,9 @@ ERRATA_BASE = 'errata-base'
 # every mod layer's plugin (tools/checks/script_compile.py), so it waits for
 # the build and the errata build (`after_of`).
 SCRIPT_COMPILE = 'script-compile'
+# The merge-order check reads the built plugins and the errata, so it waits
+# for the build and the errata build.
+MERGE_ORDER = 'merge-order'
 # Who hears each line in each shipped build, which reads every build's
 # plugins, so it waits for the errata build too (tools/checks/audience.py).
 AUDIENCE = 'audience'
@@ -190,9 +198,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     `align` unless it is in BESIDE_ALIGN; the errata build waits for
     the layer's build and every mod layer's build, and the `errata`
     check also for the errata build, and the errata base and audience
-    checks for it alone; the script gate for `align`, the build and the
-    errata build, and `speaker-sex` for `align` and the build. A mod layer's `mod-source` waits
-    for nothing; its build for `align`, the parent's build (whose plugins'
+    checks for it alone; the script gate and `merge-order` for `align`,
+    the build and the errata build, and `speaker-sex` for `align` and the
+    build. A mod layer's `mod-source` waits for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build (which seals the layer's
     record when the run rebuilds it, `Rebuild`), and its `load-order` and
@@ -209,7 +217,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = ('align', ERRATA_BUILD)
     elif name in (ERRATA_BASE, AUDIENCE):
         wanted = (ERRATA_BUILD,)
-    elif name == SCRIPT_COMPILE:
+    elif name in (SCRIPT_COMPILE, MERGE_ORDER):
         wanted = ('align', 'build', ERRATA_BUILD)
     elif name == 'speaker-sex':
         # It reads the locals of the built plugins (tools/checks/speaker_sex.py).
@@ -262,6 +270,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # It reads the built plugins and align's sources, so it waits for
         # them (`after_of`).
         SCRIPT_COMPILE: ['python3', '-m', 'tools.checks.script_compile', '--layer', layer],
+        # Our merged dialogue order is OpenMW's once the plugin loads
+        # (tools/checks/merge_order.py).
+        MERGE_ORDER: ['python3', '-m', 'tools.checks.merge_order', '--layer', layer],
         # Fails unless the current shell's hunspell and DICPATH are the
         # flake dev shell's (tools/checks/spell_env.py).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -892,6 +903,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # A record whose English is refused is reported, never a gate
         # (plan/261104-2045/AR1).
         return {'problems': problems, 'reported': reported}, problems == 0
+    if name == MERGE_ORDER:
+        count = one_count(r'^merge-order: (\d+) differences, \d+ topics$', stdout + '\n' + stderr)
+        return {'differences': count}, count == 0
     if name == 'script-lines':
         count = one_count(r'^script-lines: (\d+) problems, \d+ scripts$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
