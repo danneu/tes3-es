@@ -29,10 +29,11 @@ from tools.voice import rebuild
 JsonObject = dict[str, Any]
 # The fixture's two mod layers, both on core.
 LAYERS = ('ed', 'ed2')
-# The checks of each mod layer a run makes: the chain's two steps, a check
-# that reads the built records and fails on a stale build, and one that
-# reads a side file the build writes beside them (the draft's placed plugin).
-MOD_CHECKS = ('mod-source', 'build', 'voice-text', 'load-order')
+# The checks of each mod layer a run makes: the records chain's two steps,
+# the pack, a check that reads the built records and fails on a stale
+# build, and one that reads a side file the build writes beside them (the
+# draft's placed plugin).
+MOD_CHECKS = ('mod-source', 'build', 'pack', 'voice-text', 'load-order')
 
 
 @unittest.skipUnless(shutil.which('just'), 'just is required for the runner tests')
@@ -94,9 +95,9 @@ class RecordedRebuildTests(Chain):
         return [line for line in self.steps.read_text().splitlines()
                 if not line.startswith('--')]
 
-    def stale(self) -> dict[str, str]:
+    def stale(self, kind: str = record.RECORDS) -> dict[str, str]:
         with mock.patch.dict(os.environ, self.env, clear=True):
-            return rebuild.why_stale(self.tree, LAYERS)
+            return rebuild.why_stale(self.tree, LAYERS, kind)
 
     def rows(self, receipt: JsonObject) -> dict[str, JsonObject]:
         return {row['name']: row for row in receipt['checks']}
@@ -127,18 +128,22 @@ class RecordedRebuildTests(Chain):
         self.assertEqual(list(receipt['rebuild']['stale']), list(LAYERS))
         self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
         rows = self.rows(receipt)
-        for name in ('align', 'build', *(f'{layer}:build' for layer in LAYERS)):
+        for name in ('align', 'build', *(f'{layer}:{job}' for layer in LAYERS
+                                         for job in ('build', 'pack'))):
             with self.subTest(name):
                 # Every step ran, even where `--reuse` holds an entry for it.
                 self.assertIsNone(rows[name]['reused_from'])
                 self.assertNotIn('current', rows[name])
                 self.assertIn('recorded rebuild', str(rows[name].get('stored')))
         for layer in LAYERS:
-            log = (Path(receipt['root']) / 'receipts' / f'run-{self.runs}'
-                   / f'{layer}:build.stdout.log').read_text()
-            self.assertIn(f'record: {layer} is current', log)
+            folder = Path(receipt['root']) / 'receipts' / f'run-{self.runs}'
+            self.assertIn(f'record: {layer} is current',
+                          (folder / f'{layer}:build.stdout.log').read_text())
+            self.assertIn(f"record: {layer}'s plugin is current",
+                          (folder / f'{layer}:pack.stdout.log').read_text())
         self.assertIn(f"rebuilt {', '.join(LAYERS)} in ", self.printed)
         self.assertEqual(self.stale(), {})
+        self.assertEqual(self.stale(record.PLUGIN), {})
         # Only the chain's steps record into its traces, the run's loader
         # (tools/checks/zygote.py) never, and each step left its record.
         folder = self.tree.tmp(LAYERS[0]) / record.TRACE
@@ -154,9 +159,11 @@ class RecordedRebuildTests(Chain):
         rows = self.rows(receipt)
         for layer in LAYERS:
             self.assertIn('not built again', rows[f'{layer}:build']['current'])
+            self.assertIn('not packed again', rows[f'{layer}:pack']['current'])
         self.assertEqual(self.built_times(), before)
         self.assertNotIn('rebuilding', self.printed)
         self.assertEqual(self.stale(), {})
+        self.assertEqual(self.stale(record.PLUGIN), {})
 
     def assert_unlocked(self) -> None:
         """The run let go of the rebuild lock."""
@@ -179,6 +186,27 @@ class RecordedRebuildTests(Chain):
         before = self.built_times()
         self.assert_rebuilt_nothing(self.run_checks(), before)
         self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
+
+    def test_after_the_voice_tools_rebuild_a_run_only_packs(self) -> None:
+        # plan/261105-0615/PO2, PO4: the voice tools' rebuild leaves each
+        # plugin file stale; the run packs it onto the parent's build and
+        # generates nothing, and the next run rebuilds nothing.
+        self.assert_passed(self.run_checks())
+        self.edit_imported_module()
+        with mock.patch.dict(os.environ, self.env, clear=True):
+            self.assertEqual(rebuild.rebuild(self.tree, LAYERS), list(LAYERS))
+        self.assertEqual(self.stale(), {})
+        self.assertEqual(sorted(self.stale(record.PLUGIN)), sorted(LAYERS))
+        before = self.built_times()
+        receipt = self.run_checks()
+        self.assert_passed(receipt)
+        rows = self.rows(receipt)
+        for layer in LAYERS:
+            self.assertIn('not built again', rows[f'{layer}:build']['current'])
+            self.assertNotIn('current', rows[f'{layer}:pack'])
+        self.assertEqual(self.built_times(), before)
+        self.assertEqual(self.stale(record.PLUGIN), {})
+        self.assert_rebuilt_nothing(self.run_checks(), before)
 
     def test_the_same_holds_with_reuse(self) -> None:
         self.assert_passed(self.run_checks())

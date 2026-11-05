@@ -587,13 +587,16 @@ A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
 `glyphs`, `variety`, `notes`, `said`, `script-compile` and `merge-order`
 (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584, TOOL-0586). Their entries above
-apply. Its `build` generates the plugin (`tools/mods/generate.py`) and
+apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are
-the layer's recorded rebuild: `build` runs only when the layer is stale
-(TOOL-0578), then seals its record, and passes unrun when it is current.
-A job that waits for any failed job, `align` included, is `not run`
-(TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
+the layer's recorded rebuild: `build` runs only when the records are
+stale (TOOL-0578), then seals their record, and passes unrun when they are
+current; `pack` does the same for the plugin file (TOOL-0588).
+`speaker-sex`, `script-compile` and `merge-order` read the plugin file, so
+they wait for `pack` (`tools/checks/runner.py#PLUGIN_READERS`); the rest
+read the records. A job that waits for any failed job, `align` included,
+is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
 written by
 `python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
 '<DEV id>: why' [--write] ID...` (TOOL-0485). The checks only a mod layer
@@ -607,6 +610,18 @@ has:
   pinned with `just mod-pin <layer> <file>`.
 - Keep: none.
 - Rule: TOOL-0480.
+
+### `pack`
+
+- Guards: the plugin file in `out/<layer>/` is the layer's records with
+  each parent plugin's size written into the header, converted by
+  tes3conv; the records list those masters with size 0.
+- Report: none.
+- Fix: `just build <layer>` packs again, onto the parent's build; with
+  current records it generates nothing. A missing parent plugin is built
+  by the same command.
+- Keep: none.
+- Rule: TOOL-0588.
 
 ### `mod-coverage`
 
@@ -671,8 +686,10 @@ tools write the data files; edit them by hand only where noted.
   every layer at once: a mod layer's lines show in their bank with the
   layer's badge, and a line's clip, mark and takes are written to its own
   layer (plan/261103-1304/D8). A mod layer is stale when a file, folder
-  or program its last build read has changed since, or that build left no
-  sound record of its reads (TOOL-0578); the read-only reason names which.
+  or program its records' last build read has changed since, or that
+  build left no sound record of its reads (TOOL-0578); the read-only
+  reason names which. The voice tools rebuild the records alone, never the
+  plugin file (TOOL-0588).
   A stale layer lists its lines read-only until the sidebar's "Rebuild
   mods" (TOOL-0577), `just check` (TOOL-0582) or `just build <layer>`;
   with no cached catalog,

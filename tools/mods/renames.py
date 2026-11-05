@@ -686,11 +686,3 @@ def clip_key(sound_path: str) -> str:
         parts = parts[1:]
     return '/'.join(parts).lower()
 
-
-def parent_size(layout: Tree, parent: str, name: str) -> int:
-    """The size of one of the parent's built plugins, for a header's
-    master list; the parent must be built first."""
-    path: Path = layout.out(parent) / name
-    if not path.is_file():
-        raise MapError(f'{path.relative_to(layout.root)} is missing; run `just build` first')
-    return path.stat().st_size

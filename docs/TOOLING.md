@@ -1206,7 +1206,7 @@ Rejected: matching by English alone; pairing by the donor's id; picking among di
 
 ## TOOL-0575. A build step replaces its output only once complete (2026-11-04)
 
-Rule: Each `just build` step writes beside its target and renames into place once complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`); a layer's plugins all convert in a stage folder first, a mod's plugin lands before its records, and `just align` replaces each English dump whole. A mod chain takes its start on the disk's clock before the parent steps (`outputs.py#started_ns`, `BUILD_STARTED_NS`); TOOL-0578 says what it gates.
+Rule: Each `just build` step writes beside its target and renames into place once complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`); a layer's plugins all convert in a stage folder first, a mod's side files land before its records, and `just align` replaces each English dump whole. A mod chain takes its start on the disk's clock before the parent steps (`outputs.py#started_ns`, `BUILD_STARTED_NS`); TOOL-0578 says what it gates.
 
 Why: a failed step left no plugins, no archive, or fresh-looking records beside no plugin, or a half-read dump; a change made mid-build was missed (plan/261104-1610/D4, D5, D7).
 
@@ -1230,7 +1230,7 @@ Rejected: rebuilding on the request thread (every request would wait behind minu
 
 ## TOOL-0578. A mod layer is current while everything its build read is unchanged (2026-11-04)
 
-Rule: Each step of a mod build chain records its reads (`tools/checks/trace.py#install_build`); the seal writes `<built>.record.json` (`tools/build/record.py#seal`): source digests, listings (of an import-only folder, entries that could shadow a module), probe kinds, parent plugin sizes, and the programs and English masters, which a check resolves again. Its own writes are no inputs, nor is an in-place part (`tools/build/record.py#IN_PLACE`) the process that read it rewrote. Any other read before a rewrite, an untraced program, or a source changed from the chain's start leaves the record unverified. `tools/voice/lines.py#fresh` checks a path once per load; a missing or unverified record is stale, with the reason. The bsa step records nothing.
+Rule: Each step of a mod build chain records its reads (`tools/checks/trace.py#install_build`); the seal writes `<built>.record.json` (`tools/build/record.py#seal`): source digests, listings (of an import-only folder, entries that could shadow a module), probe kinds, and the programs and English masters, which a check resolves again. Its own writes are no inputs, nor is an in-place part (`tools/build/record.py#IN_PLACE`) the process that read it rewrote. Any other read before a rewrite, an untraced program, or a source changed from the chain's start leaves the record unverified. `tools/voice/lines.py#fresh` checks a path once per load; a missing or unverified record is stale, with the reason. The bsa step records nothing.
 
 Why: mtimes missed a file put back or changed mid-chain; every core publish staled both mods (plan/261104-1800/D1, I1, I2).
 
@@ -1299,3 +1299,11 @@ Rule: a `clash-keep` row's `also` column names, as shown keys joined by `+`, the
 Why: the Louis Beauchamp row rests on Expansion Delay's `h11_Beauchamp` declaring NoLore, and an edit to it left the row standing (plan/261104-1800/FU1).
 
 Rejected: one row per extra record (one clash, two pins); keys in the record column (the row key changes); pinning inherited wording (a core rewording stales it).
+
+## TOOL-0588. A mod's records no longer wait for its parent's plugin build (2026-11-05)
+
+Rule: a mod build makes two products, each with a record (`tools/build/record.py#KINDS`). The records' chain (parent alignment, source check, generation) reads no built plugin: their header lists each parent master at size 0, and the seal refuses a read in an out folder. The pack (`tools/mods/pack.py`) writes the sizes and converts. The plugin's record holds the parent's build, each size and the records' digest, and needs current records. The voice tools rebuild only records; `just build <mod>` and `just check` run each stale chain. `PLUGIN_READERS` and the errata build wait for the pack.
+
+Why: each voice-tool rebuild waited 18 to 28 s for core's plugin build, which the records never read (plan/261105-0615/E4).
+
+Rejected: predicting the parent's size; size 0 in the shipped header (plan/261105-0615/RI2, RI3).

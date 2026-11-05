@@ -28,9 +28,10 @@ from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_covera
                           runner, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import release
-from tools.mods import (generate, merge, overrides, source as mod_source_lib,
+from tools.mods import (generate, merge, overrides, pack, source as mod_source_lib,
                         store as mod_store)
 from tools.mods.renames import Maps
+from tools.repo import ROOT
 from tools.tree import keeps
 
 Record = dict[str, Any]
@@ -173,8 +174,13 @@ class GeneratorTests(Fixture):
         self.assertEqual((bob['name'], bob['script']), ('Roberto', 'new'))
 
     def test_the_header_lists_the_parent_plugins_records_come_from_in_order(self) -> None:
+        # The records list a parent plugin with no size; the pack writes it
+        # (plan/261105-0615/D1).
         self.make()
         head = self.generate()[0]
+        self.assertEqual(head['masters'], [[f'{fx.MASTER}.esm', 100],
+                                           [f'{fx.PLUGIN_DIR}.esp', 0]])
+        pack.fill(self.tree, 'ed', head)
         self.assertEqual(head['masters'], [[f'{fx.MASTER}.esm', 100],
                                            [f'{fx.PLUGIN_DIR}.esp', fx.CORE_SIZE]])
         self.assertEqual((head['author'], head['description'], head['num_objects']),
@@ -398,7 +404,7 @@ class DraftTests(Fixture):
     def test_a_draft_build_emits_what_it_can_and_reports_the_rest(self) -> None:
         self.make(records=self.records(), draft=True)
         self.assertEqual(self.build()[0], 0)
-        self.assertTrue((self.tree.out('ed') / fx.MOD).is_file())
+        self.assertFalse((self.tree.out('ed') / fx.MOD).exists())  # the pack's to write
         built = generate.read_built(self.tree, 'ed')
         self.assertNotIn('Landscape', [r['type'] for r in built])
         ids = [r.get('id', r.get('name')) for r in built]
@@ -1924,19 +1930,39 @@ class RunnerTests(Fixture):
         self.make()
         active = runner.commands_for('core')
         self.assertEqual(runner.after_of('ed:mod-source', active), ())
-        self.assertEqual(runner.after_of('ed:build', active),
-                         ('align', 'build', 'ed:mod-source'))
+        # The records wait for the parent's alignment, not its plugin build;
+        # the pack for both products it joins (plan/261105-0615/D3).
+        self.assertEqual(runner.after_of('ed:build', active), ('align', 'ed:mod-source'))
+        self.assertEqual(runner.after_of('ed:pack', active), ('build', 'ed:build'))
         for name in active:
-            if name.startswith('ed:') and name not in ('ed:mod-source', 'ed:build'):
-                self.assertEqual(runner.after_of(name, active), ('align', 'ed:build'), name)
+            if name.startswith('ed:') and name not in ('ed:mod-source', 'ed:build', 'ed:pack'):
+                reads = runner.base_name(name) in runner.PLUGIN_READERS
+                self.assertEqual(runner.after_of(name, active),
+                                 ('align', 'ed:build', *(['ed:pack'] if reads else [])), name)
+
+    def test_every_mod_check_that_reads_the_plugin_file_waits_for_the_pack(self) -> None:
+        # plan/261105-0615/PO4: a check reads the plugin file through
+        # tools/checks/inspector.py; one that names its helpers must wait.
+        # The modules' sources are the evidence, as for BESIDE_ALIGN.
+        self.make()
+        readers = set()
+        for name, command in runner.mod_commands('ed').items():
+            if '-m' not in command or runner.base_name(name) in ('build', 'pack'):
+                continue
+            module = command[command.index('-m') + 1]
+            source = (ROOT / (module.replace('.', '/') + '.py')).read_text()
+            if any(word in source for word in ('spanish_order', 'mod_plugin')):
+                readers.add(runner.base_name(name))
+        self.assertEqual(readers, set(runner.PLUGIN_READERS))
 
     def test_the_errata_plugin_is_built_after_the_mods(self) -> None:
         # DEC-0534: core's build, then the mod builds, then the errata's
         # build, which reads their plugins, then the errata checks.
         self.make()
         active = runner.commands_for('core')
-        self.assertEqual(runner.after_of('ed:build', active), ('align', 'build', 'ed:mod-source'))
-        self.assertEqual(runner.after_of(runner.ERRATA_BUILD, active), ('build', 'ed:build'))
+        self.assertEqual(runner.after_of('ed:build', active), ('align', 'ed:mod-source'))
+        self.assertEqual(runner.after_of(runner.ERRATA_BUILD, active),
+                         ('build', 'ed:build', 'ed:pack'))
         self.assertEqual(runner.after_of('errata', active),
                          ('align', runner.ERRATA_BUILD))
         self.assertEqual(runner.after_of(runner.ERRATA_BASE, active),

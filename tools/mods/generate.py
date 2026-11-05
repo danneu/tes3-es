@@ -45,6 +45,9 @@ the mod. The rules, per record class:
   Header      the mod's, with the author and the description ours, and the
               masters: the mod's, then each parent plugin a record comes
               from, in load order, so the engine refuses a wrong order.
+              A parent plugin's size is 0: no reader of the records may
+              depend on the parent's build (plan/261105-0615/I3), and the
+              pack writes it into the plugin file (tools/mods/pack.py).
 
 A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
@@ -68,6 +71,8 @@ in a report beside the built JSON (`refusal_report`), and lists the
 store's problems there too: nothing is dropped silently (plan I1). Every
 visible string the build resolves or refuses is written beside it as well
 (`strings_report`), which the text gates, `just ctx` and batch-extract read.
+The build writes the records alone; tools/mods/pack.py packs them into the
+plugin file (plan/261105-0615/D1).
 
 Usage: python3 -m tools.mods.generate build --layer ID
        python3 -m tools.mods.generate prune --layer ID   (deletes the store's
@@ -95,7 +100,7 @@ from tools.layout import Tree, tree
 from tools.mods import (cells, merge, overrides, source as mod_source, store as mod_store,
                         topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
-                                clip_key as renames_clip_key, fold, parent_size)
+                                clip_key as renames_clip_key, fold)
 from tools.tree import align, keeps, said as said_table
 from tools.tree.literals import script_literals, sub_script_literals
 
@@ -1844,7 +1849,7 @@ class Generator:
         for item in self.layout.ancestry(self.maps.parent):
             for name in self.layout.content(item.id):
                 if name in self.sources:
-                    masters.append([name, parent_size(self.layout, item.id, name)])
+                    masters.append([name, 0])  # the pack's to write (module doc)
         author = self.layer.author or str(rec.get('author') or '') + AUTHOR_SUFFIX
         english = str(rec.get('description') or '')
         try:
@@ -1887,7 +1892,8 @@ def generate(layout: Tree, layer: str) -> Generated:
 
 
 def built_json(layout: Tree, layer: str) -> Path:
-    """The generated plugin's tes3conv JSON, which the checks read."""
+    """The generated records in tes3conv JSON, which the checks read and
+    tools/mods/pack.py packs into the plugin file."""
     plugin = layout.layer(layer).mod
     assert plugin is not None
     return layout.tmp(layer) / f'{Path(plugin).stem}.json'
@@ -2003,22 +2009,18 @@ def emitted_source(layout: Tree, layer: str,
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused]
 
 
-def publish(records: list[Record], built: Path, target: Path,
+def publish(records: list[Record], built: Path,
             sides: dict[Path, str | None] | None = None) -> None:
-    """Write the plugin `target`, the side files `sides` (each path's new
-    text, or None for one this build does not write) and the records
-    `built`, each replaced whole, the records last (plan/261104-1610/D5,
-    plan/261104-2045/D6): everything is new beside the old until the
-    plugin converted from the records is in place. A failed conversion
-    leaves every old file, and an interruption before the records move
-    leaves the old records, which the record of their build vouches for
-    only while their inputs hold (tools/build/record.py), so a stale layer
-    stays stale. So records a current record vouches for always have the
-    side files of their own build beside them."""
+    """Write the side files `sides` (each path's new text, or None for one
+    this build does not write) and the records `built`, each replaced
+    whole, the records last (plan/261104-1610/D5, plan/261104-2045/D6). An
+    interruption before the records move leaves the old records, which the
+    record of their build vouches for only while their inputs hold
+    (tools/build/record.py), so a stale layer stays stale. So records a
+    current record vouches for always have the side files of their own
+    build beside them."""
     built.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=built.parent) as scratch:
-        # tes3conv reads the file type from the name, so the new records
-        # keep the built file's name.
         new = Path(scratch) / built.name
         new.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
                        encoding='utf-8')
@@ -2029,7 +2031,6 @@ def publish(records: list[Record], built: Path, target: Path,
                 continue
             staged[path] = Path(scratch) / path.name
             staged[path].write_text(text, encoding='utf-8')
-        mod_source.tes3conv(new, target)
         for path, side in staged.items():
             if side is None:
                 path.unlink(missing_ok=True)
@@ -2039,8 +2040,8 @@ def publish(records: list[Record], built: Path, target: Path,
 
 
 def build(layout: Tree, layer: str) -> int:
-    """Write the layer's plugin to its out folder with tes3conv, and a
-    draft's refusal report."""
+    """Write the layer's records and the files beside them, a draft's
+    refusal report included; the pack makes the plugin file from them."""
     name = layout.layer(layer).id
     plugin = layout.layer(name).mod
     if plugin is None:
@@ -2065,12 +2066,7 @@ def build(layout: Tree, layer: str) -> int:
         sides[placed_json(layout, name)] = json.dumps(made.placed, indent=2,
                                                       ensure_ascii=False) + '\n'
         sides[report] = report_text(plugin, total, made.refused, made.problems)
-    try:
-        publish(made.records, built_json(layout, name), layout.out(name) / plugin, sides)
-    except mod_source.SourceError as error:
-        print(f'generate: {error}', file=sys.stderr)
-        print('generate: nothing built; the previous plugin is kept', file=sys.stderr)
-        return 1
+    publish(made.records, built_json(layout, name), sides)
     print(f'build: {plugin} ({len(made.records) - 1} records, masters '
           + ', '.join(str(m[0]) for m in made.records[0]['masters']) + ')')
     if draft:

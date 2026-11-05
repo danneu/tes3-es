@@ -44,7 +44,6 @@ import subprocess
 import sys
 import tempfile
 
-from tools.build import master_sizes
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.tree import split
@@ -64,6 +63,10 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
     """Convert every plugin of `layer` into the stage folder, then publish
     them; return the published plugins. A failure raises before anything in
     the out folder changes."""
+    # Imported here: only the plugin build reads a master's size, and a mod
+    # layer's records, whose chain runs `convert`, may not depend on one
+    # (tools/build/record.py).
+    from tools.build import master_sizes
     name = layout.layer(layer).id
     tmp = layout.tmp(name)
     stage = tmp / STAGE
@@ -74,7 +77,10 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
         print(f'build: {plugin}', flush=True)
         joined = tmp / f'{plugin}.json'
         split.join(str(folder), str(joined))
-        master_sizes.fill_file(joined, stage)
+        try:
+            master_sizes.fill_file(joined, stage)
+        except master_sizes.MissingMaster as error:
+            raise StepFailed(str(error)) from error
         # tes3conv takes the file type from the output's extension, not the
         # header, so the master file is written as .esm and keeps its .esp
         # name (TOOL-0561).
@@ -163,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
             mod_source.tes3conv(args.source, args.target)
         else:
             archive(args.tool, args.folder, args.target)
-    except (mod_source.SourceError, master_sizes.MissingMaster, StepFailed) as error:
+    except (mod_source.SourceError, StepFailed) as error:
         print(f'build: {error}', file=sys.stderr)
         print('build: the previous output is kept', file=sys.stderr)
         return 1

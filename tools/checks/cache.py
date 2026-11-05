@@ -99,6 +99,7 @@ SPAWNS: dict[str, frozenset[str]] = {
     'orphans': frozenset({'git'}),
     'mod-source': frozenset({'tes3conv'}),
     'build': frozenset({'tes3conv'}),
+    'pack': frozenset({'tes3conv'}),
     'errata-build': frozenset({'tes3conv'}),
     'script-compile': frozenset({'danmw-inspect'}),
     'speaker-sex': frozenset({'danmw-inspect'}),

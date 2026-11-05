@@ -95,10 +95,13 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
     """A mod layer's check set (plan D7), each name prefixed with the layer
     (`SEP`). `mod-source` checks the pinned English source and dumps it;
     the build generates the plugin from it and the parent; the rest read
-    the plugin, the source and the parent's maps (tools/mods/)."""
+    the records, the source and the parent's maps (tools/mods/); the pack
+    makes the plugin file from the records and the parent's plugin build
+    (tools/mods/pack.py), and `PLUGIN_READERS` read it."""
     checks: dict[str, list[str]] = {
         'mod-source': ['python3', '-m', 'tools.checks.mod_source', '--layer', layer],
         'build': ['python3', '-m', 'tools.mods.generate', 'build', '--layer', layer],
+        PACK: ['python3', '-m', 'tools.mods.pack', '--layer', layer],
         'mod-coverage': ['python3', '-m', 'tools.checks.mod_coverage', '--layer', layer],
         'esm-reverts': ['python3', '-m', 'tools.checks.check_esm_reverts', '--layer', layer,
                         '--json'],
@@ -173,7 +176,7 @@ def is_draft(layout: Tree, name: str) -> bool:
 
 
 # A draft layer's checks whose exit code is their only result.
-EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
+EXIT_ONLY: frozenset[str] = frozenset({'align', 'build', 'pack'})
 
 
 # The job that builds the errata: after the mod builds, before the
@@ -191,28 +194,39 @@ MERGE_ORDER = 'merge-order'
 # Who hears each line in each shipped build, which reads every build's
 # plugins, so it waits for the errata build too (tools/checks/audience.py).
 AUDIENCE = 'audience'
+# A mod layer's job that packs its records into its plugin file
+# (tools/mods/pack.py, plan/261105-0615/D1).
+PACK = 'pack'
+# The mod checks that read the layer's plugin file, not only its records,
+# through tools/checks/inspector.py#spanish_order: they wait for its pack
+# (`after_of`). tests/test_mod_layer.py pins the set against the modules'
+# sources.
+PLUGIN_READERS: frozenset[str] = frozenset({SCRIPT_COMPILE, MERGE_ORDER, 'speaker-sex'})
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     """The jobs a check waits for. A translation layer's check waits for
     `align` unless it is in BESIDE_ALIGN; the errata build waits for
-    the layer's build and every mod layer's build, and the `errata`
-    check also for the errata build, and the errata base and audience
-    checks for it alone; the script gate and `merge-order` for `align`,
-    the build and the errata build, and `speaker-sex` for `align` and the
-    build. A mod layer's `mod-source` waits for nothing; its build for `align`, the parent's build (whose plugins'
-    sizes its header lists) and `mod-source` (which writes the dump); every
-    other check of it for `align` and its build (which seals the layer's
-    record when the run rebuilds it, `Rebuild`), and its `load-order` and
-    `layer-clash` also for the builds of the mod layers before it in tree
-    order (tools/layout.py#Tree.mods), whose plugins they read. Only the
-    jobs of this run count."""
+    the layer's build and every mod layer's build and pack, and the
+    `errata` check also for the errata build, and the errata base and
+    audience checks for it alone; the script gate and `merge-order` for
+    `align`, the build and the errata build, and `speaker-sex` for `align`
+    and the build. A mod layer's `mod-source` waits for nothing; its build,
+    which makes its records, for `align` and `mod-source` (which writes the
+    dump); its pack for the parent's build (whose plugins' sizes the
+    plugin's header lists) and its own build; every other check of it for
+    `align` and its build (which seals the records' record when the run
+    rebuilds them, `Rebuild`), a check in PLUGIN_READERS also for its
+    pack, and its `load-order` and `layer-clash` also for the builds of
+    the mod layers before it in tree order (tools/layout.py#Tree.mods),
+    whose records they read. Only the jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
     if name == ERRATA_BUILD:
         # Core's build first, which clears its out folder's plugins, then
-        # every mod build of the run, whose plugins it reads (DEC-0534).
-        wanted: tuple[str, ...] = ('build', *(job for job in active
-                                              if base_name(job) == 'build' and SEP in job))
+        # every mod build and pack of the run, whose records and plugins
+        # it reads (DEC-0534).
+        wanted: tuple[str, ...] = ('build', *(job for job in active if SEP in job
+                                              and base_name(job) in ('build', PACK)))
     elif name == 'errata':
         wanted = ('align', ERRATA_BUILD)
     elif name in (ERRATA_BASE, AUDIENCE):
@@ -227,9 +241,13 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     elif base == 'mod-source':
         wanted = ()
     elif base == 'build':
-        wanted = ('align', 'build', f'{layer}{SEP}mod-source')
+        wanted = ('align', f'{layer}{SEP}mod-source')
+    elif base == PACK:
+        wanted = ('build', f'{layer}{SEP}build')
     else:
         wanted = ('align', f'{layer}{SEP}build')
+        if base in PLUGIN_READERS:
+            wanted += (f'{layer}{SEP}{PACK}',)
         if base in ('load-order', 'layer-clash'):
             mods = [item.id for item in tree().mods()]
             earlier = mods[:mods.index(layer)] if layer in mods else []
@@ -1004,7 +1022,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # often deliberate (see tools/checks/l10n_check.py): recorded, not
         # required.
         return {'errors': errors, 'warnings': warnings}, errors == 0
-    if name in ('align', 'build'):
+    if name in ('align', 'build', PACK):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
     patterns = {
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
@@ -1508,10 +1526,10 @@ def past_times(layout: Tree, layer: str) -> dict[str, float]:
     return found
 
 
-def record_check(layer: str) -> list[str]:
+def record_check(layer: str, kind: str) -> list[str]:
     """The step after a mod layer's seal in a check run: it fails unless the
-    record just sealed vouches for the build (tools/build/record.py#check)."""
-    return ['python3', '-m', 'tools.build.record', 'check', '--layer', layer]
+    record just sealed vouches for its product (tools/build/record.py#check)."""
+    return ['python3', '-m', 'tools.build.record', 'check', '--layer', layer, '--kind', kind]
 
 
 # The shown tail of a failed rebuild step's log.
@@ -1520,30 +1538,38 @@ SHOWN_LINES = 30
 
 class Rebuild:
     """The run's build jobs as the recorded rebuild of its mod layers
-    (plan/261104-2045/D6, I3; plan/261104-1800/D1). The run's jobs that run
-    a step of tools/voice/rebuild.py#steps (the parent's `align` and
-    `build`, each mod layer's `mod-source` and `build`) are the chain, one
-    for both entries. While they run, the run holds the rebuild lock
-    (tools/voice/rebuild.py#one_at_a_time), so a voice tool never builds
-    beside them, and only then reads which layers are stale.
+    (plan/261104-2045/D6, I3; plan/261104-1800/D1; plan/261105-0615/D3).
+    The run's jobs that run a step of tools/voice/rebuild.py#steps (the
+    parent's `align` and `build`, each mod layer's `mod-source`, `build`
+    and `pack`) are the two chains, one for both entries. While they run,
+    the run holds the rebuild lock (tools/voice/rebuild.py#one_at_a_time),
+    so a voice tool never builds beside them, and only then reads which
+    layers' records and plugin files are stale.
 
-    A mod layer whose record holds is not built again: its `build` job
-    passes unrun (`Job.skip`). For the stale ones, the chain's jobs are
-    the rebuild's steps (`Job.chain`): they record what they read from one
-    chain start, and each layer's `build` then seals its record and checks
-    it (`record_check`). Every check that reads the built plugins waits for
-    that job (`after_of`), and none runs after a failed one (`Pool.all`).
-    Only a mod layer whose `build` job runs the chain's generation takes
-    part, so a test's stand-in command builds nothing here."""
+    A product whose record holds is not built again: a layer's `build`
+    passes unrun (`Job.skip`) while its records are current, and its
+    `pack` while its plugin file is. For the stale ones, the chain's jobs
+    are the rebuild's steps (`Job.chain`): they record what they read
+    from one chain start, and each layer's `build` and `pack` then seal
+    their records and check them (`record_check`). The records' chain
+    starts once the parent is aligned, beside its plugin build; the pack
+    waits for both (`after_of`). Every check that reads the built records
+    waits for `build`, one that reads the plugin file for `pack` too, and
+    none runs after a failed one (`Pool.all`). Only a mod layer whose
+    `build` job runs the chain's generation takes part, so a test's
+    stand-in command builds nothing here."""
 
     def __init__(self, layout: Tree, active: dict[str, list[str]]) -> None:
+        from tools.build import record
         from tools.voice import rebuild
         self.layout = layout
         self.lock = contextlib.ExitStack()
-        # The run's mod layers built by the chain, the stale ones with why,
-        # and the chain's jobs not yet ended.
+        # The run's mod layers built by the chain, those whose records and
+        # whose plugin files are stale with why, and the chain's jobs not
+        # yet ended.
         self.layers: list[str] = []
         self.stale: dict[str, str] = {}
+        self.unpacked: dict[str, str] = {}
         self.pending: set[str] = set()
         self.failed = False
         self.began: int | None = None
@@ -1556,36 +1582,40 @@ class Rebuild:
                 self.layers.append(layer)
         if not self.layers:
             return
-        commands = [step[0] for step in rebuild.steps(layout, self.layers, Path())]
+        commands = [step[0] for step in rebuild.steps(layout, self.layers, Path(), self.layers)]
         self.pending = {name for name, command in active.items() if command in commands}
         self.lock.enter_context(rebuild.one_at_a_time(layout, lambda text: print(text,
                                                                                flush=True)))
         try:
-            self.stale = rebuild.why_stale(layout, self.layers)
+            with record.one_load():
+                self.stale = rebuild.why_stale(layout, self.layers)
+                self.unpacked = rebuild.why_stale(layout, self.layers, record.PLUGIN)
         except BaseException:
             self.lock.close()  # `execute` holds no Rebuild yet to let go of it
             raise
 
     def jobs(self, jobs: list[Job]) -> list[Job]:
-        """The run's jobs, those of the chain made its steps (class doc)."""
+        """The run's jobs, those of the chains made their steps (class doc)."""
         if not self.layers:
             return jobs
         from tools.build import outputs, record
         from tools.voice import rebuild
         current = {f'{layer}{SEP}build' for layer in self.layers if layer not in self.stale}
+        packed = {f'{layer}{SEP}{PACK}' for layer in self.layers if layer not in self.unpacked}
         envs: dict[str, dict[str, str]] = {}
         then: dict[str, list[tuple[list[str], dict[str, str]]]] = {}
-        if self.stale:
+        if self.unpacked:
             todo = list(self.stale)
-            for layer, why in self.stale.items():
+            for layer, why in self.unpacked.items():
                 print(f'rebuilding {layer}: {why}', flush=True)
-            started = outputs.clock_ns(self.layout.tmp(todo[0]))
-            traces = record.begin(self.layout, todo[0])
+            started = outputs.clock_ns(self.layout.tmp(next(iter(self.unpacked))))
+            traces = record.begin(self.layout, next(iter(self.unpacked)))
             by_name = {job.name: job for job in jobs}
             by_command = {json.dumps(job.command): job.name for job in jobs
                           if job.name in self.pending}
             last: str | None = None
-            for command, _waiting, traced in rebuild.steps(self.layout, todo, traces):
+            for command, _waiting, traced in rebuild.steps(self.layout, todo, traces,
+                                                           list(self.unpacked)):
                 if traced is not None:
                     traced.mkdir(parents=True, exist_ok=True)
                 name = by_command.get(json.dumps(command))
@@ -1594,19 +1624,24 @@ class Rebuild:
                                                   traced)
                     last = name
                     continue
-                # A step no job of the run makes, the seal: the job of the
-                # step before it, the layer's generation, runs it last.
-                if last is None:
-                    raise ValueError(f'the rebuild step `{" ".join(command)}` follows no '
-                                     'job of the run')
+                # A step no job of the run makes, a seal: the job of the
+                # step before it, the layer's generation or pack, runs it
+                # last, then checks the record it sealed.
+                if last is None or traced is not None:
+                    raise ValueError(f'the rebuild step `{" ".join(command)}` is no job of '
+                                     'the run, nor a seal after one')
                 env = rebuild.step_env(by_name[last].env or os.environ, started, traced)
+                kind = record.PLUGIN if base_name(last) == PACK else record.RECORDS
                 then.setdefault(last, []).extend(
-                    [(command, env), (record_check(last.rpartition(SEP)[0]), env)])
+                    [(command, env), (record_check(last.rpartition(SEP)[0], kind), env)])
         self.began = time.time_ns()
         out: list[Job] = []
         for job in jobs:
             if job.name in current:
                 job = replace(job, skip='its build record holds, so it is not built again')
+            elif job.name in packed:
+                job = replace(job, skip="its plugin file's record holds, so it is not packed "
+                              'again')
             elif job.name in envs:
                 job = replace(job, env=envs[job.name], chain=True,
                               then=tuple(then.get(job.name, ())))
@@ -1622,14 +1657,16 @@ class Rebuild:
         self.failed = self.failed or not passed
         if self.pending:
             return
-        if self.stale and not self.failed and self.began is not None:
+        if self.unpacked and not self.failed and self.began is not None:
             self.seconds = round((time.time_ns() - self.began) / 1e9, 1)
-            print(f"rebuilt {', '.join(self.stale)} in {self.seconds}s", flush=True)
+            print(f"rebuilt {', '.join(self.unpacked)} in {self.seconds}s", flush=True)
         self.lock.close()
 
     def receipt(self) -> JsonObject:
-        """What the receipt keeps of the rebuild."""
-        return {'layers': self.layers, 'stale': self.stale, 'seconds': self.seconds}
+        """What the receipt keeps of the rebuild: the layers whose records
+        and whose plugin files were stale, with why."""
+        return {'layers': self.layers, 'stale': self.stale, 'unpacked': self.unpacked,
+                'seconds': self.seconds}
 
 
 def tail(path: Path, count: int) -> list[str]:
@@ -1660,7 +1697,7 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
         except (OSError, ValueError):
             return set()
         return {str(mod_source.dump_path(layout, own, sha))}
-    if own and check == 'build':
+    if own and check == PACK:
         plugin = layout.layer(own).mod
         return {str(layout.out(own) / plugin)} if plugin else set()
     if own:

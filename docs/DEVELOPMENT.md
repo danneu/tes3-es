@@ -94,7 +94,10 @@ with `tools/edit/rename_cell.py`. No script edits a record in
 `just check` runs the whole set (`tools/checks/runner.py#commands_for`) and
 must pass before every commit (TOOL-0526); `just precommit` runs it, then
 `just changed`. It rebuilds a stale mod layer itself, `check-quick` too,
-so no hand `just build <mod>` comes first (TOOL-0582). `just check-quick`
+so no hand `just build <mod>` comes first (TOOL-0582). A mod layer has two
+products, its records and its plugin file, each with its own record; the
+voice tools rebuild only the records, and `just build <mod>` or a check
+run packs the plugin file (TOOL-0588). `just check-quick`
 is for fast feedback only. A reviewed finding is accepted by a row in the
 layer's `keep/`; a row that excuses nothing fails its check.
 

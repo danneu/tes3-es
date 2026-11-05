@@ -8,8 +8,8 @@ the correct versions of the master files" on a mismatch
 (docs/research/1-vanilla-engine/findings.md#f1----construction-set-report-on-release-006).
 `just build` runs this on each joined plugin before tes3conv writes it,
 against the folder that holds the masters before it already built
-(tools/build/outputs.py#plugins). A mod layer's header gets the same sizes
-from tools/mods/renames.py#parent_size.
+(tools/build/outputs.py#plugins). A mod layer's plugin gets the same sizes
+from tools/mods/pack.py#fill.
 
 Usage: python3 -m tools.build.master_sizes <joined.json> <built folder>
 """

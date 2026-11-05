@@ -25,7 +25,7 @@ from test_mod_voice import CLIP, Fixture
 from tools.build import outputs, record
 from tools.checks import trace, voice_text
 from tools.layout import Tree
-from tools.mods import generate, renames
+from tools.mods import generate, pack, renames
 from tools.repo import ROOT
 from tools.voice import baseline, clips, lines, rebuild
 from tools.voice.ui import server, store
@@ -97,6 +97,22 @@ class ModLayer(Fixture):
         if during is None and started is None:
             self.assertIsNone(self.last_seal['problem'])
         return generate.read_built(self.tree, 'ed')
+
+    def record_pack(self, during: Callable[[], None] | None = None) -> Record:
+        """Pack the layer's records into its plugin file as a chain of one
+        recorded step, and seal the plugin file's record; return it.
+        `during` runs unrecorded once the pack has written, as another
+        process would."""
+        begun = outputs.clock_ns(self.tree.tmp('ed'))
+        folder = record.begin(self.tree, 'ed') / 'plugin'
+        with recording(folder):
+            pack.pack(self.tree, 'ed')
+        if during is not None:
+            during()
+        sealed = record.seal(self.tree, 'ed', [folder], begun, record.PLUGIN)
+        if during is None:
+            self.assertIsNone(sealed['problem'])
+        return sealed
 
     def text_of(self, iid: str) -> str:
         return next(str(r.get('text')) for r in self.built if r.get('id') == iid)
@@ -242,7 +258,8 @@ class ModBuildTests(ModLayer):
     last complete records and plugin, and the layer stays stale; the
     generation alone, as the check runner runs it, keeps the layer current
     only while it writes the records the last chain's record vouches for
-    (plan/261104-1800/D1)."""
+    (plan/261104-1800/D1). The generation writes no plugin file; a failed
+    pack keeps the old one (plan/261105-0615/D1)."""
 
     def setUp(self) -> None:
         super().setUp()
@@ -252,24 +269,26 @@ class ModBuildTests(ModLayer):
         self.age()  # a core edit after the last build: the layer is stale
         self.old_json = self.json.read_bytes()
 
-    def run_generate(self, converter: str) -> tuple[int, str]:
+    def run_generate(self) -> tuple[int, str]:
         """Run the mod's generation alone, as the check runner does."""
         err = io.StringIO()
-        with mock.patch.dict(os.environ, {'TES3CONV': converter}), \
-                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
             code = generate.build(self.tree, 'ed')
         return code, err.getvalue()
 
-    def test_a_failed_conversion_keeps_the_old_records_and_plugin(self) -> None:
-        code, err = self.run_generate('false')
-        self.assertEqual(code, 1)
-        self.assertIn('the previous plugin is kept', err)
-        self.assertEqual(self.json.read_bytes(), self.old_json)
+    def test_a_failed_pack_keeps_the_old_plugin_and_the_records(self) -> None:
+        self.assertEqual(self.run_generate()[0], 0)
+        records = self.json.read_bytes()
+        err = io.StringIO()
+        with mock.patch.dict(os.environ, {'TES3CONV': 'false'}), \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(pack.main(['--layer', 'ed']), 1)
+        self.assertIn('the previous plugin is kept', err.getvalue())
+        self.assertEqual(self.json.read_bytes(), records)
         self.assertEqual(self.plugin.read_text(), 'old plugin')
+        self.assertFalse(pack.packed_path(self.tree, 'ed').exists())
         self.assertEqual(sorted(p.name for p in self.json.parent.iterdir()
                                 if p.name.startswith('tmp')), [])
-        with self.assertRaises(lines.StaleBuild):
-            lines.fresh(self.tree, 'ed')
 
     def test_an_interruption_before_the_records_move_leaves_the_layer_stale(self) -> None:
         real = os.replace
@@ -280,21 +299,20 @@ class ModBuildTests(ModLayer):
             real(src, dst)
         with mock.patch('os.replace', side_effect=interrupt), \
                 self.assertRaises(KeyboardInterrupt):
-            self.run_generate('cp')
-        # The plugin is the new one, whole; the records are the old ones.
-        self.assertNotEqual(self.plugin.read_text(), 'old plugin')
-        json.loads(self.plugin.read_text())
+            self.run_generate()
+        # The records are the old ones, and the plugin file is untouched.
+        self.assertEqual(self.plugin.read_text(), 'old plugin')
         self.assertEqual(self.json.read_bytes(), self.old_json)
         with self.assertRaises(lines.StaleBuild):
             lines.fresh(self.tree, 'ed')
 
     def test_a_generation_alone_keeps_a_current_layer_current_and_a_stale_one_stale(self) -> None:
-        self.assertEqual(self.run_generate('cp')[0], 0)
-        self.assertEqual(self.plugin.read_text(), self.json.read_text())
+        self.assertEqual(self.run_generate()[0], 0)
+        self.assertEqual(self.plugin.read_text(), 'old plugin')
         with self.assertRaises(lines.StaleBuild):
             lines.fresh(self.tree, 'ed')  # no chain recorded what it read
         self.record_build()
-        self.assertEqual(self.run_generate('cp')[0], 0)  # the same records again
+        self.assertEqual(self.run_generate()[0], 0)  # the same records again
         self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
 
     def test_a_seal_with_a_start_that_is_no_time_writes_nothing(self) -> None:
@@ -340,7 +358,7 @@ class ModRebuildTests(ModLayer):
         first.join(10)
         second.join(10)
         self.assertEqual(done, {'first': ['ed'], 'second': []})
-        self.assertEqual(len(builds.calls), 5)
+        self.assertEqual(len(builds.calls), 4)
         self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
 
     def test_a_current_layer_is_not_rebuilt(self) -> None:
@@ -359,11 +377,13 @@ class ModRebuildTests(ModLayer):
             rebuild.rebuild(self.tree, ['ed'], run=builds)
         self.assertEqual(builds.calls, [])
 
-    def test_two_mods_share_one_parent_build_and_one_start_and_never_install(self) -> None:
+    def test_two_mods_share_one_alignment_and_one_start_and_never_install(self) -> None:
         # plan/261104-1610/D3, PO6: every step runs with no install folder
         # and the chain's start, taken once before the parent's steps. The
         # parent's steps record into one folder both layers' seals read
         # (plan/261104-1800/PO3), each layer's own steps into its own.
+        # plan/261105-0615/PO4: the voice tools rebuild the records alone,
+        # so no step builds the parent's plugin.
         root = self.root / 'stub'
         stub = cast(Tree, SimpleNamespace(
             root=root, tmp=lambda name: root / 'tmp' / name,
@@ -383,7 +403,7 @@ class ModRebuildTests(ModLayer):
         traces = root / 'tmp' / 'pfp' / record.TRACE
         shared, pfp, ed = (str(traces / name) for name in ('parent-core', 'pfp', 'ed'))
         self.assertEqual([' '.join(command) for command, _env in calls], [
-            'just align core', 'just build core',
+            'just align core',
             'python3 -m tools.checks.mod_source --layer pfp',
             'python3 -m tools.mods.generate build --layer pfp',
             f'python3 -m tools.build.record seal --layer pfp --trace {shared} --trace {pfp}',
@@ -395,8 +415,30 @@ class ModRebuildTests(ModLayer):
         self.assertEqual(len({env[outputs.STARTED] for env in envs}), 1)
         self.assertGreaterEqual(int(envs[0][outputs.STARTED]), before)
         self.assertEqual([env.get(trace.BUILD_ENV) for env in envs],
-                         [shared, shared, pfp, pfp, None, ed, ed, None])
+                         [shared, pfp, pfp, None, ed, ed, None])
         self.assertFalse(outside.exists())
+
+    def test_the_plugin_chain_builds_the_parent_once_and_packs_each_layer(self) -> None:
+        # plan/261105-0615/D3: the check runner's steps add the plugin
+        # chain, recorded apart from the records' chain.
+        stub = cast(Tree, SimpleNamespace(layer=lambda name: SimpleNamespace(id=name,
+                                                                             parent='core')))
+        traces = Path('t')
+        found = [(' '.join(command), str(traced)) for command, _waiting, traced
+                 in rebuild.steps(stub, ['ed'], traces, ['pfp', 'ed'])]
+        built = str(traces / 'parent-core-build')
+        self.assertEqual(found, [
+            ('just align core', 't/parent-core'), ('just build core', built),
+            ('python3 -m tools.checks.mod_source --layer ed', 't/ed'),
+            ('python3 -m tools.mods.generate build --layer ed', 't/ed'),
+            ('python3 -m tools.build.record seal --layer ed --trace t/parent-core --trace t/ed',
+             'None'),
+            ('python3 -m tools.mods.pack --layer ed', 't/ed-plugin'),
+            (f'python3 -m tools.build.record seal --layer ed --kind plugin --trace {built} '
+             '--trace t/ed-plugin', 'None'),
+            ('python3 -m tools.mods.pack --layer pfp', 't/pfp-plugin'),
+            (f'python3 -m tools.build.record seal --layer pfp --kind plugin --trace {built} '
+             '--trace t/pfp-plugin', 'None')])
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for the recipe test')
     def test_the_justfile_installs_nothing_in_a_rebuilds_environment(self) -> None:
@@ -732,10 +774,10 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(self.parts('ed'), ed)
 
     def test_a_failing_rebuild_stops_the_fill_before_spending(self) -> None:
-        state = self.stale_filler(Builds(self.tree, fail='just build core'))
+        state = self.stale_filler(Builds(self.tree, fail='just align core'))
         before = self.parts('ed')
         with self.assertRaisesRegex(rebuild.RebuildError,
-                                    r'rebuilding ed: `just build core` failed \(exit 1\):\n'
+                                    r'rebuilding ed: `just align core` failed \(exit 1\):\n'
                                     r'build: boom') as caught:
             self.fill(state)
         self.assertEqual(caught.exception.layers, ['ed'])
@@ -837,11 +879,11 @@ class ModVoiceUiTests(ModLayer):
 
     def test_a_failed_rebuild_shows_its_error_and_keeps_the_lines_read_only(self) -> None:
         # plan/261104-1610/PO4: the job carries the build's error.
-        _state, call = self.published(Builds(self.tree, fail='just build core'))
+        _state, call = self.published(Builds(self.tree, fail='just align core'))
         before = self.parts('ed')
         job = self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
         self.assertFalse(job['running'])
-        self.assertRegex(job['error'], r'rebuilding ed: `just build core` failed \(exit 1\):\n'
+        self.assertRegex(job['error'], r'rebuilding ed: `just align core` failed \(exit 1\):\n'
                                        r'build: boom')
         self.assertEqual(call('GET', '/api/rebuild')[1]['job']['error'], job['error'])
         status, refused = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
@@ -874,7 +916,7 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual((shown['job']['running'], list(shown['read_only'])), (True, ['ed']))
         go.set()
         self.assertIsNone(self.finished(call, job_id)['error'])
-        self.assertEqual(len(builds.calls), 5)
+        self.assertEqual(len(builds.calls), 4)
         self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})[0], 200)
 
     def test_clone_with_a_layer_is_refused(self) -> None:

@@ -1,29 +1,39 @@
-"""The record of what a mod layer's build read, which says whether its
-records are current (plan/261104-1800/D1, I1, I2).
+"""The records of what a mod layer's build read, which say whether its two
+products are current (plan/261104-1800/D1, I1, I2; plan/261105-0615/D1,
+D2).
 
-A mod layer's records are current while everything the chain that made
-them read is unchanged since the chain began: the parent's alignment and
-plugin build, the source check and the generation, each process of them.
-Both entries run that chain: `just build <mod>` and the voice tools'
-rebuild (tools/voice/rebuild.py#steps). The parent's archive is not part
-of it: the mod's records never read it, and it packs every clip's bytes,
-so the `bsa` recipe drops the trace before it runs (justfile#bsa).
+A mod build makes two products, each with its own record (`KINDS`):
 
-`begin` makes the trace folder. Every Python process of the chain records
+- the records: the built JSON and the files beside it, which the voice
+  tools, the text gates and `just ctx` read. Their chain is the parent's
+  alignment, the source check and the generation. It reads no built
+  plugin: the seal refuses a chain that read, listed or probed anything
+  in a built plugin folder of the layer's ancestry (plan/261105-0615/I3).
+- the plugin file in the layer's out folder. Its chain is the parent's
+  plugin build and the pack (tools/mods/pack.py), which writes the
+  header's parent sizes and converts the records. Its record also holds
+  the digest of the records it packed and each size it wrote, and it is
+  current only while the records are current too.
+
+The voice tools rebuild the records alone (tools/voice/rebuild.py#steps);
+`just build <mod>` and the check runner run each chain whose record does
+not hold. The parent's archive is no part of either: the mod never reads
+it, and it packs every clip's bytes, so the `bsa` recipe drops the trace
+before it runs (justfile#bsa).
+
+`begin` makes the trace folder. Every Python process of a chain records
 into it (tools/checks/trace.py#install_build): the files it opened, the
 folders it listed with the entries it saw, the paths it probed, the
 folders it made, the programs it started and the code it imported. `seal`
-turns the traces into the record, beside the built records
-(`record_path`), once the generation has written them. It also holds what
-no trace sees: the English masters tes3conv dumps, by name under
-`MW_DATA` and digest; the programs the chain runs
+turns a chain's traces into its record, beside the built records
+(`record_path`), once its last step has written its product. It also
+holds what no trace sees: for the records, the English masters tes3conv
+dumps, by name under `MW_DATA` and digest; the programs the chain runs
 (tools/checks/cache.py#programs, less the archive's), by what each name
-resolves to; the justfile; and the size of each parent plugin the mod's
-header lists (tools/mods/renames.py#parent_size), which a probe records
-only as a kind. A check resolves the masters and programs again from its
-own environment. A folder only the import system listed is held to the
-entries that could import as a module name the chain looked up
-(tools/checks/trace.py#importable), not to its whole listing.
+resolves to; and the justfile. A check resolves the masters and programs
+again from its own environment. A folder only the import system listed
+is held to the entries that could import as a module name the chain
+looked up (tools/checks/trace.py#importable), not to its whole listing.
 
 The chain's own work is no input. A file the chain wrote and then read is
 its product, and so is a declared in-place output (`IN_PLACE`) that the
@@ -36,9 +46,12 @@ vouch: a source file stamped at or after the start, a listing whose
 entries differ from what a process saw, a probe that sees another kind,
 a file another process read before the chain rewrote it, a process that
 left no record,
-a program no record declares. Such a record keeps only the reason.
+a program no record declares. Such a record keeps only the reason. The
+plugin's chain reads the records, which the records' chain may write
+after the plugin's began (the check runner runs both at once): they are
+held by the digest the pack read, not as a source file.
 
-`check` holds the record against the tree now and raises StaleBuild with
+`check` holds a record against the tree now and raises StaleBuild with
 the first difference. A file whose stat is the one sealed is taken as
 unchanged unless it changed within `RACY_NS` of the seal; otherwise its
 digest decides, so a retake over an existing clip, whose bytes the chain
@@ -48,8 +61,8 @@ shared reads cost once per catalog load (plan/261104-1800/PO3).
 
 Usage:
     python3 -m tools.build.record begin --layer ID
-    python3 -m tools.build.record seal --layer ID --trace FOLDER...
-    python3 -m tools.build.record check --layer ID
+    python3 -m tools.build.record seal --layer ID [--kind plugin] --trace FOLDER...
+    python3 -m tools.build.record check --layer ID [--kind plugin]
 """
 from __future__ import annotations
 
@@ -72,7 +85,11 @@ from tools.layout import Tree, tree
 
 Record = dict[str, Any]
 
-VERSION = 1
+VERSION = 2
+# The two products of a mod build, each with its own record (module doc).
+RECORDS = 'records'
+PLUGIN = 'plugin'
+KINDS: tuple[str, ...] = (RECORDS, PLUGIN)
 # The trace folder under the layer's tmp folder.
 TRACE = 'build-trace'
 # A file changed this close to the seal, or later, is hashed at every check:
@@ -90,14 +107,24 @@ NOT_CHAIN: frozenset[str] = frozenset({'rsync', 'dream_archivetool', 'git', 'rm'
 
 
 class StaleBuild(Exception):
-    """A mod layer's built records are missing, or their record is missing,
-    cannot vouch for them, or no longer holds."""
+    """A mod layer's built records or plugin file are missing, or their
+    record is missing, cannot vouch for them, or no longer holds."""
 
 
-def record_path(layout: Tree, layer: str) -> Path:
-    """The record, beside the built records it vouches for."""
+def record_path(layout: Tree, layer: str, kind: str = RECORDS) -> Path:
+    """The record of one product (`KINDS`), beside the built records."""
     from tools.mods import generate  # it imports much `begin` never needs
-    return generate.built_json(layout, layer).with_suffix('.record.json')
+    built = generate.built_json(layout, layer)
+    return built.with_suffix('.record.json' if kind == RECORDS else f'.{kind}-record.json')
+
+
+def product(layout: Tree, layer: str, kind: str) -> Path:
+    """The file a record of `kind` vouches for: the built records, or the
+    plugin file in the layer's out folder."""
+    from tools.mods import generate
+    if kind == RECORDS:
+        return generate.built_json(layout, layer)
+    return layout.out(layer) / str(layout.layer(layer).mod)
 
 
 def begin(layout: Tree, layer: str) -> Path:
@@ -287,10 +314,11 @@ class Sealer:
     first change the chain did not make itself."""
 
     def __init__(self, layout: Tree, layer: str, traces: Traces, started: int,
-                 previous: Record | None) -> None:
+                 previous: Record | None, kind: str = RECORDS) -> None:
         self.layout = layout
         self.root = str(layout.root)
         self.layer = layer
+        self.kind = kind
         self.traces = traces
         self.started = started
         self.now = outputs.clock_ns(layout.tmp(layer))
@@ -377,7 +405,23 @@ class Sealer:
         sources |= {p for p in traces.modules if not trace.ignored(p)}
         sources.add(os.path.join(self.root, 'justfile'))
         sources = {p for p in sources if not p.endswith('.pyc') and not trace.ignored(p)}
+        if self.kind == PLUGIN:
+            # Held by the digest the pack read (`packed`), not as a source.
+            sources.discard(str(product(self.layout, self.layer, RECORDS)))
         return {self.shown(p): list(self.file(p)) for p in sorted(sources)}
+
+    def no_plugin_read(self) -> None:
+        """Fail if the records' chain read, listed or probed anything in a
+        built plugin folder of the layer's ancestry (module doc)."""
+        folders = tuple(str(self.layout.out(item.id)) for item in self.layout.ancestry(self.layer))
+        traces = self.traces
+        seen = [*traces.reads, *traces.listed, *(p for p, _how in traces.probed),
+                *(p for p, _entries in traces.saw)]
+        for path in sorted(seen):
+            if path in folders or path.startswith(tuple(f + os.sep for f in folders)):
+                self.fail(f'the chain read {self.shown(path)}, in a built plugin folder, which '
+                          'no product of the records may depend on')
+                return
 
     def masters(self) -> dict[str, list[Any]]:
         """The English masters `just align` dumps for the parent with
@@ -385,6 +429,8 @@ class Sealer:
         `MW_DATA` put it, its digest and its trusted stat."""
         parent = self.layout.layer(self.layer).parent
         found: dict[str, list[Any]] = {}
+        if self.kind != RECORDS:
+            return found  # the plugin's chain converts JSON alone
         for name in self.layout.masters(parent) if parent is not None else []:
             path = master_path(name)
             if path is not None:
@@ -498,39 +544,62 @@ class Sealer:
                 pass
         return found
 
-    def plugins(self, built: list[Record]) -> dict[str, int]:
-        """Each parent plugin the header lists, with the size it lists."""
-        header = built[0] if built and built[0].get('type') == 'Header' else {}
+    def packed(self) -> tuple[str | None, dict[str, int]]:
+        """The digest of the records the chain's pack packed and each parent
+        size it wrote (tools/mods/pack.py#packed_path), failing unless the
+        records, the parent plugins and the plugin file are still what it
+        read and wrote."""
+        from tools.mods import pack
+        path = pack.packed_path(self.layout, self.layer)
+        if os.path.abspath(path) not in self.traces.writes:
+            self.fail(f'no pack of the chain wrote {self.shown(str(path))}')
+            return None, {}
+        try:
+            done = json.loads(path.read_text(encoding='utf-8'))
+            records, sizes, plugin = str(done['records']), dict(done['sizes']), done['plugin']
+        except (OSError, ValueError, KeyError, TypeError):
+            self.fail(f'{self.shown(str(path))} is missing or unreadable')
+            return None, {}
+        built = str(product(self.layout, self.layer, RECORDS))
+        if digest(built) != records:
+            self.fail(f'{self.shown(built)} changed during the chain')
+        target = str(product(self.layout, self.layer, PLUGIN))
+        if digest(target) != plugin:
+            self.fail(f'{self.shown(target)} changed during the chain')
         found: dict[str, int] = {}
-        for name, size in header.get('masters', []):
-            for ancestor in self.layout.ancestry(self.layer)[:-1]:
-                path = self.layout.out(ancestor.id) / str(name)
-                if path.is_file():
-                    found[self.shown(str(path))] = int(size)
-                    if path.stat().st_size != int(size):
-                        self.fail(f'{self.shown(str(path))} changed during the chain')
-        return found
+        for parent, size in sorted(sizes.items()):
+            found[self.shown(parent)] = int(size)
+            try:
+                now: int | None = os.stat(parent).st_size
+            except OSError:
+                now = None
+            if now != size:
+                self.fail(f'{self.shown(parent)} changed during the chain')
+        return records, found
 
 
-def seal(layout: Tree, layer: str, folders: list[Path], started: int) -> Record:
-    """Write the record of the chain whose traces are in `folders` and that
-    began at `started`, and return it; its 'problem' says why it cannot
-    vouch, if it cannot."""
-    from tools.mods import generate
+def seal(layout: Tree, layer: str, folders: list[Path], started: int,
+         kind: str = RECORDS) -> Record:
+    """Write the record of the `kind` chain whose traces are in `folders`
+    and that began at `started`, and return it; its 'problem' says why it
+    cannot vouch, if it cannot."""
     name = layout.layer(layer).id
-    built = generate.built_json(layout, name)
-    target = record_path(layout, name)
+    built = product(layout, name, kind)
+    target = record_path(layout, name, kind)
     previous = load(target)
-    sealer = Sealer(layout, name, Traces(folders, started), started, previous)
-    out: Record = {'version': VERSION, 'layer': name, 'started_ns': started, 'problem': None}
+    sealer = Sealer(layout, name, Traces(folders, started), started, previous, kind)
+    out: Record = {'version': VERSION, 'kind': kind, 'layer': name, 'started_ns': started,
+                   'problem': None}
     try:
         st = os.stat(built)
-        records = json.loads(built.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+    except OSError:
         sealer.fail(f'{sealer.shown(str(built))} is missing or unreadable')
-        records = []
     else:
         out['built'] = [digest(str(built)), signature(st)]
+    if kind == RECORDS:
+        sealer.no_plugin_read()
+    else:
+        out['records'], out['plugins'] = sealer.packed()
     if sealer.problem is None:
         out['files'] = sealer.files()
         out['masters'] = sealer.masters()
@@ -539,9 +608,8 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int) -> Record:
         out['import_names'] = sorted(sealer.traces.import_names)
         out['probes'] = sealer.probes()
         out['programs'] = sealer.programs()
-        out['plugins'] = sealer.plugins(records)
     if sealer.problem is not None:
-        out = {'version': VERSION, 'layer': name, 'started_ns': started,
+        out = {'version': VERSION, 'kind': kind, 'layer': name, 'started_ns': started,
                'problem': sealer.problem, 'built': out.get('built')}
     temporary = target.with_name(target.name + '.tmp')
     temporary.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
@@ -570,8 +638,12 @@ _PROGRAMS: ContextVar[dict[str, dict[str, str | None]] | None] = ContextVar('_PR
 
 @contextmanager
 def one_load() -> Iterator[None]:
-    """Check each path once inside the block, whichever layer's record
-    names it: the layers share their parent's reads."""
+    """Check each path once inside the block, whichever layer's or
+    product's record names it: they share their parent's reads. Inside
+    another such block, it is that block's load."""
+    if _LOAD.get() is not None:
+        yield
+        return
     token = _LOAD.set({})
     programs = _PROGRAMS.set({})
     try:
@@ -669,18 +741,34 @@ def differs(root: str, part: str, path: str, sealed: Any) -> bool:
     return trace.probe_now(full, sealed) != sealed
 
 
-def check(layout: Tree, layer: str) -> Path:
-    """The layer's built records, raising StaleBuild unless its record
-    vouches for them and still holds (module doc)."""
-    from tools.mods import generate
+def check(layout: Tree, layer: str, kind: str = RECORDS) -> Path:
+    """The file the layer's `kind` record vouches for (`product`), raising
+    StaleBuild unless that record vouches for it and still holds (module
+    doc). The plugin file holds only while the records hold, and only if
+    it was packed from them."""
     name = layout.layer(layer).id
-    built = generate.built_json(layout, name)
+    held = sealed(layout, name, RECORDS)
+    if kind == RECORDS:
+        return product(layout, name, RECORDS)
+    plugin = product(layout, name, PLUGIN)
+    shown = plugin.relative_to(layout.root)
+    rec = sealed(layout, name, PLUGIN)
+    if rec.get('records') != (held.get('built') or [None])[0]:
+        raise StaleBuild(f'{shown} is stale: it was packed from other records than the '
+                         f'current ones; run `just build {name}`')
+    return plugin
+
+
+def sealed(layout: Tree, name: str, kind: str) -> Record:
+    """The layer's `kind` record, raising StaleBuild unless it vouches for
+    its product and still holds."""
+    built = product(layout, name, kind)
     shown = built.relative_to(layout.root)
     rebuild = f'run `just build {name}`'
     if not built.is_file():
         raise StaleBuild(f'{shown} is missing; {rebuild}')
-    rec = load(record_path(layout, name))
-    if rec is None:
+    rec = load(record_path(layout, name, kind))
+    if rec is None or rec.get('kind') != kind:
         raise StaleBuild(f'{shown} has no record of what its build read; {rebuild}')
     if rec.get('problem'):
         raise StaleBuild(f'{shown} is unverified: {rec["problem"]}; {rebuild}')
@@ -694,13 +782,13 @@ def check(layout: Tree, layer: str) -> Path:
     programs = _PROGRAMS.set({}) if _PROGRAMS.get() is None else None
     names_key = json.dumps(rec.get('import_names', []))
     try:
-        for part, path, why, sealed in differences(rec):
-            value = [names_key, sealed['entries']] if part == 'import' else sealed
-            key = (part, path, json.dumps(value))
+        for part, path, why, value in differences(rec):
+            keyed = [names_key, value['entries']] if part == 'import' else value
+            key = (part, path, json.dumps(keyed))
             if memo is not None and key in memo:
                 found = memo[key]
             else:
-                found = why if differs(root, part, path, sealed) else None
+                found = why if differs(root, part, path, value) else None
                 if memo is not None:
                     memo[key] = found
             if found is not None:
@@ -708,7 +796,7 @@ def check(layout: Tree, layer: str) -> Path:
     finally:
         if programs is not None:
             _PROGRAMS.reset(programs)
-    return built
+    return rec
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -716,12 +804,14 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest='command', required=True)
     began = commands.add_parser('begin', help='an empty trace folder; prints its path')
     began.add_argument('--layer', required=True)
-    sealed = commands.add_parser('seal', help='the record of a finished chain')
-    sealed.add_argument('--layer', required=True)
-    sealed.add_argument('--trace', type=Path, action='append', required=True)
+    sealing = commands.add_parser('seal', help='the record of a finished chain')
+    sealing.add_argument('--layer', required=True)
+    sealing.add_argument('--kind', choices=KINDS, default=RECORDS)
+    sealing.add_argument('--trace', type=Path, action='append', required=True)
     checked = commands.add_parser('check', help="fail unless the layer's record vouches for "
-                                  'its build and still holds')
+                                  'its product and still holds')
     checked.add_argument('--layer', required=True)
+    checked.add_argument('--kind', choices=KINDS, default=RECORDS)
     args = parser.parse_args(argv)
     layout = tree()
     if args.command == 'begin':
@@ -729,20 +819,22 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == 'check':
         try:
-            check(layout, args.layer)
+            check(layout, args.layer, args.kind)
         except StaleBuild as error:
             print(f'record: {error}', file=sys.stderr)
             return 1
-        print(f'record: {layout.layer(args.layer).id} is current')
+        what = '' if args.kind == RECORDS else f"'s {args.kind}"
+        print(f'record: {layout.layer(args.layer).id}{what} is current')
         return 0
     try:
         started = outputs.started_ns(layout, args.layer)
     except outputs.StepFailed as error:
         print(f'record: {error}', file=sys.stderr)
         return 1
-    done = seal(layout, args.layer, list(args.trace), started)
+    done = seal(layout, args.layer, list(args.trace), started, args.kind)
     if done['problem']:
-        print(f"record: {args.layer}'s build cannot be vouched for, so it reads as stale: "
+        what = 'records' if args.kind == RECORDS else 'plugin file'
+        print(f"record: {args.layer}'s {what} cannot be vouched for, so it reads as stale: "
               f"{done['problem']}", file=sys.stderr)
     return 0
 

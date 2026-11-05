@@ -1,7 +1,8 @@
 """plan/261104-1800/D1, I1, I2: a mod layer's records are current while
 everything their build chain read is unchanged (tools/build/record.py),
 whichever entry ran the chain: `just build <mod>` or the voice tools'
-rebuild (tools/voice/rebuild.py)."""
+rebuild (tools/voice/rebuild.py). plan/261105-0615/D1 to D5: its plugin
+file has a record of its own, and the records never wait for it."""
 from __future__ import annotations
 
 import contextlib
@@ -21,9 +22,10 @@ import mod_fixture as fx
 from fixture_layers import write
 from record_fixture import recording
 from test_mod_clips import ModLayer
+from test_mod_voice import CLIP
 from tools.build import outputs, record
 from tools.checks import cache, trace
-from tools.mods import generate, overrides as mod_overrides, store as mod_store
+from tools.mods import generate, overrides as mod_overrides, pack, store as mod_store
 from tools.repo import ROOT
 from tools.voice import lines, rebuild
 
@@ -47,6 +49,14 @@ class RecordTests(ModLayer):
         found = record.load(record.record_path(self.tree, 'ed'))
         assert found is not None
         return found
+
+    def assert_plugin_current(self) -> None:
+        self.assertEqual(record.check(self.tree, 'ed', record.PLUGIN),
+                         self.tree.out('ed') / fx.MOD)
+
+    def assert_plugin_stale(self, why: str) -> None:
+        with self.assertRaisesRegex(record.StaleBuild, why):
+            record.check(self.tree, 'ed', record.PLUGIN)
 
     # --- what a change does, and putting it back ----------------------------------
 
@@ -141,20 +151,103 @@ class RecordTests(ModLayer):
         built.write_text(built.read_text(encoding='utf-8') + '\n', encoding='utf-8')
         self.assert_stale('is not the build its record vouches for')
 
-    def test_a_parent_plugin_replaced_by_anything_but_the_chain(self) -> None:
-        # PO1: the header lists the parent plugin's size, which a probe
-        # records only as a kind (tools/mods/renames.py#parent_size).
+    def test_the_records_hold_no_parent_size_and_read_no_built_plugin(self) -> None:
+        # plan/261105-0615/PO1: the records' header lists the parent plugin
+        # with no size, their record names nothing in a built plugin folder,
+        # and a records chain that reads one cannot vouch for them.
+        self.assertEqual(self.built[0]['masters'][-1], [f'{fx.PLUGIN_DIR}.esp', 0])
+        sealed = self.sealed()
+        self.assertNotIn('plugins', sealed)
+        named = [path for part in ('files', 'dirs', 'imports', 'probes')
+                 for path in sealed[part] if path.split('/')[0] == 'out']
+        self.assertEqual(named, [])
         plugin = self.tree.out('core') / f'{fx.PLUGIN_DIR}.esp'
-        self.assertEqual(self.sealed()['plugins'],
+        self.record_build(inside=plugin.read_bytes, started=outputs.clock_ns(self.root))
+        self.assertIn(f'read out/core/{plugin.name}, in a built plugin folder',
+                      str(self.sealed()['problem']))
+        self.assert_stale('is unverified: .*built plugin folder')
+
+    def test_no_module_of_the_records_chain_reaches_the_parent_size(self) -> None:
+        # plan/261105-0615/PO1: only the pack reads a parent plugin's size.
+        probe = ('import sys, tools.mods.generate, tools.checks.mod_source, tools.tree.align; '
+                 'print(sorted(m for m in sys.modules if m.endswith("pack")))')
+        found = subprocess.run([sys.executable, '-c', probe], cwd=ROOT, capture_output=True,
+                               text=True, check=True).stdout
+        self.assertEqual(found.strip(), '[]')
+
+    def test_a_parent_plugin_replaced_by_anything_but_the_chain(self) -> None:
+        # plan/261105-0615/PO3: the plugin file's header lists the parent
+        # plugin's size, so another size stales it, and not the records.
+        plugin = self.tree.out('core') / f'{fx.PLUGIN_DIR}.esp'
+        self.assertEqual(self.record_pack()['plugins'],
                          {plugin.relative_to(self.root).as_posix(): fx.CORE_SIZE})
+        self.assert_plugin_current()
         why, change, undo = self.edit(plugin)
         change()
-        self.assert_stale(why)
-        undo()
+        self.assert_plugin_stale(why)
         self.assert_current()
-        self.record_build(during=change)
-        self.assertIn('changed during the chain', str(self.sealed()['problem']))
         undo()
+        self.assert_plugin_current()
+        self.assertIn('changed during the chain', str(self.record_pack(during=change)['problem']))
+        undo()
+        self.assert_plugin_stale('is unverified')
+        self.assert_current()
+
+    def test_records_rebuilt_after_a_pack_stale_the_plugin_until_the_next_pack(self) -> None:
+        # plan/261105-0615/PO3, D4: the pack holds the records it packed, and
+        # packing them again needs no generation.
+        self.record_pack()
+        self.publish_core()
+        self.assert_stale(re.escape(f'{self.core_file().name} changed'))
+        self.assert_plugin_stale('its records are|is stale')
+        built = generate.built_json(self.tree, 'ed')
+        before = built.read_bytes()
+        store = sorted(mod_store.home(self.tree, 'ed').glob('*.json'))[0]
+        data = json.loads(store.read_text(encoding='utf-8'))
+        for rec in data:
+            if rec.get('text') == 'Es: Something new.':
+                rec['text'] = 'Es: Algo nuevo.'
+        store.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+        self.record_build()
+        self.assertNotEqual(built.read_bytes(), before)
+        self.assert_current()
+        self.assert_plugin_stale('packed from other records than the current ones')
+        with mock.patch.object(generate, 'generate', side_effect=AssertionError('generated')):
+            self.record_pack()
+        self.assert_plugin_current()
+        packed = json.loads(pack.packed_path(self.tree, 'ed').read_text())
+        self.assertEqual(packed['records'], self.sealed()['built'][0])
+
+    def test_a_plugin_replaced_right_after_the_pack_publishes_it_is_not_vouched_for(self) -> None:
+        # Regression (review of plan/261105-0615/C1): the pack hashed the
+        # target after publishing it, so bytes another writer put there in
+        # between were certified as the pack's. It now hashes its own
+        # converted file before the rename.
+        target = self.tree.out('ed') / fx.MOD
+        real = os.replace
+
+        def then_foreign(src: Any, dst: Any) -> None:
+            real(src, dst)
+            if str(dst) == str(target):
+                target.write_bytes(b'foreign plugin')
+        with mock.patch.object(pack.os, 'replace', side_effect=then_foreign):
+            sealed = self.record_pack(during=lambda: None)
+        packed = json.loads(pack.packed_path(self.tree, 'ed').read_text())
+        self.assertNotEqual(packed['plugin'], record.digest(str(target)))
+        self.assertIn(f'out/ed/{fx.MOD} changed during the chain', str(sealed['problem']))
+        self.assert_plugin_stale('is unverified')
+
+    def test_the_pack_writes_the_sizes_and_refuses_a_master_no_parent_builds(self) -> None:
+        # plan/261105-0615/D1: the pack is the one reader of a parent size.
+        head: Record = {'masters': [[f'{fx.MASTER}.esm', 100], [f'{fx.PLUGIN_DIR}.esp', 0]]}
+        plugin = self.tree.out('core') / f'{fx.PLUGIN_DIR}.esp'
+        self.assertEqual(pack.fill(self.tree, 'ed', head), {str(plugin): fx.CORE_SIZE})
+        self.assertEqual(head['masters'][-1], [f'{fx.PLUGIN_DIR}.esp', fx.CORE_SIZE])
+        with self.assertRaisesRegex(pack.PackError, 'no parent of ed builds it'):
+            pack.fill(self.tree, 'ed', {'masters': [['Other.esp', 0]]})
+        plugin.unlink()
+        with self.assertRaisesRegex(pack.PackError, 'is missing; run `just build` first'):
+            pack.fill(self.tree, 'ed', {'masters': [[f'{fx.PLUGIN_DIR}.esp', 0]]})
 
     def test_a_changed_english_master_or_converter(self) -> None:
         # PO1: tes3conv reads the English masters out of every trace's
@@ -476,20 +569,31 @@ class Chain(ModLayer):
 class EntryTests(Chain):
     """Both entries run real Python steps in the fixture (`Chain`): `just
     build ed` from the justfile, and the voice tools' rebuild with its own
-    runner."""
+    runner. The fixture's own records are dropped, so the first hand build
+    runs both chains."""
 
-    def by_hand(self, **extra: str) -> str:
-        """Run `just build ed` as the owner would, its own `bsa` aside."""
+    # The parent's recipes each chain runs.
+    BOTH = ('align core', 'build core')
+
+    def setUp(self) -> None:
+        super().setUp()
+        record.record_path(self.tree, 'ed').unlink()
+
+    def by_hand(self, steps: tuple[str, ...] | None = BOTH, **extra: str) -> str:
+        """Run `just build ed` as the owner would, its own `bsa` aside;
+        `steps` are the parent's recipes it must run, if given."""
         self.steps.write_text('')
         result = subprocess.run([str(shutil.which('just')), '--no-deps', 'build', 'ed'],
                                 cwd=self.root, capture_output=True, text=True,
                                 env={**self.env, **extra})
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.steps.read_text().split(), ['align', 'core', 'build', 'core'])
+        if steps is not None:
+            self.assertEqual(self.steps.read_text().splitlines(), list(steps))
         return result.stderr
 
     def by_rebuild(self) -> list[str]:
         """The voice tools' rebuild of ed, its steps run for real."""
+        self.steps.write_text('')
         with mock.patch.dict(os.environ, self.env, clear=True):
             return rebuild.rebuild(self.tree, ['ed'])
 
@@ -506,59 +610,118 @@ class EntryTests(Chain):
         with self.assertRaisesRegex(lines.StaleBuild, why):
             self.fresh()
 
-    def sealed(self) -> Record:
-        found = record.load(record.record_path(self.tree, 'ed'))
+    def assert_plugin_current(self) -> None:
+        with mock.patch.dict(os.environ, self.env, clear=True):
+            self.assertEqual(record.check(self.tree, 'ed', record.PLUGIN),
+                             self.tree.out('ed') / fx.MOD)
+
+    def assert_plugin_stale(self, why: str) -> None:
+        with mock.patch.dict(os.environ, self.env, clear=True), \
+                self.assertRaisesRegex(record.StaleBuild, why):
+            record.check(self.tree, 'ed', record.PLUGIN)
+
+    def sealed(self, kind: str = record.RECORDS) -> Record:
+        found = record.load(record.record_path(self.tree, 'ed', kind))
         assert found is not None
         return found
 
     def test_an_unchanged_rebuild_converges_through_both_entries(self) -> None:
         # PO1: each entry's own intermediate files, stage folder and temp
         # folders are its work, so a rebuild with nothing changed reads as
-        # current afterwards, by hand, by the voice tools, and in turn.
+        # current afterwards, by hand, by the voice tools, and in turn. A
+        # hand build of current products runs nothing (plan/261105-0615/D4).
         self.by_hand()
         self.assertIsNone(self.sealed()['problem'])
+        self.assertIsNone(self.sealed(record.PLUGIN)['problem'])
         self.assert_current()
-        self.by_hand()
+        self.assert_plugin_current()
+        self.by_hand(steps=())
         self.assert_current()
         record.record_path(self.tree, 'ed').unlink()
         self.assertEqual(self.by_rebuild(), ['ed'])
         self.assert_current()
-        self.by_hand()
+        # The same records again: the plugin packed from them still holds.
+        self.assert_plugin_current()
+        self.by_hand(steps=())
         self.assertEqual(self.by_rebuild(), [])
         self.assert_current()
 
     def test_the_parent_steps_and_the_code_of_every_step_are_in_the_record(self) -> None:
-        # PO1: a changed generator module, a changed module only the
-        # parent's plugin build imports, the English master the parent's
-        # alignment dumps and the converter make the layer stale.
+        # PO1: a changed generator module, the English master the parent's
+        # alignment dumps and the converter make both products stale; a
+        # changed module only the parent's plugin build imports, the plugin
+        # file alone (plan/261105-0615/I3).
         self.by_hand()
-        files = self.sealed()['files']
         parent_only = self.root / 'tools/build/master_sizes.py'
-        for path, why in ((self.root / 'tools/mods/generate.py', 'tools/mods/generate.py changed'),
-                          (parent_only, 'tools/build/master_sizes.py changed'),
-                          (self.master, f'the English master {fx.MASTER} changed'),
-                          (self.converter, 'the program tes3conv changed')):
+        for path, why, records in (
+                (self.root / 'tools/mods/generate.py', 'tools/mods/generate.py changed', True),
+                (parent_only, 'tools/build/master_sizes.py changed', False),
+                (self.master, f'the English master {fx.MASTER} changed', True),
+                (self.converter, 'the program tes3conv changed', True)):
             with self.subTest(path.name):
                 before = path.read_bytes()
                 path.write_bytes(before + b'\n# changed\n')
-                self.assert_stale(f'is stale: {why}')
+                self.assert_plugin_stale(f'is stale: {why}')
+                if records:
+                    self.assert_stale(f'is stale: {why}')
+                else:
+                    self.assert_current()
                 path.write_bytes(before)
                 self.assert_current()
-        # Only the parent's step read it: the mod's own steps never import it.
-        self.assertIn('tools/build/master_sizes.py', files)
-        own = [json.loads(p.read_text()) for p in (self.tree.tmp('ed') / record.TRACE).glob('*.json')
-               if 'tools.mods.generate' in ' '.join(json.loads(p.read_text())['argv'])
-               or 'mod_source' in ' '.join(json.loads(p.read_text())['argv'])]
+                self.assert_plugin_current()
+        shown = 'tools/build/master_sizes.py'
+        self.assertNotIn(shown, self.sealed()['files'])
+        self.assertIn(shown, self.sealed(record.PLUGIN)['files'])
+        self.assertIn('tools/mods/pack.py', self.sealed(record.PLUGIN)['files'])
+        self.assertNotIn('tools/mods/pack.py', self.sealed()['files'])
+        # The mod's own records steps never import the parent's.
+        own = [found for p in (self.tree.tmp('ed') / record.TRACE).rglob('*.json')
+               if 'tools.mods.generate' in ' '.join((found := json.loads(p.read_text()))['argv'])
+               or 'mod_source' in ' '.join(found['argv'])]
         self.assertTrue(own)
         self.assertFalse(any(str(parent_only) in step['modules'] for step in own))
 
+    def test_a_twin_move_stales_both_and_the_voice_tools_rebuild_only_the_records(self) -> None:
+        # plan/261105-0615/PO2, PO4: a `sound_path` edit to a core dialogue
+        # file, as a female twin's promotion makes, stales both products.
+        # The voice tools' rebuild never builds the parent's plugin and
+        # leaves the plugin file stale; the next hand build only packs.
+        self.by_hand()
+        core = self.core_file()
+        text = core.read_text(encoding='utf-8')
+        moved = text.replace(json.dumps(CLIP)[1:-1], json.dumps(CLIP.replace('X1', 'X1F'))[1:-1])
+        self.assertNotEqual(moved, text)
+        core.write_text(moved, encoding='utf-8')
+        why = re.escape(f'{core.name} changed')
+        self.assert_stale(why)
+        self.assert_plugin_stale('is stale')
+        self.assertEqual(self.by_rebuild(), ['ed'])
+        self.assertEqual(self.steps.read_text().splitlines(), ['align core'])
+        self.assert_current()
+        self.assert_plugin_stale('is stale')
+        built = generate.built_json(self.tree, 'ed')
+        before = built.stat().st_mtime_ns
+        self.by_hand(steps=('build core',))
+        self.assertEqual(built.stat().st_mtime_ns, before)  # no generation
+        self.assertFalse((self.tree.tmp('ed') / record.TRACE / 'records').exists())
+        self.assert_current()
+        self.assert_plugin_current()
+        core.write_text(moved.replace('Uno.', 'Una.'), encoding='utf-8')
+        self.assert_stale(why)
+        self.assert_plugin_stale('is stale')
+
     def test_a_change_during_the_hand_run_chain_leaves_the_layer_stale(self) -> None:
-        # PO1: a core edit while the parent's steps run.
+        # PO1: a core edit while the parent's steps run, in each chain.
         err = self.by_hand(PUBLISH=str(self.core_file()))
-        self.assertIn('0002_kept.json changed during the chain', err)
+        core = self.core_file().relative_to(self.root).as_posix()
+        for kind in ('records', 'plugin file'):
+            self.assertIn(f"ed's {kind} cannot be vouched for, so it reads as stale: "
+                          f'{core} changed during the chain', err)
         self.assert_stale('is unverified')
+        self.assert_plugin_stale('is unverified')
         self.by_hand()
         self.assert_current()
+        self.assert_plugin_current()
 
     def test_only_a_name_that_could_shadow_a_module_changes_the_root(self) -> None:
         # The import system lists the root; a Finder file or a new folder
@@ -580,8 +743,9 @@ class EntryTests(Chain):
         self.assertIn('the repository root changed during the chain', err)
         self.assert_stale('is unverified')
         (self.root / 'outputs.py').unlink()
-        self.by_hand()
+        self.by_hand(steps=None)
         self.assert_current()
+        self.assert_plugin_current()
 
     def test_a_callers_own_start_wins(self) -> None:
         self.by_hand(BUILD_STARTED_NS='123')

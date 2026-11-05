@@ -1,25 +1,28 @@
-"""Rebuild the stale mod layers the voice tools need, one rebuild at a time
-(plan/261104-1610/D1, D3, D6).
+"""Rebuild the records of the stale mod layers the voice tools need, one
+rebuild at a time (plan/261104-1610/D1, D3, D6; plan/261105-0615/D3).
 
-A rebuild makes what `just build <layer>` makes for each stale mod layer,
-in its out folder, with two differences (plan/261104-1610/RI4). Each
-parent the layers share is aligned and built once, not once per layer.
-And nothing is installed: every step runs with `OPENMW_DATA` cleared, so
-the parent's build keeps to the repository. Every step carries one chain
-start in `BUILD_STARTED_NS`, taken before the first parent step, and
-records what it reads (tools/build/record.py): the parent's steps into a
+A rebuild makes the records `just build <layer>` makes for each mod layer
+whose records are stale (tools/build/record.py), and not its plugin file:
+the voice tools never read it, so they never wait for the parent's plugin
+build. Each parent the layers share is aligned once, not once per layer.
+Every step runs with `OPENMW_DATA` cleared, so nothing is installed. Every
+step carries one chain start in `BUILD_STARTED_NS`, taken before the
+first parent step, and records what it reads: the parent's steps into a
 folder each layer's record shares, each layer's own steps into its own.
 A last step per layer seals its record from both, as the recipe does.
 
-The parent steps run the justfile's own recipes; the mod steps are the
-mod branch of `just build`, so the chain stays the recipe's.
+`steps` also makes the plugin's chain, the parent's plugin build and each
+layer's pack, for the check runner, which runs both chains
+(tools/checks/runner.py#Rebuild). The parent steps run the justfile's own
+recipes; the mod steps are those of the mod branch of `just build`, so
+each chain stays the recipe's.
 
 Rebuilds hold a lock file under the repository's tmp folder, so two voice
 tools never write a layer's build files at once. A second request waits,
 then rebuilds only the layers still stale. The check runner runs the same
 `steps` as its own build jobs and holds the same lock while they run
-(tools/checks/runner.py#Rebuild, plan/261104-2045/D6). A `just build` run
-by hand takes no lock (plan/261104-1610/AR1).
+(plan/261104-2045/D6). A `just build` run by hand takes no lock
+(plan/261104-1610/AR1).
 """
 from __future__ import annotations
 
@@ -75,20 +78,21 @@ def run_step(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, s
 
 
 def stale(layout: Tree, layers: Iterable[str]) -> list[str]:
-    """The mod layers of `layers` whose build is stale or unverifiable
+    """The mod layers of `layers` whose records are stale or unverifiable
     (tools/voice/lines.py#fresh), in the order given."""
     return list(why_stale(layout, layers))
 
 
-def why_stale(layout: Tree, layers: Iterable[str]) -> dict[str, str]:
-    """Each stale mod layer of `layers`, in the order given, with why;
-    the layers share one check of their parent's reads
-    (tools/build/record.py#one_load)."""
+def why_stale(layout: Tree, layers: Iterable[str],
+              kind: str = record.RECORDS) -> dict[str, str]:
+    """Each mod layer of `layers` whose `kind` product is stale, in the
+    order given, with why; the layers share one check of their parent's
+    reads (tools/build/record.py#one_load)."""
     found: dict[str, str] = {}
     with record.one_load():
         for layer in layers:
             try:
-                lines.fresh(layout, layer)
+                record.check(layout, layer, kind)
             except (lines.StaleBuild, mod_source.SourceError) as error:
                 found[layer] = str(error)
     return found
@@ -111,30 +115,42 @@ def child_env(started: int, traced: Path | None = None) -> dict[str, str]:
                      if name != 'OPENMW_DATA'}, started, traced)
 
 
-def steps(layout: Tree, layers: list[str], traces: Path) -> list[Step]:
-    """The steps that rebuild `layers`, recording under `traces`: each
-    parent's alignment and build once, then each layer's source check,
-    generation and seal (module doc)."""
-    parents: dict[str, list[str]] = {}
-    for layer in layers:
-        parent = layout.layer(layer).parent
-        if parent is not None:
-            parents.setdefault(parent, []).append(layer)
+def steps(layout: Tree, layers: list[str], traces: Path,
+          packed: Iterable[str] = ()) -> list[Step]:
+    """The steps that rebuild the records of `layers` and the plugin files
+    of `packed`, recording under `traces`: each parent's alignment once
+    for the records and its plugin build once for the plugins, then each
+    layer's source check, generation and seal, and its pack and seal
+    (module doc)."""
+    plugins = list(packed)
     found: list[Step] = []
-    for parent, children in parents.items():
-        shared = traces / f'parent-{parent}'
-        found += [(['just', 'align', parent], children, shared),
-                  (['just', 'build', parent], children, shared)]
-    for layer in layers:
-        own = traces / layer
+    for command, chosen, folder in ((['just', 'align'], layers, 'parent-{}'),
+                                    (['just', 'build'], plugins, 'parent-{}-build')):
+        parents: dict[str, list[str]] = {}
+        for layer in chosen:
+            parent = layout.layer(layer).parent
+            if parent is not None:
+                parents.setdefault(parent, []).append(layer)
+        found += [([*command, parent], children, traces / folder.format(parent))
+                  for parent, children in parents.items()]
+    for layer in dict.fromkeys([*layers, *plugins]):
         parent = layout.layer(layer).parent
-        folders = ([traces / f'parent-{parent}'] if parent is not None else []) + [own]
-        sealed = [part for folder in folders for part in ('--trace', str(folder))]
-        found += [(['python3', '-m', 'tools.checks.mod_source', '--layer', layer], [layer], own),
-                  (['python3', '-m', 'tools.mods.generate', 'build', '--layer', layer],
-                   [layer], own),
-                  (['python3', '-m', 'tools.build.record', 'seal', '--layer', layer, *sealed],
-                   [layer], None)]
+        for chosen, folder, own, made, kind in (
+                (layers, 'parent-{}', layer, [
+                    ['python3', '-m', 'tools.checks.mod_source', '--layer', layer],
+                    ['python3', '-m', 'tools.mods.generate', 'build', '--layer', layer]],
+                 record.RECORDS),
+                (plugins, 'parent-{}-build', f'{layer}-plugin', [
+                    ['python3', '-m', 'tools.mods.pack', '--layer', layer]], record.PLUGIN)):
+            if layer not in chosen:
+                continue
+            folders = ([traces / folder.format(parent)] if parent is not None else []) + [
+                traces / own]
+            sealed = [part for f in folders for part in ('--trace', str(f))]
+            kinds = [] if kind == record.RECORDS else ['--kind', kind]
+            found += [(command, [layer], traces / own) for command in made]
+            found.append((['python3', '-m', 'tools.build.record', 'seal', '--layer', layer,
+                           *kinds, *sealed], [layer], None))
     return found
 
 
@@ -176,7 +192,7 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
             except renames.MapError as error:
                 raise RebuildError(f'cannot rebuild {layer}: {error}', [layer]) from error
         say(f"rebuilding {', '.join(todo)}: {'its' if len(todo) == 1 else 'their'} "
-            f"build is stale")
+            f"records are stale")
         started = outputs.clock_ns(layout.tmp(todo[0]))
         traces = record.begin(layout, todo[0])
         for command, waiting, traced in steps(layout, todo, traces):

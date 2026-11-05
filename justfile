@@ -68,20 +68,36 @@ build layer="": (bsa layer)
     #!/usr/bin/env bash
     set -euo pipefail
     L=$({{layout}} layer "{{layer}}")
-    # A mod layer's plugin is generated onto its parent's build (tools/mods/generate.py).
+    # A mod layer's records are generated onto its parent's alignment
+    # (tools/mods/generate.py), then packed onto its parent's build into
+    # its plugin file (tools/mods/pack.py). Each chain runs only when its
+    # record does not hold: the records', then the plugin file's, which
+    # also needs current records. Every Python step of a chain records
+    # what it reads, from one start (a caller's own start wins), and its
+    # record is sealed from them last (tools/build/record.py).
     if [ -n "$({{layout}} mod "$L")" ]; then
         parent=$({{layout}} ancestry "$L" | tail -n 2 | head -n 1)
-        # Every Python step of this chain records what it reads, from the
-        # chain's start (a caller's own start wins), and the record of the
-        # mod's records is sealed from them last (tools/build/record.py).
+        unset TES3ES_BUILD_TRACE
         export BUILD_STARTED_NS=$(python3 -m tools.build.outputs started --layer "$L")
         trace=$(python3 -m tools.build.record begin --layer "$L")
-        export TES3ES_BUILD_TRACE="$trace"
-        just align "$parent"
-        just build "$parent"
-        python3 -m tools.checks.mod_source --layer "$L"
-        python3 -m tools.mods.generate build --layer "$L"
-        TES3ES_BUILD_TRACE= python3 -m tools.build.record seal --layer "$L" --trace "$trace"
+        if ! python3 -m tools.build.record check --layer "$L"; then
+            mkdir -p "$trace/records"
+            export TES3ES_BUILD_TRACE="$trace/records"
+            just align "$parent"
+            python3 -m tools.checks.mod_source --layer "$L"
+            python3 -m tools.mods.generate build --layer "$L"
+            TES3ES_BUILD_TRACE= python3 -m tools.build.record seal --layer "$L" \
+                --trace "$trace/records"
+            unset TES3ES_BUILD_TRACE
+        fi
+        if ! python3 -m tools.build.record check --layer "$L" --kind plugin; then
+            mkdir -p "$trace/plugin"
+            export TES3ES_BUILD_TRACE="$trace/plugin"
+            just build "$parent"
+            python3 -m tools.mods.pack --layer "$L"
+            TES3ES_BUILD_TRACE= python3 -m tools.build.record seal --layer "$L" --kind plugin \
+                --trace "$trace/plugin"
+        fi
         exit 0
     fi
     out=$({{layout}} out "$L")
@@ -554,8 +570,9 @@ publish *args:
 # The OpenMW binary `just play` starts.
 export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/Contents/MacOS/openmw")
 
-# Builds core once, then each mod layer's plugin onto it (what `just build
-# <mod>` does, less rebuilding core per mod), then the errata. The profile
+# Builds core once, then each mod layer's records and plugin onto it (what
+# `just build <mod>` does, less rebuilding core per mod and sealing no
+# record), then the errata. The profile
 # loads the errata after every layer, though only the bundle ships it.
 # Build every layer for a playtest profile
 playtest-build:
@@ -567,6 +584,7 @@ playtest-build:
         [ -n "$({{layout}} mod "$L")" ] || continue
         python3 -m tools.checks.mod_source --layer "$L"
         python3 -m tools.mods.generate build --layer "$L"
+        python3 -m tools.mods.pack --layer "$L"
     done
     # After the mod builds, whose plugins it reads (DEC-0534).
     python3 -m tools.build.errata build

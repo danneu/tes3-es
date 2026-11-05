@@ -1,11 +1,15 @@
 # A mod's records stop waiting on core's plugin build, and a twin move need not stale them
 
-Status: draft, 2026-11-05. Not reviewed. The owner asked for it after voice
-review sessions kept making both mods stale: promoting a female twin clip
-moves the twin in core's plugin JSON, and both mods rebuild
-(plan/261105-0543/E2, OOS1).
+Status: C1 implemented 2026-11-05; C2 parked (owner, Q2). The owner asked
+for it after voice review sessions kept making both mods stale: promoting
+a female twin clip moves the twin in core's plugin JSON, and both mods
+rebuild (plan/261105-0543/E2, OOS1).
 
 ## STOP: is this net positive?
+
+Resolved for C1 (owner, 2026-11-05): Q1 implement C1; Q2 keep C2 parked;
+Q3 keep the per-clip probes (plan/261105-0543) parked; Q4 the records'
+header carries no parent sizes. C2 stays behind this block.
 
 - Do not implement either part until the owner decides it is net
   positive (Q1, Q2).
@@ -286,7 +290,7 @@ noted.
 
 ## Commit progress
 
-- [ ] C1. feat(build): a mod's records no longer wait for its parent's plugin build
+- [x] C1. feat(build): a mod's records no longer wait for its parent's plugin build
   - D1 to D5, PO1 to PO4. One commit: the two verdicts, the steps and the
     pack are sound only together; a split verdict with the old steps
     would pack nothing, and new steps with one verdict would call the
@@ -304,6 +308,69 @@ noted.
     `tools/mods/renames.py`, `tools/mods/generate.py`,
     `tools/checks/trace.py`, `tools/build/record.py`, their tests, a
     TOOLING entry with its DIGEST line, and STATUS.md.
+
+## Implementation notes
+
+C1, as built. Each decision names the option rejected.
+
+- IN1. The pack is its own module, `tools/mods/pack.py`, and the only
+  holder of `parent_size`. Its engine-form JSON exists only in a temp
+  file for tes3conv. Rejected: packing inside `tools/mods/generate.py`,
+  which the records chain imports (PO1).
+- IN2. The records list each parent master with size 0, the form core's
+  source headers already use (`tools/build/master_sizes.py`); the pack
+  fills exactly those and refuses a size-0 master no parent builds.
+  Rejected: leaving the parent masters out of the records, which changes
+  the master list every reader of them sees.
+- IN3. The pack writes what it packed beside the records
+  (`tools/mods/pack.py#packed_path`): the records' digest it read, each
+  size it wrote and the plugin's digest. The plugin seal checks each
+  against the tree. Rejected: the seal taking them from the tree alone,
+  which cannot tell the pack's view from a change between pack and seal;
+  in the runner the records chain may write the records after the plugin
+  chain began, so they are no source file of it (D2).
+- IN4. The records seal refuses a chain that read, listed or probed
+  anything in a built plugin folder of the ancestry
+  (`tools/build/record.py#Sealer.no_plugin_read`). This holds I3 on the
+  real tree at every seal. Rejected: a test on the real tree alone, which
+  would miss a read a later change adds.
+- IN5. `tools/build/outputs.py#plugins` imports `master_sizes` itself, so
+  the alignment's `convert` step no longer puts it in the records'
+  record. Found by the entry test: a module only the plugin build needs
+  staled the records.
+- IN6. `just build <mod>` runs each chain only when its record does not
+  hold, the records' first; with both current it runs nothing. The
+  plugin chain is the parent's plugin build and the pack, traced, even
+  when the records are current (D4's "only the pack" read as "no
+  generation"). Rejected: the pack alone onto the parent's out folder as
+  it stands, which would seal a header from a parent plugin older than a
+  core edit (I2).
+- IN7. One chain start for both chains in each entry. The plugin record
+  holds no English masters: its chain converts JSON only.
+- IN8. The runner adds a `<mod>:pack` job after core's `build` and the
+  mod's `build`; `tools/checks/runner.py#PLUGIN_READERS` (`speaker-sex`,
+  `script-compile`, `merge-order`) wait for it, and the errata build for
+  every pack. A unit test pins the set against the check modules' sources
+  (`spanish_order`, `mod_plugin`). Rejected: every mod check waiting for
+  the pack, which holds the records' checks behind core's build.
+- IN9. A rebuild step the run has no job for, other than a seal, now
+  stops the run (`Rebuild.jobs`). Before, it would have run as a seal's
+  neighbour under the wrong job.
+- IN10. Records rebuilt to the same bytes leave the plugin current: its
+  record holds their digest, and a full build would pack the same file.
+- IN11. TOOL-0588 amends TOOL-0578 (parent sizes left its rule) and
+  TOOL-0575 (a mod's side files, not its plugin, land before its
+  records). Rejected: superseding TOOL-0578 and TOOL-0582, as the commit
+  note said: their other rules stay live, and one entry of 150 words
+  cannot hold all three.
+- IN12. DIGEST.md had 2 bytes free. TOOL-0588 is cited on the
+  mod-freshness line ("a mod's records and plugin each stay fresh"), the
+  voice line says the tools "rebuild stale records", and the `just check`
+  line lost its code pointer, which TOOL-0582 and TOOL-0588 hold.
+  Rejected: a line of its own, which needed about 75 bytes more than the
+  text it could replace.
+- IN13. `just playtest-build` packs each mod after its generation,
+  sealing no record, as before.
 
 ## Open questions for the owner
 
